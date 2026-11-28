@@ -175,7 +175,7 @@ export function provideCarbonTools(app: Carbon, setTab: (t: Tab) => void): () =>
     },
     {
       name: 'carbon_test',
-      description: 'Run an identification test on screen in the Identify test-tube rack and return the observation. Without a compound it tests the student’s current unknown sample (identity stays hidden). With a compound, that compound is put in the rack as a labelled known sample (replacing the current unknown) and tested.',
+      description: 'Run an identification test on screen in the Identify test-tube rack and return the observation. Without a compound it tests the student’s current unknown sample (identity stays hidden). With a compound, that compound is put in the rack as a labelled known sample (replacing the current unknown) and tested. When the student says "test it" about something just made, pass that product\'s name (carbon_state shows the last product); only leave compound out when they mean the unknown.',
       parameters: {
         type: 'object',
         properties: {

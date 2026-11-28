@@ -25,7 +25,8 @@ export class AIError extends Error {
 export interface ToolDef { name: string; description: string; parameters: object }
 export interface ToolCall { id: string; name: string; input: Record<string, unknown> }
 /** What a tool hands back: text for the model, and optionally images it should now look at. */
-export interface ToolResult { text: string; images?: string[] }
+/** What a tool hands back: text for the AI, images to look at, and tools it makes available from the next round on. */
+export interface ToolResult { text: string; images?: string[]; addTools?: ToolDef[] }
 
 export interface AskOptions {
   prompt: string;
@@ -152,7 +153,8 @@ async function askPuter(o: AskOptions): Promise<string> {
   // Puter's prompt-with-media forms take no separate system prompt, so there it leads the prompt instead.
   const folded = (text: string) => (o.system ? `${o.system}\n\n---\n\n${text}` : text);
   const file = o.image ? (o.image instanceof File ? o.image : new File([o.image], 'image.jpg', { type: o.image.type || 'image/jpeg' })) : null;
-  const tools = o.tools?.length ? o.tools.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.parameters } })) : undefined;
+  const asPuter = (t: ToolDef) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.parameters } });
+  let tools = o.tools?.length ? o.tools.map(asPuter) : undefined;
   let model: string | undefined = PUTER_MODEL;
 
   /** One request; falls back to Puter's default model once if ours has been retired. */
@@ -202,6 +204,7 @@ async function askPuter(o: AskOptions): Promise<string> {
       try { r = await o.runTool(c); } catch (e) { r = { text: `Error: ${(e as Error).message}` }; }
       results.push({ c, r });
       notes.push(toolNote(c.name, r.text));
+      if (r.addTools?.length && tools) tools = [...tools, ...r.addTools.filter((d) => !tools!.some((x) => x.function.name === d.name)).map(asPuter)];
     }
     if (text) shown += text + '\n\n';
     const images = results.flatMap(({ r }) => r.images ?? []);
@@ -309,9 +312,8 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
   if (!s.geminiKey) throw new AIError('key', 'Add your Gemini key in the Kernel settings first.');
   // Interactions API (Google's replacement for generateContent, which new keys can no longer use).
   const firstInput = await withImages(o.prompt, o.imageUrls ?? [], o.image ?? null, o.signal);
-  const tools = o.tools?.length && o.runTool
-    ? o.tools.map((t) => ({ type: 'function', name: t.name, description: t.description, parameters: t.parameters }))
-    : undefined;
+  const asGemini = (t: ToolDef) => ({ type: 'function', name: t.name, description: t.description, parameters: t.parameters });
+  let tools = o.tools?.length && o.runTool ? o.tools.map(asGemini) : undefined;
   /* With tools, Google keeps the conversation for the tool rounds (store: true, then previous_interaction_id), so the
      model's own reasoning state carries over without us rebuilding it; Google keeps it for a day on the free tier.
      Without tools nothing is stored. */
@@ -385,6 +387,7 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
       try { out = await o.runTool(c); } catch (e) { out = { text: `Error: ${(e as Error).message}` }; }
       results.push({ c, out });
       notes.push(toolNote(c.name, out.text));
+      if (out.addTools?.length && tools) tools = [...tools, ...out.addTools.filter((d) => !tools!.some((x) => x.name === d.name)).map(asGemini)];
     }
     if (r.text) shown += r.text + '\n\n';
     const images = results.flatMap(({ out }) => out.images ?? []);

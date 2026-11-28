@@ -183,7 +183,7 @@ export function provideGraphTools(host: GraphHost): () => void {
               zmax: { type: 'number' },
             },
           },
-          analyze: { type: 'boolean', description: 'Compute exact 2D roots, extrema, asymptotes and intersections (default true).' },
+          analyze: { type: 'boolean', description: 'Compute exact 2D roots, extrema, asymptotes and intersections (default true). Only curves written as functions are analysed: write "f(x) = x^2 - 4x + 3", not "y = x^2 - 4x + 3" (GeoGebra takes that as a conic and skips it).' },
         },
         required: ['expressions'],
       },

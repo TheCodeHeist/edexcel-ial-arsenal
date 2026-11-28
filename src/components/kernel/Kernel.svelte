@@ -285,6 +285,7 @@
                 </div>
               {:else}
                 <div class="kx-answer">
+                  {#if m.follow}<p class="kx-follow">Carried on in {m.follow}</p>{/if}
                   {#if m.tools?.length}
                     <ul class="kx-tools" aria-label="What Kernel did">
                       {#each m.tools as t, i (i)}<li>{t}</li>{/each}

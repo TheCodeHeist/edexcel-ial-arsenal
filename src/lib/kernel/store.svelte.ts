@@ -8,6 +8,7 @@
 import { store as ls } from '../util';
 import { ask, getAI, prepareImage, puterUser, puterUsage, type AIError, type PuterUsage } from '../ai';
 import { CAPABILITIES, allToolDefs, runTool } from './tools';
+import { liveTools } from './live';
 
 /** A past-paper question Kernel is looking at: its crops (question, then official mark scheme) as public URLs. */
 export interface KContext {
@@ -28,6 +29,8 @@ export interface KMsg {
   photo?: string;       // a small thumbnail of an attached photo (data URL), for the history only
   error?: string;
   tools?: string[];     // what Kernel did with its tools while answering, shown above the answer
+  follow?: string;      // this answer carried on by itself after a page opened: the page's name/path
+  live?: boolean;       // still being written; left set only if the page went away mid-answer
   at: number;
 }
 
@@ -57,20 +60,84 @@ let ctl: AbortController | null = null;
 export function initKernel() {
   if (loaded) return;
   loaded = true;
-  const saved = ls.get<KChat[]>(KEY, []);
-  kernel.chats = Array.isArray(saved) ? saved.filter((c) => c && Array.isArray(c.messages)) : [];
+  kernel.chats = stored();
+  for (const c of kernel.chats) base.set(c.id, JSON.stringify(c));
   kernel.current = kernel.chats[0]?.id ?? null;
+  // an answer still marked live was cut off when the page reloaded or changed: say so, and offer to try again
+  let cut = false;
+  for (const c of kernel.chats) for (const m of c.messages) if (m.live) {
+    delete m.live;
+    cut = true;
+    if (!m.error) m.error = m.text ? 'The page changed before Kernel finished this answer.' : 'The page changed before Kernel could answer.';
+  }
+  if (cut) save(true);
+  // flush the latest words to storage when the page goes away, rather than losing the last 400 ms of them; only
+  // when a save is actually waiting, so a page that changed nothing never overwrites chats another tab saved
+  addEventListener('pagehide', () => { if (pending) save(true); });
+  // another tab saved its chats: take in what it changed, keeping what this tab changed and hasn't saved yet
+  addEventListener('storage', (e) => { if (e.key === 'arsenal-' + KEY) merge(); });
+  // localStorage 'kernel-debug' = '1': the tools on window.__kernel, to drive a lab from the console without an AI
+  try {
+    if (localStorage.getItem('kernel-debug') === '1') (window as unknown as { __kernel: object }).__kernel = {
+      tools: () => allToolDefs('', true).defs,
+      run: (name: string, args: Record<string, unknown> = {}) => runTool(name, args, { setContext() {}, navigate(p: string) { console.log('[kernel] would open', p); }, note(l: string) { console.log('[kernel]', l); } }),
+    };
+  } catch { /* storage blocked */ }
+  resumeFollowUp();
   // Kernel stays open across pages (after open_page, or when the student follows a link with the chat open)
   try { if (sessionStorage.getItem('arsenal-kernel-open') === '1') openKernel(); } catch { /* storage blocked */ }
 }
 function rememberOpen(v: boolean) { try { sessionStorage.setItem('arsenal-kernel-open', v ? '1' : '0'); } catch { /* storage blocked */ } }
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
+let pending = false;
+/** Each chat as this tab last loaded or saved it, to tell what this tab changed from what another tab changed. */
+const base = new Map<string, string>();
+/** Chats deleted in this tab, so a merge doesn't bring them back from storage. */
+const removed = new Set<string>();
+
+function stored(): KChat[] {
+  const saved = ls.get<KChat[]>(KEY, []);
+  return Array.isArray(saved) ? saved.filter((c) => c && typeof c.id === 'string' && Array.isArray(c.messages)) : [];
+}
+
+/** Every tab keeps its own copy of the chats, and storage holds one list. Rather than the last tab to save
+ *  overwriting the others, merge: a chat this tab changed keeps this tab's version, any other chat takes the
+ *  stored one (another tab may have added to it), chats only another tab has are kept, and chats deleted here or
+ *  there stay deleted. Returns the merged list, which also replaces this tab's copy. */
+function merge(): KChat[] {
+  const theirs = new Map(stored().map((c) => [c.id, c]));
+  const out: KChat[] = [];
+  for (const c of kernel.chats) {
+    const t = theirs.get(c.id);
+    theirs.delete(c.id);
+    const mine = JSON.stringify($state.snapshot(c));
+    const was = base.get(c.id);
+    if (was !== undefined && mine === was) {
+      // unchanged here: the stored version is the newest, or the chat was deleted in another tab
+      if (!t) continue;
+      const tj = JSON.stringify(t);
+      if (tj !== mine && !c.messages.some((m) => m.live)) { out.push(t); base.set(t.id, tj); continue; }
+    }
+    out.push(c); // changed here (or new here): this tab's version wins; keep the same object, answers write into it
+  }
+  for (const t of theirs.values()) if (!removed.has(t.id)) { out.push(t); base.set(t.id, JSON.stringify(t)); }
+  out.sort((a, b) => b.at - a.at);
+  const merged = out.slice(0, MAX_CHATS);
+  if (merged.length !== kernel.chats.length || merged.some((c, i) => c !== kernel.chats[i])) kernel.chats = merged;
+  if (kernel.current && !kernel.chats.some((c) => c.id === kernel.current)) kernel.current = kernel.chats[0]?.id ?? null;
+  return kernel.chats;
+}
+
 function save(now = false) {
   clearTimeout(saveTimer);
+  pending = true;
   const run = () => {
-    const chats = $state.snapshot(kernel.chats).slice(0, MAX_CHATS);
+    pending = false;
+    const chats = $state.snapshot(merge());
     ls.set(KEY, chats);
+    base.clear();
+    for (const c of chats) base.set(c.id, JSON.stringify(c));
   };
   if (now) run(); else saveTimer = setTimeout(run, 400);
 }
@@ -98,11 +165,15 @@ export function newChat(context?: KContext): KChat {
 export function selectChat(id: string) { kernel.current = id; kernel.view = 'chat'; }
 
 export function deleteChat(id: string) {
+  removed.add(id);
   kernel.chats = kernel.chats.filter((c) => c.id !== id);
   if (kernel.current === id) kernel.current = kernel.chats[0]?.id ?? null;
   save(true);
 }
-export function clearChats() { kernel.chats = []; kernel.current = null; save(true); }
+export function clearChats() {
+  for (const c of [...kernel.chats, ...stored()]) removed.add(c.id);
+  kernel.chats = []; kernel.current = null; save(true);
+}
 
 /** Open Kernel on a past-paper question: back to its chat if there is one, otherwise a new chat. */
 export function askAbout(context: KContext, prompt?: string) {
@@ -180,6 +251,7 @@ const TOOL_RULES = [
   CAPABILITIES,
   'When the student asks for a mock, practice paper or a set of questions to sit, build it with build_mock (which opens it) instead of listing questions yourself.',
   'When the student mentions a past paper or question ("June 2019 unit 1 question 3", "this question"), find it and open it with your tools so you can see it, rather than asking them to describe it.',
+  'When the student wants something done in a lab or on a page that is not open yet ("open the circuit lab and build…"), call open_page with `then` saying exactly what is left: you carry on by yourself, with that page\'s tools, as soon as it has loaded.',
   'Link to pages on the site with Markdown links using the paths your tools return. Never invent paper ids or links.',
   'If the student asks what you can do, describe these abilities in plain words (not tool names).',
   'Never say you did something on the site (built, generated, opened, loaded, added, made) unless a tool did it in this reply and said so. If you did not call a tool, call it now instead of describing it.',
@@ -197,8 +269,9 @@ const QUESTION_RULES = (c: KContext) => [
   'If the student only asks for a hint, give a hint and do not reveal the answer or the mark scheme.',
 ].filter(Boolean).join(' ');
 
-function buildPrompt(chat: KChat, text: string): string {
-  const past = chat.messages.slice(0, -2).filter((m) => !m.error && m.text).slice(-10);
+/** The prompt for a new message: the chat so far (everything before `upto`, the first message of this turn) and it. */
+function buildPrompt(chat: KChat, text: string, upto: number): string {
+  const past = chat.messages.slice(0, upto).filter((m) => !m.error && m.text).slice(-10);
   // each earlier answer says what its tools really did, so an answer that only claimed an action is not copied
   const history = past.map((m) => m.role === 'user' ? `Student: ${m.text}`
     : `Kernel [tools used: ${m.tools?.length ? m.tools.join('; ') : 'none, so nothing happened on the site'}]: ${m.text.length > 1500 ? m.text.slice(0, 1500) + ' …' : m.text}`).join('\n\n');
@@ -258,21 +331,33 @@ export async function send(text: string, photo?: Blob | null) {
   kernel.busy = true;
   save();
 
+  await answer(chat, reply, buildPrompt(chat, q, chat.messages.length - 2), q, img);
+}
+
+/** Work Kernel still has to do on a page it is opening (open_page's `then`), kept across the page load. */
+interface FollowUp { chat: string; path: string; then: string; request: string; at: number }
+const FOLLOW_KEY = 'kernel-follow';
+
+/** Ask the AI and write its answer into `reply`. `q` is what the tools heuristics look at. */
+async function answer(chat: KChat, reply: KMsg, prompt: string, q: string, img: Blob | null, full = false) {
+  kernel.busy = true;
+  reply.live = true;
+  save();
   const urls = chat.context ? [...chat.context.qp, ...chat.context.ms] : [];
   const puter = getAI().provider === 'puter';
   const c = new AbortController();
   ctl = c;
-  let goTo = '';
+  let goTo = '', then = '';
   const host = {
     setContext: (cx: KContext) => { chat.context = cx; if (chat.title === q || chat.title === 'New chat') chat.title = cx.title; save(); },
-    navigate: (path: string) => { goTo = path; },
+    navigate: (path: string, next?: string) => { goTo = path; then = next ?? ''; },
     note: (label: string) => { (reply.tools ??= []).push(label); save(); },
   };
-  const live = allToolDefs();
+  const live = allToolDefs(q, full);
   try {
     const image = img && urls.length && puter ? await stack(urls, img) : img;
     await ask({
-      prompt: buildPrompt(chat, q),
+      prompt,
       system: `${SYSTEM}\n\n${TOOL_RULES}${live.about.length ? `\n\nOpen on the page right now, with its own tools:\n${live.about.map((x) => `- ${x}`).join('\n')}` : ''}`,
       image,
       imageUrls: image && puter ? undefined : urls,
@@ -283,17 +368,53 @@ export async function send(text: string, photo?: Blob | null) {
     });
     if (!reply.text) reply.error = 'Kernel sent back an empty answer. Try asking again.';
     if (puter) noteCost();
-    if (goTo && !c.signal.aborted) { save(true); rememberOpen(true); setTimeout(() => location.assign(goTo), 900); }
+    if (goTo && !c.signal.aborted) {
+      delete reply.live;
+      save(true);
+      rememberOpen(true);
+      if (then) {
+        const f: FollowUp = { chat: chat.id, path: goTo, then, request: q, at: Date.now() };
+        try { sessionStorage.setItem(FOLLOW_KEY, JSON.stringify(f)); } catch { /* storage blocked: the student asks again */ }
+      }
+      setTimeout(() => location.assign(goTo), 900);
+    }
   } catch (e) {
     const err = e as AIError;
     if (err.kind === 'aborted') { if (!reply.text) reply.text = '_Stopped._'; }
     else reply.error = err.message;
     if (err.kind === 'signin') kernel.user = null;
   } finally {
+    delete reply.live;
     kernel.busy = false;
     ctl = null;
     save(true);
   }
+}
+
+/** After a page Kernel opened has loaded: carry on with what was left (build the circuit, add the reagent…). Waits
+    for the page's lab to offer its tools (labs register them as they mount), then answers again by itself. */
+async function resumeFollowUp() {
+  let f: FollowUp | null = null;
+  try { f = JSON.parse(sessionStorage.getItem(FOLLOW_KEY) ?? 'null'); sessionStorage.removeItem(FOLLOW_KEY); } catch { return; }
+  if (!f || Date.now() - f.at > 120_000) return;
+  const want = new URL(f.path, location.origin);
+  if (want.pathname.replace(/\/$/, '') !== location.pathname.replace(/\/$/, '')) return; // the student went elsewhere
+  const chat = kernel.chats.find((c) => c.id === f!.chat);
+  if (!chat) return;
+  for (let t = 0; t < 40 && !liveTools().defs.length; t++) await new Promise((r) => setTimeout(r, 150));
+  await new Promise((r) => setTimeout(r, 300)); // let the lab draw its first frame
+  if (kernel.busy) return;
+  kernel.current = chat.id;
+  openKernel();
+  const upto = chat.messages.length;
+  chat.messages.push({ id: uid(), role: 'assistant', text: '', follow: document.title.split(/\s+[·|–-]\s+/)[0] || f.path, at: Date.now() });
+  const reply = chat.messages[chat.messages.length - 1];
+  const prompt = buildPrompt(chat, [
+    `(Automatic follow-up, not typed by the student.) For the student's request "${f.request}", you opened ${f.path}, and it has now loaded.`,
+    `Now do what was left: ${f.then}.`,
+    'Use the tools this page offers now (do not open the page again), then briefly say what you did and what the student should see.',
+  ].join(' '), upto);
+  await answer(chat, reply, prompt, f.then, null, true);
 }
 
 export function stop() { ctl?.abort(); }

@@ -28,7 +28,8 @@ import {
 } from './engine';
 
 const DEPLOY_GGB_URL = 'https://www.geogebra.org/apps/deployggb.js';
-const SCRATCH_PREFIX = '_gl_';
+// GeoGebra refuses names starting with "_", and a lowercase name makes a point a vector, so: a capital and letters only
+const SCRATCH_PREFIX = 'Zkgl';
 
 interface GGBAPI {
   evalCommand(cmdString: string): boolean;
@@ -1097,6 +1098,7 @@ export class GeoGebraEngine implements GraphEngine {
         let fnLbl = '';
         let curveLbl = '';
         let derivLbl = '';
+        let implicitEq = ''; // "lhs = rhs" in x and y, for checking points by substitution when Distance can't measure
 
         const allNames = this.api!.getAllObjectNames();
         if (allNames.includes(raw)) {
@@ -1136,6 +1138,7 @@ export class GeoGebraEngine implements GraphEngine {
               return;
             }
             curveLbl = cand;
+            if (eqIdx >= 0) implicitEq = norm;
           }
         }
 
@@ -1157,11 +1160,12 @@ export class GeoGebraEngine implements GraphEngine {
             evalS(`${yLbl} = ${fnLbl}(${x})`);
             if (!this.api!.isDefined(yLbl)) {
               results.push({ point: t.point, kind: t.kind, pass: false, message: `Undefined at x = ${fmtNum(x)} (cannot check ${ptStr}).` });
-              this.deleteLabels(scratch);
+              this.deleteLabels([yLbl]);
               continue;
             }
             const actualY = this.api!.getValue(yLbl);
-            this.deleteLabels(scratch);
+            // only this point's helpers: the curve under test (fnLbl, derivLbl) is needed for the next point
+            this.deleteLabels([yLbl]);
 
             if (!Number.isFinite(actualY)) {
               results.push({ point: t.point, kind: t.kind, pass: false, message: `Not finite at x = ${fmtNum(x)}.` });
@@ -1181,7 +1185,7 @@ export class GeoGebraEngine implements GraphEngine {
                   const sv = this.api!.getValue(sLbl);
                   if (Number.isFinite(sv)) slope = sv;
                 }
-                this.deleteLabels(scratch);
+                this.deleteLabels([sLbl]);
               }
               const slopeTol = Math.max(tol * 2, 0.02);
               const slopeOk = slope !== undefined && Math.abs(slope) <= slopeTol;
@@ -1211,8 +1215,27 @@ export class GeoGebraEngine implements GraphEngine {
             evalS(`${pLbl} = (${x}, ${y})`);
             evalS(`${dLbl} = Distance(${pLbl}, ${curveLbl})`);
             const dist = this.api!.isDefined(dLbl) ? this.api!.getValue(dLbl) : NaN;
-            this.deleteLabels(scratch);
+            this.deleteLabels([pLbl, dLbl]);
 
+            if (!Number.isFinite(dist) && implicitEq) {
+              // GeoGebra's Distance can't measure to an implicit curve or some conics: substitute the point instead
+              const at = (side: string) => side.replace(/(?<![A-Za-z_])x(?![A-Za-z_(])/g, `(${x})`).replace(/(?<![A-Za-z_])y(?![A-Za-z_(])/g, `(${y})`);
+              const k = implicitEq.indexOf('=');
+              const lhs = at(implicitEq.slice(0, k)), rhs = at(implicitEq.slice(k + 1));
+              const rL = `${SCRATCH_PREFIX}rl`, rR = `${SCRATCH_PREFIX}rr`;
+              scratch.push(rL, rR);
+              evalS(`${rL} = ${lhs}`); evalS(`${rR} = ${rhs}`);
+              const L = this.api!.isDefined(rL) ? this.api!.getValue(rL) : NaN, R = this.api!.isDefined(rR) ? this.api!.getValue(rR) : NaN;
+              this.deleteLabels([rL, rR]);
+              if (Number.isFinite(L) && Number.isFinite(R)) {
+                const res = L - R, pass = Math.abs(res) <= tol * (1 + Math.abs(R));
+                results.push({
+                  point: t.point, kind: t.kind, pass, error: res,
+                  message: pass ? `Passes through ${ptStr} (both sides = ${fmtNum(R)}).` : `Misses ${ptStr}: the left side gives ${fmtNum(L)} but the right side ${fmtNum(R)}.`,
+                });
+                continue;
+              }
+            }
             if (!Number.isFinite(dist)) {
               results.push({ point: t.point, kind: t.kind, pass: false, message: `Could not measure distance from ${ptStr} to the curve.` });
               continue;

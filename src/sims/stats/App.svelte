@@ -98,7 +98,9 @@
         const s = stats.clt;
         const count = Number(s.find((x) => x[0] === 'Samples')?.[1] ?? 0);
         const mean = Number(s.find((x) => x[0] === 'Mean(X̄)')?.[1] ?? 0);
-        return head + '\n' + formatClt(cltP, { count, mean, sd: 0 });
+        // the sampler shows "empirical / theoretical", e.g. "0.309 / 0.312"
+        const sd = Number(String(s.find((x) => x[0] === 'SD(X̄) vs σ/√n')?.[1] ?? '').split('/')[0]);
+        return head + '\n' + formatClt(cltP, { count, mean, sd: Number.isFinite(sd) ? sd : NaN });
       }
       default:
         return `${head}\nPractice topic: ${topic.t}. Score: ${score.right}/${score.total}, streak ${score.streak}.`;

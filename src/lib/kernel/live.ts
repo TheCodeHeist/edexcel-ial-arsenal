@@ -41,9 +41,41 @@ export function findLiveTool(name: string): LiveTool | undefined {
   return undefined;
 }
 
+/* Models often send "p + p" where a tool wants ["p", "p"], "5" for 5 or "true" for true. Coerce each argument to
+   its declared type before the lab sees it, so every lab tolerates this without its own checks. */
+type Schema = { type?: string; items?: Schema; properties?: Record<string, Schema> };
+function coerce(v: unknown, sc: Schema | undefined): unknown {
+  if (!sc || v === undefined || v === null) return v;
+  if (sc.type === 'array' && typeof v === 'string') {
+    const s = v.trim();
+    if (s.startsWith('[')) { try { const j = JSON.parse(s); if (Array.isArray(j)) return j.map((x) => coerce(x, sc.items)); } catch { /* not JSON */ } }
+    // a list of pairs: "1,2; 3,4", "(1,2), (3,4)" or one pair per line
+    const it = sc.items;
+    if (it?.type === 'array' || (it?.type === 'object' && it.properties)) {
+      const groups = (s.includes('(') ? [...s.matchAll(/\(([^()]*)\)/g)].map((m) => m[1]) : s.split(/\s*[;\n]\s*/)).filter((g) => g.trim());
+      if (it.type === 'array') return groups.map((g) => coerce(g, it));
+      // "1,2" against { x, y }: the values in the order the properties are declared
+      const keys = Object.keys(it.properties!);
+      return groups.map((g) => coerce(Object.fromEntries(g.split(/\s*,\s*/).map((v, i) => [keys[i], v])), it));
+    }
+    // separators need spaces round "+" and "and", so particle names like "pi+" or "e+" stay whole
+    return s ? s.split(/\s*[,;]\s*|\s+\+\s+|\s+and\s+/).filter(Boolean).map((x) => coerce(x, sc.items)) : [];
+  }
+  if (sc.type === 'array' && Array.isArray(v)) return v.map((x) => coerce(x, sc.items));
+  if ((sc.type === 'number' || sc.type === 'integer') && typeof v === 'string' && /^\s*[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?\s*$/i.test(v)) return Number(v);
+  if (sc.type === 'boolean' && typeof v === 'string' && /^(true|false)$/i.test(v.trim())) return v.trim().toLowerCase() === 'true';
+  if (sc.type === 'object' && typeof v === 'string' && v.trim().startsWith('{')) { try { return coerce(JSON.parse(v), sc); } catch { return v; } }
+  if (sc.type === 'object' && v && typeof v === 'object' && !Array.isArray(v) && sc.properties) {
+    const o: Record<string, unknown> = { ...(v as Record<string, unknown>) };
+    for (const [k, s2] of Object.entries(sc.properties)) if (k in o) o[k] = coerce(o[k], s2);
+    return o;
+  }
+  return v;
+}
+
 export async function runLiveTool(t: LiveTool, args: Record<string, unknown>): Promise<ToolResult> {
   try {
-    const r = await t.run(args);
+    const r = await t.run(coerce(args, { type: 'object', ...(t.parameters as Schema) }) as Record<string, unknown>);
     return typeof r === 'string' ? { text: r } : r;
   } catch (e) {
     return { text: `That didn't work: ${(e as Error).message}` };

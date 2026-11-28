@@ -455,7 +455,7 @@
       parameters: { type: 'object', properties: {
         preset: { type: 'string', description: 'Built-in problem: "bakery", "diet", or "furniture".' },
         sense: { type: 'string', enum: ['max', 'min'], description: '"max" (maximise) or "min" (minimise).' },
-        objective: { type: 'object', properties: { p: { type: 'number' }, q: { type: 'number' } }, description: 'Objective px + qy.' },
+        objective: { type: 'object', properties: { p: { type: 'number' }, q: { type: 'number' } }, description: 'Objective px + qy as { p, q }, or a string like "3x + 2y".' },
         constraints: { type: 'array', description: '1–5 constraints, each { a, b, op: "<=" | ">=", c } or string like "x + 2y <= 16".' },
         integer: { type: 'boolean', description: 'Require whole-number (integer) solutions.' },
         x_label: { type: 'string', description: 'Label for x-axis.' },
@@ -476,15 +476,22 @@
         if (custom) {
           const cur: LP = structuredClone($state.snapshot(lpP.lp));
           if (a.name !== undefined) cur.name = String(a.name); else if (a.preset === undefined) cur.name = 'Custom LP';
-          if (a.x_label !== undefined) cur.x = String(a.x_label);
-          if (a.y_label !== undefined) cur.y = String(a.y_label);
+          // a new problem (not a tweak of a preset just loaded) doesn't keep the old preset's story
+          const fresh = a.preset === undefined && a.objective !== undefined && a.constraints !== undefined;
+          if (a.x_label !== undefined) cur.x = String(a.x_label); else if (fresh) cur.x = 'x';
+          if (a.y_label !== undefined) cur.y = String(a.y_label); else if (fresh) cur.y = 'y';
+          if (fresh && a.integer === undefined) cur.integer = false;
+          if (fresh) cur.story = 'A custom linear programming problem.';
           if (a.sense !== undefined) {
             const s = String(a.sense).toLowerCase();
             if (s !== 'max' && s !== 'min') throw new Error('sense must be "max" or "min".');
             cur.obj.sense = s;
           }
           if (a.objective !== undefined) {
-            const o = a.objective as Record<string, unknown>;
+            // { p, q }, or written out: "3x + 2y" or "P = 3x + 2y"
+            const o = typeof a.objective === 'string'
+              ? (({ a: p, b: q }) => ({ p, q }))(parseConstraint(a.objective.replace(/^\s*[A-Za-z]\s*=\s*/, '') + ' <= 0'))
+              : (a.objective as Record<string, unknown>);
             const p = Number(o.p), q = Number(o.q);
             if (!Number.isFinite(p) || !Number.isFinite(q) || (p === 0 && q === 0)) throw new Error('objective needs finite numbers p and q (not both 0).');
             cur.obj.p = p; cur.obj.q = q;

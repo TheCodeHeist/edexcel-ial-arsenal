@@ -15,8 +15,8 @@ import { pick, toQuery, newSeed, type MockPool } from '../papers/mock';
 export interface ToolHost {
   /** put a question in front of Kernel: it becomes the chat's question, with its images */
   setContext(c: KContext): void;
-  /** go to a page on the site once the answer has finished */
-  navigate(path: string): void;
+  /** go to a page on the site once the answer has finished; `then` is work Kernel carries on with once it has loaded */
+  navigate(path: string, then?: string): void;
   /** a short line shown in the chat, so the student can see what Kernel did */
   note(label: string): void;
 }
@@ -281,16 +281,28 @@ export const TOOLS: Tool[] = [
   {
     name: 'open_page',
     label: 'take you to a page: a paper, a topic, a lab',
-    description: 'Take the student to a page on this site (a path starting with /, from another tool\'s results). Not for mock papers: use build_mock. It opens when your answer finishes, and the chat stays open. Only do this when the student wants to go there.',
-    parameters: { type: 'object', properties: { path: { type: 'string', description: 'e.g. /papers/physics/wph11_2019_01/#q3' } }, required: ['path'] },
+    description: 'Take the student to a page on this site (a path starting with /, from another tool\'s results). Not for mock papers: use build_mock. It opens when your answer finishes, and the chat stays open. Only do this when the student wants to go there. If the student also wants something done on that page (build a circuit in the lab, add a reagent, run a simulation), say what in `then`: once the page has loaded you carry on automatically with that page\'s own tools, so the student does not have to ask again.',
+    parameters: {
+      type: 'object',
+      properties: {
+        path: { type: 'string', description: 'e.g. /papers/physics/wph11_2019_01/#q3' },
+        then: { type: 'string', description: 'Optional: what you will still do on that page once it opens, in full, e.g. "build a full-wave bridge rectifier with a 470 µF smoothing capacitor and a 100 Ω load". Leave out if just opening it is all they asked.' },
+      },
+      required: ['path'],
+    },
     async run(a, host) {
       const path = str(a.path);
       if (!/^\/(?!\/)[\w\-./#%?=&]*$/.test(path)) return { text: 'That is not a page on this site. Use a path from another tool, starting with /.' };
       // a mock is only real when build_mock picked its questions; a hand-made mock link opens some other paper
       if (/\/mock\/?(?:[?#]|$)/.test(path)) return { text: 'Do not open mock pages directly: nothing has been built yet. Call build_mock with the unit (e.g. "WMA14" or subject maths, unit "P4"), the length and any topics; it builds the mock and opens it.' };
-      host.navigate(path);
+      const then = str(a.then);
+      host.navigate(path, then || undefined);
       host.note(`Opening ${path}`);
-      return { text: `The page ${path} will open when you finish this answer. Keep your answer short.` };
+      return {
+        text: then
+          ? `The page ${path} opens when you finish this answer, and then you automatically carry on with: ${then}. So end now with one short line such as "Opening it now…"; do not explain how to do it by hand and do not ask the student to ask again.`
+          : `The page ${path} will open when you finish this answer. Keep your answer short.`,
+      };
     },
   },
   {
@@ -455,14 +467,31 @@ export const TOOL_DEFS: ToolDef[] = TOOLS.map(({ name, description, parameters }
 export const CAPABILITIES = TOOLS.filter((t) => t.label).map((t) => `- ${t.label}`).join('\n');
 
 /** Site-wide tools plus whatever the open lab offers right now. */
-export function allToolDefs(): { defs: ToolDef[]; about: string[] } {
+/* The open lab's tools are the bulk of every request on a lab page (a lab's full tool descriptions can be several
+   times the student's question), and most questions asked there don't need them. So unless the message looks like it
+   wants something done or read in the lab, Kernel gets one small lab_tools tool listing them by name, and calling it
+   loads the full set for the rest of that answer. */
+const LAB_TOOLS = 'lab_tools';
+const WANTS_LAB = /\b(build|make|add|put|set|change|show|run|start|launch|fire|switch|turn|remove|take|connect|wire|swap|increase|decrease|raise|lower|plot|draw|simulate|try|test|mix|react|heat|load|open|step|reset|clear|pause|play|use|move|place|select|choose|measure|record|read|reading|readings|demo|demonstrate|watch|lab|board|bench|screen|graph|here|current(ly)?|what'?s happening)\b/i;
+
+export function allToolDefs(message = '', full = false): { defs: ToolDef[]; about: string[] } {
   const live = liveTools();
-  return { defs: [...TOOL_DEFS, ...live.defs], about: live.about };
+  if (!live.defs.length || full || WANTS_LAB.test(message)) return { defs: [...TOOL_DEFS, ...live.defs], about: live.about };
+  const stub: ToolDef = {
+    name: LAB_TOOLS,
+    description: `The lab open on this page has its own tools (${live.defs.map((d) => d.name).join(', ')}): they read the lab and act in it. Call this, with no arguments, to load them whenever the student wants anything done, shown or read in the lab; then call the one you need.`,
+    parameters: { type: 'object', properties: {} },
+  };
+  return { defs: [...TOOL_DEFS, stub], about: live.about };
 }
 
 export async function runTool(name: string, args: Record<string, unknown>, host: ToolHost): Promise<ToolResult> {
   const t = TOOLS.find((x) => x.name === name);
   if (t) return t.run(args, host);
+  if (name === LAB_TOOLS) {
+    const defs = liveTools().defs;
+    return { text: defs.length ? `Loaded the lab's tools: ${defs.map((d) => d.name).join(', ')}. Call the one you need now.` : 'No lab is open on this page any more.', addTools: defs };
+  }
   const lt = findLiveTool(name);
   if (lt) {
     const r = await runLiveTool(lt, args);
