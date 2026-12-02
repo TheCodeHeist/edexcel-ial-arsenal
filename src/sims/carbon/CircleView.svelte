@@ -24,7 +24,7 @@
 
   const from = (r: Reaction) => CP[r.b]
     ? `<b>${esc(CP[r.a].n)}</b> + <b>${esc(CP[r.b].n)}</b>${r.need ? ` · ${needText(r.need)}` : ''}`
-    : `<b>${esc(CP[r.a].n)}</b> with <b>${chem(RG[r.b].f)}</b> <span>(${chem(RG[r.b].n)})</span>`;
+    : `<b>${esc(CP[r.a].n)}</b> with <b>${chem(RG[r.b].f)}</b>${r.need ? ` · ${needText(r.need)}` : ''}`;
   const itemName = (i: string) => (i[0] === 'c' ? esc(CP[i.slice(2)].n) : chem(RG[i.slice(2)].f));
   const B = $derived(circle.bench);
   // phones get one-word labels: Ice, Room, Warm, Reflux, Distil
@@ -119,6 +119,6 @@
       <button class="btn bench-reset" type="button" disabled={!benchSet} onclick={() => circle.resetBench()}>Reset conditions</button>
     </div>
   </div>
-  <p class="bench-note">Most reagent cards carry their own conditions. Set these for the rest: esterification, Friedel–Crafts, Grignard and coupling reactions, and the plain H<sub>2</sub>, Br<sub>2</sub>, H<sub>2</sub>O and dichromate cards.</p>
+  <p class="bench-note">Conditions are mandatory for every reaction. Choose the temperature, catalyst, UV light or dryness above, then press <b>React</b>.</p>
 </div>
 {#if !app.docked}<ReagentRack />{/if}

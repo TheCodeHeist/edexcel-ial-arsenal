@@ -5,8 +5,9 @@
    before. No reaction: the slots shake, a grey puff rises and a toast explains why, or says which condition is
    missing. Items are 'c:<compound id>' or 'r:<reagent id>'. */
 
-import { RM, sleep } from '../../lib/util';
-import { FAM, BENCH0, CATALYST_RG, mix, type Bench, type Reaction } from './data';
+import { sleep } from '../../lib/util';
+import { isReducedMotion } from '../../lib/perf';
+import { FAM, BENCH0, mix, type Bench, type Reaction } from './data';
 
 export type Item = string;
 export interface Win { stars: number; msg: string }
@@ -71,10 +72,7 @@ export class Circle {
     }
     this.slots[idx] = item; this.pop = { i: idx, n: (this.pop?.n ?? 0) + 1 }; this.toast = null;
     clearTimeout(this.reactTimer);
-    // one compound + one ordinary reagent reacts straight away; anything else waits for React (conditions, a catalyst…)
-    const f = this.slots.filter(Boolean) as Item[];
-    if (f.length === 2 && f.some((x) => x[0] === 'c') && f.some((x) => x[0] === 'r' && !CATALYST_RG[x.slice(2)]))
-      this.reactTimer = setTimeout(() => this.react(), RM ? 60 : 420);
+    // Bench conditions are mandatory: wait for the student to check conditions and press React.
   }
 
   /** react the product further: put it back in the first slot */
@@ -94,7 +92,7 @@ export class Circle {
     const v = this.vessel;
     if (v) {
       const vr = v.getBoundingClientRect();
-      if (vr.top < 0 || vr.bottom > innerHeight) { v.scrollIntoView({ block: vr.height > innerHeight ? 'start' : 'center', behavior: RM ? 'auto' : 'smooth' }); await sleep(380); }
+      if (vr.top < 0 || vr.bottom > innerHeight) { v.scrollIntoView({ block: vr.height > innerHeight ? 'start' : 'center', behavior: isReducedMotion() ? 'auto' : 'smooth' }); await sleep(380); }
     }
     const m = mix(items, this.bench);
     this.fc = m.ok ? FAM[m.r.fam][1] : 'var(--muted)';
@@ -121,7 +119,7 @@ export class Circle {
   /** particles from the centre of the circle (a grey puff when nothing happens) */
   private burst(color: string, n = 70, puff = false) {
     const cv = this.fx, v = this.vessel;
-    if (RM || !cv || !v) return;
+    if (isReducedMotion() || !cv || !v) return;
     const r = v.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = r.width * dpr; cv.height = r.height * dpr;
     const ctx = cv.getContext('2d')!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

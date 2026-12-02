@@ -96,22 +96,20 @@ export function findCompound(q: string): string {
 const RGTXT = (id: string) => `${plain(RG[id].f)} (${plain(RG[id].n)})`;
 /** key phrases → reagent card, first match wins (so "KBr / H2SO4" is KBr, not conc. H2SO4) */
 const RG_RULES: [RegExp, string][] = [
-  [/hno3|nitrat|nitric/, 'nitrate'], [/hno2|nano2|nitrous/, 'hno2'],
-  [/kbr|nabr|potassium bromide|sodium bromide/, 'kbr'], [/hbr|hydrogen bromide|hydrobromic/, 'hbr'],
-  [/(dichromate|cr2o7|k2cr2o7|na2cr2o7).*(reflux)|reflux.*(dichromate|cr2o7)/, 'crreflux'],
-  [/(dichromate|cr2o7).*(distil)|distil.*(dichromate|cr2o7)/, 'crdist'], [/dichromate|cr2o7/, 'cr'],
-  [/kmno4|manganate|permanganate|mno4/, 'kmno4'], [/lialh4|lithium alumin|lithal/, 'lialh4'],
-  [/hcn|hydrogen cyanide/, 'hcn'], [/(h2|hydrogen).*(ni\b|nickel)/, 'h2ni'], [/^(h2|hydrogen|hydrogen gas)(\s*\/?\s*(pt|platinum))?$/, 'h2'],
-  [/sn\b.*hcl|tin/, 'snhcl'], [/pcl5|phosphorus.*chloride|phosphorus pentachloride/, 'pcl5'],
+  [/hno3|nitrat|nitric/, 'hno3'], [/hno2|nano2|nitrous/, 'hno2'],
+  [/kbr|nabr|potassium bromide|sodium bromide/, 'kbr'], [/ki\b|nai\b|potassium iodide|sodium iodide/, 'ki'],
+  [/hbr|hydrogen bromide|hydrobromic/, 'hbr'], [/\bhi\b|hydrogen iodide|hydriodic/, 'hi'],
+  [/socl2|thionyl/, 'socl2'], [/pcl5|phosphorus.*chloride|phosphorus pentachloride/, 'pcl5'],
+  [/dichromate|cr2o7|k2cr2o7|na2cr2o7/, 'cr'], [/kmno4|manganate|permanganate|mno4/, 'kmno4'],
+  [/tollen|ammoniacal silver|ag\(nh3\)2/, 'tollens'], [/nabh4|borohydride|tetrahydridoborate/, 'nabh4'],
+  [/lialh4|lithium alumin|lithal/, 'lialh4'], [/hcn|hydrogen cyanide/, 'hcn'],
+  [/\bh2\b|hydrogen/, 'h2'], [/sn\b.*hcl|tin/, 'snhcl'],
   [/(koh|naoh|hydroxide|oh-).*(ethanol|alcohol|eth\b|ethanolic|alc)|(ethanolic|alcoholic).*(koh|naoh|hydroxide)/, 'kohalc'],
-  [/(koh|naoh|hydroxide|oh-|alkali)/, 'naoh'],
-  [/kcn|nacn|cyanide|potassium cyanide|sodium cyanide/, 'kcn'],
-  [/nh3|ammonia/, 'nh3'], [/cl2|chlorine/, 'cl2uv'],
-  [/(br2|bromine).*(uv|light|sunlight)/, 'br2uv'], [/(br2|bromine).*(fe|iron|febr3|alcl3|carrier)/, 'br2fe'], [/br2|bromine/, 'br2'],
-  [/nahco3|na2co3|carbonate|bicarb/, 'na2co3'], [/h3po4|phosphoric|steam/, 'steam'],
-  [/h2so4|sulfuric|sulphuric|dehydrat/, 'h2so4'], [/hcl|hydrochloric/, 'hcl'],
-  [/^(h2o|water)$/, 'water'], [/\bmg\b|magnesium/, 'mg'], [/co2|carbon dioxide|dry ice/, 'co2'],
-  [/pressure|polymer/, 'poly'],
+  [/(koh|naoh|hydroxide|oh-|alkali)/, 'naoh'], [/kcn|nacn|cyanide|potassium cyanide|sodium cyanide/, 'kcn'],
+  [/nh3|ammonia/, 'nh3'], [/cl2|chlorine/, 'cl2'], [/br2|bromine/, 'br2'],
+  [/nahco3|na2co3|carbonate|bicarb/, 'na2co3'], [/h2so4|sulfuric|sulphuric|dehydrat/, 'h2so4'],
+  [/hcl|hydrochloric/, 'hcl'], [/^(h2o|water|steam)$/, 'water'], [/\bmg\b|magnesium/, 'mg'],
+  [/co2|carbon dioxide|dry ice/, 'co2'], [/pressure|polymer|initiator/, 'poly'],
 ];
 /** The reagent card a loose phrase means, or null if it isn't a reagent (it may be a compound). Throws when ambiguous. */
 export function findReagent(q: string): string | null {
@@ -176,9 +174,9 @@ export const CAT_IDS = CATS.map(([c]) => c) as Cat[];
 /** the conditions a reaction needs, in words */
 export const needPlain = (r: Reaction) => !r.need ? '' : [r.need.cat ? CATN[r.need.cat[0]] + ' catalyst' : '', r.need.temp ? TEMPN[r.need.temp[0]].toLowerCase() : '', r.need.uv ? 'UV light' : '', r.need.dry ? 'dry' : ''].filter(Boolean).join(', ');
 /** The bench set so that a reaction's needs are met, changing as little as possible. */
-export function benchFor(r: Reaction, b: Bench): Bench {
-  const n = r.need; if (!n) return { ...b };
-  return { temp: n.temp && !n.temp.includes(b.temp) ? n.temp[0] : b.temp, cat: n.cat && !(b.cat && n.cat.includes(b.cat)) ? n.cat[0] : b.cat, uv: b.uv || !!n.uv, dry: b.dry || !!n.dry };
+export function benchFor(r: Reaction, _b?: Bench): Bench {
+  const n = r.need;
+  return { temp: n.temp ? n.temp[0] : 'rt', cat: n.cat ? n.cat[0] : null, uv: !!n.uv, dry: !!n.dry };
 }
 export const benchPlain = (b: Bench) => [TEMPN[b.temp].toLowerCase(), b.cat ? CATN[b.cat] + ' catalyst' : 'no catalyst', b.uv ? 'UV light on' : '', b.dry ? 'dry' : ''].filter(Boolean).join(', ');
 

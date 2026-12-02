@@ -13,10 +13,10 @@
   const S = $derived(app.syn);
   const T = $derived(S.target ? CP[S.target] : null);
   const DIFFS = [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']] as const;
-  const withWhat = (r: Reaction) => (RG[r.b] ? chem(RG[r.b].f) : esc(CP[r.b].n) + (r.need ? ` (${needText(r.need)})` : ''));
+  const withWhat = (r: Reaction) => (RG[r.b] ? chem(RG[r.b].f) : esc(CP[r.b].n)) + (r.need ? ` (${needText(r.need)})` : '');
   const hint = $derived.by(() => {
     if (S.hintRx === null) return '';
-    const n = RX[S.hintRx], what = RG[n.b] ? `<b>${chem(RG[n.b].f)}</b> (${chem(RG[n.b].n)})` : `<b>${esc(CP[n.b].n)}</b>${n.need ? ` with ${needText(n.need)}` : ''}`;
+    const n = RX[S.hintRx], what = (RG[n.b] ? `<b>${chem(RG[n.b].f)}</b>` : `<b>${esc(CP[n.b].n)}</b>`) + (n.need ? ` (${needText(n.need)})` : '');
     return S.hintFull ? `Next, try ${what} on <b>${esc(CP[n.a].n)}</b>.` : `Next, try ${what}.`;
   });
   let tcard = $state<HTMLElement>();
