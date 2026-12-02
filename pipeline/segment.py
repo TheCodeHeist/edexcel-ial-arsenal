@@ -172,7 +172,8 @@ def read_lines(doc):
             for l in block.get("lines", []):
                 if l["dir"] != (1.0, 0.0):          # the rotated 'DO NOT WRITE IN THIS AREA' margins
                     continue
-                text = "".join(unshift(s["text"]) for s in l["spans"]).strip()
+                # A no-break space can hide anywhere ('Question\xa01' in a 2024 Chemistry total): read it as a space.
+                text = "".join(unshift(s["text"]) for s in l["spans"]).replace("\xa0", " ").strip()
                 x0, y0, x1, y1 = l["bbox"]
                 x0, y0, x1, y1 = fr[pno].to_std(x0, y0, x1, y1)
                 if not text or y0 > FOOTER_Y or y1 < HEADER_Y:
@@ -442,6 +443,11 @@ def check(questions):
         if got == 0 and not q.children:
             q.marks = q.total
             continue
+        # Chemistry's Section A can split one MCQ question into (a), (b)… with no '(n)' anywhere: one mark each.
+        if got == 0 and q.total == len(leaves(q)):
+            for leaf in leaves(q):
+                leaf.marks, leaf.mcq = 1, True
+            continue
         if got != q.total:
             problems.append(f"question {q.label}: parts add to {got}, paper says {q.total}")
     return problems
@@ -538,14 +544,20 @@ def guess_kind(q, leaf, text):
     """A first guess at the part's kind; the review step can correct it."""
     if leaf.extended or (q.extended and leaf is q):
         return "extended"
-    if leaf is q and q.total == 1 and not q.children:
+    if (leaf is q and q.total == 1 and not q.children) or getattr(leaf, "mcq", False):
         return "mcq"
     return "calc" if CALC.search(text) else "short"
 
 
-def export(doc, questions, lines, paper_id, subject="physics"):
+def subject_of(paper_id):
+    """'WCH11_2024_01' -> 'chemistry'; 'WPH14_…' (and anything else) -> 'physics'."""
+    return "chemistry" if paper_id[1:3] == "CH" else "physics"
+
+
+def export(doc, questions, lines, paper_id, subject=None):
     """Render every crop and write paper.json: the registry record minus what later steps add
     (mark-scheme crops, MCQ answers, topics)."""
+    subject = subject or subject_of(paper_id)
     out = CACHE.parent / "segments" / paper_id
     crops_dir = out / "crops"
     crops_dir.mkdir(parents=True, exist_ok=True)

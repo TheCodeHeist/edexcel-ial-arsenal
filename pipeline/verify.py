@@ -7,7 +7,7 @@ The sites we collect from sometimes put the wrong file behind a link. Pearson's 
 is, so for each QP and MS we read:
 
     kind      'Mark Scheme (Results)' on a mark scheme; candidate boxes / 'Paper reference' on a question paper
-    code      WPH14/01, WPH14/01A (the A paper), '(WPH11) Paper 01', even Pearson's own typo '(WPH011)'
+    code      WPH14/01, WCH11/01, WPH14/01A (the A paper), '(WPH11) Paper 01', even Pearson's own typo '(WPH011)'
     series    the exam date on a QP ('Monday 1 June 2026'), the season on an MS ('Summer 2026');
               June-series exams can sit in May, October-series in November, so we compare series, not months
 
@@ -48,7 +48,7 @@ SEASON_SERIES = {"January": "01", "Winter": "01", "Summer": "06", "June": "06", 
                  "October": "10", "Autumn": "10", "November": "10"}
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 
-CODE = re.compile(r"\b(WPH|6PH)\s?(\d{2,3})\)?(?:\s*[/_]\s*0?1([A-Z])?\b)?")
+CODE = re.compile(r"\b(WPH|6PH|WCH|6CH)\s?(\d{2,3})\)?(?:\s*[/_]\s*0?1([A-Z])?\b)?")
 EXAM_DATE = re.compile(rf"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)\s+\d{{1,2}}\s+({MONTHS})\s+(20\d\d)")
 SEASON = re.compile(r"Mark Scheme\s*\((?:Results|Provisional|Final)\)\s*(Summer|Winter|Autumn|January|June|May|October|November)\s+(20\d\d)")
 

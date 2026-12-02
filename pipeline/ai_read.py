@@ -187,6 +187,10 @@ def record(paper_id, number, raw):
 DRAWS_ON = {"WPH11": ["WPH11"], "WPH12": ["WPH12", "WPH11"], "WPH13": ["WPH13", "WPH11", "WPH12"],
             "WPH14": ["WPH14", "WPH11", "WPH12"], "WPH15": ["WPH15", "WPH14", "WPH11", "WPH12"],
             "WPH16": ["WPH16", "WPH14", "WPH15", "WPH11", "WPH12"],
+            # Chemistry: the same shape (Units 3 and 6 are the practical papers).
+            "WCH11": ["WCH11"], "WCH12": ["WCH12", "WCH11"], "WCH13": ["WCH13", "WCH11", "WCH12"],
+            "WCH14": ["WCH14", "WCH11", "WCH12"], "WCH15": ["WCH15", "WCH14", "WCH11", "WCH12"],
+            "WCH16": ["WCH16", "WCH14", "WCH15", "WCH11", "WCH12"],
             # Maths: each unit, then the units it builds on. C12/C34 (WMA01/02, before 2019) and D1 before 2019
             # (WDM01) take the 2018 spec's tags.
             "WMA11": ["WMA11"], "WMA12": ["WMA12", "WMA11"], "WMA13": ["WMA13", "WMA12", "WMA11"],

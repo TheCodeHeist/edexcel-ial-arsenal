@@ -1,0 +1,2136 @@
+{
+ "$comment": "IAL Chemistry (2018 spec, Issue 1) topic list, built by pipeline/chemistry/build_topics.py. Content statements are numbered by topic ('14.19' = Topic 14, statement 19); Topics 1–5 are Unit 1, 6–10 Unit 2, 11–15 Unit 4, 16–20 Unit 5, and the groups are the spec's sub-topics. Units 3 and 6 are practical papers: their tags are the spec's practical abilities and question areas ('U3.7', \"skill\": true); their questions also take content tags from Units 1–2 (WCH13) or 1–5 (WCH16). `short` is the chip label in the UI; `text` is the spec statement.",
+ "subject": "chemistry",
+ "spec": "chem-spec-2018",
+ "units": [
+  {
+   "code": "WCH11",
+   "title": "Structure, Bonding and Introduction to Organic Chemistry",
+   "groups": [
+    {
+     "id": "1",
+     "title": "Formulae, Equations and Amount of Substance",
+     "points": [
+      {
+       "id": "1.1",
+       "short": "Atoms, ions & formulae terms",
+       "text": "Know the terms ‘atom', 'element', 'ion', 'molecule', 'compound', 'empirical formula' and 'molecular formula’"
+      },
+      {
+       "id": "1.2",
+       "short": "The mole & Avogadro constant",
+       "text": "Know that the mole (mol) is the unit for the amount of a substance and be able to perform calculations using the Avogadro constant L (6.02 × 10²³ mol⁻¹)"
+      },
+      {
+       "id": "1.3",
+       "short": "Balanced & ionic equations",
+       "text": "Write balanced full and ionic equations, including state symbols, for chemical reactions"
+      },
+      {
+       "id": "1.4",
+       "short": "Relative masses, molar mass, ppm",
+       "text": "Understand the terms: (i) ‘relative atomic mass’ based on the ¹²C scale (ii) ‘relative molecular mass’ and ‘relative formula mass’, including calculating these values from relative atomic masses The term ‘relative formula mass’ should be used for compounds with giant structures. (iii) ‘molar mass’ as the mass per mole of a substance in g mol⁻¹ (iv) parts per million (ppm), including gases in the atmosphere"
+      },
+      {
+       "id": "1.5",
+       "short": "Solution concentration",
+       "text": "Calculate the concentration of a solution in mol dm−3 and g dm−3 Titration calculations are not required at this stage."
+      },
+      {
+       "id": "1.6",
+       "short": "Empirical & molecular formulae",
+       "text": "Be able to use experimental data to calculate empirical and molecular formulae"
+      },
+      {
+       "id": "1.7",
+       "short": "Reacting masses",
+       "text": "Be able to use chemical equations to calculate reacting masses and vice versa, using the concepts of amount of substance and molar mass"
+      },
+      {
+       "id": "1.8",
+       "short": "Gas volumes & pV = nRT",
+       "text": "Be able to use chemical equations to calculate volumes of gases and vice versa, using: (i) the concepts of amount of substance (ii) the molar volume of gases (iii) the expression pV = nRT for gases and volatile liquids"
+      },
+      {
+       "id": "1.9",
+       "short": "Percentage yield & atom economy",
+       "text": "Be able to calculate percentage yields and percentage atom economies (by mass) in laboratory and industrial processes, using chemical equations and experimental results Atom economy = molar mass of the desired product × 100% sum of the molar masses of all products"
+      },
+      {
+       "id": "1.10",
+       "short": "Formulae from experiment",
+       "text": "Be able to determine a formula or confirm an equation by experiment, including evaluation of the data"
+      },
+      {
+       "id": "1.11",
+       "short": "CP1: Molar volume of a gas",
+       "text": "CORE PRACTICAL 1 Measurement of the molar volume of a gas."
+      },
+      {
+       "id": "1.12",
+       "short": "Equations from test-tube reactions",
+       "text": "Be able to relate ionic and full equations, with state symbols, to observations from simple test-tube experiments, to include: (i) displacement reactions (ii) typical reactions of acids (iii) precipitation reactions"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "title": "Atomic Structure and the Periodic Table",
+     "points": [
+      {
+       "id": "2.1",
+       "short": "Structure of the atom",
+       "text": "Know the structure of an atom in terms of electrons, protons and neutrons"
+      },
+      {
+       "id": "2.2",
+       "short": "Subatomic particles' mass & charge",
+       "text": "Know the relative mass and charge of protons, neutrons and electrons"
+      },
+      {
+       "id": "2.3",
+       "short": "Atomic & mass number",
+       "text": "Know what is meant by the terms ‘atomic (proton) number’ and ‘mass number’"
+      },
+      {
+       "id": "2.4",
+       "short": "Counting subatomic particles",
+       "text": "Be able to use the atomic number and the mass number to determine the number of each type of subatomic particle in an atom or ion"
+      },
+      {
+       "id": "2.5",
+       "short": "Isotopes",
+       "text": "Understand the term ‘isotope’"
+      },
+      {
+       "id": "2.6",
+       "short": "Mass spectrometry & relative atomic mass",
+       "text": "Understand the basic principles of a mass spectrometer and be able to analyse and interpret mass spectra to: (i) deduce the isotopic composition of a sample of an element (ii) calculate the relative atomic mass of an element from relative abundances of isotopes and vice versa (iii) determine the relative molecular mass of a molecule, and hence identify molecules in a sample (iv) understand that ions in a mass spectrometer may have a 2+ charge"
+      },
+      {
+       "id": "2.7",
+       "short": "Mass spectra of diatomic molecules",
+       "text": "Be able to predict mass spectra, including relative peak heights, for diatomic molecules, including chlorine, given the isotopic abundances"
+      },
+      {
+       "id": "2.8",
+       "short": "Ionisation energies",
+       "text": "Be able to define first, second and third ionisation energies and understand that all ionisation energies are endothermic"
+      },
+      {
+       "id": "2.9",
+       "short": "Orbitals & electron spin",
+       "text": "Know that an orbital is a region within an atom that can hold up to two electrons with opposite spins"
+      },
+      {
+       "id": "2.10",
+       "short": "Factors affecting ionisation energy",
+       "text": "Understand how ionisation energies are influenced by the number of protons in the nucleus, the electron shielding and the sub-shell from which the electron is removed"
+      },
+      {
+       "id": "2.11",
+       "short": "Evidence for shells & sub-shells",
+       "text": "Know that ideas about electronic structure developed from: (i) an understanding that successive ionisation energies provide evidence for the existence of quantum shells and the group to which the element belongs (ii) an understanding that the first ionisation energy of successive elements provides evidence for electron sub-shells"
+      },
+      {
+       "id": "2.12",
+       "short": "Shapes of s & p orbitals",
+       "text": "Be able to describe the shapes of s and p orbitals"
+      },
+      {
+       "id": "2.13",
+       "short": "Filling orbitals (pairing)",
+       "text": "Know that orbitals in sub-shells: (i) each take a single electron before pairing up (ii) pair up with two electrons of opposite spin"
+      },
+      {
+       "id": "2.14",
+       "short": "Electronic configurations (H–Kr)",
+       "text": "Be able to predict the electronic configuration of atoms of the elements from hydrogen to krypton inclusive and their ions, using s, p, d notation and electron-in-boxes notation"
+      },
+      {
+       "id": "2.15",
+       "short": "Configuration & chemical properties",
+       "text": "Understand that electronic configuration determines the chemical properties of an element"
+      },
+      {
+       "id": "2.16",
+       "short": "s, p & d blocks",
+       "text": "Know that the Periodic Table is divided into blocks, such as s, p and d, and know the number of electrons that can occupy s, p and d sub-shells in the first four quantum shells"
+      },
+      {
+       "id": "2.17",
+       "short": "Ionisation energy graphs & periodicity",
+       "text": "Be able to represent data, in a graphical form (including the use of logarithms of first ionisation energies on a graph) for elements 1 to 36 and hence explain the meaning of the term ‘periodic property’"
+      },
+      {
+       "id": "2.18",
+       "short": "Periodic trends: Periods 2 & 3",
+       "text": "Be able to explain: (i) the trends in melting and boiling temperatures of the elements of Periods 2 and 3 of the Periodic Table in terms of the structure of the element and the bonding between its atoms or molecules (ii) the general increase and the specific trends in ionisation energy of the elements across Periods 2 and 3 of the Periodic Table (iii) the decrease in first ionisation energy down a group"
+      }
+     ]
+    },
+    {
+     "id": "3A",
+     "title": "Bonding and Structure: Ionic bonding",
+     "points": [
+      {
+       "id": "3.1",
+       "short": "Evidence for ions",
+       "text": "Know and be able to interpret evidence for the existence of ions, limited to physical properties of ionic compounds, electron density maps and the migration of ions"
+      },
+      {
+       "id": "3.2",
+       "short": "Formation of ions",
+       "text": "Be able to describe the formation of ions in terms of loss or gain of electrons"
+      },
+      {
+       "id": "3.3",
+       "short": "Dot-and-cross: ions",
+       "text": "Be able to draw dot-and-cross diagrams to show electrons in cations and anions"
+      },
+      {
+       "id": "3.4",
+       "short": "Giant ionic lattices",
+       "text": "Be able to describe ionic crystals as giant lattices of ions"
+      },
+      {
+       "id": "3.5",
+       "short": "Ionic bonding",
+       "text": "Know that ionic bonding is the result of strong net electrostatic attraction between ions"
+      },
+      {
+       "id": "3.6",
+       "short": "Ionic radius, charge & bond strength",
+       "text": "Understand the effects of ionic radius and ionic charge on the strength of ionic bonding"
+      },
+      {
+       "id": "3.7",
+       "short": "Trends in ionic radii",
+       "text": "Understand reasons for the trends in ionic radii down a group in the Periodic Table, and for a set of isoelectronic ions, including N³⁻ to Al³⁺"
+      },
+      {
+       "id": "3.8",
+       "short": "Polarisation of ions",
+       "text": "Understand the meaning of the term ‘polarisation’ as applied to ions"
+      },
+      {
+       "id": "3.9",
+       "short": "Polarising power & polarisability",
+       "text": "Understand that the polarising power of a cation depends on its radius and charge, and the polarisability of an anion also depends on its radius and charge"
+      }
+     ]
+    },
+    {
+     "id": "3B",
+     "title": "Bonding and Structure: Covalent bonding",
+     "points": [
+      {
+       "id": "3.10",
+       "short": "Covalent bonding",
+       "text": "Understand that covalent bonding is the strong electrostatic attraction between two nuclei and the shared pair of electrons between them, based on the evidence: (i) the physical properties of giant atomic structures (ii) electron density maps for simple molecules"
+      },
+      {
+       "id": "3.11",
+       "short": "Dot-and-cross: covalent",
+       "text": "Be able to draw dot-and-cross diagrams to show electrons in covalent substances, including: (i) molecules with single, double and triple bonds (ii) species with dative covalent (coordinate) bonds, including Al₂Cl₆ and the ammonium ion"
+      },
+      {
+       "id": "3.12",
+       "short": "Giant carbon structures",
+       "text": "Be able to describe the different structures formed by giant lattices of carbon atoms, including graphite, diamond and graphene, and discuss the applications of each"
+      },
+      {
+       "id": "3.13",
+       "short": "Electronegativity",
+       "text": "Understand the meaning of the term ‘electronegativity’ as applied to atoms in a covalent bond"
+      },
+      {
+       "id": "3.14",
+       "short": "Ionic–covalent continuum",
+       "text": "Know that ionic and covalent bonding are the extremes of a continuum of bonding type and be able to explain this in terms of electronegativity differences, leading to bond polarity in bonds and molecules, and to ionic bonding if the electronegativity is large enough"
+      },
+      {
+       "id": "3.15",
+       "short": "Polar bonds & polar molecules",
+       "text": "Be able to distinguish between polar bonds and polar molecules and predict whether or not a given molecule is likely to be polar"
+      }
+     ]
+    },
+    {
+     "id": "3C",
+     "title": "Bonding and Structure: Shapes of molecules",
+     "points": [
+      {
+       "id": "3.16",
+       "short": "Electron-pair repulsion theory",
+       "text": "Understand the principles of the electron-pair repulsion theory, used to interpret and predict the shapes of simple molecules and ions"
+      },
+      {
+       "id": "3.17",
+       "short": "Bond length & bond angle",
+       "text": "Understand the terms ‘bond length’ and ‘bond angle’"
+      },
+      {
+       "id": "3.18",
+       "short": "Shapes of named molecules",
+       "text": "Know and be able to explain the shapes of, and bond angles in, BeCl₂, BCl₃, CH₄, NH₃, NH₄⁺, H₂O, CO₂, gaseous PCl₅, SF₆ and C₂H₄"
+      },
+      {
+       "id": "3.19",
+       "short": "Predicting shapes & bond angles",
+       "text": "Be able to apply the electron-pair repulsion theory to predict the shapes of, and bond angles in, molecules and ions analogous to those in 3.18"
+      }
+     ]
+    },
+    {
+     "id": "3D",
+     "title": "Bonding and Structure: Metallic bonding",
+     "points": [
+      {
+       "id": "3.20",
+       "short": "Metallic structure",
+       "text": "Understand that metals consist of giant lattices of metal ions in a sea of delocalised electrons"
+      },
+      {
+       "id": "3.21",
+       "short": "Metallic bonding",
+       "text": "Know that metallic bonding is the strong electrostatic attraction between metal ions and the delocalised electrons"
+      },
+      {
+       "id": "3.22",
+       "short": "Properties of metals",
+       "text": "Be able to use the models in 3.20 and 3.21 to interpret simple properties of metals, including electrical conductivity and high melting temperature"
+      }
+     ]
+    },
+    {
+     "id": "4A",
+     "title": "Introductory Organic Chemistry and Alkanes: Introduction",
+     "points": [
+      {
+       "id": "4.1",
+       "short": "Hazard & risk",
+       "text": "Understand the difference between hazard and risk"
+      },
+      {
+       "id": "4.2",
+       "short": "Hazards of organic compounds",
+       "text": "Understand the hazards associated with organic compounds and why it is necessary to carry out risk assessments when dealing with potentially hazardous materials"
+      },
+      {
+       "id": "4.3",
+       "short": "Reducing risk",
+       "text": "Be able to suggest ways in which risks can be reduced and reactions carried out safely, for example: (i) working on a smaller scale (ii) taking precautions specific to the hazard (iii) using an alternative method that involves less hazardous substances"
+      },
+      {
+       "id": "4.4",
+       "short": "Homologous series & functional groups",
+       "text": "Understand the concepts of homologous series and functional group"
+      },
+      {
+       "id": "4.5",
+       "short": "IUPAC naming & formulae",
+       "text": "Be able to apply the rules of International Union of Pure and Applied Chemistry (IUPAC) nomenclature to: (i) name compounds relevant to this specification (ii) draw these compounds, as they are encountered in the specification, using structural, displayed and skeletal formulae Students will be expected to know prefixes for compounds up to C10"
+      },
+      {
+       "id": "4.6",
+       "short": "Classifying reactions",
+       "text": "Be able to classify reactions as addition, substitution, oxidation, reduction or polymerisation"
+      },
+      {
+       "id": "4.7",
+       "short": "Homolytic & heterolytic fission",
+       "text": "Understand that bond breaking can be: (i) homolytic, to produce free radicals (ii) heterolytic, to produce ions"
+      },
+      {
+       "id": "4.8",
+       "short": "Free radicals & electrophiles",
+       "text": "Know definitions of the terms ‘free radical’ and ‘electrophile’"
+      }
+     ]
+    },
+    {
+     "id": "4B",
+     "title": "Introductory Organic Chemistry and Alkanes: Alkanes",
+     "points": [
+      {
+       "id": "4.9",
+       "short": "Alkanes & cycloalkanes",
+       "text": "Know the general formula of alkanes and cycloalkanes, and understand that they are hydrocarbons (compounds of carbon and hydrogen only) which are saturated (contain single bonds only)"
+      },
+      {
+       "id": "4.10",
+       "short": "Structural isomerism",
+       "text": "Understand the term ‘structural isomerism’ and be able to draw the structural isomers of organic molecules, given their molecular formula"
+      },
+      {
+       "id": "4.11",
+       "short": "Isomers of alkanes",
+       "text": "Be able to draw and name the structural isomers of alkanes and cycloalkanes with up to six carbon atoms"
+      },
+      {
+       "id": "4.12",
+       "short": "Crude oil: cracking & reforming",
+       "text": "Know that alkanes are used as fuels and obtained from the fractional distillation, cracking and reforming of crude oil, and be able to write equations for these reactions"
+      },
+      {
+       "id": "4.13",
+       "short": "Pollutants from combustion",
+       "text": "Know that pollutants, including carbon monoxide, oxides of nitrogen and sulfur, carbon particulates and unburned hydrocarbons, are emitted during the combustion of alkane fuels"
+      },
+      {
+       "id": "4.14",
+       "short": "Problems from pollutants",
+       "text": "Understand the problems arising from pollutants from the combustion of alkane fuels, limited to the toxicity of carbon monoxide and why it is toxic, and the acidity of oxides of nitrogen and sulfur"
+      },
+      {
+       "id": "4.15",
+       "short": "Alternative fuels",
+       "text": "Be able to discuss the reasons for developing alternative fuels in terms of sustainability and reducing emissions, including the emission of CO₂ and its relationship to climate change"
+      },
+      {
+       "id": "4.16",
+       "short": "Carbon neutrality",
+       "text": "Be able to apply the concept of carbon neutrality to different fuels, such as petrol, bioethanol and hydrogen"
+      },
+      {
+       "id": "4.17",
+       "short": "Reactions of alkanes",
+       "text": "Understand the reactions of alkanes with: (i) oxygen in the air (combustion) (ii) halogens"
+      },
+      {
+       "id": "4.18",
+       "short": "Free-radical substitution",
+       "text": "Understand the mechanism of the free radical substitution reaction between an alkane and a halogen: (i) using free radicals, which are species with an unpaired electron, represented by a single dot (ii) showing the initiation step of the mechanism, with curly half-arrows for free radical formation (iii) showing the propagation and termination steps of the mechanism (iv) having limited use in synthesis because of further substitution reactions"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "title": "Alkenes",
+     "points": [
+      {
+       "id": "5.1",
+       "short": "Alkenes & unsaturation",
+       "text": "Know the general formula of alkenes and understand that alkenes and cycloalkenes are hydrocarbons which are unsaturated (have a carbon-carbon double bond which consists of a σ bond and a π bond)"
+      },
+      {
+       "id": "5.2",
+       "short": "Geometric isomerism",
+       "text": "Be able to explain geometric isomerism in terms of restricted rotation around a C=C double bond and the nature of the substituents on the carbon atoms"
+      },
+      {
+       "id": "5.3",
+       "short": "E–Z naming",
+       "text": "Understand the E–Z naming system for geometric isomers and why it is necessary to use this when the cis- and trans-naming system breaks down"
+      },
+      {
+       "id": "5.4",
+       "short": "Reactions of alkenes",
+       "text": "Be able to describe the reactions of alkenes, limited to: (i) the addition of hydrogen, using a nickel catalyst, to form an alkane (ii) the addition of halogens to produce a di-substituted halogenoalkane (iii) the addition of hydrogen halides to produce mono-substituted halogenoalkanes (iv) the addition of steam, in the presence of an acid catalyst, to produce alcohols (v) oxidation of the double bond by acidified potassium manganate(VII) to produce a diol"
+      },
+      {
+       "id": "5.5",
+       "short": "Test for C=C",
+       "text": "Know the qualitative test for a C=C double bond using bromine or bromine water"
+      },
+      {
+       "id": "5.6",
+       "short": "Electrophilic addition mechanism",
+       "text": "Be able to describe the mechanism (including diagrams), giving evidence where possible, of: (i) the electrophilic addition of bromine and hydrogen bromide to ethene (ii) the electrophilic addition of hydrogen bromide to propene Use of the curly arrow notation is expected – the curly arrows should start from either a bond or from a lone pair of electrons. Knowledge of the relative stability of primary, secondary and tertiary carbocation intermediates is expected."
+      },
+      {
+       "id": "5.7",
+       "short": "Addition polymerisation",
+       "text": "Be able to describe the addition polymerisation of alkenes and draw the repeat unit given the monomer, and vice versa"
+      },
+      {
+       "id": "5.8",
+       "short": "Polymer disposal",
+       "text": "Understand how chemists limit the problems caused by polymer disposal by: (i) developing biodegradable polymers (ii) removing toxic waste gases produced by the incineration of polymers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WCH12",
+   "title": "Energetics, Group Chemistry, Halogenoalkanes and Alcohols",
+   "groups": [
+    {
+     "id": "6",
+     "title": "Energetics",
+     "points": [
+      {
+       "id": "6.1",
+       "short": "Enthalpy change & standard conditions",
+       "text": "Know that the enthalpy change, ΔH, is the heat energy change measured at constant pressure and that standard conditions are 100 kPa and a specified temperature, usually 298 K"
+      },
+      {
+       "id": "6.2",
+       "short": "Exothermic & endothermic",
+       "text": "Know that, by convention, exothermic reactions have a negative enthalpy change and endothermic reactions have a positive enthalpy change"
+      },
+      {
+       "id": "6.3",
+       "short": "Enthalpy level diagrams",
+       "text": "Be able to construct and interpret enthalpy level diagrams, showing exothermic and endothermic enthalpy changes"
+      },
+      {
+       "id": "6.4",
+       "short": "Standard enthalpy change definitions",
+       "text": "Know the definition of standard enthalpy change of: (i) reaction, ΔrH (ii) formation, ΔfH (iii) combustion, ΔcH (iv) neutralisation, ΔneutH (v) atomisation, ΔatH"
+      },
+      {
+       "id": "6.5",
+       "short": "Enthalpy from experiment (mcΔT)",
+       "text": "Be able to use experimental data to calculate: (i) energy transferred in a reaction recalling and using the expression: energy transferred (J) = mass (g) × specific heat capacity (J g⁻¹ °C-1) × temperature change (°C) (ii) enthalpy change of the reaction in kJ mol⁻¹ This will be limited to experiments where substances are mixed in an insulated container and combustion experiments using a suitable calorimeter."
+      },
+      {
+       "id": "6.6",
+       "short": "Hess's Law",
+       "text": "Know Hess’s Law and be able to apply it to: (i) constructing enthalpy cycles (ii) calculating enthalpy changes of reaction using data provided, or data selected from a table or obtained from experiments"
+      },
+      {
+       "id": "6.7",
+       "short": "CP2: Enthalpy change via Hess's Law",
+       "text": "CORE PRACTICAL 2 Determination of the enthalpy change of a reaction using Hess’s Law."
+      },
+      {
+       "id": "6.8",
+       "short": "Errors in enthalpy experiments",
+       "text": "Be able to evaluate the results obtained from experiments and comment on sources of error and uncertainty and any assumptions made in the experiments Students will need to consider experiments where substances are mixed in an insulated container and combustion experiments using, for example, a spirit burner and be able to draw suitable graphs and use cooling curve corrections."
+      },
+      {
+       "id": "6.9",
+       "short": "Bond enthalpies",
+       "text": "Understand the terms ‘bond enthalpy’ and ‘mean bond enthalpy’, and be able to use bond enthalpies to calculate enthalpy changes, understanding the limitations of this method"
+      },
+      {
+       "id": "6.10",
+       "short": "Calculating mean bond enthalpies",
+       "text": "Be able to calculate mean bond enthalpies from enthalpy changes of reaction"
+      },
+      {
+       "id": "6.11",
+       "short": "Bond enthalpy & reactivity",
+       "text": "Understand that bond enthalpy data gives some indication about which bond will break first in a reaction, how easy or difficult it is and therefore how rapidly a reaction will take place at room temperature"
+      }
+     ]
+    },
+    {
+     "id": "7",
+     "title": "Intermolecular Forces",
+     "points": [
+      {
+       "id": "7.1",
+       "short": "Intermolecular forces",
+       "text": "Understand the nature of the following intermolecular forces: (i) London forces (instantaneous dipole-induced dipole) (ii) permanent dipole-permanent dipole interactions (iii) hydrogen bonds"
+      },
+      {
+       "id": "7.2",
+       "short": "Hydrogen bonding",
+       "text": "Understand the interactions in molecules, such as H₂O, liquid NH₃ and liquid HF, which give rise to hydrogen bonding"
+      },
+      {
+       "id": "7.3",
+       "short": "Anomalous properties of water",
+       "text": "Understand the following anomalous properties of water resulting from hydrogen bonding: (i) its high melting and boiling temperature when compared with similar molecules (ii) the density of ice compared to that of water"
+      },
+      {
+       "id": "7.4",
+       "short": "Predicting hydrogen bonding",
+       "text": "Be able to predict the presence of hydrogen bonding in molecules analogous to those mentioned in 7.2"
+      },
+      {
+       "id": "7.5",
+       "short": "Intermolecular forces & physical properties",
+       "text": "Understand, in terms of intermolecular forces, physical properties shown by substances, including: (i) the trends in boiling temperatures of alkanes with increasing chain length (ii) the effect of branching in the carbon chain on the boiling temperatures of alkanes (iii) the relatively low volatility (higher boiling temperatures) of alcohols compared to alkanes with a similar number of electrons (iv) the trends in boiling temperatures of the hydrogen halides HF to HI"
+      },
+      {
+       "id": "7.6",
+       "short": "Choice of solvent",
+       "text": "Understand factors that influence the choice of solvents, including: (i) water, to dissolve some ionic compounds, in terms of the hydration of the ions (ii) water, to dissolve simple alcohols, in terms of hydrogen bonding (iii) water, as a poor solvent for compounds (to include polar molecules such as halogenoalkane), in terms of inability to form hydrogen bonds (iv) non-aqueous solvents, for compounds that have similar intermolecular forces to those in the solvent"
+      }
+     ]
+    },
+    {
+     "id": "8A",
+     "title": "Redox Chemistry and Groups 1, 2 and 7: Redox chemistry",
+     "points": [
+      {
+       "id": "8.1",
+       "short": "Oxidation number rules",
+       "text": "Know what is meant by the term ‘oxidation number’ and understand the rules for assigning oxidation numbers"
+      },
+      {
+       "id": "8.2",
+       "short": "Calculating oxidation numbers",
+       "text": "Be able to calculate the oxidation number of elements in compounds and ions, including in peroxides and metal hydrides"
+      },
+      {
+       "id": "8.3",
+       "short": "Roman numerals in names",
+       "text": "Be able to indicate the oxidation number of an element in a compound or an ion, using a Roman numeral"
+      },
+      {
+       "id": "8.4",
+       "short": "Formulae from oxidation numbers",
+       "text": "Be able to write formulae given oxidation numbers"
+      },
+      {
+       "id": "8.5",
+       "short": "Oxidation & reduction",
+       "text": "Understand oxidation and reduction in terms of electron transfer and changes in oxidation number, and the application of these ideas to reactions of s-block and p-block elements"
+      },
+      {
+       "id": "8.6",
+       "short": "Oxidising & reducing agents",
+       "text": "Know that oxidising agents gain electrons and reducing agents lose electrons"
+      },
+      {
+       "id": "8.7",
+       "short": "Disproportionation",
+       "text": "Understand that a disproportionation reaction involves an element in a single species being simultaneously oxidised and reduced"
+      },
+      {
+       "id": "8.8",
+       "short": "Classifying redox reactions",
+       "text": "Know that oxidation number is a useful concept in terms of the classification of reactions as redox and as disproportionation"
+      },
+      {
+       "id": "8.9",
+       "short": "Metal & non-metal ions",
+       "text": "Understand that metals, in general, form positive ions by loss of electrons with an increase in oxidation number whereas non-metals, in general, form negative ions by gain of electrons with a decrease in oxidation number"
+      },
+      {
+       "id": "8.10",
+       "short": "Ionic half-equations",
+       "text": "Be able to write ionic half-equations and use them to construct full ionic equations"
+      }
+     ]
+    },
+    {
+     "id": "8B",
+     "title": "Redox Chemistry and Groups 1, 2 and 7: The elements of Groups 1 and 2",
+     "points": [
+      {
+       "id": "8.11",
+       "short": "Ionisation energy down Groups 1 & 2",
+       "text": "Understand reasons for the trend in ionisation energy down Groups 1 and 2"
+      },
+      {
+       "id": "8.12",
+       "short": "Reactivity down Groups 1 & 2",
+       "text": "Understand reasons for the trend in reactivity of the elements down Group 1 (Li to K) and Group 2 (Mg to Ba)"
+      },
+      {
+       "id": "8.13",
+       "short": "Group 1 & 2 elements' reactions",
+       "text": "Know the reactions of the elements of Group 1 (Li to K) and Group 2 (Mg to Ba) with oxygen, chlorine and water"
+      },
+      {
+       "id": "8.14",
+       "short": "Group 1 & 2 oxides & hydroxides",
+       "text": "Know the reactions of: (i) oxides of Group 1 and 2 elements with water and dilute acid (ii) hydroxides of Group 1 and 2 elements with dilute acid"
+      },
+      {
+       "id": "8.15",
+       "short": "Group 2 solubility trends",
+       "text": "Know the trends in solubility of the hydroxides and sulfates of Group 2 elements"
+      },
+      {
+       "id": "8.16",
+       "short": "Thermal stability of nitrates & carbonates",
+       "text": "Understand the reasons for the trends in thermal stability of the nitrates and the carbonates of the elements in Groups 1 and 2 in terms of the size and charge of the cations involved"
+      },
+      {
+       "id": "8.17",
+       "short": "Flame colours",
+       "text": "Understand the formation of characteristic flame colours by Group 1 and 2 compounds in terms of electron transitions Students will be expected to know the flame colours for Group 1 and 2 compounds."
+      },
+      {
+       "id": "8.18",
+       "short": "Thermal decomposition & flame tests",
+       "text": "Know experimental procedures to show: (i) patterns in the thermal decomposition of Group 1 and 2 nitrates and carbonates Students will be expected to know tests for carbon dioxide and oxygen; and to recognise nitrogen dioxide by its colour and acidic pH. (ii) flame colours in compounds of Group 1 and 2 elements"
+      },
+      {
+       "id": "8.19",
+       "short": "Tests for ions",
+       "text": "Know reactions, including ionic equations where appropriate, for identifying: (i) carbonate ions, CO₃²⁻, and hydrogencarbonate ions, HCO₃⁻, using an aqueous acid to form carbon dioxide (and testing the gas with limewater) (ii) sulfate ions, SO₄²⁻, using acidified barium chloride solution (iii) ammonium ions, NH₄⁺, using sodium hydroxide solution and warming to form ammonia (and testing with litmus and HCl fumes)"
+      },
+      {
+       "id": "8.20",
+       "short": "Titration calculations",
+       "text": "Be able to calculate solution concentrations, in mol dm⁻³ and g dm⁻³, including simple acid-base titrations using the indicators methyl orange and phenolphthalein"
+      },
+      {
+       "id": "8.21",
+       "short": "CP3: Concentration of HCl",
+       "text": "CORE PRACTICAL 3 Finding the concentration of a solution of hydrochloric acid."
+      },
+      {
+       "id": "8.22",
+       "short": "Uncertainty in volumetric analysis",
+       "text": "Understand how to minimise the sources of measurement uncertainty in volumetric analysis and estimate the overall uncertainty in the calculated result"
+      },
+      {
+       "id": "8.23",
+       "short": "CP4: Standard solution & NaOH concentration",
+       "text": "CORE PRACTICAL 4 Preparation of a standard solution from a solid acid and use it to find the concentration of a solution of sodium hydroxide."
+      }
+     ]
+    },
+    {
+     "id": "8C",
+     "title": "Redox Chemistry and Groups 1, 2 and 7: Inorganic chemistry of Group 7 (limited to chlorine, bromine and iodine)",
+     "points": [
+      {
+       "id": "8.24",
+       "short": "Group 7 physical trends",
+       "text": "Understand reasons for the trends for Group 7 elements in: (i) melting and boiling temperatures and physical state at room temperature (ii) electronegativity (iii) reactivity down the group"
+      },
+      {
+       "id": "8.25",
+       "short": "Halogen displacement reactions",
+       "text": "Understand the trend in reactivity of Group 7 elements in terms of the redox reactions of Cl₂, Br₂ and I₂ with halide ions in aqueous solution Students are expected to know the colours of the elements in standard conditions, in aqueous solution and in a non-polar organic solvent."
+      },
+      {
+       "id": "8.26",
+       "short": "Halogen redox reactions",
+       "text": "Understand, in terms of changes in oxidation number, the following reactions of the halogens: (i) oxidation reactions with Group 1 and 2 metals (ii) the disproportionation reaction of chlorine with water and the use of chlorine in water treatment (iii) the disproportionation reaction of chlorine with cold, dilute aqueous sodium hydroxide to form bleach (iv) the disproportionation reaction of chlorine with hot alkali (v) reactions analogous to those specified above"
+      },
+      {
+       "id": "8.27",
+       "short": "Halides with conc. H₂SO₄ & other reactions",
+       "text": "Understand the following reactions: (i) solid Group 1 halides with concentrated sulfuric acid, to illustrate the trend in reducing ability of the hydrogen halides (ii) precipitation reactions of the aqueous anions Cl⁻, Br⁻ and I⁻ with aqueous silver nitrate solution and nitric acid, and the solubility of the precipitates in aqueous ammonia solution (iii) hydrogen halides with ammonia gas (to produce ammonium halides) and with water (to produce acids)"
+      },
+      {
+       "id": "8.28",
+       "short": "Predicting fluorine & astatine",
+       "text": "Be able to make predictions about fluorine and astatine and their compounds, in terms of knowledge of trends in halogen chemistry"
+      }
+     ]
+    },
+    {
+     "id": "9A",
+     "title": "Introduction to Kinetics and Equilibria: Kinetics",
+     "points": [
+      {
+       "id": "9.1",
+       "short": "Collision theory & rate",
+       "text": "Understand, in terms of the collision theory, the effect of changes in concentration, temperature, pressure and surface area on the rate of a chemical reaction"
+      },
+      {
+       "id": "9.2",
+       "short": "Activation energy",
+       "text": "Understand that reactions take place only when collisions have sufficient energy, known as the activation energy"
+      },
+      {
+       "id": "9.3",
+       "short": "Calculating rate",
+       "text": "Be able to calculate the rate of a reaction from: (i) the time taken for a reaction, using rate = 1/time (ii) the gradient of suitable graph, by drawing a tangent, either for initial rate, or at a time, t"
+      },
+      {
+       "id": "9.4",
+       "short": "Maxwell–Boltzmann & temperature",
+       "text": "Understand qualitatively, in terms of the Maxwell-Boltzmann distribution of molecular energies, how changes in temperature affect the rate of a reaction"
+      },
+      {
+       "id": "9.5",
+       "short": "Catalysts",
+       "text": "Understand the role of catalysts in providing alternative reaction routes of lower activation energy"
+      },
+      {
+       "id": "9.6",
+       "short": "Reaction profiles",
+       "text": "Be able to draw the reaction profiles for uncatalysed and catalysed reactions, including the energy level of the intermediate formed with the catalyst"
+      },
+      {
+       "id": "9.7",
+       "short": "Catalysts & sustainability",
+       "text": "Understand the use of catalysts in industry to make processes more sustainable by using less energy and/or higher atom economy"
+      },
+      {
+       "id": "9.8",
+       "short": "Maxwell–Boltzmann & catalysts",
+       "text": "Be able to interpret the action of a catalyst in terms of a qualitative understanding of the Maxwell-Boltzmann distribution of molecular energies"
+      }
+     ]
+    },
+    {
+     "id": "9B",
+     "title": "Introduction to Kinetics and Equilibria: Equilibria",
+     "points": [
+      {
+       "id": "9.9",
+       "short": "Dynamic equilibrium",
+       "text": "Know that many reactions are readily reversible and that they can reach a state of dynamic equilibrium in which: (i) the rate of the forward reaction is equal to the rate of the backward reaction (ii) the concentrations of the reactants and the products remain constant"
+      },
+      {
+       "id": "9.10",
+       "short": "Le Chatelier: position of equilibrium",
+       "text": "Be able to predict and justify the qualitative effects of changes of temperature, pressure and concentration on the position of equilibrium in a homogeneous system"
+      },
+      {
+       "id": "9.11",
+       "short": "Yield vs rate compromise",
+       "text": "Evaluate data to explain the necessity, for many industrial processes, to reach a compromise between the yield and the rate of reaction"
+      }
+     ]
+    },
+    {
+     "id": "10A",
+     "title": "Organic Chemistry: Halogenoalkanes, Alcohols and Spectra: General principles",
+     "points": [
+      {
+       "id": "10.1",
+       "short": "Classifying organic reactions",
+       "text": "Be able to classify reactions (including those in Unit 1) as addition, elimination, substitution, oxidation, reduction, hydrolysis or polymerisation"
+      },
+      {
+       "id": "10.2",
+       "short": "Reaction mechanisms",
+       "text": "Understand the concept of a reaction mechanism"
+      },
+      {
+       "id": "10.3",
+       "short": "Electrophiles & nucleophiles",
+       "text": "Understand that heterolytic bond breaking results in species that are electrophiles or nucleophiles"
+      },
+      {
+       "id": "10.4",
+       "short": "Nucleophiles",
+       "text": "Know the definition of the term ‘nucleophile’"
+      },
+      {
+       "id": "10.5",
+       "short": "Bond polarity & mechanism",
+       "text": "Understand the link between bond polarity and the type of reaction mechanism a compound will undergo"
+      }
+     ]
+    },
+    {
+     "id": "10B",
+     "title": "Organic Chemistry: Halogenoalkanes, Alcohols and Spectra: Halogenoalkanes",
+     "points": [
+      {
+       "id": "10.6",
+       "short": "Naming halogenoalkanes",
+       "text": "Understand the nomenclature of halogenoalkanes and be able to draw their structural, displayed and skeletal formulae"
+      },
+      {
+       "id": "10.7",
+       "short": "Primary, secondary, tertiary halogenoalkanes",
+       "text": "Understand the distinction between primary, secondary and tertiary halogenoalkanes"
+      },
+      {
+       "id": "10.8",
+       "short": "Reactions of halogenoalkanes",
+       "text": "Understand the reactions of halogenoalkanes with: (i) aqueous alkali, including KOH(aq) to produce alcohols (where the hydroxide ion acts as a nucleophile) (ii) ethanolic potassium hydroxide to produce alkenes by an elimination reaction (where the hydroxide ion acts as a base) (iii) aqueous silver nitrate in ethanol (where water acts as a nucleophile) (iv) alcoholic ammonia under pressure to produce amines (where the ammonia acts as a nucleophile) (v) alcoholic potassium cyanide to produce nitriles (where the cyanide ion acts as a nucleophile) Students should know this is an example of increasing the length of the carbon chain."
+      },
+      {
+       "id": "10.9",
+       "short": "Nucleophilic substitution mechanism",
+       "text": "Understand the mechanisms of the nucleophilic substitution reactions between primary halogenoalkanes and: (i) aqueous potassium hydroxide (ii) ammonia SN1 and SN2 substitution mechanisms will be tested in Unit 4."
+      },
+      {
+       "id": "10.10",
+       "short": "Rates of hydrolysis",
+       "text": "Understand that experimental observations and data can be used to compare the relative rates of hydrolysis of: (i) primary, secondary and tertiary structural isomers of a halogenoalkane (ii) primary chloro-, bromo- and iodoalkanes using aqueous silver nitrate in ethanol"
+      },
+      {
+       "id": "10.11",
+       "short": "CP5: Hydrolysis of halogenoalkanes",
+       "text": "CORE PRACTICAL 5 Investigation of the rates of hydrolysis of some halogenoalkanes."
+      },
+      {
+       "id": "10.12",
+       "short": "Reactivity of halogenoalkanes",
+       "text": "Know the trend in reactivity of primary, secondary and tertiary halogenoalkanes"
+      },
+      {
+       "id": "10.13",
+       "short": "C–X bond enthalpy & reactivity",
+       "text": "Understand, in terms of bond enthalpy, the trend in reactivity of chloro-, bromo- and iodoalkanes"
+      },
+      {
+       "id": "10.14",
+       "short": "CP6: Chlorination of 2-methylpropan-2-ol",
+       "text": "CORE PRACTICAL 6 Chlorination of 2-methylpropan-2-ol with concentrated hydrochloric acid."
+      }
+     ]
+    },
+    {
+     "id": "10C",
+     "title": "Organic Chemistry: Halogenoalkanes, Alcohols and Spectra: Alcohols",
+     "points": [
+      {
+       "id": "10.15",
+       "short": "Naming alcohols",
+       "text": "Understand the nomenclature of alcohols and be able to draw their structural, displayed and skeletal formulae"
+      },
+      {
+       "id": "10.16",
+       "short": "Primary, secondary, tertiary alcohols",
+       "text": "Understand the distinction between primary, secondary and tertiary alcohols"
+      },
+      {
+       "id": "10.17",
+       "short": "Reactions of alcohols",
+       "text": "Understand the reactions of alcohols with: (i) oxygen in air (combustion) (ii) halogenating agents • PCl₅ to produce chloroalkanes (including its use as a qualitative test for the presence of the –OH group) • 50% concentrated sulfuric acid and potassium bromide to produce bromoalkanes • red phosphorus and iodine to produce iodoalkanes (iii) concentrated phosphoric acid to form alkenes by elimination Descriptions of the mechanisms of these reactions are not required."
+      },
+      {
+       "id": "10.18",
+       "short": "Oxidation of alcohols",
+       "text": "Understand that potassium dichromate(VI) in dilute sulfuric acid can oxidise: (i) primary alcohols to produce aldehydes (which give a positive result with Benedict’s or Fehling’s solution) if the product is distilled as it forms (ii) primary alcohols to produce carboxylic acids (which give a positive result with sodium carbonate or sodium hydrogencarbonate) if the reagents are heated under reflux (iii) secondary alcohols to produce ketones In equations, the oxidising agent can be represented by [O]."
+      },
+      {
+       "id": "10.19",
+       "short": "Preparing & purifying a liquid",
+       "text": "Understand, the following techniques in the preparation and purification of a liquid organic compound: (i) heating under reflux (ii) extraction with a solvent using a separating funnel (iii) distillation (iv) drying with an anhydrous salt (v) boiling temperature determination"
+      },
+      {
+       "id": "10.20",
+       "short": "CP7: Oxidation of propan-1-ol",
+       "text": "CORE PRACTICAL 7 The oxidation of propan-1-ol to produce propanal and propanoic acid."
+      }
+     ]
+    },
+    {
+     "id": "10D",
+     "title": "Organic Chemistry: Halogenoalkanes, Alcohols and Spectra: Mass spectra and IR",
+     "points": [
+      {
+       "id": "10.21",
+       "short": "Mass spectra of organic compounds",
+       "text": "Be able to interpret data from mass spectra to suggest possible structures of simple organic compounds using the m/z of the molecular ion and fragmentation patterns"
+      },
+      {
+       "id": "10.22",
+       "short": "Infrared spectra",
+       "text": "Be able to use infrared spectra, or data from infrared spectra, to deduce functional groups present in organic compounds, and predict infrared absorptions, given wavenumber data, due to familiar functional groups including: (i) C–H stretching absorptions in alkanes, alkenes and aldehydes (ii) C=C stretching absorption in alkenes (iii) O–H stretching absorptions in alcohols and carboxylic acids (iv) C=O stretching absorptions in aldehydes, ketones and carboxylic acids (v) C–X stretching absorption in halogenoalkanes (vi) N-H stretching absorption in amines"
+      },
+      {
+       "id": "10.23",
+       "short": "CP8: Inorganic & organic unknowns",
+       "text": "CORE PRACTICAL 8 Analysis of some inorganic and organic unknowns."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WCH13",
+   "title": "Practical Skills in Chemistry I",
+   "groups": [
+    {
+     "id": "U3.A",
+     "title": "Independent thinking in a practical context",
+     "points": [
+      {
+       "id": "U3.1",
+       "short": "Solving practical problems",
+       "text": "Solve problems set in a practical context.",
+       "skill": true
+      },
+      {
+       "id": "U3.2",
+       "short": "Applying knowledge to practicals",
+       "text": "Apply scientific knowledge to practical contexts.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U3.B",
+     "title": "Use and application of scientific methods and practices",
+     "points": [
+      {
+       "id": "U3.3",
+       "short": "Controlling variables",
+       "text": "Identify and state how to control variables to improve experimental validity.",
+       "skill": true
+      },
+      {
+       "id": "U3.4",
+       "short": "Presenting data",
+       "text": "Present data in appropriate ways.",
+       "skill": true
+      },
+      {
+       "id": "U3.5",
+       "short": "Evaluating results & conclusions",
+       "text": "Evaluate results and draw conclusions.",
+       "skill": true
+      },
+      {
+       "id": "U3.6",
+       "short": "Uncertainties & errors",
+       "text": "Appreciate measurement uncertainties and errors.",
+       "skill": true
+      },
+      {
+       "id": "U3.7",
+       "short": "Commenting on a method",
+       "text": "Comment on the method for an experiment.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U3.C",
+     "title": "Numeracy and the application of mathematical concepts in a practical context",
+     "points": [
+      {
+       "id": "U3.8",
+       "short": "Plotting & interpreting graphs",
+       "text": "Plot and interpret graphs.",
+       "skill": true
+      },
+      {
+       "id": "U3.9",
+       "short": "Processing & analysing data",
+       "text": "Process and analyse data using appropriate mathematical skills.",
+       "skill": true
+      },
+      {
+       "id": "U3.10",
+       "short": "Significant figures",
+       "text": "Use appropriate numbers of significant figures based on the experimental data.",
+       "skill": true
+      },
+      {
+       "id": "U3.11",
+       "short": "Accuracy & precision",
+       "text": "Consider the accuracy and precision of data.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U3.D",
+     "title": "Use of apparatus and equipment",
+     "points": [
+      {
+       "id": "U3.12",
+       "short": "Choosing apparatus",
+       "text": "Recognise a range of laboratory apparatus and select appropriate apparatus for a particular scenario.",
+       "skill": true
+      },
+      {
+       "id": "U3.13",
+       "short": "Using apparatus & techniques",
+       "text": "Understand how to use a range of apparatus and techniques appropriate to the knowledge and understanding included in this specification.",
+       "skill": true
+      },
+      {
+       "id": "U3.14",
+       "short": "Range & resolution",
+       "text": "Consider the range and resolution of apparatus.",
+       "skill": true
+      },
+      {
+       "id": "U3.15",
+       "short": "Health & safety",
+       "text": "Identify health and safety issues and discuss how these may be dealt with.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U3.E",
+     "title": "Questions may require students to",
+     "points": [
+      {
+       "id": "U3.16",
+       "short": "Tests for ions & gases",
+       "text": "Recall and/or interpret observations relating to tests for ions and gases in Units 1 and 2.",
+       "skill": true
+      },
+      {
+       "id": "U3.17",
+       "short": "Tests for functional groups",
+       "text": "Recall and/or interpret observations relating to tests for organic functional groups in Units 1 and 2.",
+       "skill": true
+      },
+      {
+       "id": "U3.18",
+       "short": "Quantitative experiments",
+       "text": "Manipulate data and comment on experimental methods and techniques for a range of experiments involving measurements in Units 1 and 2, including molar mass calculations, titrations, thermochemical investigations and simple kinetics experiments.",
+       "skill": true
+      },
+      {
+       "id": "U3.19",
+       "short": "Preparations",
+       "text": "Comment on experimental methods and techniques in the preparation of inorganic or organic compounds in Units 1 and 2.",
+       "skill": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WCH14",
+   "title": "Rates, Equilibria and Further Organic Chemistry",
+   "groups": [
+    {
+     "id": "11",
+     "title": "Kinetics",
+     "points": [
+      {
+       "id": "11.1",
+       "short": "Rate equations & orders",
+       "text": "Understand the terms: (i) rate of reaction (ii) rate equation, rate = k[A]ᵐ[B]ⁿ where m and n are 0, 1 or 2 (iii) order with respect to a substance in a rate equation (iv) overall order of a reaction (v) rate constant (vi) half-life (vii) rate-determining step (viii) activation energy (ix) heterogeneous and homogeneous catalyst"
+      },
+      {
+       "id": "11.2",
+       "short": "Half-life",
+       "text": "Be able to calculate the half-life of a reaction, using data from a suitable graph, and identify a reaction with a constant half-life as being first order"
+      },
+      {
+       "id": "11.3",
+       "short": "Techniques for rate data",
+       "text": "Be able to select and justify a suitable experimental technique to obtain rate data for a given reaction, including: (i) titration (ii) colorimetry (iii) mass change (iv) volume of gas evolved (v) other suitable technique(s) for a given reaction"
+      },
+      {
+       "id": "11.4",
+       "short": "Initial-rate & continuous methods",
+       "text": "Understand experiments that can be used to investigate reaction rates by: (i) an initial-rate method, carrying out separate experiments where different initial concentrations of one reagent are used A ‘clock reaction’ is an acceptable approximation of this method. (ii) a continuous monitoring method to generate data to enable concentration-time or volume-time graphs to be plotted"
+      },
+      {
+       "id": "11.5",
+       "short": "Deducing orders",
+       "text": "Be able to deduce the order (0, 1 or 2) with respect to a substance in a rate equation, using data from: (i) a concentration-time graph (ii) a rate-concentration graph (iii) an initial-rate method"
+      },
+      {
+       "id": "11.6",
+       "short": "Iodination of propanone & hydrolysis",
+       "text": "Understand how to: (i) obtain data to calculate the order with respect to the reactants (and the hydrogen ion) in the acid-catalysed iodination of propanone (ii) use these data to make predictions about species involved in the rate-determining step (iii) deduce a possible mechanism for the reaction"
+      },
+      {
+       "id": "11.7",
+       "short": "Rate-determining step",
+       "text": "Be able to deduce the rate-determining step from a rate equation and vice versa"
+      },
+      {
+       "id": "11.8",
+       "short": "Mechanism from rate equation",
+       "text": "Be able to deduce a reaction mechanism, using knowledge of the rate equation and the stoichiometric equation for a reaction"
+      },
+      {
+       "id": "11.9",
+       "short": "Rate equations & SN1/SN2",
+       "text": "Understand that knowledge of the rate equations for the hydrolysis of halogenoalkanes can be used to provide evidence for SN1 and SN2 mechanisms for tertiary and primary halogenoalkane hydrolysis"
+      },
+      {
+       "id": "11.10",
+       "short": "Activation energy & Arrhenius",
+       "text": "Be able to use calculations and graphical methods to find the activation energy for a reaction from experimental data The Arrhenius equation will be given if needed."
+      },
+      {
+       "id": "11.11",
+       "short": "Heterogeneous catalysts",
+       "text": "Understand the use of a solid (heterogeneous) catalyst for industrial reactions, in the gas phase, in terms of providing a surface for the reaction"
+      },
+      {
+       "id": "11.12",
+       "short": "CP9: Iodine–propanone & clock reaction",
+       "text": "CORE PRACTICALS 9a and 9b Following the rate of the iodine-propanone reaction by a titrimetric method and investigating a ‘clock reaction’ (Harcourt-Esson, iodine clock)."
+      },
+      {
+       "id": "11.13",
+       "short": "CP10: Activation energy",
+       "text": "CORE PRACTICAL 10 Finding the activation energy of a reaction."
+      }
+     ]
+    },
+    {
+     "id": "12A",
+     "title": "Entropy and Energetics: Entropy",
+     "points": [
+      {
+       "id": "12.1",
+       "short": "Spontaneous endothermic reactions",
+       "text": "Understand that, since endothermic reactions can occur spontaneously at room temperature, enthalpy changes alone do not control whether reactions occur"
+      },
+      {
+       "id": "12.2",
+       "short": "Entropy & disorder",
+       "text": "Understand entropy as a measure of disorder of a system in terms of the random dispersal of molecules and of energy quanta between molecules"
+      },
+      {
+       "id": "12.3",
+       "short": "Entropy of substances",
+       "text": "Understand that the entropy of a substance increases with temperature, that entropy increases as solid → liquid → gas and that perfect crystals at zero kelvin have zero entropy"
+      },
+      {
+       "id": "12.4",
+       "short": "Direction of change & total entropy",
+       "text": "Be able to interpret the natural direction of change as being in the direction of increasing total entropy (positive entropy change), including gases spread spontaneously through a room"
+      },
+      {
+       "id": "12.5",
+       "short": "Entropy changes in processes",
+       "text": "Understand why entropy changes occur during: (i) changes of state (ii) dissolving of a solid ionic lattice (iii) reactions in which there is a change in the number of moles from reactants to products"
+      },
+      {
+       "id": "12.6",
+       "short": "ΔS total = ΔS system + ΔS surroundings",
+       "text": "Understand that the total entropy change of any reaction is the sum of the entropy change of the system and the entropy change of the surroundings, summarised by the expression: ΔS(total) = ΔS(system) + ΔS(surroundings)"
+      },
+      {
+       "id": "12.7",
+       "short": "Calculating ΔS system",
+       "text": "Be able to calculate the entropy change of the system for a reaction, ΔS(system), given the entropies of the reactants and products"
+      },
+      {
+       "id": "12.8",
+       "short": "ΔS surroundings = −ΔH/T",
+       "text": "Be able to calculate the entropy change in the surroundings, and hence ΔS(total), using the expression ΔS(surroundings) = −ΔH/T"
+      },
+      {
+       "id": "12.9",
+       "short": "Feasibility of reactions",
+       "text": "Understand that the feasibility of a reaction depends on: (i) the balance between ΔS(system) and ΔS(surroundings), so that even endothermic reactions can occur spontaneously at room temperature (ii) temperature, as higher temperatures decrease the magnitude of ΔS(surroundings) so its contribution to ΔS(total) is less Students should be able to calculate the temperature at which a reaction is feasible. Students may also use ΔG = ΔH - TΔS(system) in answers, although this approach is not a requirement of the specification."
+      },
+      {
+       "id": "12.10",
+       "short": "Positive ΔS total",
+       "text": "Understand that reactions can occur as long as ΔS(total) is positive even if one of the other entropy changes is negative"
+      },
+      {
+       "id": "12.11",
+       "short": "Thermodynamic vs kinetic stability",
+       "text": "Understand and distinguish between the concepts of thermodynamic stability and kinetic stability"
+      }
+     ]
+    },
+    {
+     "id": "12B",
+     "title": "Entropy and Energetics: Lattice energy",
+     "points": [
+      {
+       "id": "12.12",
+       "short": "Atomisation, electron affinity, lattice energy",
+       "text": "Be able to define the terms: (i) standard enthalpy change of atomisation, ΔatH (ii) electron affinity (iii) lattice energy (as the exothermic process for the formation of one mole of an ionic solid from its gaseous ions)"
+      },
+      {
+       "id": "12.13",
+       "short": "Born–Haber cycles",
+       "text": "Be able to construct Born-Haber cycles and carry out related calculations"
+      },
+      {
+       "id": "12.14",
+       "short": "Experimental vs theoretical lattice energy",
+       "text": "Understand that a comparison of the experimental lattice energy value (from a Born-Haber cycle) with the theoretical value (obtained from electrostatic theory) in a particular compound indicates the degree of covalent bonding"
+      },
+      {
+       "id": "12.15",
+       "short": "Polarisation & covalent character",
+       "text": "Understand that polarisation of anions by cations leads to some covalency in an ionic bond, based on evidence from the Born-Haber cycle"
+      },
+      {
+       "id": "12.16",
+       "short": "Enthalpy of solution & hydration",
+       "text": "Be able to define the terms ‘enthalpy change of solution, ΔsolH’ and ‘enthalpy change of hydration, ΔhydH of an ion’"
+      },
+      {
+       "id": "12.17",
+       "short": "Enthalpy of solution from cycles",
+       "text": "Be able to use energy cycles and energy level diagrams to calculate the enthalpy change of solution of an ionic compound, using enthalpy change of hydration and lattice energy"
+      },
+      {
+       "id": "12.18",
+       "short": "Ion size & charge: hydration, lattice",
+       "text": "Understand the effect of ionic charge and ionic radius on the values of enthalpy change of hydration and the lattice energy of an ionic compound"
+      },
+      {
+       "id": "12.19",
+       "short": "Solubility from entropy & enthalpy",
+       "text": "Be able to use entropy and enthalpy changes of solution values to predict the solubility of ionic compounds and discuss trends in the solubility of ionic compounds covered in Unit 2"
+      }
+     ]
+    },
+    {
+     "id": "13",
+     "title": "Chemical Equilibria",
+     "points": [
+      {
+       "id": "13.1",
+       "short": "Kc expressions",
+       "text": "Be able to deduce an expression for Kc , for homogeneous and heterogeneous systems, in terms of equilibrium concentrations"
+      },
+      {
+       "id": "13.2",
+       "short": "Kp expressions",
+       "text": "Be able to deduce an expression for Kp for homogeneous and heterogeneous systems, in terms of equilibrium partial pressures in atm"
+      },
+      {
+       "id": "13.3",
+       "short": "Calculating Kc & Kp",
+       "text": "Be able to calculate a value, with units where appropriate, for the equilibrium constants (Kc and Kp) for homogeneous and heterogeneous reactions, from experimental data"
+      },
+      {
+       "id": "13.4",
+       "short": "Factors affecting equilibrium",
+       "text": "Understand how, if at all, a change in temperature, pressure or the presence of a catalyst affects the equilibrium composition in a homogeneous or heterogeneous system"
+      },
+      {
+       "id": "13.5",
+       "short": "What doesn't change K",
+       "text": "Understand that the value of the equilibrium constant is not affected by changes in concentration or pressure or by the addition of a catalyst"
+      },
+      {
+       "id": "13.6",
+       "short": "Temperature & K",
+       "text": "Know the effect of changing the temperature on the equilibrium constant (Kc and Kp) for both exothermic and endothermic reactions"
+      },
+      {
+       "id": "13.7",
+       "short": "Temperature, K & position",
+       "text": "Understand that the effect of temperature on the position of equilibrium is explained using a change in the value of the equilibrium constant"
+      },
+      {
+       "id": "13.8",
+       "short": "ΔS total, K & temperature",
+       "text": "Understand the effect of a change in temperature on: (i) the value of ΔS(total) (ii) the magnitude of the equilibrium constant, since ΔS(total) = R ln K"
+      },
+      {
+       "id": "13.9",
+       "short": "K & extent of reaction",
+       "text": "Be able to apply knowledge of the value of equilibrium constants to predict the extent to which a reaction takes place"
+      }
+     ]
+    },
+    {
+     "id": "14",
+     "title": "Acid-base Equilibria",
+     "points": [
+      {
+       "id": "14.1",
+       "short": "Brønsted–Lowry acids & bases",
+       "text": "Understand that a Brønsted–Lowry acid is a proton donor and a Brønsted–Lowry base is a proton acceptor and that acid-base reactions involve proton transfer"
+      },
+      {
+       "id": "14.2",
+       "short": "Conjugate acid–base pairs",
+       "text": "Be able to identify Brønsted–Lowry conjugate acid-base pairs"
+      },
+      {
+       "id": "14.3",
+       "short": "Definition of pH",
+       "text": "Be able to define the term ‘pH’"
+      },
+      {
+       "id": "14.4",
+       "short": "pH from [H⁺]",
+       "text": "Be able to calculate pH from hydrogen ion concentration"
+      },
+      {
+       "id": "14.5",
+       "short": "[H⁺] from pH",
+       "text": "Be able to calculate the concentration of hydrogen ions in a solution, in mol dm⁻³, from its pH, using the expression [H⁺] = 10⁻ᵖᴴ"
+      },
+      {
+       "id": "14.6",
+       "short": "Strong vs weak acids",
+       "text": "Understand the difference between a strong acid and a weak acid in terms of the degree of dissociation"
+      },
+      {
+       "id": "14.7",
+       "short": "pH of a strong acid",
+       "text": "Be able to calculate the pH of a strong acid"
+      },
+      {
+       "id": "14.8",
+       "short": "Ka expression",
+       "text": "Be able to deduce the expression for the acid dissociation constant, Ka, for a weak acid"
+      },
+      {
+       "id": "14.9",
+       "short": "pH of a weak acid",
+       "text": "Be able to calculate the pH of a weak acid from Ka or pKa values, making relevant assumptions Students will not be expected to solve quadratic equations."
+      },
+      {
+       "id": "14.10",
+       "short": "Ionic product of water, Kw",
+       "text": "Be able to define the ionic product of water, Kw"
+      },
+      {
+       "id": "14.11",
+       "short": "pH of a strong base",
+       "text": "Be able to calculate the pH of a strong base from its concentration, using Kw or pKw"
+      },
+      {
+       "id": "14.12",
+       "short": "pKa & pKw",
+       "text": "Be able to define the terms ‘pKa’ and ‘pKw’"
+      },
+      {
+       "id": "14.13",
+       "short": "pH experiments",
+       "text": "Be able to analyse data from the following experiments: (i) measuring the pH of a variety of substances, including equimolar solutions of strong and weak acids, strong and weak bases, and salts (ii) comparing the pH of a strong and weak acid after dilution 10, 100 and 1000 times"
+      },
+      {
+       "id": "14.14",
+       "short": "Ka from experimental data",
+       "text": "Be able to calculate Ka for a weak acid from experimental data given the pH of a solution containing a known mass of acid"
+      },
+      {
+       "id": "14.15",
+       "short": "Titration curves",
+       "text": "Be able to draw and interpret titration curves, using all combinations of strong and weak monoprotic and diprotic acids with bases, and apply these principles to diprotic acids and bases"
+      },
+      {
+       "id": "14.16",
+       "short": "Choosing an indicator",
+       "text": "Be able to select a suitable indicator for a titration, using a titration curve and appropriate data"
+      },
+      {
+       "id": "14.17",
+       "short": "Buffer solutions",
+       "text": "Know what is meant by the term ‘buffer solution’"
+      },
+      {
+       "id": "14.18",
+       "short": "Buffer action",
+       "text": "Understand the action of a buffer solution"
+      },
+      {
+       "id": "14.19",
+       "short": "pH of a buffer",
+       "text": "Be able to calculate the pH of a buffer solution given appropriate data"
+      },
+      {
+       "id": "14.20",
+       "short": "Preparing a buffer",
+       "text": "Be able to calculate the concentrations of solutions required to prepare a buffer solution of a given pH"
+      },
+      {
+       "id": "14.21",
+       "short": "Buffers on titration curves",
+       "text": "Understand how to use a weak acid-strong base or strong acid-weak base titration curve to: (i) demonstrate buffer action (ii) determine Ka from the pH at the point where half the acid is neutralised/ equivalence point"
+      },
+      {
+       "id": "14.22",
+       "short": "Buffers in biology & food",
+       "text": "Understand the importance of buffer solutions in biological environments: (i) buffers in cells and in blood (H₂CO₃/HCO₃⁻) (ii) in foods to prevent deterioration due to pH change (caused by bacterial or fungal activity)"
+      },
+      {
+       "id": "14.23",
+       "short": "CP11: Ka of a weak acid",
+       "text": "CORE PRACTICAL 11 Finding the Ka value for a weak acid."
+      }
+     ]
+    },
+    {
+     "id": "15A",
+     "title": "Organic Chemistry: Carbonyls, Carboxylic Acids and Chirality: Chirality",
+     "points": [
+      {
+       "id": "15.1",
+       "short": "Optical isomerism",
+       "text": "Know that optical isomerism is a result of chirality in molecules with a single chiral centre"
+      },
+      {
+       "id": "15.2",
+       "short": "Chiral centres & enantiomers",
+       "text": "Understand that optical isomerism results from chiral centre(s) in a molecule with asymmetric carbon atom(s) and that optical isomers (enantiomers) are object and non-superimposable mirror images and be able to draw 3D diagrams of these optical isomers"
+      },
+      {
+       "id": "15.3",
+       "short": "Optical activity",
+       "text": "Know that optical activity is the ability of a single optical isomer to rotate the plane of polarisation of plane-polarised monochromatic light in molecules containing a single chiral centre"
+      },
+      {
+       "id": "15.4",
+       "short": "Racemic mixtures",
+       "text": "Know what is meant by the term ‘racemic mixture’"
+      },
+      {
+       "id": "15.5",
+       "short": "Optical activity & mechanisms",
+       "text": "Be able to use data on optical activity of reactants and products as evidence for SN1 and SN2 mechanisms and addition to carbonyl compounds"
+      }
+     ]
+    },
+    {
+     "id": "15B",
+     "title": "Organic Chemistry: Carbonyls, Carboxylic Acids and Chirality: Carbonyl compounds",
+     "points": [
+      {
+       "id": "15.6",
+       "short": "Naming aldehydes & ketones",
+       "text": "Understand the nomenclature of aldehydes and ketones and be able to draw their structural, displayed and skeletal formulae"
+      },
+      {
+       "id": "15.7",
+       "short": "Properties of aldehydes & ketones",
+       "text": "Understand that aldehydes and ketones: (i) do not form intermolecular hydrogen bonds and this affects their physical properties (ii) can form hydrogen bonds with water and this affects their solubility"
+      },
+      {
+       "id": "15.8",
+       "short": "Reactions of carbonyls",
+       "text": "Understand the reactions of carbonyl compounds with: (i) Fehling’s or Benedict’s solution, Tollens’ reagent and acidified dichromate(VI) ions In equations, the oxidising agent can be represented as [O]. (ii) lithium tetrahydridoaluminate(III) (lithium aluminium hydride) in dry ether (ethoxyethane) In equations, the reducing agent can be represented by [H]. (iii) HCN, in the presence of KCN, as a nucleophilic addition reaction, using curly arrows, relevant lone pairs, dipoles and evidence of optical activity to show the mechanism (iv) 2,4-dinitrophenylhydrazine (2,4-DNPH), as a qualitative test for the presence of a carbonyl group and to identify a carbonyl compound given data of the melting temperatures of derivatives The equation for this reaction is not required. (v) iodine in the presence of alkali (the iodoform test)"
+      }
+     ]
+    },
+    {
+     "id": "15C",
+     "title": "Organic Chemistry: Carbonyls, Carboxylic Acids and Chirality: Carboxylic acids",
+     "points": [
+      {
+       "id": "15.9",
+       "short": "Naming carboxylic acids",
+       "text": "Understand the nomenclature of carboxylic acids and be able to draw their structural, displayed and skeletal formulae"
+      },
+      {
+       "id": "15.10",
+       "short": "Properties of carboxylic acids",
+       "text": "Understand that hydrogen bonding affects the physical properties of carboxylic acids, in relation to their boiling temperatures and solubility"
+      },
+      {
+       "id": "15.11",
+       "short": "Preparing carboxylic acids",
+       "text": "Understand that carboxylic acids can be prepared by the oxidation of alcohols or aldehydes and the hydrolysis of nitriles"
+      },
+      {
+       "id": "15.12",
+       "short": "Reactions of carboxylic acids",
+       "text": "Understand the reactions of carboxylic acids with: (i) lithium tetrahydridoaluminate(III) (lithium aluminium hydride) in dry ether (ethoxyethane) (ii) bases to produce salts (iii) phosphorus(V) chloride (phosphorus pentachloride) (iv) alcohols in the presence of an acid catalyst"
+      }
+     ]
+    },
+    {
+     "id": "15D",
+     "title": "Organic Chemistry: Carbonyls, Carboxylic Acids and Chirality: Carboxylic acid derivatives",
+     "points": [
+      {
+       "id": "15.13",
+       "short": "Naming acyl chlorides & esters",
+       "text": "Understand the nomenclature of acyl chlorides and esters and be able to draw their structural, displayed and skeletal formulae"
+      },
+      {
+       "id": "15.14",
+       "short": "Reactions of acyl chlorides",
+       "text": "Understand the reactions of acyl chlorides with: (i) water (ii) alcohols (iii) concentrated ammonia (iv) amines"
+      },
+      {
+       "id": "15.15",
+       "short": "Hydrolysis of esters",
+       "text": "Understand the hydrolysis reactions of esters, in acidic and alkaline solution"
+      },
+      {
+       "id": "15.16",
+       "short": "Polyesters",
+       "text": "Understand how polyesters, such as terylene, are formed by condensation polymerisation reactions."
+      }
+     ]
+    },
+    {
+     "id": "15E",
+     "title": "Organic Chemistry: Carbonyls, Carboxylic Acids and Chirality: Spectroscopy and chromatography",
+     "points": [
+      {
+       "id": "15.17",
+       "short": "High-resolution mass spectra",
+       "text": "Be able to use data from mass spectra to: (i) suggest possible structures of a simple organic compound given accurate relative molecular masses (ii) calculate the accurate relative molecular mass of a compound, given accurate relative atomic masses to four decimal places"
+      },
+      {
+       "id": "15.18",
+       "short": "¹³C NMR",
+       "text": "Understand that carbon-13, (¹³C) NMR spectroscopy provides information about the positions of ¹³C atoms in a molecule"
+      },
+      {
+       "id": "15.19",
+       "short": "Interpreting ¹³C NMR",
+       "text": "Be able to use data from ¹³C NMR spectroscopy to: (i) predict the different environments for carbon atoms present in a molecule, given values of chemical shift, δ (ii) justify the number of peaks present in a ¹³C NMR spectrum in terms of the number of carbon atoms in different environments"
+      },
+      {
+       "id": "15.20",
+       "short": "Proton NMR",
+       "text": "Be able to use both low and high resolution proton NMR spectroscopy to: (i) predict the different types of proton present in a molecule, given values of chemical shift, δ (ii) relate relative peak areas, or ratio number of protons, to the relative numbers of ¹H atoms in different environments (iii) deduce the splitting patterns of adjacent, non-equivalent protons using the (n+1) rule and hence suggest the possible structures for a molecule (iv) predict the chemical shifts and splitting patterns of the ¹H atoms in a given molecule"
+      },
+      {
+       "id": "15.21",
+       "short": "Chromatography principles",
+       "text": "Know that chromatography separates components of a mixture using a mobile phase and a stationary phase"
+      },
+      {
+       "id": "15.22",
+       "short": "Rf values (paper & TLC)",
+       "text": "Be able to calculate Rf values from one-way chromatograms in paper and thin-layer chromatography (TLC) and understand reasons for differences in Rf values"
+      },
+      {
+       "id": "15.23",
+       "short": "HPLC & GC",
+       "text": "Know that high-performance liquid chromatography, HPLC, and gas chromatography, GC, are types of column chromatography that separate substances because of different retention times in the column and may be used in conjunction with mass spectrometry, in applications such as forensics or drug testing in sport"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WCH15",
+   "title": "Transition Metals and Organic Nitrogen Chemistry",
+   "groups": [
+    {
+     "id": "16",
+     "title": "Redox Equilibria",
+     "points": [
+      {
+       "id": "16.1",
+       "short": "Redox in s-, p- & d-block",
+       "text": "Understand the terms ‘oxidation’ and ‘reduction’ in terms of electron transfer and changes in oxidation number, applied to s-, p- and d-block elements"
+      },
+      {
+       "id": "16.2",
+       "short": "Standard electrode potential",
+       "text": "Know what is meant by the term ‘standard electrode potential’, E⦵"
+      },
+      {
+       "id": "16.3",
+       "short": "Standard conditions for E°",
+       "text": "Know that the standard electrode potential, E⦵, is measured in conditions of: (i) 298 K temperature (ii) 100 kPa pressure of gases (iii) 1.00 mol dm⁻³ concentration of ions"
+      },
+      {
+       "id": "16.4",
+       "short": "Standard hydrogen electrode",
+       "text": "Know the features of the standard hydrogen electrode and understand why a reference electrode is necessary"
+      },
+      {
+       "id": "16.5",
+       "short": "Measuring electrode potentials",
+       "text": "Understand that different methods are used to measure standard electrode potentials of: (i) metals or non-metals in contact with their ions in aqueous solution (ii) ions of the same element with different oxidation numbers"
+      },
+      {
+       "id": "16.6",
+       "short": "CP12: Electrochemical cells",
+       "text": "CORE PRACTICAL 12 Investigating some electrochemical cells."
+      },
+      {
+       "id": "16.7",
+       "short": "Calculating E°cell",
+       "text": "Be able to calculate a standard emf, E⦵(cell) , by combining two standard electrode potentials"
+      },
+      {
+       "id": "16.8",
+       "short": "Cell diagrams",
+       "text": "Be able to write cell diagrams using the conventional representation of half-cells"
+      },
+      {
+       "id": "16.9",
+       "short": "Conditions & electrode potential",
+       "text": "Understand the importance of the conditions when measuring an electrode potential, E"
+      },
+      {
+       "id": "16.10",
+       "short": "Feasibility from E°",
+       "text": "Be able to use standard electrode potentials to predict the thermodynamic feasibility of a reaction"
+      },
+      {
+       "id": "16.11",
+       "short": "E°cell, ΔS total & ln K",
+       "text": "Understand that E⦵(cell) is directly proportional to the total entropy change and to lnK for a reaction"
+      },
+      {
+       "id": "16.12",
+       "short": "Limits of E° predictions",
+       "text": "Understand the limitations of predictions made using standard electrode potentials, in terms of kinetic stability of systems and departure from standard conditions"
+      },
+      {
+       "id": "16.13",
+       "short": "Electrochemical series",
+       "text": "Know that standard electrode potentials are sometimes referred to as standard reduction potentials and can be listed as an electrochemical series"
+      },
+      {
+       "id": "16.14",
+       "short": "Feasibility of disproportionation",
+       "text": "Understand how standard electrode potentials can be used to predict the thermodynamic feasibility of disproportionation reactions"
+      },
+      {
+       "id": "16.15",
+       "short": "Redox titration calculations",
+       "text": "Be able to carry out both structured and unstructured titration calculations involving redox reactions, including iron(II) ions and potassium manganate(VII) and sodium thiosulfate and iodine"
+      },
+      {
+       "id": "16.16",
+       "short": "Measurement uncertainty",
+       "text": "Be able to discuss the uncertainty of measurements and their implications for the validity of the final results"
+      },
+      {
+       "id": "16.17",
+       "short": "CP13: Redox titrations",
+       "text": "CORE PRACTICALS 13a and 13b Carry out redox titrations with both: (i) iron(II) ions and potassium manganate(VII) (ii) sodium thiosulfate and iodine"
+      },
+      {
+       "id": "16.18",
+       "short": "Fuel cells",
+       "text": "Understand that fuel cells use the energy released on the reaction of a fuel with oxygen to generate a voltage Knowledge that methanol and other hydrogen-rich fuels are used in fuel cells is expected."
+      },
+      {
+       "id": "16.19",
+       "short": "Hydrogen–oxygen fuel cell",
+       "text": "Know the electrode reactions that occur in a hydrogen-oxygen fuel cell Knowledge of hydrogen-oxygen fuel cells with both acidic and alkaline electrolyte is expected."
+      }
+     ]
+    },
+    {
+     "id": "17",
+     "title": "Transition Metals and their Chemistry",
+     "points": [
+      {
+       "id": "17.1",
+       "short": "Transition metals",
+       "text": "Know that transition metals are d-block elements that form one or more stable ions with incompletely-filled d-orbitals"
+      },
+      {
+       "id": "17.2",
+       "short": "d-block electronic configurations",
+       "text": "Be able to deduce the electronic configurations of atoms and ions of the d-block elements of Period 4 (Sc-Zn) given their atomic number and charge (if any)"
+      },
+      {
+       "id": "17.3",
+       "short": "Variable oxidation number",
+       "text": "Understand why transition metals show variable oxidation number"
+      },
+      {
+       "id": "17.4",
+       "short": "Ligands",
+       "text": "Know what is meant by the term ‘ligand’"
+      },
+      {
+       "id": "17.5",
+       "short": "Dative covalent bonds",
+       "text": "Understand that dative (coordinate) covalent bonding is involved in the formation of complex ions"
+      },
+      {
+       "id": "17.6",
+       "short": "Complex ions",
+       "text": "Know that a complex ion is a central metal ion surrounded by ligands"
+      },
+      {
+       "id": "17.7",
+       "short": "Coloured ions",
+       "text": "Know that aqueous solutions of transition metal ions are usually coloured"
+      },
+      {
+       "id": "17.8",
+       "short": "Colour & d-orbital splitting",
+       "text": "Understand that the colour of aqueous ions, and other complex ions, is a consequence of the splitting of the energy levels of the d-orbitals by ligands"
+      },
+      {
+       "id": "17.9",
+       "short": "Colourless ions",
+       "text": "Understand why there is a lack of colour in some aqueous ions and other complex ions"
+      },
+      {
+       "id": "17.10",
+       "short": "Coordination number",
+       "text": "Understand the meaning of the term ‘coordination number’"
+      },
+      {
+       "id": "17.11",
+       "short": "Causes of colour change",
+       "text": "Understand that colour changes in transition metal ions may arise as a result of changes in: (i) oxidation number of the ion (ii) ligand (iii) coordination number of the complex"
+      },
+      {
+       "id": "17.12",
+       "short": "Monodentate ligands",
+       "text": "Understand that H₂O, OH⁻ and NH₃ act as monodentate ligands"
+      },
+      {
+       "id": "17.13",
+       "short": "Octahedral complexes",
+       "text": "Understand why complexes with six-fold coordination have an octahedral shape, such as those formed by metal ions with H₂O, OH⁻ and NH₃ as ligands"
+      },
+      {
+       "id": "17.14",
+       "short": "Tetrahedral complexes",
+       "text": "Know that transition metal ions may form tetrahedral complexes with relatively large ions such as Cl⁻"
+      },
+      {
+       "id": "17.15",
+       "short": "Square planar & cis-platin",
+       "text": "Know that square planar complexes are also formed by transition metal ions and that cis-platin is an example of such a complex which is used in cancer treatment where it is supplied as a single isomer and not in a mixture with the trans form"
+      },
+      {
+       "id": "17.16",
+       "short": "Bidentate & hexadentate ligands",
+       "text": "Understand the terms ‘bidentate’ and ‘hexadentate’ in relation to ligands, and be able to identify examples such as NH₂CH₂CH₂NH₂ and EDTA⁴⁻"
+      },
+      {
+       "id": "17.17",
+       "short": "Haemoglobin",
+       "text": "Know that haemoglobin is an iron(II) complex containing a polydentate ligand and that ligand exchange occurs when an oxygen molecule bound to haemoglobin is replaced by a carbon monoxide molecule The structure of the haem group will not be assessed."
+      },
+      {
+       "id": "17.18",
+       "short": "Vanadium oxidation states' colours",
+       "text": "Know the colours of the oxidation states of vanadium (+5, +4, +3 and +2) in its compounds"
+      },
+      {
+       "id": "17.19",
+       "short": "Vanadium redox",
+       "text": "Understand redox reactions for the interconversion of the oxidation states of vanadium (+5, +4, +3 and +2), in terms of the relevant E⦵ values"
+      },
+      {
+       "id": "17.20",
+       "short": "Dichromate(VI) reduction & chromium",
+       "text": "Understand, in terms of the relevant E⦵ values, that the dichromate(VI) ion, Cr₂O₇²⁻: (i) can be reduced to Cr³⁺ and Cr²⁺ ions using zinc in acidic conditions (ii) can be produced by the oxidation of Cr³⁺ ions using hydrogen peroxide in alkaline conditions (followed by acidification)"
+      },
+      {
+       "id": "17.21",
+       "short": "Dichromate–chromate equilibrium",
+       "text": "Know that the dichromate(VI) ion, Cr₂O₇²⁻, can be converted into chromate(VI) ions as a result of the equilibrium Cr₂O₇²⁻ + H₂O ⇌ 2CrO₄²⁻ + 2H⁺"
+      },
+      {
+       "id": "17.22",
+       "short": "Reactions of metal aqua ions",
+       "text": "Be able to record observations and write suitable equations for the reactions of Cr³⁺(aq), Mn²⁺(aq), Fe²⁺(aq), Fe³⁺(aq), Co²⁺(aq), Ni²⁺(aq), Cu²⁺(aq) and Zn²⁺(aq) with aqueous sodium hydroxide and aqueous ammonia, including in excess"
+      },
+      {
+       "id": "17.23",
+       "short": "Amphoterism & ligand exchange equations",
+       "text": "Be able to write ionic equations to show the meaning of amphoteric behaviour, deprotonation and ligand exchange in the reactions in 17.22"
+      },
+      {
+       "id": "17.24",
+       "short": "Ligand exchange & colour",
+       "text": "Understand that ligand exchange, and an accompanying colour change, occurs in the formation of: (i) [Cu(NH₃)₄(H₂O)₂]²⁺ from [Cu(H₂O)₆]²⁺ via Cu(OH)₂(H₂O)₄ (ii) [CuCl₄]²⁻ from [Cu(H₂O)₆]²⁺ (iii) [CoCl₄]²⁻ from [Co(H₂O)₆]²⁺"
+      },
+      {
+       "id": "17.25",
+       "short": "Chelate effect & entropy",
+       "text": "Understand, in terms of the positive increase in ΔS(system), that the substitution of a monodentate ligand by a bidentate or hexadentate ligand leads to a more stable complex ion"
+      },
+      {
+       "id": "17.26",
+       "short": "Transition metal catalysts",
+       "text": "Know that transition metals and their compounds can act as heterogeneous and homogeneous catalysts"
+      },
+      {
+       "id": "17.27",
+       "short": "Heterogeneous catalysis",
+       "text": "Know that a heterogeneous catalyst is in a different phase from the reactants and that the reaction occurs at the surface of the catalyst"
+      },
+      {
+       "id": "17.28",
+       "short": "V₂O₅ in the contact process",
+       "text": "Understand, in terms of oxidation number, how V₂O₅ acts as a catalyst in the contact process"
+      },
+      {
+       "id": "17.29",
+       "short": "Catalytic converters",
+       "text": "Understand how a catalytic converter decreases carbon monoxide and nitrogen monoxide emissions from internal combustion engines by: (i) adsorption of CO and NO molecules onto the surface of the catalyst, resulting in the weakening of bonds and chemical reaction (ii) desorption of CO₂ and N₂ product molecules from the surface of the catalyst"
+      },
+      {
+       "id": "17.30",
+       "short": "Homogeneous catalysis",
+       "text": "Know that a homogeneous catalyst is in the same phase as the reactants and appreciate that the catalysed reaction will proceed via an intermediate species"
+      },
+      {
+       "id": "17.31",
+       "short": "Fe²⁺ catalysing I⁻ + S₂O₈²⁻",
+       "text": "Understand the role of Fe²⁺ ions in catalysing the reaction between I⁻ and S₂O₈²⁻ ions"
+      },
+      {
+       "id": "17.32",
+       "short": "Mn²⁺ autocatalysis",
+       "text": "Know the role of Mn²⁺ ions in autocatalysing the reaction between MnO₄⁻ and C₂O₄²⁻ ions"
+      },
+      {
+       "id": "17.33",
+       "short": "CP14: Preparing a complex",
+       "text": "CORE PRACTICAL 14 The preparation of a transition metal complex."
+      }
+     ]
+    },
+    {
+     "id": "18",
+     "title": "Organic Chemistry – Arenes",
+     "points": [
+      {
+       "id": "18.1",
+       "short": "Evidence for benzene's structure",
+       "text": "Be able to use thermochemical, X-ray diffraction and infrared data as evidence for the structure and stability of the benzene ring Students may represent the structure of benzene as or as appropriate in equations and mechanisms."
+      },
+      {
+       "id": "18.2",
+       "short": "Delocalised model of benzene",
+       "text": "Understand that the delocalised model for the structure of benzene involves overlap of p-orbitals to form π-bonds"
+      },
+      {
+       "id": "18.3",
+       "short": "Benzene's resistance to bromination",
+       "text": "Understand why benzene is resistant to bromination, compared to alkenes, in terms of delocalisation of π-bonds in benzene compared to the localised electron density of the π-bond in alkenes"
+      },
+      {
+       "id": "18.4",
+       "short": "Reactions of benzene",
+       "text": "Know the following reactions of benzene, limited to: (i) oxygen in air (combustion to form a smoky flame) (ii) bromine, in the presence of a catalyst (iii) a mixture of concentrated nitric and sulfuric acids (iv) fuming sulfuric acid (v) halogenoalkanes and acyl chlorides with aluminium chloride as catalyst (Friedel-Crafts reaction)"
+      },
+      {
+       "id": "18.5",
+       "short": "Electrophilic substitution mechanism",
+       "text": "Understand the mechanism of the electrophilic substitution reactions of benzene in halogenation, nitration and Friedel-Crafts reactions, including the generation of the electrophile"
+      },
+      {
+       "id": "18.6",
+       "short": "Phenol & bromine water",
+       "text": "Understand the reaction of phenol with bromine water and the reasons for the relative ease of this reaction compared to benzene"
+      }
+     ]
+    },
+    {
+     "id": "19",
+     "title": "Organic Nitrogen Compounds: Amines, Amides, Amino Acids and Proteins",
+     "points": [
+      {
+       "id": "19.1",
+       "short": "Naming amines, amides & amino acids",
+       "text": "Understand the nomenclature of amides, amines and amino acids and be able to draw their structural, displayed and skeletal formulae"
+      },
+      {
+       "id": "19.2",
+       "short": "Reactions of amines",
+       "text": "Understand the reactions of primary aliphatic amines (using butylamine as an example) and aromatic amines (using phenylamine as an example) with: (i) water to form an alkaline solution (ii) acids to form salts (iii) halogenoalkanes (iv) ethanoyl chloride (v) copper(II) ions to form a complex ion"
+      },
+      {
+       "id": "19.3",
+       "short": "Amines: solubility & basicity",
+       "text": "Understand that amines are miscible with water as a result of hydrogen bonding, and the reasons for the difference in basicity between ammonia, primary aliphatic amines and primary aromatic amines"
+      },
+      {
+       "id": "19.4",
+       "short": "Preparing aliphatic amines",
+       "text": "Understand, in terms of reagents and general reaction conditions, the preparation of primary aliphatic amines: (i) from halogenoalkanes (ii) by the reduction of nitriles"
+      },
+      {
+       "id": "19.5",
+       "short": "Preparing aromatic amines",
+       "text": "Know the preparation of aromatic amines by the reduction of aromatic nitro-compounds using tin and concentrated hydrochloric acid"
+      },
+      {
+       "id": "19.6",
+       "short": "Diazonium ions & azo dyes",
+       "text": "Be able to describe the reaction of aromatic amines with nitrous acid to form benzenediazonium ions, followed by a coupling reaction with phenol to form a dye"
+      },
+      {
+       "id": "19.7",
+       "short": "Preparing amides",
+       "text": "Understand that amides can be prepared from acyl chlorides"
+      },
+      {
+       "id": "19.8",
+       "short": "Polyamides & poly(ethenol)",
+       "text": "Be able to describe: (i) condensation polymerisation for the formation of polyamides such as nylon and proteins (ii) addition polymerisation, including poly(propenamide) and poly(ethenol)"
+      },
+      {
+       "id": "19.9",
+       "short": "Repeat units of polymers",
+       "text": "Be able to draw the structural formulae of the repeat units of the polymers in 19.8"
+      },
+      {
+       "id": "19.10",
+       "short": "Properties of polyamides & poly(ethenol)",
+       "text": "Be able to comment on the physical properties of polyamides and the solubility in water of the addition polymer poly(ethenol) in terms of hydrogen bonding, including soluble laundry bags or liquid-detergent capsules (liquitabs)"
+      },
+      {
+       "id": "19.11",
+       "short": "Amino acids & chromatography",
+       "text": "Be able to describe experiments to investigate the characteristic behaviour of amino acids limited to: (i) acidity and basicity and the formation of zwitterions (ii) effect of aqueous solutions on plane-polarised monochromatic light (iii) formation of peptide bonds by condensation polymerisation"
+      },
+      {
+       "id": "19.12",
+       "short": "CP15: Inorganic & organic unknowns",
+       "text": "CORE PRACTICAL 15 Analysis of some inorganic and organic unknowns."
+      }
+     ]
+    },
+    {
+     "id": "20",
+     "title": "Organic Synthesis",
+     "points": [
+      {
+       "id": "20.1",
+       "short": "Formulae from analysis data",
+       "text": "Be able to deduce the empirical formulae, molecular formulae and structural formulae from data drawn from combustion analysis, element percentage composition, characteristic reactions of functional groups, infrared spectra, mass spectra and NMR spectra (both ¹³C and proton)"
+      },
+      {
+       "id": "20.2",
+       "short": "Grignard reagents & chain length",
+       "text": "Understand methods of increasing the length of the carbon chain in a molecule by the use of magnesium to form Grignard reagents and the reactions of the latter with carbon dioxide and with carbonyl compounds in dry ether"
+      },
+      {
+       "id": "20.3",
+       "short": "Organic problem solving & synthesis",
+       "text": "Be able to use knowledge of organic chemistry contained given in this specification to solve problems such as: (i) predicting the properties of unfamiliar compounds containing one or more of the functional groups included in the specification and explain these predictions (ii) planning reaction schemes of up to four steps, recalling familiar reactions and using unfamiliar reactions given sufficient information (iii) selecting suitable practical procedures for carrying out reactions involving compounds with functional groups included in this specification (iv) identifying appropriate control measures to reduce risk based on data of hazards"
+      },
+      {
+       "id": "20.4",
+       "short": "CP16: Preparing aspirin",
+       "text": "CORE PRACTICAL 16 The preparation of aspirin."
+      },
+      {
+       "id": "20.5",
+       "short": "Preparing & purifying organic compounds",
+       "text": "Understand the following techniques used in the preparation and purification of organic compounds: (i) refluxing (ii) purification by washing, including with water and sodium carbonate solution (iii) solvent extraction (iv) recrystallisation (v) drying (vi) distillation (vii) steam distillation (viii) melting temperature determination (ix) boiling temperature determination"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WCH16",
+   "title": "Practical Skills in Chemistry II",
+   "groups": [
+    {
+     "id": "U6.A",
+     "title": "Independent thinking in a practical context",
+     "points": [
+      {
+       "id": "U6.1",
+       "short": "Solving practical problems",
+       "text": "Solve problems set in a practical context.",
+       "skill": true
+      },
+      {
+       "id": "U6.2",
+       "short": "Applying knowledge to practicals",
+       "text": "Apply scientific knowledge to practical contexts.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U6.B",
+     "title": "Use and application of scientific methods and practices",
+     "points": [
+      {
+       "id": "U6.3",
+       "short": "Controlling variables",
+       "text": "Identify and state how to control variables to improve experimental validity.",
+       "skill": true
+      },
+      {
+       "id": "U6.4",
+       "short": "Presenting data",
+       "text": "Present data in appropriate ways.",
+       "skill": true
+      },
+      {
+       "id": "U6.5",
+       "short": "Evaluating results & conclusions",
+       "text": "Evaluate results and draw conclusions.",
+       "skill": true
+      },
+      {
+       "id": "U6.6",
+       "short": "Uncertainties & errors",
+       "text": "Appreciate measurement uncertainties and errors.",
+       "skill": true
+      },
+      {
+       "id": "U6.7",
+       "short": "Commenting on a method",
+       "text": "Comment on the method for an experiment.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U6.C",
+     "title": "Numeracy and the application of mathematical concepts in a practical context",
+     "points": [
+      {
+       "id": "U6.8",
+       "short": "Plotting & interpreting graphs",
+       "text": "Plot and interpret graphs.",
+       "skill": true
+      },
+      {
+       "id": "U6.9",
+       "short": "Processing & analysing data",
+       "text": "Process and analyse data using appropriate mathematical skills.",
+       "skill": true
+      },
+      {
+       "id": "U6.10",
+       "short": "Significant figures",
+       "text": "Use appropriate numbers of significant figures based on the experimental data.",
+       "skill": true
+      },
+      {
+       "id": "U6.11",
+       "short": "Accuracy & precision",
+       "text": "Consider the accuracy and precision of data.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U6.D",
+     "title": "Use of apparatus and equipment",
+     "points": [
+      {
+       "id": "U6.12",
+       "short": "Choosing apparatus",
+       "text": "Recognise a range of laboratory apparatus and select appropriate apparatus for a particular scenario.",
+       "skill": true
+      },
+      {
+       "id": "U6.13",
+       "short": "Using apparatus & techniques",
+       "text": "Understand how to use a range of apparatus and techniques appropriate to the knowledge and understanding included in this specification.",
+       "skill": true
+      },
+      {
+       "id": "U6.14",
+       "short": "Range & resolution",
+       "text": "Consider the range and resolution of apparatus.",
+       "skill": true
+      },
+      {
+       "id": "U6.15",
+       "short": "Health & safety",
+       "text": "Identify health and safety issues and discuss how these may be dealt with.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U6.E",
+     "title": "Questions may require students to",
+     "points": [
+      {
+       "id": "U6.16",
+       "short": "Tests for ions & gases",
+       "text": "Recall and/or interpret observations relating to tests for ions and gases across the whole specification.",
+       "skill": true
+      },
+      {
+       "id": "U6.17",
+       "short": "Tests for functional groups",
+       "text": "Recall and/or interpret observations relating to tests for organic functional groups across the whole specification.",
+       "skill": true
+      },
+      {
+       "id": "U6.18",
+       "short": "Quantitative experiments",
+       "text": "Manipulate data and comment on experimental methods and techniques for a range of experiments involving measurements across the whole specification, including titrations, thermochemical investigations, equilibrium systems and kinetics experiments.",
+       "skill": true
+      },
+      {
+       "id": "U6.19",
+       "short": "Preparations",
+       "text": "Comment on experimental methods and techniques in the preparation of inorganic or organic compounds across the whole specification.",
+       "skill": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
