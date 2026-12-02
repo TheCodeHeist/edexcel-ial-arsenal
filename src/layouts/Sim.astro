@@ -3,6 +3,7 @@
    draws its own top bar (title | theme | mode tabs) and status line from src/components/ui/. */
 import '../styles/sim.css';
 import Kernel from '../components/kernel/Kernel.svelte';
+import SimAppDock from '../components/ui/SimAppDock.svelte';
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -21,17 +22,31 @@ const { title, description } = Astro.props;
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo-colorful.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#1e66f5" />
+  <meta name="theme-color" content="#eff1f5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IAL Arsenal" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <script is:inline>
-    /* Before first paint: the saved palette + mode (same keys as src/lib/theme.ts), and the first-load rise-in. */
+    /* Before first paint: restore palette, mode, perf, and surface (phone/tablet/desktop, respecting Desktop Mode). */
     (function () {
       var r = document.documentElement, g = function (k, d) { try { var v = localStorage.getItem('arsenal-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
       var m = g('mode', 'auto'); if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       r.setAttribute('data-palette', g('palette', 'catppuccin')); r.setAttribute('data-mode', m);
+      var sp = g('surface', 'auto'), w = window.innerWidth, sf = 'desktop', dm = false;
+      if (sp === 'app') sf = w <= 680 ? 'phone' : 'tablet';
+      else if (sp !== 'desktop') {
+        var c = matchMedia('(pointer: coarse)').matches, sw = Math.min(screen.width || w, screen.height || w), ua = navigator.userAgent || '';
+        var ip = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+        if ((sw < 600 && w >= 800) || (c && !ip && w >= 980 && !/Android|iPhone|iPad|iPod|Mobile/i.test(ua))) { sf = 'desktop'; dm = true; }
+        else if (w <= 640 || (c && w <= 760)) sf = 'phone';
+        else if (c && w <= 1180) sf = 'tablet';
+      }
+      r.setAttribute('data-surface', sf); if (dm) r.setAttribute('data-desktop-mode', '1');
       var pf = g('perf', null);
       if (pf && typeof pf === 'object') {
         if (pf.glass === false) r.setAttribute('data-glass', 'off');
@@ -51,8 +66,13 @@ const { title, description } = Astro.props;
   <div class="wrap">
     <slot />
   </div>
+  <SimAppDock client:load />
   <Kernel client:load />
   <noscript><p style="text-align:center">This simulation needs JavaScript.</p></noscript>
-  <script is:inline>if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });</script>
+  <script>
+    import { initSurface } from '../lib/surface';
+    initSurface();
+    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  </script>
 </body>
 </html>

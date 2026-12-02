@@ -136,6 +136,8 @@ export abstract class Stage3D<L> {
   #visible = true;
   #dead = false;
   #armed = false;
+  #touches = new Map<number, { x: number; y: number }>();
+  #pinchDist = 0;
   #io: IntersectionObserver;
   #ro: ResizeObserver;
   #home: THREE.Vector3;
@@ -172,7 +174,10 @@ export abstract class Stage3D<L> {
     this.#io.observe(canvas);
     document.addEventListener('visibilitychange', this.kick);
     canvas.addEventListener('wheel', this.#wheel, { passive: false });
-    canvas.addEventListener('pointerdown', this.#arm);
+    canvas.addEventListener('pointerdown', this.#onPointerDown);
+    canvas.addEventListener('pointermove', this.#onPointerMove);
+    canvas.addEventListener('pointerup', this.#onPointerUp);
+    canvas.addEventListener('pointercancel', this.#onPointerUp);
     canvas.addEventListener('pointerleave', this.#disarm);
     this.#fps = new FpsMeter(canvas.parentElement);
     this.#offPerf = onPerf((p) => {
@@ -201,8 +206,40 @@ export abstract class Stage3D<L> {
   /** Call at the end of the subclass constructor. */
   protected start() { this.resize(); }
 
-  #arm = () => { this.#armed = true; };
   #disarm = () => { this.#armed = false; };
+  #pinchSpan() {
+    const pts = [...this.#touches.values()];
+    return pts.length === 2 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0;
+  }
+  #onPointerDown = (e: PointerEvent) => {
+    this.#armed = true;
+    if (e.pointerType !== 'touch') return;
+    this.#touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.#touches.size === 2) {
+      this.#pinchDist = this.#pinchSpan();
+      this.controls.enableRotate = false;
+    }
+  };
+  #onPointerMove = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch' || !this.#touches.has(e.pointerId)) return;
+    this.#touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.#touches.size === 2) {
+      const d = this.#pinchSpan();
+      if (this.#pinchDist > 8 && d > 8) {
+        const ratio = Math.max(0.85, Math.min(1.18, this.#pinchDist / d));
+        this.zoomBy(ratio);
+      }
+      this.#pinchDist = d;
+    }
+  };
+  #onPointerUp = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch') return;
+    this.#touches.delete(e.pointerId);
+    if (this.#touches.size < 2) {
+      this.#pinchDist = 0;
+      this.controls.enableRotate = true;
+    }
+  };
   #wheel = (e: WheelEvent) => { if (!this.#armed && !e.ctrlKey) return; e.preventDefault(); this.zoomBy(Math.exp(e.deltaY * 0.0012)); };
 
   zoomBy(f: number) {
@@ -276,7 +313,10 @@ export abstract class Stage3D<L> {
     this.#ro.disconnect();
     document.removeEventListener('visibilitychange', this.kick);
     this.canvas.removeEventListener('wheel', this.#wheel);
-    this.canvas.removeEventListener('pointerdown', this.#arm);
+    this.canvas.removeEventListener('pointerdown', this.#onPointerDown);
+    this.canvas.removeEventListener('pointermove', this.#onPointerMove);
+    this.canvas.removeEventListener('pointerup', this.#onPointerUp);
+    this.canvas.removeEventListener('pointercancel', this.#onPointerUp);
     this.canvas.removeEventListener('pointerleave', this.#disarm);
     this.controls.dispose();
     this.scene.traverse((o) => {

@@ -61,6 +61,17 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
     )}
   </header>
 
+  <nav class="q-jump" aria-label="Jump to question">
+    <span class="q-jump-lbl">Jump</span>
+    <div class="q-jump-list">
+      {p.questions.map((q) => (
+        <a class={`q-jump-pill${isPublished(q) ? '' : ' pending'}`} href={`#q${q.number}`}>
+          Q{q.number}<small>{q.marks}m</small>
+        </a>
+      ))}
+    </div>
+  </nav>
+
   <ol class="questions">
     {p.questions.map((q) => (
       <li class="qcard panel" id={`q${q.number}`}>

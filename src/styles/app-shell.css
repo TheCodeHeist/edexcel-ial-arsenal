@@ -1,0 +1,268 @@
+/* Mobile & Tablet App Shell (Phase 1).
+   Scoped strictly to :root[data-surface="phone"] and :root[data-surface="tablet"] so desktop browsers and
+   mobile browsers in explicit "Desktop Mode" (data-surface="desktop") keep the standard desktop UI untouched. */
+
+/* Hidden on desktop and tablet */
+.app-tabbar{display:none}
+.perf-scrim{display:none}
+.pp-mode-row{display:none}
+
+/* ===== Shared touch-app ergonomics (phone & tablet) ===== */
+:root[data-surface="phone"],
+:root[data-surface="tablet"]{
+  overscroll-behavior-y:none;
+  -webkit-tap-highlight-color:transparent;
+}
+:root[data-surface="phone"] .zb,
+:root[data-surface="tablet"] .zb{width:42px;height:42px;font-size:20px}
+:root[data-surface="phone"] .modal-x,
+:root[data-surface="tablet"] .modal-x{width:40px;height:40px;font-size:16px}
+:root[data-surface="phone"] .slider,
+:root[data-surface="tablet"] .slider{height:36px}
+:root[data-surface="phone"] .slider::-webkit-slider-thumb,
+:root[data-surface="tablet"] .slider::-webkit-slider-thumb{width:26px;height:26px;margin-top:-10px}
+:root[data-surface="phone"] .slider::-moz-range-thumb,
+:root[data-surface="tablet"] .slider::-moz-range-thumb{width:24px;height:24px}
+:root[data-surface="phone"] .fchip,
+:root[data-surface="tablet"] .fchip{min-height:38px;padding:6px 13px}
+:root[data-surface="phone"] .btn,
+:root[data-surface="tablet"] .btn{min-height:38px}
+:root[data-surface="phone"] .paper-link,
+:root[data-surface="tablet"] .paper-link{min-height:34px;padding:6px 10px}
+
+/* ==========================================================================
+   PHONE APP SHELL (data-surface="phone")
+   ========================================================================== */
+:root[data-surface="phone"] body:not(.sim){
+  padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
+}
+:root[data-surface="phone"] body.sim{
+  padding-bottom:calc(44px + env(safe-area-inset-bottom,0px));
+}
+
+/* Compact sticky top app bar (hub pages) — glass backdrop sits on ::before so position:fixed modals inside .top stay viewport-anchored */
+:root[data-surface="phone"] body:not(.sim) .top{
+  position:sticky;top:0;z-index:60;isolation:isolate;
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"brand theme";
+  align-items:center;
+  gap:8px;
+  --ctl:38px;
+  border-bottom:1px solid var(--rim);
+}
+/* Elevate .top stacking context whenever a modal or settings sheet inside it is open, so it sits above .app-tabbar and .kx-fab */
+:root[data-surface="phone"] .top:has(.modal-bg,.perf-pop),
+:root[data-surface="tablet"] .top:has(.modal-bg,.perf-pop){z-index:110}
+:root[data-surface="phone"] .top::before,
+:root[data-surface="tablet"] .top::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 88%,var(--bg)),color-mix(in srgb,var(--surf) 76%,transparent));
+  -webkit-backdrop-filter:blur(24px) saturate(185%);backdrop-filter:blur(24px) saturate(185%);
+}
+:root[data-surface="phone"] body:not(.sim) .top .eyebrow{display:none}
+:root[data-surface="phone"] body:not(.sim) .top .tabs{display:none}
+:root[data-surface="phone"] body:not(.sim) .top h1{font-size:19px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-surface="phone"] body:not(.sim) .top h1 .logo{width:26px;height:26px}
+:root[data-surface="phone"] .top .top-tools{justify-content:flex-end;width:auto;gap:6px}
+/* Appearance mode moves inside the Settings bottom sheet on phones so the app bar stays uncluttered */
+:root[data-surface="phone"] .top .mode-seg{display:none}
+:root[data-surface="phone"] .pp-mode-row{display:flex}
+
+/* Compact sticky simulation header + horizontal swipeable mode strip */
+:root[data-surface="phone"] body.sim .top{
+  position:sticky;top:0;z-index:60;isolation:isolate;
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"brand theme" "tabs tabs";
+  align-items:center;
+  gap:8px;
+  --ctl:38px;
+  border-bottom:1px solid var(--rim);
+}
+:root[data-surface="phone"] body.sim .top .sim-back-row{
+  flex-wrap:nowrap;gap:6px;margin:0 0 4px;min-width:0;
+}
+:root[data-surface="phone"] body.sim .top .home-link{
+  min-height:32px;padding:5px 10px 5px 8px;font-size:12.5px;
+}
+:root[data-surface="phone"] body.sim .top .eyebrow{
+  margin:0;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+:root[data-surface="phone"] body.sim .top h1{
+  font-size:20px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+:root[data-surface="phone"] body.sim .top .tabs{
+  display:flex !important;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  scrollbar-width:none;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  height:38px;
+  border-radius:999px;
+  padding:3px;
+  justify-self:stretch;
+  width:100%;
+}
+:root[data-surface="phone"] body.sim .top .tabs::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] body.sim .top .tabs>button{
+  flex:0 0 auto;
+  height:100%;
+  padding:0 13px;
+  font-size:13px;
+  scroll-snap-align:center;
+}
+:root[data-surface="phone"] .statusbar{
+  min-height:0;padding-block:8px 6px;margin-bottom:10px;gap:6px 10px;
+}
+:root[data-surface="phone"] .sb-l{font-size:12.5px}
+:root[data-surface="phone"] .stat{padding:4px 9px}
+
+/* Fixed Bottom Tab Bar (hub pages) */
+:root[data-surface="phone"] .app-tabbar{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:center;
+  position:fixed;
+  left:0;right:0;bottom:0;
+  z-index:55;
+  padding:5px max(6px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 82%,transparent),color-mix(in srgb,var(--surf) 94%,var(--bg)));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  border-top:1px solid var(--rim);
+  box-shadow:0 -8px 28px -12px var(--shadow),inset 0 1px 0 var(--hl);
+  -webkit-user-select:none;user-select:none;
+}
+:root[data-surface="phone"] .app-tabbar a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-height:48px;
+  padding:4px 2px;
+  border-radius:var(--r-md);
+  text-decoration:none;
+  color:var(--muted);
+  transition:color .2s,transform .22s var(--spring);
+}
+:root[data-surface="phone"] .app-tabbar a:active{transform:scale(.92)}
+:root[data-surface="phone"] .app-tabbar .app-tab-i{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:26px;
+  border-radius:999px;
+  transition:background-color .22s,color .22s;
+}
+:root[data-surface="phone"] .app-tabbar svg{width:20px;height:20px}
+:root[data-surface="phone"] .app-tabbar .app-tab-l{
+  font:700 10.5px/1.1 var(--f-body);
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+:root[data-surface="phone"] .app-tabbar a[aria-current="page"]{color:var(--accent)}
+:root[data-surface="phone"] .app-tabbar a[aria-current="page"] .app-tab-i{
+  background:var(--accent-soft);
+}
+
+/* Lift Kernel launcher above the phone bottom tab bar */
+:root[data-surface="phone"] body:not(.sim) .kx-fab{
+  bottom:calc(72px + env(safe-area-inset-bottom,0px));
+  right:14px;
+  width:52px;height:52px;
+}
+
+/* Settings popover → slide-up bottom sheet on phone */
+:root[data-surface="phone"] .perf-scrim{
+  display:block;
+  position:fixed;inset:0;z-index:104;
+  background:rgba(10,12,20,.42);
+}
+:root[data-surface="phone"] .perf-pop{
+  position:fixed;
+  left:0;right:0;bottom:0;top:auto;
+  width:100%;
+  max-height:84dvh;
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  border-bottom:0;
+  z-index:105;
+  padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -18px 50px -16px rgba(0,0,0,.4),inset 0 1px 0 var(--hl);
+  animation:sheetUp .26s cubic-bezier(.2,.85,.25,1);
+}
+:root[data-surface="phone"] .perf-pop::before{
+  content:"";display:block;width:40px;height:4px;border-radius:999px;
+  background:color-mix(in srgb,var(--ink) 24%,transparent);
+  margin:0 auto 12px;
+}
+
+/* Shared modals (CommandPalette, DataBooklet, ProgressModal) → bottom sheets on phone */
+:root[data-surface="phone"] .modal-bg{
+  align-items:end;
+  padding:0;
+}
+:root[data-surface="phone"] .modal-box{
+  width:100%;
+  max-height:88dvh;
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  border-bottom:0;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  animation:sheetUp .26s cubic-bezier(.2,.85,.25,1);
+}
+:root[data-surface="phone"] .cmd-foot{display:none}
+:root[data-surface="phone"] .cmd-in kbd{display:none}
+
+@keyframes sheetUp{
+  from{transform:translateY(28px);opacity:.7}
+  to{transform:none;opacity:1}
+}
+:root[data-motion="reduced"] .perf-pop,
+:root[data-motion="reduced"] .modal-box{animation:none}
+
+/* Flat-UI compatibility for app chrome */
+:root[data-glass="off"][data-surface="phone"] .top::before,
+:root[data-glass="off"][data-surface="phone"] .app-tabbar,
+:root[data-glass="off"][data-surface="tablet"] .top::before{
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  background:var(--surf);
+  border-color:var(--line);
+}
+
+/* Minimal Kernel AI launcher on phone simulation pages */
+.sim-ai-fab{
+  position:fixed;
+  right:max(14px,env(safe-area-inset-right,0px));
+  bottom:max(14px,env(safe-area-inset-bottom,0px));
+  z-index:60;
+  width:46px;height:46px;
+  border-radius:50%;
+  border:0;
+  display:grid;place-items:center;
+  cursor:pointer;
+  color:var(--accent-ink);
+  background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent) 60%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 10px 24px -8px color-mix(in srgb,var(--accent) 80%,transparent);
+  transition:transform .25s var(--spring);
+}
+.sim-ai-fab:active{transform:scale(.92)}
+
+/* ==========================================================================
+   TABLET APP SHELL (data-surface="tablet")
+   ========================================================================== */
+:root[data-surface="tablet"] .top{
+  position:sticky;top:0;z-index:60;isolation:isolate;
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid var(--rim);
+}
+:root[data-surface="tablet"] .top .eyebrow{margin-bottom:4px}
+:root[data-surface="tablet"] .top h1{font-size:clamp(24px,3vw,32px)}
+
+/* Print: never show app chrome */
+@media print{
+  .app-tabbar,.perf-scrim,.sim-ai-fab{display:none !important}
+}

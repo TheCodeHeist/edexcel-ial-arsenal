@@ -2,13 +2,15 @@
   /* Settings popover: palette circles + display & performance controls. Shared by the hub and every simulation. */
   import { onMount } from 'svelte';
   import { PALETTES, type PaletteId } from '../../data/palettes';
-  import { initTheme, onTheme, getTheme, setTheme, type ThemeState } from '../../lib/theme';
+  import { initTheme, onTheme, getTheme, setTheme, type ThemeState, type Mode } from '../../lib/theme';
   import { initPerf, onPerf, getPerf, setPerf, setPreset, resetPerf, type PerfState, type ResScale, type FpsCap, type TextScale } from '../../lib/perf';
+  import { initSurface, onSurface, getSurface, setSurfacePref, type SurfaceState, type SurfacePref } from '../../lib/surface';
   import { indicator } from '../../lib/motion';
   import ProgressModal from './ProgressModal.svelte';
 
   let t = $state<ThemeState | null>(null);
   let p = $state<PerfState | null>(null);
+  let sf = $state<SurfaceState | null>(null);
   let open = $state(false);
   let host: HTMLElement;
 
@@ -37,7 +39,22 @@
     ['large', 'Large'],
   ];
 
-  const active = $derived(p ? p.preset !== 'full' || p.showFps || p.textScale !== 'default' : false);
+  const MODE_OPTS: [Mode, string][] = [
+    ['auto', 'Auto'],
+    ['light', 'Light'],
+    ['dark', 'Dark'],
+  ];
+
+  const SURFACE_OPTS: [SurfacePref, string][] = [
+    ['auto', 'Auto'],
+    ['app', 'App'],
+    ['desktop', 'Desktop'],
+  ];
+
+  const active = $derived(
+    (p ? p.preset !== 'full' || p.showFps || p.textScale !== 'default' : false) ||
+    (sf ? sf.pref !== 'auto' : false)
+  );
   const presetLabel = $derived(
     !p ? '' : p.preset === 'full' ? 'Full' : p.preset === 'balanced' ? 'Balanced' : p.preset === 'eco' ? 'Eco' : 'Custom'
   );
@@ -54,16 +71,20 @@
 
   function resetAll(e: MouseEvent) {
     resetPerf();
+    setSurfacePref('auto');
     setTheme({ palette: 'catppuccin', mode: 'auto' }, e);
   }
 
   onMount(() => {
     initTheme();
     initPerf();
+    initSurface();
     t = getTheme();
     p = getPerf();
+    sf = getSurface();
     const offT = onTheme((s) => (t = s));
     const offP = onPerf((s) => (p = s));
+    const offS = onSurface((s) => (sf = s));
     const close = (e: Event) => { if (!host.contains(e.target as Node)) open = false; };
     const otherPop = (e: Event) => { if ((e as CustomEvent).detail !== host) open = false; };
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') open = false; };
@@ -73,6 +94,7 @@
     return () => {
       offT();
       offP();
+      offS();
       document.removeEventListener('click', close);
       window.removeEventListener('arsenal-pop', otherPop);
       document.removeEventListener('keydown', esc);
@@ -99,10 +121,21 @@
   </button>
 
   {#if open && p && t}
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+    <div class="perf-scrim" onclick={() => (open = false)}></div>
     <div class="perf-pop" role="dialog" aria-label="Settings">
       <div class="tp-h">
         <b>Theme</b>
         <b class="tp-note">{t.name} · {t.variant}</b>
+      </div>
+
+      <div class="pp-group pp-mode-row" style="margin-top:0;margin-bottom:10px">
+        <span class="pp-lbl">Appearance</span>
+        <div class="seg pp-seg" role="group" aria-label="Appearance mode" use:indicator>
+          {#each MODE_OPTS as [val, label]}
+            <button type="button" aria-pressed={t.mode === val} onclick={(e) => setTheme({ mode: val }, e)}>{label}</button>
+          {/each}
+        </div>
       </div>
 
       <div class="pp-palettes" role="group" aria-label="Colour palette">
@@ -222,6 +255,20 @@
           {/each}
         </div>
       </div>
+
+      {#if sf}
+        <div class="pp-group">
+          <span class="pp-lbl">Layout</span>
+          <div class="seg pp-seg" role="group" aria-label="Interface layout" use:indicator>
+            {#each SURFACE_OPTS as [val, label]}
+              <button type="button" aria-pressed={sf.pref === val} onclick={() => setSurfacePref(val)}>{label}</button>
+            {/each}
+          </div>
+        </div>
+        {#if sf.desktopModeBypass}
+          <p class="pp-hint" style="margin-top:6px">Browser Desktop Mode detected · showing desktop layout.</p>
+        {/if}
+      {/if}
 
       <div class="pp-foot">
         <button type="button" class="pp-reset" onclick={() => { open = false; window.dispatchEvent(new CustomEvent('arsenal-progress')); }}>Progress &amp; backup</button>

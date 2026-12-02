@@ -13,9 +13,16 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .top .top-tools{grid-area:theme;display:flex;align-items:center;gap:8px}
 .top .theme-wrap{grid-area:theme}
 .top .tabs{grid-area:tabs}
-.home-link{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none;font-weight:700;border-radius:4px}
-.home-link svg{width:12px;height:12px}
-.home-link:hover{color:var(--accent)}
+.sim-back-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px}
+.sim-back-row .eyebrow{margin:0}
+.home-link{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;min-height:30px;border-radius:999px;
+  border:1px solid var(--rim);background:var(--raised);box-shadow:inset 0 1px 0 var(--hl);
+  color:var(--ink);text-decoration:none;font:700 12.5px/1 var(--f-body);letter-spacing:0;text-transform:none;flex:none;
+  transition:border-color .2s,background-color .2s,color .2s,transform .22s var(--spring)}
+.home-link svg{width:15px;height:15px;flex:none;transition:transform .22s var(--spring)}
+.home-link:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.home-link:hover svg{transform:translateX(-2px)}
+.home-link:active{transform:scale(.95)}
 
 .tabs{display:flex;flex-wrap:nowrap;align-items:stretch;height:var(--ctl);border-radius:999px;padding:3px}
 .tabs>a,.tabs>button{position:relative;isolation:isolate;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0 15px;white-space:nowrap;

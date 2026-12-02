@@ -33,6 +33,7 @@
   let questions = $state<MockQuestion[]>([]);
   let poolInfo = $state<MockPool | null>(null);
   let scores = $state<Record<number, number | undefined>>({});
+  let toolsOpen = $state(false);
   const pools = new Map<string, MockPool>();
 
   const total = $derived(questions.reduce((n, q) => n + q.marks, 0));
@@ -160,6 +161,11 @@
     const n = Number(v);
     scores[i] = v === '' || Number.isNaN(n) ? undefined : Math.max(0, Math.min(max, Math.round(n)));
   }
+
+  function stepScore(i: number, delta: number, max: number) {
+    const cur = scores[i] ?? (delta > 0 ? 0 : max);
+    scores[i] = Math.max(0, Math.min(max, cur + delta));
+  }
 </script>
 
 {#if phase === 'setup'}
@@ -221,14 +227,19 @@
     </div>
   </div>
 {:else}
-  <div class="mock-bar panel">
-    <div class="what"><b>{poolInfo?.unit} mock</b> · {total} marks · {minutes} min</div>
-    <div class="timer" class:over={left < 0} aria-live="off">
-      <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
-      {#if phase === 'paper'}
-        {#if running}<button type="button" class="btn" onclick={stopTimer}>Pause</button>
-        {:else}<button type="button" class="btn primary" onclick={startTimer}>{elapsed ? 'Resume' : 'Start timer'}</button>{/if}
-      {/if}
+  <div class="mock-bar panel" class:tools-open={toolsOpen}>
+    <div class="mock-bar-top">
+      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta"> · {total} marks · {minutes} min</span></div>
+      <div class="timer" class:over={left < 0} aria-live="off">
+        <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
+        {#if phase === 'paper'}
+          {#if running}<button type="button" class="btn" onclick={stopTimer}>Pause</button>
+          {:else}<button type="button" class="btn primary" onclick={startTimer}>{elapsed ? 'Resume' : 'Start'}</button>{/if}
+        {/if}
+        <button type="button" class="btn mock-tools-btn" aria-expanded={toolsOpen} onclick={() => (toolsOpen = !toolsOpen)}>
+          {toolsOpen ? 'Hide' : 'Tools'}
+        </button>
+      </div>
     </div>
     <div class="acts">
       <button type="button" class="btn" onclick={backToSetup}>Change options</button>
@@ -245,13 +256,28 @@
     </div>
   </div>
 
+  <nav class="q-jump mock-jump" aria-label="Jump to mock question">
+    <span class="q-jump-lbl">Jump</span>
+    <div class="q-jump-list">
+      {#each questions as q, i (q.paper + q.number)}
+        <a
+          class="q-jump-pill"
+          class:done={phase === 'marking' && scores[i] !== undefined}
+          href={phase === 'marking' ? `#mm${i + 1}` : `#mq${i + 1}`}
+        >
+          Q{i + 1}<small>{phase === 'marking' && scores[i] !== undefined ? `${scores[i]}/${q.marks}` : `${q.marks}m`}</small>
+        </a>
+      {/each}
+    </div>
+  </nav>
+
   {#if phase === 'paper'}
     <p class="mock-hint">Each question keeps the number printed on its original paper; the paper's name is shown with
       its mark scheme, at the end.</p>
   {/if}
   <ol class="questions mock-qs">
     {#each questions as q, i (q.paper + q.number)}
-      <li class="qcard panel">
+      <li class="qcard panel" id={`mq${i + 1}`}>
         <div class="qhead"><h3>Question {i + 1}</h3><span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span></div>
         {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
         {#each q.stem as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
@@ -278,15 +304,19 @@
         <p>Each question's own mark scheme, and the paper it came from. Give yourself the marks you'd get.</p></div></div>
       <ol class="questions">
         {#each questions as q, i (q.paper + q.number)}
-          <li class="qcard panel">
+          <li class="qcard panel" id={`mm${i + 1}`}>
             <div class="qhead">
               <h3>Question {i + 1}</h3>
               <a class="src" href={`/papers/${subject}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
-              <label class="score">
-                <input type="number" inputmode="numeric" min="0" max={q.marks} value={scores[i] ?? ''}
-                  oninput={(e) => setScore(i, e.currentTarget.value, q.marks)} aria-label={`Marks for question ${i + 1}`} />
-                <span>/ {q.marks}</span>
-              </label>
+              <div class="score-wrap">
+                <button type="button" class="step-btn" aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</button>
+                <label class="score">
+                  <input type="number" inputmode="numeric" min="0" max={q.marks} value={scores[i] ?? ''}
+                    oninput={(e) => setScore(i, e.currentTarget.value, q.marks)} aria-label={`Marks for question ${i + 1}`} />
+                  <span>/ {q.marks}</span>
+                </label>
+                <button type="button" class="step-btn" aria-label={`Add 1 mark to question ${i + 1}`} onclick={() => stepScore(i, 1, q.marks)}>+</button>
+              </div>
             </div>
             {#each q.parts as part}
               <div class="ms-part">
@@ -340,10 +370,11 @@
   .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .err { margin: 0; color: var(--redox, #c92a2a); font-size: 14px; }
 
-  .mock-bar { position: sticky; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
+  .mock-bar { position: sticky; top: 8px; z-index: 36; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
     padding: 10px 14px; margin-bottom: 14px; border-radius: var(--r-lg);
-    background: color-mix(in srgb, var(--solid) 94%, transparent); backdrop-filter: blur(12px); }
-  @media (max-width: 640px) { .mock-bar { position: static; } .acts { margin-left: 0; } }
+    background: color-mix(in srgb, var(--solid) 94%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .mock-bar-top { display: contents; }
+  .mock-tools-btn { display: none; }
   .pdfs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 13px; color: var(--muted);
     border-top: 1px dashed var(--line); padding-top: 8px; }
   .pdfs .busy { font: 600 12px/1 var(--f-mono); color: var(--accent); }
@@ -358,14 +389,50 @@
   .marking { margin-top: 26px; }
   .qhead .src { font: 600 12px/1 var(--f-mono); color: var(--accent); text-decoration: none; }
   .qhead .src:hover { text-decoration: underline; }
-  .score { margin-left: auto; display: flex; gap: 6px; align-items: center; font: 600 13px/1 var(--f-mono); color: var(--muted); }
+  .score-wrap { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .step-btn { display: none; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--rim); background: var(--raised);
+    color: var(--ink); font: 700 18px/1 var(--f-mono); cursor: pointer; place-items: center; }
+  .step-btn:active { transform: scale(.92); }
+  .score { display: flex; gap: 6px; align-items: center; font: 600 13px/1 var(--f-mono); color: var(--muted); }
   .score input { width: 4.2em; padding: 5px 6px; border-radius: var(--r-sm); border: 1px solid var(--rim); background: var(--raised); color: var(--ink); font: inherit; text-align: right; }
   .plabel { margin: 10px 0 4px; font: 600 12px/1 var(--f-mono); color: var(--muted); }
   .mock-total { margin-top: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; border-radius: var(--r-lg); }
   .mock-total b { font: 700 24px/1 var(--f-mono); }
   .mock-total .spacer { flex: 1; }
 
+  .mock-jump :global(.q-jump-pill.done) { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+
+  /* Purpose-built Phone & Tablet Mock Generator UI */
+  :global(:root[data-surface="phone"]) .mock-setup { padding: 14px; gap: 16px; }
+  :global(:root[data-surface="phone"]) .go .btn.big,
+  :global(:root[data-surface="phone"]) .mock-end .btn.big { width: 100%; justify-content: center; min-height: 48px; }
+  :global(:root[data-surface="phone"]) .mock-bar {
+    position: sticky; top: calc(54px + env(safe-area-inset-top, 0px)); z-index: 38;
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    border-radius: 0; border-inline: 0; padding: 8px max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px));
+    gap: 8px; margin-bottom: 10px;
+  }
+  :global(:root[data-surface="phone"]) .mock-bar-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
+  :global(:root[data-surface="phone"]) .mock-bar .what { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :global(:root[data-surface="phone"]) .mock-bar .what .meta { display: none; }
+  :global(:root[data-surface="phone"]) .timer { gap: 6px; }
+  :global(:root[data-surface="phone"]) .timer .t { font-size: 17px; min-width: 4ch; }
+  :global(:root[data-surface="phone"]) .timer .btn { min-height: 34px; padding: 4px 11px; font-size: 12.5px; }
+  :global(:root[data-surface="phone"]) .mock-tools-btn { display: inline-flex; }
+  :global(:root[data-surface="phone"]) .mock-bar:not(.tools-open) .acts,
+  :global(:root[data-surface="phone"]) .mock-bar:not(.tools-open) .pdfs { display: none; }
+  :global(:root[data-surface="phone"]) .acts { margin-left: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  :global(:root[data-surface="phone"]) .acts .btn,
+  :global(:root[data-surface="phone"]) .pdfs .btn { justify-content: center; min-height: 38px; font-size: 12.5px; }
+  :global(:root[data-surface="phone"]) .mock-jump { position: static; margin-inline: 0; border-radius: var(--r-lg); border-inline: 1px solid var(--rim); }
+  :global(:root[data-surface="phone"]) .step-btn,
+  :global(:root[data-surface="tablet"]) .step-btn { display: grid; }
+  :global(:root[data-surface="phone"]) .score input,
+  :global(:root[data-surface="tablet"]) .score input { width: 3.4em; text-align: center; min-height: 36px; font-size: 15px; }
+  :global(:root[data-surface="tablet"]) .mock-bar { top: calc(72px + env(safe-area-inset-top, 0px)); }
+  :global(:root[data-surface="tablet"]) .mock-jump { position: static; }
+
   @media print {
-    .mock-bar, .mock-end, .mock-total .btn { display: none !important; }
+    .mock-bar, .mock-end, .mock-total .btn, .mock-jump, .step-btn { display: none !important; }
   }
 </style>

@@ -93,11 +93,79 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 
 /* printing a paper or a mock: just the questions */
 @media print {
-  .top, .statusbar, .foot, .aurora, .skip, .paper-nav, .ctas, .section-h .btn, .credit-note { display: none !important; }
+  .top, .statusbar, .foot, .aurora, .skip, .paper-nav, .ctas, .section-h .btn, .credit-note, .q-jump { display: none !important; }
   body { background: #fff !important; }
   .qcard { break-inside: avoid-page; box-shadow: none !important; border: 1px solid #ccc; }
   img.crop { filter: none !important; }
 }
+
+/* Question jumper strip */
+.q-jump{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 10px;border-radius:var(--r-lg);
+  border:1px solid var(--rim);background:color-mix(in srgb,var(--surf) 84%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%)}
+.q-jump-lbl{flex:none;font:700 10.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.q-jump-list{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 0}
+.q-jump-list::-webkit-scrollbar{display:none}
+.q-jump-pill{flex:none;display:inline-flex;align-items:baseline;gap:4px;padding:6px 10px;border-radius:999px;
+  border:1px solid var(--rim);background:var(--raised);color:var(--ink);text-decoration:none;
+  font:700 12.5px/1 var(--f-mono);scroll-snap-align:start;transition:border-color .18s,background-color .18s,transform .18s var(--spring)}
+.q-jump-pill:hover{border-color:var(--accent);color:var(--accent)}
+.q-jump-pill:active{transform:scale(.94)}
+.q-jump-pill small{font-size:10px;font-weight:600;color:var(--muted)}
+.q-jump-pill.pending{opacity:.55}
+
+/* ===== Purpose-built Phone & Tablet UI for Past Papers ===== */
+:root[data-surface="phone"] .section-h .ctas{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;
+}
+:root[data-surface="phone"] .section-h .ctas .btn{justify-content:center;min-height:42px;font-size:13px;padding:8px 10px}
+:root[data-surface="phone"] .credit-note{padding:11px 13px;font-size:12.5px;margin-bottom:14px}
+:root[data-surface="phone"] .paper-unit{padding:12px 12px}
+:root[data-surface="phone"] .series-grid td{padding:4px 3px}
+:root[data-surface="phone"] .series-grid .paper-link,
+:root[data-surface="tablet"] .series-grid .paper-link{
+  display:inline-flex;justify-content:center;min-height:36px;padding:6px 9px;margin:0 0 4px 0;width:100%;
+}
+
+:root[data-surface="phone"] .paper-nav{gap:6px;margin-bottom:10px}
+:root[data-surface="phone"] .paper-nav .spacer{display:none}
+:root[data-surface="phone"] .paper-nav .btn{flex:1 1 auto;justify-content:center;min-height:40px;font-size:12.5px;padding:6px 10px}
+:root[data-surface="phone"] .paper-head{padding:14px 14px;margin-bottom:12px}
+:root[data-surface="phone"] .paper-head h2{font-size:22px}
+:root[data-surface="phone"] .paper-head .credit{font-size:12.5px;line-height:1.45}
+:root[data-surface="phone"] .paper-head .originals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root[data-surface="phone"] .paper-head .originals .btn{justify-content:center;text-align:center;font-size:12px;padding:8px 8px;min-height:42px}
+
+:root[data-surface="phone"] .q-jump{
+  position:sticky;top:calc(54px + env(safe-area-inset-top,0px));z-index:35;
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  border-radius:0;border-inline:0;
+  padding:7px max(12px,env(safe-area-inset-right,0px)) 7px max(12px,env(safe-area-inset-left,0px));
+}
+:root[data-surface="phone"] .q-jump-lbl{display:none}
+:root[data-surface="phone"] .q-jump-pill{min-height:34px;padding:6px 11px;align-items:center}
+:root[data-surface="phone"] .qcard{
+  padding:12px 10px 14px;
+  scroll-margin-top:calc(112px + env(safe-area-inset-top,0px));
+}
+:root[data-surface="phone"] .qhead{gap:8px;flex-wrap:wrap;align-items:center}
+:root[data-surface="phone"] .qhead h3{font-size:16px}
+:root[data-surface="phone"] .kx-ask{min-height:34px;padding:5px 10px;font-size:12px}
+
+:root[data-surface="tablet"] .q-jump{
+  position:sticky;top:calc(72px + env(safe-area-inset-top,0px));z-index:35;
+}
+:root[data-surface="tablet"] .qcard{scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))}
+
+:root[data-surface="phone"] .ms summary,
+:root[data-surface="tablet"] .ms summary{
+  display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:10px 14px;
+  border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--rim));
+  background:var(--accent-soft);color:var(--accent);font-size:14px;
+}
+:root[data-surface="phone"] .ms[open] summary,
+:root[data-surface="tablet"] .ms[open] summary{margin-bottom:10px}
+:root[data-glass="off"] .q-jump{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:var(--surf)}
 
 /* Maths: the mark scheme's notes for examiners, after a question's rows */
 .ms-notes{margin-top:10px}

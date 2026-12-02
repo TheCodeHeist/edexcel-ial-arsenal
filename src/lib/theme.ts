@@ -25,8 +25,11 @@ export function getTheme(): ThemeState {
 
 function apply() {
   const root = document.documentElement;
+  const eff = effMode();
   root.setAttribute('data-palette', state.palette);
-  root.setAttribute('data-mode', effMode());
+  root.setAttribute('data-mode', eff);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', PALETTES[state.palette][eff].bg);
   const t = getTheme();
   listeners.forEach((f) => f(t));
 }
