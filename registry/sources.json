@@ -39,6 +39,5434 @@
   ],
   "papers": [
     {
+      "id": "WCH01_2019_06",
+      "subject": "chemistry",
+      "unit": "WCH01",
+      "series": "2019-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "f0fa1b74ec52fd76c1b85a56c1e9d278bcd67bf0c088647a6c13134f99bf0088",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH01",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "f0fa1b74ec52fd76c1b85a56c1e9d278bcd67bf0c088647a6c13134f99bf0088",
+          "refiled_from": "WCH11_2019_06 QP"
+        }
+      }
+    },
+    {
+      "id": "WCH02_2019_06",
+      "subject": "chemistry",
+      "unit": "WCH02",
+      "series": "2019-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "94c846ae492c3c7df83049941e1e5fffd63e6b0ca531562383a6409c3047cd70",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH02",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "94c846ae492c3c7df83049941e1e5fffd63e6b0ca531562383a6409c3047cd70",
+          "refiled_from": "WCH12_2019_06 QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "1a23723bb10e108b6fe999476b7a0ded7632492ac4cbb7c78e52e7d107848b4c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH02",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "1a23723bb10e108b6fe999476b7a0ded7632492ac4cbb7c78e52e7d107848b4c",
+          "refiled_from": "WCH12_2019_06 MS"
+        }
+      }
+    },
+    {
+      "id": "WCH04_2019_06",
+      "subject": "chemistry",
+      "unit": "WCH04",
+      "series": "2019-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "a808e330ef075d88b42158e3c259874b8bd6cc259348459e49f72fbf9973054c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH04",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "a808e330ef075d88b42158e3c259874b8bd6cc259348459e49f72fbf9973054c",
+          "refiled_from": "WCH14_2019_06 QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "3e12d86ffc47ff9c2059b6d0b074d1caca104255006fd578a7c04f1005d5a162",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH04",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "3e12d86ffc47ff9c2059b6d0b074d1caca104255006fd578a7c04f1005d5a162",
+          "refiled_from": "WCH14_2019_06 MS"
+        }
+      }
+    },
+    {
+      "id": "WCH04_2019_10",
+      "subject": "chemistry",
+      "unit": "WCH04",
+      "series": "2019-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "31b06ad84a2bbef4d881e34cb61c6f9591f525ae11d5673a4298eb77bf64a266",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH04",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "31b06ad84a2bbef4d881e34cb61c6f9591f525ae11d5673a4298eb77bf64a266",
+          "refiled_from": "WCH14_2019_10 QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "011cb5eace9a02828644866e33310fa344418a7283b3f963d9ceeb95fe3fe18c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH04",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "011cb5eace9a02828644866e33310fa344418a7283b3f963d9ceeb95fe3fe18c",
+          "refiled_from": "WCH14_2019_10 MS"
+        }
+      }
+    },
+    {
+      "id": "WCH05_2019_06",
+      "subject": "chemistry",
+      "unit": "WCH05",
+      "series": "2019-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "000befa180b14d089ef53d37ef4b02fb2b3755d2232efde6dabaa2073d655181",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH05",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "000befa180b14d089ef53d37ef4b02fb2b3755d2232efde6dabaa2073d655181",
+          "refiled_from": "WCH15_2019_06 QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "7c651337d768ef9ddca6c974bd81bdb76bac60d2e648e2bb90602abdfe8266e5",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH05",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "7c651337d768ef9ddca6c974bd81bdb76bac60d2e648e2bb90602abdfe8266e5",
+          "refiled_from": "WCH15_2019_06 MS"
+        }
+      }
+    },
+    {
+      "id": "WCH05_2019_10",
+      "subject": "chemistry",
+      "unit": "WCH05",
+      "series": "2019-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "43f083f677d27cc9cf68741324469b378415696404dd1f56416686cb12688d06",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH05",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "43f083f677d27cc9cf68741324469b378415696404dd1f56416686cb12688d06",
+          "refiled_from": "WCH15_2019_10 QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "02fb7637c528c8d6a50d6d8433dbdd15ece400d4de1796f8ea7718ec58b941ed",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH05",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "02fb7637c528c8d6a50d6d8433dbdd15ece400d4de1796f8ea7718ec58b941ed",
+          "refiled_from": "WCH15_2019_10 MS"
+        }
+      }
+    },
+    {
+      "id": "WCH06_2019_06",
+      "subject": "chemistry",
+      "unit": "WCH06",
+      "series": "2019-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "b85c8d9dc3e572331fb855efc936107ac936431b180448a296829ad4caddc9fd",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH06",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "b85c8d9dc3e572331fb855efc936107ac936431b180448a296829ad4caddc9fd",
+          "refiled_from": "WCH16_2019_06 QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "f74505561a28167a502688ff9555f6e20b7bcba23ef60aea7b4a2434516495ed",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH06",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "f74505561a28167a502688ff9555f6e20b7bcba23ef60aea7b4a2434516495ed",
+          "refiled_from": "WCH16_2019_06 MS"
+        }
+      }
+    },
+    {
+      "id": "WCH06_2019_10",
+      "subject": "chemistry",
+      "unit": "WCH06",
+      "series": "2019-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "57d84007a02968edfcfa5f22014fc30a558d8c2847ea4716025483972850e9dd",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH06",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "57d84007a02968edfcfa5f22014fc30a558d8c2847ea4716025483972850e9dd",
+          "refiled_from": "WCH16_2019_10 QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "2f0624f391d6691940819651fde45b56ff24d40ef84714a9f7bc0c6bb3742087",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH06",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "2f0624f391d6691940819651fde45b56ff24d40ef84714a9f7bc0c6bb3742087",
+          "refiled_from": "WCH16_2019_10 MS"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2019_06",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2019-06",
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "831f4f70caf24d5822c89e0ee0b52bb0d86719037429a5fa9668ba3c1c833e3f",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "831f4f70caf24d5822c89e0ee0b52bb0d86719037429a5fa9668ba3c1c833e3f"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2019_10",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2019-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "88e58997294fb28e78a8b1272a0937be3ae4b31696767bb0defc31017e2cd526",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "88e58997294fb28e78a8b1272a0937be3ae4b31696767bb0defc31017e2cd526"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "5d6bd636af297adba67e3ba58d61ffd26b77be4a85f4fed77d7800b0217f20da",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "5d6bd636af297adba67e3ba58d61ffd26b77be4a85f4fed77d7800b0217f20da"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2020_01",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2020-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202020/IAL_CHEMISTRY_2020_Jan_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "949de9b92bec7d0c4f09d059382e3587dbe17d31b24ab4bb50cabf64f48ab869",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2020-01"
+          },
+          "sha256": "949de9b92bec7d0c4f09d059382e3587dbe17d31b24ab4bb50cabf64f48ab869"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202020/IAL_CHEMISTRY_2020_Jan_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "b96e37bc0c6fb75772c19619cc996e4e4e0851ca411fa22bfa4a445c756c4a9a",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2020-01"
+          },
+          "sha256": "b96e37bc0c6fb75772c19619cc996e4e4e0851ca411fa22bfa4a445c756c4a9a"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2020_10",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2020-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "e5f4258e96a051cd45cdd694b374832095bfaa5acd21f5164297c4f3755363ce",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "e5f4258e96a051cd45cdd694b374832095bfaa5acd21f5164297c4f3755363ce"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "bb1995d98256ba1ceb59552c5fc65c2a6bf5732459ea8a0e50ddbd3bf7890602",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "bb1995d98256ba1ceb59552c5fc65c2a6bf5732459ea8a0e50ddbd3bf7890602"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2021_01",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2021-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "a73c71d21658ea0a12255ccccc4c76ed6228f51a920947b1c3f3af43e47a1a30",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "a73c71d21658ea0a12255ccccc4c76ed6228f51a920947b1c3f3af43e47a1a30"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "fb6cf5dccfd173bc17a7c3ec4f90571dfdc8f6f79205876a318a3d0c8f836d5d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "fb6cf5dccfd173bc17a7c3ec4f90571dfdc8f6f79205876a318a3d0c8f836d5d"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2021_06",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2021-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "e80c34ac9e4c9e6429fa9634e8bf0e2d7a096aaa7976f0a5001f12d862606234",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": ""
+          },
+          "sha256": "e80c34ac9e4c9e6429fa9634e8bf0e2d7a096aaa7976f0a5001f12d862606234"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "43f818c394c4f22e218b03447316ed22e4c878b9fd6d9b56abd5e0434c172e53",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2021-06"
+          },
+          "sha256": "43f818c394c4f22e218b03447316ed22e4c878b9fd6d9b56abd5e0434c172e53"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2021_10",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2021-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "1201764dd3708de5adfa053e99e396472e081a0c1a8cd2c171c51f834eb717b8",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": ""
+          },
+          "sha256": "1201764dd3708de5adfa053e99e396472e081a0c1a8cd2c171c51f834eb717b8"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "be4a6367dd828a31812317ce22945c0e604f1f908d6640e5855612694eb87b9d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2021-10"
+          },
+          "sha256": "be4a6367dd828a31812317ce22945c0e604f1f908d6640e5855612694eb87b9d"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2022_01",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2022-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "7147cd3d9e8eb88b1f3ae72e19a25607319ab67f597b155f4b2f1a0fecd419ea",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": ""
+          },
+          "sha256": "7147cd3d9e8eb88b1f3ae72e19a25607319ab67f597b155f4b2f1a0fecd419ea"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "9d4426b686561c3068928a74b92170cadca22fe6e29c79aff01dc4fa883f5008",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2022-01"
+          },
+          "sha256": "9d4426b686561c3068928a74b92170cadca22fe6e29c79aff01dc4fa883f5008"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2022_06",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2022-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "14785c464d9c6206f06956f357b0eab859e99e5546635b57d234bb55ca997843",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": ""
+          },
+          "sha256": "14785c464d9c6206f06956f357b0eab859e99e5546635b57d234bb55ca997843"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "2985f5f4f9d4d12589a75950810524eb3602bc3d7f97cfc2c0ca3986eddb95b4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2022-06"
+          },
+          "sha256": "2985f5f4f9d4d12589a75950810524eb3602bc3d7f97cfc2c0ca3986eddb95b4"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2022_10",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2022-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "60a6766ba6aaa4fbac79675a1ef2ef14741393210da989279f1bb02a69d66406",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": ""
+          },
+          "sha256": "60a6766ba6aaa4fbac79675a1ef2ef14741393210da989279f1bb02a69d66406"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "781c909d7073e456681584ab1da6806e31daa78840d528d0bf2c1cf76f8200a6",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2022-10"
+          },
+          "sha256": "781c909d7073e456681584ab1da6806e31daa78840d528d0bf2c1cf76f8200a6"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2023_01",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2023-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "9641b95ae61088c1e05354099c1ddebc5afff7dc3184b2cbb333bca86821dac8",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": ""
+          },
+          "sha256": "9641b95ae61088c1e05354099c1ddebc5afff7dc3184b2cbb333bca86821dac8"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "ff04dae3e8d653eafb714cbcf7044c5c9e8d2762c793547aefda6fac33df2735",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2023-01"
+          },
+          "sha256": "ff04dae3e8d653eafb714cbcf7044c5c9e8d2762c793547aefda6fac33df2735"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2023_06",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2023-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "2cef7c9a67c426896735a9cc88874a1a2b7b46855de45aefe1c355c7e836697e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "2cef7c9a67c426896735a9cc88874a1a2b7b46855de45aefe1c355c7e836697e"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "d6c06ca55252860e696c35530bb1a0b0c324bd3c8638bd565f892fa4f9353d18",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "d6c06ca55252860e696c35530bb1a0b0c324bd3c8638bd565f892fa4f9353d18"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2023_10",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2023-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "82e929b80133773b3f1d62abe6ecea05589f3edd30931c9b5011fdf8284996d5",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "82e929b80133773b3f1d62abe6ecea05589f3edd30931c9b5011fdf8284996d5"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "37af0d4124cd01b84e2bbe6b84201bf1dfd97b293fcce72c1302da7a5b475903",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "37af0d4124cd01b84e2bbe6b84201bf1dfd97b293fcce72c1302da7a5b475903"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2024_01",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2024-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "52740fbf9d1edb58fa4b642f5a1989681e2f4bd4f1bf374f22b9d38a641b24cf",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "52740fbf9d1edb58fa4b642f5a1989681e2f4bd4f1bf374f22b9d38a641b24cf"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "ded95432e55fb8afff404c6df180ecbb2f4b5cacfdd11939aac00cd73424dc28",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "ded95432e55fb8afff404c6df180ecbb2f4b5cacfdd11939aac00cd73424dc28"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2024_06",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2024-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "dd591b7ed3d6e5a4e64100d136dc4fab9c84a0421b5d7f62a5ff95c637bd5adb",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "dd591b7ed3d6e5a4e64100d136dc4fab9c84a0421b5d7f62a5ff95c637bd5adb"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "57c599fe91a101affa5146d4479985cdd33588d0a28e19d73bf3c7bf2860746d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "57c599fe91a101affa5146d4479985cdd33588d0a28e19d73bf3c7bf2860746d"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2024_10",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2024-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "1191b832fc21532e8bab88e807114ac55b327e5bf8fb5cc459956cc4401b7331",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "1191b832fc21532e8bab88e807114ac55b327e5bf8fb5cc459956cc4401b7331"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "bb7967d9fb27e1773d5264ef6ad1f2542b744c83c51a4934f00aafed621185db",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "bb7967d9fb27e1773d5264ef6ad1f2542b744c83c51a4934f00aafed621185db"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2025_01",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2025-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "24e2e10c465c969f7314a78b412f4216062c50e15bfcb368042f126536746a16",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "24e2e10c465c969f7314a78b412f4216062c50e15bfcb368042f126536746a16"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "caf060c3f8bfbee1cd02c5a2366ddb60e2fa8d3540b302b4719e38f8977bc24c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "caf060c3f8bfbee1cd02c5a2366ddb60e2fa8d3540b302b4719e38f8977bc24c"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2025_06",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2025-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "75cae852a6cfdfa355e3b00e59b1aedcd7fef72b010a919d6bacf09a002dd82e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "75cae852a6cfdfa355e3b00e59b1aedcd7fef72b010a919d6bacf09a002dd82e"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "ff90e64adf10ca62dfd51ddaa9860ed9294a11a01e4a139df9242b055ffa7977",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "ff90e64adf10ca62dfd51ddaa9860ed9294a11a01e4a139df9242b055ffa7977"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2025_10",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2025-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "dba24106924c0b5173303a647fdf391289dfed37a8839a1834ebbbf903834b76",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "dba24106924c0b5173303a647fdf391289dfed37a8839a1834ebbbf903834b76"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "857b18c5cb2fc15918e0b23509d5cc82b6e866a325acc100bb73239ddc09ba73",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "857b18c5cb2fc15918e0b23509d5cc82b6e866a325acc100bb73239ddc09ba73"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2025_10_A",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2025-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U1A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "726072247e04c8e521f24596d9c3e41d6ecdc6ac20e38ad4b0f3cdbe8c779a4b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "726072247e04c8e521f24596d9c3e41d6ecdc6ac20e38ad4b0f3cdbe8c779a4b"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U1A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "f559ca9fa6a15105af87702ae212ac51468452accd0d369db0e8aeb947108c10",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "f559ca9fa6a15105af87702ae212ac51468452accd0d369db0e8aeb947108c10"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2026_01",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2026-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U1_QP.pdf",
+        "via": "paperlords",
+        "sha256": "3e99b7955e44aa3cfd891d541809e31b074d0e115cb9779402250c0ce7dd56c9",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "3e99b7955e44aa3cfd891d541809e31b074d0e115cb9779402250c0ce7dd56c9"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U1_MS.pdf",
+        "via": "paperlords",
+        "sha256": "c23993fce560ecf3fd7e7581e00b3d5bb497200adfd5b60a1363bbad1b3731a4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "c23993fce560ecf3fd7e7581e00b3d5bb497200adfd5b60a1363bbad1b3731a4"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2026_01_A",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2026-01",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U1A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "ecaae6c089671f4811d53bfbc6cfb30347b2dde98053eb4d54112998f9ec6362",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "ecaae6c089671f4811d53bfbc6cfb30347b2dde98053eb4d54112998f9ec6362"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U1A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "529df2d6c34743e22fd3fa512964526d28bada9cdac6c2f19aecfc49a4c31c64",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "529df2d6c34743e22fd3fa512964526d28bada9cdac6c2f19aecfc49a4c31c64"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2026_06",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2026-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/CHEMISTRY_2026_June_U1_QP_1786858130751.pdf",
+        "via": "paperlords",
+        "sha256": "5f8aeab72f75bf747c4d13f892b806f3a29ab56f0c74bd975166ec44b16d8f05",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "5f8aeab72f75bf747c4d13f892b806f3a29ab56f0c74bd975166ec44b16d8f05"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U1_MS_1787723390239.pdf",
+        "via": "paperlords",
+        "sha256": "a710f1ee8b3d604ceb7f9bf483a0bee3d39af5599c4bb1e0b19e427ae9db642e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "a710f1ee8b3d604ceb7f9bf483a0bee3d39af5599c4bb1e0b19e427ae9db642e"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2026_06_A",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2026-06",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U1R_QP_1787723928125.pdf",
+        "via": "paperlords",
+        "sha256": "9d9f47d83fbb96e6fc423766ea17b6f7fcdb1945c4b3eed512af5f1ea1af5bd1",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "9d9f47d83fbb96e6fc423766ea17b6f7fcdb1945c4b3eed512af5f1ea1af5bd1",
+          "refiled_from": "WCH11_2026_06_R QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U1R_MS_1787723925964.pdf",
+        "via": "paperlords",
+        "sha256": "6616494e294e6676077580764722ca51d9aa62b17b392100e6a3a0a1b210e975",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH11",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "6616494e294e6676077580764722ca51d9aa62b17b392100e6a3a0a1b210e975",
+          "refiled_from": "WCH11_2026_06_R MS"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2026_10",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2026-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U1_QP_1795620071998.pdf",
+        "via": "paperlords",
+        "sha256": "d1d2083768177212405221ec21f1d1fbe96ec27474aff9262ba0c10f77687154",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "",
+            "series": "2026-10"
+          },
+          "sha256": "d1d2083768177212405221ec21f1d1fbe96ec27474aff9262ba0c10f77687154"
+        }
+      }
+    },
+    {
+      "id": "WCH11_2026_10_A",
+      "subject": "chemistry",
+      "unit": "WCH11",
+      "series": "2026-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U1A_QP_1795620073548.pdf",
+        "via": "paperlords",
+        "sha256": "592a1aa0329789fa15c857774b6f5b5f8f0a3921ffb1815b356698e6ab3cded0",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH11",
+            "variant": "A",
+            "series": "2026-10"
+          },
+          "sha256": "592a1aa0329789fa15c857774b6f5b5f8f0a3921ffb1815b356698e6ab3cded0"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2019_10",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2019-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "9d771084fe96911b698ddf75617286c41406c99fd7f43020f88b24818faa35d4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "9d771084fe96911b698ddf75617286c41406c99fd7f43020f88b24818faa35d4"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "f5413f853962528335753455648a14eea89877103f4768472be0baf8ab8953c7",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "f5413f853962528335753455648a14eea89877103f4768472be0baf8ab8953c7"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2020_01",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2020-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202020/IAL_CHEMISTRY_2020_Jan_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "8c9b6747947e830d9bbe76c3459b98139fedd7762a45ca413d09338a877ef5b2",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2020-01"
+          },
+          "sha256": "8c9b6747947e830d9bbe76c3459b98139fedd7762a45ca413d09338a877ef5b2"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202020/IAL_CHEMISTRY_2020_Jan_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "7b6465d6c93a00145ed7b45c09d920199525fff9ba16925aa716cffc89a5576e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2020-01"
+          },
+          "sha256": "7b6465d6c93a00145ed7b45c09d920199525fff9ba16925aa716cffc89a5576e"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2020_10",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2020-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "7a804f94538741268609c93d227bba205b047eb87c3671ac9897686b5b147480",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "7a804f94538741268609c93d227bba205b047eb87c3671ac9897686b5b147480"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "65e9f86f7cb9473063373b3a413698f21c05ec10d258766df65060165fc12bd7",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "65e9f86f7cb9473063373b3a413698f21c05ec10d258766df65060165fc12bd7"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2021_01",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2021-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "148a4916b68eab92cb36c3f294f9f97bacdef4bba2caee8315ff91ea61736a88",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "148a4916b68eab92cb36c3f294f9f97bacdef4bba2caee8315ff91ea61736a88"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "15625534dd682fac9bb33382fcccac48b851c9bd1f36ee6bdef3d128531ceec9",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "15625534dd682fac9bb33382fcccac48b851c9bd1f36ee6bdef3d128531ceec9"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2021_06",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2021-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "70384521cb528f07cd3894a1a046f8b9c20f17b59f8b9b758ba00d5edd1bc253",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": ""
+          },
+          "sha256": "70384521cb528f07cd3894a1a046f8b9c20f17b59f8b9b758ba00d5edd1bc253"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "19ae2deff3c6623518b8619e1399065abda5c921a2f0bddb0066c6e29549cd20",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2021-06"
+          },
+          "sha256": "19ae2deff3c6623518b8619e1399065abda5c921a2f0bddb0066c6e29549cd20"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2021_10",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2021-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "e0bb02240a0abdbf9b5c459b7d01f0e44927c25fd89bcd331a16a56bb9945f1e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": ""
+          },
+          "sha256": "e0bb02240a0abdbf9b5c459b7d01f0e44927c25fd89bcd331a16a56bb9945f1e"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "5c0cc1ae04116bb9fe2f6255c4bf33cef68496cf03c400d93bfcf1488f6abc2f",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2021-10"
+          },
+          "sha256": "5c0cc1ae04116bb9fe2f6255c4bf33cef68496cf03c400d93bfcf1488f6abc2f"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2022_01",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2022-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "399774957f1bd6e721ab857a75c74e88dbca2f5203cf06d7666b9f86018d0b62",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": ""
+          },
+          "sha256": "399774957f1bd6e721ab857a75c74e88dbca2f5203cf06d7666b9f86018d0b62"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "5071936a4beea670bade4dfee72e776d7c298de70ff5f84a58bb1c7a99c2a41c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2022-01"
+          },
+          "sha256": "5071936a4beea670bade4dfee72e776d7c298de70ff5f84a58bb1c7a99c2a41c"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2022_06",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2022-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "f475a8f632c3fbb16657e2306d8bbfff675d3bdbdf11d3b64971ad6f622cc652",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": ""
+          },
+          "sha256": "f475a8f632c3fbb16657e2306d8bbfff675d3bdbdf11d3b64971ad6f622cc652"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "2ad1a1151574a8c73af27fa503835e643dc9e58774bbb5bcb89732efb1deab48",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2022-06"
+          },
+          "sha256": "2ad1a1151574a8c73af27fa503835e643dc9e58774bbb5bcb89732efb1deab48"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2022_10",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2022-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "b41563f75bb6b2f0d180e4d9e5fdebbab71ccc0105b0c416b8c5099f5c1923d2",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": ""
+          },
+          "sha256": "b41563f75bb6b2f0d180e4d9e5fdebbab71ccc0105b0c416b8c5099f5c1923d2"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "a857c923bda9bf171f95035bbefff11c2c0808400da290a7f9a60074f438f58e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2022-10"
+          },
+          "sha256": "a857c923bda9bf171f95035bbefff11c2c0808400da290a7f9a60074f438f58e"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2023_01",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2023-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "585f6359c48842f54fc51df0b5e448ddf122fba836abc81d4feb82ce46f85caa",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": ""
+          },
+          "sha256": "585f6359c48842f54fc51df0b5e448ddf122fba836abc81d4feb82ce46f85caa"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "884789ffba357e283fc3b87810edc9b862e63ccc5b5c9520a34b99fb0fe02df9",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2023-01"
+          },
+          "sha256": "884789ffba357e283fc3b87810edc9b862e63ccc5b5c9520a34b99fb0fe02df9"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2023_06",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2023-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "5cd66bb2af76b45380b92a0408eda56113164f96082eedeb7a4ee5273c635097",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "5cd66bb2af76b45380b92a0408eda56113164f96082eedeb7a4ee5273c635097"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "ffe27d1215e0dbc554e7369098efc6947d429c3225f6a0803cc3af7eff74aa09",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "ffe27d1215e0dbc554e7369098efc6947d429c3225f6a0803cc3af7eff74aa09"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2023_10",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2023-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "4388567083ff4238dd25ba07f176c21fb17f9c1ab11cc1c6cf983c5a74eb04ae",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "4388567083ff4238dd25ba07f176c21fb17f9c1ab11cc1c6cf983c5a74eb04ae"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "6e4ce7eaece3f66da10861f92a6ebd7ecab9f464952f386aa942a06e631d2620",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "6e4ce7eaece3f66da10861f92a6ebd7ecab9f464952f386aa942a06e631d2620"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2024_01",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2024-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "3ff808c96bbdec785ef2cbe6f65fa259e7eb0f1ad032cf5ffc3b939ad90ace6d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "3ff808c96bbdec785ef2cbe6f65fa259e7eb0f1ad032cf5ffc3b939ad90ace6d"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "010f2045ab5d746ffe0d5d4f8af68bbf9311b181522fc2736173531f4150a5c1",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "010f2045ab5d746ffe0d5d4f8af68bbf9311b181522fc2736173531f4150a5c1"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2024_06",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2024-06",
+      "qp": {
+        "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IAL/Chemistry/June 2024/U2_QP_1777747073322.pdf",
+        "via": "paperlords",
+        "sha256": "f014f71427b3d5e4c9e4c482ecd5385373473890f96983e1b4c41ca20f7469d3",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "f014f71427b3d5e4c9e4c482ecd5385373473890f96983e1b4c41ca20f7469d3"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "692fcb7f167cfe213b884704c3355feb23af5a3d234cebcc4defd02f9a6b79cc",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "692fcb7f167cfe213b884704c3355feb23af5a3d234cebcc4defd02f9a6b79cc"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2024_06_R",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2024-06",
+      "variant": "R",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U2R_QP.pdf",
+        "via": "paperlords",
+        "sha256": "3b467190b53771e3f667f57beda2994cff1c0ae3a315ff6b585bd93e34c6509d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "R",
+            "series": "2024-06"
+          },
+          "sha256": "3b467190b53771e3f667f57beda2994cff1c0ae3a315ff6b585bd93e34c6509d"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2024_10",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2024-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "9f87882ca331d56a2e3c8884da1025bc1d76a16c0c1f529cb6f7f9d638dd8a43",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "9f87882ca331d56a2e3c8884da1025bc1d76a16c0c1f529cb6f7f9d638dd8a43"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "4230b99d3b16fd2fa69f1cf8043829f90e1dcf5e9c7145cc26d7e5f33c6d4101",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "4230b99d3b16fd2fa69f1cf8043829f90e1dcf5e9c7145cc26d7e5f33c6d4101"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2025_01",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2025-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "b08590dbc5c83b12c98e3ac558003539551be8567e43ad5004a0794b6b1872ac",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "b08590dbc5c83b12c98e3ac558003539551be8567e43ad5004a0794b6b1872ac"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "23a42d95eba4bdd46f783c4d55507ffb6631301d34db2e021c174644fd6ea144",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "23a42d95eba4bdd46f783c4d55507ffb6631301d34db2e021c174644fd6ea144"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2025_06",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2025-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "630f9131a0ba9132a157cb121fb56ea928b157e88bb4468028234e11028e3b36",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "630f9131a0ba9132a157cb121fb56ea928b157e88bb4468028234e11028e3b36"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "fb99a2751c75dd5da0a2c1db182dc0e097c7e73934bb11a3a4984b04b3a6a2e4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "fb99a2751c75dd5da0a2c1db182dc0e097c7e73934bb11a3a4984b04b3a6a2e4"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2025_10",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2025-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "f5edade280a10ad85282e992799056c7ca462fc8636542aef66feeb6c9fc29f8",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "f5edade280a10ad85282e992799056c7ca462fc8636542aef66feeb6c9fc29f8"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "0526b5f3454599db3cfb3a1cb47ef592b2190f0c91f66dd86f1db4bd09efc739",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "0526b5f3454599db3cfb3a1cb47ef592b2190f0c91f66dd86f1db4bd09efc739"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2025_10_A",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2025-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U2A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "b8fb1e29c2990aaecc23e155e04ddfdd4988f5c291380effca636bbc9d73f770",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "b8fb1e29c2990aaecc23e155e04ddfdd4988f5c291380effca636bbc9d73f770"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U2A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "52ef4124e1901f3e2c842cc01c4eb3e32fbeddda2a74aa3209215e22c3e0ee3c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "52ef4124e1901f3e2c842cc01c4eb3e32fbeddda2a74aa3209215e22c3e0ee3c"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2026_01",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2026-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U2_QP.pdf",
+        "via": "paperlords",
+        "sha256": "3fc505edc4f83f355eddbc2a6dc5b0b71e3a272e1b1e5aacf22fb827c5902c99",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "3fc505edc4f83f355eddbc2a6dc5b0b71e3a272e1b1e5aacf22fb827c5902c99"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U2_MS.pdf",
+        "via": "paperlords",
+        "sha256": "f5b8e50c3d2da1c0502f0342a5150324b4c8bd98adc9c2433940b6a140673fdd",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "f5b8e50c3d2da1c0502f0342a5150324b4c8bd98adc9c2433940b6a140673fdd"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2026_01_A",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2026-01",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U2A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "2a792c2b955184f37976c4d8547c323e9d155ac186e88cd7c5d804a00bcc3519",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "2a792c2b955184f37976c4d8547c323e9d155ac186e88cd7c5d804a00bcc3519"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U2A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "9752afc1027ca079a9e542855f1d39388efd6bf0a0d1b511c6729cd96adaf9b5",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "9752afc1027ca079a9e542855f1d39388efd6bf0a0d1b511c6729cd96adaf9b5"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2026_06",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2026-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/CHEMISTRY_2026_June_U2_QP_1786858132139.pdf",
+        "via": "paperlords",
+        "sha256": "53fec69e12ab941b9061a54cb5d631b036fdb4193940123e46610e71fe86af2f",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "53fec69e12ab941b9061a54cb5d631b036fdb4193940123e46610e71fe86af2f"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/CHEMISTRY_2026_June_U2_MS_1786858131490.pdf",
+        "via": "paperlords",
+        "sha256": "7876c0811bab20bb8580ded027f2c9d1e1943464035ccc5d5df978f7174b0332",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "7876c0811bab20bb8580ded027f2c9d1e1943464035ccc5d5df978f7174b0332"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2026_06_A",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2026-06",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U2R_QP_1787723930243.pdf",
+        "via": "paperlords",
+        "sha256": "40becb253fbfc8669d818f5620b9f9454c63c3ae809404f386598e259f63f392",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "40becb253fbfc8669d818f5620b9f9454c63c3ae809404f386598e259f63f392",
+          "refiled_from": "WCH12_2026_06_R QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U2R_MS_1787723929119.pdf",
+        "via": "paperlords",
+        "sha256": "8bf57c87ec0bc83d027db443847460a3a07769c67abe502c028d3da28f7de04b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH12",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "8bf57c87ec0bc83d027db443847460a3a07769c67abe502c028d3da28f7de04b",
+          "refiled_from": "WCH12_2026_06_R MS"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2026_10",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2026-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U2_QP_1795620074790.pdf",
+        "via": "paperlords",
+        "sha256": "f2ad8a20b530d91a225134e63f2a8877afa2b41315a3c793b1ea501b25df4774",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "",
+            "series": "2026-10"
+          },
+          "sha256": "f2ad8a20b530d91a225134e63f2a8877afa2b41315a3c793b1ea501b25df4774"
+        }
+      }
+    },
+    {
+      "id": "WCH12_2026_10_A",
+      "subject": "chemistry",
+      "unit": "WCH12",
+      "series": "2026-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U2A_QP_1795620076008.pdf",
+        "via": "paperlords",
+        "sha256": "5ce186c2a7745a971cea4b8d6b1f15985521d5f6756a0f820cc559fc028ef9ec",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH12",
+            "variant": "A",
+            "series": "2026-10"
+          },
+          "sha256": "5ce186c2a7745a971cea4b8d6b1f15985521d5f6756a0f820cc559fc028ef9ec"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2019_06",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2019-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "1b8d941fa2148b129b4ff01af809d30d686e178f7a4b3db6cd7515be89d6d512",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "1b8d941fa2148b129b4ff01af809d30d686e178f7a4b3db6cd7515be89d6d512"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202019/IAL_CHEMISTRY_2019_June_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "6afe1978f1c75a67907914e5bf146a2aea652760b1f083ce30e066dde954a19f",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2019-06"
+          },
+          "sha256": "6afe1978f1c75a67907914e5bf146a2aea652760b1f083ce30e066dde954a19f"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2019_10",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2019-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "a1a0b836b8cc0e045e1189c18f74df99bdada0c311c5dcf0109750838f445639",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "a1a0b836b8cc0e045e1189c18f74df99bdada0c311c5dcf0109750838f445639"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202019/IAL_CHEMISTRY_2019_Oct_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "b21dd1ee3207713f05d2e978e483465ca985f6a5566797023f36584d38748ea6",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2019-10"
+          },
+          "sha256": "b21dd1ee3207713f05d2e978e483465ca985f6a5566797023f36584d38748ea6"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2020_01",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2020-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202020/IAL_CHEMISTRY_2020_Jan_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "5e6acb2a6b718556be5f05136c43c28bb566f1a196aca24f256d7733246c3067",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2020-01"
+          },
+          "sha256": "5e6acb2a6b718556be5f05136c43c28bb566f1a196aca24f256d7733246c3067"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202020/IAL_CHEMISTRY_2020_Jan_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "8a7b8a54b4d09c9ef4571935af575e897c5b62ec8d750f9d9a534840df7b25a8",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2020-01"
+          },
+          "sha256": "8a7b8a54b4d09c9ef4571935af575e897c5b62ec8d750f9d9a534840df7b25a8"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2020_10",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2020-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "bf3e12123ea6ff1ccf24afe27448be5c9ddc6884ed08071a267cc660c5c23a7d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "bf3e12123ea6ff1ccf24afe27448be5c9ddc6884ed08071a267cc660c5c23a7d"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "20b20e9d88620b2bffe5f41bcc15fca68aa62aaef7cc35306cbb6182761efc62",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "20b20e9d88620b2bffe5f41bcc15fca68aa62aaef7cc35306cbb6182761efc62"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2021_01",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2021-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "ae9ab3e616c1f909840d43c90ca0051aa7c45faa91ea119497a9879fa042e380",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "ae9ab3e616c1f909840d43c90ca0051aa7c45faa91ea119497a9879fa042e380"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "bcb83f0e5ce363f27596801f291eedefba5c219eab4daee0fbb82475730cab61",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "bcb83f0e5ce363f27596801f291eedefba5c219eab4daee0fbb82475730cab61"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2021_06",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2021-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "fe72f13a69e5ca91892f5b561410c0c1866510fe92e3e23665a58aabc0b64f38",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": ""
+          },
+          "sha256": "fe72f13a69e5ca91892f5b561410c0c1866510fe92e3e23665a58aabc0b64f38"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "8ff891a575f3496d0121bef722072ca87c57619c25d36c3b287e6c594464bec2",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2021-06"
+          },
+          "sha256": "8ff891a575f3496d0121bef722072ca87c57619c25d36c3b287e6c594464bec2"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2021_10",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2021-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "e3086f571ba275392e5a560515169f05f165b7bd76942e4090ec6baa8ec8dd4d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": ""
+          },
+          "sha256": "e3086f571ba275392e5a560515169f05f165b7bd76942e4090ec6baa8ec8dd4d"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "43ffaf6146e79bd67aed43046201224718c4f2c391f39d46b21f84662ad7bcd1",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2021-10"
+          },
+          "sha256": "43ffaf6146e79bd67aed43046201224718c4f2c391f39d46b21f84662ad7bcd1"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2022_01",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2022-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "ffc062d1f84ca5c82635d588fbcec61942314fa151daa616d3190cc9c92d8d04",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": ""
+          },
+          "sha256": "ffc062d1f84ca5c82635d588fbcec61942314fa151daa616d3190cc9c92d8d04"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "17a686ce256e27de637ccd0416b3d622461e6465ab3f3783c2ea20c20f649b08",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2022-01"
+          },
+          "sha256": "17a686ce256e27de637ccd0416b3d622461e6465ab3f3783c2ea20c20f649b08"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2022_06",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2022-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "db51584127a7c4162a5879289dd23c6e9e9dd8423e62176e3b74dfaff755a636",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": ""
+          },
+          "sha256": "db51584127a7c4162a5879289dd23c6e9e9dd8423e62176e3b74dfaff755a636"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "fe8c7786b2d2750a4b1e4dc1b25af127b43443469ae77fd660a41ec8e18abdf4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2022-06"
+          },
+          "sha256": "fe8c7786b2d2750a4b1e4dc1b25af127b43443469ae77fd660a41ec8e18abdf4"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2022_10",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2022-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "5fe0d1d6adb50636982e03c818bee284925bd4d1ee35554229be5c3d469cb618",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": ""
+          },
+          "sha256": "5fe0d1d6adb50636982e03c818bee284925bd4d1ee35554229be5c3d469cb618"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "a21402869430cca83ffecd0bf3d803136b597ad23e0bdd583bd40c52baee61b5",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2022-10"
+          },
+          "sha256": "a21402869430cca83ffecd0bf3d803136b597ad23e0bdd583bd40c52baee61b5"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2023_01",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2023-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "00412e0729a05f5848616f160794f98e27969728fa3ded5ab7258e026f1e4fc9",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": ""
+          },
+          "sha256": "00412e0729a05f5848616f160794f98e27969728fa3ded5ab7258e026f1e4fc9"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "3614ea5975f50ac623bdbf2bcc47c5df5f646d4cec7e79aa5c949223903e63d3",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2023-01"
+          },
+          "sha256": "3614ea5975f50ac623bdbf2bcc47c5df5f646d4cec7e79aa5c949223903e63d3"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2023_06",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2023-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "6b0826f1c5a1b7a19622517a75dc387473980bcad80b71d0c5ddb73b32425be5",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "6b0826f1c5a1b7a19622517a75dc387473980bcad80b71d0c5ddb73b32425be5"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "1a0e2bcf94312b5023b908c9e8872a7b8629565b83e4fd825b74e6af4ee3da28",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "1a0e2bcf94312b5023b908c9e8872a7b8629565b83e4fd825b74e6af4ee3da28"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2023_10",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2023-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "25506ceee80e1583f97649d07305b1aa7095cbba1be365c029ad5df4dc86883b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "25506ceee80e1583f97649d07305b1aa7095cbba1be365c029ad5df4dc86883b"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "601e19129696795268aaedd9c6cdce5aba74351bdad20b0199d8a0e84bde74da",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "601e19129696795268aaedd9c6cdce5aba74351bdad20b0199d8a0e84bde74da"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2024_01",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2024-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "1e7515aec9421d1f1f1b59e6442a3a70695aa66af85dd14e7bcd8b06d743f069",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "1e7515aec9421d1f1f1b59e6442a3a70695aa66af85dd14e7bcd8b06d743f069"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "4076d70a58a936ceb1c3375a173af4f3e9eb26f8c102769eb8a42d97990778e8",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "4076d70a58a936ceb1c3375a173af4f3e9eb26f8c102769eb8a42d97990778e8"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2024_06",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2024-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "0e3b7521d95e59a62f48e993612023258085f3ad8ef7d86844a7450e790e5a4b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "0e3b7521d95e59a62f48e993612023258085f3ad8ef7d86844a7450e790e5a4b"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "d5f140c2819ecae7b267dffeacc1e13216a3bf74ccfbd89da63d9e180daf7eb9",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "d5f140c2819ecae7b267dffeacc1e13216a3bf74ccfbd89da63d9e180daf7eb9"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2024_06_R",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2024-06",
+      "variant": "R",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U3R_QP.pdf",
+        "via": "paperlords",
+        "sha256": "bf99a77d36ffb5833160bfcfa5e17af5d1c4af71d9f5f2284b3bcc4fc8ede864",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "R",
+            "series": "2024-06"
+          },
+          "sha256": "bf99a77d36ffb5833160bfcfa5e17af5d1c4af71d9f5f2284b3bcc4fc8ede864"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2024_10",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2024-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "f48d46f49a6a157e32ca9259e21bb1518652ddb2351e861873eecbc985c7089d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "f48d46f49a6a157e32ca9259e21bb1518652ddb2351e861873eecbc985c7089d"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "1a8e972cdfe7cb2d0f061cac11a2ad88713eb8ceca97886d0857594d4509a741",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "1a8e972cdfe7cb2d0f061cac11a2ad88713eb8ceca97886d0857594d4509a741"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2025_01",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2025-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "b6333217ac90c790e9932d19d494911a5c439e51fbe27cc1768a3ecf3b76ac87",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "b6333217ac90c790e9932d19d494911a5c439e51fbe27cc1768a3ecf3b76ac87"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "dde6e67395de97759ab445414714c1bd70f801b336c4886c008d5fcfac53646b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "dde6e67395de97759ab445414714c1bd70f801b336c4886c008d5fcfac53646b"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2025_06",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2025-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "3979a77595a080c02a810fce5f2fb7fc959dd231cf48276fe44c232bbca27062",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "3979a77595a080c02a810fce5f2fb7fc959dd231cf48276fe44c232bbca27062"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "94fc94891c52ce383e326b9471d4048fb21dd45ae2454def45d8edff55d8179e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "94fc94891c52ce383e326b9471d4048fb21dd45ae2454def45d8edff55d8179e"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2025_10",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2025-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "d30b460eb82c0e01802d2de181ff269b8a95e851828e15f9ae00dd1cd5227846",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "d30b460eb82c0e01802d2de181ff269b8a95e851828e15f9ae00dd1cd5227846"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "8c2b705a4f0bffe97c2f5458dcf05e556acad7493e717bb136e0b4e785d7748c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "8c2b705a4f0bffe97c2f5458dcf05e556acad7493e717bb136e0b4e785d7748c"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2025_10_A",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2025-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U3A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "35f7c7a25a3914d6fd379186ff0cf78d1433b7dd90300b823adf36b9dbdb14c6",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "35f7c7a25a3914d6fd379186ff0cf78d1433b7dd90300b823adf36b9dbdb14c6"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U3A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "fdaeee1f3cfc4afcb13d640a9a1f6baa00c08c45fe6c0949b561c7279ec1e4f4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "fdaeee1f3cfc4afcb13d640a9a1f6baa00c08c45fe6c0949b561c7279ec1e4f4"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2026_01",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2026-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U3_QP.pdf",
+        "via": "paperlords",
+        "sha256": "85716296b38bc2b4f74ca325c7407334a2e0ada6d8619076453104d6ad88d37b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "85716296b38bc2b4f74ca325c7407334a2e0ada6d8619076453104d6ad88d37b"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U3_MS.pdf",
+        "via": "paperlords",
+        "sha256": "206ed2e073fbc6f5e54a97c19d9f6cf2bf81557b28209f1308533e33c7cd5469",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "206ed2e073fbc6f5e54a97c19d9f6cf2bf81557b28209f1308533e33c7cd5469"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2026_01_A",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2026-01",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U3A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "afb9fcaf23979d79f8ad621e06235c55698880f4ea523ef835b1697af6e67efe",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "afb9fcaf23979d79f8ad621e06235c55698880f4ea523ef835b1697af6e67efe"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U3A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "1a9c09c6540a4b17e73490338ee2252c6a7e81951d6fbfe56586edc095c0eb95",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "1a9c09c6540a4b17e73490338ee2252c6a7e81951d6fbfe56586edc095c0eb95"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2026_06",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2026-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/CHEMISTRY_2026_June_U3_QP_1786858133726.pdf",
+        "via": "paperlords",
+        "sha256": "9ce448c93e021ec1ceb3a31823e3ba9cc10918669750f8bd8fd77426467364fe",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "9ce448c93e021ec1ceb3a31823e3ba9cc10918669750f8bd8fd77426467364fe"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/CHEMISTRY_2026_June_U3_MS_1786858132814.pdf",
+        "via": "paperlords",
+        "sha256": "94c20e8184d104190fe09788379a720ac210ec4984eb14f281caa9d10b62d559",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "94c20e8184d104190fe09788379a720ac210ec4984eb14f281caa9d10b62d559"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2026_06_A",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2026-06",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U3R_QP_1787723931879.pdf",
+        "via": "paperlords",
+        "sha256": "42339466d3b88bec140911f8dde69e81d40dd0965770080770f1a0da3be220e5",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "42339466d3b88bec140911f8dde69e81d40dd0965770080770f1a0da3be220e5",
+          "refiled_from": "WCH13_2026_06_R QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U3R_MS_1787723931109.pdf",
+        "via": "paperlords",
+        "sha256": "e88a8676f4a469bf5f76610787072b127c0aa4b778479ca0493401c021d00b21",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH13",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "e88a8676f4a469bf5f76610787072b127c0aa4b778479ca0493401c021d00b21",
+          "refiled_from": "WCH13_2026_06_R MS"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2026_10",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2026-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U3_QP_1795620077720.pdf",
+        "via": "paperlords",
+        "sha256": "cf0692da66964f242f9eebafaee5cef396c9804bcc51160b530501595cddd2a0",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "",
+            "series": "2026-10"
+          },
+          "sha256": "cf0692da66964f242f9eebafaee5cef396c9804bcc51160b530501595cddd2a0"
+        }
+      }
+    },
+    {
+      "id": "WCH13_2026_10_A",
+      "subject": "chemistry",
+      "unit": "WCH13",
+      "series": "2026-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U3A_QP_1795620078969.pdf",
+        "via": "paperlords",
+        "sha256": "ea6e37933db97ba6996198078a1954c2185d4607c64f0a8e7e6b95c41faee0d8",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH13",
+            "variant": "A",
+            "series": "2026-10"
+          },
+          "sha256": "ea6e37933db97ba6996198078a1954c2185d4607c64f0a8e7e6b95c41faee0d8"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2020_01",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2020-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202020/IAL_CHEMISTRY_2020_Jan_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "8ae1a4269b17ce660c6766355ad7fd992d22e907787053c93b8e2ce43f41e7bb",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2020-01"
+          },
+          "sha256": "8ae1a4269b17ce660c6766355ad7fd992d22e907787053c93b8e2ce43f41e7bb"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202020/IAL_CHEMISTRY_2020_Jan_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "4874c2acfe4e425bc7e4db7d4356e9bc9ffc42100ba2be2c785da5f9997cfc0e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2020-01"
+          },
+          "sha256": "4874c2acfe4e425bc7e4db7d4356e9bc9ffc42100ba2be2c785da5f9997cfc0e"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2020_10",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2020-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "32f927c182e801b91ae4d7e58183b7e2a8e681a2c11342f161c57b355344c201",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "32f927c182e801b91ae4d7e58183b7e2a8e681a2c11342f161c57b355344c201"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "89e0a3cb056694c3f4cdba32e7d3dddc796ccbf56f7b9decb6875f7e16d49cd2",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "89e0a3cb056694c3f4cdba32e7d3dddc796ccbf56f7b9decb6875f7e16d49cd2"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2021_01",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2021-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "fd6cdccbc6a74becc8ee7cbaf97ab2aebc6a34510854bdc4dc626be32309d428",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "fd6cdccbc6a74becc8ee7cbaf97ab2aebc6a34510854bdc4dc626be32309d428"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "a6084541fc17c026183756d433fd2a269615ade47d1f74dc1d69b67ea9ec10de",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "a6084541fc17c026183756d433fd2a269615ade47d1f74dc1d69b67ea9ec10de"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2021_06",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2021-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "e8531e89d44fe73381de134df639592a062c6903a0e2f8ed3e1f8423ebc92233",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": ""
+          },
+          "sha256": "e8531e89d44fe73381de134df639592a062c6903a0e2f8ed3e1f8423ebc92233"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "ad501a988a4167ebac17ad68ccc9731c76a166bd1b6d8cd46f08d72493046c03",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2021-06"
+          },
+          "sha256": "ad501a988a4167ebac17ad68ccc9731c76a166bd1b6d8cd46f08d72493046c03"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2021_10",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2021-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "d69309b97cd4aa1066b3fb7bbdb07dc0c2cc5244645c2c289e727c4eb4bd82b0",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": ""
+          },
+          "sha256": "d69309b97cd4aa1066b3fb7bbdb07dc0c2cc5244645c2c289e727c4eb4bd82b0"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "b9c3ee2491719a184beaa21885e41717484eeac673ff22864a9df35d24c1e7f1",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2021-10"
+          },
+          "sha256": "b9c3ee2491719a184beaa21885e41717484eeac673ff22864a9df35d24c1e7f1"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2022_01",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2022-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "aea120291e17b4f43721f2e9aa05dbdc3d5b9e6cacb2b71846bd20ed09876a74",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": ""
+          },
+          "sha256": "aea120291e17b4f43721f2e9aa05dbdc3d5b9e6cacb2b71846bd20ed09876a74"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "227f9afcbd759f7148fb64e03e08dbcc801d28b83649aa9d3da1b30c41ebd3c6",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2022-01"
+          },
+          "sha256": "227f9afcbd759f7148fb64e03e08dbcc801d28b83649aa9d3da1b30c41ebd3c6"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2022_06",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2022-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "7ccd242db8d1890d0aec2db81ff17794028909a4a1d056faf5afdb776f49dbb1",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": ""
+          },
+          "sha256": "7ccd242db8d1890d0aec2db81ff17794028909a4a1d056faf5afdb776f49dbb1"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "8fb2a94f2fae01abf3629af36010d6a38bce57dd4697fe18b6221bedefbabb11",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2022-06"
+          },
+          "sha256": "8fb2a94f2fae01abf3629af36010d6a38bce57dd4697fe18b6221bedefbabb11"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2022_10",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2022-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "db79cc9d366d4087e6a2ea403266c1db06190b0cc7cf834ec8a610f4882ad829",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": ""
+          },
+          "sha256": "db79cc9d366d4087e6a2ea403266c1db06190b0cc7cf834ec8a610f4882ad829"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "8694a706f9795b8cc54b0d2a8dae50994225512caee47aba41c46c00786de6b3",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2022-10"
+          },
+          "sha256": "8694a706f9795b8cc54b0d2a8dae50994225512caee47aba41c46c00786de6b3"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2023_01",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2023-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "bbde3cd1a1086c57f374137a8bf73c4f08e7d1e035d6d15ccc804ae9c4728241",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": ""
+          },
+          "sha256": "bbde3cd1a1086c57f374137a8bf73c4f08e7d1e035d6d15ccc804ae9c4728241"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "be6d6d12b0f8ddd5474a632eccd5241d6935819a81144b3f21f8471ef4d013fa",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2023-01"
+          },
+          "sha256": "be6d6d12b0f8ddd5474a632eccd5241d6935819a81144b3f21f8471ef4d013fa"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2023_06",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2023-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "c09494cfd6404f8d0b962e988dd686fc447c620718a8becf4f2389e5a131f417",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "c09494cfd6404f8d0b962e988dd686fc447c620718a8becf4f2389e5a131f417"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "ee7b74045fbe34a5b33d956575dd2e463896271c405f94071db1109672bf5601",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "ee7b74045fbe34a5b33d956575dd2e463896271c405f94071db1109672bf5601"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2023_10",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2023-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "dc4cc82d711865f2dcb7b85c590e7a08d11d8d8255a9cc6c60df855818bb938e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "dc4cc82d711865f2dcb7b85c590e7a08d11d8d8255a9cc6c60df855818bb938e"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "09df4d1dcde600b30052b7d670df590cc117d8ee9ff71bf5ea51c3047d017425",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "09df4d1dcde600b30052b7d670df590cc117d8ee9ff71bf5ea51c3047d017425"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2024_01",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2024-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "022cf622f739575d9eab63c7ac739ab0c953717d2af4945dcfd996331e182d59",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "022cf622f739575d9eab63c7ac739ab0c953717d2af4945dcfd996331e182d59"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "1d90b33e185e6377440c5a4433755aa835b863dcd98e54dbe2d6c48ebddc663d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "1d90b33e185e6377440c5a4433755aa835b863dcd98e54dbe2d6c48ebddc663d"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2024_06",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2024-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "96615d058bb38568bd217334ccb2d36fda3350e7c70b2ce3bafd6d339956b55c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "96615d058bb38568bd217334ccb2d36fda3350e7c70b2ce3bafd6d339956b55c"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "fd9d5d9b0542d07ab550a75a83b7dcfb7ad0ca158908c89b1b828f32063bac70",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "fd9d5d9b0542d07ab550a75a83b7dcfb7ad0ca158908c89b1b828f32063bac70"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2024_10",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2024-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "86e9f7c598d57485b2b8b2420c6f7f391c3bab088461aeba09a95db6c359c337",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "86e9f7c598d57485b2b8b2420c6f7f391c3bab088461aeba09a95db6c359c337"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "961298bb8a852e12f1f4ca3c32f9c36ec1c4df1de066d2d200d6c6df19436537",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "961298bb8a852e12f1f4ca3c32f9c36ec1c4df1de066d2d200d6c6df19436537"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2025_01",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2025-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "bd12ed37a67054fd4e286e5aea4588b4e06ff9b04a89b94bddee1f35e0d0462b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "bd12ed37a67054fd4e286e5aea4588b4e06ff9b04a89b94bddee1f35e0d0462b"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "05883fbd8ae5271fed5f5ee74163ae9ce54a2c6d3363b61fa823d2ce930d792e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "05883fbd8ae5271fed5f5ee74163ae9ce54a2c6d3363b61fa823d2ce930d792e"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2025_06",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2025-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "1cda9ad9e610c5edbc1c1ea3d2a583e00ab845a078e74fa8813c5913a0201baf",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "1cda9ad9e610c5edbc1c1ea3d2a583e00ab845a078e74fa8813c5913a0201baf"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "6a25d8d88ac9f03f82f00e7e955750a05675fcc42ffbf9f6066c9fd75de6dd56",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "6a25d8d88ac9f03f82f00e7e955750a05675fcc42ffbf9f6066c9fd75de6dd56"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2025_10",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2025-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "80f261c37a401be589a2786ea206833c203f7107d4abfc8ef3a5f1ebf61c535d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "80f261c37a401be589a2786ea206833c203f7107d4abfc8ef3a5f1ebf61c535d"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "5168372d157e1b4f73adc04c92a1bf454adcc397185f104aed2823d3fe4645ef",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "5168372d157e1b4f73adc04c92a1bf454adcc397185f104aed2823d3fe4645ef"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2025_10_A",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2025-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U4A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "016c7cd59864578e71e5c6f5a3906c2166349171db1dbef8dcecbd3a0fef6af6",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "016c7cd59864578e71e5c6f5a3906c2166349171db1dbef8dcecbd3a0fef6af6"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U4A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "0d921c033f86ad1f320514a3e3c90edaae26620b49a332093c7bde3b5930669b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "0d921c033f86ad1f320514a3e3c90edaae26620b49a332093c7bde3b5930669b"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2026_01",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2026-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U4_QP.pdf",
+        "via": "paperlords",
+        "sha256": "ed21b6f04c5d577233861d05e59e4823e3a28020496ea19f45e06f57473d7383",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "ed21b6f04c5d577233861d05e59e4823e3a28020496ea19f45e06f57473d7383"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U4_MS.pdf",
+        "via": "paperlords",
+        "sha256": "bd35cee0acf313cb6b22309cb9cb70c8c615621e9bb8650a5f9d6f6ecfec73b0",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "bd35cee0acf313cb6b22309cb9cb70c8c615621e9bb8650a5f9d6f6ecfec73b0"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2026_01_A",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2026-01",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U4A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "45b3ab7daa71481fee313dfa986cc3a5e7d21ef70cbb9be27d3da6fe5cc43760",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "45b3ab7daa71481fee313dfa986cc3a5e7d21ef70cbb9be27d3da6fe5cc43760"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U4A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "60cb89ed9c7fe3d371942743790e8356e40522ef2ad9c1be4b2a38277c0e8019",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "60cb89ed9c7fe3d371942743790e8356e40522ef2ad9c1be4b2a38277c0e8019"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2026_06",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2026-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U4_QP_1787723392816.pdf",
+        "via": "paperlords",
+        "sha256": "3ecbe44a98751015c6921532f06b20847bc28fdc503c2f1671ef056889487db6",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": ""
+          },
+          "sha256": "3ecbe44a98751015c6921532f06b20847bc28fdc503c2f1671ef056889487db6"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/CHEMISTRY_2026_June_U4_MS_1786858134444.pdf",
+        "via": "paperlords",
+        "sha256": "c130fcb23e983b19c4727462105f68dfe6eb7f04ad179d1446285558c403a19d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "c130fcb23e983b19c4727462105f68dfe6eb7f04ad179d1446285558c403a19d"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2026_06_A",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2026-06",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U4R_QP_1787723933694.pdf",
+        "via": "paperlords",
+        "sha256": "c2f01edb7984ca8ec282ce47c32e758cbc88b114368eeb74d7e89aa90344ec00",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "c2f01edb7984ca8ec282ce47c32e758cbc88b114368eeb74d7e89aa90344ec00",
+          "refiled_from": "WCH14_2026_06_R QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U4R_MS_1787723932826.pdf",
+        "via": "paperlords",
+        "sha256": "794e50a2584792fc36d00609cd609fdcd3a65f0e386913b70c436c625f117627",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH14",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "794e50a2584792fc36d00609cd609fdcd3a65f0e386913b70c436c625f117627",
+          "refiled_from": "WCH14_2026_06_R MS"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2026_10",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2026-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U4_QP_1795620080126.pdf",
+        "via": "paperlords",
+        "sha256": "c8f79265eef456b6a4d858c17622edac8811224f72d319742bda2f7b8aa9faa5",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "",
+            "series": "2026-10"
+          },
+          "sha256": "c8f79265eef456b6a4d858c17622edac8811224f72d319742bda2f7b8aa9faa5"
+        }
+      }
+    },
+    {
+      "id": "WCH14_2026_10_A",
+      "subject": "chemistry",
+      "unit": "WCH14",
+      "series": "2026-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U4A_QP_1795620081311.pdf",
+        "via": "paperlords",
+        "sha256": "4ddf0244f6cadedbb74e3bbac4cbc048a25c10e03d1d5363da2dcf4d78fe74b9",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH14",
+            "variant": "A",
+            "series": "2026-10"
+          },
+          "sha256": "4ddf0244f6cadedbb74e3bbac4cbc048a25c10e03d1d5363da2dcf4d78fe74b9"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2020_10",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2020-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "c5016a4a1147a6428ee4e3df06183387d104dd380f93753d0b798f6114394013",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "c5016a4a1147a6428ee4e3df06183387d104dd380f93753d0b798f6114394013"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "dd55e6e4fb5870bfeda8a897f67e39561b50509c479f16c5064b8adda612a745",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "dd55e6e4fb5870bfeda8a897f67e39561b50509c479f16c5064b8adda612a745"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2021_01",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2021-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "edf13507d41199da9408c6bc8390e8c718476ac8489e2db3fb3a1279c9011f5d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "edf13507d41199da9408c6bc8390e8c718476ac8489e2db3fb3a1279c9011f5d"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "9e58f3b6292bfb8b07934682c2b0da4e367f836a2fbec55a097e6d666648623b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "9e58f3b6292bfb8b07934682c2b0da4e367f836a2fbec55a097e6d666648623b"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2021_06",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2021-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "dfd304fbed631800e1a0c6c85bceeba179a032e9bcdcbdd4d6746e2f8d3a0c5d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": ""
+          },
+          "sha256": "dfd304fbed631800e1a0c6c85bceeba179a032e9bcdcbdd4d6746e2f8d3a0c5d"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "1cc9ead5b5cc19bd168307f71728cb0f2f67b218a67540891f21e074b564e5ff",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2021-06"
+          },
+          "sha256": "1cc9ead5b5cc19bd168307f71728cb0f2f67b218a67540891f21e074b564e5ff"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2021_10",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2021-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "f21527ecfae49287435f8f54ffe7aae6abcf89b9af3fe3dbb1676a58f10656ef",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": ""
+          },
+          "sha256": "f21527ecfae49287435f8f54ffe7aae6abcf89b9af3fe3dbb1676a58f10656ef"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "4bb63c815f60a681c7ae05970f97c33a7c248445187f071d28c6e3c49337da1a",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2021-10"
+          },
+          "sha256": "4bb63c815f60a681c7ae05970f97c33a7c248445187f071d28c6e3c49337da1a"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2022_01",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2022-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "37e6430d25ff08fc4ef086b5823cc6ad5d2b1b9874d31a306cdb04cf6e1dfb34",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": ""
+          },
+          "sha256": "37e6430d25ff08fc4ef086b5823cc6ad5d2b1b9874d31a306cdb04cf6e1dfb34"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "f8e634f87101fab4acd2488e4fb0781d16658e98478d0b92d702eed1190b7be9",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2022-01"
+          },
+          "sha256": "f8e634f87101fab4acd2488e4fb0781d16658e98478d0b92d702eed1190b7be9"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2022_06",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2022-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "2a1ee71562dde06b083df4510ec24b353e2bc68709934f69a9955ea39b2ffc80",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": ""
+          },
+          "sha256": "2a1ee71562dde06b083df4510ec24b353e2bc68709934f69a9955ea39b2ffc80"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "546cc70407646bf837734304ca8a814fc1fec1510bd5a448aa3983822bd882e7",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2022-06"
+          },
+          "sha256": "546cc70407646bf837734304ca8a814fc1fec1510bd5a448aa3983822bd882e7"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2022_10",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2022-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "e270ee6d80356d8cd51346d0fb6d272c6b269dfc9a8d96ffe1f50752f0a5342c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": ""
+          },
+          "sha256": "e270ee6d80356d8cd51346d0fb6d272c6b269dfc9a8d96ffe1f50752f0a5342c"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "c99f0551e623151e863a11f7391176c88d24191c64cc110a1d471c35982938e1",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2022-10"
+          },
+          "sha256": "c99f0551e623151e863a11f7391176c88d24191c64cc110a1d471c35982938e1"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2023_01",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2023-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "47653a8a6fd5955444b0ad5f4ae27529cc6e26d83075a602635659c05de154c4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": ""
+          },
+          "sha256": "47653a8a6fd5955444b0ad5f4ae27529cc6e26d83075a602635659c05de154c4"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "acafdf5d80a97b2529a9bdebf3e77c13ddacd204ff484010297aaa4b0845f2c3",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2023-01"
+          },
+          "sha256": "acafdf5d80a97b2529a9bdebf3e77c13ddacd204ff484010297aaa4b0845f2c3"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2023_06",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2023-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "408ade173ec0ee3a28b18268749004a5384cc23ec3e3e1c82d0cf8ed470f3f22",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "408ade173ec0ee3a28b18268749004a5384cc23ec3e3e1c82d0cf8ed470f3f22"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "2422462bbe150f41f4ab1f4df051d4298e0283488fa4e89ff2a2db8fdcb81b19",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "2422462bbe150f41f4ab1f4df051d4298e0283488fa4e89ff2a2db8fdcb81b19"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2023_10",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2023-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "61ffbbdda399ac994955046053fee4c53f1ac79f503ff7c8e60902c564183176",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "61ffbbdda399ac994955046053fee4c53f1ac79f503ff7c8e60902c564183176"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "4e2e11fbf17d277dd63dae7a74ae6e0fd313dc3b3d8aa7ece8a4f951412eef25",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "4e2e11fbf17d277dd63dae7a74ae6e0fd313dc3b3d8aa7ece8a4f951412eef25"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2024_01",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2024-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "14940a6ed7d2db3624c7f7fc17177f7f6772232a693f2fb093b83997c9d58c75",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "14940a6ed7d2db3624c7f7fc17177f7f6772232a693f2fb093b83997c9d58c75"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "f45d91829aea72ae7d2780b8b09536006e1a5743fb37b0331aaff77f6db8db65",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "f45d91829aea72ae7d2780b8b09536006e1a5743fb37b0331aaff77f6db8db65"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2024_06",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2024-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "5abb9096e04f59a1976897fd511fdecaad6078174b33e50dd33f8b3b761cdbeb",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "5abb9096e04f59a1976897fd511fdecaad6078174b33e50dd33f8b3b761cdbeb"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "b7821012c6cbf11f6cb08d396b35ad9646abb202c7320c46efe09aba9edf6cbf",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "b7821012c6cbf11f6cb08d396b35ad9646abb202c7320c46efe09aba9edf6cbf"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2024_10",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2024-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "2ec4383aa4d7d58e73d861364dfbebdae92fabd7aff823ada3d86fe5b76c1b70",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "2ec4383aa4d7d58e73d861364dfbebdae92fabd7aff823ada3d86fe5b76c1b70"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "ec9b420b971aa541a842bb79f352d80e0f901adf4b6131a2fcb2f30c977db17c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "ec9b420b971aa541a842bb79f352d80e0f901adf4b6131a2fcb2f30c977db17c"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2025_01",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2025-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "412bd53279c46a5df0881bae070c706579f41dff6efd2c49770aa2b821181001",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "412bd53279c46a5df0881bae070c706579f41dff6efd2c49770aa2b821181001"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "a15cd8871d331881556687dddd290976c45ab9302423ea808a49ff4359f49ea4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "a15cd8871d331881556687dddd290976c45ab9302423ea808a49ff4359f49ea4"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2025_06",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2025-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "aba6c417442bfb8512b6709d4683103b1c08dfd85295db1445a77844f7487e27",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "aba6c417442bfb8512b6709d4683103b1c08dfd85295db1445a77844f7487e27"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "141c21368cf75dfe09ed6a51b0d524648c02946c046f535e130c88dffedad3c5",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "141c21368cf75dfe09ed6a51b0d524648c02946c046f535e130c88dffedad3c5"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2025_10",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2025-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "2a198edb91ba12ad6ba918b7dfc4f17f787d08ea942065e8f785e5129b4cec4a",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "2a198edb91ba12ad6ba918b7dfc4f17f787d08ea942065e8f785e5129b4cec4a"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "2a5501fc5df283db8f1f5c7a93cec726e0dd8659cc0b274c86138345d7fe64b2",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "2a5501fc5df283db8f1f5c7a93cec726e0dd8659cc0b274c86138345d7fe64b2"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2025_10_A",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2025-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U5A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "50bdfd6ba20c05535273da0c8ef230f91aefabac339d84c6a81d2fa8adbaf890",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "50bdfd6ba20c05535273da0c8ef230f91aefabac339d84c6a81d2fa8adbaf890"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U5A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "ac84907fa9bdba0ca7ec2c587d22bdb9e941023647b7c811570b3c996b69d5cb",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "ac84907fa9bdba0ca7ec2c587d22bdb9e941023647b7c811570b3c996b69d5cb"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2026_01",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2026-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U5_QP.pdf",
+        "via": "paperlords",
+        "sha256": "a6593f8bd05bedb7071b723627221cca9a4196ef9ddaf89d4939e539dde56466",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "a6593f8bd05bedb7071b723627221cca9a4196ef9ddaf89d4939e539dde56466"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U5_MS.pdf",
+        "via": "paperlords",
+        "sha256": "bef129848d7f0d31806b1caf8712f7a318eee53ed78fedc10b752c5b91df249d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "bef129848d7f0d31806b1caf8712f7a318eee53ed78fedc10b752c5b91df249d"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2026_01_A",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2026-01",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U5A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "ae7caabe26c45f2a57a2d05c4938343314e8245ccda17f1e2c7e3df9dad0d679",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "ae7caabe26c45f2a57a2d05c4938343314e8245ccda17f1e2c7e3df9dad0d679"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U5A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "aedc4c0753a4b9819f44ed129ebdd78d0dc6c616c137649f01d52a27784e7d83",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "aedc4c0753a4b9819f44ed129ebdd78d0dc6c616c137649f01d52a27784e7d83"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2026_06",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2026-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U5_QP_1787723393904.pdf",
+        "via": "paperlords",
+        "sha256": "de25b91bcb7d3b721804bb3d9c18f7c282fc022dd4d31a3f4c09409726a68ed9",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "de25b91bcb7d3b721804bb3d9c18f7c282fc022dd4d31a3f4c09409726a68ed9"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/CHEMISTRY_2026_June_U5_MS_1786858135136.pdf",
+        "via": "paperlords",
+        "sha256": "af5d3c262c24958600237948602c1d69646ac26b09ba4d0042ec89c459892cef",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "af5d3c262c24958600237948602c1d69646ac26b09ba4d0042ec89c459892cef"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2026_06_A",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2026-06",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U5R_QP_1787723935971.pdf",
+        "via": "paperlords",
+        "sha256": "dd422f2ef8262f39c2a20547f7f24ebd8326848ac75711a4b53947d4ba81490c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "dd422f2ef8262f39c2a20547f7f24ebd8326848ac75711a4b53947d4ba81490c",
+          "refiled_from": "WCH15_2026_06_R QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U5R_MS_1787723935085.pdf",
+        "via": "paperlords",
+        "sha256": "a432e8129fd78a2331d6b6b4689076254c8d5a7b0e56b146685fc7f8a1a7fbd1",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH15",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "a432e8129fd78a2331d6b6b4689076254c8d5a7b0e56b146685fc7f8a1a7fbd1",
+          "refiled_from": "WCH15_2026_06_R MS"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2026_10",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2026-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U5_QP_1795620083402.pdf",
+        "via": "paperlords",
+        "sha256": "191074898129a261e320905ac49bce0135b1e684bb9bc6836650142dc5f7928d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "",
+            "series": "2026-10"
+          },
+          "sha256": "191074898129a261e320905ac49bce0135b1e684bb9bc6836650142dc5f7928d"
+        }
+      }
+    },
+    {
+      "id": "WCH15_2026_10_A",
+      "subject": "chemistry",
+      "unit": "WCH15",
+      "series": "2026-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U5A_QP_1795620085030.pdf",
+        "via": "paperlords",
+        "sha256": "e0355837ccd83125816b04415ba4cc3f6fb55c7351d3a77a7a9c5cdd7c2cedd6",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH15",
+            "variant": "A",
+            "series": "2026-10"
+          },
+          "sha256": "e0355837ccd83125816b04415ba4cc3f6fb55c7351d3a77a7a9c5cdd7c2cedd6"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2020_10",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2020-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "0ca926b391017a61798521723879ffedb2d598e796723d91de4d6d20fb4ce8f3",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "0ca926b391017a61798521723879ffedb2d598e796723d91de4d6d20fb4ce8f3"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202020/IAL_CHEMISTRY_2020_June_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "34ad73af49323cb45e8fe103b22a5b1c414e05c234e1cb6b9e1edb39cc9100c4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2020-10"
+          },
+          "sha256": "34ad73af49323cb45e8fe103b22a5b1c414e05c234e1cb6b9e1edb39cc9100c4"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2021_01",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2021-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "aaefab46bdec09bc10797b26508b19f3086e07b7581560b6a5278676f2243176",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "aaefab46bdec09bc10797b26508b19f3086e07b7581560b6a5278676f2243176"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202021/IAL_CHEMISTRY_2021_Jan_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "d68e2febd07e047c01f845681790d50e213a3c8f4b6b3a1ba178ade3f27f6b7a",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2021-01"
+          },
+          "sha256": "d68e2febd07e047c01f845681790d50e213a3c8f4b6b3a1ba178ade3f27f6b7a"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2021_06",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2021-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "e133f2d0209ffadaecc97628015b4d54c91a4de115a857a0ba723f5494a79b3a",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": ""
+          },
+          "sha256": "e133f2d0209ffadaecc97628015b4d54c91a4de115a857a0ba723f5494a79b3a"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202021/IAL_CHEMISTRY_2021_June_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "76c9c5363dbdb6187acccffcbbc30a21ec70a6c216692707efcab0a5bc62db3b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2021-06"
+          },
+          "sha256": "76c9c5363dbdb6187acccffcbbc30a21ec70a6c216692707efcab0a5bc62db3b"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2021_10",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2021-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "e5db45089d1fef78f39bef9d070cf8744e7e6e05c3bb914a51782a6542bee6ef",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": ""
+          },
+          "sha256": "e5db45089d1fef78f39bef9d070cf8744e7e6e05c3bb914a51782a6542bee6ef"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202021/IAL_CHEMISTRY_2021_Oct_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "806f14c4214e757cff5ffa549cd0392543aeaef7eea044d5825736faea331ade",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2021-10"
+          },
+          "sha256": "806f14c4214e757cff5ffa549cd0392543aeaef7eea044d5825736faea331ade"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2022_01",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2022-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "d772b8b2a2c3fad4cf6e02257081bf1524532246b67a2ae3e72df7dbdca07c9b",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": ""
+          },
+          "sha256": "d772b8b2a2c3fad4cf6e02257081bf1524532246b67a2ae3e72df7dbdca07c9b"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202022/IAL_CHEMISTRY_2022_Jan_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "aaded865f163a21ff59b3e6d14c1d0d1f7d51e5a97087d866431e9ebe22e67bd",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2022-01"
+          },
+          "sha256": "aaded865f163a21ff59b3e6d14c1d0d1f7d51e5a97087d866431e9ebe22e67bd"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2022_06",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2022-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "6b425ae7bae45eb9472748ed0fdc17347c42b0b33ecfe7f6e85abb9bbfc14e85",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": ""
+          },
+          "sha256": "6b425ae7bae45eb9472748ed0fdc17347c42b0b33ecfe7f6e85abb9bbfc14e85"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202022/IAL_CHEMISTRY_2022_June_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "55ff4c510c72782ad2d744ce1a2fe2da4aab297157a262243d7e64ecbc1a7814",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2022-06"
+          },
+          "sha256": "55ff4c510c72782ad2d744ce1a2fe2da4aab297157a262243d7e64ecbc1a7814"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2022_10",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2022-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "bdc7461f4d4ce7ee6a919a2f7bacab5b5956bf5c2ad4c87a6df868a18f2ce77d",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": ""
+          },
+          "sha256": "bdc7461f4d4ce7ee6a919a2f7bacab5b5956bf5c2ad4c87a6df868a18f2ce77d"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202022/IAL_CHEMISTRY_2022_Oct_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "dc0e84c0e50a8f383451b185a3589faa2017b3fc2b55ebf8ebcb1e8ea51e4945",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2022-10"
+          },
+          "sha256": "dc0e84c0e50a8f383451b185a3589faa2017b3fc2b55ebf8ebcb1e8ea51e4945"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2023_01",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2023-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "8829b0352aa72f8b465568edd623352df205f59c6b3abfeabb33da8c073672ac",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": ""
+          },
+          "sha256": "8829b0352aa72f8b465568edd623352df205f59c6b3abfeabb33da8c073672ac"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202023/IAL_CHEMISTRY_2023_Jan_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "766d38e5474af7f4c89a9221d6ce5b8cf3a659c4e63c71156bdf225ccf8a8b3a",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2023-01"
+          },
+          "sha256": "766d38e5474af7f4c89a9221d6ce5b8cf3a659c4e63c71156bdf225ccf8a8b3a"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2023_06",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2023-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "a3f9f1fbdf3f8575a48c89b7c8472f67cdf01736981b078746c8f7d3b9a4819a",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "a3f9f1fbdf3f8575a48c89b7c8472f67cdf01736981b078746c8f7d3b9a4819a"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202023/IAL_CHEMISTRY_2023_June_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "09cea041175ea511a4f6941ba437a11d6be08e6db8380660425a27551bac133f",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2023-06"
+          },
+          "sha256": "09cea041175ea511a4f6941ba437a11d6be08e6db8380660425a27551bac133f"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2023_10",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2023-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "e4cabab2130d47aa9f711b4eb985351e41fce45965d9a9b0ee2e1a06ee1b7c76",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "e4cabab2130d47aa9f711b4eb985351e41fce45965d9a9b0ee2e1a06ee1b7c76"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202023/IAL_CHEMISTRY_2023_Oct_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "2b0d325284a88a8e71c572e50669e3e316750e34e37f3e65751bc4019cacdc98",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2023-10"
+          },
+          "sha256": "2b0d325284a88a8e71c572e50669e3e316750e34e37f3e65751bc4019cacdc98"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2024_01",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2024-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "19d711b319337903b38ceb89abab875c374b16018ffd30f5810870d8a9e6d5d4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "19d711b319337903b38ceb89abab875c374b16018ffd30f5810870d8a9e6d5d4"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202024/IAL_CHEMISTRY_2024_Jan_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "b0a65a6b421995c121dfb3e1e74a3b189108ed4ddac5affa2ec05a2ede72357f",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2024-01"
+          },
+          "sha256": "b0a65a6b421995c121dfb3e1e74a3b189108ed4ddac5affa2ec05a2ede72357f"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2024_06",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2024-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "793766601847099fe81c2ab18c7962bbbfbe07845c8b8f29c206db9b0dd53a9a",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "793766601847099fe81c2ab18c7962bbbfbe07845c8b8f29c206db9b0dd53a9a"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "a13a2577d2f1243883aa0f030d016208c183e981e25b8b94595ea02d01a50651",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2024-06"
+          },
+          "sha256": "a13a2577d2f1243883aa0f030d016208c183e981e25b8b94595ea02d01a50651"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2024_10",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2024-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "a3432616fd6ed249d74c20b647a05e305e4f5d259f9572c71fb9b06b7e7f7011",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "a3432616fd6ed249d74c20b647a05e305e4f5d259f9572c71fb9b06b7e7f7011"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202024/IAL_CHEMISTRY_2024_Oct_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "b6ab1a73e7cc973dd727012b27e14f2d18dc8987649f3d312cd13cb92ee883af",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2024-10"
+          },
+          "sha256": "b6ab1a73e7cc973dd727012b27e14f2d18dc8987649f3d312cd13cb92ee883af"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2025_01",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2025-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "185abdbd8f02d98c7460c5dd1e165824c7697628c4af84e3e0a48a8b06e787fa",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "185abdbd8f02d98c7460c5dd1e165824c7697628c4af84e3e0a48a8b06e787fa"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202025/IAL_CHEMISTRY_2025_Jan_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "24f09a61e848999475f1e981936bb5685d4ed5e182b3f781f3f1eb3fa6f32d90",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2025-01"
+          },
+          "sha256": "24f09a61e848999475f1e981936bb5685d4ed5e182b3f781f3f1eb3fa6f32d90"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2025_06",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2025-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "6e56184b374433913aa47bc1fef9195d7193fe643fc464d1b39d8db29facd0a3",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "6e56184b374433913aa47bc1fef9195d7193fe643fc464d1b39d8db29facd0a3"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202025/IAL_CHEMISTRY_2025_June_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "aa5f420a5d146b8673fa8538b0e638a08c76b1b8941493940f29be94cb9779d0",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2025-06"
+          },
+          "sha256": "aa5f420a5d146b8673fa8538b0e638a08c76b1b8941493940f29be94cb9779d0"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2025_10",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2025-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "a591f2695c24e197102765791d5f12cc9a9a6f5ff501a98d1e5f7db4c49eed18",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "a591f2695c24e197102765791d5f12cc9a9a6f5ff501a98d1e5f7db4c49eed18"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "e7e8bd0400f1650adc2d8b2ab5bf4b0832f04d455c9598b94e3298b34054d586",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2025-10"
+          },
+          "sha256": "e7e8bd0400f1650adc2d8b2ab5bf4b0832f04d455c9598b94e3298b34054d586"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2025_10_A",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2025-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U6A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "c5965d6dd62dfd1d831e8a29172325f884f7a45d1b306712cd5cff0e8871158e",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "c5965d6dd62dfd1d831e8a29172325f884f7a45d1b306712cd5cff0e8871158e"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct%202025/IAL_CHEMISTRY_2025_Oct_U6A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "5f951f790044614416626f15102e2b4ec90874b84d22a9e4f38e5846688d4cf9",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "A",
+            "series": "2025-10"
+          },
+          "sha256": "5f951f790044614416626f15102e2b4ec90874b84d22a9e4f38e5846688d4cf9"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2026_01",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2026-01",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U6_QP.pdf",
+        "via": "paperlords",
+        "sha256": "eb1b1950d48451d54f09819611d9e134e7df0aa215b1d9e6bdba3d2df2530d37",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "eb1b1950d48451d54f09819611d9e134e7df0aa215b1d9e6bdba3d2df2530d37"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U6_MS.pdf",
+        "via": "paperlords",
+        "sha256": "a11d10d5075ba375b932f19627945f4261ecaaf7a62bb3eeb31e1644ea269f75",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2026-01"
+          },
+          "sha256": "a11d10d5075ba375b932f19627945f4261ecaaf7a62bb3eeb31e1644ea269f75"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2026_01_A",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2026-01",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U6A_QP.pdf",
+        "via": "paperlords",
+        "sha256": "505133ecd0877caf3ce6987552fc95f58a896851bd1c96cecb7ea246e42047c1",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "505133ecd0877caf3ce6987552fc95f58a896851bd1c96cecb7ea246e42047c1"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Jan%202026/IAL_CHEMISTRY_2026_Jan_U6A_MS.pdf",
+        "via": "paperlords",
+        "sha256": "2a16cd23268eb8da9197c8e9cba9ce0d6e6f31d8e89ed853a42a25023e4d1ca1",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "A",
+            "series": "2026-01"
+          },
+          "sha256": "2a16cd23268eb8da9197c8e9cba9ce0d6e6f31d8e89ed853a42a25023e4d1ca1"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2026_06",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2026-06",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U6_QP_1787723394866.pdf",
+        "via": "paperlords",
+        "sha256": "4038bf36404808e4913e333b71bacd2556957bb67f943fb2c8db76753cbc9759",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "4038bf36404808e4913e333b71bacd2556957bb67f943fb2c8db76753cbc9759"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/CHEMISTRY_2026_June_U6_MS_1786858135794.pdf",
+        "via": "paperlords",
+        "sha256": "7885336765d6885a5c673066637a4a73fe40f4f6cce49764b83779b2bcb632a4",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "7885336765d6885a5c673066637a4a73fe40f4f6cce49764b83779b2bcb632a4"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2026_06_A",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2026-06",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U6R_QP_1787723937691.pdf",
+        "via": "paperlords",
+        "sha256": "e28f5fa59d4d044e63e942a50592c37e1688aef70426ae8fc91d4392829580b6",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "e28f5fa59d4d044e63e942a50592c37e1688aef70426ae8fc91d4392829580b6",
+          "refiled_from": "WCH16_2026_06_R QP"
+        }
+      },
+      "ms": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/June 2026/IAL_CHEMISTRY_2026_June_U6R_MS_1787723936979.pdf",
+        "via": "paperlords",
+        "sha256": "0c9e4d5ae1b181dfd7de3713b75ba8f420b53a015770be325e38292f10a6ff80",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "ms",
+            "code": "WCH16",
+            "variant": "A",
+            "series": "2026-06"
+          },
+          "sha256": "0c9e4d5ae1b181dfd7de3713b75ba8f420b53a015770be325e38292f10a6ff80",
+          "refiled_from": "WCH16_2026_06_R MS"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2026_10",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2026-10",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U6_QP_1795620086418.pdf",
+        "via": "paperlords",
+        "sha256": "5ecb6bbda8deb8bfbe3c454610248c4e65cb30d157785d71f8b81e0cadc7e669",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "",
+            "series": "2026-10"
+          },
+          "sha256": "5ecb6bbda8deb8bfbe3c454610248c4e65cb30d157785d71f8b81e0cadc7e669"
+        }
+      }
+    },
+    {
+      "id": "WCH16_2026_10_A",
+      "subject": "chemistry",
+      "unit": "WCH16",
+      "series": "2026-10",
+      "variant": "A",
+      "qp": {
+        "url": "https://archive.paperlords.org/library/IAL/Chemistry/Oct 2026/IAL_CHEMISTRY_2026_Oct_U6A_QP_1795620087659.pdf",
+        "via": "paperlords",
+        "sha256": "b2dae5a7b2b918f1dda78be216774a8163f0e1581bc7e25cca113765d5344d7c",
+        "check": {
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WCH16",
+            "variant": "A",
+            "series": "2026-10"
+          },
+          "sha256": "b2dae5a7b2b918f1dda78be216774a8163f0e1581bc7e25cca113765d5344d7c"
+        }
+      }
+    },
+    {
       "id": "WPH01_2014_01",
       "subject": "physics",
       "unit": "WPH01",
@@ -9484,6 +14912,18 @@
       "via": "paperlords",
       "filed_as": "WPH16_2019_06 QP",
       "reason": "cover says WPH06 2019-06 QP; WPH06_2019_06 already has its own copy"
+    },
+    {
+      "url": "https://archive.paperlords.org/library/IAL/Chemistry/June%202024/IAL_CHEMISTRY_2024_June_U2R_MS.pdf",
+      "via": "paperlords",
+      "filed_as": "WCH12_2024_06_R MS",
+      "reason": "cover says WCH12 2024-06 MS; WCH12_2024_06 already has its own copy"
+    },
+    {
+      "url": "https://pub-a2eda39105f54cdd94f4f22e236ea1df.r2.dev/library/IAL/Chemistry/June 2024/U3R_MS_1777747072205.pdf",
+      "via": "paperlords",
+      "filed_as": "WCH13_2024_06_R MS",
+      "reason": "cover says WCH13 2024-06 MS; WCH13_2024_06 already has its own copy"
     }
   ]
 }

@@ -150,7 +150,7 @@ def ms_risks(paper_id, paper, ms_doc):
     fixes = json.loads((ROOT / "registry" / "label-fixes.json").read_text()).get(paper_id, {})
     for printed, real in fixes.items():
         if real in number:
-            out.setdefault(number[real], []).append(f"{real}: mark-scheme label hand-fixed (printed {printed})")
+            out.setdefault(number[real], []).append(f"{real}: mark-scheme label hand-fixed (" + (f"blank on {printed}" if printed.startswith("page ") else f"printed {printed}") + ")")
     for q in paper["questions"]:
         for p in q["parts"]:
             rows = labelled.get(match.get(p["label"]), [])

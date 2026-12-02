@@ -59,17 +59,21 @@ def norm(m):
 def rules(page):
     """y positions of the table's horizontal borders, and the table's left/right edges.
 
+    Everything here is measured as the page is displayed: a page stored portrait with /Rotate 90 has its
+    drawings and text mapped through page.rotation_matrix, the frame get_pixmap(clip=…) also uses.
+
     Borders are often drawn cell by cell, so segments at the same height are pooled: a height counts as a
     row border when its segments together span most of the table."""
     segs = []
+    m = page.rotation_matrix
     for d in page.get_drawings():
         for item in d["items"]:
             if item[0] == "l":
-                p, q = item[1], item[2]
+                p, q = item[1] * m, item[2] * m
                 if abs(p.y - q.y) < 1 and abs(p.x - q.x) > 8:
                     segs.append((min(p.x, q.x), max(p.x, q.x), (p.y + q.y) / 2))
             elif item[0] == "re":
-                r = item[1]
+                r = item[1] * m
                 if r.height < 2.5 and r.width > 8:       # hairline drawn as a thin filled rectangle
                     segs.append((r.x0, r.x1, (r.y0 + r.y1) / 2))
                 elif r.height >= 2.5 and r.width > 8:    # a cell drawn as a box: its top and bottom edges
@@ -95,22 +99,24 @@ def tinted(page):
     part's question on a lavender tint between the answer rows; grey fills are headers and totals, everywhere."""
     out = []
     for d in page.get_drawings():
-        f = d.get("fill")
-        if f and len(f) == 3 and max(f) - min(f) > 0.1 and d["rect"].width > 20 and d["rect"].height > 5:
-            out.append(d["rect"])
+        f, r = d.get("fill"), d["rect"] * page.rotation_matrix
+        if f and len(f) == 3 and max(f) - min(f) > 0.1 and r.width > 20 and r.height > 5:
+            out.append(r)
     return out
 
 
 def page_texts(page):
     """(x0, baseline y, text) for each line; the baseline is reliable even where the line box isn't."""
     out = []
+    m = page.rotation_matrix        # landscape pages stored as rotated portrait ones (Chemistry 2020–22)
     for b in page.get_text("dict")["blocks"]:
         for l in b.get("lines", []):
             spans = [s for s in l["spans"] if s["text"].strip()]
             if not spans:
                 continue
             text = " ".join("".join(s["text"] for s in l["spans"]).split())
-            out.append((l["bbox"][0], spans[0]["origin"][1], text))
+            x0 = (pymupdf.Rect(l["bbox"]) * m).x0
+            out.append((x0, (pymupdf.Point(spans[0]["origin"]) * m).y, text))
     return out
 
 
@@ -155,6 +161,11 @@ def split(doc, paper_id=None):
                     if m := LABEL.match(text) or LABEL_LEAD.match(text):
                         row.label = norm(m)
                         break
+                # a label cell Pearson left blank: 'page 13' in the fixes names the first unlabelled answer row there
+                blank = f"page {pno + 1}"
+                if not row.label and blank in fixes and row.texts and not any(r.page == pno and r.label == fixes[blank]
+                                                                                for r in rows):
+                    row.label = fixes[blank]
                 # The question reprinted on a tint between the answer rows (2026 A papers). It keeps its label
                 # (the part's label cell can start here, the answer rows under it unlabelled) but is not cropped.
                 if tints and all(any(r.x0 <= t[0] <= r.x1 and r.y0 <= t[1] <= r.y1 + 1 for r in tints)

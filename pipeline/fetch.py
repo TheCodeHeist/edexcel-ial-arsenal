@@ -41,6 +41,20 @@ def safe_url(url):
     return quote(url, safe=":/?#[]@!$&'()*+,;=%")
 
 
+FILE_DEADLINE = 180   # seconds for a whole file: a host that trickles bytes never trips the 60 s read timeout
+
+
+def read_all(r):
+    """The response body, or TimeoutError if it takes longer than FILE_DEADLINE in all."""
+    start, chunks = time.monotonic(), []
+    while chunk := r.read(64 * 1024):
+        chunks.append(chunk)
+        if time.monotonic() - start > FILE_DEADLINE:
+            raise TimeoutError(f"still downloading after {FILE_DEADLINE} s ({sum(map(len, chunks)) // 1024} KB); "
+                               "skipped, run fetch.py again later")
+    return b"".join(chunks)
+
+
 def main():
     sources = json.loads(SOURCES.read_text())
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -55,7 +69,7 @@ def main():
                 try:
                     req = urllib.request.Request(safe_url(src["url"]), headers={"User-Agent": UA})
                     with urllib.request.urlopen(req, timeout=60) as r:
-                        data = r.read()
+                        data = read_all(r)
                 except Exception as e:   # one bad link shouldn't stop the rest
                     print(f"  !! download failed: {e}")
                     bad += 1

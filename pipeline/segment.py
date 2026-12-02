@@ -51,11 +51,14 @@ FOOTER_Y = 795      # barcode, page number, 'Turn over' all sit below this
 HEADER_Y = 40       # nothing but furniture above this
 
 # '13\t In…', '13 In…', '1:\t A cube…', or the number alone on its line; see outline()
-Q_START = re.compile(r"^(\*?)(\d{1,2}):?(?:\t|\s+(?=[A-Z(*])|$)")
+# '15 2.95 g of ethanoic acid is…': a question may open with a quantity (WCH14 Jan 2021)
+Q_START = re.compile(r"^(\*?)(\d{1,2}):?(?:\t|\s+(?=[A-Z(*]|\d[\d.,]*\s*[a-zA-Z%])|$)")
 PART = re.compile(r"^(\*?)\(([a-h])\)(?=\s|$)")         # '*(b)' is an extended-writing part
 SUBPART = re.compile(r"^(\*?)\((i|ii|iii|iv|v|vi)\)(?=\s|$)")
 MARK = re.compile(r"^\((\d{1,2})\)$")
 TOTAL = re.compile(r"^\(Total for Question \*?(\d{1,2}) = (\d{1,2}) marks?\)")   # '*15' in some A papers
+SECTION_TOTAL = re.compile(r"^TOTAL FOR SECTION [A-D] = (\d{1,2}) MARKS?$", re.I)
+SECTION_A_END = re.compile(r"^TOTAL FOR SECTION A\b", re.I)
 DOTS = re.compile(r"^[.\s…]{20,}$")
 ANSWER_LINE = re.compile(r"\.{10,}")          # dotted answer space, incl. 'speed = ..........'
 NOT_CONTENT = re.compile(r"^(BLANK PAGE|SECTION [AB]|Answer ALL questions|TOTAL FOR (SECTION|PAPER))", re.I)
@@ -230,6 +233,9 @@ def outline(lines):
             if m[1] != q.label:
                 raise ValueError(f"total for question {m[1]} found inside question {q.label}")
             q.total, q.end = int(m[2]), line
+        elif (m := SECTION_TOTAL.match(t)) and q.total is None and sum(l.marks for l in leaves(q)) == int(m[1]):
+            # WCH14 Jan 2021 Q20 has no total line of its own; Section C is that one question
+            q.total, q.end = int(m[1]), line
     return questions
 
 
@@ -563,6 +569,8 @@ def export(doc, questions, lines, paper_id, subject=None):
     crops_dir.mkdir(parents=True, exist_ok=True)
     for old in crops_dir.glob("*.webp"):
         old.unlink()
+    ends = [(l.page, l.y0) for l in lines if SECTION_A_END.match(l.text)]
+    in_section_a = lambda q: bool(ends) and (q.start.page, q.start.y0) < ends[0]
     ms_doc = pymupdf.open(CACHE / f"{paper_id}_ms.pdf")
     ms_rows = markscheme.by_label(markscheme.split(ms_doc, paper_id))
     leaf_labels = [leaf.label for q in questions for leaf in leaves(q)]
@@ -584,6 +592,11 @@ def export(doc, questions, lines, paper_id, subject=None):
                 text = text_of(leaf, lines)
                 rows = ms_rows.get(match.get(leaf.label), [])
                 kind = guess_kind(q, leaf, text)
+                # Chemistry's Section A splits an MCQ into (a), (b)… each printed '(1)': Section A is all one-mark
+                # MCQs, and the mark scheme's 'The only correct answer is …' confirms it (the options can't be
+                # read from the text: in tables and graphs they come out scrambled)
+                if kind != "mcq" and leaf.marks == 1 and in_section_a(q) and markscheme.mcq_key(rows):
+                    kind = "mcq"
                 answer = markscheme.mcq_key(rows) if kind == "mcq" else None
                 if kind == "mcq" and not answer:
                     unmatched.append(f"{leaf.label}: MCQ without 'The only correct answer is …' in its MS row")
