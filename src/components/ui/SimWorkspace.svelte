@@ -1,23 +1,30 @@
 <script lang="ts">
-  /* Native 100dvh Phone Split-Deck Workspace controller.
+  /* Native 100dvh Phone App Workspace controller.
      Active ONLY on data-surface="phone" (never desktop or tablet) for standard simulation layouts.
-     Zero DOM reparenting — drives layout purely via data-app-workspace / data-app-deck / data-app-snap
-     attributes on <html> so Svelte 5 reactivity and WebGL/canvas lifecycles stay 100% intact. */
+     Stage fills 100% of the workspace cleanly by default; tapping a bottom tab (Controls, Learn,
+     Parts, Inspector, Stock, Notebook, Equations) raises an elevated, rounded-top, draggable
+     native bottom sheet with a tactile grabber and dismiss button — zero arrow toggle, zero
+     fused panels, zero DOM reparenting. */
   import { onMount } from 'svelte';
 
-  type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'reagents' | 'stock' | 'notebook';
-  type PaneIcon = 'sliders' | 'book' | 'grid' | 'flask';
-  interface Pane { id: PaneId; label: string; icon: PaneIcon }
+  type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'stock' | 'notebook';
+  type PaneIcon = 'stage' | 'sliders' | 'book' | 'grid' | 'flask';
+  interface Pane { id: PaneId; label: string; icon: PaneIcon; defaultH: number }
 
   let active = $state(false);
+  let stageLabel = $state('Stage');
+  let stageIcon = $state<PaneIcon>('stage');
   let panes = $state<Pane[]>([]);
-  let current = $state<PaneId>('controls');
-  let snap = $state<'split' | 'stage' | 'deck'>('split');
+  let openPane = $state<PaneId | null>(null);
+  let sheetH = $state(48); // percentage of workspace height (28..80)
+  let dragging = $state(false);
+
+  const activePane = $derived(openPane ? panes.find((p) => p.id === openPane) ?? null : null);
 
   function fireResize() {
     requestAnimationFrame(() => {
       window.dispatchEvent(new Event('resize'));
-      setTimeout(() => window.dispatchEvent(new Event('resize')), 180);
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 220);
     });
   }
 
@@ -25,28 +32,67 @@
     const r = document.documentElement;
     if (active && panes.length > 0) {
       r.setAttribute('data-app-workspace', '1');
-      r.setAttribute('data-app-deck', current);
-      r.setAttribute('data-app-snap', snap);
+      r.setAttribute('data-app-deck', openPane ?? 'stage');
+      r.style.setProperty('--app-sheet-h', openPane ? `${sheetH}dvh` : '0px');
     } else {
       r.removeAttribute('data-app-workspace');
       r.removeAttribute('data-app-deck');
-      r.removeAttribute('data-app-snap');
+      r.style.removeProperty('--app-sheet-h');
     }
   }
 
-  function pickPane(id: PaneId) {
-    current = id;
-    if (id === 'learn' || id === 'notebook') {
-      snap = 'deck';
-    } else if (snap === 'stage' || snap === 'deck') {
-      snap = 'split';
+  function showStage() {
+    if (openPane === null) return;
+    openPane = null;
+    applyAttrs();
+    fireResize();
+  }
+
+  function togglePane(p: Pane) {
+    if (openPane === p.id) {
+      openPane = null;
+    } else {
+      openPane = p.id;
+      sheetH = p.defaultH;
     }
     applyAttrs();
     fireResize();
   }
 
-  function toggleStageFocus() {
-    snap = snap === 'stage' ? 'split' : 'stage';
+  /* Tactile drag-to-resize on the sheet grabber cap */
+  let dragStartY = 0;
+  let dragStartH = 48;
+
+  function onCapDown(e: PointerEvent) {
+    if ((e.target as HTMLElement).closest('button')) return;
+    dragging = true;
+    dragStartY = e.clientY;
+    dragStartH = sheetH;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  }
+
+  function onCapMove(e: PointerEvent) {
+    if (!dragging) return;
+    const dy = dragStartY - e.clientY;
+    const vh = window.innerHeight || 844;
+    const next = Math.max(16, Math.min(76, dragStartH + (dy / vh) * 100));
+    sheetH = Math.round(next);
+    document.documentElement.style.setProperty('--app-sheet-h', `${sheetH}dvh`);
+  }
+
+  function onCapUp(e: PointerEvent) {
+    if (!dragging) return;
+    dragging = false;
+    try { (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId); } catch {}
+    if (sheetH < 24) {
+      openPane = null;
+    } else if (sheetH < 38) {
+      sheetH = 34;
+    } else if (sheetH < 60) {
+      sheetH = 48;
+    } else {
+      sheetH = 70;
+    }
     applyAttrs();
     fireResize();
   }
@@ -80,6 +126,7 @@
         if (active) {
           active = false;
           panes = [];
+          openPane = null;
           applyAttrs();
         }
         return;
@@ -91,6 +138,7 @@
         if (active) {
           active = false;
           panes = [];
+          openPane = null;
           applyAttrs();
         }
         return;
@@ -104,12 +152,16 @@
         if (active) {
           active = false;
           panes = [];
+          openPane = null;
           applyAttrs();
         }
         return;
       }
 
       const next: Pane[] = [];
+      let nextStageLabel = 'Stage';
+      let nextStageIcon: PaneIcon = 'stage';
+
       const hasTray = kids.some((el) => el.classList.contains('tray'));
       const hasInspector = kids.some((el) => el.classList.contains('inspector'));
       const hasShelf = kids.some((el) => el.classList.contains('shelf'));
@@ -117,18 +169,21 @@
       const hasSide = kids.some((el) => el.classList.contains('side'));
 
       if (hasTray && hasInspector) {
-        next.push({ id: 'parts', label: 'Parts', icon: 'grid' });
-        next.push({ id: 'inspector', label: 'Inspector', icon: 'sliders' });
+        nextStageLabel = 'Board';
+        next.push({ id: 'parts', label: 'Parts', icon: 'grid', defaultH: 36 });
+        next.push({ id: 'inspector', label: 'Inspector', icon: 'sliders', defaultH: 48 });
       } else if (hasShelf && hasNb) {
-        next.push({ id: 'reagents', label: 'Reagents', icon: 'flask' });
-        next.push({ id: 'stock', label: 'Stock', icon: 'grid' });
-        next.push({ id: 'notebook', label: 'Notebook', icon: 'book' });
+        nextStageLabel = 'Bench';
+        nextStageIcon = 'flask';
+        next.push({ id: 'stock', label: 'Stock', icon: 'grid', defaultH: 50 });
+        next.push({ id: 'notebook', label: 'Notebook', icon: 'book', defaultH: 62 });
       } else if (hasSide) {
         const isGraph = vis.classList.contains('gl-two');
-        next.push({ id: 'controls', label: isGraph ? 'Equations' : 'Controls', icon: 'sliders' });
+        nextStageLabel = isGraph ? 'Graph' : 'Stage';
+        next.push({ id: 'controls', label: isGraph ? 'Equations' : 'Controls', icon: 'sliders', defaultH: 48 });
         const hasLearn = kids.some((el) => !el.classList.contains('stage') && !el.classList.contains('side'));
         if (hasLearn) {
-          next.push({ id: 'learn', label: 'Learn', icon: 'book' });
+          next.push({ id: 'learn', label: 'Learn', icon: 'book', defaultH: 64 });
         }
       }
 
@@ -136,17 +191,19 @@
         if (active) {
           active = false;
           panes = [];
+          openPane = null;
           applyAttrs();
         }
         return;
       }
 
       const changed = !active || panes.map((p) => p.id).join(',') !== next.map((p) => p.id).join(',');
+      stageLabel = nextStageLabel;
+      stageIcon = nextStageIcon;
       panes = next;
       active = true;
-      if (!next.some((p) => p.id === current)) {
-        current = next[0].id;
-        snap = 'split';
+      if (openPane && !next.some((p) => p.id === openPane)) {
+        openPane = null;
       }
       applyAttrs();
       if (changed) fireResize();
@@ -165,7 +222,6 @@
     rootMo.observe(r, { attributes: true, attributeFilter: ['data-surface', 'class'] });
 
     scan();
-    // Re-scan once hydration settles for client:load sims
     const t1 = setTimeout(scan, 150);
     const t2 = setTimeout(scan, 500);
 
@@ -178,22 +234,61 @@
       topRo?.disconnect();
       r.removeAttribute('data-app-workspace');
       r.removeAttribute('data-app-deck');
-      r.removeAttribute('data-app-snap');
       r.style.removeProperty('--app-top-h');
+      r.style.removeProperty('--app-sheet-h');
     };
   });
 </script>
 
 {#if active && panes.length > 0}
+  {#if activePane}
+    <!-- Elevated, draggable top cap for the open native bottom sheet -->
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div
+      class="app-deck-cap"
+      class:dragging
+      onpointerdown={onCapDown}
+      onpointermove={onCapMove}
+      onpointerup={onCapUp}
+      onpointercancel={onCapUp}
+    >
+      <div class="app-deck-grab" aria-hidden="true"><i></i></div>
+      <div class="app-deck-cap-row">
+        <b>{activePane.label}</b>
+        <button type="button" class="app-deck-close" aria-label={`Close ${activePane.label}`} onclick={showStage}>✕</button>
+      </div>
+    </div>
+  {/if}
+
   <nav class="app-deck-bar" aria-label="Workspace panels">
     <div class="app-deck-tabs" role="tablist">
+      <button
+        type="button"
+        role="tab"
+        class="app-deck-tab"
+        aria-selected={openPane === null}
+        onclick={showStage}
+      >
+        {#if stageIcon === 'flask'}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 2v7.31l-5.2 8.75A2 2 0 0 0 6.52 21h10.96a2 2 0 0 0 1.72-2.94L14 9.31V2" />
+            <path d="M8.5 2h7" /><path d="M7 16h10" />
+          </svg>
+        {:else}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <circle cx="9.5" cy="11.5" r="2.5" /><path d="m14.5 9.5 3.5 5H11" />
+          </svg>
+        {/if}
+        <span>{stageLabel}</span>
+      </button>
       {#each panes as p (p.id)}
         <button
           type="button"
           role="tab"
           class="app-deck-tab"
-          aria-selected={current === p.id && snap !== 'stage'}
-          onclick={() => pickPane(p.id)}
+          aria-selected={openPane === p.id}
+          onclick={() => togglePane(p)}
         >
           {#if p.icon === 'sliders'}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -207,38 +302,15 @@
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
-          {:else if p.icon === 'grid'}
+          {:else}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
               <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
-            </svg>
-          {:else}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M10 2v7.31l-5.2 8.75A2 2 0 0 0 6.52 21h10.96a2 2 0 0 0 1.72-2.94L14 9.31V2" />
-              <path d="M8.5 2h7" /><path d="M7 16h10" />
             </svg>
           {/if}
           <span>{p.label}</span>
         </button>
       {/each}
     </div>
-    <button
-      type="button"
-      class="app-stage-toggle"
-      aria-pressed={snap === 'stage'}
-      aria-label={snap === 'stage' ? 'Restore split view' : 'Expand simulation stage'}
-      title={snap === 'stage' ? 'Restore split view' : 'Expand simulation stage'}
-      onclick={toggleStageFocus}
-    >
-      {#if snap === 'stage'}
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
-        </svg>
-      {:else}
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-        </svg>
-      {/if}
-    </button>
   </nav>
 {/if}

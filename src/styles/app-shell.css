@@ -8,7 +8,7 @@
 .pp-mode-row{display:none}
 .sim-ai-btn{display:none}
 .desktop-tools{display:contents}
-.app-mode-pill,.app-more-btn,.app-sheet-bg,.app-sheet,.app-deck-bar{display:none}
+.app-mode-pill,.app-more-btn,.app-sheet-bg,.app-sheet,.app-deck-bar,.app-deck-cap{display:none}
 
 /* ===== Shared touch-app ergonomics (phone & tablet) ===== */
 :root[data-surface="phone"],
@@ -365,7 +365,8 @@
 }
 
 /* ==========================================================================
-   PHONE 100dvh SPLIT-DECK APP WORKSPACE (data-surface="phone" + data-app-workspace="1")
+   PHONE 100dvh STAGE-FIRST APP WORKSPACE + ELEVATED DRAGGABLE BOTTOM SHEETS
+   (data-surface="phone" + data-app-workspace="1")
    ========================================================================== */
 :root[data-surface="phone"][data-app-workspace="1"],
 :root[data-surface="phone"][data-app-workspace="1"] body.sim{
@@ -391,6 +392,7 @@
   display:none;
 }
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden]){
+  position:relative;
   width:100%;
   max-width:100%;
   min-width:0;
@@ -411,41 +413,37 @@
   overflow-x:hidden;
 }
 
-/* Snap heights for the live pinned Stage */
-:root[data-surface="phone"][data-app-workspace="1"]{--app-stage-h:48%}
-:root[data-surface="phone"][data-app-workspace="1"][data-app-snap="stage"]{--app-stage-h:82%}
-:root[data-surface="phone"][data-app-workspace="1"][data-app-snap="deck"]{--app-stage-h:30%}
-
+/* Primary Stage: 100% full-screen when no sheet is open; stays live & visible above the sheet when open */
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.stage{
   order:0;
-  flex:0 0 var(--app-stage-h);
+  flex:1 1 0;
   min-height:0;
   overflow-y:auto;
   overscroll-behavior:contain;
   border-radius:0;
   border:0;
-  border-bottom:1px solid var(--rim);
   box-shadow:none;
-  background:var(--surf);
+  background:var(--bg);
   margin:0;
-  transition:flex-basis .22s cubic-bezier(.22,1,.36,1);
+  padding-bottom:8px;
 }
-:root[data-motion="reduced"][data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.stage{
-  transition:none;
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]) body.sim .layout:not([hidden])>.stage{
+  flex:none;
+  height:calc(100% - var(--app-sheet-h,48dvh) - 44px);
 }
-:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.stage .space{
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stage"] body.sim .layout:not([hidden])>.stage .space{
   aspect-ratio:auto;
-  min-height:155px;
-  height:clamp(165px,26dvh,240px);
+  min-height:240px;
+  height:clamp(280px,54dvh,500px);
   max-height:none;
 }
-:root[data-surface="phone"][data-app-workspace="1"][data-app-snap="stage"] body.sim .layout:not([hidden])>.stage .space{
-  height:clamp(280px,62dvh,560px);
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]) body.sim .layout:not([hidden])>.stage .space{
+  aspect-ratio:auto;
+  min-height:140px;
+  height:clamp(145px,24dvh,220px);
+  max-height:none;
 }
-:root[data-surface="phone"][data-app-workspace="1"][data-app-snap="deck"] body.sim .layout:not([hidden])>.stage .space{
-  height:clamp(130px,20dvh,185px);
-}
-/* Graph Lab & Circuit Builder stages flex cleanly to fill the pinned Stage pane */
+/* Graph Lab & Circuit Builder stages flex cleanly to fill the live Stage area */
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.gl-two:not([hidden])>.stage,
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage{
   display:flex;
@@ -457,73 +455,122 @@
   min-height:180px;
 }
 
-/* Active lower Deck pane */
+/* Elevated, visually distinct Native Bottom Sheet surface (sits cleanly under .app-deck-cap) */
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>:not(.stage){
   order:1;
-  flex:1 1 0;
+  flex:none;
+  height:var(--app-sheet-h,48dvh);
   min-height:0;
   overflow-y:auto;
   overscroll-behavior:contain;
   border-radius:0;
   border:0;
   box-shadow:none;
-  margin:0;
-  padding-bottom:14px;
-}
-:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.side{
-  padding:8px 10px 16px;
-  background:var(--bg);
+  background:var(--surf-solid,var(--surf));
+  margin:44px 0 0;
+  padding:4px 12px 18px;
 }
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.side .panel{
   border-radius:var(--r-md);
+  background:var(--surf-2);
 }
 
-/* Deck pane visibility rules (zero DOM reparenting) */
+/* Sheet visibility per active bottom tab (zero DOM reparenting) */
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stage"] body.sim .layout:not([hidden])>:not(.stage){display:none !important}
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="controls"] body.sim .layout:not([hidden])>:not(.stage):not(.side){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="parts"] body.sim .layout:not([hidden])>:not(.stage):not(.tray){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="inspector"] body.sim .layout:not([hidden])>:not(.stage):not(.inspector){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stock"] body.sim .layout:not([hidden])>:not(.stage):not(.shelf){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stock"] body.sim .layout:not([hidden])>.stage>.rack{display:none}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="notebook"] body.sim .layout:not([hidden])>:not(.stage):not(.nb){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="notebook"] body.sim .layout:not([hidden])>.stage>.rack{display:none}
+
+/* Learn sheet: unified scroll across all theory/plot siblings under the sticky Stage & sheet cap */
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden]){
   overflow-y:auto;
   overscroll-behavior:contain;
+  background:var(--surf-solid,var(--surf));
 }
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.stage{
   position:sticky;
   top:0;
   z-index:5;
   flex:none;
-  height:28dvh;
+  height:calc(100dvh - var(--app-top-h,52px) - 54px - env(safe-area-inset-bottom,0px) - var(--app-sheet-h,64dvh) - 44px);
 }
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.side{display:none !important}
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>:not(.stage):not(.side){
   flex:none;
-  overflow:visible;
   height:auto;
+  overflow:visible;
+  margin:0;
   border-bottom:1px solid var(--line);
-  padding-bottom:14px;
+  padding:12px 12px 16px;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.stage+*:not(.side),
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.side+*:not(.stage){
+  margin-top:44px;
 }
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .ex-body,
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .mb-grid{
   grid-template-columns:1fr !important;
 }
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="parts"] body.sim .layout:not([hidden])>:not(.stage):not(.tray){display:none !important}
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="inspector"] body.sim .layout:not([hidden])>:not(.stage):not(.inspector){display:none !important}
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="reagents"] body.sim .layout:not([hidden])>:not(.stage){display:none !important}
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="reagents"] body.sim .layout:not([hidden])>.stage{flex:1 1 0;border-bottom:0}
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stock"] body.sim .layout:not([hidden])>:not(.stage):not(.shelf){display:none !important}
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stock"] body.sim .layout:not([hidden])>.stage>.rack{display:none}
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="notebook"] body.sim .layout:not([hidden])>:not(.stage):not(.nb){display:none !important}
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="notebook"] body.sim .layout:not([hidden])>.stage>.rack{display:none}
 
-/* Docked Bottom Thumb Bar for Phone Split-Deck Workspace */
+/* Tactile Rounded-Top Draggable Sheet Cap (clearly separates the sheet from the live Stage above) */
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:fixed;
+  left:0;right:0;
+  bottom:calc(54px + env(safe-area-inset-bottom,0px) + var(--app-sheet-h,48dvh));
+  height:44px;
+  z-index:64;
+  padding:4px 12px 2px 16px;
+  background:var(--surf-solid,var(--surf));
+  border-top:1px solid var(--rim);
+  border-bottom:1px solid var(--line);
+  border-radius:20px 20px 0 0;
+  box-shadow:0 -14px 36px -8px rgba(0,0,0,.48),inset 0 1px 0 var(--hl);
+  touch-action:none;
+  -webkit-user-select:none;user-select:none;
+  cursor:ns-resize;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap.dragging{
+  border-top-color:var(--accent);
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-grab{
+  display:flex;justify-content:center;padding:2px 0 4px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-grab i{
+  display:block;width:36px;height:4px;border-radius:999px;
+  background:color-mix(in srgb,var(--ink) 28%,transparent);
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap-row b{
+  font:700 13px/1 var(--f-body);
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-close{
+  width:28px;height:28px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surf-2);color:var(--muted);
+  display:grid;place-items:center;font-size:12px;cursor:pointer;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-close:active{transform:scale(.92)}
+
+/* Docked Bottom Tab Bar for Phone App Workspace (clean tabs only, no arrow toggle) */
 :root[data-surface="phone"][data-app-workspace="1"] .app-deck-bar{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:8px;
   position:fixed;
   left:0;right:0;bottom:0;
   z-index:65;
   height:calc(54px + env(safe-area-inset-bottom,0px));
   padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
-  background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 86%,transparent),color-mix(in srgb,var(--surf) 96%,var(--bg)));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 88%,transparent),color-mix(in srgb,var(--surf) 97%,var(--bg)));
   -webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);
   border-top:1px solid var(--rim);
   box-shadow:0 -8px 24px -12px var(--shadow),inset 0 1px 0 var(--hl);
@@ -549,19 +596,6 @@
   background:var(--accent-soft);
   border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
   color:var(--accent);
-}
-:root[data-surface="phone"][data-app-workspace="1"] .app-stage-toggle{
-  flex:none;width:40px;height:40px;padding:0;
-  display:inline-flex;align-items:center;justify-content:center;
-  border-radius:var(--r-md);border:1px solid var(--line);
-  background:var(--surf-2);color:var(--ink-2);
-  cursor:pointer;
-  transition:background-color .18s,color .18s,border-color .18s,transform .16s;
-}
-:root[data-surface="phone"][data-app-workspace="1"] .app-stage-toggle:active{transform:scale(.95)}
-:root[data-surface="phone"][data-app-workspace="1"] .app-stage-toggle svg{width:17px;height:17px;flex:none}
-:root[data-surface="phone"][data-app-workspace="1"] .app-stage-toggle[aria-pressed="true"]{
-  background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff);
 }
 
 /* ==========================================================================
