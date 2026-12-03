@@ -8,7 +8,7 @@
 .pp-mode-row{display:none}
 .sim-ai-btn{display:none}
 .desktop-tools{display:contents}
-.app-mode-pill,.app-more-btn,.app-sheet-bg,.app-sheet,.app-deck-bar,.app-deck-cap,.tray-scope{display:none}
+.app-mode-pill,.app-more-btn,.app-sheet-bg,.app-sheet,.app-deck-bar,.app-deck-cap,.tray-scope,.board-selbar{display:none}
 
 /* ===== Shared touch-app ergonomics (phone & tablet) ===== */
 :root[data-surface="phone"],
@@ -530,6 +530,49 @@
   gap:6px;
   padding:0 0 18px;
 }
+:root[data-surface="phone"] .board-selbar,
+:root[data-surface="tablet"] .board-selbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 12px 8px;
+  padding:6px 10px;
+  border-radius:var(--r-md);
+  border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
+  background:var(--accent-soft);
+}
+:root[data-surface="phone"] .board-selbar .sel-lbl,
+:root[data-surface="tablet"] .board-selbar .sel-lbl{
+  font:700 13px/1 var(--f-mono);
+  color:var(--accent);
+  padding-left:2px;
+}
+:root[data-surface="phone"] .board-selbar .sel-acts,
+:root[data-surface="tablet"] .board-selbar .sel-acts{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+:root[data-surface="phone"] .board-selbar .btn,
+:root[data-surface="tablet"] .board-selbar .btn{
+  min-height:34px;
+  padding:0 10px;
+  gap:5px;
+  font-size:12.5px;
+}
+:root[data-surface="phone"] .board-selbar .btn svg,
+:root[data-surface="tablet"] .board-selbar .btn svg{
+  width:14px;
+  height:14px;
+}
+:root[data-surface="phone"] .board-selbar .btn.danger,
+:root[data-surface="tablet"] .board-selbar .btn.danger{
+  color:var(--bad);
+  border-color:color-mix(in srgb,var(--bad) 45%,var(--line));
+  background:color-mix(in srgb,var(--bad) 12%,var(--surf-2));
+}
+
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .exbtn{
   white-space:normal;
   min-height:42px;
