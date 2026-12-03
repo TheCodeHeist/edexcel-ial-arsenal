@@ -175,8 +175,9 @@
     wireStart(e, snap(world(e)), id);
   }
   function bgDown(e: PointerEvent) {
-    if (!ed) return;
-    if (e.pointerType === 'mouse') wireStart(e, snap(world(e)), null, true);
+    if (!ed || e.button > 0) return;
+    // Allow drawing wires from any grid point on mouse, or on touch when the whole board fits (zoom <= 1.05)
+    if (e.pointerType === 'mouse' || zoom <= 1.05) wireStart(e, snap(world(e)), null, true);
   }
   function move(e: PointerEvent) {
     const d = drag; if (!d || e.pointerId !== d.pid || !ed) return;
@@ -213,7 +214,7 @@
   const sel = $derived(ed?.sel ?? null);
 </script>
 
-<div class="board-wrap" class:editable={!!ed} style:--z={zoom}>
+<div class="board-wrap" class:editable={!!ed} class:fit-touch={!!ed && zoom <= 1.05} style:--z={zoom}>
   <svg bind:this={svg} class="board" viewBox={box.join(' ')} role="img" aria-label={label}
     onpointermove={move} onpointerup={up} onpointercancel={cancel} onlostpointercapture={() => { if (drag) cancel(); }}>
     <defs>
@@ -272,7 +273,7 @@
       {#each c.parts as p (p.id)}
         {#each terminals(p) as t, ti (ti)}
           <!-- svelte-ignore a11y_no_static_element_interactions -->
-          <circle class="term" cx={t[0] * S} cy={t[1] * S} r="11" onpointerdown={(e) => wireStart(e, t, null)} />
+          <circle class="term" cx={t[0] * S} cy={t[1] * S} r={small ? 20 : 12} onpointerdown={(e) => wireStart(e, t, null)} />
         {/each}
       {/each}
     {/if}
@@ -297,13 +298,14 @@
 
 <style>
   .board-wrap{overflow:auto;border-radius:var(--r-md);scrollbar-width:thin;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .board-wrap.fit-touch,.board-wrap.fit-touch .board{touch-action:none}
   .board{display:block;width:calc(100% * var(--z,1));height:auto}
   .bg{fill-opacity:1}
   :global(.gdot){fill:color-mix(in srgb,var(--ink) 22%,transparent)}
   .wire{stroke:var(--ink);stroke-width:3;stroke-linecap:round;fill:none}
   .wire.sel{stroke:var(--accent);stroke-width:4}
   .wire.draft{stroke:var(--accent);stroke-dasharray:7 8;stroke-width:3;stroke-linejoin:round}
-  .hit{stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;touch-action:none}
+  .hit{stroke:transparent;stroke-width:26;stroke-linecap:round;cursor:pointer;touch-action:none}
   .junction{fill:var(--ink)}
   .lead{stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;fill:none}
   .loose{fill:var(--solid);stroke:var(--bad);stroke-width:2}

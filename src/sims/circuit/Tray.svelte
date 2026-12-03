@@ -1,6 +1,7 @@
 <script lang="ts">
   /* The parts bin. Tap (or click) a part to put it on the board in a free spot; with a mouse you can also drag it
      straight to where you want it. Below the parts: the ready-made example circuits. */
+  import { onMount } from 'svelte';
   import Symbol from './Symbol.svelte';
   import { BIN, KINDS, type Kind } from './parts';
   import { EXAMPLES, type Example } from './examples';
@@ -15,12 +16,19 @@
 
   const VB: Partial<Record<Kind, string>> = { pot: '-58 -22 116 66', ldr: '-56 -34 112 66', switch2: '-62 -46 124 92' };
   let ghost = $state<{ k: Kind; x: number; y: number } | null>(null);
-  let press: { k: Kind; x: number; y: number; id: number; touch: boolean; ready: boolean; timer: number } | null = null;
+  let press: { k: Kind; x: number; y: number; id: number; touch: boolean; ready: boolean; timer: number; el: HTMLElement | null } | null = null;
   let suppress = false;
 
   /* the ghost lives on <body>: inside the glass panel (backdrop-filter makes a stacking context) it would slide
      under the board panel however high its z-index */
   function portal(el: HTMLElement) { document.body.appendChild(el); return { destroy() { el.remove(); } }; }
+
+  onMount(() => {
+    // Prevent native sheet scroll from firing pointercancel once a touch press-and-hold drag is active
+    const onTouchMove = (e: TouchEvent) => { if (press?.ready) e.preventDefault(); };
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => window.removeEventListener('touchmove', onTouchMove);
+  });
 
   function clearPress() {
     if (press?.timer) clearTimeout(press.timer);
@@ -32,22 +40,24 @@
     if (e.pointerType === 'mouse' && e.button > 0) return;
     clearPress();
     const touch = e.pointerType !== 'mouse';
-    const p = { k, x: e.clientX, y: e.clientY, id: e.pointerId, touch, ready: !touch, timer: 0 };
+    const el = e.currentTarget as HTMLElement | null;
+    const p = { k, x: e.clientX, y: e.clientY, id: e.pointerId, touch, ready: !touch, timer: 0, el };
     if (touch) {
-      // Press-and-hold (200ms) starts touch drag-and-drop; quick tap adds, immediate swipe scrolls the strip
+      // Press-and-hold (180ms) starts touch drag-and-drop; quick tap adds, immediate swipe scrolls the sheet
       p.timer = window.setTimeout(() => {
         if (press !== p) return;
         p.ready = true;
         ghost = { k: p.k, x: p.x, y: p.y };
+        try { p.el?.setPointerCapture(p.id); } catch { /* ignore */ }
         try { navigator.vibrate?.(12); } catch { /* ignore */ }
-      }, 200);
+      }, 180);
     }
     press = p;
   }
   function move(e: PointerEvent) {
     if (!press || e.pointerId !== press.id) return;
     if (!press.ready) {
-      // User moved before hold completed: cancel hold so horizontal strip scrolling stays native
+      // User moved before hold completed: cancel hold so vertical sheet scrolling stays native
       if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) clearPress();
       return;
     }
@@ -63,7 +73,7 @@
   }
 </script>
 
-<svelte:window onpointermove={move} onpointerup={up} onpointercancel={clearPress} />
+<svelte:window onpointermove={move} onpointerup={up} onpointercancel={() => { if (!press?.ready) clearPress(); }} />
 
 <div class="bin">
   {#each BIN.filter((g) => adv || !g.adv) as g (g.g)}
