@@ -519,6 +519,11 @@
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box{
   flex:1 1 0;
   min-height:160px;
+  overflow:hidden;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box .board-wrap{
+  height:100%;
+  overflow:auto;
 }
 
 /* Elevated, viewport-locked Native Bottom Sheet surface (mathematically flush under .app-deck-cap with 0px gap) */

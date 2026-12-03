@@ -14,7 +14,7 @@
   import Scope from './Scope.svelte';
 
   let { ed, sol, prefs, clock = null, holding = $bindable(false), error = '', hidden: off = false, example = $bindable('') }: {
-    ed: Editor; sol: Solution; prefs: { flow: Flow; values: boolean; zoom: number; zoomPhone: number; adv: boolean; scope: boolean; scopePins: string[]; scopeLayout: 'overlay' | 'stack' };
+    ed: Editor; sol: Solution; prefs: { flow: Flow; values: boolean; zoom: number; zoomMobile: number; adv: boolean; scope: boolean; scopePins: string[]; scopeLayout: 'overlay' | 'stack' };
     clock?: Clock | null; holding?: boolean; error?: string; hidden?: boolean; example?: string;
   } = $props();
   const SPEEDS = [['0.1', '×0.1'], ['1', '×1'], ['10', '×10']] as const;
@@ -28,8 +28,8 @@
     set(); mq.addEventListener('change', set);
     return () => mq.removeEventListener('change', set);
   });
-  const zoom = $derived(narrow ? prefs.zoomPhone : prefs.zoom);
-  const setZoom = (z: number) => { if (narrow) prefs.zoomPhone = z; else prefs.zoom = z; };
+  const zoom = $derived(narrow ? (prefs.zoomMobile ?? 1) : prefs.zoom);
+  const setZoom = (z: number) => { if (narrow) prefs.zoomMobile = z; else prefs.zoom = z; };
   const step = (d: number) => { const i = ZOOMS.findIndex((z) => z >= zoom - 1e-9); setZoom(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, (i < 0 ? 0 : i) + d))]); };
 
   let board = $state<ReturnType<typeof Board>>();
