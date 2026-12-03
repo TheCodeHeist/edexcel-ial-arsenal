@@ -143,3 +143,28 @@
   .reads.three{grid-template-columns:1fr 1fr}
   .bwarn{white-space:normal;text-align:center;width:max-content;max-width:90%}
 }
+
+/* ===== Purpose-built Phone UI for Circuit Builder ===== */
+:root[data-surface="phone"] .bin{
+  flex-direction:row;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  gap:10px;padding:6px 10px 8px;
+}
+:root[data-surface="phone"] .bin::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .bin-g h3{margin:0 0 4px 2px;font-size:10px}
+:root[data-surface="phone"] .pbtn{width:76px;min-height:58px;padding:5px 3px 6px;font-size:11.5px;scroll-snap-align:start}
+:root[data-surface="phone"] .exlist{
+  flex-direction:row;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:0 10px 10px;gap:6px;
+}
+:root[data-surface="phone"] .exlist::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .exbtn{min-height:36px;padding:6px 12px;font-size:12.5px}
+:root[data-surface="phone"] .board-box{margin:0 8px}
+:root[data-surface="phone"] .board-foot{padding:10px 8px 0;gap:8px}
+:root[data-surface="phone"] .board-foot .seg{width:100%}
+:root[data-surface="phone"] .board-foot .seg button{flex:1;min-height:38px}
+:root[data-surface="phone"] .foot-r{width:100%;justify-content:space-between}
+:root[data-surface="phone"] .zoom .btn{width:40px;height:40px;font-size:18px}
+:root[data-surface="phone"] .insp{padding:4px 12px 12px;gap:10px}
+:root[data-surface="phone"] .ins-name{font-size:21px}
+:root[data-surface="phone"] .ins-acts .btn{min-height:38px}
+:root[data-surface="phone"] .timebar{margin:10px 8px 0;padding:8px 10px}

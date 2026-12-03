@@ -37,7 +37,9 @@
   padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
 }
 :root[data-surface="phone"] body.sim{
-  padding-bottom:calc(44px + env(safe-area-inset-bottom,0px));
+  padding-left:max(10px,env(safe-area-inset-left,0px));
+  padding-right:max(10px,env(safe-area-inset-right,0px));
+  padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));
 }
 
 /* Compact sticky top app bar (hub pages) — glass backdrop sits on ::before so position:fixed modals inside .top stay viewport-anchored */
@@ -73,8 +75,8 @@
 /* Compact sticky simulation header + horizontal swipeable mode strip */
 :root[data-surface="phone"] body.sim .top{
   position:sticky;top:0;z-index:60;isolation:isolate;
-  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
-  padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));
+  margin-inline:calc(-1 * max(10px,env(safe-area-inset-left,0px)));
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));
   grid-template-columns:minmax(0,1fr) auto;
   grid-template-areas:"brand theme" "tabs tabs";
   align-items:center;
@@ -112,8 +114,49 @@
 :root[data-surface="phone"] .statusbar{
   min-height:0;padding-block:8px 6px;margin-bottom:10px;gap:6px 10px;
 }
+:root[data-surface="phone"] body.sim .statusbar{
+  padding-block:6px 2px;margin-bottom:8px;
+}
+:root[data-surface="phone"] body.sim .statusbar .sb-l{display:none}
+:root[data-surface="phone"] body.sim .statusbar .sb-r{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:2px;
+}
+:root[data-surface="phone"] body.sim .statusbar .sb-r::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] body.sim .statusbar .stat{flex:none}
 :root[data-surface="phone"] .sb-l{font-size:12.5px}
 :root[data-surface="phone"] .stat{padding:4px 9px}
+
+/* Unified Phone Simulation Workspace (applies across all 15 tools sharing sim.css) */
+:root[data-surface="phone"] body.sim .layout{gap:12px}
+:root[data-surface="phone"] body.sim .side{gap:12px}
+:root[data-surface="phone"] body.sim .panel{border-radius:var(--r-lg)}
+:root[data-surface="phone"] body.sim .stage-head{padding:10px 12px 8px}
+:root[data-surface="phone"] body.sim .label-chip{font-size:15.5px}
+:root[data-surface="phone"] body.sim .ph{padding:10px 12px 4px}
+:root[data-surface="phone"] body.sim .picker{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  margin:0 8px 8px;padding-bottom:2px;
+}
+:root[data-surface="phone"] body.sim .picker::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] body.sim .picker>*{flex:none;scroll-snap-align:start}
+:root[data-surface="phone"] body.sim .spacebox,
+:root[data-surface="phone"] body.sim .plotbox{margin-inline:8px;padding-inline:0}
+:root[data-surface="phone"] body.sim .space{aspect-ratio:4/3;min-height:230px;max-height:46dvh}
+:root[data-surface="phone"] body.sim .playbar{margin:10px 8px 0;gap:6px 8px}
+:root[data-surface="phone"] body.sim .playbar .btn{min-height:40px}
+:root[data-surface="phone"] body.sim .ctls{padding:6px 12px 14px;gap:12px}
+:root[data-surface="phone"] body.sim .reads.pad{margin:0 10px 10px}
+:root[data-surface="phone"] body.sim .note.pad,
+:root[data-surface="phone"] body.sim .facts.pad,
+:root[data-surface="phone"] body.sim .work,
+:root[data-surface="phone"] body.sim .why.pad2,
+:root[data-surface="phone"] body.sim .work.pad2{margin-inline:12px}
+:root[data-surface="phone"] body.sim .ex-body{padding:10px 12px}
+:root[data-surface="phone"] body.sim .layout.practice .qbody{padding:12px;gap:10px}
+:root[data-surface="phone"] body.sim .layout.practice .qprompt{font-size:15.5px}
+:root[data-surface="phone"] body.sim .layout.practice .opts button{min-height:48px;padding:11px 13px;font-size:14px}
+:root[data-surface="phone"] body.sim .layout.practice .figure{min-height:150px;padding:12px}
+:root[data-surface="phone"] body.sim .layout.practice .topicsel{padding:0 12px 10px}
 
 /* Fixed Bottom Tab Bar (hub pages) */
 :root[data-surface="phone"] .app-tabbar{

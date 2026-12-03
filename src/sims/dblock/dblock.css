@@ -87,3 +87,25 @@
   .at{grid-template-columns:44px minmax(0,1fr);gap:9px;padding:9px}
 }
 @media (max-width:360px){ .agrid{grid-template-columns:minmax(0,1fr)} }
+
+/* ===== Purpose-built Phone UI for d-Block Colour Bench ===== */
+:root[data-surface="phone"] .shelf-list{
+  flex-direction:row;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  gap:6px;padding:4px 10px 10px;
+}
+:root[data-surface="phone"] .shelf-list::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .bottle{
+  flex:none;min-width:128px;padding:7px 9px;gap:8px;scroll-snap-align:start;
+  border-color:var(--rim);background:var(--raised);
+}
+:root[data-surface="phone"] .bottle .ion{font-size:14px}
+:root[data-surface="phone"] .bottle .nm{font-size:11px}
+:root[data-surface="phone"] .stage .tile{min-height:290px;margin:0 8px}
+:root[data-surface="phone"] .rack{padding:10px 8px 0;gap:10px}
+:root[data-surface="phone"] .rg .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+:root[data-surface="phone"] .reagent{min-height:52px;padding:8px 10px;justify-content:center}
+:root[data-surface="phone"] .reagent .rf{font-size:13.5px}
+:root[data-surface="phone"] .reagent .rs{font-size:11.5px}
+:root[data-surface="phone"] .spcard{padding:6px 12px 12px}
+:root[data-surface="phone"] .sp-f{font-size:21px}
+:root[data-surface="phone"] .idgrid button{min-height:42px;font-size:13.5px}
