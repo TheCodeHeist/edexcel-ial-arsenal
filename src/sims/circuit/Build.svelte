@@ -75,6 +75,9 @@
 <main class="layout build" class:timed={!!clock} hidden={off}>
   <section class="panel tray" aria-label="Parts bin">
     <div class="ph"><h2>Parts</h2></div>
+    <div class="tray-scope">
+      <Seg label="Syllabus" options={[['core', 'Units 2 & 3'], ['adv', '+ Unit 4: capacitors', '+ Capacitors']]} value={prefs.adv ? 'adv' : 'core'} onchange={(v) => (prefs.adv = v === 'adv')} />
+    </div>
     <Tray adv={prefs.adv} onadd={(k) => { ed.add(k); example = ''; }} ondrop={drop} onexample={loadExample} current={example} />
   </section>
 

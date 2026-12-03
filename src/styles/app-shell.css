@@ -8,7 +8,7 @@
 .pp-mode-row{display:none}
 .sim-ai-btn{display:none}
 .desktop-tools{display:contents}
-.app-mode-pill,.app-more-btn,.app-sheet-bg,.app-sheet,.app-deck-bar,.app-deck-cap{display:none}
+.app-mode-pill,.app-more-btn,.app-sheet-bg,.app-sheet,.app-deck-bar,.app-deck-cap,.tray-scope{display:none}
 
 /* ===== Shared touch-app ergonomics (phone & tablet) ===== */
 :root[data-surface="phone"],
@@ -476,7 +476,69 @@
   overflow-x:hidden;
 }
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.tray{
+  overflow-x:hidden;
+}
+/* Circuit Builder on phone: move Syllabus switch into Parts sheet & make Parts chooser a clean vertical grid */
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .scope{
+  display:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray>.ph:first-child{
+  display:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .tray-scope{
+  display:flex;
+  padding:2px 0 12px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .tray-scope .seg{
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .tray-scope .seg>button{
+  min-height:38px;
+  justify-content:center;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .bin{
+  display:flex;
+  flex-direction:column;
   overflow-x:visible;
+  gap:14px;
+  padding:2px 0 12px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .bin-g{
+  flex:none;
+  width:100%;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .bin-g h3{
+  display:block;
+  margin:0 0 8px 2px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .bin-items{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .pbtn{
+  width:auto;
+  min-height:66px;
+  padding:7px 4px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .exlist{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  overflow-x:visible;
+  gap:6px;
+  padding:0 0 18px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .exbtn{
+  white-space:normal;
+  min-height:42px;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  background:var(--surf-2);
+  border-radius:var(--r-md);
+  font-size:12.5px;
+  line-height:1.25;
 }
 
 /* Primary Stage: 100% full-screen when no sheet is open; stays live & visible above the sheet when open */

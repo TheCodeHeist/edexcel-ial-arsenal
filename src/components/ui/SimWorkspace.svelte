@@ -170,7 +170,7 @@
 
       if (hasTray && hasInspector) {
         nextStageLabel = 'Board';
-        next.push({ id: 'parts', label: 'Parts', icon: 'grid', defaultH: 36 });
+        next.push({ id: 'parts', label: 'Parts', icon: 'grid', defaultH: 50 });
         next.push({ id: 'inspector', label: 'Inspector', icon: 'sliders', defaultH: 48 });
       } else if (hasShelf && hasNb) {
         nextStageLabel = 'Bench';
