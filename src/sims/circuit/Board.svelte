@@ -10,6 +10,7 @@
        drag from a terminal, a wire or (mouse) any grid point to draw a wire; it bends once to make an L
        tap a wire or part to select it.
      Without one (Predict, I–V Lab) it only displays; onpick reports a tap on a part. */
+  import { onMount } from 'svelte';
   import Symbol from './Symbol.svelte';
   import { KINDS, LAMPS, LEDS, terminals, angleOf, key, onSeg, same, type CircuitData, type Part, type Pt } from './parts';
   import type { Solution } from './solve';
@@ -152,6 +153,13 @@
     return snap(world({ clientX, clientY }));
   }
 
+  onMount(() => {
+    // Belt-and-suspenders for Android/iOS touch: prevent browser scroll from hijacking active part/wire drags
+    const onTouchMove = (e: TouchEvent) => { if (drag) e.preventDefault(); };
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => window.removeEventListener('touchmove', onTouchMove);
+  });
+
   function capture(e: PointerEvent) { try { svg.setPointerCapture(e.pointerId); } catch { /* not capturable */ } }
 
   function partDown(e: PointerEvent, p: Part) {
@@ -214,9 +222,10 @@
   const sel = $derived(ed?.sel ?? null);
 </script>
 
+<svelte:window onpointermove={move} onpointerup={up} onpointercancel={cancel} />
+
 <div class="board-wrap" class:editable={!!ed} class:fit-touch={!!ed && zoom <= 1.05} style:--z={zoom}>
-  <svg bind:this={svg} class="board" viewBox={box.join(' ')} role="img" aria-label={label}
-    onpointermove={move} onpointerup={up} onpointercancel={cancel} onlostpointercapture={() => { if (drag) cancel(); }}>
+  <svg bind:this={svg} class="board" viewBox={box.join(' ')} role="img" aria-label={label}>
     <defs>
       <pattern id="grid-{me}" width={S} height={S} patternUnits="userSpaceOnUse" x={-S / 2} y={-S / 2}>
         <circle cx={S / 2} cy={S / 2} r="1.6" class="gdot" />
@@ -298,7 +307,7 @@
 
 <style>
   .board-wrap{overflow:auto;border-radius:var(--r-md);scrollbar-width:thin;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-  .board-wrap.fit-touch,.board-wrap.fit-touch .board{touch-action:none}
+  .board-wrap.fit-touch,.board-wrap.fit-touch .board,.board-wrap.fit-touch .board :global(*){touch-action:none}
   .board{display:block;width:calc(100% * var(--z,1));height:auto}
   .bg{fill-opacity:1}
   :global(.gdot){fill:color-mix(in srgb,var(--ink) 22%,transparent)}
