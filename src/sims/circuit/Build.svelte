@@ -97,33 +97,33 @@
         <button class="btn" type="button" disabled={!ed.c.parts.length && !ed.c.wires.length} onclick={() => { ed.clear(); example = ''; }}>Clear</button>
       </div>
     </div>
-    {#if ed.sel}
-      <div class="board-selbar" role="toolbar" aria-label="Selected item actions">
-        <span class="sel-lbl">{selPart ? selPart.name : 'Wire'}</span>
-        <div class="sel-acts">
-          {#if ed.sel.t === 'part'}
-            <button class="btn" type="button" onclick={() => ed.rotate()} title="Rotate 90° (R)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" />
-              </svg>
-              Rotate
-            </button>
-          {/if}
-          <button class="btn danger" type="button" onclick={() => ed.remove()} title="Delete (Del)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" />
-            </svg>
-            Delete
-          </button>
-        </div>
-      </div>
-    {/if}
     <div class="board-box" onpointerdowncapture={() => { if (clock) holding = true; }} role="presentation">
-      <Board bind:this={board} c={ed.c} {sol} {ed} flow={prefs.flow} values={prefs.values} {zoom} label="Circuit board: {ed.c.parts.map((p) => p.name).join(', ') || 'empty'}" />
+      <Board bind:this={board} c={ed.c} {sol} {ed} flow={prefs.flow} values={prefs.values} {zoom} onzoom={setZoom} label="Circuit board: {ed.c.parts.map((p) => p.name).join(', ') || 'empty'}" />
       {#if shortNames.length}
         <div class="bwarn" role="alert">Short circuit across {shortNames.join(', ')}</div>
       {:else if !ed.c.parts.length}
         <div class="bempty">Add parts from the bin, or load an example.</div>
+      {/if}
+      {#if ed.sel}
+        <div class="board-selbar" role="toolbar" aria-label="Selected item actions">
+          <span class="sel-lbl">{selPart ? selPart.name : 'Wire'}</span>
+          <div class="sel-acts">
+            {#if ed.sel.t === 'part'}
+              <button class="btn" type="button" onclick={() => ed.rotate()} title="Rotate 90° (R)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" />
+                </svg>
+                Rotate
+              </button>
+            {/if}
+            <button class="btn danger" type="button" onclick={() => ed.remove()} title="Delete (Del)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" />
+              </svg>
+              Delete
+            </button>
+          </div>
+        </div>
       {/if}
     </div>
     {#if clock}

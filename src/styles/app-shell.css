@@ -532,15 +532,37 @@
 }
 :root[data-surface="phone"] .board-selbar,
 :root[data-surface="tablet"] .board-selbar{
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:10px;
+  z-index:8;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  margin:0 12px 8px;
   padding:6px 10px;
   border-radius:var(--r-md);
-  border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
-  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 48%,var(--rim));
+  background:color-mix(in srgb,var(--surf-solid,var(--surf)) 92%,transparent);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 8px 24px -8px rgba(0,0,0,.45),inset 0 1px 0 var(--hl);
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box{
+  margin:0 8px;
+  flex:1 1 0;
+  min-height:46dvh;
+}
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]) body.sim .layout.build:not([hidden])>.stage .board-box{
+  min-height:170px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box .board{
+  width:100%;
+  height:100%;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-foot{
+  padding:8px 8px 4px;
+  gap:6px;
 }
 :root[data-surface="phone"] .board-selbar .sel-lbl,
 :root[data-surface="tablet"] .board-selbar .sel-lbl{
