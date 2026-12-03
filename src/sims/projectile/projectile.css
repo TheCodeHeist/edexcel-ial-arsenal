@@ -93,3 +93,23 @@
   .playbar .seg button{padding:6px 10px}
   .clock{min-width:0}
 }
+
+/* ===== Purpose-built Phone UI for Projectile Lab ===== */
+:root[data-surface="phone"] .sky{margin:0 8px}
+:root[data-surface="phone"] .playbar{margin:10px 8px 0;gap:6px 8px}
+:root[data-surface="phone"] .playbar .btn{min-height:40px}
+:root[data-surface="phone"] .shots{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin:10px 8px 0;padding-bottom:2px;
+}
+:root[data-surface="phone"] .shots::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .shot{flex:none}
+:root[data-surface="phone"] .shows{margin:10px 8px 0}
+:root[data-surface="phone"] .exlist{
+  flex-direction:row;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:0 10px 10px;gap:8px;
+}
+:root[data-surface="phone"] .exlist::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .exbtn{flex:none;width:210px;padding:9px 11px;border-color:var(--rim);background:var(--raised);border-radius:var(--r-md)}
+:root[data-surface="phone"] .num{height:40px;font-size:16px}
+:root[data-surface="phone"] .nudge .btn{min-width:40px;min-height:40px;justify-content:center}

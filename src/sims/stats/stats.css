@@ -124,3 +124,16 @@
   .st-two .stage-head .label-chip{font-size:15px}
   .reads.three{grid-template-columns:1fr 1fr;margin:0 14px}
 }
+
+/* ===== Purpose-built Phone UI for Stats Lab ===== */
+:root[data-surface="phone"] .st-two .pad,
+:root[data-surface="phone"] .st-two .why.pad,
+:root[data-surface="phone"] .st-two .eq.pad{margin:0 10px 10px}
+:root[data-surface="phone"] .st-two .ctls{padding:4px 10px 12px;gap:10px}
+:root[data-surface="phone"] .st-two .inp,
+:root[data-surface="phone"] .st-practice .inp{min-height:40px;font-size:16px;padding:8px 10px}
+:root[data-surface="phone"] .st-two .row2,
+:root[data-surface="phone"] .st-two .row3{gap:8px}
+:root[data-surface="phone"] .st-two .stage-head .seg{width:100%}
+:root[data-surface="phone"] .st-two .stage-head .seg button{flex:1;min-height:36px}
+:root[data-surface="phone"] .reads.three{margin:0 10px}

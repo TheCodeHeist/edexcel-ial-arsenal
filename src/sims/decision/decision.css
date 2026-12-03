@@ -198,3 +198,15 @@
   .dec-board .lp{min-width:440px}
   .dec-two .stage-head .label-chip{font-size:15px}
 }
+
+/* ===== Purpose-built Phone UI for Decision Lab ===== */
+:root[data-surface="phone"] .dec-two .pad,
+:root[data-surface="phone"] .dec-two .why.pad,
+:root[data-surface="phone"] .dec-two .eq.pad{margin:0 10px 10px}
+:root[data-surface="phone"] .dec-two .ctls{padding:4px 10px 12px;gap:10px}
+:root[data-surface="phone"] .dec-two .ctls .seg{width:100%}
+:root[data-surface="phone"] .dec-two .ctls .seg button{flex:1;min-height:38px}
+:root[data-surface="phone"] .dec-board{margin-inline:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+:root[data-surface="phone"] .dec-two .btn{min-height:40px}
+:root[data-surface="phone"] .dec-two input,
+:root[data-surface="phone"] .dec-two textarea{font-size:16px}

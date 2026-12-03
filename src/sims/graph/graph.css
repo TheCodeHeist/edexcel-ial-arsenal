@@ -152,3 +152,28 @@
 @media (max-width:680px){
   .gl-qs-grid,.gl-guide-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ===== Purpose-built Phone UI for Graph Lab ===== */
+:root[data-surface="phone"] .gl-stage-wrap{margin:0 8px;height:clamp(280px,46dvh,420px)}
+:root[data-surface="phone"] .gl-foot{margin:8px 8px 0;gap:6px}
+:root[data-surface="phone"] .gl-notice{margin:8px 8px 0;padding:8px 10px}
+:root[data-surface="phone"] .gl-side-tabs{padding:0 10px}
+:root[data-surface="phone"] .gl-side-tabs .subtabs{overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+:root[data-surface="phone"] .gl-side-tabs .subtabs::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .gl-side-tabs .subtabs button{flex:1 0 auto;padding:10px 12px}
+:root[data-surface="phone"] .gl-body{padding:0 10px;gap:10px}
+:root[data-surface="phone"] .gl-inp{min-height:40px;font-size:16px;padding:8px 10px}
+:root[data-surface="phone"] .gl-syms{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:5px;padding-bottom:2px;
+}
+:root[data-surface="phone"] .gl-syms::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .gl-sym{flex:none;min-height:36px;padding:6px 11px;font-size:13px}
+:root[data-surface="phone"] .gl-icon-btn{width:36px;height:36px;font-size:15px}
+:root[data-surface="phone"] .gl-swatch{width:24px;height:24px}
+:root[data-surface="phone"] .gl-expr-top{grid-template-columns:26px minmax(0,1fr) auto auto;gap:6px}
+:root[data-surface="phone"] .gl-ufilter{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;
+}
+:root[data-surface="phone"] .gl-ufilter::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .gl-ufilter>*{flex:none}
+:root[data-surface="phone"] .gl-preset{padding:11px 12px}

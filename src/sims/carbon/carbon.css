@@ -429,6 +429,16 @@
 .vessel.has-res .sigil{opacity:.18}
 .vessel.has-res.charging .sigil{opacity:1}
 
+/* ===== Purpose-built Phone UI polish for Carbon Alchemy ===== */
+:root[data-surface="phone"] .vessel{margin:0 8px;min-height:310px}
+:root[data-surface="phone"] .bench{margin:8px 8px 0}
+:root[data-surface="phone"] .slots{padding:36px 8px 48px}
+:root[data-surface="phone"] .slot{min-height:142px}
+:root[data-surface="phone"] .tbtn,
+:root[data-surface="phone"] .opt,
+:root[data-surface="phone"] .rgc{min-height:44px}
+:root[data-surface="phone"] .tray{margin:0 8px;min-height:260px}
+
 /* ---------- phone drawer ---------- */
 .syn-items{display:flex;flex-direction:column;gap:12px}
 .vcap .cap-m{display:none}
