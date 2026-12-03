@@ -184,14 +184,19 @@
   }
 
   onMount(() => {
+    const onOpen = () => show();
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         open ? close() : show();
       }
     };
+    window.addEventListener('arsenal-cmd', onOpen);
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('arsenal-cmd', onOpen);
+      document.removeEventListener('keydown', onKey);
+    };
   });
 </script>
 

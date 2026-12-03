@@ -87,9 +87,14 @@
     const offS = onSurface((s) => (sf = s));
     const close = (e: Event) => { if (!host.contains(e.target as Node)) open = false; };
     const otherPop = (e: Event) => { if ((e as CustomEvent).detail !== host) open = false; };
+    const onOpenSettings = () => {
+      open = true;
+      window.dispatchEvent(new CustomEvent('arsenal-pop', { detail: host }));
+    };
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') open = false; };
     document.addEventListener('click', close);
     window.addEventListener('arsenal-pop', otherPop);
+    window.addEventListener('arsenal-settings', onOpenSettings);
     document.addEventListener('keydown', esc);
     return () => {
       offT();
@@ -97,6 +102,7 @@
       offS();
       document.removeEventListener('click', close);
       window.removeEventListener('arsenal-pop', otherPop);
+      window.removeEventListener('arsenal-settings', onOpenSettings);
       document.removeEventListener('keydown', esc);
     };
   });
