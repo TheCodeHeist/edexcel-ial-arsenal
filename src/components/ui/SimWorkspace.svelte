@@ -197,6 +197,9 @@
         return;
       }
 
+      const layoutTop = Math.max(0, Math.ceil(vis.getBoundingClientRect().top));
+      r.style.setProperty('--app-layout-top', `${layoutTop}px`);
+
       const changed = !active || panes.map((p) => p.id).join(',') !== next.map((p) => p.id).join(',');
       stageLabel = nextStageLabel;
       stageIcon = nextStageIcon;
@@ -235,6 +238,7 @@
       r.removeAttribute('data-app-workspace');
       r.removeAttribute('data-app-deck');
       r.style.removeProperty('--app-top-h');
+      r.style.removeProperty('--app-layout-top');
       r.style.removeProperty('--app-sheet-h');
     };
   });

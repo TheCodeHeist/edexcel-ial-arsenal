@@ -346,6 +346,69 @@
 }
 :root[data-surface="phone"] .cmd-foot{display:none}
 :root[data-surface="phone"] .cmd-in kbd{display:none}
+:root[data-surface="phone"] .cmd-in{padding:12px 14px;gap:10px}
+:root[data-surface="phone"] .cmd-in input{font-size:16px;min-height:36px}
+:root[data-surface="phone"] .cmd-list{max-height:62dvh;padding:6px 8px calc(12px + env(safe-area-inset-bottom,0px))}
+:root[data-surface="phone"] .cmd-row{min-height:54px;padding:10px 12px;border-radius:var(--r-md)}
+:root[data-surface="phone"] .cmd-row b{font-size:14.5px}
+
+/* Mobile-friendly common tool selector (ToolFinder + Subject Tool Grids + SubTabs + FilterRows) */
+:root[data-surface="phone"] .finder{
+  display:flex;flex-direction:column;gap:8px;width:100%;
+}
+:root[data-surface="phone"] .finder .search{flex:none;width:100%;height:auto}
+:root[data-surface="phone"] .finder .search input{min-height:44px;font-size:16px}
+:root[data-surface="phone"] .finder .seg{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+:root[data-surface="phone"] .finder .seg>button{min-height:40px;padding:0 6px;justify-content:center}
+:root[data-surface="phone"] .tools{grid-template-columns:1fr;gap:10px}
+:root[data-surface="phone"] .tools .card{
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr);
+  grid-template-areas:"art kind" "art title" "art desc" "meta meta";
+  align-items:start;
+  gap:2px 12px;
+  padding:12px;
+  border-radius:var(--r-lg);
+}
+:root[data-surface="phone"] .tools .card .art{
+  grid-area:art;
+  width:56px;height:56px;margin:0;padding:6px;
+  border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--hue,var(--accent)) 12%,var(--surf-2));
+  border:1px solid color-mix(in srgb,var(--hue,var(--accent)) 28%,var(--line));
+  display:grid;place-items:center;
+}
+:root[data-surface="phone"] .tools .card .art svg{width:42px;height:42px}
+:root[data-surface="phone"] .tools .card .kind{
+  grid-area:kind;margin:0;font-size:10.5px;gap:6px;flex-wrap:wrap;
+}
+:root[data-surface="phone"] .tools .card h3{
+  grid-area:title;margin:1px 0 2px;font-size:16.5px;line-height:1.2;
+}
+:root[data-surface="phone"] .tools .card p{
+  grid-area:desc;margin:0;font-size:13px;line-height:1.38;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+:root[data-surface="phone"] .tools .card .meta{
+  grid-area:meta;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+:root[data-surface="phone"] .tools .card .meta::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .tools .card .meta .chip{flex:none}
+
+/* Touch-friendly horizontal scroll for shared SubTabs & FilterRows on phone */
+:root[data-surface="phone"] .subtabs{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  max-width:100%;
+}
+:root[data-surface="phone"] .subtabs::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .subtabs>button{flex:none;min-height:40px}
+:root[data-surface="phone"] .frow{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  max-width:100%;padding-bottom:2px;
+}
+:root[data-surface="phone"] .frow::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .frow>*{flex:none}
 
 @keyframes sheetUp{
   from{transform:translateY(28px);opacity:.7}
@@ -396,7 +459,7 @@
   width:100%;
   max-width:100%;
   min-width:0;
-  height:calc(100dvh - var(--app-top-h,52px) - 54px - env(safe-area-inset-bottom,0px));
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 54px - env(safe-area-inset-bottom,0px));
   min-height:0;
   display:flex !important;
   flex-direction:column;
@@ -411,6 +474,9 @@
   min-width:0;
   box-sizing:border-box;
   overflow-x:hidden;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.tray{
+  overflow-x:visible;
 }
 
 /* Primary Stage: 100% full-screen when no sheet is open; stays live & visible above the sheet when open */
@@ -452,14 +518,16 @@
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.gl-two:not([hidden])>.stage .ggb-wrap,
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box{
   flex:1 1 0;
-  min-height:180px;
+  min-height:160px;
 }
 
-/* Elevated, visually distinct Native Bottom Sheet surface (sits cleanly under .app-deck-cap) */
-:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>:not(.stage){
-  order:1;
-  flex:none;
+/* Elevated, viewport-locked Native Bottom Sheet surface (mathematically flush under .app-deck-cap with 0px gap) */
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]):not([data-app-deck="learn"]) body.sim .layout:not([hidden])>:not(.stage){
+  position:fixed;
+  left:0;right:0;
+  bottom:calc(54px + env(safe-area-inset-bottom,0px));
   height:var(--app-sheet-h,48dvh);
+  z-index:63;
   min-height:0;
   overflow-y:auto;
   overscroll-behavior:contain;
@@ -467,8 +535,8 @@
   border:0;
   box-shadow:none;
   background:var(--surf-solid,var(--surf));
-  margin:44px 0 0;
-  padding:4px 12px 18px;
+  margin:0;
+  padding:8px 12px 18px;
 }
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.side .panel{
   border-radius:var(--r-md);
@@ -496,7 +564,7 @@
   top:0;
   z-index:5;
   flex:none;
-  height:calc(100dvh - var(--app-top-h,52px) - 54px - env(safe-area-inset-bottom,0px) - var(--app-sheet-h,64dvh) - 44px);
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 54px - env(safe-area-inset-bottom,0px) - var(--app-sheet-h,64dvh) - 44px);
 }
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.side{display:none !important}
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>:not(.stage):not(.side){
