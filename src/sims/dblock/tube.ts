@@ -55,11 +55,15 @@ export class Tube {
   resize() {
     const G = this.G, w = Math.min(this.tile.clientWidth - 2, 340);
     if (w <= 0) return;
-    const h = Math.max(430, Math.min(500, this.tile.clientHeight || 470));
+    const phone = document.documentElement.getAttribute('data-surface') === 'phone';
+    const h = phone
+      ? Math.max(250, Math.min(310, this.tile.clientHeight || 270))
+      : Math.max(430, Math.min(500, this.tile.clientHeight || 470));
     const dpr = window.devicePixelRatio || 1;
     this.cv.style.width = w + 'px'; this.cv.style.height = h + 'px'; this.cv.width = w * dpr; this.cv.height = h * dpr;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    G.w = w; G.h = h; G.cx = w / 2; G.R = 44; G.top = 120; G.bot = h - 46;
+    const compact = h < 340;
+    G.w = w; G.h = h; G.cx = w / 2; G.R = compact ? 34 : 44; G.top = compact ? 66 : 120; G.bot = h - (compact ? 32 : 46);
     G.cy = G.bot - G.R; G.ri = G.R - 3.5; G.floor = G.cy + G.ri; G.usable = G.floor - (G.top + 14);
   }
 

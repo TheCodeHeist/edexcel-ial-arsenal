@@ -302,7 +302,7 @@ export class GeoGebraEngine implements GraphEngine {
 
       const applet = new GGBApplet({
         id: this.appletId,
-        appName: this._mode === '3d' ? '3d' : 'graphing',
+        appName: this._mode === '3d' ? '3d' : (this.showTools ? 'graphing' : 'classic'),
         perspective,
         width: this.lastWidth,
         height: this.lastHeight,

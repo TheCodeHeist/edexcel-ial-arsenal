@@ -7,6 +7,7 @@
   import CommandPalette from './CommandPalette.svelte';
   import DataBooklet from './DataBooklet.svelte';
   import { indicator } from '../../lib/motion';
+  import { kernel } from '../../lib/kernel/store.svelte';
   let { title, accent = 1, eyebrow, back, tabs, value, onselect }: {
     title: string; accent?: number; eyebrow: string; back: { href: string; label: string };
     tabs: readonly (readonly [T, string, string?])[]; value: T; onselect: (v: T) => void;
@@ -40,6 +41,11 @@
   <div class="top-tools">
     <CommandPalette />
     <DataBooklet />
+    <button type="button" class="perf-btn tool-icon sim-ai-btn" aria-label="Ask Kernel AI" title="Ask Kernel AI" onclick={() => (kernel.open = true)}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" />
+      </svg>
+    </button>
     <ThemePicker />
     <PerfPicker />
   </div>

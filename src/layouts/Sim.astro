@@ -3,7 +3,6 @@
    draws its own top bar (title | theme | mode tabs) and status line from src/components/ui/. */
 import '../styles/sim.css';
 import Kernel from '../components/kernel/Kernel.svelte';
-import SimAppDock from '../components/ui/SimAppDock.svelte';
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -66,7 +65,6 @@ const { title, description } = Astro.props;
   <div class="wrap">
     <slot />
   </div>
-  <SimAppDock client:load />
   <Kernel client:load />
   <noscript><p style="text-align:center">This simulation needs JavaScript.</p></noscript>
   <script>

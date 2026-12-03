@@ -15,30 +15,55 @@
 
   const VB: Partial<Record<Kind, string>> = { pot: '-58 -22 116 66', ldr: '-56 -34 112 66', switch2: '-62 -46 124 92' };
   let ghost = $state<{ k: Kind; x: number; y: number } | null>(null);
-  let press: { k: Kind; x: number; y: number; id: number } | null = null;
+  let press: { k: Kind; x: number; y: number; id: number; touch: boolean; ready: boolean; timer: number } | null = null;
   let suppress = false;
 
   /* the ghost lives on <body>: inside the glass panel (backdrop-filter makes a stacking context) it would slide
      under the board panel however high its z-index */
   function portal(el: HTMLElement) { document.body.appendChild(el); return { destroy() { el.remove(); } }; }
 
+  function clearPress() {
+    if (press?.timer) clearTimeout(press.timer);
+    press = null;
+    ghost = null;
+  }
+
   function down(e: PointerEvent, k: Kind) {
-    if (e.pointerType !== 'mouse' || e.button > 0) return;
-    press = { k, x: e.clientX, y: e.clientY, id: e.pointerId };
+    if (e.pointerType === 'mouse' && e.button > 0) return;
+    clearPress();
+    const touch = e.pointerType !== 'mouse';
+    const p = { k, x: e.clientX, y: e.clientY, id: e.pointerId, touch, ready: !touch, timer: 0 };
+    if (touch) {
+      // Press-and-hold (200ms) starts touch drag-and-drop; quick tap adds, immediate swipe scrolls the strip
+      p.timer = window.setTimeout(() => {
+        if (press !== p) return;
+        p.ready = true;
+        ghost = { k: p.k, x: p.x, y: p.y };
+        try { navigator.vibrate?.(12); } catch { /* ignore */ }
+      }, 200);
+    }
+    press = p;
   }
   function move(e: PointerEvent) {
     if (!press || e.pointerId !== press.id) return;
+    if (!press.ready) {
+      // User moved before hold completed: cancel hold so horizontal strip scrolling stays native
+      if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) clearPress();
+      return;
+    }
     if (!ghost && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 6) return;
+    if (press.touch) e.preventDefault();
     ghost = { k: press.k, x: e.clientX, y: e.clientY };
   }
   function up(e: PointerEvent) {
     if (!press || e.pointerId !== press.id) return;
-    const g = ghost; press = null; ghost = null;
-    if (g) { suppress = true; setTimeout(() => (suppress = false), 60); ondrop(g.k, e.clientX, e.clientY); }
+    const g = ghost;
+    clearPress();
+    if (g) { suppress = true; setTimeout(() => (suppress = false), 80); ondrop(g.k, e.clientX, e.clientY); }
   }
 </script>
 
-<svelte:window onpointermove={move} onpointerup={up} onpointercancel={() => { press = null; ghost = null; }} />
+<svelte:window onpointermove={move} onpointerup={up} onpointercancel={clearPress} />
 
 <div class="bin">
   {#each BIN.filter((g) => adv || !g.adv) as g (g.g)}

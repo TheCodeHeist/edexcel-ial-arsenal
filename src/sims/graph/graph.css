@@ -154,6 +154,12 @@
 }
 
 /* ===== Purpose-built Phone UI for Graph Lab ===== */
+:root[data-surface="phone"] .gl-two .stage-tools{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  justify-content:flex-start;width:100%;padding-bottom:2px;gap:5px;
+}
+:root[data-surface="phone"] .gl-two .stage-tools::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .gl-two .stage-tools>*{flex:none}
 :root[data-surface="phone"] .gl-stage-wrap{margin:0 8px;height:clamp(280px,46dvh,420px)}
 :root[data-surface="phone"] .gl-foot{margin:8px 8px 0;gap:6px}
 :root[data-surface="phone"] .gl-notice{margin:8px 8px 0;padding:8px 10px}
