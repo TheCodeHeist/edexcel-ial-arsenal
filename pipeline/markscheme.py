@@ -36,7 +36,7 @@ HEADING_WORDS = re.compile(r"^(Question|Number|Question Number|Answers?|Acceptab
 NEXT_NOTE = re.compile(r"^.{0,80}\bin question \d{1,2}\.?$", re.I)
 # The wordings Pearson has used: 'The only correct answer is B', 'The only correct answer D because…',
 # 'D is the correct answer (as …)', 'B is the only correct answer'. 'A is not the correct answer' never matches.
-MCQ_KEY = re.compile(r"correct\s+answer\s+(?:is\s+)?\(?([A-D])\b"
+MCQ_KEY = re.compile(r"correct\s+answer\s+(?:is\s*)?\(?([A-D])\b"
                      r"|\b([A-D])\s+is\s+the\s+(?:only\s+)?correct\s+answer")
 
 

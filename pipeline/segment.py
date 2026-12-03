@@ -56,7 +56,7 @@ Q_START = re.compile(r"^(\*?)(\d{1,2}):?(?:\t|\s+(?=[A-Z(*]|\d[\d.,]*\s*[a-zA-Z%
 PART = re.compile(r"^(\*?)\(([a-h])\)(?=\s|$)")         # '*(b)' is an extended-writing part
 SUBPART = re.compile(r"^(\*?)\((i|ii|iii|iv|v|vi)\)(?=\s|$)")
 MARK = re.compile(r"^\((\d{1,2})\)$")
-TOTAL = re.compile(r"^\(Total for Question \*?(\d{1,2}) = (\d{1,2}) marks?\)")   # '*15' in some A papers
+TOTAL = re.compile(r"^\(Total (?:for )?Question \*?(\d{1,2}) = (\d{1,2}) marks?\)")   # '*15' in some A papers
 SECTION_TOTAL = re.compile(r"^TOTAL FOR SECTION [A-D] = (\d{1,2}) MARKS?$", re.I)
 SECTION_A_END = re.compile(r"^TOTAL FOR SECTION A\b", re.I)
 DOTS = re.compile(r"^[.\s…]{20,}$")
@@ -161,7 +161,7 @@ def question_pages(doc):
         text = doc[pno].get_text()
         if seen_total and re.search(r"Paper\s+reference", text, re.I):
             return pno
-        seen_total = seen_total or "Total for Question" in text
+        seen_total = seen_total or bool(re.search(r"Total (for )?Question", text))
     return doc.page_count
 
 
