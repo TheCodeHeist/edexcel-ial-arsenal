@@ -61,7 +61,9 @@ SECTION_TOTAL = re.compile(r"^TOTAL FOR SECTION [A-D] = (\d{1,2}) MARKS?$", re.I
 SECTION_A_END = re.compile(r"^TOTAL FOR SECTION A\b", re.I)
 DOTS = re.compile(r"^[.\s…]{20,}$")
 ANSWER_LINE = re.compile(r"\.{10,}")          # dotted answer space, incl. 'speed = ..........'
-NOT_CONTENT = re.compile(r"^(BLANK PAGE|SECTION [AB]|Answer ALL questions|TOTAL FOR (SECTION|PAPER))", re.I)
+FORMULA = re.compile(r"[A-Z][a-z]?\d|\)\d")    # CH3, (CH3)2 (not 'LDR': capitals alone are an abbreviation)
+NOT_CONTENT = re.compile(r"^(BLANK PAGE|SECTION [A-D]|Answer ALL (the )?questions|TOTAL FOR (SECTION|PAPER))", re.I)
+RUBRIC = re.compile(r"^(SECTION [A-D]|Answer ALL (the )?questions)", re.I)
 
 # The printable column, inside the page frame. Everything outside is margins, crop marks and barcode.
 COL_X0, COL_X1 = 36, 559
@@ -163,12 +165,15 @@ def question_pages(doc):
     return doc.page_count
 
 
-def read_lines(doc):
-    """Every horizontal text line on every page, minus page furniture, in reading order."""
+def read_lines(doc, first=0):
+    """Every horizontal text line on every page, minus page furniture, in reading order. From page `first` on,
+    `first` > 0 reads the Answer Book bound after the question paper (see answer_book)."""
     lines = []
     fr = frames(doc)
-    last = question_pages(doc)
+    last = question_pages(doc) if not first else doc.page_count
     for pno, page in enumerate(doc):
+        if pno < first:
+            continue
         if pno >= last:
             break
         for block in page.get_text("dict")["blocks"]:
@@ -257,6 +262,9 @@ def answer_space(text):
         return False
     rest = re.sub(r"[.…]+", " ", text).strip()
     longest = max(len(run) for run in re.findall(r"[.…]+", text))
+    # a printed formula with a gap to fill ('CH3CH2COOH + HCOOH ⇌ ......', '(CH3)2CHCH2OH ......'): content
+    if rest and "=" not in rest and FORMULA.search(rest):
+        return False
     return not rest or "=" in rest or longest > 20
 
 
@@ -337,7 +345,13 @@ def bottom_of(line, items, doc, top):
     return max(top, ink_top(doc, line) - 2) if hangs else top
 
 
-def regions(questions, items, doc=None):
+def rubric_items(lines):
+    """Section headings and 'Answer ALL the questions…' rubrics, as items: not content, but a crop's padding
+    mustn't reach into them (regions)."""
+    return [Item(l.page, l.y0, l.y1, "text", l.x0, l.x1) for l in lines if RUBRIC.match(l.text)]
+
+
+def regions(questions, items, doc=None, rubrics=()):
     """Set node.bands = [(page, y0, y1), …]: the part of each page that shows this node's own content.
 
     A node runs from its label to wherever the next label starts (or its question's total line). For a node
@@ -364,6 +378,10 @@ def regions(questions, items, doc=None):
             if inside:
                 y0 = max(top, min(it.y0 for it in inside) - PAD)
                 y1 = min(bottom, max(it.y1 for it in inside) + PAD)
+                # the padding mustn't reach into a text line printed just above (WCH14 Jan 2025 Q20: the
+                # 'Answer ALL the questions.' rubric ends 4 pt below where question 20's line starts)
+                y0 = max([y0] + [r.y1 for r in rubrics if r.page == page
+                                 and (r.y0 + r.y1) / 2 < top and y0 < r.y1 < min(i.y1 for i in inside)])
                 node.bands.append((page, y0, y1))
 
 
@@ -537,6 +555,41 @@ def render_ms(ms_doc, label, rows, paper_dir, subject, paper_id):
     return crops
 
 
+AB_REF = re.compile(r"[^.]*\bAnswer Book\b[^.]*")
+
+
+def refers_to_answer_book(text):
+    """Does the part send the student to something printed in the Answer Book ('Complete the table in the Answer
+    Book', 'on the grid in the Answer Book')? The rubric ('Answer ALL questions in the Answer Book') doesn't."""
+    return any(not re.match(r"(SECTION [A-D]\s+)?(Answer|Write)\b", m.group(0).strip(), re.I)
+               for m in AB_REF.finditer(text))
+
+
+def answer_book(doc):
+    """{leaf label: node} for the Answer Book bound after the question paper, with each node's bands set, and
+    its content items. The 2025–26 'A' papers print some tables, grids and diagrams to complete only there.
+    The Answer Book repeats every label and total, so it is outlined like a question paper."""
+    first = question_pages(doc)
+    if first >= doc.page_count:
+        return {}, []
+    lines = read_lines(doc, first)
+    try:
+        qs = outline(lines)
+    except ValueError:
+        return {}, []
+    items = [it for it in content_items(doc, lines) if it.page >= first]
+    regions(qs, items, doc, rubric_items(lines))
+    return {leaf.label: leaf for q in qs for leaf in leaves(q)}, items
+
+
+def printed_in(node, items):
+    """Is something more than the label and answer lines printed in the node's Answer Book space?"""
+    inside = [it for page, y0, y1 in node.bands for it in items
+              if it.page == page and y0 <= (it.y0 + it.y1) / 2 <= y1]
+    rows = {(it.page, round(it.y0)) for it in inside if it.kind == "text"}      # beyond the label and '(n)' lines
+    return any(it.kind != "text" for it in inside) or len(rows) > 2 or sum(y1 - y0 for _, y0, y1 in node.bands) > 60
+
+
 def text_of(node, lines):
     """The node's printed words, for search and tagging (never shown: maths comes out mangled)."""
     out = []
@@ -571,6 +624,7 @@ def export(doc, questions, lines, paper_id, subject=None):
         old.unlink()
     ends = [(l.page, l.y0) for l in lines if SECTION_A_END.match(l.text)]
     in_section_a = lambda q: bool(ends) and (q.start.page, q.start.y0) < ends[0]
+    book, book_items = answer_book(doc)
     ms_doc = pymupdf.open(CACHE / f"{paper_id}_ms.pdf")
     ms_rows = markscheme.by_label(markscheme.split(ms_doc, paper_id))
     leaf_labels = [leaf.label for q in questions for leaf in leaves(q)]
@@ -608,7 +662,11 @@ def export(doc, questions, lines, paper_id, subject=None):
                     "topics": [],
                     "tagStatus": "none",
                     **({"intro": intro} if intro else {}),
-                    "qp": render(doc, leaf, crops_dir, subject, paper_id),
+                    "qp": render(doc, leaf, crops_dir, subject, paper_id) + (
+                        # what the part needs from the Answer Book, after the question (its label repeated)
+                        render(doc, book[leaf.label], crops_dir, subject, paper_id, "_ab")
+                        if refers_to_answer_book(text) and leaf.label in book
+                        and printed_in(book[leaf.label], book_items) else []),
                     "ms": render_ms(ms_doc, leaf.label, rows, crops_dir, subject, paper_id),
                     "text": text,
                 })
@@ -674,7 +732,7 @@ def main():
     lines = read_lines(doc)
     questions = outline(lines)
     items = content_items(doc, lines)
-    regions(questions, items, doc)
+    regions(questions, items, doc, rubric_items(lines))
     reattach_grids(questions, items, lines)
     shared_leads(questions, lines, items)
     print_outline(questions)

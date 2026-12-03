@@ -31,8 +31,9 @@ FIXES = Path(__file__).resolve().parent.parent / "registry" / "label-fixes.json"
 LABEL = re.compile(r"^\*?(\d{1,2})\s*(?:\(?([a-h])\)?)?\s*(?:\(?(i|ii|iii|iv|v|vi)\)?)?\*?$")
 # The same label with the start of its answer on the same line: '18(b)(iii) Shorter wire gives…'
 LABEL_LEAD = re.compile(r"^\*?(\d{1,2})\s*(?:\(([a-h])\))?\s*(?:\((i|ii|iii|iv|v|vi)\))?\*?(?=\s+\S)")
-TOTAL_ROW = re.compile(r"^Total for (question|section|paper)", re.I)
-HEADING_WORDS = re.compile(r"^(Question|Number|Question Number|Answer|Additional Guidance|Mark|Marks)$", re.I)
+TOTAL_ROW = re.compile(r"^\(?Total for (question|section|paper)", re.I)
+HEADING_WORDS = re.compile(r"^(Question|Number|Question Number|Answers?|Acceptable( Answers?)?|Additional( Guidance)?|Guidance|Mark|Marks)$", re.I)
+NEXT_NOTE = re.compile(r"^.{0,80}\bin question \d{1,2}\.?$", re.I)
 # The wordings Pearson has used: 'The only correct answer is B', 'The only correct answer D because…',
 # 'D is the correct answer (as …)', 'B is the only correct answer'. 'A is not the correct answer' never matches.
 MCQ_KEY = re.compile(r"correct\s+answer\s+(?:is\s+)?\(?([A-D])\b"
@@ -105,8 +106,9 @@ def tinted(page):
     return out
 
 
-def page_texts(page):
-    """(x0, baseline y, text) for each line; the baseline is reliable even where the line box isn't."""
+def page_texts(page, tops=None):
+    """(x0, baseline y, text) for each line; the baseline is reliable even where the line box isn't.
+    `tops`, if given, is filled with each line's cap height above its baseline (from the font size, not the box)."""
     out = []
     m = page.rotation_matrix        # landscape pages stored as rotated portrait ones (Chemistry 2020–22)
     for b in page.get_text("dict")["blocks"]:
@@ -117,6 +119,8 @@ def page_texts(page):
             text = " ".join("".join(s["text"] for s in l["spans"]).split())
             x0 = (pymupdf.Rect(l["bbox"]) * m).x0
             out.append((x0, (pymupdf.Point(spans[0]["origin"]) * m).y, text))
+            if tops is not None:
+                tops[out[-1]] = out[-1][1] - 0.75 * max(s["size"] for s in spans)
     return out
 
 
@@ -131,7 +135,8 @@ def split(doc, paper_id=None):
         ys, left, right = rules(page)
         if len(ys) < 2:
             continue
-        texts = page_texts(page)
+        tops = {}
+        texts = page_texts(page, tops)
         tints = tinted(page)
         label_x = left + 0.12 * (right - left)          # the Question Number column
         for y0, y1 in zip(ys, ys[1:]):
@@ -140,7 +145,7 @@ def split(doc, paper_id=None):
             firsts = [t for t in row.texts if t[0] < label_x]
             words = " ".join(t[2] for t in row.texts)
             # The column headings, repeated on each page ('Question Number' may be one line or two).
-            if re.search(r"\bQuestion\b", words) and re.search(r"\bAnswer\b", words) and not any(
+            if re.search(r"\bQuestion\b", words) and re.search(r"\bAnswers?\b", words) and not any(
                     LABEL.match(t[2]) for t in firsts):
                 row.kind = "header"
             elif not row.texts or all(HEADING_WORDS.match(t[2]) for t in row.texts):
@@ -149,6 +154,10 @@ def split(doc, paper_id=None):
                 row.kind = "header"
             elif any(TOTAL_ROW.match(t[2]) for t in row.texts):
                 row.kind = "total"
+            elif len(row.texts) == 1 and NEXT_NOTE.match(row.texts[0][2]):
+                # a note heading the next question's table ('Penalise incorrect units once only in question 9'):
+                # not part of the answer above it
+                row.kind = "header"
             else:
                 for i, t in enumerate(firsts):
                     if t[2] in fixes:                       # a misprint checked by a person
@@ -171,6 +180,13 @@ def split(doc, paper_id=None):
                 if tints and all(any(r.x0 <= t[0] <= r.x1 and r.y0 <= t[1] <= r.y1 + 1 for r in tints)
                                  for t in row.texts if not (row.label and t[0] < label_x)):
                     row.kind = "restated"
+            # A table inside an answer can draw a rule that passes for a row border just under the label, leaving
+            # the label's top in an empty sliver above (WCH14 June 2021 17(c)(ii)): take the sliver back.
+            above = rows[-1] if rows and rows[-1].page == pno else None
+            if (row.kind == "body" and row.texts and above is not None and above.kind == "header"
+                    and not above.texts and above.y1 == row.y0
+                    and min(tops[t] for t in row.texts) < row.y0 - 1):
+                row.y0 = above.y0
             rows.append(row)
         spills(rows, pno, label_x)
     return rows

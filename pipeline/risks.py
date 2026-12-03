@@ -61,7 +61,8 @@ def text_risks(q):
         bare = re.sub(r"^\*\s*", "", t)
         if not any(bare.startswith(h) for h in label_heads(q["number"], p["label"])):
             out.append(f"{p['label']}: text doesn't start at its label")
-        if len({c["region"]["page"] for c in p["qp"]}) > 1:
+        # an Answer Book crop ('…_ab.webp') is on another page by design
+        if len({c["region"]["page"] for c in p["qp"] if not c["src"].endswith("_ab.webp")}) > 1:
             out.append(f"{p['label']}: runs across pages")
     return out
 
