@@ -35,53 +35,57 @@ from publish import DATA  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "cache" / "tag_audit"
 PAGE = 6
-SUBJECT = "maths"
+SUBJECTS = {"WCH": "chemistry", "WPH": "physics"}
+
+
+def subject_of(unit):
+    return SUBJECTS.get(unit[:3], "maths")
 
 GUIDE = """\
 How to tag a part (the same rules as the first reading):
   - 1 to 3 ids from the TOPIC TAGS list above: the most specific statements the part actually tests, i.e. what a
     student must know or do to earn its marks. Judge from the mark scheme rows, not just the command word.
-  - The first id is the main one. Add a second or third only when the mark scheme gives real marks for it (a
-    quadratic solved inside a mechanics part is not tagged unless the scheme marks that work).
+  - The first id is the main one. Add a second or third only when the mark scheme gives real marks for it (e.g. a
+    calculation or equation inside a part on another topic is not tagged unless the scheme marks that work).
   - Own unit first; an earlier unit's id only for a part that genuinely examines that earlier content.
   - A part that is fine as tagged keeps its list: record it unchanged. Change a list only when an id is wrong
     (the part doesn't test it), missing (a main skill the scheme marks has no id), or a more specific id fits."""
 
 
 def units_papers(unit):
-    for f in sorted((ROOT / "registry" / SUBJECT / "papers").glob("*.json")):
+    for f in sorted((ROOT / "registry" / subject_of(unit) / "papers").glob("*.json")):
         p = json.loads(f.read_text())
         if p["unit"] == unit:
             yield p
 
 
-def audited(paper_id):
-    f = reviews.path(SUBJECT, paper_id, "tags")
+def audited(paper_id, subject):
+    f = reviews.path(subject, paper_id, "tags")
     return json.loads(f.read_text())["parts"] if f.exists() else {}
 
 
 def pending(unit):
     """[(paper, question, part)] of the unit's papers with no audit yet, in paper then question order."""
     for p in units_papers(unit):
-        done = audited(p["id"])
-        human = reviews.load(SUBJECT, p["id"])["parts"]
+        done = audited(p["id"], p["subject"])
+        human = reviews.load(p["subject"], p["id"])["parts"]
         for q in p["questions"]:
             for part in q["parts"]:
                 if part["label"] not in done and "topics" not in human.get(part["label"], {}):
                     yield p, q, part
 
 
-def shorts():
-    t = json.loads((ROOT / "registry" / SUBJECT / "topics.json").read_text())
+def shorts(subject):
+    t = json.loads((ROOT / "registry" / subject / "topics.json").read_text())
     return {pt["id"]: pt for u in t["units"] for g in u["groups"] for pt in g["points"]}
 
 
 def todo(unit):
     print(GUIDE + "\n")
-    print_topics(SUBJECT, unit)
+    print_topics(subject_of(unit), unit)
     left = list(pending(unit))
     by = Counter(t for _, _, part in left for t in part["topics"][:1])
-    order = [p["id"] for _, _, p in topic_list(SUBJECT, unit)]
+    order = [p["id"] for _, _, p in topic_list(subject_of(unit), unit)]
     print(f"POINTS with {unit} parts still to check (by each part's first tag), {len(left)} parts in all:")
     for pid in order:
         if by[pid]:
@@ -92,7 +96,7 @@ def todo(unit):
 
 
 def show(unit, point):
-    names = shorts()
+    names = shorts(subject_of(unit))
     items = [x for x in pending(unit) if x[2]["topics"][:1] == [point]][:PAGE]
     if not items:
         print(json.dumps({"point": point, "parts": [], "note": "nothing left on this point"}))
@@ -141,7 +145,7 @@ def record(unit, raw):
         said = json.loads(raw)
     except json.JSONDecodeError as e:
         sys.exit(f"not JSON: {e}")
-    allowed = {p["id"] for _, _, p in topic_list(SUBJECT, unit)}
+    allowed = {p["id"] for _, _, p in topic_list(subject_of(unit), unit)}
     papers = {p["id"]: p for p in units_papers(unit)}
     errors, writes = [], {}
     for key, ids in said.items():
@@ -162,7 +166,7 @@ def record(unit, raw):
     if errors:
         sys.exit("not recorded:\n  " + "\n  ".join(errors))
     for pid, parts in writes.items():
-        f = reviews.path(SUBJECT, pid, "tags")
+        f = reviews.path(subject_of(unit), pid, "tags")
         f.parent.mkdir(parents=True, exist_ok=True)
         with open(f, "a+") as fh:
             fcntl.flock(fh, fcntl.LOCK_EX)
@@ -177,11 +181,11 @@ def record(unit, raw):
           f"{sum(1 for _ in pending(unit))} {unit} parts left")
 
 
-def stats(subject=SUBJECT):
+def stats(subject="maths"):
     tot, done = Counter(), Counter()
     for f in sorted((ROOT / "registry" / subject / "papers").glob("*.json")):
         p = json.loads(f.read_text())
-        a = audited(p["id"])
+        a = audited(p["id"], subject)
         for q in p["questions"]:
             for part in q["parts"]:
                 tot[p["unit"]] += 1
