@@ -95,26 +95,20 @@
   font-size:20px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 :root[data-surface="phone"] body.sim .top .tabs{
-  display:flex !important;
-  flex-wrap:nowrap;
-  overflow-x:auto;
-  scrollbar-width:none;
-  scroll-snap-type:x proximity;
-  -webkit-overflow-scrolling:touch;
   height:38px;
-  border-radius:999px;
-  padding:3px;
   justify-self:stretch;
   width:100%;
 }
-:root[data-surface="phone"] body.sim .top .tabs::-webkit-scrollbar{display:none}
 :root[data-surface="phone"] body.sim .top .tabs>button{
-  flex:0 0 auto;
+  flex:1 0 auto;
   height:100%;
   padding:0 13px;
   font-size:13px;
-  scroll-snap-align:center;
 }
+:root[data-surface="phone"] .sel,
+:root[data-surface="tablet"] .sel{min-height:42px;height:auto;padding:8px 14px}
+:root[data-surface="phone"] .layout.practice .titem,
+:root[data-surface="tablet"] .layout.practice .titem{min-height:44px;padding:10px 12px}
 :root[data-surface="phone"] .statusbar{
   min-height:0;padding-block:8px 6px;margin-bottom:10px;gap:6px 10px;
 }

@@ -27,7 +27,7 @@
   const ok = $derived(picked === q.answer);
 </script>
 
-<main class="layout dec-practice" hidden={off}>
+<main class="layout practice dec-practice" hidden={off}>
   <nav class="panel topics" aria-label="Practice topics">
     <div class="ph"><h2>Topics</h2></div>
     <label class="topicsel"><span class="sr">Topic</span>

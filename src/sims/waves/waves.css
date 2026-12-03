@@ -1,6 +1,6 @@
 /* Waves Lab. The shared layout, 3D frame, HUD chips, readings, notes and practice styles come from Particle Lab
    (particles.css). Each tab adds its own rules in its own file, imported here. */
-@import '../particles/particles.css';
+/* Waves Lab. Shared layout, 3D stage, controls, practice and tab-bar scaling come from src/styles/sim.css & controls.css. */
 @import './bench.css';
 @import './ripple.css';
 @import './standing.css';

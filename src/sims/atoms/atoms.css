@@ -1,6 +1,6 @@
 /* Atoms & Bonding Lab. Shared 3D frame, HUD chips, readings and layout come from Particle Lab (particles.css).
    All tab-specific rules below are scoped under their root classes (.ab-*). */
-@import '../particles/particles.css';
+/* Atoms & Bonding Lab. Shared 3D frame, HUD chips, readings, layout and practice come from src/styles/sim.css. */
 
 /* ===== shared SVG graph styling (IE, IMF, Mass Spec) ===== */
 .ab-svg{width:100%;height:auto;display:block;font-family:var(--f-mono);overflow:visible}
@@ -71,32 +71,4 @@
 .abfig .pt{fill:var(--accent)}
 .abfig .ft{font-size:10px;fill:var(--muted)}
 .abfig .ft.mid{text-anchor:middle}
-.ab-practice .fig-q{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.ab-practice .fig-q small{color:var(--muted);font-size:12px}
-.ab-practice .big-glyph{font:700 46px var(--f-display);color:var(--accent)}
-.layout.practice.ab-practice{grid-template-columns:minmax(220px,260px) minmax(0,1fr) minmax(260px,340px)}
-.ab-practice .topics{padding-bottom:8px;position:sticky;top:12px}
-.ab-practice .tlist{list-style:none;margin:0;padding:2px 8px 4px;display:flex;flex-direction:column;gap:2px}
-.ab-practice .titem{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;background:none;
-  color:var(--ink);padding:9px 10px;border-radius:var(--r-sm);cursor:pointer;font:600 14px/1.25 var(--f-body)}
-.ab-practice .titem:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.ab-practice .titem[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
-.ab-practice .titem:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.ab-practice .tm{display:flex;justify-content:space-between;width:100%;gap:8px;font:600 10.5px/1.2 var(--f-mono);color:var(--muted);letter-spacing:.03em}
-.ab-practice .tm b{color:var(--accent);font-weight:700}
-.ab-practice .topicsel{display:none;padding:0 14px 12px}
-.ab-practice .topicsel .sel{width:100%}
-.ab-practice .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-@media (max-width:1180px){
-  .layout.practice.ab-practice{grid-template-columns:minmax(200px,230px) minmax(0,1fr)}
-  .ab-practice .topics{grid-row:span 2}
-  .ab-practice .figure{grid-column:2}
-}
-@media (max-width:900px){
-  .layout.practice.ab-practice{grid-template-columns:minmax(0,1fr)}
-  .ab-practice .figure{grid-column:auto}
-  .ab-practice .topics{position:static;grid-row:auto}
-  .ab-practice .tlist{display:none}
-  .ab-practice .topicsel{display:block}
-}
+.ab-practice .big-glyph{font-size:46px}

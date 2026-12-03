@@ -24,8 +24,10 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .home-link:hover svg{transform:translateX(-2px)}
 .home-link:active{transform:scale(.95)}
 
-.tabs{display:flex;flex-wrap:nowrap;align-items:stretch;height:var(--ctl);border-radius:999px;padding:3px}
-.tabs>a,.tabs>button{position:relative;isolation:isolate;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0 15px;white-space:nowrap;
+.tabs{display:flex;flex-wrap:nowrap;align-items:stretch;height:var(--ctl);border-radius:999px;padding:3px;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs>a,.tabs>button{position:relative;isolation:isolate;border:0;background:none;display:flex;align-items:center;justify-content:center;
+  flex:1 0 auto;padding:0 15px;white-space:nowrap;scroll-snap-align:center;
   border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;color:var(--muted);text-decoration:none;transition:color .25s,transform .3s var(--spring)}
 .tabs>a:hover,.tabs>button:hover{color:var(--ink)}
 .tabs>a[aria-current="page"],.tabs>button[aria-selected="true"]{color:var(--accent-ink)}
@@ -288,12 +290,17 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 /* chrome is not selectable (§8) */
 .top,.tabs,.btn,.seg,.subtabs,.perf-wrap,.stat,.fchip{-webkit-user-select:none;user-select:none}
 
-/* ===== Responsive ===== */
+/* ===== Responsive (single unified tab-bar framework scaling automatically by item count) ===== */
+@media (max-width:1240px){
+  .tabs:is([data-count="6"],[data-count="7"],[data-count="8"],[data-count="9"],[data-count="10"],[data-count="11"],[data-count="12"]) .lg{display:none}
+  .tabs:is([data-count="6"],[data-count="7"],[data-count="8"],[data-count="9"],[data-count="10"],[data-count="11"],[data-count="12"]) .sm{display:inline}
+  .tabs:is([data-count="6"],[data-count="7"],[data-count="8"],[data-count="9"],[data-count="10"],[data-count="11"],[data-count="12"])>button{padding:0 11px}
+}
 @media (max-width:1180px){
   .top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand theme" "tabs tabs";gap:12px 10px}
-  .top .tabs{justify-self:stretch;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .top .tabs{justify-self:stretch;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
   body.sim .top .tabs{justify-self:stretch}
-  .tabs>a,.tabs>button{padding:0 6px}
+  .tabs>a,.tabs>button{padding:0 11px}
 }
 @media (max-width:760px){
   .top{padding-block:16px 12px}
@@ -301,6 +308,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
   .mode-seg svg{width:15px;height:15px}
   .eyebrow{font-size:10px;letter-spacing:.1em;margin-bottom:6px}
   .frow b{width:100%}
+  .tabs>a,.tabs>button{padding:0 10px}
 }
 @media (max-width:640px){
   .top, body.sim .top{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "theme" "tabs";gap:10px}
@@ -309,7 +317,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
   .top .tabs, body.sim .top .tabs{justify-self:stretch}
 }
 @media (max-width:560px){
-  .tabs>a,.tabs>button{font-size:13px;padding:0 4px}
+  .tabs>a,.tabs>button{font-size:13px;padding:0 10px}
   h1{font-size:clamp(24px,6.8vw,30px)}
   .top{gap:10px;--ctl:42px}
   .top .top-tools{gap:6px}
@@ -317,4 +325,4 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
   .sb-l{font-size:13px}
 }
 @media (max-width:480px){ .tabs .lg{display:none} .tabs .sm{display:inline} .mode-seg button{width:28px} }
-@media (max-width:380px){ .top .tabs>a,.top .tabs>button{font-size:12px;padding:0 1px;letter-spacing:-.01em} .top{gap:12px 6px} }
+@media (max-width:380px){ .top .tabs>a,.top .tabs>button{font-size:12.5px;padding:0 8px} .top{gap:12px 6px} }

@@ -185,34 +185,11 @@
 .lprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:600 13px/1 var(--f-mono)}
 .lprow .sb-quiz{margin-left:0}
 
-/* practice */
-.layout.dec-practice{grid-template-columns:minmax(210px,240px) minmax(0,1fr) minmax(280px,380px)}
-.dec-practice .topics{padding-bottom:8px;position:sticky;top:12px}
-.dec-practice .tlist{list-style:none;margin:0;padding:2px 8px 4px;display:flex;flex-direction:column;gap:2px}
-.dec-practice .titem{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;background:none;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;color:var(--ink);font-weight:650;font-size:13.5px}
-.dec-practice .titem:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.dec-practice .titem[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 3px 0 0 var(--accent)}
-.dec-practice .tm{display:flex;justify-content:space-between;width:100%;gap:8px;font:600 10.5px/1.2 var(--f-mono);color:var(--muted)}
-.dec-practice .tm b{color:var(--accent)}
-.dec-practice .topicsel{display:none;padding:0 14px 12px}
-.dec-practice .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* practice (3-column layout & topic sidebar come from src/styles/sim.css) */
 .dec-practice .figure{padding:12px;min-width:0}
 .dec-practice .qprompt{font-size:17px}
 .dec-practice .opts{grid-template-columns:1fr}
 .dec-practice .opts button{font-size:13.5px}
-.dec-practice .reveal .eq{white-space:normal}
-@media (max-width:1100px){
-  .layout.dec-practice{grid-template-columns:minmax(190px,220px) minmax(0,1fr)}
-  .dec-practice .topics{grid-row:span 2}
-  .dec-practice .figure{grid-column:2}
-}
-@media (max-width:760px){
-  .layout.dec-practice{grid-template-columns:minmax(0,1fr)}
-  .dec-practice .topics{position:static;grid-row:auto}
-  .dec-practice .figure{grid-column:auto}
-  .dec-practice .tlist{display:none}
-  .dec-practice .topicsel{display:block}
-}
 
 /* phones: the drawings keep a readable size and the board scrolls sideways */
 @media (max-width:700px){

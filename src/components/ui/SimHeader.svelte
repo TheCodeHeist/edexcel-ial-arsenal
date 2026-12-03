@@ -1,6 +1,7 @@
 <script lang="ts" generics="T extends string">
   /* The simulation top bar: title | theme pill | mode tabs (design book §2). The eyebrow starts with a link back to
      the subject page on the hub. Tabs are [value, long label, short label for phones?]. */
+  import { tick } from 'svelte';
   import ThemePicker from './ThemePicker.svelte';
   import PerfPicker from './PerfPicker.svelte';
   import CommandPalette from './CommandPalette.svelte';
@@ -10,6 +11,17 @@
     title: string; accent?: number; eyebrow: string; back: { href: string; label: string };
     tabs: readonly (readonly [T, string, string?])[]; value: T; onselect: (v: T) => void;
   } = $props();
+
+  let tabEl = $state<HTMLElement>();
+  $effect(() => {
+    void value;
+    tick().then(() => {
+      const cur = tabEl?.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (cur && tabEl && tabEl.scrollWidth > tabEl.clientWidth + 2) {
+        cur.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  });
 </script>
 
 <header class="top">
@@ -31,7 +43,7 @@
     <ThemePicker />
     <PerfPicker />
   </div>
-  <div class="tabs" role="tablist" aria-label="Mode" use:indicator>
+  <div class="tabs" bind:this={tabEl} data-count={tabs.length} role="tablist" aria-label="Mode" use:indicator>
     {#each tabs as [v, long, short] (v)}
       <button role="tab" type="button" aria-selected={value === v} aria-label={long} onclick={() => onselect(v)}>
         {#if short}<span class="lg">{long}</span><span class="sm">{short}</span>{:else}{long}{/if}
