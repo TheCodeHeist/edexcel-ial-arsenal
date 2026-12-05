@@ -28,9 +28,9 @@ FIXES = Path(__file__).resolve().parent.parent / "registry" / "label-fixes.json"
 
 # '13(b)(i)', '13 (b) (i)', '*15', and the bracketless '12ai', '14cii', '11a' some years use.
 # A letter (a–h) always comes before a roman numeral, so '12ai' is (a)(i), never part (ai).
-LABEL = re.compile(r"^\*?(\d{1,2})\s*(?:\(?([a-h])\)?)?\s*(?:\(?(i|ii|iii|iv|v|vi)\)?)?\*?$")
+LABEL = re.compile(r"^\*?(\d{1,2})\s*(?:\(?([a-h])\)?)?\s*(?:\(?(i|ii|iii|iv|v|vi|vii|viii|ix|x)\)?)?\*?$")
 # The same label with the start of its answer on the same line: '18(b)(iii) Shorter wire gives…'
-LABEL_LEAD = re.compile(r"^\*?(\d{1,2})\s*(?:\(([a-h])\))?\s*(?:\((i|ii|iii|iv|v|vi)\))?\*?(?=\s+\S)")
+LABEL_LEAD = re.compile(r"^\*?(\d{1,2})\s*(?:\(([a-h])\))?\s*(?:\((i|ii|iii|iv|v|vi|vii|viii|ix|x)\))?\*?(?=\s+\S)")
 TOTAL_ROW = re.compile(r"^\(?Total for (question|section|paper)", re.I)
 HEADING_WORDS = re.compile(r"^(Question|Number|Question Number|Answers?|Acceptable( Answers?)?|Additional( Guidance)?|Guidance|Mark|Marks|Mar|k)$", re.I)   # "Mar" + "k": Mark wrapped in its cell
 NEXT_NOTE = re.compile(r"^.{0,80}\bin question \d{1,2}\.?$", re.I)
@@ -185,7 +185,7 @@ def split(doc, paper_id=None):
                         break
                     text = re.sub(r"\(\s*([a-z]+)\s*\)", r"(\1)", t[2])   # '17(b)( i)' -> '17(b)(i)'
                     # a label wrapped in its narrow cell: '15(b)' then '(ii)' on the next line
-                    if i + 1 < len(firsts) and re.fullmatch(r"\((?:[a-h]|i|ii|iii|iv|v|vi)\)", firsts[i + 1][2]):
+                    if i + 1 < len(firsts) and re.fullmatch(r"\((?:[a-h]|i|ii|iii|iv|v|vi|vii|viii|ix|x)\)", firsts[i + 1][2]):
                         text += firsts[i + 1][2]
                     if m := LABEL.match(text) or LABEL_LEAD.match(text):
                         row.label = norm(m)
@@ -242,7 +242,7 @@ def spills(rows, pno, label_x):
             above.y1 = row.y0 = y
 
 
-ROMAN = ["", "i", "ii", "iii", "iv", "v", "vi"]
+ROMAN = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
 
 
 def order(label):

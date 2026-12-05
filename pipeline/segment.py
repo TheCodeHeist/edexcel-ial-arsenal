@@ -54,7 +54,7 @@ HEADER_Y = 40       # nothing but furniture above this
 # '15 2.95 g of ethanoic acid is…': a question may open with a quantity (WCH14 Jan 2021)
 Q_START = re.compile(r"^(\*?)(\d{1,2}):?(?:\t|\s+(?=[A-Z(*]|\d[\d.,]*\s*[a-zA-Z%])|$)")
 PART = re.compile(r"^(\*?)\(([a-h])\)(?=\s|$)")         # '*(b)' is an extended-writing part
-SUBPART = re.compile(r"^(\*?)\((i|ii|iii|iv|v|vi)\)(?=\s|$)")
+SUBPART = re.compile(r"^(\*?)\((i|ii|iii|iv|v|vi|vii|viii|ix|x)\)(?=\s|$)")
 MARK = re.compile(r"^\((\d{1,2})\)$")
 TOTAL = re.compile(r"^\(Total (?:for )?Question \*?(\d{1,2}) = (\d{1,2}) marks?\)")   # '*15' in some A papers
 SECTION_TOTAL = re.compile(r"^TOTAL FOR SECTION [A-D] = (\d{1,2}) MARKS?$", re.I)
@@ -287,6 +287,10 @@ def answer_space(text):
     # a printed formula with a gap to fill ('CH3CH2COOH + HCOOH ⇌ ......', '(CH3)2CHCH2OH ......'): content
     if rest and "=" not in rest and FORMULA.search(rest):
         return False
+    # a worded prompt before the line ('Temperature ......', 'Name of indicator ......') is printed content the
+    # student needs, even at the bottom of a part (WCH16 Jun 2026 4(b)); 'speed = ......' stays answer space
+    if rest and "=" not in rest and re.search(r"[A-Za-z]{3,}", rest):
+        return False
     return not rest or "=" in rest or longest > 20
 
 
@@ -343,6 +347,14 @@ def top_of(line, items):
         if (it.kind == "text" and it.x1 - it.x0 < 60) or (it.kind == "drawing" and it.y1 - it.y0 < 60
                                                             and it.y1 > middle):
             y = min(y, it.y0)
+    # Stacked pieces chain upward: a ketone's C=O beside '(ii)' is a bond reaching into the line with the 'O'
+    # above it (WCH16 Jan 2026 1(a)(ii)); a narrow piece reaching into what's already taken comes along too.
+    while y < line.y0 - 1:
+        above = [it.y0 for it in items if it.page == line.page and it.y0 < y - 1 and it.y1 > y + 1
+                 and ((it.kind == "text" and it.x1 - it.x0 < 60) or (it.kind == "drawing" and it.y1 - it.y0 < 60))]
+        if not above:
+            break
+        y = min(above)
     return y - 1
 
 
@@ -580,7 +592,7 @@ def render_ms(ms_doc, label, rows, paper_dir, subject, paper_id):
     return crops
 
 
-AB_REF = re.compile(r"[^.]*\bAnswer Book\b[^.]*")
+AB_REF = re.compile(r"[^.]*\bAnswer Book\b[^.]*", re.I)   # WCH16 Oct 2025 A prints it in lower case
 
 
 def refers_to_answer_book(text):

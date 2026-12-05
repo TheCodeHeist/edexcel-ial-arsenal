@@ -47,8 +47,11 @@
      "label": "1(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.15",
+      "4.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q1_a_intro.webp",
@@ -98,8 +101,11 @@
      "label": "1(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.12",
+      "U6.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q1_a_intro.webp",
@@ -149,8 +155,11 @@
      "label": "1(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.16",
+      "17.24"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q1_b_i.webp",
@@ -186,8 +195,11 @@
      "label": "1(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.16",
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q1_b_ii.webp",
@@ -223,8 +235,11 @@
      "label": "1(b)(iii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.16",
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q1_b_iii.webp",
@@ -260,8 +275,11 @@
      "label": "1(b)(iv)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.16",
+      "17.24"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q1_b_iv.webp",
@@ -297,8 +315,11 @@
      "label": "1(b)(v)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.16",
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q1_b_v.webp",
@@ -332,21 +353,25 @@
     },
     {
      "label": "1(b)(vi)",
-     "marks": 4,
+     "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.16",
+      "17.22",
+      "17.23"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q1_b_vi.webp",
        "w": 1090,
-       "h": 727,
+       "h": 206,
        "region": {
         "page": 4,
         "x0": 36.0,
         "y0": 59.6,
         "x1": 559.0,
-        "y1": 408.4
+        "y1": 158.4
        }
       }
      ],
@@ -354,24 +379,64 @@
       {
        "src": "chemistry/WCH16_2021_01/q1_b_vi_ms.webp",
        "w": 1542,
-       "h": 911,
+       "h": 294,
        "region": {
         "page": 7,
         "x0": 71.0,
         "y0": 84.0,
         "x1": 810.5,
+        "y1": 225.0
+       }
+      }
+     ],
+     "text": "(vi) A concentrated solution of ammonia is added to B. Initially a pale blue precipitate forms. When more ammonia is added, the precipitate dissolves forming a dark blue solution F. Identify, by name or formula, the pale blue precipitate and the species responsible for the dark blue colour in F. (2)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "1(b)(vii)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "U6.16",
+      "17.16",
+      "17.23"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "chemistry/WCH16_2021_01/q1_b_vii.webp",
+       "w": 1090,
+       "h": 177,
+       "region": {
+        "page": 4,
+        "x0": 36.0,
+        "y0": 323.8,
+        "x1": 559.0,
+        "y1": 408.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "chemistry/WCH16_2021_01/q1_b_vii_ms.webp",
+       "w": 1542,
+       "h": 536,
+       "region": {
+        "page": 7,
+        "x0": 71.0,
+        "y0": 264.0,
+        "x1": 810.5,
         "y1": 521.0
        }
       }
      ],
-     "text": "(vi) A concentrated solution of ammonia is added to B. Initially a pale blue precipitate forms. When more ammonia is added, the precipitate dissolves forming a dark blue solution F. Identify, by name or formula, the pale blue precipitate and the species responsible for the dark blue colour in F. (2) (vii) A solution of the sodium salt of EDTA, Na4EDTA, is added to a sample of solution F. The solution turns pale blue. Write an equation for the reaction. State symbols are not required. (2)",
+     "text": "(vii) A solution of the sodium salt of EDTA, Na4EDTA, is added to a sample of solution F. The solution turns pale blue. Write an equation for the reaction. State symbols are not required. (2)",
      "kindGuessed": "short"
     }
    ],
    "check": "pending",
    "risks": [
-    "1(b)(v): text after the marks",
-    "1(b)(vi): ends with (2), not (4)"
+    "1(b)(v): text after the marks"
    ]
   },
   {
@@ -397,8 +462,12 @@
      "label": "2(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.15",
+      "4.1",
+      "4.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_a.webp",
@@ -434,8 +503,12 @@
      "label": "2(b)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.9",
+      "U6.18",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_b.webp",
@@ -470,9 +543,13 @@
     {
      "label": "2(c)",
      "marks": 2,
-     "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "short",
+     "topics": [
+      "U6.6",
+      "U6.5",
+      "U6.18"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_c.webp",
@@ -508,8 +585,12 @@
      "label": "2(d)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.2",
+      "16.1",
+      "17.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_d.webp",
@@ -545,8 +626,12 @@
      "label": "2(e)",
      "marks": 5,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.13",
+      "U6.18",
+      "16.17"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_e.webp",
@@ -582,8 +667,12 @@
      "label": "2(f)",
      "marks": 6,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.9",
+      "U6.18",
+      "16.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_f.webp",
@@ -619,8 +708,12 @@
      "label": "2(g)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.5",
+      "16.10",
+      "16.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_g.webp",
@@ -681,8 +774,11 @@
      "label": "3(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.19",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q3_a_intro.webp",
@@ -731,9 +827,13 @@
     {
      "label": "3(a)(ii)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "U6.13",
+      "U6.19",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q3_a_intro.webp",
@@ -783,8 +883,12 @@
      "label": "3(a)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.2",
+      "U6.19",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q3_a_intro.webp",
@@ -834,8 +938,12 @@
      "label": "3(b)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.12",
+      "10.19",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q3_b.webp",
@@ -871,8 +979,11 @@
      "label": "3(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.19",
+      "19.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q3_c_intro.webp",
@@ -922,8 +1033,12 @@
      "label": "3(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.3",
+      "U6.19",
+      "19.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q3_c_intro.webp",
@@ -973,8 +1088,11 @@
      "label": "3(d)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.19",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q3_d_intro.webp",
@@ -1024,8 +1142,11 @@
      "label": "3(d)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.13",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q3_d_intro.webp",
@@ -1075,8 +1196,11 @@
      "label": "3(d)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.19",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q3_d_intro.webp",
@@ -1126,8 +1250,12 @@
      "label": "3(d)(iv)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.13",
+      "U6.19",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH16_2021_01/q3_d_intro.webp",
@@ -1177,8 +1305,11 @@
      "label": "3(e)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U6.19",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q3_e.webp",
@@ -1211,7 +1342,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   }
  ]
 }
