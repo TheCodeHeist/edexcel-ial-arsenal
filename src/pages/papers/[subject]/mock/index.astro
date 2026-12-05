@@ -24,8 +24,11 @@ const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x
     points: g.points.filter((pt) => present.has(pt.id)).map((pt) => ({ id: pt.id, short: pt.short, text: pt.text, n: present.get(pt.id)! })),
   }))).filter((g) => g.points.length > 0)
     .sort((a, b) => Number(b.unit === u.code) - Number(a.unit === u.code));   // its own unit first, then synoptic ones
+  // how many questions have at least one part of each kind, for the question-type filter
+  const kinds: Record<string, number> = {};
+  for (const q of p.questions) for (const k of new Set(q.parts.map((x) => x.kind))) kinds[k] = (kinds[k] ?? 0) + 1;
   return { code: u.code, badge: u.badge, title: u.title, questions: p.questions.length, paperMarks: p.paperMarks,
-           minutesPerMark: p.minutesPerMark, mcqShare: p.mcqShare, groups };
+           minutesPerMark: p.minutesPerMark, mcqShare: p.mcqShare, groups, kinds };
 });
 ---
 <Base

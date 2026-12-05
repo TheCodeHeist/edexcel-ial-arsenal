@@ -45,8 +45,24 @@ export interface MockOptions {
   unit: string;
   marks: number;
   topics: string[];         // empty: any topic
-  mcq: boolean;             // include multiple-choice questions
+  mcq: boolean;             // include multiple-choice questions (links made before `kinds` existed say mcq=0)
+  /** question types: only questions with at least one part of one of these kinds. Empty: any type. */
+  kinds?: PartKind[];
   seed: string;
+}
+
+/** The question types a mock can be limited to, in the order the page lists them. */
+export const KINDS: { kind: PartKind; label: string }[] = [
+  { kind: 'mcq', label: 'Multiple choice' },
+  { kind: 'short', label: 'Short answer' },
+  { kind: 'calc', label: 'Calculation' },
+  { kind: 'draw', label: 'Diagram / graph' },
+  { kind: 'extended', label: 'Extended (*)' },
+];
+
+/** Does the question have a part of one of these kinds? */
+export function hasKind(q: { parts: { kind: PartKind }[] }, kinds: PartKind[]): boolean {
+  return q.parts.some((p) => kinds.includes(p.kind));
 }
 
 const crop = (c: { src: string; w: number; h: number }): MockCrop => ({ src: c.src, w: c.w, h: c.h });
@@ -153,11 +169,17 @@ function fill(cands: MockQuestion[], target: number, r: () => number, chosen: Mo
 
 /** The mock's questions: multiple choice first (as on Pearson's papers), then the rest from fewest marks up. */
 export function pick(pool: MockPool, o: MockOptions): MockQuestion[] {
-  const r = rng(`${o.seed}|${o.unit}|${o.marks}|${o.topics.join(',')}|${o.mcq ? 1 : 0}`);
+  const kinds = o.kinds ?? [];
+  const r = rng(`${o.seed}|${o.unit}|${o.marks}|${o.topics.join(',')}|${o.mcq ? 1 : 0}${kinds.length ? `|${kinds.join(',')}` : ''}`);
   const wanted = o.topics.length ? new Set(o.topics) : undefined;
   let cands = pool.questions;
   if (wanted) cands = cands.filter((q) => q.parts.some((p) => p.topics.some((t) => wanted.has(t))));
   if (!o.mcq) cands = cands.filter((q) => !isMcq(q));
+  if (kinds.length) {
+    // Only the chosen types: no paper-like mix to keep, just fill the marks (multiple choice still first).
+    const got = fill(shuffle(cands.filter((q) => hasKind(q, kinds)), r), o.marks, r, [], wanted);
+    return [...got.filter(isMcq), ...got.filter((q) => !isMcq(q)).sort((x, y) => x.marks - y.marks)];
+  }
   const mcqs = shuffle(cands.filter(isMcq), r);
   const rest = shuffle(cands.filter((q) => !isMcq(q)), r);
   // A paper-like share of multiple choice (10 of 80 marks); with a topic filter, whatever fits.
@@ -178,6 +200,7 @@ export function toQuery(o: MockOptions): string {
   const q = new URLSearchParams({ unit: o.unit, marks: String(o.marks), seed: o.seed });
   if (o.topics.length) q.set('topics', o.topics.join(','));
   if (!o.mcq) q.set('mcq', '0');
+  if (o.kinds?.length) q.set('types', o.kinds.join(','));
   return q.toString();
 }
 
@@ -190,5 +213,7 @@ export function fromQuery(s: string): Partial<MockOptions> {
   if (q.get('seed')) out.seed = q.get('seed')!.slice(0, 16);
   if (q.get('topics')) out.topics = q.get('topics')!.split(',').filter(Boolean).slice(0, 100);
   if (q.get('mcq') === '0') out.mcq = false;
+  const known = new Set(KINDS.map((k) => k.kind));
+  if (q.get('types')) out.kinds = q.get('types')!.split(',').filter((k): k is PartKind => known.has(k as PartKind));
   return out;
 }

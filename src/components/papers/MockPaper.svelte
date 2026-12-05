@@ -6,22 +6,25 @@
   import { onMount, untrack } from 'svelte';
   import Seg from '../ui/Seg.svelte';
   import { CROPS_BASE } from '../../lib/papers/crops';
-  import { pick, newSeed, toQuery, fromQuery, type MockPool, type MockQuestion, type MockCrop } from '../../lib/papers/mock';
+  import { pick, newSeed, toQuery, fromQuery, KINDS, type MockPool, type MockQuestion, type MockCrop } from '../../lib/papers/mock';
+  import type { PartKind } from '../../lib/papers/types';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
-  interface Unit { code: string; badge: string; title: string; questions: number; paperMarks: number; minutesPerMark: number; mcqShare: number; groups: Group[] }
+  interface Unit { code: string; badge: string; title: string; questions: number; paperMarks: number; minutesPerMark: number; mcqShare: number; groups: Group[]; kinds: Record<string, number> }
 
   let { subject, subjectName, units }: { subject: string; subjectName: string; units: Unit[] } = $props();
 
   // ---- options
   let unitCode = $state(untrack(() => units[0].code));   // the first unit to start with; the list itself never changes
   let length = $state<'quick' | 'half' | 'full'>('half');
-  let mcq = $state(true);
+  let mcq = $state(true);           // false only from an old link (mcq=0); the type filter replaced the checkbox
+  let types = $state<PartKind[]>([]);
   let chosen = $state<string[]>([]);
   let showTopics = $state(false);
   const unit = $derived(units.find((u) => u.code === unitCode) ?? units[0]);
   const hasMcq = $derived(unit.mcqShare > 0);
+  const kindChoices = $derived(KINDS.filter((k) => unit.kinds[k.kind]));
   const targets = $derived({ quick: Math.min(20, unit.paperMarks), half: Math.round(unit.paperMarks / 2), full: unit.paperMarks });
   const marks = $derived(targets[length]);
 
@@ -50,13 +53,14 @@
     return pools.get(code)!;
   }
 
-  async function make(withSeed = newSeed(), opts?: { unit: string; marks: number; topics: string[]; mcq: boolean }) {
+  async function make(withSeed = newSeed(), opts?: { unit: string; marks: number; topics: string[]; mcq: boolean; kinds: PartKind[] }) {
     loading = true; error = '';
     try {
-      const o = opts ?? { unit: unitCode, marks, topics: [...chosen], mcq: hasMcq && mcq };
+      const o = opts ?? { unit: unitCode, marks, topics: [...chosen], mcq: hasMcq && mcq,
+                          kinds: types.filter((k) => unit.kinds[k]) };
       const p = await load(o.unit);
       const qs = pick(p, { ...o, seed: withSeed });
-      if (!qs.length) { error = 'No checked questions match those topics yet. Pick more topics, or none.'; return; }
+      if (!qs.length) { error = 'No checked questions match those topics and types yet. Pick more, or none.'; return; }
       poolInfo = p; questions = qs; seed = withSeed; scores = {};
       history.replaceState(null, '', `?${toQuery({ ...o, seed: withSeed })}`);
       resetTimer();
@@ -70,7 +74,7 @@
   }
 
   function backToSetup() {
-    phase = 'setup'; stopTimer();
+    phase = 'setup'; stopTimer(); mcq = true;   // an old mcq=0 link's choice doesn't carry over; types do
     history.replaceState(null, '', location.pathname);
   }
 
@@ -86,7 +90,9 @@
     if (o.marks) length = lengthFor(u, o.marks);
     if (o.topics) chosen = o.topics;
     if (o.mcq === false) mcq = false;
-    if (o.seed) make(o.seed, { unit: u.code, marks: o.marks ?? targets[length], topics: o.topics ?? [], mcq: o.mcq !== false });
+    if (o.kinds) types = o.kinds;
+    if (o.seed) make(o.seed, { unit: u.code, marks: o.marks ?? targets[length], topics: o.topics ?? [], mcq: o.mcq !== false,
+                               kinds: o.kinds ?? [] });
   });
 
   // ---- timer
@@ -118,6 +124,9 @@
   }
   function pickUnit(code: string) {
     if (code !== unitCode) { unitCode = code; chosen = []; }
+  }
+  function toggleType(k: PartKind) {
+    types = types.includes(k) ? types.filter((x) => x !== k) : [...types, k];
   }
 
   let copied = $state(false);
@@ -190,10 +199,21 @@
         ['full', `Full paper · ${targets.full} marks`, `${targets.full}`],
       ]} />
       <p class="hint">About {Math.round(marks * unit.minutesPerMark)} minutes, at Pearson's pace for {unit.code}.</p>
-      {#if hasMcq}
-        <label class="check"><input type="checkbox" bind:checked={mcq} /> Include multiple-choice questions</label>
-      {/if}
     </fieldset>
+
+    {#if kindChoices.length > 1}
+      <fieldset>
+        <legend>Question types <small>{types.length ? `${types.length} chosen` : 'any'}</small></legend>
+        <p class="hint">Leave them all off for Pearson's usual mix, or pick the types you want to practise: every
+          question then has at least one part of a type you picked.</p>
+        <div class="tchips">
+          {#each kindChoices as k (k.kind)}
+            <button type="button" class="fchip" aria-pressed={types.includes(k.kind)} onclick={() => toggleType(k.kind)}>
+              {k.label} <small>{unit.kinds[k.kind]}</small></button>
+          {/each}
+        </div>
+      </fieldset>
+    {/if}
 
     <fieldset>
       <legend>Topics <small>{chosen.length ? `${chosen.length} chosen` : 'any'}</small></legend>
