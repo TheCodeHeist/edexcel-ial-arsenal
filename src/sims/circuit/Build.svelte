@@ -14,7 +14,7 @@
   import Scope from './Scope.svelte';
 
   let { ed, sol, prefs, clock = null, holding = $bindable(false), error = '', hidden: off = false, example = $bindable('') }: {
-    ed: Editor; sol: Solution; prefs: { flow: Flow; values: boolean; zoom: number; zoomPhone: number; adv: boolean; scope: boolean; scopePins: string[]; scopeLayout: 'overlay' | 'stack' };
+    ed: Editor; sol: Solution; prefs: { flow: Flow; values: boolean; zoom: number; zoomMobile: number; adv: boolean; scope: boolean; scopePins: string[]; scopeLayout: 'overlay' | 'stack' };
     clock?: Clock | null; holding?: boolean; error?: string; hidden?: boolean; example?: string;
   } = $props();
   const SPEEDS = [['0.1', '×0.1'], ['1', '×1'], ['10', '×10']] as const;
@@ -28,12 +28,13 @@
     set(); mq.addEventListener('change', set);
     return () => mq.removeEventListener('change', set);
   });
-  const zoom = $derived(narrow ? prefs.zoomPhone : prefs.zoom);
-  const setZoom = (z: number) => { if (narrow) prefs.zoomPhone = z; else prefs.zoom = z; };
+  const zoom = $derived(narrow ? (prefs.zoomMobile ?? 1) : prefs.zoom);
+  const setZoom = (z: number) => { if (narrow) prefs.zoomMobile = z; else prefs.zoom = z; };
   const step = (d: number) => { const i = ZOOMS.findIndex((z) => z >= zoom - 1e-9); setZoom(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, (i < 0 ? 0 : i) + d))]); };
 
   let board = $state<ReturnType<typeof Board>>();
   const shortNames = $derived(sol.shorts.map((id) => ed.c.parts.find((p) => p.id === id)?.name).filter(Boolean));
+  const selPart = $derived(ed.sel?.t === 'part' ? ed.c.parts.find((p) => p.id === ed.sel?.id) ?? null : null);
 
   function drop(k: Kind, x: number, y: number) {
     const at = board?.gridAt(x, y);
@@ -75,6 +76,9 @@
 <main class="layout build" class:timed={!!clock} hidden={off}>
   <section class="panel tray" aria-label="Parts bin">
     <div class="ph"><h2>Parts</h2></div>
+    <div class="tray-scope">
+      <Seg label="Syllabus" options={[['core', 'Units 2 & 3'], ['adv', '+ Unit 4: capacitors', '+ Capacitors']]} value={prefs.adv ? 'adv' : 'core'} onchange={(v) => (prefs.adv = v === 'adv')} />
+    </div>
     <Tray adv={prefs.adv} onadd={(k) => { ed.add(k); example = ''; }} ondrop={drop} onexample={loadExample} current={example} />
   </section>
 
@@ -94,11 +98,32 @@
       </div>
     </div>
     <div class="board-box" onpointerdowncapture={() => { if (clock) holding = true; }} role="presentation">
-      <Board bind:this={board} c={ed.c} {sol} {ed} flow={prefs.flow} values={prefs.values} {zoom} label="Circuit board: {ed.c.parts.map((p) => p.name).join(', ') || 'empty'}" />
+      <Board bind:this={board} c={ed.c} {sol} {ed} flow={prefs.flow} values={prefs.values} {zoom} onzoom={setZoom} label="Circuit board: {ed.c.parts.map((p) => p.name).join(', ') || 'empty'}" />
       {#if shortNames.length}
         <div class="bwarn" role="alert">Short circuit across {shortNames.join(', ')}</div>
       {:else if !ed.c.parts.length}
         <div class="bempty">Add parts from the bin, or load an example.</div>
+      {/if}
+      {#if ed.sel}
+        <div class="board-selbar" role="toolbar" aria-label="Selected item actions">
+          <span class="sel-lbl">{selPart ? selPart.name : 'Wire'}</span>
+          <div class="sel-acts">
+            {#if ed.sel.t === 'part'}
+              <button class="btn" type="button" onclick={() => ed.rotate()} title="Rotate 90° (R)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" />
+                </svg>
+                Rotate
+              </button>
+            {/if}
+            <button class="btn danger" type="button" onclick={() => ed.remove()} title="Delete (Del)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" />
+              </svg>
+              Delete
+            </button>
+          </div>
+        </div>
       {/if}
     </div>
     {#if clock}

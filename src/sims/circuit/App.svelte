@@ -24,7 +24,7 @@
   type Mode = 'build' | 'predict' | 'lab';
 
   const board = persisted<CircuitData & { example: string }>('circuit-board', { ...EXAMPLES[0].data(), example: EXAMPLES[0].id });
-  const prefs = persisted<{ flow: Flow; values: boolean; zoom: number; zoomPhone: number; adv: boolean; scope: boolean; scopePins: string[]; scopeLayout: 'overlay' | 'stack' }>('circuit-prefs', { flow: 'conv', values: true, zoom: 1, zoomPhone: 1, adv: false, scope: false, scopePins: [], scopeLayout: 'overlay' });
+  const prefs = persisted<{ flow: Flow; values: boolean; zoom: number; zoomMobile: number; adv: boolean; scope: boolean; scopePins: string[]; scopeLayout: 'overlay' | 'stack' }>('circuit-prefs', { flow: 'conv', values: true, zoom: 1, zoomMobile: 1, adv: false, scope: false, scopePins: [], scopeLayout: 'overlay' });
   const score = persisted<PScore & { cells: number; caps: number }>('circuit-score', { right: 0, total: 0, streak: 0, best: 0, cells: 0, caps: 0 });
   score.streak = 0; // a streak never carries over between visits
 

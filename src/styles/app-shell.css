@@ -7,6 +7,8 @@
 .perf-scrim{display:none}
 .pp-mode-row{display:none}
 .sim-ai-btn{display:none}
+.desktop-tools{display:contents}
+.app-mode-pill,.app-more-btn,.app-sheet-bg,.app-sheet,.app-deck-bar,.app-deck-cap,.tray-scope,.board-selbar{display:none}
 
 /* ===== Shared touch-app ergonomics (phone & tablet) ===== */
 :root[data-surface="phone"],
@@ -55,9 +57,11 @@
   --ctl:38px;
   border-bottom:1px solid var(--rim);
 }
-/* Elevate .top stacking context whenever a modal or settings sheet inside it is open, so it sits above .app-tabbar and .kx-fab */
-:root[data-surface="phone"] .top:has(.modal-bg,.perf-pop),
-:root[data-surface="tablet"] .top:has(.modal-bg,.perf-pop){z-index:110}
+/* Elevate .wrap and .top stacking contexts whenever a modal or settings sheet inside them is open, so they sit above .app-tabbar, .app-deck-bar, and .kx-fab */
+:root[data-surface="phone"] .wrap:has(.modal-bg,.perf-pop,.app-sheet),
+:root[data-surface="tablet"] .wrap:has(.modal-bg,.perf-pop,.app-sheet),
+:root[data-surface="phone"] .top:has(.modal-bg,.perf-pop,.app-sheet),
+:root[data-surface="tablet"] .top:has(.modal-bg,.perf-pop,.app-sheet){z-index:110}
 :root[data-surface="phone"] .top::before,
 :root[data-surface="tablet"] .top::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -73,7 +77,7 @@
 :root[data-surface="phone"] .top .mode-seg{display:none}
 :root[data-surface="phone"] .pp-mode-row{display:flex}
 
-/* Compact sticky simulation header: single-row [← Title | Search Booklet AI Settings] + swipeable mode strip */
+/* Compact sticky simulation header: native 48px app bar [← Title | Mode ▾ | ⋯] */
 :root[data-surface="phone"] body.sim .top{
   position:sticky;top:0;z-index:60;isolation:isolate;
   margin-inline:calc(-1 * max(10px,env(safe-area-inset-left,0px)));
@@ -85,6 +89,11 @@
   --ctl:36px;
   border-bottom:1px solid var(--rim);
 }
+:root[data-surface="phone"] body.sim .top.many-tabs{
+  grid-template-areas:"brand theme";
+  gap:6px;
+}
+:root[data-surface="phone"] body.sim .top.many-tabs .tabs{display:none}
 :root[data-surface="phone"] body.sim .top .brand{
   display:flex;align-items:center;gap:8px;min-width:0;
 }
@@ -98,12 +107,27 @@
 :root[data-surface="phone"] body.sim .top .home-link span{display:none}
 :root[data-surface="phone"] body.sim .top .home-link svg{width:17px;height:17px}
 :root[data-surface="phone"] body.sim .top h1{
-  font-size:18px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
 }
-:root[data-surface="phone"] body.sim .top .top-tools{gap:5px}
-:root[data-surface="phone"] .sim-ai-btn{display:inline-flex;color:var(--accent)}
+:root[data-surface="phone"] body.sim .top .top-tools{gap:6px}
+/* Hide desktop tool trigger buttons on phone sim bar without unmounting their modals/sheets */
+:root[data-surface="phone"] body.sim .desktop-tools>button,
+:root[data-surface="phone"] body.sim .desktop-tools .perf-btn,
+:root[data-surface="phone"] body.sim .desktop-tools .mode-seg{display:none}
+:root[data-surface="phone"] body.sim .app-mode-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  height:34px;max-width:136px;padding:0 10px 0 12px;
+  border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
+  background:var(--accent-soft);color:var(--accent);
+  font:700 12px/1 var(--f-body);cursor:pointer;
+}
+:root[data-surface="phone"] body.sim .app-mode-pill span{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+:root[data-surface="phone"] body.sim .app-mode-pill svg{width:14px;height:14px;flex:none}
+:root[data-surface="phone"] body.sim .app-more-btn{display:inline-flex}
 :root[data-surface="phone"] body.sim .top .tabs{
-  height:36px;
+  height:34px;
   justify-self:stretch;
   width:100%;
 }
@@ -113,6 +137,70 @@
   padding:0 12px;
   font-size:12.5px;
 }
+
+/* Native Bottom Sheets (Mode Picker + Tools Action Sheet) */
+:root[data-surface="phone"] .app-sheet-bg{
+  display:block;position:fixed;inset:0;z-index:106;
+  background:rgba(10,12,20,.46);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+:root[data-surface="phone"] .app-sheet{
+  display:flex;flex-direction:column;
+  position:fixed;left:0;right:0;bottom:0;z-index:107;
+  max-height:82dvh;
+  background:var(--surf-solid,var(--surf));
+  border-top:1px solid var(--rim);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -18px 50px -14px rgba(0,0,0,.45),inset 0 1px 0 var(--hl);
+  animation:sheetUp .24s cubic-bezier(.2,.85,.25,1);
+}
+:root[data-surface="phone"] .app-sheet-grab{display:flex;justify-content:center;padding:2px 0 10px}
+:root[data-surface="phone"] .app-sheet-grab i{
+  display:block;width:38px;height:4px;border-radius:999px;
+  background:color-mix(in srgb,var(--ink) 22%,transparent);
+}
+:root[data-surface="phone"] .app-sheet-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 2px 12px;border-bottom:1px solid var(--line);margin-bottom:12px;
+}
+:root[data-surface="phone"] .app-sheet-head b{font:700 15.5px/1.2 var(--f-body);color:var(--ink)}
+:root[data-surface="phone"] .app-mode-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  overflow-y:auto;padding-bottom:4px;
+}
+:root[data-surface="phone"] .app-mode-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:48px;padding:10px 12px;text-align:left;
+  border-radius:var(--r-md);border:1px solid var(--line);
+  background:var(--surf-2);color:var(--ink);
+  font:600 13.5px/1.2 var(--f-body);cursor:pointer;
+}
+:root[data-surface="phone"] .app-mode-item[aria-pressed="true"]{
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  background:var(--accent-soft);color:var(--accent);font-weight:700;
+}
+:root[data-surface="phone"] .app-mode-item svg{width:16px;height:16px;flex:none}
+:root[data-surface="phone"] .app-action-list{
+  display:flex;flex-direction:column;gap:8px;overflow-y:auto;
+}
+:root[data-surface="phone"] .app-action-row{
+  display:flex;align-items:center;gap:12px;width:100%;
+  min-height:54px;padding:10px 12px;text-align:left;
+  border-radius:var(--r-md);border:1px solid var(--line);
+  background:var(--surf-2);color:var(--ink);cursor:pointer;
+}
+:root[data-surface="phone"] .app-action-row:active{transform:scale(.985)}
+:root[data-surface="phone"] .app-action-i{
+  width:36px;height:36px;flex:none;border-radius:var(--r-sm);
+  display:grid;place-items:center;
+  background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink-2);
+}
+:root[data-surface="phone"] .app-action-i.accent{background:var(--accent-soft);color:var(--accent)}
+:root[data-surface="phone"] .app-action-i svg{width:18px;height:18px}
+:root[data-surface="phone"] .app-action-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+:root[data-surface="phone"] .app-action-txt b{font:700 14px/1.2 var(--f-body);color:var(--ink)}
+:root[data-surface="phone"] .app-action-txt small{font:500 12px/1.25 var(--f-body);color:var(--muted)}
 :root[data-surface="phone"] .sel,
 :root[data-surface="tablet"] .sel{min-height:42px;height:auto;padding:8px 14px}
 :root[data-surface="phone"] .layout.practice .titem,
@@ -258,6 +346,69 @@
 }
 :root[data-surface="phone"] .cmd-foot{display:none}
 :root[data-surface="phone"] .cmd-in kbd{display:none}
+:root[data-surface="phone"] .cmd-in{padding:12px 14px;gap:10px}
+:root[data-surface="phone"] .cmd-in input{font-size:16px;min-height:36px}
+:root[data-surface="phone"] .cmd-list{max-height:62dvh;padding:6px 8px calc(12px + env(safe-area-inset-bottom,0px))}
+:root[data-surface="phone"] .cmd-row{min-height:54px;padding:10px 12px;border-radius:var(--r-md)}
+:root[data-surface="phone"] .cmd-row b{font-size:14.5px}
+
+/* Mobile-friendly common tool selector (ToolFinder + Subject Tool Grids + SubTabs + FilterRows) */
+:root[data-surface="phone"] .finder{
+  display:flex;flex-direction:column;gap:8px;width:100%;
+}
+:root[data-surface="phone"] .finder .search{flex:none;width:100%;height:auto}
+:root[data-surface="phone"] .finder .search input{min-height:44px;font-size:16px}
+:root[data-surface="phone"] .finder .seg{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+:root[data-surface="phone"] .finder .seg>button{min-height:40px;padding:0 6px;justify-content:center}
+:root[data-surface="phone"] .tools{grid-template-columns:1fr;gap:10px}
+:root[data-surface="phone"] .tools .card{
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr);
+  grid-template-areas:"art kind" "art title" "art desc" "meta meta";
+  align-items:start;
+  gap:2px 12px;
+  padding:12px;
+  border-radius:var(--r-lg);
+}
+:root[data-surface="phone"] .tools .card .art{
+  grid-area:art;
+  width:56px;height:56px;margin:0;padding:6px;
+  border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--hue,var(--accent)) 12%,var(--surf-2));
+  border:1px solid color-mix(in srgb,var(--hue,var(--accent)) 28%,var(--line));
+  display:grid;place-items:center;
+}
+:root[data-surface="phone"] .tools .card .art svg{width:42px;height:42px}
+:root[data-surface="phone"] .tools .card .kind{
+  grid-area:kind;margin:0;font-size:10.5px;gap:6px;flex-wrap:wrap;
+}
+:root[data-surface="phone"] .tools .card h3{
+  grid-area:title;margin:1px 0 2px;font-size:16.5px;line-height:1.2;
+}
+:root[data-surface="phone"] .tools .card p{
+  grid-area:desc;margin:0;font-size:13px;line-height:1.38;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+:root[data-surface="phone"] .tools .card .meta{
+  grid-area:meta;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+:root[data-surface="phone"] .tools .card .meta::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .tools .card .meta .chip{flex:none}
+
+/* Touch-friendly horizontal scroll for shared SubTabs & FilterRows on phone */
+:root[data-surface="phone"] .subtabs{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  max-width:100%;
+}
+:root[data-surface="phone"] .subtabs::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .subtabs>button{flex:none;min-height:40px}
+:root[data-surface="phone"] .frow{
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  max-width:100%;padding-bottom:2px;
+}
+:root[data-surface="phone"] .frow::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .frow>*{flex:none}
 
 @keyframes sheetUp{
   from{transform:translateY(28px);opacity:.7}
@@ -269,6 +420,7 @@
 /* Flat-UI compatibility for app chrome */
 :root[data-glass="off"][data-surface="phone"] .top::before,
 :root[data-glass="off"][data-surface="phone"] .app-tabbar,
+:root[data-glass="off"][data-surface="phone"] .app-deck-bar,
 :root[data-glass="off"][data-surface="tablet"] .top::before{
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
   background:var(--surf);
@@ -276,18 +428,441 @@
 }
 
 /* ==========================================================================
-   TABLET APP SHELL (data-surface="tablet")
+   PHONE 100dvh STAGE-FIRST APP WORKSPACE + ELEVATED DRAGGABLE BOTTOM SHEETS
+   (data-surface="phone" + data-app-workspace="1")
+   ========================================================================== */
+:root[data-surface="phone"][data-app-workspace="1"],
+:root[data-surface="phone"][data-app-workspace="1"] body.sim{
+  height:100dvh;
+  overflow:hidden;
+  padding:0 !important;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .wrap{
+  display:flex;
+  flex-direction:column;
+  height:100dvh;
+  max-width:none;
+  padding:0;
+  margin:0;
+  overflow:hidden;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .top{
+  position:relative;
+  flex:none;
+  margin-inline:0;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .statusbar{
+  display:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden]){
+  position:relative;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 54px - env(safe-area-inset-bottom,0px));
+  min-height:0;
+  display:flex !important;
+  flex-direction:column;
+  gap:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>*{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  overflow-x:hidden;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.tray{
+  overflow-x:hidden;
+}
+/* Circuit Builder on phone: move Syllabus switch into Parts sheet & make Parts chooser a clean vertical grid */
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .scope{
+  display:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray>.ph:first-child{
+  display:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .tray-scope{
+  display:flex;
+  padding:2px 0 12px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .tray-scope .seg{
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .tray-scope .seg>button{
+  min-height:38px;
+  justify-content:center;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .bin{
+  display:flex;
+  flex-direction:column;
+  overflow-x:visible;
+  gap:14px;
+  padding:2px 0 12px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .bin-g{
+  flex:none;
+  width:100%;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .bin-g h3{
+  display:block;
+  margin:0 0 8px 2px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .bin-items{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .pbtn{
+  width:auto;
+  min-height:66px;
+  padding:7px 4px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .exlist{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  overflow-x:visible;
+  gap:6px;
+  padding:0 0 18px;
+}
+:root[data-surface="phone"] .board-selbar,
+:root[data-surface="tablet"] .board-selbar{
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:10px;
+  z-index:8;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:6px 10px;
+  border-radius:var(--r-md);
+  border:1px solid color-mix(in srgb,var(--accent) 48%,var(--rim));
+  background:color-mix(in srgb,var(--surf-solid,var(--surf)) 92%,transparent);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 8px 24px -8px rgba(0,0,0,.45),inset 0 1px 0 var(--hl);
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box{
+  margin:0 8px;
+  flex:1 1 0;
+  min-height:46dvh;
+}
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]) body.sim .layout.build:not([hidden])>.stage .board-box{
+  min-height:170px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box .board{
+  width:100%;
+  height:100%;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-foot{
+  padding:8px 8px 4px;
+  gap:6px;
+}
+:root[data-surface="phone"] .board-selbar .sel-lbl,
+:root[data-surface="tablet"] .board-selbar .sel-lbl{
+  font:700 13px/1 var(--f-mono);
+  color:var(--accent);
+  padding-left:2px;
+}
+:root[data-surface="phone"] .board-selbar .sel-acts,
+:root[data-surface="tablet"] .board-selbar .sel-acts{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+:root[data-surface="phone"] .board-selbar .btn,
+:root[data-surface="tablet"] .board-selbar .btn{
+  min-height:34px;
+  padding:0 10px;
+  gap:5px;
+  font-size:12.5px;
+}
+:root[data-surface="phone"] .board-selbar .btn svg,
+:root[data-surface="tablet"] .board-selbar .btn svg{
+  width:14px;
+  height:14px;
+}
+:root[data-surface="phone"] .board-selbar .btn.danger,
+:root[data-surface="tablet"] .board-selbar .btn.danger{
+  color:var(--bad);
+  border-color:color-mix(in srgb,var(--bad) 45%,var(--line));
+  background:color-mix(in srgb,var(--bad) 12%,var(--surf-2));
+}
+
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.tray .exbtn{
+  white-space:normal;
+  min-height:42px;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  background:var(--surf-2);
+  border-radius:var(--r-md);
+  font-size:12.5px;
+  line-height:1.25;
+}
+
+/* Primary Stage: 100% full-screen when no sheet is open; stays live & visible above the sheet when open */
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.stage{
+  order:0;
+  flex:1 1 0;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  border-radius:0;
+  border:0;
+  box-shadow:none;
+  background:var(--bg);
+  margin:0;
+  padding-bottom:8px;
+}
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]) body.sim .layout:not([hidden])>.stage{
+  flex:none;
+  height:calc(100% - var(--app-sheet-h,48dvh) - 44px);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stage"] body.sim .layout:not([hidden])>.stage .space{
+  aspect-ratio:auto;
+  min-height:240px;
+  height:clamp(280px,54dvh,500px);
+  max-height:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]) body.sim .layout:not([hidden])>.stage .space{
+  aspect-ratio:auto;
+  min-height:140px;
+  height:clamp(145px,24dvh,220px);
+  max-height:none;
+}
+/* Graph Lab & Circuit Builder stages flex cleanly to fill the live Stage area */
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.gl-two:not([hidden])>.stage,
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage{
+  display:flex;
+  flex-direction:column;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.gl-two:not([hidden])>.stage .ggb-wrap,
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box{
+  flex:1 1 0;
+  min-height:160px;
+  overflow:hidden;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box .board-wrap{
+  height:100%;
+  overflow:auto;
+}
+
+/* Elevated, viewport-locked Native Bottom Sheet surface (mathematically flush under .app-deck-cap with 0px gap) */
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]):not([data-app-deck="learn"]) body.sim .layout:not([hidden])>:not(.stage){
+  position:fixed;
+  left:0;right:0;
+  bottom:calc(54px + env(safe-area-inset-bottom,0px));
+  height:var(--app-sheet-h,48dvh);
+  z-index:63;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  border-radius:0;
+  border:0;
+  box-shadow:none;
+  background:var(--surf-solid,var(--surf));
+  margin:0;
+  padding:8px 12px 18px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.side .panel{
+  border-radius:var(--r-md);
+  background:var(--surf-2);
+}
+
+/* Sheet visibility per active bottom tab (zero DOM reparenting) */
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stage"] body.sim .layout:not([hidden])>:not(.stage){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="controls"] body.sim .layout:not([hidden])>:not(.stage):not(.side){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="parts"] body.sim .layout:not([hidden])>:not(.stage):not(.tray){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="inspector"] body.sim .layout:not([hidden])>:not(.stage):not(.inspector){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stock"] body.sim .layout:not([hidden])>:not(.stage):not(.shelf){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stock"] body.sim .layout:not([hidden])>.stage>.rack{display:none}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="notebook"] body.sim .layout:not([hidden])>:not(.stage):not(.nb){display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="notebook"] body.sim .layout:not([hidden])>.stage>.rack{display:none}
+
+/* Learn sheet: unified scroll across all theory/plot siblings under the sticky Stage & sheet cap */
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden]){
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  background:var(--surf-solid,var(--surf));
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.stage{
+  position:sticky;
+  top:0;
+  z-index:5;
+  flex:none;
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 54px - env(safe-area-inset-bottom,0px) - var(--app-sheet-h,64dvh) - 44px);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.side{display:none !important}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>:not(.stage):not(.side){
+  flex:none;
+  height:auto;
+  overflow:visible;
+  margin:0;
+  border-bottom:1px solid var(--line);
+  padding:12px 12px 16px;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.stage+*:not(.side),
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.side+*:not(.stage){
+  margin-top:44px;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .ex-body,
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .mb-grid{
+  grid-template-columns:1fr !important;
+}
+
+/* Tactile Rounded-Top Draggable Sheet Cap (clearly separates the sheet from the live Stage above) */
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:fixed;
+  left:0;right:0;
+  bottom:calc(54px + env(safe-area-inset-bottom,0px) + var(--app-sheet-h,48dvh));
+  height:44px;
+  z-index:64;
+  padding:4px 12px 2px 16px;
+  background:var(--surf-solid,var(--surf));
+  border-top:1px solid var(--rim);
+  border-bottom:1px solid var(--line);
+  border-radius:20px 20px 0 0;
+  box-shadow:0 -14px 36px -8px rgba(0,0,0,.48),inset 0 1px 0 var(--hl);
+  touch-action:none;
+  -webkit-user-select:none;user-select:none;
+  cursor:ns-resize;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap.dragging{
+  border-top-color:var(--accent);
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-grab{
+  display:flex;justify-content:center;padding:2px 0 4px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-grab i{
+  display:block;width:36px;height:4px;border-radius:999px;
+  background:color-mix(in srgb,var(--ink) 28%,transparent);
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap-row b{
+  font:700 13px/1 var(--f-body);
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-close{
+  width:28px;height:28px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surf-2);color:var(--muted);
+  display:grid;place-items:center;font-size:12px;cursor:pointer;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-close:active{transform:scale(.92)}
+
+/* Docked Bottom Tab Bar for Phone App Workspace (clean tabs only, no arrow toggle) */
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-bar{
+  display:flex;
+  align-items:center;
+  position:fixed;
+  left:0;right:0;bottom:0;
+  z-index:65;
+  height:calc(54px + env(safe-area-inset-bottom,0px));
+  padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 88%,transparent),color-mix(in srgb,var(--surf) 97%,var(--bg)));
+  -webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);
+  border-top:1px solid var(--rim);
+  box-shadow:0 -8px 24px -12px var(--shadow),inset 0 1px 0 var(--hl);
+  -webkit-user-select:none;user-select:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-tabs{
+  display:flex;align-items:center;gap:6px;flex:1 1 0;min-width:0;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-tab{
+  flex:1 1 0;min-width:0;height:40px;padding:0 10px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:var(--r-md);border:1px solid transparent;
+  background:transparent;color:var(--muted);
+  font:700 12.5px/1 var(--f-body);cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .16s;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-tab:active{transform:scale(.96)}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-tab svg{width:16px;height:16px;flex:none}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-tab span{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-tab[aria-selected="true"]{
+  background:var(--accent-soft);
+  border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
+  color:var(--accent);
+}
+
+/* ==========================================================================
+   TABLET iPAD STUDIO SPLIT-VIEW (data-surface="tablet")
    ========================================================================== */
 :root[data-surface="tablet"] .top{
   position:sticky;top:0;z-index:60;isolation:isolate;
   margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
-  padding:calc(10px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 8px max(18px,env(safe-area-inset-left,0px));
   border-bottom:1px solid var(--rim);
 }
-:root[data-surface="tablet"] .top .eyebrow{margin-bottom:4px}
-:root[data-surface="tablet"] .top h1{font-size:clamp(24px,3vw,32px)}
+:root[data-surface="tablet"] .top .eyebrow{margin-bottom:2px}
+:root[data-surface="tablet"] .top h1{font-size:clamp(21px,2.6vw,28px)}
+
+/* Side-by-side iPad Studio Split-View from 820px+ (iPad Air portrait & landscape) */
+@media (min-width:820px){
+  :root[data-surface="tablet"]:not(.docked) body.sim .layout:not([hidden]):not(.practice):not(.wide):has(>.stage):has(>.side){
+    grid-template-columns:minmax(0,1fr) 310px;
+    align-items:start;
+  }
+  /* Pure 2-pane / 3-pane studio workspaces (no full-width theory rows below) lock into a 100dvh split-view */
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)),
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim{
+    height:100dvh;
+    overflow:hidden;
+    padding-bottom:0;
+  }
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .wrap{
+    display:flex;
+    flex-direction:column;
+    height:100dvh;
+    overflow:hidden;
+  }
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .wrap>astro-island,
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .wrap>astro-island>div{
+    display:contents;
+  }
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .top{
+    flex:none;
+    position:relative;
+  }
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .statusbar{
+    flex:none;
+    margin-bottom:8px;
+    padding-block:6px 2px;
+  }
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .layout:not([hidden]){
+    flex:1 1 0;
+    min-height:0;
+    align-items:stretch;
+    overflow:hidden;
+    padding-bottom:10px;
+  }
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .layout:not([hidden])>.stage,
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .layout:not([hidden])>.side,
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .layout:not([hidden])>.tray,
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .layout:not([hidden])>.inspector,
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .layout:not([hidden])>.shelf,
+  :root[data-surface="tablet"]:not(.docked):has(body.sim .layout:not([hidden]):not(.practice):not(.wide)):not(:has(body.sim .layout:not([hidden])>.explain,body.sim .layout:not([hidden])>.full,body.sim .layout:not([hidden])>.graphs)) body.sim .layout:not([hidden])>.nb{
+    height:100%;
+    min-height:0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+}
 
 /* Print: never show app chrome */
 @media print{
-  .app-tabbar,.perf-scrim,.sim-ai-fab{display:none !important}
+  .app-tabbar,.app-deck-bar,.perf-scrim,.sim-ai-fab{display:none !important}
 }

@@ -10,18 +10,19 @@
        drag from a terminal, a wire or (mouse) any grid point to draw a wire; it bends once to make an L
        tap a wire or part to select it.
      Without one (Predict, I–V Lab) it only displays; onpick reports a tap on a part. */
+  import { onMount } from 'svelte';
   import Symbol from './Symbol.svelte';
   import { KINDS, LAMPS, LEDS, terminals, angleOf, key, onSeg, same, type CircuitData, type Part, type Pt } from './parts';
   import type { Solution } from './solve';
   import { BW, BH, wirePath, type Editor } from './editor.svelte';
   import { meter, ohms, num, si } from './format';
 
-  let { c, sol, ed = null, flow = 'conv', values = true, hide = [], mask = [], focus = null, zoom = 1, fit = false, label = 'Circuit diagram', onpick }: {
+  let { c, sol, ed = null, flow = 'conv', values = true, hide = [], mask = [], focus = null, zoom = 1, fit = false, label = 'Circuit diagram', onpick, onzoom }: {
     c: CircuitData; sol: Solution; ed?: Editor | null; flow?: Flow; values?: boolean;
     hide?: string[];          // part ids whose meter reading shows “?”
     mask?: string[];          // part ids whose value label shows “?” (an unknown cell)
     focus?: string | null;    // a part to ring (Predict: the meter being asked about)
-    zoom?: number; label?: string; onpick?: (id: string) => void;
+    zoom?: number; label?: string; onpick?: (id: string) => void; onzoom?: (z: number) => void;
     fit?: boolean;            // crop to the circuit (display boards); on phones its text is also drawn larger
   } = $props();
 
@@ -132,6 +133,43 @@
     return [x0 - m, y0 - m, x1 - x0 + 2 * m, y1 - y0 + 2 * m];
   });
 
+  /* ---------- 2-finger pinch-to-zoom & pan (touch camera) ---------- */
+  let pan = $state({ x: 0, y: 0 });
+  const touches = new Map<number, { x: number; y: number }>();
+  let pinch: { dist: number; mx: number; my: number; z: number; px: number; py: number } | null = null;
+
+  // Dynamic viewBox incorporating touch pan & zoom on narrow/phone viewports while keeping desktop scroll-zoom intact
+  const viewBox = $derived.by(() => {
+    const [bx, by, bw, bh] = box;
+    if (!ed || !small) return box;
+    const z = Math.max(0.7, Math.min(3.5, zoom));
+    const vw = bw / z, vh = bh / z;
+    const cx = bx + bw / 2 + pan.x, cy = by + bh / 2 + pan.y;
+    return [cx - vw / 2, cy - vh / 2, vw, vh] as [number, number, number, number];
+  });
+
+  function startPinch() {
+    if (drag) cancel();
+    const pts = [...touches.values()];
+    if (pts.length < 2) return;
+    const [a, b] = pts;
+    pinch = {
+      dist: Math.max(10, Math.hypot(b.x - a.x, b.y - a.y)),
+      mx: (a.x + b.x) / 2,
+      my: (a.y + b.y) / 2,
+      z: Math.max(0.7, Math.min(3.5, zoom)),
+      px: pan.x,
+      py: pan.y,
+    };
+  }
+
+  function trackTouchDown(e: PointerEvent) {
+    if (!ed || !small || e.pointerType === 'mouse') return false;
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touches.size >= 2) { startPinch(); return true; }
+    return false;
+  }
+
   /* ---------- pointer editing ---------- */
   type Drag =
     | { mode: 'part'; id: string; ox: number; oy: number; pid: number }
@@ -152,11 +190,19 @@
     return snap(world({ clientX, clientY }));
   }
 
+  onMount(() => {
+    // Belt-and-suspenders for Android/iOS touch: prevent browser scroll from hijacking active part/wire/pinch gestures
+    const onTouchMove = (e: TouchEvent) => { if (drag || pinch || touches.size > 0) e.preventDefault(); };
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => window.removeEventListener('touchmove', onTouchMove);
+  });
+
   function capture(e: PointerEvent) { try { svg.setPointerCapture(e.pointerId); } catch { /* not capturable */ } }
 
   function partDown(e: PointerEvent, p: Part) {
     if (e.button > 0) return;
     e.stopPropagation();
+    if (trackTouchDown(e)) return;
     if (!ed) { onpick?.(p.id); return; }
     capture(e);
     const [wx, wy] = world(e);
@@ -167,6 +213,7 @@
   function wireStart(e: PointerEvent, from: Pt, wire: string | null, bg = false) {
     if (!ed || e.button > 0) return;
     e.stopPropagation();
+    if (trackTouchDown(e)) return;
     capture(e);
     drag = { mode: 'wire', from, to: from, first: null, pid: e.pointerId, wire, bg, moved: false };
   }
@@ -175,10 +222,30 @@
     wireStart(e, snap(world(e)), id);
   }
   function bgDown(e: PointerEvent) {
-    if (!ed) return;
-    if (e.pointerType === 'mouse') wireStart(e, snap(world(e)), null, true);
+    if (!ed || e.button > 0) return;
+    if (trackTouchDown(e)) return;
+    wireStart(e, snap(world(e)), null, true);
   }
   function move(e: PointerEvent) {
+    if (touches.has(e.pointerId)) {
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && touches.size >= 2) {
+        const [a, b] = [...touches.values()];
+        const dist = Math.max(10, Math.hypot(b.x - a.x, b.y - a.y));
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const nextZ = Math.max(0.7, Math.min(3.2, pinch.z * (dist / pinch.dist)));
+        const r = svg.getBoundingClientRect();
+        const scaleX = r.width ? (box[2] / nextZ) / r.width : 1;
+        const scaleY = r.height ? (box[3] / nextZ) / r.height : 1;
+        const maxX = box[2] * 0.55, maxY = box[3] * 0.55;
+        pan = {
+          x: Math.max(-maxX, Math.min(maxX, pinch.px - (mx - pinch.mx) * scaleX)),
+          y: Math.max(-maxY, Math.min(maxY, pinch.py - (my - pinch.my) * scaleY)),
+        };
+        onzoom?.(Math.round(nextZ * 20) / 20);
+        return;
+      }
+    }
     const d = drag; if (!d || e.pointerId !== d.pid || !ed) return;
     const [wx, wy] = world(e);
     if (d.mode === 'part') { ed.dragTo(Math.round(wx - d.ox), Math.round(wy - d.oy)); return; }
@@ -188,6 +255,10 @@
     d.to = to;
   }
   function up(e: PointerEvent) {
+    if (touches.has(e.pointerId)) {
+      touches.delete(e.pointerId);
+      if (touches.size < 2) pinch = null;
+    }
     const d = drag; if (!d || e.pointerId !== d.pid || !ed) return;
     drag = null;
     if (d.mode === 'part') {
@@ -199,7 +270,14 @@
     else if (d.wire) ed.select({ t: 'wire', id: d.wire });
     else ed.select(null);
   }
-  function cancel() { if (drag?.mode === 'part') ed?.endDrag(); drag = null; }
+  function cancel(e?: PointerEvent) {
+    if (e && touches.has(e.pointerId)) {
+      touches.delete(e.pointerId);
+      if (touches.size < 2) pinch = null;
+    }
+    if (drag?.mode === 'part') ed?.endDrag();
+    drag = null;
+  }
 
   const draft = $derived.by(() => {
     const d = drag; if (!d || d.mode !== 'wire' || !d.moved) return null;
@@ -213,16 +291,17 @@
   const sel = $derived(ed?.sel ?? null);
 </script>
 
-<div class="board-wrap" class:editable={!!ed} style:--z={zoom}>
-  <svg bind:this={svg} class="board" viewBox={box.join(' ')} role="img" aria-label={label}
-    onpointermove={move} onpointerup={up} onpointercancel={cancel} onlostpointercapture={() => { if (drag) cancel(); }}>
+<svelte:window onpointermove={move} onpointerup={up} onpointercancel={cancel} />
+
+<div class="board-wrap" class:editable={!!ed} class:fit-touch={!!ed && small} style:--z={ed && small ? 1 : zoom}>
+  <svg bind:this={svg} class="board" viewBox={viewBox.join(' ')} preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
     <defs>
       <pattern id="grid-{me}" width={S} height={S} patternUnits="userSpaceOnUse" x={-S / 2} y={-S / 2}>
         <circle cx={S / 2} cy={S / 2} r="1.6" class="gdot" />
       </pattern>
     </defs>
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <rect class="bg" x={box[0]} y={box[1]} width={box[2]} height={box[3]} fill="url(#grid-{me})"
+    <rect class="bg" x={viewBox[0] - 400} y={viewBox[1] - 400} width={viewBox[2] + 800} height={viewBox[3] + 800} fill="url(#grid-{me})"
       onpointerdown={bgDown} onclick={bgClick} />
 
     <!-- wires -->
@@ -272,7 +351,7 @@
       {#each c.parts as p (p.id)}
         {#each terminals(p) as t, ti (ti)}
           <!-- svelte-ignore a11y_no_static_element_interactions -->
-          <circle class="term" cx={t[0] * S} cy={t[1] * S} r="11" onpointerdown={(e) => wireStart(e, t, null)} />
+          <circle class="term" cx={t[0] * S} cy={t[1] * S} r={small ? 20 : 12} onpointerdown={(e) => wireStart(e, t, null)} />
         {/each}
       {/each}
     {/if}
@@ -297,13 +376,14 @@
 
 <style>
   .board-wrap{overflow:auto;border-radius:var(--r-md);scrollbar-width:thin;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .board-wrap.fit-touch,.board-wrap.fit-touch .board,.board-wrap.fit-touch .board :global(*){touch-action:none}
   .board{display:block;width:calc(100% * var(--z,1));height:auto}
   .bg{fill-opacity:1}
   :global(.gdot){fill:color-mix(in srgb,var(--ink) 22%,transparent)}
   .wire{stroke:var(--ink);stroke-width:3;stroke-linecap:round;fill:none}
   .wire.sel{stroke:var(--accent);stroke-width:4}
   .wire.draft{stroke:var(--accent);stroke-dasharray:7 8;stroke-width:3;stroke-linejoin:round}
-  .hit{stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;touch-action:none}
+  .hit{stroke:transparent;stroke-width:26;stroke-linecap:round;cursor:pointer;touch-action:none}
   .junction{fill:var(--ink)}
   .lead{stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;fill:none}
   .loose{fill:var(--solid);stroke:var(--bad);stroke-width:2}
