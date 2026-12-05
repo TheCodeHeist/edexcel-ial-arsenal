@@ -48,9 +48,12 @@ def load_paper(paper_id):
 def queue(q, verdict, ai):
     """Where a question stands for the reviewer: 'you' when it waits on a person (a risk, an AI concern, or a
     verdict that no longer matches), 'ai' when it only waits for the AI reader, else its check status."""
+    stale = verdict is not None and verdict.get("fingerprint") != reviews.fingerprint(q)
+    # a flag on an older cut waits for the person who raised it, even once the AI reads the new cut as clean
+    if stale and verdict.get("status") == "flagged":
+        return "you"
     if q["check"] != "pending":
         return q["check"]
-    stale = verdict is not None and verdict.get("fingerprint") != reviews.fingerprint(q)
     return "you" if q.get("risks") or (ai or {}).get("concerns") or stale else "ai"
 
 
