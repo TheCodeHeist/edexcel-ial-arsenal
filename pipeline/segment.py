@@ -187,8 +187,18 @@ def read_lines(doc, first=0):
                 if not text or y0 > FOOTER_Y or y1 < HEADER_Y:
                     continue
                 lines.append(Line(pno, x0, y0, x1, y1, text))
-    lines.sort(key=lambda l: (l.page, round(l.y0), l.x0))
-    return lines
+    lines.sort(key=lambda l: (l.page, l.y0, l.x0))
+    # Lines starting within 2pt of each other are one row, read left to right: in a table question a part's
+    # '(1)' can sit a point above its '(ii)' (WCH16 Oct 2022), and must not be read before the label.
+    rows, out = [], []
+    for l in lines:
+        if rows and rows[-1][0].page == l.page and l.y0 - rows[-1][0].y0 < 2:
+            rows[-1].append(l)
+        else:
+            rows.append([l])
+    for row in rows:
+        out.extend(sorted(row, key=lambda l: l.x0))
+    return out
 
 
 def cross_reference(rest):
