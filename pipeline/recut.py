@@ -42,6 +42,7 @@ def changed_questions(paper):
     S.regions(qs, items, doc, S.rubric_items(lines))
     S.reattach_grids(qs, items, lines)
     S.shared_leads(qs, lines, items)
+    S.trailing_leads(qs, lines, items)
     old = {q["number"]: [(c["region"]["page"], c["region"]["y0"], c["region"]["y1"])
                          for c in q["stem"] + [c for p in q["parts"] for c in p.get("intro", []) + p["qp"]]]
            for q in paper["questions"]}
@@ -52,7 +53,7 @@ def changed_questions(paper):
         for part in (q.children or [q]):
             intro = regions(doc, part.bands) if part.children else []
             for leaf in (part.children or [part]):
-                new += intro + regions(doc, leaf.bands)
+                new += regions(doc, leaf.lead_in) + intro + regions(doc, leaf.bands)
                 ab = book.get(leaf.label)          # what the part needs from the Answer Book (segment.export)
                 if ab and S.refers_to_answer_book(S.text_of(leaf, lines)) and S.printed_in(ab, book_items):
                     new += regions(doc, ab.bands)

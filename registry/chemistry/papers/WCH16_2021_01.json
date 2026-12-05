@@ -554,13 +554,13 @@
       {
        "src": "chemistry/WCH16_2021_01/q2_c.webp",
        "w": 1090,
-       "h": 742,
+       "h": 148,
        "region": {
         "page": 7,
         "x0": 36.0,
         "y0": 59.8,
         "x1": 559.0,
-        "y1": 415.6
+        "y1": 130.3
        }
       }
      ],
@@ -578,8 +578,8 @@
        }
       }
      ],
-     "text": "(c) A student who used Method 1 obtained a value that was significantly larger than the actual concentration of the solution. Explain one possible source of experimental error which might lead to this result. (2) Method 2 – Titration Step 1 \u0007Mix a sample of potassium chlorate(V) solution with an acidified solution containing iron(II) sulfate, FeSO4 Step 2 \u0007Remove the chloride ions produced in Step 1. Step 3 \u0007Determine the concentration of excess iron(II) ions by titrating the whole of the solution with a standard solution of potassium manganate(VII). The equation for the reaction in Step 1 is shown. ClO– 3(aq) + 6Fe2+(aq) + 6H+(aq) → Cl–(aq) + 6Fe3+(aq) + 3H2O(l)",
-     "kindGuessed": "calc"
+     "text": "(c) A student who used Method 1 obtained a value that was significantly larger than the actual concentration of the solution. Explain one possible source of experimental error which might lead to this result. (2)",
+     "kindGuessed": "short"
     },
     {
      "label": "2(d)",
@@ -591,6 +591,20 @@
       "17.7"
      ],
      "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "chemistry/WCH16_2021_01/q2_d_lead.webp",
+       "w": 1090,
+       "h": 349,
+       "region": {
+        "page": 7,
+        "x0": 36.0,
+        "y0": 248.4,
+        "x1": 559.0,
+        "y1": 415.6
+       }
+      }
+     ],
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_d.webp",
@@ -632,6 +646,20 @@
       "16.17"
      ],
      "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "chemistry/WCH16_2021_01/q2_d_lead.webp",
+       "w": 1090,
+       "h": 349,
+       "region": {
+        "page": 7,
+        "x0": 36.0,
+        "y0": 248.4,
+        "x1": 559.0,
+        "y1": 415.6
+       }
+      }
+     ],
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_e.webp",
@@ -673,6 +701,20 @@
       "16.15"
      ],
      "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "chemistry/WCH16_2021_01/q2_d_lead.webp",
+       "w": 1090,
+       "h": 349,
+       "region": {
+        "page": 7,
+        "x0": 36.0,
+        "y0": 248.4,
+        "x1": 559.0,
+        "y1": 415.6
+       }
+      }
+     ],
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_f.webp",
@@ -714,6 +756,20 @@
       "16.15"
      ],
      "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "chemistry/WCH16_2021_01/q2_d_lead.webp",
+       "w": 1090,
+       "h": 349,
+       "region": {
+        "page": 7,
+        "x0": 36.0,
+        "y0": 248.4,
+        "x1": 559.0,
+        "y1": 415.6
+       }
+      }
+     ],
      "qp": [
       {
        "src": "chemistry/WCH16_2021_01/q2_g.webp",
@@ -746,10 +802,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "flagged",
-   "risks": [
-    "2(c): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WCH16_2021_01_q3",

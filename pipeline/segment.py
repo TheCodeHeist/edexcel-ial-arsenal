@@ -99,6 +99,7 @@ class Node:
     total: int | None = None        # questions only: from '(Total for Question …)'
     end: Line | None = None         # questions only: the total line
     lead: list = field(default_factory=list)   # questions only: bands of a lead-in shared with other questions
+    lead_in: list = field(default_factory=list)  # leaves only: a lead-in printed after an earlier part (trailing_leads)
 
 
 STD_FRAME = pymupdf.Rect(35.0, 36.0, 560.3, 793.7)   # the page frame of a standard A4 paper (WPH14 June 2026)
@@ -480,6 +481,46 @@ def shared_leads(questions, lines, items):
                 by_number[n].lead = bands
 
 
+LEAD_HEADING = re.compile(r"^(Method|Experiment|Procedure|Stage|Part) \d+\b")
+
+
+def trailing_leads(questions, lines, items):
+    """Move a lead-in printed after a part's answer space to the parts that follow it.
+
+    WCH16 Jan 2021 Q2 prints 'Method 2 – Titration' and its steps below 2(c)'s answer lines, with no label of its
+    own: (a)–(c) are about Method 1, (d)–(g) about Method 2. regions() hands everything up to the next label to
+    2(c). A heading like 'Method 2' after a leaf's last answer line starts such a lead-in: it is cut off the leaf
+    and shown as the intro of every later part of the question (shown once, like a part's intro). Anything else
+    after the answer lines (a table's last row, a unit wrapped onto the next line) stays where it is."""
+    key = lambda l: (l.page, l.y0)
+    for q in questions:
+        order = [n for n in flatten([q]) if n is not q]
+        for i, leaf in enumerate(order[:-1]):
+            if leaf.children:
+                continue
+            span = [l for l in lines if key(leaf.start) <= key(l) < key(order[i + 1].start)]
+            dots = [j for j, l in enumerate(span) if ANSWER_LINE.search(l.text) and answer_space(l.text)]
+            head = next((l for l in span[dots[-1] + 1:] if LEAD_HEADING.match(l.text)), None) if dots else None
+            if head is None:
+                continue
+            kept, lead = [], []
+            for page, y0, y1 in leaf.bands:
+                if page < head.page:
+                    kept.append((page, y0, y1))
+                    continue
+                for dest, top, bottom in ((kept, y0, head.y0 - 1), (lead, head.y0 - 1, y1)):
+                    if page > head.page and dest is kept:
+                        continue
+                    inside = [it for it in items if it.page == page and top <= (it.y0 + it.y1) / 2 <= bottom]
+                    if inside:
+                        dest.append((page, max(top, min(it.y0 for it in inside) - PAD),
+                                     min(bottom, max(it.y1 for it in inside) + PAD)))
+            leaf.bands = kept
+            for later in order[i + 1:]:
+                if not later.children:
+                    later.lead_in = lead
+
+
 def leaves(node):
     if not node.children:
         return [node]
@@ -683,6 +724,7 @@ def export(doc, questions, lines, paper_id, subject=None):
     for n in notes:
         print("  note: " + n)
     qs = []
+    lead_ins = {}
     for q in questions:
         stem = render(doc, q, crops_dir, subject, paper_id, "_stem") if q.children else []
         if q.lead:      # a lead-in shared with neighbouring questions comes first
@@ -692,6 +734,13 @@ def export(doc, questions, lines, paper_id, subject=None):
         for part in (q.children or [q]):
             intro = render(doc, part, crops_dir, subject, paper_id, "_intro") if part.children else []
             for leaf in (part.children or [part]):
+                if leaf.lead_in:    # a lead-in printed after an earlier part (trailing_leads), cut once
+                    key = tuple(leaf.lead_in)
+                    if key not in lead_ins:
+                        lead_ins[key] = render(doc, SimpleNamespace(label=leaf.label, bands=leaf.lead_in),
+                                               crops_dir, subject, paper_id, "_lead")
+                    intro = lead_ins[key] + (render(doc, part, crops_dir, subject, paper_id, "_intro")
+                                             if part.children else [])
                 text = text_of(leaf, lines)
                 rows = ms_rows.get(match.get(leaf.label), [])
                 kind = guess_kind(q, leaf, text)
@@ -784,6 +833,7 @@ def main():
     regions(questions, items, doc, rubric_items(lines))
     reattach_grids(questions, items, lines)
     shared_leads(questions, lines, items)
+    trailing_leads(questions, lines, items)
     print_outline(questions)
     problems = check(questions)
     print(f"\n{len(questions)} questions, {sum(q.total or 0 for q in questions)} marks")
