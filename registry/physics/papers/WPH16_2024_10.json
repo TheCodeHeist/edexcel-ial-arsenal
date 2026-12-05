@@ -469,10 +469,10 @@
      "kindGuessed": "short"
     }
    ],
+   "check": "human",
    "risks": [
     "2(b): runs across pages"
-   ],
-   "check": "human"
+   ]
   },
   {
    "id": "WPH16_2024_10_q3",
@@ -598,13 +598,13 @@
       {
        "src": "physics/WPH16_2024_10/q3_b_i_ms_2.webp",
        "w": 994,
-       "h": 399,
+       "h": 1261,
        "region": {
         "page": 9,
         "x0": 63.2,
         "y0": 50.0,
         "x1": 539.7,
-        "y1": 241.0
+        "y1": 655.0
        }
       }
      ],
@@ -774,10 +774,10 @@
      "kindGuessed": "calc"
     }
    ],
+   "check": "human",
    "risks": [
     "3(b)(i): runs across pages"
-   ],
-   "check": "human"
+   ]
   },
   {
    "id": "WPH16_2024_10_q4",
