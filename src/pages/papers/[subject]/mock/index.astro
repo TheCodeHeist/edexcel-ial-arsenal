@@ -44,7 +44,7 @@ const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x
         <h2><span class="d">M</span>ock paper</h2>
         <p>Real past-paper questions, picked to the length you want, in the order Pearson prints them.</p>
       </div>
-      <div class="ctas"><a class="btn" href={`/papers/${s.id}/`}>Papers by year</a><a class="btn" href={`/papers/${s.id}/topics/`}>Practice by topic</a></div>
+      <div class="ctas"><a class="btn" href={`/papers/${s.id}/`}>Papers by year</a><a class="btn" href={`/papers/${s.id}/topics/`}>Practice by topic</a><a class="btn" href={`/papers/${s.id}/bank/`}>Question bank</a></div>
     </div>
     {units.length === 0 ? (
       <div class="panel empty-state rise">

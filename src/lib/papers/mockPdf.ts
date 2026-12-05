@@ -22,6 +22,12 @@ export interface MockMeta {
   /** 'maths': each question on a fresh page with all its parts together, then ruled pages to answer on (as
       Pearson's Maths papers are); otherwise answer space after each part (as the science papers are) */
   layout?: 'maths' | 'science';
+  /** A question-bank selection rather than a mock: what it's called ('Question bank selection'), the cover's
+      title and subtitle, and each question headed by its paper and original number instead of renumbered. */
+  name?: string;
+  coverTitle?: string;
+  coverSub?: string;
+  headed?: boolean;
 }
 
 const A4 = { w: 595.28, h: 841.89 };
@@ -275,6 +281,7 @@ async function pearson(w: Writer) {
 }
 
 function credit(w: Writer, meta: MockMeta) {
+  if (w.y > A4.h - M.bottom - 70) w.newPage();
   w.y = A4.h - M.bottom - 58;
   w.page.drawLine({ start: { x: M.left, y: A4.h - w.y + 6 }, end: { x: A4.w - M.right, y: A4.h - w.y + 6 }, thickness: 0.5, color: grey(0.6) });
   w.para(`Questions and mark schemes © Pearson Education Ltd, from Pearson Edexcel International A Level past papers (each question's paper is listed in the mark scheme), collected and shared for free by PaperLords and Physics & Maths Tutor. Put together with Edexcel IAL Arsenal (ial-arsenal.thecodeheist.is-a.dev), an independent, non-commercial revision site; not produced or endorsed by Pearson.`,
@@ -290,7 +297,7 @@ const lines = (marks: number, kind: string) =>
 export async function questionPaper(questions: MockQuestion[], meta: MockMeta, progress: (d: number, a: number) => void) {
   lib = await import('pdf-lib');
   const doc = await lib.PDFDocument.create();
-  doc.setTitle(`${meta.unit} mock paper`);
+  doc.setTitle(meta.name ?? `${meta.unit} mock paper`);
   doc.setCreator('Edexcel IAL Arsenal');
   const f = await fonts(doc);
   const crops = questions.flatMap((q) => [...q.stem, ...q.parts.flatMap((p) => [...(p.intro ?? []), ...p.qp])]);
@@ -309,8 +316,8 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
   box('Candidate name', M.left, 300); box('Class', M.left + 312, 90); box('Date', M.left + 414, width - 414);
   w.y += 64;
   w.text(meta.subjectName.toUpperCase(), M.left, 11, f.mono, { grey: true }); w.y += 20;
-  w.text(`${meta.unitLabel}: ${ascii(meta.unitTitle)}`, M.left, 22, f.display); w.y += 32;
-  w.text(`Mock paper made from past ${meta.unit} questions`, M.left, 14, f.serif); w.y += 34;
+  w.text(ascii(meta.coverTitle ?? `${meta.unitLabel}: ${meta.unitTitle}`), M.left, 22, f.display); w.y += 32;
+  w.text(ascii(meta.coverSub ?? `Mock paper made from past ${meta.unit} questions`), M.left, 14, f.serif); w.y += 34;
   w.page.drawLine({ start: { x: M.left, y: A4.h - w.y }, end: { x: A4.w - M.right, y: A4.h - w.y }, thickness: 1.2 });
   w.y += 14;
   w.text(`Time: ${duration(meta.minutes)}`, M.left, 12.5, f.semi);
@@ -333,7 +340,8 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
     ...(questions.some((q) => q.parts.some((p) => p.kind === 'extended'))
       ? ['Questions marked with an asterisk (*) are where your answer is marked on how clear and well structured it is, as well as on its physics.'] : []),
   ]) { w.text('•', M.left + 4, 10.5, f.text); w.para(s, M.left + 16, width - 16, 10.5, f.text); w.y += 3; }
-  // a marks grid for the teacher
+  // a marks grid for the teacher (not for a long bank selection: it wouldn't fit on the cover)
+  if (questions.length <= 40) {
   w.y += 14;
   w.text('FOR THE MARKER', M.left, 8.5, f.mono, { grey: true }); w.y += 14;
   const cols = Math.min(10, questions.length + 1), cw = width / cols, rh = 16;
@@ -345,6 +353,7 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
     w.page.drawRectangle({ x, y: A4.h - y - rh * 2.2, width: cw, height: rh * 1.2, borderColor: grey(0.4), borderWidth: 0.6 });
     w.text(cells[i][0], x + 4, 8.5, f.semi, { y: y + 4 });
     w.text(cells[i][1], x + cw - 4, 8.5, f.mono, { right: true, grey: true, y: y + rh + 8 });
+  }
   }
   credit(w, meta);
 
@@ -358,6 +367,15 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
       if (i > 0) w.y += 10;
     }
     let numbered = false;
+    if (meta.headed) {
+      // the paper and original number above the question, which keeps its printed number
+      if (meta.layout === 'maths') { if (i > 0 || w.y > M.top + 1) w.newPage(); } else w.need(110);
+      w.text(`${n}.`, M.left, 12, f.bold);
+      w.text(`${ascii(longSource(q.source))} · Question ${q.label ?? q.number} · ${q.marks} mark${q.marks === 1 ? '' : 's'}`,
+        M.left + 26, 9, f.text, { grey: true, y: w.y + 2 });
+      w.y += 18;
+      numbered = true;
+    }
     const show = async (c: MockCrop) => {
       const cv = imgs.get(c.src)!;
       if (!numbered && !c.src.endsWith('_lead.webp')) {
@@ -383,7 +401,7 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
     if (meta.layout === 'maths') {
       // a fresh page; the whole question (stem, every part) together; then ruled lines to the foot of the
       // page and one or two ruled pages more, 'Question n continued'; the total under the last line
-      if (i > 0 || w.y > M.top + 1) w.newPage();
+      if (!meta.headed && (i > 0 || w.y > M.top + 1)) w.newPage();
       for (const c of q.stem) await show(c);
       for (const [j, p] of q.parts.entries()) {
         const prev = q.parts[j - 1];
@@ -433,7 +451,7 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
   w.need(60); w.y += 20;
   w.text(`TOTAL FOR PAPER = ${total} MARKS`, A4.w - M.right, 12, f.bold, { right: true }); w.y += 30;
   w.text('END', A4.w / 2, 12, f.bold, { right: false });
-  footers(w, `${meta.unit} mock paper · Edexcel IAL Arsenal`, 1, true);
+  footers(w, `${meta.name ?? `${meta.unit} mock paper`} · Edexcel IAL Arsenal`, 1, true);
   return doc.save();
 }
 
@@ -452,7 +470,7 @@ const longSource = (s: string) => s.replace(/\b(Jan|Jun|Oct)\b/, (m) => SERIES[m
 export async function markScheme(questions: MockQuestion[], meta: MockMeta, progress: (d: number, a: number) => void) {
   lib = await import('pdf-lib');
   const doc = await lib.PDFDocument.create();
-  doc.setTitle(`${meta.unit} mock paper: mark scheme`);
+  doc.setTitle(`${meta.name ?? `${meta.unit} mock paper`}: mark scheme`);
   doc.setCreator('Edexcel IAL Arsenal');
   const f = await fonts(doc);
   const imgs = await loadAll(questions.flatMap((q) => [...q.parts.flatMap((p) => p.ms), ...(q.msNotes ?? [])]), progress);
@@ -462,10 +480,13 @@ export async function markScheme(questions: MockQuestion[], meta: MockMeta, prog
 
   w.newPage();
   await logo(w);
-  w.text(`${meta.subjectName.toUpperCase()} · ${meta.unitLabel.toUpperCase()}: ${ascii(meta.unitTitle)}`, M.left, 10, f.mono, { grey: true }); w.y += 20;
-  w.text('Mock paper: mark scheme', M.left, 22, f.display); w.y += 30;
+  w.text(meta.coverTitle ? `${meta.subjectName.toUpperCase()} · ${ascii(meta.coverTitle).toUpperCase()}`
+    : `${meta.subjectName.toUpperCase()} · ${meta.unitLabel.toUpperCase()}: ${ascii(meta.unitTitle)}`, M.left, 10, f.mono, { grey: true }); w.y += 20;
+  w.text(`${meta.name ?? 'Mock paper'}: mark scheme`, M.left, 22, f.display); w.y += 30;
   w.text(`Total marks: ${total}    Time: ${duration(meta.minutes)}`, M.left, 12, f.semi); w.y += 26;
-  w.para(`Each question is a whole question from a past ${meta.unit} paper; its original number and paper are listed below. The mark-scheme rows are Pearson's, so they show the original question number.`,
+  w.para(meta.headed
+    ? 'Each question comes from a past paper, listed below with its original number. The mark-scheme rows are Pearson\'s, so they show the original numbers.'
+    : `Each question is a whole question from a past ${meta.unit} paper; its original number and paper are listed below. The mark-scheme rows are Pearson's, so they show the original question number.`,
     M.left, width, 10, f.text);
   w.y += 10;
   const head = (y: number) => {
@@ -478,7 +499,7 @@ export async function markScheme(questions: MockQuestion[], meta: MockMeta, prog
     const mcq = q.parts.length === 1 && q.parts[0].kind === 'mcq' ? q.parts[0].answer ?? '' : '';
     w.text(String(i + 1), M.left, 9.5, f.mono);
     w.text(longSource(q.source), M.left + 70, 9.5, f.text);
-    w.text(`Q${q.number}`, M.left + 260, 9.5, f.mono);
+    w.text(`Q${q.label ?? q.number}`, M.left + 260, 9.5, f.mono);
     w.text(String(q.marks), M.left + 370, 9.5, f.mono);
     w.text(mcq, M.left + 420, 9.5, f.semi);
     w.y += 15;
@@ -492,7 +513,7 @@ export async function markScheme(questions: MockQuestion[], meta: MockMeta, prog
     w.need(80);
     if (i > 0) w.y += 12;
     w.text(`Question ${i + 1}`, M.left, 13, f.display);
-    w.text(`${longSource(q.source)}, question ${q.number} · ${q.marks} mark${q.marks === 1 ? '' : 's'}`, A4.w - M.right, 9, f.text, { right: true, grey: true, y: w.y + 3 });
+    w.text(`${longSource(q.source)}, question ${q.label ?? q.number} · ${q.marks} mark${q.marks === 1 ? '' : 's'}`, A4.w - M.right, 9, f.text, { right: true, grey: true, y: w.y + 3 });
     w.y += 20;
     for (const p of q.parts) {
       if (p.kind === 'mcq' && p.answer) { w.need(18); w.text(`Answer: ${p.answer}`, M.left, 11, f.bold); w.y += 16; }
@@ -504,6 +525,6 @@ export async function markScheme(questions: MockQuestion[], meta: MockMeta, prog
       for (const c of q.msNotes) await w.image(imgs.get(c.src)!, M.left - 10);
     }
   }
-  footers(w, `${meta.unit} mock paper: mark scheme · Edexcel IAL Arsenal`, 1, false);
+  footers(w, `${meta.name ?? `${meta.unit} mock paper`}: mark scheme · Edexcel IAL Arsenal`, 1, false);
   return doc.save();
 }

@@ -1,0 +1,77 @@
+---
+/* Question bank: every checked question of a subject, across all its units, filtered and sorted with a form or a
+   small query language (lib/papers/query.ts), shown a page at a time, and exported as a question-paper PDF and
+   a mark-scheme PDF. Nothing is searched until the Search button is pressed: the bank (/papers/<subject>/bank/
+   data.json) is fetched then, the crops only for the page being shown or the PDF being made. */
+import Base from '../../../../layouts/Base.astro';
+import '../../../../styles/papers.css';
+import QuestionBank from '../../../../components/papers/QuestionBank.svelte';
+import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { bank } from '../../../../lib/papers/bankData';
+import { KINDS } from '../../../../lib/papers/mock';
+
+export function getStaticPaths() {
+  return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+const b = bank(s.id);
+
+// what the form offers: units, years, question types and spec points that have questions, with counts
+const parts = b.questions.reduce((n, q) => n + q.parts.length, 0);
+const years = [...new Set(b.papers.map((p) => Number(p.series.slice(0, 4))))].sort();
+const kinds: Record<string, number> = {};
+const perTopic = new Map<number, number>();
+const perUnit: Record<string, number> = {};
+for (const q of b.questions) {
+  const unit = b.papers[q.p].unit;
+  perUnit[unit] = (perUnit[unit] ?? 0) + 1;
+  for (const x of q.parts) {
+    kinds[x.k] = (kinds[x.k] ?? 0) + 1;
+    for (const t of x.t) perTopic.set(t, (perTopic.get(t) ?? 0) + 1);
+  }
+}
+const units = b.units.map((u) => ({ ...u, questions: perUnit[u.code] ?? 0 }));
+const topicUnits = [...new Set(b.topics.map((t) => t.unit))].map((code) => ({
+  code,
+  title: PAPER_SUBJECTS.find((x) => x.id === s.id)!.units.find((u) => u.code === code)?.title ?? code,
+  groups: b.groups.filter((g) => g.unit === code).map((g) => ({
+    id: g.id, title: g.title,
+    points: b.topics.map((t, i) => ({ t, i })).filter(({ t, i }) => t.group === g.id && t.unit === code && perTopic.has(i))
+      .map(({ t, i }) => ({ id: t.id, short: t.short, text: t.text, n: perTopic.get(i)! })),
+  })).filter((g) => g.points.length),
+})).filter((u) => u.groups.length);
+const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: kinds[k.kind] }));
+---
+<Base
+  title={`${s.name} question bank`}
+  description={`Search every checked Edexcel IAL ${s.name} past-paper question by unit, year, topic, type and marks, sort them, and print them as PDFs with mark schemes.`}
+  tab="papers"
+  status={{ label: `${s.name} question bank`, hint: b.questions.length ? 'Set your filters, then press Search.' : 'The bank fills as papers are checked.' }}
+  stats={[{ label: 'Questions', value: b.questions.length }, { label: 'Parts', value: parts }, { label: 'Papers', value: b.papers.length }]}
+>
+  <section style={`--hue:var(${s.hue})`}>
+    <div class="section-h">
+      <div>
+        <h2><span class="d">Q</span>uestion bank</h2>
+        <p>Every checked {s.name} question from every unit, filtered and sorted the way you want, a page at a time,
+          and printable as a question paper and a mark scheme.</p>
+      </div>
+      <div class="ctas"><a class="btn" href={`/papers/${s.id}/`}>Papers by year</a><a class="btn" href={`/papers/${s.id}/topics/`}>Practice by topic</a><a class="btn" href={`/papers/${s.id}/mock/`}>Mock paper</a></div>
+    </div>
+    {b.questions.length === 0 ? (
+      <div class="panel empty-state rise">
+        <h3>No {s.name} questions yet</h3>
+        <p>The bank fills as {s.name} papers are split into questions and checked.</p>
+      </div>
+    ) : (
+      <QuestionBank client:load subject={s.id} subjectName={s.name} units={units} years={years}
+        kinds={kindChoices} topicUnits={topicUnits} total={b.questions.length} />
+    )}
+    <p class="credit-note panel mock-credit">
+      The questions and mark schemes are © Pearson Education Ltd, shared for free by{' '}
+      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
+      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Every question is shown with the
+      paper it came from.
+    </p>
+  </section>
+</Base>

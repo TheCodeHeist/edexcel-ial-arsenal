@@ -24,6 +24,8 @@ export interface MockQuestion {
   slug: string;             // its paper page, 'wph14_2023_06'
   source: string;           // 'WPH14 Jun 2023'
   number: number;
+  /** the original label when the item is one part of a question ('13(b)(ii)'), for the question bank */
+  label?: string;
   marks: number;
   stem: MockCrop[];
   parts: MockPart[];
