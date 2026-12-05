@@ -9,6 +9,7 @@ import type { Crop } from '../../../../lib/papers/types';
 import { cropUrl } from '../../../../lib/papers/crops';
 import { partContext } from '../../../../lib/kernel/context';
 import { topicList, partsByTopic, seriesName, paperSlug, topicIndex, questionNote, type TaggedPart } from '../../../../lib/papers/registry';
+import TypeFilter from '../../../../components/papers/TypeFilter.astro';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.flatMap((s) => {
@@ -32,6 +33,8 @@ const marks = items.reduce((n, x) => n + x.part.marks, 0);
 const papers = new Set(items.map((x) => x.paper.id)).size;
 const allChecked = items.every((x) => x.part.tagStatus === 'audited' || x.part.tagStatus === 'reviewed');
 
+const kindCounts: Record<string, number> = {};
+for (const x of items) kindCounts[x.part.kind] = (kindCounts[x.part.kind] ?? 0) + 1;
 const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
 /* The lead-in a part needs: its question's opening (if the part isn't the whole question) and its own intro. */
 const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])];
@@ -55,9 +58,11 @@ const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])]
       newest first. Topics were suggested by an AI reader{allChecked ? ' and checked a second time, spec point by spec point' : ' and are being checked'}.</p>
   </header>
 
+  <TypeFilter counts={kindCounts} noun={['part', 'parts']} />
+
   <ol class="questions">
     {items.map((x) => (
-      <li class="qcard panel">
+      <li class="qcard panel" data-kinds={x.part.kind}>
         <div class="qhead">
           <h3><a href={`/papers/${s.id}/${paperSlug(x.paper)}/#q${x.question.number}`}>{x.paper.unit} {seriesName(x.paper, true)} · {x.part.label}</a></h3>
           <span class="marks">{x.part.marks} mark{x.part.marks === 1 ? '' : 's'}</span>

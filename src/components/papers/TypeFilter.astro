@@ -1,0 +1,70 @@
+---
+/* Show only the questions (or parts) with at least one part of the chosen types: multiple choice, short answer,
+   calculation, diagram/graph, extended. Filters the elements carrying data-kinds="mcq short …" on the page:
+   the question cards and the jump pills. The choice is remembered in this browser, so practising one type
+   carries on from paper to paper; it says so on the page and one click clears it. */
+import { KINDS } from '../../lib/papers/mock';
+import type { PartKind } from '../../lib/papers/types';
+
+interface Props {
+  /** how many cards have at least one part of each kind */
+  counts: Partial<Record<PartKind, number>>;
+  /** what a card is, for the 'showing 3 of 20 questions' line */
+  noun: [string, string];
+}
+const { counts, noun } = Astro.props;
+const choices = KINDS.filter((k) => counts[k.kind]);
+---
+{choices.length > 1 && (
+  <div class="type-filter" data-type-filter data-noun={noun[0]} data-nouns={noun[1]}>
+    <div class="frow" role="group" aria-label="Question types">
+      <b>Types</b>
+      {choices.map((k) => (
+        <button type="button" class="fchip" data-kind={k.kind} aria-pressed="false">
+          {k.label} <small>{counts[k.kind]}</small>
+        </button>
+      ))}
+    </div>
+    <p class="type-filter-status" aria-live="polite" hidden>
+      <span data-status></span> <button type="button" class="linkish" data-clear>Show all</button>
+    </p>
+  </div>
+)}
+
+<script>
+  const KEY = 'arsenal.papers.types';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-type-filter]')) {
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('button[data-kind]')];
+    const status = root.querySelector<HTMLElement>('.type-filter-status')!;
+    const text = root.querySelector<HTMLElement>('[data-status]')!;
+    const offered = new Set(chips.map((c) => c.dataset.kind!));
+    let chosen = new Set<string>();
+    try {
+      chosen = new Set((JSON.parse(localStorage.getItem(KEY) ?? '[]') as string[]).filter((k) => offered.has(k)));
+    } catch { /* no storage: start with every type */ }
+
+    const apply = () => {
+      for (const c of chips) c.setAttribute('aria-pressed', String(chosen.has(c.dataset.kind!)));
+      const cards = document.querySelectorAll<HTMLElement>('.qcard[data-kinds]');
+      let shown = 0;
+      for (const el of document.querySelectorAll<HTMLElement>('[data-kinds]')) {
+        const ok = !chosen.size || el.dataset.kinds!.split(' ').some((k) => chosen.has(k));
+        el.hidden = !ok;
+        if (ok && el.classList.contains('qcard')) shown++;
+      }
+      status.hidden = !chosen.size;
+      const n = cards.length;
+      text.textContent = `Showing ${shown} of ${n} ${n === 1 ? root.dataset.noun : root.dataset.nouns}.`;
+    };
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify([...chosen])); } catch { /* the filter still works for this page */ }
+    };
+    for (const c of chips) c.addEventListener('click', () => {
+      const k = c.dataset.kind!;
+      if (chosen.has(k)) chosen.delete(k); else chosen.add(k);
+      save(); apply();
+    });
+    root.querySelector('[data-clear]')!.addEventListener('click', () => { chosen.clear(); save(); apply(); });
+    apply();
+  }
+</script>

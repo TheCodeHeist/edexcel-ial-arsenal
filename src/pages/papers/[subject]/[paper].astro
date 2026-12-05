@@ -8,6 +8,8 @@ import type { Crop, Paper, Question } from '../../../lib/papers/types';
 import { cropUrl } from '../../../lib/papers/crops';
 import { questionContext } from '../../../lib/kernel/context';
 import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, topicIndex, safeUrl, notesFor, questionNote } from '../../../lib/papers/registry';
+import TypeFilter from '../../../components/papers/TypeFilter.astro';
+import PaperExplorer from '../../../components/papers/PaperExplorer.svelte';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
@@ -19,10 +21,22 @@ const topics = topicIndex(p.subject);
 const shown = p.questions.filter(isPublished).length;
 const notes = notesFor(p);
 
-const siblings = papersForUnit(p.subject, p.unit);
-const at = siblings.findIndex((x) => x.id === p.id);
-const prev = siblings[at - 1], next = siblings[at + 1];
-const href = (x: Paper) => `/papers/${s.id}/${paperSlug(x)}/`;
+/* the paper browser: every unit with papers, its years newest first, each year's series in order */
+const month = (x: Paper) => seriesName(x, true).split(' ')[0] + (x.variant ? ` (${x.variant})` : '');
+const browse = s.units.map((u) => {
+  const ps = papersForUnit(s.id, u.code);
+  const years = [...new Set(ps.map((x) => x.series.slice(0, 4)))].sort().reverse();
+  return { code: u.code, badge: u.badge, title: u.title, years: years.map((y) => ({
+    year: y,
+    papers: ps.filter((x) => x.series.startsWith(y)).map((x) => ({ slug: paperSlug(x), label: month(x),
+      shown: x.questions.filter(isPublished).length, total: x.questions.length, ...(x.id === p.id ? { current: true } : {}) })),
+  })) };
+}).filter((u) => u.years.length);
+
+/* the question-type filter: each card's kinds, and how many cards have each */
+const kindsOf = (q: Question) => [...new Set(q.parts.map((x) => x.kind))];
+const kindCounts: Record<string, number> = {};
+for (const q of p.questions) for (const k of kindsOf(q)) kindCounts[k] = (kindCounts[k] ?? 0) + 1;
 
 /* Crops are 150 dpi; at 96 px per inch they come out the size of the printed page. */
 const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
@@ -39,8 +53,8 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
   <nav class="paper-nav" aria-label="Papers">
     <a class="btn" href={`/papers/${s.id}/`}>All {s.name} papers</a>
     <span class="spacer"></span>
-    {prev && <a class="btn" href={href(prev)} rel="prev">← {seriesName(prev, true)}</a>}
-    {next && <a class="btn" href={href(next)} rel="next">{seriesName(next, true)} →</a>}
+    <PaperExplorer client:idle subject={s.id} subjectName={s.name} units={browse} currentUnit={p.unit}
+      currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} />
   </nav>
 
   <header class="panel paper-head rise">
@@ -61,11 +75,13 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
     )}
   </header>
 
+  <TypeFilter counts={kindCounts} noun={['question', 'questions']} />
+
   <nav class="q-jump" aria-label="Jump to question">
     <span class="q-jump-lbl">Jump</span>
     <div class="q-jump-list">
       {p.questions.map((q) => (
-        <a class={`q-jump-pill${isPublished(q) ? '' : ' pending'}`} href={`#q${q.number}`}>
+        <a class={`q-jump-pill${isPublished(q) ? '' : ' pending'}`} href={`#q${q.number}`} data-kinds={kindsOf(q).join(' ')}>
           Q{q.number}<small>{q.marks}m</small>
         </a>
       ))}
@@ -74,7 +90,7 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
 
   <ol class="questions">
     {p.questions.map((q) => (
-      <li class="qcard panel" id={`q${q.number}`}>
+      <li class="qcard panel" id={`q${q.number}`} data-kinds={kindsOf(q).join(' ')}>
         <div class="qhead">
           <h3><a href={`#q${q.number}`}>Question {q.number}</a></h3>
           <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
@@ -122,7 +138,6 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
   <nav class="paper-nav bottom" aria-label="Papers">
     <a class="btn" href={`/papers/${s.id}/`}>All {s.name} papers</a>
     <span class="spacer"></span>
-    {prev && <a class="btn" href={href(prev)} rel="prev">← {seriesName(prev, true)}</a>}
-    {next && <a class="btn" href={href(next)} rel="next">{seriesName(next, true)} →</a>}
+    <button type="button" class="btn" onclick="window.dispatchEvent(new Event('papers:browse'))">Browse papers</button>
   </nav>
 </Base>
