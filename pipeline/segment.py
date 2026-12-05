@@ -191,6 +191,18 @@ def read_lines(doc, first=0):
     return lines
 
 
+def cross_reference(rest):
+    """A wrapped line that starts with a label but goes on in lower case is the end of a sentence pointing at
+    another part ('… using your answer to' / '(c) (ii) and the relevant half-equations'), not a new label."""
+    m = PART.match(rest) or SUBPART.match(rest)
+    if not m:
+        return False
+    after = rest[m.end():].lstrip()
+    if m2 := SUBPART.match(after):
+        after = after[m2.end():].lstrip()
+    return bool(re.match(r"(and|or|to|in|with|from|above|below|as|of|is|are)\b|[,.;)]", after))
+
+
 def outline(lines):
     """Build the question tree from the labelled lines.
 
@@ -213,7 +225,7 @@ def outline(lines):
             rest = t[m.end():].lstrip()
         if q is None:
             continue                                  # cover page, instructions
-        if line.x0 < 100 or at_question:
+        if (line.x0 < 100 or at_question) and not cross_reference(rest):
             # roman sub-part of the current part ('(i)' straight after part (h) is the letter i: a new part)
             if not at_question and part is not None and (m := SUBPART.match(rest)) \
                     and not (m[2] == "i" and part.label.endswith("(h)") and not part.children):
@@ -461,6 +473,9 @@ def check(questions):
         if q.total is None:
             problems.append(f"question {q.label}: no '(Total for Question …)' line")
             continue
+        labels = [leaf.label for leaf in leaves(q)]
+        if dup := sorted({l for l in labels if labels.count(l) > 1}):
+            problems.append(f"question {q.label}: label {', '.join(dup)} appears twice")
         got = sum(leaf.marks for leaf in leaves(q))
         # A question with no parts may print no '(n)' of its own (every MCQ; some 6-mark questions):
         # then its total is its mark.
@@ -579,7 +594,18 @@ def answer_book(doc):
         return {}, []
     items = [it for it in content_items(doc, lines) if it.page >= first]
     regions(qs, items, doc, rubric_items(lines))
-    return {leaf.label: leaf for q in qs for leaf in leaves(q)}, items
+    book = {leaf.label: leaf for q in qs for leaf in leaves(q)}
+    order = [leaf for q in qs for leaf in leaves(q)]
+    for leaf, nxt in zip(order, order[1:] + [None]):
+        # a start printed on the answer line for the student to carry on ('Cr  [Ar] ..........'). The answer
+        # lines are trimmed from the band, so look down to where the next part starts.
+        page, y0, _ = leaf.bands[-1] if leaf.bands else (None, 0, 0)
+        end = nxt.bands[0][1] if nxt is not None and nxt.bands and nxt.bands[0][0] == page else 1e9
+        leaf.prefilled = any(re.search(r"[A-Za-z\[]", l.text.split("..")[0]) and ANSWER_LINE.search(l.text)
+                             and not PART.match(l.text.lstrip()) and not SUBPART.match(l.text.lstrip())
+                             and not NOT_CONTENT.match(l.text)
+                             for l in lines if l.page == page and y0 <= l.y0 < end)
+    return book, items
 
 
 def printed_in(node, items):
@@ -587,7 +613,8 @@ def printed_in(node, items):
     inside = [it for page, y0, y1 in node.bands for it in items
               if it.page == page and y0 <= (it.y0 + it.y1) / 2 <= y1]
     rows = {(it.page, round(it.y0)) for it in inside if it.kind == "text"}      # beyond the label and '(n)' lines
-    return any(it.kind != "text" for it in inside) or len(rows) > 2 or sum(y1 - y0 for _, y0, y1 in node.bands) > 60
+    return (any(it.kind != "text" for it in inside) or len(rows) > 2 or sum(y1 - y0 for _, y0, y1 in node.bands) > 60
+            or getattr(node, "prefilled", False))
 
 
 def text_of(node, lines):

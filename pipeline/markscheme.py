@@ -32,7 +32,7 @@ LABEL = re.compile(r"^\*?(\d{1,2})\s*(?:\(?([a-h])\)?)?\s*(?:\(?(i|ii|iii|iv|v|v
 # The same label with the start of its answer on the same line: '18(b)(iii) Shorter wire gives…'
 LABEL_LEAD = re.compile(r"^\*?(\d{1,2})\s*(?:\(([a-h])\))?\s*(?:\((i|ii|iii|iv|v|vi)\))?\*?(?=\s+\S)")
 TOTAL_ROW = re.compile(r"^\(?Total for (question|section|paper)", re.I)
-HEADING_WORDS = re.compile(r"^(Question|Number|Question Number|Answers?|Acceptable( Answers?)?|Additional( Guidance)?|Guidance|Mark|Marks)$", re.I)
+HEADING_WORDS = re.compile(r"^(Question|Number|Question Number|Answers?|Acceptable( Answers?)?|Additional( Guidance)?|Guidance|Mark|Marks|Mar|k)$", re.I)   # "Mar" + "k": Mark wrapped in its cell
 NEXT_NOTE = re.compile(r"^.{0,80}\bin question \d{1,2}\.?$", re.I)
 # The wordings Pearson has used: 'The only correct answer is B', 'The only correct answer D because…',
 # 'D is the correct answer (as …)', 'B is the only correct answer'. 'A is not the correct answer' never matches.
@@ -95,6 +95,20 @@ def rules(page):
     return ys, left, right
 
 
+def pictures(page):
+    """(top, bottom) of what is drawn on the page but isn't ruling: images, and paths with curves or slanted
+    lines (a skeletal formula, a curly arrow). Table borders and cell boxes are straight and level or upright."""
+    m = page.rotation_matrix
+    out = [(r.y0, r.y1) for r in (pymupdf.Rect(i["bbox"]) * m for i in page.get_image_info())
+           if r.width > 20 and r.height > 10]
+    for d in page.get_drawings():
+        if any(it[0] == "c" or (it[0] == "l" and abs(it[1].x - it[2].x) > 1 and abs(it[1].y - it[2].y) > 1)
+               for it in d["items"]):
+            r = d["rect"] * m
+            out.append((r.y0, r.y1))
+    return out
+
+
 def tinted(page):
     """Rectangles filled with a colour (not white or grey). Some mark schemes (WPH14 Jan 2026 A) reprint each
     part's question on a lavender tint between the answer rows; grey fills are headers and totals, everywhere."""
@@ -138,6 +152,7 @@ def split(doc, paper_id=None):
         tops = {}
         texts = page_texts(page, tops)
         tints = tinted(page)
+        ink = pictures(page)
         label_x = left + 0.12 * (right - left)          # the Question Number column
         for y0, y1 in zip(ys, ys[1:]):
             row = Row(pno, y0, y1, left, right)
@@ -148,6 +163,11 @@ def split(doc, paper_id=None):
             if re.search(r"\bQuestion\b", words) and re.search(r"\bAnswers?\b", words) and not any(
                     LABEL.match(t[2]) for t in firsts):
                 row.kind = "header"
+            elif not row.texts and any(a < y1 - 2 and b > y0 + 2 for a, b in ink) and not any(
+                    r.y0 < y1 - 2 and r.y1 > y0 + 2 for r in tints):   # (a 2026 A paper's reprinted question is on a tint)
+                # no words but a picture: an example table printed as an image, a drawn structure, under the
+                # rows of text of the answer above. It continues that answer.
+                row.kind = "body"
             elif not row.texts or all(HEADING_WORDS.match(t[2]) for t in row.texts):
                 # empty slivers and leftovers of the header cell (its shading adds ruled lines inside it,
                 # e.g. a slice holding just 'Number')
@@ -188,6 +208,14 @@ def split(doc, paper_id=None):
                     and min(tops[t] for t in row.texts) < row.y0 - 1):
                 row.y0 = above.y0
             rows.append(row)
+        # A thin picture strip of its own that runs straight into the next labelled row is that part's question
+        # reprinted as an image (WPH12 June 2026 A), not the end of the answer above (a graph is tall, or carries
+        # on from the row above).
+        page_rows = [r for r in rows if r.page == pno]
+        for r, nxt in zip(page_rows, page_rows[1:]):
+            if (r.kind == "body" and not r.texts and nxt.label and r.y1 - r.y0 < 60
+                    and all(a >= r.y0 - 2 for a, b in ink if a < r.y1 - 2 and b > r.y0 + 2)):
+                r.kind = "header"
         spills(rows, pno, label_x)
     return rows
 
