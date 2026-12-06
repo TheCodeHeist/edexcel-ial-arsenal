@@ -53,7 +53,8 @@ HEADER_Y = 40       # nothing but furniture above this
 # '13\t In…', '13 In…', '1:\t A cube…', or the number alone on its line; see outline()
 # '15 2.95 g of ethanoic acid is…': a question may open with a quantity (WCH14 Jan 2021)
 Q_START = re.compile(r"^(\*?)(\d{1,2}):?(?:\t|\s+(?=[A-Z(*]|\d[\d.,]*\s*[a-zA-Z%])|$)")
-PART = re.compile(r"^(\*?)\(([a-h])\)(?=\s|$)")         # '*(b)' is an extended-writing part
+PART = re.compile(r"^(\*?)\(([a-hjk])\)(?=\s|$)")       # '*(b)' is an extended-writing part; (i) see LETTER_I
+LETTER_I = re.compile(r"^(\*?)\((i)\)(?=\s|$)")         # part (i), only straight after a part (h) with no sub-parts
 SUBPART = re.compile(r"^(\*?)\((i|ii|iii|iv|v|vi|vii|viii|ix|x)\)(?=\s|$)")
 MARK = re.compile(r"^\((\d{1,2})\)$")
 TOTAL = re.compile(r"^\(?Total (?:for )?Question \*?(\d{1,2})\s*=\s*(\d{1,2}) marks?\)")   # '*15' in some A papers; WCH12 Oct 2019 spaces '7  =  1'; WCH11 Jan 2026 A drops the '('
@@ -242,7 +243,8 @@ def outline(lines):
                     and not (m[2] == "i" and part.label.endswith("(h)") and not part.children):
                 part.children.append(Node(f"{part.label}({m[2]})", 2, line, extended=bool(m[1])))
                 continue
-            if m := PART.match(rest):
+            if m := PART.match(rest) or (part is not None and part.label.endswith("(h)") and not part.children
+                                         and LETTER_I.match(rest)):   # WCH13 Jun 2024 2(h), 2(i), 2(j)
                 label = f"{q.label}({m[2]})"
                 if part is None or part.label != label:   # a repeated '(a)' before '(ii)' is the same part
                     part = Node(label, 1, line, extended=bool(m[1]))

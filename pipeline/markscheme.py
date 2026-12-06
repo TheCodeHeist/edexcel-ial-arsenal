@@ -28,9 +28,9 @@ FIXES = Path(__file__).resolve().parent.parent / "registry" / "label-fixes.json"
 
 # '13(b)(i)', '13 (b) (i)', '*15', and the bracketless '12ai', '14cii', '11a' some years use.
 # A letter (a–h) always comes before a roman numeral, so '12ai' is (a)(i), never part (ai).
-LABEL = re.compile(r"^\*?(\d{1,2})\s*(?:\(?([a-h])\)?)?\s*(?:\(?(i|ii|iii|iv|v|vi|vii|viii|ix|x)\)?)?\*?$")
+LABEL = re.compile(r"^\*?(\d{1,2})\s*(?:\(?([a-hjk])\)?)?\s*(?:\(?(i|ii|iii|iv|v|vi|vii|viii|ix|x)\)?)?\*?$")
 # The same label with the start of its answer on the same line: '18(b)(iii) Shorter wire gives…'
-LABEL_LEAD = re.compile(r"^\*?(\d{1,2})\s*(?:\(([a-h])\))?\s*(?:\((i|ii|iii|iv|v|vi|vii|viii|ix|x)\))?\*?(?=\s+\S)")
+LABEL_LEAD = re.compile(r"^\*?(\d{1,2})\s*(?:\(([a-hjk])\))?\s*(?:\((i|ii|iii|iv|v|vi|vii|viii|ix|x)\))?\*?(?=\s+\S)")
 TOTAL_ROW = re.compile(r"^\(?Total for (question|section|paper)", re.I)
 HEADING_WORDS = re.compile(r"^(Question|Number|Question Number|Answers?|Acceptable( Answers?)?|Additional( Guidance)?|Guidance|Mark|Marks|Mar|k)$", re.I)   # "Mar" + "k": Mark wrapped in its cell
 NEXT_NOTE = re.compile(r"^.{0,80}\bin question \d{1,2}\.?$", re.I)
@@ -192,7 +192,7 @@ def split(doc, paper_id=None):
                         break
                     text = re.sub(r"\(\s*([a-z]+)\s*\)", r"(\1)", t[2])   # '17(b)( i)' -> '17(b)(i)'
                     # a label wrapped in its narrow cell: '15(b)' then '(ii)' on the next line
-                    if i + 1 < len(firsts) and re.fullmatch(r"\((?:[a-h]|i|ii|iii|iv|v|vi|vii|viii|ix|x)\)", firsts[i + 1][2]):
+                    if i + 1 < len(firsts) and re.fullmatch(r"\((?:[a-hjk]|i|ii|iii|iv|v|vi|vii|viii|ix|x)\)", firsts[i + 1][2]):
                         text += firsts[i + 1][2]
                     if m := LABEL.match(text) or LABEL_LEAD.match(text):
                         row.label = norm(m)
@@ -273,7 +273,7 @@ ROMAN = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
 
 def order(label):
     """'13(b)(ii)' -> (13, 2, 2): labels sort in the order they're printed."""
-    m = re.fullmatch(r"(\d+)(?:\(([a-h])\))?(?:\(([ivx]+)\))?", label)
+    m = re.fullmatch(r"(\d+)(?:\(([a-hjk])\))?(?:\(([ivx]+)\))?", label)
     return int(m[1]), (ord(m[2]) - 96) if m[2] else 0, ROMAN.index(m[3]) if m[3] else 0
 
 
@@ -289,8 +289,11 @@ def by_label(rows):
         # Labels are printed in order: a real one comes after the last, and belongs to this question or the
         # next. Anything else in the first column ('27', a '19' from a nuclear equation inside 19(a)(i), a
         # value starting an answer line) is text in a continuing row.
-        if row.label and last < order(row.label) and order(row.label)[0] <= last[0] + 1:
-            current, last = row.label, order(row.label)
+        at = order(row.label) if row.label else None
+        if at and at[1:] == (0, ROMAN.index("i")) and last[:2] == (at[0], 8):
+            at = (at[0], 9, 0)              # '2(i)' straight after '2(h)' is part (i), not roman i (WCH13 Jun 2024)
+        if at and last < at and at[0] <= last[0] + 1:
+            current, last = row.label, at
         if current is None or row.kind == "restated":
             continue                        # before the first question (cover, notes); a reprinted question
         out.setdefault(current, []).append(row)
