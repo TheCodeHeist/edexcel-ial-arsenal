@@ -649,7 +649,12 @@ def refers_to_answer_book(text):
     """Does the part send the student to something printed in the Answer Book ('Complete the table in the Answer
     Book', 'on the grid in the Answer Book')? The rubric ('Answer ALL questions in the Answer Book') doesn't."""
     return any(not re.match(r"(SECTION [A-D]\s+)?(Answer|Write)\b", m.group(0).strip(), re.I)
-               for m in AB_REF.finditer(text))
+               for m in AB_REF.finditer(text)) or bool(COMPLETE_REF.search(text))
+
+
+# 'Complete the dot-and-cross diagram …' with no mention of the Answer Book, which prints the diagram to complete
+# (WCH12 Oct 2025 A 21(a)(i)); only used when the part's Answer Book space really prints something (printed_in)
+COMPLETE_REF = re.compile(r"\bComplete the\b[^.]{0,40}?\b(diagram|table|cycle|equation|graph|structure|formula)s?\b")
 
 
 def answer_book(doc):

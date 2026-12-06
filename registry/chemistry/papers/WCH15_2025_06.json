@@ -68,7 +68,7 @@
        }
       }
      ],
-     "text": "1: Which reaction is thermodynamically feasible under standard conditions? Use your Data Booklet. A Ag 3+ → Ag + + V 2+ + V B Cu + + V 3+ → Cu 2+ + V 2+ C Fe 2+ + V 3+ → Fe 3+ + V 2+ D Zn 3+ → Zn 2+ + 2V 2+ + 2V",
+     "text": "1: Which reaction is thermodynamically feasible under standard conditions? Use your Data Booklet. A Ag + V 3+ → Ag + + V 2+ B Cu + + V 3+ → Cu 2+ + V 2+ C Fe 2+ + V 3+ → Fe 3+ + V 2+ D Zn + 2V 3+ → Zn 2+ + 2V 2+",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -173,7 +173,7 @@
        }
       }
      ],
-     "text": "−3, of the Fe 2+ ions in the solution? (b) What is the concentration, in mol dm (1) A 1.90 × 10 −1 B 7.58 × 10 −3 C 4.74 × 10 −3 D 1.90 × 10 −4",
+     "text": "(b) What is the concentration, in mol dm −3, of the Fe 2+ ions in the solution? (1) A 1.90 × 10 −1 B 7.58 × 10 −3 C 4.74 × 10 −3 D 1.90 × 10 −4",
      "answerRead": "A",
      "kindGuessed": "mcq"
     },
@@ -214,7 +214,7 @@
        }
       }
      ],
-     "text": "3? (c) What is the percentage error in a single titre of 18.95 cm (1) 3] [The uncertainty in a single burette reading is ±0.05 cm A ± 0.20% B ± 0.26% C ± 0.40% D ± 0.53%",
+     "text": "(c) What is the percentage error in a single titre of 18.95 cm 3? (1) [The uncertainty in a single burette reading is ±0.05 cm 3] A ± 0.20% B ± 0.26% C ± 0.40% D ± 0.53%",
      "answerRead": "D",
      "kindGuessed": "mcq"
     },
@@ -261,11 +261,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "human",
-   "risks": [
-    "2(b): text doesn't start at its label",
-    "2(c): text doesn't start at its label"
-   ]
+   "check": "human"
   },
   {
    "id": "WCH15_2025_06_q3",
@@ -310,7 +306,7 @@
        }
       }
      ],
-     "text": "3: Which reaction occurs at an electrode in a hydrogen-oxygen fuel cell? A O2(g) + 2H2(g) → 2H2O(l) B O2(g) + 2H2O(l) + 4e − → 4OH −(aq) C +(aq) + 4OH −(aq) → 4H2O(l) 4H D −(aq) → 2H2(g) + 1½O2(g) + 2e − H2O(l) + 2OH",
+     "text": "3: Which reaction occurs at an electrode in a hydrogen-oxygen fuel cell? A O2(g) + 2H2(g) → 2H2O(l) B O2(g) + 2H2O(l) + 4e − → 4OH −(aq) C 4H +(aq) + 4OH −(aq) → 4H2O(l) D H2O(l) + 2OH −(aq) → 2H2(g) + 1½O2(g) + 2e −",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -968,7 +964,7 @@
        }
       }
      ],
-     "text": "13C NMR spectrum of 2,2-dimethylpropane? (a) How many peaks are there in the (1) A one B two C three D five",
+     "text": "(a) How many peaks are there in the 13C NMR spectrum of 2,2-dimethylpropane? (1) A one B two C three D five",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -1150,7 +1146,7 @@
        }
       }
      ],
-     "text": "(c) The electrode system for the titanium ions is shown. 3+(aq) + e –  Ti 2+(aq) Ti Ed = −0.37 V Calculate the Ed cell value. Use your Data Booklet. (2)",
+     "text": "(c) The electrode system for the titanium ions is shown. Ti 3+(aq) + e –  Ti 2+(aq) Ed = −0.37 V Calculate the Ed cell value. Use your Data Booklet. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1572,7 +1568,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the mean carbon-carbon bond enthalpy in benzene, using your completed cycle and the data shown. (2) C6H6(l) Δ f H = +49.0 kJ mol –1 C(s) → C(g) ΔatH = +715 kJ mol –1 H2(g) → 2H(g) ΔatH = +436 kJ mol –1 C6H6(l) → C6H6(g) Δ r H = +31 kJ mol –1 –1 Bond enthalpy C H = +413 kJ mol",
+     "text": "(ii) Calculate the mean carbon-carbon bond enthalpy in benzene, using your completed cycle and the data shown. (2) C6H6(l) Δ f H = +49.0 kJ mol –1 C(s) → C(g) ΔatH = +715 kJ mol –1 H2(g) → 2H(g) ΔatH = +436 kJ mol –1 C6H6(l) → C6H6(g) Δ r H = +31 kJ mol –1 Bond enthalpy C H = +413 kJ mol –1",
      "kindGuessed": "calc"
     },
     {
@@ -2183,13 +2179,13 @@
       {
        "src": "chemistry/WCH15_2025_06/q18_b_ms.webp",
        "w": 1651,
-       "h": 347,
+       "h": 579,
        "region": {
         "page": 25,
         "x0": 49.9,
         "y0": 318.0,
         "x1": 1297.5,
-        "y1": 484.0
+        "y1": 620.3
        }
       }
      ],
@@ -2795,7 +2791,7 @@
        }
       }
      ],
-     "text": "(ii) Complete the reaction mechanism to form 5-nitrosalicylic acid, naming the reaction mechanism. (5) O OH OH + NO2",
+     "text": "(ii) Complete the reaction mechanism to form 5-nitrosalicylic acid, naming the reaction mechanism. (5) O OH OH NO2 +",
      "kindGuessed": "short"
     },
     {
@@ -2889,7 +2885,7 @@
        }
       }
      ],
-     "text": "3 of water. (e) 5-Nitrosalicylic acid has a solubility of 1 g in 1475 cm –3. Calculate the concentration of a saturated solution in mol dm (2) [5-nitrosalicylic acid Mr = 183]",
+     "text": "(e) 5-Nitrosalicylic acid has a solubility of 1 g in 1475 cm 3 of water. Calculate the concentration of a saturated solution in mol dm –3. (2) [5-nitrosalicylic acid Mr = 183]",
      "kindGuessed": "calc"
     }
    ],
@@ -2897,8 +2893,7 @@
    "risks": [
     "20(d)(iii): text cut by a crop edge",
     "20(d)(ii): text after the marks",
-    "20(e): text after the marks",
-    "20(e): text doesn't start at its label"
+    "20(e): text after the marks"
    ]
   }
  ]

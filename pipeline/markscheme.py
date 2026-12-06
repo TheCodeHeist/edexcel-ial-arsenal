@@ -219,6 +219,19 @@ def split(doc, paper_id=None):
             if (r.kind == "body" and not r.texts and nxt.label and r.y1 - r.y0 < 60
                     and all(a >= r.y0 - 2 for a, b in ink if a < r.y1 - 2 and b > r.y0 + 2)):
                 r.kind = "header"
+        # An empty sliver just above the next table's header is that header's top, whatever large picture
+        # (a graph further down) it happens to overlap (WCH12 June 2024: 16(b)(iii) took the top of page 15)
+        if len(page_rows) > 1:
+            r, nxt = page_rows[0], page_rows[1]
+            if r.kind == "body" and not r.texts and not r.label and nxt.kind == "header" and r.y1 - r.y0 < 12:
+                r.kind = "header"
+        # Pictures below the page's last rule continue the last row: a page that is only a heading and its
+        # example diagram, with no table around them (WCH12 Jan 2021 'Example of diagram for Q20bii')
+        last = page_rows[-1] if page_rows else None
+        if last is not None and last.kind == "body":
+            for a, b in sorted(ink):
+                if last.y1 - 2 <= a <= last.y1 + 40 and b > last.y1:
+                    last.y1 = b + 2
         spills(rows, pno, label_x)
     return rows
 
