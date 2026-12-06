@@ -167,6 +167,16 @@
     <path d="M28 -44 V-12 M36 -44 V-12 M26 -20 H38" stroke="var(--ink)" stroke-opacity=".65" stroke-width="2" />
     <circle cx="32" cy="-2" r="2.2" fill="var(--accent)" />
     <path d="M26 8 L16 36 H48 L38 8 Z" stroke="var(--ink)" stroke-opacity=".7" stroke-width="2.2" fill="color-mix(in srgb, var(--cond) 38%, var(--surf))" />
+  {:else if name === 'mechanics'}
+    <!-- inclined plane with a pulley at the apex connecting a sliding block to a hanging mass -->
+    <polygon points="-48,38 22,38 22,-18" fill="color-mix(in srgb, var(--ink) 12%, var(--surf))" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2" />
+    <circle cx="28" cy="-24" r="6.5" fill="var(--surf)" stroke="var(--ink)" stroke-opacity=".75" stroke-width="2.2" />
+    <path d="M-12 2 L24 -28 M34 -24 V14" stroke="var(--ink)" stroke-opacity=".75" stroke-width="2" />
+    <g transform="translate(-14, 4) rotate(-38.6)">
+      <rect x="-11" y="-8" width="22" height="16" rx="2" fill="color-mix(in srgb, var(--accent) 30%, var(--surf))" stroke="var(--accent)" stroke-width="2.2" />
+    </g>
+    <rect x="26" y="14" width="16" height="18" rx="2" fill="color-mix(in srgb, var(--cond) 30%, var(--surf))" stroke="var(--cond)" stroke-width="2.2" />
+    <path d="M34 32 V48 M30 44 L34 48 L38 44" stroke="var(--redox)" stroke-width="2" />
   {:else}
     <!-- benzene hexagon -->
     <path d="M0 -40 L34.6 -20 L34.6 20 L0 40 L-34.6 20 L-34.6 -20 Z" stroke="var(--ligand)" stroke-width="3" />

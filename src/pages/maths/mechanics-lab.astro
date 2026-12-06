@@ -1,0 +1,8 @@
+---
+import Sim from '../../layouts/Sim.astro';
+import App from '../../sims/mechanics/App.svelte';
+import '../../sims/mechanics/mechanics.css';
+---
+<Sim title="Mechanics Lab" description="Interactive Edexcel IAL Mechanics M1–M3 lab: inclined planes, friction & work–energy, pulleys & connected particles, moments & ladder equilibrium, 1D/2D collisions & restitution, 2D laminas & 3D solid centres of mass, vertical/conical/banked circular motion, and elastic strings, springs & SHM.">
+  <App client:only="svelte" />
+</Sim>

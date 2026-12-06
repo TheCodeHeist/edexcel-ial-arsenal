@@ -39,6 +39,7 @@ const KEY_FOR: Record<string, string> = {
   'decision-lab': 'decision-score',
   'graph-lab': 'graph-score',
   'stats-lab': 'stats-score',
+  'mechanics-lab': 'mechanics-score',
 };
 
 export function readProgress(): ProgressSummary {

@@ -5,7 +5,7 @@ import type { SubjectId } from './subjects';
    href: a tool lives at src/pages/<subject>/<slug>.astro and is served at '/<subject>/<slug>/'. */
 
 export type ToolKind = 'Simulation' | 'Drill' | 'Reference' | 'Calculator';
-export type ToolArt = 'tube' | 'sigil' | 'wave' | 'helix' | 'hex' | 'circuit' | 'projectile' | 'star' | 'atom' | 'ripple' | 'kinetics' | 'atoms' | 'energetics' | 'fields' | 'graph' | 'network' | 'stats' | 'acidbase';
+export type ToolArt = 'tube' | 'sigil' | 'wave' | 'helix' | 'hex' | 'circuit' | 'projectile' | 'star' | 'atom' | 'ripple' | 'kinetics' | 'atoms' | 'energetics' | 'fields' | 'graph' | 'network' | 'stats' | 'acidbase' | 'mechanics';
 
 export interface Tool {
   slug: string;
@@ -200,6 +200,18 @@ export const TOOLS: Tool[] = [
     art: 'stats',
     href: '/maths/stats-lab/',
     added: '2026-11-27',
+  },
+  {
+    slug: 'mechanics-lab',
+    subject: 'maths',
+    title: 'Mechanics Lab',
+    blurb: 'Every M1–M3 topic with g = 9.8 m s⁻² and animated FBDs: inclined planes, friction & work–energy, Atwood/table/slope pulleys with slack-string motion, beam tilting & ladder equilibrium, 1D/2D collisions & wall rebounds, 2D laminas (hanging pivot & toppling) & 3D formula-book centroids, vertical/conical/banked circles, and elastic strings, springs & SHM.',
+    kind: 'Simulation',
+    units: ['WME01', 'WME02', 'WME03'],
+    topics: ['Inclined planes & friction', 'Pulleys & connected particles', 'Moments & ladders', 'Collisions & restitution', 'Centres of mass', 'Circular motion', 'Elastic strings & SHM'],
+    art: 'mechanics',
+    href: '/maths/mechanics-lab/',
+    added: '2026-12-06',
   },
 ];
 
