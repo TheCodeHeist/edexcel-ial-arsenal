@@ -223,6 +223,10 @@ def split(doc, paper_id=None):
             if (r.kind == "body" and not r.texts and nxt.label and r.y1 - r.y0 < 60
                     and all(a >= r.y0 - 2 for a, b in ink if a < r.y1 - 2 and b > r.y0 + 2)):
                 r.kind = "header"
+        # A 'Section B' heading printed between two tables is no answer content (WCH11 Oct 2019, below Q20)
+        for r in page_rows:
+            if r.kind == "body" and not r.label and r.texts and re.fullmatch(r"Section [A-D]", " ".join(t[2].strip() for t in r.texts).strip(), re.I):
+                r.kind = "header"
         # An empty sliver just above the next table's header is that header's top, whatever large picture
         # (a graph further down) it happens to overlap (WCH12 June 2024: 16(b)(iii) took the top of page 15)
         if len(page_rows) > 1:

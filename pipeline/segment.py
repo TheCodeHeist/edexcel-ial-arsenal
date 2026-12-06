@@ -483,7 +483,7 @@ def shared_leads(questions, lines, items):
                 by_number[n].lead = bands
 
 
-LEAD_HEADING = re.compile(r"^(Method|Experiment|Procedure|Stage|Part) \d+\b")
+LEAD_HEADING = re.compile(r"^((Method|Experiment|Procedure|Stage|Part) \d+\b|Data (using|for|from|on)\b)")   # WCH11 Jun 2024 19(b): 'Data using 0.5 g …' and its table
 
 
 def trailing_leads(questions, lines, items):
@@ -518,8 +518,11 @@ def trailing_leads(questions, lines, items):
                         dest.append((page, max(top, min(it.y0 for it in inside) - PAD),
                                      min(bottom, max(it.y1 for it in inside) + PAD)))
             leaf.bands = kept
+            # a sub-part's lead-in serves the rest of its part ((b)(ii)… of WCH11 Jun 2024 19, not (c)); a flat
+            # part's serves every later part (WCH16 Jan 2021 2(d)–(g))
+            parent = next((c for c in q.children if leaf in c.children), None)
             for later in order[i + 1:]:
-                if not later.children:
+                if not later.children and (parent is None or later in parent.children):
                     later.lead_in = lead
 
 
