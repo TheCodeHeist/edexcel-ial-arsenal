@@ -320,6 +320,8 @@ def content_items(doc, lines):
             x0, y0, x1, y1 = fr[pno].to_std(x0, y0, x1, y1)
             if x1 < COL_X0 + 5 or x0 > COL_X1 - 5:
                 continue                                  # 'DO NOT WRITE' margin strips
+            if x1 - x0 > 500 and y1 - y0 > 700:
+                continue                                  # a page-sized background tile (WCH12 Jun 2026 p17-19)
             items.append(Item(pno, y0, y1, "image", x0, x1))
     return items
 
