@@ -53,7 +53,7 @@ def changed_questions(paper):
         for part in (q.children or [q]):
             intro = regions(doc, part.bands) if part.children else []
             for leaf in (part.children or [part]):
-                new += regions(doc, leaf.lead_in) + intro + regions(doc, leaf.bands)
+                new += intro + regions(doc, leaf.lead_in) + regions(doc, leaf.bands)
                 ab = book.get(leaf.label)          # what the part needs from the Answer Book (segment.export)
                 if ab and S.refers_to_answer_book(S.text_of(leaf, lines)) and S.printed_in(ab, book_items):
                     new += regions(doc, ab.bands)

@@ -34,8 +34,11 @@
      "label": "1(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.16",
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q1_a_intro.webp",
@@ -85,8 +88,11 @@
      "label": "1(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.16",
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q1_a_intro.webp",
@@ -136,8 +142,11 @@
      "label": "1(a)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.16",
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q1_a_intro.webp",
@@ -187,8 +196,12 @@
      "label": "1(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.16",
+      "8.17",
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q1_b_intro.webp",
@@ -238,8 +251,11 @@
      "label": "1(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.16",
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q1_b_intro.webp",
@@ -286,7 +302,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH13_2022_10_q2",
@@ -311,8 +327,12 @@
      "label": "2(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.4",
+      "U3.18",
+      "8.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q2_a_i.webp",
@@ -348,8 +368,12 @@
      "label": "2(a)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.9",
+      "U3.18",
+      "8.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q2_a_ii.webp",
@@ -385,8 +409,12 @@
      "label": "2(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.9",
+      "1.5",
+      "8.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q2_b_intro.webp",
@@ -436,8 +464,12 @@
      "label": "2(b)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.9",
+      "1.5",
+      "8.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q2_b_intro.webp",
@@ -487,8 +519,12 @@
      "label": "2(b)(iii)",
      "marks": 4,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.9",
+      "U3.18",
+      "8.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q2_b_intro.webp",
@@ -538,8 +574,12 @@
      "label": "2(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.7",
+      "U3.13",
+      "U3.18"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q2_c_i.webp",
@@ -575,8 +615,12 @@
      "label": "2(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.13",
+      "U3.18",
+      "8.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q2_c_ii.webp",
@@ -648,9 +692,13 @@
     {
      "label": "3(a)(i)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "U3.4",
+      "U3.8",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q3_a_i.webp",
@@ -686,8 +734,12 @@
      "label": "3(a)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.5",
+      "U3.8",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q3_a_ii.webp",
@@ -723,8 +775,12 @@
      "label": "3(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.8",
+      "U3.9",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q3_b_i.webp",
@@ -760,8 +816,11 @@
      "label": "3(b)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.9",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q3_b_ii.webp",
@@ -797,8 +856,11 @@
      "label": "3(b)(iii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.9",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q3_b_iii.webp",
@@ -833,9 +895,13 @@
     {
      "label": "3(b)(iv)",
      "marks": 4,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "calc",
+     "topics": [
+      "U3.9",
+      "1.4",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q3_b_iv.webp",
@@ -871,8 +937,11 @@
      "label": "3(b)(v)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.2",
+      "1.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q3_b_v.webp",
@@ -908,8 +977,11 @@
      "label": "3(c)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.6",
+      "U3.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q3_c.webp",
@@ -944,9 +1016,12 @@
     {
      "label": "3(d)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "U3.15",
+      "4.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q3_d.webp",
@@ -979,7 +1054,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH13_2022_10_q4",
@@ -1004,8 +1079,12 @@
      "label": "4(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.17",
+      "10.18",
+      "10.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q4_a.webp",
@@ -1040,9 +1119,13 @@
     {
      "label": "4(b)",
      "marks": 4,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "U3.13",
+      "U3.19",
+      "10.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH13_2022_10/q4_b.webp",
@@ -1078,8 +1161,12 @@
      "label": "4(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.15",
+      "4.3",
+      "10.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q4_c_intro.webp",
@@ -1129,8 +1216,12 @@
      "label": "4(c)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.2",
+      "10.16",
+      "10.18"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q4_c_intro.webp",
@@ -1180,8 +1271,12 @@
      "label": "4(c)(iii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.2",
+      "10.18",
+      "10.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q4_c_intro.webp",
@@ -1231,8 +1326,12 @@
      "label": "4(c)(iv)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.17",
+      "10.20",
+      "10.23"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH13_2022_10/q4_c_intro.webp",
@@ -1279,7 +1378,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   }
  ]
 }

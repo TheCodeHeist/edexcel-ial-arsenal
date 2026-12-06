@@ -485,7 +485,7 @@ def shared_leads(questions, lines, items):
                 by_number[n].lead = bands
 
 
-LEAD_HEADING = re.compile(r"^((Method|Experiment|Procedure|Stage|Part) \d+\b|Data (using|for|from|on)\b)")   # WCH11 Jun 2024 19(b): 'Data using 0.5 g …' and its table
+LEAD_HEADING = re.compile(r"^((Method|Experiment|Procedure|Stage|Part) \d+\b|Data (using|for|from|on)\b|Results:?$)")   # WCH11 Jun 2024 19(b) 'Data using 0.5 g …', WCH13 Oct 2019 4(b) 'Results', each with a table
 
 
 def trailing_leads(questions, lines, items):
@@ -660,8 +660,13 @@ def refers_to_answer_book(text):
 
 
 # 'Complete the dot-and-cross diagram …' with no mention of the Answer Book, which prints the diagram to complete
-# (WCH12 Oct 2025 A 21(a)(i)); only used when the part's Answer Book space really prints something (printed_in)
-COMPLETE_REF = re.compile(r"\bComplete the\b[^.]{0,40}?\b(diagram|table|cycle|equation|graph|structure|formula)s?\b")
+# (WCH12 Oct 2025 A 21(a)(i)), and the like; only used when the part's Answer Book space really prints something (printed_in)
+COMPLETE_REF = re.compile(r"\bComplete (the|both)\b[^.]{0,40}?\b(diagram|table|cycle|equation|graph|structure|formula"
+                          r"|spectrum|spectra|sketch)s?\b"
+                          # a grid only the Answer Book prints (WCH13 Oct 2025 A 2(a) 'Plot a graph … on the grid',
+                          # WCH14 Oct 2025 A 18(a)(ii) 'Plot a graph of ln k against 1 ÷ T'), and the tests set out
+                          # in its table (WCH13 Oct 2025 A 4(b) 'when the tests described were carried out')
+                          r"|\bPlot a graph\b|\bon the grid\b|\bthe tests described\b")
 
 
 def answer_book(doc):
@@ -760,8 +765,10 @@ def export(doc, questions, lines, paper_id, subject=None):
                     if key not in lead_ins:
                         lead_ins[key] = render(doc, SimpleNamespace(label=leaf.label, bands=leaf.lead_in),
                                                crops_dir, subject, paper_id, "_lead")
-                    intro = lead_ins[key] + (render(doc, part, crops_dir, subject, paper_id, "_intro")
-                                             if part.children else [])
+                    # after the part's own opening, which sets the lead-in up (WCH13 Oct 2019 4(b): the
+                    # titration's method, then 'Results' and its table)
+                    intro = (render(doc, part, crops_dir, subject, paper_id, "_intro")
+                             if part.children else []) + lead_ins[key]
                 text = text_of(leaf, lines)
                 rows = ms_rows.get(match.get(leaf.label), [])
                 kind = guess_kind(q, leaf, text)
