@@ -95,18 +95,21 @@ def rules(page):
     return ys, left, right
 
 
-def pictures(page):
-    """(top, bottom) of what is drawn on the page but isn't ruling: images, and paths with curves or slanted
-    lines (a skeletal formula, a curly arrow). Table borders and cell boxes are straight and level or upright."""
+def picture_boxes(page):
+    """Boxes of what is drawn on the page but isn't ruling: images, and paths with curves or slanted lines (a
+    skeletal formula, a curly arrow). Table borders and cell boxes are straight and level or upright."""
     m = page.rotation_matrix
-    out = [(r.y0, r.y1) for r in (pymupdf.Rect(i["bbox"]) * m for i in page.get_image_info())
-           if r.width > 20 and r.height > 10]
+    out = [r for r in (pymupdf.Rect(i["bbox"]) * m for i in page.get_image_info()) if r.width > 20 and r.height > 10]
     for d in page.get_drawings():
         if any(it[0] == "c" or (it[0] == "l" and abs(it[1].x - it[2].x) > 1 and abs(it[1].y - it[2].y) > 1)
                for it in d["items"]):
-            r = d["rect"] * m
-            out.append((r.y0, r.y1))
+            out.append(d["rect"] * m)
     return out
+
+
+def pictures(page):
+    """(top, bottom) of each of picture_boxes()."""
+    return [(r.y0, r.y1) for r in picture_boxes(page)]
 
 
 def tinted(page):
@@ -152,7 +155,8 @@ def split(doc, paper_id=None):
         tops = {}
         texts = page_texts(page, tops)
         tints = tinted(page)
-        ink = pictures(page)
+        boxes = picture_boxes(page)
+        ink = [(r.y0, r.y1) for r in boxes]
         label_x = left + 0.12 * (right - left)          # the Question Number column
         for y0, y1 in zip(ys, ys[1:]):
             row = Row(pno, y0, y1, left, right)
@@ -226,12 +230,14 @@ def split(doc, paper_id=None):
             if r.kind == "body" and not r.texts and not r.label and nxt.kind == "header" and r.y1 - r.y0 < 12:
                 r.kind = "header"
         # Pictures below the page's last rule continue the last row: a page that is only a heading and its
-        # example diagram, with no table around them (WCH12 Jan 2021 'Example of diagram for Q20bii')
+        # example diagram, with no table around them (WCH12 Jan 2021 'Example of diagram for Q20bii'); the row
+        # widens to the picture too, as a graph is often wider than the small table above it (WPH16 Oct 2020)
         last = page_rows[-1] if page_rows else None
         if last is not None and last.kind == "body":
-            for a, b in sorted(ink):
-                if last.y1 - 2 <= a <= last.y1 + 40 and b > last.y1:
-                    last.y1 = b + 2
+            for r in sorted(boxes, key=lambda r: r.y0):
+                if last.y1 - 2 <= r.y0 <= last.y1 + 40 and r.y1 > last.y1:
+                    last.y1 = r.y1 + 2
+                    last.x0, last.x1 = min(last.x0, r.x0 - 2), max(last.x1, r.x1 + 2)
         spills(rows, pno, label_x)
     return rows
 
@@ -335,7 +341,7 @@ def bands(rows):
     for row in rows:
         if out and out[-1][0] == row.page:
             p, x0, y0, x1, _ = out[-1]
-            out[-1] = (p, x0, y0, x1, row.y1)
+            out[-1] = (p, min(x0, row.x0), y0, max(x1, row.x1), row.y1)
         else:
             out.append((row.page, row.x0, row.y0, row.x1, row.y1))
     return out
