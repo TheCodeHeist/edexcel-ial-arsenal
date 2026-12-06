@@ -248,13 +248,13 @@ export function provideFieldsTools(host: FieldsHost): () => void {
           const s = String(a.sub).trim().toLowerCase();
           if (m === 'electric') { host.cmp.elec()?.kSetPreset(matchPreset(s)); }
           else if (m === 'magnetic') {
-            const mv: MagMode = s.includes('wire') ? 'wire' : s.includes('sol') ? 'solenoid' : s.includes('mot') || s.includes('bil') ? 'motor' : (() => { throw new Error('magnetic sub must be motor, wire or solenoid.'); })();
+            const mv: MagMode = s.includes('sand') || s.includes('bar') ? 'sandbox' : s.includes('wire') ? 'wire' : s.includes('sol') ? 'solenoid' : s.includes('mot') || s.includes('bil') ? 'motor' : (() => { throw new Error('magnetic sub must be sandbox, motor, wire or solenoid.'); })();
             host.mag.mode = mv;
           } else if (m === 'lorentz') {
             const lv = s.includes('sel') ? 'selector' : s.includes('orb') ? 'orbit' : (() => { throw new Error('lorentz sub must be orbit or selector.'); })();
             host.lor.mode = lv;
           } else if (m === 'induction') {
-            const iv: IndMode = s.includes('mag') ? 'magnet' : s.includes('gen') ? 'generator' : (() => { throw new Error('induction sub must be generator or magnet.'); })();
+            const iv: IndMode = s.includes('edd') ? 'eddy' : s.includes('mag') ? 'magnet' : s.includes('gen') ? 'generator' : (() => { throw new Error('induction sub must be magnet, eddy or generator.'); })();
             host.ind.mode = iv;
           } else if (m === 'gravity') { host.grav.body = matchBody(s); }
           else if (m === 'practice') {
@@ -350,11 +350,11 @@ export function provideFieldsTools(host: FieldsHost): () => void {
     },
     {
       name: 'fields_magnetic',
-      description: 'Configure the Magnetic & F=BIL tab: view (motor, wire, solenoid), flux density B (0.1–1.5 T), current I (0.5–10 A), wire length L (0.1–1.0 m), angle θ (0–90°), and reverse current or N/S poles.',
+      description: 'Configure the Magnetic & F=BIL tab: view (sandbox, motor, wire, solenoid), flux density B (0.1–1.5 T), current I (0.5–10 A), wire length L (0.1–1.0 m), angle θ (0–90°), and reverse current or N/S poles.',
       parameters: {
         type: 'object',
         properties: {
-          view: { type: 'string', enum: ['motor', 'wire', 'solenoid'] },
+          view: { type: 'string', enum: ['sandbox', 'motor', 'wire', 'solenoid'] },
           B_T: { description: 'Magnetic flux density B in tesla (0.1–1.5, step 0.05).', oneOf: [{ type: 'number' }, { type: 'string' }] },
           I_A: { description: 'Current I in amps (0.5–10, step 0.5).', oneOf: [{ type: 'number' }, { type: 'string' }] },
           L_m: { description: 'Wire length in field L in metres (0.1–1.0, step 0.05).', oneOf: [{ type: 'number' }, { type: 'string' }] },
@@ -368,10 +368,11 @@ export function provideFieldsTools(host: FieldsHost): () => void {
         const p = host.mag, notes: string[] = [];
         if (a.view !== undefined) {
           const s = String(a.view).toLowerCase();
-          if (s.includes('wire')) p.mode = 'wire';
+          if (s.includes('sand') || s.includes('bar')) p.mode = 'sandbox';
+          else if (s.includes('wire')) p.mode = 'wire';
           else if (s.includes('sol')) p.mode = 'solenoid';
           else if (s.includes('mot') || s.includes('bil')) p.mode = 'motor';
-          else throw new Error('view must be motor, wire or solenoid.');
+          else throw new Error('view must be sandbox, motor, wire or solenoid.');
         }
         if (a.B_T !== undefined) { const r = clamp(num(a.B_T, 'B_T'), 0.1, 1.5, 0.05); p.B = r.val; if (r.clamped) notes.push(`B clamped to ${r.val} T`); }
         if (a.I_A !== undefined) { const r = clamp(num(a.I_A, 'I_A'), 0.5, 10, 0.5); p.I = r.val; if (r.clamped) notes.push(`I clamped to ${r.val} A`); }
@@ -444,11 +445,11 @@ export function provideFieldsTools(host: FieldsHost): () => void {
     },
     {
       name: 'fields_induction',
-      description: 'Configure and control the EM induction tab: rotating AC generator or bar magnet plunging through a coil, number of turns N (50–500), flux density B (0.1–1.2 T), frequency f (0.2–2.5 Hz), and play/pause.',
+      description: 'Configure and control the EM induction tab: grab-and-plunge magnet & coil, eddy-current braking tubes, or rotating AC generator, number of turns N (50–500), flux density B (0.1–1.2 T), frequency f (0.2–2.5 Hz), and play/pause.',
       parameters: {
         type: 'object',
         properties: {
-          view: { type: 'string', enum: ['generator', 'magnet'] },
+          view: { type: 'string', enum: ['magnet', 'eddy', 'generator'] },
           turns: { description: 'Number of coil turns N (50–500, step 25).', oneOf: [{ type: 'number' }, { type: 'string' }] },
           B_T: { description: 'Magnetic flux density B in tesla (0.1–1.2, step 0.05, generator mode).', oneOf: [{ type: 'number' }, { type: 'string' }] },
           frequency_hz: { description: 'Rotation / oscillation frequency in Hz (0.2–2.5, step 0.1).', oneOf: [{ type: 'number' }, { type: 'string' }] },
@@ -460,9 +461,10 @@ export function provideFieldsTools(host: FieldsHost): () => void {
         const p = host.ind, cmp = host.cmp.ind(), notes: string[] = [];
         if (a.view !== undefined) {
           const s = String(a.view).toLowerCase();
-          if (s.includes('mag')) p.mode = 'magnet';
+          if (s.includes('edd')) p.mode = 'eddy';
+          else if (s.includes('mag')) p.mode = 'magnet';
           else if (s.includes('gen')) p.mode = 'generator';
-          else throw new Error('view must be generator or magnet.');
+          else throw new Error('view must be magnet, eddy or generator.');
         }
         if (a.turns !== undefined) { const r = clamp(num(a.turns, 'turns'), 50, 500, 25); p.N = r.val; if (r.clamped) notes.push(`N clamped to ${r.val}`); }
         if (a.B_T !== undefined) { const r = clamp(num(a.B_T, 'B_T'), 0.1, 1.2, 0.05); p.B = r.val; if (r.clamped) notes.push(`B clamped to ${r.val} T`); }

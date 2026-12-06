@@ -44,10 +44,10 @@
   ] as const;
 
   const INFO: Record<Mode, [string, string]> = {
-    electric: ['Electric fields', 'Explore 3D radial fields, dipoles, neutral points, equipotentials and uniform parallel plates (E = V/d).'],
-    magnetic: ['Magnetic fields', 'Test Fleming’s Left-Hand Rule with F = BIL sin θ, plus straight-wire and solenoid field lines in 3D.'],
-    lorentz: ['Charged particles', 'Watch circular magnetic orbits (r = mv/BQ) and balance crossed E and B fields in a velocity selector (v = E/B).'],
-    induction: ['EM induction', 'Drive a rotating AC generator or plunge a magnet through a coil; read flux linkage NΦ and induced e.m.f. ε live.'],
+    electric: ['Electric fields', 'Drag +Q/−Q charges and the +q probe directly, release test charges, or explore parallel plates (E = V/d).'],
+    magnetic: ['Magnetic fields', 'Drag & rotate bar magnets with live field lines and compasses, explore the catapult field & DC motor, or view 3D F = BIL sin θ.'],
+    lorentz: ['Charged particles', 'Fire e⁻, p⁺ and α into a live bubble chamber (r = mv/BQ) or tune a velocity selector & mass spectrometer (v = E/B).'],
+    induction: ['EM induction', 'Grab and plunge a magnet through a coil (live galvanometer & Lenz’s law), drop magnets in eddy-current tubes, or crank an AC generator.'],
     gravity: ['Gravity vs Electric', 'Orbit a 3D gravitational potential well (−GM/r), test geostationary altitude, and compare gravity with electric fields.'],
     practice: ['Practice', 'Answer exam-style WPH14 / WPH15 fields questions, then check the working.'],
   };

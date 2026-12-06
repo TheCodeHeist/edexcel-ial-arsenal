@@ -1,19 +1,22 @@
 <script lang="ts" module>
   export interface LorentzPrefs {
     mode: 'orbit' | 'selector';
+    view2d: boolean;
+    revB: boolean;
     particle: ParticleId;
     vScale: number;
     bScale: number;
     eScale: number;
   }
   export const LORENTZ_PREFS: LorentzPrefs = {
-    mode: 'orbit', particle: 'electron', vScale: 1.0, bScale: 1.0, eScale: 1.0,
+    mode: 'orbit', view2d: true, revB: false, particle: 'electron', vScale: 1.0, bScale: 1.0, eScale: 1.0,
   };
 </script>
 
 <script lang="ts">
-  /* Charged Particles: 3D circular path r = mv/BQ & crossed E/B velocity selector v = E/B (WPH14). */
+  /* Charged Particles: interactive 2D click-to-fire Bubble Chamber & Mass Spectrometer + 3D r = mv/BQ & v = E/B (WPH14). */
   import View3D from './View3D.svelte';
+  import BubbleChamber from './BubbleChamber.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import type { LorentzLook } from './lorentz3d';
   import { PARTICLES, cyclotron, type ParticleId } from './lorentz';
@@ -27,7 +30,10 @@
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
   let playing = $state(!isReducedMotion());
+  let chamberCmp = $state<BubbleChamber>();
 
+  const view2d = $derived(prefs.view2d ?? true);
+  const revB = $derived(prefs.revB ?? false);
   const p = $derived(PARTICLES[prefs.particle]);
   // One unified physical scale across all particles (v = vScale × 10⁶ m/s, B = bScale × 0.05 T, E = eScale × 5×10⁴ V/m)
   const vPhys = $derived(prefs.vScale * 1e6);
@@ -55,25 +61,46 @@
 </script>
 
 <main class="layout fl-lor" hidden={off}>
-  <section class="panel stage" aria-label="3D charged particle chamber">
+  <section class="panel stage" aria-label="Charged particle chamber">
     <div class="stage-head">
       <div class="label-chip">
-        <small>{prefs.mode === 'orbit' ? 'Circular magnetic path' : 'Crossed E & B velocity selector'}</small>
-        <span>{p.name} ({p.sym})</span>
+        <small>{prefs.mode === 'orbit' ? 'Bubble chamber (r = mv/BQ)' : 'Velocity selector & mass spectrometer'}</small>
+        <span>{prefs.mode === 'orbit' ? `${p.name} (${p.sym}) · click chamber to fire` : matched ? 'Balanced (v = E/B) → isotopes separate!' : 'Tune E and B so v = E/B passes the slit'}</span>
       </div>
       <div class="stage-tools">
-        <Seg label="Mode" options={[['orbit', 'r = mv/BQ', 'Orbit'], ['selector', 'v = E/B selector', 'Selector']]} bind:value={prefs.mode} />
+        <button type="button" class="chip" class:on={view2d} onclick={() => (prefs.view2d = !view2d)}>{view2d ? '2D Chamber' : '3D View'}</button>
+        <Seg label="Mode" options={[['orbit', 'Bubble chamber', 'Chamber'], ['selector', 'Mass spec (v = E/B)', 'Mass spec']]} bind:value={prefs.mode} />
       </div>
     </div>
 
     <div class="picker" role="group" aria-label="Choose a particle">
       {#each Object.values(PARTICLES) as pt (pt.id)}
-        <button type="button" class="chip" class:on={prefs.particle === pt.id} onclick={() => (prefs.particle = pt.id)}>{pt.name} ({pt.sym})</button>
+        <button type="button" class="chip" class:on={prefs.particle === pt.id} onclick={() => { prefs.particle = pt.id; if (view2d && prefs.mode === 'orbit') chamberCmp?.fire(pt.id); }}>{pt.name} ({pt.sym})</button>
       {/each}
     </div>
 
     <div class="spacebox">
-      {#if seen}
+      {#if view2d}
+        <BubbleChamber
+          bind:this={chamberCmp}
+          mode={prefs.mode}
+          particle={prefs.particle}
+          vScale={prefs.vScale}
+          bScale={prefs.bScale}
+          eScale={prefs.eScale}
+          {revB}
+          {playing}
+          hidden={off}
+        />
+        <div class="hud tl">
+          <b>{prefs.mode === 'orbit' ? `r = ${sci(cyc.r, 3)} m (${p.sym})` : matched ? 'Balanced: v = E / B' : 'Unbalanced: beam hits slit wall'}</b>
+          <span>{prefs.mode === 'orbit' ? 'Click anywhere to fire · compare e⁻, p⁺ and α side-by-side' : 'Heavier isotopes (¹⁴C⁺) curve with a LARGER radius r = mv/BQ'}</span>
+        </div>
+        <div class="hud tr">
+          <span>B-field: {revB ? '⊙ Out of page' : '⊗ Into page'}</span>
+          <span>e⁻ curves opposite to p⁺ &amp; α</span>
+        </div>
+      {:else if seen}
         <View3D load={() => import('./lorentz3d').then((m) => m.LorentzScene)} {look} label="3D charged particle path. Drag to rotate.">
           <div class="hud tl">
             <b>{prefs.mode === 'orbit' ? `r = ${sci(cyc.r, 3)} m` : matched ? 'Balanced: v = E / B' : 'Unbalanced: beam deflected'}</b>
@@ -92,8 +119,17 @@
 
     <div class="playbar">
       <button type="button" class="btn primary playbtn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
-      {#if prefs.mode === 'selector'}
+      {#if view2d && prefs.mode === 'orbit'}
+        <button type="button" class="btn" onclick={() => chamberCmp?.fire(prefs.particle)}>Fire {p.sym}</button>
+        <button type="button" class="btn" onclick={() => chamberCmp?.fireAll()}>Fire all 3 (e⁻, p⁺, α)</button>
+        <button type="button" class="chip" class:on={revB} onclick={() => (prefs.revB = !revB)}>Flip B ({revB ? '⊙' : '⊗'})</button>
+        <button type="button" class="btn" onclick={() => chamberCmp?.clearTracks()}>Clear</button>
+      {:else if prefs.mode === 'selector'}
         <button type="button" class="btn" onclick={() => (prefs.eScale = Math.min(4.0, Math.max(0.15, Number((prefs.vScale * prefs.bScale).toFixed(2)))))}>Balance (v = E/B)</button>
+        {#if view2d}
+          <button type="button" class="btn" onclick={() => chamberCmp?.fireIsotopes()}>Pulse ¹²C⁺/¹³C⁺/¹⁴C⁺</button>
+          <button type="button" class="btn" onclick={() => chamberCmp?.clearTracks()}>Clear</button>
+        {/if}
       {/if}
     </div>
   </section>
@@ -136,7 +172,8 @@
         <ul>
           <li>Magnetic force F = BQv is always perpendicular to velocity v → zero work done → speed is constant and path is circular.</li>
           <li>Opposite charges (e⁻ vs p⁺) deflect in opposite directions.</li>
-          <li>In a velocity selector, EQ = BQv gives v = E / B — independent of both mass and charge!</li>
+          <li>In a velocity selector, EQ = BQv gives v = E / B — independent of both mass and charge.</li>
+          <li>In a mass spectrometer, ions entering with equal speed v separate by mass-to-charge ratio (r ∝ m/Q).</li>
         </ul>
       </div>
     </section>
