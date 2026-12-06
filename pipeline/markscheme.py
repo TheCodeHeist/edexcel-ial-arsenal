@@ -180,8 +180,11 @@ def split(doc, paper_id=None):
                 row.kind = "header"
             else:
                 for i, t in enumerate(firsts):
-                    if t[2] in fixes:                       # a misprint checked by a person
-                        row.label = fixes[t[2]]
+                    # a misprint checked by a person; 'page N: label' when the same misprint means different
+                    # parts on different pages (WCH12 June 2024: 18(b)(iv) printed for both (ii) and (iv))
+                    fix = fixes.get(f"page {pno + 1}: {t[2].strip()}") or fixes.get(t[2])
+                    if fix:
+                        row.label = fix
                         break
                     text = re.sub(r"\(\s*([a-z]+)\s*\)", r"(\1)", t[2])   # '17(b)( i)' -> '17(b)(i)'
                     # a label wrapped in its narrow cell: '15(b)' then '(ii)' on the next line

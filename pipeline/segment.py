@@ -56,7 +56,7 @@ Q_START = re.compile(r"^(\*?)(\d{1,2}):?(?:\t|\s+(?=[A-Z(*]|\d[\d.,]*\s*[a-zA-Z%
 PART = re.compile(r"^(\*?)\(([a-h])\)(?=\s|$)")         # '*(b)' is an extended-writing part
 SUBPART = re.compile(r"^(\*?)\((i|ii|iii|iv|v|vi|vii|viii|ix|x)\)(?=\s|$)")
 MARK = re.compile(r"^\((\d{1,2})\)$")
-TOTAL = re.compile(r"^\(Total (?:for )?Question \*?(\d{1,2}) = (\d{1,2}) marks?\)")   # '*15' in some A papers
+TOTAL = re.compile(r"^\(Total (?:for )?Question \*?(\d{1,2})\s*=\s*(\d{1,2}) marks?\)")   # '*15' in some A papers; WCH12 Oct 2019 spaces '7  =  1'
 SECTION_TOTAL = re.compile(r"^TOTAL FOR SECTION [A-D] = (\d{1,2}) MARKS?$", re.I)
 SECTION_A_END = re.compile(r"^TOTAL FOR SECTION A\b", re.I)
 DOTS = re.compile(r"^[.\s…]{20,}$")
@@ -540,6 +540,15 @@ def check(questions):
         if dup := sorted({l for l in labels if labels.count(l) > 1}):
             problems.append(f"question {q.label}: label {', '.join(dup)} appears twice")
         got = sum(leaf.marks for leaf in leaves(q))
+        # a mark printed twice for one part (WCH12 Oct 2025 A 16(b): a second '(1)' beside the options table):
+        # drop the repeat when that, and only that, makes the parts add up to the paper's total
+        if q.total is not None and got > q.total:
+            for leaf in leaves(q):
+                if len(leaf.mark_lines) == 2 and leaf.mark_lines[0].text == leaf.mark_lines[1].text \
+                        and got - int(MARK.match(leaf.mark_lines[1].text)[1]) == q.total:
+                    leaf.marks -= int(MARK.match(leaf.mark_lines.pop().text)[1])
+                    got = q.total
+                    break
         # A question with no parts may print no '(n)' of its own (every MCQ; some 6-mark questions):
         # then its total is its mark.
         if got == 0 and not q.children:

@@ -1,5 +1,5 @@
 {
-  "$comment": "Misprinted labels in Pearson mark schemes that no rule should guess at. Each entry was checked by a person against the paper: the printed label (exactly as it appears in the mark scheme's Question Number column) and the label it really is. markscheme.py applies these before matching. A key \"page N\" means a blank Question Number cell: the first unlabelled answer row on page N (1-based) gets that label.",
+  "$comment": "Misprinted labels in Pearson mark schemes that no rule should guess at. Each entry was checked by a person against the paper: the printed label (exactly as it appears in the mark scheme's Question Number column) and the label it really is. markscheme.py applies these before matching. A key \"page N\" means a blank Question Number cell: the first unlabelled answer row on page N (1-based) gets that label. A key \"page N: label\" applies only on page N, for a misprint that means different parts on different pages.",
   "WPH15_2026_01_A": {
     "18I(i)": "18(c)(i)",
     "18I(i)(ii)": "18(c)(ii)"
@@ -9,5 +9,13 @@
   },
   "WCH14_2022_01": {
     "18(a)": "18(a)(ii)"
+  },
+  "WCH12_2024_06": {
+    "page 18: 18(b)(iii)": "18(b)(i)",
+    "page 19: 18(b)(iv)": "18(b)(ii)",
+    "page 19: 18(b)(v)": "18(b)(iii)"
+  },
+  "WCH12_2025_06": {
+    "page 6: (b)": "2(b)"
   }
 }
