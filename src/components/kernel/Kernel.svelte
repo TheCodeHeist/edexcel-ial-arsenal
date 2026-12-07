@@ -47,34 +47,44 @@
 
   function talk() {
     if (listening) { stopTalk(); return; }
+    micMsg = '';
+    listen();
+  }
+  /* Android browsers (Chrome, Vivaldi, Samsung…) misbehave in continuous mode: every phrase comes back as a growing
+     pile of results ("what is", "what is an", "what is an algorithm"), and a word corrected mid-phrase can't be
+     untangled from that. So on Android each session takes one utterance, which arrives once and already corrected,
+     and the next session starts when it ends. Elsewhere one continuous session runs until the student stops it. */
+  const ANDROID = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+  function listen() {
     const W = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
     const R = W.SpeechRecognition ?? W.webkitSpeechRecognition;
     if (!R) return;
-    micMsg = '';
     const base = kernel.draft && !/\s$/.test(kernel.draft) ? kernel.draft + ' ' : kernel.draft;
     const r = new R();
+    let again = ANDROID; // restart after this utterance, unless something says otherwise
     r.lang = navigator.language || 'en-GB';
-    r.continuous = true;
+    r.continuous = !ANDROID;
     r.interimResults = true;
     r.onresult = (e) => {
-      const parts: string[] = [];
-      for (let i = 0; i < e.results.length; i++) {
-        const t = e.results[i][0].transcript.trim();
-        if (!t) continue;
-        // Android (Chrome, Vivaldi…) sends each phrase as a growing list ("what is", "what is an", "what is an
-        // algorithm") rather than separate pieces. One that extends the piece before replaces it; a repeat or a
-        // shorter copy of it is dropped.
-        const prev = parts.at(-1)?.toLowerCase();
-        const low = t.toLowerCase();
-        if (prev && low.startsWith(prev)) parts[parts.length - 1] = t;
-        else if (!prev || !prev.startsWith(low)) parts.push(t);
-      }
-      kernel.draft = base + parts.join(' ');
+      // Within a session each result is a separate piece (or, on Android, the one utterance being revised).
+      let text = '';
+      if (ANDROID) text = e.results[e.results.length - 1]?.[0].transcript.trim() ?? '';
+      else for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+      kernel.draft = base + text.trim();
       tick().then(grow);
     };
-    r.onerror = (e) => { if (MIC_ERR[e.error]) micMsg = MIC_ERR[e.error]; };
-    r.onend = () => { if (rec === r) { rec = null; listening = false; } };
-    try { r.start(); rec = r; listening = true; } catch { micMsg = 'Couldn’t start voice typing. Try again.'; }
+    r.onerror = (e) => {
+      if (MIC_ERR[e.error]) micMsg = MIC_ERR[e.error];
+      // Silence ends voice typing (no endless restart beeps); real errors stop it too.
+      if (e.error !== 'aborted') again = false;
+    };
+    r.onend = () => {
+      if (rec !== r) return; // stopped by the student, a send, or the panel closing
+      if (again) { listen(); return; }
+      rec = null; listening = false;
+    };
+    try { r.start(); rec = r; listening = true; }
+    catch { rec = null; listening = false; micMsg = 'Couldn’t start voice typing. Try again.'; }
   }
   /** Stop listening. `drop` discards anything still in flight (used when the message is sent). */
   function stopTalk(drop = false) {
