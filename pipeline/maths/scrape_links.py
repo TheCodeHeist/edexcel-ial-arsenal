@@ -25,7 +25,7 @@ sp.UNIT_RE = units.UNIT
 sp.SERIES_RE = units.SERIES
 sp.paper_info = units.paper_info
 sp.parse = units.parse
-sp.known_ids = lambda: {p["id"] for p in json.loads(units.SOURCES.read_text())["papers"]}
+sp.known_ids = lambda: il.known_ids(units.SOURCES)
 
 
 def main():

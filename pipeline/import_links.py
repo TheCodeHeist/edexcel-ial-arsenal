@@ -79,8 +79,11 @@ def provider_of(url, providers):
     return next((pid for pid, prov in providers.items() if host in prov.get("hosts", [])), None)
 
 
-def known_ids():
-    return {p["id"] for p in json.loads(SOURCES.read_text())["papers"]}
+def known_ids(sources=None):
+    """Papers we have both files of: the scrapers skip these. One still waiting for its mark scheme (or question
+    paper) is looked at again, so a rerun picks up the missing file when the site adds it."""
+    papers = json.loads((sources or SOURCES).read_text())["papers"]
+    return {p["id"] for p in papers if p.get("qp") and p.get("ms")}
 
 
 def import_urls(urls):

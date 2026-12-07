@@ -30,7 +30,9 @@ When Pearson's next papers are out (January, June and October series, plus the '
 the routine is the same for every subject. `intake.py status` shows where each paper stands and what it needs
 next; run it whenever you lose track.
 
-1. **Links (you).** Run the PaperLords scraper for the new series, e.g.
+1. **Links (you).** `./get-papers.sh` (at the repo root) opens a menu that does all of this step: it scrapes every
+   subject, downloads, checks covers and ends with what's new and what's ready; `./get-papers.sh --help` for
+   the same choices without the menu (`scan`, `scrape`, `fetch`, `status`). By hand: run the PaperLords scraper for the new series, e.g.
    `scrape_paperlords.py --series "January 2027"` (`--subject Chemistry`), or `maths/scrape_links.py --series
    "Jan 2027"`, then download with `fetch.py` / `maths/fetch_pdfs.py`. PaperLords' robots.txt blocks AI agents,
    so only you run these. Mark schemes often appear weeks after the question papers: `status` shows such papers
