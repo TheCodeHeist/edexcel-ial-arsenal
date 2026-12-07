@@ -41,7 +41,7 @@
     'not-allowed': 'Microphone access is blocked. Allow it in your browser’s site settings to use voice typing.',
     'service-not-allowed': 'Voice typing isn’t available in this browser.',
     'audio-capture': 'No microphone found.',
-    network: 'Voice typing needs an internet connection in this browser.',
+    network: 'You’re offline. Voice typing needs an internet connection in this browser.',
     'language-not-supported': 'Voice typing doesn’t support your language setting.',
   };
 
@@ -74,7 +74,14 @@
       tick().then(grow);
     };
     r.onerror = (e) => {
-      if (MIC_ERR[e.error]) micMsg = MIC_ERR[e.error];
+      if (e.error === 'network' && navigator.onLine) {
+        /* Online but "network": a Chromium build without Google's speech service (Vivaldi, Brave, Opera, plain
+           Chromium…). It has the API but it can never work, so say so and hide the mic in this browser. Keyed by
+           user agent, so an update that adds the service brings the button back. */
+        micMsg = 'Voice typing doesn’t work in this browser: it has the feature but not the speech service behind it. Try Google Chrome, Edge or Safari.';
+        store.set('kernel-voice-broken', navigator.userAgent);
+        canTalk = false;
+      } else if (MIC_ERR[e.error]) micMsg = MIC_ERR[e.error];
       // Silence ends voice typing (no endless restart beeps); real errors stop it too.
       if (e.error !== 'aborted') again = false;
     };
@@ -209,7 +216,8 @@
 
   onMount(() => {
     initKernel();
-    canTalk = 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window;
+    canTalk = ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
+      && store.get('kernel-voice-broken', '') !== navigator.userAgent;
     provider = getAI().provider;
     hasKey = !!getAI().geminiKey;
     const offAI = onAI((s) => { provider = s.provider; hasKey = !!s.geminiKey; });
