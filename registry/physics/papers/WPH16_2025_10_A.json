@@ -371,6 +371,18 @@
         "x1": 559.0,
         "y1": 358.1
        }
+      },
+      {
+       "src": "physics/WPH16_2025_10_A/q2_b_i_ab.webp",
+       "w": 1090,
+       "h": 728,
+       "region": {
+        "page": 20,
+        "x0": 36.0,
+        "y0": 264.2,
+        "x1": 559.0,
+        "y1": 613.2
+       }
       }
      ],
      "ms": [
@@ -595,6 +607,30 @@
         "y0": 438.8,
         "x1": 559.0,
         "y1": 790.7
+       }
+      },
+      {
+       "src": "physics/WPH16_2025_10_A/q3_b_ii_ab_1.webp",
+       "w": 1090,
+       "h": 544,
+       "region": {
+        "page": 22,
+        "x0": 36.0,
+        "y0": 358.5,
+        "x1": 559.0,
+        "y1": 618.9
+       }
+      },
+      {
+       "src": "physics/WPH16_2025_10_A/q3_b_ii_ab_2.webp",
+       "w": 1090,
+       "h": 1435,
+       "region": {
+        "page": 24,
+        "x0": 36.0,
+        "y0": 59.1,
+        "x1": 559.0,
+        "y1": 747.4
        }
       }
      ],
@@ -863,7 +899,7 @@
        }
       }
      ],
-     "text": "–3. (i) Show that the value of ρ is about 8100 kg m M = 802 g d = 1.02 mm ± 0.02 mm f = 50.3 Hz L = 0.343 m ± 0.003 m (2)",
+     "text": "(i) Show that the value of ρ is about 8100 kg m –3. M = 802 g d = 1.02 mm ± 0.02 mm f = 50.3 Hz L = 0.343 m ± 0.003 m (2)",
      "kindGuessed": "calc"
     },
     {
@@ -972,13 +1008,9 @@
        }
       }
      ],
-     "text": "–3. (iii) A textbook states that stainless steel has a density of 7800 kg m Deduce whether the wire could be made from stainless steel. (2)",
+     "text": "(iii) A textbook states that stainless steel has a density of 7800 kg m –3. Deduce whether the wire could be made from stainless steel. (2)",
      "kindGuessed": "short"
     }
-   ],
-   "risks": [
-    "4(c)(i): text doesn't start at its label",
-    "4(c)(iii): text doesn't start at its label"
    ],
    "check": "human"
   }

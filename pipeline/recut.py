@@ -47,6 +47,7 @@ def changed_questions(paper):
                          for c in q["stem"] + [c for p in q["parts"] for c in p.get("intro", []) + p["qp"]]]
            for q in paper["questions"]}
     book, book_items = S.answer_book(doc)
+    claimed = set()
     out = []
     for q in qs:
         new = regions(doc, q.lead) + (regions(doc, q.bands) if q.children else [])
@@ -54,8 +55,8 @@ def changed_questions(paper):
             intro = regions(doc, part.bands) if part.children else []
             for leaf in (part.children or [part]):
                 new += intro + regions(doc, leaf.lead_in) + regions(doc, leaf.bands)
-                ab = book.get(leaf.label)          # what the part needs from the Answer Book (segment.export)
-                if ab and S.refers_to_answer_book(S.text_of(leaf, lines)) and S.printed_in(ab, book_items):
+                ab = S.book_part(leaf.label, S.text_of(leaf, lines), book, book_items, claimed)   # segment.export
+                if ab:
                     new += regions(doc, ab.bands)
         if new != old.get(int(q.label)):
             out.append(int(q.label))

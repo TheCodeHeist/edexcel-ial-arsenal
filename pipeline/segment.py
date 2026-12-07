@@ -685,6 +685,34 @@ def answer_book(doc):
     regions(qs, items, doc, rubric_items(lines))
     book = {leaf.label: leaf for q in qs for leaf in leaves(q)}
     order = [leaf for q in qs for leaf in leaves(q)]
+    drawn = lambda bands: any(it.kind != "text" and it.page == page and y0 <= (it.y0 + it.y1) / 2 <= y1
+                              for page, y0, y1 in bands for it in items)
+    # a table, graph or diagram printed above a question's or part's first label (WPH13 Oct 2025 A 4(b): the
+    # results table to complete; WPH15 Oct 2025 A 18: the axes for (a)(i)), outermost first
+    def above(node, outer):
+        for child in node.children:
+            here = outer + ([(node.label, node.bands)] if drawn(node.bands) else [])
+            if child.children:
+                above(child, here)
+            else:
+                child.above = here
+    # a page holding only a drawing (a grid) after a question's total, before the next question
+    # (WPH16 Jun 2026 A 3(c)(ii): 'Plot a graph ... on the grid in the Answer Book')
+    starts = sorted(((q.start.page, q) for q in qs), key=lambda s: s[0])
+    for q in qs:
+        for leaf in leaves(q):
+            leaf.above, leaf.orphan = getattr(leaf, "above", []), None
+        if q.children:
+            above(q, [])
+    covered = {page for leaf in order for page, _, _ in leaf.bands}     # a part's own continuation page
+    for page in sorted({it.page for it in items} - covered):
+        if any(l.page == page for l in lines) or not any(it.page == page and it.kind != "text" for it in items):
+            continue
+        owner = [q for p, q in starts if p < page]
+        if owner:
+            ys = [(it.y0, it.y1) for it in items if it.page == page]
+            for leaf in leaves(owner[-1]):
+                leaf.orphan = (owner[-1].label, [(page, min(y for y, _ in ys) - 2, max(y for _, y in ys) + 2)])
     for leaf, nxt in zip(order, order[1:] + [None]):
         # a start printed on the answer line for the student to carry on ('Cr  [Ar] ..........'). The answer
         # lines are trimmed from the band, so look down to where the next part starts.
@@ -695,6 +723,30 @@ def answer_book(doc):
                              and not NOT_CONTENT.match(l.text)
                              for l in lines if l.page == page and y0 <= l.y0 < end)
     return book, items
+
+
+GRID = re.compile(r"\bgrid\b", re.I)
+
+
+def book_part(leaf_label, text, book, items, claimed):
+    """What a part needs from the Answer Book, as a node to render (or None): its own space there when
+    something is printed in it, after anything printed above its question's or part's first label (given to
+    the first part that refers to the Answer Book) and a grid page after its question's total (to the first
+    part that mentions a grid). `claimed` is the paper's set of what has been given out already."""
+    ab = book.get(leaf_label)
+    if ab is None or not refers_to_answer_book(text):
+        return None
+    bands = []
+    for key, b in ab.above:
+        if key not in claimed:
+            claimed.add(key)
+            bands += b
+    if printed_in(ab, items):
+        bands += ab.bands
+    if ab.orphan and GRID.search(text) and ("grid", ab.orphan[0]) not in claimed:
+        claimed.add(("grid", ab.orphan[0]))
+        bands += ab.orphan[1]
+    return SimpleNamespace(label=leaf_label, bands=bands) if bands else None
 
 
 def printed_in(node, items):
@@ -741,6 +793,7 @@ def export(doc, questions, lines, paper_id, subject=None):
     ends = [(l.page, l.y0) for l in lines if SECTION_A_END.match(l.text)]
     in_section_a = lambda q: bool(ends) and (q.start.page, q.start.y0) < ends[0]
     book, book_items = answer_book(doc)
+    claimed = set()                      # Answer Book content already given to a part (book_part)
     ms_doc = pymupdf.open(CACHE / f"{paper_id}_ms.pdf")
     ms_rows = markscheme.by_label(markscheme.split(ms_doc, paper_id))
     leaf_labels = [leaf.label for q in questions for leaf in leaves(q)]
@@ -770,6 +823,7 @@ def export(doc, questions, lines, paper_id, subject=None):
                     intro = (render(doc, part, crops_dir, subject, paper_id, "_intro")
                              if part.children else []) + lead_ins[key]
                 text = text_of(leaf, lines)
+                ab = book_part(leaf.label, text, book, book_items, claimed)
                 rows = ms_rows.get(match.get(leaf.label), [])
                 kind = guess_kind(q, leaf, text)
                 # Chemistry's Section A splits an MCQ into (a), (b)… each printed '(1)': Section A is all one-mark
@@ -790,9 +844,7 @@ def export(doc, questions, lines, paper_id, subject=None):
                     **({"intro": intro} if intro else {}),
                     "qp": render(doc, leaf, crops_dir, subject, paper_id) + (
                         # what the part needs from the Answer Book, after the question (its label repeated)
-                        render(doc, book[leaf.label], crops_dir, subject, paper_id, "_ab")
-                        if refers_to_answer_book(text) and leaf.label in book
-                        and printed_in(book[leaf.label], book_items) else []),
+                        render(doc, ab, crops_dir, subject, paper_id, "_ab") if ab else []),
                     "ms": render_ms(ms_doc, leaf.label, rows, crops_dir, subject, paper_id),
                     "text": text,
                 })
