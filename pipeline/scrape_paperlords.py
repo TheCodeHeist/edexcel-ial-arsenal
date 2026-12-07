@@ -56,6 +56,14 @@ SERIES_RE = re.compile(r"^(Jan|January|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct
 UNIT_RE = re.compile(r"^\s*U(\d)([A-Z]?)\s*$")
 
 
+def series_key(label):
+    """'January 2027', 'Jan 2027', 'jan  2027' and (for Maths) 'Jan/Feb 2027' all -> ('jan', '2027'), so --series
+    matches however the site spells the month. Falls back to the label itself if it isn't month + year."""
+    label = " ".join(label.split())
+    m = SERIES_RE.match(label)
+    return (m.group(1)[:3].lower(), m.group(2)) if m else label.lower()
+
+
 class LayoutChanged(Exception):
     pass
 
@@ -196,8 +204,10 @@ def scrape(args):
                 raise LayoutChanged(f"no series inside {subject_name}")
             labels = [text(sessions.nth(i).locator(":scope > summary")) for i in range(sessions.count())]
             if args.series:
-                wanted = {" ".join(s.split()).lower() for s in args.series}
-                picked = [i for i, label in enumerate(labels) if label.lower() in wanted]
+                wanted = {series_key(s) for s in args.series}
+                picked = [i for i, label in enumerate(labels) if series_key(label) in wanted]
+                if not picked:
+                    print(f"!! no series matching {', '.join(args.series)}; the site lists: {', '.join(labels)}")
             else:
                 picked = list(range(len(labels)))
             print(f"{len(picked)} series: {', '.join(labels[i] for i in picked)}")

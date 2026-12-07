@@ -7,7 +7,7 @@
 #   ./get-papers.sh fetch               only download the PDFs already listed, and check their covers
 #   ./get-papers.sh status              only report where every paper stands
 #
-#   Add series to look only there, e.g.  ./get-papers.sh scan "January 2027" "June 2027"  (Maths: "Jan 2027"),
+#   Add series to look only there, e.g.  ./get-papers.sh scan "January 2027" "June 2027"  (Jan 2027 works too),
 #   and/or  --only physics|chemistry|maths  for one subject, and/or  --headless  to keep the browser hidden.
 #
 # Looking for papers opens a browser that clicks through paperlords.org the way you would (slowly on purpose;
@@ -156,7 +156,7 @@ menu() {
     tick "Which subjects?" physics:Physics chemistry:Chemistry maths:Maths || continue
     subjects=("${TICKED[@]}")
     if [ "$action" != fetch ]; then
-      ask "Only these series?" "e.g. January 2027, June 2027  (commas between several; Maths writes Jan 2027).
+      ask "Only these series?" "e.g. January 2027, June 2027  (commas between several; Jan 2027 works too).
   Leave empty to check every series; ones we have are skipped." || continue
       series=()
       IFS=, read -ra parts <<< "$TYPED"

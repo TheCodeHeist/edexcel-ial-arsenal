@@ -34,7 +34,7 @@ next; run it whenever you lose track.
    subject, downloads, checks covers and ends with what's new and what's ready; `./get-papers.sh --help` for
    the same choices without the menu (`scan`, `scrape`, `fetch`, `status`). By hand: run the PaperLords scraper for the new series, e.g.
    `scrape_paperlords.py --series "January 2027"` (`--subject Chemistry`), or `maths/scrape_links.py --series
-   "Jan 2027"`, then download with `fetch.py` / `maths/fetch_pdfs.py`. PaperLords' robots.txt blocks AI agents,
+   "Jan 2027"` (a series matches by month and year, so either spelling works), then download with `fetch.py` / `maths/fetch_pdfs.py`. PaperLords' robots.txt blocks AI agents,
    so only you run these. Mark schemes often appear weeks after the question papers: `status` shows such papers
    as "wait for the mark scheme", and they wait there.
 2. **Prepare.** `intake.py prepare WCH14_2027_01` (ids, or a prefix such as `WCH1` or `WMA11_2027`) checks
