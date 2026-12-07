@@ -32,6 +32,7 @@ export interface AskOptions {
   prompt: string;
   system?: string;
   image?: Blob | null;              // a photo of a question or of working; see prepareImage()
+  audio?: Blob | null;              // a recording (Gemini only; see transcribe())
   imageUrls?: string[];             // public images, e.g. past-paper crops (ignored by Puter when `image` is set)
   signal?: AbortSignal;
   onText?: (soFar: string) => void; // called as the answer streams in, with everything received so far
@@ -73,11 +74,35 @@ export async function ask(o: AskOptions): Promise<string> {
   }
 }
 
+/* ---------- voice ---------- */
+
+const TRANSCRIBE = `Transcribe this recording exactly as spoken. It is a student talking to a study helper about Edexcel IAL \
+Physics, Chemistry or Maths, so spell subject words, units, formulae and paper codes (like WPH14 or WCH12) correctly. \
+Write only the words spoken, with normal punctuation: no quotes, labels, notes or answer to what they said. If nothing \
+is said, reply with nothing.`;
+
+/** Turns a recording (WAV is safest; see voice.ts) into text with the student's own AI: Puter's speech-to-text, or
+    Gemini listening to it. For browsers without live dictation. */
+export async function transcribe(audio: Blob, signal?: AbortSignal): Promise<string> {
+  const s = getAI();
+  try {
+    if (s.provider === 'gemini') return (await askGemini(s, { prompt: TRANSCRIBE, audio, signal })).trim();
+    const p = await loadPuter();
+    if (!p.auth.isSignedIn()) throw new AIError('signin', 'Sign in to Puter first (Kernel settings) to use voice typing in this browser.');
+    const file = new File([audio], 'speech.wav', { type: audio.type || 'audio/wav' });
+    const r = await p.ai.speech2txt(file);
+    if (signal?.aborted) throw new AIError('aborted', 'Stopped.');
+    return (typeof r === 'string' ? r : (r as { text?: string })?.text ?? '').trim();
+  } catch (e) {
+    throw toAIError(e, signal);
+  }
+}
+
 /* ---------- Puter ---------- */
 
 interface PuterUser { username?: string }
 interface Puter {
-  ai: { chat(...args: unknown[]): Promise<unknown> };
+  ai: { chat(...args: unknown[]): Promise<unknown>; speech2txt(...args: unknown[]): Promise<unknown> };
   auth: {
     isSignedIn(): boolean;
     signIn(opts?: object): Promise<unknown>;
@@ -311,7 +336,7 @@ export const pickGeminiModel = (models: GeminiModel[]) => rankGeminiModels(model
 async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
   if (!s.geminiKey) throw new AIError('key', 'Add your Gemini key in the Kernel settings first.');
   // Interactions API (Google's replacement for generateContent, which new keys can no longer use).
-  const firstInput = await withImages(o.prompt, o.imageUrls ?? [], o.image ?? null, o.signal);
+  const firstInput = await withImages(o.prompt, o.imageUrls ?? [], o.image ?? null, o.signal, o.audio ?? null);
   const asGemini = (t: ToolDef) => ({ type: 'function', name: t.name, description: t.description, parameters: t.parameters });
   let tools = o.tools?.length && o.runTool ? o.tools.map(asGemini) : undefined;
   /* With tools, Google keeps the conversation for the tool rounds (store: true, then previous_interaction_id), so the
@@ -414,15 +439,16 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
 }
 
 /** Interactions input: plain text, or image blocks followed by the text. */
-async function withImages(text: string, urls: string[], extra: Blob | null, signal?: AbortSignal) {
+async function withImages(text: string, urls: string[], extra: Blob | null, signal?: AbortSignal, audio: Blob | null = null) {
   const blobs: Blob[] = [];
   for (const u of urls) {
     try { const r = await fetch(u, { signal }); if (r.ok) blobs.push(await r.blob()); } catch (e) { if (signal?.aborted) throw e; }
   }
   if (extra) blobs.push(extra);
-  if (!blobs.length) return text;
+  if (!blobs.length && !audio) return text;
   return [
     ...(await Promise.all(blobs.map(async (b) => ({ type: 'image', data: await toBase64(b), mime_type: b.type || 'image/jpeg' })))),
+    ...(audio ? [{ type: 'audio', data: await toBase64(audio), mime_type: audio.type || 'audio/wav' }] : []),
     { type: 'text', text },
   ];
 }

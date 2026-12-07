@@ -3,13 +3,17 @@
      makes room for it, so a past-paper question stays readable beside the chat), a full-screen sheet on phones.
      Every AI interaction on the site lands here: "Ask Kernel" on a question opens that question's chat.
      Mounted once per page (Base.astro, Sim.astro); state lives in src/lib/kernel/store.svelte.ts. */
-  import { onMount, tick } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
   import {
     kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, send, stop, retry,
     listenForAsks, allowanceSummary, refreshAccount, type KChat,
   } from '../../lib/kernel/store.svelte';
-  import { getAI, onAI, puterSignIn, type Provider } from '../../lib/ai';
+  import { getAI, onAI, puterSignIn, transcribe, type Provider } from '../../lib/ai';
+  import {
+    getVoiceMode, hasLive, canRecord, markLiveBroken, record, toSpeech16k, toWav, isSilent, onDevice,
+    MAX_SECONDS, WHISPER_MB, type Recording,
+  } from '../../lib/kernel/voice';
   import { store } from '../../lib/util';
   import KernelSettings from './KernelSettings.svelte';
 
@@ -23,9 +27,11 @@
   let scroller = $state<HTMLElement>();
   let input = $state<HTMLTextAreaElement>();
   let fileIn = $state<HTMLInputElement>();
-  /* Voice typing: the browser's own speech recogniser (Web Speech API) writes into the draft as you talk, and you
-     still press send. No key, no cost to the site. Chrome/Edge send the audio to their vendor's speech service;
-     Safari can do it on the device. Browsers without it (Firefox) never see the button. */
+  /* Voice typing. Two ways in, one mic button, and the student still presses send:
+     - live: the browser's own dictation (Web Speech API) writes as you talk. Chrome, Edge, Safari, Android.
+     - recorded: tap, speak, tap again; then the student's own Puter account or Gemini key transcribes it, or (the
+       "On this device" setting) Whisper running in this browser. Any browser that can record, Firefox and Vivaldi too.
+     The live way is used when the browser has it and the setting is Automatic. Recording code: lib/kernel/voice.ts. */
   type Rec = {
     lang: string; continuous: boolean; interimResults: boolean;
     onresult: ((e: { results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null;
@@ -34,9 +40,14 @@
     start(): void; stop(): void; abort(): void;
   };
   let canTalk = $state(false);
-  let listening = $state(false);
-  let micMsg = $state('');
+  let listening = $state(false);    // the mic is on (live or recording)
+  let transcribing = $state(false); // a recording is being turned into text
+  let micMsg = $state('');          // a problem
+  let micNote = $state('');         // what's happening
   let rec: Rec | null = null;
+  let recording: Recording | null = null;
+  let voiceRun = 0;                 // bumped on every start and send, so a late result for an old recording is dropped
+  let transcribeAbort: AbortController | null = null;
   const MIC_ERR: Record<string, string> = {
     'not-allowed': 'Microphone access is blocked. Allow it in your browser’s site settings to use voice typing.',
     'service-not-allowed': 'Voice typing isn’t available in this browser.',
@@ -44,11 +55,13 @@
     network: 'You’re offline. Voice typing needs an internet connection in this browser.',
     'language-not-supported': 'Voice typing doesn’t support your language setting.',
   };
+  const spaced = (d: string) => (d && !/\s$/.test(d) ? d + ' ' : d);
 
   function talk() {
+    if (transcribing) return;
     if (listening) { stopTalk(); return; }
-    micMsg = '';
-    listen();
+    micMsg = ''; micNote = '';
+    if (getVoiceMode() === 'auto' && hasLive()) listen(); else startRecording();
   }
   /* Android browsers (Chrome, Vivaldi, Samsung…) misbehave in continuous mode: every phrase comes back as a growing
      pile of results ("what is", "what is an", "what is an algorithm"), and a word corrected mid-phrase can't be
@@ -59,7 +72,7 @@
     const W = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
     const R = W.SpeechRecognition ?? W.webkitSpeechRecognition;
     if (!R) return;
-    const base = kernel.draft && !/\s$/.test(kernel.draft) ? kernel.draft + ' ' : kernel.draft;
+    const base = spaced(kernel.draft);
     const r = new R();
     let again = ANDROID; // restart after this utterance, unless something says otherwise
     r.lang = navigator.language || 'en-GB';
@@ -76,11 +89,14 @@
     r.onerror = (e) => {
       if (e.error === 'network' && navigator.onLine) {
         /* Online but "network": a Chromium build without Google's speech service (Vivaldi, Brave, Opera, plain
-           Chromium…). It has the API but it can never work, so say so and hide the mic in this browser. Keyed by
-           user agent, so an update that adds the service brings the button back. */
-        micMsg = 'Voice typing doesn’t work in this browser: it has the feature but not the speech service behind it. Try Google Chrome, Edge or Safari.';
-        store.set('kernel-voice-broken', navigator.userAgent);
-        canTalk = false;
+           Chromium…). Its live dictation can never work, so remember that and record instead from now on. */
+        markLiveBroken();
+        again = false;
+        if (canRecord()) {
+          rec = null; // so this session's end doesn't switch the mic off under the recording
+          startRecording('This browser can’t do live voice typing, so Kernel is recording you instead. Tap the mic again when you’re done.');
+          return;
+        } else { micMsg = 'Voice typing doesn’t work in this browser. Try Google Chrome, Edge or Safari.'; canTalk = false; }
       } else if (MIC_ERR[e.error]) micMsg = MIC_ERR[e.error];
       // Silence ends voice typing (no endless restart beeps); real errors stop it too.
       if (e.error !== 'aborted') again = false;
@@ -93,11 +109,59 @@
     try { r.start(); rec = r; listening = true; }
     catch { rec = null; listening = false; micMsg = 'Couldn’t start voice typing. Try again.'; }
   }
-  /** Stop listening. `drop` discards anything still in flight (used when the message is sent). */
+
+  async function startRecording(note = 'Recording… tap the mic again when you’re done.') {
+    const my = ++voiceRun;
+    listening = true;
+    try {
+      const r = await record(() => { micNote = `Recording stopped at ${MAX_SECONDS / 60} minutes.`; finishRecording(); });
+      if (my !== voiceRun || !listening) { r.cancel(); return; } // stopped while the browser was asking for the mic
+      recording = r;
+      micNote = note;
+    } catch (e) {
+      if (my === voiceRun) { listening = false; micMsg = (e as Error).message; }
+    }
+  }
+  async function finishRecording() {
+    const r = recording;
+    if (!r) return;
+    recording = null; listening = false; transcribing = true;
+    const my = voiceRun;
+    const device = getVoiceMode() === 'device';
+    micNote = device ? 'Transcribing on this device…' : 'Transcribing…';
+    const ctl = (transcribeAbort = new AbortController());
+    try {
+      const samples = await toSpeech16k(await r.stop());
+      if (isSilent(samples)) { if (my === voiceRun) micNote = 'Didn’t hear anything. Tap the mic and try again.'; return; }
+      const text = device
+        ? await onDevice(samples, (f) => {
+            if (my === voiceRun) micNote = f < 1 ? `Downloading the voice model (once, about ${WHISPER_MB} MB): ${Math.round(f * 100)}%` : 'Transcribing on this device…';
+          })
+        : await transcribe(toWav(samples), ctl.signal);
+      if (my !== voiceRun) return;
+      micNote = text ? '' : 'Didn’t catch that. Try again.';
+      if (text) { kernel.draft = spaced(kernel.draft) + text; await tick(); grow(); }
+    } catch (e) {
+      if (my === voiceRun) { micNote = ''; micMsg = (e as Error).message; }
+    } finally {
+      if (my === voiceRun) transcribing = false;
+    }
+  }
+
+  /** Stop the mic. A recording is then transcribed; with `drop` (sending the message) everything in flight is
+      thrown away instead. */
   function stopTalk(drop = false) {
+    if (drop) {
+      voiceRun++;
+      transcribeAbort?.abort();
+      recording?.cancel(); recording = null;
+      transcribing = false; micNote = '';
+    } else if (recording) { finishRecording(); return; }
+    else if (listening && !rec) voiceRun++; // still waiting for microphone permission
+    listening = false;
     const r = rec;
     if (!r) return;
-    rec = null; listening = false;
+    rec = null;
     if (drop) { r.onresult = null; r.abort(); } else r.stop();
   }
 
@@ -156,7 +220,7 @@
     if (kernel.open && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
   });
   $effect(() => { document.documentElement.classList.toggle('kx-open', kernel.open); });
-  $effect(() => { if (!kernel.open || !ready) stopTalk(); });
+  $effect(() => { if (!kernel.open || !ready) untrack(() => stopTalk()); });
   $effect(() => {
     // follow the stream
     void chat?.messages.at(-1)?.text; void chat?.id; void kernel.view;
@@ -216,8 +280,7 @@
 
   onMount(() => {
     initKernel();
-    canTalk = ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
-      && store.get('kernel-voice-broken', '') !== navigator.userAgent;
+    canTalk = hasLive() || canRecord();
     provider = getAI().provider;
     hasKey = !!getAI().geminiKey;
     const offAI = onAI((s) => { provider = s.provider; hasKey = !!s.geminiKey; });
@@ -409,9 +472,9 @@
           onkeydown={keydown}
         ></textarea>
         {#if canTalk}
-          <button type="button" class="kx-icon-btn kx-mic" class:on={listening} disabled={!ready} onclick={talk}
-            aria-pressed={listening} aria-label={listening ? 'Stop voice typing' : 'Voice typing'}
-            title={listening ? 'Listening… click to stop' : 'Voice typing (your browser turns speech into text)'}>
+          <button type="button" class="kx-icon-btn kx-mic" class:on={listening} class:busy={transcribing} disabled={!ready || transcribing} onclick={talk}
+            aria-pressed={listening} aria-label={listening ? 'Stop voice typing' : transcribing ? 'Transcribing' : 'Voice typing'}
+            title={listening ? 'Listening… click to stop' : transcribing ? 'Transcribing…' : 'Voice typing'}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
           </button>
         {/if}
@@ -424,7 +487,8 @@
           {/if}
         </button>
       </div>
-      {#if micMsg}<p class="kx-fine kx-micmsg" role="alert">{micMsg}</p>{/if}
+      {#if micMsg}<p class="kx-fine kx-micmsg" role="alert">{micMsg}</p>
+      {:else if micNote}<p class="kx-fine kx-micnote" role="status">{micNote}</p>{/if}
       <input bind:this={fileIn} type="file" accept="image/*" hidden onchange={pick} />
       <p class="kx-fine kx-disclaim">Kernel is in beta and can make mistakes. Check important answers against the mark scheme.</p>
     </form>

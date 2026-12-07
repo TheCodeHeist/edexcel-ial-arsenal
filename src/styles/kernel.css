@@ -170,6 +170,11 @@
 :root[data-motion="reduced"] .kx-mic.on svg{animation:none}
 @media (prefers-reduced-motion:reduce){.kx-mic.on svg{animation:none}}
 .kx-micmsg{margin:6px 6px 0;color:var(--bad)}
+.kx-micnote{margin:6px 6px 0}
+.kx-mic.busy:disabled{opacity:1;color:var(--accent)}
+.kx-mic.busy svg{animation:kx-pulse 1.2s ease-in-out infinite}
+:root[data-motion="reduced"] .kx-mic.busy svg{animation:none}
+@media (prefers-reduced-motion:reduce){.kx-mic.busy svg{animation:none}}
 
 /* settings */
 .kx-settings{display:flex;flex-direction:column;gap:18px}

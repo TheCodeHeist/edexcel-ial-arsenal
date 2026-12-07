@@ -8,6 +8,7 @@
     type AISettings, type GeminiModel,
   } from '../../lib/ai';
   import { kernel, refreshAccount, clearChats } from '../../lib/kernel/store.svelte';
+  import { getVoiceMode, setVoiceMode, onDevice, deviceModelCached, WHISPER_MB, type VoiceMode } from '../../lib/kernel/voice';
 
   let s = $state<AISettings>(getAI());
   let puterBusy = $state(false);
@@ -18,6 +19,21 @@
   let keyMsg = $state<{ ok: boolean; text: string } | null>(null);
   let models = $state<GeminiModel[]>([]);
   let confirmClear = $state(false);
+  let voice = $state<VoiceMode>(getVoiceMode());
+  let modelReady = $state(false);
+  let dl = $state(-1); // download progress 0–1, or -1 when not downloading
+  let dlMsg = $state('');
+
+  function chooseVoice(m: VoiceMode) {
+    voice = m; setVoiceMode(m);
+    if (m === 'device') deviceModelCached().then((c) => (modelReady = c));
+  }
+  async function download() {
+    dl = 0; dlMsg = '';
+    try { await onDevice(null, (f) => (dl = f)); modelReady = true; }
+    catch (e) { dlMsg = (e as Error).message; }
+    finally { dl = -1; }
+  }
 
   const signedIn = $derived(kernel.user !== null && kernel.user !== undefined);
 
@@ -57,6 +73,7 @@
 
   onMount(() => {
     const off = onAI((v) => (s = v));
+    if (voice === 'device') deviceModelCached().then((c) => (modelReady = c));
     if (s.provider === 'gemini' && s.geminiKey) listGeminiModels(s.geminiKey).then((m) => (models = m), () => {});
     return off;
   });
@@ -111,6 +128,25 @@
       <p class="kx-fine">Your key stays in this browser and is only ever sent to Google. On the free tier Google may use what you send to improve its products, and keeps a chat for a day when Kernel uses its tools, so don't send anything private.</p>
     </section>
   {/if}
+
+  <section>
+    <h3 class="kx-h">Voice typing</h3>
+    <div class="seg kx-seg" role="group" aria-label="Voice typing" use:indicator>
+      <button type="button" aria-pressed={voice === 'auto'} onclick={() => chooseVoice('auto')}>Automatic</button>
+      <button type="button" aria-pressed={voice === 'device'} onclick={() => chooseVoice('device')}>On this device</button>
+    </div>
+    {#if voice === 'auto'}
+      <p class="kx-fine">Uses your browser’s live dictation where it has one (Chrome, Edge, Safari, Android). Other browsers record you, then your {s.provider === 'gemini' ? 'Gemini key' : 'Puter account'} turns it into text.</p>
+    {:else}
+      <p class="kx-fine">Whisper, a speech model, runs inside your browser: private, no allowance used, and it works offline once downloaded. One-time download of about {WHISPER_MB} MB; slower on older phones.</p>
+      {#if modelReady}
+        <p class="kx-fine">Voice model downloaded.</p>
+      {:else}
+        <button type="button" class="btn" disabled={dl >= 0} onclick={download}>{dl >= 0 ? `Downloading… ${Math.round(dl * 100)}%` : `Download now (about ${WHISPER_MB} MB)`}</button>
+      {/if}
+      {#if dlMsg}<p class="kx-msg bad" role="alert">{dlMsg}</p>{/if}
+    {/if}
+  </section>
 
   <section>
     <h3 class="kx-h">Chat history</h3>
