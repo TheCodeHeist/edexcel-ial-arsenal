@@ -174,8 +174,9 @@ function crop(c, kind) {
 function renderPaper() {
   const P = current.paper;
   $('#title').textContent = `${P.unit} · ${seriesName(P)} · ${P.totalMarks} marks · ${P.durationMin ?? '?'} min`;
-  $('#credit').innerHTML = `QP via <a href="${P.source.qp.via.url}" target="_blank">${P.source.qp.via.name}</a>,
-    MS via <a href="${P.source.ms.via.url}" target="_blank">${P.source.ms.via.name}</a>`;
+  $('#credit').innerHTML = `QP via <a href="${P.source.qp.via.url}" target="_blank">${P.source.qp.via.name}</a>, ` + (P.source.ms
+    ? `MS via <a href="${P.source.ms.via.url}" target="_blank">${P.source.ms.via.name}</a>`
+    : `<b>no mark scheme yet</b>: judge the question crops only`);
   const pn = (current.notes || {}).paper;
   $('#paper-note').hidden = false;
   $('#paper-note-text').hidden = !pn;
@@ -216,7 +217,7 @@ function renderQuestion(q, i) {
     if (p.intro && p.intro.length && introKey !== lastIntro) html += `<div class="intro">${p.intro.map(c => crop(c, 'qp')).join('')}</div>`;
     lastIntro = introKey;
     html += p.qp.map(c => crop(c, 'qp')).join('');
-    html += `<div class="ms"><p class="cap">Mark scheme</p>${p.ms.length ? p.ms.map(c => crop(c, 'ms')).join('') : '<p class="note">no mark-scheme rows</p>'}</div></div>`;
+    html += `<div class="ms"><p class="cap">Mark scheme</p>${p.ms.length ? p.ms.map(c => crop(c, 'ms')).join('') : `<p class="note">${current.paper.source.ms ? 'no mark-scheme rows' : 'not published yet'}</p>`}</div></div>`;
   }
   html += `</div><div class="actions"><button class="ok" data-act="ok">✓ Looks right</button><button class="flag" data-act="flag">⚑ Flag…</button>
     ${q.verdict ? '<button data-act="clear">Clear</button>' : ''}
