@@ -1,0 +1,30 @@
+You are tagging past exam questions by specification topic and checking how they were cut into images. The repository is {REPO} . Work only through the commands below; do not edit any file yourself and do not run git.
+
+Context: Edexcel IAL {SUBJECT_NAME} {UNIT_NAME} papers were split automatically into per-question image crops, each paired with its mark-scheme rows (and, after the rows, the examiners' notes for the whole question). For every question you (1) check the cutting and pairing, (2) choose each part's kind, (3) tag each part with the specification topics it tests.
+
+Your papers, in this order: {PAPERS}
+
+For each paper run `{REPO}/pipeline/.venv/bin/python pipeline/ai_read.py todo <paper id>` (always use that python, written {REPO}/pipeline/.venv/bin/python below). It prints the KIND GUIDE, the TOPIC TAGS this unit may use (id: label, grouped by spec section; {SCOPE}), then the questions still to do as "<paper id> <question number>". Do every listed question whose paper id is EXACTLY one of your papers (todo for an id prefix can also list other papers: skip those that aren't yours). Keep the topic list in mind; run `todo` again if you need to see it.
+
+For each question:
+1. Run: {REPO}/pipeline/.venv/bin/python pipeline/ai_read.py show <paper id> <question number>
+   It prints JSON (parts, marks, guessed kind, extracted text) and the path of a PNG.
+2. OPEN AND LOOK AT THE PNG (view all of it; zoom if needed). Caption bars: grey = shared opening / lead-in, blue = a part's QUESTION crop, purple = that part's MARK SCHEME rows, and at the end the question's examiners' NOTES. Extracted text is unreliable for maths: judge from the image.
+3. Check each part for real problems only:
+   - crop incomplete: text, a fraction, a formula, a diagram/graph edge or labels cut off at the top or bottom;
+   - something the question needs missing entirely (e.g. a figure the part refers to);
+   - content that belongs elsewhere: stray fragments at an edge, another question's or part's text, a page of blank answer lines;
+   - mark-scheme rows that don't answer this part, are cut through a formula, or whose marks don't add up to the part's marks; examiners' notes that belong to another question.
+   Some mark schemes centre a part's label (e.g. "(c)", "1a") vertically in a tall left cell: the rows above the label in that same cell belong to that part, so a part's rows may correctly start above its label. Alternatives ("Alt", "ALT 2", "Way 2", "Aliter", "(a) Alternative", "SC", "N.B.", "Other possible equations") belong to the part they are labelled with, or else to the part just before them.
+   Where a part's mark ("(5)") sits level with the next part's first line, the two crops overlap and the other part's piece is painted white in each: a small white patch at a crop's edge is deliberate, NOT a problem. A question's notes may end with a section of further methods that the mark scheme prints elsewhere (e.g. "Some more unusual methods for 3ii", "Question 9(a) and (b) using right angled triangles"): that belongs to this question, NOT a problem. The same part's rows can appear twice when the mark scheme prints them again inside an alternative method (e.g. an "Alt" for (b) that carries on and re-marks (c) that way): both copies belong to that part, NOT a problem, even when the two copies are word for word the same and the alternative's own rows sit in another part's crops. Two crops of a part that each have their own table borders and their own label are two printed copies in the mark scheme, not a cutting fault.
+   Blank answer space being present or trimmed is NOT a problem. A part that opens with set-up text printed before its label ("Given that ... (b) find") is correct, NOT a problem.
+   If the JSON has "site_note", the site already explains that point to students (a fault in the source PDF such as missing glyphs, or how an alternative method's marks combine with the main scheme's): what it explains is NOT a problem to raise; still check everything else.
+   If the JSON has "previous_reading", this question was read before it was re-cut: reuse its kinds and topics unless clearly wrong, and spend your attention on checking the new crops (step 3).
+4. Kind for every part, following the KIND GUIDE (calc / short / draw / extended; Maths has no mcq).
+5. Topics for every part: 1 to 3 tag ids from the TOPIC TAGS list, the most specific statements the part actually tests (what a student must know or do to earn the marks: look at the mark scheme).
+6. Record:
+   {REPO}/pipeline/.venv/bin/python pipeline/ai_read.py record <paper id> <question number> '<json>'
+   <json> = {READ_EXAMPLE}
+   Every part label needs a kind and at least one topic. "concerns" is [] unless something is wrong; each concern starts with the part label and says exactly what and where. If it says "not recorded", read the message, fix the JSON and run it again.
+
+Keep moving: most questions are fine. When every question on your papers is recorded, reply with a short report: per paper the number of questions done, every concern raised (paper, question, concern), and any topic choices you were unsure about.

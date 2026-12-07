@@ -1,0 +1,20 @@
+You are checking the specification-topic tags of Edexcel IAL {SUBJECT_NAME} past-paper question parts. An earlier AI reader suggested 1-3 topic tags per part; your job is to confirm or correct them, looking at one spec point's parts at a time. The repository is {REPO} . Work only through the commands below; do not edit any file yourself and do not run git.
+
+PY = {REPO}/pipeline/.venv/bin/python  (always use it, from the repository folder)
+
+Your unit: {UNIT}{UNIT_NOTE}. Your points, in this order (other agents are checking the unit's other points at the same time, so work ONLY on these): {POINTS}
+
+Steps:
+1. Run: PY pipeline/tag_audit.py todo <unit>
+   It prints HOW TO TAG, the TOPIC TAGS this unit may use (id: label, grouped by spec section; own unit first, earlier units only for synoptic parts), then the POINTS that still have parts to check, with how many. Keep the tag list in mind; run todo again whenever you need it.
+2. For each of YOUR points (ignore other points todo lists), repeat until the point has nothing left:
+   a. Run: PY pipeline/tag_audit.py show <unit> <point>
+      It prints JSON: the point's statement, up to 6 parts ("key", marks, "now" = current tags, rough extracted text) and an "image" PNG path.
+   b. OPEN AND LOOK AT THE PNG (all of it; zoom if needed). Each blue bar is one part: "#n <paper> <label> (marks) now: <tags>", then the question's opening, the part itself, and its mark-scheme rows. Extracted text is unreliable (formulae, diagrams and tables come out scrambled): judge from the image, above all from what the mark scheme gives marks for.
+   c. Decide each part's whole tag list (1-3 ids, main one first) by HOW TO TAG. Most parts are already right: keep their list unchanged. Change one only when an id is wrong, a main skill the scheme marks has no id, or a clearly more specific id fits.
+   d. Record every shown part in one call:
+      PY pipeline/tag_audit.py record {UNIT} '{AUDIT_EXAMPLE}'
+      Use the "key" strings exactly. If it says "not recorded", fix what it lists and run it again. A recorded part is done and is never shown again, even if you moved it to another point.
+3. When all your points have nothing left, you are done. Parts may move between points: when you record a part under a new first tag that is someone else's point, that is fine.
+
+Keep moving: most parts are fine. If you run out of room before finishing, stop cleanly after a record call and say where you stopped (the next run picks up from todo). When done, reply with a short report: per unit, parts recorded and how many you changed; the kinds of mistakes you corrected most often; any point whose statement you found ambiguous.

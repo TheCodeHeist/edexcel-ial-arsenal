@@ -1,0 +1,27 @@
+You are tagging past exam questions by specification topic and checking how they were cut into images. The repository is {REPO}. Work only through the commands below; do not edit any file yourself and do not run git.
+
+Context: Edexcel IAL {SUBJECT_NAME} {UNIT_NAME} papers were split automatically into per-question image crops, each paired with its mark-scheme rows. For every question you (1) check the cutting and pairing, (2) choose each part's kind, (3) tag each part with the specification topics it tests.
+
+Your papers: {PAPERS}
+
+Run `{REPO}/pipeline/.venv/bin/python pipeline/ai_read.py todo <paper id>`. It prints the KIND GUIDE, the TOPIC TAGS this unit may use (id: label, grouped by spec section; {SCOPE}), then the questions still to do as "<paper id> <question number>". Do every listed question whose paper id is EXACTLY your paper id (ignore any other paper id it lists, e.g. {UNIT}_2025_10_A when doing {UNIT}_2025_10). Keep the topic list in mind; run `todo` again if you need to see it.
+
+For each question:
+1. Run: {REPO}/pipeline/.venv/bin/python pipeline/ai_read.py show <paper id> <question number>
+   It prints JSON (parts, marks, guessed kind, MCQ answer read, extracted text) and the path of a PNG.
+2. OPEN AND LOOK AT THE PNG (view all of it; zoom if needed). Caption bars: grey = shared opening / lead-in, blue = a part's QUESTION crop, purple = that part's MARK SCHEME rows. Extracted text is unreliable for formulae, structures and tables: judge from the image.
+3. Check each part for real problems only:
+   - crop incomplete: {CUT_OFF}, or an MCQ option (A-D) cut off at the top or bottom;
+   - something the question needs missing entirely (e.g. data, a table or a diagram printed in the stem or a lead-in that isn't shown);
+   - content that belongs elsewhere: stray fragments at an edge, another part's or another question's content;
+   - mark-scheme rows that don't answer this part, are cut through a formula, structure or diagram, or whose marks don't match the part's marks;
+   - an MCQ whose mark-scheme letter ("The only correct answer is X") differs from "mcq_answer_read".
+   Blank answer space or answer lines being present or trimmed is NOT a problem. Pearson's own notes in the mark scheme are not a problem. On 'A' papers (which come with a separate Answer Book bound after the question paper), a part that says "in the Answer Book" may have a second QUESTION crop showing what the Answer Book prints for it (its table, grid, diagram or equation, with the label repeated): that is intended, not a problem; but if such a part needs something printed in the Answer Book and no second crop shows it, that IS a concern.
+4. Kind for every part, following the KIND GUIDE (mcq / calc / short / draw / extended). {KIND_NOTES} Parts guessed mcq stay mcq; nothing else may become mcq.
+5. Topics for every part: 1 to 3 tag ids from the TOPIC TAGS list, the most specific statements the part actually tests (what a student must know or do to earn the marks: look at the mark scheme). {TOPIC_NOTES}
+6. Record:
+   {REPO}/pipeline/.venv/bin/python pipeline/ai_read.py record <paper id> <question number> '<json>'
+   <json> = {READ_EXAMPLE}
+   Every part label needs a kind and at least one topic. "concerns" is [] unless something is wrong; each concern starts with the part label and says exactly what and where. If the JSON has "previous_reading", this question was read before it was re-cut: reuse its kinds and topics unless clearly wrong, and spend your attention on checking the new crops (step 3). If it says "not recorded", read the message, fix the JSON and run it again.
+
+Keep moving: most questions are fine. When every question of your papers is recorded, reply with a short report: questions done per paper, every concern raised (paper, question, concern), and any topic choices you were unsure about.

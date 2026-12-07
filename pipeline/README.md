@@ -9,15 +9,52 @@ registry/sources.json ─► fetch ─► verify ─► segment ─► pair MS �
      (links)            (cache)  (covers)   (crops)    (rows)   (Gemini)  (you)        + crops in the data repo
 ```
 
-| Stage    | Script       | Status |
-|----------|--------------|--------|
-| fetch    | `fetch.py`   | done   |
-| verify   | `verify.py`  | done   |
-| segment  | `segment.py` + `markscheme.py` | done on WPH14 June 2026; other layouts next |
-| publish  | `publish.py` | done: crops to the data repo, served by GitHub Pages |
-| pair MS  | –            |        |
-| tag      | –            | Gemini Flash sub-agents via T3 (`antigravity` provider) |
-| review   | –            | local-only page in the site |
+Physics (WPH1x), Chemistry (WCH1x) and Maths (WMA, WFM, WME, WST, WDM) all go through it. Physics and
+Chemistry share `segment.py` and `registry/sources.json`; Maths has its own segmenter and manifest under
+`pipeline/maths/` and `registry/maths/`. Everything after cutting (publishing, reading, review, tag audit) is shared.
+
+| Stage    | Script | Who |
+|----------|--------|-----|
+| links    | `scrape_paperlords.py`, `maths/scrape_links.py` (PaperLords); `scrape_pmt.py`, `maths/pmt_links.py` (PMT mirrors) | you run the PaperLords ones |
+| fetch    | `fetch.py`, `maths/fetch_pdfs.py` | you (the files come from PaperLords) |
+| verify   | `verify.py`, `maths/verify_covers.py` | `intake.py prepare` |
+| cut      | `segment.py` + `markscheme.py`, `maths/segment.py` | `intake.py prepare` |
+| publish  | `publish.py` (crops to the data repo, served by GitHub Pages) | `intake.py prepare` |
+| read     | `ai_read.py` (crop check, kinds, suggested topics) | Gemini agents, `intake.py briefs read` |
+| review   | `review.py` (what the pipeline or the reader isn't sure of) | you |
+| tags     | `tag_audit.py` (second look, spec point by spec point) | Gemini agents, `intake.py briefs tags` |
+
+## A new series
+
+When Pearson's next papers are out (January, June and October series, plus the 'A' papers for other time zones),
+the routine is the same for every subject. `intake.py status` shows where each paper stands and what it needs
+next; run it whenever you lose track.
+
+1. **Links (you).** Run the PaperLords scraper for the new series, e.g.
+   `scrape_paperlords.py --series "January 2027"` (`--subject Chemistry`), or `maths/scrape_links.py --series
+   "Jan 2027"`, then download with `fetch.py` / `maths/fetch_pdfs.py`. PaperLords' robots.txt blocks AI agents,
+   so only you run these. Mark schemes often appear weeks after the question papers: `status` shows such papers
+   as "wait for the mark scheme", and they wait there.
+2. **Prepare.** `intake.py prepare WCH14_2027_01` (ids, or a prefix such as `WCH1` or `WMA11_2027`) checks
+   each PDF's cover (swapping in a PMT mirror when the file is wrong), cuts every paper whose files check out, and
+   publishes its crops. A paper the cutter
+   refuses is listed with its problems (marks that don't add up, labels missing from the mark scheme): fix the
+   segmenter or add a hand-checked entry to `registry/label-fixes.json`, then run `prepare` again. After a change
+   to the segmenter, run `survey.py` (or `maths/survey.py`) per unit and `recut.py` to see what else it moves.
+   'A' papers: Physics and Chemistry pick their Answer Book crops up automatically; for Maths, `maths/segment.py`
+   prints `?? <part> points to the Answer Book` and its region goes in `registry/maths/answer-book.json` by hand.
+3. **Read (agents).** `intake.py briefs read <ids>` writes one brief per few papers and prints the line to give
+   each agent (Gemini 4 Hydrogen via T3 `delegate_task`, `role: "review"`). Agents check every question's crops,
+   set each part's kind and suggest topic tags. Look into every concern they raise: a real cutting fault is fixed
+   in the segmenter and re-cut (then re-read just those questions; `ai_read.py carry` keeps earlier verdicts); a
+   false alarm is re-recorded with no concern after you've seen the crop yourself.
+4. **Review (you).** `review.py` lists only the questions that need a person (a risk from `risks.py`, or a
+   reader's concern). Commit those verdicts on their own, as yours.
+5. **Tags (agents).** `intake.py briefs tags <unit>` splits the unit's spec points into briefs of ~270 parts;
+   the auditors confirm or correct each part's tags. `reviews.apply` (or any re-write) turns their results into
+   `tagStatus: "audited"`.
+6. **Push.** Crops first (`publish.py` already pushed them), then the registry: commit, run the full
+   `pnpm run build` in a clean worktree (svelte-check warnings fail the deploy), push.
 
 ## Setup
 
