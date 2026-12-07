@@ -53,7 +53,9 @@ HEADER_Y = 40       # nothing but furniture above this
 # '13\t In…', '13 In…', '1:\t A cube…', or the number alone on its line; see outline()
 # '15 2.95 g of ethanoic acid is…': a question may open with a quantity (WCH14 Jan 2021)
 Q_START = re.compile(r"^(\*?)(\d{1,2}):?(?:\t|\s+(?=[A-Z(*]|\d[\d.,]*\s*[a-zA-Z%])|$)")
-PART = re.compile(r"^(\*?)\(([a-hjk])\)(?=\s|$)")       # '*(b)' is an extended-writing part; (i) see LETTER_I
+# '*(b)' is an extended-writing part; (i) see LETTER_I. A sub-part can follow with no gap: '17 (c)(iii)' (WCH14 Oct 2026 A)
+# (a tab after it, unlike a cross-reference wrapped onto a new line: '(b)(ii) would differ if…', WCH12 Oct 2023 18)
+PART = re.compile(r"^(\*?)\(([a-hjk])\)(?=\s|$|\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\)\t)")
 LETTER_I = re.compile(r"^(\*?)\((i)\)(?=\s|$)")         # part (i), only straight after a part (h) with no sub-parts
 SUBPART = re.compile(r"^(\*?)\((i|ii|iii|iv|v|vi|vii|viii|ix|x)\)(?=\s|$)")
 MARK = re.compile(r"^\((\d{1,2})\)$")
@@ -297,15 +299,28 @@ def answer_space(text):
     return not rest or "=" in rest or longest > 20
 
 
+def denominator(line, above):
+    """An answer line whose words are the bottom of a fraction printed just above it ('radius of Earth' over
+    'radius of Moon = ......', WPH15 Oct 2026 11): its words are printed content, so the crop doesn't cut the
+    fraction in half."""
+    words = re.sub(r"[.…]+", " ", line.text).split("=")[0].strip()
+    return bool(above and words and re.search(r"[A-Za-z]{3,}", words) and above.page == line.page
+                and 0 <= line.y0 - above.y0 < 16 and above.x0 < line.x0 + 40 and above.x1 > line.x0
+                and not ANSWER_LINE.search(above.text))
+
+
 def content_items(doc, lines):
     """What's actually printed in the column, page by page: text (minus answer lines and section
     headers), vector drawings (minus the page frame and question-separating hairlines) and images
     (minus the margin strips)."""
     items = []
+    prev = None
     for l in lines:
-        if answer_space(l.text) or NOT_CONTENT.match(l.text) or TOTAL.match(l.text):
+        if answer_space(l.text) and not denominator(l, prev) or NOT_CONTENT.match(l.text) or TOTAL.match(l.text):
+            prev = l
             continue
         items.append(Item(l.page, l.y0, l.y1, "text", l.x0, l.x1))
+        prev = l
     fr = frames(doc)
     for pno, page in enumerate(doc):
         for d in page.get_drawings():
@@ -660,9 +675,9 @@ def refers_to_answer_book(text):
 
 
 # 'Complete the dot-and-cross diagram …' with no mention of the Answer Book, which prints the diagram to complete
-# (WCH12 Oct 2025 A 21(a)(i)), and the like; only used when the part's Answer Book space really prints something (printed_in)
+# (WCH12 Oct 2025 A 21(a)(i)), or the hazard symbol's outline (WCH13 Oct 2026 A 2(b)(i)), and the like; only used when the part's Answer Book space really prints something (printed_in)
 COMPLETE_REF = re.compile(r"\bComplete (the|both)\b[^.]{0,40}?\b(diagram|table|cycle|equation|graph|structure|formula"
-                          r"|spectrum|spectra|sketch)s?\b"
+                          r"|spectrum|spectra|sketch|symbol)s?\b"
                           # a grid only the Answer Book prints (WCH13 Oct 2025 A 2(a) 'Plot a graph … on the grid',
                           # WCH14 Oct 2025 A 18(a)(ii) 'Plot a graph of ln k against 1 ÷ T'), and the tests set out
                           # in its table (WCH13 Oct 2025 A 4(b) 'when the tests described were carried out')
@@ -834,7 +849,8 @@ def export(doc, questions, lines, paper_id, subject=None):
                 # Chemistry's Section A splits an MCQ into (a), (b)… each printed '(1)': Section A is all one-mark
                 # MCQs, and the mark scheme's 'The only correct answer is …' confirms it (the options can't be
                 # read from the text: in tables and graphs they come out scrambled)
-                if kind != "mcq" and leaf.marks == 1 and in_section_a(q) and markscheme.mcq_key(rows):
+                # (without a mark scheme yet, a one-mark part in Section A is taken to be one: it's all MCQs)
+                if kind != "mcq" and leaf.marks == 1 and in_section_a(q) and (markscheme.mcq_key(rows) or not ms_doc):
                     kind = "mcq"
                 answer = markscheme.mcq_key(rows) if kind == "mcq" else None
                 if kind == "mcq" and not answer and ms_doc:
