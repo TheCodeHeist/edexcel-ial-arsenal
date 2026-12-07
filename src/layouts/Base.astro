@@ -2,6 +2,7 @@
 /* Every hub page: head, background glow, top bar (title | theme pill | tabs), status line, footer.
    Standalone simulations in public/ have their own copy of this chrome. */
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import '../styles/global.css';
 import ThemePicker from '../components/ui/ThemePicker.svelte';
 import PerfPicker from '../components/ui/PerfPicker.svelte';
@@ -78,6 +79,7 @@ const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECT
     })();
   </script>
   <Analytics />
+  <SpeedInsights />
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
