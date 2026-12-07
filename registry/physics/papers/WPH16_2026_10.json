@@ -39,8 +39,10 @@
      "label": "1(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.3c"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q1_a_intro.webp",
@@ -77,8 +79,11 @@
      "label": "1(a)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.5k",
+      "6.5i"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q1_a_intro.webp",
@@ -115,8 +120,12 @@
      "label": "1(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.5d",
+      "145",
+      "147"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q1_b_intro.webp",
@@ -153,8 +162,11 @@
      "label": "1(b)(ii)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "145",
+      "6.5a"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q1_b_intro.webp",
@@ -191,8 +203,11 @@
      "label": "1(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.5f",
+      "6.3c"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "physics/WPH16_2026_10/q1_c.webp",
@@ -212,7 +227,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WPH16_2026_10_q2",
@@ -224,8 +239,12 @@
      "label": "2",
      "marks": 6,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.3c",
+      "6.3d",
+      "6.5b"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "physics/WPH16_2026_10/q2.webp",
@@ -273,8 +292,12 @@
      "label": "3(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "70",
+      "66",
+      "75"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "physics/WPH16_2026_10/q3_a.webp",
@@ -297,8 +320,11 @@
      "label": "3(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.5b",
+      "6.5e"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q3_b_intro.webp",
@@ -334,9 +360,13 @@
     {
      "label": "3(b)(ii)",
      "marks": 5,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "6.5b",
+      "6.4d",
+      "6.5c"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q3_b_intro.webp",
@@ -385,8 +415,11 @@
      "label": "3(b)(iii)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.5e",
+      "6.5a"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q3_b_intro.webp",
@@ -423,8 +456,11 @@
      "label": "3(b)(iv)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.5a",
+      "6.5c"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q3_b_intro.webp",
@@ -486,8 +522,12 @@
      "label": "4(a)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.3c",
+      "6.3e",
+      "6.5f"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "physics/WPH16_2026_10/q4_a.webp",
@@ -510,8 +550,11 @@
      "label": "4(b)(i)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.5a",
+      "6.5c"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q4_b_intro.webp",
@@ -548,8 +591,11 @@
      "label": "4(b)(ii)",
      "marks": 4,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.5k",
+      "6.5j"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q4_b_intro.webp",
@@ -585,9 +631,13 @@
     {
      "label": "4(b)(iii)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "calc",
+     "topics": [
+      "6.5i",
+      "6.5k",
+      "6.5a"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q4_b_intro.webp",
@@ -624,8 +674,10 @@
      "label": "4(b)(iv)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "26"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "physics/WPH16_2026_10/q4_b_intro.webp",
@@ -659,7 +711,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   }
  ]
 }

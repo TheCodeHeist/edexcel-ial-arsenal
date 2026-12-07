@@ -27,8 +27,11 @@
      "label": "1",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "15.10",
+      "15.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q1.webp",
@@ -48,7 +51,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q2",
@@ -60,8 +63,11 @@
      "label": "2",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "15.11",
+      "10.18"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q2.webp",
@@ -81,7 +87,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q3",
@@ -93,8 +99,11 @@
      "label": "3",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "15.8",
+      "10.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q3.webp",
@@ -114,7 +123,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q4",
@@ -138,9 +147,11 @@
     {
      "label": "4(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "14.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q4_a.webp",
@@ -157,14 +168,17 @@
      ],
      "ms": [],
      "text": "4 (a) Which titration would produce this curve? (1) A addition of nitric acid to ammonia B addition of ammonia to nitric acid C addition of propanoic acid to sodium hydroxide D addition of ammonia to propanoic acid",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "14.16",
+      "14.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q4_b.webp",
@@ -181,14 +195,10 @@
      ],
      "ms": [],
      "text": "4 (b) Which of these indicators is the most suitable for this titration? (1) Indicator pH range A malachite green 0.2–1.8 B methyl yellow 2.9–4.0 C methyl red 4.2–6.3 D thymol blue 8.0–9.6",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a): text after the marks",
-    "4(b): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q5",
@@ -212,9 +222,12 @@
     {
      "label": "5(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "11.5",
+      "11.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q5_a.webp",
@@ -231,14 +244,17 @@
      ],
      "ms": [],
      "text": "5 (a) What is the overall order for the reaction? (1) A 0 B 1 C 2 D 3",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "11.7",
+      "11.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q5_b.webp",
@@ -255,14 +271,16 @@
      ],
      "ms": [],
      "text": "5 (b) Which molecules are involved in the rate-determining step? (1) A 1 molecule of K and 2 molecules of L B 1 molecule of K and 1 molecule of L C 1 molecule of L only D 2 molecules of L only",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(c)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "11.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q5_c.webp",
@@ -279,15 +297,10 @@
      ],
      "ms": [],
      "text": "5 (c) What are the units of the rate constant for this reaction? (1) A s−1 B mol dm−3 s−1 C mol−1 dm3 s−1 D mol s−1",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(a): text after the marks",
-    "5(b): text after the marks",
-    "5(c): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q6",
@@ -299,8 +312,10 @@
      "label": "6",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "12.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q6.webp",
@@ -320,7 +335,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q7",
@@ -332,8 +347,10 @@
      "label": "7",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "15.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q7.webp",
@@ -353,7 +370,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q8",
@@ -365,8 +382,10 @@
      "label": "8",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "15.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q8.webp",
@@ -386,7 +405,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q9",
@@ -398,8 +417,11 @@
      "label": "9",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "15.2",
+      "15.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q9.webp",
@@ -419,7 +441,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q10",
@@ -431,8 +453,10 @@
      "label": "10",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "11.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q10.webp",
@@ -452,7 +476,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q11",
@@ -476,9 +500,12 @@
     {
      "label": "11(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "13.5",
+      "13.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q11_a.webp",
@@ -495,14 +522,17 @@
      ],
      "ms": [],
      "text": "11 (a) Which change would increase the value of the equilibrium constant, Kc , for this reaction? (1) A remove the silver precipitate as it forms B add a catalyst C increase the concentration of Ag+(aq) D decrease the temperature",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "11(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "13.1",
+      "13.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q11_b.webp",
@@ -519,14 +549,10 @@
      ],
      "ms": [],
      "text": "11 (b) The concentrations, in mol dm−3, at equilibrium are shown. [Fe2+(aq)] = 0.18 [Ag+(aq)] = 0.020 [Fe3+(aq)] = 0.72 What is the value of Kc? (1) A It cannot be calculated because the concentration of [Ag(s)] is not given. B 0.0050 C 4.0 D 200",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "11(a): text after the marks",
-    "11(b): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q12",
@@ -538,8 +564,11 @@
      "label": "12",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "14.10",
+      "13.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q12.webp",
@@ -559,7 +588,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q13",
@@ -583,9 +612,12 @@
     {
      "label": "13(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "11.6",
+      "11.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q13_a.webp",
@@ -602,14 +634,18 @@
      ],
      "ms": [],
      "text": "13 (a) Which is the rate-determining step? (1) A Step 1 and Step 2 B Step 2 and Step 3 C Step 3 and Step 4 D Step 4 only",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "13(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "11.3",
+      "11.6",
+      "11.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q13_b.webp",
@@ -626,14 +662,10 @@
      ],
      "ms": [],
      "text": "13 (b) Which is the best technique to follow the progress of this reaction? (1) A colorimetry B measurement of pH C titration of quenched samples with NaOH(aq) D electrical conductivity",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "13(a): text after the marks",
-    "13(b): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q14",
@@ -645,8 +677,10 @@
      "label": "14",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "9.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q14.webp",
@@ -666,7 +700,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q15",
@@ -678,8 +712,12 @@
      "label": "15",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "12.1",
+      "12.8",
+      "12.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q15.webp",
@@ -699,7 +737,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH14_2026_10_A_q16",
@@ -723,9 +761,12 @@
     {
      "label": "16(a)(i)",
      "marks": 4,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "12.13",
+      "12.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH14_2026_10_A/q16_a_intro.webp",
@@ -774,8 +815,10 @@
      "label": "16(a)(ii)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "12.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH14_2026_10_A/q16_a_intro.webp",
@@ -812,8 +855,11 @@
      "label": "16(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "12.14",
+      "12.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q16_b.webp",
@@ -836,8 +882,10 @@
      "label": "16(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "12.18"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q16_c.webp",
@@ -884,9 +932,13 @@
     {
      "label": "17(a)",
      "marks": 4,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "15.12",
+      "15.19",
+      "15.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q17_a.webp",
@@ -909,8 +961,10 @@
      "label": "17(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "15.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q17_b_i.webp",
@@ -945,8 +999,11 @@
      "label": "17(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "15.18",
+      "15.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q17_b_ii.webp",
@@ -968,9 +1025,12 @@
     {
      "label": "17(c)(i)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "15.13",
+      "15.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH14_2026_10_A/q17_c_intro.webp",
@@ -1005,7 +1065,48 @@
     },
     {
      "label": "17(c)(ii)",
-     "marks": 5,
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "15.14",
+      "15.12"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "chemistry/WCH14_2026_10_A/q17_c_intro.webp",
+       "w": 1090,
+       "h": 71,
+       "region": {
+        "page": 16,
+        "x0": 36.0,
+        "y0": 47.2,
+        "x1": 559.0,
+        "y1": 81.0
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "chemistry/WCH14_2026_10_A/q17_c_ii.webp",
+       "w": 1090,
+       "h": 130,
+       "region": {
+        "page": 16,
+        "x0": 36.0,
+        "y0": 137.1,
+        "x1": 559.0,
+        "y1": 199.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "17 (c) (ii) Explain why the reaction between butanoyl chloride and ethanol must be carried out in the absence of water. Include an equation in your answer. (2)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "17(c)(iii)",
+     "marks": 3,
      "kind": "short",
      "topics": [],
      "tagStatus": "none",
@@ -1025,27 +1126,24 @@
      ],
      "qp": [
       {
-       "src": "chemistry/WCH14_2026_10_A/q17_c_ii.webp",
+       "src": "chemistry/WCH14_2026_10_A/q17_c_iii.webp",
        "w": 1090,
-       "h": 288,
+       "h": 150,
        "region": {
         "page": 16,
         "x0": 36.0,
-        "y0": 137.1,
+        "y0": 203.1,
         "x1": 559.0,
         "y1": 275.0
        }
       }
      ],
      "ms": [],
-     "text": "17 (c) (ii) Explain why the reaction between butanoyl chloride and ethanol must be carried out in the absence of water. Include an equation in your answer. (2) 17 (c)(iii) Isomer W is also made by reacting ethanol with butanoic acid. Give two advantages and one disadvantage of using butanoyl chloride rather than butanoic acid in making isomer W. (3)",
+     "text": "17 (c)(iii) Isomer W is also made by reacting ethanol with butanoic acid. Give two advantages and one disadvantage of using butanoyl chloride rather than butanoic acid in making isomer W. (3)",
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "17(c)(ii): ends with (3), not (5)"
-   ]
+   "check": "pending"
   },
   {
    "id": "WCH14_2026_10_A_q18",
@@ -1070,8 +1168,11 @@
      "label": "18(a)",
      "marks": 5,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.9",
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q18_a.webp",
@@ -1093,9 +1194,11 @@
     {
      "label": "18(b)(i)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "calc",
+     "topics": [
+      "13.3"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH14_2026_10_A/q18_b_intro.webp",
@@ -1144,8 +1247,10 @@
      "label": "18(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "13.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH14_2026_10_A/q18_b_intro.webp",
@@ -1182,8 +1287,10 @@
      "label": "18(b)(iii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "13.3"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH14_2026_10_A/q18_b_intro.webp",
@@ -1220,8 +1327,11 @@
      "label": "18(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "14.6",
+      "9.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH14_2026_10_A/q18_c_intro.webp",
@@ -1258,8 +1368,11 @@
      "label": "18(c)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "14.7",
+      "14.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH14_2026_10_A/q18_c_intro.webp",
@@ -1296,8 +1409,12 @@
      "label": "18(c)(iii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "14.7",
+      "14.4",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH14_2026_10_A/q18_c_intro.webp",
@@ -1334,8 +1451,10 @@
      "label": "18(d)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "14.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q18_d.webp",
@@ -1358,8 +1477,11 @@
      "label": "18(e)",
      "marks": 4,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "14.19",
+      "14.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q18_e.webp",
@@ -1407,8 +1529,10 @@
      "label": "19(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "4.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q19_a_i.webp",
@@ -1430,9 +1554,11 @@
     {
      "label": "19(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "15.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q19_a_ii.webp",
@@ -1467,8 +1593,10 @@
      "label": "19(a)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "5.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q19_a_iii.webp",
@@ -1490,9 +1618,11 @@
     {
      "label": "19(b)(i)",
      "marks": 4,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "15.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q19_b_i.webp",
@@ -1514,9 +1644,13 @@
     {
      "label": "19(b)(ii)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "15.7",
+      "7.2",
+      "7.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q19_b_ii.webp",
@@ -1551,8 +1685,10 @@
      "label": "19(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "15.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q19_c_i.webp",
@@ -1574,9 +1710,12 @@
     {
      "label": "19(c)(ii)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "15.8",
+      "4.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q19_c_ii.webp",
@@ -1598,9 +1737,13 @@
     {
      "label": "19(d)",
      "marks": 6,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "extended",
+     "topics": [
+      "15.7",
+      "15.10",
+      "7.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH14_2026_10_A/q19_d.webp",

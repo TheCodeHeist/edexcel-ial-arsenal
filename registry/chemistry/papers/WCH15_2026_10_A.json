@@ -27,8 +27,12 @@
      "label": "1",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "17.20",
+      "8.5",
+      "8.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q1.webp",
@@ -48,7 +52,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q2",
@@ -60,8 +64,10 @@
      "label": "2",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "16.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q2.webp",
@@ -81,7 +87,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q3",
@@ -105,9 +111,11 @@
     {
      "label": "3(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "16.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q3_a.webp",
@@ -124,14 +132,17 @@
      ],
      "ms": [],
      "text": "3 (a) What is the half-equation at the positive electrode for the alkaline hydrogen‑oxygen fuel cell? (1) A H2(g) + 2OH−(aq) → 2H2O(l) + 2e− B 2H2O(l) + 2e− → H2(g) + 2OH−(aq) C O2(g) + 2H2O(l) + 4e− → 4OH−(aq) D 4OH−(aq) → O2(g) + 2H2O(l) + 4e−",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "16.19",
+      "16.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q3_b.webp",
@@ -148,14 +159,10 @@
      ],
      "ms": [],
      "text": "3 (b) Which statement is correct for these fuel cells? (1) A the overall equation is the same for acidic and alkaline fuel cells B Kc is greater for the alkaline fuel cell C ΔSΘ total is greater for the alkaline fuel cell D EΘ cell is greater for the acidic fuel cell",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "3(a): text after the marks",
-    "3(b): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q4",
@@ -179,9 +186,12 @@
     {
      "label": "4(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "17.15",
+      "17.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q4_a.webp",
@@ -198,14 +208,17 @@
      ],
      "ms": [],
      "text": "4 (a) Which row gives the shape of each complex? (1) Pt(NH3)2Cl2 CuCl4 2− A square planar square planar B tetrahedral tetrahedral C tetrahedral square planar D square planar tetrahedral",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "17.5",
+      "17.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q4_b.webp",
@@ -222,14 +235,10 @@
      ],
      "ms": [],
      "text": "4 (b) Which row gives the type of bonding between the ligands and the central atom in each complex? (1) Pt(NH3)2Cl2 CuCl4 2− A dative covalent dative covalent B ionic ionic C dative covalent ionic D ionic dative covalent",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a): text after the marks",
-    "4(b): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q5",
@@ -241,8 +250,11 @@
      "label": "5",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "17.2",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q5.webp",
@@ -262,7 +274,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q6",
@@ -274,8 +286,10 @@
      "label": "6",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "19.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q6.webp",
@@ -295,7 +309,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q7",
@@ -307,8 +321,10 @@
      "label": "7",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "19.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q7.webp",
@@ -328,7 +344,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q8",
@@ -352,9 +368,12 @@
     {
      "label": "8(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "20.2",
+      "20.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q8_a.webp",
@@ -371,14 +390,17 @@
      ],
      "ms": [],
      "text": "8 (a) Which solvent is used in this preparation? (1) A butanone B ethanol C ether D water",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "8(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "20.5",
+      "10.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q8_b.webp",
@@ -395,14 +417,17 @@
      ],
      "ms": [],
      "text": "8 (b) Why is it important that anti-bumping granules are added to the reaction mixture? (1) A because the solvent is very volatile B to ensure that the solvent boils smoothly C to raise the boiling temperature of the solvent D to mix the reagents",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "8(c)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "20.2",
+      "10.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q8_c.webp",
@@ -419,14 +444,16 @@
      ],
      "ms": [],
      "text": "8 (c) The structure of a Grignard reagent is shown. MgBr Which statement best describes the circled carbon atom? (1) A electrophilic as it is delta negative B electrophilic as it is delta positive C nucleophilic as it is delta negative D nucleophilic as it is delta positive",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "8(d)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "20.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q8_d.webp",
@@ -443,16 +470,10 @@
      ],
      "ms": [],
      "text": "8 (d) Which compound reacts with the Grignard reagent in (c) to form the molecule shown? OH (1) A hexan-3-ol B hexan-3-one C pentan-3-ol D pentan-3-one",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "8(a): text after the marks",
-    "8(b): text after the marks",
-    "8(c): text after the marks",
-    "8(d): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q9",
@@ -464,8 +485,10 @@
      "label": "9",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "18.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q9.webp",
@@ -485,7 +508,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q10",
@@ -497,8 +520,11 @@
      "label": "10",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "18.6",
+      "18.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q10.webp",
@@ -518,7 +544,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q11",
@@ -542,9 +568,11 @@
     {
      "label": "11(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "19.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q11_a.webp",
@@ -561,14 +589,16 @@
      ],
      "ms": [],
      "text": "11 (a) Which ion is most likely to form when threonine is dissolved in sodium carbonate solution? (1) +NH3 HO OH A O +NH3 − − O O B O +NH3 HO − O C O NH2 HO − O D O",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "11(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "19.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q11_b.webp",
@@ -585,14 +615,10 @@
      ],
      "ms": [],
      "text": "11 (b) The melting temperature of threonine is difficult to measure. What is the reason for this? (1) A threonine crystals are colourless B threonine has a melting temperature which is above 200°C C threonine has optical isomers which have different melting temperatures D threonine decomposes below its melting temperature",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "11(a): text after the marks",
-    "11(b): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q12",
@@ -616,9 +642,13 @@
     {
      "label": "12(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "19.9",
+      "15.16",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q12_a.webp",
@@ -635,14 +665,17 @@
      ],
      "ms": [],
      "text": "12 (a) The structure of a polymer, Terylene, is shown. O O O O What is the percentage by mass of carbon in the repeat unit? (1) A 57.1 % B 62.5 % C 63.8 % D 65.2 %",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "12(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "15.18",
+      "15.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q12_b.webp",
@@ -659,14 +692,17 @@
      ],
      "ms": [],
      "text": "12 (b) The structure of a monomer that may be used to make Terylene is shown. OH O O HO How many peaks are there in the 13C NMR spectrum of this monomer? (1) A 8 B 6 C 4 D 3",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "12(c)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "19.9",
+      "5.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q12_c.webp",
@@ -683,15 +719,10 @@
      ],
      "ms": [],
      "text": "12 (c) The repeat unit of a different polymer has the structure shown. H H C C H H H C O C C OH O H H This polymer is formed from (1) A an addition reaction of an alkene mononer B an addition reaction of a carboxylic acid monomer and an alcohol monomer C a condensation reaction of an alkene monomer D \u0007a condensation reaction of a carboxylic acid monomer and an alcohol monomer",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "12(a): text after the marks",
-    "12(b): text after the marks",
-    "12(c): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q13",
@@ -716,8 +747,12 @@
      "label": "13(a)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "17.22",
+      "17.23",
+      "17.24"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q13_a.webp",
@@ -740,8 +775,10 @@
      "label": "13(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "17.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q13_b_i.webp",
@@ -764,8 +801,12 @@
      "label": "13(b)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "17.8",
+      "17.9",
+      "17.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q13_b_ii.webp",
@@ -788,8 +829,11 @@
      "label": "13(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "17.3",
+      "8.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q13_b_iii.webp",
@@ -812,8 +856,11 @@
      "label": "13(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.7",
+      "17.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q13_c.webp",
@@ -836,8 +883,11 @@
      "label": "13(d)",
      "marks": 6,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "16.15",
+      "16.17"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q13_d.webp",
@@ -857,7 +907,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q14",
@@ -869,8 +919,12 @@
      "label": "14",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "17.27",
+      "17.30",
+      "17.31"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q14.webp",
@@ -890,7 +944,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q15",
@@ -915,8 +969,11 @@
      "label": "15(a)",
      "marks": 4,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "20.1",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q15_a.webp",
@@ -939,8 +996,12 @@
      "label": "15(b)",
      "marks": 6,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "20.3",
+      "15.8",
+      "5.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q15_b.webp",
@@ -960,7 +1021,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q16",
@@ -984,9 +1045,12 @@
     {
      "label": "16(a)",
      "marks": 5,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "18.5",
+      "18.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q16_a.webp",
@@ -1009,8 +1073,10 @@
      "label": "16(b)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "18.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q16_b.webp",
@@ -1033,8 +1099,11 @@
      "label": "16(c)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "19.5",
+      "8.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q16_c.webp",
@@ -1057,8 +1126,11 @@
      "label": "16(d)",
      "marks": 4,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q16_d.webp",
@@ -1081,8 +1153,10 @@
      "label": "16(e)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "19.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH15_2026_10_A/q16_e_intro.webp",
@@ -1118,9 +1192,11 @@
     {
      "label": "16(e)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "19.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH15_2026_10_A/q16_e_intro.webp",
@@ -1154,7 +1230,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH15_2026_10_A_q17",
@@ -1179,8 +1255,11 @@
      "label": "17(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "16.1",
+      "8.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q17_a.webp",
@@ -1203,8 +1282,11 @@
      "label": "17(b)(i)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH15_2026_10_A/q17_b_intro.webp",
@@ -1241,8 +1323,11 @@
      "label": "17(b)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "17.23",
+      "17.22"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH15_2026_10_A/q17_b_intro.webp",
@@ -1279,8 +1364,11 @@
      "label": "17(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "3.22",
+      "3.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q17_c.webp",
@@ -1302,9 +1390,13 @@
     {
      "label": "17(d)(i)",
      "marks": 5,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "16.5",
+      "16.6",
+      "16.3"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH15_2026_10_A/q17_d_intro.webp",
@@ -1341,8 +1433,11 @@
      "label": "17(d)(ii)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "16.9",
+      "16.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH15_2026_10_A/q17_d_intro.webp",
@@ -1379,8 +1474,12 @@
      "label": "17(e)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "16.10",
+      "16.7",
+      "16.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH15_2026_10_A/q17_e.webp",
@@ -1400,7 +1499,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   }
  ]
 }

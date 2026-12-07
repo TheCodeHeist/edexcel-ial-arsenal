@@ -39,9 +39,12 @@
     {
      "label": "1(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "9.4",
+      "9.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q1_a.webp",
@@ -58,14 +61,16 @@
      ],
      "ms": [],
      "text": "(a) Which statement is correct? (1) A Z represents the highest energy of the particles B the peak becomes higher when the pressure is decreased C \u0007the area under the curve represents the number of particles with enough energy to react D Ea moves to the left when a catalyst is added",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "9.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q1_b.webp",
@@ -82,14 +87,10 @@
      ],
      "ms": [],
      "text": "(b) Which row shows what happens to the peak when the temperature of the gas is increased? (1) Position of peak Height of peak A shifts to the right lower B shifts to the right higher C shifts to the left lower D shifts to the left higher",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a): text after the marks",
-    "1(b): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q2",
@@ -101,8 +102,10 @@
      "label": "2",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "9.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q2.webp",
@@ -122,7 +125,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q3",
@@ -134,8 +137,10 @@
      "label": "3",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.17"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q3.webp",
@@ -155,7 +160,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q4",
@@ -179,9 +184,11 @@
     {
      "label": "4(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "6.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q4_a.webp",
@@ -198,14 +205,16 @@
      ],
      "ms": [],
      "text": "(a) The measurement uncertainty in the thermometer used in the experiment is ±0.5 °C for each reading. What is the percentage uncertainty in the temperature change of 19.0 °C? (1) A 1.3% B 2.6% C 5.3% D 10.5%",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "6.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q4_b.webp",
@@ -222,14 +231,17 @@
      ],
      "ms": [],
      "text": "(b) The student repeats the experiment but burns 0.39 g of methanol and uses 100 cm3 of water. What is the expected temperature change in this repeat experiment? (1) A 9.50 °C B 14.3 °C C 19.0 °C D 38.0 °C",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(c)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "6.10",
+      "6.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q4_c.webp",
@@ -246,15 +258,10 @@
      ],
      "ms": [],
      "text": "(c) The equation for the combustion of methanol is shown. CH3OH(g) + 1.5O2(g) → CO2(g) + 2H2O(g) ∆H = −726 kJ mol−1 The table shows some bond enthalpies. Type of bond C—H C—O O—H O=O Bond enthalpy /kJ mol−1 413 358 464 498 Which expression gives the C=O bond enthalpy in carbon dioxide? (1) A [3(413) + (358) + 1.5(498) − (−726) − 3(464)] ÷ 2 B [(413) + (358) + (464) + (498) − (726) − (464)] ÷ 2 C [3(413) + (358) + (464) + 1.5(498) − (726) − 4(464)] ÷ 2 D [3(413) + (358) + 1.5(498) − (726) + 3(464)] ÷ 2",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a): text after the marks",
-    "4(b): text after the marks",
-    "4(c): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q5",
@@ -266,8 +273,11 @@
      "label": "5",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.5",
+      "1.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q5.webp",
@@ -287,7 +297,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q6",
@@ -311,9 +321,11 @@
     {
      "label": "6(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "10.22"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q6_a.webp",
@@ -330,14 +342,16 @@
      ],
      "ms": [],
      "text": "(a) The infrared spectrum of a compound has peaks at 3100 cm−1 and 1700 cm−1. Which of these could be the compound? Refer to the Data Booklet. (1) A H2NCH2CH2CºN B CH3CH2CH2COOH C CH3CH2CºCH D HOCH2CH2CH=CH2",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "10.21"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q6_b.webp",
@@ -354,14 +368,10 @@
      ],
      "ms": [],
      "text": "(b) The mass spectrum of a different compound has a large peak at m / z = 31. Which of these could be the compound? (1) A (CH3)2CHOH B (CH3)2CO C CH3CH2COOH D CH3CH2CH2OH",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "6(a): text after the marks",
-    "6(b): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q7",
@@ -373,8 +383,11 @@
      "label": "7",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.17",
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q7.webp",
@@ -394,7 +407,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q8",
@@ -406,8 +419,11 @@
      "label": "8",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.21",
+      "8.23"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q8.webp",
@@ -427,7 +443,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q9",
@@ -439,8 +455,10 @@
      "label": "9",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q9.webp",
@@ -460,7 +478,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q10",
@@ -472,8 +490,11 @@
      "label": "10",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.4",
+      "6.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q10.webp",
@@ -493,7 +514,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q11",
@@ -505,8 +526,11 @@
      "label": "11",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.13",
+      "8.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q11.webp",
@@ -526,7 +550,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q12",
@@ -538,8 +562,10 @@
      "label": "12",
      "marks": 1,
      "kind": "mcq",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "9.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q12.webp",
@@ -559,7 +585,7 @@
      "kindGuessed": "mcq"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q13",
@@ -583,9 +609,12 @@
     {
      "label": "13(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "7.1",
+      "3.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q13_a.webp",
@@ -602,14 +631,17 @@
      ],
      "ms": [],
      "text": "(a) Which compound has London forces as the only intermolecular force? (1) A HCl B Cl2O C PCl3 D CCl4",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "13(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "7.5",
+      "7.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q13_b.webp",
@@ -626,14 +658,17 @@
      ],
      "ms": [],
      "text": "(b) Why is the boiling temperature of hydrogen iodide higher than the boiling temperature of hydrogen chloride? (1) A the H−I bond is stronger than the H−Cl bond B hydrogen iodide forms hydrogen bonds but hydrogen chloride does not C hydrogen iodide has a larger permanent dipole than hydrogen chloride D hydrogen iodide has stronger London forces than hydrogen chloride",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "13(c)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "7.4",
+      "7.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q13_c.webp",
@@ -650,14 +685,17 @@
      ],
      "ms": [],
      "text": "(c) Which compound does not form hydrogen bonds between its molecules? (1) A CH3Cl B CH3CH2CH2OH C H2NCH2COOH D CH3CH2NH2",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "13(d)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "7.4",
+      "7.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q13_d.webp",
@@ -674,16 +712,10 @@
      ],
      "ms": [],
      "text": "(d) Which compound does not form hydrogen bonds with water? (1) A CH3COOCH2CH3 B CF4 C CH3CHO D (CH3)3N",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "13(a): text after the marks",
-    "13(b): text after the marks",
-    "13(c): text after the marks",
-    "13(d): text after the marks"
-   ]
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q14",
@@ -708,8 +740,10 @@
      "label": "14(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "10.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q14_a_i.webp",
@@ -732,8 +766,11 @@
      "label": "14(a)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "10.8",
+      "1.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q14_a_ii.webp",
@@ -756,8 +793,10 @@
      "label": "14(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "10.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q14_b_i.webp",
@@ -780,8 +819,10 @@
      "label": "14(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "10.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q14_b_ii.webp",
@@ -804,8 +845,10 @@
      "label": "14(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "10.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q14_c_i.webp",
@@ -827,9 +870,12 @@
     {
      "label": "14(c)(ii)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "10.9",
+      "10.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q14_c_ii.webp",
@@ -852,8 +898,11 @@
      "label": "14(d)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "10.8",
+      "10.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q14_d_i.webp",
@@ -876,8 +925,11 @@
      "label": "14(d)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "10.8",
+      "4.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q14_d_ii.webp",
@@ -900,8 +952,11 @@
      "label": "14(d)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "10.8",
+      "4.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q14_d_iii.webp",
@@ -921,7 +976,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q15",
@@ -946,8 +1001,11 @@
      "label": "15(a)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q15_a.webp",
@@ -969,9 +1027,12 @@
     {
      "label": "15(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "6.6",
+      "6.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q15_b_i.webp",
@@ -1006,8 +1067,11 @@
      "label": "15(b)(ii)",
      "marks": 6,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.5",
+      "6.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q15_b_ii.webp",
@@ -1030,8 +1094,11 @@
      "label": "15(b)(iii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "6.6",
+      "6.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q15_b_iii.webp",
@@ -1051,7 +1118,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q16",
@@ -1076,8 +1143,12 @@
      "label": "16(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.28",
+      "8.24",
+      "8.26"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q16_a.webp",
@@ -1100,8 +1171,10 @@
      "label": "16(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "3.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q16_b_i.webp",
@@ -1124,8 +1197,11 @@
      "label": "16(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "3.13",
+      "8.24"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q16_b_ii.webp",
@@ -1148,8 +1224,10 @@
      "label": "16(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.27"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q16_c.webp",
@@ -1169,7 +1247,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WCH12_2026_10_A_q17",
@@ -1193,9 +1271,11 @@
     {
      "label": "17(a)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "3.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_a.webp",
@@ -1218,8 +1298,11 @@
      "label": "17(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "3.18",
+      "3.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_b_intro.webp",
@@ -1256,8 +1339,11 @@
      "label": "17(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "3.19",
+      "3.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_b_intro.webp",
@@ -1294,8 +1380,11 @@
      "label": "17(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.19",
+      "1.3"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_c_intro.webp",
@@ -1332,8 +1421,10 @@
      "label": "17(c)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_c_intro.webp",
@@ -1370,8 +1461,11 @@
      "label": "17(d)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "8.5",
+      "8.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_d_intro.webp",
@@ -1408,8 +1502,11 @@
      "label": "17(d)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "9.7",
+      "9.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_d_intro.webp",
@@ -1445,9 +1542,12 @@
     {
      "label": "17(d)(iii)",
      "marks": 4,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "9.6",
+      "9.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_d_intro.webp",
@@ -1484,8 +1584,11 @@
      "label": "17(d)(iv)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "9.10",
+      "9.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_d_intro.webp",
@@ -1522,8 +1625,10 @@
      "label": "17(e)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "9.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_e_intro.webp",
@@ -1560,8 +1665,11 @@
      "label": "17(e)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "9.11",
+      "9.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "chemistry/WCH12_2026_10_A/q17_e_intro.webp",
@@ -1595,7 +1703,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   }
  ]
 }
