@@ -1,6 +1,7 @@
 ---
 /* Layout for a simulation page: head, the no-flash theme script, background glow and one Svelte app. The app
    draws its own top bar (title | theme | mode tabs) and status line from src/components/ui/. */
+import Analytics from '@vercel/analytics/astro';
 import '../styles/sim.css';
 import Kernel from '../components/kernel/Kernel.svelte';
 import SimWorkspace from '../components/ui/SimWorkspace.svelte';
@@ -60,6 +61,7 @@ const { title, description } = Astro.props;
       if (!(pf && pf.reducedMotion)) { r.classList.add('booting'); setTimeout(function () { r.classList.remove('booting'); }, 1400); }
     })();
   </script>
+  <Analytics />
 </head>
 <body class="sim">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
