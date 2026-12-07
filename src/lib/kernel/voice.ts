@@ -28,6 +28,8 @@ export interface Recording {
   stop(): Promise<Blob>;
   /** Stop and throw the audio away. */
   cancel(): void;
+  /** How loud the microphone is right now, 0–1 (for the waveform while recording). */
+  level(): number;
 }
 
 /** Starts recording. Rejects with a student-readable Error if the microphone is blocked or missing. `onLimit` fires
@@ -46,7 +48,20 @@ export async function record(onLimit?: () => void): Promise<Recording> {
   const chunks: Blob[] = [];
   rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
   const done = new Promise<Blob>((res) => { rec.onstop = () => res(new Blob(chunks, { type: rec.mimeType || chunks[0]?.type || 'audio/webm' })); });
-  const release = () => stream.getTracks().forEach((t) => t.stop());
+  // A meter for the waveform. Optional: if the browser won't give one, recording works without it.
+  let meter: { ctx: AudioContext; an: AnalyserNode; buf: Float32Array<ArrayBuffer> } | null = null;
+  try {
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (AC) {
+      const ctx = new AC();
+      const an = ctx.createAnalyser();
+      an.fftSize = 1024;
+      ctx.createMediaStreamSource(stream).connect(an);
+      ctx.resume().catch(() => {});
+      meter = { ctx, an, buf: new Float32Array(an.fftSize) };
+    }
+  } catch { meter = null; }
+  const release = () => { stream.getTracks().forEach((t) => t.stop()); meter?.ctx.close().catch(() => {}); meter = null; };
   const limit = setTimeout(() => { if (rec.state === 'recording') { rec.stop(); onLimit?.(); } }, MAX_SECONDS * 1000);
   rec.start();
   return {
@@ -56,6 +71,14 @@ export async function record(onLimit?: () => void): Promise<Recording> {
       const b = await done;
       release();
       return b;
+    },
+    level() {
+      if (!meter) return 0;
+      meter.an.getFloatTimeDomainData(meter.buf);
+      let s = 0;
+      for (const v of meter.buf) s += v * v;
+      // RMS, square-rooted again so quiet speech still moves the bars
+      return Math.min(1, Math.sqrt(Math.sqrt(s / meter.buf.length)) * 1.6);
     },
     cancel() {
       clearTimeout(limit);

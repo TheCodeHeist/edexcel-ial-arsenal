@@ -48,6 +48,24 @@
   let recording: Recording | null = null;
   let voiceRun = 0;                 // bumped on every start and send, so a late result for an old recording is dropped
   let transcribeAbort: AbortController | null = null;
+  /* The voice-message bar shown in place of the text box while recording, and while that recording is transcribed:
+     a timer and a waveform of the last few seconds, newest bar on the right. Not used for live dictation. */
+  const BARS = 44;
+  const flat = () => Array<number>(BARS).fill(0);
+  let recBar = $state(false);
+  let levels = $state<number[]>(flat());
+  let recSecs = $state(0);
+  const clock = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  function meter(r: Recording) {
+    const t0 = performance.now();
+    let last = 0;
+    const step = (now: number) => {
+      if (recording !== r) return;
+      if (now - last >= 70) { last = now; levels = [...levels.slice(1 - BARS), r.level()]; recSecs = Math.floor((now - t0) / 1000); }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
   const MIC_ERR: Record<string, string> = {
     'not-allowed': 'Microphone access is blocked. Allow it in your browser’s site settings to use voice typing.',
     'service-not-allowed': 'Voice typing isn’t available in this browser.',
@@ -110,7 +128,7 @@
     catch { rec = null; listening = false; micMsg = 'Couldn’t start voice typing. Try again.'; }
   }
 
-  async function startRecording(note = 'Recording… tap the mic again when you’re done.') {
+  async function startRecording(note = '') {
     const my = ++voiceRun;
     listening = true;
     try {
@@ -118,6 +136,8 @@
       if (my !== voiceRun || !listening) { r.cancel(); return; } // stopped while the browser was asking for the mic
       recording = r;
       micNote = note;
+      levels = flat(); recSecs = 0; recBar = true;
+      meter(r);
     } catch (e) {
       if (my === voiceRun) { listening = false; micMsg = (e as Error).message; }
     }
@@ -128,14 +148,14 @@
     recording = null; listening = false; transcribing = true;
     const my = voiceRun;
     const device = getVoiceMode() === 'device';
-    micNote = device ? 'Transcribing on this device…' : 'Transcribing…';
+    micNote = '';
     const ctl = (transcribeAbort = new AbortController());
     try {
       const samples = await toSpeech16k(await r.stop());
       if (isSilent(samples)) { if (my === voiceRun) micNote = 'Didn’t hear anything. Tap the mic and try again.'; return; }
       const text = device
         ? await onDevice(samples, (f) => {
-            if (my === voiceRun) micNote = f < 1 ? `Downloading the voice model (once, about ${WHISPER_MB} MB): ${Math.round(f * 100)}%` : 'Transcribing on this device…';
+            if (my === voiceRun) micNote = f < 1 ? `Downloading the voice model (once, about ${WHISPER_MB} MB): ${Math.round(f * 100)}%` : '';
           })
         : await transcribe(toWav(samples), ctl.signal);
       if (my !== voiceRun) return;
@@ -144,7 +164,7 @@
     } catch (e) {
       if (my === voiceRun) { micNote = ''; micMsg = (e as Error).message; }
     } finally {
-      if (my === voiceRun) transcribing = false;
+      if (my === voiceRun) { transcribing = false; recBar = false; }
     }
   }
 
@@ -155,7 +175,7 @@
       voiceRun++;
       transcribeAbort?.abort();
       recording?.cancel(); recording = null;
-      transcribing = false; micNote = '';
+      transcribing = false; recBar = false; micNote = '';
     } else if (recording) { finishRecording(); return; }
     else if (listening && !rec) voiceRun++; // still waiting for microphone permission
     listening = false;
@@ -458,6 +478,19 @@
         <div class="kx-attach"><img src={photoUrl} alt="Your attachment" /><button type="button" aria-label="Remove photo" onclick={clearPhoto}>×</button></div>
       {/if}
       <div class="kx-inputrow">
+        {#if recBar}
+          <button type="button" class="kx-icon-btn kx-rec-bin" title="Discard recording" aria-label="Discard recording" onclick={() => stopTalk(true)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></svg>
+          </button>
+          <div class="kx-rec" class:done={transcribing} role="status" aria-label={transcribing ? 'Transcribing your recording' : `Recording, ${clock(recSecs)}`}>
+            {#if transcribing}
+              <span class="kx-rec-label">Transcribing…</span>
+            {:else}
+              <i class="kx-rec-dot" aria-hidden="true"></i><span class="kx-rec-time">{clock(recSecs)}</span>
+            {/if}
+            <span class="kx-wave" aria-hidden="true">{#each levels as l, i (i)}<i style:--l={l}></i>{/each}</span>
+          </div>
+        {:else}
         <button type="button" class="kx-icon-btn" title="Attach a photo" aria-label="Attach a photo" disabled={!ready} onclick={() => fileIn?.click()}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z" /><circle cx="12" cy="13" r="3.5" /></svg>
         </button>
@@ -471,14 +504,26 @@
           oninput={grow}
           onkeydown={keydown}
         ></textarea>
-        {#if canTalk}
-          <button type="button" class="kx-icon-btn kx-mic" class:on={listening} class:busy={transcribing} disabled={!ready || transcribing} onclick={talk}
-            aria-pressed={listening} aria-label={listening ? 'Stop voice typing' : transcribing ? 'Transcribing' : 'Voice typing'}
-            title={listening ? 'Listening… click to stop' : transcribing ? 'Transcribing…' : 'Voice typing'}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
-          </button>
         {/if}
-        <button type="submit" class="kx-send" class:stop={kernel.busy} disabled={!ready || (!kernel.busy && !kernel.draft.trim() && !photo)}
+        {#if canTalk}
+          {#if recBar}
+            <button type="button" class="kx-icon-btn kx-mic kx-rec-done" class:busy={transcribing} disabled={transcribing} onclick={talk}
+              aria-label="Done: transcribe the recording" title="Done: transcribe it">
+              {#if transcribing}
+                <span class="kx-spin" aria-hidden="true"></span>
+              {:else}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              {/if}
+            </button>
+          {:else}
+            <button type="button" class="kx-icon-btn kx-mic" class:on={listening} disabled={!ready || transcribing} onclick={talk}
+              aria-pressed={listening} aria-label={listening ? 'Stop voice typing' : 'Voice typing'}
+              title={listening ? 'Listening… click to stop' : 'Voice typing'}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+            </button>
+          {/if}
+        {/if}
+        <button type="submit" class="kx-send" class:stop={kernel.busy} disabled={!ready || recBar || (!kernel.busy && !kernel.draft.trim() && !photo)}
           aria-label={kernel.busy ? 'Stop' : 'Send'} title={kernel.busy ? 'Stop' : 'Send'}>
           {#if kernel.busy}
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" /></svg>
