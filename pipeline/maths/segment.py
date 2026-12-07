@@ -2256,6 +2256,25 @@ def move_diagram_pages(questions, lines):
                         target.bands.sort()
 
 
+ANSWER_BOOK_FILE = ROOT / "registry" / SUBJECT / "answer-book.json"
+REFERS_TO_BOOK = re.compile(r"answer\s*book", re.I)
+
+
+def answer_book(paper_id):
+    """{part label: bands (0-based pages)} of what each part needs from an A paper's separate Answer Book. The
+    books leave most parts unlabelled and place a part's diagram or grid anywhere in its question's pages (D1
+    Jun 2026 A 6: the network for (a), the grid for (e), no labels), so the regions are listed by hand."""
+    entry = json.loads(ANSWER_BOOK_FILE.read_text()).get(paper_id, {})
+    return {label: [(page - 1, y0, y1) for page, y0, y1 in bands] for label, bands in entry.items()}
+
+
+def unbooked(paper_id, questions, lines):
+    """Parts whose question paper points to the Answer Book but that have no region listed for it."""
+    book = answer_book(paper_id)
+    return [n.label for q in questions for n in q.parts if n.label not in book
+            and REFERS_TO_BOOK.search((text_in(n.intro.bands, lines) + " " if n.intro else "") + text_in(n.bands, lines))]
+
+
 def export(paper_id, doc, questions, lines, ms_doc, rows, notes, ms_lines, ms_items, matched):
     move_diagram_pages(questions, lines)
     clear_edges(doc, questions, lines)
@@ -2264,6 +2283,7 @@ def export(paper_id, doc, questions, lines, ms_doc, rows, notes, ms_lines, ms_it
     crops.mkdir(parents=True, exist_ok=True)
     for old in crops.glob("*.webp"):
         old.unlink()
+    book = answer_book(paper_id)
     qs = []
     for q in questions:
         stem = next((n for n in q.nodes if n.role == "stem"), None)
@@ -2293,7 +2313,9 @@ def export(paper_id, doc, questions, lines, ms_doc, rows, notes, ms_lines, ms_it
                 "topics": [],
                 "tagStatus": "none",
                 **({"intro": intro} if intro else {}),
-                "qp": render_bands(doc, n.bands, slug(n.label), crops, paper_id),
+                "qp": render_bands(doc, n.bands, slug(n.label), crops, paper_id) + (
+                    # what the part needs from the A paper's separate Answer Book (registry/maths/answer-book.json)
+                    render_bands(doc, book[n.label], slug(n.label, "_ab"), crops, paper_id) if n.label in book else []),
                 "ms": render_bands(ms_doc, ms_crop_bands, slug(n.label, "_ms"), crops, paper_id, *ms_x_range(ms_doc)),
                 "text": text,
             })
@@ -2430,6 +2452,9 @@ def main():
     problems = check(questions)
     total = sum(q.total or 0 for q in questions)
     print(f"\n{len(questions)} questions, {total} marks")
+    for label in unbooked(paper_id, questions, lines):
+        # a warning, not a problem: some PDFs have no Answer Book bound in (P2 Jun 2026 A)
+        print(f"  ?? {label} points to the Answer Book: list its region in {ANSWER_BOOK_FILE.relative_to(ROOT)}")
 
     ms_doc = open_pdf(PDF / f"{paper_id}_ms.pdf")
     entry = next((p for p in json.loads(units.SOURCES.read_text())["papers"] if p["id"] == paper_id), {})

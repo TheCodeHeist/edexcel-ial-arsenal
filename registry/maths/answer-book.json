@@ -1,0 +1,24 @@
+{
+ "_about": "The 2025-26 'A' papers come with a separate Answer Book that prints some diagrams, axes and grids only there. For each part whose question paper points to the Answer Book: the region(s) of the Answer Book it needs, as [page (1-based, in the combined PDF), y0, y1] in PDF points. The spare grids ('Only use this grid if ...') are left out. Checked by eye; pipeline/maths/segment.py flags any part that points to the Answer Book and has no entry here.",
+ "WDM11_2026_01_A": {
+  "5(b)": [[20, 175, 485]],
+  "6(a)": [[24, 100, 450]],
+  "6(d)": [[25, 75, 480]],
+  "6(e)": [[25, 485, 728]]
+ },
+ "WDM11_2026_06_A": {
+  "6(a)": [[26, 45, 785]],
+  "6(e)": [[27, 375, 735]],
+  "7(b)": [[28, 595, 785]],
+  "8(b)": [[33, 75, 585]]
+ },
+ "WMA11_2025_10_A": {
+  "10(a)": [[30, 100, 455]]
+ },
+ "WST01_2025_10_A": {
+  "3(c)": [[19, 80, 183]]
+ },
+ "WST01_2026_06_A": {
+  "2(b)": [[15, 95, 255]]
+ }
+}
