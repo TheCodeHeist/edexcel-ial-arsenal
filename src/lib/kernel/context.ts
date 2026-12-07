@@ -18,6 +18,7 @@ export function questionContext(p: Paper, q: Question, subjectId: string, unitTi
     qp: uniq([...q.stem, ...q.parts.flatMap((x) => [...(x.intro ?? []), ...x.qp])].map(cropUrl)),
     ms: uniq([...q.parts.flatMap((x) => x.ms), ...(q.msNotes ?? [])].map(cropUrl)),
     ...(mcq ? { answer: mcq } : {}),
+    ...(p.source.ms ? {} : { noMs: true }),
   };
   return JSON.stringify(ctx);
 }
@@ -33,6 +34,7 @@ export function partContext(p: Paper, q: Question, part: Part, subjectId: string
     qp: uniq([...q.stem, ...(part.intro ?? []), ...part.qp].map(cropUrl)),
     ms: uniq([...part.ms, ...(q.msNotes ?? [])].map(cropUrl)),
     ...(part.kind === 'mcq' && part.answer ? { answer: `${part.label}: ${part.answer}` } : {}),
+    ...(p.source.ms ? {} : { noMs: true }),
   };
   return JSON.stringify(ctx);
 }

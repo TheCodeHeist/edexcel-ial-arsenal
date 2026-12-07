@@ -219,7 +219,7 @@ report() {            # report [<standing before>]: what changed, what's ready, 
   fi
   # WPH16_2021_06 is a scanned paper with no text to cut by; it stays at "verified" on purpose.
   ready=$(echo "$after" | grep -E ' verified ' | grep -v '^WPH16_2021_06 ')
-  waiting=$(echo "$after" | grep -E ' (listed|fetched) ')
+  waiting=$(echo "$after" | grep -E ' (listed|fetched|no-ms) ')
   [ -n "$ready" ] && { echo; echo "${Y}${B}Ready to cut${X} ${D}(tell Claude \"new papers are in\")${X}"; echo "$ready" | awk -v y="$Y$B" -v x="$X" '{print "  " y $1 x}'; }
   [ -n "$waiting" ] && { echo; echo "${B}Still waiting:${X}"; echo "$waiting" | sed "s/^/  ${D}/; s/\$/${X}/"; }
   echo; echo "${D}$($PY pipeline/intake.py status | tail -1)${X}"

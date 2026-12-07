@@ -794,10 +794,15 @@ def export(doc, questions, lines, paper_id, subject=None):
     in_section_a = lambda q: bool(ends) and (q.start.page, q.start.y0) < ends[0]
     book, book_items = answer_book(doc)
     claimed = set()                      # Answer Book content already given to a part (book_part)
-    ms_doc = pymupdf.open(CACHE / f"{paper_id}_ms.pdf")
-    ms_rows = markscheme.by_label(markscheme.split(ms_doc, paper_id))
+    # A paper can go out before Pearson's mark scheme does: its parts get no mark-scheme rows and its MCQs no
+    # answer key until the mark scheme is out and the paper is cut again (intake.py notices when it is).
+    ms_path = CACHE / f"{paper_id}_ms.pdf"
+    ms_doc = pymupdf.open(ms_path) if ms_path.exists() else None
+    if ms_doc is None:
+        print("  note: no mark scheme yet: cutting the question paper alone")
+    ms_rows = markscheme.by_label(markscheme.split(ms_doc, paper_id)) if ms_doc else {}
     leaf_labels = [leaf.label for q in questions for leaf in leaves(q)]
-    match, missing, leftover, notes = markscheme.pair(leaf_labels, ms_rows)
+    match, missing, leftover, notes = markscheme.pair(leaf_labels, ms_rows) if ms_doc else ({}, [], [], [])
     unmatched = [f"{label}: no mark-scheme rows" for label in missing]
     unmatched += [f"{label}: in the mark scheme but not found in the paper" for label in leftover]
     for n in notes:
@@ -832,7 +837,7 @@ def export(doc, questions, lines, paper_id, subject=None):
                 if kind != "mcq" and leaf.marks == 1 and in_section_a(q) and markscheme.mcq_key(rows):
                     kind = "mcq"
                 answer = markscheme.mcq_key(rows) if kind == "mcq" else None
-                if kind == "mcq" and not answer:
+                if kind == "mcq" and not answer and ms_doc:
                     unmatched.append(f"{leaf.label}: MCQ without 'The only correct answer is …' in its MS row")
                 parts.append({
                     "label": leaf.label,
@@ -845,7 +850,7 @@ def export(doc, questions, lines, paper_id, subject=None):
                     "qp": render(doc, leaf, crops_dir, subject, paper_id) + (
                         # what the part needs from the Answer Book, after the question (its label repeated)
                         render(doc, ab, crops_dir, subject, paper_id, "_ab") if ab else []),
-                    "ms": render_ms(ms_doc, leaf.label, rows, crops_dir, subject, paper_id),
+                    "ms": render_ms(ms_doc, leaf.label, rows, crops_dir, subject, paper_id) if ms_doc else [],
                     "text": text,
                 })
         qs.append({"id": f"{paper_id}_q{q.label}", "number": int(q.label), "marks": q.total,
@@ -882,6 +887,7 @@ def write_registry(paper_id, doc, out_dir):
         prov = providers[f["via"]]
         return {"url": f["url"], "via": {"name": prov["name"], "url": prov["url"], "credit": prov["credit"]}}
 
+    ms_path = CACHE / f"{paper_id}_ms.pdf"
     seg = json.loads((out_dir / "paper.json").read_text())
     paper = {
         "id": paper_id,
@@ -891,10 +897,11 @@ def write_registry(paper_id, doc, out_dir):
         **({"variant": entry["variant"]} if entry.get("variant") else {}),
         "totalMarks": sum(q["marks"] for q in seg["questions"]),
         "durationMin": duration_min(doc),
-        "source": {"qp": source("qp"), "ms": source("ms")},
+        # no "ms" until the mark scheme is out: the site says so, and keeps the paper out of mocks
+        "source": {"qp": source("qp"), **({"ms": source("ms")} if entry.get("ms") and ms_path.exists() else {})},
         "questions": seg["questions"],
     }
-    risks.assess(paper, doc, pymupdf.open(CACHE / f"{paper_id}_ms.pdf"))
+    risks.assess(paper, doc, pymupdf.open(ms_path) if "ms" in paper["source"] else None)
     lapsed = reviews.apply(paper, reviews.load(entry["subject"], paper_id))
     if lapsed:
         print(f"  {lapsed} question review(s) no longer match the paper (it changed): they need reviewing again")

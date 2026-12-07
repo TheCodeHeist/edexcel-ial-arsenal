@@ -610,6 +610,9 @@
                 {#each x.topics as t (t.id)}<a class="chip" href={`/papers/${subject}/topics/${t.id}/`} title={t.text}>{t.short}</a>{/each}
               </div>
             {/if}
+            {#if !mq.parts.some((p) => p.ms.length || p.answer) && !mq.msNotes?.length}
+              <p class="ms-missing">Mark scheme not published yet.</p>
+            {:else}
             <details class="ms">
               <summary>Mark scheme</summary>
               {#each (ranMode === 'parts' ? [mq.parts[s.hit.parts[0]]] : mq.parts).filter(Boolean) as p}
@@ -625,6 +628,7 @@
                 </div>
               {/if}
             </details>
+            {/if}
           {/if}
         </li>
       {/each}

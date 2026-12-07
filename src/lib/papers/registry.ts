@@ -22,6 +22,14 @@ export function papersForUnit(subject: Subject, unit: string): Paper[] {
   return papersFor(subject).filter((p) => p.unit === unit);
 }
 
+/** Has Pearson's mark scheme for this paper been published (and added)? New papers go out without one. */
+export function hasMarkScheme(p: Paper): boolean {
+  return !!p.source.ms;
+}
+
+/** What a student sees where a mark scheme would be, while it isn't out yet. */
+export const NO_MS_YET = "Pearson hasn't published this paper's mark scheme yet. We'll add it as soon as it's out.";
+
 /** A question is shown once its crops have been checked, by a person or by the AI reader with no risk found. */
 export function isPublished(q: Question): boolean {
   return q.check === 'human' || q.check === 'machine';

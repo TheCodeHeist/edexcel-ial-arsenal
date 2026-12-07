@@ -21,7 +21,7 @@ export function bank(subject: Subject): Bank {
     const qs = p.questions.filter(isPublished);
     if (!qs.length) continue;
     const pi = papers.push({ id: p.id, unit: p.unit, series: p.series, ...(p.variant ? { variant: p.variant } : {}),
-      source: `${p.unit} ${seriesName(p, true)}` }) - 1;
+      source: `${p.unit} ${seriesName(p, true)}${p.source.ms ? '' : ' · no mark scheme yet'}` }) - 1;
     for (const q of qs) questions.push({
       p: pi, n: q.number, m: q.marks, c: q.check as 'human' | 'machine',
       parts: q.parts.map((x) => ({ l: x.label, m: x.marks, k: x.kind,

@@ -20,6 +20,7 @@ export interface KContext {
   qp: string[];         // question crops, in reading order
   ms: string[];         // mark-scheme crops
   answer?: string;      // MCQ answer(s) from the mark scheme, e.g. '3(a): B'
+  noMs?: boolean;       // Pearson hasn't published this paper's mark scheme yet
 }
 
 export interface KMsg {
@@ -265,7 +266,9 @@ const QUESTION_RULES = (c: KContext) => [
   `The attached images are, in order: ${c.qp.length} image${c.qp.length === 1 ? '' : 's'} of the question as printed` +
     (c.ms.length ? `, then ${c.ms.length} image${c.ms.length === 1 ? '' : 's'} of the official Pearson mark scheme for it.` : '.'),
   c.answer ? `Multiple-choice answers from the mark scheme: ${c.answer}.` : '',
-  'Use the mark scheme to make sure your explanation would earn the marks, and say where each mark comes from (M1, A1, B1 and so on) when it helps.',
+  c.noMs
+    ? 'Pearson has not published the mark scheme for this paper yet, so there is none attached. Work the question out carefully yourself, show the method a mark scheme would credit, and make clear the answer is your own working, not the official mark scheme.'
+    : 'Use the mark scheme to make sure your explanation would earn the marks, and say where each mark comes from (M1, A1, B1 and so on) when it helps.',
   'If the student only asks for a hint, give a hint and do not reveal the answer or the mark scheme.',
 ].filter(Boolean).join(' ');
 

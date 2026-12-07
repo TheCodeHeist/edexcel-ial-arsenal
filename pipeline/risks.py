@@ -141,6 +141,8 @@ def edge_risks(q, pages):
 def ms_risks(paper_id, paper, ms_doc):
     """Per question number: pairings made by the fallback or through a hand fix, and MCQ keys from a lone letter."""
     out = {}
+    if ms_doc is None:              # no mark scheme yet (segment.py cuts the question paper alone)
+        return out
     labelled = M.by_label(M.split(ms_doc, paper_id))
     leaves = [p["label"] for q in paper["questions"] for p in q["parts"]]
     match, _, _, notes = M.pair(leaves, labelled)
@@ -180,7 +182,8 @@ def main():
     total = risky = 0
     for f in files:
         paper = json.loads(f.read_text())
-        assess(paper, pymupdf.open(CACHE / f"{paper['id']}_qp.pdf"), pymupdf.open(CACHE / f"{paper['id']}_ms.pdf"))
+        ms = pymupdf.open(CACHE / f"{paper['id']}_ms.pdf") if paper["source"].get("ms") else None
+        assess(paper, pymupdf.open(CACHE / f"{paper['id']}_qp.pdf"), ms)
         reviews.apply(paper, reviews.load(paper["subject"], paper["id"]))
         f.write_text(json.dumps(paper, indent=1, ensure_ascii=False) + "\n")
         n = sum(1 for q in paper["questions"] if q.get("risks"))

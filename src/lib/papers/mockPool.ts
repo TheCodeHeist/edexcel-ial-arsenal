@@ -1,5 +1,5 @@
 /* Build-time only (it reads the whole registry): a unit's mock-paper pool. The browser gets it as JSON. */
-import { papersForUnit, isPublished, seriesName, questionNote } from './registry';
+import { papersForUnit, isPublished, seriesName, questionNote, hasMarkScheme } from './registry';
 import { isMcq, toMockQuestion, type MockPool } from './mock';
 import type { Subject } from './types';
 
@@ -11,7 +11,8 @@ function mode(xs: number[]): number {
 }
 
 export function pool(subject: Subject, unit: string): MockPool {
-  const papers = papersForUnit(subject, unit);
+  // a mock is marked by the student afterwards: papers whose mark scheme isn't out yet stay out until it is
+  const papers = papersForUnit(subject, unit).filter(hasMarkScheme);
   const questions = papers.flatMap((p) => p.questions.filter(isPublished).map((q) =>
     toMockQuestion(p, q, `${p.unit} ${seriesName(p, true)}`, questionNote(p, q))));
   const marks = mode(papers.map((p) => p.totalMarks));

@@ -7,7 +7,7 @@ import { PAPER_SUBJECTS } from '../../../data/paperSubjects';
 import type { Crop, Paper, Question } from '../../../lib/papers/types';
 import { cropUrl } from '../../../lib/papers/crops';
 import { questionContext } from '../../../lib/kernel/context';
-import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, topicIndex, safeUrl, notesFor, questionNote } from '../../../lib/papers/registry';
+import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, topicIndex, safeUrl, notesFor, questionNote, NO_MS_YET } from '../../../lib/papers/registry';
 import TypeFilter from '../../../components/papers/TypeFilter.astro';
 import PaperExplorer from '../../../components/papers/PaperExplorer.svelte';
 
@@ -20,6 +20,7 @@ const unit = s.units.find((u) => u.code === p.unit);
 const topics = topicIndex(p.subject);
 const shown = p.questions.filter(isPublished).length;
 const notes = notesFor(p);
+const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
 
 /* the paper browser: every unit with papers, its years newest first, each year's series in order */
 const month = (x: Paper) => seriesName(x, true).split(' ')[0] + (x.variant ? ` (${x.variant})` : '');
@@ -45,10 +46,10 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
 ---
 <Base
   title={`${p.unit} ${seriesName(p)}`}
-  description={`Edexcel IAL ${s.name} ${p.unit} (${unit?.title}), ${seriesName(p)}: every question with its mark scheme.`}
+  description={`Edexcel IAL ${s.name} ${p.unit} (${unit?.title}), ${seriesName(p)}: every question${ms ? ' with its mark scheme' : ' (mark scheme not published yet)'}.`}
   tab="papers"
   status={{ label: `${p.unit} · ${seriesName(p)}`, hint: unit?.title ?? '' }}
-  stats={[{ label: 'Marks', value: p.totalMarks }, { label: 'Time', value: `${p.durationMin} min` }, { label: 'Questions', value: p.questions.length }]}
+  stats={[{ label: 'Marks', value: p.totalMarks }, { label: 'Time', value: `${p.durationMin} min` }, { label: 'Questions', value: p.questions.length || '–' }]}
 >
   <nav class="paper-nav" aria-label="Papers">
     <a class="btn" href={`/papers/${s.id}/`}>All {s.name} papers</a>
@@ -62,14 +63,21 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
     <h2>{seriesName(p)}{p.variant && <span class="variant-note"> · Pearson's second paper of this series, for another time zone</span>}</h2>
     <p class="credit">
       Questions and mark schemes © Pearson Education Ltd. Question paper shared by{' '}
-      <a href={p.source.qp.via.url}>{p.source.qp.via.name}</a>{p.source.ms.via.name !== p.source.qp.via.name
-        ? <> and mark scheme by <a href={p.source.ms.via.url}>{p.source.ms.via.name}</a></> : ', with its mark scheme'}. {p.source.qp.via.credit}
+      <a href={p.source.qp.via.url}>{p.source.qp.via.name}</a>{!ms ? '' : ms.via.name !== p.source.qp.via.name
+        ? <> and mark scheme by <a href={ms.via.url}>{ms.via.name}</a></> : ', with its mark scheme'}. {p.source.qp.via.credit}
     </p>
+    {!ms && (
+      <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>No mark scheme yet</b> {NO_MS_YET} Until
+        then these questions stay out of mock papers; Kernel can still help you work through them.</span></p>
+    )}
     {notes.paper && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {notes.paper}</span></p>}
     <div class="originals">
       <a class="btn" href={safeUrl(p.source.qp.url)}>Original question paper (PDF)</a>
-      <a class="btn" href={safeUrl(p.source.ms.url)}>Original mark scheme (PDF)</a>
+      {ms && <a class="btn" href={safeUrl(ms.url)}>Original mark scheme (PDF)</a>}
     </div>
+    {p.questions.length === 0 && (
+      <p class="pending-note">This paper hasn't been cut into questions yet; the original question paper above has all of it.</p>
+    )}
     {shown < p.questions.length && (
       <p class="pending-note">{p.questions.length - shown} of {p.questions.length} questions are still being checked; use the original paper for those.</p>
     )}
@@ -112,7 +120,7 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
                 )}
               </div>
             ))}
-            <details class="ms">
+            {ms ? <details class="ms">
               <summary>Mark scheme{q.parts.length > 1 ? ` (${q.parts.length} parts)` : ''}</summary>
               {q.parts.map((part) => (
                 <div class="ms-part">
@@ -125,7 +133,7 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
                   {q.msNotes.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt={`Notes for examiners on question ${q.number}`} />)}
                 </div>
               )}
-            </details>
+            </details> : <p class="ms-missing">Mark scheme not published yet.</p>}
           </>
         ) : (
           <p class="pending">This question is still being checked. It's on page {firstPage(q)} of the

@@ -124,7 +124,9 @@ export interface Paper {
   variant?: string;     // 'A': Pearson's second paper for another time zone (WPH14/01A)
   totalMarks: number;
   durationMin: number;
-  source: { qp: SourceFile; ms: SourceFile };   // the copyright holder is always Pearson; `via` is who shared the file
+  /** the copyright holder is always Pearson; `via` is who shared the file. No `ms` while Pearson hasn't published
+      the mark scheme: the paper is shown with a note, its parts have no mark-scheme rows, and it stays out of mocks. */
+  source: { qp: SourceFile; ms?: SourceFile };
   questions: Question[];
 }
 

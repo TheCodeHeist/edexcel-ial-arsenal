@@ -124,17 +124,24 @@ def registry_file(subject, paper_id):
 def standing(subject, entry):
     """(stage reached, next step, numbers) for one paper."""
     pid = entry["id"]
-    if not (entry.get("qp") and entry.get("ms")):
-        return "listed", "wait for the " + ("mark scheme" if entry.get("qp") else "question paper"), {}
-    if not all((PDF / f"{pid}_{k}.pdf").exists() for k in ("qp", "ms")):
-        return "listed", "download (you: fetch.py / maths/fetch_pdfs.py)", {}
+    if not entry.get("qp"):
+        return "listed", "wait for the question paper", {}
+    # A paper goes out on its question paper alone; its mark scheme is added when Pearson publishes it.
+    kinds = [k for k in ("qp", "ms") if entry.get(k)]
+    if not all((PDF / f"{pid}_{k}.pdf").exists() for k in kinds):
+        return "listed", "download (you: ./get-papers.sh)", {}
     f = registry_file(subject, pid)
     # a paper already cut got past its cover check (or a person let it through: a known wrong mark scheme)
-    if not f.exists() and any(entry[k].get("check", {}).get("status") != "ok" for k in ("qp", "ms")):
+    if not f.exists() and any(entry[k].get("check", {}).get("status") != "ok" for k in kinds):
         return "fetched", "prepare (verify covers; a mismatch needs a mirror or a person)", {}
     if not f.exists():
-        return "verified", "prepare (cut; if refused, see segment.py's problems)", {}
+        return "verified", ("prepare (cut" + ("" if "ms" in kinds else ", no mark scheme yet")
+                            + "; if refused, see segment.py's problems)"), {}
     paper = json.loads(f.read_text())
+    if "ms" in kinds and not paper["source"].get("ms"):
+        if entry["ms"].get("check", {}).get("status") != "ok":
+            return "fetched", "prepare (its mark scheme is out: verify its cover)", {}
+        return "verified", "prepare again: its mark scheme is out (cut, then AI read and tag audit again)", {}
     srcs = [c["src"] for q in paper["questions"] for c in q.get("stem", [])
             + [c for p in q["parts"] for c in p.get("intro", []) + p["qp"] + p.get("ms", [])]]
     folder = DATA / subject / pid
@@ -156,6 +163,8 @@ def standing(subject, entry):
         return "read", f"person reviews {n['pending']} (review.py), or fix AI concerns", n
     if unaudited:
         return "reviewed", f"tag audit ({unaudited} parts)", n
+    if not paper["source"].get("ms"):
+        return "no-ms", "live without a mark scheme: ./get-papers.sh picks it up when it's out", n
     return "done", "", n
 
 
@@ -259,6 +268,12 @@ def fill(template, **values):
     return text
 
 
+NO_MS_NOTE = """
+
+NO MARK SCHEME YET for {papers}: Pearson hasn't published it, so these papers were cut from the question paper alone. Their parts have no purple MARK SCHEME rows and their MCQs no "mcq_answer_read". That is expected: do not raise it as a concern, and skip the mark-scheme checks in step 3. Judge kinds and topics from the question itself (what a student must know or do to answer it). Everything else (checking the crops) is as above.
+"""
+
+
 def cmd_briefs_read(args):
     per = int(args[args.index("--papers") + 1]) if "--papers" in args else 4
     ids = select([a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] != "--papers")])
@@ -279,8 +294,13 @@ def cmd_briefs_read(args):
                 values.update(CUT_OFF=conf["cut_off"], KIND_NOTES=conf["kind_notes"],
                               TOPIC_NOTES=PRACTICAL.get(unit, "Use an earlier unit's tags only when the part really "
                                                                 "tests that earlier content."))
+            text = fill(conf["template"], **values)
+            no_ms = [pid for pid in pids[i:i + per]
+                     if not json.loads(registry_file(s, pid).read_text())["source"].get("ms")]
+            if no_ms:
+                text += NO_MS_NOTE.format(papers=", ".join(no_ms))
             path = OUT / f"read_{unit.lower()}_{n}.txt"
-            path.write_text(fill(conf["template"], **values))
+            path.write_text(text)
             written.append(path)
     report(written)
 

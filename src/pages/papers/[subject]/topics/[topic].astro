@@ -77,7 +77,7 @@ const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])]
               <a class="chip" href={`/papers/${s.id}/topics/${t!.id}/`} title={t!.text}>{t!.short}</a>)}
           </div>
         )}
-        <details class="ms">
+        {!x.paper.source.ms ? <p class="ms-missing">Mark scheme not published yet.</p> : <details class="ms">
           <summary>Mark scheme</summary>
           <div class="ms-part">
             {x.part.kind === 'mcq' && x.part.answer && <p class="answer">Answer: <b>{x.part.answer}</b></p>}
@@ -88,7 +88,7 @@ const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])]
               {x.question.msNotes.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt="Notes for examiners" />)}
             </div>
           )}
-        </details>
+        </details>}
       </li>
     ))}
   </ol>
