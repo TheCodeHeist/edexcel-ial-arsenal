@@ -56,11 +56,20 @@
     r.lang = navigator.language || 'en-GB';
     r.continuous = true;
     r.interimResults = true;
-    // Rebuild from every result each time (not append): Android Chrome repeats results in continuous mode.
     r.onresult = (e) => {
-      let text = '';
-      for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
-      kernel.draft = base + text.replace(/^\s+/, '');
+      const parts: string[] = [];
+      for (let i = 0; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript.trim();
+        if (!t) continue;
+        // Android (Chrome, Vivaldi…) sends each phrase as a growing list ("what is", "what is an", "what is an
+        // algorithm") rather than separate pieces. One that extends the piece before replaces it; a repeat or a
+        // shorter copy of it is dropped.
+        const prev = parts.at(-1)?.toLowerCase();
+        const low = t.toLowerCase();
+        if (prev && low.startsWith(prev)) parts[parts.length - 1] = t;
+        else if (!prev || !prev.startsWith(low)) parts.push(t);
+      }
+      kernel.draft = base + parts.join(' ');
       tick().then(grow);
     };
     r.onerror = (e) => { if (MIC_ERR[e.error]) micMsg = MIC_ERR[e.error]; };
