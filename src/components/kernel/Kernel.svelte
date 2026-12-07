@@ -23,6 +23,58 @@
   let scroller = $state<HTMLElement>();
   let input = $state<HTMLTextAreaElement>();
   let fileIn = $state<HTMLInputElement>();
+  /* Voice typing: the browser's own speech recogniser (Web Speech API) writes into the draft as you talk, and you
+     still press send. No key, no cost to the site. Chrome/Edge send the audio to their vendor's speech service;
+     Safari can do it on the device. Browsers without it (Firefox) never see the button. */
+  type Rec = {
+    lang: string; continuous: boolean; interimResults: boolean;
+    onresult: ((e: { results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null;
+    onerror: ((e: { error: string }) => void) | null;
+    onend: (() => void) | null;
+    start(): void; stop(): void; abort(): void;
+  };
+  let canTalk = $state(false);
+  let listening = $state(false);
+  let micMsg = $state('');
+  let rec: Rec | null = null;
+  const MIC_ERR: Record<string, string> = {
+    'not-allowed': 'Microphone access is blocked. Allow it in your browser’s site settings to use voice typing.',
+    'service-not-allowed': 'Voice typing isn’t available in this browser.',
+    'audio-capture': 'No microphone found.',
+    network: 'Voice typing needs an internet connection in this browser.',
+    'language-not-supported': 'Voice typing doesn’t support your language setting.',
+  };
+
+  function talk() {
+    if (listening) { stopTalk(); return; }
+    const W = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
+    const R = W.SpeechRecognition ?? W.webkitSpeechRecognition;
+    if (!R) return;
+    micMsg = '';
+    const base = kernel.draft && !/\s$/.test(kernel.draft) ? kernel.draft + ' ' : kernel.draft;
+    const r = new R();
+    r.lang = navigator.language || 'en-GB';
+    r.continuous = true;
+    r.interimResults = true;
+    // Rebuild from every result each time (not append): Android Chrome repeats results in continuous mode.
+    r.onresult = (e) => {
+      let text = '';
+      for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+      kernel.draft = base + text.replace(/^\s+/, '');
+      tick().then(grow);
+    };
+    r.onerror = (e) => { if (MIC_ERR[e.error]) micMsg = MIC_ERR[e.error]; };
+    r.onend = () => { if (rec === r) { rec = null; listening = false; } };
+    try { r.start(); rec = r; listening = true; } catch { micMsg = 'Couldn’t start voice typing. Try again.'; }
+  }
+  /** Stop listening. `drop` discards anything still in flight (used when the message is sent). */
+  function stopTalk(drop = false) {
+    const r = rec;
+    if (!r) return;
+    rec = null; listening = false;
+    if (drop) { r.onresult = null; r.abort(); } else r.stop();
+  }
+
   let stick = true; // keep scrolled to the bottom while an answer streams, unless the student scrolls up
 
   /* Resizing (wider screens): the window is pinned bottom-right, so it grows from its left and top edges. CSS caps it
@@ -78,6 +130,7 @@
     if (kernel.open && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
   });
   $effect(() => { document.documentElement.classList.toggle('kx-open', kernel.open); });
+  $effect(() => { if (!kernel.open || !ready) stopTalk(); });
   $effect(() => {
     // follow the stream
     void chat?.messages.at(-1)?.text; void chat?.id; void kernel.view;
@@ -96,6 +149,7 @@
     if (kernel.busy) { stop(); return; }
     const t = kernel.draft;
     if (!t.trim() && !photo) return;
+    stopTalk(true);
     stick = true;
     send(t, photo);
     kernel.draft = '';
@@ -136,13 +190,14 @@
 
   onMount(() => {
     initKernel();
+    canTalk = 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window;
     provider = getAI().provider;
     hasKey = !!getAI().geminiKey;
     const offAI = onAI((s) => { provider = s.provider; hasKey = !!s.geminiKey; });
     const offAsk = listenForAsks();
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && kernel.open) closeKernel(); };
     document.addEventListener('keydown', esc);
-    return () => { offAI(); offAsk(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
+    return () => { stopTalk(true); offAI(); offAsk(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
   });
 </script>
 
@@ -326,6 +381,13 @@
           oninput={grow}
           onkeydown={keydown}
         ></textarea>
+        {#if canTalk}
+          <button type="button" class="kx-icon-btn kx-mic" class:on={listening} disabled={!ready} onclick={talk}
+            aria-pressed={listening} aria-label={listening ? 'Stop voice typing' : 'Voice typing'}
+            title={listening ? 'Listening… click to stop' : 'Voice typing (your browser turns speech into text)'}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+          </button>
+        {/if}
         <button type="submit" class="kx-send" class:stop={kernel.busy} disabled={!ready || (!kernel.busy && !kernel.draft.trim() && !photo)}
           aria-label={kernel.busy ? 'Stop' : 'Send'} title={kernel.busy ? 'Stop' : 'Send'}>
           {#if kernel.busy}
@@ -335,6 +397,7 @@
           {/if}
         </button>
       </div>
+      {#if micMsg}<p class="kx-fine kx-micmsg" role="alert">{micMsg}</p>{/if}
       <input bind:this={fileIn} type="file" accept="image/*" hidden onchange={pick} />
       <p class="kx-fine kx-disclaim">Kernel is in beta and can make mistakes. Check important answers against the mark scheme.</p>
     </form>

@@ -165,6 +165,11 @@
 .kx-attach img{display:block;height:64px;border-radius:10px;border:1px solid var(--rim)}
 .kx-attach button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:1px solid var(--rim);background:var(--solid);color:var(--ink);cursor:pointer;line-height:1}
 .kx-disclaim{text-align:center;margin-top:6px;font-size:10.5px}
+.kx-mic.on{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.kx-mic.on svg{animation:kx-pulse 1.2s ease-in-out infinite}
+:root[data-motion="reduced"] .kx-mic.on svg{animation:none}
+@media (prefers-reduced-motion:reduce){.kx-mic.on svg{animation:none}}
+.kx-micmsg{margin:6px 6px 0;color:var(--bad)}
 
 /* settings */
 .kx-settings{display:flex;flex-direction:column;gap:18px}
