@@ -137,16 +137,15 @@
   },
   "17": {
    "at": "2026-12-07",
-   "concerns": [
-    "17(c)(ii): crop and part include 17(c)(iii) (3 marks), combining both parts into a 5-mark part instead of splitting 17(c)(iii) as its own part."
-   ],
-   "fingerprint": "2dd2224bf6c8",
+   "concerns": [],
+   "fingerprint": "9a5ae5df8a50",
    "kinds": {
     "17(a)": "draw",
     "17(b)(i)": "short",
     "17(b)(ii)": "short",
     "17(c)(i)": "draw",
-    "17(c)(ii)": "short"
+    "17(c)(ii)": "short",
+    "17(c)(iii)": "short"
    },
    "topics": {
     "17(a)": [
@@ -166,6 +165,10 @@
      "15.14"
     ],
     "17(c)(ii)": [
+     "15.14",
+     "15.12"
+    ],
+    "17(c)(iii)": [
      "15.14",
      "15.12"
     ]
