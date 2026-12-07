@@ -31,6 +31,8 @@ export interface MockQuestion {
   parts: MockPart[];
   note?: string;            // a note for students (registry/<subject>/notes.json)
   msNotes?: MockCrop[];     // Maths: the mark scheme's notes for examiners
+  /** its paper's mark scheme isn't out yet: in the pool for the question bank's pictures, never picked for a mock */
+  noMs?: true;
 }
 
 export interface MockPool {
@@ -174,7 +176,7 @@ export function pick(pool: MockPool, o: MockOptions): MockQuestion[] {
   const kinds = o.kinds ?? [];
   const r = rng(`${o.seed}|${o.unit}|${o.marks}|${o.topics.join(',')}|${o.mcq ? 1 : 0}${kinds.length ? `|${kinds.join(',')}` : ''}`);
   const wanted = o.topics.length ? new Set(o.topics) : undefined;
-  let cands = pool.questions;
+  let cands = pool.questions.filter((q) => !q.noMs);
   if (wanted) cands = cands.filter((q) => q.parts.some((p) => p.topics.some((t) => wanted.has(t))));
   if (!o.mcq) cands = cands.filter((q) => !isMcq(q));
   if (kinds.length) {

@@ -10,15 +10,20 @@ function mode(xs: number[]): number {
   return [...n].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0;
 }
 
-export function pool(subject: Subject, unit: string): MockPool {
-  // a mock is marked by the student afterwards: papers whose mark scheme isn't out yet stay out until it is
-  const papers = papersForUnit(subject, unit).filter(hasMarkScheme);
-  const questions = papers.flatMap((p) => p.questions.filter(isPublished).map((q) =>
-    toMockQuestion(p, q, `${p.unit} ${seriesName(p, true)}`, questionNote(p, q))));
+export function pool(subject: Subject, unit: string, withNoMs = false): MockPool {
+  // a mock is marked by the student afterwards: papers whose mark scheme isn't out yet stay out of it until it is.
+  // `withNoMs` (the unit's JSON, which the question bank also draws its pictures from) keeps their questions,
+  // flagged `noMs` so pick() passes them over; the mock's timing and mix still come from marked papers only.
+  const all = papersForUnit(subject, unit);
+  const papers = all.filter(hasMarkScheme);
+  const questions = (withNoMs ? all : papers).flatMap((p) => p.questions.filter(isPublished).map((q) => ({
+    ...toMockQuestion(p, q, `${p.unit} ${seriesName(p, true)}`, questionNote(p, q)),
+    ...(hasMarkScheme(p) ? {} : { noMs: true as const }) })));
+  const marked = questions.filter((q) => !q.noMs);
   const marks = mode(papers.map((p) => p.totalMarks));
   const minutes = mode(papers.filter((p) => p.durationMin).map((p) => p.durationMin));
-  const all = questions.reduce((n, q) => n + q.marks, 0);
-  const mcq = questions.filter(isMcq).reduce((n, q) => n + q.marks, 0);
-  return { unit, minutesPerMark: marks ? minutes / marks : 1.2, paperMarks: marks, mcqShare: all ? mcq / all : 0, questions };
+  const total = marked.reduce((n, q) => n + q.marks, 0);
+  const mcq = marked.filter(isMcq).reduce((n, q) => n + q.marks, 0);
+  return { unit, minutesPerMark: marks ? minutes / marks : 1.2, paperMarks: marks, mcqShare: total ? mcq / total : 0, questions };
 }
 
