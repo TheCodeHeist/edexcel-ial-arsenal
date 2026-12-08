@@ -429,23 +429,37 @@
       return;
     }
     if (gesture) { note(`  -> side button ignored: busy (${gesture})`); return; }
+    /* The right-click's own position is wrong on a Galaxy Tab (it stays put wherever the pen goes); the pen's hover
+       events keep coming while the button is held, so the last of those says where the pen really is */
+    const fresh = performance.now() - penPos[2] < 800;
+    const cx = fresh ? penPos[0] : e.clientX, cy = fresh ? penPos[1] : e.clientY;
+    note(`  side button: right-click at ${Math.round(e.clientX)},${Math.round(e.clientY)}, pen at ${fresh ? `${Math.round(penPos[0])},${Math.round(penPos[1])}` : 'unknown'}`);
+    btnErase(cx, cy);
+  }
+  /** One rub-out of a side-button session at a page point; a session is one step to undo. */
+  function btnErase(cx: number, cy: number) {
+    if (!sheet) return;
     const r = sheet.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { note('  -> side button off the sheet'); return; }
+    if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return;
     const now = performance.now();
-    if (!btn || now - btn.at > 450) { btn = { at: now, before: doc.strokes, pushed: false }; lastErase = null; }
+    if (!btn || now - btn.at > BTN_GAP) { btn = { at: now, before: doc.strokes, pushed: false }; lastErase = null; }
     btn.at = now;
     erased = false;
-    const [x, y] = at(e as PointerEvent);
+    const x = Math.round((cx - r.left) / scale), y = Math.round((cy - r.top) / scale);
     eraseAt(x, y);
-    note(`  -> side button: ${erased ? 'rubbed out' : 'nothing here'} at ${x},${y}`);
     if (erased) {
+      note(`  -> rubbed out at ${x},${y}`);
       if (!btn.pushed) { past.push(btn.before); if (past.length > 120) past.shift(); future = []; btn.pushed = true; }
       commit();
     }
     clearTimeout(btnClear);
-    btnClear = window.setTimeout(() => { ring = null; lastErase = null; drawLive(); }, 450);
+    btnClear = window.setTimeout(() => { ring = null; lastErase = null; drawLive(); }, BTN_GAP);
     if (inkPrefs.eraser === 'area') drawLive();
   }
+  /* where the pen last was (page px, time), from any pen event; and how long after a right-click the pen's movement
+     still counts as "button held": it keeps rubbing out along the way, so holding the button and dragging erases a path */
+  let penPos: [number, number, number] = [0, 0, -1e9];
+  const BTN_GAP = 450;
   function penSwitch(e: PointerEvent): boolean {
     const held = (e.buttons & 2) !== 0 || (e.buttons & 32) !== 0;
     const touching = e.buttons !== 0 && e.pressure > 0;
@@ -459,6 +473,10 @@
   function move(e: PointerEvent) {
     if (e.pointerType === 'touch' && touches_.has(e.pointerId)) touches_.set(e.pointerId, [e.clientX, e.clientY]);
     if (gesture === 'pinch') { if (touches_.size === 2) movePinch(); return; }
+    if (e.pointerType === 'pen') {
+      penPos = [e.clientX, e.clientY, performance.now()];
+      if (!gesture && btn && performance.now() - btn.at < BTN_GAP) { btnErase(e.clientX, e.clientY); hover = at(e); return; }
+    }
     if (e.pointerType === 'pen' && penSwitch(e)) return;
     if (e.pointerType === 'mouse' && !gesture && (e.buttons & 2)) { down(e); return; }
     if (!gesture && (e.pointerType === 'pen' || e.pointerType === 'mouse')) { hover = at(e); liveSoon(); return; }
@@ -675,9 +693,11 @@
       const t = e.target as Element | null;
       const where = t === live ? 'pad' : (t?.tagName?.toLowerCase() ?? '?') + (t?.classList?.[0] ? '.' + t.classList[0] : '');
       let line = `${e.type} ${where}`;
-      if (e instanceof PointerEvent) line = `${e.type.replace('pointer', 'p:')} ${e.pointerType} button=${e.button} buttons=${e.buttons} pressure=${e.pressure.toFixed(2)} ${where}`;
-      else if (e instanceof MouseEvent) line += ` button=${e.button} buttons=${e.buttons}`;
-      const sig = line.replace(/pressure=\S+/, (m) => (m === 'pressure=0.00' ? m : 'pressure>0'));
+      const xy = e instanceof MouseEvent ? ` @${Math.round(e.clientX)},${Math.round(e.clientY)}` : '';
+      if (e instanceof PointerEvent) line = `${e.type.replace('pointer', 'p:')} ${e.pointerType} b=${e.button} bs=${e.buttons} p=${e.pressure.toFixed(2)} ${where}`;
+      else if (e instanceof MouseEvent) line += ` b=${e.button} bs=${e.buttons}`;
+      const sig = line.replace(/p=\S+/, (m) => (m === 'p=0.00' ? m : 'p>0'));
+      line += xy;
       if (e.type.endsWith('move') && sig === last) return;
       last = sig;
       note(line);
