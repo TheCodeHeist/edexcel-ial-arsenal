@@ -70,6 +70,23 @@ function outline(points: number[][]): Path2D {
   return path;
 }
 
+function polyline(s: Stroke): Path2D {
+  const path = new Path2D();
+  for (let i = 0; i < s.p.length; i += 3) (i ? path.lineTo : path.moveTo).call(path, s.p[i], s.p[i + 1]);
+  return path;
+}
+
+/* A finished stroke never changes (every edit makes new stroke objects), so its outline is worked out once and kept:
+   redrawing a long page, or the same page at another zoom, is then only filling paths, not re-running freehand. */
+const paths = new WeakMap<Stroke, Path2D>();
+function pathOf(s: Stroke, live: boolean): Path2D {
+  const make = () => (s.t === 'hi' || s.t === 'path' ? polyline(s) : outline(freehand(s, !live)));
+  if (live) return make();
+  let p = paths.get(s);
+  if (!p) paths.set(s, (p = make()));
+  return p;
+}
+
 /** Draws one stroke on a context already scaled to pad units. `which` picks the colour column of INKS. */
 export function drawStroke(g: CanvasRenderingContext2D, s: Stroke, which: 1 | 2 | 3, live = false) {
   g.save();
@@ -79,16 +96,12 @@ export function drawStroke(g: CanvasRenderingContext2D, s: Stroke, which: 1 | 2 
     g.strokeStyle = HIGHLIGHTS[s.c]?.[1] ?? HIGHLIGHTS[0][1];
     g.lineWidth = s.s * 4;
     g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath();
-    for (let i = 0; i < s.p.length; i += 3) (i ? g.lineTo : g.moveTo).call(g, s.p[i], s.p[i + 1]);
-    g.stroke();
+    g.stroke(pathOf(s, live));
   } else if (s.t === 'path') {
     g.strokeStyle = (INKS[s.c] ?? INKS[0])[which];
     g.lineWidth = s.s * 1.3;
     g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath();
-    for (let i = 0; i < s.p.length; i += 3) (i ? g.lineTo : g.moveTo).call(g, s.p[i], s.p[i + 1]);
-    g.stroke();
+    g.stroke(pathOf(s, live));
   } else if (SHAPES.includes(s.t)) {
     g.strokeStyle = (INKS[s.c] ?? INKS[0])[which];
     g.lineWidth = s.s * 1.3;
@@ -109,7 +122,7 @@ export function drawStroke(g: CanvasRenderingContext2D, s: Stroke, which: 1 | 2 
     g.stroke();
   } else {
     g.fillStyle = (INKS[s.c] ?? INKS[0])[which];
-    g.fill(outline(freehand(s, !live)));
+    g.fill(pathOf(s, live));
   }
   g.restore();
 }
@@ -182,6 +195,18 @@ export function bounds(strokes: Stroke[]): [number, number, number, number] {
     }
   }
   return [l, t, r, b];
+}
+
+/** One stroke's bounds, kept (strokes never change): lets the pad skip strokes outside the part it is drawing. */
+const boxes = new WeakMap<Stroke, [number, number, number, number]>();
+export function strokeBox(s: Stroke): [number, number, number, number] {
+  let b = boxes.get(s);
+  if (!b) {
+    const [l, t, r, bt] = bounds([s]);
+    const k = s.s * 2 + 30;   // room for a pen's width and an arrow's head
+    boxes.set(s, (b = [l - k, t - k, r + k, bt + k]));
+  }
+  return b;
 }
 
 /** How far down the ink goes (pad units), to trim empty space from the picture sent for marking. */
@@ -263,7 +288,7 @@ export function eraseArea(strokes: Stroke[], path: number[], r: number): Stroke[
   let changed = false;
   const out: Stroke[] = [];
   for (const s of strokes) {
-    const [sl, st, sr, sb] = bounds([s]);
+    const [sl, st, sr, sb] = strokeBox(s);
     if (sl > rr + r || sr < l - r || st > b + r || sb < t - r) { out.push(s); continue; }
     const shape = SHAPES.includes(s.t);
     const runs = shape ? shapeRuns(s) : [s.p];

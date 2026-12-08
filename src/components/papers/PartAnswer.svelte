@@ -1,6 +1,7 @@
 <script lang="ts">
   /* One part's answer area on a past-paper page, shown while "Solve" is on: A–D for a multiple-choice part, otherwise
-     a text box or the pen pad (InkPad), whichever the student picks. "Check with Kernel" marks it against the mark
+     a text box or the pen pad (InkPad), whichever the student picks, and photos of working done on paper (taken
+     with the camera, picked, dropped or pasted in). "Check with Kernel" marks it against the mark
      scheme with the student's own AI; "Mark it myself" shows the mark scheme and takes their own score; an MCQ with
      a key checks itself. Answers and marks are kept in this browser (solve.svelte.ts). */
   import { onMount } from 'svelte';
@@ -8,11 +9,13 @@
   import type { KContext } from '../../lib/kernel/store.svelte';
   import type { BgCrop, Ink } from '../../lib/papers/ink';
   import {
-    solve, parts, initSolve, edited, answerFor, save, setResult, answered, stale, inkPrefs, loadInkPrefs,
+    solve, parts, initSolve, edited, answerFor, save, setResult, answered, stale, inkPrefs, loadInkPrefs, rawInk,
     type AnswerMode, type Letter, type PartInfo,
   } from '../../lib/papers/solve.svelte';
-  import { checkParts } from '../../lib/papers/marker';
+  import { checkOrQueue, unqueue } from '../../lib/papers/marker';
   import InkPad from './InkPad.svelte';
+  import { PHOTOS_MAX, photoToJpeg, turnPhoto } from '../../lib/papers/photo';
+  import { hasMath, mathify } from '../../lib/papers/typedMath';
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
      it belongs to, for marking a question's parts together. */
@@ -46,7 +49,57 @@
   const res = $derived(a?.result);
   const old = $derived(stale(a));
   const has = $derived(answered(a, kind));
+  const photos = $derived(a?.photos ?? []);
   const otherToo = $derived(!isMcq && !!a && (mode === 'type' ? !!a.ink?.strokes.length : !!a.text?.trim()));
+
+  /* ---------- photos of working on paper ---------- */
+  let picker: HTMLInputElement | undefined = $state();
+  let photoErr = $state('');
+  let photoBusy = $state(false);
+  let bigPhoto = $state(-1);
+  let dropping = $state(false);
+  async function addPhotos(files: Iterable<File>) {
+    photoErr = '';
+    const list = [...files].filter((f) => f.type.startsWith('image/') || f.type === '');
+    if (!list.length) return;
+    const room = PHOTOS_MAX - photos.length;
+    if (room <= 0) { photoErr = `Up to ${PHOTOS_MAX} photos per part.`; return; }
+    photoBusy = true;
+    try {
+      const made: string[] = [];
+      for (const f of list.slice(0, room)) made.push(await photoToJpeg(f));
+      edited(id, (x) => { x.photos = [...(x.photos ?? []), ...made]; });
+      if (list.length > room) photoErr = `Only the first ${room} added: up to ${PHOTOS_MAX} photos per part.`;
+    } catch (e) { photoErr = (e as Error).message; }
+    finally { photoBusy = false; if (picker) picker.value = ''; }
+  }
+  function dropPhoto(i: number) {
+    if (!confirm('Remove this photo?')) return;
+    bigPhoto = -1;
+    edited(id, (x) => { x.photos = (x.photos ?? []).filter((_, k) => k !== i); });
+  }
+  async function turn(i: number) {
+    const next = await turnPhoto(photos[i]);
+    edited(id, (x) => { if (x.photos) x.photos[i] = next; });
+  }
+  function onDrop(e: DragEvent) {
+    dropping = false;
+    if (isMcq || !e.dataTransfer?.files.length) return;
+    e.preventDefault();
+    void addPhotos(e.dataTransfer.files);
+  }
+  function onDrag(e: DragEvent) {
+    if (isMcq || !e.dataTransfer?.types.includes('Files')) return;
+    e.preventDefault();
+    dropping = e.type !== 'dragleave';
+  }
+  /* a screenshot or a copied picture pasted into the answer box */
+  function onPaste(e: ClipboardEvent) {
+    const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'));
+    if (!files.length) return;
+    e.preventDefault();
+    void addPhotos(files);
+  }
 
   let selfOpen = $state(false);
   let selfScore = $state(0);
@@ -61,7 +114,7 @@
     fit(t);
   }
   function fit(t: HTMLTextAreaElement) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; }
-  function onInk(ink: Ink) { edited(id, (x) => { x.ink = ink; }); }
+  function onInk(ink: Ink) { edited(id, (x) => { x.ink = rawInk(ink); }); }
 
   const SYMBOLS = ['²', '³', '⁻¹', '×', '÷', '±', '√', 'π', '°', 'Ω', 'μ', 'λ', 'θ', 'Δ', 'Σ', '→', '⇌', '≈', '≤', '≥', '∝', '½'];
   let box: HTMLTextAreaElement | undefined = $state();
@@ -73,11 +126,35 @@
     box.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
+  const queued = $derived(!!solve.queued[id]);
   async function check() {
     if (busy) { ctl?.abort(); return; }
-    if (isMcq && answer) { await checkParts([info]); return; }
+    if (queued) { unqueue(id); return; }
+    if (isMcq && answer) { await checkOrQueue([info]); return; }
     ctl = new AbortController();
-    try { await checkParts([info], ctl.signal); } catch { /* the error is shown from solve.errors */ } finally { ctl = null; }
+    try { await checkOrQueue([info], ctl.signal); } catch { /* the error is shown from solve.errors */ } finally { ctl = null; }
+  }
+
+  /* for screen readers: say when marking starts, and the mark when it comes (the pill alone is silent) */
+  let announce = $state('');
+  let wasBusy = false;
+  $effect(() => {
+    if (busy && !wasBusy) announce = `Kernel is marking ${label}.`;
+    if (!busy && wasBusy) announce = err ? `Marking ${label} failed: ${err}` : res ? `${label} marked: ${res.got} out of ${res.max}.` : '';
+    wasBusy = busy;
+  });
+  $effect(() => { if (queued) announce = `${label} will be marked when you're back online.`; });
+
+  /* A–D as a radio group: arrow keys move and choose, as in any radio group */
+  function mcqKeys(e: KeyboardEvent) {
+    const order: Letter[] = ['A', 'B', 'C', 'D'];
+    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    const letter = /^[a-d]$/i.test(e.key) ? (e.key.toUpperCase() as Letter) : null;
+    if (!step && !letter) return;
+    e.preventDefault();
+    const next = letter ?? order[(order.indexOf(a?.pick ?? (step > 0 ? 'D' : 'A')) + step + 4) % 4];
+    if (a?.pick !== next) edited(id, (x) => { x.pick = next; });
+    (e.currentTarget as HTMLElement).querySelector<HTMLButtonElement>(`[data-l="${next}"]`)?.focus();
   }
   function openSelf() { selfOpen = !selfOpen; selfScore = res?.by === 'self' ? res.got : 0; }
   function saveSelf() { setResult(id, { got: selfScore, max: marks, by: 'self' }); selfOpen = false; }
@@ -85,11 +162,12 @@
   async function discuss() {
     const k = await import('../../lib/kernel/store.svelte');
     const { inkPicture } = await import('../../lib/papers/ink');
-    const pic = a?.ink?.strokes.length ? await inkPicture(a.ink, a.ink.over ? over : []) : null;
+    const { photoBlob } = await import('../../lib/papers/photo');
+    const pic = a?.ink?.strokes.length ? await inkPicture(a.ink, a.ink.over ? over : []) : photos.length ? await photoBlob(photos[0]) : null;
     const lines = [`Here is my answer to ${label}.`];
     if (isMcq && a?.pick) lines.push(`I chose ${a.pick}.`);
     if (a?.text?.trim()) lines.push(`My typed answer:\n${a.text.trim()}`);
-    if (pic) lines.push('My handwritten working is in the attached picture.');
+    if (pic) lines.push(a?.ink?.strokes.length ? 'My handwritten working is in the attached picture.' : 'A photo of my working on paper is attached.');
     if (res && !old) lines.push(`It was marked ${res.got}/${res.max}${res.by === 'kernel' && res.feedback ? ` with this feedback: ${res.feedback}` : ''}.`);
     lines.push(res && res.got < res.max ? 'Help me understand what I missed and how to get full marks.' : 'Go through it with me: is my method right, and how could I make it better?');
     k.askAbout(ctx);
@@ -99,8 +177,10 @@
 
   /* Kernel's feedback is Markdown with LaTeX: the renderer (KaTeX, marked) loads only once there is some to show. */
   let render = $state<((s: string) => string) | null>(null);
+  /* a typed answer with maths in it is shown back, set properly, under the box */
+  const preview = $derived(!isMcq && mode === 'type' && !!a?.text && hasMath(a.text));
   $effect(() => {
-    if (solve.on && res?.feedback && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
+    if (solve.on && (res?.feedback || preview) && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
   });
 
   /* While the student writes on the question, the pad shows the question's crops: hide the printed copy above it. */
@@ -120,8 +200,11 @@
 </script>
 
 <div class="pa" bind:this={root}>
-  {#if solve.on}
-    <div class="pa-box" class:done={res && !old}>
+  {#if solve.on && !solve.loaded}
+    <div class="pa-box pa-wait" aria-busy="true">Loading your answer…</div>
+  {:else if solve.on}
+    <div class="pa-box" class:done={res && !old} class:dropping role="group" aria-label={`Your answer to ${label}`}
+      ondragover={onDrag} ondragenter={onDrag} ondragleave={onDrag} ondrop={onDrop}>
       <div class="pa-head">
         <span class="pa-title">Your answer <small>{label} · {marks} mark{marks === 1 ? '' : 's'}</small></span>
         {#if !isMcq}
@@ -133,25 +216,55 @@
       </div>
 
       {#if isMcq}
-        <div class="pa-mcq" role="radiogroup" aria-label={`Answer to ${label}`}>
+        <div class="pa-mcq" role="radiogroup" tabindex="-1" aria-label={`Answer to ${label}`} onkeydown={mcqKeys}>
           {#each ['A', 'B', 'C', 'D'] as l (l)}
             {@const right = res && !old && answer && l === answer}
             {@const wrong = res && !old && a?.pick === l && l !== answer}
-            <button type="button" role="radio" aria-checked={a?.pick === l} class:right class:wrong onclick={() => pickLetter(l as Letter)}>{l}</button>
+            <button type="button" role="radio" data-l={l} aria-checked={a?.pick === l} tabindex={(a?.pick ?? 'A') === l ? 0 : -1}
+              aria-label={`${l}${right ? ', the right answer' : wrong ? ', wrong' : ''}`} class:right class:wrong onclick={() => pickLetter(l as Letter)}>{l}</button>
           {/each}
         </div>
       {:else if mode === 'type'}
         <textarea bind:this={box} class="pa-text" rows={Math.min(8, 2 + marks)} value={a?.text ?? ''} oninput={onText}
-          placeholder={kind === 'calc' ? 'Show your working, then your answer with its unit…' : 'Write your answer…'}
-          aria-label={`Answer to ${label}`} spellcheck="true" {@attach (t) => { fit(t); }}></textarea>
+          placeholder={kind === 'calc' ? 'Show your working, then your answer with its unit… (x^2, sqrt(2), 3x10^8 all work)' : 'Write your answer…'}
+          aria-label={`Answer to ${label}`} spellcheck="true" onpaste={onPaste} {@attach (t) => { fit(t); }}></textarea>
+        {#if preview && render}
+          <div class="pa-preview" aria-label="How your answer reads">
+            <span class="pa-cap">How it reads</span>
+            <div class="kx-md">{@html render(mathify(a?.text ?? ''))}</div>
+          </div>
+        {/if}
         <div class="pa-syms" aria-label="Insert a symbol">
           {#each SYMBOLS as sym (sym)}<button type="button" onmousedown={(e) => e.preventDefault()} onclick={() => insert(sym)}>{sym}</button>{/each}
         </div>
       {:else}
         {#key solve.answers}
-          <InkPad ink={a?.ink ? $state.snapshot(a.ink) : undefined} {over} refs={ctx.qp} {label} {startOver}
+          <InkPad ink={a?.ink} {over} refs={ctx.qp} {label} {startOver}
             height={Math.min(1400, 300 + marks * 90)} onchange={onInk} />
         {/key}
+      {/if}
+      {#if !isMcq}
+        <div class="pa-photos">
+          {#each photos as src, i (i + src.slice(-24))}
+            <figure class="pa-ph" class:big={bigPhoto === i}>
+              <button type="button" class="pa-ph-img" onclick={() => (bigPhoto = bigPhoto === i ? -1 : i)}
+                aria-label={bigPhoto === i ? 'Make the photo small' : 'Make the photo bigger'}><img {src} alt={`Photo ${i + 1} of your working for ${label}`} /></button>
+              <figcaption>
+                <button type="button" onclick={() => turn(i)} aria-label="Turn the photo" title="Turn a quarter turn">⟳</button>
+                <button type="button" onclick={() => dropPhoto(i)} aria-label="Remove the photo" title="Remove">✕</button>
+              </figcaption>
+            </figure>
+          {/each}
+          {#if photos.length < PHOTOS_MAX}
+            <button type="button" class="btn pa-add" disabled={photoBusy} onclick={() => picker?.click()}
+              title="Worked it out on paper? Take a photo (or pick, drop or paste one) and Kernel marks that">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 100-8 4 4 0 000 8z" /></svg>
+              {photoBusy ? 'Adding…' : photos.length ? 'Add another photo' : 'Photo of paper working'}
+            </button>
+          {/if}
+          <input bind:this={picker} type="file" accept="image/*" multiple hidden onchange={(e) => addPhotos(e.currentTarget.files ?? [])} />
+        </div>
+        {#if photoErr}<p class="pa-err" role="alert">{photoErr}</p>{/if}
       {/if}
       {#if otherToo}
         <p class="pa-hint">You also have {mode === 'type' ? 'handwritten working' : 'a typed answer'} for this part; Kernel marks both.</p>
@@ -161,8 +274,9 @@
         {#if isMcq && answer}
           <button type="button" class="btn" disabled={!has} onclick={check}>Check</button>
         {:else}
-          <button type="button" class="btn primary" disabled={!has && !busy} onclick={check} aria-busy={busy}>
-            {#if busy}<span class="pa-spin" aria-hidden="true"></span>{STAGE[stage!]}… {secs}s · Stop{:else}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>{res?.by === 'kernel' ? 'Mark again' : 'Check with Kernel'}{/if}
+          <button type="button" class="btn primary" disabled={!has && !busy && !queued} onclick={check} aria-busy={busy}>
+            {#if queued}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0120 0M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0M12 19h.01M3 3l18 18" /></svg>Waiting for a connection · Cancel
+            {:else if busy}<span class="pa-spin" aria-hidden="true"></span>{STAGE[stage!]}… {secs}s · Stop{:else}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>{res?.by === 'kernel' ? 'Mark again' : 'Check with Kernel'}{/if}
           </button>
           {#if ctx.ms.length && !isMcq}
             <button type="button" class="btn" aria-expanded={selfOpen} onclick={openSelf}>Mark it myself</button>
@@ -173,6 +287,10 @@
         {/if}
       </div>
 
+      {#if queued}
+        <p class="pa-hint">You're offline. Your answer is saved; Kernel marks it as soon as you're back online.</p>
+      {/if}
+      <p class="sr-only" aria-live="polite">{announce}</p>
       {#if err}
         <p class="pa-err" role="alert">{err}
           {#if /sign in|key|allowance|Puter|Gemini/i.test(err)}<button type="button" class="linkish" onclick={settings}>Kernel settings</button>{/if}</p>
@@ -213,6 +331,19 @@
   .pa-box { margin: 10px 0 6px; padding: 12px; border-radius: var(--r-md, 12px); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--rim));
     background: color-mix(in srgb, var(--accent) 4%, transparent); display: flex; flex-direction: column; gap: 8px; }
   .pa-box.done { border-color: var(--rim); }
+  .pa-box.dropping { outline: 2px dashed var(--accent); outline-offset: 2px; }
+  .pa-wait { color: var(--muted); font-size: 13px; }
+  .pa-photos { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+  .pa-ph { position: relative; margin: 0; }
+  .pa-ph-img { display: block; padding: 0; border: 1px solid var(--rim); border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; }
+  .pa-ph-img img { display: block; height: 96px; width: auto; max-width: 160px; object-fit: cover; }
+  .pa-ph.big { flex: 1 1 100%; }
+  .pa-ph.big .pa-ph-img { width: 100%; cursor: zoom-out; }
+  .pa-ph.big .pa-ph-img img { height: auto; width: 100%; max-width: none; }
+  .pa-ph figcaption { position: absolute; top: 4px; right: 4px; display: flex; gap: 4px; }
+  .pa-ph figcaption button { width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; cursor: pointer; }
+  .pa-add { gap: 6px; }
+  .pa-add svg { width: 16px; height: 16px; }
   .pa-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .pa-title { font-weight: 700; font-size: 14px; }
   .pa-title small { margin-left: 6px; font: 600 11.5px/1 var(--f-mono); color: var(--muted); }
@@ -226,8 +357,9 @@
   .pa-mcq button:hover { border-color: var(--accent); }
   .pa-mcq button:active { transform: scale(.94); }
   .pa-mcq button[aria-checked="true"] { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
-  .pa-mcq button.right { background: var(--good); border-color: transparent; color: #fff; }
-  .pa-mcq button.wrong { background: var(--bad); border-color: transparent; color: #fff; }
+  .pa-mcq button.right { background: color-mix(in srgb, var(--good) 12%, var(--raised)); border-color: var(--good); color: color-mix(in srgb, var(--good) 40%, var(--pk)); }
+  .pa-mcq button.wrong { background: color-mix(in srgb, var(--bad) 12%, var(--raised)); border-color: var(--bad); color: color-mix(in srgb, var(--bad) 40%, var(--pk)); }
+  .pa-mcq button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .pa-text { width: 100%; min-height: 72px; resize: vertical; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--rim);
     background: var(--raised); color: var(--ink); font: 500 15px/1.5 var(--f-body); }
@@ -237,11 +369,16 @@
     color: var(--ink); font: 500 14px/1 var(--f-body); cursor: pointer; }
   .pa-syms button:hover { border-color: var(--accent); color: var(--accent); }
   .pa-hint { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .pa-preview { padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--rim); font-size: 15px; overflow-x: auto; }
+  .pa-preview .pa-cap { display: block; margin-bottom: 2px; }
+  .pa-preview :global(p) { margin: 0; }
 
   .pa-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .pa-discuss { margin-left: auto; }
   .pa-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: pa-spin .8s linear infinite; }
   @keyframes pa-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .pa-spin { animation-duration: 2.4s; } .pa-mcq button { transition: none; } }
+  .btn svg { width: 16px; height: 16px; }
   .pa-err { margin: 0; font-size: 13px; color: var(--bad); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
 
   .pa-self { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
@@ -251,10 +388,16 @@
 
   .pa-result { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 6px; border-top: 1px dashed var(--line); }
   .pa-result.old { opacity: .7; }
-  .pa-pill { padding: 5px 11px; border-radius: 999px; font: 700 14px/1 var(--f-mono); color: #fff; background: var(--muted); }
-  .pa-pill.full { background: var(--good); }
-  .pa-pill.some { background: var(--amph); }
-  .pa-pill.none { background: var(--bad); }
+  /* tinted, with the text mixed towards the page's ink: readable (4.5:1) on every palette, light and dark, where
+     white on amber or on a pastel dark-mode colour was not */
+  .pa-box { --pk: #141414; }
+  :global(:root[data-mode="dark"]) .pa-box { --pk: #fff; }
+  .pa-pill { --pc: var(--muted); padding: 5px 11px; border-radius: 999px; font: 700 14px/1 var(--f-mono);
+    color: color-mix(in srgb, var(--pc) 40%, var(--pk)); background: color-mix(in srgb, var(--pc) 12%, var(--raised));
+    border: 1.5px solid color-mix(in srgb, var(--pc) 70%, transparent); }
+  .pa-pill.full { --pc: var(--good); }
+  .pa-pill.some { --pc: var(--amph); }
+  .pa-pill.none { --pc: var(--bad); }
   .pa-by { font-size: 13.5px; font-weight: 600; }
   .pa-old { font-size: 12.5px; color: var(--amph); }
   .pa-fb { font-size: 14px; }

@@ -1,0 +1,86 @@
+---
+/* What the service worker shows for a page that isn't saved on this device while there is no connection. Built with the
+   same layout as every page (the worker also stores the styles it needs when it installs), so it looks like part of the
+   site: it lists the pages this device has saved, which open offline, and reloads itself when the connection is back. */
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Offline"
+  description="You're offline, and this page isn't saved on this device yet."
+  status={{ label: 'Offline', hint: 'No connection. Pages you have opened before still work.' }}
+>
+  <section class="panel empty-state rise off-card">
+    <p class="eyebrow">Offline</p>
+    <h3>This page isn't saved on this device yet</h3>
+    <p>You're not connected. Pages you've opened before still work, and so does anything you've already loaded: answers you
+      write on a past paper save here, and Kernel marks them once you're back online.</p>
+    <p class="off-acts">
+      <button type="button" class="btn big primary" id="off-retry">Try again</button>
+      <a class="btn big" href="/">Home</a>
+    </p>
+    <p class="off-wait" id="off-wait" hidden>Back online: loading the page…</p>
+  </section>
+
+  <section class="panel off-saved" id="off-saved" hidden>
+    <p class="eyebrow">Saved on this device</p>
+    <ul id="off-list"></ul>
+  </section>
+
+  <script>
+    const retry = document.getElementById('off-retry');
+    retry?.addEventListener('click', () => location.reload());
+    // the connection's back: open the page that was asked for (the address bar still has it)
+    addEventListener('online', () => {
+      document.getElementById('off-wait')?.removeAttribute('hidden');
+      setTimeout(() => location.reload(), 400);
+    });
+
+    /* the pages the service worker has kept, newest first, by their titles */
+    async function saved() {
+      if (!('caches' in window)) return;
+      const found: { href: string; title: string }[] = [];
+      const seen = new Set<string>();
+      // pages the student opened (the runtime cache) before the hub pages stored at install
+      const names = (await caches.keys()).sort((x, y) => Number(y.includes('runtime')) - Number(x.includes('runtime')));
+      for (const name of names) {
+        const cache = await caches.open(name);
+        for (const req of [...(await cache.keys())].reverse()) {
+          const url = new URL(req.url);
+          if (url.origin !== location.origin || seen.has(url.pathname) || /\.\w+$/.test(url.pathname) || url.pathname.startsWith('/offline')) continue;
+          const res = await cache.match(req);
+          if (!res || !(res.headers.get('content-type') ?? '').includes('text/html')) continue;
+          const m = /<title>([^<]*)<\/title>/i.exec(await res.text());
+          const title = (m?.[1] ?? url.pathname).replace(/\s*·\s*Edexcel IAL Arsenal$/, '').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").trim();
+          seen.add(url.pathname);
+          found.push({ href: url.pathname + url.search, title: !title || title === 'Edexcel IAL Arsenal' ? 'Home' : title });
+          if (found.length >= 16) break;
+        }
+        if (found.length >= 16) break;
+      }
+      if (!found.length) return;
+      const list = document.getElementById('off-list')!;
+      for (const f of found) {
+        const li = document.createElement('li');
+        const a = Object.assign(document.createElement('a'), { href: f.href, textContent: f.title });
+        li.append(a);
+        list.append(li);
+      }
+      document.getElementById('off-saved')?.removeAttribute('hidden');
+    }
+    saved().catch(() => {});
+  </script>
+</Base>
+
+<style>
+  .off-card h3 { margin-top: 0; }
+  .off-acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  .off-wait { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .off-saved { margin-top: 16px; padding: 16px clamp(14px, 2.4vw, 22px); border-radius: var(--r-lg); }
+  .off-saved ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  /* the list is filled in by the script, so its items carry no scoping attribute: styled through :global */
+  .off-saved :global(li) { display: contents; }
+  .off-saved :global(li a) { display: block; padding: 9px 12px; border-radius: 10px; text-decoration: none; color: var(--ink);
+    border: 1px solid var(--rim); background: var(--raised); font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .off-saved :global(li a:hover) { border-color: var(--accent); color: var(--accent); }
+  .off-saved :global(li a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>

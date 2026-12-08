@@ -5,12 +5,16 @@
      crops under the ink, for sketching on its graph or labelling its diagram).
      Focus mode takes the whole screen for long working, with the question pinned above the sheet.
      With a stylus, fingers scroll instead of drawing (palm rejection); that switches on by itself once a pen is seen.
+     The pen's eraser end or side button erases while held. Pinch (or Ctrl+scroll, or the zoom buttons) zooms in.
+
+     Only the part of the sheet on screen is drawn: the two canvases cover what's visible plus a margin and move as
+     the page scrolls. A long pad, zoomed in, would otherwise need a canvas bigger than phones allow.
 
      The drawing lives in `doc`, a plain object in pad units (see ink.ts); every finished change is handed to
      `onchange` as a fresh copy to be saved. The parent remounts the pad to load different ink. */
   import { onMount, tick } from 'svelte';
   import {
-    W, INKS, HIGHLIGHTS, SIZES, SHAPES, blank, bounds, cropHeights, drawPaper, drawStroke, eraseArea, inkBottom, lassoed, touches,
+    W, INKS, HIGHLIGHTS, SIZES, SHAPES, blank, bounds, cropHeights, drawPaper, drawStroke, eraseArea, inkBottom, lassoed, strokeBox, touches,
     type BgCrop, type Ink, type InkTool, type Paper, type Stroke,
   } from '../../lib/papers/ink';
   import { inkPrefs, loadInkPrefs, setInkPrefs, type PadTool } from '../../lib/papers/solve.svelte';
@@ -38,11 +42,14 @@
   let selection = $state<number[]>([]);
 
   let wrap: HTMLDivElement | undefined = $state();
+  let pan: HTMLDivElement | undefined = $state();      // scrolls sideways when zoomed in
   let sheet: HTMLDivElement | undefined = $state();
   let base: HTMLCanvasElement | undefined = $state();
   let live: HTMLCanvasElement | undefined = $state();
   let cssW = $state(0);
   const scale = $derived(cssW / W);
+  let zoom = $state(1);
+  const ZOOMS = [1, 1.5, 2, 3];
 
   const overH = $derived(cropHeights(over).reduce((a, b) => a + b, 0));
   const isOver = () => !!doc.over && over.length > 0;
@@ -61,45 +68,164 @@
 
   /* ---------- drawing ---------- */
 
+  /* Where the canvases sit on the sheet (CSS px): what's on screen plus a margin, so a short scroll needs no redraw. */
+  let region = { x: 0, y: 0, w: 0, h: 0 };
+  let placedFor = '';
+  function visible() {
+    const r = sheet!.getBoundingClientRect();
+    const vv = window.visualViewport;
+    let top = vv ? vv.offsetTop : 0, left = vv ? vv.offsetLeft : 0;
+    let bottom = top + (vv ? vv.height : innerHeight), right = left + (vv ? vv.width : innerWidth);
+    for (const el of [pan, focus ? scroller() : null]) {
+      if (!el) continue;
+      const b = el.getBoundingClientRect();
+      top = Math.max(top, b.top); bottom = Math.min(bottom, b.bottom); left = Math.max(left, b.left); right = Math.min(right, b.right);
+    }
+    return { x: left - r.left, y: top - r.top, w: right - left, h: bottom - top, sw: r.width, sh: r.height };
+  }
+  function place(force = false): boolean {
+    if (!sheet || !cssW) return false;
+    const v = visible();
+    const sh = doc.h * scale;
+    const key = `${cssW}x${sh}`;
+    const inside = v.x >= region.x - 1 && v.y >= region.y - 1 && v.x + v.w <= region.x + region.w + 1 && v.y + v.h <= region.y + region.h + 1;
+    if (!force && key === placedFor && region.w > 0 && (inside || v.w <= 0 || v.h <= 0)) return false;
+    placedFor = key;
+    const vw = Math.max(1, Math.min(v.w, innerWidth)), vh = Math.max(1, Math.min(v.h, innerHeight));
+    const mx = vw * 0.25, my = Math.max(200, vh * 0.6);
+    // off screen: get the top of the sheet ready (or the bottom, if it is above the screen)
+    const cx = v.w > 0 && v.h > 0 ? v.x : 0;
+    const cy = v.w > 0 && v.h > 0 ? v.y : v.y < 0 ? sh - vh : 0;
+    const x = Math.max(0, Math.min(cx - mx, cssW - vw - 2 * mx)), y = Math.max(0, Math.min(cy - my, sh - vh - 2 * my));
+    region = { x: Math.floor(x), y: Math.floor(y), w: Math.ceil(Math.min(cssW - x, vw + 2 * mx)), h: Math.ceil(Math.min(sh - y, vh + 2 * my)) };
+    for (const c of [base, live]) {
+      if (!c) continue;
+      Object.assign(c.style, { left: `${region.x}px`, top: `${region.y}px`, width: `${region.w}px`, height: `${region.h}px` });
+    }
+    return true;
+  }
+
   function size(c: HTMLCanvasElement) {
-    const h = doc.h * scale;
-    const dpr = Math.min(devicePixelRatio || 1, Math.sqrt(16e6 / Math.max(1, cssW * h)), 3);
-    const pw = Math.round(cssW * dpr), ph = Math.round(h * dpr);
-    if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
-    const g = c.getContext('2d')!;
-    g.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+    const dpr = Math.min(devicePixelRatio || 1, Math.sqrt(16e6 / Math.max(1, region.w * region.h)), 3);
+    const pw = Math.max(1, Math.round(region.w * dpr)), ph = Math.max(1, Math.round(region.h * dpr));
+    if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; if (c === live) liveBox = null; }
+    // the live layer asks for low latency: Chrome then draws it straight to the screen, a frame sooner
+    const g = c.getContext('2d', c === live ? { desynchronized: true } : undefined)!;
+    g.setTransform(dpr * scale, 0, 0, dpr * scale, -region.x * dpr, -region.y * dpr);
     return g;
   }
+  /* the region in pad units, for skipping strokes outside it */
+  const padRegion = () => [region.x / scale, region.y / scale, (region.x + region.w) / scale, (region.y + region.h) / scale];
 
   let hidden = new Set<number>();   // strokes being moved: drawn on the live layer instead
   function redraw() {
     if (!base || !cssW) return;
+    place();
     const g = size(base);
     g.clearRect(0, 0, W, doc.h);
     drawPaper(g, doc.bg, doc.h, dark() ? '#363d4c' : '#dde1ea', isOver() ? overH : 0);
     const w = which();
-    doc.strokes.forEach((s, i) => { if (!hidden.has(i)) drawStroke(g, s, w); });
+    const [l, t, r, b] = padRegion();
+    doc.strokes.forEach((s, i) => {
+      if (hidden.has(i)) return;
+      const [sl, st, sr, sb] = strokeBox(s);
+      if (sr >= l && sl <= r && sb >= t && st <= b) drawStroke(g, s, w);
+    });
+    liveBox = null;
     drawLive();
+  }
+  /* Many things ask for a redraw in one frame (a zoom resizes the sheet, which the observer and the effect both see;
+     the eraser rubs on every pointer event): draw once, on the next frame. */
+  let redrawFrame = 0;
+  let full = false;
+  let dirty: [number, number, number, number] | null = null;   // pad units: only this patch changed (the eraser)
+  function redrawSoon(box?: [number, number, number, number]) {
+    if (box && !full) dirty = dirty ? [Math.min(dirty[0], box[0]), Math.min(dirty[1], box[1]), Math.max(dirty[2], box[2]), Math.max(dirty[3], box[3])] : box;
+    else full = true;
+    if (!redrawFrame) redrawFrame = requestAnimationFrame(() => {
+      redrawFrame = 0;
+      const d = dirty; dirty = null;
+      if (full) { full = false; redraw(); } else if (d) redrawPatch(d);
+    });
+  }
+  /* redraw one patch of the sheet: the paper and the strokes crossing it, clipped to it */
+  function redrawPatch([l, t, r, b]: [number, number, number, number]) {
+    if (!base || !cssW) return;
+    const g = size(base);
+    g.save();
+    g.beginPath(); g.rect(l, t, r - l, b - t); g.clip();
+    g.clearRect(l, t, r - l, b - t);
+    drawPaper(g, doc.bg, doc.h, dark() ? '#363d4c' : '#dde1ea', isOver() ? overH : 0);
+    const w = which();
+    doc.strokes.forEach((s, i) => {
+      if (hidden.has(i)) return;
+      const [sl, st, sr, sb] = strokeBox(s);
+      if (sr >= l && sl <= r && sb >= t && st <= b) drawStroke(g, s, w);
+    });
+    g.restore();
+  }
+
+  /* a stroke just added: drawn on top, no need to redraw the rest */
+  function drawOne(s: Stroke) {
+    if (!base || !cssW) return;
+    drawStroke(size(base), s, which());
   }
 
   /* the live layer: the stroke being drawn, the lasso, the selection */
   let cur: Stroke | null = null;
+  let predicted: number[] = [];   // where the browser expects the pen to be next: drawn, never kept
   let ring: [number, number, number] | null = null;   // the area eraser, while rubbing
+  let hover: [number, number] | null = null;          // a pen (or mouse) over the sheet, not touching it
+  let hovering = $state(false);                       // (the same, for the markup: hides the cursor under the preview)
+  let liveBox: [number, number, number, number] | null = null;   // what the live layer last drew, to clear just that
   let lasso: number[] = [];
   let shift = [0, 0];
   let frame = 0;
   function drawLive() {
     if (!live || !cssW) return;
     const g = size(live);
-    g.clearRect(0, 0, W, doc.h);
+    // clear only what was drawn last frame: on a long pad, wiping the whole layer 120 times a second is the cost
+    if (liveBox) g.clearRect(liveBox[0], liveBox[1], liveBox[2] - liveBox[0], liveBox[3] - liveBox[1]);
+    else g.clearRect(0, 0, W, doc.h);
+    liveBox = null;
+    const add = (l: number, t: number, r: number, b: number) => {
+      liveBox = liveBox ? [Math.min(liveBox[0], l), Math.min(liveBox[1], t), Math.max(liveBox[2], r), Math.max(liveBox[3], b)] : [l, t, r, b];
+    };
     const w = which();
-    if (cur) drawStroke(g, cur, w, true);
+    if (cur) {
+      const s = predicted.length ? { ...cur, p: cur.p.concat(predicted) } : cur;
+      drawStroke(g, s, w, true);
+      const [l, t, r, b] = bounds([s]); const k = s.s * 3 + 34;
+      add(l - k, t - k, r + k, b + k);
+    }
+    if (hovering !== !!hover) hovering = !!hover;
+    if (hover && !gesture) {
+      g.save();
+      const t = inkPrefs.tool;
+      if (t === 'erase') {
+        const r = eraserR();
+        g.lineWidth = 1.5; g.strokeStyle = dark() ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.55)';
+        g.beginPath(); g.arc(hover[0], hover[1], r, 0, Math.PI * 2); g.stroke();
+        add(hover[0] - r - 4, hover[1] - r - 4, hover[0] + r + 4, hover[1] + r + 4);
+      } else if (t === 'pen' || t === 'hi') {
+        const r = t === 'hi' ? (SIZES[inkPrefs.size] ?? 5) * 2 : Math.max(2, (SIZES[inkPrefs.size] ?? 5) * 0.8);
+        g.globalAlpha = t === 'hi' ? 0.45 : 0.8;
+        g.fillStyle = t === 'hi' ? HIGHLIGHTS[inkPrefs.hi]?.[1] ?? HIGHLIGHTS[0][1] : (INKS[inkPrefs.color] ?? INKS[0])[w];
+        g.beginPath(); g.arc(hover[0], hover[1], r, 0, Math.PI * 2); g.fill();
+        add(hover[0] - r - 3, hover[1] - r - 3, hover[0] + r + 3, hover[1] + r + 3);
+      }
+      g.restore();
+    }
     if (ring) {
+      add(ring[0] - ring[2] - 4, ring[1] - ring[2] - 4, ring[0] + ring[2] + 4, ring[1] + ring[2] + 4);
       g.save(); g.lineWidth = 1.5; g.strokeStyle = dark() ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.55)';
       g.fillStyle = dark() ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.05)';
       g.beginPath(); g.arc(ring[0], ring[1], ring[2], 0, Math.PI * 2); g.fill(); g.stroke(); g.restore();
     }
     if (lasso.length > 2) {
+      let [l, t, r, b] = [Infinity, Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < lasso.length; i += 2) { l = Math.min(l, lasso[i]); r = Math.max(r, lasso[i]); t = Math.min(t, lasso[i + 1]); b = Math.max(b, lasso[i + 1]); }
+      add(l - 6, t - 6, r + 6, b + 6);
       g.save(); g.setLineDash([8, 6]); g.lineWidth = 2; g.strokeStyle = dark() ? '#9fb7ff' : '#3a62d8';
       g.beginPath(); g.moveTo(lasso[0], lasso[1]); for (let i = 2; i < lasso.length; i += 2) g.lineTo(lasso[i], lasso[i + 1]);
       g.closePath(); g.stroke(); g.restore();
@@ -109,6 +235,7 @@
       g.save(); g.translate(shift[0], shift[1]);
       if (hidden.size) for (const s of sel) drawStroke(g, s, w);
       const [l, t, r, b] = bounds(sel);
+      add(l + shift[0] - 40, t + shift[1] - 40, r + shift[0] + 40, b + shift[1] + 40);
       g.setLineDash([6, 5]); g.lineWidth = 1.5; g.strokeStyle = dark() ? '#9fb7ff' : '#3a62d8';
       g.strokeRect(l - 6, t - 6, r - l + 12, b - t + 12);
       g.restore();
@@ -118,16 +245,17 @@
 
   /* ---------- changes ---------- */
 
-  function change(next: Stroke[]) {
+  function change(next: Stroke[], added?: Stroke) {
     past.push(doc.strokes); if (past.length > 120) past.shift();
     future = [];
     doc.strokes = next;
-    commit();
+    commit(added);
   }
-  function commit() {
+  function commit(added?: Stroke) {
+    const h = doc.h;
     grow();
     sync();
-    redraw();
+    if (added && h === doc.h) { drawOne(added); drawLive(); } else redraw();
     onchange({ ...doc, strokes: [...doc.strokes] });
   }
   function grow() {
@@ -180,17 +308,18 @@
 
   /* ---------- pointer ---------- */
 
-  type Gesture = 'draw' | 'shape' | 'erase' | 'lasso' | 'move' | 'scroll' | null;
+  type Gesture = 'draw' | 'shape' | 'erase' | 'lasso' | 'move' | 'scroll' | 'pinch' | null;
   let gesture: Gesture = null;
   let pid = -1;
   let erased = false;
   let before: Stroke[] = [];
   let moveFrom = [0, 0];
-  let lastY = 0;
-  const touches_ = new Set<number>();
+  let lastY = 0, lastX = 0;
+  const touches_ = new Map<number, [number, number]>();   // fingers down, where (client px)
+  let pinch0 = { d: 1, z: 1, at: [0, 0] as [number, number] };
 
   function at(e: PointerEvent): [number, number] {
-    const r = live!.getBoundingClientRect();
+    const r = sheet!.getBoundingClientRect();
     return [Math.round((e.clientX - r.left) / scale), Math.round((e.clientY - r.top) / scale)];
   }
   const pressure = (e: PointerEvent) => Math.round((e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5) * 100);
@@ -198,32 +327,57 @@
 
   function capture(e: PointerEvent) { try { live!.setPointerCapture(e.pointerId); } catch { /* not an active pointer */ } }
 
+  /* Two fingers: pinch to zoom, the point between them staying under them (and moving with them, to pan). */
+  function startPinch() {
+    if (gesture && gesture !== 'scroll' && gesture !== 'pinch') cancel();
+    const [[ax, ay], [bx, by]] = [...touches_.values()];
+    const mid: [number, number] = [(ax + bx) / 2, (ay + by) / 2];
+    const r = sheet!.getBoundingClientRect();
+    pinch0 = { d: Math.max(20, Math.hypot(bx - ax, by - ay)), z: zoom, at: [(mid[0] - r.left) / scale, (mid[1] - r.top) / scale] };
+    gesture = 'pinch'; pid = -1; hover = null;
+  }
+  function movePinch() {
+    const [[ax, ay], [bx, by]] = [...touches_.values()];
+    const z = pinch0.z * Math.hypot(bx - ax, by - ay) / pinch0.d;
+    setZoom(z, pinch0.at, [(ax + bx) / 2, (ay + by) / 2]);
+  }
+
   function down(e: PointerEvent) {
-    if (e.pointerType === 'touch') touches_.add(e.pointerId);
+    hover = null;
+    if (e.pointerType === 'touch') {
+      touches_.set(e.pointerId, [e.clientX, e.clientY]);
+      capture(e);
+      if (touches_.size === 2) { startPinch(); return; }
+      if (touches_.size > 2 || gesture === 'pinch') return;
+    }
     if (e.pointerType === 'pen' && !inkPrefs.penSeen) {
       setInkPrefs({ penSeen: true, penOnly: true });
-      say('Pen found: your fingers now scroll, only the pen writes.');
+      say('Pen found: fingers now scroll. Hold the pen\'s button to erase.');
     }
     // palm rejection: with a pen, fingers (and a resting palm) scroll the page or the focus sheet, never draw
     if (e.pointerType === 'touch' && inkPrefs.penOnly) {
       if (gesture) return;
-      gesture = 'scroll'; pid = e.pointerId; lastY = e.clientY;
-      capture(e);
+      gesture = 'scroll'; pid = e.pointerId; lastY = e.clientY; lastX = e.clientX;
       return;
     }
-    // a second finger while drawing with a finger: it was a pinch or a scroll, not writing
-    if (e.pointerType === 'touch' && touches_.size > 1) { cancel(); return; }
     // the pen always wins over a palm that landed first
     if (gesture === 'scroll' && e.pointerType === 'pen') { gesture = null; pid = -1; }
     if (gesture) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    /* the pen's other end (Surface, Wacom) or its side button held down (S Pen, most styluses: the "barrel" button)
+       erases, whatever tool is picked, without a trip to the toolbar */
+    const pen = e.pointerType === 'pen';
+    const rubber = pen && (e.button === 5 || (e.buttons & 32) !== 0);
+    // the side button pressed while hovering (Air Command on an S Pen) isn't the pen touching: ignore it
+    if (pen && !rubber && e.buttons !== 0 && (e.buttons & 1) === 0) return;
+    const barrel = pen && (e.buttons & 3) === 3;
+    const tool: PadTool = rubber || barrel ? 'erase' : inkPrefs.tool;
     e.preventDefault();
+    if (wrap && !wrap.contains(document.activeElement)) wrap.focus({ preventScroll: true });
     shapesOpen = false; eraserOpen = false;
     capture(e);
     pid = e.pointerId;
     const [x, y] = at(e);
-    const eraserEnd = e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0);
-    const tool: PadTool = eraserEnd ? 'erase' : inkPrefs.tool;
 
     if (tool === 'lasso') {
       if (selection.length) {
@@ -250,11 +404,15 @@
   }
 
   function move(e: PointerEvent) {
+    if (e.pointerType === 'touch' && touches_.has(e.pointerId)) touches_.set(e.pointerId, [e.clientX, e.clientY]);
+    if (gesture === 'pinch') { if (touches_.size === 2) movePinch(); return; }
+    if (!gesture && (e.pointerType === 'pen' || e.pointerType === 'mouse')) { hover = at(e); liveSoon(); return; }
     if (e.pointerId !== pid || !gesture) return;
     if (gesture === 'scroll') {
-      const dy = lastY - e.clientY; lastY = e.clientY;
+      const dy = lastY - e.clientY, dx = lastX - e.clientX; lastY = e.clientY; lastX = e.clientX;
       const s = scroller();
       if (s) s.scrollTop += dy; else window.scrollBy(0, dy);
+      if (pan && zoom > 1) pan.scrollLeft += dx;
       return;
     }
     e.preventDefault();
@@ -276,11 +434,16 @@
       else if (gesture === 'lasso') lasso.push(x, y);
       else if (gesture === 'move') shift = [x - moveFrom[0], y - moveFrom[1]];
     }
+    predicted = [];
+    if (gesture === 'draw' && cur && typeof e.getPredictedEvents === 'function') {
+      for (const pe of e.getPredictedEvents()) { const [x, y] = at(pe); predicted.push(x, y, pressure(pe)); }
+    }
     liveSoon();
   }
 
   function up(e: PointerEvent) {
     touches_.delete(e.pointerId);
+    if (gesture === 'pinch') { if (!touches_.size) gesture = null; return; }
     if (e.pointerId !== pid || !gesture) return;
     const g = gesture;
     gesture = null; pid = -1;
@@ -289,7 +452,8 @@
       const s = cur; cur = null;
       const n = s.p.length;
       const tiny = g === 'shape' && Math.hypot(s.p[n - 3] - s.p[0], s.p[n - 2] - s.p[1]) < 4;
-      if (!tiny) change([...doc.strokes, s]); else drawLive();
+      predicted = [];
+      if (!tiny) change([...doc.strokes, s], s); else drawLive();
     } else if (g === 'erase') {
       ring = null;
       if (erased) { past.push(before); if (past.length > 120) past.shift(); future = []; commit(); } else drawLive();
@@ -309,7 +473,7 @@
 
   function cancel() {
     if (gesture === 'erase' && erased) { doc.strokes = before; redraw(); }
-    gesture = null; pid = -1; cur = null; lasso = []; ring = null; hidden = new Set(); shift = [0, 0];
+    gesture = null; pid = -1; cur = null; predicted = []; lasso = []; ring = null; hidden = new Set(); shift = [0, 0];
     drawLive();
   }
 
@@ -317,10 +481,11 @@
      strokes it cuts through (ink.ts eraseArea). Both sweep the whole path between two pointer events (a quick
      swipe reports few of them). The pen-size dots set the area eraser's size. */
   const AREA_R = [10, 20, 36];
+  const eraserR = () => (inkPrefs.eraser === 'area' ? (AREA_R[inkPrefs.size] ?? 20) : 10 + (SIZES[inkPrefs.size] ?? 5) * 1.5);
   let lastErase: [number, number] | null = null;
   function eraseAt(x: number, y: number) {
     const area = inkPrefs.eraser === 'area';
-    const r = area ? (AREA_R[inkPrefs.size] ?? 20) : 10 + (SIZES[inkPrefs.size] ?? 5) * 1.5;
+    const r = eraserR();
     const [px, py] = lastErase ?? [x, y];
     lastErase = [x, y];
     const n = Math.max(1, Math.ceil(Math.hypot(x - px, y - py) / (r / 2)));
@@ -329,12 +494,55 @@
       const path: number[] = [];
       for (let k = 0; k <= n; k++) path.push(px + ((x - px) * k) / n, py + ((y - py) * k) / n);
       const next = eraseArea(doc.strokes, path, r);
-      if (next) { doc.strokes = next; erased = true; redraw(); } else liveSoon();
+      // the ink that went was under the eraser's sweep (plus a pen's width either side)
+      const k = r + 30;
+      if (next) { doc.strokes = next; erased = true; redrawSoon([Math.min(px, x) - k, Math.min(py, y) - k, Math.max(px, x) + k, Math.max(py, y) + k]); } else liveSoon();
       return;
     }
     const hit = (s: Stroke) => { for (let k = 1; k <= n; k++) if (touches(s, px + ((x - px) * k) / n, py + ((y - py) * k) / n, r)) return true; return false; };
-    const keep = doc.strokes.filter((s) => !hit(s));
-    if (keep.length !== doc.strokes.length) { doc.strokes = keep; erased = true; redraw(); }
+    const gone = doc.strokes.filter(hit);
+    if (gone.length) {
+      doc.strokes = doc.strokes.filter((s) => !gone.includes(s)); erased = true;
+      const [l, t, r2, b] = gone.map(strokeBox).reduce((a, c) => [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[2]), Math.max(a[3], c[3])]);
+      redrawSoon([l, t, r2, b]);
+    }
+  }
+
+  /* ---------- zoom ---------- */
+
+  /** Zoom to `z`, keeping the pad point `at` (pad units) under the screen point `to` (client px). */
+  async function setZoom(z: number, at?: [number, number], to?: [number, number]) {
+    z = Math.min(3, Math.max(1, Math.round(z * 100) / 100));
+    if (!sheet || !pan) return;
+    if (!at || !to) {
+      // the buttons: keep the middle of what's on screen in the middle
+      const r = sheet.getBoundingClientRect(), p = pan.getBoundingClientRect();
+      const cy = Math.min(Math.max(innerHeight / 2, r.top), r.bottom);
+      to = [p.left + p.width / 2, cy];
+      at = [(to[0] - r.left) / scale, (to[1] - r.top) / scale];
+    }
+    if (z !== zoom) {
+      zoom = z;
+      await tick();
+      cssW = sheet.clientWidth;
+    }
+    const r = sheet.getBoundingClientRect(), k = cssW / W;
+    pan.scrollLeft += r.left + at[0] * k - to[0];
+    const dy = r.top + at[1] * k - to[1];
+    const s = scroller();
+    if (s) s.scrollTop += dy; else window.scrollBy(0, dy);
+    redrawSoon();
+  }
+  const zoomStep = (dir: 1 | -1) => {
+    const next = dir > 0 ? ZOOMS.find((z) => z > zoom + 0.01) ?? 3 : [...ZOOMS].reverse().find((z) => z < zoom - 0.01) ?? 1;
+    void setZoom(next);
+  };
+  /* Ctrl + scroll wheel, and a trackpad pinch (which browsers report as Ctrl + wheel) */
+  function wheel(e: WheelEvent) {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const r = sheet!.getBoundingClientRect();
+    void setZoom(zoom * Math.exp(-e.deltaY * 0.01), [(e.clientX - r.left) / scale, (e.clientY - r.top) / scale], [e.clientX, e.clientY]);
   }
 
   /* ---------- toolbar ---------- */
@@ -355,6 +563,20 @@
     else if ((e.key === 'Delete' || e.key === 'Backspace') && selection.length) { e.preventDefault(); deleteSelection(); }
     else if (e.key === 'Escape') {
       if (selection.length) { selection = []; drawLive(); } else if (focus) setFocus(false);
+    } else if (!mod && !e.altKey) {
+      // one-key tools, as in most drawing apps; pressing a tool's key again switches its kind
+      const k = e.key.toLowerCase();
+      const act: Record<string, () => void> = {
+        p: () => pick('pen'),
+        h: () => pick('hi'),
+        s: () => pick(SHAPES.includes(inkPrefs.tool as InkTool) ? SHAPES[(SHAPES.indexOf(inkPrefs.tool as InkTool) + 1) % SHAPES.length] as PadTool : shapeTool),
+        e: () => { if (inkPrefs.tool === 'erase') setInkPrefs({ eraser: inkPrefs.eraser === 'area' ? 'stroke' : 'area' }); else pick('erase'); say(ERASERS[inkPrefs.eraser] + '.'); },
+        l: () => pick('lasso'),
+        f: () => setFocus(!focus),
+        '+': () => zoomStep(1), '=': () => zoomStep(1), '-': () => zoomStep(-1), '0': () => setZoom(1),
+        '1': () => setInkPrefs({ size: 0 }), '2': () => setInkPrefs({ size: 1 }), '3': () => setInkPrefs({ size: 2 }),
+      };
+      if (act[k]) { e.preventDefault(); act[k](); }
     }
   }
 
@@ -380,17 +602,31 @@
   onMount(() => {
     loadInkPrefs();
     sync();
-    const ro = new ResizeObserver(() => { cssW = sheet?.clientWidth ?? 0; redraw(); });
+    const ro = new ResizeObserver(() => { cssW = sheet?.clientWidth ?? 0; redrawSoon(); });
     if (sheet) ro.observe(sheet);
-    const mo = new MutationObserver(() => redraw());
+    const mo = new MutationObserver(() => redrawSoon());
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-palette'] });
+    // scrolling (the page, the focus sheet, sideways when zoomed): move the canvases along when they run out
+    let sf = 0;
+    const onScroll = () => { if (!sf) sf = requestAnimationFrame(() => { sf = 0; if (place()) redraw(); }); };
+    addEventListener('scroll', onScroll, { capture: true, passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+    visualViewport?.addEventListener('resize', onScroll);
+    visualViewport?.addEventListener('scroll', onScroll);
+    live?.addEventListener('wheel', wheel, { passive: false });
     return () => {
-      ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame);
+      removeEventListener('scroll', onScroll, { capture: true });
+      removeEventListener('resize', onScroll);
+      visualViewport?.removeEventListener('resize', onScroll);
+      visualViewport?.removeEventListener('scroll', onScroll);
+      live?.removeEventListener('wheel', wheel);
+      cancelAnimationFrame(sf);
+      ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); cancelAnimationFrame(redrawFrame);
       if (focus) { anchor?.remove(); wrap?.remove(); document.documentElement.classList.remove('ip-locked'); }
     };
   });
 
-  $effect(() => { void scale; void docH; redraw(); });
+  $effect(() => { void scale; void docH; redrawSoon(); });
 
   const ICON: Record<string, string> = {
     pen: 'M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3',
@@ -409,9 +645,13 @@
     trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
     paper: 'M5 3h14v18H5zM5 9h14M5 15h14M11 3v18',
     q: 'M4 5h16v14H4zM8 15l3-4 2 2 3-4',
+    zoomIn: 'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4M11 8v6M8 11h6',
+    zoomOut: 'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4M8 11h6',
     hand: 'M8 13V5a1.5 1.5 0 013 0v6M11 11V4a1.5 1.5 0 013 0v7M14 11V6a1.5 1.5 0 013 0v8a6 6 0 01-6 6h-1a6 6 0 01-5-3l-2-4a1.5 1.5 0 012.5-1.5L8 13',
   };
   const NAMES: Record<string, string> = { pen: 'Pen', hi: 'Highlighter', line: 'Straight line', arrow: 'Arrow', rect: 'Box', ellipse: 'Circle', erase: 'Eraser', lasso: 'Lasso: select to move or delete' };
+  const KEYS: Record<string, string> = { pen: 'P', hi: 'H', line: 'S', arrow: 'S', rect: 'S', ellipse: 'S', erase: 'E', lasso: 'L' };
+  const tip = (t: string) => `${NAMES[t]} (${KEYS[t]})`;
   const ERASERS = { area: 'Area eraser: rubs out only what it touches', stroke: 'Stroke eraser: removes whole strokes' } as const;
   const PAPER_NAME: Record<Paper, string> = { plain: 'Plain', squared: 'Squared', lined: 'Lined' };
 </script>
@@ -426,10 +666,10 @@
   <div class="ip-bar" role="toolbar" aria-label="Pen tools">
     <div class="ip-group">
       {#each ['pen', 'hi'] as t (t)}
-        <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === t} title={NAMES[t]} aria-label={NAMES[t]} onclick={() => pick(t as PadTool)}>{@render icon(ICON[t])}</button>
+        <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === t} title={tip(t)} aria-label={NAMES[t]} aria-keyshortcuts={KEYS[t]} onclick={() => pick(t as PadTool)}>{@render icon(ICON[t])}</button>
       {/each}
       <span class="ip-shapes">
-        <button type="button" class="ip-btn" aria-pressed={SHAPES.includes(inkPrefs.tool as InkTool)} title={`${NAMES[shapeTool]} (press again for more shapes)`}
+        <button type="button" class="ip-btn" aria-pressed={SHAPES.includes(inkPrefs.tool as InkTool)} title={`${NAMES[shapeTool]} (S; press again for more shapes)`} aria-keyshortcuts="S"
           aria-label={NAMES[shapeTool]} aria-haspopup="true" aria-expanded={shapesOpen}
           onclick={() => { if (SHAPES.includes(inkPrefs.tool as InkTool)) shapesOpen = !shapesOpen; else pick(shapeTool); }}>
           {@render icon(ICON[shapeTool])}<span class="ip-more" aria-hidden="true">▾</span></button>
@@ -443,7 +683,7 @@
         {/if}
       </span>
       <span class="ip-shapes">
-        <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === 'erase'} title={`${ERASERS[inkPrefs.eraser]} (press again to switch eraser)`}
+        <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === 'erase'} title={`${ERASERS[inkPrefs.eraser]} (E; press again to switch eraser)`} aria-keyshortcuts="E"
           aria-label={ERASERS[inkPrefs.eraser]} aria-haspopup="true" aria-expanded={eraserOpen}
           onclick={() => { if (inkPrefs.tool === 'erase') eraserOpen = !eraserOpen; else pick('erase'); }}>
           {@render icon(inkPrefs.eraser === 'area' ? ICON.erase : ICON.eraseStroke)}<span class="ip-more" aria-hidden="true">▾</span></button>
@@ -457,7 +697,7 @@
           </span>
         {/if}
       </span>
-      <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === 'lasso'} title={NAMES.lasso} aria-label={NAMES.lasso} onclick={() => pick('lasso')}>{@render icon(ICON.lasso)}</button>
+      <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === 'lasso'} title={tip('lasso')} aria-label={NAMES.lasso} aria-keyshortcuts="L" onclick={() => pick('lasso')}>{@render icon(ICON.lasso)}</button>
     </div>
 
     <div class="ip-group">
@@ -472,8 +712,14 @@
       {/if}
       <span class="ip-sep"></span>
       {#each SIZES as s, i (s)}
-        <button type="button" class="ip-size" aria-pressed={inkPrefs.size === i} title={['Fine', 'Medium', 'Bold'][i]} aria-label={`${['Fine', 'Medium', 'Bold'][i]} pen`} onclick={() => setInkPrefs({ size: i })}><i style:--s={`${3 + i * 3}px`}></i></button>
+        <button type="button" class="ip-size" aria-pressed={inkPrefs.size === i} title={`${['Fine', 'Medium', 'Bold'][i]} (${i + 1})`} aria-label={`${['Fine', 'Medium', 'Bold'][i]} pen`} onclick={() => setInkPrefs({ size: i })}><i style:--s={`${3 + i * 3}px`}></i></button>
       {/each}
+    </div>
+
+    <div class="ip-group">
+      <button type="button" class="ip-btn" disabled={zoom <= 1} title="Zoom out (−)" aria-label="Zoom out" aria-keyshortcuts="-" onclick={() => zoomStep(-1)}>{@render icon(ICON.zoomOut)}</button>
+      <button type="button" class="ip-btn ip-zoom" title="Back to 100% (0)" aria-label={`Zoom ${Math.round(zoom * 100)}%: back to 100%`} disabled={zoom === 1} onclick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
+      <button type="button" class="ip-btn" disabled={zoom >= 3} title="Zoom in (+, or pinch, or Ctrl+scroll)" aria-label="Zoom in" aria-keyshortcuts="+" onclick={() => zoomStep(1)}>{@render icon(ICON.zoomIn)}</button>
     </div>
 
     <div class="ip-group">
@@ -492,7 +738,7 @@
       <button type="button" class="ip-btn" aria-pressed={inkPrefs.penOnly} title={inkPrefs.penOnly ? 'Pen only: fingers scroll (palm rejection). Tap to let fingers draw.' : 'Fingers draw. Tap for pen only (palm rejection).'}
         aria-label="Pen only (palm rejection)" onclick={() => { setInkPrefs({ penOnly: !inkPrefs.penOnly }); say(inkPrefs.penOnly ? 'Pen only: fingers scroll.' : 'Fingers draw again.'); }}>{@render icon(ICON.hand)}</button>
       <button type="button" class="ip-btn" disabled={!count} title="Clear the pad" aria-label="Clear the pad" onclick={clearAll}>{@render icon(ICON.trash)}</button>
-      <button type="button" class="ip-btn wide" class:primary={focus} onclick={() => setFocus(!focus)} title={focus ? 'Back to the paper (Esc)' : 'Full screen, for long working'}>
+      <button type="button" class="ip-btn wide" class:primary={focus} onclick={() => setFocus(!focus)} title={focus ? 'Back to the paper (Esc)' : 'Full screen, for long working (F)'}>
         {@render icon(focus ? ICON.done : ICON.focus)}<span class:ip-lbl={!focus}>{focus ? 'Done' : 'Focus'}</span></button>
     </div>
   </div>
@@ -504,7 +750,8 @@
         {#each refs as src (src)}<img class="crop" {src} alt="" loading="lazy" />{/each}
       </details>
     {/if}
-    <div class="ip-sheet" bind:this={sheet} style:height={`${docH * scale}px`}>
+    <div class="ip-pan" class:zoomed={zoom > 1} bind:this={pan}>
+    <div class="ip-sheet" bind:this={sheet} style:width={`${zoom * 100}%`} style:height={`${docH * scale}px`}>
       {#if docOver}
         <div class="ip-under" aria-hidden="true">
           {#each over as c (c.src)}<img class="crop" src={c.src} alt="" style:height={`${(W * c.h / c.w) * scale}px`} />{/each}
@@ -512,8 +759,12 @@
       {/if}
       <canvas class="ip-base" bind:this={base} aria-hidden="true"></canvas>
       <canvas class="ip-live" bind:this={live} aria-label={`Handwriting area for ${label}`}
-        onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={(e) => { touches_.delete(e.pointerId); if (e.pointerId === pid) cancel(); }}
+        class:nocursor={hovering && (inkPrefs.tool === 'pen' || inkPrefs.tool === 'hi' || inkPrefs.tool === 'erase')}
+        onpointerdown={down} onpointermove={move} onpointerup={up}
+        onpointercancel={(e) => { touches_.delete(e.pointerId); if (gesture === 'pinch') { if (!touches_.size) gesture = null; } else if (e.pointerId === pid) cancel(); }}
+        onpointerleave={() => { if (hover) { hover = null; liveSoon(); } }}
         oncontextmenu={(e) => e.preventDefault()}></canvas>
+    </div>
     </div>
     <button type="button" class="ip-grow" onclick={moreSpace} disabled={docH >= MAX_H}>+ More space</button>
   </div>
@@ -557,7 +808,12 @@
   :global(:root[data-mode="dark"]) .ip-sheet { background: color-mix(in srgb, var(--surf) 70%, #000); }
   .ip-under { position: absolute; inset: 0 0 auto; }
   .ip-under img { display: block; width: 100%; max-width: none; border-radius: 0; }
-  .ip-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ip-pan { overflow: hidden; border-radius: 8px; }
+  .ip-pan.zoomed { overflow-x: auto; overscroll-behavior-x: contain; }
+  .ip-sheet canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .ip-live.nocursor { cursor: none; }
+  .ip-zoom { min-width: 46px; font: 600 11.5px/1 var(--f-mono); }
+  .ip-zoom:disabled { opacity: .6; }
   .ip-live { touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   .ip-grow { align-self: center; border: 1px dashed var(--rim); background: none; color: var(--muted); border-radius: 999px; padding: 6px 14px;
     font: 600 12.5px/1 var(--f-body); cursor: pointer; }
@@ -571,7 +827,7 @@
     border-bottom: 1px solid var(--line); background: var(--surf); }
   .ip.focus .ip-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
     padding: 14px max(12px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
-  .ip.focus .ip-sheet, .ip.focus .ip-ref { width: min(100%, 1100px); margin-inline: auto; flex: none; }
+  .ip.focus .ip-pan, .ip.focus .ip-ref { width: min(100%, 1100px); margin-inline: auto; flex: none; }
   .ip-ref summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
   .ip-ref img { margin: 4px auto 0; }
   :global(html.ip-locked), :global(html.ip-locked body) { overflow: hidden; }

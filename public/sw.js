@@ -1,11 +1,23 @@
 /* Service Worker for Edexcel IAL Arsenal: offline support with separate bounded static and runtime caches.
    - Hashed /_astro/* bundles & /brand/* icons: cache-first in STATIC_CACHE.
-   - HTML navigations & JSON data: network-first in bounded RUNTIME_CACHE, falling back to /offline.html when offline. */
+   - HTML navigations & JSON data: network-first in bounded RUNTIME_CACHE, falling back to /offline/ when offline.
+   - /offline/ is a normal page of the site: on install its styles and scripts are stored too, so it looks right offline. */
 
-const STATIC_CACHE = 'ial-static-v2';
+const STATIC_CACHE = 'ial-static-v3';
 const RUNTIME_CACHE = 'ial-runtime-v2';
 const MAX_RUNTIME_ITEMS = 120;
-const PRECACHE = ['/', '/offline.html', '/chemistry/', '/physics/', '/maths/', '/papers/', '/favicon.svg', '/manifest.webmanifest'];
+const OFFLINE = '/offline/';
+const PRECACHE = ['/', '/chemistry/', '/physics/', '/maths/', '/papers/', '/favicon.svg', '/manifest.webmanifest'];
+
+/* The offline page, and every hashed stylesheet and script it links to. */
+async function precacheOffline(cache) {
+  const res = await fetch(OFFLINE, { cache: 'reload' });
+  if (!res.ok) return;
+  await cache.put(OFFLINE, res.clone());
+  const html = await res.text();
+  const assets = [...new Set([...html.matchAll(/(?:href|src)="(\/_astro\/[^"]+)"/g)].map((m) => m[1]))];
+  await Promise.all(assets.map((u) => cache.add(u).catch(() => {})));
+}
 
 async function trimCache(cacheName, maxItems) {
   const cache = await caches.open(cacheName);
@@ -18,7 +30,9 @@ async function trimCache(cacheName, maxItems) {
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(STATIC_CACHE).then((c) => c.addAll(PRECACHE).catch(() => {})).then(() => self.skipWaiting())
+    caches.open(STATIC_CACHE)
+      .then((c) => Promise.all([c.addAll(PRECACHE).catch(() => {}), precacheOffline(c).catch(() => {})]))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -52,7 +66,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Pages & JSON data: network-first in bounded runtime cache, falling back to /offline.html
+  // Pages & JSON data: network-first in bounded runtime cache, falling back to /offline/
   e.respondWith(
     fetch(req)
       .then((res) => {
@@ -69,7 +83,7 @@ self.addEventListener('fetch', (e) => {
         const hit = await caches.match(req);
         if (hit) return hit;
         if (req.mode === 'navigate') {
-          return (await caches.match('/offline.html')) || caches.match('/');
+          return (await caches.match(OFFLINE)) || caches.match('/');
         }
         return undefined;
       })
