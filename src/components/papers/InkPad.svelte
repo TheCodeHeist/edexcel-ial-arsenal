@@ -425,6 +425,11 @@
      held: pen events carry no sign of it. A tap with the button held arrives as a right-click (contextmenu) and
      nothing else. So that tap switches between the eraser and the tool in use before it. The
      browser's menu is swallowed. (Pens that do report the button held, as on Windows, rub out while it's held.) */
+  // Android browsers never report the side button held, only a tap made with it (see below): the tip says which
+  const android = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+  /* iPad (which calls itself a Mac) and iPhone: Safari doesn't pass the Apple Pencil's double-tap or squeeze to web
+     pages at all, so there's no switch to offer; the tip points at the eraser button instead */
+  const apple = typeof navigator !== 'undefined' && (/iPad|iPhone/.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0);
   function sideButton(e: MouseEvent) {
     e.preventDefault();
     if ((e as PointerEvent).pointerType === 'touch') return;
@@ -847,6 +852,13 @@
       <button type="button" class="ip-btn wide" class:primary={focus} onclick={() => setFocus(!focus)} title={focus ? 'Back to the paper (Esc)' : 'Full screen, for long working (F)'}>
         {@render icon(focus ? ICON.done : ICON.focus)}<span class:ip-lbl={!focus}>{focus ? 'Done' : 'Focus'}</span></button>
     </div>
+    {#if inkPrefs.penSeen && !inkPrefs.penTipShut}
+      <p class="ip-pentip" role="note">
+        {@render icon(ICON.pen)}
+        <span>{#if android}<b>Pen ⇄ eraser:</b> hold the pen's side button and tap the pad. Do it again to go back.{:else if apple}<b>Rub out:</b> tap the eraser above. (Safari doesn't let websites use the Pencil's double-tap or squeeze.){:else}<b>Rub out with the pen:</b> hold its side button, or turn it round to its eraser end.{/if}</span>
+        <button type="button" class="ip-btn" aria-label="Hide this tip" title="Hide this tip" onclick={() => setInkPrefs({ penTipShut: true })}>×</button>
+      </p>
+    {/if}
   </div>
 
   <div class="ip-scroll">
@@ -929,8 +941,14 @@
   .ip-grow { align-self: center; border: 1px dashed var(--rim); background: none; color: var(--muted); border-radius: 999px; padding: 6px 14px;
     font: 600 12.5px/1 var(--f-body); cursor: pointer; }
   .ip-grow:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
-  .ip-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 7px 12px; border-radius: 999px;
-    background: var(--ink); color: var(--bg, #fff); font-size: 12.5px; white-space: nowrap; pointer-events: none; z-index: 6; }
+  .ip-pentip { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; padding: 6px 6px 6px 12px; border-radius: 12px;
+    border: 1px dashed var(--rim); background: var(--raised); color: var(--muted); font-size: 13px; line-height: 1.35; }
+  .ip-pentip > :global(svg) { width: 16px; height: 16px; flex: none; color: var(--accent); }
+  .ip-pentip span { flex: 1; }
+  .ip-pentip b { color: var(--ink); font-weight: 600; }
+  .ip-pentip .ip-btn { min-width: 28px; height: 28px; font-size: 18px; line-height: 1; }
+  .ip-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 7px 12px; border-radius: 16px;
+    background: var(--ink); color: var(--bg, #fff); font-size: 12.5px; width: max-content; max-width: calc(100vw - 32px); text-align: center; line-height: 1.35; pointer-events: none; z-index: 6; }
 
   /* focus mode: the whole screen */
   .ip.focus { position: fixed; inset: 0; z-index: 1000; gap: 0; background: var(--bg, #fff); }

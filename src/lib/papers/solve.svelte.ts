@@ -253,8 +253,8 @@ export async function importAnswers(file: File, confirmReplace: (n: number) => b
 /* ---------- the pen: one set of choices for every pad on the page, remembered ---------- */
 
 export type PadTool = 'pen' | 'hi' | 'line' | 'arrow' | 'rect' | 'ellipse' | 'erase' | 'lasso';
-interface InkPrefs { tool: PadTool; color: number; hi: number; size: number; penOnly: boolean; penSeen: boolean; eraser: 'area' | 'stroke' }
-const PREFS_DEFAULT: InkPrefs = { tool: 'pen', color: 0, hi: 0, size: 1, penOnly: false, penSeen: false, eraser: 'area' };
+interface InkPrefs { tool: PadTool; color: number; hi: number; size: number; penOnly: boolean; penSeen: boolean; penTipShut: boolean; eraser: 'area' | 'stroke' }
+const PREFS_DEFAULT: InkPrefs = { tool: 'pen', color: 0, hi: 0, size: 1, penOnly: false, penSeen: false, penTipShut: false, eraser: 'area' };
 export const inkPrefs = $state<InkPrefs>({ ...PREFS_DEFAULT });
 let prefsLoaded = false;
 export function loadInkPrefs() {
