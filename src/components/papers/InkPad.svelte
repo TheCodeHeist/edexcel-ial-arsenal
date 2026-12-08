@@ -372,7 +372,7 @@
     /* Chrome on Android reports an S Pen touching with its button held as the right button alone (buttons 2, no
        contact bit), where Windows reports contact + barrel (3): either is the side button. The button pressed while
        the pen only hovers (Air Command) has no pressure: that isn't the pen touching, so it's ignored */
-    const barrel = (pen || e.pointerType === 'mouse') && (e.buttons & 2) !== 0 || pen && !!isArmed();
+    const barrel = (pen || e.pointerType === 'mouse') && (e.buttons & 2) !== 0;
     if (pen && !rubber && (e.buttons & 1) === 0 && !((e.buttons & 2) && e.pressure > 0)) return;
     const tool: PadTool = rubber || barrel ? 'erase' : inkPrefs.tool;
     byButton = rubber || barrel;
@@ -411,21 +411,33 @@
      does: pressed mid-stroke, the stroke ends and erasing starts; let go, and writing carries on. A pen that comes
      down with the button already held may also arrive as moves only. */
   let byButton = false;
-  /* What Chromium browsers on Android actually send for an S Pen's side button: no pointer event with the button in
-     it, only a right-click (a contextmenu event, from a "mouse"), which opens the browser's menu. On the pad that menu
-     is swallowed and taken as the button: the stroke under way, or the next one the pen starts, rubs out. */
-  let armed = 0;
+  /* What Chromium browsers on Android (Chrome, Vivaldi, Samsung's S Pen on a Galaxy Tab) actually send for the side
+     button: nothing during the stroke, which comes through as ordinary writing, and then a right-click (a contextmenu
+     from a "mouse") once the pen lifts, which would open the browser's menu. On the pad the menu is swallowed and the
+     stroke just written becomes a rub-out along the same path. If the right-click comes mid-stroke instead, the rest
+     of the stroke rubs out. */
+  let lastStroke: { s: Stroke; at: number } | null = null;
   function sideButton(e: MouseEvent) {
     e.preventDefault();
     if ((e as PointerEvent).pointerType === 'touch') return;
-    armed = performance.now();
     if (pid !== -1 && (gesture === 'draw' || gesture === 'shape')) {
       const id = pid;
       up(new PointerEvent('pointerup', { pointerId: id, pointerType: 'pen' }));
       gesture = 'erase'; pid = id; erased = false; before = doc.strokes; lastErase = null; byButton = true;
+      return;
     }
+    const last = lastStroke;
+    lastStroke = null;
+    if (gesture || !last || performance.now() - last.at > 1500 || doc.strokes.at(-1) !== last.s || !past.length) return;
+    // take the stroke back out (as if never written), then rub out along its path as one step to undo
+    doc.strokes = past.pop()!;
+    before = doc.strokes; erased = false; lastErase = null;
+    const p = last.s.p;
+    for (let i = 0; i < p.length; i += 3) eraseAt(p[i], p[i + 1]);
+    ring = null; lastErase = null;
+    if (erased) { past.push(before); if (past.length > 120) past.shift(); future = []; }
+    commit();
   }
-  const isArmed = () => armed && performance.now() - armed < 3000;
   function penSwitch(e: PointerEvent): boolean {
     const held = (e.buttons & 2) !== 0 || (e.buttons & 32) !== 0;
     const touching = e.buttons !== 0 && e.pressure > 0;
@@ -478,7 +490,6 @@
 
   function up(e: PointerEvent) {
     touches_.delete(e.pointerId);
-    if (e.pointerType === 'pen' && e.pointerId === pid) armed = 0;
     if (gesture === 'pinch') { if (!touches_.size) gesture = null; return; }
     if (e.pointerId !== pid || !gesture) return;
     const g = gesture;
@@ -489,7 +500,7 @@
       const n = s.p.length;
       const tiny = g === 'shape' && Math.hypot(s.p[n - 3] - s.p[0], s.p[n - 2] - s.p[1]) < 4;
       predicted = [];
-      if (!tiny) change([...doc.strokes, s], s); else drawLive();
+      if (!tiny) { change([...doc.strokes, s], s); lastStroke = { s, at: performance.now() }; } else drawLive();
     } else if (g === 'erase') {
       ring = null;
       if (erased) { past.push(before); if (past.length > 120) past.shift(); future = []; commit(); } else drawLive();
