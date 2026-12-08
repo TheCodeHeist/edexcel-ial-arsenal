@@ -111,6 +111,7 @@
             {#each models as m (m.id)}<option value={m.id}>{m.label}</option>{/each}
           </select>
         </label>
+        <p class="kx-fine">If Kernel keeps saying the model is <b>experiencing high demand</b>, pick <b>Gemini Flash-Lite Latest</b> here. It runs on separate capacity, so it's usually free when the default Flash is busy.</p>
         <button type="button" class="btn" onclick={removeKey}>Remove key</button>
       {:else}
         <ol class="kx-steps">

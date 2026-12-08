@@ -401,7 +401,7 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
     // say what every model answered, so a failure can actually be diagnosed
     const why = (f: (typeof fails)[number]) => f.status >= 500 ? 'busy (Google says high demand)' : f.status === 429 ? 'free allowance used up for now' : f.err.message;
     const allBusy = fails.every((f) => f.status >= 500 || f.status === 429 || f.status === 404);
-    throw new AIError(last.kind, `${allBusy ? "Google's free Gemini models are all busy right now. Try again in a minute, or switch to Puter in settings." : 'None of the Gemini models Kernel tried worked.'}\n${fails.map((f) => `• ${f.model}: ${why(f)}`).join('\n')}`);
+    throw new AIError(last.kind, `${allBusy ? "Google's free Gemini models are all busy right now. Try again in a minute, or switch to Puter in settings." : 'None of the Gemini models Kernel tried worked.'}\n${fails.map((f) => `• ${f.model}: ${why(f)}`).join('\n')}${allBusy ? `\n${GEMINI_BUSY_TIP}` : ''}`);
   }
 
   let shown = ''; // text from earlier rounds, so each round's stream continues it
@@ -493,6 +493,7 @@ async function readInteraction(res: Response, onText?: (s: string) => void): Pro
   const handle = (j: InteractionEvent) => {
     if (j.event_type === 'error' || (j.error && !j.event_type)) {
       const m = j.error?.message || 'Gemini sent back an error.';
+      if (BUSY.test(m)) throw new AIError('network', `${m}\n${GEMINI_BUSY_TIP}`);
       throw new AIError(/quota|rate|exhaust/i.test(m) ? 'limit' : 'other', m);
     }
     id ||= j.interaction?.id || j.interaction_id || (j.event_type ? '' : j.id || '') || '';
@@ -554,6 +555,10 @@ async function readInteraction(res: Response, onText?: (s: string) => void): Pro
   return { text: out, calls, id };
 }
 
+/** Google's default Flash models answer "high demand" a lot on the free tier; Flash-Lite runs on separate capacity. */
+export const GEMINI_BUSY_TIP = 'Tip: if this keeps happening, open the Kernel settings and set Model to "Gemini Flash-Lite Latest".';
+const BUSY = /high demand|overloaded|unavailable|try again later/i;
+
 async function geminiError(res: Response): Promise<AIError> {
   let msg = '';
   try {
@@ -564,7 +569,7 @@ async function geminiError(res: Response): Promise<AIError> {
   if (res.status === 429) return new AIError('limit', "This key has used its free Gemini allowance for now. It refills over time (the daily part resets at midnight Pacific time), or switch to Puter in the Kernel settings.");
   if (res.status === 401 || res.status === 403 || /api key/i.test(msg)) return new AIError('key', "Google didn't accept that key. Check you copied all of it, or make a new one in Google AI Studio.");
   if (res.status === 404) return new AIError('model', msg || 'That Gemini model is no longer available.');
-  if (res.status >= 500) return new AIError('network', `Gemini is busy or having trouble right now (${res.status}${msg ? `: ${msg}` : ''}). Try again in a minute, or pick another model.`);
+  if (res.status >= 500) return new AIError('network', `Gemini is busy or having trouble right now (${res.status}${msg ? `: ${msg}` : ''}). Try again in a minute.\n${GEMINI_BUSY_TIP}`);
   return new AIError('other', msg || `Gemini returned an error (${res.status}).`);
 }
 
