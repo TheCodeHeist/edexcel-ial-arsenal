@@ -382,6 +382,7 @@
     if (pen && !rubber && (e.buttons & 1) === 0 && !((e.buttons & 2) && e.pressure > 0)) return;
     const tool: PadTool = rubber || barrel ? 'erase' : inkPrefs.tool;
     byButton = rubber || barrel;
+    byClicks = barrel && (e.buttons & 2) === 0;
     if (pen) note(`  pen down: ${tool}${byButton ? ' (button)' : ''}`);
     e.preventDefault();
     if (wrap && !wrap.contains(document.activeElement)) wrap.focus({ preventScroll: true });
@@ -417,7 +418,7 @@
   /* The pen's button can change while it's on the page, and Android doesn't always send a new pointerdown when it
      does: pressed mid-stroke, the stroke ends and erasing starts; let go, and writing carries on. A pen that comes
      down with the button already held may also arrive as moves only. */
-  let byButton = false;
+  let byButton = false, byClicks = false;
   /* What Chromium browsers on Android send for an S Pen's side button (logged on a Tab S9 in Vivaldi): while the button
      is held and the pen hovers, a right-click (contextmenu, from a "mouse", at a position that never changes) about
      every 0.8 s, and nothing else; once the pen touches, ordinary pen events with no sign of the button at all. So a
@@ -445,10 +446,11 @@
   function penSwitch(e: PointerEvent): boolean {
     const held = (e.buttons & 2) !== 0 || (e.buttons & 32) !== 0;
     const touching = e.buttons !== 0 && e.pressure > 0;
+    // a rub-out started by the side button on a Galaxy Tab (no button bits ever arrive) lasts until the pen lifts
     if (!gesture && touching) { down(e); return true; }
     if (e.pointerId !== pid) return false;
     if (held && (gesture === 'draw' || gesture === 'shape')) { up(e); down(e); return true; }
-    if (!held && byButton && gesture === 'erase' && touching && !btnHeld()) { up(e); down(e); return true; }
+    if (!held && byButton && !byClicks && gesture === 'erase' && touching) { up(e); down(e); return true; }
     return false;
   }
 
@@ -660,6 +662,7 @@
   function note(line: string) {
     if (!dbgOn) return;
     const now = performance.now();
+    if (now - dbgT < 5 && dbg.at(-1)?.endsWith(line)) return;   // the same note from another pad
     dbg = [...dbg.slice(-17), `+${String(Math.round(now - (dbgT || now))).padStart(4)}ms ${line}`];
     dbgT = now;
     if (!dbgEl) {
