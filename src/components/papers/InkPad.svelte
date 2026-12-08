@@ -1,3 +1,9 @@
+<script module lang="ts">
+  // ?pendebug: one panel for the page, fed by every pad
+  let dbg: string[] = [];
+  let dbgOn = false, dbgT = 0, dbgEl: HTMLPreElement | null = null;
+</script>
+
 <script lang="ts">
   /* A rough-work pad for past-paper answers: a sheet of paper as wide as the card that grows as the student writes,
      with pressure ink (perfect-freehand), highlighter, straight lines, arrows, boxes, circles, an area or stroke eraser and a lasso to
@@ -201,7 +207,7 @@
     if (hovering !== !!hover) hovering = !!hover;
     if (hover && !gesture) {
       g.save();
-      const t = inkPrefs.tool;
+      const t = btnHeld() ? 'erase' : inkPrefs.tool;
       if (t === 'erase') {
         const r = eraserR();
         g.lineWidth = 1.5; g.strokeStyle = dark() ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.55)';
@@ -372,10 +378,11 @@
     /* Chrome on Android reports an S Pen touching with its button held as the right button alone (buttons 2, no
        contact bit), where Windows reports contact + barrel (3): either is the side button. The button pressed while
        the pen only hovers (Air Command) has no pressure: that isn't the pen touching, so it's ignored */
-    const barrel = (pen || e.pointerType === 'mouse') && (e.buttons & 2) !== 0;
+    const barrel = (pen || e.pointerType === 'mouse') && (e.buttons & 2) !== 0 || pen && btnHeld();
     if (pen && !rubber && (e.buttons & 1) === 0 && !((e.buttons & 2) && e.pressure > 0)) return;
     const tool: PadTool = rubber || barrel ? 'erase' : inkPrefs.tool;
     byButton = rubber || barrel;
+    if (pen) note(`  pen down: ${tool}${byButton ? ' (button)' : ''}`);
     e.preventDefault();
     if (wrap && !wrap.contains(document.activeElement)) wrap.focus({ preventScroll: true });
     shapesOpen = false; eraserOpen = false;
@@ -411,16 +418,21 @@
      does: pressed mid-stroke, the stroke ends and erasing starts; let go, and writing carries on. A pen that comes
      down with the button already held may also arrive as moves only. */
   let byButton = false;
-  /* What Chromium browsers on Android (Chrome, Vivaldi; an S Pen on a Galaxy Tab) send while the side button is held:
-     no pointer, touch or mouse events at all, only right-clicks (contextmenu events, from a "mouse"), each where the
-     pen is, which would open the browser's menu. On the pad the menu is swallowed and each one rubs out where it
-     landed; ones that follow each other quickly sweep the path between them, as one step to undo. If a right-click
-     comes in the middle of an ordinary stroke instead, the rest of that stroke rubs out. */
-  let btn: { at: number; before: Stroke[]; pushed: boolean } | null = null;
-  let btnClear = 0;
+  /* What Chromium browsers on Android send for an S Pen's side button (logged on a Tab S9 in Vivaldi): while the button
+     is held and the pen hovers, a right-click (contextmenu, from a "mouse", at a position that never changes) about
+     every 0.8 s, and nothing else; once the pen touches, ordinary pen events with no sign of the button at all. So a
+     recent right-click means "the button is held": the hover shows the eraser ring and a stroke started then rubs out.
+     The browser's menu is swallowed. A right-click in the middle of a stroke rubs out the rest of it. */
+  let btnAt = -1e9, btnOff = 0;
+  const HELD = 1500;
+  const btnHeld = () => performance.now() - btnAt < HELD;
   function sideButton(e: MouseEvent) {
     e.preventDefault();
-    if ((e as PointerEvent).pointerType === 'touch' || !sheet) return;
+    if ((e as PointerEvent).pointerType === 'touch') return;
+    btnAt = performance.now();
+    note('  -> side button held');
+    clearTimeout(btnOff);
+    btnOff = window.setTimeout(() => liveSoon(), HELD + 20);   // the eraser ring goes back to the pen dot
     if (pid !== -1 && (gesture === 'draw' || gesture === 'shape')) {
       const id = pid;
       up(new PointerEvent('pointerup', { pointerId: id, pointerType: 'pen' }));
@@ -428,55 +440,21 @@
       note('  -> side button mid-stroke: erasing the rest');
       return;
     }
-    if (gesture) { note(`  -> side button ignored: busy (${gesture})`); return; }
-    /* The right-click's own position is wrong on a Galaxy Tab (it stays put wherever the pen goes); the pen's hover
-       events keep coming while the button is held, so the last of those says where the pen really is */
-    const fresh = performance.now() - penPos[2] < 800;
-    const cx = fresh ? penPos[0] : e.clientX, cy = fresh ? penPos[1] : e.clientY;
-    note(`  side button: right-click at ${Math.round(e.clientX)},${Math.round(e.clientY)}, pen at ${fresh ? `${Math.round(penPos[0])},${Math.round(penPos[1])}` : 'unknown'}`);
-    btnErase(cx, cy);
+    liveSoon();
   }
-  /** One rub-out of a side-button session at a page point; a session is one step to undo. */
-  function btnErase(cx: number, cy: number) {
-    if (!sheet) return;
-    const r = sheet.getBoundingClientRect();
-    if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return;
-    const now = performance.now();
-    if (!btn || now - btn.at > BTN_GAP) { btn = { at: now, before: doc.strokes, pushed: false }; lastErase = null; }
-    btn.at = now;
-    erased = false;
-    const x = Math.round((cx - r.left) / scale), y = Math.round((cy - r.top) / scale);
-    eraseAt(x, y);
-    if (erased) {
-      note(`  -> rubbed out at ${x},${y}`);
-      if (!btn.pushed) { past.push(btn.before); if (past.length > 120) past.shift(); future = []; btn.pushed = true; }
-      commit();
-    }
-    clearTimeout(btnClear);
-    btnClear = window.setTimeout(() => { ring = null; lastErase = null; drawLive(); }, BTN_GAP);
-    if (inkPrefs.eraser === 'area') drawLive();
-  }
-  /* where the pen last was (page px, time), from any pen event; and how long after a right-click the pen's movement
-     still counts as "button held": it keeps rubbing out along the way, so holding the button and dragging erases a path */
-  let penPos: [number, number, number] = [0, 0, -1e9];
-  const BTN_GAP = 450;
   function penSwitch(e: PointerEvent): boolean {
     const held = (e.buttons & 2) !== 0 || (e.buttons & 32) !== 0;
     const touching = e.buttons !== 0 && e.pressure > 0;
     if (!gesture && touching) { down(e); return true; }
     if (e.pointerId !== pid) return false;
     if (held && (gesture === 'draw' || gesture === 'shape')) { up(e); down(e); return true; }
-    if (!held && byButton && gesture === 'erase' && touching) { up(e); down(e); return true; }
+    if (!held && byButton && gesture === 'erase' && touching && !btnHeld()) { up(e); down(e); return true; }
     return false;
   }
 
   function move(e: PointerEvent) {
     if (e.pointerType === 'touch' && touches_.has(e.pointerId)) touches_.set(e.pointerId, [e.clientX, e.clientY]);
     if (gesture === 'pinch') { if (touches_.size === 2) movePinch(); return; }
-    if (e.pointerType === 'pen') {
-      penPos = [e.clientX, e.clientY, performance.now()];
-      if (!gesture && btn && performance.now() - btn.at < BTN_GAP) { btnErase(e.clientX, e.clientY); hover = at(e); return; }
-    }
     if (e.pointerType === 'pen' && penSwitch(e)) return;
     if (e.pointerType === 'mouse' && !gesture && (e.buttons & 2)) { down(e); return; }
     if (!gesture && (e.pointerType === 'pen' || e.pointerType === 'mouse')) { hover = at(e); liveSoon(); return; }
@@ -677,8 +655,7 @@
      stylus that behaves oddly (a side button that arrives as something else) can be read off the screen */
   /* the panel hangs off <body>: inside the pad, a card's backdrop blur would pin it to that card, off screen once
      the page scrolls on */
-  let dbg: string[] = [];
-  let dbgOn = false, dbgT = 0, dbgEl: HTMLPreElement | null = null;
+
   /** A line on the ?pendebug panel, with the time since the one before. */
   function note(line: string) {
     if (!dbgOn) return;
@@ -741,9 +718,7 @@
     const menu = (e: MouseEvent) => {
       if ((e as PointerEvent).pointerType === 'touch' || wrap?.contains(e.target as Node)) return;
       if (!inkPrefs.penSeen || performance.now() - mouseAt < 3000) return;
-      e.preventDefault();
-      const r = sheet?.getBoundingClientRect();
-      if (r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) sideButton(e);
+      sideButton(e);
     };
     addEventListener('pointermove', mouseSeen, { capture: true, passive: true });
     addEventListener('contextmenu', menu, { capture: true });
