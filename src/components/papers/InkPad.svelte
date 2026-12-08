@@ -363,15 +363,19 @@
     // the pen always wins over a palm that landed first
     if (gesture === 'scroll' && e.pointerType === 'pen') { gesture = null; pid = -1; }
     if (gesture) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    // a mouse's right button erases too. Chrome on Android also sends an S Pen with its button held as a right-button mouse
+    if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
     /* the pen's other end (Surface, Wacom) or its side button held down (S Pen, most styluses: the "barrel" button)
        erases, whatever tool is picked, without a trip to the toolbar */
     const pen = e.pointerType === 'pen';
     const rubber = pen && (e.button === 5 || (e.buttons & 32) !== 0);
-    // the side button pressed while hovering (Air Command on an S Pen) isn't the pen touching: ignore it
-    if (pen && !rubber && e.buttons !== 0 && (e.buttons & 1) === 0) return;
-    const barrel = pen && (e.buttons & 3) === 3;
+    /* Chrome on Android reports an S Pen touching with its button held as the right button alone (buttons 2, no
+       contact bit), where Windows reports contact + barrel (3): either is the side button. The button pressed while
+       the pen only hovers (Air Command) has no pressure: that isn't the pen touching, so it's ignored */
+    const barrel = (pen || e.pointerType === 'mouse') && (e.buttons & 2) !== 0;
+    if (pen && !rubber && (e.buttons & 1) === 0 && !(barrel && e.pressure > 0)) return;
     const tool: PadTool = rubber || barrel ? 'erase' : inkPrefs.tool;
+    byButton = rubber || barrel;
     e.preventDefault();
     if (wrap && !wrap.contains(document.activeElement)) wrap.focus({ preventScroll: true });
     shapesOpen = false; eraserOpen = false;
@@ -403,9 +407,24 @@
     liveSoon();
   }
 
+  /* The pen's button can change while it's on the page, and Android doesn't always send a new pointerdown when it
+     does: pressed mid-stroke, the stroke ends and erasing starts; let go, and writing carries on. A pen that comes
+     down with the button already held may also arrive as moves only. */
+  let byButton = false;
+  function penSwitch(e: PointerEvent): boolean {
+    const held = (e.buttons & 2) !== 0 || (e.buttons & 32) !== 0;
+    const touching = e.buttons !== 0 && e.pressure > 0;
+    if (!gesture && touching) { down(e); return true; }
+    if (e.pointerId !== pid) return false;
+    if (held && (gesture === 'draw' || gesture === 'shape')) { up(e); down(e); return true; }
+    if (!held && byButton && gesture === 'erase' && touching) { up(e); down(e); return true; }
+    return false;
+  }
+
   function move(e: PointerEvent) {
     if (e.pointerType === 'touch' && touches_.has(e.pointerId)) touches_.set(e.pointerId, [e.clientX, e.clientY]);
     if (gesture === 'pinch') { if (touches_.size === 2) movePinch(); return; }
+    if (e.pointerType === 'pen' && penSwitch(e)) return;
     if (!gesture && (e.pointerType === 'pen' || e.pointerType === 'mouse')) { hover = at(e); liveSoon(); return; }
     if (e.pointerId !== pid || !gesture) return;
     if (gesture === 'scroll') {
