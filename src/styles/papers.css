@@ -134,6 +134,29 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 .q-jump-pill small{font-size:10px;font-weight:600;color:var(--muted)}
 .q-jump-pill.pending{opacity:.55}
 
+/* its carousel (src/lib/ui/jumpCarousel.ts): the strip fades at an end with more beyond it, and that end's arrow
+   shows; hover an arrow to glide, click it for a page */
+.q-jump-track{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.q-jump-track .q-jump-list{flex:1;min-width:0;--fl:0px;--fr:0px;transition:--fl .2s,--fr .2s;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.q-jump-track[data-prev] .q-jump-list{--fl:46px}
+.q-jump-track[data-next] .q-jump-list{--fr:46px}
+@property --fl{syntax:'<length>';inherits:true;initial-value:0px}
+@property --fr{syntax:'<length>';inherits:true;initial-value:0px}
+.q-jump-arrow{position:absolute;top:50%;z-index:1;display:grid;place-items:center;width:28px;height:28px;padding:0;
+  border-radius:50%;border:1px solid var(--rim);background:var(--raised);color:var(--ink);cursor:pointer;
+  box-shadow:0 2px 10px rgb(0 0 0 / .22);opacity:0;pointer-events:none;
+  transform:translateY(-50%) scale(.8);transition:opacity .18s,transform .22s var(--spring),border-color .18s,color .18s}
+.q-jump-arrow[data-dir="-1"]{left:0}
+.q-jump-arrow[data-dir="1"]{right:0}
+.q-jump-arrow svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.q-jump-track[data-prev] .q-jump-arrow[data-dir="-1"],
+.q-jump-track[data-next] .q-jump-arrow[data-dir="1"]{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.q-jump-arrow:hover{border-color:var(--accent);color:var(--accent)}
+.q-jump-arrow:active{transform:translateY(-50%) scale(.9)}
+:root[data-surface="phone"] .q-jump-arrow{width:32px;height:32px}
+
 /* ===== Purpose-built Phone & Tablet UI for Past Papers ===== */
 :root[data-surface="phone"] .section-h .ctas{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;

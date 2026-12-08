@@ -104,12 +104,16 @@ let order = 0;
 
   <nav class="q-jump" aria-label="Jump to question">
     <span class="q-jump-lbl">Jump</span>
+    <div class="q-jump-track">
+    <button type="button" class="q-jump-arrow" data-dir="-1" aria-label="Earlier questions" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
     <div class="q-jump-list">
       {p.questions.map((q) => (
         <a class={`q-jump-pill${isPublished(q) ? '' : ' pending'}`} href={`#q${q.number}`} data-kinds={kindsOf(q).join(' ')}>
           Q{q.number}{starred(q) && <span class="pill-star" title="Asked before">★</span>}<small>{q.marks}m</small>
         </a>
       ))}
+    </div>
+    <button type="button" class="q-jump-arrow" data-dir="1" aria-label="Later questions" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
     </div>
   </nav>
 
@@ -201,4 +205,9 @@ let order = 0;
     <span class="spacer"></span>
     <button type="button" class="btn" onclick="window.dispatchEvent(new Event('papers:browse'))">Browse papers</button>
   </nav>
+
+  <script>
+    import { carousel } from '../../../lib/ui/jumpCarousel';
+    document.querySelectorAll<HTMLElement>('.q-jump-track').forEach((t) => carousel(t));
+  </script>
 </Base>

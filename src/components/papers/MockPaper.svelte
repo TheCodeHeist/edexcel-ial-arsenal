@@ -11,6 +11,7 @@
   import type { KContext } from '../../lib/kernel/store.svelte';
   import { solve, initSolve, answered, stale, readSolveOn, setSolveOn, type Letter } from '../../lib/papers/solve.svelte';
   import PartAnswer from './PartAnswer.svelte';
+  import { carousel } from '../../lib/ui/jumpCarousel';
   import SolveBar from './SolveBar.svelte';
 
   interface Point { id: string; short: string; text: string; n: number }
@@ -337,6 +338,8 @@
 
   <nav class="q-jump mock-jump" aria-label="Jump to mock question">
     <span class="q-jump-lbl">Jump</span>
+    <div class="q-jump-track" use:carousel>
+    <button type="button" class="q-jump-arrow" data-dir="-1" aria-label="Earlier questions" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
     <div class="q-jump-list">
       {#each questions as q, i (q.paper + q.number)}
         <a
@@ -347,6 +350,8 @@
           Q{i + 1}<small>{phase === 'marking' && scoreOf(i) !== undefined ? `${scoreOf(i)}/${q.marks}` : `${q.marks}m`}</small>
         </a>
       {/each}
+    </div>
+    <button type="button" class="q-jump-arrow" data-dir="1" aria-label="Later questions" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
     </div>
   </nav>
 
