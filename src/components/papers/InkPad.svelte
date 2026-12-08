@@ -331,7 +331,17 @@
     const r = sheet!.getBoundingClientRect();
     return [Math.round((e.clientX - r.left) / scale), Math.round((e.clientY - r.top) / scale)];
   }
-  const pressure = (e: PointerEvent) => Math.round((e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5) * 100);
+  /* Pens report pressure on very different scales: an Apple Pencil in Safari gives 0.3–1 for ordinary writing (so
+     every stroke came out at the thickest), an S Pen in Chrome on Android about 0.01–0.1. So pressure is taken
+     relative to the firmest this pen has pressed this visit, and kept to the middle of the range: the chosen size
+     decides the thickness, and pressure only shades it (about ±20%). */
+  let penMax = 0.15;
+  const pressure = (e: PointerEvent) => {
+    if (e.pointerType !== 'pen') return 50;
+    const p = e.pressure || 0.5;
+    if (p > penMax) penMax = Math.min(1, p);
+    return Math.round((0.35 + 0.3 * Math.min(1, p / penMax)) * 100);
+  };
   const scroller = () => (focus ? wrap!.querySelector<HTMLElement>('.ip-scroll') : null);
 
   function capture(e: PointerEvent) { try { live!.setPointerCapture(e.pointerId); } catch { /* not an active pointer */ } }
