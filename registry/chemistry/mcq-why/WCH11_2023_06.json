@@ -1,0 +1,186 @@
+{
+  "paper": "WCH11_2023_06",
+  "status": "pilot",
+  "parts": {
+    "1": {
+      "idea": "Polarisation gives an ionic compound covalent character. A small, high-charge positive ion distorts a large negative ion most.",
+      "right": "Mg²⁺ is smaller and has a 2+ charge, so it distorts electrons more than Na⁺. Br⁻ is larger than F⁻, so its outer electrons distort more easily. So MgBr₂ has the greatest covalent character.",
+      "wrong": {
+        "B": "Mg²⁺ pulls strongly on electrons, which helps. But F⁻ is small and holds its electrons tightly, so it distorts less than Br⁻.",
+        "C": "Br⁻ distorts easily, which helps. But Na⁺ has only a 1+ charge and is larger than Mg²⁺, so it pulls more weakly.",
+        "D": "Na⁺ pulls more weakly than Mg²⁺, and F⁻ distorts less than Br⁻. Together, NaF has the least covalent character here."
+      }
+    },
+    "2": {
+      "idea": "All four ions have 10 electrons. With the same number of electrons, more protons pull the shells in tighter.",
+      "right": "O²⁻, F⁻, Na⁺ and Mg²⁺ all have 10 electrons. Mg²⁺ has 12 protons, the most here. Its stronger nuclear pull gives it the smallest radius.",
+      "wrong": {
+        "A": "F⁻ has 10 electrons, but only 9 protons. With fewer protons than Mg²⁺, it pulls its electrons less tightly.",
+        "C": "Na⁺ is positive, which makes it smaller than F⁻ and O²⁻. But it has 11 protons, fewer than Mg²⁺'s 12, so it is larger than Mg²⁺.",
+        "D": "O²⁻ has 10 electrons and only 8 protons. With the weakest pull on the 10 electrons, it has the largest radius here."
+      }
+    },
+    "3": {
+      "idea": "A huge jump in ionisation energy shows an electron is removed from an inner shell. Count the electrons before the big jump to find the group.",
+      "right": "The biggest jump is between the 5th (6270) and 6th (21 300) values. That means 5 outer electrons are removed before reaching an inner shell. So the element is in Group 5.",
+      "wrong": {
+        "A": "The jump from 3rd to 4th is only 2910 to 4960. The real shell jump is much bigger, from 6270 to 21 300 after the 5th electron.",
+        "B": "From 4th to 5th it rises only from 4960 to 6270. You stopped before the huge jump between the 5th and 6th electrons.",
+        "D": "This uses the step from 6th to 7th (21 300 to 25 400). That rise is small compared with the jump from 6270 to 21 300."
+      }
+    },
+    "4": {
+      "idea": "Fill lowest-energy orbitals first. Put one electron in each 2p orbital before pairing. Paired electrons in one orbital must have opposite spins.",
+      "right": "Oxygen has 8 electrons: 2 in 1s, 2 in 2s, and 4 in 2p. One 2p orbital holds an opposite-spin pair (↑↓), and the other two 2p orbitals hold one electron each (↑, ↑).",
+      "wrong": {
+        "A": "This pairs four 2p electrons in two orbitals and leaves the third 2p orbital empty. Electrons occupy separate 2p orbitals first to reduce repulsion.",
+        "B": "One 2p orbital has two electrons with the same spin (↑↑). Two electrons in the same orbital must have opposite spins (↑↓).",
+        "C": "One electron is placed in the higher-energy 3s orbital instead of pairing in 2p. That is an excited state, not the ground state."
+      }
+    },
+    "5": {
+      "idea": "From sodium to chlorine across Period 3, proton number rises while shielding stays similar. The outer shell is pulled closer to the nucleus.",
+      "right": "More protons pull the same outer shell tighter. So atomic radius decreases from sodium to chlorine.",
+      "wrong": {
+        "B": "Smaller atoms with more protons attract bonding electrons more strongly. Electronegativity increases across Period 3.",
+        "C": "Stronger nuclear pull makes outer electrons harder to remove. First ionisation energy generally increases across Period 3.",
+        "D": "Melting temperature does not just decrease. It rises from sodium to silicon, then drops sharply for phosphorus, sulfur and chlorine."
+      }
+    },
+    "6": {
+      "idea": "Two electrons sharing the same orbital repel each other. That extra repulsion makes one of them easier to remove.",
+      "right": "Phosphorus has three unpaired 3p electrons. Sulfur has four 3p electrons, so two share one 3p orbital. Extra repulsion between these paired outer electrons lowers sulfur's first ionisation energy.",
+      "wrong": {
+        "A": "Sulfur has one more proton than phosphorus, so it pulls its outer shell closer. Sulfur's atomic radius is smaller than phosphorus's, not greater.",
+        "B": "Sulfur does have higher electronegativity, which measures pull on bonding electrons in a covalent bond. That does not lower the energy needed to remove an atom's outer electron.",
+        "D": "Both phosphorus and sulfur have the same inner shells (1s² 2s² 2p⁶). Their inner-shell shielding is the same."
+      }
+    },
+    "7(a)": {
+      "idea": "Parts per million (ppm) by mass = (mass of solute ÷ mass of solution) × 10⁶, using the same mass unit.",
+      "right": "64 mg = 0.064 g, and 1 kg = 1000 g. ppm = (0.064 ÷ 1000) × 10⁶ = 64.",
+      "wrong": {
+        "A": "This divides by the relative atomic mass (64 ÷ 80 = 0.80), turning mass into moles. ppm by mass uses mass, not moles.",
+        "C": "This divides by 80 and multiplies by 1000 (0.80 × 1000 = 800). Do not divide by relative atomic mass for ppm by mass.",
+        "D": "This treats 64 mg as 64 g: (64 ÷ 1000) × 10⁶ = 64 000. Convert 64 mg to 0.064 g first, since 1 kg = 10⁶ mg."
+      }
+    },
+    "7(b)": {
+      "idea": "Scale the bromide mass to 500 g, divide by relative atomic mass (80) to get moles, then multiply by Avogadro's constant (6.0 × 10²³).",
+      "right": "500 g is half of 1 kg, so it holds 64 ÷ 2 = 32 mg = 0.032 g of Br⁻. Moles = 0.032 ÷ 80 = 4.0 × 10⁻⁴ mol. Ions = 4.0 × 10⁻⁴ × 6.0 × 10²³ = 2.4 × 10²⁰.",
+      "wrong": {
+        "B": "This uses 0.064 g, the mass in 1 kg: (0.064 ÷ 80) × 6.0 × 10²³ = 4.8 × 10²⁰. The sample is 500 g, so halve the mass first.",
+        "C": "This skips dividing by 80 to find moles: 0.032 × 6.0 × 10²³ = 1.9 × 10²². Divide mass in grams by 80 before multiplying by 6.0 × 10²³.",
+        "D": "Two errors: it uses 0.064 g (for 1 kg, not 500 g) and skips dividing by 80: 0.064 × 6.0 × 10²³ = 3.8 × 10²²."
+      }
+    },
+    "8": {
+      "idea": "Find moles of each reactant, then use the equation ratio to see which one runs out first.",
+      "right": "Moles of H⁺ = 1.50 × (120 ÷ 1000) = 0.18 mol. Ratio 2 Al : 6 H⁺ is 1 : 3, so 0.18 mol H⁺ reacts with 0.18 ÷ 3 = 0.06 mol Al. Leftover Al = 0.15 − 0.06 = 0.09 mol.",
+      "wrong": {
+        "A": "0.06 mol is the aluminium that reacted (0.18 ÷ 3). Subtract it from 0.15 mol to find what is left unused.",
+        "C": "This uses a 1 : 1 ratio: 0.18 − 0.15 = 0.03 mol HCl left. The ratio is 1 Al : 3 H⁺, so HCl runs out first.",
+        "D": "0.15 mol Al would need 3 × 0.15 = 0.45 mol H⁺. Only 0.18 mol H⁺ is there. So the acid runs out first, and no acid is left over."
+      }
+    },
+    "9": {
+      "idea": "Empirical formula is the simplest whole-number ratio of atoms. Divide each mass percentage by its relative atomic mass Ar.",
+      "right": "Moles in 100 g: C = 24.2 ÷ 12.0 = 2.02, H = 4.00 ÷ 1.0 = 4.00, Cl = 71.8 ÷ 35.5 = 2.02. Divide by 2.02 to get 1 : 2 : 1. So the empirical formula is CH₂Cl.",
+      "wrong": {
+        "A": "CHCl is a 1 : 1 : 1 ratio. But the moles of H (4.00) are twice the moles of C or Cl (2.02). So H must be 2, not 1.",
+        "C": "C₂H₄Cl₂ has the right 1 : 2 : 1 ratio, but it is not simplified. An empirical formula must use the smallest whole numbers.",
+        "D": "C₄H₄Cl₄ is still a 1 : 1 : 1 ratio, so H is wrong. It also is not the simplest ratio: all numbers divide by 4."
+      }
+    },
+    "10": {
+      "idea": "Moles of ions = concentration × volume (in dm³) × number of ions per formula unit.",
+      "right": "(NH₄)₂SO₄ splits into 3 ions: two NH₄⁺ and one SO₄²⁻. Moles of ions = 0.09 × 0.250 × 3 = 0.0675 mol. That is smaller than the 0.090 mol in A, B and C.",
+      "wrong": {
+        "A": "Ca(NO₃)₂ gives 3 ions (one Ca²⁺ and two NO₃⁻). Moles of ions = 0.06 × 0.500 × 3 = 0.090 mol, not the smallest.",
+        "B": "KI gives 2 ions (K⁺ and I⁻). Moles of ions = 0.09 × 0.500 × 2 = 0.090 mol, not the smallest.",
+        "C": "BaCl₂ gives 3 ions (one Ba²⁺ and two Cl⁻). Moles of ions = 0.12 × 0.250 × 3 = 0.090 mol, not the smallest."
+      }
+    },
+    "11": {
+      "idea": "Opposite charges attract. Positive ions move to the negative electrode; negative ions move to the positive electrode.",
+      "right": "Green copper(II) chromate(VI) holds blue Cu²⁺ ions and yellow CrO₄²⁻ ions. Negative CrO₄²⁻ ions move to the positive electrode (yellow). Positive Cu²⁺ ions move to the negative electrode (blue).",
+      "wrong": {
+        "A": "This swaps the directions. Positive ions cannot move to the positive electrode, and negative ions cannot move to the negative electrode.",
+        "B": "This moves the blue Cu²⁺ ions to the negative electrode, but leaves green at the positive electrode. Yellow CrO₄²⁻ ions also move to the positive electrode.",
+        "C": "This moves the yellow CrO₄²⁻ ions to the positive electrode, but leaves green at the negative electrode. Blue Cu²⁺ ions also move to the negative electrode."
+      }
+    },
+    "12": {
+      "idea": "Metallic bonding is the attraction between positive metal ions and delocalised electrons. Smaller ions with the same charge attract delocalised electrons more strongly.",
+      "right": "Be²⁺ and Ba²⁺ both have a 2+ charge. Be²⁺ is much smaller, so it attracts the delocalised electrons more strongly. More energy is needed to break these bonds, so beryllium melts at a higher temperature.",
+      "wrong": {
+        "B": "Be and Ba are both in Group 2. Each atom has 2 outer-shell electrons. So this statement is false.",
+        "C": "This gets charge density backwards. Be²⁺ has the same 2+ charge in a much smaller ion, so its charge density is larger, not smaller.",
+        "D": "Electronegativity is about pulling electrons in a covalent bond. It does not explain the strength of metallic bonding."
+      }
+    },
+    "13": {
+      "idea": "Electron pairs around a central atom repel to stay as far apart as possible. Lone pairs repel more strongly than bonding pairs.",
+      "right": "BF₃ has 3 bonding pairs and no lone pairs around boron. Its shape is trigonal planar, with a bond angle of 120°. That is larger than CF₄ (109.5°), NH₃ (107°) and H₂O (104.5°).",
+      "wrong": {
+        "B": "CF₄ has 4 bonding pairs and no lone pairs, giving a tetrahedral shape with a 109.5° angle. That is smaller than 120°.",
+        "C": "H₂O has 2 bonding pairs and 2 lone pairs. The two lone pairs repel strongly and squeeze the angle down to 104.5°.",
+        "D": "NH₃ has 3 bonding pairs and 1 lone pair. The lone pair repels more strongly than bonding pairs, squeezing the angle to 107°."
+      }
+    },
+    "14": {
+      "idea": "A molecule is polar when it has polar bonds whose dipoles do not cancel out. Symmetry makes equal bond dipoles cancel.",
+      "right": "SO₂ has polar S=O bonds and a lone pair on sulfur, making the molecule bent. Because it is not symmetrical, the two bond dipoles do not cancel. So SO₂ is polar.",
+      "wrong": {
+        "A": "CO₂ has polar bonds, but it is linear and symmetrical. The two equal dipoles point in opposite directions and cancel out.",
+        "B": "SF₆ has polar bonds, but it is octahedral and symmetrical. All six dipoles cancel out.",
+        "D": "SiCl₄ has polar bonds, but it is tetrahedral and symmetrical. All four dipoles cancel out."
+      }
+    },
+    "15": {
+      "idea": "Termination joins two radicals that exist in the mixture. In methane plus chlorine, only CH₃• and Cl• radicals form, never H•.",
+      "right": "Propagation forms HCl and CH₃• in one step (CH₄ + Cl• → CH₃• + HCl), not H• radicals. Since no H• radicals exist in the mixture, CH₃• + H• → CH₄ cannot occur.",
+      "wrong": {
+        "A": "CH₃• radicals are made during propagation. Two CH₃• radicals can collide and join to form ethane, so this step occurs.",
+        "B": "Both CH₃• and Cl• radicals are present in the mixture. They can join to form CH₃Cl, so this step occurs.",
+        "D": "Cl• radicals are made in initiation and propagation. Two Cl• radicals can join back into Cl₂, so this step occurs."
+      }
+    },
+    "16": {
+      "idea": "Turn the repeat unit back into the alkene monomer by adding a C=C bond, then name the longest carbon chain with the lowest numbers.",
+      "right": "Restoring the double bond gives (CH₃)₂C=CHCH₃. The longest chain through the C=C bond has 4 carbons (but-2-ene). Number from the end closer to the methyl branch to get 2-methylbut-2-ene.",
+      "wrong": {
+        "A": "This treats the C=C carbons as ethene with three methyl branches. Always find the longest continuous carbon chain containing the double bond (4 carbons).",
+        "B": "This uses a 3-carbon chain (propene) with two methyl groups. Include one of those CH₃ groups in the main chain to get 4 carbons (but-2-ene).",
+        "D": "This uses the right 4-carbon chain, but numbers from the wrong end. The methyl branch must get the lower number, 2 instead of 3."
+      }
+    },
+    "17": {
+      "idea": "Find the longest chain containing the C=C bond, then compare the highest-priority group on each C=C carbon (E = opposite sides, Z = same side).",
+      "right": "The longest chain with the C=C bond has 4 carbons (but-1-ene), with 1-bromo and 2-methyl. On C1, Br (atomic number 35) beats H (1) and points up. On C2, ethyl beats methyl and points down, so high-priority groups are on opposite sides: E-1-bromo-2-methylbut-1-ene.",
+      "wrong": {
+        "B": "This picks Z (same side), treating methyl as higher priority than ethyl or flipping the sides. Ethyl beats methyl and points down while Br points up, so it is E.",
+        "C": "This names only the 2 carbons of the double bond (ethene). The longest chain through the C=C bond has 4 carbons (but-1-ene).",
+        "D": "Two mistakes: it uses a 3-carbon propene chain instead of 4 carbons (but-1-ene), and chooses Z instead of E."
+      }
+    },
+    "18(a)": {
+      "idea": "Every single bond is 1 σ bond, and every double bond is 1 σ bond plus 1 π bond. Skeletal formulas hide C—H bonds.",
+      "right": "The 6-carbon ring has 6 carbon–carbon σ bonds (four single bonds and one σ bond in each of the two C=C bonds). Cyclohexa-1,4-diene (C₆H₈) also has 8 C—H single bonds. Total σ bonds = 6 + 8 = 14.",
+      "wrong": {
+        "A": "4 only counts the four C—C single bonds in the ring. It misses the σ bond inside each C=C double bond and all 8 C—H bonds.",
+        "B": "6 only counts the six carbon–carbon σ bonds around the ring. It forgets the 8 hidden C—H single bonds.",
+        "C": "12 counts the 8 C—H bonds plus only the 4 C—C single bonds. Each C=C double bond also has 1 σ bond, adding 2 more."
+      }
+    },
+    "18(b)": {
+      "idea": "Each C=C double bond reacts with 1 mol of H₂. Gas volume = moles × 24.0 dm³.",
+      "right": "Moles of cyclohexa-1,4-diene = 1.60 ÷ 80 = 0.0200 mol. It has two C=C bonds, so it needs 2 × 0.0200 = 0.0400 mol of H₂. Volume = 0.0400 × 24.0 = 0.960 dm³.",
+      "wrong": {
+        "A": "0.0400 is the moles of H₂ needed. You must multiply by the molar volume, 24.0 dm³ mol⁻¹, to get the volume.",
+        "B": "0.0200 × 24.0 = 0.480 dm³ only reduces one C=C double bond. Cyclohexa-1,4-diene has two double bonds, so it needs double this volume.",
+        "D": "1.92 = 0.0800 × 24.0. That is double the right amount. The diene has 2 C=C bonds, so it needs 2 mol H₂ per mol, not 4."
+      }
+    }
+  }
+}

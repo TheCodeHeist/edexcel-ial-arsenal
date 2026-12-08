@@ -1,0 +1,96 @@
+{
+  "paper": "WPH11_2023_06",
+  "status": "pilot",
+  "parts": {
+    "1": {
+      "idea": "A vector has a size and a direction. A scalar has only a size.",
+      "right": "Weight is a force. A force always points somewhere: weight points down. So weight is a vector.",
+      "wrong": {
+        "A": "Efficiency is a ratio: useful output over total input. It has no direction. It is a scalar.",
+        "B": "Kinetic energy is energy. Energy has no direction. It is a scalar.",
+        "C": "Power is energy per second. It has no direction. It is a scalar."
+      }
+    },
+    "2": {
+      "idea": "Work done = force × distance moved in the direction of the force: W = F s cos θ.",
+      "right": "The angle between the force and the direction of travel is 40°. Only the part of the force along the motion does work. That part is 225 × cos 40°. So W = 225 × 450 × cos 40°.",
+      "wrong": {
+        "A": "This uses the whole force. But the force is not along the motion. Use only the part along the motion: multiply by cos 40°.",
+        "C": "sin 40° gives the part of the force at right angles to the motion. That part does no work.",
+        "D": "tan has no place here. To find the part of a force along a direction, use cos of the angle between them."
+      }
+    },
+    "3": {
+      "idea": "Extension = F L / (A E). A longer wire stretches more. A thinner wire stretches more.",
+      "right": "Same force, same copper, so E is the same. Longest wire: 2x. Thinnest wire: D. So 2x and D gives the biggest extension.",
+      "wrong": {
+        "A": "Diameter D is thin, which helps. But length x is the shorter length. A longer wire stretches more.",
+        "B": "Short wire and thick wire. Both make the extension smaller. This gives the smallest extension.",
+        "D": "Length 2x helps. But diameter 2D makes the area 4 times bigger. That makes the extension 4 times smaller."
+      }
+    },
+    "4": {
+      "idea": "Work done stretching a spring = area under the force–extension graph = ½ F x.",
+      "right": "At 0.30 m the graph reads 2.5 N. The area under the line is a triangle. Area = ½ × 0.30 × 2.5.",
+      "wrong": {
+        "A": "This is the area of a rectangle. The force grows from 0 to 2.5 N, so the area is a triangle. You forgot the ½.",
+        "C": "Force ÷ extension is the stiffness k, in N m⁻¹. It is not work done.",
+        "D": "Extension ÷ force is 1/k. It is not work done."
+      }
+    },
+    "5": {
+      "idea": "A Newton's third law pair: two objects push or pull on each other. Same size, opposite directions, same type, same time.",
+      "right": "The two forces act on different objects. Example: you push the wall, the wall pushes you. So \"they act on the same object\" is not true.",
+      "wrong": {
+        "B": "This is true. The pair always has the same size. The question asks for the statement that is not true.",
+        "C": "This is true. One force cannot exist without the other, so they last for the same time.",
+        "D": "This is true. Both are the same type: both contact forces, or both gravitational, and so on."
+      }
+    },
+    "6": {
+      "idea": "Falling from rest: s = ½ g t². Rearranged: 2s = g t². Compare with y = m x.",
+      "right": "Plot y = 2s and x = t². Then 2s = g × t² is a straight line through the origin. The gradient is g.",
+      "wrong": {
+        "A": "s against 2t²: s = (g/4) × 2t². The gradient is g/4, not g.",
+        "C": "s against 2t is not a straight line, because s depends on t², not t.",
+        "D": "2s against t is not a straight line, because 2s depends on t², not t."
+      }
+    },
+    "7": {
+      "idea": "You know u, v and s, but not t. Use v² = u² + 2as.",
+      "right": "Rearrange: a = (v² − u²) / 2s. Put in v = 5, u = 3, s = 15. a = (5² − 3²) / (2 × 15).",
+      "wrong": {
+        "A": "(v − u) ÷ time gives acceleration. But 15 is a distance, not a time. You need v² − u² here.",
+        "B": "This mixes two equations. With a distance, square the speeds: v² − u².",
+        "C": "Right top line, but you dropped the 2. The equation has 2as, so divide by 2 × 15."
+      }
+    },
+    "8": {
+      "idea": "On a frictionless slope, the acceleration along the slope is g sin θ. Then use v² = u² + 2as with u = 0.",
+      "right": "a = 9.81 × sin 23°. v² = 2 × a × s = 2 × 9.81 × 20 × sin 23°. Then v is the square root of that.",
+      "wrong": {
+        "A": "cos 23° gives the part of gravity into the slope. That part does not speed the object up. Use sin 23°.",
+        "B": "Two errors: 0.5 should be 2 (from v² = 2as), and cos should be sin.",
+        "D": "sin is right. But the 0.5 is wrong. v² = 2as, so use 2."
+      }
+    },
+    "9": {
+      "idea": "At terminal velocity the forces balance: weight = drag + upthrust. A warmer liquid is runnier: lower viscosity.",
+      "right": "Weight and upthrust do not change, so drag must stay the same at terminal velocity. The liquid got warmer, so its viscosity went down. That is why the ball falls faster.",
+      "wrong": {
+        "A": "Drag stays constant: correct. But warming a liquid lowers its viscosity. It does not raise it.",
+        "C": "At terminal velocity the forces balance. Weight and upthrust stay the same, so drag cannot change. Also, viscosity goes down, not up.",
+        "D": "Viscosity goes down: correct. But drag cannot change at terminal velocity, because the forces still balance."
+      }
+    },
+    "10": {
+      "idea": "Springs in series: each spring carries the full force. The total extension is shared between them.",
+      "right": "Each spring has the full 45 N. The two identical springs share 15 mm, so each extends 15 ÷ 2 = 7.5 mm. k = F ÷ x = 45 ÷ (15/2) = (2 × 45) ÷ 15.",
+      "wrong": {
+        "A": "This is extension ÷ force, upside down. Stiffness is force ÷ extension. It also halves the wrong number.",
+        "B": "This uses the full 15 mm doubled. Each spring extends only half of 15 mm, so divide 45 by 7.5, not by 30.",
+        "C": "This is upside down. Stiffness is force ÷ extension, so the 45 goes on top."
+      }
+    }
+  }
+}

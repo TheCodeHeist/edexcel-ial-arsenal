@@ -6,6 +6,7 @@
      a key checks itself. Answers and marks are kept in this browser (solve.svelte.ts). */
   import { onMount } from 'svelte';
   import type { PartKind } from '../../lib/papers/types';
+  import type { McqWhy } from '../../lib/papers/registry';
   import type { KContext } from '../../lib/kernel/store.svelte';
   import type { BgCrop, Ink } from '../../lib/papers/ink';
   import {
@@ -19,8 +20,9 @@
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
      it belongs to, for marking a question's parts together. */
-  let { paper, q, label, id = label, kind, marks, answer, ctx, over = [], order }: {
+  let { paper, q, label, id = label, kind, marks, answer, why, ctx, over = [], order }: {
     paper: string; q: number | string; label: string; id?: string; kind: PartKind; marks: number; answer?: Letter;
+    why?: McqWhy;
     ctx: KContext; over?: BgCrop[]; order: number;
   } = $props();
 
@@ -173,6 +175,20 @@
     k.askAbout(ctx);
     await k.send(lines.join('\n\n'), pic);
   }
+  /* An MCQ with a written reason: after a wrong pick, why the key is right and why the pick is not; after a right
+     pick, the same behind a "Why" toggle. "Ask Kernel" carries it all into a chat. */
+  let whyOpen = $state(false);
+  async function askWhy() {
+    if (!why || !answer) return;
+    const k = await import('../../lib/kernel/store.svelte');
+    const pick = a?.pick as Letter | undefined;
+    const lines = [`For ${label}, the answer is ${answer}.`];
+    if (pick && pick !== answer) lines.push(`I chose ${pick}.`, `The site says ${pick} is wrong because: ${why.wrong[pick] ?? '(no reason given)'}`);
+    lines.push(`It says ${answer} is right because: ${why.right}`);
+    lines.push(pick && pick !== answer ? `Explain simply why ${answer} is right and ${pick} is wrong. Check my thinking step by step.` : `Explain simply why ${answer} is right and the others are wrong.`);
+    k.askAbout(ctx);
+    await k.send(lines.join('\n\n'));
+  }
   async function settings() { (await import('../../lib/kernel/store.svelte')).openKernel('settings'); }
 
   /* Kernel's feedback is Markdown with LaTeX: the renderer (KaTeX, marked) loads only once there is some to show. */
@@ -316,6 +332,20 @@
           <span class="pa-by">{res.by === 'auto' ? (res.got ? 'Correct' : `Not quite: the answer is ${answer}`) : res.by === 'self' ? 'Your own mark' : res.noMs ? "Kernel's mark (no official mark scheme yet)" : "Kernel's mark"}</span>
           {#if old}<span class="pa-old">You've changed your answer since: check again.</span>{/if}
         </div>
+        {#if why && res.by === 'auto' && !old}
+          {@const pick = a?.pick as Letter | undefined}
+          {@const wrongPick = !!pick && pick !== answer}
+          {#if wrongPick || whyOpen}
+            <div class="pa-why">
+              {#if why.idea}<p class="pa-idea"><b>Key idea</b> {why.idea}</p>{/if}
+              {#if wrongPick && pick && why.wrong[pick]}<p class="pa-not"><b>Why not {pick}</b> {why.wrong[pick]}</p>{/if}
+              <p class="pa-yes"><b>Why {answer}</b> {why.right}</p>
+              <button type="button" class="btn" onclick={askWhy}>Ask Kernel about this</button>
+            </div>
+          {:else}
+            <button type="button" class="btn pa-whybtn" onclick={() => (whyOpen = true)}>Why {answer}?</button>
+          {/if}
+        {/if}
         {#if res.feedback}
           <div class="pa-fb kx-md">
             {#if render}{@html render(res.feedback)}{:else}<p>{res.feedback}</p>{/if}
@@ -328,6 +358,13 @@
 
 <style>
   .pa:empty { display: none; }
+  .pa-why { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--rim);
+    background: color-mix(in srgb, var(--accent) 5%, transparent); font-size: 14px; line-height: 1.5; }
+  .pa-why p { margin: 0; }
+  .pa-why b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .pa-why .pa-not b { color: var(--bad, #d14343); }
+  .pa-why .pa-yes b { color: var(--good, #2f9e5b); }
+  .pa-why .btn, .pa-whybtn { align-self: flex-start; }
   .pa-box { margin: 10px 0 6px; padding: 12px; border-radius: var(--r-md, 12px); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--rim));
     background: color-mix(in srgb, var(--accent) 4%, transparent); display: flex; flex-direction: column; gap: 8px; }
   .pa-box.done { border-color: var(--rim); }

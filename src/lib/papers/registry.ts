@@ -5,6 +5,12 @@ import type { Paper, PaperNotes, Question, Subject, TopicList, TopicPoint } from
 
 const PAPER_FILES = import.meta.glob<Paper>('/registry/*/papers/*.json', { eager: true, import: 'default' });
 const TOPIC_FILES = import.meta.glob<TopicList>('/registry/*/topics.json', { eager: true, import: 'default' });
+/* Student-facing reasons for MCQ keys: registry/<subject>/mcq-why/<paper>.json, keyed by part label. */
+export type McqWhy = { idea?: string; right: string; wrong: Partial<Record<'A' | 'B' | 'C' | 'D', string>> };
+const WHY_FILES = import.meta.glob<{ paper: string; parts: Record<string, McqWhy> }>('/registry/*/mcq-why/*.json', { eager: true, import: 'default' });
+export function mcqWhy(p: Paper, label: string): McqWhy | undefined {
+  return WHY_FILES[`/registry/${p.subject}/mcq-why/${p.id}.json`]?.parts[label];
+}
 const NOTE_FILES = import.meta.glob<Record<string, PaperNotes>>('/registry/*/notes.json', { eager: true, import: 'default' });
 
 const MONTHS: Record<string, string> = { '01': 'January', '06': 'June', '10': 'October' };

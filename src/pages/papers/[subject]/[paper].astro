@@ -7,7 +7,7 @@ import { PAPER_SUBJECTS } from '../../../data/paperSubjects';
 import type { Crop, Paper, Question } from '../../../lib/papers/types';
 import { cropUrl } from '../../../lib/papers/crops';
 import { questionContext, partKContext } from '../../../lib/kernel/context';
-import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, topicIndex, safeUrl, notesFor, questionNote, NO_MS_YET } from '../../../lib/papers/registry';
+import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, topicIndex, safeUrl, notesFor, questionNote, NO_MS_YET, mcqWhy } from '../../../lib/papers/registry';
 import { seenElsewhere } from '../../../lib/papers/insightsData';
 import TypeFilter from '../../../components/papers/TypeFilter.astro';
 import PaperExplorer from '../../../components/papers/PaperExplorer.svelte';
@@ -171,7 +171,7 @@ let order = 0;
                   </div>
                 ); })()}
                 <PartAnswer client:idle paper={p.id} q={q.number} label={part.label} kind={part.kind} marks={part.marks}
-                  answer={part.kind === 'mcq' ? part.answer : undefined} ctx={partKContext(p, q, part, s.id, unit?.title)}
+                  answer={part.kind === 'mcq' ? part.answer : undefined} why={part.kind === 'mcq' ? mcqWhy(p, part.label) : undefined} ctx={partKContext(p, q, part, s.id, unit?.title)}
                   over={writable(q, i)} order={order++} />
               </div>
             ))}
