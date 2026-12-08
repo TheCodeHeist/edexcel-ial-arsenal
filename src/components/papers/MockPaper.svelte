@@ -8,6 +8,10 @@
   import { CROPS_BASE } from '../../lib/papers/crops';
   import { pick, newSeed, toQuery, fromQuery, KINDS, type MockPool, type MockQuestion, type MockCrop } from '../../lib/papers/mock';
   import type { PartKind } from '../../lib/papers/types';
+  import type { KContext } from '../../lib/kernel/store.svelte';
+  import { solve, initSolve, answered, stale, readSolveOn, setSolveOn, type Letter } from '../../lib/papers/solve.svelte';
+  import PartAnswer from './PartAnswer.svelte';
+  import SolveBar from './SolveBar.svelte';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
@@ -41,8 +45,29 @@
 
   const total = $derived(questions.reduce((n, q) => n + q.marks, 0));
   const minutes = $derived(poolInfo ? Math.round(total * poolInfo.minutesPerMark) : 0);
-  const scored = $derived(questions.reduce((n, _, i) => n + (scores[i] ?? 0), 0));
-  const marked = $derived(questions.filter((_, i) => scores[i] !== undefined).length);
+  /* Solving on the page (as on a paper page): each mock keeps its own answers, under a key made from its link. */
+  let mockKey = $state('');
+  const keyFor = (query: string) => {
+    let h = 5381;
+    for (let i = 0; i < query.length; i++) h = ((h * 33) ^ query.charCodeAt(i)) >>> 0;
+    return `mock-${h.toString(36)}`;
+  };
+  const partId = (q: MockQuestion, part: MockQuestion['parts'][number]) => `${q.paper}:${part.label}`;
+  /* A question's score from the answer areas: once every part answered has a current mark (Kernel's, the MCQ key's or
+     the student's own), the sum; unanswered parts score 0. Until then, none. The student's own number wins. */
+  function auto(q: MockQuestion): number | undefined {
+    let got = 0, any = false;
+    for (const part of q.parts) {
+      const a = solve.answers[partId(q, part)];
+      if (!answered(a, part.kind)) continue;
+      if (!a.result || stale(a)) return undefined;
+      got += a.result.got; any = true;
+    }
+    return any ? got : undefined;
+  }
+  const scoreOf = (i: number) => scores[i] ?? auto(questions[i]);
+  const scored = $derived(questions.reduce((n, _, i) => n + (scoreOf(i) ?? 0), 0));
+  const marked = $derived(questions.filter((_, i) => scoreOf(i) !== undefined).length);
 
   async function load(code: string): Promise<MockPool> {
     if (!pools.has(code)) {
@@ -61,8 +86,11 @@
       const p = await load(o.unit);
       const qs = pick(p, { ...o, seed: withSeed });
       if (!qs.length) { error = 'No checked questions match those topics and types yet. Pick more, or none.'; return; }
+      const query = toQuery({ ...o, seed: withSeed });
+      mockKey = keyFor(query);
+      initSolve(mockKey);   // before the answer areas mount, so they find this mock's answers
       poolInfo = p; questions = qs; seed = withSeed; scores = {};
-      history.replaceState(null, '', `?${toQuery({ ...o, seed: withSeed })}`);
+      history.replaceState(null, '', `?${query}`);
       resetTimer();
       phase = 'paper';
       window.scrollTo({ top: 0 });
@@ -83,6 +111,7 @@
   }
 
   onMount(() => {
+    readSolveOn();
     const o = fromQuery(location.search);
     const u = units.find((x) => x.code === o.unit);
     if (!u) return;
@@ -116,6 +145,24 @@
 
   // ---- display
   const url = (c: MockCrop) => `${CROPS_BASE}/${c.src}`;
+  /* what Kernel sees when marking a part: the question as printed (stem, lead-in, the part) and its mark scheme */
+  function partCtx(q: MockQuestion, part: MockQuestion['parts'][number]): KContext {
+    const u = units.find((x) => x.code === poolInfo?.unit);
+    return {
+      id: `${q.paper}_${part.label}`,
+      title: `${q.source} · ${part.label}`,
+      subtitle: u?.title,
+      href: `/papers/${subject}/${q.slug}/#q${q.number}`,
+      marks: part.marks,
+      qp: [...new Set([...q.stem, ...(part.intro ?? []), ...part.qp].map(url))],
+      ms: [...new Set([...part.ms, ...(q.msNotes ?? [])].map(url))],
+      ...(part.kind === 'mcq' && part.answer ? { answer: `${part.label}: ${part.answer}` } : {}),
+    };
+  }
+  /* the crops a student can write on: the part's lead-in where it's printed, and the part */
+  const writable = (q: MockQuestion, j: number) => [
+    ...(q.parts[j].intro?.length && !sameIntro(q.parts[j].intro, q.parts[j - 1]?.intro) ? q.parts[j].intro! : []), ...q.parts[j].qp,
+  ].map((c) => ({ src: url(c), w: c.w, h: c.h }));
   const size = (c: MockCrop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
   const sameIntro = (a?: MockCrop[], b?: MockCrop[]) => JSON.stringify(a ?? []) === JSON.stringify(b ?? []);
 
@@ -172,7 +219,7 @@
   }
 
   function stepScore(i: number, delta: number, max: number) {
-    const cur = scores[i] ?? (delta > 0 ? 0 : max);
+    const cur = scoreOf(i) ?? (delta > 0 ? 0 : max);
     scores[i] = Math.max(0, Math.min(max, cur + delta));
   }
 </script>
@@ -241,6 +288,17 @@
       {/if}
     </fieldset>
 
+    <fieldset>
+      <legend>Answer</legend>
+      <Seg label="Answer" value={solve.on ? 'page' : 'paper'} onchange={(v) => setSolveOn(v === 'page')} options={[
+        ['paper', 'On paper', 'Paper'],
+        ['page', 'On this page', 'Here'],
+      ]} />
+      <p class="hint">{solve.on
+        ? 'Type, or write with a pen or finger, under each question; Kernel marks it against the mark scheme when you ask, with your own AI allowance.'
+        : 'Work on paper and mark it yourself against the mark schemes at the end, or print it as a PDF.'}</p>
+    </fieldset>
+
     <div class="go">
       <button type="button" class="btn primary big" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</button>
       {#if error}<p class="err" role="alert">{error}</p>{/if}
@@ -262,6 +320,7 @@
       </div>
     </div>
     <div class="acts">
+      {#if mockKey}<SolveBar paper={mockKey} place="top" />{/if}
       <button type="button" class="btn" onclick={backToSetup}>Change options</button>
       <button type="button" class="btn" disabled={loading} onclick={() => make()}>New questions</button>
       <button type="button" class="btn" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
@@ -282,10 +341,10 @@
       {#each questions as q, i (q.paper + q.number)}
         <a
           class="q-jump-pill"
-          class:done={phase === 'marking' && scores[i] !== undefined}
+          class:done={phase === 'marking' && scoreOf(i) !== undefined}
           href={phase === 'marking' ? `#mm${i + 1}` : `#mq${i + 1}`}
         >
-          Q{i + 1}<small>{phase === 'marking' && scores[i] !== undefined ? `${scores[i]}/${q.marks}` : `${q.marks}m`}</small>
+          Q{i + 1}<small>{phase === 'marking' && scoreOf(i) !== undefined ? `${scoreOf(i)}/${q.marks}` : `${q.marks}m`}</small>
         </a>
       {/each}
     </div>
@@ -307,11 +366,17 @@
               {#each part.intro as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
             {/if}
             {#each part.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${i + 1}, part ${part.label}`} />{/each}
+            {#if mockKey}
+              <PartAnswer paper={mockKey} q={`${q.paper}_q${q.number}`} label={part.label} id={partId(q, part)} kind={part.kind} marks={part.marks}
+                answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} />
+            {/if}
           </div>
         {/each}
       </li>
     {/each}
   </ol>
+
+  {#if mockKey}<SolveBar paper={mockKey} place="bottom" />{/if}
 
   {#if phase === 'paper'}
     <div class="mock-end panel">
@@ -321,7 +386,7 @@
   {:else}
     <section id="marking" class="marking">
       <div class="section-h"><div><h2>Mark scheme</h2>
-        <p>Each question's own mark scheme, and the paper it came from. Give yourself the marks you'd get.</p></div></div>
+        <p>Each question's own mark scheme, and the paper it came from. Give yourself the marks you'd get{solve.on ? '; questions you answered above and had marked fill in by themselves' : ''}.</p></div></div>
       <ol class="questions">
         {#each questions as q, i (q.paper + q.number)}
           <li class="qcard panel" id={`mm${i + 1}`}>
@@ -331,7 +396,8 @@
               <div class="score-wrap">
                 <button type="button" class="step-btn" aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</button>
                 <label class="score">
-                  <input type="number" inputmode="numeric" min="0" max={q.marks} value={scores[i] ?? ''}
+                  <input type="number" inputmode="numeric" min="0" max={q.marks} value={scoreOf(i) ?? ''}
+                    title={scores[i] === undefined && auto(q) !== undefined ? 'From your answers above (Kernel and the MCQ keys); change it if you disagree' : undefined}
                     oninput={(e) => setScore(i, e.currentTarget.value, q.marks)} aria-label={`Marks for question ${i + 1}`} />
                   <span>/ {q.marks}</span>
                 </label>

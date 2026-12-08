@@ -59,7 +59,7 @@ export async function markQuestion(items: MarkItem[], signal?: AbortSignal, onSt
   const pictures: Blob[] = [];
   const answers: string[] = [];
   for (const { info, answer } of items) {
-    const lines = [`Part ${info.key} (${info.marks} mark${info.marks === 1 ? '' : 's'}${info.kind === 'mcq' ? ', multiple choice' : ''}):`];
+    const lines = [`Part ${info.label} (${info.marks} mark${info.marks === 1 ? '' : 's'}${info.kind === 'mcq' ? ', multiple choice' : ''}):`];
     if (info.kind === 'mcq') lines.push(answer.pick ? `The student chose ${answer.pick}.` : 'No answer.');
     else {
       const text = answer.text?.trim();
@@ -116,7 +116,7 @@ function read(reply: string, items: MarkItem[], noMs: boolean): PartMark[] {
   }
   const norm = (s: string) => s.replace(/\s|part/gi, '').toLowerCase();
   return items.map(({ info }, i) => {
-    const hit = parsed.find((x) => typeof x.label === 'string' && norm(x.label) === norm(info.key))
+    const hit = parsed.find((x) => typeof x.label === 'string' && norm(x.label) === norm(info.label))
       ?? (parsed.length === items.length ? parsed[i] : items.length === 1 ? parsed[0] : undefined);
     if (!hit) {
       if (items.length === 1) {
@@ -124,7 +124,7 @@ function read(reply: string, items: MarkItem[], noMs: boolean): PartMark[] {
         const m = reply.match(/(\d+)\s*(?:\/|out of)\s*(\d+)/i) ?? reply.match(/(\d+)\s*marks?/i);
         if (m) return { key: info.key, got: clamp(+m[1], info.marks), max: info.marks, feedback: reply.trim(), noMs };
       }
-      throw new Error(`Kernel didn't give a mark for ${info.key}. Try again.`);
+      throw new Error(`Kernel didn't give a mark for ${info.label}. Try again.`);
     }
     const got = clamp(Number(hit.marks), info.marks);
     return { key: info.key, got, max: info.marks, feedback: String(hit.feedback ?? '').trim(), noMs };
@@ -146,7 +146,7 @@ export async function checkParts(infos: PartInfo[], signal?: AbortSignal, onQues
     }
     todo.push(p);
   }
-  const byQ = new Map<number, PartInfo[]>();
+  const byQ = new Map<string, PartInfo[]>();
   for (const p of todo) byQ.set(p.q, [...(byQ.get(p.q) ?? []), p]);
   const groups = [...byQ.values()];
   let done = 0, next = 0;

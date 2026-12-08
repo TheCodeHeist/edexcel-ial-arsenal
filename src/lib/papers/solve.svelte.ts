@@ -34,8 +34,10 @@ export interface Answer {
 
 /** What a part's answer area tells the store about itself. */
 export interface PartInfo {
-  key: string;          // the part's label, unique within the paper: '13(b)(ii)'
-  q: number;            // question number
+  key: string;          // where its answer is kept: the label on a paper page ('13(b)(ii)'), paper and label in a
+                        // mock, where two questions from different papers can share a label
+  label: string;        // the part's label as printed, which Kernel is told
+  q: string;            // which question it belongs to: parts of one question are marked in one request
   order: number;        // position on the page, for marking in order
   kind: PartKind;
   marks: number;
@@ -59,20 +61,41 @@ export const solve = $state({
 export const parts = new SvelteMap<string, PartInfo>();
 
 let ready = false;
+const MOCKS_KEPT = 10;
+
+/** Load a paper's answers (or a mock's: its key starts 'mock-'). Called by every island; the first call wires up
+    the page. A mock page calls it again with another key when it makes new questions: the old answers are saved
+    first. Only the last few mocks' answers are kept, so they don't fill the browser's storage. */
 export function initSolve(paper: string) {
-  if (ready) return;
-  ready = true;
+  if (ready && solve.paper === paper) return;
+  if (ready) flush();
+  if (!ready) {
+    ready = true;
+    solve.on = store.get<boolean>('solve-on', false) === true;
+    addEventListener('pagehide', () => flush());
+    // another tab of the same paper saved: take its answers unless we have unsaved edits of our own
+    addEventListener('storage', (e) => {
+      if (e.key !== 'arsenal-' + KEY(solve.paper) || timer) return;
+      try { solve.answers = JSON.parse(e.newValue ?? '{}') ?? {}; } catch { /* ignore */ }
+    });
+    document.documentElement.toggleAttribute('data-solving', solve.on);
+  }
   solve.paper = paper;
-  solve.on = store.get<boolean>('solve-on', false) === true;
   const saved = store.get<Record<string, Answer>>(KEY(paper), {});
   solve.answers = saved && typeof saved === 'object' ? saved : {};
-  addEventListener('pagehide', () => flush());
-  // another tab of the same paper saved: take its answers unless we have unsaved edits of our own
-  addEventListener('storage', (e) => {
-    if (e.key !== 'arsenal-' + KEY(paper) || timer) return;
-    try { solve.answers = JSON.parse(e.newValue ?? '{}') ?? {}; } catch { /* ignore */ }
-  });
-  document.documentElement.toggleAttribute('data-solving', solve.on);
+  solve.busy = {};
+  solve.errors = {};
+  if (paper.startsWith('mock-')) {
+    const recent = store.get<string[]>('solve-mocks', []).filter((k) => k !== paper);
+    recent.unshift(paper);
+    for (const old of recent.splice(MOCKS_KEPT)) { try { localStorage.removeItem('arsenal-' + KEY(old)); } catch { /* blocked */ } }
+    store.set('solve-mocks', recent);
+  }
+}
+
+/** The Solve switch as last left, for a page that shows it before any answers load (the mock setup). */
+export function readSolveOn() {
+  if (!ready) solve.on = store.get<boolean>('solve-on', false) === true;
 }
 
 export function setSolveOn(on: boolean) {

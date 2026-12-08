@@ -14,14 +14,16 @@
   import { checkParts } from '../../lib/papers/marker';
   import InkPad from './InkPad.svelte';
 
-  let { paper, q, label, kind, marks, answer, ctx, over = [], order }: {
-    paper: string; q: number; label: string; kind: PartKind; marks: number; answer?: Letter;
+  /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
+     it belongs to, for marking a question's parts together. */
+  let { paper, q, label, id = label, kind, marks, answer, ctx, over = [], order }: {
+    paper: string; q: number | string; label: string; id?: string; kind: PartKind; marks: number; answer?: Letter;
     ctx: KContext; over?: BgCrop[]; order: number;
   } = $props();
 
   // svelte-ignore state_referenced_locally
-  const info: PartInfo = { key: label, q, order, kind, marks, answer, ctx, over };
-  const a = $derived(solve.answers[label]);
+  const info: PartInfo = { key: id, label, q: String(q), order, kind, marks, answer, ctx, over };
+  const a = $derived(solve.answers[id]);
   const isMcq = $derived(kind === 'mcq');
   const startOver = $derived(kind === 'draw' && over.length > 0);
 
@@ -29,7 +31,7 @@
   let coarse = $state(false);
   const mode = $derived<AnswerMode>(a?.mode ?? (kind === 'draw' || (kind === 'calc' && (coarse || inkPrefs.penSeen)) ? 'write' : 'type'));
   const overOn = $derived(a?.ink ? !!a.ink.over : startOver);
-  const stage = $derived(solve.busy[label]);
+  const stage = $derived(solve.busy[id]);
   const busy = $derived(!!stage);
   const STAGE = { prep: 'Getting it ready', read: 'Kernel is reading', write: 'Writing feedback' } as const;
   /* seconds since marking started, so a slow model is visibly working rather than stuck */
@@ -40,7 +42,7 @@
     const t = setInterval(() => secs++, 1000);
     return () => clearInterval(t);
   });
-  const err = $derived(solve.errors[label] ?? '');
+  const err = $derived(solve.errors[id] ?? '');
   const res = $derived(a?.result);
   const old = $derived(stale(a));
   const has = $derived(answered(a, kind));
@@ -51,15 +53,15 @@
   let ctl: AbortController | null = null;
 
   // switching between typing and writing changes how it's shown, not the answer: no new revision
-  function setMode(m: AnswerMode) { answerFor(label).mode = m; save(); }
-  function pickLetter(l: Letter) { edited(label, (x) => { x.pick = x.pick === l ? undefined : l; }); }
+  function setMode(m: AnswerMode) { answerFor(id).mode = m; save(); }
+  function pickLetter(l: Letter) { edited(id, (x) => { x.pick = x.pick === l ? undefined : l; }); }
   function onText(e: Event) {
     const t = e.currentTarget as HTMLTextAreaElement;
-    edited(label, (x) => { x.text = t.value; });
+    edited(id, (x) => { x.text = t.value; });
     fit(t);
   }
   function fit(t: HTMLTextAreaElement) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; }
-  function onInk(ink: Ink) { edited(label, (x) => { x.ink = ink; }); }
+  function onInk(ink: Ink) { edited(id, (x) => { x.ink = ink; }); }
 
   const SYMBOLS = ['²', '³', '⁻¹', '×', '÷', '±', '√', 'π', '°', 'Ω', 'μ', 'λ', 'θ', 'Δ', 'Σ', '→', '⇌', '≈', '≤', '≥', '∝', '½'];
   let box: HTMLTextAreaElement | undefined = $state();
@@ -78,7 +80,7 @@
     try { await checkParts([info], ctl.signal); } catch { /* the error is shown from solve.errors */ } finally { ctl = null; }
   }
   function openSelf() { selfOpen = !selfOpen; selfScore = res?.by === 'self' ? res.got : 0; }
-  function saveSelf() { setResult(label, { got: selfScore, max: marks, by: 'self' }); selfOpen = false; }
+  function saveSelf() { setResult(id, { got: selfScore, max: marks, by: 'self' }); selfOpen = false; }
 
   async function discuss() {
     const k = await import('../../lib/kernel/store.svelte');
@@ -110,8 +112,8 @@
     initSolve(paper);
     loadInkPrefs();
     coarse = matchMedia('(pointer: coarse)').matches;
-    parts.set(label, info);
-    return () => { parts.delete(label); };
+    parts.set(id, info);
+    return () => { parts.delete(id); };
   });
 
   const scoreClass = (got: number, max: number) => (got >= max ? 'full' : got > 0 ? 'some' : 'none');
