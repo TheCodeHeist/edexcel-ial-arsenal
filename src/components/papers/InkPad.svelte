@@ -364,7 +364,7 @@
     if (gesture === 'scroll' && e.pointerType === 'pen') { gesture = null; pid = -1; }
     if (gesture) return;
     // a mouse's right button erases too. Chrome on Android also sends an S Pen with its button held as a right-button mouse
-    if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
+    if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2 && !(e.button === -1 && e.buttons & 2)) return;
     /* the pen's other end (Surface, Wacom) or its side button held down (S Pen, most styluses: the "barrel" button)
        erases, whatever tool is picked, without a trip to the toolbar */
     const pen = e.pointerType === 'pen';
@@ -372,8 +372,8 @@
     /* Chrome on Android reports an S Pen touching with its button held as the right button alone (buttons 2, no
        contact bit), where Windows reports contact + barrel (3): either is the side button. The button pressed while
        the pen only hovers (Air Command) has no pressure: that isn't the pen touching, so it's ignored */
-    const barrel = (pen || e.pointerType === 'mouse') && (e.buttons & 2) !== 0;
-    if (pen && !rubber && (e.buttons & 1) === 0 && !(barrel && e.pressure > 0)) return;
+    const barrel = (pen || e.pointerType === 'mouse') && (e.buttons & 2) !== 0 || pen && !!isArmed();
+    if (pen && !rubber && (e.buttons & 1) === 0 && !((e.buttons & 2) && e.pressure > 0)) return;
     const tool: PadTool = rubber || barrel ? 'erase' : inkPrefs.tool;
     byButton = rubber || barrel;
     e.preventDefault();
@@ -411,6 +411,21 @@
      does: pressed mid-stroke, the stroke ends and erasing starts; let go, and writing carries on. A pen that comes
      down with the button already held may also arrive as moves only. */
   let byButton = false;
+  /* What Chromium browsers on Android actually send for an S Pen's side button: no pointer event with the button in
+     it, only a right-click (a contextmenu event, from a "mouse"), which opens the browser's menu. On the pad that menu
+     is swallowed and taken as the button: the stroke under way, or the next one the pen starts, rubs out. */
+  let armed = 0;
+  function sideButton(e: MouseEvent) {
+    e.preventDefault();
+    if ((e as PointerEvent).pointerType === 'touch') return;
+    armed = performance.now();
+    if (pid !== -1 && (gesture === 'draw' || gesture === 'shape')) {
+      const id = pid;
+      up(new PointerEvent('pointerup', { pointerId: id, pointerType: 'pen' }));
+      gesture = 'erase'; pid = id; erased = false; before = doc.strokes; lastErase = null; byButton = true;
+    }
+  }
+  const isArmed = () => armed && performance.now() - armed < 3000;
   function penSwitch(e: PointerEvent): boolean {
     const held = (e.buttons & 2) !== 0 || (e.buttons & 32) !== 0;
     const touching = e.buttons !== 0 && e.pressure > 0;
@@ -425,6 +440,7 @@
     if (e.pointerType === 'touch' && touches_.has(e.pointerId)) touches_.set(e.pointerId, [e.clientX, e.clientY]);
     if (gesture === 'pinch') { if (touches_.size === 2) movePinch(); return; }
     if (e.pointerType === 'pen' && penSwitch(e)) return;
+    if (e.pointerType === 'mouse' && !gesture && (e.buttons & 2)) { down(e); return; }
     if (!gesture && (e.pointerType === 'pen' || e.pointerType === 'mouse')) { hover = at(e); liveSoon(); return; }
     if (e.pointerId !== pid || !gesture) return;
     if (gesture === 'scroll') {
@@ -462,6 +478,7 @@
 
   function up(e: PointerEvent) {
     touches_.delete(e.pointerId);
+    if (e.pointerType === 'pen' && e.pointerId === pid) armed = 0;
     if (gesture === 'pinch') { if (!touches_.size) gesture = null; return; }
     if (e.pointerId !== pid || !gesture) return;
     const g = gesture;
@@ -706,7 +723,7 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div class="ip" class:focus bind:this={wrap} tabindex="-1" onkeydown={keys} role="group" aria-label={`Working for ${label}`}>
+<div class="ip" class:focus bind:this={wrap} tabindex="-1" onkeydown={keys} oncontextmenu={sideButton} role="group" aria-label={`Working for ${label}`}>
   <div class="ip-bar" role="toolbar" aria-label="Pen tools">
     <div class="ip-group">
       {#each ['pen', 'hi'] as t (t)}
@@ -806,8 +823,7 @@
         class:nocursor={hovering && (inkPrefs.tool === 'pen' || inkPrefs.tool === 'hi' || inkPrefs.tool === 'erase')}
         onpointerdown={down} onpointermove={move} onpointerup={up}
         onpointercancel={(e) => { touches_.delete(e.pointerId); if (gesture === 'pinch') { if (!touches_.size) gesture = null; } else if (e.pointerId === pid) cancel(); }}
-        onpointerleave={() => { if (hover) { hover = null; liveSoon(); } }}
-        oncontextmenu={(e) => e.preventDefault()}></canvas>
+        onpointerleave={() => { if (hover) { hover = null; liveSoon(); } }}></canvas>
     </div>
     </div>
     <button type="button" class="ip-grow" onclick={moreSpace} disabled={docH >= MAX_H}>+ More space</button>
