@@ -618,8 +618,32 @@
     if (on) wrap.focus(); else wrap.scrollIntoView({ block: 'nearest' });
   }
 
+  /* ?pendebug on the address: a panel listing what the browser reports for each pen, mouse and finger event, so a
+     stylus that behaves oddly (a side button that arrives as something else) can be read off the screen */
+  let dbg = $state<string[]>([]);
+  function penDebug(): () => void {
+    if (!/[?&]pendebug\b/.test(location.search) || document.querySelector('.ip-debug-on')) return () => {};
+    wrap?.classList.add('ip-debug-on');
+    let last = '';
+    const log = (e: Event) => {
+      const t = e.target as Element | null;
+      const where = t === live ? 'pad' : (t?.tagName?.toLowerCase() ?? '?') + (t?.classList?.[0] ? '.' + t.classList[0] : '');
+      let line = `${e.type} ${where}`;
+      if (e instanceof PointerEvent) line = `${e.type.replace('pointer', 'p:')} ${e.pointerType} button=${e.button} buttons=${e.buttons} pressure=${e.pressure.toFixed(2)} ${where}`;
+      else if (e instanceof MouseEvent) line += ` button=${e.button} buttons=${e.buttons}`;
+      const sig = line.replace(/pressure=\S+/, (m) => (m === 'pressure=0.00' ? m : 'pressure>0'));
+      if (e.type.endsWith('move') && sig === last) return;
+      last = sig;
+      dbg = [...dbg.slice(-15), line];
+    };
+    const types = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'contextmenu', 'mousedown', 'mouseup', 'auxclick', 'click', 'touchstart', 'touchend', 'selectstart', 'dragstart'];
+    for (const t of types) addEventListener(t, log, { capture: true, passive: true });
+    return () => { for (const t of types) removeEventListener(t, log, { capture: true }); };
+  }
+
   onMount(() => {
     loadInkPrefs();
+    const undebug = penDebug();
     sync();
     const ro = new ResizeObserver(() => { cssW = sheet?.clientWidth ?? 0; redrawSoon(); });
     if (sheet) ro.observe(sheet);
@@ -639,6 +663,7 @@
       visualViewport?.removeEventListener('resize', onScroll);
       visualViewport?.removeEventListener('scroll', onScroll);
       live?.removeEventListener('wheel', wheel);
+      undebug();
       cancelAnimationFrame(sf);
       ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); cancelAnimationFrame(redrawFrame);
       if (focus) { anchor?.remove(); wrap?.remove(); document.documentElement.classList.remove('ip-locked'); }
@@ -788,6 +813,7 @@
     <button type="button" class="ip-grow" onclick={moreSpace} disabled={docH >= MAX_H}>+ More space</button>
   </div>
   {#if toast}<p class="ip-toast" role="status">{toast}</p>{/if}
+  {#if dbg.length}<pre class="ip-debug">{dbg.join('\n')}</pre>{/if}
 </div>
 
 <style>
@@ -837,6 +863,8 @@
   .ip-grow { align-self: center; border: 1px dashed var(--rim); background: none; color: var(--muted); border-radius: 999px; padding: 6px 14px;
     font: 600 12.5px/1 var(--f-body); cursor: pointer; }
   .ip-grow:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+  .ip-debug { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 9999; margin: 0; padding: 8px 10px; max-height: 45vh; overflow: hidden;
+    font: 12px/1.4 ui-monospace, monospace; white-space: pre-wrap; color: #fff; background: rgb(0 0 0 / .82); border-radius: 10px; pointer-events: none; }
   .ip-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 7px 12px; border-radius: 999px;
     background: var(--ink); color: var(--bg, #fff); font-size: 12.5px; white-space: nowrap; pointer-events: none; z-index: 6; }
 
