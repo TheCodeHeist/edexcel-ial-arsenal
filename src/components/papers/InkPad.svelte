@@ -411,15 +411,16 @@
      does: pressed mid-stroke, the stroke ends and erasing starts; let go, and writing carries on. A pen that comes
      down with the button already held may also arrive as moves only. */
   let byButton = false;
-  /* What Chromium browsers on Android (Chrome, Vivaldi, Samsung's S Pen on a Galaxy Tab) actually send for the side
-     button: nothing during the stroke, which comes through as ordinary writing, and then a right-click (a contextmenu
-     from a "mouse") once the pen lifts, which would open the browser's menu. On the pad the menu is swallowed and the
-     stroke just written becomes a rub-out along the same path. If the right-click comes mid-stroke instead, the rest
-     of the stroke rubs out. */
-  let lastStroke: { s: Stroke; at: number } | null = null;
+  /* What Chromium browsers on Android (Chrome, Vivaldi; an S Pen on a Galaxy Tab) send while the side button is held:
+     no pointer, touch or mouse events at all, only right-clicks (contextmenu events, from a "mouse"), each where the
+     pen is, which would open the browser's menu. On the pad the menu is swallowed and each one rubs out where it
+     landed; ones that follow each other quickly sweep the path between them, as one step to undo. If a right-click
+     comes in the middle of an ordinary stroke instead, the rest of that stroke rubs out. */
+  let btn: { at: number; before: Stroke[]; pushed: boolean } | null = null;
+  let btnClear = 0;
   function sideButton(e: MouseEvent) {
     e.preventDefault();
-    if ((e as PointerEvent).pointerType === 'touch') return;
+    if ((e as PointerEvent).pointerType === 'touch' || !sheet) return;
     if (pid !== -1 && (gesture === 'draw' || gesture === 'shape')) {
       const id = pid;
       up(new PointerEvent('pointerup', { pointerId: id, pointerType: 'pen' }));
@@ -427,20 +428,23 @@
       note('  -> side button mid-stroke: erasing the rest');
       return;
     }
-    const last = lastStroke;
-    lastStroke = null;
-    const why = gesture ? `busy (${gesture})` : !last ? 'no stroke to rub out' : performance.now() - last.at > 1500
-      ? `stroke ended ${Math.round(performance.now() - last.at)}ms before` : doc.strokes.at(-1) !== last.s || !past.length ? 'stroke changed' : '';
-    note(why ? `  -> side button ignored: ${why}` : '  -> side button: stroke rubbed out');
-    if (why) return;
-    // take the stroke back out (as if never written), then rub out along its path as one step to undo
-    doc.strokes = past.pop()!;
-    before = doc.strokes; erased = false; lastErase = null;
-    const p = last.s.p;
-    for (let i = 0; i < p.length; i += 3) eraseAt(p[i], p[i + 1]);
-    ring = null; lastErase = null;
-    if (erased) { past.push(before); if (past.length > 120) past.shift(); future = []; }
-    commit();
+    if (gesture) { note(`  -> side button ignored: busy (${gesture})`); return; }
+    const r = sheet.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { note('  -> side button off the sheet'); return; }
+    const now = performance.now();
+    if (!btn || now - btn.at > 450) { btn = { at: now, before: doc.strokes, pushed: false }; lastErase = null; }
+    btn.at = now;
+    erased = false;
+    const [x, y] = at(e as PointerEvent);
+    eraseAt(x, y);
+    note(`  -> side button: ${erased ? 'rubbed out' : 'nothing here'} at ${x},${y}`);
+    if (erased) {
+      if (!btn.pushed) { past.push(btn.before); if (past.length > 120) past.shift(); future = []; btn.pushed = true; }
+      commit();
+    }
+    clearTimeout(btnClear);
+    btnClear = window.setTimeout(() => { ring = null; lastErase = null; drawLive(); }, 450);
+    if (inkPrefs.eraser === 'area') drawLive();
   }
   function penSwitch(e: PointerEvent): boolean {
     const held = (e.buttons & 2) !== 0 || (e.buttons & 32) !== 0;
@@ -504,7 +508,7 @@
       const n = s.p.length;
       const tiny = g === 'shape' && Math.hypot(s.p[n - 3] - s.p[0], s.p[n - 2] - s.p[1]) < 4;
       predicted = [];
-      if (!tiny) { change([...doc.strokes, s], s); lastStroke = { s, at: performance.now() }; } else drawLive();
+      if (!tiny) change([...doc.strokes, s], s); else drawLive();
       note(`  stroke kept: ${s.p.length / 3} points`);
     } else if (g === 'erase') {
       ring = null;
@@ -699,12 +703,28 @@
     visualViewport?.addEventListener('resize', onScroll);
     visualViewport?.addEventListener('scroll', onScroll);
     live?.addEventListener('wheel', wheel, { passive: false });
+    /* The pen's right-click can land off the pad, on the page around it. A real mouse moves before it right-clicks
+       (pointer events from a "mouse"); an S Pen's side button sends nothing else. So a right-click with no mouse
+       moving just before is the pen: no browser menu, and if it's over this pad's sheet it rubs out. */
+    let mouseAt = -1e9;
+    const mouseSeen = (e: PointerEvent) => { if (e.pointerType === 'mouse') mouseAt = performance.now(); };
+    const menu = (e: MouseEvent) => {
+      if ((e as PointerEvent).pointerType === 'touch' || wrap?.contains(e.target as Node)) return;
+      if (!inkPrefs.penSeen || performance.now() - mouseAt < 3000) return;
+      e.preventDefault();
+      const r = sheet?.getBoundingClientRect();
+      if (r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) sideButton(e);
+    };
+    addEventListener('pointermove', mouseSeen, { capture: true, passive: true });
+    addEventListener('contextmenu', menu, { capture: true });
     return () => {
       removeEventListener('scroll', onScroll, { capture: true });
       removeEventListener('resize', onScroll);
       visualViewport?.removeEventListener('resize', onScroll);
       visualViewport?.removeEventListener('scroll', onScroll);
       live?.removeEventListener('wheel', wheel);
+      removeEventListener('pointermove', mouseSeen, { capture: true });
+      removeEventListener('contextmenu', menu, { capture: true });
       undebug();
       cancelAnimationFrame(sf);
       ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); cancelAnimationFrame(redrawFrame);
@@ -847,7 +867,13 @@
       <canvas class="ip-live" bind:this={live} aria-label={`Handwriting area for ${label}`}
         class:nocursor={hovering && (inkPrefs.tool === 'pen' || inkPrefs.tool === 'hi' || inkPrefs.tool === 'erase')}
         onpointerdown={down} onpointermove={move} onpointerup={up}
-        onpointercancel={(e) => { touches_.delete(e.pointerId); if (gesture === 'pinch') { if (!touches_.size) gesture = null; } else if (e.pointerId === pid) cancel(); }}
+        onpointercancel={(e) => {
+          touches_.delete(e.pointerId);
+          if (gesture === 'pinch') { if (!touches_.size) gesture = null; return; }
+          if (e.pointerId !== pid) return;
+          note('  stroke cancelled by the browser');
+          cancel();
+        }}
         onpointerleave={() => { if (hover) { hover = null; liveSoon(); } }}></canvas>
     </div>
     </div>
