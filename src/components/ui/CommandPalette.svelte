@@ -82,6 +82,8 @@
     { title: 'Physics Past Papers & Mock Generator', sub: 'WPH11 – WPH16', tag: 'Papers', keywords: 'physics papers wph11 wph12 wph13 wph14 wph15 wph16 mock', href: '/papers/physics/' },
     { title: 'Chemistry Past Papers & Mock Generator', sub: 'WCH11 – WCH16', tag: 'Papers', keywords: 'chemistry papers wch11 wch12 wch13 wch14 wch15 wch16 mock', href: '/papers/chemistry/' },
     { title: 'Maths Past Papers & Mock Generator', sub: 'WMA, WFM, WME, WST, WDM', tag: 'Papers', keywords: 'maths papers wma11 wma12 wma13 wma14 pure mechanics stats mock', href: '/papers/maths/' },
+    ...(['physics', 'chemistry', 'maths'] as const).map((id) => ({ title: `${SUBJECTS.find((x) => x.id === id)?.name ?? id} Past-Paper Insights`,
+      sub: 'Topic frequency, repeated questions, heatmap', tag: 'Papers', keywords: `${id} insights heuristics analysis repeats recurring frequency trends heatmap`, href: `/papers/${id}/insights/` })),
     ...SUBJECTS.map((s) => {
       const n = TOOLS.filter((t) => t.subject === s.id).length;
       return { title: `${s.name} Hub`, sub: n ? `All ${n} ${s.name} ${n === 1 ? 'tool' : 'tools'} & unit map` : 'Unit map & past papers (tools on the way)', tag: 'Hub', keywords: `${s.id} ${s.short} subject units`, href: `/${s.id}/` };

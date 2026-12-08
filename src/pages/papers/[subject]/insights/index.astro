@@ -1,0 +1,48 @@
+---
+/* Insights (issue #3): patterns in a unit's past papers, worked out when a unit is picked. See lib/papers/insights.ts. */
+import Base from '../../../../layouts/Base.astro';
+import '../../../../styles/papers.css';
+import Insights from '../../../../components/papers/Insights.svelte';
+import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { insightUnits } from '../../../../lib/papers/insightsData';
+
+export function getStaticPaths() {
+  return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+const units = insightUnits(s.id);
+const papers = units.reduce((n, u) => n + u.papers, 0);
+---
+<Base
+  title={`${s.name} past-paper insights`}
+  description={`Patterns in Edexcel IAL ${s.name} past papers, unit by unit: how often each spec point is set, which haven't come up lately, which questions have been set before, and how the papers are made up.`}
+  tab="papers"
+  status={{ label: `${s.name} insights`, hint: units.length ? 'Pick a unit to read its papers.' : 'Insights come once papers are in.' }}
+  stats={[{ label: 'Units', value: units.length }, { label: 'Papers', value: papers }]}
+>
+  <section style={`--hue:var(${s.hue})`}>
+    <div class="section-h">
+      <div>
+        <h2><span class="d">I</span>nsights</h2>
+        <p>What the past papers of a unit have in common: how often each spec point is set, what hasn't come up for a
+          while, the questions Pearson has set more than once, and how the marks are shared out.</p>
+      </div>
+      <div class="ctas"><a class="btn" href={`/papers/${s.id}/`}>Papers by year</a><a class="btn" href={`/papers/${s.id}/topics/`}>Practice by topic</a><a class="btn" href={`/papers/${s.id}/bank/`}>Question bank</a></div>
+    </div>
+    {units.length === 0 ? (
+      <div class="panel empty-state rise">
+        <h3>No {s.name} papers yet</h3>
+        <p>Insights come once {s.name} papers are split into questions and checked.</p>
+      </div>
+    ) : (
+      <Insights client:load subject={s.id} units={units} />
+    )}
+    <p class="credit-note panel mock-credit">
+      Patterns, not predictions: these figures describe what has been set, and Pearson can set any point on the spec in
+      any series. They come from the topic tags (suggested by an AI reader and checked a second time) and the text of
+      each checked question. The questions are © Pearson Education Ltd, shared for free by{' '}
+      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
+      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>.
+    </p>
+  </section>
+</Base>
