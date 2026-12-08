@@ -153,7 +153,7 @@
       "WCH15_2022_06 17(a)(i)",
       "WCH15_2026_10_A 17(b)(i)"
      ],
-     "concern": "the experimental stems for 17(a) in WCH15_2022_06 and 17(b) in WCH15_2026_10_A are omitted from the snippet, so a human should verify both use the same CuSCN setup/chain of steps (also 4m vs 3m)"
+     "checked": "human"
     },
     {
      "label": "Which reactant is in excess in the oxidation of methylbenzene with KMnO4",
@@ -1180,7 +1180,7 @@
       "WCH15_2022_10 4",
       "WCH15_2023_10 18(b)(i)"
      ],
-     "concern": "WCH15_2022_10 4 is truncated before the question end and options, so it is unclear whether it tests electrode potential shifts (like 18(b)(i)) or activation energy"
+     "checked": "human"
     }
    ],
    "seen": [
@@ -1219,7 +1219,7 @@
       "WCH15_2021_10 21(c)",
       "WCH15_2026_01_A 21(c)"
      ],
-     "concern": "table cells in WCH15_2021_10 21(c) are flattened so it is unclear which fields are blank (bond angle / charge vs coordination number / shape), and [Au(curc)2]+ vs [Co(curc)2]+ may differ in shape"
+     "checked": "human"
     }
    ],
    "seen": [
@@ -2235,7 +2235,7 @@
       "WCH15_2026_01_A 17(b)",
       "WCH15_2026_06_A 20(a)(i)"
      ],
-     "concern": "WCH15_2026_06_A 20(a)(i) does not show the reaction in the text so it could be nitration, halogenation, or Friedel-Crafts; also 2024_01 14(a)(ii) omits electrophile formation (3m) while 2026_01_A 17(b) includes it (4m) and 20(a)(i) also asks for catalyst regeneration (5m)"
+     "checked": "human"
     },
     {
      "label": "Electrophile for Friedel-Crafts acylation: CH3CO+ (MCQ)",
@@ -2654,7 +2654,7 @@
       "WCH15_2026_10 22(d)(i)",
       "WCH15_2026_10_A 16(e)(i)"
      ],
-     "concern": "reaction schemes for Step 1 / Step Y / intermediate are omitted in WCH15_2020_10 22(c)(i), WCH15_2021_10 21(d)(iii), WCH15_2026_10 22(d)(i), and WCH15_2026_10_A 16(e)(i), so a human should check whether all refer to diazotisation; also WCH15_2025_01 9(a) asks which reagents are mixed with HCl (C6H5NH2 + NaNO2) rather than NaNO2 + HCl + low temp"
+     "checked": "human"
     },
     {
      "label": "Coupling with phenol needs alkaline conditions (MCQ)",

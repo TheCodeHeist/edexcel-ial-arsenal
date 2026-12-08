@@ -268,7 +268,7 @@
       "WCH12_2022_06 15(b)(i)",
       "WCH12_2026_10 20(c)"
      ],
-     "concern": "the end of WCH12_2026_10 20(c) is truncated; check whether it uses pV=nRT at 26.5°C (different method) or gives a molar volume at 26.5°C (same method as 2022_06 15(b)(i))"
+     "checked": "human"
     }
    ],
    "seen": [
@@ -569,15 +569,6 @@
       "WCH12_2026_10 6(b)"
      ],
      "checked": "machine"
-    },
-    {
-     "label": "Reagents and conditions to oxidise an alcohol with acidified dichromate",
-     "parts": [
-      "WCH12_2020_10 17(b)(i)",
-      "WCH12_2022_10 22(c)(i)",
-      "WCH12_2025_06 16(c)(i)"
-     ],
-     "concern": "WCH12_2022_10 22(c)(i) only asks for the reagents (not conditions), and for 2020_10 17(b)(i) and 2025_06 16(c)(i) the target product (aldehyde/distillation vs carboxylic acid or ketone/reflux) is not shown in the text"
     }
    ],
    "seen": [
@@ -613,7 +604,14 @@
     "WCH12_2026_10 6(a)",
     "WCH12_2026_10 6(b)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WCH12_2020_10 17(b)(i)",
+     "WCH12_2022_10 22(c)(i)",
+     "WCH12_2025_06 16(c)(i)"
+    ]
+   ]
   },
   "10.19": {
    "groups": [],
@@ -849,14 +847,6 @@
       "WCH12_2026_10 21(a)(iii)"
      ],
      "checked": "machine"
-    },
-    {
-     "label": "Why elimination gives two different alkenes",
-     "parts": [
-      "WCH12_2026_01 21(f)(iv)",
-      "WCH12_2026_10_A 14(d)(iii)"
-     ],
-     "concern": "WCH12_2026_10_A 14(d)(iii) asks why two structural isomers form, while WCH12_2026_01 21(f)(iv) asks why two alkenes form in (f)(ii) without showing the reactant; check whether 2026_01 21(f)(iv) is also structural isomers rather than E/Z stereoisomers"
     }
    ],
    "seen": [
@@ -918,6 +908,10 @@
     [
      "WCH12_2025_06 16(d)",
      "WCH12_2026_06 21"
+    ],
+    [
+     "WCH12_2026_01 21(f)(iv)",
+     "WCH12_2026_10_A 14(d)(iii)"
     ]
    ]
   },
@@ -933,16 +927,6 @@
       "WCH12_2025_06 14(c)(ii)"
      ],
      "checked": "machine"
-    },
-    {
-     "label": "Nucleophilic substitution mechanism of primary chloroalkane with hydroxide ions",
-     "parts": [
-      "WCH12_2021_10 20(b)",
-      "WCH12_2024_06 16(b)(ii)",
-      "WCH12_2025_01 19(c)(i)",
-      "WCH12_2026_01_A 21(b)"
-     ],
-     "concern": "WCH12_2025_01 19(c)(i) is 3 marks (vs 2 marks for the others) and compound X is only shown in an unextracted diagram; check whether X is a primary chloroalkane (SN2) or tertiary/secondary (SN1)"
     }
    ],
    "seen": [
@@ -972,7 +956,15 @@
     "WCH12_2026_10 21(b)(ii)",
     "WCH12_2026_10_A 14(c)(ii)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WCH12_2021_10 20(b)",
+     "WCH12_2024_06 16(b)(ii)",
+     "WCH12_2025_01 19(c)(i)",
+     "WCH12_2026_01_A 21(b)"
+    ]
+   ]
   },
   "3.10": {
    "groups": [],
