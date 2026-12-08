@@ -2,7 +2,7 @@
    others of its unit (shown on the paper page). See insights.ts. */
 import { PAPER_SUBJECTS } from '../../data/paperSubjects';
 import { papersForUnit, isPublished, seriesName, paperSlug, topicList } from './registry';
-import { vectors, cosine, clean, SAME, SIMILAR, type InsightCluster, type InsightTopic, type UnitInsights } from './insights';
+import { vectors, cosine, clean, SAME, SIMILAR, type InsightAsked, type InsightCluster, type InsightTopic, type UnitInsights } from './insights';
 import type { Paper, PartKind, Subject } from './types';
 
 const KIND_LIST: PartKind[] = ['mcq', 'short', 'calc', 'draw', 'extended'];
@@ -75,11 +75,114 @@ function repeats(subject: Subject, unit: string, papers: Paper[]): Found {
   return out;
 }
 
-function snip(text: string): string {
-  const t = clean(text);
-  if (t.length <= 160) return t;
-  const cut = t.slice(0, 160);
-  return `${cut.slice(0, cut.lastIndexOf(' ') > 100 ? cut.lastIndexOf(' ') : 160)}…`;
+function snip(text: string, n = 160): string {
+  const t = clean(text).replace(/^\s*\*?\s*(\([a-z]+\)\s*)+/, '').replace(/\s*\(\d+\)\s*$/, '');
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n);
+  return `${cut.slice(0, cut.lastIndexOf(' ') > n * 0.6 ? cut.lastIndexOf(' ') : n)}…`;
+}
+
+/** A part reused word for word, whatever its tags. */
+const VERBATIM = 0.9;
+
+/* ---- parts asked again in other words (the repeat audit) ---- */
+
+interface RepeatFile { unit: string; points: Record<string, { groups: { label: string; parts: string[] }[] }> }
+const REPEAT_FILES = import.meta.glob<RepeatFile>('/registry/*/repeats/*.json', { eager: true, import: 'default' });
+
+interface AskedPart { p: number; q: number; label: string; marks: number }
+interface AskedGroup { label: string; parts: AskedPart[] }
+const askedCache = new Map<string, { groups: AskedGroup[]; audited: boolean }>();
+
+/** The audit's groups of a unit, joined where a part was grouped under two spec points; only checked parts. */
+function askedGroups(subject: Subject, unit: string, papers: Paper[]): { groups: AskedGroup[]; audited: boolean } {
+  const key = `${subject}/${unit}`;
+  const hit = askedCache.get(key);
+  if (hit) return hit;
+  const file = REPEAT_FILES[`/registry/${subject}/repeats/${unit}.json`];
+  const where = new Map<string, AskedPart>();
+  papers.forEach((paper, p) => {
+    for (const q of paper.questions.filter(isPublished)) for (const x of q.parts)
+      where.set(`${paper.id} ${x.label}`, { p, q: q.number, label: x.label, marks: x.marks });
+  });
+  const keys: string[] = [];
+  const index = new Map<string, number>();
+  const parent: number[] = [];
+  const labels: { label: string; size: number }[] = [];
+  const id = (k: string) => {
+    if (!index.has(k)) { index.set(k, keys.length); keys.push(k); parent.push(parent.length); labels.push({ label: '', size: 0 }); }
+    return index.get(k)!;
+  };
+  // a part reused word for word joins its group even when tagged under another spec point (or starts one)
+  const texts: string[] = [];
+  const order: string[] = [];
+  papers.forEach((paper) => {
+    for (const q of paper.questions.filter(isPublished)) for (const x of q.parts) { order.push(`${paper.id} ${x.label}`); texts.push(x.text ?? ''); }
+  });
+  const vec = vectors(texts);
+  const holders = new Map<string, number[]>();
+  vec.forEach((v, i) => { if (v) for (const k of v.keys()) { if (!holders.has(k)) holders.set(k, []); holders.get(k)!.push(i); } });
+  const rare = Math.max(3, texts.length * 0.02);
+  const text: [number, number][] = [];
+  vec.forEach((a, i) => {
+    if (!a) return;
+    const cand = new Set<number>();
+    for (const k of a.keys()) { const h = holders.get(k)!; if (h.length <= rare) for (const j of h) if (j > i) cand.add(j); }
+    for (const j of cand) {
+      if (order[i].split(' ')[0] === order[j].split(' ')[0]) continue;
+      if (cosine(a, vec[j]!) >= VERBATIM) text.push([i, j]);
+    }
+  });
+  const named: [number, string, number][] = [];
+  for (const point of Object.values(file?.points ?? {})) for (const g of point.groups) {
+    const ids = g.parts.filter((k) => where.has(k)).map(id);
+    if (ids.length < 2) continue;
+    for (const i of ids.slice(1)) parent[find(parent, i)] = find(parent, ids[0]);
+    named.push([ids[0], g.label, ids.length]);
+  }
+  // join by words only where that keeps one part per paper in the group
+  const papersIn = new Map<number, Set<number>>();
+  const ps = (r: number) => {
+    if (!papersIn.has(r)) papersIn.set(r, new Set(keys.map((k, i) => [k, i] as const).filter(([, i]) => find(parent, i) === r).map(([k]) => where.get(k)!.p)));
+    return papersIn.get(r)!;
+  };
+  for (const [i, j] of text) {
+    const a = find(parent, id(order[i])), b = find(parent, id(order[j]));
+    if (a === b) continue;
+    const pa = ps(a), pb = ps(b);
+    if ([...pa].some((x) => pb.has(x))) continue;
+    parent[b] = a;
+    for (const x of pb) pa.add(x);
+    papersIn.delete(b);
+  }
+  const textOf = new Map(order.map((k, i) => [k, texts[i]]));
+  const by = new Map<number, number[]>();
+  keys.forEach((_, i) => { const r = find(parent, i); if (!by.has(r)) by.set(r, []); by.get(r)!.push(i); });
+  // a joined group keeps the label of its biggest original group
+  const label = new Map<number, [string, number]>();
+  for (const [i, l, n] of named) { const r = find(parent, i); if (!label.has(r) || label.get(r)![1] < n) label.set(r, [l, n]); }
+  const groups: AskedGroup[] = [...by.entries()].filter(([, xs]) => xs.length > 1)
+    // two parts of one paper joined through others: something generic joined them, so trust none of it
+    .filter(([, xs]) => new Set(xs.map((i) => where.get(keys[i])!.p)).size === xs.length)
+    .map(([r, xs]) => {
+      const parts = xs.map((i) => where.get(keys[i])!).sort((a, b) => a.p - b.p || a.q - b.q);
+      return { label: label.get(r)?.[0] ?? snip(textOf.get(keys[xs.sort((a, b) => where.get(keys[a])!.p - where.get(keys[b])!.p)[0]]) ?? '', 90), parts };
+    });
+  groups.sort((a, b) => b.parts.length - a.parts.length || b.parts[b.parts.length - 1].p - a.parts[a.parts.length - 1].p);
+  // every spec point with parts from two papers or more (as the audit's todo counts them) has been recorded
+  const need = new Set<string>();
+  const seenIn = new Map<string, Set<number>>();
+  papers.forEach((paper, p) => {
+    for (const q of paper.questions.filter(isPublished)) for (const x of q.parts) if (x.topics[0]) {
+      if (!seenIn.has(x.topics[0])) seenIn.set(x.topics[0], new Set());
+      seenIn.get(x.topics[0])!.add(p);
+    }
+  });
+  for (const [t, s] of seenIn) if (s.size > 1) need.add(t);
+  const audited = !!file && [...need].every((t) => t in file.points);
+  const out = { groups, audited };
+  askedCache.set(key, out);
+  return out;
 }
 
 /* ---- a unit's insights ---- */
@@ -139,6 +242,12 @@ export function unitInsights(subject: Subject, unit: string): UnitInsights {
     topics,
     kinds,
     clusters: repeats(subject, unit, papers).clusters,
+    ...(() => {
+      const a = askedGroups(subject, unit, papers);
+      return { audited: a.audited, asked: a.groups.filter((g) => new Set(g.parts.map((x) => papers[x.p].series)).size > 1)
+        .map((g): InsightAsked => ({ label: g.label,
+        parts: g.parts.map((x) => ({ p: x.p, n: x.q, l: x.label, m: x.marks })) })) };
+    })(),
   };
 }
 
@@ -152,18 +261,35 @@ export function insightUnits(subject: Subject) {
 /** For the paper page: by question number, the other papers of its unit with the same or a similar question. */
 export interface SeenElsewhere { slug: string; name: string; series: string; n: number; same: boolean; here?: true }
 
+/* Counts are of exam series, not papers: a series' main and A papers are sat by different students (and a few A
+   papers are near copies of the main one), so a question on both is one sitting, not two. */
+const seriesCount = (xs: { series: string }[]) => new Set(xs.map((x) => x.series)).size;
+
 export interface SeenInfo {
-  same: number;            // papers with this very question, counting this one
-  alike: number;           // papers with this question or one built the same way, counting this one
+  same: number;            // series with this very question, counting this one
+  alike: number;           // series with this question or one built the same way, counting this one
   from: string;            // the first and last series it was set in: 'Jan 2021', 'Jun 2026'
   to: string;
   all: SeenElsewhere[];    // every appearance, oldest first, this one marked `here`
 }
 
-export function seenElsewhere(p: Paper): Map<number, SeenInfo> {
+export interface AskedAgain {
+  label: string;           // what is asked
+  times: number;           // series that have asked it, counting this one
+  from: string;
+  to: string;
+  all: (SeenElsewhere & { part: string })[];   // oldest first, this part marked `here`
+}
+
+export interface PaperRepeats {
+  questions: Map<number, SeenInfo>;      // whole questions set again (matched by their words)
+  parts: Map<string, AskedAgain>;        // by part label: parts asked again, in any words (the repeat audit)
+}
+
+export function seenElsewhere(p: Paper): PaperRepeats {
   const papers = unitPapers(p.subject, p.unit);
   const me = papers.findIndex((x) => x.id === p.id);
-  const out = new Map<number, SeenInfo>();
+  const out: PaperRepeats = { questions: new Map(), parts: new Map() };
   if (me < 0) return out;
   const year = (x: Paper) => seriesName(x, true).replace(/ \(.*\)$/, '');
   for (const c of repeats(p.subject, p.unit, papers).clusters) {
@@ -172,9 +298,24 @@ export function seenElsewhere(p: Paper): Map<number, SeenInfo> {
         slug: paperSlug(papers[x.p]), name: `${papers[x.p].unit} ${seriesName(papers[x.p], true)}`, series: papers[x.p].series,
         n: x.n, same: c.level === 'same' || x.g === q.g, ...(x.p === me ? { here: true as const } : {}),
       }));
-      out.set(q.n, { same: all.filter((x) => x.same).length, alike: all.length,
+      out.questions.set(q.n, { same: seriesCount(all.filter((x) => x.same)), alike: seriesCount(all),
         from: year(papers[c.qs[0].p]), to: year(papers[c.qs[c.qs.length - 1].p]), all });
     }
+  }
+  for (const g of askedGroups(p.subject, p.unit, papers).groups) {
+    const mine = g.parts.find((x) => x.p === me);
+    if (!mine) continue;
+    // already said by the question's own note: the whole question was set again in those same papers
+    const whole = out.questions.get(mine.q);
+    const covered = whole && g.parts.every((x) => x.p === me || whole.all.some((o) => o.same && o.slug === paperSlug(papers[x.p]) && o.n === x.q));
+    if (covered) continue;
+    const times = seriesCount(g.parts.map((x) => papers[x.p]));
+    if (times < 2) continue;
+    out.parts.set(mine.label, {
+      label: g.label, times, from: year(papers[g.parts[0].p]), to: year(papers[g.parts[g.parts.length - 1].p]),
+      all: g.parts.map((x) => ({ slug: paperSlug(papers[x.p]), name: `${papers[x.p].unit} ${seriesName(papers[x.p], true)}`,
+        series: papers[x.p].series, n: x.q, part: x.label, same: true, ...(x.p === me ? { here: true as const } : {}) })),
+    });
   }
   return out;
 }

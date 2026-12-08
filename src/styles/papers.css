@@ -54,6 +54,9 @@
 .seen-in .seen-list a:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
 .seen-in a small{font-weight:500;color:var(--muted)}
 .seen-in .seen-list a.more{background:none;color:var(--accent)}
+.seen-twin{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.seen-twin a{color:var(--accent);font-weight:600;text-decoration:none}
+.seen-in.part-seen{margin:2px 0 10px;padding:6px 10px;font-size:12.5px}
 .qcard .topics{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
 
 /* The crops are greyscale scans of the printed page: shown at print size, never wider than the card. */

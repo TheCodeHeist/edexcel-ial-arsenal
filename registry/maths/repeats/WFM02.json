@@ -1,0 +1,824 @@
+{
+ "unit": "WFM02",
+ "points": {
+  "FP1.1.1": {
+   "groups": [
+    {
+     "label": "Express a complex number in modulus-argument form r(cos θ + i sin θ)",
+     "parts": [
+      "WFM02_2020_10 4(a)",
+      "WFM02_2022_01 1(a)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 4(a)",
+    "WFM02_2022_01 1(a)",
+    "WFM02_2024_01 2(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.1.1": {
+   "groups": [
+    {
+     "label": "Solve a rational modulus inequality using the factored quartic from part (a)",
+     "parts": [
+      "WFM02_2023_06 3(b)",
+      "WFM02_2026_06 3(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 3",
+    "WFM02_2021_01 3",
+    "WFM02_2021_06 5",
+    "WFM02_2021_10 2",
+    "WFM02_2022_01 3(b)",
+    "WFM02_2022_06 2(a)",
+    "WFM02_2022_06 2(b)",
+    "WFM02_2023_01 5",
+    "WFM02_2023_06 3(a)",
+    "WFM02_2023_06 3(b)",
+    "WFM02_2024_01 1",
+    "WFM02_2024_06 5",
+    "WFM02_2025_01 2(b)",
+    "WFM02_2025_01 2(c)",
+    "WFM02_2025_06 8(a)",
+    "WFM02_2025_06 8(b)",
+    "WFM02_2025_06_A 1(b)",
+    "WFM02_2026_01 5",
+    "WFM02_2026_01_A 2",
+    "WFM02_2026_06 3(a)",
+    "WFM02_2026_06 3(b)",
+    "WFM02_2026_06_A 1"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.2.1": {
+   "groups": [
+    {
+     "label": "Use the method of differences to sum a rational series",
+     "parts": [
+      "WFM02_2020_10 2(b)",
+      "WFM02_2021_01 2(b)",
+      "WFM02_2021_06 1(b)",
+      "WFM02_2022_06 1(b)",
+      "WFM02_2023_01 2(b)",
+      "WFM02_2023_06 1(b)",
+      "WFM02_2024_06 3(b)",
+      "WFM02_2025_01 4(b)",
+      "WFM02_2025_06 5(b)",
+      "WFM02_2026_01 1(b)",
+      "WFM02_2026_01_A 4(b)"
+     ]
+    },
+    {
+     "label": "Use the method of differences result to evaluate a truncated sum",
+     "parts": [
+      "WFM02_2020_10 2(c)",
+      "WFM02_2023_06 1(c)",
+      "WFM02_2024_06 3(c)",
+      "WFM02_2026_06_A 2(c)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 2(b)",
+    "WFM02_2020_10 2(c)",
+    "WFM02_2021_01 2(b)",
+    "WFM02_2021_06 1(b)",
+    "WFM02_2021_10 9(b)",
+    "WFM02_2022_01 6(c)",
+    "WFM02_2022_01 6(d)",
+    "WFM02_2022_06 1(b)",
+    "WFM02_2023_01 2(b)",
+    "WFM02_2023_06 1(b)",
+    "WFM02_2023_06 1(c)",
+    "WFM02_2024_01 3(b)",
+    "WFM02_2024_01 3(c)",
+    "WFM02_2024_06 3(b)",
+    "WFM02_2024_06 3(c)",
+    "WFM02_2025_01 4(b)",
+    "WFM02_2025_06 5(b)",
+    "WFM02_2025_06 5(c)",
+    "WFM02_2025_06_A 5(b)",
+    "WFM02_2025_06_A 5(c)",
+    "WFM02_2026_01 1(b)",
+    "WFM02_2026_01_A 4(b)",
+    "WFM02_2026_06 5(c)",
+    "WFM02_2026_06_A 2(b)",
+    "WFM02_2026_06_A 2(c)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.3.1": {
+   "groups": [],
+   "seen": [
+    "WFM02_2021_01 8(a)",
+    "WFM02_2025_06 1(a)",
+    "WFM02_2026_06 1(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.3.2": {
+   "groups": [
+    {
+     "label": "Solve z^n = w in polar or exponential form using De Moivre",
+     "parts": [
+      "WFM02_2020_10 4(b)",
+      "WFM02_2021_10 1",
+      "WFM02_2022_01 1(b)",
+      "WFM02_2025_06 1(b)",
+      "WFM02_2026_01_A 1"
+     ]
+    },
+    {
+     "label": "Express trig powers in terms of multiple angles using z ± 1/z",
+     "parts": [
+      "WFM02_2021_01 8(b)",
+      "WFM02_2025_06_A 8(b)",
+      "WFM02_2026_01 7(a)",
+      "WFM02_2026_01_A 7(c)",
+      "WFM02_2026_06_A 6(b)"
+     ]
+    },
+    {
+     "label": "Express cos nθ or sin nθ in powers of cos θ or sin θ via De Moivre",
+     "parts": [
+      "WFM02_2022_06 8(a)",
+      "WFM02_2023_01 7(a)",
+      "WFM02_2024_06 9(a)",
+      "WFM02_2025_06 9(a)"
+     ]
+    },
+    {
+     "label": "Solve a polynomial equation using a De Moivre multiple-angle identity",
+     "parts": [
+      "WFM02_2021_06 7(b)",
+      "WFM02_2022_06 8(b)",
+      "WFM02_2024_06 9(b)",
+      "WFM02_2025_01 7(c)"
+     ]
+    },
+    {
+     "label": "Evaluate a definite trig-power integral using a De Moivre identity",
+     "parts": [
+      "WFM02_2021_01 8(d)",
+      "WFM02_2022_06 8(c)",
+      "WFM02_2026_01_A 7(d)",
+      "WFM02_2026_06_A 6(c)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 4(b)",
+    "WFM02_2021_01 8(b)",
+    "WFM02_2021_01 8(c)",
+    "WFM02_2021_01 8(d)",
+    "WFM02_2021_06 7(a)",
+    "WFM02_2021_06 7(b)",
+    "WFM02_2021_10 1",
+    "WFM02_2022_01 1(b)",
+    "WFM02_2022_06 8(a)",
+    "WFM02_2022_06 8(b)",
+    "WFM02_2022_06 8(c)",
+    "WFM02_2023_01 7(a)",
+    "WFM02_2023_01 7(b)",
+    "WFM02_2023_06 2(a)",
+    "WFM02_2024_01 2(b)",
+    "WFM02_2024_01 2(c)",
+    "WFM02_2024_06 9(a)",
+    "WFM02_2024_06 9(b)",
+    "WFM02_2025_01 7(a)",
+    "WFM02_2025_01 7(b)",
+    "WFM02_2025_01 7(c)",
+    "WFM02_2025_06 1(b)",
+    "WFM02_2025_06 9(a)",
+    "WFM02_2025_06 9(b)",
+    "WFM02_2025_06_A 8(a)",
+    "WFM02_2025_06_A 8(b)",
+    "WFM02_2025_06_A 8(c)",
+    "WFM02_2026_01 7(a)",
+    "WFM02_2026_01 7(c)",
+    "WFM02_2026_01_A 1",
+    "WFM02_2026_01_A 7(b)",
+    "WFM02_2026_01_A 7(c)",
+    "WFM02_2026_01_A 7(d)",
+    "WFM02_2026_06 1(b)",
+    "WFM02_2026_06_A 6(a)",
+    "WFM02_2026_06_A 6(b)",
+    "WFM02_2026_06_A 6(c)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.3.3": {
+   "groups": [],
+   "seen": [
+    "WFM02_2021_10 6(a)",
+    "WFM02_2021_10 6(b)",
+    "WFM02_2023_01 6(a)",
+    "WFM02_2023_06 2(b)",
+    "WFM02_2023_06 2(c)",
+    "WFM02_2024_06 1(a)",
+    "WFM02_2024_06 1(b)",
+    "WFM02_2025_06 3(a)",
+    "WFM02_2025_06_A 4(a)",
+    "WFM02_2025_06_A 4(b)",
+    "WFM02_2025_06_A 4(c)",
+    "WFM02_2026_06 8(b)",
+    "WFM02_2026_06 8(d)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.3.4": {
+   "groups": [
+    {
+     "label": "Map a circle |z| = r under a Möbius transformation and find centre and radius",
+     "parts": [
+      "WFM02_2020_10 5",
+      "WFM02_2022_06 3"
+     ]
+    },
+    {
+     "label": "Map a coordinate axis under a Möbius transformation and find centre and radius",
+     "parts": [
+      "WFM02_2022_01 7(b)",
+      "WFM02_2024_06 6"
+     ]
+    },
+    {
+     "label": "Map a straight-line locus under a Möbius transformation to a line equation",
+     "parts": [
+      "WFM02_2021_10 3",
+      "WFM02_2025_06 3(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 5",
+    "WFM02_2021_01 1",
+    "WFM02_2021_06 2(ii)",
+    "WFM02_2021_10 3",
+    "WFM02_2022_01 7(a)",
+    "WFM02_2022_01 7(b)",
+    "WFM02_2022_06 3",
+    "WFM02_2023_01 6(b)",
+    "WFM02_2023_06 5(a)",
+    "WFM02_2024_01 7(a)",
+    "WFM02_2024_01 7(b)",
+    "WFM02_2024_06 6",
+    "WFM02_2025_01 8(a)",
+    "WFM02_2025_01 8(b)",
+    "WFM02_2025_01 8(c)",
+    "WFM02_2025_06 3(b)",
+    "WFM02_2026_01 6",
+    "WFM02_2026_06 8(c)",
+    "WFM02_2026_06_A 5(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.4.2": {
+   "groups": [
+    {
+     "label": "Find the general solution of a 1st order DE via integrating factor",
+     "parts": [
+      "WFM02_2020_10 6",
+      "WFM02_2021_10 4(a)",
+      "WFM02_2022_06 4(a)",
+      "WFM02_2026_01_A 3(a)",
+      "WFM02_2026_06 4(a)"
+     ]
+    },
+    {
+     "label": "Solve the transformed 1st order DE (II) via integrating factor",
+     "parts": [
+      "WFM02_2021_01 4(b)",
+      "WFM02_2023_01 3(b)",
+      "WFM02_2026_01 3(b)"
+     ]
+    },
+    {
+     "label": "Solve the transformed 1st order DE (II) and express y² = f(x)",
+     "parts": [
+      "WFM02_2021_06 8(b)",
+      "WFM02_2023_06 7(b)",
+      "WFM02_2024_01 8(c)",
+      "WFM02_2024_06 4(b)",
+      "WFM02_2025_06 6(b)"
+     ]
+    },
+    {
+     "label": "Find the particular solution of a 1st order DE from initial conditions",
+     "parts": [
+      "WFM02_2021_10 4(b)",
+      "WFM02_2022_06 4(b)",
+      "WFM02_2026_01_A 3(b)",
+      "WFM02_2026_06 4(b)",
+      "WFM02_2026_06_A 7(c)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 6",
+    "WFM02_2021_01 4(b)",
+    "WFM02_2021_06 8(b)",
+    "WFM02_2021_10 4(a)",
+    "WFM02_2021_10 4(b)",
+    "WFM02_2022_06 4(a)",
+    "WFM02_2022_06 4(b)",
+    "WFM02_2023_01 3(b)",
+    "WFM02_2023_06 7(b)",
+    "WFM02_2024_01 8(c)",
+    "WFM02_2024_06 4(b)",
+    "WFM02_2025_01 1(a)",
+    "WFM02_2025_01 1(b)",
+    "WFM02_2025_06 6(b)",
+    "WFM02_2025_06_A 2(a)",
+    "WFM02_2025_06_A 2(b)",
+    "WFM02_2026_01 3(b)",
+    "WFM02_2026_01_A 3(a)",
+    "WFM02_2026_01_A 3(b)",
+    "WFM02_2026_06 4(a)",
+    "WFM02_2026_06 4(b)",
+    "WFM02_2026_06_A 7(a)",
+    "WFM02_2026_06_A 7(b)",
+    "WFM02_2026_06_A 7(c)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.4.3": {
+   "groups": [
+    {
+     "label": "Show that a substitution transforms a 1st order DE into another",
+     "parts": [
+      "WFM02_2021_01 4(a)",
+      "WFM02_2021_06 8(a)",
+      "WFM02_2022_01 8(a)",
+      "WFM02_2023_01 3(a)",
+      "WFM02_2023_06 7(a)",
+      "WFM02_2024_01 8(b)",
+      "WFM02_2024_06 4(a)",
+      "WFM02_2025_06 6(a)",
+      "WFM02_2026_01 3(a)"
+     ]
+    },
+    {
+     "label": "Substitute back to write the general solution of a 1st order DE",
+     "parts": [
+      "WFM02_2021_01 4(c)",
+      "WFM02_2022_01 8(c)"
+     ]
+    },
+    {
+     "label": "Find the particular solution of a substituted 1st order DE",
+     "parts": [
+      "WFM02_2023_01 3(c)",
+      "WFM02_2026_01 3(c)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2021_01 4(a)",
+    "WFM02_2021_01 4(c)",
+    "WFM02_2021_06 8(a)",
+    "WFM02_2022_01 8(a)",
+    "WFM02_2022_01 8(c)",
+    "WFM02_2023_01 3(a)",
+    "WFM02_2023_01 3(c)",
+    "WFM02_2023_06 7(a)",
+    "WFM02_2024_01 8(b)",
+    "WFM02_2024_06 4(a)",
+    "WFM02_2025_06 6(a)",
+    "WFM02_2025_06 6(c)",
+    "WFM02_2026_01 3(a)",
+    "WFM02_2026_01 3(c)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.5.1": {
+   "groups": [
+    {
+     "label": "Find the general solution of a 2nd order linear DE",
+     "parts": [
+      "WFM02_2021_01 6(a)",
+      "WFM02_2021_06 6(a)",
+      "WFM02_2022_01 2",
+      "WFM02_2023_06 4(a)",
+      "WFM02_2024_01 6(a)",
+      "WFM02_2025_01 6(a)",
+      "WFM02_2026_01_A 6(a)",
+      "WFM02_2026_06_A 4(a)"
+     ]
+    },
+    {
+     "label": "Solve the transformed 2nd order linear DE (II) for its general solution",
+     "parts": [
+      "WFM02_2020_10 8(b)",
+      "WFM02_2021_10 7(b)",
+      "WFM02_2023_01 9(c)",
+      "WFM02_2024_06 8(c)",
+      "WFM02_2026_01 8(c)"
+     ]
+    },
+    {
+     "label": "Find the particular solution of a 2nd order DE from initial conditions",
+     "parts": [
+      "WFM02_2021_01 6(b)",
+      "WFM02_2021_06 6(b)",
+      "WFM02_2023_06 4(b)",
+      "WFM02_2024_01 6(b)",
+      "WFM02_2025_01 6(b)",
+      "WFM02_2025_06 4(c)",
+      "WFM02_2026_01_A 6(b)",
+      "WFM02_2026_06_A 4(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 8(b)",
+    "WFM02_2021_01 6(a)",
+    "WFM02_2021_01 6(b)",
+    "WFM02_2021_06 6(a)",
+    "WFM02_2021_06 6(b)",
+    "WFM02_2021_10 7(b)",
+    "WFM02_2022_01 2",
+    "WFM02_2023_01 9(c)",
+    "WFM02_2023_06 4(a)",
+    "WFM02_2023_06 4(b)",
+    "WFM02_2023_06 4(c)",
+    "WFM02_2024_01 6(a)",
+    "WFM02_2024_01 6(b)",
+    "WFM02_2024_01 6(c)",
+    "WFM02_2024_06 8(c)",
+    "WFM02_2025_01 6(a)",
+    "WFM02_2025_01 6(b)",
+    "WFM02_2025_06 4(a)",
+    "WFM02_2025_06 4(b)",
+    "WFM02_2025_06 4(c)",
+    "WFM02_2025_06_A 7(b)",
+    "WFM02_2025_06_A 7(c)",
+    "WFM02_2026_01 8(c)",
+    "WFM02_2026_01_A 6(a)",
+    "WFM02_2026_01_A 6(b)",
+    "WFM02_2026_06 7(b)",
+    "WFM02_2026_06 7(c)",
+    "WFM02_2026_06_A 4(a)",
+    "WFM02_2026_06_A 4(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.5.2": {
+   "groups": [
+    {
+     "label": "Show that a substitution transforms a 2nd order DE into another",
+     "parts": [
+      "WFM02_2020_10 8(a)",
+      "WFM02_2021_10 7(a)",
+      "WFM02_2022_06 7(a)",
+      "WFM02_2025_06_A 7(a)",
+      "WFM02_2026_06 7(a)"
+     ]
+    },
+    {
+     "label": "Substitute the derivatives from (a) to transform a 2nd order DE",
+     "parts": [
+      "WFM02_2023_01 9(b)",
+      "WFM02_2024_06 8(b)",
+      "WFM02_2026_01 8(b)"
+     ]
+    },
+    {
+     "label": "Express d²y/dx² in terms of a substituted variable",
+     "parts": [
+      "WFM02_2024_06 8(a)",
+      "WFM02_2026_01 8(a)"
+     ]
+    },
+    {
+     "label": "Substitute back to state the general solution of a 2nd order DE",
+     "parts": [
+      "WFM02_2020_10 8(c)",
+      "WFM02_2021_10 7(c)",
+      "WFM02_2023_01 9(d)",
+      "WFM02_2024_06 8(d)",
+      "WFM02_2026_01 8(d)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 8(a)",
+    "WFM02_2020_10 8(c)",
+    "WFM02_2021_10 7(a)",
+    "WFM02_2021_10 7(c)",
+    "WFM02_2022_06 7(a)",
+    "WFM02_2022_06 7(b)",
+    "WFM02_2023_01 9(a)",
+    "WFM02_2023_01 9(b)",
+    "WFM02_2023_01 9(d)",
+    "WFM02_2024_06 8(a)",
+    "WFM02_2024_06 8(b)",
+    "WFM02_2024_06 8(d)",
+    "WFM02_2025_06_A 7(a)",
+    "WFM02_2026_01 8(a)",
+    "WFM02_2026_01 8(b)",
+    "WFM02_2026_01 8(d)",
+    "WFM02_2026_06 7(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.6.1": {
+   "groups": [
+    {
+     "label": "Differentiate a DE to express d³y/dx³ in terms of lower derivatives",
+     "parts": [
+      "WFM02_2020_10 1(a)",
+      "WFM02_2021_01 5(a)",
+      "WFM02_2021_06 4(a)",
+      "WFM02_2022_06 5(a)",
+      "WFM02_2024_06 2(a)",
+      "WFM02_2026_01_A 5(a)"
+     ]
+    },
+    {
+     "label": "Differentiate a DE to express d⁴y/dx⁴ in terms of lower derivatives",
+     "parts": [
+      "WFM02_2023_01 4(a)",
+      "WFM02_2026_01 4(a)"
+     ]
+    },
+    {
+     "label": "Find d³y/dx³ of a trig function in terms of sec x and tan x",
+     "parts": [
+      "WFM02_2021_10 5(a)",
+      "WFM02_2023_06 6(a)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 1(a)",
+    "WFM02_2020_10 1(b)",
+    "WFM02_2021_01 5(a)",
+    "WFM02_2021_06 4(a)",
+    "WFM02_2021_10 5(a)",
+    "WFM02_2022_06 5(a)",
+    "WFM02_2023_01 1(a)",
+    "WFM02_2023_01 4(a)",
+    "WFM02_2023_06 6(a)",
+    "WFM02_2024_06 2(a)",
+    "WFM02_2024_06 7(a)",
+    "WFM02_2025_01 3(a)",
+    "WFM02_2025_06_A 3(a)",
+    "WFM02_2026_01 2(a)",
+    "WFM02_2026_01 4(a)",
+    "WFM02_2026_01_A 5(a)",
+    "WFM02_2026_06_A 3(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.6.2": {
+   "groups": [
+    {
+     "label": "Find a Maclaurin series solution of a DE up to x³",
+     "parts": [
+      "WFM02_2021_06 4(b)",
+      "WFM02_2022_06 5(b)"
+     ]
+    },
+    {
+     "label": "Find the Maclaurin series of a function up to x³ using its 3rd derivative",
+     "parts": [
+      "WFM02_2023_01 1(b)",
+      "WFM02_2025_06_A 3(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 1(c)",
+    "WFM02_2021_06 4(b)",
+    "WFM02_2022_06 5(b)",
+    "WFM02_2023_01 1(b)",
+    "WFM02_2023_01 1(c)",
+    "WFM02_2023_01 1(d)",
+    "WFM02_2024_06 7(b)",
+    "WFM02_2025_06_A 3(b)",
+    "WFM02_2025_06_A 3(c)",
+    "WFM02_2026_01 2(b)",
+    "WFM02_2026_01 2(c)",
+    "WFM02_2026_06 2(i)(b)",
+    "WFM02_2026_06_A 3(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.6.3": {
+   "groups": [
+    {
+     "label": "Find the Taylor series of a trig function about π/3 up to (x - π/3)³",
+     "parts": [
+      "WFM02_2021_10 5(b)",
+      "WFM02_2023_06 6(b)"
+     ]
+    },
+    {
+     "label": "Find a Taylor series solution of a DE up to (x - a)³",
+     "parts": [
+      "WFM02_2025_06 2",
+      "WFM02_2026_06 2(ii)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2021_10 5(b)",
+    "WFM02_2022_01 5(b)",
+    "WFM02_2023_06 6(b)",
+    "WFM02_2023_06 6(c)",
+    "WFM02_2024_01 4(a)",
+    "WFM02_2024_01 4(b)",
+    "WFM02_2024_06 2(b)",
+    "WFM02_2025_01 3(b)",
+    "WFM02_2025_06 2",
+    "WFM02_2026_01 4(b)",
+    "WFM02_2026_06 2(ii)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.6.4": {
+   "groups": [
+    {
+     "label": "Find a Maclaurin series solution for y up to x³ from a DE",
+     "parts": [
+      "WFM02_2021_01 5(b)",
+      "WFM02_2026_01_A 5(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2021_01 5(b)",
+    "WFM02_2023_01 4(b)",
+    "WFM02_2026_01_A 5(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.7.1": {
+   "groups": [],
+   "seen": [
+    "WFM02_2020_10 7(a)",
+    "WFM02_2021_01 7(a)",
+    "WFM02_2021_01 7(b)",
+    "WFM02_2021_06 3(a)",
+    "WFM02_2021_10 8(a)",
+    "WFM02_2022_01 4(a)",
+    "WFM02_2022_06 6(a)",
+    "WFM02_2023_01 8(a)",
+    "WFM02_2023_06 8(a)",
+    "WFM02_2023_06 8(b)",
+    "WFM02_2024_06 10(a)",
+    "WFM02_2025_01 5(a)",
+    "WFM02_2025_06 7(a)",
+    "WFM02_2025_06_A 6(a)",
+    "WFM02_2026_01 9(a)",
+    "WFM02_2026_01_A 8(a)",
+    "WFM02_2026_06 6(b)",
+    "WFM02_2026_06_A 8(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "FP2.7.2": {
+   "groups": [
+    {
+     "label": "Find the polar area bounded by a curve, the initial line, and a ray OP",
+     "parts": [
+      "WFM02_2021_06 3(b)",
+      "WFM02_2024_01 5",
+      "WFM02_2025_01 5(b)"
+     ]
+    },
+    {
+     "label": "Find the polar area enclosed between two polar curves",
+     "parts": [
+      "WFM02_2022_01 4(b)",
+      "WFM02_2025_06 7(b)",
+      "WFM02_2025_06_A 6(b)",
+      "WFM02_2026_01 9(b)",
+      "WFM02_2026_01_A 8(b)"
+     ]
+    },
+    {
+     "label": "Find the polar area bounded by a curve and a chord AB",
+     "parts": [
+      "WFM02_2020_10 7(b)",
+      "WFM02_2022_06 6(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 7(b)",
+    "WFM02_2021_01 7(c)",
+    "WFM02_2021_06 3(b)",
+    "WFM02_2021_10 8(b)",
+    "WFM02_2022_01 4(b)",
+    "WFM02_2022_06 6(b)",
+    "WFM02_2023_01 8(b)",
+    "WFM02_2023_06 8(c)",
+    "WFM02_2024_01 5",
+    "WFM02_2024_06 10(b)",
+    "WFM02_2025_01 5(b)",
+    "WFM02_2025_06 7(b)",
+    "WFM02_2025_06_A 6(b)",
+    "WFM02_2026_01 9(b)",
+    "WFM02_2026_01_A 8(b)",
+    "WFM02_2026_06 6(a)",
+    "WFM02_2026_06_A 8(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "P1.1.10": {
+   "groups": [],
+   "seen": [
+    "WFM02_2021_10 9(a)",
+    "WFM02_2026_01_A 7(a)",
+    "WFM02_2026_06 5(d)"
+   ],
+   "date": "2026-12-08"
+  },
+  "P1.1.2": {
+   "groups": [],
+   "seen": [
+    "WFM02_2023_06 1(a)",
+    "WFM02_2024_01 3(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "P1.1.6": {
+   "groups": [],
+   "seen": [
+    "WFM02_2022_01 3(a)",
+    "WFM02_2025_01 2(a)",
+    "WFM02_2025_06_A 1(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "P2.3.1": {
+   "groups": [],
+   "seen": [
+    "WFM02_2023_06 5(b)",
+    "WFM02_2026_06_A 5(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "P3.1.1": {
+   "groups": [],
+   "seen": [
+    "WFM02_2021_01 2(a)",
+    "WFM02_2022_01 6(b)",
+    "WFM02_2025_06_A 5(a)",
+    "WFM02_2026_06 5(b)",
+    "WFM02_2026_06_A 2(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "P3.2.1": {
+   "groups": [],
+   "seen": [
+    "WFM02_2022_01 6(a)",
+    "WFM02_2024_01 8(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "P3.4.2": {
+   "groups": [],
+   "seen": [
+    "WFM02_2022_01 5(a)",
+    "WFM02_2026_06 2(i)(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "P4.2.1": {
+   "groups": [
+    {
+     "label": "Express a rational function with three linear factors in partial fractions",
+     "parts": [
+      "WFM02_2020_10 2(a)",
+      "WFM02_2021_06 1(a)",
+      "WFM02_2023_01 2(a)",
+      "WFM02_2025_01 4(a)",
+      "WFM02_2025_06 5(a)",
+      "WFM02_2026_01_A 4(a)"
+     ]
+    }
+   ],
+   "seen": [
+    "WFM02_2020_10 2(a)",
+    "WFM02_2021_06 1(a)",
+    "WFM02_2022_06 1(a)",
+    "WFM02_2023_01 2(a)",
+    "WFM02_2024_06 3(a)",
+    "WFM02_2025_01 4(a)",
+    "WFM02_2025_06 5(a)",
+    "WFM02_2026_01 1(a)",
+    "WFM02_2026_01_A 4(a)",
+    "WFM02_2026_06 5(a)"
+   ],
+   "date": "2026-12-08"
+  }
+ }
+}

@@ -1,0 +1,796 @@
+{
+ "unit": "WDM11",
+ "points": {
+  "D1.1.1": {
+   "groups": [],
+   "seen": [
+    "WDM11_2023_06 3(a)",
+    "WDM11_2023_06 3(b)",
+    "WDM11_2025_01 3(a)",
+    "WDM11_2025_01 3(b)",
+    "WDM11_2026_06 2(a)",
+    "WDM11_2026_06 2(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.1.2": {
+   "groups": [
+    {
+     "label": "Calculate a lower bound for bin packing",
+     "parts": [
+      "WDM11_2022_01 1(a)",
+      "WDM11_2025_06 1(a)",
+      "WDM11_2026_01_A 1(a)",
+      "WDM11_2026_06 1(a)"
+     ]
+    },
+    {
+     "label": "Apply the first-fit bin packing algorithm",
+     "parts": [
+      "WDM11_2022_01 1(b)",
+      "WDM11_2023_01 3(a)",
+      "WDM11_2024_06 1(a)",
+      "WDM11_2025_01 1(a)",
+      "WDM11_2025_06 1(b)",
+      "WDM11_2026_01_A 1(b)",
+      "WDM11_2026_06 1(b)"
+     ]
+    },
+    {
+     "label": "Apply the first-fit decreasing bin packing algorithm",
+     "parts": [
+      "WDM11_2023_01 3(d)",
+      "WDM11_2023_06 2(c)",
+      "WDM11_2024_06 1(c)",
+      "WDM11_2025_01 1(c)",
+      "WDM11_2026_01_A 1(d)",
+      "WDM11_2026_06 1(d)"
+     ]
+    },
+    {
+     "label": "Use quick sort to sort a list, identifying pivots",
+     "parts": [
+      "WDM11_2022_01 1(c)",
+      "WDM11_2023_01 3(c)",
+      "WDM11_2024_01 6(b)",
+      "WDM11_2024_06 1(b)",
+      "WDM11_2025_01 1(b)",
+      "WDM11_2025_06 3(i)(a)",
+      "WDM11_2026_01_A 1(c)"
+     ]
+    },
+    {
+     "label": "Use bubble sort to sort a list, showing each pass",
+     "parts": [
+      "WDM11_2023_06 2(b)",
+      "WDM11_2026_06 1(c)",
+      "WDM11_2026_06_A 1(a)"
+     ]
+    },
+    {
+     "label": "Use binary search to locate an item in a sorted list",
+     "parts": [
+      "WDM11_2022_01 1(d)",
+      "WDM11_2024_06 1(e)",
+      "WDM11_2025_06 3(i)(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 1(a)",
+    "WDM11_2022_01 1(b)",
+    "WDM11_2022_01 1(c)",
+    "WDM11_2022_01 1(d)",
+    "WDM11_2023_01 3(a)",
+    "WDM11_2023_01 3(b)",
+    "WDM11_2023_01 3(c)",
+    "WDM11_2023_01 3(d)",
+    "WDM11_2023_06 2(a)",
+    "WDM11_2023_06 2(b)",
+    "WDM11_2023_06 2(c)",
+    "WDM11_2024_01 6(a)",
+    "WDM11_2024_01 6(b)",
+    "WDM11_2024_01 6(c)",
+    "WDM11_2024_06 1(a)",
+    "WDM11_2024_06 1(b)",
+    "WDM11_2024_06 1(c)",
+    "WDM11_2024_06 1(d)",
+    "WDM11_2024_06 1(e)",
+    "WDM11_2025_01 1(a)",
+    "WDM11_2025_01 1(b)",
+    "WDM11_2025_01 1(c)",
+    "WDM11_2025_06 1(a)",
+    "WDM11_2025_06 1(b)",
+    "WDM11_2025_06 3(i)(a)",
+    "WDM11_2025_06 3(i)(b)",
+    "WDM11_2025_06 3(ii)",
+    "WDM11_2026_01 1(a)",
+    "WDM11_2026_01 1(b)",
+    "WDM11_2026_01 4(a)",
+    "WDM11_2026_01 4(b)",
+    "WDM11_2026_01 4(c)",
+    "WDM11_2026_01_A 1(a)",
+    "WDM11_2026_01_A 1(b)",
+    "WDM11_2026_01_A 1(c)",
+    "WDM11_2026_01_A 1(d)",
+    "WDM11_2026_06 1(a)",
+    "WDM11_2026_06 1(b)",
+    "WDM11_2026_06 1(c)",
+    "WDM11_2026_06 1(d)",
+    "WDM11_2026_06_A 1(a)",
+    "WDM11_2026_06_A 3(a)",
+    "WDM11_2026_06_A 3(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.2.1": {
+   "groups": [
+    {
+     "label": "Use Prims algorithm on a network to find the minimum spanning tree",
+     "parts": [
+      "WDM11_2023_01 5(c)",
+      "WDM11_2023_06 7(a)",
+      "WDM11_2024_01 2(a)",
+      "WDM11_2025_06 2(a)",
+      "WDM11_2026_01_A 2(a)"
+     ]
+    },
+    {
+     "label": "Use Prims algorithm on a distance table to find the minimum spanning tree",
+     "parts": [
+      "WDM11_2024_06 4(a)",
+      "WDM11_2025_01 6(b)"
+     ]
+    },
+    {
+     "label": "Use Kruskals algorithm to find an MST including fixed arcs",
+     "parts": [
+      "WDM11_2026_01 3(i)(b)",
+      "WDM11_2026_01_A 2(c)"
+     ]
+    },
+    {
+     "label": "Draw the minimum spanning tree on the given diagram",
+     "parts": [
+      "WDM11_2022_01 2(d)",
+      "WDM11_2023_01 5(d)",
+      "WDM11_2026_06_A 7(b)"
+     ]
+    },
+    {
+     "label": "State the weight of the minimum spanning tree",
+     "parts": [
+      "WDM11_2022_01 2(e)",
+      "WDM11_2024_01 2(b)",
+      "WDM11_2024_06 4(b)",
+      "WDM11_2026_01_A 2(b)"
+     ]
+    },
+    {
+     "label": "Determine whether a vertex sequence is a path, with reasons",
+     "parts": [
+      "WDM11_2023_01 5(b)",
+      "WDM11_2026_06 8(a)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 2(a)",
+    "WDM11_2022_01 2(c)",
+    "WDM11_2022_01 2(d)",
+    "WDM11_2022_01 2(e)",
+    "WDM11_2022_01 6(c)",
+    "WDM11_2023_01 5(b)",
+    "WDM11_2023_01 5(c)",
+    "WDM11_2023_01 5(d)",
+    "WDM11_2023_01 5(e)",
+    "WDM11_2023_06 7(a)",
+    "WDM11_2024_01 2(a)",
+    "WDM11_2024_01 2(b)",
+    "WDM11_2024_06 3(b)",
+    "WDM11_2024_06 4(a)",
+    "WDM11_2024_06 4(b)",
+    "WDM11_2025_01 6(b)",
+    "WDM11_2025_06 2(a)",
+    "WDM11_2026_01 3(i)(a)",
+    "WDM11_2026_01 3(i)(b)",
+    "WDM11_2026_01 3(i)(c)",
+    "WDM11_2026_01_A 2(a)",
+    "WDM11_2026_01_A 2(b)",
+    "WDM11_2026_01_A 2(c)",
+    "WDM11_2026_01_A 2(d)",
+    "WDM11_2026_06 8(a)",
+    "WDM11_2026_06_A 1(b)",
+    "WDM11_2026_06_A 7(a)",
+    "WDM11_2026_06_A 7(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.2.2": {
+   "groups": [
+    {
+     "label": "Apply Dijkstras algorithm to find the shortest route and length",
+     "parts": [
+      "WDM11_2023_01 2(a)",
+      "WDM11_2023_06 6(a)",
+      "WDM11_2024_01 3(a)",
+      "WDM11_2024_06 3(a)",
+      "WDM11_2025_01 2(a)",
+      "WDM11_2025_06 4(a)",
+      "WDM11_2026_01 2",
+      "WDM11_2026_01_A 3(a)",
+      "WDM11_2026_06 3(b)"
+     ]
+    },
+    {
+     "label": "Find the increase in shortest route time when arcs are blocked",
+     "parts": [
+      "WDM11_2025_06 4(b)",
+      "WDM11_2026_06 3(c)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 6(a)",
+    "WDM11_2023_01 2(a)",
+    "WDM11_2023_01 2(b)",
+    "WDM11_2023_06 6(a)",
+    "WDM11_2024_01 3(a)",
+    "WDM11_2024_06 3(a)",
+    "WDM11_2025_01 2(a)",
+    "WDM11_2025_06 4(a)",
+    "WDM11_2025_06 4(b)",
+    "WDM11_2026_01 2",
+    "WDM11_2026_01_A 3(a)",
+    "WDM11_2026_06 3(b)",
+    "WDM11_2026_06 3(c)",
+    "WDM11_2026_06_A 4(a)",
+    "WDM11_2026_06_A 4(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.3.1": {
+   "groups": [
+    {
+     "label": "State whether a network is Eulerian, semi-Eulerian or neither",
+     "parts": [
+      "WDM11_2026_06 3(a)",
+      "WDM11_2026_06_A 5(a)"
+     ]
+    },
+    {
+     "label": "Closed route inspection: pair odd nodes and find shortest length",
+     "parts": [
+      "WDM11_2023_01 2(c)",
+      "WDM11_2025_01 2(b)"
+     ]
+    },
+    {
+     "label": "Open route inspection between two given vertices via pairings",
+     "parts": [
+      "WDM11_2022_01 5(b)",
+      "WDM11_2023_06 6(b)",
+      "WDM11_2024_01 3(b)",
+      "WDM11_2024_06 4(d)",
+      "WDM11_2026_06_A 5(c)"
+     ]
+    },
+    {
+     "label": "Choose finish vertex from a given start to minimise route inspection",
+     "parts": [
+      "WDM11_2023_01 2(d)",
+      "WDM11_2025_01 2(c)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 5(a)",
+    "WDM11_2022_01 5(b)",
+    "WDM11_2022_01 5(c)",
+    "WDM11_2023_01 2(c)",
+    "WDM11_2023_01 2(d)",
+    "WDM11_2023_01 5(a)",
+    "WDM11_2023_06 6(b)",
+    "WDM11_2023_06 6(c)",
+    "WDM11_2023_06 6(d)",
+    "WDM11_2023_06 6(e)",
+    "WDM11_2024_01 3(b)",
+    "WDM11_2024_01 3(c)",
+    "WDM11_2024_06 4(c)",
+    "WDM11_2024_06 4(d)",
+    "WDM11_2025_01 2(b)",
+    "WDM11_2025_01 2(c)",
+    "WDM11_2025_06 6(a)",
+    "WDM11_2025_06 6(b)",
+    "WDM11_2026_01 3(ii)(a)",
+    "WDM11_2026_01 3(ii)(b)",
+    "WDM11_2026_01_A 3(b)",
+    "WDM11_2026_01_A 3(c)",
+    "WDM11_2026_01_A 3(d)",
+    "WDM11_2026_06 3(a)",
+    "WDM11_2026_06 8(b)",
+    "WDM11_2026_06 8(c)",
+    "WDM11_2026_06_A 5(a)",
+    "WDM11_2026_06_A 5(b)",
+    "WDM11_2026_06_A 5(c)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.3.2": {
+   "groups": [],
+   "seen": [
+    "WDM11_2022_01 2(b)",
+    "WDM11_2025_01 6(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.3.3": {
+   "groups": [
+    {
+     "label": "Find an initial TSP upper bound by doubling the MST weight",
+     "parts": [
+      "WDM11_2023_06 7(b)",
+      "WDM11_2025_01 6(c)",
+      "WDM11_2025_06 2(b)",
+      "WDM11_2026_06_A 7(c)"
+     ]
+    },
+    {
+     "label": "Find a TSP lower bound by deleting a vertex and its arcs",
+     "parts": [
+      "WDM11_2023_01 1(b)",
+      "WDM11_2024_06 4(f)",
+      "WDM11_2025_01 6(f)",
+      "WDM11_2025_06 2(d)",
+      "WDM11_2026_01 6(c)",
+      "WDM11_2026_06 4(c)",
+      "WDM11_2026_06_A 7(f)"
+     ]
+    },
+    {
+     "label": "State the smallest interval containing the optimal TSP length",
+     "parts": [
+      "WDM11_2022_01 6(d)",
+      "WDM11_2023_01 1(c)",
+      "WDM11_2025_01 6(g)",
+      "WDM11_2026_01 6(d)",
+      "WDM11_2026_06 4(d)",
+      "WDM11_2026_06_A 7(g)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 6(d)",
+    "WDM11_2023_01 1(b)",
+    "WDM11_2023_01 1(c)",
+    "WDM11_2023_06 7(b)",
+    "WDM11_2023_06 7(e)",
+    "WDM11_2024_01 2(e)",
+    "WDM11_2024_06 4(f)",
+    "WDM11_2025_01 6(c)",
+    "WDM11_2025_01 6(f)",
+    "WDM11_2025_01 6(g)",
+    "WDM11_2025_06 2(b)",
+    "WDM11_2025_06 2(d)",
+    "WDM11_2026_01 6(c)",
+    "WDM11_2026_01 6(d)",
+    "WDM11_2026_06 4(c)",
+    "WDM11_2026_06 4(d)",
+    "WDM11_2026_06_A 7(c)",
+    "WDM11_2026_06_A 7(d)",
+    "WDM11_2026_06_A 7(f)",
+    "WDM11_2026_06_A 7(g)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.3.4": {
+   "groups": [
+    {
+     "label": "Use the nearest neighbour algorithm to find a TSP upper bound",
+     "parts": [
+      "WDM11_2022_01 6(b)",
+      "WDM11_2023_06 7(c)",
+      "WDM11_2024_06 4(e)",
+      "WDM11_2025_01 6(d)",
+      "WDM11_2025_06 2(c)"
+     ]
+    },
+    {
+     "label": "Show there are two nearest neighbour routes from a vertex",
+     "parts": [
+      "WDM11_2023_01 1(a)",
+      "WDM11_2026_01 6(a)",
+      "WDM11_2026_06_A 7(e)"
+     ]
+    },
+    {
+     "label": "State which nearest neighbour route gives the better upper bound",
+     "parts": [
+      "WDM11_2023_06 7(d)",
+      "WDM11_2025_01 6(e)",
+      "WDM11_2026_01 6(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 6(b)",
+    "WDM11_2023_01 1(a)",
+    "WDM11_2023_06 7(c)",
+    "WDM11_2023_06 7(d)",
+    "WDM11_2024_01 2(c)",
+    "WDM11_2024_01 2(d)",
+    "WDM11_2024_06 4(e)",
+    "WDM11_2025_01 6(d)",
+    "WDM11_2025_01 6(e)",
+    "WDM11_2025_06 2(c)",
+    "WDM11_2026_01 6(a)",
+    "WDM11_2026_01 6(b)",
+    "WDM11_2026_06 4(a)",
+    "WDM11_2026_06 4(b)",
+    "WDM11_2026_06_A 7(e)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.4.1": {
+   "groups": [
+    {
+     "label": "Draw an activity-on-arc network from a precedence table",
+     "parts": [
+      "WDM11_2022_01 3",
+      "WDM11_2023_06 5(a)",
+      "WDM11_2024_01 4(a)",
+      "WDM11_2024_06 6(a)",
+      "WDM11_2025_01 4(a)",
+      "WDM11_2026_01_A 4",
+      "WDM11_2026_06 5(a)",
+      "WDM11_2026_06_A 2(a)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 3",
+    "WDM11_2023_06 5(a)",
+    "WDM11_2024_01 4(a)",
+    "WDM11_2024_06 6(a)",
+    "WDM11_2025_01 4(a)",
+    "WDM11_2025_01 7(a)",
+    "WDM11_2026_01_A 4",
+    "WDM11_2026_06 5(a)",
+    "WDM11_2026_06_A 2(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.4.2": {
+   "groups": [
+    {
+     "label": "Complete the precedence table for an activity network",
+     "parts": [
+      "WDM11_2023_01 4(a)",
+      "WDM11_2025_06 7(a)",
+      "WDM11_2026_01 7(a)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2023_01 4(a)",
+    "WDM11_2025_06 7(a)",
+    "WDM11_2026_01 7(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.4.3": {
+   "groups": [
+    {
+     "label": "Find early and late event times on an activity network",
+     "parts": [
+      "WDM11_2023_01 4(b)",
+      "WDM11_2023_06 1(a)",
+      "WDM11_2024_01 1(a)",
+      "WDM11_2025_01 7(b)",
+      "WDM11_2025_06 7(b)",
+      "WDM11_2026_01 7(b)",
+      "WDM11_2026_01_A 6(a)",
+      "WDM11_2026_06 7(a)",
+      "WDM11_2026_06_A 6(a)"
+     ]
+    },
+    {
+     "label": "State the critical activities from event times",
+     "parts": [
+      "WDM11_2023_01 4(c)",
+      "WDM11_2025_01 7(c)",
+      "WDM11_2026_01 7(c)",
+      "WDM11_2026_06_A 6(b)"
+     ]
+    },
+    {
+     "label": "Find critical activities when all activities have equal duration",
+     "parts": [
+      "WDM11_2026_06 5(b)",
+      "WDM11_2026_06_A 2(b)"
+     ]
+    },
+    {
+     "label": "Calculate total float or max delay of an activity",
+     "parts": [
+      "WDM11_2023_01 4(d)",
+      "WDM11_2023_06 1(b)",
+      "WDM11_2024_01 1(b)",
+      "WDM11_2025_01 7(d)",
+      "WDM11_2026_06 7(b)",
+      "WDM11_2026_06_A 6(d)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 4(a)",
+    "WDM11_2023_01 4(b)",
+    "WDM11_2023_01 4(c)",
+    "WDM11_2023_01 4(d)",
+    "WDM11_2023_06 1(a)",
+    "WDM11_2023_06 1(b)",
+    "WDM11_2023_06 5(b)",
+    "WDM11_2024_01 1(a)",
+    "WDM11_2024_01 1(b)",
+    "WDM11_2024_01 4(b)",
+    "WDM11_2024_06 2(a)",
+    "WDM11_2024_06 6(b)",
+    "WDM11_2024_06 6(d)",
+    "WDM11_2025_01 4(b)",
+    "WDM11_2025_01 7(b)",
+    "WDM11_2025_01 7(c)",
+    "WDM11_2025_01 7(d)",
+    "WDM11_2025_06 7(b)",
+    "WDM11_2026_01 7(b)",
+    "WDM11_2026_01 7(c)",
+    "WDM11_2026_01_A 6(a)",
+    "WDM11_2026_01_A 6(b)",
+    "WDM11_2026_06 5(b)",
+    "WDM11_2026_06 7(a)",
+    "WDM11_2026_06 7(b)",
+    "WDM11_2026_06 7(f)",
+    "WDM11_2026_06_A 2(b)",
+    "WDM11_2026_06_A 6(a)",
+    "WDM11_2026_06_A 6(b)",
+    "WDM11_2026_06_A 6(d)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.4.4": {
+   "groups": [
+    {
+     "label": "Calculate a lower bound for the number of workers needed",
+     "parts": [
+      "WDM11_2023_01 4(e)",
+      "WDM11_2023_06 1(c)",
+      "WDM11_2024_01 1(c)",
+      "WDM11_2024_06 2(b)",
+      "WDM11_2025_06 7(c)",
+      "WDM11_2026_01 7(d)",
+      "WDM11_2026_01_A 6(c)",
+      "WDM11_2026_06 7(c)",
+      "WDM11_2026_06_A 6(c)"
+     ]
+    },
+    {
+     "label": "Draw a Gantt (cascade) chart for a project",
+     "parts": [
+      "WDM11_2022_01 4(b)",
+      "WDM11_2024_01 1(d)",
+      "WDM11_2025_01 7(e)",
+      "WDM11_2025_06 7(d)",
+      "WDM11_2026_01_A 6(d)",
+      "WDM11_2026_06 7(d)"
+     ]
+    },
+    {
+     "label": "Use a Gantt chart to find minimum workers with times and activities",
+     "parts": [
+      "WDM11_2022_01 4(c)",
+      "WDM11_2024_01 1(e)",
+      "WDM11_2024_06 6(c)",
+      "WDM11_2025_01 7(f)",
+      "WDM11_2025_06 7(e)",
+      "WDM11_2026_06 7(e)"
+     ]
+    },
+    {
+     "label": "Draw a minimum-time schedule using minimum workers",
+     "parts": [
+      "WDM11_2023_01 4(f)",
+      "WDM11_2023_06 1(d)",
+      "WDM11_2024_06 2(c)",
+      "WDM11_2026_01 7(e)",
+      "WDM11_2026_06_A 6(e)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 4(b)",
+    "WDM11_2022_01 4(c)",
+    "WDM11_2023_01 4(e)",
+    "WDM11_2023_01 4(f)",
+    "WDM11_2023_06 1(c)",
+    "WDM11_2023_06 1(d)",
+    "WDM11_2024_01 1(c)",
+    "WDM11_2024_01 1(d)",
+    "WDM11_2024_01 1(e)",
+    "WDM11_2024_06 2(b)",
+    "WDM11_2024_06 2(c)",
+    "WDM11_2024_06 6(c)",
+    "WDM11_2025_01 7(e)",
+    "WDM11_2025_01 7(f)",
+    "WDM11_2025_06 7(c)",
+    "WDM11_2025_06 7(d)",
+    "WDM11_2025_06 7(e)",
+    "WDM11_2026_01 7(d)",
+    "WDM11_2026_01 7(e)",
+    "WDM11_2026_01_A 6(c)",
+    "WDM11_2026_01_A 6(d)",
+    "WDM11_2026_01_A 6(e)",
+    "WDM11_2026_06 7(c)",
+    "WDM11_2026_06 7(d)",
+    "WDM11_2026_06 7(e)",
+    "WDM11_2026_06_A 6(c)",
+    "WDM11_2026_06_A 6(e)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.5.1": {
+   "groups": [
+    {
+     "label": "Formulate an LP problem with objective and integer constraints",
+     "parts": [
+      "WDM11_2022_01 7(a)",
+      "WDM11_2023_01 6(a)",
+      "WDM11_2024_01 7(a)",
+      "WDM11_2026_01_A 7(a)"
+     ]
+    },
+    {
+     "label": "Formulate a three-variable LP problem in x and y only",
+     "parts": [
+      "WDM11_2023_06 8(a)",
+      "WDM11_2024_06 5(a)"
+     ]
+    },
+    {
+     "label": "Determine the inequalities defining a graphed feasible region",
+     "parts": [
+      "WDM11_2023_06 4(a)",
+      "WDM11_2024_06 7(a)",
+      "WDM11_2025_01 8(a)"
+     ]
+    },
+    {
+     "label": "Explain why reducing a 3-variable LP flips objective sign",
+     "parts": [
+      "WDM11_2022_01 7(b)",
+      "WDM11_2024_01 7(b)"
+     ]
+    },
+    {
+     "label": "Formulate percentage and ratio LP constraints as integer inequalities",
+     "parts": [
+      "WDM11_2025_01 5(c)",
+      "WDM11_2025_06 5(c)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 7(a)",
+    "WDM11_2022_01 7(b)",
+    "WDM11_2023_01 6(a)",
+    "WDM11_2023_01 6(b)",
+    "WDM11_2023_06 4(a)",
+    "WDM11_2023_06 8(a)",
+    "WDM11_2023_06 8(b)",
+    "WDM11_2024_01 7(a)",
+    "WDM11_2024_01 7(b)",
+    "WDM11_2024_06 5(a)",
+    "WDM11_2024_06 5(b)",
+    "WDM11_2024_06 7(a)",
+    "WDM11_2025_01 5(a)",
+    "WDM11_2025_01 5(b)",
+    "WDM11_2025_01 5(c)",
+    "WDM11_2025_01 8(a)",
+    "WDM11_2025_06 5(a)",
+    "WDM11_2025_06 5(b)",
+    "WDM11_2025_06 5(c)",
+    "WDM11_2025_06 5(d)",
+    "WDM11_2025_06 8(a)",
+    "WDM11_2026_01 5",
+    "WDM11_2026_01_A 5(a)",
+    "WDM11_2026_01_A 5(c)",
+    "WDM11_2026_01_A 7(a)",
+    "WDM11_2026_01_A 7(b)",
+    "WDM11_2026_06 6(a)",
+    "WDM11_2026_06 6(d)",
+    "WDM11_2026_06_A 8(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.5.2": {
+   "groups": [
+    {
+     "label": "Draw LP constraints on a graph and label feasible region R",
+     "parts": [
+      "WDM11_2022_01 7(c)",
+      "WDM11_2023_01 6(c)",
+      "WDM11_2024_01 7(c)",
+      "WDM11_2026_01 8(a)",
+      "WDM11_2026_01_A 5(b)",
+      "WDM11_2026_06 6(b)",
+      "WDM11_2026_06_A 8(b)"
+     ]
+    },
+    {
+     "label": "Use objective line method to find optimal LP quantities",
+     "parts": [
+      "WDM11_2023_01 6(d)",
+      "WDM11_2026_06 6(c)"
+     ]
+    },
+    {
+     "label": "Use vertex method to find exact coordinates of optimal vertex",
+     "parts": [
+      "WDM11_2026_01 8(b)",
+      "WDM11_2026_06_A 8(c)"
+     ]
+    },
+    {
+     "label": "Find all LP vertices and apply vertex method for optimal plan",
+     "parts": [
+      "WDM11_2024_01 7(d)",
+      "WDM11_2026_01_A 5(d)"
+     ]
+    },
+    {
+     "label": "Find range of parameter k so the optimal LP vertex stays unchanged",
+     "parts": [
+      "WDM11_2023_06 4(d)",
+      "WDM11_2026_01 8(d)"
+     ]
+    }
+   ],
+   "seen": [
+    "WDM11_2022_01 7(c)",
+    "WDM11_2022_01 7(d)",
+    "WDM11_2022_01 7(e)",
+    "WDM11_2023_01 6(c)",
+    "WDM11_2023_01 6(d)",
+    "WDM11_2023_01 6(e)",
+    "WDM11_2023_06 4(b)",
+    "WDM11_2023_06 4(c)",
+    "WDM11_2023_06 4(d)",
+    "WDM11_2024_01 5",
+    "WDM11_2024_01 7(c)",
+    "WDM11_2024_01 7(d)",
+    "WDM11_2024_06 7(b)",
+    "WDM11_2025_01 8(b)",
+    "WDM11_2025_06 5(e)",
+    "WDM11_2025_06 8(b)",
+    "WDM11_2025_06 8(c)",
+    "WDM11_2026_01 8(a)",
+    "WDM11_2026_01 8(b)",
+    "WDM11_2026_01 8(d)",
+    "WDM11_2026_01_A 5(b)",
+    "WDM11_2026_01_A 5(d)",
+    "WDM11_2026_06 6(b)",
+    "WDM11_2026_06 6(c)",
+    "WDM11_2026_06_A 8(b)",
+    "WDM11_2026_06_A 8(c)"
+   ],
+   "date": "2026-12-08"
+  },
+  "D1.5.3": {
+   "groups": [],
+   "seen": [
+    "WDM11_2025_01 8(c)",
+    "WDM11_2026_01 8(c)",
+    "WDM11_2026_06_A 8(d)"
+   ],
+   "date": "2026-12-08"
+  }
+ }
+}

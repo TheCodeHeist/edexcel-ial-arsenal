@@ -23,6 +23,7 @@ Chemistry share `segment.py` and `registry/sources.json`; Maths has its own segm
 | read     | `ai_read.py` (crop check, kinds, suggested topics) | Gemini agents, `intake.py briefs read` |
 | review   | `review.py` (what the pipeline or the reader isn't sure of) | you |
 | tags     | `tag_audit.py` (second look, spec point by spec point) | Gemini agents, `intake.py briefs tags` |
+| repeats  | `repeat_audit.py` (parts that ask the same thing, spec point by spec point; the site stars them) | Gemini agents, after tags |
 
 ## A new series
 

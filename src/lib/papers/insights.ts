@@ -38,6 +38,13 @@ export interface InsightCluster {
   snippet: string;       // the oldest one's opening words
 }
 
+/** Parts that ask the same thing in other words, found by reading each spec point's parts side by side
+    (pipeline/repeat_audit.py → registry/<subject>/repeats/<unit>.json). */
+export interface InsightAsked {
+  label: string;         // what is asked: 'Conditions to bring about and maintain fusion in a star'
+  parts: { p: number; n: number; l: string; m: number }[];   // paper index, question number, part label, marks; oldest first
+}
+
 export interface UnitInsights {
   subject: string;
   unit: string;
@@ -47,6 +54,8 @@ export interface UnitInsights {
   topics: InsightTopic[];               // the unit's spec points in spec order, then points from other units
   kinds: Record<PartKind, number>[];    // marks by question type, per paper
   clusters: InsightCluster[];
+  asked: InsightAsked[];                // most asked first; empty until the unit's repeat audit has started
+  audited: boolean;                     // the repeat audit has covered every spec point of the unit
 }
 
 /* ---- repeats: word-pair TF-IDF vectors compared by cosine similarity ---- */

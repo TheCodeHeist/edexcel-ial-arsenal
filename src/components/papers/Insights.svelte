@@ -59,7 +59,8 @@
   const sameClusters = $derived(data ? data.clusters.filter((c) => c.level === 'same') : []);
   const similarClusters = $derived(data ? data.clusters.filter((c) => c.level === 'similar') : []);
   const setAgain = $derived(sameClusters.reduce((n, c) => n + c.qs.length - 1, 0)
-    + similarClusters.reduce((n, c) => n + c.qs.length - new Set(c.qs.map((q) => q.g)).size, 0));
+    + similarClusters.reduce((n, c) => n + c.qs.length - new Set(c.qs.map((q) => q.g)).size, 0)
+    + (data?.asked ?? []).reduce((n, g) => n + g.parts.length - 1, 0));
   const pct = (x: number) => `${Math.round(x * 100)}%`;
   const fmt = (x: number) => (x >= 10 ? x.toFixed(0) : x.toFixed(1).replace(/\.0$/, ''));
   const topicHref = (id: string) => `/papers/${subject}/topics/${encodeURIComponent(id)}/`;
@@ -159,7 +160,7 @@
         <div><dt>Papers</dt><dd>{data.papers.length}</dd></div>
         <div><dt>Series</dt><dd>{series.length}</dd><small>{seriesLabel(series[0])} to {seriesLabel(series[series.length - 1])}</small></div>
         <div><dt>Spec points set</dt><dd>{tested.filter((s) => s.topic.group >= 0).length}<span>/{stats.filter((s) => s.topic.group >= 0).length}</span></dd></div>
-        <div><dt>Questions set again</dt><dd>{setAgain}</dd></div>
+        <div><dt>Asked again</dt><dd>{setAgain}</dd></div>
       </dl>
       {#if checkedShare < 0.995}
         <p class="ins-note">These figures cover {pct(checkedShare)} of the marks: questions still being checked are left out.</p>
@@ -167,7 +168,7 @@
     </header>
 
     <SubTabs label="Views" bind:value={view} onchange={setView}
-      options={[['topics', 'Topics', tested.length], ['heatmap', 'Heatmap'], ['repeats', 'Repeats', data.clusters.length], ['makeup', 'Paper make-up']]} />
+      options={[['topics', 'Topics', tested.length], ['heatmap', 'Heatmap'], ['repeats', 'Repeats', data.clusters.length + data.asked.length], ['makeup', 'Paper make-up']]} />
 
     {#if view === 'topics'}
       <div class="ins-bar">
@@ -254,14 +255,32 @@
       <p class="ins-help">A part tagged with two points counts for both. The largest square is {fmt(maxCell)} marks.</p>
 
     {:else if view === 'repeats'}
-      <p class="ins-help">Questions whose words match an earlier paper's, found by comparing the text of every checked {data.unit} question.
-        Pearson's second papers (A) often reuse questions from a few years before. Diagrams aren't compared, so check the
-        question itself.</p>
-      {#if !data.clusters.length}
-        <div class="panel empty-state"><p>No question in {data.unit} reads like another one.</p></div>
+      {#if !data.audited}
+        <p class="ins-note">{data.asked.length ? 'Questions asked again in other words are still being found for' : 'Questions asked again in other words haven\'t been looked for in'} {data.unit} yet; the word-for-word matches below are complete.</p>
+      {/if}
+      {#if !data.clusters.length && !data.asked.length}
+        <div class="panel empty-state"><p>No question in {data.unit} has been found asked again.</p></div>
+      {/if}
+      {#if data.asked.length}
+        <h3 class="ins-h">Asked again <span>{data.asked.length}</span></h3>
+        <p class="ins-help">Parts that ask the same thing, often in other words: the same answer earns the marks. Found by reading
+          every spec point's questions side by side.</p>
+        <ul class="rep-list">
+          {#each data.asked as g}
+            <li class="panel rep">
+              <p class="lbl"><b>{g.label}</b> <span>{new Set(g.parts.map((x) => data!.papers[x.p].series)).size}×</span></p>
+              <p class="seen">{#each g.parts as x}<a href={paperHref(data.papers[x.p].slug, x.n)}>{data.papers[x.p].label} · Q{x.l}<small>{x.m}m</small></a>{/each}</p>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+      {#if data.clusters.length}
+        <p class="ins-help">Whole questions whose words match an earlier paper's, found by comparing the text of every checked {data.unit}
+          question. Pearson's second papers (A) often reuse questions from a few years before. Diagrams aren't compared, so check
+          the question itself.</p>
       {/if}
       {#if sameClusters.length}
-        <h3 class="ins-h">Set again <span>{sameClusters.length}</span></h3>
+        <h3 class="ins-h">Set again word for word <span>{sameClusters.length}</span></h3>
         <ul class="rep-list">
           {#each sameClusters as c}
             <li class="panel rep">
@@ -396,6 +415,8 @@
 
   .rep-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .rep{padding:10px 14px;border-radius:var(--r-md)}
+  .rep .lbl{margin:0 0 4px;font-size:14px}
+  .rep .lbl span{font:600 11.5px/1 var(--f-mono);color:var(--muted);margin-left:6px}
   .rep .snip{margin:0 0 6px;font-size:13.5px;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
   .rep .seen{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .rep .seen a{display:inline-flex;gap:6px;align-items:baseline;padding:4px 9px;border-radius:var(--r-sm);font-weight:600;font-size:13px;

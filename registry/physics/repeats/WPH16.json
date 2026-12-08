@@ -1,0 +1,886 @@
+{
+ "unit": "WPH16",
+ "points": {
+  "145": {
+   "groups": [],
+   "seen": [
+    "WPH16_2023_10 2(a)",
+    "WPH16_2026_10 1(b)(ii)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.3a": {
+   "groups": [
+    {
+     "label": "Why a micrometer is the right instrument (with % uncertainty)",
+     "parts": [
+      "WPH16_2024_01 4(a)(ii)",
+      "WPH16_2024_06 4(a)(ii)",
+      "WPH16_2025_06 3(a)"
+     ]
+    },
+    {
+     "label": "Circuit diagram for capacitor discharge investigation",
+     "parts": [
+      "WPH16_2021_01 2(a)",
+      "WPH16_2026_01_A 2(a)"
+     ]
+    },
+    {
+     "label": "Complete the circuit for the coils and oscilloscope",
+     "parts": [
+      "WPH16_2025_10 2(b)(i)",
+      "WPH16_2025_10_A 2(b)(i)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2020_10 3(b)(i)",
+    "WPH16_2020_10 4(a)(i)",
+    "WPH16_2021_01 2(a)",
+    "WPH16_2021_10 4(b)(i)",
+    "WPH16_2022_06 4(a)(i)",
+    "WPH16_2023_06 1(d)",
+    "WPH16_2023_10 1(b)",
+    "WPH16_2024_01 4(a)(ii)",
+    "WPH16_2024_06 4(a)(ii)",
+    "WPH16_2025_01 2(a)",
+    "WPH16_2025_06 1(a)(ii)",
+    "WPH16_2025_06 3(a)",
+    "WPH16_2025_10 2(b)(i)",
+    "WPH16_2025_10_A 2(b)(i)",
+    "WPH16_2026_01_A 2(a)",
+    "WPH16_2026_10 3(a)",
+    "WPH16_2026_10_A 1(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.3c": {
+   "groups": [
+    {
+     "label": "Timing oscillations accurately with a stopwatch (marker, many oscillations, repeat)",
+     "parts": [
+      "WPH16_2020_10 3(a)",
+      "WPH16_2021_01 1(a)",
+      "WPH16_2023_06 4(a)(i)",
+      "WPH16_2024_01 1(a)",
+      "WPH16_2024_06 3(a)",
+      "WPH16_2024_10 2(a)(iii)",
+      "WPH16_2025_06 4(a)(ii)",
+      "WPH16_2025_10 1(a)(i)",
+      "WPH16_2025_10_A 1(a)(i)"
+     ]
+    },
+    {
+     "label": "Micrometer or calipers technique (zero error, repeat at different places)",
+     "parts": [
+      "WPH16_2020_10 4(a)(ii)",
+      "WPH16_2021_10 4(b)(ii)",
+      "WPH16_2022_06 4(a)(ii)",
+      "WPH16_2022_10 4(a)(i)",
+      "WPH16_2023_01 4(a)(i)",
+      "WPH16_2023_10 4(a)(i)",
+      "WPH16_2024_01 4(a)(i)",
+      "WPH16_2024_06 4(a)(i)",
+      "WPH16_2024_10 4(a)",
+      "WPH16_2025_06 4(b)(i)",
+      "WPH16_2025_10 4(b)",
+      "WPH16_2025_10_A 4(b)",
+      "WPH16_2026_01_A 4(a)(i)",
+      "WPH16_2026_06 4(a)",
+      "WPH16_2026_06_A 4(a)(ii)",
+      "WPH16_2026_10 4(a)"
+     ]
+    },
+    {
+     "label": "Accurate single length with a ruler (eye level, set square)",
+     "parts": [
+      "WPH16_2022_01 4(a)(i)",
+      "WPH16_2023_06 3(a)",
+      "WPH16_2024_01 3(a)",
+      "WPH16_2024_06 1(b)",
+      "WPH16_2026_01 4(a)",
+      "WPH16_2026_06 4(b)(i)",
+      "WPH16_2026_06_A 1(a)(i)"
+     ]
+    },
+    {
+     "label": "Accurate total capacitance using a stopwatch",
+     "parts": [
+      "WPH16_2021_01 2(c)",
+      "WPH16_2026_01_A 2(c)"
+     ]
+    },
+    {
+     "label": "Accurate method to find the bridge distance L",
+     "parts": [
+      "WPH16_2025_10 4(a)",
+      "WPH16_2025_10_A 4(a)"
+     ]
+    },
+    {
+     "label": "Maximum e.m.f. from the oscilloscope trace",
+     "parts": [
+      "WPH16_2025_10 2(a)",
+      "WPH16_2025_10_A 2(a)"
+     ]
+    },
+    {
+     "label": "Plan to determine z with the coils (graphical)",
+     "parts": [
+      "WPH16_2025_10 2(b)(ii)",
+      "WPH16_2025_10_A 2(b)(ii)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2020_10 1(a)",
+    "WPH16_2020_10 2",
+    "WPH16_2020_10 3(a)",
+    "WPH16_2020_10 4(a)(ii)",
+    "WPH16_2021_01 1(a)",
+    "WPH16_2021_01 1(b)",
+    "WPH16_2021_01 2(c)",
+    "WPH16_2021_01 4(b)(i)",
+    "WPH16_2021_10 2(b)",
+    "WPH16_2021_10 3(a)",
+    "WPH16_2021_10 4(a)(i)",
+    "WPH16_2021_10 4(b)(ii)",
+    "WPH16_2022_01 1(c)(i)",
+    "WPH16_2022_01 2(a)",
+    "WPH16_2022_01 4(a)(i)",
+    "WPH16_2022_06 2(a)",
+    "WPH16_2022_06 4(a)(ii)",
+    "WPH16_2022_10 1(c)",
+    "WPH16_2022_10 2(b)",
+    "WPH16_2022_10 4(a)(i)",
+    "WPH16_2023_01 2(a)(ii)",
+    "WPH16_2023_01 4(a)(i)",
+    "WPH16_2023_06 1(a)",
+    "WPH16_2023_06 1(c)",
+    "WPH16_2023_06 2(b)(ii)",
+    "WPH16_2023_06 3(a)",
+    "WPH16_2023_06 4(a)(i)",
+    "WPH16_2023_10 2(b)",
+    "WPH16_2023_10 4(a)(i)",
+    "WPH16_2024_01 1(a)",
+    "WPH16_2024_01 2(b)",
+    "WPH16_2024_01 3(a)",
+    "WPH16_2024_01 4(a)(i)",
+    "WPH16_2024_06 1(b)",
+    "WPH16_2024_06 2(b)",
+    "WPH16_2024_06 3(a)",
+    "WPH16_2024_06 4(a)(i)",
+    "WPH16_2024_10 2(a)(iii)",
+    "WPH16_2024_10 2(b)",
+    "WPH16_2024_10 4(a)",
+    "WPH16_2025_01 1(b)",
+    "WPH16_2025_01 2(b)",
+    "WPH16_2025_06 2(a)",
+    "WPH16_2025_06 4(a)(ii)",
+    "WPH16_2025_06 4(b)(i)",
+    "WPH16_2025_10 1(a)(i)",
+    "WPH16_2025_10 2(a)",
+    "WPH16_2025_10 2(b)(ii)",
+    "WPH16_2025_10 4(a)",
+    "WPH16_2025_10 4(b)",
+    "WPH16_2025_10_A 1(a)(i)",
+    "WPH16_2025_10_A 2(a)",
+    "WPH16_2025_10_A 2(b)(ii)",
+    "WPH16_2025_10_A 4(a)",
+    "WPH16_2025_10_A 4(b)",
+    "WPH16_2026_01 1(a)",
+    "WPH16_2026_01 2",
+    "WPH16_2026_01 3(a)(i)",
+    "WPH16_2026_01 4(a)",
+    "WPH16_2026_01_A 2(c)",
+    "WPH16_2026_01_A 4(a)(i)",
+    "WPH16_2026_06 1(b)",
+    "WPH16_2026_06 2(b)",
+    "WPH16_2026_06 3(a)",
+    "WPH16_2026_06 4(a)",
+    "WPH16_2026_06 4(b)(i)",
+    "WPH16_2026_06_A 1(a)(i)",
+    "WPH16_2026_06_A 2(a)",
+    "WPH16_2026_06_A 2(b)",
+    "WPH16_2026_06_A 3(b)",
+    "WPH16_2026_06_A 4(a)(ii)",
+    "WPH16_2026_10 1(a)(i)",
+    "WPH16_2026_10 2",
+    "WPH16_2026_10 4(a)",
+    "WPH16_2026_10_A 1(b)(i)",
+    "WPH16_2026_10_A 2(a)",
+    "WPH16_2026_10_A 3(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.3d": {
+   "groups": [],
+   "seen": [
+    "WPH16_2021_10 1(a)(i)",
+    "WPH16_2022_01 1(a)",
+    "WPH16_2022_06 1(b)(i)",
+    "WPH16_2023_01 1(b)(ii)",
+    "WPH16_2024_10 1(b)",
+    "WPH16_2025_06 3(b)",
+    "WPH16_2026_01 1(b)(i)",
+    "WPH16_2026_10_A 3(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.3f": {
+   "groups": [
+    {
+     "label": "Safety precautions with electrolytic capacitors",
+     "parts": [
+      "WPH16_2025_06 1(a)(i)",
+      "WPH16_2025_10 3(a)",
+      "WPH16_2025_10_A 3(a)"
+     ]
+    },
+    {
+     "label": "Safety issue with hot water and how to deal with it",
+     "parts": [
+      "WPH16_2024_01 2(a)",
+      "WPH16_2024_10 1(a)",
+      "WPH16_2025_01 1(a)"
+     ]
+    },
+    {
+     "label": "Safety precaution in the capacitor discharge experiment",
+     "parts": [
+      "WPH16_2021_01 2(b)",
+      "WPH16_2026_01_A 2(b)"
+     ]
+    },
+    {
+     "label": "Safety precautions with a radioactive source",
+     "parts": [
+      "WPH16_2026_06 2(a)",
+      "WPH16_2026_06_A 3(a)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2021_01 2(b)",
+    "WPH16_2022_01 1(b)",
+    "WPH16_2022_01 3(a)",
+    "WPH16_2022_10 1(a)",
+    "WPH16_2023_01 1(a)",
+    "WPH16_2023_06 2(a)",
+    "WPH16_2023_10 1(a)",
+    "WPH16_2024_01 2(a)",
+    "WPH16_2024_06 1(a)",
+    "WPH16_2024_10 1(a)",
+    "WPH16_2025_01 1(a)",
+    "WPH16_2025_06 1(a)(i)",
+    "WPH16_2025_10 3(a)",
+    "WPH16_2025_10_A 3(a)",
+    "WPH16_2026_01_A 2(b)",
+    "WPH16_2026_06 2(a)",
+    "WPH16_2026_06_A 3(a)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.4a": {
+   "groups": [
+    {
+     "label": "How a video recording improves timing oscillations",
+     "parts": [
+      "WPH16_2022_06 2(b)",
+      "WPH16_2023_01 2(b)",
+      "WPH16_2023_10 2(c)",
+      "WPH16_2025_10 1(a)(ii)",
+      "WPH16_2025_10_A 1(a)(ii)"
+     ]
+    },
+    {
+     "label": "Data logger instead of stopwatch and ammeter",
+     "parts": [
+      "WPH16_2021_01 2(d)",
+      "WPH16_2025_10 3(c)",
+      "WPH16_2025_10_A 3(c)",
+      "WPH16_2026_01_A 2(d)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2021_01 2(d)",
+    "WPH16_2021_10 1(b)",
+    "WPH16_2021_10 2(c)",
+    "WPH16_2022_01 4(b)(ii)",
+    "WPH16_2022_06 1(c)",
+    "WPH16_2022_06 2(b)",
+    "WPH16_2023_01 2(b)",
+    "WPH16_2023_10 2(c)",
+    "WPH16_2024_01 1(c)",
+    "WPH16_2024_06 2(c)",
+    "WPH16_2025_06 2(b)",
+    "WPH16_2025_10 1(a)(ii)",
+    "WPH16_2025_10 3(c)",
+    "WPH16_2025_10_A 1(a)(ii)",
+    "WPH16_2025_10_A 3(c)",
+    "WPH16_2026_01_A 2(d)",
+    "WPH16_2026_10_A 2(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.4b": {
+   "groups": [
+    {
+     "label": "Why these results cannot test the prediction",
+     "parts": [
+      "WPH16_2024_10 1(c)(ii)",
+      "WPH16_2026_06_A 1(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2022_01 1(c)(ii)",
+    "WPH16_2023_10 1(c)",
+    "WPH16_2024_01 1(b)(iii)",
+    "WPH16_2024_10 1(c)(ii)",
+    "WPH16_2025_10_A 1(c)",
+    "WPH16_2026_01_A 1(b)",
+    "WPH16_2026_06 1(c)",
+    "WPH16_2026_06_A 1(b)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.4d": {
+   "groups": [
+    {
+     "label": "Criticise the recording of the data (s.f., units)",
+     "parts": [
+      "WPH16_2021_10 1(a)(ii)",
+      "WPH16_2022_10 1(d)",
+      "WPH16_2023_01 1(b)(i)",
+      "WPH16_2025_10 1(c)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2021_10 1(a)(ii)",
+    "WPH16_2022_10 1(d)",
+    "WPH16_2023_01 1(b)(i)",
+    "WPH16_2025_10 1(c)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.5a": {
+   "groups": [
+    {
+     "label": "Mean density of the metal ring",
+     "parts": [
+      "WPH16_2023_01 4(d)(i)",
+      "WPH16_2026_01_A 4(c)(i)"
+     ]
+    },
+    {
+     "label": "Show wire density is about 8100 kg m⁻³",
+     "parts": [
+      "WPH16_2025_10 4(c)(i)",
+      "WPH16_2025_10_A 4(c)(i)"
+     ]
+    },
+    {
+     "label": "Mean period T from timings of several oscillations",
+     "parts": [
+      "WPH16_2025_06 4(a)(iii)",
+      "WPH16_2025_10 1(b)(i)",
+      "WPH16_2025_10_A 1(b)(i)"
+     ]
+    },
+    {
+     "label": "Mean of a set of repeated readings",
+     "parts": [
+      "WPH16_2023_10 4(a)(ii)",
+      "WPH16_2024_06 1(c)(i)",
+      "WPH16_2025_01 1(c)(i)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2020_10 1(b)",
+    "WPH16_2020_10 4(b)(i)",
+    "WPH16_2020_10 4(c)(i)",
+    "WPH16_2021_01 1(c)",
+    "WPH16_2021_01 4(c)(i)",
+    "WPH16_2021_10 2(a)",
+    "WPH16_2021_10 4(c)",
+    "WPH16_2022_01 3(d)(iii)",
+    "WPH16_2022_01 4(d)(i)",
+    "WPH16_2022_06 4(c)(i)",
+    "WPH16_2022_10 4(b)(i)",
+    "WPH16_2023_01 1(b)(iii)",
+    "WPH16_2023_01 4(d)(i)",
+    "WPH16_2023_06 1(b)",
+    "WPH16_2023_06 4(c)(i)",
+    "WPH16_2023_10 4(a)(ii)",
+    "WPH16_2024_01 1(b)(ii)",
+    "WPH16_2024_01 4(c)(i)",
+    "WPH16_2024_06 1(c)(i)",
+    "WPH16_2024_06 1(c)(iii)",
+    "WPH16_2024_06 4(b)(i)",
+    "WPH16_2024_10 2(a)(i)",
+    "WPH16_2024_10 3(b)(iv)",
+    "WPH16_2024_10 4(b)(ii)",
+    "WPH16_2025_01 1(c)(i)",
+    "WPH16_2025_01 1(c)(iii)",
+    "WPH16_2025_01 4(c)(i)",
+    "WPH16_2025_06 3(c)(iv)",
+    "WPH16_2025_06 4(a)(iii)",
+    "WPH16_2025_10 1(b)(i)",
+    "WPH16_2025_10 4(c)(i)",
+    "WPH16_2025_10_A 1(b)(i)",
+    "WPH16_2025_10_A 4(c)(i)",
+    "WPH16_2026_01 3(b)(v)",
+    "WPH16_2026_01 4(b)(i)",
+    "WPH16_2026_01_A 4(a)(ii)",
+    "WPH16_2026_01_A 4(c)(i)",
+    "WPH16_2026_06 4(c)(i)",
+    "WPH16_2026_06_A 4(b)(i)",
+    "WPH16_2026_10 3(b)(iv)",
+    "WPH16_2026_10 4(b)(i)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.5b": {
+   "groups": [
+    {
+     "label": "Why a log–log graph tests a power law (gradient = power)",
+     "parts": [
+      "WPH16_2020_10 3(b)(ii)",
+      "WPH16_2021_01 3(a)",
+      "WPH16_2022_06 3(a)",
+      "WPH16_2024_01 3(b)",
+      "WPH16_2024_06 3(b)(i)",
+      "WPH16_2024_10 3(a)",
+      "WPH16_2026_01_A 3(a)",
+      "WPH16_2026_10_A 3(c)(i)"
+     ]
+    },
+    {
+     "label": "Why a ln graph tests an exponential (gradient = constant)",
+     "parts": [
+      "WPH16_2022_01 3(c)",
+      "WPH16_2022_10 2(a)",
+      "WPH16_2023_01 3(a)",
+      "WPH16_2023_06 2(b)(i)",
+      "WPH16_2023_10 3(a)",
+      "WPH16_2025_01 3(b)(i)",
+      "WPH16_2025_06 3(c)(i)",
+      "WPH16_2025_10 3(b)(i)",
+      "WPH16_2026_10 3(b)(i)"
+     ]
+    },
+    {
+     "label": "Plot log Z against log f (Moseley data)",
+     "parts": [
+      "WPH16_2022_06 3(b)(i)",
+      "WPH16_2026_01_A 3(b)(i)"
+     ]
+    },
+    {
+     "label": "Plot ln I against t for the discharging capacitor",
+     "parts": [
+      "WPH16_2025_10 3(b)(ii)",
+      "WPH16_2025_10_A 3(b)(ii)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2020_10 3(b)(ii)",
+    "WPH16_2020_10 3(c)(i)",
+    "WPH16_2021_01 3(a)",
+    "WPH16_2021_01 3(b)(i)",
+    "WPH16_2021_10 3(b)(i)",
+    "WPH16_2022_01 3(c)",
+    "WPH16_2022_01 3(d)(i)",
+    "WPH16_2022_06 3(a)",
+    "WPH16_2022_06 3(b)(i)",
+    "WPH16_2022_10 2(a)",
+    "WPH16_2022_10 3(a)(i)",
+    "WPH16_2023_01 3(a)",
+    "WPH16_2023_01 3(b)(i)",
+    "WPH16_2023_06 2(b)(i)",
+    "WPH16_2023_06 3(b)(i)",
+    "WPH16_2023_10 3(a)",
+    "WPH16_2023_10 3(b)(i)",
+    "WPH16_2024_01 3(b)",
+    "WPH16_2024_01 3(c)(i)",
+    "WPH16_2024_06 3(b)(i)",
+    "WPH16_2024_06 3(b)(ii)",
+    "WPH16_2024_10 3(a)",
+    "WPH16_2024_10 3(b)(i)",
+    "WPH16_2025_01 3(b)(i)",
+    "WPH16_2025_01 3(b)(ii)",
+    "WPH16_2025_06 1(b)",
+    "WPH16_2025_06 3(c)(i)",
+    "WPH16_2025_06 3(c)(ii)",
+    "WPH16_2025_10 3(b)(i)",
+    "WPH16_2025_10 3(b)(ii)",
+    "WPH16_2025_10_A 3(b)(ii)",
+    "WPH16_2026_01 3(b)(ii)",
+    "WPH16_2026_01_A 1(a)(i)",
+    "WPH16_2026_01_A 3(a)",
+    "WPH16_2026_01_A 3(b)(i)",
+    "WPH16_2026_06 3(b)(ii)",
+    "WPH16_2026_06_A 3(c)(ii)",
+    "WPH16_2026_10 3(b)(i)",
+    "WPH16_2026_10 3(b)(ii)",
+    "WPH16_2026_10_A 3(c)(i)",
+    "WPH16_2026_10_A 3(c)(ii)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.5d": {
+   "groups": [],
+   "seen": [
+    "WPH16_2022_06 1(b)(ii)",
+    "WPH16_2022_10 3(b)",
+    "WPH16_2024_01 1(b)(i)",
+    "WPH16_2024_01 3(c)(iii)",
+    "WPH16_2026_01_A 1(a)(ii)",
+    "WPH16_2026_01_A 1(a)(iii)",
+    "WPH16_2026_01_A 3(c)",
+    "WPH16_2026_06 3(b)(iv)",
+    "WPH16_2026_06_A 3(c)(iv)",
+    "WPH16_2026_10 1(b)(i)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.5e": {
+   "groups": [
+    {
+     "label": "Power n from the gradient of a log–log graph",
+     "parts": [
+      "WPH16_2020_10 3(c)(ii)",
+      "WPH16_2021_01 3(b)(ii)",
+      "WPH16_2022_06 3(b)(ii)",
+      "WPH16_2024_10 3(b)(ii)",
+      "WPH16_2026_01_A 3(b)(ii)",
+      "WPH16_2026_10_A 3(c)(iii)"
+     ]
+    },
+    {
+     "label": "Constant k from the intercept of a log–log graph",
+     "parts": [
+      "WPH16_2021_01 3(b)(iii)",
+      "WPH16_2022_06 3(b)(iii)",
+      "WPH16_2023_06 3(b)(iii)",
+      "WPH16_2026_01_A 3(b)(iii)",
+      "WPH16_2026_10_A 3(c)(iv)"
+     ]
+    },
+    {
+     "label": "Decay constant λ from the gradient of a ln graph",
+     "parts": [
+      "WPH16_2023_01 3(b)(ii)",
+      "WPH16_2025_01 3(b)(iii)",
+      "WPH16_2026_06_A 3(c)(iii)"
+     ]
+    },
+    {
+     "label": "Why a ln graph tests an exponential (gradient = constant)",
+     "parts": [
+      "WPH16_2025_10_A 3(b)(i)",
+      "WPH16_2026_06 3(b)(i)",
+      "WPH16_2026_06_A 3(c)(i)"
+     ]
+    },
+    {
+     "label": "Resistance R from the ln I against t graph",
+     "parts": [
+      "WPH16_2025_10 3(b)(iii)",
+      "WPH16_2025_10_A 3(b)(iii)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2020_10 3(c)(ii)",
+    "WPH16_2020_10 3(c)(iii)",
+    "WPH16_2021_01 3(b)(ii)",
+    "WPH16_2021_01 3(b)(iii)",
+    "WPH16_2021_10 3(b)(ii)",
+    "WPH16_2022_01 3(d)(ii)",
+    "WPH16_2022_06 3(b)(ii)",
+    "WPH16_2022_06 3(b)(iii)",
+    "WPH16_2022_06 3(c)",
+    "WPH16_2022_10 3(a)(ii)",
+    "WPH16_2022_10 3(a)(iii)",
+    "WPH16_2023_01 3(b)(ii)",
+    "WPH16_2023_01 3(b)(iii)",
+    "WPH16_2023_06 3(b)(ii)",
+    "WPH16_2023_06 3(b)(iii)",
+    "WPH16_2023_10 3(b)(ii)",
+    "WPH16_2023_10 3(b)(iii)",
+    "WPH16_2023_10 3(b)(iv)",
+    "WPH16_2024_01 3(c)(ii)",
+    "WPH16_2024_06 3(b)(iii)",
+    "WPH16_2024_06 3(b)(iv)",
+    "WPH16_2024_10 3(b)(ii)",
+    "WPH16_2024_10 3(b)(iii)",
+    "WPH16_2025_01 3(b)(iii)",
+    "WPH16_2025_01 3(b)(iv)",
+    "WPH16_2025_06 3(c)(iii)",
+    "WPH16_2025_10 3(b)(iii)",
+    "WPH16_2025_10_A 3(b)(i)",
+    "WPH16_2025_10_A 3(b)(iii)",
+    "WPH16_2026_01 3(b)(i)",
+    "WPH16_2026_01 3(b)(iii)",
+    "WPH16_2026_01 3(b)(iv)",
+    "WPH16_2026_01_A 3(b)(ii)",
+    "WPH16_2026_01_A 3(b)(iii)",
+    "WPH16_2026_06 3(b)(i)",
+    "WPH16_2026_06 3(b)(iii)",
+    "WPH16_2026_06_A 3(c)(i)",
+    "WPH16_2026_06_A 3(c)(iii)",
+    "WPH16_2026_10 3(b)(iii)",
+    "WPH16_2026_10_A 1(b)(ii)",
+    "WPH16_2026_10_A 1(c)",
+    "WPH16_2026_10_A 3(c)(iii)",
+    "WPH16_2026_10_A 3(c)(iv)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.5f": {
+   "groups": [],
+   "seen": [
+    "WPH16_2022_01 4(c)",
+    "WPH16_2022_06 1(a)(i)",
+    "WPH16_2025_01 3(a)",
+    "WPH16_2026_01 1(b)(ii)",
+    "WPH16_2026_06 1(a)(i)",
+    "WPH16_2026_10 1(c)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.5i": {
+   "groups": [
+    {
+     "label": "Deduce whether it could be made of a given material (compare with accepted value)",
+     "parts": [
+      "WPH16_2023_06 4(c)(iii)",
+      "WPH16_2024_01 4(c)(iii)",
+      "WPH16_2024_06 4(c)",
+      "WPH16_2024_10 4(b)(iv)",
+      "WPH16_2025_06 4(b)(iii)",
+      "WPH16_2025_10 4(c)(iii)",
+      "WPH16_2025_10_A 4(c)(iii)",
+      "WPH16_2026_01 4(b)(iii)",
+      "WPH16_2026_06 4(c)(iii)",
+      "WPH16_2026_06_A 4(b)(iii)",
+      "WPH16_2026_10 4(b)(iii)",
+      "WPH16_2026_10_A 4(c)"
+     ]
+    },
+    {
+     "label": "Could the rings be stainless steel (density range)",
+     "parts": [
+      "WPH16_2023_01 4(d)(ii)",
+      "WPH16_2026_01_A 4(c)(ii)"
+     ]
+    },
+    {
+     "label": "Deduce whether the value of g is accurate",
+     "parts": [
+      "WPH16_2022_01 4(d)(iii)",
+      "WPH16_2025_01 4(c)(iii)"
+     ]
+    },
+    {
+     "label": "Mean of repeated readings and its uncertainty (half range)",
+     "parts": [
+      "WPH16_2022_10 4(a)(ii)",
+      "WPH16_2023_01 4(a)(ii)",
+      "WPH16_2023_06 4(a)(ii)"
+     ]
+    },
+    {
+     "label": "Why an uncertainty of 1 mm was appropriate",
+     "parts": [
+      "WPH16_2026_06 4(b)(ii)",
+      "WPH16_2026_06_A 1(a)(ii)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2020_10 4(d)",
+    "WPH16_2021_01 4(e)",
+    "WPH16_2022_01 2(b)",
+    "WPH16_2022_01 4(d)(iii)",
+    "WPH16_2022_10 2(c)",
+    "WPH16_2022_10 4(a)(ii)",
+    "WPH16_2022_10 4(d)",
+    "WPH16_2023_01 4(a)(ii)",
+    "WPH16_2023_01 4(d)(ii)",
+    "WPH16_2023_06 4(a)(ii)",
+    "WPH16_2023_06 4(c)(iii)",
+    "WPH16_2023_10 4(a)(v)",
+    "WPH16_2023_10 4(c)",
+    "WPH16_2024_01 4(c)(iii)",
+    "WPH16_2024_06 4(c)",
+    "WPH16_2024_10 4(b)(iv)",
+    "WPH16_2025_01 3(b)(v)",
+    "WPH16_2025_01 4(c)(iii)",
+    "WPH16_2025_06 4(b)(iii)",
+    "WPH16_2025_10 4(c)(iii)",
+    "WPH16_2025_10_A 4(c)(iii)",
+    "WPH16_2026_01 4(b)(iii)",
+    "WPH16_2026_01_A 4(c)(ii)",
+    "WPH16_2026_06 4(b)(ii)",
+    "WPH16_2026_06 4(c)(iii)",
+    "WPH16_2026_06_A 1(a)(ii)",
+    "WPH16_2026_06_A 4(b)(iii)",
+    "WPH16_2026_10 4(b)(iii)",
+    "WPH16_2026_10_A 4(c)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.5j": {
+   "groups": [
+    {
+     "label": "Show the uncertainty in a diameter squared",
+     "parts": [
+      "WPH16_2023_01 4(b)(i)",
+      "WPH16_2023_10 4(b)(i)",
+      "WPH16_2026_01_A 4(b)(i)"
+     ]
+    },
+    {
+     "label": "Show the % uncertainty in the ring area A is about 0.4%",
+     "parts": [
+      "WPH16_2023_01 4(b)(ii)",
+      "WPH16_2026_01_A 4(b)(ii)"
+     ]
+    },
+    {
+     "label": "Show the % uncertainty in wire density from frequency is about 6%",
+     "parts": [
+      "WPH16_2025_10 4(c)(ii)",
+      "WPH16_2025_10_A 4(c)(ii)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2020_10 4(a)(iii)",
+    "WPH16_2020_10 4(b)(ii)",
+    "WPH16_2021_01 4(c)(ii)",
+    "WPH16_2021_01 4(d)",
+    "WPH16_2021_10 4(d)",
+    "WPH16_2022_01 4(d)(ii)",
+    "WPH16_2022_06 4(b)",
+    "WPH16_2022_06 4(c)(ii)",
+    "WPH16_2022_10 4(b)(ii)",
+    "WPH16_2022_10 4(c)",
+    "WPH16_2023_01 4(b)(i)",
+    "WPH16_2023_01 4(b)(ii)",
+    "WPH16_2023_06 4(c)(ii)",
+    "WPH16_2023_10 4(b)(i)",
+    "WPH16_2023_10 4(b)(ii)",
+    "WPH16_2024_01 4(b)",
+    "WPH16_2024_01 4(c)(ii)",
+    "WPH16_2024_06 4(b)(ii)",
+    "WPH16_2024_10 4(b)(iii)",
+    "WPH16_2025_01 4(a)",
+    "WPH16_2025_01 4(c)(ii)",
+    "WPH16_2025_06 4(b)(ii)",
+    "WPH16_2025_10 4(c)(ii)",
+    "WPH16_2025_10_A 4(c)(ii)",
+    "WPH16_2026_01 4(b)(ii)",
+    "WPH16_2026_01_A 4(b)(i)",
+    "WPH16_2026_01_A 4(b)(ii)",
+    "WPH16_2026_06 4(c)(ii)",
+    "WPH16_2026_06_A 4(b)(ii)"
+   ],
+   "date": "2026-12-08"
+  },
+  "6.5k": {
+   "groups": [
+    {
+     "label": "Mean of repeated readings and its uncertainty (half range)",
+     "parts": [
+      "WPH16_2021_01 4(b)(ii)",
+      "WPH16_2021_10 4(b)(iii)",
+      "WPH16_2022_01 4(b)(i)",
+      "WPH16_2022_06 4(a)(iii)"
+     ]
+    },
+    {
+     "label": "% uncertainty in the mean of repeated readings",
+     "parts": [
+      "WPH16_2024_06 1(c)(ii)",
+      "WPH16_2024_10 2(a)(ii)",
+      "WPH16_2025_01 1(c)(ii)",
+      "WPH16_2025_06 4(a)(iv)",
+      "WPH16_2025_10 1(b)(ii)",
+      "WPH16_2025_10_A 1(b)(ii)"
+     ]
+    },
+    {
+     "label": "Why the uncertainty in a height difference is 1 mm",
+     "parts": [
+      "WPH16_2021_10 4(a)(ii)",
+      "WPH16_2022_01 4(a)(ii)"
+     ]
+    },
+    {
+     "label": "Timing multiple oscillations lowers % uncertainty",
+     "parts": [
+      "WPH16_2025_06 4(a)(i)",
+      "WPH16_2026_10 1(a)(ii)"
+     ]
+    },
+    {
+     "label": "Measure several together to cut % uncertainty",
+     "parts": [
+      "WPH16_2023_01 4(c)",
+      "WPH16_2023_10 4(a)(iv)",
+      "WPH16_2026_10_A 4(d)"
+     ]
+    },
+    {
+     "label": "Why vernier calipers suit a few-cm measurement (with calculation)",
+     "parts": [
+      "WPH16_2022_10 1(b)",
+      "WPH16_2023_06 4(b)"
+     ]
+    }
+   ],
+   "seen": [
+    "WPH16_2020_10 1(c)",
+    "WPH16_2020_10 4(c)(ii)",
+    "WPH16_2021_01 4(a)",
+    "WPH16_2021_01 4(b)(ii)",
+    "WPH16_2021_10 4(a)(ii)",
+    "WPH16_2021_10 4(b)(iii)",
+    "WPH16_2022_01 4(a)(ii)",
+    "WPH16_2022_01 4(b)(i)",
+    "WPH16_2022_06 1(a)(ii)",
+    "WPH16_2022_06 4(a)(iii)",
+    "WPH16_2022_10 1(b)",
+    "WPH16_2023_01 4(c)",
+    "WPH16_2023_06 4(b)",
+    "WPH16_2023_10 4(a)(iii)",
+    "WPH16_2023_10 4(a)(iv)",
+    "WPH16_2024_06 1(c)(ii)",
+    "WPH16_2024_10 2(a)(ii)",
+    "WPH16_2024_10 4(b)(i)",
+    "WPH16_2025_01 1(c)(ii)",
+    "WPH16_2025_01 4(b)",
+    "WPH16_2025_06 4(a)(i)",
+    "WPH16_2025_06 4(a)(iv)",
+    "WPH16_2025_10 1(b)(ii)",
+    "WPH16_2025_10_A 1(b)(ii)",
+    "WPH16_2026_06 1(a)(ii)",
+    "WPH16_2026_06_A 4(a)(i)",
+    "WPH16_2026_10 1(a)(ii)",
+    "WPH16_2026_10 4(b)(ii)",
+    "WPH16_2026_10_A 4(b)",
+    "WPH16_2026_10_A 4(d)"
+   ],
+   "date": "2026-12-08"
+  }
+ }
+}

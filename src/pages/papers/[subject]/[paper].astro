@@ -24,7 +24,14 @@ const topics = topicIndex(p.subject);
 const shown = p.questions.filter(isPublished).length;
 const notes = notesFor(p);
 const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
-const seen = seenElsewhere(p);   // questions set again (or alike) in other papers of the unit
+const repeated = seenElsewhere(p);
+const seen = repeated.questions;    // whole questions set again (or alike) in other papers of the unit
+const asked = repeated.parts;       // parts asked again in other papers, in any words
+/* the part of a question asked most often elsewhere, for its header badge */
+const topPart = (q: Question) => q.parts.map((x) => ({ l: x.label, a: asked.get(x.label) })).filter((x) => x.a)
+  .sort((a, b) => b.a!.times - a.a!.times)[0];
+const starred = (q: Question) => (seen.get(q.number)?.same ?? 0) > 1 || !!topPart(q);
+const span = (a: { from: string; to: string }) => (a.from === a.to ? `in ${a.from}` : `from ${a.from} to ${a.to}`);
 
 /* the paper browser: every unit with papers, its years newest first, each year's series in order */
 const month = (x: Paper) => seriesName(x, true).split(' ')[0] + (x.variant ? ` (${x.variant})` : '');
@@ -100,7 +107,7 @@ let order = 0;
     <div class="q-jump-list">
       {p.questions.map((q) => (
         <a class={`q-jump-pill${isPublished(q) ? '' : ' pending'}`} href={`#q${q.number}`} data-kinds={kindsOf(q).join(' ')}>
-          Q{q.number}{(seen.get(q.number)?.same ?? 0) > 1 && <span class="pill-star" title="Set before">★</span>}<small>{q.marks}m</small>
+          Q{q.number}{starred(q) && <span class="pill-star" title="Asked before">★</span>}<small>{q.marks}m</small>
         </a>
       ))}
     </div>
@@ -112,13 +119,18 @@ let order = 0;
         <div class="qhead">
           <h3><a href={`#q${q.number}`}>Question {q.number}</a></h3>
           <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
-          {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return x.same > 1
-            ? <span class="seen-badge" title={`This question has been set ${x.same} times (${x.from === x.to ? x.from : `${x.from} to ${x.to}`})`}>★ {x.same}×</span>
-            : <span class="seen-badge alike" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</span>; })()}
+          {(() => { const x = seen.get(q.number); const t = topPart(q);
+            if (x && x.same > 1) return <span class="seen-badge" title={`This question has been set ${x.same} times, ${span(x)}`}>★ {x.same}×</span>;
+            if (t) return <span class="seen-badge" title={`${q.parts.length > 1 ? `Part ${t.l}` : 'This question'} has been asked ${t.a!.times} times, ${span(t.a!)}: ${t.a!.label}`}>★ {q.parts.length > 1 ? `${t.l.replace(/^\d+/, '')} ` : ''}{t.a!.times}×</span>;
+            if (x && x.alike > 1) return <span class="seen-badge alike" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</span>;
+            return null; })()}
           {isPublished(q) && <button type="button" class="btn kx-ask" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</button>}
         </div>
         {questionNote(p, q) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(p, q)}</span></p>}
-        {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return (
+        {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return x.alike < 2 ? (
+          <p class="seen-twin">The same question is on this series' other paper:{' '}
+            {x.all.filter((o) => !o.here).map((o) => <a href={`/papers/${s.id}/${o.slug}/#q${o.n}`}>{o.name} · Q{o.n}</a>)}</p>
+        ) : (
           <div class="seen-in">
             <p><span class="star" aria-hidden="true">{x.same > 1 ? '★' : '☆'}</span>
               <b>{x.same > 1 ? `Set ${x.same} times` : `Asked in a similar way ${x.alike} times`}</b>
@@ -144,6 +156,16 @@ let order = 0;
                     {part.topics.map((t) => topics.get(t)).filter(Boolean).map((t) => <a class="chip" href={`/papers/${s.id}/topics/${t!.id}/`} title={t!.text}>{t!.short}</a>)}
                   </div>
                 )}
+                {asked.get(part.label) && (() => { const a = asked.get(part.label)!; return (
+                  <div class="seen-in part-seen">
+                    <p><span class="star" aria-hidden="true">★</span><b>Asked {a.times} times</b>, {span(a)}: {a.label}.</p>
+                    <p class="seen-list">
+                      {a.all.map((o) => o.here
+                        ? <span class="here" title="This part">{o.name} · Q{o.part}</span>
+                        : <a href={`/papers/${s.id}/${o.slug}/#q${o.n}`}>{o.name} · Q{o.part}</a>)}
+                    </p>
+                  </div>
+                ); })()}
                 <PartAnswer client:idle paper={p.id} q={q.number} label={part.label} kind={part.kind} marks={part.marks}
                   answer={part.kind === 'mcq' ? part.answer : undefined} ctx={partKContext(p, q, part, s.id, unit?.title)}
                   over={writable(q, i)} order={order++} />
