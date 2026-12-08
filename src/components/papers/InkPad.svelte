@@ -2,6 +2,9 @@
   // ?pendebug: one panel for the page, fed by every pad
   let dbg: string[] = [];
   let dbgOn = false, dbgT = 0, dbgEl: HTMLPreElement | null = null;
+  // the side button's switch (shared by every pad): when it last switched, and the tool to go back to
+  let sideAt = -1e9;
+  let sideBack: import('../../lib/papers/solve.svelte').PadTool = 'pen';
 </script>
 
 <script lang="ts">
@@ -11,7 +14,7 @@
      crops under the ink, for sketching on its graph or labelling its diagram).
      Focus mode takes the whole screen for long working, with the question pinned above the sheet.
      With a stylus, fingers scroll instead of drawing (palm rejection); that switches on by itself once a pen is seen.
-     The pen's eraser end or side button erases while held. Pinch (or Ctrl+scroll, or the zoom buttons) zooms in.
+     The pen's eraser end erases while held; so does a side button where the browser reports it (Windows). On Android, a tap with the S Pen's side button held switches to the eraser and back. Pinch (or Ctrl+scroll, or the zoom buttons) zooms in.
 
      Only the part of the sheet on screen is drawn: the two canvases cover what's visible plus a margin and move as
      the page scrolls. A long pad, zoomed in, would otherwise need a canvas bigger than phones allow.
@@ -207,7 +210,7 @@
     if (hovering !== !!hover) hovering = !!hover;
     if (hover && !gesture) {
       g.save();
-      const t = btnHeld() ? 'erase' : inkPrefs.tool;
+      const t = inkPrefs.tool;
       if (t === 'erase') {
         const r = eraserR();
         g.lineWidth = 1.5; g.strokeStyle = dark() ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.55)';
@@ -358,7 +361,7 @@
     }
     if (e.pointerType === 'pen' && !inkPrefs.penSeen) {
       setInkPrefs({ penSeen: true, penOnly: true });
-      say('Pen found: fingers now scroll. Hold the pen\'s button to erase.');
+      say('Pen found: fingers now scroll. Hold the pen\'s side button and tap to switch to the eraser and back.');
     }
     // palm rejection: with a pen, fingers (and a resting palm) scroll the page or the focus sheet, never draw
     if (e.pointerType === 'touch' && inkPrefs.penOnly) {
@@ -378,11 +381,10 @@
     /* Chrome on Android reports an S Pen touching with its button held as the right button alone (buttons 2, no
        contact bit), where Windows reports contact + barrel (3): either is the side button. The button pressed while
        the pen only hovers (Air Command) has no pressure: that isn't the pen touching, so it's ignored */
-    const barrel = (pen || e.pointerType === 'mouse') && (e.buttons & 2) !== 0 || pen && btnHeld();
+    const barrel = (pen || e.pointerType === 'mouse') && (e.buttons & 2) !== 0;
     if (pen && !rubber && (e.buttons & 1) === 0 && !((e.buttons & 2) && e.pressure > 0)) return;
     const tool: PadTool = rubber || barrel ? 'erase' : inkPrefs.tool;
     byButton = rubber || barrel;
-    byClicks = barrel && (e.buttons & 2) === 0;
     if (pen) note(`  pen down: ${tool}${byButton ? ' (button)' : ''}`);
     e.preventDefault();
     if (wrap && !wrap.contains(document.activeElement)) wrap.focus({ preventScroll: true });
@@ -418,39 +420,29 @@
   /* The pen's button can change while it's on the page, and Android doesn't always send a new pointerdown when it
      does: pressed mid-stroke, the stroke ends and erasing starts; let go, and writing carries on. A pen that comes
      down with the button already held may also arrive as moves only. */
-  let byButton = false, byClicks = false;
-  /* What Chromium browsers on Android send for an S Pen's side button (logged on a Tab S9 in Vivaldi): while the button
-     is held and the pen hovers, a right-click (contextmenu, from a "mouse", at a position that never changes) about
-     every 0.8 s, and nothing else; once the pen touches, ordinary pen events with no sign of the button at all. So a
-     recent right-click means "the button is held": the hover shows the eraser ring and a stroke started then rubs out.
-     The browser's menu is swallowed. A right-click in the middle of a stroke rubs out the rest of it. */
-  let btnAt = -1e9, btnOff = 0;
-  const HELD = 1500;
-  const btnHeld = () => performance.now() - btnAt < HELD;
+  let byButton = false;
+  /* An S Pen's side button in Chromium browsers on Android (tested on a Tab S9 in Vivaldi): the page never sees it
+     held: pen events carry no sign of it. A tap with the button held arrives as a right-click (contextmenu) and
+     nothing else. So that tap switches between the eraser and the tool in use before it. The
+     browser's menu is swallowed. (Pens that do report the button held, as on Windows, rub out while it's held.) */
   function sideButton(e: MouseEvent) {
     e.preventDefault();
     if ((e as PointerEvent).pointerType === 'touch') return;
-    btnAt = performance.now();
-    note('  -> side button held');
-    clearTimeout(btnOff);
-    btnOff = window.setTimeout(() => liveSoon(), HELD + 20);   // the eraser ring goes back to the pen dot
-    if (pid !== -1 && (gesture === 'draw' || gesture === 'shape')) {
-      const id = pid;
-      up(new PointerEvent('pointerup', { pointerId: id, pointerType: 'pen' }));
-      gesture = 'erase'; pid = id; erased = false; before = doc.strokes; lastErase = null; byButton = true;
-      note('  -> side button mid-stroke: erasing the rest');
-      return;
-    }
+    const now = performance.now();
+    if (now - sideAt < 300) return;          // every pad hears the same right-click: switch once
+    sideAt = now;
+    if (inkPrefs.tool === 'erase') { pick(sideBack === 'erase' ? 'pen' : sideBack); say(`Back to the ${(NAMES[sideBack] ?? 'pen').toLowerCase()}`); }
+    else { sideBack = inkPrefs.tool; pick('erase'); say('Eraser. Hold the side button and tap again to go back.'); }
+    note(`  -> side button: now ${inkPrefs.tool}`);
     liveSoon();
   }
   function penSwitch(e: PointerEvent): boolean {
     const held = (e.buttons & 2) !== 0 || (e.buttons & 32) !== 0;
     const touching = e.buttons !== 0 && e.pressure > 0;
-    // a rub-out started by the side button on a Galaxy Tab (no button bits ever arrive) lasts until the pen lifts
     if (!gesture && touching) { down(e); return true; }
     if (e.pointerId !== pid) return false;
     if (held && (gesture === 'draw' || gesture === 'shape')) { up(e); down(e); return true; }
-    if (!held && byButton && !byClicks && gesture === 'erase' && touching) { up(e); down(e); return true; }
+    if (!held && byButton && gesture === 'erase' && touching) { up(e); down(e); return true; }
     return false;
   }
 
