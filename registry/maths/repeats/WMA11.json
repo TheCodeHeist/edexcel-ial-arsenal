@@ -10,7 +10,8 @@
       "WMA11_2025_10 4(i)",
       "WMA11_2026_01_A 2(i)",
       "WMA11_2026_06_A 4(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use a substitution p = a^x to rewrite an exponential equation as a quadratic",
@@ -18,7 +19,8 @@
       "WMA11_2023_01 5(a)",
       "WMA11_2024_01 4(a)",
       "WMA11_2025_01 4(ii)(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -65,14 +67,16 @@
       "WMA11_2021_01 8(b)",
       "WMA11_2021_10 6(b)",
       "WMA11_2023_01 10(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Exact x-coordinates of intersection of a cubic curve and a line",
      "parts": [
       "WMA11_2026_01 6(c)",
       "WMA11_2026_06 6(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -103,14 +107,16 @@
      "parts": [
       "WMA11_2024_10 6(a)",
       "WMA11_2025_06_A 7(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Sketch a vertically shifted reciprocal curve with horizontal asymptote and x-intercept",
      "parts": [
       "WMA11_2019_10 6(a)",
       "WMA11_2021_01 6(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -154,14 +160,16 @@
      "parts": [
       "WMA11_2019_10 10(d)",
       "WMA11_2020_01 10(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find image coordinates of a point under two graph transformations",
      "parts": [
       "WMA11_2024_10 9(d)",
       "WMA11_2025_06_A 1(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -204,7 +212,8 @@
       "WMA11_2024_06 2(ii)",
       "WMA11_2025_06_A 4(ii)",
       "WMA11_2026_01_A 2(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Rationalise the denominator of a surd fraction",
@@ -212,7 +221,8 @@
       "WMA11_2022_06 3(ii)",
       "WMA11_2023_06 6(b)",
       "WMA11_2023_10 3(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -276,7 +286,8 @@
      "parts": [
       "WMA11_2021_01 6(c)",
       "WMA11_2024_01 7(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find range of constant for a line to cut a reciprocal curve at least once",
@@ -284,14 +295,16 @@
       "WMA11_2024_10 6(b)",
       "WMA11_2025_06_A 7(b)",
       "WMA11_2025_10 6(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Show a quadratic in k when a line is tangent to a curve",
      "parts": [
       "WMA11_2026_06 10(b)",
       "WMA11_2026_06_A 10(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find range of k for a quadratic equation to have no real roots",
@@ -299,7 +312,8 @@
       "WMA11_2023_01 4",
       "WMA11_2025_10_A 6",
       "WMA11_2026_01_A 8"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -339,7 +353,8 @@
       "WMA11_2025_01 9(a)",
       "WMA11_2025_10 5(a)",
       "WMA11_2026_06 5(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Deduce the turning point coordinates from completed square form",
@@ -348,7 +363,8 @@
       "WMA11_2022_10 9(b)",
       "WMA11_2023_10 11(b)",
       "WMA11_2026_06 5(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -382,14 +398,16 @@
      "parts": [
       "WMA11_2022_01 8(c)",
       "WMA11_2025_06 5(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the two intersection points P and Q of a curve C and line l",
      "parts": [
       "WMA11_2022_01 4(a)",
       "WMA11_2024_06 6(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -463,7 +481,8 @@
       "WMA11_2025_06_A 8(c)",
       "WMA11_2025_10 5(c)",
       "WMA11_2026_06 5(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -492,7 +511,8 @@
      "parts": [
       "WMA11_2023_10 6(b)",
       "WMA11_2026_01_A 1(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -517,14 +537,16 @@
      "parts": [
       "WMA11_2022_01 8(b)",
       "WMA11_2022_06 5(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the fourth vertex S of a parallelogram or rectangle PQRS",
      "parts": [
       "WMA11_2020_01 6(c)",
       "WMA11_2023_01 2(b)"
-     ]
+     ],
+     "concern": "WMA11_2020_01 6(c) only shows \"(c) the coordinates of S. (2)\" without the stem or part (b) defining S; check whether S is the fourth vertex of a parallelogram or rectangle PQRS."
     }
    ],
    "seen": [
@@ -577,7 +599,8 @@
      "parts": [
       "WMA11_2025_01 2(b)",
       "WMA11_2026_01_A 4(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -705,7 +728,8 @@
       "WMA11_2021_01 3(b)",
       "WMA11_2024_06 11(b)",
       "WMA11_2024_10 7(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Count the solutions of trig equations over given intervals",
@@ -713,7 +737,8 @@
       "WMA11_2025_06 4(c)",
       "WMA11_2025_06_A 3(b)",
       "WMA11_2026_01_A 9"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Write down the equation of a sketched trig curve",
@@ -722,7 +747,8 @@
       "WMA11_2025_06_A 3(a)",
       "WMA11_2025_10 9(a)",
       "WMA11_2026_01 9(a)"
-     ]
+     ],
+     "concern": "Only \"Write down an expression for f(x)\" is shown without the stem or figure; check the four stems and diagrams to confirm they are all trig curves of the same form."
     }
    ],
    "seen": [
@@ -787,7 +813,8 @@
      "parts": [
       "WMA11_2019_10 7(a)",
       "WMA11_2020_01 3(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the gradient of chord PQ in terms of h",
@@ -795,7 +822,8 @@
       "WMA11_2019_10 7(b)",
       "WMA11_2020_01 3(b)",
       "WMA11_2026_06_A 5(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Explain the limit relationship between chord gradient PQ and tangent gradient at P",
@@ -803,7 +831,8 @@
       "WMA11_2019_10 7(c)",
       "WMA11_2020_01 3(c)",
       "WMA11_2026_06_A 5(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -868,7 +897,8 @@
       "WMA11_2019_10 5(b)",
       "WMA11_2021_01 1(b)",
       "WMA11_2021_06 1(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the equation of the tangent at a given point after finding dy/dx",
@@ -877,14 +907,16 @@
       "WMA11_2024_01 3(b)",
       "WMA11_2025_10 1(b)",
       "WMA11_2026_01_A 3(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the x-coordinate of another point with a parallel tangent",
      "parts": [
       "WMA11_2020_10 8(c)",
       "WMA11_2024_10 9(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -940,7 +972,8 @@
      "parts": [
       "WMA11_2020_10 9",
       "WMA11_2023_06 8(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -985,7 +1018,8 @@
       "WMA11_2025_10_A 5",
       "WMA11_2026_06 1",
       "WMA11_2026_06_A 1"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [

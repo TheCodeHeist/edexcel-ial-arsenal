@@ -61,7 +61,8 @@
       "WCH13_2019_06 3(a)(ii)",
       "WCH13_2020_10 5(a)",
       "WCH13_2025_01 3(c)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -92,7 +93,8 @@
       "WCH13_2025_06 2(a)(i)",
       "WCH13_2026_01 1(a)(i)",
       "WCH13_2026_10_A 1(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Describe how to make up a standard solution",
@@ -100,31 +102,24 @@
       "WCH13_2019_10 4(a)",
       "WCH13_2022_06 2(b)(iv)",
       "WCH13_2026_06 3(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why the separating funnel tap is opened (release gas pressure)",
      "parts": [
       "WCH13_2021_01 4(a)(iii)",
-      "WCH13_2025_10 5(b)(ii)",
       "WCH13_2025_10_A 5(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why water flows in at the bottom of the condenser",
      "parts": [
       "WCH13_2023_06 3(a)(iii)",
-      "WCH13_2024_01 4(b)(ii)",
-      "WCH13_2026_01 3(b)(ii)"
-     ]
-    },
-    {
-     "label": "Use a separating funnel to collect the less dense organic layer",
-     "parts": [
-      "WCH13_2019_10 5(b)(ii)",
-      "WCH13_2024_01 3(d)",
-      "WCH13_2026_10_A 2(d)(ii)"
-     ]
+      "WCH13_2024_01 4(b)(ii)"
+     ],
+     "checked": "machine"
     },
     {
      "label": "Draw a labelled distillation apparatus",
@@ -132,35 +127,40 @@
       "WCH13_2022_01 2(c)",
       "WCH13_2024_10 3(a)",
       "WCH13_2025_10_A 5(a)(iv)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Draw a labelled diagram of heating under reflux",
      "parts": [
       "WCH13_2019_10 5(a)",
       "WCH13_2021_06 4(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why the volumetric flask is inverted several times",
      "parts": [
       "WCH13_2023_01 3(a)(ii)",
       "WCH13_2025_10 3(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why the polystyrene cup is placed in a beaker (stability)",
      "parts": [
       "WCH13_2019_06 3(a)(i)",
       "WCH13_2024_06 4(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "How reflux makes sure the aldehyde is oxidised to the acid",
      "parts": [
       "WCH13_2026_01 3(c)(iii)",
       "WCH13_2026_01_A 3(f)(iii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -242,7 +242,14 @@
     "WCH13_2026_10_A 2(d)(ii)",
     "WCH13_2026_10_A 2(d)(iv)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WCH13_2019_10 5(b)(ii)",
+     "WCH13_2024_01 3(d)",
+     "WCH13_2026_10_A 2(d)(ii)"
+    ]
+   ]
   },
   "U3.15": {
    "groups": [
@@ -251,28 +258,32 @@
      "parts": [
       "WCH13_2021_01 4(a)(i)",
       "WCH13_2025_10_A 5(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Precaution when using a pure irritant alcohol (geraniol, citronellol)",
      "parts": [
       "WCH13_2021_10 2(d)(ii)",
       "WCH13_2026_10_A 2(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why heat organic mixtures without a Bunsen burner (flammable)",
      "parts": [
       "WCH13_2022_10 4(c)(i)",
       "WCH13_2026_01 3(c)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Purpose of the alkali at the end of the chlorine apparatus",
      "parts": [
       "WCH13_2022_01 4(e)",
       "WCH13_2025_06 4(d)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -321,7 +332,8 @@
       "WCH13_2022_01 1(a)(ii)",
       "WCH13_2023_06 1(b)(i)",
       "WCH13_2026_06 1(c)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Test for the sulfate ion, with the positive result",
@@ -329,22 +341,24 @@
       "WCH13_2022_10 1(a)(iii)",
       "WCH13_2023_06 1(b)(ii)",
       "WCH13_2026_06 1(c)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why the solution is acidified before an anion test (remove carbonate)",
      "parts": [
       "WCH13_2022_10 1(a)(i)",
       "WCH13_2026_10 2(a)(i)"
-     ]
+     ],
+     "concern": "stems for 2022_10 1(a)(i) and 2026_10 2(a)(i) are omitted; check whether both actually refer to removing carbonate ions (e.g. before a sulfate test) rather than neutralising alkali or another reaction"
     },
     {
      "label": "Test for oxygen (glowing splint relights)",
      "parts": [
       "WCH13_2021_10 1(d)(iii)",
-      "WCH13_2025_10_A 1(c)(ii)",
       "WCH13_2026_10 4(c)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Gas given off with sodium hydrogencarbonate (carbon dioxide)",
@@ -352,29 +366,24 @@
       "WCH13_2020_10 3(a)(ii)",
       "WCH13_2023_06 2(b)",
       "WCH13_2025_10_A 4(a)(ii)"
-     ]
-    },
-    {
-     "label": "The brown gas from heating a nitrate (nitrogen dioxide)",
-     "parts": [
-      "WCH13_2021_10 1(d)(ii)",
-      "WCH13_2025_10_A 1(c)(i)",
-      "WCH13_2026_01_A 2(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Cation giving a pale green flame (barium)",
      "parts": [
       "WCH13_2020_10 1(c)",
       "WCH13_2023_06 1(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Cation giving a brick-red flame (calcium)",
      "parts": [
       "WCH13_2026_01 1(a)(ii)",
       "WCH13_2026_01_A 2(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -472,7 +481,14 @@
     "WCH13_2026_10_A 1(c)",
     "WCH13_2026_10_A 1(d)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WCH13_2021_10 1(d)(ii)",
+     "WCH13_2025_10_A 1(c)(i)",
+     "WCH13_2026_01_A 2(b)(i)"
+    ]
+   ]
   },
   "U3.17": {
    "groups": [
@@ -486,7 +502,8 @@
       "WCH13_2023_01 4(a)",
       "WCH13_2026_01_A 3(b)",
       "WCH13_2026_10 2(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Identify the misty fumes from phosphorus(V) chloride (HCl)",
@@ -496,7 +513,8 @@
       "WCH13_2023_06 2(a)",
       "WCH13_2025_06 1(a)",
       "WCH13_2025_10_A 4(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Colour change when acidified dichromate oxidises an alcohol (orange to green)",
@@ -505,16 +523,16 @@
       "WCH13_2023_01 4(b)(i)",
       "WCH13_2023_06 3(a)(v)",
       "WCH13_2025_06 1(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Fehling’s or Benedict’s positive result (blue solution to red precipitate)",
      "parts": [
-      "WCH13_2019_06 2(b)(iii)",
       "WCH13_2023_06 2(c)",
-      "WCH13_2026_06 2(b)(i)",
-      "WCH13_2026_10 2(c)(i)"
-     ]
+      "WCH13_2026_06 2(b)(i)"
+     ],
+     "checked": "machine"
     },
     {
      "label": "Chemical test for a C=C double bond, with the positive result",
@@ -522,42 +540,32 @@
       "WCH13_2021_06 2(b)(i)",
       "WCH13_2022_06 3(g)(i)",
       "WCH13_2023_06 3(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Name the two functional groups in a terpene alcohol and test for each",
      "parts": [
       "WCH13_2021_10 2(a)",
       "WCH13_2026_10_A 2(a)"
-     ]
-    },
-    {
-     "label": "Distinguish a tertiary alcohol with acidified dichromate (stays orange)",
-     "parts": [
-      "WCH13_2020_01 1(c)(i)",
-      "WCH13_2026_10 2(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Name the functional groups from the PCl5 and hydrogencarbonate tests",
      "parts": [
       "WCH13_2020_10 3(a)(iii)",
       "WCH13_2025_10_A 4(a)(iii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Pheromone: initial and final appearance with bromine water and Fehling’s",
      "parts": [
       "WCH13_2020_10 3(b)",
       "WCH13_2025_10_A 4(b)"
-     ]
-    },
-    {
-     "label": "Test showing a carboxylic acid is present (carbonate: effervescence)",
-     "parts": [
-      "WCH13_2026_01 3(e)",
-      "WCH13_2026_06_A 5(g)"
-     ]
+     ],
+     "concern": "the chemical structures of pheromones H and S are in diagrams omitted from the text; check whether both give the same observations with bromine water and Benedicts/Fehlings"
     }
    ],
    "seen": [
@@ -621,7 +629,17 @@
     "WCH13_2026_10 2(c)(ii)",
     "WCH13_2026_10_A 2(a)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WCH13_2020_01 1(c)(i)",
+     "WCH13_2026_10 2(b)(ii)"
+    ],
+    [
+     "WCH13_2026_01 3(e)",
+     "WCH13_2026_06_A 5(g)"
+    ]
+   ]
   },
   "U3.18": {
    "groups": [
@@ -634,7 +652,8 @@
       "WCH13_2023_06 4(c)(i)",
       "WCH13_2023_10 4(a)",
       "WCH13_2026_10 1(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Phenolphthalein colour change, alkali added to acid (colourless to pink)",
@@ -642,28 +661,32 @@
       "WCH13_2023_01 3(a)(iv)",
       "WCH13_2025_01 3(c)(ii)",
       "WCH13_2026_10_A 4(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Phenolphthalein colour change, acid added to alkali (pink to colourless)",
      "parts": [
       "WCH13_2021_01 2(b)(iv)",
       "WCH13_2021_10 5(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Energy transferred from the temperature change (Q = mcΔT)",
      "parts": [
       "WCH13_2022_06 1(b)(ii)",
       "WCH13_2026_01_A 1(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Enthalpy change of reaction from energy transferred and moles",
      "parts": [
       "WCH13_2022_06 1(b)(iv)",
       "WCH13_2026_01_A 1(b)(iii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -717,10 +740,10 @@
      "parts": [
       "WCH13_2020_01 4(f)(ii)",
       "WCH13_2021_06 4(c)(iv)",
-      "WCH13_2023_10 3(e)",
       "WCH13_2025_10_A 5(a)(iii)",
       "WCH13_2026_01_A 4(b)(iii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Purpose of the anhydrous salt (calcium chloride, sodium sulfate): remove water",
@@ -730,7 +753,8 @@
       "WCH13_2025_01 4(d)",
       "WCH13_2025_10 5(b)(v)",
       "WCH13_2026_10_A 2(d)(iii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why sodium hydrogencarbonate solution is added: remove acid",
@@ -738,42 +762,40 @@
       "WCH13_2020_01 4(e)",
       "WCH13_2025_10 5(b)(iv)",
       "WCH13_2026_01_A 4(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Name a suitable drying agent",
      "parts": [
       "WCH13_2020_01 4(f)(i)",
       "WCH13_2026_06_A 5(e)"
-     ]
-    },
-    {
-     "label": "Why the flask is cooled while concentrated sulfuric acid is added (bromoethane)",
-     "parts": [
-      "WCH13_2020_01 4(a)",
-      "WCH13_2024_06 2(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Remove the aqueous layer from bromoethane in a separating funnel",
      "parts": [
       "WCH13_2020_01 4(d)(ii)",
       "WCH13_2024_06 2(g)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Draw the distillation apparatus for bromoethane",
      "parts": [
       "WCH13_2020_01 4(c)(i)",
       "WCH13_2024_06 2(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Oxidising mixture to oxidise a primary alcohol to a carboxylic acid",
      "parts": [
       "WCH13_2023_06 3(a)(iv)",
       "WCH13_2026_01 3(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -824,7 +846,13 @@
     "WCH13_2026_10 3(b)",
     "WCH13_2026_10_A 2(d)(iii)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WCH13_2020_01 4(a)",
+     "WCH13_2024_06 2(a)"
+    ]
+   ]
   },
   "U3.2": {
    "groups": [
@@ -833,7 +861,8 @@
      "parts": [
       "WCH13_2020_10 3(a)(v)",
       "WCH13_2025_10_A 4(a)(v)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -934,7 +963,8 @@
       "WCH13_2023_06 4(c)(ii)",
       "WCH13_2025_10 3(b)(i)",
       "WCH13_2026_06 3(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -958,7 +988,8 @@
      "parts": [
       "WCH13_2021_01 4(c)",
       "WCH13_2025_10_A 5(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -995,35 +1026,40 @@
       "WCH13_2019_10 4(c)(i)",
       "WCH13_2021_10 5(c)",
       "WCH13_2026_10_A 4(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Reduce the burette percentage uncertainty without changing the apparatus",
      "parts": [
       "WCH13_2019_10 4(c)(ii)",
       "WCH13_2022_06 2(b)(iii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Percentage uncertainty in the temperature change",
      "parts": [
       "WCH13_2020_01 2(b)(i)",
       "WCH13_2023_01 2(b)(iv)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Effect of a glass beaker instead of a polystyrene cup on the enthalpy change",
      "parts": [
       "WCH13_2020_01 2(c)",
       "WCH13_2020_10 4(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why the enthalpy change differs from the data book value",
      "parts": [
       "WCH13_2021_10 3(c)",
       "WCH13_2025_10_A 2(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1072,42 +1108,40 @@
      "parts": [
       "WCH13_2021_10 3(d)(ii)",
       "WCH13_2025_10_A 2(d)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why heating is delayed until chlorine has been produced for a while",
      "parts": [
       "WCH13_2022_01 4(c)",
       "WCH13_2025_06 4(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Two improvements to the temperature–time enthalpy experiment",
      "parts": [
       "WCH13_2022_06 1(c)",
       "WCH13_2026_01_A 1(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why the last titration was not necessary (concordant results already)",
      "parts": [
       "WCH13_2023_01 3(a)(vi)",
       "WCH13_2026_10_A 4(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why the thermal decomposition is not possible in a school laboratory",
      "parts": [
       "WCH13_2021_10 1(c)",
       "WCH13_2024_10 1(b)(ii)"
-     ]
-    },
-    {
-     "label": "Why using more solid would not work: too much gas for the collecting apparatus",
-     "parts": [
-      "WCH13_2021_01 3(b)(ii)",
-      "WCH13_2025_01 2(f)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1160,7 +1194,13 @@
     "WCH13_2026_10_A 3(b)",
     "WCH13_2026_10_A 4(a)(ii)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WCH13_2021_01 3(b)(ii)",
+     "WCH13_2025_01 2(f)(ii)"
+    ]
+   ]
   },
   "U3.8": {
    "groups": [
@@ -1174,7 +1214,8 @@
       "WCH13_2025_10_A 2(b)",
       "WCH13_2026_01_A 1(a)(ii)",
       "WCH13_2026_10_A 3(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Plot a graph of temperature against time",
@@ -1184,14 +1225,8 @@
       "WCH13_2025_10_A 2(a)",
       "WCH13_2026_01_A 1(a)(i)",
       "WCH13_2026_10_A 3(a)(i)"
-     ]
-    },
-    {
-     "label": "Thermometric titration: two best-fit lines to find the end point",
-     "parts": [
-      "WCH13_2024_10 2(a)(i)",
-      "WCH13_2026_01 2(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1228,7 +1263,13 @@
     "WCH13_2026_10_A 3(a)(i)",
     "WCH13_2026_10_A 3(a)(ii)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WCH13_2024_10 2(a)(i)",
+     "WCH13_2026_01 2(a)(i)"
+    ]
+   ]
   },
   "U3.9": {
    "groups": [
@@ -1240,7 +1281,8 @@
       "WCH13_2020_10 5(c)(ii)",
       "WCH13_2022_10 2(a)(ii)",
       "WCH13_2024_01 2(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Complete the titration table and calculate the mean titre",
@@ -1248,7 +1290,8 @@
       "WCH13_2021_01 2(c)(i)",
       "WCH13_2023_01 3(a)(v)",
       "WCH13_2026_10_A 4(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Concentration of a Group 2 hydroxide in g dm−3 from a titration with HCl",
@@ -1256,7 +1299,8 @@
       "WCH13_2021_06 3(b)(iv)",
       "WCH13_2023_06 4(c)(iii)",
       "WCH13_2026_10 1(b)(iv)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Show by calculation that the metal is in excess",
@@ -1264,49 +1308,48 @@
       "WCH13_2022_06 1(b)(i)",
       "WCH13_2025_06 5(a)",
       "WCH13_2026_01_A 1(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Enthalpy change of hydration of an anhydrous sulfate by Hess’s law",
      "parts": [
       "WCH13_2021_10 3(d)(i)",
       "WCH13_2025_10_A 2(d)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Concentration of volume-strength hydrogen peroxide",
      "parts": [
       "WCH13_2024_01 3(b)",
       "WCH13_2026_06_A 3(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Enthalpy change of neutralisation from the temperature rise",
      "parts": [
       "WCH13_2020_10 4(b)",
       "WCH13_2024_10 2(a)(iii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Percentage yield starting from a volume of alcohol and its density",
      "parts": [
       "WCH13_2025_10 5(d)",
       "WCH13_2026_06 4(e)"
-     ]
-    },
-    {
-     "label": "Molar volume of hydrogen from magnesium and acid",
-     "parts": [
-      "WCH13_2023_06 4(a)(ii)",
-      "WCH13_2025_01 2(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Thermometric titration: concentration of the sodium hydroxide",
      "parts": [
       "WCH13_2024_10 2(a)(ii)",
       "WCH13_2026_01 2(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1389,7 +1432,13 @@
     "WCH13_2026_10_A 4(a)(i)",
     "WCH13_2026_10_A 4(d)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WCH13_2023_06 4(a)(ii)",
+     "WCH13_2025_01 2(d)"
+    ]
+   ]
   }
  }
 }

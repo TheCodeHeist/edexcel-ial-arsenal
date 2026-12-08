@@ -5,6 +5,9 @@ Usage (meant for an AI agent, one unit at a time):
     python3 pipeline/repeat_audit.py show <unit> <point>      the parts whose main tag is <point>, oldest first
     python3 pipeline/repeat_audit.py record <unit> '<json>'   the groups found among them
     python3 pipeline/repeat_audit.py stats [subject]          progress per unit
+    python3 pipeline/repeat_audit.py verify-todo <unit>       groups still waiting for the second look
+    python3 pipeline/repeat_audit.py verify-show <unit>       the next groups to check, part by part
+    python3 pipeline/repeat_audit.py verify-record <unit> '<json>'   verdicts on them
 
 Matching the words of two questions finds a question reused word for word (the site does that itself, at build
 time), but not one asked again in other words: "Explain the conditions required to bring about and maintain fusion
@@ -23,6 +26,19 @@ parts it covered: when a new series adds parts to a point, `todo` lists the poin
 parts and prints the groups so far, to be recorded again with the new parts added. Results go to
 registry/<subject>/repeats/<unit>.json;
 the site joins a part's groups (lib/papers/insightsData.ts) and stars it on its paper page.
+
+Every group then gets a second look (verify-*), as the AI reader gives every cut question: a group that is right
+is marked "checked": "machine"; one that is plainly wrong is fixed (a part dropped) or rejected; one the checker
+isn't sure of gets a "concern", which keeps it off the site and puts it in front of a person:
+
+    {"136#0": {"verdict": "ok"},
+     "136#1": {"verdict": "drop", "parts": ["WPH15_2020_10 13"], "reason": "asks about reactors, not stars"},
+     "136#2": {"verdict": "reject", "reason": "same topic, different questions"},
+     "139#4": {"verdict": "unsure", "reason": "the second part's mark scheme may want the decay equation too"}}
+
+A person can check the groups in the review tool (review.py, /repeats): confirm a group ("checked": "human", which a
+later record keeps while the group's parts are unchanged), drop a part, relabel it, or reject it. A rejected group is
+kept under the point's "rejected" so a later record can't make it again.
 """
 
 import fcntl
@@ -129,8 +145,11 @@ def show(unit, point):
     print(f"{len(xs)} parts{f', {len(fresh)} new since the last check (marked NEW)' if fresh else ''}\n")
     if point in done:
         print("Groups so far (record them again, with any new parts added; they are replaced):")
-        print(json.dumps({"point": point, "groups": done[point]["groups"]}, ensure_ascii=False))
+        print(json.dumps({"point": point, "groups": [{"label": g["label"], "parts": g["parts"]} for g in done[point]["groups"]]},
+                         ensure_ascii=False))
         print()
+        for r in done[point].get("rejected", []):
+            print(f"A person said these are NOT the same; don't group them again: {r}")
     for key, marks, kind, opening, text in xs:
         print(f"[{key}] {marks}m {kind}{'  NEW' if key in fresh else ''}")
         if opening:
@@ -154,6 +173,28 @@ def record(unit, raw):
         if len(parts) < 2:
             sys.exit(f"a group needs two parts or more: {parts}")
         groups.append({"label": g["label"].strip(), "parts": parts})
+
+    def apply(cur):
+        old = cur["points"].get(point, {})
+        rejected = old.get("rejected", [])
+        for g in groups:
+            if any(set(r) <= set(g["parts"]) for r in rejected):
+                sys.exit(f"a person rejected this group: {g['parts']}")
+            # a group a person confirmed stays confirmed (with their label) while its parts are the same
+            same = next((o for o in old.get("groups", []) if (o.get("checked") or o.get("concern"))
+                         and set(o["parts"]) == set(g["parts"])), None)
+            if same:
+                g.update({k: same[k] for k in ("label", "checked", "concern") if k in same} if same.get("checked") == "human"
+                         else {k: same[k] for k in ("checked", "concern") if k in same})
+        cur["points"][point] = {"groups": groups, "seen": sorted(valid), "date": date.today().isoformat(),
+                                **({"rejected": rejected} if rejected else {})}
+
+    modify(unit, apply)
+    print(f"{unit} {point}: {len(groups)} group(s) recorded")
+
+
+def modify(unit, change):
+    """Read, change and write a unit's repeats file under a lock; returns what `change` returned."""
     f = out_path(unit)
     f.parent.mkdir(parents=True, exist_ok=True)
     with open(f, "a+") as fh:
@@ -161,12 +202,129 @@ def record(unit, raw):
         fh.seek(0)
         text = fh.read()
         cur = json.loads(text) if text.strip() else {"unit": unit, "points": {}}
-        cur["points"][point] = {"groups": groups, "seen": sorted(valid), "date": date.today().isoformat()}
+        out = change(cur)
         cur["points"] = dict(sorted(cur["points"].items()))
         fh.seek(0)
         fh.truncate()
         fh.write(json.dumps(cur, indent=1, ensure_ascii=False) + "\n")
-    print(f"{unit} {point}: {len(groups)} group(s) recorded")
+    return out
+
+
+def person(unit, point, index, action, label=None, part=None):
+    """A person's verdict on one group (from the review tool): confirm, unconfirm, reject, relabel, or drop a part."""
+    def change(cur):
+        pt = cur["points"].get(point)
+        if not pt or not 0 <= index < len(pt["groups"]):
+            raise KeyError(f"no group {index} under {point} in {unit}")
+        g = pt["groups"][index]
+        if action == "confirm":
+            g["checked"] = "human"
+            g.pop("concern", None)
+        elif action == "unconfirm":
+            g.pop("checked", None)
+        elif action == "label":
+            if not (label or "").strip():
+                raise ValueError("empty label")
+            g["label"] = label.strip()
+        elif action == "reject":
+            pt.setdefault("rejected", []).append(g["parts"])
+            pt["groups"].pop(index)
+        elif action == "remove":
+            if part not in g["parts"]:
+                raise KeyError(f"{part} is not in the group")
+            g["parts"].remove(part)
+            if len(g["parts"]) < 2:
+                pt["groups"].pop(index)
+            elif g.get("checked") == "machine":
+                g.pop("checked")              # the checker passed a different group
+        else:
+            raise ValueError(f"unknown action {action}")
+    modify(unit, change)
+
+
+VERIFY_GUIDE = """\
+How to check a group (a second look; the first reader may have been too generous or too strict):
+  - ok: every part asks the same thing: a student who learned the mark-scheme answer to one would earn the marks
+    on each of the others. Wording, context and marks may differ. Calculations: same setup and chain of steps.
+  - drop: one or more parts don't belong but the rest do (give them in "parts" and say why).
+  - reject: the parts share a topic but ask different things, or two of them clearly need different answers.
+  - unsure: you can't tell from the text (equations mangled, the setup is in a diagram, the mark scheme could
+    go either way). Say what a person should look at. Only use it when you are genuinely unsure: clear cases are
+    yours to decide, and every 'unsure' costs a person time.
+  - Don't relabel and don't add parts; record a verdict for every group shown."""
+
+
+def unverified(unit):
+    """[(gid, point, group)] with no verdict yet, biggest groups first."""
+    d = load(unit)
+    out = [(f"{pt}#{i}", pt, g) for pt, v in d["points"].items() for i, g in enumerate(v["groups"])
+           if not g.get("checked") and not g.get("concern")]
+    return sorted(out, key=lambda x: -len(x[2]["parts"]))
+
+
+def verify_todo(unit):
+    left = unverified(unit)
+    d = load(unit)
+    gs = [g for v in d["points"].values() for g in v["groups"]]
+    print(f"{unit}: {len(left)} groups to check; {sum(g.get('checked') == 'machine' for g in gs)} checked by the AI, "
+          f"{sum(g.get('checked') == 'human' for g in gs)} by a person, {sum(bool(g.get('concern')) for g in gs)} waiting for a person")
+
+
+def verify_show(unit, n=12):
+    byp = parts_by_point(unit)
+    info = {k: (m, kind, op, t) for xs in byp.values() for k, m, kind, op, t in xs}
+    names = shorts(subject_of(unit))
+    left = unverified(unit)[:n]
+    if not left:
+        print(f"{unit}: nothing left to check")
+        return
+    for gid, pt, g in left:
+        print(f"=== {gid}  ({pt} {names.get(pt, {}).get('short', '')})  “{g['label']}”")
+        for k in g["parts"]:
+            m, kind, op, t = info.get(k, ("?", "?", "", "(part not found)"))
+            print(f"[{k}] {m}m {kind}")
+            if op:
+                print(f"    opening: {op}")
+            print(f"    {t}")
+        print()
+    print(VERIFY_GUIDE)
+
+
+def verify_record(unit, raw):
+    verdicts = json.loads(raw)
+
+    def change(cur):
+        targets = {}
+        for gid, v in verdicts.items():
+            pt, i = gid.rsplit("#", 1)
+            groups = cur["points"].get(pt, {}).get("groups", [])
+            if not 0 <= int(i) < len(groups):
+                sys.exit(f"no group {gid}")
+            if v.get("verdict") not in ("ok", "drop", "reject", "unsure"):
+                sys.exit(f"{gid}: verdict must be ok, drop, reject or unsure")
+            if v["verdict"] != "ok" and not (v.get("reason") or "").strip():
+                sys.exit(f"{gid}: say why ({v['verdict']})")
+            targets[gid] = (pt, groups[int(i)], v)
+        for gid, (pt, g, v) in targets.items():
+            if v["verdict"] == "ok":
+                g["checked"] = "machine"
+            elif v["verdict"] == "unsure":
+                g["concern"] = v["reason"].strip()
+            elif v["verdict"] == "drop":
+                bad = [k for k in v.get("parts", []) if k not in g["parts"]]
+                if bad or not v.get("parts"):
+                    sys.exit(f"{gid}: parts to drop must be in the group: {bad or 'none given'}")
+                g["parts"] = [k for k in g["parts"] if k not in v["parts"]]
+                g["checked"] = "machine"
+            elif v["verdict"] == "reject":
+                cur["points"][pt].setdefault("rejected", []).append(g["parts"])
+                g["_gone"] = True
+        for pt in {pt for pt, _, _ in targets.values()}:
+            cur["points"][pt]["groups"] = [g for g in cur["points"][pt]["groups"] if not g.get("_gone") and len(g["parts"]) > 1]
+        return len(targets)
+
+    print(f"{unit}: {modify(unit, change)} verdict(s) recorded")
+    verify_todo(unit)
 
 
 def stats(subject=None):
@@ -204,6 +362,12 @@ def main():
         show(a[1], a[2])
     elif cmd == "record" and len(a) == 3:
         record(a[1], a[2])
+    elif cmd == "verify-todo" and len(a) == 2:
+        verify_todo(a[1])
+    elif cmd == "verify-show" and len(a) in (2, 3):
+        verify_show(a[1], int(a[2]) if len(a) == 3 else 12)
+    elif cmd == "verify-record" and len(a) == 3:
+        verify_record(a[1], a[2])
     elif cmd == "mark-seen":
         mark_seen()
     elif cmd == "stats":

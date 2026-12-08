@@ -20,21 +20,24 @@
       "WPH14_2025_10 20(a)(i)",
       "WPH14_2026_10 18(a)",
       "WPH14_2026_10_A 16(c)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Charge stored by capacitors in parallel (MCQ)",
      "parts": [
       "WPH14_2020_10 3",
       "WPH14_2024_01 7"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Unit equivalent to the farad",
      "parts": [
       "WPH14_2022_06 9",
       "WPH14_2026_06_A 4"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -72,28 +75,32 @@
       "WPH14_2024_06 12(b)(iii)",
       "WPH14_2026_01_A 19(b)(ii)",
       "WPH14_2026_10_A 16(c)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Maximum energy stored allowing for capacitance tolerance",
      "parts": [
       "WPH14_2024_01 11",
       "WPH14_2025_10 12"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Energy released as capacitor p.d. falls between two values",
      "parts": [
       "WPH14_2025_06 17(b)(ii)",
       "WPH14_2026_10 18(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Energy stored from a Q–V graph (MCQ)",
      "parts": [
       "WPH14_2022_10 5",
       "WPH14_2026_06_A 7"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -130,21 +137,16 @@
       "WPH14_2024_01 18(a)(ii)",
       "WPH14_2025_01 20(a)(ii)",
       "WPH14_2025_10 20(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Explain why the charging current falls to zero",
      "parts": [
       "WPH14_2025_01 20(a)(i)",
       "WPH14_2025_10_A 15(a)"
-     ]
-    },
-    {
-     "label": "Graph of p.d. across the resistor while a capacitor charges (MCQ)",
-     "parts": [
-      "WPH14_2021_01 5",
-      "WPH14_2026_06 7"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -182,18 +184,16 @@
     "WPH14_2026_06_A 14(a)(ii)",
     "WPH14_2026_10 18(c)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH14_2021_01 5",
+     "WPH14_2026_06 7"
+    ]
+   ]
   },
   "103": {
-   "groups": [
-    {
-     "label": "Circuit to measure p.d. across a discharging capacitor",
-     "parts": [
-      "WPH14_2021_06 17(a)",
-      "WPH14_2026_10_A 16(a)"
-     ]
-    }
-   ],
+   "groups": [],
    "seen": [
     "WPH14_2021_06 17(a)",
     "WPH14_2026_01_A 19(d)",
@@ -201,7 +201,13 @@
     "WPH14_2026_10_A 16(a)",
     "WPH14_2026_10_A 16(b)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH14_2021_06 17(a)",
+     "WPH14_2026_10_A 16(a)"
+    ]
+   ]
   },
   "104": {
    "groups": [
@@ -210,7 +216,8 @@
      "parts": [
       "WPH14_2021_01 10",
       "WPH14_2026_01_A 7"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Time for the p.d. or current to fall to a value during discharge",
@@ -218,14 +225,16 @@
       "WPH14_2021_10 14(b)",
       "WPH14_2023_06 18(b)(ii)",
       "WPH14_2026_01 15(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Choose a capacitor to give a required discharge time delay",
      "parts": [
       "WPH14_2020_01 17(a)",
       "WPH14_2026_06_A 14(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -286,21 +295,16 @@
       "WPH14_2021_06 9",
       "WPH14_2024_01 3",
       "WPH14_2025_06 11(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Direction of the magnetic field in a particle detector",
      "parts": [
       "WPH14_2021_10 18(c)",
       "WPH14_2022_01 16(b)(ii)"
-     ]
-    },
-    {
-     "label": "Velocity selector: balanced electric and magnetic forces",
-     "parts": [
-      "WPH14_2022_10 18(b)(ii)",
-      "WPH14_2023_01 17(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -325,7 +329,13 @@
     "WPH14_2026_10_A 19(b)(ii)",
     "WPH14_2026_10_A 19(b)(iii)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH14_2022_10 18(b)(ii)",
+     "WPH14_2023_01 17(a)(ii)"
+    ]
+   ]
   },
   "107": {
    "groups": [
@@ -334,38 +344,41 @@
      "parts": [
       "WPH14_2022_06 5",
       "WPH14_2023_06 10",
-      "WPH14_2026_01 4",
       "WPH14_2026_10 10"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Force on a power cable in the Earth’s field at an angle to the vertical",
      "parts": [
       "WPH14_2025_01 13",
       "WPH14_2026_10_A 5"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Wire between magnets on a balance: F = BIl from the reading change",
      "parts": [
-      "WPH14_2021_01 8",
       "WPH14_2023_10 13",
       "WPH14_2025_06 13"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Force on a wire rotating around a magnet",
      "parts": [
       "WPH14_2021_06 11(b)",
       "WPH14_2026_01_A 11(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Resultant moment of magnetic forces on a coil",
      "parts": [
       "WPH14_2020_10 11",
       "WPH14_2024_10 15(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -402,7 +415,8 @@
       "WPH14_2023_06 16(a)",
       "WPH14_2024_10 15(b)(i)",
       "WPH14_2026_06 20(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -426,7 +440,8 @@
      "parts": [
       "WPH14_2025_06 18(a)",
       "WPH14_2026_06_A 13(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -451,7 +466,8 @@
      "parts": [
       "WPH14_2021_06 6",
       "WPH14_2026_01_A 9"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Maximum e.m.f. from the steepest gradient of a flux or B–time graph",
@@ -460,21 +476,16 @@
       "WPH14_2022_01 18(b)",
       "WPH14_2023_06 16(c)",
       "WPH14_2026_06_A 13(b)(ii)"
-     ]
-    },
-    {
-     "label": "Magnet falling through a copper tube: eddy currents and Lenz’s law",
-     "parts": [
-      "WPH14_2021_06 14",
-      "WPH14_2022_10 14"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "E.m.f. induced across an aeroplane’s wingtips",
      "parts": [
       "WPH14_2024_01 16",
       "WPH14_2025_10 14(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -517,7 +528,13 @@
     "WPH14_2026_10 3",
     "WPH14_2026_10_A 17(b)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH14_2021_06 14",
+     "WPH14_2022_10 14"
+    ]
+   ]
   },
   "111": {
    "groups": [
@@ -530,21 +547,24 @@
       "WPH14_2025_06 1",
       "WPH14_2025_10_A 1",
       "WPH14_2026_01 1"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Nucleus before/after alpha decay",
      "parts": [
       "WPH14_2023_01 3",
       "WPH14_2024_10 4"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Nucleus produced by beta-plus decay",
      "parts": [
       "WPH14_2023_06 3",
       "WPH14_2025_10 7"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -577,7 +597,8 @@
       "WPH14_2024_06 7",
       "WPH14_2025_10_A 10",
       "WPH14_2026_01 7"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Alpha scattering: observations and conclusions",
@@ -585,9 +606,9 @@
       "WPH14_2022_06 16(a)",
       "WPH14_2024_01 14",
       "WPH14_2025_10 19(a)",
-      "WPH14_2026_01_A 17(a)",
       "WPH14_2026_06 15"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "How alpha scattering replaced the plum pudding model with the nuclear model",
@@ -595,7 +616,8 @@
       "WPH14_2020_01 15(b)",
       "WPH14_2021_10 13(a)",
       "WPH14_2026_06_A 16"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -646,15 +668,16 @@
       "WPH14_2026_01_A 3",
       "WPH14_2026_06_A 1",
       "WPH14_2026_10_A 19(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why a heated filament releases electrons",
      "parts": [
       "WPH14_2020_10 18(a)",
-      "WPH14_2022_10 3",
       "WPH14_2025_01 14(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -683,11 +706,10 @@
      "label": "Explain how a linac accelerates particles (constant-frequency a.c.)",
      "parts": [
       "WPH14_2021_10 17(a)",
-      "WPH14_2022_06 13(a)",
       "WPH14_2023_06 13(a)",
-      "WPH14_2024_06 16(b)",
       "WPH14_2026_10_A 15(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why linac drift tubes get longer",
@@ -696,7 +718,8 @@
       "WPH14_2023_10 3",
       "WPH14_2024_10 16(b)(ii)",
       "WPH14_2025_10_A 13(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Explain how a cyclotron accelerates particles",
@@ -704,7 +727,8 @@
       "WPH14_2021_01 15(a)",
       "WPH14_2024_01 22(b)(i)",
       "WPH14_2025_01 17(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -752,7 +776,8 @@
      "parts": [
       "WPH14_2023_06 12(a)",
       "WPH14_2026_06 14(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Magnetic flux density (or radius) from kinetic energy and path radius",
@@ -762,28 +787,32 @@
       "WPH14_2023_06 12(b)",
       "WPH14_2024_01 22(b)(ii)",
       "WPH14_2026_10 12"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "B for a relativistic positron using E = pc",
      "parts": [
       "WPH14_2021_06 18(c)(ii)",
       "WPH14_2026_01_A 18(c)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Radius or B from a given momentum",
      "parts": [
       "WPH14_2021_10 18(d)",
       "WPH14_2024_10 18(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Radius of alpha particle path compared with proton at same speed",
      "parts": [
       "WPH14_2024_06 10",
       "WPH14_2026_01 9"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -828,7 +857,8 @@
       "WPH14_2022_06 14(b)",
       "WPH14_2024_01 12",
       "WPH14_2025_06 14(c)"
-     ]
+     ],
+     "concern": "check bubble chamber diagrams/photos and mark schemes for WPH14_2024_01 12 and WPH14_2025_06 14(c) to see if 14(c) uses missing momentum rather than a V-decay and whether 12 requires extra interaction points"
     }
    ],
    "seen": [
@@ -856,7 +886,8 @@
       "WPH14_2024_06 16(c)",
       "WPH14_2026_10 19(a)(ii)",
       "WPH14_2026_10_A 13"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "High energy needed for a short de Broglie wavelength (MCQ)",
@@ -864,14 +895,16 @@
       "WPH14_2021_06 10",
       "WPH14_2024_01 4",
       "WPH14_2026_01_A 10"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "High energy needed to create new particles (MCQ)",
      "parts": [
       "WPH14_2025_06 8",
       "WPH14_2026_01 3"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -898,21 +931,24 @@
      "parts": [
       "WPH14_2025_01 7",
       "WPH14_2026_01 16(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Energy of one photon from electron–positron annihilation",
      "parts": [
       "WPH14_2025_06 7",
       "WPH14_2026_10 11"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Gamma frequency from a moving positron–electron annihilation",
      "parts": [
       "WPH14_2021_06 18(d)",
       "WPH14_2026_01_A 18(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why high energies are needed to create new (massive) particles",
@@ -920,14 +956,16 @@
       "WPH14_2022_10 13(b)",
       "WPH14_2025_10 15(d)",
       "WPH14_2026_06_A 18(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Advantage of colliding beams over a fixed target",
      "parts": [
       "WPH14_2022_06 13(b)",
       "WPH14_2023_01 18(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -966,7 +1004,8 @@
       "WPH14_2023_06 7",
       "WPH14_2024_01 22(a)(ii)",
       "WPH14_2026_10_A 15(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Convert a mass in kg to GeV/c²",
@@ -974,21 +1013,24 @@
       "WPH14_2021_01 4",
       "WPH14_2022_06 14(d)",
       "WPH14_2026_01_A 6"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Particle mass as a multiple of the electron mass, in MeV/c²",
      "parts": [
       "WPH14_2021_10 17(b)(i)",
       "WPH14_2022_01 17(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Compare a GeV/c² mass with the proton mass",
      "parts": [
       "WPH14_2022_10 13(a)",
       "WPH14_2025_10 15(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1019,7 +1061,8 @@
       "WPH14_2021_10 16(c)",
       "WPH14_2024_10 13(b)",
       "WPH14_2026_06 13(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why fast-moving unstable particles have longer lifetimes",
@@ -1027,14 +1070,16 @@
       "WPH14_2022_01 17(d)(iii)",
       "WPH14_2022_10 13(c)",
       "WPH14_2023_10 21(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Are muon observations consistent with relativity? (with calculation)",
      "parts": [
       "WPH14_2021_01 14(a)",
       "WPH14_2026_01_A 15"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1063,7 +1108,8 @@
      "parts": [
       "WPH14_2020_01 12",
       "WPH14_2026_01_A 20"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Which particle is fundamental (leptons yes, hadrons no)",
@@ -1075,7 +1121,8 @@
       "WPH14_2024_10 3",
       "WPH14_2026_06_A 2",
       "WPH14_2026_10 1"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Quark structure of a meson",
@@ -1084,14 +1131,16 @@
       "WPH14_2025_06 14(a)(i)",
       "WPH14_2025_10 15(a)",
       "WPH14_2026_06 5"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Quark structure of baryons and mesons",
      "parts": [
       "WPH14_2022_01 16(b)(i)",
       "WPH14_2024_06 14(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "How mesons differ from leptons (why the muon is not a meson)",
@@ -1099,7 +1148,8 @@
       "WPH14_2021_01 14(b)",
       "WPH14_2026_01 13(a)",
       "WPH14_2026_10_A 18(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1154,21 +1204,24 @@
      "parts": [
       "WPH14_2021_06 18(a)",
       "WPH14_2026_01_A 18(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Charge and mass of an antiproton",
      "parts": [
       "WPH14_2022_01 2",
       "WPH14_2022_10 1"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Differences between an electron and a positron",
      "parts": [
       "WPH14_2023_01 11(a)",
       "WPH14_2026_01 16(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Similarity and difference between a lepton and its antiparticle",
@@ -1176,14 +1229,16 @@
       "WPH14_2025_01 4",
       "WPH14_2025_10_A 13(b)(ii)",
       "WPH14_2026_10_A 3"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Name the process: annihilation",
      "parts": [
       "WPH14_2020_10 12(a)",
       "WPH14_2026_10_A 1"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1211,21 +1266,24 @@
      "parts": [
       "WPH14_2022_10 11(c)",
       "WPH14_2023_10 21(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Muon decay: conservation of charge and lepton number",
      "parts": [
       "WPH14_2023_01 11(b)",
       "WPH14_2026_01 13(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Neutron decay needs an electron antineutrino (lepton number)",
      "parts": [
       "WPH14_2020_10 2",
       "WPH14_2026_10 9"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1261,7 +1319,8 @@
       "WPH14_2020_01 1",
       "WPH14_2023_06 9",
       "WPH14_2026_01_A 1"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1294,14 +1353,16 @@
       "WPH14_2023_01 14(a)",
       "WPH14_2024_01 20(a)",
       "WPH14_2025_10_A 11(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why momentum is conserved in puck collisions (no external force/friction)",
      "parts": [
       "WPH14_2021_01 17(c)",
       "WPH14_2024_06 15(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1377,7 +1438,8 @@
      "parts": [
       "WPH14_2024_01 15",
       "WPH14_2025_01 14(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1394,7 +1456,8 @@
      "parts": [
       "WPH14_2025_06 10",
       "WPH14_2025_10 10"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1410,7 +1473,8 @@
      "parts": [
       "WPH14_2023_10 22(b)(i)",
       "WPH14_2025_10_A 17(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1445,7 +1509,8 @@
      "parts": [
       "WPH14_2021_10 12(a)",
       "WPH14_2022_06 17(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1467,16 +1532,17 @@
      "label": "Ball rebounds at same speed: impulse / force is 2mv",
      "parts": [
       "WPH14_2020_01 3",
-      "WPH14_2024_01 9",
       "WPH14_2026_01_A 2"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Hovering: speed of the downward jet of water/air",
      "parts": [
       "WPH14_2022_06 11",
       "WPH14_2026_06_A 11"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1512,21 +1578,16 @@
      "parts": [
       "WPH14_2021_06 15(c)",
       "WPH14_2026_01_A 12(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Momentum of the third particle in a decay, by resolving",
      "parts": [
       "WPH14_2024_10 18(b)(iii)",
       "WPH14_2026_10_A 18(b)(ii)"
-     ]
-    },
-    {
-     "label": "Snooker collision: direction of the black ball",
-     "parts": [
-      "WPH14_2022_06 12(c)",
-      "WPH14_2026_06_A 15(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1559,7 +1620,13 @@
     "WPH14_2026_10 19(b)(i)",
     "WPH14_2026_10_A 18(b)(ii)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH14_2022_06 12(c)",
+     "WPH14_2026_06_A 15(b)"
+    ]
+   ]
   },
   "85": {
    "groups": [
@@ -1568,7 +1635,8 @@
      "parts": [
       "WPH14_2021_10 2",
       "WPH14_2026_06 4"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Deduce whether a collision was elastic (compare kinetic energies)",
@@ -1583,7 +1651,8 @@
       "WPH14_2025_10 17(b)",
       "WPH14_2025_10_A 11(b)(ii)",
       "WPH14_2026_06_A 15(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1617,7 +1686,8 @@
       "WPH14_2021_01 2",
       "WPH14_2023_01 8",
       "WPH14_2026_01_A 5"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Momentum ratio for particles with equal kinetic energy",
@@ -1625,7 +1695,8 @@
       "WPH14_2025_06 9",
       "WPH14_2025_10_A 8",
       "WPH14_2026_10_A 7"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1661,28 +1732,32 @@
      "parts": [
       "WPH14_2020_10 9",
       "WPH14_2023_01 2"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Angular velocity from revolutions in a time (MCQ)",
      "parts": [
       "WPH14_2023_10 8",
       "WPH14_2025_10_A 2"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Angular velocity of a wire making 10 revolutions",
      "parts": [
       "WPH14_2021_06 11(a)",
       "WPH14_2026_01_A 11(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Same angular velocity but different speed at different radii",
      "parts": [
       "WPH14_2025_06 15(a)(ii)",
       "WPH14_2026_06_A 6"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1722,14 +1797,16 @@
       "WPH14_2022_10 17(a)",
       "WPH14_2024_01 17(a)",
       "WPH14_2026_01 19(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Centripetal acceleration from revolutions per second",
      "parts": [
       "WPH14_2022_01 15(b)",
       "WPH14_2022_06 17(a)(iii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1761,28 +1838,32 @@
      "parts": [
       "WPH14_2020_01 14(b)(i)",
       "WPH14_2026_01_A 16(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Go-kart: advantages of a banked track",
      "parts": [
       "WPH14_2020_01 14(c)",
       "WPH14_2026_01_A 16(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Radius of a banked aeroplane’s circular path",
      "parts": [
       "WPH14_2022_10 17(b)(ii)",
       "WPH14_2023_01 13(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Does a vehicle lose contact / feel weightless at the top of a curve?",
      "parts": [
       "WPH14_2026_06_A 17(b)",
       "WPH14_2026_10_A 14(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "How forces vary between top and bottom of a vertical circle",
@@ -1790,14 +1871,16 @@
       "WPH14_2022_01 15(c)",
       "WPH14_2025_01 15(b)(ii)",
       "WPH14_2025_10_A 12(c)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Will an object slide off a rotating disk/turntable?",
      "parts": [
       "WPH14_2024_06 13(b)(ii)",
       "WPH14_2025_06 15(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1848,14 +1931,16 @@
      "parts": [
       "WPH14_2020_01 14(a)",
       "WPH14_2026_01_A 16(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Go-kart banked track: calculate angle θ",
      "parts": [
       "WPH14_2020_01 14(b)(ii)",
       "WPH14_2026_01_A 16(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1877,7 +1962,8 @@
      "parts": [
       "WPH14_2026_06 11(a)",
       "WPH14_2026_06_A 19(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1903,7 +1989,8 @@
      "parts": [
       "WPH14_2023_10 22(b)(ii)",
       "WPH14_2026_06 19(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1929,14 +2016,16 @@
       "WPH14_2023_01 12(b)",
       "WPH14_2024_01 13(a)",
       "WPH14_2026_01_A 13(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Maximum force between alpha particle and gold nucleus",
      "parts": [
       "WPH14_2023_10 15(b)",
       "WPH14_2025_10 19(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1969,21 +2058,16 @@
       "WPH14_2025_01 12(b)",
       "WPH14_2025_10 11",
       "WPH14_2026_06 11(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Field strength between two opposite charges (fields add)",
      "parts": [
       "WPH14_2021_06 16(a)",
       "WPH14_2024_10 12(b)"
-     ]
-    },
-    {
-     "label": "Field strength between two like charges (fields subtract), MCQ",
-     "parts": [
-      "WPH14_2021_01 7",
-      "WPH14_2026_01 5"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -2003,7 +2087,13 @@
     "WPH14_2026_10 20(b)(ii)",
     "WPH14_2026_10_A 12"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH14_2021_01 7",
+     "WPH14_2026_01 5"
+    ]
+   ]
   },
   "96": {
    "groups": [],
@@ -2024,42 +2114,40 @@
      "parts": [
       "WPH14_2020_10 6",
       "WPH14_2021_01 19(a)(iii)"
-     ]
-    },
-    {
-     "label": "Field strength midway between parallel plates (MCQ)",
-     "parts": [
-      "WPH14_2020_01 5",
-      "WPH14_2026_01_A 4"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Show the field strength between parallel plates (E = V/d)",
      "parts": [
       "WPH14_2025_06 19(b)(ii)",
       "WPH14_2026_06 19(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Distance between plates from p.d. and field strength",
      "parts": [
       "WPH14_2025_10 21(b)(i)",
       "WPH14_2026_10_A 19(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Changes that reduce electron deflection between plates",
      "parts": [
       "WPH14_2021_06 8",
       "WPH14_2022_01 6"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Field strength is constant between parallel plates (graph)",
      "parts": [
       "WPH14_2024_01 5",
       "WPH14_2026_06_A 19(c)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Force on a charge between parallel plates (F = QV/d)",
@@ -2067,7 +2155,8 @@
       "WPH14_2021_10 16(b)(i)",
       "WPH14_2023_06 17(b)(ii)",
       "WPH14_2025_10_A 17(c)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -2094,7 +2183,13 @@
     "WPH14_2026_10 14(b)(i)",
     "WPH14_2026_10_A 19(b)(i)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH14_2020_01 5",
+     "WPH14_2026_01_A 4"
+    ]
+   ]
   },
   "98": {
    "groups": [
@@ -2106,7 +2201,8 @@
       "WPH14_2023_10 15(a)",
       "WPH14_2025_10 19(b)(i)",
       "WPH14_2026_10_A 9"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Charge on a sphere from its surface potential",
@@ -2114,7 +2210,8 @@
       "WPH14_2023_06 17(b)(i)",
       "WPH14_2024_10 16(a)(ii)",
       "WPH14_2025_01 12(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Electric potential at a distance from a point charge",
@@ -2122,7 +2219,8 @@
       "WPH14_2021_10 11(a)",
       "WPH14_2022_01 13(b)",
       "WPH14_2026_01_A 17(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -2162,7 +2260,8 @@
       "WPH14_2026_01 18(a)",
       "WPH14_2026_06_A 12(a)(i)",
       "WPH14_2026_10 20(a)"
-     ]
+     ],
+     "concern": "check diagram in WPH14_2024_10 12(a) to confirm the charge is positive (sign not shown in text)"
     },
     {
      "label": "Draw field lines between parallel plates",
@@ -2171,14 +2270,16 @@
       "WPH14_2025_01 16(a)",
       "WPH14_2025_06 19(a)",
       "WPH14_2026_06 19(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Add equipotentials to the field of two opposite charges",
      "parts": [
       "WPH14_2021_06 16(b)(i)",
       "WPH14_2024_06 17(a)(i)"
-     ]
+     ],
+     "concern": "check the electric field diagram in WPH14_2024_06 17(a)(i) to confirm it shows two opposite charges rather than a single charge or like charges (not stated in text)"
     }
    ],
    "seen": [

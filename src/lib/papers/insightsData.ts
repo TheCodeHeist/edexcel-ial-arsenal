@@ -87,11 +87,13 @@ const VERBATIM = 0.9;
 
 /* ---- parts asked again in other words (the repeat audit) ---- */
 
-interface RepeatFile { unit: string; points: Record<string, { groups: { label: string; parts: string[] }[] }> }
+interface RepeatFile { unit: string; points: Record<string, { groups: { label: string; parts: string[]; checked?: 'human' | 'machine'; concern?: string }[] }> }
 const REPEAT_FILES = import.meta.glob<RepeatFile>('/registry/*/repeats/*.json', { eager: true, import: 'default' });
 
 interface AskedPart { p: number; q: number; label: string; marks: number }
-interface AskedGroup { label: string; parts: AskedPart[] }
+/** Who checked a group: a person ('human'), the AI checker ('machine', or a mix of the two), or nobody yet (null). */
+export type RepeatCheck = 'human' | 'machine' | null;
+interface AskedGroup { label: string; parts: AskedPart[]; checked: RepeatCheck }
 const askedCache = new Map<string, { groups: AskedGroup[]; audited: boolean }>();
 
 /** The audit's groups of a unit, joined where a part was grouped under two spec points; only checked parts. */
@@ -134,11 +136,15 @@ function askedGroups(subject: Subject, unit: string, papers: Paper[]): { groups:
     }
   });
   const named: [number, string, number][] = [];
+  const checks: [number, RepeatCheck][] = [];
   for (const point of Object.values(file?.points ?? {})) for (const g of point.groups) {
+    // the AI checker wasn't sure of it: off the site until a person decides
+    if (g.concern && g.checked !== 'human') continue;
     const ids = g.parts.filter((k) => where.has(k)).map(id);
     if (ids.length < 2) continue;
     for (const i of ids.slice(1)) parent[find(parent, i)] = find(parent, ids[0]);
     named.push([ids[0], g.label, ids.length]);
+    checks.push([ids[0], g.checked ?? null]);
   }
   // join by words only where that keeps one part per paper in the group
   const papersIn = new Map<number, Set<number>>();
@@ -161,12 +167,20 @@ function askedGroups(subject: Subject, unit: string, papers: Paper[]): { groups:
   // a joined group keeps the label of its biggest original group
   const label = new Map<number, [string, number]>();
   for (const [i, l, n] of named) { const r = find(parent, i); if (!label.has(r) || label.get(r)![1] < n) label.set(r, [l, n]); }
+  // as checked as the least-checked audit group joined into it (a word-for-word join needs no check)
+  const rank = { human: 2, machine: 1 } as const;
+  const checked = new Map<number, RepeatCheck>();
+  for (const [i, c] of checks) {
+    const r = find(parent, i), was = checked.has(r) ? checked.get(r)! : 'human';
+    checked.set(r, !was || !c ? null : rank[c] < rank[was] ? c : was);
+  }
   const groups: AskedGroup[] = [...by.entries()].filter(([, xs]) => xs.length > 1)
     // two parts of one paper joined through others: something generic joined them, so trust none of it
     .filter(([, xs]) => new Set(xs.map((i) => where.get(keys[i])!.p)).size === xs.length)
     .map(([r, xs]) => {
       const parts = xs.map((i) => where.get(keys[i])!).sort((a, b) => a.p - b.p || a.q - b.q);
-      return { label: label.get(r)?.[0] ?? snip(textOf.get(keys[xs.sort((a, b) => where.get(keys[a])!.p - where.get(keys[b])!.p)[0]]) ?? '', 90), parts };
+      return { label: label.get(r)?.[0] ?? snip(textOf.get(keys[xs.sort((a, b) => where.get(keys[a])!.p - where.get(keys[b])!.p)[0]]) ?? '', 90), parts,
+        checked: checked.get(r) ?? null };
     });
   groups.sort((a, b) => b.parts.length - a.parts.length || b.parts[b.parts.length - 1].p - a.parts[a.parts.length - 1].p);
   // every spec point with parts from two papers or more (as the audit's todo counts them) has been recorded
@@ -245,7 +259,7 @@ export function unitInsights(subject: Subject, unit: string): UnitInsights {
     ...(() => {
       const a = askedGroups(subject, unit, papers);
       return { audited: a.audited, asked: a.groups.filter((g) => new Set(g.parts.map((x) => papers[x.p].series)).size > 1)
-        .map((g): InsightAsked => ({ label: g.label,
+        .map((g): InsightAsked => ({ label: g.label, ...(g.checked ? { checked: g.checked } : {}),
         parts: g.parts.map((x) => ({ p: x.p, n: x.q, l: x.label, m: x.marks })) })) };
     })(),
   };
@@ -276,6 +290,7 @@ export interface SeenInfo {
 export interface AskedAgain {
   label: string;           // what is asked
   times: number;           // series that have asked it, counting this one
+  checked: RepeatCheck;    // a person confirmed the group (repeat review), or the AI checker did, or nobody yet
   from: string;
   to: string;
   all: (SeenElsewhere & { part: string })[];   // oldest first, this part marked `here`
@@ -312,7 +327,7 @@ export function seenElsewhere(p: Paper): PaperRepeats {
     const times = seriesCount(g.parts.map((x) => papers[x.p]));
     if (times < 2) continue;
     out.parts.set(mine.label, {
-      label: g.label, times, from: year(papers[g.parts[0].p]), to: year(papers[g.parts[g.parts.length - 1].p]),
+      label: g.label, times, checked: g.checked, from: year(papers[g.parts[0].p]), to: year(papers[g.parts[g.parts.length - 1].p]),
       all: g.parts.map((x) => ({ slug: paperSlug(papers[x.p]), name: `${papers[x.p].unit} ${seriesName(papers[x.p], true)}`,
         series: papers[x.p].series, n: x.q, part: x.label, same: true, ...(x.p === me ? { here: true as const } : {}) })),
     });

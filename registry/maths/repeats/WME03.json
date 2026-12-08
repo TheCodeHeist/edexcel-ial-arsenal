@@ -18,7 +18,8 @@
       "WME03_2022_06 3(a)",
       "WME03_2026_01 3(a)",
       "WME03_2026_06 1(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Given velocity in terms of x and boundary condition: find time t at a given x",
@@ -26,7 +27,8 @@
       "WME03_2022_06 3(b)",
       "WME03_2026_01 3(b)",
       "WME03_2026_06 1(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -54,7 +56,8 @@
      "parts": [
       "WME03_2023_01 2",
       "WME03_2023_06 2"
-     ]
+     ],
+     "concern": "both stems are truncated before the Find requirement, cannot verify the exact quantities asked"
     }
    ],
    "seen": [
@@ -83,14 +86,16 @@
      "parts": [
       "WME03_2026_01 7(a)",
       "WME03_2026_06_A 4(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Particle falling on an elastic string: find distance below fixed point at instantaneous rest",
      "parts": [
       "WME03_2026_01 7(b)",
       "WME03_2026_06_A 4(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -132,7 +137,8 @@
      "parts": [
       "WME03_2026_01_A 3(c)",
       "WME03_2026_06_A 7(d)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -170,7 +176,8 @@
       "WME03_2023_06 7(b)",
       "WME03_2025_01 7(a)",
       "WME03_2025_06 7(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Elastic string or spring: show SHM about a known equilibrium position",
@@ -178,7 +185,8 @@
       "WME03_2024_01 6(b)",
       "WME03_2026_06 5(d)",
       "WME03_2026_06_A 7(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -209,14 +217,16 @@
      "parts": [
       "WME03_2023_06 4(b)",
       "WME03_2026_01_A 6(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Particle on a horizontal table attached by string to point above: normal reaction",
      "parts": [
       "WME03_2025_06 2",
       "WME03_2026_01 2(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -251,28 +261,32 @@
       "WME03_2022_06 6(a)",
       "WME03_2023_06 6(a)",
       "WME03_2026_01 8(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Particle on a string in a vertical circle: find speed when string goes slack",
      "parts": [
       "WME03_2022_06 6(b)",
       "WME03_2023_06 6(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Particle on a string in a vertical circle: maximum height above centre after string goes slack",
      "parts": [
       "WME03_2022_06 6(c)",
       "WME03_2023_06 6(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Particle leaves a sphere: angle to the horizontal when crossing the level of the centre",
      "parts": [
       "WME03_2024_06 6(b)",
       "WME03_2025_06 5(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -315,14 +329,16 @@
      "parts": [
       "WME03_2022_06 5(a)",
       "WME03_2025_06 6(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Prove the centre of mass of a uniform semicircular lamina is 4r/(3π) from its diameter",
      "parts": [
       "WME03_2024_01 5(a)",
       "WME03_2026_06_A 3(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the centre of mass of a uniform solid of revolution by integration",
@@ -330,14 +346,16 @@
       "WME03_2024_01 3(a)",
       "WME03_2026_06 4(a)",
       "WME03_2026_06_A 5(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the centre of mass of a solid of revolution given its volume",
      "parts": [
       "WME03_2023_01 1(b)",
       "WME03_2026_01_A 5(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -375,14 +393,16 @@
       "WME03_2023_01 3(b)",
       "WME03_2024_01 3(b)",
       "WME03_2024_06 5(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Suspended body in equilibrium with known centre of mass: find angle to downward vertical",
      "parts": [
       "WME03_2026_01 6(c)",
       "WME03_2026_06 4(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [

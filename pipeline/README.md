@@ -23,7 +23,7 @@ Chemistry share `segment.py` and `registry/sources.json`; Maths has its own segm
 | read     | `ai_read.py` (crop check, kinds, suggested topics) | Gemini agents, `intake.py briefs read` |
 | review   | `review.py` (what the pipeline or the reader isn't sure of) | you |
 | tags     | `tag_audit.py` (second look, spec point by spec point) | Gemini agents, `intake.py briefs tags` |
-| repeats  | `repeat_audit.py` (parts that ask the same thing, spec point by spec point; the site stars them) | Gemini agents, after tags |
+| repeats  | `repeat_audit.py` (parts that ask the same thing, spec point by spec point; the site stars them) | Gemini agents group them after tags (`todo`/`show`/`record`), then a second pass checks every group (`verify-todo`/`verify-show`/`verify-record`); only the ones it isn't sure of wait for you, under Repeats → Needs you in `review.py`, and stay off the site till then |
 
 ## A new series
 
@@ -172,7 +172,7 @@ Only `machine` and `human` questions reach the site.
 ## Reviewing
 
 ```sh
-pipeline/.venv/bin/python pipeline/review.py      # then open http://127.0.0.1:8765
+pipeline/.venv/bin/python pipeline/review.py      # then open http://127.0.0.1:8765 (tabs at the top: Questions, Repeats)
 ```
 
 By default it shows only the papers and questions that need you (a risk, an AI concern, or a verdict from

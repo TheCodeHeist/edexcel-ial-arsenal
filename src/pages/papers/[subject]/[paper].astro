@@ -158,7 +158,7 @@ let order = 0;
                 )}
                 {asked.get(part.label) && (() => { const a = asked.get(part.label)!; return (
                   <div class="seen-in part-seen">
-                    <p><span class="star" aria-hidden="true">★</span><b>Asked {a.times} times</b>, {span(a)}: {a.label}.</p>
+                    <p><span class="star" aria-hidden="true">★</span><b>Asked {a.times} times</b>, {span(a)}: {a.label}.{a.checked === 'human' ? <span class="by" title="A person checked that these ask the same thing"> ✓ Checked</span> : a.checked === 'machine' ? <span class="by" title="Grouped by an AI reader comparing every question on this spec point, then checked by a second AI reader"> · AI-checked</span> : <span class="by" title="Grouped by an AI reader comparing every question on this spec point; not checked yet"> · AI-grouped</span>}</p>
                     <p class="seen-list">
                       {a.all.map((o) => o.here
                         ? <span class="here" title="This part">{o.name} · Q{o.part}</span>

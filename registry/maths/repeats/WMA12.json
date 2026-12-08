@@ -88,7 +88,8 @@
      "parts": [
       "WMA12_2021_01 5(i)",
       "WMA12_2021_10 9(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -111,7 +112,8 @@
       "WMA12_2022_10 1",
       "WMA12_2023_10 1",
       "WMA12_2025_06_A 1"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Prove divisibility by 3 by exhaustion using 3k, 3k+1, 3k+2 cases",
@@ -119,14 +121,16 @@
       "WMA12_2023_01 10",
       "WMA12_2024_10 11(ii)",
       "WMA12_2025_06 10"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Prove parity or non-divisibility by 4 by exhaustion using 2k and 2k+1",
      "parts": [
       "WMA12_2022_01 10(ii)",
       "WMA12_2024_01 8(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -151,21 +155,24 @@
      "parts": [
       "WMA12_2022_01 10(i)",
       "WMA12_2024_10 11(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Counterexample to disprove a polynomial is prime for all positive integers",
      "parts": [
       "WMA12_2022_06 3(i)",
       "WMA12_2024_01 8(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Counterexample showing part (a) inequality fails for negative or real numbers",
      "parts": [
       "WMA12_2021_10 9(b)",
       "WMA12_2024_06 5(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -189,7 +196,8 @@
      "parts": [
       "WMA12_2020_01 3(a)",
       "WMA12_2021_10 4(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Given (ax + b) is a factor of f(x), use the factor theorem to show an unknown constant",
@@ -198,7 +206,8 @@
       "WMA12_2023_06 2(a)",
       "WMA12_2024_06 4(b)",
       "WMA12_2026_06_A 1(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "State the remainder when f(x) is divided by (ax + b)",
@@ -207,14 +216,16 @@
       "WMA12_2021_10 4(a)",
       "WMA12_2024_06 4(a)",
       "WMA12_2025_06_A 3(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use the remainder theorem to find the remainder when f(x) is divided by (ax + b)",
      "parts": [
       "WMA12_2026_06 1(a)",
       "WMA12_2026_06_A 1(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use the factor or remainder theorem to show a linear equation linking two constants",
@@ -228,7 +239,8 @@
       "WMA12_2025_01 5(a)",
       "WMA12_2025_06 4(a)",
       "WMA12_2026_01_A 4(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Given a second factor or remainder, find the two unknown constants in f(x)",
@@ -240,7 +252,8 @@
       "WMA12_2025_01 5(b)",
       "WMA12_2025_06 4(b)",
       "WMA12_2026_01_A 4(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Hence fully factorise the cubic f(x) into three linear factors",
@@ -249,7 +262,8 @@
       "WMA12_2020_01 3(b)",
       "WMA12_2025_01 5(c)",
       "WMA12_2026_06_A 1(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Factorise f(x) and show using discriminant that f(x) = 0 has only one real root",
@@ -259,7 +273,8 @@
       "WMA12_2024_06 4(c)",
       "WMA12_2025_10 4(b)",
       "WMA12_2025_10_A 4(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find both the quotient and the remainder when cubic f(x) is divided by (ax + b)",
@@ -269,7 +284,8 @@
       "WMA12_2025_10 4(a)",
       "WMA12_2026_01 3(ii)",
       "WMA12_2026_01_A 4(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the quadratic quotient when cubic f(x) is divided by a linear factor",
@@ -278,14 +294,16 @@
       "WMA12_2023_01 5(d)",
       "WMA12_2024_10 3(c)",
       "WMA12_2026_06 1(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Given one root of a cubic equation, use algebra to find the other two exact roots",
      "parts": [
       "WMA12_2022_10 7(c)",
       "WMA12_2024_01 6(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -362,30 +380,33 @@
       "WMA12_2024_10 10(a)",
       "WMA12_2026_01 5(a)",
       "WMA12_2026_06 8(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the coordinates of the centre of a circle with a parameter k",
      "parts": [
       "WMA12_2021_10 6(i)(a)",
       "WMA12_2025_10_A 6(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find an equation of the tangent to a circle at a given point on the circle",
      "parts": [
       "WMA12_2020_10 4(c)",
-      "WMA12_2022_01 6(c)",
       "WMA12_2022_10 9(c)",
       "WMA12_2023_06 3(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Given two circles touch, find the unknown constant or equations of the second circle",
      "parts": [
       "WMA12_2025_10 6(b)",
       "WMA12_2026_01 5(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -458,21 +479,24 @@
       "WMA12_2021_10 2(a)",
       "WMA12_2023_06 11(a)",
       "WMA12_2025_10_A 1(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find an unknown constant given the sum of the first few terms of a recurrence sequence",
      "parts": [
       "WMA12_2021_10 2(b)",
       "WMA12_2024_10 2(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find u2, u3 and u4 from a recurrence relation",
      "parts": [
       "WMA12_2023_10 2(a)",
       "WMA12_2026_01_A 2(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -503,14 +527,16 @@
      "parts": [
       "WMA12_2020_10 5(a)",
       "WMA12_2021_10 5(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Show that the nth term in an arithmetic sequence word problem equals a given value",
      "parts": [
       "WMA12_2022_01 8(a)",
       "WMA12_2024_10 7(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the total sum over N periods in an arithmetic sequence word problem",
@@ -519,7 +545,8 @@
       "WMA12_2022_01 8(b)",
       "WMA12_2024_10 7(b)",
       "WMA12_2026_01 9(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Given the sum of n terms of an arithmetic series equals a total, show a quadratic in n",
@@ -527,14 +554,16 @@
       "WMA12_2020_10 5(c)",
       "WMA12_2021_10 5(b)",
       "WMA12_2023_10 8(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the greatest possible value of Sn for a decreasing arithmetic series",
      "parts": [
       "WMA12_2025_06 7(ii)",
       "WMA12_2025_10_A 9(ii)(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -587,14 +616,16 @@
      "parts": [
       "WMA12_2025_06_A 5(a)",
       "WMA12_2026_06_A 3(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find or state a large-index term of a periodic sequence",
      "parts": [
       "WMA12_2026_01_A 2(b)",
       "WMA12_2026_06_A 3(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the sum of the first N terms of a periodic sequence",
@@ -603,7 +634,8 @@
       "WMA12_2024_01 5(ii)(c)",
       "WMA12_2026_01_A 2(c)",
       "WMA12_2026_06_A 3(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -628,7 +660,8 @@
      "parts": [
       "WMA12_2020_10 8(a)",
       "WMA12_2025_10 8(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the sum to infinity of a convergent geometric series",
@@ -636,35 +669,40 @@
       "WMA12_2022_06 6(c)",
       "WMA12_2025_06 7(i)(a)",
       "WMA12_2026_01 9(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find smallest n such that geometric series sum Sn exceeds a target value",
      "parts": [
       "WMA12_2023_01 7(c)",
       "WMA12_2023_06 6(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find smallest n such that nth term of a geometric sequence passes a threshold",
      "parts": [
       "WMA12_2021_10 7(i)",
       "WMA12_2025_06 7(i)(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Show that trigonometric terms in a geometric sequence satisfy a quadratic",
      "parts": [
       "WMA12_2023_10 10(ii)(a)",
       "WMA12_2026_01_A 8(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the common ratio r given two terms of a geometric sequence",
      "parts": [
       "WMA12_2020_10 8(b)",
       "WMA12_2022_01 8(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the amount in year or week k under a percentage-change geometric model",
@@ -672,7 +710,8 @@
       "WMA12_2021_01 10(b)",
       "WMA12_2024_01 7(b)",
       "WMA12_2026_01 9(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -738,7 +777,8 @@
       "WMA12_2025_06 1(a)",
       "WMA12_2025_10_A 2",
       "WMA12_2026_06 7(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the first 3 or 4 terms of (a + kx)^n in terms of an unknown constant",
@@ -748,7 +788,8 @@
       "WMA12_2024_10 5(a)",
       "WMA12_2026_01 1(a)",
       "WMA12_2026_06_A 8(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the constant term (term independent of x) in a product with a binomial expansion",
@@ -756,28 +797,32 @@
       "WMA12_2019_10 3(b)",
       "WMA12_2020_01 2(b)",
       "WMA12_2020_10 1(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Set up and solve simultaneous equations to find unknown k and n in a binomial expansion",
      "parts": [
       "WMA12_2025_06_A 7(a)",
       "WMA12_2026_01_A 10(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Hence find the third unknown coefficient p in a binomial expansion",
      "parts": [
       "WMA12_2025_06_A 7(b)",
       "WMA12_2026_01_A 10(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find an unknown constant from a given x^2 coefficient in (c + dx)(a + bx)^n",
      "parts": [
       "WMA12_2021_01 4(b)",
       "WMA12_2025_06 1(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -837,7 +882,8 @@
      "parts": [
       "WMA12_2024_01 4(a)",
       "WMA12_2024_06 6(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -867,21 +913,24 @@
       "WMA12_2025_06 6(i)",
       "WMA12_2025_10 9(i)",
       "WMA12_2026_01 7(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Solve a linear log equation by combining logs",
      "parts": [
       "WMA12_2020_10 9(i)",
       "WMA12_2023_01 4(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Show that a logarithmic equation reduces to a given cubic",
      "parts": [
       "WMA12_2021_06 7(a)",
       "WMA12_2024_01 6(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -932,14 +981,16 @@
       "WMA12_2023_10 5(i)",
       "WMA12_2026_06 6(i)(b)",
       "WMA12_2026_06_A 6(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Solve an exponential equation giving an exact logarithm answer",
      "parts": [
       "WMA12_2021_01 3(i)",
       "WMA12_2026_01 7(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -968,7 +1019,8 @@
       "WMA12_2022_10 5(a)",
       "WMA12_2023_06 9(a)",
       "WMA12_2024_10 9(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Solve a trig equation using tan = sin/cos and sin^2 + cos^2 = 1 to form a quadratic",
@@ -978,7 +1030,8 @@
       "WMA12_2025_06 8(ii)",
       "WMA12_2025_10_A 7(ii)",
       "WMA12_2026_01 8(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1013,14 +1066,16 @@
       "WMA12_2021_06 8(i)",
       "WMA12_2022_01 7(i)",
       "WMA12_2025_10_A 7(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Solve a trig equation of the form a trig^2(2x + c) = b in an interval",
      "parts": [
       "WMA12_2020_10 7(ii)",
       "WMA12_2026_01 8(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Solve sin(kx + c) = d or tan(kx + c) = d in radians over an interval",
@@ -1028,7 +1083,8 @@
       "WMA12_2021_10 10(i)",
       "WMA12_2023_01 8(i)",
       "WMA12_2025_06 8(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Hence solve the trig equation from (a) with theta = 2x or 2x + c",
@@ -1037,14 +1093,16 @@
       "WMA12_2022_10 5(b)",
       "WMA12_2023_06 9(b)",
       "WMA12_2024_10 9(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Solve a trig equation in shifted angle or theta using tan = sin/cos and sin^2 + cos^2 = 1",
      "parts": [
       "WMA12_2022_06 5",
       "WMA12_2023_01 8(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1088,7 +1146,8 @@
       "WMA12_2023_01 2(a)",
       "WMA12_2025_01 3(a)",
       "WMA12_2025_06 9(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use calculus to find the value of x that makes a modelled area or perimeter stationary",
@@ -1096,21 +1155,24 @@
       "WMA12_2025_01 3(b)",
       "WMA12_2026_01_A 7(b)",
       "WMA12_2026_06 9(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use calculus to find the minimum value of a modelled surface area or perimeter",
      "parts": [
       "WMA12_2025_06 9(b)",
       "WMA12_2025_10_A 10(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Hence substitute x to find the minimum surface area or perimeter",
      "parts": [
       "WMA12_2023_01 2(e)",
       "WMA12_2026_01_A 7(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Justify by second derivative that the stationary value gives a minimum",
@@ -1122,7 +1184,8 @@
       "WMA12_2025_10_A 10(c)",
       "WMA12_2026_01_A 7(c)",
       "WMA12_2026_06 9(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the x coordinates of the stationary points of a curve using calculus",
@@ -1130,21 +1193,24 @@
       "WMA12_2019_10 1(a)",
       "WMA12_2021_01 2(a)",
       "WMA12_2026_06_A 4(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the x coordinate of turning point P on a curve sketch using calculus",
      "parts": [
       "WMA12_2024_06 9(a)",
       "WMA12_2026_01 10(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Show using calculus that the x coordinate of turning point P is a given value",
      "parts": [
       "WMA12_2024_01 10(a)",
       "WMA12_2025_06_A 10(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Hence find the coordinates of the stationary points of a curve",
@@ -1152,7 +1218,8 @@
       "WMA12_2020_10 3(d)",
       "WMA12_2022_01 2(b)",
       "WMA12_2022_06 8(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use the second derivative to determine the nature of stationary points of a curve",
@@ -1161,21 +1228,24 @@
       "WMA12_2021_01 2(b)",
       "WMA12_2022_01 2(c)",
       "WMA12_2024_10 4(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Hence find the range of values of x for which y is increasing",
      "parts": [
       "WMA12_2019_10 1(b)",
       "WMA12_2026_06_A 4(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Prove that a cubic curve has no stationary or turning points",
      "parts": [
       "WMA12_2019_10 10(b)",
       "WMA12_2026_01 6(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1256,7 +1326,8 @@
      "parts": [
       "WMA12_2024_06 9(b)",
       "WMA12_2026_01 10(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Area bounded by a curve, a horizontal line through a key point, and a vertical line",
@@ -1265,21 +1336,24 @@
       "WMA12_2024_01 10(b)",
       "WMA12_2025_01 9(c)",
       "WMA12_2025_10 7(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the exact area bounded by two curves C1 and C2",
      "parts": [
       "WMA12_2020_10 6(b)",
       "WMA12_2024_10 8(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Estimate area between two curves using trapezium rule from (a) and integration from (b)",
      "parts": [
       "WMA12_2021_06 5(c)",
       "WMA12_2026_06_A 5(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1318,7 +1392,8 @@
       "WMA12_2020_10 2(a)",
       "WMA12_2021_01 7(a)",
       "WMA12_2022_06 2(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use the trapezium rule with all y values in the table to estimate an integral or area",
@@ -1343,14 +1418,16 @@
       "WMA12_2026_01_A 3(a)",
       "WMA12_2026_06 5(a)",
       "WMA12_2026_06_A 5(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use the trapezium rule on a logarithm integral and express the answer as log k",
      "parts": [
       "WMA12_2025_01 7(i)",
       "WMA12_2025_06_A 4(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Explain how the trapezium rule can give a more accurate estimate",
@@ -1358,14 +1435,16 @@
       "WMA12_2021_10 3(b)",
       "WMA12_2025_06_A 4(c)",
       "WMA12_2026_01 2(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "State with a reason whether the trapezium rule gives an overestimate or underestimate",
      "parts": [
       "WMA12_2023_10 6(c)",
       "WMA12_2026_06 5(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use the trapezium rule estimate to find a linearly related integral",
@@ -1381,14 +1460,16 @@
       "WMA12_2025_10_A 3(b)",
       "WMA12_2026_01 2(c)",
       "WMA12_2026_01_A 3(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use the trapezium rule estimate and log laws to estimate a related log integral",
      "parts": [
       "WMA12_2020_01 1(b)",
       "WMA12_2021_10 3(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [

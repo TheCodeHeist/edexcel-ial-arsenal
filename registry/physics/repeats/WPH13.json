@@ -8,7 +8,8 @@
      "parts": [
       "WPH13_2021_10 4(b)(i)",
       "WPH13_2026_01_A 4(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -39,21 +40,24 @@
       "WPH13_2025_10_A 3(a)",
       "WPH13_2026_01 3(a)",
       "WPH13_2026_10 3(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Advantage of light gates over a stopwatch",
      "parts": [
       "WPH13_2022_10 1(d)",
       "WPH13_2026_01_A 3(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Other apparatus to find the speed of sound",
      "parts": [
       "WPH13_2023_01 2(c)(i)",
       "WPH13_2025_10_A 2(c)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -120,9 +124,9 @@
       "WPH13_2024_10 1(a)(ii)",
       "WPH13_2025_10 1(b)",
       "WPH13_2026_01 1(a)(ii)",
-      "WPH13_2026_06 2(a)(iii)",
       "WPH13_2026_06_A 3(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -139,23 +143,13 @@
   "3.3d": {
    "groups": [
     {
-     "label": "Accurate diameter or length: repeat at different places, zero error",
-     "parts": [
-      "WPH13_2019_06 1(c)",
-      "WPH13_2023_06 3(a)(ii)",
-      "WPH13_2024_01 1(b)",
-      "WPH13_2024_06 4(a)(ii)",
-      "WPH13_2025_06 1(b)(i)",
-      "WPH13_2026_10 1(a)(ii)"
-     ]
-    },
-    {
      "label": "Single height with a metre rule: vertical, close, set square",
      "parts": [
       "WPH13_2024_06 3(a)",
       "WPH13_2024_10 3(a)",
       "WPH13_2026_01 3(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Method for maximum breaking force",
@@ -163,21 +157,24 @@
       "WPH13_2021_10 3(a)",
       "WPH13_2025_01 2(a)(i)",
       "WPH13_2026_10_A 3(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Measure the height the motor lifts the mass",
      "parts": [
       "WPH13_2024_01 2(b)(i)",
       "WPH13_2025_10_A 3(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Accurate length of the card",
      "parts": [
       "WPH13_2022_10 1(a)(i)",
       "WPH13_2026_01_A 3(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -239,7 +236,17 @@
     "WPH13_2026_10_A 3(a)(i)",
     "WPH13_2026_10_A 4(a)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH13_2019_06 1(c)",
+     "WPH13_2023_06 3(a)(ii)",
+     "WPH13_2024_01 1(b)",
+     "WPH13_2024_06 4(a)(ii)",
+     "WPH13_2025_06 1(b)(i)",
+     "WPH13_2026_10 1(a)(ii)"
+    ]
+   ]
   },
   "3.3e": {
    "groups": [
@@ -248,9 +255,9 @@
      "parts": [
       "WPH13_2020_10 3(b)",
       "WPH13_2023_06 2(a)(ii)",
-      "WPH13_2025_01 3(a)(i)",
       "WPH13_2026_10 3(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -281,7 +288,8 @@
      "parts": [
       "WPH13_2024_01 2(b)(ii)",
       "WPH13_2025_10_A 3(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -309,14 +317,16 @@
       "WPH13_2026_06 2(a)(i)",
       "WPH13_2026_06_A 1(a)",
       "WPH13_2026_10_A 3(a)(ii)"
-     ]
+     ],
+     "concern": "stems/setups for 2023_06 4(a), 2024_06 1(a)(i), 2026_06 2(a)(i), and 2026_06_A 1(a) are not visible in text (2024_06 asks for two issues for 4m), and 2026_01 3(b)(i) is an electric motor circuit rather than snapping string/falling masses; check full question stems"
     },
     {
      "label": "Safety: loud sound from loudspeakers",
      "parts": [
       "WPH13_2023_01 2(a)(ii)",
       "WPH13_2025_10_A 2(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -350,7 +360,8 @@
      "parts": [
       "WPH13_2024_01 2(c)",
       "WPH13_2025_10_A 3(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -369,7 +380,8 @@
      "parts": [
       "WPH13_2022_10 1(c)",
       "WPH13_2026_01_A 3(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -418,7 +430,8 @@
      "parts": [
       "WPH13_2025_10 3(b)(iii)",
       "WPH13_2026_01 1(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -446,7 +459,8 @@
      "parts": [
       "WPH13_2021_10 4(a)(i)",
       "WPH13_2026_01_A 4(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -486,7 +500,8 @@
      "parts": [
       "WPH13_2026_01 3(d)",
       "WPH13_2026_06_A 2(b)(iii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -521,42 +536,48 @@
       "WPH13_2026_06_A 2(b)(i)",
       "WPH13_2026_10 1(b)(i)",
       "WPH13_2026_10_A 2(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Complete the table with values of 1/λ",
      "parts": [
       "WPH13_2021_06 4(b)(i)",
       "WPH13_2025_10_A 4(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Accurate value for the separation w of the maxima",
      "parts": [
       "WPH13_2023_01 2(b)(i)",
       "WPH13_2025_10_A 2(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Wavelength of sound from w = λD/s",
      "parts": [
       "WPH13_2023_01 2(b)(ii)",
       "WPH13_2025_10_A 2(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Missing values in the glider momentum table",
      "parts": [
       "WPH13_2022_10 1(b)(i)",
       "WPH13_2026_01_A 3(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Density of the paper in g cm⁻³",
      "parts": [
       "WPH13_2024_01 1(c)(i)",
       "WPH13_2025_10_A 1(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -634,21 +655,24 @@
      "parts": [
       "WPH13_2021_06 4(b)(ii)",
       "WPH13_2025_10_A 4(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Line of best fit on the LED graph",
      "parts": [
       "WPH13_2020_10 2(a)",
       "WPH13_2026_01_A 2(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Plot r against h (cube collision)",
      "parts": [
       "WPH13_2021_10 4(a)(ii)",
       "WPH13_2026_01_A 4(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -694,14 +718,16 @@
      "parts": [
       "WPH13_2021_06 4(a)",
       "WPH13_2025_10_A 4(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "P.d. at which the LED starts to conduct",
      "parts": [
       "WPH13_2020_10 2(b)(i)",
       "WPH13_2026_01_A 2(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -740,28 +766,32 @@
       "WPH13_2024_10 4(b)(ii)",
       "WPH13_2026_01 4(b)",
       "WPH13_2026_10 4(b)(iv)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Planck constant from the Va against 1/λ graph",
      "parts": [
       "WPH13_2021_06 4(b)(iii)",
       "WPH13_2025_10_A 4(b)(iii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why the gradient of the graph is e²",
      "parts": [
       "WPH13_2021_10 4(b)(ii)",
       "WPH13_2026_01_A 4(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Which metal could the cube be? (coefficient of restitution)",
      "parts": [
       "WPH13_2021_10 4(c)",
       "WPH13_2026_01_A 4(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -863,21 +893,24 @@
       "WPH13_2026_01 4(d)",
       "WPH13_2026_06 3(b)(ii)",
       "WPH13_2026_06_A 4(b)(v)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Is the Planck constant from the LED graph accurate?",
      "parts": [
       "WPH13_2021_06 4(b)(iv)",
       "WPH13_2025_10_A 4(b)(iv)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Was momentum conserved in the glider collision?",
      "parts": [
       "WPH13_2022_10 1(b)(ii)",
       "WPH13_2026_01_A 3(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -936,7 +969,8 @@
       "WPH13_2026_06 2(b)(ii)",
       "WPH13_2026_06_A 2(b)(ii)",
       "WPH13_2026_10_A 2(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "% uncertainty in one reading: half resolution",
@@ -956,7 +990,8 @@
       "WPH13_2026_06 2(a)(ii)",
       "WPH13_2026_06_A 1(b)(ii)",
       "WPH13_2026_10 1(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Could it be this material? Use % uncertainty range",
@@ -965,7 +1000,8 @@
       "WPH13_2023_01 3(c)(ii)",
       "WPH13_2026_10 2(c)",
       "WPH13_2026_10_A 3(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Larger measurement gives smaller % uncertainty",
@@ -974,7 +1010,8 @@
       "WPH13_2024_01 1(c)(ii)",
       "WPH13_2025_10 2(b)(ii)",
       "WPH13_2026_06 1(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1038,7 +1075,8 @@
      "parts": [
       "WPH13_2023_01 2(c)(ii)",
       "WPH13_2025_10_A 2(c)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1049,20 +1087,18 @@
    "date": "2026-12-08"
   },
   "40": {
-   "groups": [
-    {
-     "label": "Why microwave intensity has maxima and minima",
-     "parts": [
-      "WPH13_2021_10 2(a)",
-      "WPH13_2025_10 2(a)(i)"
-     ]
-    }
-   ],
+   "groups": [],
    "seen": [
     "WPH13_2021_10 2(a)",
     "WPH13_2025_10 2(a)(i)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH13_2021_10 2(a)",
+     "WPH13_2025_10 2(a)(i)"
+    ]
+   ]
   },
   "44": {
    "groups": [],

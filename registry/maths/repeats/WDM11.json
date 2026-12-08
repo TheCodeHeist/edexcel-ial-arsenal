@@ -22,7 +22,8 @@
       "WDM11_2025_06 1(a)",
       "WDM11_2026_01_A 1(a)",
       "WDM11_2026_06 1(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Apply the first-fit bin packing algorithm",
@@ -34,7 +35,8 @@
       "WDM11_2025_06 1(b)",
       "WDM11_2026_01_A 1(b)",
       "WDM11_2026_06 1(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Apply the first-fit decreasing bin packing algorithm",
@@ -45,7 +47,8 @@
       "WDM11_2025_01 1(c)",
       "WDM11_2026_01_A 1(d)",
       "WDM11_2026_06 1(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use quick sort to sort a list, identifying pivots",
@@ -57,7 +60,8 @@
       "WDM11_2025_01 1(b)",
       "WDM11_2025_06 3(i)(a)",
       "WDM11_2026_01_A 1(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use bubble sort to sort a list, showing each pass",
@@ -65,7 +69,8 @@
       "WDM11_2023_06 2(b)",
       "WDM11_2026_06 1(c)",
       "WDM11_2026_06_A 1(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use binary search to locate an item in a sorted list",
@@ -73,7 +78,8 @@
       "WDM11_2022_01 1(d)",
       "WDM11_2024_06 1(e)",
       "WDM11_2025_06 3(i)(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -133,21 +139,24 @@
       "WDM11_2024_01 2(a)",
       "WDM11_2025_06 2(a)",
       "WDM11_2026_01_A 2(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use Prims algorithm on a distance table to find the minimum spanning tree",
      "parts": [
       "WDM11_2024_06 4(a)",
       "WDM11_2025_01 6(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use Kruskals algorithm to find an MST including fixed arcs",
      "parts": [
       "WDM11_2026_01 3(i)(b)",
       "WDM11_2026_01_A 2(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Draw the minimum spanning tree on the given diagram",
@@ -155,7 +164,8 @@
       "WDM11_2022_01 2(d)",
       "WDM11_2023_01 5(d)",
       "WDM11_2026_06_A 7(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "State the weight of the minimum spanning tree",
@@ -164,14 +174,16 @@
       "WDM11_2024_01 2(b)",
       "WDM11_2024_06 4(b)",
       "WDM11_2026_01_A 2(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Determine whether a vertex sequence is a path, with reasons",
      "parts": [
       "WDM11_2023_01 5(b)",
       "WDM11_2026_06 8(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -220,14 +232,16 @@
       "WDM11_2026_01 2",
       "WDM11_2026_01_A 3(a)",
       "WDM11_2026_06 3(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find the increase in shortest route time when arcs are blocked",
      "parts": [
       "WDM11_2025_06 4(b)",
       "WDM11_2026_06 3(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -256,14 +270,16 @@
      "parts": [
       "WDM11_2026_06 3(a)",
       "WDM11_2026_06_A 5(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Closed route inspection: pair odd nodes and find shortest length",
      "parts": [
       "WDM11_2023_01 2(c)",
       "WDM11_2025_01 2(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Open route inspection between two given vertices via pairings",
@@ -273,14 +289,16 @@
       "WDM11_2024_01 3(b)",
       "WDM11_2024_06 4(d)",
       "WDM11_2026_06_A 5(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Choose finish vertex from a given start to minimise route inspection",
      "parts": [
       "WDM11_2023_01 2(d)",
       "WDM11_2025_01 2(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -333,7 +351,8 @@
       "WDM11_2025_01 6(c)",
       "WDM11_2025_06 2(b)",
       "WDM11_2026_06_A 7(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find a TSP lower bound by deleting a vertex and its arcs",
@@ -345,7 +364,8 @@
       "WDM11_2026_01 6(c)",
       "WDM11_2026_06 4(c)",
       "WDM11_2026_06_A 7(f)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "State the smallest interval containing the optimal TSP length",
@@ -356,7 +376,8 @@
       "WDM11_2026_01 6(d)",
       "WDM11_2026_06 4(d)",
       "WDM11_2026_06_A 7(g)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -393,7 +414,8 @@
       "WDM11_2024_06 4(e)",
       "WDM11_2025_01 6(d)",
       "WDM11_2025_06 2(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Show there are two nearest neighbour routes from a vertex",
@@ -401,7 +423,8 @@
       "WDM11_2023_01 1(a)",
       "WDM11_2026_01 6(a)",
       "WDM11_2026_06_A 7(e)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "State which nearest neighbour route gives the better upper bound",
@@ -409,7 +432,8 @@
       "WDM11_2023_06 7(d)",
       "WDM11_2025_01 6(e)",
       "WDM11_2026_01 6(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -444,7 +468,8 @@
       "WDM11_2026_01_A 4",
       "WDM11_2026_06 5(a)",
       "WDM11_2026_06_A 2(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -468,7 +493,8 @@
       "WDM11_2023_01 4(a)",
       "WDM11_2025_06 7(a)",
       "WDM11_2026_01 7(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -492,7 +518,8 @@
       "WDM11_2026_01_A 6(a)",
       "WDM11_2026_06 7(a)",
       "WDM11_2026_06_A 6(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "State the critical activities from event times",
@@ -501,14 +528,16 @@
       "WDM11_2025_01 7(c)",
       "WDM11_2026_01 7(c)",
       "WDM11_2026_06_A 6(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find critical activities when all activities have equal duration",
      "parts": [
       "WDM11_2026_06 5(b)",
       "WDM11_2026_06_A 2(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Calculate total float or max delay of an activity",
@@ -519,7 +548,8 @@
       "WDM11_2025_01 7(d)",
       "WDM11_2026_06 7(b)",
       "WDM11_2026_06_A 6(d)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -570,7 +600,8 @@
       "WDM11_2026_01_A 6(c)",
       "WDM11_2026_06 7(c)",
       "WDM11_2026_06_A 6(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Draw a Gantt (cascade) chart for a project",
@@ -581,7 +612,8 @@
       "WDM11_2025_06 7(d)",
       "WDM11_2026_01_A 6(d)",
       "WDM11_2026_06 7(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use a Gantt chart to find minimum workers with times and activities",
@@ -592,7 +624,8 @@
       "WDM11_2025_01 7(f)",
       "WDM11_2025_06 7(e)",
       "WDM11_2026_06 7(e)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Draw a minimum-time schedule using minimum workers",
@@ -602,7 +635,8 @@
       "WDM11_2024_06 2(c)",
       "WDM11_2026_01 7(e)",
       "WDM11_2026_06_A 6(e)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -645,14 +679,16 @@
       "WDM11_2023_01 6(a)",
       "WDM11_2024_01 7(a)",
       "WDM11_2026_01_A 7(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Formulate a three-variable LP problem in x and y only",
      "parts": [
       "WDM11_2023_06 8(a)",
       "WDM11_2024_06 5(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Determine the inequalities defining a graphed feasible region",
@@ -660,21 +696,24 @@
       "WDM11_2023_06 4(a)",
       "WDM11_2024_06 7(a)",
       "WDM11_2025_01 8(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Explain why reducing a 3-variable LP flips objective sign",
      "parts": [
       "WDM11_2022_01 7(b)",
       "WDM11_2024_01 7(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Formulate percentage and ratio LP constraints as integer inequalities",
      "parts": [
       "WDM11_2025_01 5(c)",
       "WDM11_2025_06 5(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -722,35 +761,40 @@
       "WDM11_2026_01_A 5(b)",
       "WDM11_2026_06 6(b)",
       "WDM11_2026_06_A 8(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use objective line method to find optimal LP quantities",
      "parts": [
       "WDM11_2023_01 6(d)",
       "WDM11_2026_06 6(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Use vertex method to find exact coordinates of optimal vertex",
      "parts": [
       "WDM11_2026_01 8(b)",
       "WDM11_2026_06_A 8(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find all LP vertices and apply vertex method for optimal plan",
      "parts": [
       "WDM11_2024_01 7(d)",
       "WDM11_2026_01_A 5(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Find range of parameter k so the optimal LP vertex stays unchanged",
      "parts": [
       "WDM11_2023_06 4(d)",
       "WDM11_2026_01 8(d)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [

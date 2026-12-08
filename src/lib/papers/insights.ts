@@ -43,6 +43,7 @@ export interface InsightCluster {
 export interface InsightAsked {
   label: string;         // what is asked: 'Conditions to bring about and maintain fusion in a star'
   parts: { p: number; n: number; l: string; m: number }[];   // paper index, question number, part label, marks; oldest first
+  checked?: 'human' | 'machine';   // a person confirmed it, or a second AI reader did; otherwise the first reader's judgement
 }
 
 export interface UnitInsights {

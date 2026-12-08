@@ -264,11 +264,11 @@
       {#if data.asked.length}
         <h3 class="ins-h">Asked again <span>{data.asked.length}</span></h3>
         <p class="ins-help">Parts that ask the same thing, often in other words: the same answer earns the marks. Found by reading
-          every spec point's questions side by side.</p>
+          every spec point's questions side by side, by an AI reader, then checked by a second; ✓ marks the groups a person has checked too.</p>
         <ul class="rep-list">
           {#each data.asked as g}
             <li class="panel rep">
-              <p class="lbl"><b>{g.label}</b> <span>{new Set(g.parts.map((x) => data!.papers[x.p].series)).size}×</span></p>
+              <p class="lbl"><b>{g.label}</b>{#if g.checked === 'human'}<span class="ok" title="A person checked that these ask the same thing">✓ checked</span>{/if} <span>{new Set(g.parts.map((x) => data!.papers[x.p].series)).size}×</span></p>
               <p class="seen">{#each g.parts as x}<a href={paperHref(data.papers[x.p].slug, x.n)}>{data.papers[x.p].label} · Q{x.l}<small>{x.m}m</small></a>{/each}</p>
             </li>
           {/each}
@@ -416,6 +416,7 @@
   .rep-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .rep{padding:10px 14px;border-radius:var(--r-md)}
   .rep .lbl{margin:0 0 4px;font-size:14px}
+  .rep .lbl .ok{color:var(--good);margin-left:8px;font:600 11.5px/1 var(--f-mono)}
   .rep .lbl span{font:600 11.5px/1 var(--f-mono);color:var(--muted);margin-left:6px}
   .rep .snip{margin:0 0 6px;font-size:13.5px;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
   .rep .seen{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}

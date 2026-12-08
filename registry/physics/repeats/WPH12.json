@@ -8,14 +8,16 @@
      "parts": [
       "WPH12_2020_10 16(b)",
       "WPH12_2026_01_A 18(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Factors making speed of sound vary with sea depth",
      "parts": [
       "WPH12_2020_10 16(c)",
       "WPH12_2026_01_A 18(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Frequency of a sound from an oscilloscope trace",
@@ -23,14 +25,16 @@
       "WPH12_2024_01 7",
       "WPH12_2024_06 15(a)",
       "WPH12_2025_10 3"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Frequency does not change when light enters glass",
      "parts": [
       "WPH12_2023_01 2",
       "WPH12_2023_06 3"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -75,7 +79,8 @@
      "parts": [
       "WPH12_2021_06 7",
       "WPH12_2022_10 4"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Pressure is a minimum at rarefactions",
@@ -83,7 +88,8 @@
       "WPH12_2023_01 8",
       "WPH12_2026_01 10",
       "WPH12_2026_10_A 6"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -110,7 +116,8 @@
       "WPH12_2024_10 13(a)",
       "WPH12_2025_01 14(a)",
       "WPH12_2026_01_A 15(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -134,7 +141,8 @@
      "parts": [
       "WPH12_2022_06 2",
       "WPH12_2023_10 5"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -169,14 +177,16 @@
       "WPH12_2025_10 16(a)(i)",
       "WPH12_2026_06_A 18(a)",
       "WPH12_2026_10_A 8"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Condition for constructive interference",
      "parts": [
       "WPH12_2020_01 1",
       "WPH12_2021_06 10"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why a diffraction grating gives bright dots (maxima)",
@@ -184,7 +194,8 @@
       "WPH12_2022_01 14(b)",
       "WPH12_2025_10 16(a)(ii)",
       "WPH12_2026_01 17(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -231,14 +242,16 @@
       "WPH12_2022_01 9",
       "WPH12_2023_06 6",
       "WPH12_2026_01 5"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Phase difference from two path lengths on a diagram",
      "parts": [
       "WPH12_2025_06 7",
       "WPH12_2025_10_A 7"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -271,14 +284,16 @@
       "WPH12_2025_10_A 17(a)",
       "WPH12_2026_01 18(a)",
       "WPH12_2026_10 17(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Describe the motion of two points on a standing wave cable",
      "parts": [
       "WPH12_2024_10 18(b)",
       "WPH12_2025_10_A 17(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Phase of points on a stationary wave",
@@ -287,7 +302,8 @@
       "WPH12_2022_01 7",
       "WPH12_2023_10 7",
       "WPH12_2025_01 7"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -342,21 +358,16 @@
      "parts": [
       "WPH12_2024_10 18(c)(i)",
       "WPH12_2025_10_A 17(c)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Choose a replacement string with the right mass",
      "parts": [
       "WPH12_2024_01 15(c)",
       "WPH12_2026_01_A 15(c)"
-     ]
-    },
-    {
-     "label": "Change in string tension for a small change in frequency",
-     "parts": [
-      "WPH12_2021_01 21(b)",
-      "WPH12_2022_10 15(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why f squared against tension is a straight line",
@@ -364,7 +375,8 @@
       "WPH12_2020_10 17(b)",
       "WPH12_2025_01 17(c)(i)",
       "WPH12_2026_06 16(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -401,7 +413,13 @@
     "WPH12_2026_10 17(c)",
     "WPH12_2026_10_A 11"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH12_2021_01 21(b)",
+     "WPH12_2022_10 15(b)"
+    ]
+   ]
   },
   "43": {
    "groups": [],
@@ -418,35 +436,40 @@
      "parts": [
       "WPH12_2019_10 7",
       "WPH12_2025_10_A 5"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Power of a star from intensity received at a distance",
      "parts": [
       "WPH12_2022_01 18(b)",
       "WPH12_2022_06 3"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Intensity at a distance from a point source against a limit",
      "parts": [
       "WPH12_2021_01 20(a)",
       "WPH12_2022_10 17(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Inverse square law: intensity at a new distance",
      "parts": [
       "WPH12_2023_06 9",
       "WPH12_2024_01 8"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Solar panel on a slope: intensity, area and efficiency",
      "parts": [
       "WPH12_2023_10 16(c)",
       "WPH12_2026_06 18(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -492,14 +515,16 @@
      "parts": [
       "WPH12_2021_06 13(a)",
       "WPH12_2025_10_A 13(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why sound in the sea follows a curved path",
      "parts": [
       "WPH12_2020_10 16(a)",
       "WPH12_2026_01_A 18(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Speed of light from refractive index",
@@ -507,28 +532,32 @@
       "WPH12_2023_01 12(b)",
       "WPH12_2025_06 1",
       "WPH12_2026_10 11"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Refractive index of one medium from Snell’s law at a liquid boundary",
      "parts": [
       "WPH12_2024_06 3",
       "WPH12_2026_10 3"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why light refracts as it enters glass",
      "parts": [
       "WPH12_2019_06 18(b)",
       "WPH12_2024_06 18(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why a ray along the normal does not change direction",
      "parts": [
       "WPH12_2022_01 16(b)(i)",
       "WPH12_2025_10 14(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -593,7 +622,8 @@
      "parts": [
       "WPH12_2020_10 11(b)",
       "WPH12_2023_10 18(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Calculate the critical angle to decide whether TIR occurs",
@@ -601,7 +631,8 @@
       "WPH12_2024_06 18(b)",
       "WPH12_2025_01 18(b)",
       "WPH12_2026_06_A 14(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -632,14 +663,16 @@
       "WPH12_2022_06 1",
       "WPH12_2026_06 5",
       "WPH12_2026_10 1"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Angle of incidence above the critical angle: all light reflected",
      "parts": [
       "WPH12_2021_01 8",
       "WPH12_2025_06 2"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -671,7 +704,8 @@
       "WPH12_2023_06 13(b)(i)",
       "WPH12_2025_06 12(b)(i)",
       "WPH12_2025_10 18(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "State what is meant by plane polarised",
@@ -680,14 +714,16 @@
       "WPH12_2020_01 2",
       "WPH12_2026_01_A 8",
       "WPH12_2026_10_A 2"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Angles of rotation of two polarising filters for maximum intensity",
      "parts": [
       "WPH12_2024_01 9",
       "WPH12_2025_10_A 9"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Rotating one polariser in unpolarised light: intensity unchanged",
@@ -695,7 +731,8 @@
       "WPH12_2019_06 2",
       "WPH12_2022_06 4",
       "WPH12_2025_10 18(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -740,14 +777,16 @@
       "WPH12_2020_01 16(a)",
       "WPH12_2024_01 17(a)",
       "WPH12_2026_06_A 18(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "State what is meant by diffraction",
      "parts": [
       "WPH12_2025_06 15(a)",
       "WPH12_2026_10_A 16(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -772,7 +811,8 @@
      "parts": [
       "WPH12_2022_01 14(a)",
       "WPH12_2026_01_A 19(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "What d represents in nλ = d sin θ",
@@ -780,7 +820,8 @@
       "WPH12_2021_01 18(b)(i)",
       "WPH12_2023_01 4",
       "WPH12_2025_10_A 2"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Lines per mm from maxima positions on a screen",
@@ -788,35 +829,40 @@
       "WPH12_2021_01 18(b)(ii)",
       "WPH12_2025_01 14(b)(i)",
       "WPH12_2026_01 17(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Check a grating labelled 300 lines per mm",
      "parts": [
       "WPH12_2019_06 16(c)",
       "WPH12_2022_10 18(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Expression for laser wavelength from screen distances",
      "parts": [
       "WPH12_2020_10 3",
       "WPH12_2022_06 5"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Highest order of maximum possible",
      "parts": [
       "WPH12_2024_10 16(c)(ii)",
       "WPH12_2025_10 16(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Pattern seen with white light through a grating",
      "parts": [
       "WPH12_2022_01 14(c)",
       "WPH12_2025_10 16(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -864,7 +910,8 @@
      "parts": [
       "WPH12_2021_10 2",
       "WPH12_2024_10 16(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -885,14 +932,16 @@
       "WPH12_2020_01 10",
       "WPH12_2022_06 10",
       "WPH12_2024_06 4"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "What the electron diffraction rings show",
      "parts": [
       "WPH12_2022_10 11",
       "WPH12_2024_10 11"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -915,7 +964,8 @@
       "WPH12_2023_06 5",
       "WPH12_2024_01 3",
       "WPH12_2026_01_A 4"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "de Broglie wavelength of an electron at a given speed",
@@ -924,7 +974,8 @@
       "WPH12_2025_01 11",
       "WPH12_2025_10 4",
       "WPH12_2026_06 19(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -960,7 +1011,8 @@
      "parts": [
       "WPH12_2019_10 17(a)",
       "WPH12_2026_10_A 13(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -986,14 +1038,16 @@
       "WPH12_2026_06 6",
       "WPH12_2026_10 12",
       "WPH12_2026_10_A 13(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Speed of sound from an echo (v = 2d/t)",
      "parts": [
       "WPH12_2019_06 7",
       "WPH12_2024_10 3"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why a higher ultrasound frequency gives more detail",
@@ -1004,14 +1058,16 @@
       "WPH12_2024_06 13(c)",
       "WPH12_2025_06 13(b)",
       "WPH12_2026_01_A 13(c)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Which crack the returning pulse came from",
      "parts": [
       "WPH12_2023_06 15(b)",
       "WPH12_2026_01_A 13(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Shorter pulse duration improves resolution",
@@ -1019,7 +1075,8 @@
       "WPH12_2021_01 3",
       "WPH12_2026_06_A 7",
       "WPH12_2026_10_A 13(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Explain how the pulse-echo technique locates objects",
@@ -1027,7 +1084,8 @@
       "WPH12_2020_01 13",
       "WPH12_2023_10 11",
       "WPH12_2026_01 19"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1080,14 +1138,16 @@
      "parts": [
       "WPH12_2019_06 16(b)",
       "WPH12_2021_06 15(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Energy of a photon of 532 nm laser light",
      "parts": [
       "WPH12_2021_10 18(b)",
       "WPH12_2026_10 19(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1116,14 +1176,8 @@
      "parts": [
       "WPH12_2020_01 14(c)(i)",
       "WPH12_2025_10 15(c)"
-     ]
-    },
-    {
-     "label": "Describe the photoelectric effect",
-     "parts": [
-      "WPH12_2024_10 19(a)",
-      "WPH12_2025_10 15(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1136,7 +1190,13 @@
     "WPH12_2025_10 15(c)",
     "WPH12_2026_01 21(b)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH12_2024_10 19(a)",
+     "WPH12_2025_10 15(a)"
+    ]
+   ]
   },
   "60": {
    "groups": [
@@ -1146,7 +1206,8 @@
       "WPH12_2020_01 14(a)",
       "WPH12_2020_10 14(a)",
       "WPH12_2022_06 17(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why emission needs a minimum (threshold) frequency",
@@ -1155,14 +1216,16 @@
       "WPH12_2023_01 18(b)",
       "WPH12_2024_10 19(b)",
       "WPH12_2026_06 19(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Planck constant from the gradient of KE against 1/λ",
      "parts": [
       "WPH12_2024_06 10",
       "WPH12_2025_10_A 10"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Identify the metal from its work function",
@@ -1170,14 +1233,16 @@
       "WPH12_2020_10 14(b)",
       "WPH12_2023_01 18(a)(ii)",
       "WPH12_2026_10 19(a)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Maximum KE depends on frequency, not intensity",
      "parts": [
       "WPH12_2020_01 6",
       "WPH12_2025_06 9"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Maximum speed of photoelectrons from work function",
@@ -1185,21 +1250,16 @@
       "WPH12_2023_06 17(c)(i)",
       "WPH12_2024_06 17(b)(i)",
       "WPH12_2026_06 19(a)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Will a given wavelength cause the photoelectric effect",
      "parts": [
       "WPH12_2023_10 17(b)(ii)",
       "WPH12_2024_10 19(c)"
-     ]
-    },
-    {
-     "label": "Why photoelectrons have a range of kinetic energies",
-     "parts": [
-      "WPH12_2022_10 14(a)",
-      "WPH12_2025_01 19(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1241,7 +1301,13 @@
     "WPH12_2026_10 19(a)(ii)",
     "WPH12_2026_10_A 10"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH12_2022_10 14(a)",
+     "WPH12_2025_01 19(a)"
+    ]
+   ]
   },
   "61": {
    "groups": [],
@@ -1260,7 +1326,8 @@
       "WPH12_2022_01 13",
       "WPH12_2023_06 17(c)(ii)",
       "WPH12_2026_10 19(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1281,43 +1348,45 @@
     {
      "label": "Explain how atoms emit a line spectrum",
      "parts": [
-      "WPH12_2019_06 16(a)",
       "WPH12_2020_01 18(c)(i)",
       "WPH12_2021_10 16(a)",
       "WPH12_2022_01 18(c)",
-      "WPH12_2024_06 17(a)(ii)",
-      "WPH12_2025_06 18(a)",
       "WPH12_2026_06 13(a)",
       "WPH12_2026_10_A 17(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Photon not absorbed unless its energy matches a level gap",
      "parts": [
       "WPH12_2026_06 13(b)(ii)",
       "WPH12_2026_10_A 17(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Transition with the longest or shortest wavelength",
      "parts": [
       "WPH12_2022_10 2",
       "WPH12_2025_06 5"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Identify the transition for a given photon frequency or wavelength",
      "parts": [
       "WPH12_2019_10 11",
       "WPH12_2025_10_A 11"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Number of different frequencies emitted on de-excitation",
      "parts": [
       "WPH12_2023_01 7",
       "WPH12_2025_01 9"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Which photon energy can cause an excitation",
@@ -1325,7 +1394,8 @@
       "WPH12_2022_06 7",
       "WPH12_2026_01 3",
       "WPH12_2026_10 2"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1375,14 +1445,16 @@
      "parts": [
       "WPH12_2022_10 7",
       "WPH12_2025_01 2"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Charge from current and time (Q = It)",
      "parts": [
       "WPH12_2022_06 6",
       "WPH12_2026_01 2"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1412,14 +1484,16 @@
       "WPH12_2022_01 1",
       "WPH12_2022_10 10",
       "WPH12_2026_01_A 1"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Energy transferred by a cell from e.m.f. and charge",
      "parts": [
       "WPH12_2021_06 12(c)",
       "WPH12_2023_01 9"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1471,21 +1545,24 @@
      "parts": [
       "WPH12_2021_10 15(a)",
       "WPH12_2023_10 12"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Advantages of connecting headlights in parallel",
      "parts": [
       "WPH12_2023_06 16(b)(i)",
       "WPH12_2026_01_A 14(b)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Headlights in parallel: one quarter of series resistance?",
      "parts": [
       "WPH12_2023_06 16(b)(ii)",
       "WPH12_2026_01_A 14(b)(ii)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1525,21 +1602,24 @@
      "parts": [
       "WPH12_2020_10 18(a)",
       "WPH12_2025_10_A 18(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Power in resistor A when resistor D is disconnected",
      "parts": [
       "WPH12_2020_10 18(b)",
       "WPH12_2025_10_A 18(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "SI base units of power (the watt)",
      "parts": [
       "WPH12_2021_01 1",
       "WPH12_2021_06 1"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1585,7 +1665,8 @@
      "parts": [
       "WPH12_2019_06 5",
       "WPH12_2026_01_A 3"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1621,7 +1702,8 @@
      "parts": [
       "WPH12_2020_10 7",
       "WPH12_2025_10_A 6"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Stretching a conductor at constant volume: R rises as l squared",
@@ -1629,7 +1711,8 @@
       "WPH12_2024_10 15(b)",
       "WPH12_2026_06 17(b)",
       "WPH12_2026_06_A 9"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1688,14 +1771,16 @@
       "WPH12_2021_01 11",
       "WPH12_2025_10 11",
       "WPH12_2026_01 11"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Meaning of the terms in I = nqvA",
      "parts": [
       "WPH12_2021_10 3",
       "WPH12_2025_10_A 1"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1741,14 +1826,16 @@
       "WPH12_2023_06 4",
       "WPH12_2024_01 6",
       "WPH12_2026_10 6"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "P.d. across a fraction x/l of a uniform wire",
      "parts": [
       "WPH12_2026_01 8",
       "WPH12_2026_01_A 9"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1771,7 +1858,8 @@
      "parts": [
       "WPH12_2021_06 14(a)",
       "WPH12_2025_10_A 14(a)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1800,7 +1888,8 @@
       "WPH12_2024_10 6",
       "WPH12_2025_06 6",
       "WPH12_2026_10_A 5"
-     ]
+     ],
+     "concern": "circuit diagrams are not visible in text, so cannot verify whether the voltmeter is across the thermistor or the fixed resistor (or series vs parallel) across the four papers"
     }
    ],
    "seen": [
@@ -1831,44 +1920,40 @@
       "WPH12_2025_06 16(a)",
       "WPH12_2026_06 15(a)",
       "WPH12_2026_06_A 19(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "What the V against I graph for a cell shows",
      "parts": [
       "WPH12_2021_01 5",
       "WPH12_2026_01_A 6"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Current in a cell with internal resistance",
      "parts": [
       "WPH12_2021_01 6",
       "WPH12_2026_01_A 7"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Show that R = ε/I − r",
      "parts": [
       "WPH12_2023_01 17(a)",
       "WPH12_2025_10_A 16(a)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Internal resistance from voltmeter reading across a known resistor",
      "parts": [
       "WPH12_2025_01 10",
       "WPH12_2025_06 14(a)"
-     ]
-    },
-    {
-     "label": "Why terminal p.d. is less than e.m.f. (lost volts)",
-     "parts": [
-      "WPH12_2021_06 12(a)",
-      "WPH12_2021_10 17(b)",
-      "WPH12_2024_01 14(a)",
-      "WPH12_2026_10 14(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1914,7 +1999,15 @@
     "WPH12_2026_10 14(b)",
     "WPH12_2026_10_A 19(c)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH12_2021_06 12(a)",
+     "WPH12_2021_10 17(b)",
+     "WPH12_2024_01 14(a)",
+     "WPH12_2026_10 14(b)"
+    ]
+   ]
   },
   "78": {
    "groups": [
@@ -1923,14 +2016,16 @@
      "parts": [
       "WPH12_2023_01 17(b)",
       "WPH12_2025_10_A 16(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Add a line for two identical cells on the R against 1/I graph",
      "parts": [
       "WPH12_2023_01 17(d)",
       "WPH12_2025_10_A 16(d)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Graphical method for e.m.f. and internal resistance (V against I)",
@@ -1938,7 +2033,8 @@
       "WPH12_2020_01 17(b)(ii)",
       "WPH12_2021_10 17(c)",
       "WPH12_2022_10 12(b)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Determine e.m.f. and r from a V against I graph",
@@ -1946,7 +2042,8 @@
       "WPH12_2019_06 19(b)",
       "WPH12_2023_06 12(a)",
       "WPH12_2024_01 14(c)(i)"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Circuit diagram to find e.m.f. and internal resistance",
@@ -1954,7 +2051,8 @@
       "WPH12_2019_06 19(a)",
       "WPH12_2022_10 12(a)",
       "WPH12_2024_01 14(b)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -1988,7 +2086,8 @@
       "WPH12_2025_10_A 8",
       "WPH12_2026_01_A 5",
       "WPH12_2026_06 2"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why a metal’s resistance rises with temperature",
@@ -2001,14 +2100,16 @@
       "WPH12_2026_01 12",
       "WPH12_2026_06_A 17(b)(ii)",
       "WPH12_2026_10 5"
-     ]
+     ],
+     "checked": "machine"
     },
     {
      "label": "Why filament lamp resistance rises with p.d., in terms of particles",
      "parts": [
       "WPH12_2020_10 18(c)",
       "WPH12_2025_10_A 18(c)"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -2046,14 +2147,8 @@
       "WPH12_2022_06 9",
       "WPH12_2024_01 2",
       "WPH12_2026_06 14(b)"
-     ]
-    },
-    {
-     "label": "How power in an LDR circuit changes with light intensity",
-     "parts": [
-      "WPH12_2019_06 15(c)(ii)",
-      "WPH12_2023_06 14"
-     ]
+     ],
+     "checked": "machine"
     }
    ],
    "seen": [
@@ -2069,7 +2164,13 @@
     "WPH12_2026_06 14(b)",
     "WPH12_2026_10_A 19(b)"
    ],
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rejected": [
+    [
+     "WPH12_2019_06 15(c)(ii)",
+     "WPH12_2023_06 14"
+    ]
+   ]
   }
  }
 }
