@@ -675,14 +675,24 @@
 
   /* ?pendebug on the address: a panel listing what the browser reports for each pen, mouse and finger event, so a
      stylus that behaves oddly (a side button that arrives as something else) can be read off the screen */
-  let dbg = $state<string[]>([]);
-  let dbgOn = false, dbgT = 0;
+  /* the panel hangs off <body>: inside the pad, a card's backdrop blur would pin it to that card, off screen once
+     the page scrolls on */
+  let dbg: string[] = [];
+  let dbgOn = false, dbgT = 0, dbgEl: HTMLPreElement | null = null;
   /** A line on the ?pendebug panel, with the time since the one before. */
   function note(line: string) {
     if (!dbgOn) return;
     const now = performance.now();
     dbg = [...dbg.slice(-17), `+${String(Math.round(now - (dbgT || now))).padStart(4)}ms ${line}`];
     dbgT = now;
+    if (!dbgEl) {
+      dbgEl = document.createElement('pre');
+      dbgEl.setAttribute('style', 'position:fixed;top:8px;left:8px;right:8px;z-index:2147483647;margin:0;padding:8px 10px;max-height:45vh;overflow:hidden;'
+        + 'font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;color:#fff;background:rgb(0 0 0/.82);border-radius:10px;pointer-events:none');
+      dbgEl.className = 'ip-debug';
+      document.body.append(dbgEl);
+    }
+    dbgEl.textContent = dbg.join('\n');
   }
   function penDebug(): () => void {
     if (!/[?&]pendebug\b/.test(location.search) || document.querySelector('.ip-debug-on')) return () => {};
@@ -704,7 +714,7 @@
     };
     const types = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'contextmenu', 'mousedown', 'mouseup', 'auxclick', 'click', 'touchstart', 'touchend', 'selectstart', 'dragstart'];
     for (const t of types) addEventListener(t, log, { capture: true, passive: true });
-    return () => { for (const t of types) removeEventListener(t, log, { capture: true }); };
+    return () => { for (const t of types) removeEventListener(t, log, { capture: true }); dbgEl?.remove(); dbgEl = null; };
   }
 
   onMount(() => {
@@ -900,7 +910,6 @@
     <button type="button" class="ip-grow" onclick={moreSpace} disabled={docH >= MAX_H}>+ More space</button>
   </div>
   {#if toast}<p class="ip-toast" role="status">{toast}</p>{/if}
-  {#if dbg.length}<pre class="ip-debug">{dbg.join('\n')}</pre>{/if}
 </div>
 
 <style>
@@ -950,8 +959,6 @@
   .ip-grow { align-self: center; border: 1px dashed var(--rim); background: none; color: var(--muted); border-radius: 999px; padding: 6px 14px;
     font: 600 12.5px/1 var(--f-body); cursor: pointer; }
   .ip-grow:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
-  .ip-debug { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 9999; margin: 0; padding: 8px 10px; max-height: 45vh; overflow: hidden;
-    font: 12px/1.4 ui-monospace, monospace; white-space: pre-wrap; color: #fff; background: rgb(0 0 0 / .82); border-radius: 10px; pointer-events: none; }
   .ip-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 7px 12px; border-radius: 999px;
     background: var(--ink); color: var(--bg, #fff); font-size: 12.5px; white-space: nowrap; pointer-events: none; z-index: 6; }
 
