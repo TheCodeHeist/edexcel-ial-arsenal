@@ -424,11 +424,15 @@
       const id = pid;
       up(new PointerEvent('pointerup', { pointerId: id, pointerType: 'pen' }));
       gesture = 'erase'; pid = id; erased = false; before = doc.strokes; lastErase = null; byButton = true;
+      note('  -> side button mid-stroke: erasing the rest');
       return;
     }
     const last = lastStroke;
     lastStroke = null;
-    if (gesture || !last || performance.now() - last.at > 1500 || doc.strokes.at(-1) !== last.s || !past.length) return;
+    const why = gesture ? `busy (${gesture})` : !last ? 'no stroke to rub out' : performance.now() - last.at > 1500
+      ? `stroke ended ${Math.round(performance.now() - last.at)}ms before` : doc.strokes.at(-1) !== last.s || !past.length ? 'stroke changed' : '';
+    note(why ? `  -> side button ignored: ${why}` : '  -> side button: stroke rubbed out');
+    if (why) return;
     // take the stroke back out (as if never written), then rub out along its path as one step to undo
     doc.strokes = past.pop()!;
     before = doc.strokes; erased = false; lastErase = null;
@@ -501,6 +505,7 @@
       const tiny = g === 'shape' && Math.hypot(s.p[n - 3] - s.p[0], s.p[n - 2] - s.p[1]) < 4;
       predicted = [];
       if (!tiny) { change([...doc.strokes, s], s); lastStroke = { s, at: performance.now() }; } else drawLive();
+      note(`  stroke kept: ${s.p.length / 3} points`);
     } else if (g === 'erase') {
       ring = null;
       if (erased) { past.push(before); if (past.length > 120) past.shift(); future = []; commit(); } else drawLive();
@@ -649,9 +654,18 @@
   /* ?pendebug on the address: a panel listing what the browser reports for each pen, mouse and finger event, so a
      stylus that behaves oddly (a side button that arrives as something else) can be read off the screen */
   let dbg = $state<string[]>([]);
+  let dbgOn = false, dbgT = 0;
+  /** A line on the ?pendebug panel, with the time since the one before. */
+  function note(line: string) {
+    if (!dbgOn) return;
+    const now = performance.now();
+    dbg = [...dbg.slice(-17), `+${String(Math.round(now - (dbgT || now))).padStart(4)}ms ${line}`];
+    dbgT = now;
+  }
   function penDebug(): () => void {
     if (!/[?&]pendebug\b/.test(location.search) || document.querySelector('.ip-debug-on')) return () => {};
     wrap?.classList.add('ip-debug-on');
+    dbgOn = true;
     let last = '';
     const log = (e: Event) => {
       const t = e.target as Element | null;
@@ -662,7 +676,7 @@
       const sig = line.replace(/pressure=\S+/, (m) => (m === 'pressure=0.00' ? m : 'pressure>0'));
       if (e.type.endsWith('move') && sig === last) return;
       last = sig;
-      dbg = [...dbg.slice(-15), line];
+      note(line);
     };
     const types = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'contextmenu', 'mousedown', 'mouseup', 'auxclick', 'click', 'touchstart', 'touchend', 'selectstart', 'dragstart'];
     for (const t of types) addEventListener(t, log, { capture: true, passive: true });
