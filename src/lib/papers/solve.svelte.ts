@@ -253,8 +253,11 @@ export async function importAnswers(file: File, confirmReplace: (n: number) => b
 /* ---------- the pen: one set of choices for every pad on the page, remembered ---------- */
 
 export type PadTool = 'pen' | 'hi' | 'line' | 'arrow' | 'rect' | 'ellipse' | 'erase' | 'lasso';
-interface InkPrefs { tool: PadTool; color: number; hi: number; size: number; penOnly: boolean; penSeen: boolean; penTipShut: boolean; eraser: 'area' | 'stroke' }
-const PREFS_DEFAULT: InkPrefs = { tool: 'pen', color: 0, hi: 0, size: 1, penOnly: false, penSeen: false, penTipShut: false, eraser: 'area' };
+interface InkPrefs { tool: PadTool; color: number; hi: number; size: number; width: number; eraserW: number; penOnly: boolean; penSeen: boolean; penTipShut: boolean; eraser: 'area' | 'stroke'; bar: BarSide }
+/** Where the pad's toolbar sits: above the sheet (as it always did), below it, or down either side. */
+export type BarSide = 'top' | 'bottom' | 'left' | 'right';
+/** width / eraserW: the pen's thickness and the eraser's radius in pad units (the sliders); size: the old three-step choice, kept for saved prefs. */
+const PREFS_DEFAULT: InkPrefs = { tool: 'pen', color: 0, hi: 0, size: 1, width: 2.5, eraserW: 18, penOnly: false, penSeen: false, penTipShut: false, eraser: 'area', bar: 'top' };
 export const inkPrefs = $state<InkPrefs>({ ...PREFS_DEFAULT });
 let prefsLoaded = false;
 export function loadInkPrefs() {

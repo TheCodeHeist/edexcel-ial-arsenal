@@ -23,7 +23,7 @@
      `onchange` as a fresh copy to be saved. The parent remounts the pad to load different ink. */
   import { onMount, tick } from 'svelte';
   import {
-    W, INKS, HIGHLIGHTS, SIZES, SHAPES, blank, bounds, cropHeights, drawPaper, drawStroke, eraseArea, inkBottom, lassoed, strokeBox, touches,
+    W, INKS, HIGHLIGHTS, SHAPES, blank, bounds, cropHeights, drawPaper, drawStroke, eraseArea, inkBottom, lassoed, strokeBox, touches,
     type BgCrop, type Ink, type InkTool, type Paper, type Stroke,
   } from '../../lib/papers/ink';
   import { inkPrefs, loadInkPrefs, setInkPrefs, type PadTool } from '../../lib/papers/solve.svelte';
@@ -47,6 +47,7 @@
   let showRef = $state(true);
   let shapesOpen = $state(false);
   let eraserOpen = $state(false);
+  let barOpen = $state(false);
   let toast = $state('');
   let selection = $state<number[]>([]);
 
@@ -73,6 +74,60 @@
   }
 
   const dark = () => document.documentElement.dataset.mode === 'dark';
+  /* Thickness: one slider (pad units; the pad is 1000 across), with a live preview, as in Samsung Notes. The keys
+     1-3 jump to fine, medium and bold. The eraser has a slider of its own. */
+  const W_MIN = 0.5, W_MAX = 12, E_MIN = 5, E_MAX = 60;
+  const WIDTHS = [1.5, 3, 6];
+  const penW = () => Math.min(W_MAX, Math.max(W_MIN, inkPrefs.width || 2.5));
+  let sizeOpen = $state(false);
+  let sizeBtn = $state<HTMLButtonElement>();
+  let thickCv = $state<HTMLCanvasElement>();
+  let thickEl = $state<HTMLDivElement>();
+  let sizePos = $state<[number, number]>([0, 0]);
+  const THICK_W = 280;
+  /** Opens the slider next to the thickness button, on the side away from the toolbar's edge. */
+  function openSize() {
+    if (!sizeBtn || !wrap) return;
+    shapesOpen = eraserOpen = barOpen = false;
+    const b = sizeBtn.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    const side = inkPrefs.bar, H = 250;
+    let x = b.left - w.left + b.width / 2 - THICK_W / 2, y = b.bottom - w.top + 8;
+    if (side === 'bottom') y = b.top - w.top - H - 8;
+    if (side === 'left') { x = b.right - w.left + 8; y = b.top - w.top - 40; }
+    if (side === 'right') { x = b.left - w.left - THICK_W - 8; y = b.top - w.top - 40; }
+    sizePos = [Math.max(4, Math.min(x, w.width - THICK_W - 4)), Math.max(4, y)];
+    sizeOpen = true;
+  }
+  // the live preview: a squiggle in the pen (or highlighter) as it will come out, at the pad's own scale
+  $effect(() => {
+    if (!sizeOpen || !thickCv) return;
+    const wd = penW(), hi = inkPrefs.tool === 'hi', c = hi ? inkPrefs.hi : inkPrefs.color;
+    void inkPrefs.color; void inkPrefs.hi;
+    const dpr = devicePixelRatio || 1, cw = thickCv.clientWidth, ch = thickCv.clientHeight;
+    thickCv.width = Math.round(cw * dpr); thickCv.height = Math.round(ch * dpr);
+    const g = thickCv.getContext('2d')!, k = scale || 1;
+    g.setTransform(dpr * k, 0, 0, dpr * k, 0, 0);
+    g.clearRect(0, 0, cw / k, ch / k);
+    const U = cw / k, V = ch / k, p: number[] = [];
+    for (let i = 0; i <= 48; i++) {
+      const t = i / 48;
+      p.push(Math.round((18 / k + t * (U - 36 / k)) * 10) / 10, Math.round((V / 2 + Math.sin(t * Math.PI * 2) * V * 0.22) * 10) / 10, Math.round(40 + 25 * Math.sin(t * Math.PI)));
+    }
+    drawStroke(g, hi ? { t: 'hi', c, s: wd, p } : { t: 'pen', c, s: wd, p }, which(), true);
+  });
+  $effect(() => {
+    if (!sizeOpen) return;
+    // a tap away closes it; on the sheet, that tap only closes it (it doesn't leave a dot)
+    const away = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (thickEl?.contains(t) || sizeBtn?.contains(t)) return;
+      sizeOpen = false;
+      if (t === live) { e.stopPropagation(); e.preventDefault(); }
+    };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { sizeOpen = false; sizeBtn?.focus(); } };
+    addEventListener('pointerdown', away, true); addEventListener('keydown', esc);
+    return () => { removeEventListener('pointerdown', away, true); removeEventListener('keydown', esc); };
+  });
   const which = (): 1 | 2 => (dark() ? 2 : 1);
 
   /* ---------- drawing ---------- */
@@ -217,7 +272,7 @@
         g.beginPath(); g.arc(hover[0], hover[1], r, 0, Math.PI * 2); g.stroke();
         add(hover[0] - r - 4, hover[1] - r - 4, hover[0] + r + 4, hover[1] + r + 4);
       } else if (t === 'pen' || t === 'hi') {
-        const r = t === 'hi' ? (SIZES[inkPrefs.size] ?? 5) * 2 : Math.max(2, (SIZES[inkPrefs.size] ?? 5) * 0.8);
+        const r = t === 'hi' ? penW() * 2 : Math.max(1, penW());
         g.globalAlpha = t === 'hi' ? 0.45 : 0.8;
         g.fillStyle = t === 'hi' ? HIGHLIGHTS[inkPrefs.hi]?.[1] ?? HIGHLIGHTS[0][1] : (INKS[inkPrefs.color] ?? INKS[0])[w];
         g.beginPath(); g.arc(hover[0], hover[1], r, 0, Math.PI * 2); g.fill();
@@ -371,7 +426,7 @@
     }
     if (e.pointerType === 'pen' && !inkPrefs.penSeen) {
       setInkPrefs({ penSeen: true, penOnly: true });
-      say('Pen found: fingers now scroll. Hold the pen\'s side button and tap to switch to the eraser and back.');
+      say('Pen found: fingers now scroll.');   // how to rub out is in the tip under the toolbar
     }
     // palm rejection: with a pen, fingers (and a resting palm) scroll the page or the focus sheet, never draw
     if (e.pointerType === 'touch' && inkPrefs.penOnly) {
@@ -398,7 +453,7 @@
     if (pen) note(`  pen down: ${tool}${byButton ? ' (button)' : ''}`);
     e.preventDefault();
     if (wrap && !wrap.contains(document.activeElement)) wrap.focus({ preventScroll: true });
-    shapesOpen = false; eraserOpen = false;
+    shapesOpen = false; eraserOpen = false; barOpen = false; sizeOpen = false;
     capture(e);
     pid = e.pointerId;
     const [x, y] = at(e);
@@ -417,12 +472,12 @@
     const sim = e.pointerType === 'pen' ? undefined : (1 as const);
     if (SHAPES.includes(tool as InkTool)) {
       gesture = 'shape';
-      cur = { t: tool as InkTool, c: inkPrefs.color, s: SIZES[inkPrefs.size] ?? 5, p: [x, y, 50, x, y, 50] };
+      cur = { t: tool as InkTool, c: inkPrefs.color, s: penW(), p: [x, y, 50, x, y, 50] };
     } else {
       gesture = 'draw';
       cur = tool === 'hi'
-        ? { t: 'hi', c: inkPrefs.hi, s: SIZES[inkPrefs.size] ?? 5, p: [x, y, 50] }
-        : { t: 'pen', c: inkPrefs.color, s: SIZES[inkPrefs.size] ?? 5, p: [x, y, pressure(e)], ...(sim ? { sim } : {}) };
+        ? { t: 'hi', c: inkPrefs.hi, s: penW(), p: [x, y, 50] }
+        : { t: 'pen', c: inkPrefs.color, s: penW(), p: [x, y, pressure(e)], ...(sim ? { sim } : {}) };
     }
     liveSoon();
   }
@@ -541,8 +596,7 @@
   /* Two erasers. Stroke: anything it touches goes, whole. Area: only the ink under it, like a real rubber, splitting
      strokes it cuts through (ink.ts eraseArea). Both sweep the whole path between two pointer events (a quick
      swipe reports few of them). The pen-size dots set the area eraser's size. */
-  const AREA_R = [10, 20, 36];
-  const eraserR = () => (inkPrefs.eraser === 'area' ? (AREA_R[inkPrefs.size] ?? 20) : 10 + (SIZES[inkPrefs.size] ?? 5) * 1.5);
+  const eraserR = () => Math.min(E_MAX, Math.max(E_MIN, inkPrefs.eraserW || 18));
   let lastErase: [number, number] | null = null;
   function eraseAt(x: number, y: number) {
     const area = inkPrefs.eraser === 'area';
@@ -635,7 +689,7 @@
         l: () => pick('lasso'),
         f: () => setFocus(!focus),
         '+': () => zoomStep(1), '=': () => zoomStep(1), '-': () => zoomStep(-1), '0': () => setZoom(1),
-        '1': () => setInkPrefs({ size: 0 }), '2': () => setInkPrefs({ size: 1 }), '3': () => setInkPrefs({ size: 2 }),
+        '1': () => setInkPrefs({ width: WIDTHS[0] }), '2': () => setInkPrefs({ width: WIDTHS[1] }), '3': () => setInkPrefs({ width: WIDTHS[2] }),
       };
       if (act[k]) { e.preventDefault(); act[k](); }
     }
@@ -720,6 +774,25 @@
     visualViewport?.addEventListener('resize', onScroll);
     visualViewport?.addEventListener('scroll', onScroll);
     live?.addEventListener('wheel', wheel, { passive: false });
+    /* The toolbar floats (sticks) while the pad scrolls past, clear of the site's own sticky header, question
+       strip and phone tab bar: how much of the screen's top and bottom they cover, kept as CSS variables */
+    const edges = () => {
+      if (!wrap) return;
+      let head = 0;
+      for (const el of document.querySelectorAll<HTMLElement>('header.top, nav.q-jump')) {
+        const st = getComputedStyle(el);
+        if ((st.position === 'sticky' || st.position === 'fixed') && st.display !== 'none') head = Math.max(head, el.getBoundingClientRect().bottom);
+      }
+      const tab = document.querySelector<HTMLElement>('.app-tabbar');
+      const foot = tab && getComputedStyle(tab).display !== 'none' ? Math.max(0, innerHeight - tab.getBoundingClientRect().top) : 0;
+      wrap.style.setProperty('--ip-head', `${Math.max(0, Math.round(head))}px`);
+      wrap.style.setProperty('--ip-foot', `${Math.round(foot)}px`);
+    };
+    edges();
+    let ef = 0;
+    const onEdges = () => { if (!ef) ef = requestAnimationFrame(() => { ef = 0; edges(); }); };
+    addEventListener('scroll', onEdges, { passive: true });
+    addEventListener('resize', onEdges, { passive: true });
     /* The pen's right-click can land off the pad, on the page around it. A real mouse moves before it right-clicks
        (pointer events from a "mouse"); an S Pen's side button sends nothing else. So a right-click with no mouse
        moving just before is the pen: no browser menu, and if it's over this pad's sheet it rubs out. */
@@ -739,6 +812,7 @@
       visualViewport?.removeEventListener('scroll', onScroll);
       live?.removeEventListener('wheel', wheel);
       removeEventListener('pointermove', mouseSeen, { capture: true });
+      removeEventListener('scroll', onEdges); removeEventListener('resize', onEdges); cancelAnimationFrame(ef);
       removeEventListener('contextmenu', menu, { capture: true });
       undebug();
       cancelAnimationFrame(sf);
@@ -750,6 +824,7 @@
   $effect(() => { void scale; void docH; redrawSoon(); });
 
   const ICON: Record<string, string> = {
+    bar_top: 'M4 4h16v16H4zM4 9h16', bar_bottom: 'M4 4h16v16H4zM4 15h16', bar_left: 'M4 4h16v16H4zM9 4v16', bar_right: 'M4 4h16v16H4zM15 4v16',
     pen: 'M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3',
     hi: 'M9 15l-3 3h5l1-1M9 15l7-11 4 3-7 11-4-3zM4 21h16',
     line: 'M5 19L19 5',
@@ -783,7 +858,8 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div class="ip" class:focus bind:this={wrap} tabindex="-1" onkeydown={keys} oncontextmenu={sideButton} role="group" aria-label={`Working for ${label}`}>
+<div class="ip side-{inkPrefs.bar}" class:focus class:upright={inkPrefs.bar === 'left' || inkPrefs.bar === 'right'} bind:this={wrap} tabindex="-1" onkeydown={keys} oncontextmenu={sideButton} role="group" aria-label={`Working for ${label}`}>
+  <div class="ip-side">
   <div class="ip-bar" role="toolbar" aria-label="Pen tools">
     <div class="ip-group">
       {#each ['pen', 'hi'] as t (t)}
@@ -832,9 +908,9 @@
         {/each}
       {/if}
       <span class="ip-sep"></span>
-      {#each SIZES as s, i (s)}
-        <button type="button" class="ip-size" aria-pressed={inkPrefs.size === i} title={`${['Fine', 'Medium', 'Bold'][i]} (${i + 1})`} aria-label={`${['Fine', 'Medium', 'Bold'][i]} pen`} onclick={() => setInkPrefs({ size: i })}><i style:--s={`${3 + i * 3}px`}></i></button>
-      {/each}
+      <button type="button" class="ip-size" bind:this={sizeBtn} aria-haspopup="dialog" aria-expanded={sizeOpen}
+        title={`Thickness of the pen and the eraser (1, 2, 3: fine, medium, bold pen)`} aria-label={`Thickness: pen ${penW()}, eraser ${Math.round(eraserR())}`}
+        onclick={() => (sizeOpen ? (sizeOpen = false) : openSize())}><i style:--s={`${Math.max(3, Math.min(18, 2 + penW() * 1.4))}px`}></i></button>
     </div>
 
     <div class="ip-group">
@@ -859,19 +935,32 @@
       <button type="button" class="ip-btn" aria-pressed={inkPrefs.penOnly} title={inkPrefs.penOnly ? 'Pen only: fingers scroll (palm rejection). Tap to let fingers draw.' : 'Fingers draw. Tap for pen only (palm rejection).'}
         aria-label="Pen only (palm rejection)" onclick={() => { setInkPrefs({ penOnly: !inkPrefs.penOnly }); say(inkPrefs.penOnly ? 'Pen only: fingers scroll.' : 'Fingers draw again.'); }}>{@render icon(ICON.hand)}</button>
       <button type="button" class="ip-btn" disabled={!count} title="Clear the pad" aria-label="Clear the pad" onclick={clearAll}>{@render icon(ICON.trash)}</button>
+      <span class="ip-shapes">
+        <button type="button" class="ip-btn" title="Toolbar: top, bottom, left or right" aria-label={`Toolbar position: ${inkPrefs.bar}`}
+          aria-haspopup="true" aria-expanded={barOpen} onclick={() => (barOpen = !barOpen)}>{@render icon(ICON['bar_' + inkPrefs.bar])}</button>
+        {#if barOpen}
+          <span class="ip-menu" role="menu">
+            {#each ['top', 'bottom', 'left', 'right'] as const as b (b)}
+              <button type="button" role="menuitemradio" aria-checked={inkPrefs.bar === b} class="ip-btn" title={`Toolbar ${b === 'top' || b === 'bottom' ? `at the ${b}` : `on the ${b}`}`}
+                aria-label={`Toolbar ${b}`} onclick={() => { setInkPrefs({ bar: b }); barOpen = false; }}>{@render icon(ICON['bar_' + b])}</button>
+            {/each}
+          </span>
+        {/if}
+      </span>
       <button type="button" class="ip-btn wide" class:primary={focus} onclick={() => setFocus(!focus)} title={focus ? 'Back to the paper (Esc)' : 'Full screen, for long working (F)'}>
         {@render icon(focus ? ICON.done : ICON.focus)}<span class:ip-lbl={!focus}>{focus ? 'Done' : 'Focus'}</span></button>
     </div>
-    {#if inkPrefs.penSeen && !inkPrefs.penTipShut}
-      <p class="ip-pentip" role="note">
-        {@render icon(ICON.pen)}
-        <span>{#if android}<b>Pen ⇄ eraser:</b> hold the pen's side button and tap the pad. Do it again to go back.{:else if apple}<b>Rub out:</b> tap the eraser above. (Safari doesn't let websites use the Pencil's double-tap or squeeze.){:else}<b>Rub out with the pen:</b> hold its side button, or turn it round to its eraser end.{/if}</span>
-        <button type="button" class="ip-btn" aria-label="Hide this tip" title="Hide this tip" onclick={() => setInkPrefs({ penTipShut: true })}>×</button>
-      </p>
-    {/if}
+  </div>
   </div>
 
   <div class="ip-scroll">
+    {#if inkPrefs.penSeen && !inkPrefs.penTipShut}
+      <p class="ip-pentip" role="note">
+        {@render icon(ICON.pen)}
+        <span>{#if android}<b>Pen ⇄ eraser:</b> hold the pen's side button and tap the pad. Do it again to go back.{:else if apple}<b>Rub out:</b> tap the eraser in the toolbar. (Safari doesn't let websites use the Pencil's double-tap or squeeze.){:else}<b>Rub out with the pen:</b> hold its side button, or turn it round to its eraser end.{/if}</span>
+        <button type="button" class="ip-btn" aria-label="Hide this tip" title="Hide this tip" onclick={() => setInkPrefs({ penTipShut: true })}>×</button>
+      </p>
+    {/if}
     {#if focus && !docOver && refs.length}
       <details class="ip-ref" bind:open={showRef}>
         <summary>Question</summary>
@@ -901,6 +990,26 @@
     </div>
     <button type="button" class="ip-grow" onclick={moreSpace} disabled={docH >= MAX_H}>+ More space</button>
   </div>
+  {#if sizeOpen}
+    <div class="ip-thick" role="dialog" aria-label="Pen thickness" bind:this={thickEl} style:left={`${sizePos[0]}px`} style:top={`${sizePos[1]}px`} style:width={`${THICK_W}px`}>
+      <canvas bind:this={thickCv} aria-hidden="true"></canvas>
+      <div class="ip-thick-row">
+        <span class="ip-thick-lbl">{inkPrefs.tool === 'hi' ? 'Highlighter' : 'Pen'}</span>
+        <input type="range" min={W_MIN} max={W_MAX} step="0.5" value={penW()} aria-label="Pen thickness"
+          oninput={(e) => setInkPrefs({ width: +e.currentTarget.value })} />
+        <output>{penW().toFixed(1)}</output>
+      </div>
+      <div class="ip-thick-erase">
+        <span class="ip-ring" aria-hidden="true" style:--r={`${Math.max(4, eraserR() * (scale || 1))}px`}></span>
+      </div>
+      <div class="ip-thick-row">
+        <span class="ip-thick-lbl">Eraser</span>
+        <input type="range" min={E_MIN} max={E_MAX} step="1" value={eraserR()} aria-label="Eraser size"
+          oninput={(e) => setInkPrefs({ eraserW: +e.currentTarget.value })} />
+        <output>{Math.round(eraserR())}</output>
+      </div>
+    </div>
+  {/if}
   {#if toast}<p class="ip-toast" role="status">{toast}</p>{/if}
 </div>
 
@@ -931,8 +1040,8 @@
   .ip-dot[aria-pressed="true"] { border-color: var(--accent); }
   .ip-size { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
   .ip-size i { width: var(--s); height: var(--s); border-radius: 50%; background: var(--ink); }
-  .ip-size[aria-pressed="true"] { background: var(--accent-soft); }
-  .ip-size[aria-pressed="true"] i { background: var(--accent); }
+  .ip-size[aria-expanded="true"] { background: var(--accent-soft); }
+  .ip-size[aria-expanded="true"] i { background: var(--accent); }
   .ip-sep { width: 1px; height: 20px; margin: 0 4px; background: var(--line); }
 
   .ip-scroll { display: flex; flex-direction: column; gap: 6px; }
@@ -957,8 +1066,47 @@
   .ip-pentip span { flex: 1; }
   .ip-pentip b { color: var(--ink); font-weight: 600; }
   .ip-pentip .ip-btn { min-width: 28px; height: 28px; font-size: 18px; line-height: 1; }
+  .ip-thick { position: absolute; z-index: 20; padding: 10px 12px 8px; border-radius: 16px; border: 1px solid var(--rim);
+    background: var(--surf, #fff); box-shadow: 0 14px 34px -14px rgba(0,0,0,.5); }
+  .ip-thick canvas { display: block; width: 100%; height: 64px; border-radius: 10px; background: var(--raised); }
+  :global(:root[data-mode="dark"]) .ip-thick canvas { background: color-mix(in srgb, var(--surf) 70%, #000); }
+  .ip-thick-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .ip-thick-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+  .ip-thick-lbl { flex: none; width: 74px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .ip-thick-erase { display: grid; place-items: center; height: 92px; margin-top: 10px; border-radius: 10px; background: var(--raised); overflow: hidden; }
+  :global(:root[data-mode="dark"]) .ip-thick-erase { background: color-mix(in srgb, var(--surf) 70%, #000); }
+  .ip-ring { width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; border: 1.5px solid var(--ink); opacity: .7; }
+  .ip-thick output { min-width: 30px; text-align: right; font: 600 12px/1 var(--f-mono); color: var(--ink); }
   .ip-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 7px 12px; border-radius: 16px;
     background: var(--ink); color: var(--bg, #fff); font-size: 12.5px; width: max-content; max-width: calc(100vw - 32px); text-align: center; line-height: 1.35; pointer-events: none; z-index: 6; }
+
+  /* The toolbar floats: on the page it sticks while a long pad scrolls past (clear of the site's sticky header and
+     tab bar, --ip-head / --ip-foot), and it can sit on any side (inkPrefs.bar): above or below the sheet, or down
+     the left or right as a column of icons. In focus mode it's fixed to that edge of the screen instead. */
+  .ip-side { display: contents; }
+  .ip-pentip { order: -1; }
+  .ip:not(.focus) .ip-bar { position: sticky; top: calc(var(--ip-head, 0px) + 6px); z-index: 5; margin: 0; padding: 4px; border-radius: 18px;
+    border: 1px solid var(--rim); background: color-mix(in srgb, var(--surf, #fff) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 8px 22px -14px rgba(0,0,0,.45); }
+  .ip.side-bottom .ip-bar { order: 2; }
+  .ip.side-bottom:not(.focus) .ip-bar { top: auto; bottom: calc(var(--ip-foot, 0px) + 6px); }
+  .ip.upright { flex-direction: row; align-items: stretch; }
+  .ip.side-right .ip-side { order: 2; }
+  .ip.upright .ip-scroll { flex: 1; min-width: 0; }
+  /* the column takes the pad's height, not its own: it scrolls within when the pad is shorter than the tools */
+  .ip.upright .ip-side { display: block; flex: none; width: 48px; contain: size; }
+  .ip.upright .ip-bar { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 6px; margin: 0; overflow-y: auto; overflow-x: hidden;
+    scrollbar-width: none; max-height: min(100%, calc(100dvh - var(--ip-head, 0px) - var(--ip-foot, 0px) - 12px)); }
+  .ip.upright:not(.focus) .ip-bar { padding: 4px 3px; }
+  .ip.upright .ip-bar::-webkit-scrollbar { display: none; }
+  .ip.upright .ip-group { flex-direction: column; flex-wrap: nowrap; border-radius: 20px; }
+  .ip.upright .ip-end { margin: 0; }
+  .ip.upright .ip-shapes { flex-direction: column; }
+  .ip.upright .ip-menu { flex-direction: column; padding: 4px 0 0; margin: 2px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .ip.upright .ip-sep { width: 20px; height: 1px; margin: 4px 0; }
+  .ip.upright .ip-lbl, .ip.upright .ip-btn.wide span { display: none; }
+  .ip.upright .ip-btn.wide { padding: 0; min-width: 34px; }
+  .ip.upright .ip-zoom { min-width: 34px; font-size: 10.5px; }
 
   /* focus mode: the whole screen */
   .ip.focus { position: fixed; inset: 0; z-index: 1000; gap: 0; background: var(--bg, #fff); }
@@ -967,6 +1115,16 @@
   .ip.focus .ip-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
     padding: 14px max(12px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
   .ip.focus .ip-pan, .ip.focus .ip-ref { width: min(100%, 1100px); margin-inline: auto; flex: none; }
+  .ip.focus.side-bottom .ip-bar { border-bottom: 0; border-top: 1px solid var(--line);
+    padding: 8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .ip.focus.side-bottom .ip-scroll { padding-bottom: 24px; }
+  .ip.focus.upright .ip-side { width: auto; contain: none; }
+  .ip.focus.upright .ip-bar { max-height: none; height: 100%; border-bottom: 0;
+    padding: max(10px, env(safe-area-inset-top)) 8px max(10px, env(safe-area-inset-bottom)); }
+  .ip.focus.upright .ip-end { margin-top: auto; }
+  .ip.focus.side-left .ip-bar { border-right: 1px solid var(--line); padding-left: max(8px, env(safe-area-inset-left)); }
+  .ip.focus.side-right .ip-bar { border-left: 1px solid var(--line); padding-right: max(8px, env(safe-area-inset-right)); }
+  .ip.focus.upright .ip-scroll { height: 100%; }
   .ip-ref summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
   .ip-ref img { margin: 4px auto 0; }
   :global(html.ip-locked), :global(html.ip-locked body) { overflow: hidden; }
