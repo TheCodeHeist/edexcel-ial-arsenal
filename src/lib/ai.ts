@@ -34,9 +34,13 @@ export interface AskOptions {
   image?: Blob | null;              // a photo of a question or of working; see prepareImage()
   audio?: Blob | null;              // a recording (Gemini only; see transcribe())
   imageUrls?: string[];             // public images, e.g. past-paper crops (ignored by Puter when `image` is set)
+  images?: Blob[];                  // more images after `image`, e.g. a student's handwritten answers (Puter gets
+                                    // everything stacked into one picture, since it takes one file or a list of URLs)
   signal?: AbortSignal;
   onText?: (soFar: string) => void; // called as the answer streams in, with everything received so far
   tools?: ToolDef[];                // offered to the model
+  quick?: boolean;                  // Gemini: think briefly (thinking level 'low'): for jobs that need speed, like marking
+  schema?: object;                  // Gemini: reply with JSON matching this JSON Schema
   runTool?: (call: ToolCall) => Promise<ToolResult>;
 }
 
@@ -177,7 +181,8 @@ async function askPuter(o: AskOptions): Promise<string> {
   if (!p.auth.isSignedIn()) throw new AIError('signin', 'Sign in to Puter first. It is free, and your questions use your own Puter allowance.');
   // Puter's prompt-with-media forms take no separate system prompt, so there it leads the prompt instead.
   const folded = (text: string) => (o.system ? `${o.system}\n\n---\n\n${text}` : text);
-  const file = o.image ? (o.image instanceof File ? o.image : new File([o.image], 'image.jpg', { type: o.image.type || 'image/jpeg' })) : null;
+  const one = o.images?.length ? await stackImages([...(o.imageUrls ?? []), ...(o.image ? [o.image] : []), ...o.images]) : o.image;
+  const file = one ? (one instanceof File ? one : new File([one], 'image.jpg', { type: one.type || 'image/jpeg' })) : null;
   const asPuter = (t: ToolDef) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.parameters } });
   let tools = o.tools?.length ? o.tools.map(asPuter) : undefined;
   let model: string | undefined = PUTER_MODEL;
@@ -336,16 +341,23 @@ export const pickGeminiModel = (models: GeminiModel[]) => rankGeminiModels(model
 async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
   if (!s.geminiKey) throw new AIError('key', 'Add your Gemini key in the Kernel settings first.');
   // Interactions API (Google's replacement for generateContent, which new keys can no longer use).
-  const firstInput = await withImages(o.prompt, o.imageUrls ?? [], o.image ?? null, o.signal, o.audio ?? null);
+  const firstInput = await withImages(o.prompt, o.imageUrls ?? [], [...(o.image ? [o.image] : []), ...(o.images ?? [])], o.signal, o.audio ?? null);
   const asGemini = (t: ToolDef) => ({ type: 'function', name: t.name, description: t.description, parameters: t.parameters });
   let tools = o.tools?.length && o.runTool ? o.tools.map(asGemini) : undefined;
   /* With tools, Google keeps the conversation for the tool rounds (store: true, then previous_interaction_id), so the
      model's own reasoning state carries over without us rebuilding it; Google keeps it for a day on the free tier.
      Without tools nothing is stored. */
+  /* Optional request settings (less thinking, a JSON reply). If Google ever refuses them for a model (400), the
+     request goes again without them rather than failing. */
+  let extras = !!(o.quick || o.schema);
+  const extra = () => extras ? {
+    ...(o.quick ? { generation_config: { thinking_level: 'low' } } : {}),
+    ...(o.schema ? { response_format: { type: 'text', mime_type: 'application/json', schema: o.schema } } : {}),
+  } : {};
   const post = (model: string, body: object) => fetch(`${GEMINI}/interactions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': s.geminiKey },
-    body: JSON.stringify({ model, stream: true, ...(o.system ? { system_instruction: o.system } : {}), ...(tools ? { tools } : {}), ...body }),
+    body: JSON.stringify({ model, stream: true, ...(o.system ? { system_instruction: o.system } : {}), ...(tools ? { tools } : {}), ...extra(), ...body }),
     signal: o.signal,
   });
 
@@ -369,6 +381,7 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
     }
     tried = [...tried, m];
     res = await post(m, { input: firstInput, store: !!tools });
+    if (res.status === 400 && extras) { extras = false; tried = tried.slice(0, -1); attempt--; continue; }
     if (res.ok && res.body) {
       // Remember a new automatic pick only when there was none or the old one was retired, not when it was just
       // busy or used up for today (it will be back).
@@ -424,7 +437,7 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
       const text = images.length
         ? `${o.prompt}\n\n---\n\nYou used your tools:\n${notes.slice(-12).join('\n')}\n\nThe attached images are what the tools loaded. Now answer the student's message.`
         : wrapUp(o.prompt, notes, outOfSteps);
-      next = await post(model, { input: await withImages(text, images, null, o.signal), store: false, tools: undefined });
+      next = await post(model, { input: await withImages(text, images, [], o.signal), store: false, tools: undefined });
       if (!next.ok || !next.body) throw await geminiError(next);
       return shown + (await readInteraction(next, show)).text;
     }
@@ -439,12 +452,13 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
 }
 
 /** Interactions input: plain text, or image blocks followed by the text. */
-async function withImages(text: string, urls: string[], extra: Blob | null, signal?: AbortSignal, audio: Blob | null = null) {
-  const blobs: Blob[] = [];
-  for (const u of urls) {
-    try { const r = await fetch(u, { signal }); if (r.ok) blobs.push(await r.blob()); } catch (e) { if (signal?.aborted) throw e; }
-  }
-  if (extra) blobs.push(extra);
+async function withImages(text: string, urls: string[], extra: Blob[], signal?: AbortSignal, audio: Blob | null = null) {
+  // all at once: a marked question can carry half a dozen crops
+  const got = await Promise.all(urls.map(async (u) => {
+    try { const r = await fetch(u, { signal }); return r.ok ? await r.blob() : null; } catch (e) { if (signal?.aborted) throw e; return null; }
+  }));
+  const blobs = got.filter((b): b is Blob => !!b);
+  blobs.push(...extra);
   if (!blobs.length && !audio) return text;
   return [
     ...(await Promise.all(blobs.map(async (b) => ({ type: 'image', data: await toBase64(b), mime_type: b.type || 'image/jpeg' })))),
@@ -582,6 +596,37 @@ export async function prepareImage(file: Blob, max = 1600): Promise<Blob> {
     return await new Promise<Blob>((r) => c.toBlob((b) => r(b ?? file), 'image/jpeg', 0.85));
   } catch {
     return file;
+  }
+}
+
+/** Stacks images (URLs or blobs) one under another into a single JPEG, with a grey rule between them: Puter takes
+    either one file or a list of URLs, so a photo or handwriting has to travel together with the question's crops as
+    one picture. If one of them won't load, falls back to the last blob (the student's own image) alone. */
+export async function stackImages(srcs: (string | Blob)[], W = 1100): Promise<Blob> {
+  const own = srcs.filter((x): x is Blob => typeof x !== 'string');
+  const made: string[] = [];
+  const load = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
+    const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src;
+  });
+  try {
+    const imgs = await Promise.all(srcs.map((x) => {
+      if (typeof x === 'string') return load(x);
+      const u = URL.createObjectURL(x); made.push(u); return load(u);
+    }));
+    const hs = imgs.map((i) => Math.round(i.naturalHeight * (W / i.naturalWidth)));
+    const c = document.createElement('canvas');
+    c.width = W; c.height = hs.reduce((a, b) => a + b + 24, 0);
+    const g = c.getContext('2d');
+    if (!g) throw new Error('no canvas');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    let y = 0;
+    imgs.forEach((im, k) => { g.drawImage(im, 0, y, W, hs[k]); y += hs[k] + 24; if (k < imgs.length - 1) { g.fillStyle = '#999'; g.fillRect(0, y - 13, W, 2); } });
+    return await new Promise<Blob>((r, rej) => c.toBlob((b) => (b ? r(b) : rej(new Error('no blob'))), 'image/jpeg', 0.85));
+  } catch {
+    if (own.length) return own[own.length - 1];
+    throw new AIError('network', "Couldn't load the question's images. Check your connection and try again.");
+  } finally {
+    made.forEach((u) => URL.revokeObjectURL(u));
   }
 }
 

@@ -25,7 +25,11 @@ export function questionContext(p: Paper, q: Question, subjectId: string, unitTi
 
 /** One part, as on a topic page: what it needs to be read (stem, lead-in), the part, and its mark scheme. */
 export function partContext(p: Paper, q: Question, part: Part, subjectId: string, unitTitle?: string): string {
-  const ctx: KContext = {
+  return JSON.stringify(partKContext(p, q, part, subjectId, unitTitle));
+}
+
+export function partKContext(p: Paper, q: Question, part: Part, subjectId: string, unitTitle?: string): KContext {
+  return {
     id: `${p.id}_${part.label}`,
     title: `${p.unit} ${seriesName(p, true)} · ${part.label}`,
     subtitle: unitTitle,
@@ -36,5 +40,4 @@ export function partContext(p: Paper, q: Question, part: Part, subjectId: string
     ...(part.kind === 'mcq' && part.answer ? { answer: `${part.label}: ${part.answer}` } : {}),
     ...(p.source.ms ? {} : { noMs: true }),
   };
-  return JSON.stringify(ctx);
 }

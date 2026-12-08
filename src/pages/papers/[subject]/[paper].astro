@@ -6,10 +6,12 @@ import '../../../styles/papers.css';
 import { PAPER_SUBJECTS } from '../../../data/paperSubjects';
 import type { Crop, Paper, Question } from '../../../lib/papers/types';
 import { cropUrl } from '../../../lib/papers/crops';
-import { questionContext } from '../../../lib/kernel/context';
+import { questionContext, partKContext } from '../../../lib/kernel/context';
 import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, topicIndex, safeUrl, notesFor, questionNote, NO_MS_YET } from '../../../lib/papers/registry';
 import TypeFilter from '../../../components/papers/TypeFilter.astro';
 import PaperExplorer from '../../../components/papers/PaperExplorer.svelte';
+import PartAnswer from '../../../components/papers/PartAnswer.svelte';
+import SolveBar from '../../../components/papers/SolveBar.svelte';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
@@ -43,6 +45,11 @@ for (const q of p.questions) for (const k of kindsOf(q)) kindCounts[k] = (kindCo
 const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
 const firstPage = (q: Question) => (q.stem[0] ?? q.parts[0]?.qp[0])?.region.page;
 const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringify(a ?? []) === JSON.stringify(b ?? []);
+/* Solve mode: what a student can write on (the crops printed in this part's block: its lead-in if shown here, and
+   the part), and each part's place on the page, for marking the whole paper in order. */
+const writable = (q: Question, i: number) => [...(q.parts[i].intro && !sameIntro(q.parts[i].intro, q.parts[i - 1]?.intro) ? q.parts[i].intro! : []), ...q.parts[i].qp]
+  .map((c) => ({ src: cropUrl(c), w: c.w, h: c.h }));
+let order = 0;
 ---
 <Base
   title={`${p.unit} ${seriesName(p)}`}
@@ -53,6 +60,7 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
 >
   <nav class="paper-nav" aria-label="Papers">
     <a class="btn" href={`/papers/${s.id}/`}>All {s.name} papers</a>
+    <SolveBar client:idle paper={p.id} place="top" />
     <span class="spacer"></span>
     <PaperExplorer client:idle subject={s.id} subjectName={s.name} units={browse} currentUnit={p.unit}
       currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} />
@@ -118,6 +126,9 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
                     {part.topics.map((t) => topics.get(t)).filter(Boolean).map((t) => <a class="chip" href={`/papers/${s.id}/topics/${t!.id}/`} title={t!.text}>{t!.short}</a>)}
                   </div>
                 )}
+                <PartAnswer client:idle paper={p.id} q={q.number} label={part.label} kind={part.kind} marks={part.marks}
+                  answer={part.kind === 'mcq' ? part.answer : undefined} ctx={partKContext(p, q, part, s.id, unit?.title)}
+                  over={writable(q, i)} order={order++} />
               </div>
             ))}
             {ms ? <details class="ms">
@@ -142,6 +153,8 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
       </li>
     ))}
   </ol>
+
+  <SolveBar client:idle paper={p.id} place="bottom" />
 
   <nav class="paper-nav bottom" aria-label="Papers">
     <a class="btn" href={`/papers/${s.id}/`}>All {s.name} papers</a>

@@ -6,7 +6,7 @@
    the panel on that question's chat (see the paper and topic pages), or call askAbout() directly. */
 
 import { store as ls } from '../util';
-import { ask, getAI, prepareImage, puterUser, puterUsage, type AIError, type PuterUsage } from '../ai';
+import { ask, getAI, prepareImage, stackImages, puterUser, puterUsage, type AIError, type PuterUsage } from '../ai';
 import { CAPABILITIES, allToolDefs, runTool } from './tools';
 import { liveTools } from './live';
 
@@ -285,32 +285,6 @@ function buildPrompt(chat: KChat, text: string, upto: number): string {
   ].filter(Boolean).join('\n\n');
 }
 
-/** Stacks images one under another into a single JPEG: Puter takes either one file or a list of URLs, so a photo
-    of the student's working plus the question's crops have to travel together as one image. */
-async function stack(urls: string[], photo: Blob): Promise<Blob> {
-  const load = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
-    const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src;
-  });
-  const photoUrl = URL.createObjectURL(photo);
-  try {
-    const imgs = await Promise.all([...urls.map(load), load(photoUrl)]);
-    const W = 1100;
-    const hs = imgs.map((i) => Math.round(i.naturalHeight * (W / i.naturalWidth)));
-    const c = document.createElement('canvas');
-    c.width = W; c.height = hs.reduce((a, b) => a + b + 24, 0);
-    const g = c.getContext('2d');
-    if (!g) return photo;
-    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-    let y = 0;
-    imgs.forEach((im, k) => { g.drawImage(im, 0, y, W, hs[k]); y += hs[k] + 24; if (k < imgs.length - 1) { g.fillStyle = '#999'; g.fillRect(0, y - 13, W, 2); } });
-    return await new Promise<Blob>((r) => c.toBlob((b) => r(b ?? photo), 'image/jpeg', 0.85));
-  } catch {
-    return photo;
-  } finally {
-    URL.revokeObjectURL(photoUrl);
-  }
-}
-
 async function thumb(b: Blob): Promise<string | undefined> {
   try {
     const small = await prepareImage(b, 320);
@@ -358,7 +332,7 @@ async function answer(chat: KChat, reply: KMsg, prompt: string, q: string, img: 
   };
   const live = allToolDefs(q, full);
   try {
-    const image = img && urls.length && puter ? await stack(urls, img) : img;
+    const image = img && urls.length && puter ? await stackImages([...urls, img]) : img;
     await ask({
       prompt,
       system: `${SYSTEM}\n\n${TOOL_RULES}${live.about.length ? `\n\nOpen on the page right now, with its own tools:\n${live.about.map((x) => `- ${x}`).join('\n')}` : ''}`,
