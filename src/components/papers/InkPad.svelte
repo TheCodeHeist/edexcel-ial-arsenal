@@ -1,6 +1,6 @@
 <script lang="ts">
   /* A rough-work pad for past-paper answers: a sheet of paper as wide as the card that grows as the student writes,
-     with pressure ink (perfect-freehand), highlighter, straight lines, arrows, boxes, circles, an eraser and a lasso to
+     with pressure ink (perfect-freehand), highlighter, straight lines, arrows, boxes, circles, an area or stroke eraser and a lasso to
      move or delete working, undo/redo, plain/squared/lined paper, and "write on the question" (the question's own
      crops under the ink, for sketching on its graph or labelling its diagram).
      Focus mode takes the whole screen for long working, with the question pinned above the sheet.
@@ -10,7 +10,7 @@
      `onchange` as a fresh copy to be saved. The parent remounts the pad to load different ink. */
   import { onMount, tick } from 'svelte';
   import {
-    W, INKS, HIGHLIGHTS, SIZES, SHAPES, blank, bounds, cropHeights, drawPaper, drawStroke, inkBottom, lassoed, touches,
+    W, INKS, HIGHLIGHTS, SIZES, SHAPES, blank, bounds, cropHeights, drawPaper, drawStroke, eraseArea, inkBottom, lassoed, touches,
     type BgCrop, type Ink, type InkTool, type Paper, type Stroke,
   } from '../../lib/papers/ink';
   import { inkPrefs, loadInkPrefs, setInkPrefs, type PadTool } from '../../lib/papers/solve.svelte';
@@ -33,6 +33,7 @@
   let focus = $state(false);
   let showRef = $state(true);
   let shapesOpen = $state(false);
+  let eraserOpen = $state(false);
   let toast = $state('');
   let selection = $state<number[]>([]);
 
@@ -83,6 +84,7 @@
 
   /* the live layer: the stroke being drawn, the lasso, the selection */
   let cur: Stroke | null = null;
+  let ring: [number, number, number] | null = null;   // the area eraser, while rubbing
   let lasso: number[] = [];
   let shift = [0, 0];
   let frame = 0;
@@ -92,6 +94,11 @@
     g.clearRect(0, 0, W, doc.h);
     const w = which();
     if (cur) drawStroke(g, cur, w, true);
+    if (ring) {
+      g.save(); g.lineWidth = 1.5; g.strokeStyle = dark() ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.55)';
+      g.fillStyle = dark() ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.05)';
+      g.beginPath(); g.arc(ring[0], ring[1], ring[2], 0, Math.PI * 2); g.fill(); g.stroke(); g.restore();
+    }
     if (lasso.length > 2) {
       g.save(); g.setLineDash([8, 6]); g.lineWidth = 2; g.strokeStyle = dark() ? '#9fb7ff' : '#3a62d8';
       g.beginPath(); g.moveTo(lasso[0], lasso[1]); for (let i = 2; i < lasso.length; i += 2) g.lineTo(lasso[i], lasso[i + 1]);
@@ -211,7 +218,7 @@
     if (gesture) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.preventDefault();
-    shapesOpen = false;
+    shapesOpen = false; eraserOpen = false;
     capture(e);
     pid = e.pointerId;
     const [x, y] = at(e);
@@ -284,7 +291,8 @@
       const tiny = g === 'shape' && Math.hypot(s.p[n - 3] - s.p[0], s.p[n - 2] - s.p[1]) < 4;
       if (!tiny) change([...doc.strokes, s]); else drawLive();
     } else if (g === 'erase') {
-      if (erased) { past.push(before); if (past.length > 120) past.shift(); future = []; commit(); }
+      ring = null;
+      if (erased) { past.push(before); if (past.length > 120) past.shift(); future = []; commit(); } else drawLive();
     } else if (g === 'lasso') {
       const poly = lasso; lasso = [];
       selection = poly.length >= 6 ? doc.strokes.map((s, i) => (lassoed(s, poly) ? i : -1)).filter((i) => i >= 0) : [];
@@ -301,17 +309,29 @@
 
   function cancel() {
     if (gesture === 'erase' && erased) { doc.strokes = before; redraw(); }
-    gesture = null; pid = -1; cur = null; lasso = []; hidden = new Set(); shift = [0, 0];
+    gesture = null; pid = -1; cur = null; lasso = []; ring = null; hidden = new Set(); shift = [0, 0];
     drawLive();
   }
 
-  /* The eraser sweeps the whole path between two pointer events (a quick swipe reports few of them). */
+  /* Two erasers. Stroke: anything it touches goes, whole. Area: only the ink under it, like a real rubber, splitting
+     strokes it cuts through (ink.ts eraseArea). Both sweep the whole path between two pointer events (a quick
+     swipe reports few of them). The pen-size dots set the area eraser's size. */
+  const AREA_R = [10, 20, 36];
   let lastErase: [number, number] | null = null;
   function eraseAt(x: number, y: number) {
-    const r = 10 + (SIZES[inkPrefs.size] ?? 5) * 1.5;
+    const area = inkPrefs.eraser === 'area';
+    const r = area ? (AREA_R[inkPrefs.size] ?? 20) : 10 + (SIZES[inkPrefs.size] ?? 5) * 1.5;
     const [px, py] = lastErase ?? [x, y];
     lastErase = [x, y];
     const n = Math.max(1, Math.ceil(Math.hypot(x - px, y - py) / (r / 2)));
+    if (area) {
+      ring = [x, y, r];
+      const path: number[] = [];
+      for (let k = 0; k <= n; k++) path.push(px + ((x - px) * k) / n, py + ((y - py) * k) / n);
+      const next = eraseArea(doc.strokes, path, r);
+      if (next) { doc.strokes = next; erased = true; redraw(); } else liveSoon();
+      return;
+    }
     const hit = (s: Stroke) => { for (let k = 1; k <= n; k++) if (touches(s, px + ((x - px) * k) / n, py + ((y - py) * k) / n, r)) return true; return false; };
     const keep = doc.strokes.filter((s) => !hit(s));
     if (keep.length !== doc.strokes.length) { doc.strokes = keep; erased = true; redraw(); }
@@ -380,6 +400,7 @@
     rect: 'M4 6h16v12H4z',
     ellipse: 'M12 6c4.4 0 8 2.7 8 6s-3.6 6-8 6-8-2.7-8-6 3.6-6 8-6z',
     erase: 'M16 3l5 5-11 11H5l-2-2 13-14zM9 9l6 6M10 19h11',
+    eraseStroke: 'M3 14c2.5-5 5 3 7.5-2s5 3 7.5-2M5 20L19 6',
     lasso: 'M12 4c5 0 8 2.5 8 5.5S16.5 15 12 15s-8-2.5-8-5.5S7 4 12 4zM7 14c-1 2 0 4 2 4s2 2 0 3',
     undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',
     redo: 'M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3',
@@ -391,6 +412,7 @@
     hand: 'M8 13V5a1.5 1.5 0 013 0v6M11 11V4a1.5 1.5 0 013 0v7M14 11V6a1.5 1.5 0 013 0v8a6 6 0 01-6 6h-1a6 6 0 01-5-3l-2-4a1.5 1.5 0 012.5-1.5L8 13',
   };
   const NAMES: Record<string, string> = { pen: 'Pen', hi: 'Highlighter', line: 'Straight line', arrow: 'Arrow', rect: 'Box', ellipse: 'Circle', erase: 'Eraser', lasso: 'Lasso: select to move or delete' };
+  const ERASERS = { area: 'Area eraser: rubs out only what it touches', stroke: 'Stroke eraser: removes whole strokes' } as const;
   const PAPER_NAME: Record<Paper, string> = { plain: 'Plain', squared: 'Squared', lined: 'Lined' };
 </script>
 
@@ -420,9 +442,22 @@
           </span>
         {/if}
       </span>
-      {#each ['erase', 'lasso'] as t (t)}
-        <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === t} title={NAMES[t]} aria-label={NAMES[t]} onclick={() => pick(t as PadTool)}>{@render icon(ICON[t])}</button>
-      {/each}
+      <span class="ip-shapes">
+        <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === 'erase'} title={`${ERASERS[inkPrefs.eraser]} (press again to switch eraser)`}
+          aria-label={ERASERS[inkPrefs.eraser]} aria-haspopup="true" aria-expanded={eraserOpen}
+          onclick={() => { if (inkPrefs.tool === 'erase') eraserOpen = !eraserOpen; else pick('erase'); }}>
+          {@render icon(inkPrefs.eraser === 'area' ? ICON.erase : ICON.eraseStroke)}<span class="ip-more" aria-hidden="true">▾</span></button>
+        {#if eraserOpen}
+          <span class="ip-menu" role="menu">
+            {#each ['area', 'stroke'] as const as m (m)}
+              <button type="button" role="menuitemradio" aria-checked={inkPrefs.eraser === m} class="ip-btn" title={ERASERS[m]} aria-label={ERASERS[m]}
+                onclick={() => { setInkPrefs({ eraser: m }); eraserOpen = false; say(m === 'area' ? 'Area eraser: rubs out only what it touches.' : 'Stroke eraser: removes whole strokes.'); }}>
+                {@render icon(m === 'area' ? ICON.erase : ICON.eraseStroke)}</button>
+            {/each}
+          </span>
+        {/if}
+      </span>
+      <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === 'lasso'} title={NAMES.lasso} aria-label={NAMES.lasso} onclick={() => pick('lasso')}>{@render icon(ICON.lasso)}</button>
     </div>
 
     <div class="ip-group">

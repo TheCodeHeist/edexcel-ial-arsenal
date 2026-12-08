@@ -11,7 +11,8 @@ import { getStroke } from 'perfect-freehand';
 
 export const W = 1000;
 
-export type InkTool = 'pen' | 'hi' | 'line' | 'arrow' | 'rect' | 'ellipse';
+/** 'path' is an even-width polyline: what a shape becomes once the area eraser has cut it. */
+export type InkTool = 'pen' | 'hi' | 'line' | 'arrow' | 'rect' | 'ellipse' | 'path';
 /** Shapes are stored as two points: where the drag started and where it ended. */
 export const SHAPES: readonly InkTool[] = ['line', 'arrow', 'rect', 'ellipse'];
 export interface Stroke {
@@ -77,6 +78,13 @@ export function drawStroke(g: CanvasRenderingContext2D, s: Stroke, which: 1 | 2 
     g.globalCompositeOperation = which === 2 ? 'screen' : 'multiply';
     g.strokeStyle = HIGHLIGHTS[s.c]?.[1] ?? HIGHLIGHTS[0][1];
     g.lineWidth = s.s * 4;
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath();
+    for (let i = 0; i < s.p.length; i += 3) (i ? g.lineTo : g.moveTo).call(g, s.p[i], s.p[i + 1]);
+    g.stroke();
+  } else if (s.t === 'path') {
+    g.strokeStyle = (INKS[s.c] ?? INKS[0])[which];
+    g.lineWidth = s.s * 1.3;
     g.lineCap = 'round'; g.lineJoin = 'round';
     g.beginPath();
     for (let i = 0; i < s.p.length; i += 3) (i ? g.lineTo : g.moveTo).call(g, s.p[i], s.p[i + 1]);
@@ -216,4 +224,64 @@ export async function inkPicture(ink: Ink, crops: BgCrop[] = []): Promise<Blob |
   drawPaper(g, ink.bg, h, '#d6dae3', over ? top : 0);
   for (const s of ink.strokes) drawStroke(g, s, 3);
   return await new Promise<Blob | null>((r) => c.toBlob((b) => r(b), 'image/jpeg', 0.88));
+}
+
+/* ---------- the area eraser: rubs out just the ink under it, splitting strokes ---------- */
+
+/** A shape as polylines (x, y, pressure triples), so it can be cut like any other stroke. */
+function shapeRuns(s: Stroke): number[][] {
+  const n = s.p.length;
+  const [ax, ay, bx, by] = [s.p[0], s.p[1], s.p[n - 3], s.p[n - 2]];
+  const P = (pts: number[][]) => pts.flatMap(([x, y]) => [x, y, 50]);
+  if (s.t === 'line') return [P([[ax, ay], [bx, by]])];
+  if (s.t === 'arrow') {
+    const a = Math.atan2(by - ay, bx - ax), L = Math.min(18 + s.s * 2, Math.hypot(bx - ax, by - ay) * 0.4);
+    return [P([[ax, ay], [bx, by]]), P([[bx - L * Math.cos(a - 0.45), by - L * Math.sin(a - 0.45)], [bx, by], [bx - L * Math.cos(a + 0.45), by - L * Math.sin(a + 0.45)]])];
+  }
+  if (s.t === 'rect') return [P([[ax, ay], [bx, ay], [bx, by], [ax, by], [ax, ay]])];
+  const cx = (ax + bx) / 2, cy = (ay + by) / 2, rx = Math.abs(bx - ax) / 2, ry = Math.abs(by - ay) / 2;
+  return [P(Array.from({ length: 73 }, (_, i) => [cx + rx * Math.cos((i / 72) * 2 * Math.PI), cy + ry * Math.sin((i / 72) * 2 * Math.PI)]))];
+}
+
+/** Adds points so none are more than `gap` apart (pressure interpolated), so a cut lands where the eraser was. */
+function densify(p: number[], gap: number): number[] {
+  const out = [p[0], p[1], p[2]];
+  for (let i = 3; i < p.length; i += 3) {
+    const [x0, y0, z0, x1, y1, z1] = [p[i - 3], p[i - 2], p[i - 1], p[i], p[i + 1], p[i + 2]];
+    const k = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / gap);
+    for (let j = 1; j <= k; j++) out.push(Math.round(x0 + ((x1 - x0) * j) / k), Math.round(y0 + ((y1 - y0) * j) / k), Math.round(z0 + ((z1 - z0) * j) / k));
+  }
+  return out;
+}
+
+/** Rubs out the ink within `r` of the eraser's path (x, y pairs). Strokes it crosses are split into the pieces
+    that remain; untouched strokes are kept as they are. Returns null when nothing was under the eraser. */
+export function eraseArea(strokes: Stroke[], path: number[], r: number): Stroke[] | null {
+  let l = Infinity, t = Infinity, rr = -Infinity, b = -Infinity;
+  for (let i = 0; i < path.length; i += 2) { l = Math.min(l, path[i]); rr = Math.max(rr, path[i]); t = Math.min(t, path[i + 1]); b = Math.max(b, path[i + 1]); }
+  const near = (x: number, y: number) => { for (let i = 0; i < path.length; i += 2) if (Math.hypot(x - path[i], y - path[i + 1]) <= r) return true; return false; };
+  let changed = false;
+  const out: Stroke[] = [];
+  for (const s of strokes) {
+    const [sl, st, sr, sb] = bounds([s]);
+    if (sl > rr + r || sr < l - r || st > b + r || sb < t - r) { out.push(s); continue; }
+    const shape = SHAPES.includes(s.t);
+    const runs = shape ? shapeRuns(s) : [s.p];
+    // a quick check on the original before densifying
+    let hit = false;
+    for (const run of runs) { const d = densify(run, 4); for (let i = 0; i < d.length && !hit; i += 3) hit = near(d[i], d[i + 1]); if (hit) break; }
+    if (!hit) { out.push(s); continue; }
+    changed = true;
+    const base: Omit<Stroke, 'p'> = { t: shape ? 'path' : s.t, c: s.c, s: s.s, ...(s.sim ? { sim: s.sim } : {}) };
+    for (const run of runs) {
+      const d = densify(run, 3);
+      let piece: number[] = [];
+      const flush = () => { if (piece.length >= 6) out.push({ ...base, p: piece }); piece = []; };
+      for (let i = 0; i < d.length; i += 3) {
+        if (near(d[i], d[i + 1])) flush(); else piece.push(d[i], d[i + 1], d[i + 2]);
+      }
+      flush();
+    }
+  }
+  return changed ? out : null;
 }
