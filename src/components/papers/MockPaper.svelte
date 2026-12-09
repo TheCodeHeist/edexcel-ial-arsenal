@@ -145,6 +145,9 @@
   }
 
   // ---- display
+  /* a part's spec points as "Learn it" links for after marking: names from the mock's unit, pages from the topics */
+  const pointNames = $derived(new Map(units.flatMap((u) => u.groups.flatMap((g) => g.points.map((p) => [p.id, p.short] as const)))));
+  const learn = (ids: string[]) => ids.filter((t) => pointNames.has(t)).map((t) => ({ id: t, short: pointNames.get(t)!, href: `/papers/${subject}/topics/${t}/` }));
   const url = (c: MockCrop) => `${CROPS_BASE}/${c.src}`;
   /* what Kernel sees when marking a part: the question as printed (stem, lead-in, the part) and its mark scheme */
   function partCtx(q: MockQuestion, part: MockQuestion['parts'][number]): KContext {
@@ -373,7 +376,7 @@
             {#each part.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${i + 1}, part ${part.label}`} />{/each}
             {#if mockKey}
               <PartAnswer paper={mockKey} q={`${q.paper}_q${q.number}`} label={part.label} id={partId(q, part)} kind={part.kind} marks={part.marks}
-                answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} />
+                answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} topics={learn(part.topics)} />
             {/if}
           </div>
         {/each}

@@ -174,7 +174,8 @@ let order = 0;
                 ); })()}
                 <PartAnswer client:idle paper={p.id} q={q.number} label={part.label} kind={part.kind} marks={part.marks}
                   answer={part.kind === 'mcq' ? part.answer : undefined} why={part.kind === 'mcq' ? mcqWhy(p, part.label) : undefined} ctx={partKContext(p, q, part, s.id, unit?.title)}
-                  over={writable(q, i)} order={order++} />
+                  over={writable(q, i)} order={order++}
+                  topics={part.topics.map((t) => topics.get(t)).filter((t) => !!t).map((t) => ({ id: t.id, short: t.short, href: `/papers/${s.id}/topics/${t.id}/` }))} />
               </div>
             ))}
             {ms ? <details class="ms">

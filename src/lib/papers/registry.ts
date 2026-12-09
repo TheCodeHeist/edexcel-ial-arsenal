@@ -23,6 +23,8 @@ export function resourcesFor(subject: Subject, point?: string): Resource[] {
   const all = RESOURCE_FILES[`/registry/${subject}/resources.json`]?.resources ?? [];
   return point ? all.filter((r) => r.points.includes(point)) : all;
 }
+/** What each resource type is called on the site. */
+export const RESOURCE_TYPES: Record<Resource['type'], string> = { video: 'Video', lecture: 'Lecture', notes: 'Notes', examples: 'Worked examples', interactive: 'Interactive', other: 'Resource' };
 /** A resource's link, opening a video at its start time where the site knows how (YouTube). */
 export function resourceHref(r: Resource): string {
   if (!r.time || !/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(r.url)) return r.url;

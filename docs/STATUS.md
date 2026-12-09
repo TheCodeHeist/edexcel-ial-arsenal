@@ -37,7 +37,7 @@ are QP-only and not cut.
 | MCQ explanations (`mcq-why/`) | Pilot live on two papers (WPH11 and WCH11 June 2023). Scale-up to ~2,900 MCQs **on hold** until the owner says go (it runs on their AI quota). Plan in [maintaining.md](maintaining.md#mcq-explanations). | #4 |
 | Community contributions (issue forms → bot → PR) | Live since 2026-12-09. **Keep #8 open** until the first real suggestion goes through end to end. | #8 |
 | Difficulty ratings | Not started. Would be a new contribution kind (see CONTRIBUTING "Changing a form"). | #5 |
-| Topic resources ("Learn it" box) | Contribution path live; a resources page and link checker are being built. | #6 |
+| Topic resources ("Learn it" box) | Built: "Learn it" box on topic pages, a Resources page per subject (`/papers/<s>/resources/`), Kernel's `find_resources`, "Learn it" links after lost marks, weekly dead-link check. **No resources yet**: seeding needs real suggestions from students and testers. Helpful/broken votes not built. | #6 |
 
 ## Ideas list (not started, nobody assigned)
 

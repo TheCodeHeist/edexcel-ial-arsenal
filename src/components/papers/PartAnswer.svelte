@@ -20,11 +20,12 @@
   import { explainUrl, isPaperId } from '../../lib/contribute';
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
-     it belongs to, for marking a question's parts together. */
-  let { paper, q, label, id = label, kind, marks, answer, why, ctx, over = [], order }: {
+     it belongs to, for marking a question's parts together. `topics` are the part's spec points with their pages,
+     offered as "Learn it" links once a student has lost marks on it (each page has its videos, notes and questions). */
+  let { paper, q, label, id = label, kind, marks, answer, why, ctx, over = [], order, topics = [] }: {
     paper: string; q: number | string; label: string; id?: string; kind: PartKind; marks: number; answer?: Letter;
     why?: McqWhy;
-    ctx: KContext; over?: BgCrop[]; order: number;
+    ctx: KContext; over?: BgCrop[]; order: number; topics?: { id: string; short: string; href: string }[];
   } = $props();
 
   // svelte-ignore state_referenced_locally
@@ -172,6 +173,7 @@
     if (a?.text?.trim()) lines.push(`My typed answer:\n${a.text.trim()}`);
     if (pic) lines.push(a?.ink?.strokes.length ? 'My handwritten working is in the attached picture.' : 'A photo of my working on paper is attached.');
     if (res && !old) lines.push(`It was marked ${res.got}/${res.max}${res.by === 'kernel' && res.feedback ? ` with this feedback: ${res.feedback}` : ''}.`);
+    if (topics.length) lines.push(`This part is on spec point${topics.length === 1 ? '' : 's'} ${topics.map((t) => `${t.id} (${t.short})`).join(', ')}.`);
     lines.push(res && res.got < res.max ? 'Help me understand what I missed and how to get full marks.' : 'Go through it with me: is my method right, and how could I make it better?');
     k.askAbout(ctx);
     await k.send(lines.join('\n\n'), pic);
@@ -360,6 +362,9 @@
             {#if render}{@html render(res.feedback)}{:else}<p>{res.feedback}</p>{/if}
           </div>
         {/if}
+        {#if !old && res.got < res.max && topics.length}
+          <p class="pa-learn"><span>Learn it</span>{#each topics as t (t.id)}<a href={t.href} title="Videos, notes and every past-paper question on this">{t.short}</a>{/each}</p>
+        {/if}
       {/if}
     </div>
   {/if}
@@ -438,6 +443,10 @@
 
   .pa-result { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 6px; border-top: 1px dashed var(--line); }
   .pa-result.old { opacity: .7; }
+  .pa-learn { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0; font-size: 13px; }
+  .pa-learn span { font: 600 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .pa-learn a { padding: 4px 8px; border-radius: var(--r-sm); border: 1px solid var(--rim); color: inherit; text-decoration: none; }
+  .pa-learn a:hover { border-color: var(--accent); color: var(--accent); }
   /* tinted, with the text mixed towards the page's ink: readable (4.5:1) on every palette, light and dark, where
      white on amber or on a pastel dark-mode colour was not */
   .pa-box { --pk: #141414; }

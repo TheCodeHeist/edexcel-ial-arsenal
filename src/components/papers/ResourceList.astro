@@ -1,0 +1,17 @@
+---
+/* A list of community resources (videos, notes…), each linking out to the original with who made it, why it was
+   suggested and who suggested it. Used on a spec point's page and on a subject's Resources page. */
+import { resourceHref, RESOURCE_TYPES, type Resource } from '../../lib/papers/registry';
+
+const { resources } = Astro.props as { resources: Resource[] };
+---
+<ul class="res-list">
+  {resources.map((r) => (
+    <li>
+      <a class="res-title" href={resourceHref(r)} target="_blank" rel="noopener nofollow">{r.title}</a>
+      <span class="res-meta">{RESOURCE_TYPES[r.type] ?? 'Resource'} · {r.creator}{r.time && ` · from ${r.time}`}</span>
+      <p class="res-why">{r.why}</p>
+      {r.by && <p class="res-by">Suggested by {r.by.github ? <a href={`https://github.com/${r.by.github}`} rel="noopener">{r.by.name}</a> : r.by.name}</p>}
+    </li>
+  ))}
+</ul>

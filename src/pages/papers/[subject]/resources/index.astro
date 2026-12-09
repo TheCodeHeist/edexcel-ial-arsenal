@@ -1,0 +1,108 @@
+---
+/* A subject's resources, unit by unit and sorted by spec point: the videos, lectures and notes students have
+   suggested (registry/<subject>/resources.json, added by pipeline/contribute.py once a maintainer approves them).
+   Each spec point links to its practice page and back, so a student can learn a topic and then try its questions.
+   The spec points with nothing yet are listed under each unit, each with its own "suggest" link, so the gaps are
+   easy to fill. We only ever link to the original; nothing here is hosted by the site. */
+import Base from '../../../../layouts/Base.astro';
+import '../../../../styles/papers.css';
+import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { topicList, partsByTopic, resourcesFor } from '../../../../lib/papers/registry';
+import { resourceUrl } from '../../../../lib/contribute';
+import ResourceList from '../../../../components/papers/ResourceList.astro';
+
+export function getStaticPaths() {
+  return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+const list = topicList(s.id);
+const parts = partsByTopic(s.id);
+const all = resourcesFor(s.id);
+const units = (list?.units ?? []).map((u) => {
+  const groups = u.groups.map((g) => ({ ...g, points: g.points.map((p) => ({ ...p, res: resourcesFor(s.id, p.id), parts: parts.get(p.id)?.length ?? 0 })) }));
+  const points = groups.flatMap((g) => g.points);
+  return { ...u, groups, covered: points.filter((p) => p.res.length).length, count: new Set(points.flatMap((p) => p.res.map((r) => r.id))).size,
+           gaps: points.filter((p) => !p.res.length) };
+});
+const covered = units.reduce((n, u) => n + u.covered, 0);
+const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+---
+<Base
+  title={`${s.name} resources`}
+  description={`Videos, lectures and notes for every Edexcel IAL ${s.name} spec point, suggested and checked by students.`}
+  tab="papers"
+  status={{ label: `${s.name} resources`, hint: all.length ? 'Learn a spec point here, then practise its past-paper questions.' : 'Know a good video or notes? Suggest it.' }}
+  stats={[{ label: 'Resources', value: all.length }, { label: 'Spec points covered', value: covered }]}
+>
+  <section style={`--hue:var(${s.hue})`}>
+    <div class="section-h">
+      <div>
+        <h2><span class="d">R</span>esources</h2>
+        <p>Videos, lectures and notes for each spec point, suggested by students and checked before they go up. Learn a point, then practise its questions.</p>
+      </div>
+      <div class="ctas"><a class="btn primary" href={resourceUrl(s.id, '')} target="_blank" rel="noopener" set:html={`${plus}Suggest a resource`} /><a class="btn" href={`/papers/${s.id}/topics/`}>Practice by topic</a><a class="btn" href={`/papers/${s.id}/`}>Papers by year</a><a class="btn" href="/contribute/">How suggesting works</a></div>
+    </div>
+
+    <p class="credit-note panel">
+      Every link goes to the original, on its maker's own site or channel. The site doesn't host or copy any of it, and
+      each one is credited to the person who made it. Suggestions are checked for accuracy and for the right spec
+      point before they appear. A link gone dead or pointing at the wrong thing?{' '}
+      <a href="https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/new?template=feedback.yml" target="_blank" rel="noopener">Tell us</a>.
+    </p>
+
+    {!list ? (
+      <div class="panel empty-state rise">
+        <h3>No {s.name} topics yet</h3>
+        <p>Resources are sorted by spec point, so they come once {s.name}'s topic list is in.</p>
+      </div>
+    ) : (
+      <>
+        {units.length > 1 && (
+          <nav class="res-jump" aria-label="Units">
+            {units.map((u) => <a class="chip" href={`#${u.code}`}>{u.code}<small>{u.count}</small></a>)}
+          </nav>
+        )}
+        <div class="topic-units res-units">
+          {units.map((u, i) => (
+            <article class={`glass topic-unit res-unit rise${u.count ? ' full' : ''}`} id={u.code} style={`--i:${i}`}>
+              <header>
+                <span class="code">{u.code}</span>
+                <h3>{u.title}</h3>
+                <p class="res-count">{u.count ? `${u.count} resource${u.count === 1 ? '' : 's'} on ${u.covered} of ${u.covered + u.gaps.length} spec points` : 'Nothing here yet. Be the first to suggest something.'}</p>
+              </header>
+              {u.groups.filter((g) => g.points.some((p) => p.res.length)).map((g) => (
+                <div class="res-group">
+                  <h4>{g.id} {g.title}</h4>
+                  {g.points.filter((p) => p.res.length).map((p) => (
+                    <section class="res-point" id={`p-${p.id}`}>
+                      <div class="res-point-h">
+                        <span class="pid">{p.id}</span>
+                        <h5 title={p.text}>{p.short}</h5>
+                        {p.parts > 0 && <a class="res-practice" href={`/papers/${s.id}/topics/${p.id}/`}>Practise {p.parts} part{p.parts === 1 ? '' : 's'}</a>}
+                      </div>
+                      <ResourceList resources={p.res} />
+                    </section>
+                  ))}
+                </div>
+              ))}
+              {u.gaps.length > 0 && (
+                <details class="res-gaps">
+                  <summary>{u.count ? `Spec points with nothing yet (${u.gaps.length})` : `All ${u.gaps.length} spec points`}</summary>
+                  <ul>
+                    {u.gaps.map((p) => (
+                      <li>
+                        <span class="pid">{p.id}</span>
+                        <span class="res-gap-name" title={p.text}>{p.short}</span>
+                        <a href={resourceUrl(s.id, p.id)} target="_blank" rel="noopener" title={`Suggest a resource for ${p.short} (opens GitHub)`}>Suggest</a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </article>
+          ))}
+        </div>
+      </>
+    )}
+  </section>
+</Base>

@@ -3,7 +3,7 @@
    To add one, add an entry to TOOLS; the model is told about it automatically, and CAPABILITIES (shown to the
    model and to students who ask "what can you do?") lists it by its `label`.
 
-   Data comes from two static files built with the site: /kernel/index.json (every paper, topic, unit and lab) and
+   Data comes from two static files built with the site: /kernel/index.json (every paper, topic, unit, lab and resource) and
    /kernel/paper/<id>.json (one paper's questions, with the images Kernel needs to see them). */
 
 import type { ToolDef, ToolResult } from '../ai';
@@ -33,6 +33,7 @@ interface Index {
   topics: { subject: string; id: string; unit: string; group: string; short: string; text: string; href: string | null; parts: number; recent: string[] }[];
   units: { subject: string; code: string; badge: string; title: string }[];
   tools: { title: string; subject: string; kind: string; blurb: string; href: string; units: string[]; topics: string[] }[];
+  resources: { subject: string; title: string; type: string; creator: string; href: string; time?: string; points: string[]; why: string }[];
 }
 interface PaperFile {
   id: string; unit: string; unitTitle?: string; series: string; totalMarks: number; durationMin: number;
@@ -156,7 +157,7 @@ export const TOOLS: Tool[] = [
       host.setContext(q.context);
       host.note(`Opened ${q.context.title}`);
       return {
-        text: `Loaded ${q.context.title}, ${q.marks} marks. Parts: ${q.parts.map((x) => `${x.label} (${x.marks})`).join(', ')}. The images are the question then its mark scheme. Link: ${q.context.href}`,
+        text: `Loaded ${q.context.title}, ${q.marks} marks. Parts: ${q.parts.map((x) => `${x.label} (${x.marks}${x.topics.length ? `, spec ${x.topics.join('/')}` : ''})`).join(', ')}. The images are the question then its mark scheme. Link: ${q.context.href}`,
         images: [...q.context.qp, ...q.context.ms],
       };
     },
@@ -188,6 +189,44 @@ export const TOOLS: Tool[] = [
       if (!scored.length) return { text: 'No topic matches those words. Try other words for it.' };
       return {
         text: scored.map(({ t }) => `- ${t.subject} ${t.unit} · ${t.short} (spec ${t.id}): ${t.text}\n  ${t.parts} question part(s)${t.href ? `, all at ${t.href}` : ''}${t.recent.length ? `\n  recent: ${t.recent.join('; ')}` : ''}`).join('\n'),
+      };
+    },
+  },
+  {
+    name: 'find_resources',
+    label: 'point you to a video, lecture or notes for a spec topic',
+    description: 'Find videos, lectures and notes that students have suggested and the site has checked, for spec points (ids from open_question or find_topic_questions, e.g. "12") or matching some words. Use it when the student wants to learn or revise a topic, or has lost marks on a question: recommend the one that fits what they got wrong, with its link (it opens at the right time in a video when there is one). Only recommend resources this tool returns; never invent videos or links.',
+    parameters: {
+      type: 'object',
+      properties: {
+        spec_points: { type: 'array', items: { type: 'string' }, description: 'Spec point ids, e.g. ["12", "13"]' },
+        query: { type: 'string', description: 'What the topic is about, if there are no spec point ids' },
+        subject: SUBJECT,
+      },
+    },
+    async run(a, host) {
+      const idx = await getIndex();
+      const subject = str(a.subject).toLowerCase();
+      const ids = new Set((Array.isArray(a.spec_points) ? a.spec_points : str(a.spec_points).split(/[\s,/]+/)).map(str).filter(Boolean));
+      const q = words(str(a.query));
+      // words pick the spec points they match, so "moments" finds resources tagged with the moments point
+      if (!ids.size && q.length) {
+        for (const t of idx.topics) {
+          if (subject && t.subject !== subject) continue;
+          const hay = words(`${t.short} ${t.text}`);
+          if (q.filter((w) => hay.some((h) => hit(w, h))).length >= Math.min(2, q.length)) ids.add(t.id);
+        }
+      }
+      const name = (sub: string, id: string) => idx.topics.find((t) => t.subject === sub && t.id === id);
+      const found = (idx.resources ?? [])
+        .filter((r) => (!subject || r.subject === subject) && (ids.size ? r.points.some((p) => ids.has(p)) : q.some((w) => words(`${r.title} ${r.why}`).some((h) => hit(w, h)))))
+        .slice(0, 8);
+      host.note(`Looked for videos and notes${ids.size ? ` · spec ${[...ids].slice(0, 4).join(', ')}` : a.query ? `: “${str(a.query)}”` : ''}`);
+      const pages = subject ? `/papers/${subject}/resources/` : '/papers/physics/resources/, /papers/chemistry/resources/ or /papers/maths/resources/';
+      if (!found.length) return { text: `The site has no checked resources for that yet (they are suggested by students, and the list is still growing). Say so plainly and explain it yourself instead; do not make up a video or link. The student can suggest one, or browse ${pages}.` };
+      return {
+        text: found.map((r) => `- ${r.title} (${r.type} by ${r.creator}${r.time ? `, from ${r.time}` : ''}): ${r.href}\n  on: ${r.points.map((p) => { const t = name(r.subject, p); return t ? `${t.short} (spec ${p})` : `spec ${p}`; }).join(', ')}\n  why it's good: ${r.why}`).join('\n') +
+          `\nThese open on other sites: link them as they are. All ${found[0].subject} resources: /papers/${found[0].subject}/resources/`,
       };
     },
   },
