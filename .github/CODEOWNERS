@@ -1,0 +1,11 @@
+# Who reviews what. GitHub requests these people on PRs that touch the paths below.
+# Review is not enforced by the branch rules (0 approvals required); this makes sure the other maintainer sees it.
+
+*                 @TheCodeHeist @arsendiac
+
+# Exam content and the pipeline that makes it: an error here reaches students revising.
+/registry/        @TheCodeHeist @arsendiac
+/pipeline/        @TheCodeHeist @arsendiac
+
+# Workflows run with repo permissions, and issue bodies are untrusted input.
+/.github/         @TheCodeHeist

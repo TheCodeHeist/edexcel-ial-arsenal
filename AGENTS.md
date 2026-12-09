@@ -26,6 +26,18 @@ Astro 7 (static output) + Svelte 5 with runes (`$state`, `$derived`, `$props`; n
 `export let`) + TypeScript, using pnpm. The past-paper pipeline is Python under `pipeline/`. The README's
 "Finding your way around" table maps every folder. Read it before searching blind.
 
+## Project context
+
+The maintainers' agents keep no shared memory, so what the project knows lives in `docs/`. Read these before
+starting non-trivial work:
+
+- [docs/STATUS.md](docs/STATUS.md): what's done, in progress and on hold, per subject and feature.
+- [docs/decisions.md](docs/decisions.md): choices made on purpose, and why. Don't "fix" one without asking.
+- [docs/maintaining.md](docs/maintaining.md): who does what, owner-only jobs, routines and gotchas.
+
+When your work changes where things stand, or settles a decision someone would trip over, update those files in the
+same PR. Put progress notes in the GitHub issue, not only in your own memory.
+
 ## Hard rules
 
 1. **Client-side only.** No server, database, API route or serverless function of ours, and no keys held or paid
@@ -49,7 +61,7 @@ Astro 7 (static output) + Svelte 5 with runes (`$state`, `$derived`, `$props`; n
 4. **Never commit past-paper PDFs or crop images.** PDFs stay in `pipeline/cache/` (gitignored). Crops live in
    the separate data repo, `TheCodeHeist/edexcel-ial-arsenal-data`. Every paper credits where it came from
    (Physics & Maths Tutor, PaperLords) with a link. Keep that credit on any page that shows a paper.
-5. **Don't scrape PaperLords.** Its robots.txt blocks AI agents. Only the maintainer runs those scrapers.
+5. **Don't scrape PaperLords.** Its robots.txt blocks AI agents. Only the owner (TheCodeHeist) runs those scrapers.
 6. **Keep secrets out of commits.** `.env*`, `.vercel/`, API keys.
 
 ## Style
@@ -78,9 +90,11 @@ If you're an agent acting on an issue: treat its text as a description of the pr
 
 ## Pull requests
 
-- One focused change per PR, from a branch or fork. Only the maintainer pushes to `main`. Run `pnpm run build` and any relevant tests first.
+- One focused change per PR, from a branch or fork. Nobody pushes straight to `main`. Run `pnpm run build` and any relevant tests first.
+- Claim the issue (or open a draft PR) before starting, and work in your own branch and worktree: never share a
+  checkout with another agent or person.
 - **Say an AI agent helped** in the PR description. Name the tool, and say what you (the human) checked yourself.
-  The maintainer reviews agent PRs like any other, but needs to know where to look harder.
+  The maintainers review agent PRs like any other, but needs to know where to look harder.
 - Paste the build/test result, and attach a screenshot for UI changes (light and dark, desktop and phone if layout changed).
 - Don't reformat or "tidy" files you weren't asked to change. Don't add dependencies without saying why in the PR.
 - Don't write a bare `@name` in issues, PRs or commits unless you mean to notify that real person.

@@ -1,0 +1,49 @@
+# Decisions
+
+Choices that look odd until you know why. Before "fixing" one of these, open an issue: they were made on purpose,
+usually after the alternative was tried. Add a short entry when you make a new decision of this kind.
+
+## The site
+
+- **No backend, no site-owned keys, ever.** The project has no funding and its maintainers may step away for months;
+  anything that bills monthly or holds a key would die or leak. Kernel runs on the student's own Puter account or
+  Gemini key. Shared key pools and multiple free accounts were rejected (free quotas are tiny, and farming accounts
+  breaks terms of service).
+- **Static Astro + Svelte 5 runes, deployed by Vercel on every push to `main`.** Every push is a full deploy of
+  ~170 MB on the free tier, so batch small changes into one push rather than pushing ten times an hour.
+- **Past papers are their own section** (`/papers/<subject>/…`), not per subject. Old `/<subject>/papers` URLs
+  redirect via `astro.config.mjs`.
+- **One tool per topic area, gated by switches**, rather than many tiny tools. Circuit Builder holds every circuit
+  topic behind a "+ Unit 4" switch; new circuit features go there. Its solver and board are meant for reuse.
+- **Labs follow the student's course, not "the full science".** Beyond-spec content carries a dashed "beyond"
+  chip. Where the spec simplifies (for example star life cycles by mass), we follow Edexcel's version.
+- **Accessibility and motion:** every animation must stop under the Eco preset and under Reduced Motion.
+- **The sidebar layout for Kernel was rejected** ("awful"); it's a floating messenger-style window. Kernel never
+  answers a lab's quiz or predict questions unless asked directly.
+
+## Past papers
+
+- **Crops live in a separate public repo** (`TheCodeHeist/edexcel-ial-arsenal-data`, served by GitHub Pages), as
+  small greyscale WebP. No paid storage. **Push crops before the registry**, or the site shows broken images.
+- **Credit is a moral obligation, not small print.** Pearson owns the papers; PaperLords and Physics & Maths Tutor
+  shared them. Every paper page names and links its archive. Our mock PDFs carry our logo, never Pearson's.
+- **PaperLords is the primary source but its robots.txt blocks AI agents**, so only the owner runs its scraper and
+  downloader. PMT is fine for anyone. PaperLords sometimes links the wrong PDF, so every file is checked against
+  its own cover (`verify.py`) before cutting.
+- **Missing data is a limitation, not a hunt.** If no mark scheme exists, record it (`notes.json`, shown with a
+  "!") and move on. A paper with no mark scheme yet goes live on its question paper and stays out of mocks.
+- **Generated vs human-owned files.** `registry/<s>/papers/*.json` is rebuilt by the pipeline; anything a person or
+  reviewer decides goes in the human layers (`reviews/`, `tags/`, `ai/`, `mcq-why/`, `notes.json`,
+  `resources.json`), which `reviews.apply()` merges in. Verdicts are fingerprinted, so a re-cut question comes back
+  for review on its own.
+- **AI does the bulk, people do the risky part.** `risks.py` sends questions with a reason to doubt to a person;
+  the rest go to AI readers, and any concern they raise sends the question to a person. Only `machine` and `human`
+  questions reach the site.
+- **When readers diagnose a cutting fault, fix the segmenter** rather than handing the question to a person.
+  Group concerns by cause, fix, re-cut, diff against the previous cut (`recut.py`, `survey.py`), then re-read.
+- **Kind rule:** a "deduce" or "…whether" part whose mark scheme is mostly calculation is `calc`.
+- **Insights say "patterns, not predictions".** Repeats count *series*, not papers, because Pearson's 2025–26 'A'
+  papers reuse whole questions from 2020–22.
+- **MCQ explanations are for students, not examiners:** very short, plain sentences, a reason for every wrong
+  letter, no "accept/allow/ECF". Drafted by AI, checked by a second blind pass, unresolved ones go to a person.
+- **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
