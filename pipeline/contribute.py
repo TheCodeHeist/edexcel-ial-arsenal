@@ -12,13 +12,14 @@ workflow in .github/workflows/contribution.yml then runs this script:
         Once a maintainer labels the issue `approved`: writes the change into the registry and prints JSON:
         {"title", "body"} for the pull request. Nothing goes live until that PR is merged.
 
-Kinds (one per form): correction, resource, mcq-explanation. Feedback issues are never applied.
+Kinds (one per form): correction, resource, mcq-explanation, recall. Feedback issues are never applied.
 
 Where each change lands, so the pipeline never overwrites it:
     MCQ answer / topic tags  registry/<subject>/reviews/<id>.json `parts` (the same layer review.py writes), then
                              re-applied to registry/<subject>/papers/<id>.json. A key fix also drops that part's
                              MCQ explanation, since it explained the old key.
     resource                 registry/<subject>/resources.json
+    recall questions         registry/<subject>/recall.json, keyed by the resource they're about
     MCQ explanation          registry/<subject>/mcq-why/<id>.json
     credit                   registry/contributors.json (only when the contributor asked to be credited)
 Pictures, mark-scheme mismatches and "something else" need a person with the pipeline: they are never applied.
@@ -72,6 +73,8 @@ FIELDS = {
     "Why B is wrong": "wrong_B",
     "Why C is wrong": "wrong_C",
     "Why D is wrong": "wrong_D",
+    "Resource": "resource",
+    "Questions": "questions",
     "Credit": "credit",
     "Name to show": "name",
     "Checks": "checks",
@@ -424,7 +427,115 @@ def plan_explanation(form, issue, author):
             "title": f"MCQ explanation for {paper['id']} {part['label']}"}
 
 
-PLANS = {"correction": plan_correction, "resource": plan_resource, "mcq-explanation": plan_explanation}
+def find_resource(text):
+    """A resource on the site from its code ('r12') or its link → (subject, entry)."""
+    text = (text or "").strip()
+    rid = text.lower() if re.fullmatch(r"r\d+", text, re.I) else None
+    for subject in SUBJECTS:
+        f = REG / subject / "resources.json"
+        if not f.exists():
+            continue
+        for r in json.loads(f.read_text())["resources"]:
+            if r["id"] == rid or (not rid and text and r["url"].rstrip("/") == text.rstrip("/")):
+                return subject, r
+    raise Invalid("**Resource** should be the code of a resource on the site, like `r12` (the button on the site fills "
+                  "it in), or its link. Only resources already on the site can have questions.")
+
+
+def parse_questions(text):
+    """The Questions box → [{"kind": "card", "q", "a"} | {"kind": "mcq", "q", "options", "answer", "why"?}].
+
+    Each question starts with "Q:". A flashcard has "A:"; a multiple-choice question has 2 to 5 lines starting
+    "*" (the one right option) or "-" (a wrong one), and may have "Why:"."""
+    blocks, cur = [], None
+    for raw in (text or "").replace("\r\n", "\n").split("\n"):
+        line = raw.strip()
+        if not line:
+            continue
+        m = re.match(r"^(Q|A|Why)\s*[:.]\s*(.*)$", line, re.I)
+        if m and m.group(1).lower() == "q":
+            cur = {"q": m.group(2), "a": "", "why": "", "opts": []}
+            blocks.append(cur)
+            continue
+        if cur is None:
+            raise Invalid("**Questions**: start each question with `Q:`.")
+        if m:
+            key = "a" if m.group(1).lower() == "a" else "why"
+            cur[key] = (cur[key] + " " + m.group(2)).strip()
+        elif re.match(r"^[*\-•]\s+", line):
+            cur["opts"].append((line[0] == "*", re.sub(r"^[*\-•]\s+", "", line)))
+        else:                                   # a question or answer running onto the next line
+            key = "why" if cur["why"] else "a" if cur["a"] else "q" if not cur["opts"] else None
+            if key is None:
+                raise Invalid(f"**Questions**: I couldn't read the line `{line[:60]}`. Options start with `*` or `-`.")
+            cur[key] = (cur[key] + " " + line).strip()
+    if not blocks:
+        raise Invalid("**Questions** is empty. Start each question with `Q:`.")
+    if len(blocks) > 10:
+        raise Invalid(f"**Questions**: at most 10 at a time ({len(blocks)} here). Send the rest in another suggestion.")
+    out = []
+    for n, b in enumerate(blocks, 1):
+        q = one_line(b["q"], 300, f"Question {n}", required=True, minimum=8)
+        why = one_line(b["why"], 400, f"Why (question {n})")
+        if b["opts"]:
+            if b["a"]:
+                raise Invalid(f"**Question {n}** has both `A:` and options. Use one or the other.")
+            if not 2 <= len(b["opts"]) <= 5:
+                raise Invalid(f"**Question {n}**: give 2 to 5 options.")
+            if sum(right for right, _ in b["opts"]) != 1:
+                raise Invalid(f"**Question {n}**: mark exactly one option as right with `*`.")
+            opts = [one_line(t, 150, f"An option in question {n}", required=True) for _, t in b["opts"]]
+            if len(set(o.lower() for o in opts)) < len(opts):
+                raise Invalid(f"**Question {n}** has the same option twice.")
+            out.append({"kind": "mcq", "q": q, "options": opts,
+                        "answer": next(i for i, (right, _) in enumerate(b["opts"]) if right), **({"why": why} if why else {})})
+        else:
+            a = one_line(b["a"], 400, f"Answer to question {n}", required=True)
+            out.append({"kind": "card", "q": q, "a": a, **({"why": why} if why else {})})
+    return out
+
+
+def plan_recall(form, issue, author):
+    subject, res = find_resource(form.get("resource"))
+    items = parse_questions(form.get("questions"))
+    checks = form.get("checks", "")
+    if "[x]" not in checks.lower():
+        raise Invalid("Tick the box under **Checks** to confirm you wrote these yourself and checked the answers.")
+    credit = credit_of(form, author)
+    f = REG / subject / "recall.json"
+    data = json.loads(f.read_text()) if f.exists() else {
+        "$comment": "Recall questions for resources, written by contributors and reviewed before merging (written "
+                    "by pipeline/contribute.py). Keyed by resource id; an mcq's answer is the index of the right option.",
+        "resources": {}}
+    have = data["resources"].get(res["id"], [])
+    known = {x["q"].lower() for x in have}
+    dupes = [x["q"] for x in items if x["q"].lower() in known]
+    if dupes:
+        raise Invalid(f"This question is already there: “{dupes[0]}”.")
+    if len(have) + len(items) > 30:
+        raise Invalid(f"That resource already has {len(have)} questions; 30 is the most one resource can have.")
+    for n, x in enumerate(items, 1):
+        x.update({"id": f"q{issue}-{n}", "issue": issue, **({"by": credit} if credit else {})})
+    summary = [f"For **{res['title']}** (`{res['id']}`, {SUBJECTS[subject]}): <{res['url']}>"]
+    for n, x in enumerate(items, 1):
+        if x["kind"] == "card":
+            line = f"{n}. {x['q']}\n   - Answer: {x['a']}"
+        else:
+            line = f"{n}. {x['q']}\n" + "\n".join(f"   - {'**' + o + '** (right)' if i == x['answer'] else o}"
+                                                  for i, o in enumerate(x["options"]))
+        if x.get("why"):
+            line += f"\n   - Why: {x['why']}"
+        summary.append(line)
+
+    def do():
+        data["resources"].setdefault(res["id"], []).extend(items)
+        write_json(f, data)
+    return {"summary": summary, "manual": False, "credit": credit, "do": do,
+            "title": f"Recall questions for {res['id']}: {res['title']}"}
+
+
+PLANS = {"correction": plan_correction, "resource": plan_resource, "mcq-explanation": plan_explanation,
+         "recall": plan_recall}
 
 
 def add_credit(kind, issue, credit):

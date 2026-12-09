@@ -69,15 +69,14 @@ const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])]
       <h3 id="res-h">Learn it</h3>
       <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it (opens GitHub)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Suggest a resource</a>
     </div>
-    {resources.length > 0 && <ResourceList resources={resources} />}
+    {resources.length > 0 && <ResourceList resources={resources} subject={s.id} />}
     {unitResources.length > 0 && (
       <>
         <h4 class="res-sub">For the whole of {unit}</h4>
-        <ResourceList resources={unitResources} />
+        <ResourceList resources={unitResources} subject={s.id} />
       </>
     )}
     {resources.length === 0 && (
-
       <p class="res-empty">No videos or notes {unitResources.length ? 'on just this point' : 'here'} yet. Know one that explains this well? Suggest it, and once it's checked it shows up here for everyone. <a href="/contribute/">How suggesting works</a></p>
     )}
   </section>
