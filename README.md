@@ -190,7 +190,9 @@ This is a student project and it's always happy to have more hands. Some ways to
 - ✍️ **Know why an MCQ's answer is right?** After checking an MCQ, press **Explain it for others**. Students who pick the wrong option will see your explanation.
 - 🧬 **Took Biology?** We'd love a co-maintainer for that side. Nobody here has taken it, and we'd rather not guess.
 - 💡 **Got an idea for a tool?** Whatever topic made you want to throw your textbook, tell us about it.
-- 🔧 **Want to code?** Fork it, branch it, send a pull request. New tools, fixes and polish are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the code, and how the no-code suggestions turn into registry data. Coding with an AI agent? Point it at [AGENTS.md](AGENTS.md).
+- 🔧 **Want to code?** Fork it, branch it, send a pull request. New tools, fixes and polish are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the code, and how the no-code suggestions turn into registry data. Coding with an AI agent? Point it at [AGENTS.md](AGENTS.md). Not sure what to pick up? [docs/STATUS.md](docs/STATUS.md) has what's done, what's on hold and an ideas list.
+
+The project is maintained by [TheCodeHeist](https://github.com/TheCodeHeist) and [arsendiac](https://github.com/arsendiac).
 
 ---
 

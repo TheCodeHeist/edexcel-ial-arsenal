@@ -1,0 +1,50 @@
+# Status
+
+Where the project stands, so a maintainer (or their agent) can pick up work without asking. **Keep it current:**
+when you finish or park something, update the line here in the same PR. Dates are when the state was last true.
+Open work lives in [GitHub issues](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues) and on the
+[project board](https://github.com/users/TheCodeHeist/projects/1); this page is the summary.
+
+_Last updated: 2026-12-09._
+
+## Past papers
+
+Every paper goes through the same steps: cut → AI read → human review of the risky ones → topic-tag audit →
+repeat audit → (Physics/Chemistry) MCQ explanations. `pipeline/intake.py status` shows each paper's stage from disk.
+
+| Subject | Units | State |
+|---|---|---|
+| Physics | WPH11–16 (current spec) | All questions checked (machine or human, 0 pending). Tag audit complete. Answer Book crops for 'A' papers done. |
+| Chemistry | WCH11–16 (current spec) | All six units complete: cut, read, reviewed, tag-audited (5,539/5,539 parts). |
+| Maths | WMA, WFM, WME, WST, WDM | 267 papers, all questions checked (0 pending). Tag audit complete (6,115/6,115). Answer Book regions hand-listed in `registry/maths/answer-book.json`. |
+| All | | Repeat audit done for all 28 units (powers "Asked N times" and Insights). |
+
+**Waiting on Pearson:** October 2026 Physics and Chemistry papers are live from their question papers only
+("No mark scheme yet"). When the mark schemes appear: `intake.py prepare` again → re-read → re-audit tags.
+`WST02_2020_10` has no mark scheme anywhere (a recorded limitation, not a job). WCH12/13 June 2024 `_R` papers
+are QP-only and not cut.
+
+**Old spec** (WPH01–06, WCH01–06, C12/C34) is optional and low priority. Nobody plans to transcribe it.
+
+## Features
+
+| Area | State | Issue |
+|---|---|---|
+| Labs (16, under `src/sims/`) | Live. Chemistry: d-Block, Carbon Alchemy, Kinetics, Atoms & Bonding, Energetics, Acid–Base. Physics: Circuit Builder, Projectile, Star, Particle, Waves, Fields. Maths: Decision, Graph, Stats, Mechanics. | |
+| Past-paper browser, topic pages, mock generator, mock PDFs, question bank, Insights | Live | #3 closed |
+| Solve mode (pen pad, typed answers, Kernel marking) on papers and mocks | Live, testers trying it on Firefox and iPad. **Keep #1 open** until the owner closes it. | #1 |
+| Kernel (AI helper, student's own Puter account or Gemini key) incl. voice typing | Live (beta) | #2 closed |
+| MCQ explanations (`mcq-why/`) | Pilot live on two papers (WPH11 and WCH11 June 2023). Scale-up to ~2,900 MCQs **on hold** until the owner says go (it runs on their AI quota). Plan in [maintaining.md](maintaining.md#mcq-explanations). | #4 |
+| Community contributions (issue forms → bot → PR) | Live since 2026-12-09. **Keep #8 open** until the first real suggestion goes through end to end. | #8 |
+| Difficulty ratings | Not started. Would be a new contribution kind (see CONTRIBUTING "Changing a form"). | #5 |
+| Topic resources ("Learn it" box) | Contribution path live; a resources page and link checker are being built. | #6 |
+
+## Ideas list (not started, nobody assigned)
+
+Pick one by opening an issue first.
+
+- **Physics labs:** Stress–Strain Bench (WPH11), Wave Tank (WPH12), Collision Track, Charged Particle Chamber, Capacitor Discharge (WPH14), SHM Oscillator, Decay Simulator (WPH15), Uncertainty Calculator (WPH13/16).
+- **Chemistry labs:** Electrochem (WCH15), Spectra (WCH12/14), Group Chemistry Bench (WCH12), 3D mechanism player (check overlap with Carbon Alchemy).
+- **Maths labs:** Calculus (P1–P4), Further Pure (FP1–FP3), 3D Vectors, Trig Circle. Principle: teach the Edexcel *method*, not plain graphing.
+- **Revision notes:** a new content type, likely its own section.
+- **Biology:** wanted, but only with a maintainer who took it.

@@ -150,3 +150,9 @@ that look for those names.
 
 You're still the author of the PR: run the build yourself, check what the agent changed, and say in the PR
 description which tool you used and what you checked.
+
+## Maintainers
+
+[TheCodeHeist](https://github.com/TheCodeHeist) (owner) and [arsendiac](https://github.com/arsendiac). Either can
+review and merge PRs and approve community suggestions. How we split the work, what's owner-only, and the routines
+are in [docs/maintaining.md](docs/maintaining.md); where things stand is in [docs/STATUS.md](docs/STATUS.md).
