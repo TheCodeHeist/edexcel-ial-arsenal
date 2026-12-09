@@ -32,7 +32,7 @@ are QP-only and not cut.
 |---|---|---|
 | Labs (16, under `src/sims/`) | Live. Chemistry: d-Block, Carbon Alchemy, Kinetics, Atoms & Bonding, Energetics, Acid–Base. Physics: Circuit Builder, Projectile, Star, Particle, Waves, Fields. Maths: Decision, Graph, Stats, Mechanics. | |
 | Past-paper browser, topic pages, mock generator, mock PDFs, question bank, Insights | Live | #3 closed |
-| Solve mode (pen pad, typed answers, Kernel marking) on papers and mocks | Live, testers trying it on Firefox and iPad. **Keep #1 open** until the owner closes it. | #1 |
+| Solve mode (pen pad, typed answers, Kernel marking) on papers and mocks | Done. Owner closed #1 on 2026-12-10. New bugs or ideas go in new issues. | #1 |
 | Kernel (AI helper, student's own Puter account or Gemini key) incl. voice typing | Live (beta) | #2 closed |
 | MCQ explanations (`mcq-why/`) | Pilot live on two papers (WPH11 and WCH11 June 2023). Scale-up to ~2,900 MCQs **on hold** until the owner says go (it runs on their AI quota). Plan in [maintaining.md](maintaining.md#mcq-explanations). | #4 |
 | Community contributions (issue forms → bot → PR) | Live since 2026-12-09. **Keep #8 open** until the first real suggestion goes through end to end. | #8 |
