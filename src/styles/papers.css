@@ -57,6 +57,26 @@
 .res-why,.res-by{margin:0}
 .res-why{font-size:14px}
 .res-empty{margin:8px 0 0;font-size:14px;color:var(--muted)}
+/* Watching or previewing a resource on the page (ResourceList.astro). The video overlay is black and white in every
+   theme because it sits on a video thumbnail, not on the page. */
+.res-embed{margin:6px 0 2px;max-width:560px;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--rim);background:black}
+.res-embed iframe{display:block;width:100%;height:100%;border:0}
+.res-play{all:unset;position:relative;display:block;width:100%;height:100%;cursor:pointer}
+.res-play img{display:block;width:100%;height:100%;object-fit:cover}
+.res-play-icon{position:absolute;inset:0;margin:auto;width:64px;height:44px;display:grid;place-items:center;border-radius:12px;
+  background:color-mix(in srgb,black 70%,transparent);color:white;transition:transform .15s,background .15s}
+.res-play-icon svg{width:26px;height:26px}
+.res-play:hover .res-play-icon,.res-play:focus-visible .res-play-icon{background:var(--accent);transform:scale(1.06)}
+.res-play:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.res-play-note{position:absolute;left:8px;bottom:8px;padding:3px 7px;border-radius:6px;font-size:11px;
+  background:color-mix(in srgb,black 70%,transparent);color:white}
+.res-pdf{margin:6px 0 2px}
+.res-pdf-btn{font-size:12.5px}
+.res-pdf-frame{margin-top:8px}
+.res-pdf-frame iframe{display:block;width:100%;height:min(75vh,720px);border:1px solid var(--rim);border-radius:var(--r-md);background:var(--panel)}
+.res-pdf-frame p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+:root[data-surface="phone"] .res-pdf:not(.drive){display:none}
+:root[data-surface="phone"] .res-embed{max-width:none}
 /* A subject's Resources page: units jump strip, resourced spec points, and the gaps still to fill */
 .res-jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .res-jump .chip{text-decoration:none;color:inherit}

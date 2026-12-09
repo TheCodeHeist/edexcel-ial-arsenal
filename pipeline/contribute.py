@@ -33,6 +33,8 @@ import argparse
 import json
 import re
 import sys
+import urllib.error
+import urllib.request
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
@@ -212,6 +214,36 @@ def page_link(paper, q=None):
     return f"{SITE}/papers/{paper['subject']}/{paper['id'].lower()}/" + (f"#q{q['number']}" if q else "")
 
 
+def pdf_preview(url):
+    """Can a PDF link be shown in a frame on the site? True, False, or None if we couldn't tell.
+
+    The site offers "Preview here" only for PDFs whose server allows other sites to frame them: many (Pearson's
+    among them) send X-Frame-Options or a CSP frame-ancestors rule, or force a download, and then a frame shows only
+    an error. So it's checked once, when the resource is suggested, and stored as `preview: true` on the entry."""
+    for method, headers in (("HEAD", {}), ("GET", {"Range": "bytes=0-0"})):
+        req = urllib.request.Request(url, method=method, headers={"User-Agent": "Mozilla/5.0 (ial-arsenal bot)", **headers})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                h = r.headers
+                break
+        except urllib.error.HTTPError as e:
+            if method == "GET" or e.code not in (403, 405, 501):
+                return None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            return None
+    if "pdf" not in (h.get("Content-Type") or "").lower():
+        return False
+    if h.get("X-Frame-Options") or (h.get("Content-Disposition") or "").lower().startswith("attachment"):
+        return False
+    m = re.search(r"frame-ancestors([^;]*)", h.get("Content-Security-Policy") or "", re.I)
+    if m and "*" not in m.group(1).split() and urlparse(SITE).netloc not in m.group(1):
+        return False
+    return True
+
+
+PREVIEW = pdf_preview       # replaced in the tests, which never touch the network
+
+
 def write_json(f, data, **kw):
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(data, indent=1, ensure_ascii=False, **kw) + "\n")
@@ -319,12 +351,16 @@ def plan_resource(form, issue, author):
     if any(r["url"].rstrip("/") == url.rstrip("/") for r in data["resources"]):
         raise Invalid("That link is already on the site.")
     credit = credit_of(form, author)
+    preview = PREVIEW(url) if u.path.lower().endswith(".pdf") else None
     entry = {"id": f"r{issue}", "title": title, "url": url, "type": rtype, "creator": creator, "points": ids,
-             **({"time": time} if time else {}), "why": why, "issue": issue, "added": date.today().isoformat(),
-             **({"by": credit} if credit else {})}
+             **({"time": time} if time else {}), "why": why, **({"preview": True} if preview else {}),
+             "issue": issue, "added": date.today().isoformat(), **({"by": credit} if credit else {})}
     summary = [f"**{title}** ({rtype}) by {creator}{f', from {time}' if time else ''}: <{url}>",
                "On: " + ", ".join(f"`{t}` {index[t]['short']}" for t in ids),
                f"Why it's good: {why}"]
+    if preview is not None:
+        summary.append("This PDF can be previewed on the site." if preview else
+                       "Its site doesn't allow previews on other sites, so it will show as a link only.")
 
     def do():
         data["resources"].append(entry)

@@ -51,4 +51,8 @@ usually after the alternative was tried. Add a short entry when you make a new d
   `find_resources` returns. The weekly link check (`check_links.py`) opens an issue but never deletes an entry,
   because a site that is down today may be back tomorrow. YouTube is checked through oEmbed, since a removed
   video's page still answers 200.
+- **YouTube videos play on the page, but only after a click.** Until then only the thumbnail loads, so a page of
+  many videos stays fast; the player is YouTube's own (youtube-nocookie.com), so the creator keeps the view. PDFs get
+  "Preview here" only when their site allows framing (Pearson's and many others don't): `contribute.py` checks the
+  headers once, when the resource is suggested, and stores `preview: true`. Google Drive files always preview.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.

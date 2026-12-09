@@ -1,17 +1,80 @@
 ---
 /* A list of community resources (videos, notes…), each linking out to the original with who made it, why it was
-   suggested and who suggested it. Used on a spec point's page and on a subject's Resources page. */
-import { resourceHref, RESOURCE_TYPES, type Resource } from '../../lib/papers/registry';
+   suggested and who suggested it. Used on a spec point's page and on a subject's Resources page.
+
+   A YouTube video can also be watched right here. It shows only the video's thumbnail until the student presses
+   play, and only then loads YouTube's player (from youtube-nocookie.com, starting at the resource's start time).
+   That keeps a page with many videos fast: only the thumbnail picture comes from YouTube until someone chooses to
+   watch. Embedding uses YouTube's own player, so the creator still gets the view.
+
+   A Google Drive file, or a PDF whose site allows it (checked when it was suggested: many sites, Pearson's among
+   them, refuse to be framed), gets a "Preview here" button that opens it in a frame below. Phones don't show a
+   plain PDF in a frame, so that button is hidden on phones; Drive's own viewer works there. The plain link always
+   stays. Everything else is a plain link. */
+import { resourceHref, resourceStart, youtubeId, previewOf, siteOf, RESOURCE_TYPES, type Resource } from '../../lib/papers/registry';
 
 const { resources } = Astro.props as { resources: Resource[] };
+const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r), site: siteOf(r.url) }));
 ---
 <ul class="res-list">
-  {resources.map((r) => (
+  {view.map(({ r, yt, pdf, site }) => (
     <li>
       <a class="res-title" href={resourceHref(r)} target="_blank" rel="noopener nofollow">{r.title}</a>
-      <span class="res-meta">{RESOURCE_TYPES[r.type] ?? 'Resource'} · {r.creator}{r.time && ` · from ${r.time}`}</span>
+      <span class="res-meta">{RESOURCE_TYPES[r.type] ?? 'Resource'} · {r.creator}{r.time && ` · from ${r.time}`}{site && !yt && ` · ${site}`}</span>
       <p class="res-why">{r.why}</p>
+      {yt && (
+        <div class="res-embed res-yt">
+          <button type="button" class="res-play" data-yt={yt} data-start={resourceStart(r)} data-title={r.title}
+            aria-label={`Play “${r.title}” here${r.time ? `, from ${r.time}` : ''}`}>
+            <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />
+            <span class="res-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>
+            <span class="res-play-note">Plays on YouTube's player{r.time ? `, from ${r.time}` : ''}</span>
+          </button>
+        </div>
+      )}
+      {pdf && (
+        <div class:list={['res-pdf', { drive: pdf.drive }]}>
+          <button type="button" class="btn res-pdf-btn" data-pdf={pdf.src} data-title={r.title} aria-expanded="false">Preview here</button>
+        </div>
+      )}
       {r.by && <p class="res-by">Suggested by {r.by.github ? <a href={`https://github.com/${r.by.github}`} rel="noopener">{r.by.name}</a> : r.by.name}</p>}
     </li>
   ))}
 </ul>
+
+<script>
+  /* One listener for every list on the page: swap a video's thumbnail for the player, or open/close a PDF preview. */
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const play = t.closest<HTMLButtonElement>('.res-play');
+    if (play) {
+      const f = document.createElement('iframe');
+      const start = Number(play.dataset.start) || 0;
+      f.src = `https://www.youtube-nocookie.com/embed/${play.dataset.yt}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
+      f.title = play.dataset.title ?? 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      play.replaceWith(f);
+      return;
+    }
+    const pdf = t.closest<HTMLButtonElement>('.res-pdf-btn');
+    if (pdf) {
+      const box = pdf.parentElement!;
+      const open = box.querySelector('.res-pdf-frame');
+      if (open) { open.remove(); pdf.textContent = 'Preview here'; pdf.setAttribute('aria-expanded', 'false'); return; }
+      const wrap = document.createElement('div');
+      wrap.className = 'res-pdf-frame';
+      const f = document.createElement('iframe');
+      f.src = pdf.dataset.pdf!;
+      f.title = pdf.dataset.title ?? 'PDF';
+      f.loading = 'lazy';
+      const note = document.createElement('p');
+      note.textContent = "Not loading? Use the link above to open it.";
+      wrap.append(f, note);
+      box.append(wrap);
+      pdf.textContent = 'Close preview';
+      pdf.setAttribute('aria-expanded', 'true');
+    }
+  });
+</script>

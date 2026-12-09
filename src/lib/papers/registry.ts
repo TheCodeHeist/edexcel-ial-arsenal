@@ -17,6 +17,8 @@ export function mcqWhy(p: Paper, label: string): McqWhy | undefined {
 export interface Resource {
   id: string; title: string; url: string; type: 'video' | 'lecture' | 'notes' | 'examples' | 'interactive' | 'other';
   creator: string; points: string[]; time?: string; why: string; issue: number; added: string; by?: Credit;
+  /** a PDF whose site allows it to be shown in a frame here (checked by contribute.py when it was suggested) */
+  preview?: boolean;
 }
 const RESOURCE_FILES = import.meta.glob<{ resources: Resource[] }>('/registry/*/resources.json', { eager: true, import: 'default' });
 export function resourcesFor(subject: Subject, point?: string): Resource[] {
@@ -25,12 +27,38 @@ export function resourcesFor(subject: Subject, point?: string): Resource[] {
 }
 /** What each resource type is called on the site. */
 export const RESOURCE_TYPES: Record<Resource['type'], string> = { video: 'Video', lecture: 'Lecture', notes: 'Notes', examples: 'Worked examples', interactive: 'Interactive', other: 'Resource' };
+/** A resource's start time ('2:15', '1:02:15') in seconds, or 0. */
+export const resourceStart = (r: Resource) => (r.time ? r.time.split(':').reduce((n, x) => n * 60 + Number(x), 0) : 0);
 /** A resource's link, opening a video at its start time where the site knows how (YouTube). */
 export function resourceHref(r: Resource): string {
-  if (!r.time || !/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(r.url)) return r.url;
-  const secs = r.time.split(':').reduce((n, x) => n * 60 + Number(x), 0);
-  try { const u = new URL(r.url); u.searchParams.set('t', `${secs}s`); return u.toString(); } catch { return r.url; }
+  if (!r.time || !youtubeId(r.url)) return r.url;
+  try { const u = new URL(r.url); u.searchParams.set('t', `${resourceStart(r)}s`); return u.toString(); } catch { return r.url; }
 }
+/** The video id of a YouTube link (watch, youtu.be, shorts, embed, live), or undefined. Playlists aren't embedded. */
+export function youtubeId(url: string): string | undefined {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^(www\.|m\.)/, '');
+    const id = host === 'youtu.be' ? u.pathname.slice(1)
+      : host === 'youtube.com' || host === 'youtube-nocookie.com'
+        ? (u.pathname === '/watch' ? u.searchParams.get('v') : /^\/(shorts|embed|live)\/([^/]+)/.exec(u.pathname)?.[2])
+        : undefined;
+    return id && /^[\w-]{11}$/.test(id) ? id : undefined;
+  } catch { return undefined; }
+}
+/** Where a resource can be previewed in a frame on the page, or undefined. A Google Drive file always can, through
+    Drive's own viewer (which works on phones too); a PDF only if its site allowed it when it was suggested. */
+export function previewOf(r: Resource): { src: string; drive: boolean } | undefined {
+  try {
+    const u = new URL(r.url);
+    const drive = u.hostname === 'drive.google.com' && /^\/file\/d\/([\w-]+)/.exec(u.pathname)?.[1];
+    if (drive) return { src: `https://drive.google.com/file/d/${drive}/preview`, drive: true };
+    if (r.preview && /\.pdf$/i.test(u.pathname)) return { src: r.url, drive: false };
+  } catch { /* not a URL: no preview */ }
+  return undefined;
+}
+/** The site a link is on, for "on example.com": 'youtube.com', 'savemyexams.com'. */
+export const siteOf = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
 /* Everyone credited for an approved suggestion: registry/contributors.json. */
 const CONTRIB_FILES = import.meta.glob<{ contributions: (Credit & { issue: number; kind: string; at: string })[] }>('/registry/contributors.json', { eager: true, import: 'default' });
 export function contributors() {
