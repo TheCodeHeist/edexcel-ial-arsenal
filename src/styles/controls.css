@@ -37,6 +37,20 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .tabs .sm{display:none}
 
 /* ===== Status line ===== */
+/* "Spotted a mistake?" banner above the top bar (Base.astro); closing it sets data-contrib-banner="off" for good */
+.contrib-banner{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:7px 10px 7px 14px;border:1px solid var(--rim);border-radius:var(--r-md);
+  background:color-mix(in srgb, var(--accent) 8%, var(--panel));font-size:13px;line-height:1.35}
+.contrib-banner>svg{flex:none;width:16px;height:16px;color:var(--accent)}
+.contrib-banner p{flex:1;margin:0;min-width:0}
+.contrib-banner .cb-more{color:var(--muted)}
+.contrib-banner .cb-link{flex:none;font-weight:600;white-space:nowrap}
+.contrib-banner .cb-close{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:var(--r-sm);
+  background:none;color:var(--muted);font-size:13px;cursor:pointer}
+.contrib-banner .cb-close:hover{color:var(--ink);background:var(--rim)}
+:root[data-contrib-banner="off"] .contrib-banner{display:none}
+:root[data-surface="phone"] .contrib-banner .cb-more{display:none}
+:root[data-surface="phone"] .contrib-banner,:root[data-surface="tablet"] .contrib-banner{margin-top:calc(8px + env(safe-area-inset-top,0px))}
+@media print{ .contrib-banner{display:none} }
 .statusbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 18px;min-height:46px;padding-block:9px;margin-bottom:12px}
 .sb-l{margin:0;font-size:13.5px;color:var(--muted);min-width:0;flex:1 1 280px}
 .sb-l b{color:var(--ink);font-weight:650;margin-right:2px}

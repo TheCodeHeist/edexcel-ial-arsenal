@@ -21,6 +21,7 @@ interface Props {
 }
 const { title, description, tab, status, stats = [] } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
+const onContribute = Astro.url.pathname.startsWith('/contribute');
 const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `/${s.id}/` })),
   { id: 'papers', name: 'Past papers', short: 'Papers', href: '/papers/' }];
 ---
@@ -54,6 +55,7 @@ const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECT
       var r = document.documentElement, g = function (k, d) { try { var v = localStorage.getItem('arsenal-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
       var m = g('mode', 'auto'); if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       r.setAttribute('data-palette', g('palette', 'catppuccin')); r.setAttribute('data-mode', m);
+      if (g('contrib-banner', true) === false) r.setAttribute('data-contrib-banner', 'off');
       var sp = g('surface', 'auto'), w = window.innerWidth, sf = 'desktop', dm = false;
       if (sp === 'app') sf = w <= 680 ? 'phone' : 'tablet';
       else if (sp !== 'desktop') {
@@ -85,6 +87,14 @@ const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECT
   <a class="skip" href="#content">Skip to content</a>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
+    {!onContribute && (
+      <aside class="contrib-banner" aria-label="Help improve the site">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <p><b>Spotted a mistake, or know a great video for a topic?</b> <span class="cb-more">If you have a GitHub account, you can suggest a fix or add it for everyone. No coding needed.</span></p>
+        <a class="cb-link" href="/contribute/">How to help</a>
+        <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
+      </aside>
+    )}
     <header class="top">
       <div class="brand">
         <p class="eyebrow">Edexcel International A Level · Sciences &amp; Maths</p>
@@ -138,6 +148,11 @@ const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECT
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     initSurface();
+    /* the "help improve the site" banner: hidden for good on this device once closed */
+    document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-contrib-banner', 'off');
+      try { localStorage.setItem('arsenal-contrib-banner', 'false'); } catch {}
+    });
     glint('.card,.subject,.panel');
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
