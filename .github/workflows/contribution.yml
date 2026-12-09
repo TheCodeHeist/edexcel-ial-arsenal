@@ -1,0 +1,141 @@
+# Community contributions (CONTRIBUTING.md, "How suggestions become registry data").
+#
+#   check  An issue from one of the contribution forms is opened or edited: pipeline/contribute.py checks it
+#          against the registry and the bot replies (one comment, kept up to date) with what it would change
+#          or what to fix. Labels: needs-review | needs-changes, plus manual-fix when a person has to do it.
+#   apply  A maintainer adds the `approved` label: the change is written into registry/ on a branch and a PR
+#          is opened that closes the issue. The PR is the real gate: review its diff, then merge.
+#
+# The issue body is untrusted. It only ever reaches the script through an environment variable written to a
+# file; it is never put into a shell command. Only people with write access can trigger `apply`.
+
+name: Community contribution
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: contribution-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  REPO: ${{ github.repository }}
+  NUMBER: ${{ github.event.issue.number }}
+  AUTHOR: ${{ github.event.issue.user.login }}
+  BODY: ${{ github.event.issue.body }}
+  LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
+
+jobs:
+  check:
+    if: >-
+      (github.event.action == 'opened' || github.event.action == 'edited')
+      && github.event.issue.state == 'open'
+      && contains(github.event.issue.labels.*.name, 'contribution')
+      && !contains(github.event.issue.labels.*.name, 'pr-open')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the suggestion
+        run: |
+          kind=$(python3 -c 'import json, os; l = json.loads(os.environ["LABELS"]); print(next((k for k in ("correction", "resource", "mcq-explanation") if k in l), ""))')
+          if [ -z "$kind" ]; then echo "not a contribution form"; exit 0; fi
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          python3 pipeline/contribute.py check --kind "$kind" --body "$RUNNER_TEMP/body.md" --issue "$NUMBER" --author "$AUTHOR" > "$RUNNER_TEMP/out.json"
+          python3 - "$RUNNER_TEMP/out.json" "$RUNNER_TEMP/comment.md" <<'PY'
+          import json, sys
+          out = json.load(open(sys.argv[1]))
+          open(sys.argv[2], "w").write("<!-- arsenal-contribution-check -->\n" + out["comment"] + "\n")
+          PY
+          ok=$(python3 -c 'import json, sys; print(str(json.load(open(sys.argv[1]))["ok"]).lower())' "$RUNNER_TEMP/out.json")
+          manual=$(python3 -c 'import json, sys; print(str(json.load(open(sys.argv[1]))["manual"]).lower())' "$RUNNER_TEMP/out.json")
+
+          # one bot comment per issue, updated on every edit
+          id=$(gh api "repos/$REPO/issues/$NUMBER/comments" --paginate \
+                 -q '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- arsenal-contribution-check -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F "body=@$RUNNER_TEMP/comment.md" > /dev/null
+          else
+            gh issue comment "$NUMBER" --repo "$REPO" --body-file "$RUNNER_TEMP/comment.md"
+          fi
+
+          if [ "$ok" = "true" ]; then
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label needs-review || true
+            gh issue edit "$NUMBER" --repo "$REPO" --remove-label needs-changes || true
+          else
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label needs-changes || true
+            gh issue edit "$NUMBER" --repo "$REPO" --remove-label needs-review || true
+          fi
+          if [ "$manual" = "true" ]; then
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label manual-fix || true
+          fi
+
+  apply:
+    if: >-
+      github.event.action == 'labeled'
+      && github.event.label.name == 'approved'
+      && github.event.issue.state == 'open'
+      && contains(github.event.issue.labels.*.name, 'contribution')
+    runs-on: ubuntu-latest
+    env:
+      SENDER: ${{ github.event.sender.login }}
+      BASE: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Only maintainers can approve
+        run: |
+          perm=$(gh api "repos/$REPO/collaborators/$SENDER/permission" -q .permission)
+          case "$perm" in admin|maintain|write) ;; *) echo "$SENDER has $perm access"; exit 1 ;; esac
+
+      - uses: actions/checkout@v4
+
+      - name: Write the change
+        run: |
+          kind=$(python3 -c 'import json, os; l = json.loads(os.environ["LABELS"]); print(next((k for k in ("correction", "resource", "mcq-explanation") if k in l), ""))')
+          if [ -z "$kind" ]; then echo "not a contribution form"; exit 1; fi
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          if ! python3 pipeline/contribute.py apply --kind "$kind" --body "$RUNNER_TEMP/body.md" --issue "$NUMBER" --author "$AUTHOR" > "$RUNNER_TEMP/out.json"; then
+            python3 - "$RUNNER_TEMP/out.json" "$RUNNER_TEMP/comment.md" <<'PY'
+          import json, sys
+          try:
+              err = json.load(open(sys.argv[1])).get("error", "")
+          except Exception:
+              err = ""
+          open(sys.argv[2], "w").write("Approved, but no pull request could be made: " + (err or "the check failed (see the workflow log).") +
+                                       "\n\nIf it needs a fix by hand, a maintainer will do it.\n")
+          PY
+            gh issue comment "$NUMBER" --repo "$REPO" --body-file "$RUNNER_TEMP/comment.md"
+            gh issue edit "$NUMBER" --repo "$REPO" --remove-label approved || true
+            exit 1
+          fi
+          python3 - "$RUNNER_TEMP/out.json" "$RUNNER_TEMP" <<'PY'
+          import json, sys
+          out, d = json.load(open(sys.argv[1])), sys.argv[2]
+          open(f"{d}/title.txt", "w").write(out["title"])
+          open(f"{d}/pr.md", "w").write(out["body"] + "\n")
+          open(f"{d}/commit.txt", "w").write(out["title"] + "\n\n" + out["body"] + "\n")
+          PY
+
+      - name: Open the pull request
+        run: |
+          branch="contribution/issue-$NUMBER"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add registry
+          if git diff --cached --quiet; then echo "nothing changed"; exit 1; fi
+          git commit -F "$RUNNER_TEMP/commit.txt"
+          git push --force origin "$branch"
+          url=$(gh pr list --repo "$REPO" --head "$branch" --state open --json url -q '.[0].url')
+          if [ -z "$url" ]; then
+            url=$(gh pr create --repo "$REPO" --base "$BASE" --head "$branch" --title "$(cat "$RUNNER_TEMP/title.txt")" --body-file "$RUNNER_TEMP/pr.md" --label contribution)
+          fi
+          gh issue comment "$NUMBER" --repo "$REPO" --body "Approved, thank you! The change is in $url. It goes live once that's merged."
+          gh issue edit "$NUMBER" --repo "$REPO" --add-label pr-open || true
+          gh issue edit "$NUMBER" --repo "$REPO" --remove-label needs-review || true

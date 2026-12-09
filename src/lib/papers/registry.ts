@@ -2,14 +2,37 @@
    subject's topic list. Pages built from it are fully static; the question images come from the data repo
    (see crops.ts). */
 import type { Paper, PaperNotes, Question, Subject, TopicList, TopicPoint } from './types';
+import type { Credit } from '../contribute';
 
 const PAPER_FILES = import.meta.glob<Paper>('/registry/*/papers/*.json', { eager: true, import: 'default' });
 const TOPIC_FILES = import.meta.glob<TopicList>('/registry/*/topics.json', { eager: true, import: 'default' });
 /* Student-facing reasons for MCQ keys: registry/<subject>/mcq-why/<paper>.json, keyed by part label. */
-export type McqWhy = { idea?: string; right: string; wrong: Partial<Record<'A' | 'B' | 'C' | 'D', string>> };
+export type McqWhy = { idea?: string; right: string; wrong: Partial<Record<'A' | 'B' | 'C' | 'D', string>>; by?: Credit };
 const WHY_FILES = import.meta.glob<{ paper: string; parts: Record<string, McqWhy> }>('/registry/*/mcq-why/*.json', { eager: true, import: 'default' });
 export function mcqWhy(p: Paper, label: string): McqWhy | undefined {
   return WHY_FILES[`/registry/${p.subject}/mcq-why/${p.id}.json`]?.parts[label];
+}
+/* Community resources (videos, notes…) for spec points: registry/<subject>/resources.json, added from approved
+   suggestions by pipeline/contribute.py. */
+export interface Resource {
+  id: string; title: string; url: string; type: 'video' | 'lecture' | 'notes' | 'examples' | 'interactive' | 'other';
+  creator: string; points: string[]; time?: string; why: string; issue: number; added: string; by?: Credit;
+}
+const RESOURCE_FILES = import.meta.glob<{ resources: Resource[] }>('/registry/*/resources.json', { eager: true, import: 'default' });
+export function resourcesFor(subject: Subject, point?: string): Resource[] {
+  const all = RESOURCE_FILES[`/registry/${subject}/resources.json`]?.resources ?? [];
+  return point ? all.filter((r) => r.points.includes(point)) : all;
+}
+/** A resource's link, opening a video at its start time where the site knows how (YouTube). */
+export function resourceHref(r: Resource): string {
+  if (!r.time || !/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(r.url)) return r.url;
+  const secs = r.time.split(':').reduce((n, x) => n * 60 + Number(x), 0);
+  try { const u = new URL(r.url); u.searchParams.set('t', `${secs}s`); return u.toString(); } catch { return r.url; }
+}
+/* Everyone credited for an approved suggestion: registry/contributors.json. */
+const CONTRIB_FILES = import.meta.glob<{ contributions: (Credit & { issue: number; kind: string; at: string })[] }>('/registry/contributors.json', { eager: true, import: 'default' });
+export function contributors() {
+  return Object.values(CONTRIB_FILES)[0]?.contributions ?? [];
 }
 const NOTE_FILES = import.meta.glob<Record<string, PaperNotes>>('/registry/*/notes.json', { eager: true, import: 'default' });
 

@@ -213,6 +213,8 @@ its own statements, earlier units for synoptic parts, and on WPH13/16 the practi
 - `registry/<subject>/topics.json`: the spec turned into tags: content statement numbers ("106") and, for the
   practical units, skill bullets ("3.5i").
 - `src/lib/papers/types.ts`: the registry format, shared by the pipeline and the site.
+- `contribute.py`: turns an approved community suggestion (a GitHub issue form) into a `reviews` correction, an
+  MCQ explanation or a resource. The GitHub workflow runs it; see `CONTRIBUTING.md`. Test: `python3 pipeline/test_contribute.py`.
 
 ## What the papers look like (WPH14, June 2026)
 

@@ -1,0 +1,451 @@
+"""Community contributions: turn a GitHub issue form into registry data.
+
+Anyone with a GitHub account can suggest a fix, a resource or an MCQ explanation from the site: each "Suggest"
+button opens one of the issue forms in .github/ISSUE_TEMPLATE/ with the paper, part or topic filled in. The
+workflow in .github/workflows/contribution.yml then runs this script:
+
+    python pipeline/contribute.py check --kind correction --body body.md
+        Reads the form, checks it against the registry and prints JSON: {"ok", "manual", "comment"}. `comment`
+        is a Markdown reply for the issue: what would change, or what the contributor needs to fix.
+
+    python pipeline/contribute.py apply --kind correction --body body.md --issue 12 --author someone
+        Once a maintainer labels the issue `approved`: writes the change into the registry and prints JSON:
+        {"title", "body"} for the pull request. Nothing goes live until that PR is merged.
+
+Kinds (one per form): correction, resource, mcq-explanation. Feedback issues are never applied.
+
+Where each change lands, so the pipeline never overwrites it:
+    MCQ answer / topic tags  registry/<subject>/reviews/<id>.json `parts` (the same layer review.py writes), then
+                             re-applied to registry/<subject>/papers/<id>.json. A key fix also drops that part's
+                             MCQ explanation, since it explained the old key.
+    resource                 registry/<subject>/resources.json
+    MCQ explanation          registry/<subject>/mcq-why/<id>.json
+    credit                   registry/contributors.json (only when the contributor asked to be credited)
+Pictures, mark-scheme mismatches and "something else" need a person with the pipeline: they are never applied.
+
+The issue body is untrusted text. It is only parsed here (never passed to a shell), every value is checked
+against the registry, links must be http(s), and text is length-limited and flattened to one line.
+
+Standard library only, so the workflow needs no install step.
+"""
+
+import argparse
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import reviews  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+REG = ROOT / "registry"
+SITE = "https://ial-arsenal.thecodeheist.is-a.dev"
+SUBJECTS = {"physics": "Physics", "chemistry": "Chemistry", "maths": "Maths"}
+LETTERS = ("A", "B", "C", "D")
+
+# The forms' field labels (the "### Heading" GitHub writes into the issue body) → our field ids. Kept in step with
+# .github/ISSUE_TEMPLATE/*.yml; pipeline/test_contribute.py checks every label there is known here.
+FIELDS = {
+    "Paper": "paper",
+    "Question or part": "part",
+    "What's wrong?": "what",
+    "Correct MCQ answer": "answer",
+    "Correct topics": "topics",
+    "Tell us more": "details",
+    "Page": "page",
+    "Subject": "subject",
+    "Spec points": "points",
+    "Link": "url",
+    "Title": "title",
+    "Type": "type",
+    "Made by": "creator",
+    "Start at": "time",
+    "Why it's good": "why",
+    "The key idea": "idea",
+    "Why the answer is right": "right",
+    "Why A is wrong": "wrong_A",
+    "Why B is wrong": "wrong_B",
+    "Why C is wrong": "wrong_C",
+    "Why D is wrong": "wrong_D",
+    "Credit": "credit",
+    "Name to show": "name",
+    "Checks": "checks",
+}
+
+WHAT = {
+    "The MCQ answer is wrong": "key",
+    "The topic tags are wrong": "topics",
+    "A picture is cut off, missing or wrong": "crop",
+    "The mark scheme doesn't match the question": "ms",
+    "Something else": "other",
+}
+TYPES = {
+    "Video": "video",
+    "Lecture or playlist": "lecture",
+    "Notes or revision sheet": "notes",
+    "Worked examples": "examples",
+    "Interactive or simulation": "interactive",
+    "Something else": "other",
+}
+PAPER_RE = re.compile(r"W[A-Z]{2}\d{2}_\d{4}_\d{2}(_[A-Z])?")
+
+
+class Invalid(Exception):
+    """A problem the contributor can fix by editing the issue."""
+
+
+# ---------- reading the form ----------
+
+def parse(body):
+    """Issue-form body → {field id: value}. Empty answers ("_No response_") come out as ""."""
+    out, key, buf = {}, None, []
+
+    def flush():
+        if key is not None:
+            text = "\n".join(buf).strip()
+            out[key] = "" if text == "_No response_" else text
+
+    for line in body.replace("\r\n", "\n").split("\n"):
+        m = re.match(r"^###\s+(.+?)\s*$", line)
+        if m and m.group(1) in FIELDS:
+            flush()
+            key, buf = FIELDS[m.group(1)], []
+        elif key is not None:
+            buf.append(line)
+    flush()
+    return out
+
+
+def one_line(text, limit, what, required=False, minimum=0):
+    text = " ".join((text or "").split())
+    if required and not text:
+        raise Invalid(f"**{what}** is empty.")
+    if text and len(text) < minimum:
+        raise Invalid(f"**{what}** is very short: say a little more (at least {minimum} characters).")
+    if len(text) > limit:
+        raise Invalid(f"**{what}** is too long ({len(text)} characters; keep it under {limit}).")
+    return text
+
+
+def norm_label(text):
+    """'12 b i', '12b(i)', '12 (b)(i)', 'Q12bi' → '12(b)(i)'; '3' → '3'. Returns '' if it doesn't look like a label."""
+    t = re.sub(r"^(question|q)\s*", "", (text or "").strip().lower())
+    m = re.fullmatch(r"(\d+)([\sa-z()]*)", t)
+    if not m:
+        return ""
+    rest = m.group(2)
+    if "(" in rest or ")" in rest:
+        bits = re.findall(r"[a-z]+", rest)
+    else:
+        bits = rest.split()
+        if len(bits) == 1 and len(bits[0]) > 1:
+            bits = [bits[0][0], bits[0][1:]]                 # '12bi' → b, i
+    return m.group(1) + "".join(f"({b})" for b in bits)
+
+
+def credit_of(form, author):
+    """{"name", "github"?} or None, from the form's Credit choice."""
+    choice = form.get("credit", "")
+    if choice.startswith("Don't"):
+        return None
+    if choice == "The name below":
+        name = re.sub(r"[<>\[\]()*_`#|\\]", "", form.get("name", ""))
+        name = one_line(name, 40, "Name to show", required=True)
+        return {"name": name}
+    return {"name": author, "github": author} if author else None
+
+
+# ---------- the registry ----------
+
+def find_paper(text):
+    pid = (text or "").strip().upper().replace(" ", "_")
+    m = PAPER_RE.search(pid)
+    if not m:
+        raise Invalid("**Paper** should be a paper code like `WPH11_2019_01` (it's in the page address).")
+    pid = m.group(0)
+    for s in SUBJECTS:
+        f = REG / s / "papers" / f"{pid}.json"
+        if f.exists():
+            return json.loads(f.read_text()), f
+    raise Invalid(f"There's no paper `{pid}` on the site.")
+
+
+def find_part(paper, text, whole_question_ok=False):
+    label = norm_label(text)
+    if not label:
+        raise Invalid("**Question or part** should look like `3` or `12(b)(i)`.")
+    for q in paper["questions"]:
+        for p in q["parts"]:
+            if p["label"] == label:
+                return q, p
+    if whole_question_ok:
+        for q in paper["questions"]:
+            if str(q["number"]) == label:
+                return q, None
+    labels = ", ".join(f"`{p['label']}`" for q in paper["questions"] for p in q["parts"])
+    raise Invalid(f"`{label}` isn't a part of {paper['id']}. Its parts are: {labels}.")
+
+
+def topic_index(subject):
+    data = json.loads((REG / subject / "topics.json").read_text())
+    return {p["id"]: p for u in data["units"] for g in u["groups"] for p in g["points"]}
+
+
+def parse_points(subject, text, what):
+    index = topic_index(subject)
+    ids = [x.strip().rstrip(".") for x in re.split(r"[,;\s]+", text or "") if x.strip().rstrip(".")]
+    if not ids:
+        raise Invalid(f"**{what}** is empty: give the spec point numbers, separated by commas.")
+    if len(ids) > 6:
+        raise Invalid(f"**{what}**: at most 6 spec points.")
+    bad = [i for i in ids if i not in index]
+    if bad:
+        raise Invalid(f"**{what}**: {', '.join(f'`{b}`' for b in bad)} isn't a {SUBJECTS[subject]} spec point. "
+                      f"The numbers are on the Topics page: {SITE}/papers/{subject}/topics/")
+    return list(dict.fromkeys(ids)), index
+
+
+def page_link(paper, q=None):
+    return f"{SITE}/papers/{paper['subject']}/{paper['id'].lower()}/" + (f"#q{q['number']}" if q else "")
+
+
+def write_json(f, data, **kw):
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(data, indent=1, ensure_ascii=False, **kw) + "\n")
+
+
+# ---------- each kind: plan (check) and apply ----------
+# A plan is {"summary": markdown lines, "manual": bool, "do": function writing the change} or raises Invalid.
+
+def plan_correction(form, issue, author):
+    paper, f = find_paper(form.get("paper"))
+    what = WHAT.get(form.get("what", ""))
+    if not what:
+        raise Invalid("Pick what's wrong under **What's wrong?**.")
+    details = one_line(form.get("details"), 1500, "Tell us more", required=True, minimum=10)
+    q, part = find_part(paper, form.get("part"), whole_question_ok=what in ("crop", "ms", "other"))
+    where = f"[{paper['id']} · {part['label'] if part else 'Q' + str(q['number'])}]({page_link(paper, q)})"
+    credit = credit_of(form, author)
+
+    if what in ("crop", "ms", "other"):
+        return {"summary": [f"**{where}**: {details}",
+                            "This needs a maintainer to fix by hand (pictures and mark schemes come from the pipeline), "
+                            "so approving it won't open a pull request on its own."],
+                "manual": True, "credit": credit, "do": None}
+
+    rv = reviews.load(paper["subject"], paper["id"])
+    if what == "key":
+        letter = form.get("answer", "")
+        if letter not in LETTERS:
+            raise Invalid("Pick the right letter under **Correct MCQ answer**.")
+        if part["kind"] != "mcq":
+            raise Invalid(f"{part['label']} isn't a multiple-choice question on the site. If it should be, choose "
+                          "**Something else** and say so.")
+        if part.get("answer") == letter:
+            raise Invalid(f"The site already gives {letter} as the answer to {part['label']}.")
+        why_f = REG / paper["subject"] / "mcq-why" / f"{paper['id']}.json"
+        has_why = why_f.exists() and part["label"] in json.loads(why_f.read_text()).get("parts", {})
+        summary = [f"**{where}**: the answer changes from **{part.get('answer') or 'none'}** to **{letter}**.",
+                   f"Reason given: {details}"]
+        if has_why:
+            summary.append("Its MCQ explanation was written for the old answer, so it will be taken down.")
+
+        def do():
+            fix = rv["parts"].setdefault(part["label"], {})
+            fix["answer"], fix["issue"] = letter, issue
+            if fix["answer"] == part.get("answerRead"):     # back to what the mark scheme read: no override needed
+                fix.pop("answer")
+            if set(fix) <= {"issue"}:
+                rv["parts"].pop(part["label"])
+            if has_why:
+                data = json.loads(why_f.read_text())
+                data["parts"].pop(part["label"], None)
+                if data["parts"]:
+                    write_json(why_f, data)
+                else:
+                    why_f.unlink()
+            return finish_paper(paper, f, rv)
+        return {"summary": summary, "manual": False, "credit": credit, "do": do,
+                "title": f"Fix the MCQ answer to {paper['id']} {part['label']}"}
+
+    # topics
+    ids, index = parse_points(paper["subject"], form.get("topics"), "Correct topics")
+    if ids == part["topics"]:
+        raise Invalid(f"{part['label']} already has exactly those topics.")
+    name = lambda t: f"`{t}` {index[t]['short']}" if t in index else f"`{t}`"   # noqa: E731
+    summary = [f"**{where}**: topics change from {', '.join(map(name, part['topics'])) or 'none'} "
+               f"to {', '.join(map(name, ids))}.", f"Reason given: {details}"]
+
+    def do():
+        fix = rv["parts"].setdefault(part["label"], {})
+        fix["topics"], fix["issue"] = ids, issue
+        return finish_paper(paper, f, rv)
+    return {"summary": summary, "manual": False, "credit": credit, "do": do,
+            "title": f"Fix the topics of {paper['id']} {part['label']}"}
+
+
+def finish_paper(paper, f, rv):
+    reviews.save(paper["subject"], paper["id"], rv)
+    reviews.apply(paper, rv)
+    write_json(f, paper)
+
+
+def plan_resource(form, issue, author):
+    subject = (form.get("subject") or "").strip().lower()
+    if subject not in SUBJECTS:
+        raise Invalid("**Subject** should be Physics, Chemistry or Maths.")
+    ids, index = parse_points(subject, form.get("points"), "Spec points")
+    url = (form.get("url") or "").strip()
+    u = urlparse(url)
+    if u.scheme not in ("http", "https") or not u.netloc or len(url) > 500 or re.search(r"\s", url):
+        raise Invalid("**Link** should be a full web address starting with https://")
+    title = one_line(form.get("title"), 120, "Title", required=True)
+    rtype = TYPES.get(form.get("type", ""))
+    if not rtype:
+        raise Invalid("Pick a **Type**.")
+    creator = one_line(form.get("creator"), 80, "Made by", required=True)
+    time = (form.get("time") or "").strip()
+    if time and not re.fullmatch(r"(\d{1,2}:)?\d{1,2}:\d{2}", time):
+        raise Invalid("**Start at** should be a time in the video like `2:15` or `1:02:15`, or left empty.")
+    why = one_line(form.get("why"), 600, "Why it's good", required=True, minimum=10)
+    checks = form.get("checks", "")
+    if "[x]" not in checks.lower():
+        raise Invalid("Tick the box under **Checks** to confirm you're linking to the original, not re-uploading it.")
+    f = REG / subject / "resources.json"
+    data = json.loads(f.read_text()) if f.exists() else {"resources": []}
+    if any(r["url"].rstrip("/") == url.rstrip("/") for r in data["resources"]):
+        raise Invalid("That link is already on the site.")
+    credit = credit_of(form, author)
+    entry = {"id": f"r{issue}", "title": title, "url": url, "type": rtype, "creator": creator, "points": ids,
+             **({"time": time} if time else {}), "why": why, "issue": issue, "added": date.today().isoformat(),
+             **({"by": credit} if credit else {})}
+    summary = [f"**{title}** ({rtype}) by {creator}{f', from {time}' if time else ''}: <{url}>",
+               "On: " + ", ".join(f"`{t}` {index[t]['short']}" for t in ids),
+               f"Why it's good: {why}"]
+
+    def do():
+        data["resources"].append(entry)
+        write_json(f, data)
+    return {"summary": summary, "manual": False, "credit": credit, "do": do,
+            "title": f"Add a {SUBJECTS[subject]} resource: {title}"}
+
+
+def plan_explanation(form, issue, author):
+    paper, f = find_paper(form.get("paper"))
+    if not paper["source"].get("ms"):
+        raise Invalid(f"{paper['id']} has no published mark scheme yet, so its answers can't be explained yet.")
+    q, part = find_part(paper, form.get("part"))
+    if part["kind"] != "mcq" or not part.get("answer"):
+        raise Invalid(f"{part['label']} isn't a multiple-choice question with an answer on the site.")
+    key = part["answer"]
+    idea = one_line(form.get("idea"), 300, "The key idea")
+    right = one_line(form.get("right"), 700, "Why the answer is right", required=True, minimum=20)
+    wrong = {}
+    for L in LETTERS:
+        if L == key:
+            continue
+        text = one_line(form.get(f"wrong_{L}"), 500, f"Why {L} is wrong")
+        if text:
+            wrong[L] = text
+    if not wrong:
+        raise Invalid("Say why at least one of the wrong options is wrong: that's what helps a student who picked it.")
+    checks = form.get("checks", "")
+    if "[x]" not in checks.lower():
+        raise Invalid("Tick the box under **Checks** to confirm you wrote this yourself.")
+    credit = credit_of(form, author)
+    why_f = REG / paper["subject"] / "mcq-why" / f"{paper['id']}.json"
+    data = json.loads(why_f.read_text()) if why_f.exists() else {"paper": paper["id"], "status": "community", "parts": {}}
+    replacing = part["label"] in data["parts"]
+    entry = {**({"idea": idea} if idea else {}), "right": right, "wrong": wrong, "issue": issue,
+             **({"by": credit} if credit else {})}
+    where = f"[{paper['id']} · {part['label']}]({page_link(paper, q)})"
+    summary = [f"**{where}** (answer **{key}**){': replaces the explanation there now' if replacing else ''}"]
+    if idea:
+        summary.append(f"- Key idea: {idea}")
+    summary.append(f"- Why {key}: {right}")
+    summary += [f"- Why not {L}: {t}" for L, t in wrong.items()]
+    missing = [L for L in LETTERS if L != key and L not in wrong]
+    if missing:
+        summary.append(f"(No reason yet for {', '.join(missing)}: a student who picks one sees only why {key} is right.)")
+
+    def do():
+        data["parts"][part["label"]] = entry
+        data["parts"] = dict(sorted(data["parts"].items(), key=lambda kv: [int(x) if x.isdigit() else x
+                                                                         for x in re.findall(r"\d+|[a-z]+", kv[0])]))
+        write_json(why_f, data)
+    return {"summary": summary, "manual": False, "credit": credit, "do": do,
+            "title": f"MCQ explanation for {paper['id']} {part['label']}"}
+
+
+PLANS = {"correction": plan_correction, "resource": plan_resource, "mcq-explanation": plan_explanation}
+
+
+def add_credit(kind, issue, credit):
+    f = REG / "contributors.json"
+    data = json.loads(f.read_text()) if f.exists() else {
+        "$comment": "Everyone whose suggestion is on the site and asked to be credited, one row per approved "
+                    "suggestion (written by pipeline/contribute.py). Shown on /contribute/.",
+        "contributions": []}
+    data["contributions"] = [c for c in data["contributions"] if c["issue"] != issue]
+    data["contributions"].append({"issue": issue, "kind": kind, "at": date.today().isoformat(), **credit})
+    write_json(f, data)
+
+
+# ---------- command line ----------
+
+def check(kind, body, issue=0, author=""):
+    try:
+        plan = PLANS[kind](parse(body), issue, author)
+    except Invalid as e:
+        return {"ok": False, "manual": False, "comment":
+                "Thanks for this! One thing needs changing before it can be reviewed:\n\n"
+                f"- {e}\n\nEdit the issue (the **···** menu at the top right of your post, then **Edit**) and "
+                "this check runs again."}
+    who = plan["credit"]
+    credit = (f"You'll be credited as **{who['name']}**." if who else "You asked not to be credited.")
+    lead = ("Thanks! Here's what this would change on the site once a maintainer approves it:"
+            if not plan["manual"] else "Thanks! A maintainer will take a look:")
+    return {"ok": True, "manual": plan["manual"], "comment":
+            f"{lead}\n\n" + "\n\n".join(plan["summary"]) + f"\n\n{credit}"}
+
+
+def apply(kind, body, issue, author):
+    plan = PLANS[kind](parse(body), issue, author)
+    if plan["manual"] or plan["do"] is None:
+        raise Invalid("This kind of fix needs a maintainer to make it by hand.")
+    plan["do"]()
+    if plan["credit"]:
+        add_credit(kind, issue, plan["credit"])
+    who = plan["credit"]
+    body = (f"From #{issue}, suggested by {'@' + author if author else 'a contributor'}"
+            f"{'' if who else ' (asked not to be credited on the site)'}.\n\n" + "\n\n".join(plan["summary"]) +
+            f"\n\nCloses #{issue}")
+    return {"title": plan["title"], "body": body}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("action", choices=["check", "apply"])
+    ap.add_argument("--kind", required=True, choices=sorted(PLANS))
+    ap.add_argument("--body", required=True, help="a file holding the issue body")
+    ap.add_argument("--issue", type=int, default=0)
+    ap.add_argument("--author", default="")
+    a = ap.parse_args()
+    body = Path(a.body).read_text(encoding="utf-8", errors="replace")[:20000]
+    if not re.fullmatch(r"[A-Za-z0-9-]{0,39}", a.author):
+        sys.exit("bad author")
+    if a.action == "check":
+        print(json.dumps(check(a.kind, body, a.issue, a.author)))
+    else:
+        try:
+            print(json.dumps(apply(a.kind, body, a.issue, a.author)))
+        except Invalid as e:
+            print(json.dumps({"error": str(e)}))
+            sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -17,6 +17,7 @@
   import InkPad from './InkPad.svelte';
   import { PHOTOS_MAX, photoToJpeg, turnPhoto } from '../../lib/papers/photo';
   import { hasMath, mathify } from '../../lib/papers/typedMath';
+  import { explainUrl, isPaperId } from '../../lib/contribute';
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
      it belongs to, for marking a question's parts together. */
@@ -178,6 +179,8 @@
   /* An MCQ with a written reason: after a wrong pick, why the key is right and why the pick is not; after a right
      pick, the same behind a "Why" toggle. "Ask Kernel" carries it all into a chat. */
   let whyOpen = $state(false);
+  /* the past paper this part is from (a mock's q is "<paper>_q<n>"), for "Improve / write an explanation" */
+  const srcPaper = $derived(isPaperId(paper) ? paper : String(q).replace(/_q\d+$/, ''));
   async function askWhy() {
     if (!why || !answer) return;
     const k = await import('../../lib/kernel/store.svelte');
@@ -340,11 +343,17 @@
               {#if why.idea}<p class="pa-idea"><b>Key idea</b> {why.idea}</p>{/if}
               {#if wrongPick && pick && why.wrong[pick]}<p class="pa-not"><b>Why not {pick}</b> {why.wrong[pick]}</p>{/if}
               <p class="pa-yes"><b>Why {answer}</b> {why.right}</p>
-              <button type="button" class="btn" onclick={askWhy}>Ask Kernel about this</button>
+              <div class="pa-whyrow">
+                <button type="button" class="btn" onclick={askWhy}>Ask Kernel about this</button>
+                {#if isPaperId(srcPaper)}<a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener">Improve this explanation</a>{/if}
+              </div>
+              {#if why.by}<p class="pa-by-credit">Explained by {#if why.by.github}<a href={`https://github.com/${why.by.github}`} rel="noopener">{why.by.name}</a>{:else}{why.by.name}{/if}</p>{/if}
             </div>
           {:else}
             <button type="button" class="btn pa-whybtn" onclick={() => (whyOpen = true)}>Why {answer}?</button>
           {/if}
+        {:else if res.by === 'auto' && !old && answer && isPaperId(srcPaper)}
+          <a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener">Know why it's {answer}? Explain it for others</a>
         {/if}
         {#if res.feedback}
           <div class="pa-fb kx-md">
@@ -365,6 +374,10 @@
   .pa-why .pa-not b { color: var(--bad, #d14343); }
   .pa-why .pa-yes b { color: var(--good, #2f9e5b); }
   .pa-why .btn, .pa-whybtn { align-self: flex-start; }
+  .pa-whyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .pa-contrib { font-size: 12.5px; color: var(--muted); }
+  .pa-contrib:hover { color: var(--accent); }
+  .pa-why .pa-by-credit { font-size: 12px; color: var(--muted); }
   .pa-box { margin: 10px 0 6px; padding: 12px; border-radius: var(--r-md, 12px); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--rim));
     background: color-mix(in srgb, var(--accent) 4%, transparent); display: flex; flex-direction: column; gap: 8px; }
   .pa-box.done { border-color: var(--rim); }

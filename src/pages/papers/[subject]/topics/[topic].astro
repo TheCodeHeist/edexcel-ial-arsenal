@@ -8,7 +8,8 @@ import { PAPER_SUBJECTS } from '../../../../data/paperSubjects';
 import type { Crop } from '../../../../lib/papers/types';
 import { cropUrl } from '../../../../lib/papers/crops';
 import { partContext } from '../../../../lib/kernel/context';
-import { topicList, partsByTopic, seriesName, paperSlug, topicIndex, questionNote, type TaggedPart } from '../../../../lib/papers/registry';
+import { topicList, partsByTopic, seriesName, paperSlug, topicIndex, questionNote, resourcesFor, resourceHref, type TaggedPart } from '../../../../lib/papers/registry';
+import { resourceUrl } from '../../../../lib/contribute';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
 
 export function getStaticPaths() {
@@ -31,6 +32,8 @@ const s = PAPER_SUBJECTS.find((x) => x.id === subjectId)!;
 const topics = topicIndex(s.id);
 const marks = items.reduce((n, x) => n + x.part.marks, 0);
 const papers = new Set(items.map((x) => x.paper.id)).size;
+const resources = resourcesFor(s.id, point.id);
+const TYPE_NAMES: Record<string, string> = { video: 'Video', lecture: 'Lecture', notes: 'Notes', examples: 'Worked examples', interactive: 'Interactive', other: 'Resource' };
 const allChecked = items.every((x) => x.part.tagStatus === 'audited' || x.part.tagStatus === 'reviewed');
 
 const kindCounts: Record<string, number> = {};
@@ -57,6 +60,27 @@ const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])]
     <p class="credit">{items.length} question part{items.length === 1 ? '' : 's'} from {papers} paper{papers === 1 ? '' : 's'},
       newest first. Topics were suggested by an AI reader{allChecked ? ' and checked a second time, spec point by spec point' : ' and are being checked'}.</p>
   </header>
+
+  <section class="panel resources" aria-labelledby="res-h">
+    <div class="res-head">
+      <h3 id="res-h">Learn it</h3>
+      <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it (opens GitHub)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Suggest a resource</a>
+    </div>
+    {resources.length ? (
+      <ul class="res-list">
+        {resources.map((r) => (
+          <li>
+            <a class="res-title" href={resourceHref(r)} target="_blank" rel="noopener nofollow">{r.title}</a>
+            <span class="res-meta">{TYPE_NAMES[r.type] ?? 'Resource'} · {r.creator}{r.time && ` · from ${r.time}`}</span>
+            <p class="res-why">{r.why}</p>
+            {r.by && <p class="res-by">Suggested by {r.by.github ? <a href={`https://github.com/${r.by.github}`} rel="noopener">{r.by.name}</a> : r.by.name}</p>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="res-empty">No videos or notes here yet. Know one that explains this well? Suggest it, and once it's checked it shows up here for everyone. <a href="/contribute/">How suggesting works</a></p>
+    )}
+  </section>
 
   <TypeFilter counts={kindCounts} noun={['part', 'parts']} />
 

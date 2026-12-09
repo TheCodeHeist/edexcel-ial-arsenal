@@ -152,8 +152,9 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 | `src/components/` | Hub components (`ToolCard`, `ToolFinder`, `Art`), the past-paper components in `papers/` and the Kernel chat window in `kernel/` |
 | `src/layouts/` | `Base.astro` (hub pages) and `Sim.astro` (simulation pages) |
 | `src/sims/<name>/` | One folder per simulation: `data.ts` (pure science data), state (`*.svelte.ts`), Svelte views, its own CSS, and usually a `kernel.ts` with the tools it lends Kernel |
-| `src/pages/` | Routes: `/`, `/[subject]/`, `/about/`, `/papers/…`, one page per tool under `/chemistry/`, `/physics/` and `/maths/`, and the static `/kernel/*.json` files Kernel reads |
-| `registry/` | The past-paper registry: sources, topics, and per-paper question data |
+| `src/pages/` | Routes: `/`, `/[subject]/`, `/about/`, `/contribute/`, `/papers/…`, one page per tool under `/chemistry/`, `/physics/` and `/maths/`, and the static `/kernel/*.json` files Kernel reads |
+| `registry/` | The past-paper registry: sources, topics, and per-paper question data, plus community data (`<subject>/resources.json`, `<subject>/mcq-why/`, `contributors.json`) |
+| `.github/`, `src/lib/contribute.ts` | Community contributions: the issue forms, the workflow that checks them and opens PRs (via `pipeline/contribute.py`), and the site's "Suggest" links. See [CONTRIBUTING.md](CONTRIBUTING.md) |
 | `pipeline/` | Offline Python tools that build the registry from PDFs |
 | `design-system/` | The original design-system export and brand book (`DESIGN.md`, `PALETTES.md`) |
 
@@ -184,10 +185,12 @@ One theme for the whole site. The palette and mode are saved in `localStorage` a
 
 This is a student project and it's always happy to have more hands. Some ways to help:
 
-- 🐛 **Spotted a mistake?** A wrong colour, a dodgy mark scheme crop, a physics bug? [Open an issue](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues). Accuracy matters a lot here, so every report helps.
+- 🐛 **Spotted a mistake?** A wrong MCQ answer, a dodgy mark scheme crop, wrong topic tags? Press **Suggest a fix** on the question. A short form opens on GitHub with the paper and question filled in, a bot checks it, and once a maintainer approves it the fix goes live. No code needed: [here's how it works](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). Accuracy matters a lot here, so every report helps.
+- 🎥 **Found a video that made a topic click?** Press **Suggest a resource** on its topic page and it can go in that topic's "Learn it" box, credited to its creator (and to you, if you like).
+- ✍️ **Know why an MCQ's answer is right?** After checking an MCQ, press **Explain it for others**. Students who pick the wrong option will see your explanation.
 - 🧬 **Took Biology?** We'd love a co-maintainer for that side. Nobody here has taken it, and we'd rather not guess.
 - 💡 **Got an idea for a tool?** Whatever topic made you want to throw your textbook, tell us about it.
-- 🔧 **Want to code?** Fork it, branch it, send a pull request. New tools, fixes and polish are all welcome.
+- 🔧 **Want to code?** Fork it, branch it, send a pull request. New tools, fixes and polish are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the code, and how the no-code suggestions turn into registry data. Coding with an AI agent? Point it at [AGENTS.md](AGENTS.md).
 
 ---
 
