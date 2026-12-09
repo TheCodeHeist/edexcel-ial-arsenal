@@ -86,15 +86,17 @@ const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECT
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap">
-    {!onContribute && (
-      <aside class="contrib-banner" aria-label="Help improve the site">
+  {!onContribute && (
+    <aside class="contrib-banner" aria-label="Help improve the site">
+      <div class="cb-in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         <p><b>Spotted a mistake, or know a great video for a topic?</b> <span class="cb-more">If you have a GitHub account, you can suggest a fix or add it for everyone. No coding needed.</span></p>
         <a class="cb-link" href="/contribute/">How to help</a>
         <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
-      </aside>
-    )}
+      </div>
+    </aside>
+  )}
+  <div class="wrap">
     <header class="top">
       <div class="brand">
         <p class="eyebrow">Edexcel International A Level · Sciences &amp; Maths</p>
@@ -150,8 +152,14 @@ const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECT
     initSurface();
     /* the "help improve the site" banner: hidden for good on this device once closed */
     document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
-      document.documentElement.setAttribute('data-contrib-banner', 'off');
+      const root = document.documentElement, el = document.querySelector<HTMLElement>('.contrib-banner')!;
       try { localStorage.setItem('arsenal-contrib-banner', 'false'); } catch {}
+      const hide = () => root.setAttribute('data-contrib-banner', 'off');
+      // slide up and close the gap, unless motion is reduced (Eco, the setting, or the OS)
+      if (root.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return hide();
+      el.style.overflow = 'hidden';
+      el.animate([{ height: `${el.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0, paddingBlock: '0px' }],
+        { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(hide, hide);
     });
     glint('.card,.subject,.panel');
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));

@@ -37,19 +37,29 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .tabs .sm{display:none}
 
 /* ===== Status line ===== */
-/* "Spotted a mistake?" banner above the top bar (Base.astro); closing it sets data-contrib-banner="off" for good */
-.contrib-banner{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:7px 10px 7px 14px;border:1px solid var(--rim);border-radius:var(--r-md);
-  background:color-mix(in srgb, var(--accent) 8%, var(--panel));font-size:13px;line-height:1.35}
-.contrib-banner>svg{flex:none;width:16px;height:16px;color:var(--accent)}
-.contrib-banner p{flex:1;margin:0;min-width:0}
+/* "Spotted a mistake?" ribbon across the top of hub and paper pages (Base.astro). Full width: it cancels the body's
+   side padding. Drops in on the first page of a visit (.booting, which motion.css and Eco/reduced motion switch off);
+   closing it sets data-contrib-banner="off" for good. */
+.contrib-banner{position:relative;z-index:1;margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px))) 14px calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding:11px max(16px,env(safe-area-inset-right,0px)) 11px max(16px,env(safe-area-inset-left,0px));
+  background:color-mix(in srgb, var(--accent) 13%, var(--solid));border-bottom:1px solid color-mix(in srgb, var(--accent) 28%, var(--rim));
+  box-shadow:0 10px 24px -12px var(--shadow),0 2px 6px -2px var(--shadow);font-size:13.5px;line-height:1.4}
+.cb-in{display:flex;align-items:center;gap:12px;max-width:1360px;margin:0 auto}
+.cb-in>svg{flex:none;width:17px;height:17px;color:var(--accent)}
+.cb-in p{flex:1;margin:0;min-width:0}
 .contrib-banner .cb-more{color:var(--muted)}
 .contrib-banner .cb-link{flex:none;font-weight:600;white-space:nowrap}
-.contrib-banner .cb-close{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:var(--r-sm);
-  background:none;color:var(--muted);font-size:13px;cursor:pointer}
+.contrib-banner .cb-close{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:var(--r-sm);
+  background:none;color:var(--muted);font-size:13px;cursor:pointer;transition:color .15s,background-color .15s}
 .contrib-banner .cb-close:hover{color:var(--ink);background:var(--rim)}
 :root[data-contrib-banner="off"] .contrib-banner{display:none}
+.booting .contrib-banner{animation:cb-drop .55s var(--spring) .1s backwards}
+.booting .cb-in{animation:cb-in .4s var(--ease-out) .35s backwards}
+@keyframes cb-drop{from{transform:translateY(-100%);box-shadow:none}}
+@keyframes cb-in{from{opacity:0;transform:translateY(-4px)}}
+:root[data-surface="phone"] .contrib-banner,:root[data-surface="tablet"] .contrib-banner{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .contrib-banner .cb-more{display:none}
-:root[data-surface="phone"] .contrib-banner,:root[data-surface="tablet"] .contrib-banner{margin-top:calc(8px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion: reduce){ .contrib-banner,.cb-in{animation:none!important} }
 @media print{ .contrib-banner{display:none} }
 .statusbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 18px;min-height:46px;padding-block:9px;margin-bottom:12px}
 .sb-l{margin:0;font-size:13.5px;color:var(--muted);min-width:0;flex:1 1 280px}
