@@ -84,7 +84,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
               {u.whole.length > 0 && (
                 <div class="res-group">
                   <h4>Whole unit</h4>
-                  <section class="res-point"><ResourceList resources={u.whole} /></section>
+                  <section class="res-point"><ResourceList resources={u.whole} subject={s.id} /></section>
                 </div>
               )}
               {u.groups.filter((g) => g.points.some((p) => p.res.length)).map((g) => (
@@ -97,7 +97,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
                         <h5 title={p.text}>{p.short}</h5>
                         {p.parts > 0 && <a class="res-practice" href={`/papers/${s.id}/topics/${p.id}/`}>Practise {p.parts} part{p.parts === 1 ? '' : 's'}</a>}
                       </div>
-                      <ResourceList resources={p.res} />
+                      <ResourceList resources={p.res} subject={s.id} />
                     </section>
                   ))}
                 </div>

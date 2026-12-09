@@ -10,14 +10,20 @@
    A Google Drive file, or a PDF whose site allows it (checked when it was suggested: many sites, Pearson's among
    them, refuse to be framed), gets a "Preview here" button that opens it in a frame below. Phones don't show a
    plain PDF in a frame, so that button is hidden on phones; Drive's own viewer works there. The plain link always
-   stays. Everything else is a plain link. */
-import { resourceHref, resourceStart, youtubeId, previewOf, siteOf, RESOURCE_TYPES, type Resource } from '../../lib/papers/registry';
+   stays. Everything else is a plain link.
 
-const { resources } = Astro.props as { resources: Resource[] };
-const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r), site: siteOf(r.url) }));
+   Under a resource, students can test themselves with recall questions other students wrote for it (RecallQuiz),
+   or add some. */
+import { resourceHref, resourceStart, youtubeId, previewOf, siteOf, recallFor, RESOURCE_TYPES, type Resource } from '../../lib/papers/registry';
+import type { Subject } from '../../lib/papers/types';
+import { recallUrl } from '../../lib/contribute';
+import RecallQuiz from './RecallQuiz.svelte';
+
+const { resources, subject } = Astro.props as { resources: Resource[]; subject: Subject };
+const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r), site: siteOf(r.url), recall: recallFor(subject, r.id) }));
 ---
 <ul class="res-list">
-  {view.map(({ r, yt, pdf, site }) => (
+  {view.map(({ r, yt, pdf, site, recall }) => (
     <li>
       <a class="res-title" href={resourceHref(r)} target="_blank" rel="noopener nofollow">{r.title}</a>
       <span class="res-meta">{RESOURCE_TYPES[r.type] ?? 'Resource'} · {r.creator}{r.time && ` · from ${r.time}`}{site && !yt && ` · ${site}`}</span>
@@ -37,7 +43,11 @@ const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r),
           <button type="button" class="btn res-pdf-btn" data-pdf={pdf.src} data-title={r.title} aria-expanded="false">Preview here</button>
         </div>
       )}
-      {r.by && <p class="res-by">Suggested by {r.by.github ? <a href={`https://github.com/${r.by.github}`} rel="noopener">{r.by.name}</a> : r.by.name}</p>}
+      {recall.length > 0 && <RecallQuiz client:visible items={recall} addUrl={recallUrl(r.id, r.title)} />}
+      <p class="res-by">
+        {r.by && <span>Suggested by {r.by.github ? <a href={`https://github.com/${r.by.github}`} rel="noopener">{r.by.name}</a> : r.by.name}</span>}
+        {recall.length === 0 && <a class="res-recall-add" href={recallUrl(r.id, r.title)} target="_blank" rel="noopener" title="Write a few questions that help others check what they learnt from this (opens GitHub)">Add questions to check yourself</a>}
+      </p>
     </li>
   ))}
 </ul>

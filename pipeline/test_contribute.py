@@ -179,6 +179,40 @@ def test_explanation():
     assert not contribute.check("mcq-explanation", body({**fields, "Question or part": "20(a)"}))["ok"]
 
 
+def test_recall():
+    tmp = sandbox()
+    res = {"Subject": "Physics", "Spec points": "1", "Link": "https://www.youtube.com/watch?v=abc123", "Title": "SUVAT",
+           "Type": "Video", "Made by": "Some Channel", "Start at": "", "Why it's good": "Clear worked examples.",
+           "Checks": "- [X] This links to the original", "Credit": "My GitHub username"}
+    contribute.apply("resource", body(res), 20, "ria")
+    qs = """Q: Which equation has no time in it?
+- v = u + at
+* v² = u² + 2as
+- s = ut + ½at²
+Why: It links v, u, a and s only.
+
+Q: What does the area under a velocity-time graph give?
+A: The displacement."""
+    fields = {"Resource": "r20", "Questions": qs, "Checks": "- [X] I wrote these myself", "Credit": "The name below",
+              "Name to show": "Kai"}
+    c = contribute.check("recall", body(fields), 21, "kai")
+    assert c["ok"] and "**v² = u² + 2as** (right)" in c["comment"], c
+    contribute.apply("recall", body(fields), 21, "kai")
+    items = json.loads((tmp / "registry/physics/recall.json").read_text())["resources"]["r20"]
+    assert [x["kind"] for x in items] == ["mcq", "card"] and items[0]["answer"] == 1 and items[0]["why"]
+    assert items[1]["a"] == "The displacement." and items[1]["id"] == "q21-2" and items[1]["by"] == {"name": "Kai"}
+    # found by its link too; asking the same question again is refused
+    assert not contribute.check("recall", body({**fields, "Resource": res["Link"]}), 22)["ok"]
+    bad = [("Resource", "r999"), ("Questions", "Which is it?\n* a\n- b"), ("Questions", "Q: Which one is right?\n* a\n* b"),
+           ("Questions", "Q: Which one is right?\n* only"), ("Questions", "Q: What is the unit of force?"),
+           ("Questions", "Q: What is it here?\nA: x\n* a\n- b"), ("Questions", "\n".join(f"Q: Question number {i}?\nA: yes" for i in range(11))),
+           ("Checks", "- [ ] no")]
+    for k, v in bad:
+        assert not contribute.check("recall", body({**fields, k: v}), 23)["ok"], (k, v)
+    ok = contribute.check("recall", body({**fields, "Questions": "Q: What is the unit\nof acceleration?\nA: m s⁻²"}), 24)
+    assert ok["ok"] and "What is the unit of acceleration?" in ok["comment"], ok
+
+
 if __name__ == "__main__":
     tests = [(k, v) for k, v in dict(globals()).items() if k.startswith("test_")]
     for name, fn in tests:

@@ -49,6 +49,7 @@ Every change goes into a layer the pipeline already treats as human-owned, so re
 | Topic tags | `reviews/<id>.json` → `parts[label].topics`, re-applied | The part's `tagStatus` becomes `reviewed`, which beats the AI reader and the tag audit |
 | MCQ explanation | `registry/<subject>/mcq-why/<id>.json` → `parts[label]` | Only for MCQs on papers with a published mark scheme. Carries `by` (credit) and `issue` |
 | Resource | `registry/<subject>/resources.json` | `points` are spec point ids, or unit codes (`WPH14`) for something that covers a whole unit, like a revision guide. Shown in the "Learn it" box on each of its spec points' topic pages, on the subject's Resources page (`/papers/<subject>/resources/`), and to Kernel. A weekly workflow (`resource-links.yml` → `pipeline/check_links.py`) keeps a `dead-links` issue open for any link that has stopped working |
+| Recall questions | `registry/<subject>/recall.json` → `resources[<resource id>]` | Up to 10 per suggestion, 30 per resource: flashcards (`Q:`/`A:`) or multiple choice (`*` right, `-` wrong, optional `Why:`). Shown as "Check yourself" under the resource |
 | Credit | `registry/contributors.json` | Only when the contributor chose to be credited. Listed on `/contribute/` |
 
 Crops, mark-scheme mismatches and "something else" need a person with the pipeline. The bot labels those

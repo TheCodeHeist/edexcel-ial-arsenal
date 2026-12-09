@@ -6,7 +6,7 @@
 export const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 export const SITE = 'https://ial-arsenal.thecodeheist.is-a.dev';
 
-type Form = 'correction' | 'resource' | 'mcq-explanation' | 'feedback';
+type Form = 'correction' | 'resource' | 'mcq-explanation' | 'recall' | 'feedback';
 
 export function suggestUrl(form: Form, fields: Record<string, string | undefined> = {}, title?: string): string {
   const q = new URLSearchParams({ template: `${form}.yml` });
@@ -33,6 +33,10 @@ export function explainUrl(paper: string, label: string) {
 
 export function resourceUrl(subject: string, point: string) {
   return suggestUrl('resource', { subject: subject[0].toUpperCase() + subject.slice(1), points: point }, 'Resource: ');
+}
+
+export function recallUrl(resource: string, title: string) {
+  return suggestUrl('recall', { resource }, `Recall: ${title}`);
 }
 
 /** Who to thank for something a contributor added: {name, github?} as written by pipeline/contribute.py. */

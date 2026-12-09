@@ -60,6 +60,14 @@ export function previewOf(r: Resource): { src: string; drive: boolean } | undefi
 }
 /** The site a link is on, for "on example.com": 'youtube.com', 'savemyexams.com'. */
 export const siteOf = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
+/* Recall questions students wrote for a resource (registry/<subject>/recall.json, keyed by resource id), to check
+   what they took away from it. A flashcard has an answer to reveal; an mcq's `answer` is its right option's index. */
+export type RecallItem = { id: string; q: string; why?: string; issue: number; by?: Credit }
+  & ({ kind: 'card'; a: string } | { kind: 'mcq'; options: string[]; answer: number });
+const RECALL_FILES = import.meta.glob<{ resources: Record<string, RecallItem[]> }>('/registry/*/recall.json', { eager: true, import: 'default' });
+export function recallFor(subject: Subject, resource: string): RecallItem[] {
+  return RECALL_FILES[`/registry/${subject}/recall.json`]?.resources[resource] ?? [];
+}
 /* Everyone credited for an approved suggestion: registry/contributors.json. */
 const CONTRIB_FILES = import.meta.glob<{ contributions: (Credit & { issue: number; kind: string; at: string })[] }>('/registry/contributors.json', { eager: true, import: 'default' });
 export function contributors() {

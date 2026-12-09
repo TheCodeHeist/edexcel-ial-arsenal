@@ -45,7 +45,7 @@ jobs:
 
       - name: Check the suggestion
         run: |
-          kind=$(python3 -c 'import json, os; l = json.loads(os.environ["LABELS"]); print(next((k for k in ("correction", "resource", "mcq-explanation") if k in l), ""))')
+          kind=$(python3 -c 'import json, os; l = json.loads(os.environ["LABELS"]); print(next((k for k in ("correction", "resource", "mcq-explanation", "recall") if k in l), ""))')
           if [ -z "$kind" ]; then echo "not a contribution form"; exit 0; fi
           printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
           python3 pipeline/contribute.py check --kind "$kind" --body "$RUNNER_TEMP/body.md" --issue "$NUMBER" --author "$AUTHOR" > "$RUNNER_TEMP/out.json"
@@ -97,7 +97,7 @@ jobs:
 
       - name: Write the change
         run: |
-          kind=$(python3 -c 'import json, os; l = json.loads(os.environ["LABELS"]); print(next((k for k in ("correction", "resource", "mcq-explanation") if k in l), ""))')
+          kind=$(python3 -c 'import json, os; l = json.loads(os.environ["LABELS"]); print(next((k for k in ("correction", "resource", "mcq-explanation", "recall") if k in l), ""))')
           if [ -z "$kind" ]; then echo "not a contribution form"; exit 1; fi
           printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
           if ! python3 pipeline/contribute.py apply --kind "$kind" --body "$RUNNER_TEMP/body.md" --issue "$NUMBER" --author "$AUTHOR" > "$RUNNER_TEMP/out.json"; then
