@@ -51,6 +51,7 @@ Everything runs in your browser. No sign-ups, no ads, no paywalls, no "unlock pr
 | 🔮 | **[Carbon Alchemy](https://ial-arsenal.thecodeheist.is-a.dev/chemistry/carbon-alchemy/)** | Organic chemistry as a transmutation circle. Combine compounds and reagents to discover reactions, plan synthesis routes, run identification tests and fill in your codex. *(WCH15, WCH16)* |
 | ⏱️ | **[Kinetics Lab](https://ial-arsenal.thecodeheist.is-a.dev/chemistry/kinetics-lab/)** | Rates and equilibria in 3D: Maxwell–Boltzmann, catalysts, measuring rates, orders and half-life, rate-determining steps and SN1/SN2, Le Chatelier, Kc and Kp, and the industrial compromise. Core Practicals 9a, 9b and 10 included. *(WCH12, 14, 16)* |
 | 🧲 | **[Atoms & Bonding Lab](https://ial-arsenal.thecodeheist.is-a.dev/chemistry/atoms-bonding-lab/)** | VSEPR shapes and dipoles, orbital clouds and electron-in-box filling (Cr and Cu exceptions too), ionisation energies, 3D crystal lattices, intermolecular forces and a 3D mass spectrometer. *(WCH11, WCH12)* |
+| 🧪 | **[Acid–Base Lab](https://ial-arsenal.thecodeheist.is-a.dev/chemistry/acid-base-lab/)** | Strong vs weak acids in 3D, Ka and Kw(T) pH calculations, titration curves with half-neutralisation pKa and indicator choice, a 3D burette bench, live ethanoate and blood buffers, and Brønsted–Lowry pairs and salt hydrolysis. *(WCH13, WCH14)* |
 | 🔥 | **[Energetics Lab](https://ial-arsenal.thecodeheist.is-a.dev/chemistry/energetics-lab/)** | Calorimetry with cooling-curve extrapolation, Hess cycles (Core Practical 2), mean bond enthalpies, a 3D Born–Haber staircase, and entropy with ΔG = ΔH − TΔS. *(WCH12, 13, 14)* |
 
 ### ⚡ Physics
@@ -77,13 +78,16 @@ Maths is a full subject here: its own page and unit map (P1–P4, FP1–FP3, M1�
 
 ### 📚 Past papers
 
-A searchable library of real Edexcel IAL past-paper questions, cut out question by question with their mark schemes:
+Real Edexcel IAL past papers for **Physics, Chemistry and Maths** (Pure, Further Pure, Mechanics, Statistics, Decision), about 560 papers from 2019 to June 2026, cut out question by question with their mark schemes. October 2026 questions are up too, ahead of their mark schemes.
 
 - 🗂️ **Browse by paper** or **by topic**: every question tagged to the bit of the spec it tests.
-- 📝 **Build a mock paper** from questions you choose, then download it as a PDF.
+- ✍️ **Solve on the page**: pick A–D, type, write with a pen or attach a photo of your working. MCQs check themselves, and you can mark the rest yourself against the mark scheme or have Kernel mark it, a question or a whole paper at a time. Answers stay in your browser, with a backup file to move them between devices.
+- 💡 **MCQ explanations** *(rolling out)*: after a check, why the key is right and why your pick isn't, plus Ask Kernel to talk it through.
+- 🔍 **Question bank**: search every checked question of a subject with a simple form, or a small SQL-like query (`unit in (WPH14, WPH15) and year >= 2020 and marks >= 3 order by year desc`). The link holds the search, so you can share it.
+- 📝 **Mock papers**: pick a unit, mark total and topics, and get a mock made of real questions in Pearson's mix, with a timer, marking against the mark schemes and a PDF download. A mock is its own link, so friends can sit the same one.
+- 📊 **Insights**: patterns across a unit's papers, including how often each spec point comes up, which ones haven't appeared lately, questions that have been set before, and how papers are made up.
 - 🔗 **Every question links back to its source**, with credit to the archive it came from (see [credits](#-credits--thank-yous)).
 - 🤖 **Ask Kernel** on any question and it reads the question and its mark scheme with you.
-- 📈 **Coverage**: Physics is live, Maths (Pure, Further Pure, Mechanics, Statistics, Decision) is live too, and Chemistry is next.
 
 ### 🤖 Kernel, your AI study buddy *(beta)*
 
@@ -109,7 +113,7 @@ It's in beta, so it can get things wrong. Check its working against the mark sch
 
 ### 🌱 Coming soon™
 
-More labs (Maths especially), revision notes, Chemistry past papers, and hopefully **Biology**, once someone who actually survived it joins in (hint hint 👀).
+More labs (Maths especially), MCQ explanations for every paper with a mark scheme ([#4](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/4)), difficulty ratings on past-paper questions ([#5](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/5)), topic-sorted notes and lectures ([#6](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/6)), and hopefully **Biology**, once someone who actually survived it joins in (hint hint 👀).
 
 ---
 
@@ -142,7 +146,7 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 |---|---|
 | `src/data/` | Tools, subjects, units and palettes. **`tools.ts` lists every tool**, and the cards, subject pages, unit maps and stats all read from it |
 | `src/styles/` | The design system as CSS: `tokens` → `base` → `controls` → `motion`, then `hub.css` (hub pages) or `sim.css` (simulation building blocks) |
-| `src/lib/` | Shared TypeScript: `theme` (palette engine), `motion` (sliding indicators, crossfades, staggers, glint), `perf` + `bloom` (performance settings and lazy 3D bloom), `progress` (revision progress and backup), `chem` (formula formatting), `molecule` (SMILES → SVG), `stats` (statistical tables), `papers/` (registry, crops, mock builder and PDFs), `util`, `persist.svelte` (scores saved to the browser) |
+| `src/lib/` | Shared TypeScript: `theme` (palette engine), `motion` (sliding indicators, crossfades, staggers, glint), `perf` + `bloom` (performance settings and lazy 3D bloom), `progress` (revision progress and backup), `chem` (formula formatting), `molecule` (SMILES → SVG), `stats` (statistical tables), `papers/` (registry, crops, solving and marking, question bank, mock builder and PDFs, insights), `util`, `persist.svelte` (scores saved to the browser) |
 | `src/lib/ai.ts`, `src/lib/kernel/` | Kernel: `ai.ts` talks to Puter or Gemini; `kernel/` holds the chat store, the site-wide tools (`tools.ts`), the live-tool registry labs plug into (`live.ts`) and the Markdown/KaTeX renderer |
 | `src/components/ui/` | Shared Svelte bits: `SimHeader`, `StatusLine`, `ThemePicker`, `PerfPicker`, `CommandPalette`, `DataBooklet`, `MathsTables`, `ProgressModal`, `Seg`, `SubTabs`, `FilterRow`, `SearchInput`, `QuizBox`, `CopyButton`, `Flowchart`, `BottomDrawer` |
 | `src/components/` | Hub components (`ToolCard`, `ToolFinder`, `Art`), the past-paper components in `papers/` and the Kernel chat window in `kernel/` |
