@@ -57,6 +57,7 @@
 .res-why,.res-by{margin:0}
 .res-why{font-size:14px}
 .res-empty{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.res-sub{margin:14px 0 6px;font:600 12px/1.3 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
 /* Watching or previewing a resource on the page (ResourceList.astro). The video overlay is black and white in every
    theme because it sits on a video thumbnail, not on the page. */
 .res-embed{margin:6px 0 2px;max-width:560px;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--rim);background:black}

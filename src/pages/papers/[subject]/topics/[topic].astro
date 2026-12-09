@@ -34,6 +34,8 @@ const topics = topicIndex(s.id);
 const marks = items.reduce((n, x) => n + x.part.marks, 0);
 const papers = new Set(items.map((x) => x.paper.id)).size;
 const resources = resourcesFor(s.id, point.id);
+/* guides and the like that cover this point's whole unit, shown after the point's own resources */
+const unitResources = resourcesFor(s.id, unit).filter((r) => !resources.includes(r));
 const allChecked = items.every((x) => x.part.tagStatus === 'audited' || x.part.tagStatus === 'reviewed');
 
 const kindCounts: Record<string, number> = {};
@@ -67,10 +69,16 @@ const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])]
       <h3 id="res-h">Learn it</h3>
       <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it (opens GitHub)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Suggest a resource</a>
     </div>
-    {resources.length ? (
-      <ResourceList resources={resources} />
-    ) : (
-      <p class="res-empty">No videos or notes here yet. Know one that explains this well? Suggest it, and once it's checked it shows up here for everyone. <a href="/contribute/">How suggesting works</a></p>
+    {resources.length > 0 && <ResourceList resources={resources} />}
+    {unitResources.length > 0 && (
+      <>
+        <h4 class="res-sub">For the whole of {unit}</h4>
+        <ResourceList resources={unitResources} />
+      </>
+    )}
+    {resources.length === 0 && (
+
+      <p class="res-empty">No videos or notes {unitResources.length ? 'on just this point' : 'here'} yet. Know one that explains this well? Suggest it, and once it's checked it shows up here for everyone. <a href="/contribute/">How suggesting works</a></p>
     )}
   </section>
 

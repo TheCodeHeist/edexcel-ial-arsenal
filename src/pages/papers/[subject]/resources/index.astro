@@ -21,10 +21,21 @@ const all = resourcesFor(s.id);
 const units = (list?.units ?? []).map((u) => {
   const groups = u.groups.map((g) => ({ ...g, points: g.points.map((p) => ({ ...p, res: resourcesFor(s.id, p.id), parts: parts.get(p.id)?.length ?? 0 })) }));
   const points = groups.flatMap((g) => g.points);
-  return { ...u, groups, covered: points.filter((p) => p.res.length).length, count: new Set(points.flatMap((p) => p.res.map((r) => r.id))).size,
+  const whole = resourcesFor(s.id, u.code);   // revision guides and the like, tagged with the unit itself
+  return { ...u, groups, whole, covered: points.filter((p) => p.res.length).length,
+           count: new Set([...whole, ...points.flatMap((p) => p.res)].map((r) => r.id)).size,
            gaps: points.filter((p) => !p.res.length) };
 });
 const covered = units.reduce((n, u) => n + u.covered, 0);
+const n = (k: number, word: string) => `${k} ${word}${k === 1 ? '' : 's'}`;
+/* '2 for the whole unit · 5 resources on 3 of 44 spec points', or the empty-unit line */
+function countLine(u: (typeof units)[number]) {
+  if (!u.count) return 'Nothing here yet. Be the first to suggest something.';
+  const total = u.covered + u.gaps.length;
+  const own = u.count - u.whole.length;
+  return [u.whole.length && `${u.whole.length} for the whole unit`,
+          own && `${n(own, 'resource')} on ${u.covered} of ${n(total, 'spec point')}`].filter(Boolean).join(' · ');
+}
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 ---
 <Base
@@ -68,8 +79,14 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
               <header>
                 <span class="code">{u.code}</span>
                 <h3>{u.title}</h3>
-                <p class="res-count">{u.count ? `${u.count} resource${u.count === 1 ? '' : 's'} on ${u.covered} of ${u.covered + u.gaps.length} spec points` : 'Nothing here yet. Be the first to suggest something.'}</p>
+                <p class="res-count">{countLine(u)}</p>
               </header>
+              {u.whole.length > 0 && (
+                <div class="res-group">
+                  <h4>Whole unit</h4>
+                  <section class="res-point"><ResourceList resources={u.whole} /></section>
+                </div>
+              )}
               {u.groups.filter((g) => g.points.some((p) => p.res.length)).map((g) => (
                 <div class="res-group">
                   <h4>{g.id} {g.title}</h4>

@@ -196,9 +196,16 @@ def topic_index(subject):
     return {p["id"]: p for u in data["units"] for g in u["groups"] for p in g["points"]}
 
 
-def parse_points(subject, text, what):
+def parse_points(subject, text, what, units=False):
+    """Spec point ids from a form field. With `units`, a unit code (WPH14) is allowed too, for something that covers
+    a whole unit, such as a revision guide."""
     index = topic_index(subject)
+    if units:
+        data = json.loads((REG / subject / "topics.json").read_text())
+        index |= {u["code"]: {"short": f"the whole of {u['code']} {u['title']}"} for u in data["units"]}
     ids = [x.strip().rstrip(".") for x in re.split(r"[,;\s]+", text or "") if x.strip().rstrip(".")]
+    if units:
+        ids = [i.upper() if re.fullmatch(r"w[a-z]{2}\d{2}", i, re.I) else i for i in ids]
     if not ids:
         raise Invalid(f"**{what}** is empty: give the spec point numbers, separated by commas.")
     if len(ids) > 6:
@@ -206,7 +213,8 @@ def parse_points(subject, text, what):
     bad = [i for i in ids if i not in index]
     if bad:
         raise Invalid(f"**{what}**: {', '.join(f'`{b}`' for b in bad)} isn't a {SUBJECTS[subject]} spec point. "
-                      f"The numbers are on the Topics page: {SITE}/papers/{subject}/topics/")
+                      f"The numbers are on the Topics page: {SITE}/papers/{subject}/topics/"
+                      + (" For a whole unit, give its code, like `WPH14`." if units else ""))
     return list(dict.fromkeys(ids)), index
 
 
@@ -329,7 +337,7 @@ def plan_resource(form, issue, author):
     subject = (form.get("subject") or "").strip().lower()
     if subject not in SUBJECTS:
         raise Invalid("**Subject** should be Physics, Chemistry or Maths.")
-    ids, index = parse_points(subject, form.get("points"), "Spec points")
+    ids, index = parse_points(subject, form.get("points"), "Spec points", units=True)
     url = (form.get("url") or "").strip()
     u = urlparse(url)
     if u.scheme not in ("http", "https") or not u.netloc or len(url) > 500 or re.search(r"\s", url):

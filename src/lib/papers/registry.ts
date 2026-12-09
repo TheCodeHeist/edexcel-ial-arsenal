@@ -13,7 +13,8 @@ export function mcqWhy(p: Paper, label: string): McqWhy | undefined {
   return WHY_FILES[`/registry/${p.subject}/mcq-why/${p.id}.json`]?.parts[label];
 }
 /* Community resources (videos, notes…) for spec points: registry/<subject>/resources.json, added from approved
-   suggestions by pipeline/contribute.py. */
+   suggestions by pipeline/contribute.py. `points` holds spec point ids, or a unit code (WPH14) for something that
+   covers a whole unit, such as a revision guide: resourcesFor(subject, 'WPH14') finds those. */
 export interface Resource {
   id: string; title: string; url: string; type: 'video' | 'lecture' | 'notes' | 'examples' | 'interactive' | 'other';
   creator: string; points: string[]; time?: string; why: string; issue: number; added: string; by?: Credit;
