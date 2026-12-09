@@ -42,6 +42,11 @@ const people = [...rows.reduce((m, c) => {
         <span>A video, lecture, notes or worked examples that explain a spec point well. We link to the original, so its creator gets the credit.</span>
         <small>On a topic page: <em>Suggest a resource</em></small>
       </a>
+      <a class="contrib-card" href={suggestUrl('recall')} target="_blank" rel="noopener">
+        <b>Write recall questions</b>
+        <span>A few quick questions, flashcards or multiple choice, that help others check what they took away from a video or notes on the site.</span>
+        <small>Under a resource: <em>Add questions to check yourself</em></small>
+      </a>
       <a class="contrib-card" href={suggestUrl('feedback')} target="_blank" rel="noopener">
         <b>Feedback, bugs and ideas</b>
         <span>Something broken or confusing, or something you'd like the site to do.</span>
