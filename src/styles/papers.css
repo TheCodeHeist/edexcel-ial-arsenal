@@ -57,6 +57,32 @@
 .res-why,.res-by{margin:0}
 .res-why{font-size:14px}
 .res-empty{margin:8px 0 0;font-size:14px;color:var(--muted)}
+/* A subject's Resources page: units jump strip, resourced spec points, and the gaps still to fill */
+.res-jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.res-jump .chip{text-decoration:none;color:inherit}
+.res-jump .chip small{font-weight:600;color:var(--muted)}
+.res-jump .chip:hover{background:var(--accent-soft);color:var(--accent)}
+.res-unit{scroll-margin-top:80px}
+.res-unit.full{grid-column:1/-1}
+.res-group h4{font:600 12px/1.3 var(--f-mono);letter-spacing:.04em;color:var(--muted);margin:12px 0 4px}
+.res-point .pid{flex:none;min-width:3.2em;font:600 11px/1.3 var(--f-mono);color:var(--muted)}
+.res-count{margin:-4px 0 4px;font-size:13px;color:var(--muted)}
+.res-point{padding:8px 6px 10px;border-top:1px solid var(--rim);scroll-margin-top:80px}
+.res-point:first-of-type{border-top:0}
+.res-point-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.res-point-h h5{margin:0;font-size:14px}
+.res-practice{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none}
+.res-practice:hover{text-decoration:underline}
+.res-point .res-list{margin-top:0}
+.res-gaps{margin-top:12px;font-size:13.5px}
+.res-gaps summary{cursor:pointer;color:var(--muted);font-weight:600;padding:4px 0}
+.res-gaps ul{list-style:none;margin:4px 0 0;padding:0}
+.res-gaps li{display:flex;align-items:baseline;gap:8px;padding:4px 6px;border-radius:var(--r-sm)}
+.res-gaps li:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.res-gaps .pid{flex:none;min-width:3.2em;font:600 11px/1.3 var(--f-mono);color:var(--muted)}
+.res-gap-name{flex:1;min-width:0}
+.res-gaps li a{flex:none;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none}
+.res-gaps li a:hover{text-decoration:underline}
 .qcard .part+.part{margin-top:4px}
 .seen-badge{font:700 11.5px/1 var(--f-mono);padding:4px 7px;border-radius:6px;white-space:nowrap;color:var(--ink);
   background:color-mix(in srgb,var(--amph) 26%,transparent);cursor:help}

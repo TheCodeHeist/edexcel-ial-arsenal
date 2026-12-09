@@ -46,4 +46,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   papers reuse whole questions from 2020–22.
 - **MCQ explanations are for students, not examiners:** very short, plain sentences, a reason for every wrong
   letter, no "accept/allow/ECF". Drafted by AI, checked by a second blind pass, unresolved ones go to a person.
+- **Resources are links, never copies, and never chosen by an agent.** Every entry links to the original and
+  credits its maker; it gets in only through a reviewed suggestion. Kernel may recommend only what
+  `find_resources` returns. The weekly link check (`check_links.py`) opens an issue but never deletes an entry,
+  because a site that is down today may be back tomorrow. YouTube is checked through oEmbed, since a removed
+  video's page still answers 200.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.

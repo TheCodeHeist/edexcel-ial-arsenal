@@ -1,0 +1,42 @@
+# Weekly check of the community resource links (pipeline/check_links.py). Keeps one issue, labelled
+# `dead-links`, listing what is broken; closes it once a run comes back clean. It never edits the registry:
+# a person decides whether to fix a link or remove it.
+
+name: Resource links
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  REPO: ${{ github.repository }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links and update the issue
+        run: |
+          set +e
+          python3 pipeline/check_links.py --markdown > report.md
+          dead=$?
+          set -e
+          cat report.md
+          gh label create dead-links --repo "$REPO" --color B60205 --description "A community resource link is broken" 2>/dev/null || true
+          open=$(gh issue list --repo "$REPO" --label dead-links --state open --json number --jq '.[0].number // empty')
+          if [ "$dead" = 1 ]; then
+            if [ -n "$open" ]; then
+              gh issue edit "$open" --repo "$REPO" --body-file report.md
+            else
+              gh issue create --repo "$REPO" --title "Dead resource links" --label dead-links --body-file report.md
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --repo "$REPO" --comment "All resource links work again."
+          fi

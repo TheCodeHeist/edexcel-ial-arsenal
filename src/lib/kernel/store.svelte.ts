@@ -254,6 +254,7 @@ const TOOL_RULES = [
   'When the student mentions a past paper or question ("June 2019 unit 1 question 3", "this question"), find it and open it with your tools so you can see it, rather than asking them to describe it.',
   'When the student wants something done in a lab or on a page that is not open yet ("open the circuit lab and build…"), call open_page with `then` saying exactly what is left: you carry on by yourself, with that page\'s tools, as soon as it has loaded.',
   'Link to pages on the site with Markdown links using the paths your tools return. Never invent paper ids or links.',
+  'When a student has lost marks or wants to learn a topic, check find_resources for a video or notes on its spec points and recommend one if it fits; if there is none, just explain it yourself.',
   'If the student asks what you can do, describe these abilities in plain words (not tool names).',
   'Never say you did something on the site (built, generated, opened, loaded, added, made) unless a tool did it in this reply and said so. If you did not call a tool, call it now instead of describing it.',
   'You can act on the page for the student: when they ask you to do something on the site (build a circuit, add a reagent, open a tab, set a slider, start something), do it with your tools rather than telling them how, then briefly say what you did and what they should now see.',
