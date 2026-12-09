@@ -35,6 +35,7 @@ def sandbox():
             (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(src, tmp / rel)
     contribute.REG = tmp / "registry"
+    contribute.PREVIEW = lambda url: "framed" in url       # no network in tests
     reviews.ROOT = tmp
     return tmp
 
@@ -138,6 +139,21 @@ def test_resource():
     r = data["resources"][0]
     assert r["points"] == ["28"] and r["time"] == "2:15" and r["by"] == {"name": "Ria b"} and r["id"] == "r9"
     assert not contribute.check("resource", b, 10, "ria")["ok"]              # already on the site
+    # a PDF is checked for previews once, when suggested
+    pdf = {**fields, "Link": "https://example.org/framed/notes.pdf", "Type": "Notes or revision sheet", "Start at": ""}
+    assert "can be previewed" in contribute.check("resource", body(pdf), 12, "ria")["comment"]
+    contribute.apply("resource", body(pdf), 12, "ria")
+    no = {**pdf, "Link": "https://example.org/blocked/notes.pdf"}
+    assert "link only" in contribute.check("resource", body(no), 13, "ria")["comment"]
+    contribute.apply("resource", body(no), 13, "ria")
+    # a whole-unit resource, such as a revision guide, takes unit codes; a part's topics never do
+    guide = {**pdf, "Link": "https://example.org/guide.pdf", "Spec points": "wph14, WPH15"}
+    c = contribute.check("resource", body(guide), 14, "ria")
+    assert c["ok"] and "the whole of WPH14" in c["comment"], c
+    contribute.apply("resource", body(guide), 14, "ria")
+    rs = {r["id"]: r for r in json.loads((tmp / "registry/physics/resources.json").read_text())["resources"]}
+    assert rs["r14"]["points"] == ["WPH14", "WPH15"]
+    assert rs["r12"]["preview"] is True and "preview" not in rs["r13"] and "preview" not in rs["r9"]
     for k, v in [("Link", "javascript:alert(1)"), ("Start at", "soon"), ("Checks", "- [ ] no"), ("Subject", "biology")]:
         assert not contribute.check("resource", body({**fields, k: v, "Link": fields["Link"] + "x" if k != "Link" else v}))["ok"], k
 

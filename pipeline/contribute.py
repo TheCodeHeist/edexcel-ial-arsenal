@@ -33,6 +33,8 @@ import argparse
 import json
 import re
 import sys
+import urllib.error
+import urllib.request
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
@@ -194,9 +196,16 @@ def topic_index(subject):
     return {p["id"]: p for u in data["units"] for g in u["groups"] for p in g["points"]}
 
 
-def parse_points(subject, text, what):
+def parse_points(subject, text, what, units=False):
+    """Spec point ids from a form field. With `units`, a unit code (WPH14) is allowed too, for something that covers
+    a whole unit, such as a revision guide."""
     index = topic_index(subject)
+    if units:
+        data = json.loads((REG / subject / "topics.json").read_text())
+        index |= {u["code"]: {"short": f"the whole of {u['code']} {u['title']}"} for u in data["units"]}
     ids = [x.strip().rstrip(".") for x in re.split(r"[,;\s]+", text or "") if x.strip().rstrip(".")]
+    if units:
+        ids = [i.upper() if re.fullmatch(r"w[a-z]{2}\d{2}", i, re.I) else i for i in ids]
     if not ids:
         raise Invalid(f"**{what}** is empty: give the spec point numbers, separated by commas.")
     if len(ids) > 6:
@@ -204,12 +213,43 @@ def parse_points(subject, text, what):
     bad = [i for i in ids if i not in index]
     if bad:
         raise Invalid(f"**{what}**: {', '.join(f'`{b}`' for b in bad)} isn't a {SUBJECTS[subject]} spec point. "
-                      f"The numbers are on the Topics page: {SITE}/papers/{subject}/topics/")
+                      f"The numbers are on the Topics page: {SITE}/papers/{subject}/topics/"
+                      + (" For a whole unit, give its code, like `WPH14`." if units else ""))
     return list(dict.fromkeys(ids)), index
 
 
 def page_link(paper, q=None):
     return f"{SITE}/papers/{paper['subject']}/{paper['id'].lower()}/" + (f"#q{q['number']}" if q else "")
+
+
+def pdf_preview(url):
+    """Can a PDF link be shown in a frame on the site? True, False, or None if we couldn't tell.
+
+    The site offers "Preview here" only for PDFs whose server allows other sites to frame them: many (Pearson's
+    among them) send X-Frame-Options or a CSP frame-ancestors rule, or force a download, and then a frame shows only
+    an error. So it's checked once, when the resource is suggested, and stored as `preview: true` on the entry."""
+    for method, headers in (("HEAD", {}), ("GET", {"Range": "bytes=0-0"})):
+        req = urllib.request.Request(url, method=method, headers={"User-Agent": "Mozilla/5.0 (ial-arsenal bot)", **headers})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                h = r.headers
+                break
+        except urllib.error.HTTPError as e:
+            if method == "GET" or e.code not in (403, 405, 501):
+                return None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            return None
+    if "pdf" not in (h.get("Content-Type") or "").lower():
+        return False
+    if h.get("X-Frame-Options") or (h.get("Content-Disposition") or "").lower().startswith("attachment"):
+        return False
+    m = re.search(r"frame-ancestors([^;]*)", h.get("Content-Security-Policy") or "", re.I)
+    if m and "*" not in m.group(1).split() and urlparse(SITE).netloc not in m.group(1):
+        return False
+    return True
+
+
+PREVIEW = pdf_preview       # replaced in the tests, which never touch the network
 
 
 def write_json(f, data, **kw):
@@ -297,7 +337,7 @@ def plan_resource(form, issue, author):
     subject = (form.get("subject") or "").strip().lower()
     if subject not in SUBJECTS:
         raise Invalid("**Subject** should be Physics, Chemistry or Maths.")
-    ids, index = parse_points(subject, form.get("points"), "Spec points")
+    ids, index = parse_points(subject, form.get("points"), "Spec points", units=True)
     url = (form.get("url") or "").strip()
     u = urlparse(url)
     if u.scheme not in ("http", "https") or not u.netloc or len(url) > 500 or re.search(r"\s", url):
@@ -319,12 +359,16 @@ def plan_resource(form, issue, author):
     if any(r["url"].rstrip("/") == url.rstrip("/") for r in data["resources"]):
         raise Invalid("That link is already on the site.")
     credit = credit_of(form, author)
+    preview = PREVIEW(url) if u.path.lower().endswith(".pdf") else None
     entry = {"id": f"r{issue}", "title": title, "url": url, "type": rtype, "creator": creator, "points": ids,
-             **({"time": time} if time else {}), "why": why, "issue": issue, "added": date.today().isoformat(),
-             **({"by": credit} if credit else {})}
+             **({"time": time} if time else {}), "why": why, **({"preview": True} if preview else {}),
+             "issue": issue, "added": date.today().isoformat(), **({"by": credit} if credit else {})}
     summary = [f"**{title}** ({rtype}) by {creator}{f', from {time}' if time else ''}: <{url}>",
                "On: " + ", ".join(f"`{t}` {index[t]['short']}" for t in ids),
                f"Why it's good: {why}"]
+    if preview is not None:
+        summary.append("This PDF can be previewed on the site." if preview else
+                       "Its site doesn't allow previews on other sites, so it will show as a link only.")
 
     def do():
         data["resources"].append(entry)

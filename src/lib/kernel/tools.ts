@@ -217,6 +217,8 @@ export const TOOLS: Tool[] = [
           if (q.filter((w) => hay.some((h) => hit(w, h))).length >= Math.min(2, q.length)) ids.add(t.id);
         }
       }
+      // a guide for a point's whole unit helps with that point too: resources tagged with a unit code count
+      for (const t of idx.topics) if (ids.has(t.id) && (!subject || t.subject === subject)) ids.add(t.unit);
       const name = (sub: string, id: string) => idx.topics.find((t) => t.subject === sub && t.id === id);
       const found = (idx.resources ?? [])
         .filter((r) => (!subject || r.subject === subject) && (ids.size ? r.points.some((p) => ids.has(p)) : q.some((w) => words(`${r.title} ${r.why}`).some((h) => hit(w, h)))))
@@ -225,7 +227,7 @@ export const TOOLS: Tool[] = [
       const pages = subject ? `/papers/${subject}/resources/` : '/papers/physics/resources/, /papers/chemistry/resources/ or /papers/maths/resources/';
       if (!found.length) return { text: `The site has no checked resources for that yet (they are suggested by students, and the list is still growing). Say so plainly and explain it yourself instead; do not make up a video or link. The student can suggest one, or browse ${pages}.` };
       return {
-        text: found.map((r) => `- ${r.title} (${r.type} by ${r.creator}${r.time ? `, from ${r.time}` : ''}): ${r.href}\n  on: ${r.points.map((p) => { const t = name(r.subject, p); return t ? `${t.short} (spec ${p})` : `spec ${p}`; }).join(', ')}\n  why it's good: ${r.why}`).join('\n') +
+        text: found.map((r) => `- ${r.title} (${r.type} by ${r.creator}${r.time ? `, from ${r.time}` : ''}): ${r.href}\n  on: ${r.points.map((p) => { const t = name(r.subject, p); return t ? `${t.short} (spec ${p})` : /^W[A-Z]{2}\d{2}$/.test(p) ? `the whole of unit ${p}` : `spec ${p}`; }).join(', ')}\n  why it's good: ${r.why}`).join('\n') +
           `\nThese open on other sites: link them as they are. All ${found[0].subject} resources: /papers/${found[0].subject}/resources/`,
       };
     },
