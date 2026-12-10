@@ -295,3 +295,8 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 .linkish:hover{text-decoration:underline}
 .qcard[hidden],.q-jump-pill[hidden]{display:none !important}
 @media print { .type-filter { display: none !important; } }
+
+/* Biology Unit 5: the pre-released scientific article, folded above its question (ArticlePanel.svelte) */
+.ms.article{margin:0 0 10px;border-top:0;padding-top:0}
+.ms.article img.crop{margin-top:8px}
+.article-note{margin:4px 0 0;font-size:13.5px;color:var(--muted)}

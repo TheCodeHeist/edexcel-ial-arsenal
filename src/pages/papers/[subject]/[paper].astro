@@ -14,6 +14,7 @@ import TypeFilter from '../../../components/papers/TypeFilter.astro';
 import PaperExplorer from '../../../components/papers/PaperExplorer.svelte';
 import PartAnswer from '../../../components/papers/PartAnswer.svelte';
 import SolveBar from '../../../components/papers/SolveBar.svelte';
+import ArticlePanel from '../../../components/papers/ArticlePanel.svelte';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
@@ -151,6 +152,7 @@ let order = 0;
         ); })()}
         {isPublished(q) ? (
           <>
+            {q.article && <ArticlePanel pages={q.article} number={q.number} />}
             {q.stem.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt="" />)}
             {q.parts.map((part, i) => (
               <div class="part">

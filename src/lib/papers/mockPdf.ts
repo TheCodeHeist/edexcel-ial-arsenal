@@ -300,7 +300,7 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
   doc.setTitle(meta.name ?? `${meta.unit} mock paper`);
   doc.setCreator('Edexcel IAL Arsenal');
   const f = await fonts(doc);
-  const crops = questions.flatMap((q) => [...q.stem, ...q.parts.flatMap((p) => [...(p.intro ?? []), ...p.qp])]);
+  const crops = questions.flatMap((q) => [...(q.article ?? []), ...q.stem, ...q.parts.flatMap((p) => [...(p.intro ?? []), ...p.qp])]);
   const imgs = await loadAll(crops, progress);
   const total = questions.reduce((n, q) => n + q.marks, 0);
   const w = new Writer(doc, f);
@@ -361,6 +361,14 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
   w.newPage();
   for (const [i, q] of questions.entries()) {
     const n = i + 1;
+    if (q.article?.length) {
+      // Biology Unit 5: the scientific article, whole pages, just before the question about it (in the exam it
+      // is a separate booklet; here it is printed in the paper so nothing goes missing)
+      w.newPage();
+      w.text(`Scientific article for use with Question ${n}`, M.left, 12, f.bold); w.y += 18;
+      for (const c of q.article) await w.image(imgs.get(c.src)!);
+      w.newPage();
+    }
     const star = q.parts.some((p) => p.kind === 'extended') ? '*' : '';
     if (meta.layout !== 'maths') {
       w.need(90);

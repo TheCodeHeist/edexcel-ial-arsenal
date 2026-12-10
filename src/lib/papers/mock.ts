@@ -31,6 +31,7 @@ export interface MockQuestion {
   parts: MockPart[];
   note?: string;            // a note for students (registry/<subject>/notes.json)
   msNotes?: MockCrop[];     // Maths: the mark scheme's notes for examiners
+  article?: MockCrop[];     // Biology Unit 5: the pre-released scientific article this question is about
   /** its paper's mark scheme isn't out yet: in the pool for the question bank's pictures, never picked for a mock */
   noMs?: true;
 }
@@ -88,6 +89,7 @@ export function toMockQuestion(p: Paper, q: Question, source: string, note?: str
     })),
     ...(note ? { note } : {}),
     ...(q.msNotes?.length ? { msNotes: q.msNotes.map(crop) } : {}),
+    ...(q.article?.length ? { article: q.article.map(crop) } : {}),
   };
 }
 

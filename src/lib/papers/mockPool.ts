@@ -1,7 +1,7 @@
 /* Build-time only (it reads the whole registry): a unit's mock-paper pool. The browser gets it as JSON. */
 import { papersForUnit, isPublished, seriesName, questionNote, hasMarkScheme } from './registry';
 import { isMcq, toMockQuestion, type MockPool } from './mock';
-import type { Subject } from './types';
+import type { Question, Subject } from './types';
 
 /** The commonest value: a unit's paper length and timing, ignoring the odd paper with none recorded. */
 function mode(xs: number[]): number {
@@ -16,7 +16,10 @@ export function pool(subject: Subject, unit: string, withNoMs = false): MockPool
   // flagged `noMs` so pick() passes them over; the mock's timing and mix still come from marked papers only.
   const all = papersForUnit(subject, unit);
   const papers = all.filter(hasMarkScheme);
-  const questions = (withNoMs ? all : papers).flatMap((p) => p.questions.filter(isPublished).map((q) => ({
+  // a question about a scientific article this copy of the paper lacks can't be answered: it stays on its paper's
+  // page, which says so, but out of mocks and the question bank
+  const answerable = (q: Question) => !(q.article && q.article.length === 0);
+  const questions = (withNoMs ? all : papers).flatMap((p) => p.questions.filter((q) => isPublished(q) && answerable(q)).map((q) => ({
     ...toMockQuestion(p, q, `${p.unit} ${seriesName(p, true)}`, questionNote(p, q)),
     ...(hasMarkScheme(p) ? {} : { noMs: true as const }) })));
   const marked = questions.filter((q) => !q.noMs);
