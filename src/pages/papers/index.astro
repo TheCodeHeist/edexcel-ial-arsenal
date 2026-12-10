@@ -10,6 +10,9 @@ const subjects = PAPER_SUBJECTS.map((s) => {
   return { s, papers: papers.length, questions: papers.reduce((n, p) => n + p.questions.filter(isPublished).length, 0),
            topics: partsByTopic(s.id).size };
 });
+// Biology isn't a paper subject yet, but students asked for it: say it's coming. This card goes away by itself once
+// Biology joins PAPER_SUBJECTS with its own card.
+const biologyComing = !PAPER_SUBJECTS.some((s) => s.id === ('biology' as string));
 const totalPapers = subjects.reduce((n, x) => n + x.papers, 0);
 const totalQuestions = subjects.reduce((n, x) => n + x.questions, 0);
 ---
@@ -56,6 +59,13 @@ const totalQuestions = subjects.reduce((n, x) => n + x.questions, 0);
           )}
         </article>
       ))}
+      {biologyComing && (
+        <article class="glass paper-subject rise" style={`--hue:var(--acidbase);--i:${subjects.length}`}>
+          <h3>Biology</h3>
+          <p>Units WBI11 – WBI16.</p>
+          <p class="count">Thanks for your interest in Biology! You asked for these papers, so we're splitting them into questions and checking them now. They'll be here soon. <a href="https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/18">Follow it on GitHub</a>.</p>
+        </article>
+      )}
     </div>
   </section>
 </Base>
