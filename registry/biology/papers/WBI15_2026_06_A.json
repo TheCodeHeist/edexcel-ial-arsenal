@@ -47,7 +47,8 @@
     {
      "label": "1(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -79,7 +80,8 @@
       }
      ],
      "text": "1 (a) (i) Which neurotransmitter is released from these neurones? (1) A acetylcholine B dopamine C nicotine D serotonin",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(ii)",
@@ -121,7 +123,8 @@
     {
      "label": "1(b)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -167,12 +170,14 @@
       }
      ],
      "text": "1 (b) (i) Which of the following uses X-rays to identify structures in the brain? (1) A computed tomography (CT) B functional magnetic resonance imaging (fMRI) C magnetic resonance imaging (MRI) D positron emission tomography (PET)",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -218,7 +223,8 @@
       }
      ],
      "text": "1 (b) (ii) Which of the following pairs of scanning techniques can be used to detect active areas of the brain? (1) A CT and fMRI B fMRI and MRI C fMRI and PET D MRI and PET",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(c)",
@@ -258,12 +264,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a)(i): text after the marks",
-    "1(b)(i): text after the marks",
-    "1(b)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2026_06_A_q2",
@@ -287,7 +288,8 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -333,12 +335,14 @@
       }
      ],
      "text": "2 (a) (i) In type I of this syndrome, individuals have severe problems with balance at birth. Which part of the brain is involved in balance? (1) A cerebellum B hypothalamus C medulla oblongata D pituitary gland",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -384,7 +388,8 @@
       }
      ],
      "text": "2 (a) (ii) In type II of this syndrome, neurones are unable to transmit impulses from the ear to the brain. Which part of the reflex arc transmits impulses from the ear to the brain? (1) A motor neurone B receptor C relay neurone D sensory neurone",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(iii)",
@@ -512,11 +517,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(a)(i): text after the marks",
-    "2(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2026_06_A_q3",
@@ -540,7 +541,8 @@
     {
      "label": "3(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -572,7 +574,8 @@
       }
      ],
      "text": "3 (a) Humans usually maintain a core body temperature between 36.5 °C and 37.5 °C. Which term describes the process that maintains a constant core body temperature? (1) A habituation B homeostasis C osmoregulation D positive feedback",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)",
@@ -686,10 +689,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "3(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2026_06_A_q4",
@@ -948,7 +948,8 @@
     {
      "label": "5(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -980,7 +981,8 @@
       }
      ],
      "text": "5 (a) The diagram shows an ECG trace. R T P Q S Which part of the ECG trace corresponds to the delay at the atrioventricular node (AVN)? (1) A P B P to Q C R to S D T",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)",
@@ -1022,7 +1024,8 @@
     {
      "label": "5(c)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1068,7 +1071,8 @@
       }
      ],
      "text": "5 (c) (i) Which of the following is the correct ratio for footballers with normal rhythm to those with bradycardia? (1) A 0.35 : 1 B 0.54 : 1 C 0.65 : 1 D 1.84 : 1",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(c)(ii)",
@@ -1173,11 +1177,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(a): text after the marks",
-    "5(c)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2026_06_A_q6",
@@ -1398,7 +1398,8 @@
     {
      "label": "7(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1430,7 +1431,8 @@
       }
      ],
      "text": "7 (a) (i) Which of the following is the process that removes urea from the glomerulus? (1) A active transport B diffusion C ornithine cycle D ultrafiltration",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(a)(ii)",
@@ -1646,10 +1648,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "7(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2026_06_A_q8",
@@ -1967,7 +1966,69 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "pending",
+   "article": [
+    {
+     "src": "biology/WBI15_2026_06_A/article_1.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 21,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_06_A/article_2.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 22,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_06_A/article_3.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 23,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_06_A/article_4.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 24,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_06_A/article_5.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 25,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    }
+   ]
   }
  ]
 }

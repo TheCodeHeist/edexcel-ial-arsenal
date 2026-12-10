@@ -420,7 +420,8 @@
     {
      "label": "3(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -466,7 +467,8 @@
       }
      ],
      "text": "(i) Which row of the table identifies neurones J, K and L? (1) Neurone J Neurone K Neurone L A motor relay sensory B motor sensory relay C relay sensory motor D sensory motor relay",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(a)(ii)",
@@ -522,7 +524,8 @@
     {
      "label": "3(a)(iii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -568,12 +571,14 @@
       }
      ],
      "text": "(iii) Which region in the diagram is the grey matter? (1) A region P B region Q C region R D region S",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -619,12 +624,14 @@
       }
      ],
      "text": "(i) Which ion channels open in this membrane when a nerve impulse arrives? (1) A calcium ion channels B chloride ion channels C sodium ion channels D potassium ion channels",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -670,7 +677,8 @@
       }
      ],
      "text": "(ii) Which pair are neurotransmitters? (1) A acetylcholine and guanine B adrenaline and acetylcholine C galactose and adrenaline D guanine and galactose",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(c)",
@@ -710,13 +718,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "3(a)(i): text after the marks",
-    "3(a)(iii): text after the marks",
-    "3(b)(i): text after the marks",
-    "3(b)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2026_01_A_q4",
@@ -791,7 +793,8 @@
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -837,7 +840,8 @@
       }
      ],
      "text": "(ii) Which row of the table shows where the filtration and reabsorption of glucose occurs? (1) Filtration of Reabsorption of glucose glucose A K J B K L C L K D L M",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(i)",
@@ -993,10 +997,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2026_01_A_q5",
@@ -1230,7 +1231,8 @@
     {
      "label": "6(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1262,7 +1264,8 @@
       }
      ],
      "text": "(a) Cardiac output (CO) can be calculated using heart rate (HR) and stroke volume (SV). Which equation shows how cardiac output can be calculated? (1) A CO = HR ÷ SV B CO = SV ÷ HR C CO = SV × HR D CO = SV – HR",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)(i)",
@@ -1404,10 +1407,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "6(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2026_01_A_q7",
@@ -1539,7 +1539,8 @@
     {
      "label": "8(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1571,7 +1572,8 @@
       }
      ],
      "text": "(a) Which of the following statements are correct? 1. Slow twitch muscle fibres store more myoglobin than fast twitch muscle fibres. 2. Slow twitch muscle fibres have fewer mitochondria than fast twitch muscle fibres. 3. Slow twitch muscle fibres fatigue faster than fast twitch muscle fibres. (1) A Statement 1 only B Statement 2 only C Statements 1 and 3 only D Statements 1, 2 and 3",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "8(b)",
@@ -1866,10 +1868,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "8(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2026_01_A_q9",
@@ -2187,7 +2186,93 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "pending",
+   "article": [
+    {
+     "src": "biology/WBI15_2026_01_A/article_1.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 22,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_01_A/article_2.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 23,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_01_A/article_3.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 24,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_01_A/article_4.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 25,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_01_A/article_5.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 26,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_01_A/article_6.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 27,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    },
+    {
+     "src": "biology/WBI15_2026_01_A/article_7.webp",
+     "w": 1122,
+     "h": 1637,
+     "region": {
+      "page": 28,
+      "x0": 28.0,
+      "y0": 24.4,
+      "x1": 567.0,
+      "y1": 818.4
+     }
+    }
+   ]
   }
  ]
 }

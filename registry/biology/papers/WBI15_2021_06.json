@@ -120,7 +120,8 @@
     {
      "label": "1(c)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -166,7 +167,8 @@
       }
      ],
      "text": "(i) Which reaction releases energy from ATP? (1) A the conversion of ADP to ATP B the phosphorylation of ADP C the hydrolysis of ATP D the removal of adenosine molecules from ATP",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(c)(ii)",
@@ -311,8 +313,8 @@
    "check": "pending",
    "risks": [
     "1(a): text after the marks",
-    "1(c)(i): text after the marks",
-    "1(b): mark scheme pairing by fallback (the mark scheme calls it 1(b)(i))"
+    "1(b): mark scheme pairing by fallback (the mark scheme calls it 1(b)(i))",
+    "1(c)(i): MCQ key read from a lone letter"
    ]
   },
   {
@@ -337,7 +339,8 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -383,12 +386,14 @@
       }
      ],
      "text": "(i) Which component of the nervous system continues a reflex arc immediately after the receptor has been stimulated by the stimulus? (1) A motor neurone B relay neurone C Schwann cell D sensory neurone",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -434,7 +439,8 @@
       }
      ],
      "text": "(ii) Which pathway shows a reflex arc? (1) A muscle receptor brain B muscle spinal cord brain C receptor spinal cord muscle D spinal cord brain muscle",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)(i)",
@@ -592,8 +598,8 @@
    ],
    "check": "pending",
    "risks": [
-    "2(a)(i): text after the marks",
-    "2(a)(ii): text after the marks"
+    "2(a)(i): MCQ key read from a lone letter",
+    "2(a)(ii): MCQ key read from a lone letter"
    ]
   },
   {
@@ -751,7 +757,8 @@
     {
      "label": "4(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -783,7 +790,8 @@
       }
      ],
      "text": "(a) Antidiuretic hormone (ADH) is required for homeostasis. How many of these parts of the kidney respond to ADH? • Bowman’s capsule • collecting duct • loop of Henle • proximal tubule (1) A 1 B 2 C 3 D 4",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(i)",
@@ -1066,7 +1074,7 @@
    ],
    "check": "pending",
    "risks": [
-    "4(a): text after the marks"
+    "4(a): MCQ key read from a lone letter"
    ]
   },
   {
@@ -1078,7 +1086,8 @@
     {
      "label": "5(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1124,12 +1133,14 @@
       }
      ],
      "text": "(i) What is the name of this effect? (1) A absorption B adaptation C habituation D sensitivity",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1175,7 +1186,8 @@
       }
      ],
      "text": "(ii) Why is it an advantage for the leech to respond in this way? (1) A it filters out what is important and what is not important to react to B it enables the animal to react more quickly to the stimulus C it keeps the habitat of the animal protected D it helps the animal find food more easily",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)(i)",
@@ -1231,7 +1243,8 @@
     {
      "label": "5(b)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1277,15 +1290,11 @@
       }
      ],
      "text": "(ii) Which statistical test would be used to analyse the effect of the increase in the number of predator encounters on the percentage of crabs running home? (1) A correlation coefficient B Hardy-Weinberg C index of diversity D Student’s t-test",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(a)(i): text after the marks",
-    "5(a)(ii): text after the marks",
-    "5(b)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI15_2021_06_q6",
@@ -1309,7 +1318,8 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1355,12 +1365,14 @@
       }
      ],
      "text": "(i) Which one of the following statements is correct? (1) A Q is the sinoatrial node (SAN) and R is the atrioventricular node (AVN) B Q is the sinoatrial node (SAN) and P is the atrioventricular node (AVN) C Q is the bundle of His and R is the sinoatrial node (SAN) D R is the sinoatrial node (SAN) and P is the Purkinje fibres",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1406,7 +1418,8 @@
       }
      ],
      "text": "(ii) The electrical impulse that initiates the cardiac cycle begins without the need for a nerve impulse. What is the term for this process? (1) A diastole B myogenic C polarisation D systole",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)(i)",
@@ -1627,9 +1640,9 @@
    ],
    "check": "pending",
    "risks": [
-    "6(a)(i): text after the marks",
-    "6(a)(ii): text after the marks",
-    "6(b)(iv): runs across pages"
+    "6(b)(iv): runs across pages",
+    "6(a)(i): MCQ key read from a lone letter",
+    "6(a)(ii): MCQ key read from a lone letter"
    ]
   },
   {
@@ -2111,7 +2124,57 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "pending",
+   "article": [
+    {
+     "src": "biology/WBI15_2021_06/article_1.webp",
+     "w": 1122,
+     "h": 1644,
+     "region": {
+      "page": 34,
+      "x0": 56.4,
+      "y0": 52.8,
+      "x1": 595.3,
+      "y1": 846.8
+     }
+    },
+    {
+     "src": "biology/WBI15_2021_06/article_2.webp",
+     "w": 1122,
+     "h": 1644,
+     "region": {
+      "page": 35,
+      "x0": 56.4,
+      "y0": 52.8,
+      "x1": 595.3,
+      "y1": 846.8
+     }
+    },
+    {
+     "src": "biology/WBI15_2021_06/article_3.webp",
+     "w": 1122,
+     "h": 1644,
+     "region": {
+      "page": 36,
+      "x0": 56.4,
+      "y0": 52.8,
+      "x1": 595.3,
+      "y1": 846.8
+     }
+    },
+    {
+     "src": "biology/WBI15_2021_06/article_4.webp",
+     "w": 1122,
+     "h": 1644,
+     "region": {
+      "page": 37,
+      "x0": 56.4,
+      "y0": 52.8,
+      "x1": 595.3,
+      "y1": 846.8
+     }
+    }
+   ]
   }
  ]
 }
