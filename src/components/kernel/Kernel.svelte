@@ -10,6 +10,7 @@
     listenForAsks, allowanceSummary, refreshAccount, type KChat,
   } from '../../lib/kernel/store.svelte';
   import { getAI, onAI, puterSignIn, transcribe, type Provider } from '../../lib/ai';
+  import { HANDOFF_APPS, handOff, handoffPrompt, type HandoffApp } from '../../lib/kernel/handoff';
   import {
     getVoiceMode, hasLive, canRecord, markLiveBroken, record, toSpeech16k, toWav, isSilent, onDevice,
     MAX_SECONDS, WHISPER_MB, type Recording,
@@ -226,6 +227,18 @@
     if (maxed) { size = before; before = null; }
     else { before = size; size = { w: 9999, h: 9999 }; }
     store.set('kernel-size', size);
+  }
+
+  /* Taking a chat Kernel couldn't answer to the student's own AI app (see handoff.ts). */
+  let handoffNote = $state('');
+  let handoffText = $state(''); // shown to copy by hand when the browser won't let Kernel copy it
+  async function carryOn(app: HandoffApp) {
+    if (!chat) return;
+    const copied = await handOff(app, chat);
+    handoffText = copied ? '' : handoffPrompt(chat);
+    handoffNote = copied
+      ? `Copied the question and chat. If ${app.name} opens empty, paste it in.`
+      : `Opened ${app.name}. Your browser didn't let Kernel copy the question, so copy it from the box below.`;
   }
 
   const chat = $derived(currentChat());
@@ -463,7 +476,19 @@
                   {/if}
                   {#if m.error}
                     <p class="kx-msg bad" role="alert">{m.error}</p>
-                    {#if m === chat.messages.at(-1)}<button type="button" class="btn" onclick={retry}>Try again</button>{/if}
+                    {#if m === chat.messages.at(-1)}
+                      <button type="button" class="btn" onclick={retry}>Try again</button>
+                      <div class="kx-handoff">
+                        <p class="kx-fine">Have Claude, ChatGPT or Gemini? Carry on there with your own account:</p>
+                        <div class="kx-handoff-row">
+                          {#each HANDOFF_APPS as app (app.id)}
+                            <button type="button" class="kx-chip" onclick={() => carryOn(app)}>{app.name}</button>
+                          {/each}
+                        </div>
+                        {#if handoffNote}<p class="kx-fine" role="status">{handoffNote}</p>{/if}
+                        {#if handoffText}<textarea class="kx-handoff-text" readonly rows="5" aria-label="The question and chat, to copy" onfocus={(e) => (e.target as HTMLTextAreaElement).select()}>{handoffText}</textarea>{/if}
+                      </div>
+                    {/if}
                   {/if}
                 </div>
               {/if}
