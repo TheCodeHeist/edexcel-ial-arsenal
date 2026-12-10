@@ -183,7 +183,7 @@ def paper_name(p):
 
 def repeat_units():
     out = []
-    for s in ("physics", "chemistry", "maths"):
+    for s in ("physics", "chemistry", "biology", "maths"):
         for f in sorted((ROOT / "registry" / s / "repeats").glob("*.json")):
             d = json.loads(f.read_text())
             gs = [g for v in d["points"].values() for g in v["groups"]]

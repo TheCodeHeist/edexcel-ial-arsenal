@@ -8,7 +8,7 @@
 #   ./get-papers.sh status              only report where every paper stands
 #
 #   Add series to look only there, e.g.  ./get-papers.sh scan "January 2027" "June 2027"  (Jan 2027 works too),
-#   and/or  --only physics|chemistry|maths  for one subject, and/or  --headless  to keep the browser hidden.
+#   and/or  --only physics|chemistry|biology|maths  for one subject, and/or  --headless  to keep the browser hidden.
 #
 # Looking for papers opens a browser that clicks through paperlords.org the way you would (slowly on purpose;
 # leave it alone until it closes; with --headless it runs unseen). Downloading needs no browser. Papers we
@@ -48,8 +48,8 @@ action="" subjects=() series=() headless=()
 while [ $# -gt 0 ]; do
   case "$1" in
     scan|scrape|fetch|status) action="$1"; shift ;;
-    --only) case "$2" in physics|chemistry|maths) subjects+=("$2") ;;
-              *) echo "--only takes physics, chemistry or maths"; exit 1 ;; esac; shift 2 ;;
+    --only) case "$2" in physics|chemistry|biology|maths) subjects+=("$2") ;;
+              *) echo "--only takes physics, chemistry, biology or maths"; exit 1 ;; esac; shift 2 ;;
     --headless) headless=(--headless); shift ;;
     -h|--help) banner; echo; usage; exit 0 ;;
     -*) echo "Unknown option $1"; echo; usage; exit 1 ;;
@@ -153,7 +153,7 @@ menu() {
       "Only show where every paper stands" || { printf '\e[H\e[2J'; exit 0; }
     action=${actions[PICK]}
     [ "$action" = status ] && break
-    tick "Which subjects?" physics:Physics chemistry:Chemistry maths:Maths || continue
+    tick "Which subjects?" physics:Physics chemistry:Chemistry biology:Biology maths:Maths || continue
     subjects=("${TICKED[@]}")
     if [ "$action" != fetch ]; then
       ask "Only these series?" "e.g. January 2027, June 2027  (commas between several; Jan 2027 works too).
@@ -179,7 +179,7 @@ if [ -z "$action" ]; then
   else banner; echo; usage; exit 0; fi
 fi
 banner
-[ ${#subjects[@]} -eq 0 ] && subjects=(physics chemistry maths)
+[ ${#subjects[@]} -eq 0 ] && subjects=(physics chemistry biology maths)
 want() { [[ " ${subjects[*]} " == *" $1 "* ]]; }
 series_args=()
 [ ${#series[@]} -gt 0 ] && series_args=(--series "${series[@]}")
@@ -196,12 +196,13 @@ standing() { $PY pipeline/intake.py status | grep -E '^[A-Z0-9_]+ ' | sort; }
 scrape() {
   want physics   && step "Physics: looking for new papers"   $PY pipeline/scrape_paperlords.py --subject Physics "${series_args[@]}" "${headless[@]}"
   want chemistry && step "Chemistry: looking for new papers" $PY pipeline/scrape_paperlords.py --subject Chemistry "${series_args[@]}" "${headless[@]}"
+  want biology   && step "Biology: looking for new papers"   $PY pipeline/scrape_paperlords.py --subject Biology "${series_args[@]}" "${headless[@]}"
   want maths     && step "Maths: looking for new papers"     $PY pipeline/maths/scrape_links.py "${series_args[@]}" "${headless[@]}"
 }
 fetch() {
-  if want physics || want chemistry; then
-    step "Physics + Chemistry: downloading"      $PY pipeline/fetch.py
-    step "Physics + Chemistry: checking covers"  $PY pipeline/verify.py
+  if want physics || want chemistry || want biology; then
+    step "Physics, Chemistry + Biology: downloading"      $PY pipeline/fetch.py
+    step "Physics, Chemistry + Biology: checking covers"  $PY pipeline/verify.py
   fi
   if want maths; then
     step "Maths: downloading"      $PY pipeline/maths/fetch_pdfs.py

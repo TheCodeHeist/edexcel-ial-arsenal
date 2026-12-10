@@ -792,8 +792,8 @@ def guess_kind(q, leaf, text):
 
 
 def subject_of(paper_id):
-    """'WCH11_2024_01' -> 'chemistry'; 'WPH14_…' (and anything else) -> 'physics'."""
-    return "chemistry" if paper_id[1:3] == "CH" else "physics"
+    """'WCH11_2024_01' -> 'chemistry'; 'WBI…' -> 'biology'; 'WPH14_…' (and anything else) -> 'physics'."""
+    return {"CH": "chemistry", "BI": "biology"}.get(paper_id[1:3], "physics")
 
 
 def export(doc, questions, lines, paper_id, subject=None):

@@ -49,7 +49,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SUBJECTS = {"WCH": "chemistry", "WPH": "physics"}
+SUBJECTS = {"WCH": "chemistry", "WPH": "physics", "WBI": "biology"}
 
 GUIDE = """\
 How to group (put parts together only when they ask the same thing):
@@ -328,7 +328,7 @@ def verify_record(unit, raw):
 
 
 def stats(subject=None):
-    units = sorted({f.name.split("_")[0] for s in ([subject] if subject else ["physics", "chemistry", "maths"])
+    units = sorted({f.name.split("_")[0] for s in ([subject] if subject else ["physics", "chemistry", "biology", "maths"])
                     for f in (ROOT / "registry" / s / "papers").glob("*.json")})
     for u in units:
         done = load(u)["points"]
@@ -341,7 +341,7 @@ def stats(subject=None):
 
 def mark_seen():
     """One-off: records made before `seen` existed covered every part their point had then."""
-    for s in ("physics", "chemistry", "maths"):
+    for s in ("physics", "chemistry", "biology", "maths"):
         for f in sorted((ROOT / "registry" / s / "repeats").glob("*.json")):
             cur = json.loads(f.read_text())
             by = parts_by_point(cur["unit"])

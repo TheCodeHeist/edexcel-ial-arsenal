@@ -35,7 +35,7 @@ from publish import DATA  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "cache" / "tag_audit"
 PAGE = 6
-SUBJECTS = {"WCH": "chemistry", "WPH": "physics"}
+SUBJECTS = {"WCH": "chemistry", "WPH": "physics", "WBI": "biology"}
 
 
 def subject_of(unit):

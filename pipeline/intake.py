@@ -61,6 +61,17 @@ SUBJECTS = {
                       "writing an equation or naming a compound is short; a part whose mark scheme is mostly "
                       "numerical working is calc.",
     },
+    "biology": {
+        "name": "Biology", "manifest": "registry/sources.json", "codes": ("WBI1",),
+        "verify": ["pipeline/verify.py"], "segment": "pipeline/segment.py",
+        "template": "read.txt",
+        "cut_off": "text, a diagram, a table, a graph's axes or labels, a photograph or micrograph, or a pedigree "
+                   "or genetic diagram",
+        "kind_notes": "Biology specifics: drawing or completing a diagram, graph, table of results or genetic "
+                      "cross is draw; a part whose mark scheme is mostly numerical working (a mean, a percentage "
+                      "change, a rate, an index, a magnification) is calc; a long 'describe and explain' or "
+                      "'discuss' answer marked against indicative content is extended.",
+    },
     "maths": {
         "name": "Mathematics", "manifest": "registry/maths/sources.json", "codes": ("WMA1", "WFM0", "WME0", "WST0", "WDM1"),
         "verify": ["pipeline/maths/verify_covers.py"],
@@ -90,6 +101,14 @@ PRACTICAL = {
              "transition-metal test, 15.x/19.x for an organic test or preparation, a core-practical CPn statement "
              "when it is that experiment). Completing a test/observation/inference table is short; a calculation "
              "from titration or other results is calc.",
+    "WBI13": "Unit 3 is a written practical exam, so a part usually gets (a) the U3 skill it tests (U3.2 variables, "
+             "U3.4 controlling variables, U3.6 safety, U3.8 sources of uncertainty, U3.15 calculations, U3.16 graphs, "
+             "U3.19 gradients, U3.20–U3.21 modifications, and so on) and (b) the content statement from Units 1 or 2 "
+             "whose biology it needs (a core-practical CPn statement when it is that experiment).",
+    "WBI16": "Unit 6 is a written practical exam, so a part usually gets (a) the U6 skill it tests (U6.2 null "
+             "hypothesis, U6.3 variables, U6.6 controlling variables, U6.9 ethics of using organisms, U6.19 plotting "
+             "graphs, U6.23–U6.24 modifications, and so on) and (b) the content statement from Units 4, 5, 1 or 2 "
+             "whose biology it needs (a core-practical CPn statement when it is that experiment).",
 }
 
 
