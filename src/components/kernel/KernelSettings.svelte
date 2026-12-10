@@ -1,11 +1,12 @@
 <script lang="ts">
-  /* Kernel's settings view: who pays for the AI (the student's free Puter account, or their own Gemini key),
-     signing in / pasting the key, and clearing history. The site itself never pays and never holds a key. */
+  /* Kernel's settings view: who pays for the AI (the student's free Puter account, their own Gemini key, or their
+     own key for another service with a free plan), signing in / pasting the key, and clearing history. The site
+     itself never pays and never holds a key. */
   import { onMount } from 'svelte';
   import { indicator } from '../../lib/motion';
   import {
     getAI, setAI, onAI, AIError, puterSignIn, puterSignOut, listGeminiModels, pickGeminiModel, GEMINI_KEY_URL,
-    type AISettings, type GeminiModel,
+    KEY_SERVICES, keyService, listOtherModels, type AISettings, type GeminiModel,
   } from '../../lib/ai';
   import { kernel, refreshAccount, clearChats } from '../../lib/kernel/store.svelte';
   import { getVoiceMode, setVoiceMode, onDevice, deviceModelCached, WHISPER_MB, type VoiceMode } from '../../lib/kernel/voice';
@@ -39,7 +40,9 @@
 
   function choose(p: AISettings['provider']) {
     setAI({ provider: p });
+    keyMsg = null;
     if (p === 'puter') refreshAccount();
+    if (p === 'other') loadOtherModels();
   }
 
   async function signIn() {
@@ -71,10 +74,60 @@
   }
   function removeKey() { setAI({ geminiKey: '', geminiAuto: '', geminiModel: '' }); models = []; keyMsg = null; }
 
+  /* ---- another service's key ---- */
+  const svc = $derived(keyService(s));
+  const otherKey = $derived(s.otherKeys[svc.id] ?? '');
+  const otherSet = $derived(svc.id === 'custom' ? !!s.otherUrl : !!otherKey);
+  let otherModels = $state<GeminiModel[]>([]);
+  let urlDraft = $state('');
+
+  function chooseService(id: string) {
+    setAI({ otherService: id });
+    otherModels = []; keyMsg = null; keyDraft = ''; showKey = false;
+    loadOtherModels();
+  }
+  function loadOtherModels() {
+    const v = getAI();
+    const k = v.otherKeys[keyService(v).id] ?? '';
+    if (keyService(v).id === 'custom' ? v.otherUrl : k) listOtherModels(v, k).then((m) => (otherModels = m), () => {});
+  }
+  async function saveOther() {
+    const k = keyDraft.trim();
+    const custom = svc.id === 'custom';
+    const url = urlDraft.trim();
+    if (custom ? !url : !k) return;
+    if (custom && !/^https?:\/\//i.test(url)) { keyMsg = { ok: false, text: 'The address should start with http:// or https://' }; return; }
+    keyBusy = true; keyMsg = null;
+    try {
+      const trial = { ...getAI(), ...(custom ? { otherUrl: url } : {}) };
+      const list = await listOtherModels(trial, k);
+      if (!list.length) throw new AIError('model', custom ? 'That address answered, but listed no chat models.' : `This ${svc.name} key works, but Kernel found no free chat models it can use.`);
+      otherModels = list;
+      setAI({
+        ...(custom ? { otherUrl: url } : {}),
+        otherKeys: { ...s.otherKeys, [svc.id]: k },
+        otherAuto: { ...s.otherAuto, [svc.id]: list[0].id },
+        otherModels: { ...s.otherModels, [svc.id]: '' },
+      });
+      keyDraft = ''; urlDraft = ''; showKey = false;
+      keyMsg = { ok: true, text: custom ? 'Connected. Saved in this browser only.' : 'Key works. It is saved in this browser only.' };
+    } catch (e) {
+      keyMsg = { ok: false, text: (e as Error).message };
+    } finally {
+      keyBusy = false;
+    }
+  }
+  function removeOther() {
+    const keys = { ...s.otherKeys }; delete keys[svc.id];
+    setAI({ otherKeys: keys, otherAuto: { ...s.otherAuto, [svc.id]: '' }, otherModels: { ...s.otherModels, [svc.id]: '' }, ...(svc.id === 'custom' ? { otherUrl: '' } : {}) });
+    otherModels = []; keyMsg = null;
+  }
+
   onMount(() => {
     const off = onAI((v) => (s = v));
     if (voice === 'device') deviceModelCached().then((c) => (modelReady = c));
     if (s.provider === 'gemini' && s.geminiKey) listGeminiModels(s.geminiKey).then((m) => (models = m), () => {});
+    if (s.provider === 'other') loadOtherModels();
     return off;
   });
 </script>
@@ -85,7 +138,8 @@
     <p class="kx-fine">Never the site, and never you: Kernel runs on your own free allowance.</p>
     <div class="seg kx-seg" role="group" aria-label="AI provider" use:indicator>
       <button type="button" aria-pressed={s.provider === 'puter'} onclick={() => choose('puter')}>Puter account</button>
-      <button type="button" aria-pressed={s.provider === 'gemini'} onclick={() => choose('gemini')}>My Gemini key <small>beta</small></button>
+      <button type="button" aria-pressed={s.provider === 'gemini'} onclick={() => choose('gemini')}>Gemini key</button>
+      <button type="button" aria-pressed={s.provider === 'other'} onclick={() => choose('other')}>Other key <small>beta</small></button>
     </div>
   </section>
 
@@ -99,6 +153,50 @@
         <button type="button" class="btn primary" disabled={puterBusy} onclick={signIn}>{puterBusy ? 'Opening…' : 'Sign in with Puter'}</button>
       {/if}
       {#if puterMsg}<p class="kx-msg bad" role="alert">{puterMsg}</p>{/if}
+    </section>
+  {:else if s.provider === 'other'}
+    <section class="kx-card">
+      <label class="kx-field">
+        <span>Service</span>
+        <select value={svc.id} onchange={(e) => chooseService((e.target as HTMLSelectElement).value)}>
+          {#each KEY_SERVICES as v (v.id)}<option value={v.id}>{v.name}</option>{/each}
+        </select>
+      </label>
+      <p class="kx-fine">{svc.free}</p>
+      {#if otherSet}
+        <p>{svc.id === 'custom' ? 'Using' : `Using your ${svc.name} key`} {#if svc.id === 'custom'}<code>{s.otherUrl}</code>{:else}<code>…{otherKey.slice(-4)}</code>{/if}.</p>
+        <label class="kx-field">
+          <span>Model</span>
+          <select value={s.otherModels[svc.id] ?? ''} onchange={(e) => setAI({ otherModels: { ...s.otherModels, [svc.id]: (e.target as HTMLSelectElement).value } })}>
+            <option value="">Automatic ({s.otherAuto[svc.id] || 'best free one'})</option>
+            {#each otherModels as m (m.id)}<option value={m.id}>{m.label}</option>{/each}
+          </select>
+        </label>
+        <p class="kx-fine">If a model gives weak answers or can't use Kernel's tools (building circuits, finding papers), pick another one here.</p>
+        <button type="button" class="btn" onclick={removeOther}>{svc.id === 'custom' ? 'Remove address' : 'Remove key'}</button>
+      {:else}
+        {#if svc.id === 'custom'}
+          <p class="kx-fine">Paste the address that ends in <code>/v1</code>, for example <code>http://localhost:11434/v1</code> for Ollama. Add a key only if the service needs one.</p>
+        {:else}
+          <ol class="kx-steps">
+            <li>Open <a href={svc.keyUrl} target="_blank" rel="noopener">{svc.name}</a> and sign up for free.</li>
+            <li>Make an <b>API key</b> and copy it.</li>
+            <li>Paste it here.</li>
+          </ol>
+        {/if}
+        <form class="kx-col" onsubmit={(e) => { e.preventDefault(); saveOther(); }}>
+          {#if svc.id === 'custom'}
+            <input type="url" bind:value={urlDraft} placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false" aria-label="Address of the AI service" />
+          {/if}
+          <div class="kx-row">
+            <input type={showKey ? 'text' : 'password'} bind:value={keyDraft} placeholder={svc.id === 'custom' ? 'Key (if it needs one)' : 'Paste your key'} autocomplete="off" spellcheck="false" aria-label="{svc.name} API key" />
+            <button type="button" class="kx-icon-btn" aria-label={showKey ? 'Hide key' : 'Show key'} onclick={() => (showKey = !showKey)}>{showKey ? 'Hide' : 'Show'}</button>
+            <button type="submit" class="btn primary" disabled={keyBusy || (svc.id === 'custom' ? !urlDraft.trim() : !keyDraft.trim())}>{keyBusy ? 'Checking…' : 'Save'}</button>
+          </div>
+        </form>
+      {/if}
+      {#if keyMsg}<p class="kx-msg" class:bad={!keyMsg.ok} role={keyMsg.ok ? 'status' : 'alert'}>{keyMsg.text}</p>{/if}
+      <p class="kx-fine">{svc.id === 'custom' ? 'Kernel talks to that address straight from this browser.' : `Your key stays in this browser and is only ever sent to ${svc.name}.`} Free plans may use what you send to improve their models, so don't send anything private. How well Kernel works depends on the model: some free ones are weaker at exam maths and at using Kernel's tools.</p>
     </section>
   {:else}
     <section class="kx-card">
@@ -137,7 +235,7 @@
       <button type="button" aria-pressed={voice === 'device'} onclick={() => chooseVoice('device')}>On this device</button>
     </div>
     {#if voice === 'auto'}
-      <p class="kx-fine">Uses your browser’s live dictation where it has one (Chrome, Edge, Safari, Android). Other browsers record you, then your {s.provider === 'gemini' ? 'Gemini key' : 'Puter account'} turns it into text.</p>
+      <p class="kx-fine">Uses your browser’s live dictation where it has one (Chrome, Edge, Safari, Android). {#if s.provider === 'other' && !svc.speech}Other browsers need “On this device”: {svc.name} can’t turn recordings into text.{:else}Other browsers record you, then your {s.provider === 'gemini' ? 'Gemini key' : s.provider === 'other' ? `${svc.name} key` : 'Puter account'} turns it into text.{/if}</p>
     {:else}
       <p class="kx-fine">Whisper, a speech model, runs inside your browser: private, no allowance used, and it works offline once downloaded. One-time download of about {WHISPER_MB} MB; slower on older phones.</p>
       {#if modelReady}

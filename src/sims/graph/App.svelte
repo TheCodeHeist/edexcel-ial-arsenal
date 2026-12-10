@@ -7,7 +7,7 @@
   import { glint } from '../../lib/motion';
   import { getTheme, initTheme, onTheme } from '../../lib/theme';
   import type { PaletteId } from '../../data/palettes';
-  import { getAI } from '../../lib/ai';
+  import { keyReady } from '../../lib/ai';
   import { kernel, newChat, openKernel, refreshAccount, send } from '../../lib/kernel/store.svelte';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
@@ -590,8 +590,8 @@
   /* ---------- Kernel AI actions ---------- */
 
   async function isKernelReady(): Promise<boolean> {
-    const ai = getAI();
-    if (ai.provider === 'gemini') return !!ai.geminiKey;
+    const own = keyReady();
+    if (own !== null) return own;
     if (kernel.user === undefined) await refreshAccount();
     return kernel.user !== null && kernel.user !== undefined;
   }
@@ -610,7 +610,7 @@
     const ready = await isKernelReady();
     openKernel('chat');
     if (!ready) {
-      notice = 'Sign in to Puter (or add your Gemini key) in Kernel, then pick your photo again.';
+      notice = 'Sign in to Puter (or add your own AI key) in Kernel, then pick your photo again.';
       return;
     }
     newChat();
@@ -622,7 +622,7 @@
     const ready = await isKernelReady();
     openKernel('chat');
     if (!ready) {
-      notice = 'Sign in to Puter (or add your Gemini key) in Kernel first to ask for an explanation.';
+      notice = 'Sign in to Puter (or add your own AI key) in Kernel first to ask for an explanation.';
       return;
     }
     newChat();
@@ -635,7 +635,7 @@
     const ready = await isKernelReady();
     openKernel('chat');
     if (!ready) {
-      notice = 'Sign in to Puter (or add your Gemini key) in Kernel first.';
+      notice = 'Sign in to Puter (or add your own AI key) in Kernel first.';
       return;
     }
     const failures = testReport.results.filter((r) => !r.pass).map((r) => r.message).join(' ');
