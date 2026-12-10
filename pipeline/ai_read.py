@@ -191,6 +191,10 @@ DRAWS_ON = {"WPH11": ["WPH11"], "WPH12": ["WPH12", "WPH11"], "WPH13": ["WPH13", 
             "WCH11": ["WCH11"], "WCH12": ["WCH12", "WCH11"], "WCH13": ["WCH13", "WCH11", "WCH12"],
             "WCH14": ["WCH14", "WCH11", "WCH12"], "WCH15": ["WCH15", "WCH14", "WCH11", "WCH12"],
             "WCH16": ["WCH16", "WCH14", "WCH15", "WCH11", "WCH12"],
+            # Biology: Unit 4 and 5 papers are synoptic, so they may draw on the AS units too.
+            "WBI11": ["WBI11"], "WBI12": ["WBI12", "WBI11"], "WBI13": ["WBI13", "WBI11", "WBI12"],
+            "WBI14": ["WBI14", "WBI11", "WBI12"], "WBI15": ["WBI15", "WBI14", "WBI11", "WBI12"],
+            "WBI16": ["WBI16", "WBI14", "WBI15", "WBI11", "WBI12"],
             # Maths: each unit, then the units it builds on. C12/C34 (WMA01/02, before 2019) and D1 before 2019
             # (WDM01) take the 2018 spec's tags.
             "WMA11": ["WMA11"], "WMA12": ["WMA12", "WMA11"], "WMA13": ["WMA13", "WMA12", "WMA11"],

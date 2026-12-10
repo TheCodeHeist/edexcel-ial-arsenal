@@ -48,7 +48,7 @@ SEASON_SERIES = {"January": "01", "Winter": "01", "Summer": "06", "June": "06", 
                  "October": "10", "Autumn": "10", "November": "10"}
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 
-CODE = re.compile(r"\b(WPH|6PH|WCH|6CH)\s?(\d{2,3})\)?(?:\s*[/_]\s*0?1([A-Z])?\b)?")
+CODE = re.compile(r"\b(WPH|6PH|WCH|6CH|WBI|6BI)\s?(\d{2,3})\)?(?:\s*[/_]\s*0?1([A-Z])?\b)?")
 EXAM_DATE = re.compile(rf"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)\s+\d{{1,2}}\s+({MONTHS})\s+(20\d\d)")
 SEASON = re.compile(r"Mark Scheme\s*\((?:Results|Provisional|Final)\)\s*(Summer|Winter|Autumn|January|June|May|October|November)\s+(20\d\d)")
 

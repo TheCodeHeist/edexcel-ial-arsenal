@@ -5,7 +5,7 @@ when you finish or park something, update the line here in the same PR. Dates ar
 Open work lives in [GitHub issues](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues) and on the
 [project board](https://github.com/users/TheCodeHeist/projects/1); this page is the summary.
 
-_Last updated: 2026-12-09._
+_Last updated: 2026-12-10._
 
 ## Past papers
 
@@ -17,6 +17,7 @@ repeat audit → (Physics/Chemistry) MCQ explanations. `pipeline/intake.py statu
 | Physics | WPH11–16 (current spec) | All questions checked (machine or human, 0 pending). Tag audit complete. Answer Book crops for 'A' papers done. |
 | Chemistry | WCH11–16 (current spec) | All six units complete: cut, read, reviewed, tag-audited (5,539/5,539 parts). |
 | Maths | WMA, WFM, WME, WST, WDM | 267 papers, all questions checked (0 pending). Tag audit complete (6,115/6,115). Answer Book regions hand-listed in `registry/maths/answer-book.json`. |
+| Biology | WBI11–16 (current spec) | **Started 2026-12-10** ([#18](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/18)). Pipeline knows Biology; `registry/biology/topics.json` built from the 2018 spec (Issue 2): 170 content statements + 46 practical abilities. Next: the owner fetches the papers (`./get-papers.sh --only biology`), then the site's Biology hub, then cut → read → review → tag audit. Not on the site yet. |
 | All | | Repeat audit done for all 28 units (powers "Asked N times" and Insights). |
 
 **Waiting on Pearson:** October 2026 Physics and Chemistry papers are live from their question papers only
@@ -47,4 +48,3 @@ Pick one by opening an issue first.
 - **Chemistry labs:** Electrochem (WCH15), Spectra (WCH12/14), Group Chemistry Bench (WCH12), 3D mechanism player (check overlap with Carbon Alchemy).
 - **Maths labs:** Calculus (P1–P4), Further Pure (FP1–FP3), 3D Vectors, Trig Circle. Principle: teach the Edexcel *method*, not plain graphing.
 - **Revision notes:** a new content type, likely its own section.
-- **Biology:** wanted, but only with a maintainer who took it.

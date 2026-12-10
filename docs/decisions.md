@@ -41,6 +41,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   questions reach the site.
 - **When readers diagnose a cutting fault, fix the segmenter** rather than handing the question to a person.
   Group concerns by cause, fix, re-cut, diff against the previous cut (`recut.py`, `survey.py`), then re-read.
+- **Biology papers go ahead without a maintainer who took Biology** (owner, 2026-12-10, #18). The pipeline's
+  checks are the same as for the other subjects, but a Biology student reviewing the topic tags and marking is
+  still wanted, and Biology labs stay on hold until one joins.
 - **Kind rule:** a "deduce" or "…whether" part whose mark scheme is mostly calculation is `calc`.
 - **Insights say "patterns, not predictions".** Repeats count *series*, not papers, because Pearson's 2025–26 'A'
   papers reuse whole questions from 2020–22.

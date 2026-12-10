@@ -19,7 +19,7 @@ from urllib.parse import unquote, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "registry" / "sources.json"
 
-SUBJECTS = {"PHYSICS": ("physics", "WPH1"), "CHEMISTRY": ("chemistry", "WCH1")}
+SUBJECTS = {"PHYSICS": ("physics", "WPH1"), "CHEMISTRY": ("chemistry", "WCH1"), "BIOLOGY": ("biology", "WBI1")}
 MONTHS = {m: i for i, m in enumerate(
     "January February March April May June July August September October November December".split(), 1)}
 MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})

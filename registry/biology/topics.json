@@ -1,0 +1,1253 @@
+{
+ "$comment": "IAL Biology (2018 spec, Issue 2) topic list, built by pipeline/biology/build_topics.py. Content statements are numbered by topic ('5.12' = Topic 5, statement 12); Topics 1–2 are Unit 1, 3–4 Unit 2, 5–6 Unit 4, 7–8 Unit 5, and each topic is one group. Units 3 and 6 are practical papers: their tags are the spec's practical abilities ('U3.4', \"skill\": true); their questions also take content tags from Units 1–2 (WBI13) or 1, 2, 4 and 5 (WBI16). `short` is the chip label in the UI; `text` is the spec statement.",
+ "subject": "biology",
+ "spec": "bio-spec-2018",
+ "units": [
+  {
+   "code": "WBI11",
+   "title": "Molecules, Diet, Transport and Health",
+   "groups": [
+    {
+     "id": "1",
+     "title": "Molecules, Transport and Health",
+     "points": [
+      {
+       "id": "1.1",
+       "short": "Water as a solvent",
+       "text": "Understand the importance of water as a solvent in transport, including its dipole nature"
+      },
+      {
+       "id": "1.2",
+       "short": "Mono-, di- & polysaccharides",
+       "text": "(i) know the difference between monosaccharides, disaccharides and polysaccharides, including glycogen and starch (amylose and amylopectin) (ii) be able to relate the structures of monosaccharides, disaccharides and polysaccharides to their roles in providing and storing energy (β-glucose and cellulose are not required in this topic)"
+      },
+      {
+       "id": "1.3",
+       "short": "CP1: Reducing sugars & starch",
+       "text": "Core practical 1: Use a semi-quantitative method with Benedict’s reagent to estimate the concentrations of reducing sugars and with iodine solution to estimate the concentrations of starch, using colour standards."
+      },
+      {
+       "id": "1.4",
+       "short": "Glycosidic bonds",
+       "text": "Know how monosaccharides (glucose, fructose and galactose) join together to form disaccharides (maltose, sucrose and lactose) and polysaccharides (glycogen, amylose and amylopectin) through condensation reactions forming glycosidic bonds, and how these can be split through hydrolysis reactions"
+      },
+      {
+       "id": "1.5",
+       "short": "Triglycerides & saturated lipids",
+       "text": "(i) know how a triglyceride is synthesised by the formation of ester bonds during condensation reactions between glycerol and three fatty acids (ii) know the differences between saturated and unsaturated lipids"
+      },
+      {
+       "id": "1.6",
+       "short": "Why hearts & circulation",
+       "text": "Understand why many animals have a heart and circulation (mass transport to overcome the limitations of diffusion in meeting the requirements of organisms)"
+      },
+      {
+       "id": "1.7",
+       "short": "Blood vessels",
+       "text": "Understand how the structures of blood vessels (capillaries, arteries and veins) relate to their functions"
+      },
+      {
+       "id": "1.8",
+       "short": "Heart & cardiac cycle",
+       "text": "Know the cardiac cycle (atrial systole, ventricular systole and cardiac diastole) and relate the structure and operation of the mammalian heart, including the major blood vessels, to its function (details of myogenic stimulation are not needed at IAS)"
+      },
+      {
+       "id": "1.9",
+       "short": "Haemoglobin & dissociation curves",
+       "text": "(i) understand the role of haemoglobin in the transport of oxygen and carbon dioxide (ii) understand the oxygen dissociation curve of haemoglobin, the Bohr effect and the significance of the oxygen affinity of fetal haemoglobin compared with adult haemoglobin"
+      },
+      {
+       "id": "1.10",
+       "short": "Atherosclerosis",
+       "text": "Understand the course of events that leads to atherosclerosis (endothelial dysfunction, inflammatory response, plaque formation, raised blood pressure)"
+      },
+      {
+       "id": "1.11",
+       "short": "Blood clotting",
+       "text": "Understand the blood clotting process (thromboplastin release, conversion of prothrombin to thrombin and fibrinogen to fibrin) and its role in cardiovascular disease (CVD)"
+      },
+      {
+       "id": "1.12",
+       "short": "CVD risk factors",
+       "text": "Know how factors such as genetics, diet, age, gender, high blood pressure, smoking and inactivity increase the risk of cardiovascular disease (CVD)"
+      },
+      {
+       "id": "1.13",
+       "short": "Antioxidants & CVD",
+       "text": "Understand the link between dietary antioxidants and the risk of cardiovascular disease (CVD)"
+      },
+      {
+       "id": "1.14",
+       "short": "CP2: Vitamin C content",
+       "text": "Core practical 2: Investigate the vitamin C content of food and drink."
+      },
+      {
+       "id": "1.15",
+       "short": "Health risk data & correlation",
+       "text": "Be able to analyse and interpret quantitative data on illness and mortality rates to determine health risks, including distinguishing between correlation and causation and recognising conflicting evidence"
+      },
+      {
+       "id": "1.16",
+       "short": "Evaluating health studies",
+       "text": "Be able to evaluate the design of studies used to determine health risk factors, including sample selection and sample size used to collect data that is both valid and reliable"
+      },
+      {
+       "id": "1.17",
+       "short": "Perceived vs actual risk",
+       "text": "Understand why people’s perception of risks are often different from the actual risks, including underestimating and overestimating the risks due to diet and other lifestyle factors in the development of heart disease"
+      },
+      {
+       "id": "1.18",
+       "short": "Cholesterol, HDL & LDL",
+       "text": "(i) be able to analyse data on the possible significance for health of blood cholesterol levels and levels of high-density lipoproteins (HDLs) and low-density lipoproteins (LDLs) (ii) know the evidence for a causal relationship between blood cholesterol levels (total cholesterol and LDL cholesterol) and cardiovascular disease (CVD)"
+      },
+      {
+       "id": "1.19",
+       "short": "Reducing CHD risk (BMI, diet)",
+       "text": "Understand how people use scientific knowledge about the effect of diet, including obesity indicators, such as body mass index and waist-to-hip ratio, exercise and smoking to reduce their risk of coronary heart disease"
+      },
+      {
+       "id": "1.20",
+       "short": "CVD treatments",
+       "text": "Know the benefits and risks of treatments for cardiovascular disease (CVD) (antihypertensives, statins, anticoagulants and platelet inhibitors)"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "title": "Membranes, Proteins, DNA and Gene Expression",
+     "points": [
+      {
+       "id": "2.1",
+       "short": "Gas exchange & Fick's law",
+       "text": "(i) know the properties of gas exchange surfaces in living organisms (large surface area to volume ratio, thickness of surface and difference in concentration) (ii) understand how the rate of diffusion is dependent on these properties and can be calculated using Fick’s Law of Diffusion (iii) understand how the structure of the mammalian lung is adapted for rapid gaseous exchange"
+      },
+      {
+       "id": "2.2",
+       "short": "Cell membranes & fluid mosaic",
+       "text": "(i) know the structure and properties of cell membranes (ii) understand how models such as the fluid mosaic model of membrane structure are interpretations of data used to develop scientific explanations of the structure and properties of cell membranes"
+      },
+      {
+       "id": "2.3",
+       "short": "CP3: Membrane permeability",
+       "text": "Core practical 3: Investigate membrane properties including the effect of alcohol and temperature on membrane permeability."
+      },
+      {
+       "id": "2.4",
+       "short": "Osmosis & water potential",
+       "text": "Understand what is meant by osmosis in terms of the movement of free water molecules through a partially permeable membrane, down a water potential gradient"
+      },
+      {
+       "id": "2.5",
+       "short": "Membrane transport",
+       "text": "(i) understand what is meant by passive transport (diffusion, facilitated diffusion), active transport (including the role of ATP as an immediate source of energy), endocytosis and exocytosis (ii) understand the involvement of carrier and channel proteins in membrane transport"
+      },
+      {
+       "id": "2.6",
+       "short": "Amino acids & protein structure",
+       "text": "(i) know the basic structure of an amino acid (structures of specific amino acids are not required) (ii) understand the formation of polypeptides and proteins (amino acid monomers linked by condensation reactions to form peptide bonds) (iii) understand the significance of a protein’s primary structure in determining its secondary structure, three-dimensional structure and properties (globular and fibrous proteins and the types of bonds involved in its three-dimensional structure) (iv) know the molecular structure of a globular protein and a fibrous protein and understand how their structures relate to their functions (including haemoglobin and collagen)"
+      },
+      {
+       "id": "2.7",
+       "short": "Enzymes: action & specificity",
+       "text": "(i) understand the mechanism of action and the specificity of enzymes in terms of their three-dimensional structure (ii) understand that enzymes are biological catalysts that reduce activation energy (iii) know that there are intracellular enzymes catalysing reactions inside cells and extracellular enzymes catalysing reactions outside cells"
+      },
+      {
+       "id": "2.8",
+       "short": "CP4: Enzyme initial rates",
+       "text": "Core practical 4: Investigate the effect of temperature, pH, enzyme concentration and substrate concentration on the initial rate of enzyme-catalysed reactions."
+      },
+      {
+       "id": "2.9",
+       "short": "Nucleotides, DNA & RNA",
+       "text": "(i) know the basic structure of mononucleotides (deoxyribose or ribose linked to a phosphate and a base, including thymine, uracil, adenine, cytosine or guanine) and the structures of DNA and RNA (polynucleotides composed of mononucleotides linked by condensation reactions to form phosphodiester bonds) (ii) know how complementary base pairing and the hydrogen bonding between two complementary strands are involved in the formation of the DNA double helix"
+      },
+      {
+       "id": "2.10",
+       "short": "DNA replication",
+       "text": "(i) understand the process of DNA replication, including the role of DNA polymerase (ii) understand how Meselson and Stahl’s classic experiment provided new data that supported the accepted theory of replication of DNA and refuted competing theories"
+      },
+      {
+       "id": "2.11",
+       "short": "The genetic code",
+       "text": "Understand the nature of the genetic code (triplet code, non-overlapping and degenerate)"
+      },
+      {
+       "id": "2.12",
+       "short": "What a gene is",
+       "text": "Know that a gene is a sequence of bases on a DNA molecule that codes for a sequence of amino acids in a polypeptide chain"
+      },
+      {
+       "id": "2.13",
+       "short": "Protein synthesis",
+       "text": "(i) understand the process of protein synthesis (transcription and translation), including the role of RNA polymerase, translation, messenger RNA, transfer RNA, ribosomes and the role of start and stop codons (ii) understand the roles of the DNA template (antisense) strand in transcription, codons on messenger RNA and anticodons on transfer RNA"
+      },
+      {
+       "id": "2.14",
+       "short": "Mutations",
+       "text": "(i) understand how errors in DNA replication can give rise to mutations (substitution, insertion and deletion of bases) (ii) know that some mutations will give rise to cancer or genetic disorders, but that many mutations will have no observable effect"
+      },
+      {
+       "id": "2.15",
+       "short": "Inheritance & genetic crosses",
+       "text": "(i) understand what is meant by the terms gene, allele, genotype, phenotype, recessive, dominant, codominance, homozygote and heterozygote (ii) understand patterns of inheritance, including the interpretation of genetic pedigree diagrams, in the context of monohybrid inheritance (iii) understand sex linkage on the X chromosome, including red-green colour blindness in humans"
+      },
+      {
+       "id": "2.16",
+       "short": "Cystic fibrosis",
+       "text": "Understand how the expression of a gene mutation in people with cystic fibrosis impairs the functioning of the gaseous exchange, digestive and reproductive systems"
+      },
+      {
+       "id": "2.17",
+       "short": "Genetic screening",
+       "text": "(i) understand the uses of genetic screening, including the identification of carriers, pre-implantation genetic diagnosis (PGD) and prenatal testing, including amniocentesis and chorionic villus sampling (ii) understand the implications of prenatal genetic screening"
+      },
+      {
+       "id": "2.18",
+       "short": "Ethics of genetic screening",
+       "text": "Be able to identify and discuss the ethical and social issues relating to genetic screening from a range of ethical viewpoints, including religious, moral and social implications"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WBI12",
+   "title": "Cells, Development, Biodiversity and Conservation",
+   "groups": [
+    {
+     "id": "3",
+     "title": "Cell Structure, Reproduction and Development",
+     "points": [
+      {
+       "id": "3.1",
+       "short": "Cells: common features",
+       "text": "Know that all living organisms are made of cells, sharing some common features"
+      },
+      {
+       "id": "3.2",
+       "short": "Cells, tissues, organs, systems",
+       "text": "Understand how the cells of multicellular organisms are organised into tissues, tissues into organs, and organs into organ systems"
+      },
+      {
+       "id": "3.3",
+       "short": "Eukaryotic ultrastructure",
+       "text": "(i) know the ultrastructure of eukaryotic cells, including nucleus, nucleolus, ribosomes, rough and smooth endoplasmic reticulum, mitochondria, centrioles, lysosomes and Golgi apparatus (ii) understand the function of the organelles listed in (i)"
+      },
+      {
+       "id": "3.4",
+       "short": "rER & Golgi: protein transport",
+       "text": "Understand the role of the rough endoplasmic reticulum (rER) and the Golgi apparatus in protein transport within cells, including their role in the formation of extracellular enzymes"
+      },
+      {
+       "id": "3.5",
+       "short": "Prokaryotic ultrastructure",
+       "text": "(i) know the ultrastructure of prokaryotic cells, including cell wall, capsule, plasmid, flagellum, pili, ribosomes and circular DNA (ii) understand the function of the structures listed in (i)"
+      },
+      {
+       "id": "3.6",
+       "short": "Organelles in EM images",
+       "text": "Be able to recognise the organelles in 3.3 from electron microscope (EM) images"
+      },
+      {
+       "id": "3.7",
+       "short": "Microscopy: magnification & resolution",
+       "text": "(i) know how magnification and resolution can be achieved using light and electron microscopy (ii) understand the importance of staining specimens in microscopy"
+      },
+      {
+       "id": "3.8",
+       "short": "CP5: Microscope & graticule",
+       "text": "Core practical 5: (i) use a light microscope to make observations and labelled drawings of suitable animal cells (ii) use a graticule with a microscope to make measurements and understand the concept of scale"
+      },
+      {
+       "id": "3.9",
+       "short": "Loci & gene linkage",
+       "text": "(i) know that a locus is the location of genes on a chromosome (ii) understand the linkage of genes on a chromosome"
+      },
+      {
+       "id": "3.10",
+       "short": "Meiosis & genetic variation",
+       "text": "Understand the role of meiosis in ensuring genetic variation through the production of non-identical gametes as a consequence of independent assortment of chromosomes in metaphase I and crossing over of alleles between chromatids in prophase I (names of the stages of prophase are not required)"
+      },
+      {
+       "id": "3.11",
+       "short": "Gametes",
+       "text": "Understand how mammalian gametes are specialised for their functions (including the acrosome in sperm and the zona pellucida in the egg cell)"
+      },
+      {
+       "id": "3.12",
+       "short": "Fertilisation in mammals",
+       "text": "Know the process of fertilisation in mammals, including the acrosome reaction, the cortical reaction and the fusion of nuclei"
+      },
+      {
+       "id": "3.13",
+       "short": "Fertilisation in flowering plants",
+       "text": "Know the process of fertilisation in flowering plants, starting with the growth of a pollen tube and ending with the fusion of nuclei"
+      },
+      {
+       "id": "3.14",
+       "short": "Mitosis & the cell cycle",
+       "text": "Understand the role of mitosis and the cell cycle in producing genetically identical daughter cells for growth and asexual reproduction"
+      },
+      {
+       "id": "3.15",
+       "short": "CP6: Root tip squash",
+       "text": "Core practical 6: Prepare and stain a root tip squash to observe the stages of mitosis."
+      },
+      {
+       "id": "3.16",
+       "short": "Mitotic index",
+       "text": "Be able to calculate mitotic indices"
+      },
+      {
+       "id": "3.17",
+       "short": "Stem cells",
+       "text": "(i) understand what is meant by the terms stem cell, pluripotent and totipotent, morula and blastocyst (ii) be able to discuss the ways in which society uses scientific knowledge to make decisions about the use of stem cells in medical therapies"
+      },
+      {
+       "id": "3.18",
+       "short": "Differential gene expression",
+       "text": "Understand how cells become specialised through differential gene expression, producing active mRNA, leading to the synthesis of proteins which, in turn, control cell processes or determine cell structure in animals and plants"
+      },
+      {
+       "id": "3.19",
+       "short": "One gene, many proteins",
+       "text": "Understand how one gene can give rise to more than one protein through post-transcriptional changes to messenger RNA (mRNA)"
+      },
+      {
+       "id": "3.20",
+       "short": "Genotype, environment & epigenetics",
+       "text": "(i) understand how phenotype is the result of an interaction between genotype and the environment (ii) know how epigenetic modification, including DNA methylation and histone modification, can alter the activation of certain genes (iii) understand how epigenetic modifications can be passed on following cell division"
+      },
+      {
+       "id": "3.21",
+       "short": "Multiple alleles & polygenes",
+       "text": "Understand how some phenotypes are affected by multiple alleles for the same gene, or by polygenic inheritance, as well as the environment, and how polygenic inheritance can give rise to phenotypes that show continuous variation"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "title": "Plant Structure and Function, Biodiversity and Conservation",
+     "points": [
+      {
+       "id": "4.1",
+       "short": "Plant cell ultrastructure",
+       "text": "(i) know the structure and ultrastructure of plant cells including cell wall, chloroplast, amyloplast, vacuole, tonoplast, plasmodesmata, pits and middle lamella and be able to compare it with animal cells (ii) understand the function of the structures listed in (i)"
+      },
+      {
+       "id": "4.2",
+       "short": "Plant organelles in EM images",
+       "text": "Be able to recognise the organelles in 4.1 from electron microscope (EM) images"
+      },
+      {
+       "id": "4.3",
+       "short": "Starch & cellulose",
+       "text": "Understand the structure and function of the polysaccharides starch and cellulose, including the role of hydrogen bonds between the β-glucose molecules in the formation of cellulose microfibrils"
+      },
+      {
+       "id": "4.4",
+       "short": "Cell walls & plant fibres",
+       "text": "Understand how the arrangement of cellulose microfibrils and secondary thickening in plant cell walls contributes to the physical properties of xylem vessels and sclerenchyma fibres in plant fibres that can be exploited by humans"
+      },
+      {
+       "id": "4.5",
+       "short": "Sclerenchyma, xylem & phloem",
+       "text": "Know the similarities and differences between the structures of, the position in the stem, and the function of sclerenchyma fibres (support), xylem vessels (support and transport of water and mineral ions) and phloem (translocation of organic solutes)"
+      },
+      {
+       "id": "4.6",
+       "short": "CP7: Plant tissue sections",
+       "text": "Core practical 7: Use a light microscope to: (i) make observations, draw and label plan diagrams of transverse sections of roots, stems and leaves (ii) make observations, draw and label cells of plant tissues (iii) identify sclerenchyma fibres, phloem, sieve tubes and xylem vessels and their location."
+      },
+      {
+       "id": "4.7",
+       "short": "Plant fibres & sustainability",
+       "text": "Understand how the uses of plant fibres and starch may contribute to sustainability, including plant-based products to replace oil-based plastics"
+      },
+      {
+       "id": "4.8",
+       "short": "Water & mineral ions in plants",
+       "text": "Understand the importance of water and inorganic ions (nitrate, calcium ions and magnesium ions) to plants"
+      },
+      {
+       "id": "4.9",
+       "short": "CP8: Tensile strength of fibres",
+       "text": "Core practical 8: Determine the tensile strength of plant fibres."
+      },
+      {
+       "id": "4.10",
+       "short": "Conditions for bacterial growth",
+       "text": "Understand the conditions required for bacterial growth"
+      },
+      {
+       "id": "4.11",
+       "short": "Plant-derived medicines",
+       "text": "Know that substances derived from plants can have antimicrobial and other therapeutic properties"
+      },
+      {
+       "id": "4.12",
+       "short": "CP9: Antimicrobial plants",
+       "text": "Core practical 9: Investigate the antimicrobial properties of plants, including aseptic techniques for the safe handling of bacteria."
+      },
+      {
+       "id": "4.13",
+       "short": "Drug testing",
+       "text": "Understand the development of drug testing from historic to contemporary protocols, including William Withering’s digitalis soup, double blind trials, placebo and three-phased testing"
+      },
+      {
+       "id": "4.14",
+       "short": "Classification",
+       "text": "(i) understand that classification is a means of organising the variety of life based on relationships between organisms using differences and similarities in phenotypes and in genotypes, and is built around the species concept (ii) understand the process and importance of critical evaluation of new data by the scientific community leading to new taxonomic groupings, based on molecular evidence, including the three-domain system (Archaea, Bacteria and Eukarya)"
+      },
+      {
+       "id": "4.15",
+       "short": "Variety of life under threat",
+       "text": "Know that, over time, the variety of life has become extensive but is now being threatened by human activity"
+      },
+      {
+       "id": "4.16",
+       "short": "Biodiversity & endemism",
+       "text": "Understand what is meant by the terms biodiversity and endemism"
+      },
+      {
+       "id": "4.17",
+       "short": "Species richness & heterozygosity",
+       "text": "Know how biodiversity can be measured within a habitat using species richness, and within a species using genetic diversity by calculating the heterozygosity index: heterozygosity index = number of heterozygotes ÷ number of individuals in the population"
+      },
+      {
+       "id": "4.18",
+       "short": "Index of diversity",
+       "text": "Understand how biodiversity can be compared in different habitats using the formula to calculate an index of diversity (D): D = N(N − 1) ÷ Σn(n − 1)"
+      },
+      {
+       "id": "4.19",
+       "short": "Niche & adaptations",
+       "text": "Understand the concept of niche and be able to discuss examples of adaptations of organisms to their environment (behavioural, anatomical and physiological)"
+      },
+      {
+       "id": "4.20",
+       "short": "Hardy-Weinberg & allele frequency",
+       "text": "(i) understand how the Hardy-Weinberg equation can be used to see whether a change in allele frequency is occurring in a population over time (ii) understand that changes in allele frequency can come about as a result of mutation and natural selection (iii) understand that reproductive isolation can lead to accumulation of different genetic information in populations, potentially leading to the formation of new species"
+      },
+      {
+       "id": "4.21",
+       "short": "Zoos & seed banks",
+       "text": "Be able to evaluate the methods used by zoos and seed banks in the conservation of endangered species and their genetic diversity, including scientific research, captive breeding programmes, reintroduction programmes and education"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WBI13",
+   "title": "Practical Skills in Biology I",
+   "groups": [
+    {
+     "id": "U3.A",
+     "title": "Planning",
+     "points": [
+      {
+       "id": "U3.1",
+       "short": "Choosing apparatus",
+       "text": "Identify the apparatus required.",
+       "skill": true
+      },
+      {
+       "id": "U3.2",
+       "short": "Identifying variables",
+       "text": "Identify the dependent and independent variables, standardised or controlled variables.",
+       "skill": true
+      },
+      {
+       "id": "U3.3",
+       "short": "Measuring variables",
+       "text": "Describe how to measure relevant variables using the most appropriate instrument and correct measuring techniques.",
+       "skill": true
+      },
+      {
+       "id": "U3.4",
+       "short": "Controlling variables",
+       "text": "Identify and state how to control all other relevant variables to make it a fair test.",
+       "skill": true
+      },
+      {
+       "id": "U3.5",
+       "short": "Repeat readings",
+       "text": "Discuss whether repeat readings are appropriate.",
+       "skill": true
+      },
+      {
+       "id": "U3.6",
+       "short": "Health & safety",
+       "text": "Identify health and safety issues and discuss how they may be dealt with.",
+       "skill": true
+      },
+      {
+       "id": "U3.7",
+       "short": "Using the data",
+       "text": "Discuss how the data collected will be used.",
+       "skill": true
+      },
+      {
+       "id": "U3.8",
+       "short": "Uncertainty & systematic error",
+       "text": "Identify possible sources of uncertainty and/or systematic error, and explain how they may be reduced or eliminated.",
+       "skill": true
+      },
+      {
+       "id": "U3.9",
+       "short": "Implications & context",
+       "text": "Comment on the implications of biology (for example: benefits/risks) and on its context (for example: social/environmental/historical).",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U3.B",
+     "title": "Implementation and measurements",
+     "points": [
+      {
+       "id": "U3.10",
+       "short": "Number of readings",
+       "text": "Comment on the number of readings taken.",
+       "skill": true
+      },
+      {
+       "id": "U3.11",
+       "short": "Range of measurements",
+       "text": "Comment on the range of measurements taken.",
+       "skill": true
+      },
+      {
+       "id": "U3.12",
+       "short": "Significant figures",
+       "text": "Comment on significant figures.",
+       "skill": true
+      },
+      {
+       "id": "U3.13",
+       "short": "Anomalous readings",
+       "text": "Check a reading that is inconsistent with other readings – for example, a point that is not on the line of a graph.",
+       "skill": true
+      },
+      {
+       "id": "U3.14",
+       "short": "Improving the experiment",
+       "text": "Comment on how the experiment may be improved, possibly by using additional apparatus (for example, to reduce errors).",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U3.C",
+     "title": "Processing results",
+     "points": [
+      {
+       "id": "U3.15",
+       "short": "Calculations & sig figs",
+       "text": "Perform calculations, using the correct number of significant figures.",
+       "skill": true
+      },
+      {
+       "id": "U3.16",
+       "short": "Plotting graphs",
+       "text": "Plot results on a graph using an appropriate scale.",
+       "skill": true
+      },
+      {
+       "id": "U3.17",
+       "short": "Units",
+       "text": "Use the correct units throughout.",
+       "skill": true
+      },
+      {
+       "id": "U3.18",
+       "short": "Relationship from a graph",
+       "text": "Comment on the relationship obtained from the graph.",
+       "skill": true
+      },
+      {
+       "id": "U3.19",
+       "short": "Gradients & constants",
+       "text": "Determine the relationship between two variables or determine a constant with the aid of a graph – for example, by determining the gradient using a large triangle.",
+       "skill": true
+      },
+      {
+       "id": "U3.20",
+       "short": "Modifications to reduce errors",
+       "text": "Suggest realistic modifications to reduce errors.",
+       "skill": true
+      },
+      {
+       "id": "U3.21",
+       "short": "Modifications to improve",
+       "text": "Suggest realistic modifications to improve the experiment.",
+       "skill": true
+      },
+      {
+       "id": "U3.22",
+       "short": "Discussing uncertainties",
+       "text": "Discuss uncertainties, qualitatively and quantitatively.",
+       "skill": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WBI14",
+   "title": "Energy, Environment, Microbiology and Immunity",
+   "groups": [
+    {
+     "id": "5",
+     "title": "Energy Flow, Ecosystems and the Environment",
+     "points": [
+      {
+       "id": "5.1",
+       "short": "Photosynthesis overall",
+       "text": "Understand the overall reaction of photosynthesis as requiring energy from light to split apart the strong bonds in water molecules, storing the hydrogen in a fuel (glucose) by combining it with carbon dioxide and releasing oxygen into the atmosphere"
+      },
+      {
+       "id": "5.2",
+       "short": "ATP & photophosphorylation",
+       "text": "Understand how photophosphorylation of ADP requires energy and that hydrolysis of ATP provides an immediate supply of energy for biological processes"
+      },
+      {
+       "id": "5.3",
+       "short": "Light-dependent reactions",
+       "text": "Understand the light-dependent reactions of photosynthesis, including how light energy is trapped by exciting electrons in chlorophyll and the role of these electrons in generating ATP, reducing NADP in cyclic and non-cyclic photophosphorylation and producing oxygen through photolysis of water"
+      },
+      {
+       "id": "5.4",
+       "short": "Light-independent reactions",
+       "text": "(i) understand the light-independent reactions as reduction of carbon dioxide using the products of the light-dependent reactions (carbon fixation in the Calvin cycle, the role of GP, GALP, RuBP and RUBISCO) (ii) know that the products are simple sugars that are used by plants, animals and other organisms in respiration and the synthesis of new biological molecules (polysaccharides, amino acids, proteins, lipids and nucleic acids)"
+      },
+      {
+       "id": "5.5",
+       "short": "Chloroplast structure",
+       "text": "Understand the structure of chloroplasts in relation to their role in photosynthesis"
+      },
+      {
+       "id": "5.6",
+       "short": "Absorption & action spectra",
+       "text": "Understand what is meant by the terms absorption spectrum and action spectrum"
+      },
+      {
+       "id": "5.7",
+       "short": "Pigment chromatography & Rf",
+       "text": "Understand that chloroplast pigments can be separated using chromatography and the pigments identified using Rf values"
+      },
+      {
+       "id": "5.8",
+       "short": "CP10: Rate of photosynthesis",
+       "text": "Core practical 10: Investigate the effects of light intensity, light wavelength, temperature and availability of carbon dioxide on the rate of photosynthesis using a suitable aquatic plant."
+      },
+      {
+       "id": "5.9",
+       "short": "GPP, NPP & respiration",
+       "text": "(i) understand the relationship between gross primary productivity (GPP), net primary productivity (NPP) and plant respiration (R) (ii) be able to calculate net primary productivity"
+      },
+      {
+       "id": "5.10",
+       "short": "Efficiency of energy transfer",
+       "text": "Know how to calculate the efficiency of biomass and energy transfers between trophic levels"
+      },
+      {
+       "id": "5.11",
+       "short": "Population, community, ecosystem",
+       "text": "Understand what is meant by the terms population, community, habitat and ecosystem"
+      },
+      {
+       "id": "5.12",
+       "short": "Biotic & abiotic factors",
+       "text": "Understand that the numbers and distribution of organisms in a habitat are controlled by biotic and abiotic factors"
+      },
+      {
+       "id": "5.13",
+       "short": "Niche & distribution",
+       "text": "Understand how the concept of niche accounts for the distribution and abundance of organisms in a habitat"
+      },
+      {
+       "id": "5.14",
+       "short": "CP11: Ecology of a habitat",
+       "text": "Core practical 11: Carry out a study of the ecology of a habitat, such as using quadrats and transects to determine the distribution and abundance of organisms, and measuring abiotic factors appropriate to the habitat."
+      },
+      {
+       "id": "5.15",
+       "short": "Succession",
+       "text": "Understand the stages of succession from colonisation to the formation of a climax community"
+      },
+      {
+       "id": "5.16",
+       "short": "Evidence for climate change",
+       "text": "Understand the different types of evidence for climate change and its causes, including records of carbon dioxide levels, temperature records, pollen in peat bogs and dendrochronology, recognising correlations and causal relationships"
+      },
+      {
+       "id": "5.17",
+       "short": "Causes of climate change",
+       "text": "Understand the causes of anthropogenic climate change, including the role of greenhouse gases in the greenhouse effect"
+      },
+      {
+       "id": "5.18",
+       "short": "Carbon cycle & reducing CO₂",
+       "text": "Understand how knowledge of the carbon cycle can be applied to methods to reduce atmospheric levels of carbon dioxide"
+      },
+      {
+       "id": "5.19",
+       "short": "Climate models",
+       "text": "(i) understand that data can be extrapolated to make predictions and that these are used in models of future climate change (ii) understand that models for climate change have limitations"
+      },
+      {
+       "id": "5.20",
+       "short": "Effects of climate change",
+       "text": "Understand the effects of climate change (changing rainfall patterns and changes in seasonal cycles) on plants and animals (distribution of species, development and lifecycles)"
+      },
+      {
+       "id": "5.21",
+       "short": "Temperature, enzymes & Q10",
+       "text": "Understand the effect of temperature on the rate of enzyme activity and its impact on plants, animals and microorganisms, to include Q10"
+      },
+      {
+       "id": "5.22",
+       "short": "CP12: Temperature & development",
+       "text": "Core practical 12: Investigate the effects of temperature on the development of organisms (such as seedling growth rate or brine shrimp hatch rates), taking into account the ethical use of organisms."
+      },
+      {
+       "id": "5.23",
+       "short": "Evolution & natural selection",
+       "text": "Understand how evolution (a change in allele frequency) can come about through gene mutation and natural selection"
+      },
+      {
+       "id": "5.24",
+       "short": "Isolation & speciation",
+       "text": "Understand how isolation reduces gene flow between populations, leading to allopatric or sympatric speciation"
+      },
+      {
+       "id": "5.25",
+       "short": "Controversy & climate science",
+       "text": "Understand the way in which scientific conclusions about controversial issues, such as what actions should be taken to reduce climate change, or the degree to which humans are affecting climate change, can sometimes depend on who is reaching the conclusions"
+      },
+      {
+       "id": "5.26",
+       "short": "Reforestation & biofuels",
+       "text": "Understand how reforestation and the use of sustainable resources, including biofuels, are examples of the effective management of the conflict between human needs and conservation"
+      }
+     ]
+    },
+    {
+     "id": "6",
+     "title": "Microbiology, Immunity and Forensics",
+     "points": [
+      {
+       "id": "6.1",
+       "short": "Culturing microorganisms",
+       "text": "Understand the principles and techniques involved in culturing microorganisms, using aseptic technique"
+      },
+      {
+       "id": "6.2",
+       "short": "Measuring microbial growth",
+       "text": "Understand the different methods of measuring the growth of microorganisms, as illustrated by cell counts, dilution plating, mass and optical methods (turbidity)"
+      },
+      {
+       "id": "6.3",
+       "short": "Bacterial growth curve",
+       "text": "Understand the different phases of a bacterial growth curve (lag phase, exponential phase, stationary phase and death phase) and be able to calculate exponential growth rate constants"
+      },
+      {
+       "id": "6.4",
+       "short": "CP13: Growth in liquid culture",
+       "text": "Core practical 13: Investigate the rate of growth of microorganisms in a liquid culture, taking into account the safe and ethical use of organisms."
+      },
+      {
+       "id": "6.5",
+       "short": "Bacteria & viruses",
+       "text": "(i) be able to compare the structure of bacteria and viruses (nucleic acid, capsid structure and envelope) with reference to Ebola virus, tobacco mosaic virus (TMV), human immunodeficiency virus (HIV) and lambda phage (λ phage) (ii) understand what is meant by the terms lytic and latency"
+      },
+      {
+       "id": "6.6",
+       "short": "TB & HIV infection",
+       "text": "Understand how Mycobacterium tuberculosis and human immunodeficiency virus (HIV) infect human cells, causing symptoms that may result in death"
+      },
+      {
+       "id": "6.7",
+       "short": "Routes of entry & barriers",
+       "text": "(i) know the major routes pathogens may take when entering the body (ii) understand the role of barriers in protecting the body from infection, including skin, stomach acid, and gut and skin flora"
+      },
+      {
+       "id": "6.8",
+       "short": "Non-specific responses",
+       "text": "Understand the non-specific responses of the body to infection, including inflammation, lysozyme action, interferon and phagocytosis"
+      },
+      {
+       "id": "6.9",
+       "short": "Antigens & antibodies",
+       "text": "Understand the roles of antigens and antibodies in the body’s immune response including the involvement of plasma cells, macrophages and antigen-presenting cells"
+      },
+      {
+       "id": "6.10",
+       "short": "B cells & T cells",
+       "text": "Understand the differences between the roles of B cells (B memory and B effector cells), and T cells (T helper, T killer and T memory cells) in the host’s immune response"
+      },
+      {
+       "id": "6.11",
+       "short": "Types of immunity",
+       "text": "Understand how individuals may develop immunity (natural, artificial, active and passive)"
+      },
+      {
+       "id": "6.12",
+       "short": "Evolutionary race & evasion",
+       "text": "Understand how the theory of an ‘evolutionary race’ between pathogens and their hosts is supported by evasion mechanisms shown by pathogens"
+      },
+      {
+       "id": "6.13",
+       "short": "Bacteriostatic vs bactericidal",
+       "text": "Understand the difference between bacteriostatic and bactericidal antibiotics"
+      },
+      {
+       "id": "6.14",
+       "short": "CP14: Antibiotics on bacteria",
+       "text": "Core practical 14: Investigate the effect of different antibiotics on bacteria."
+      },
+      {
+       "id": "6.15",
+       "short": "Hospital-acquired infections",
+       "text": "Know how an understanding of the contributory causes of hospital-acquired infections has led to codes of practice regarding antibiotic prescription and hospital practice that relate to infection prevention and control"
+      },
+      {
+       "id": "6.16",
+       "short": "Decomposition & carbon recycling",
+       "text": "Know the role of microorganisms in the decomposition of organic matter and the recycling of carbon"
+      },
+      {
+       "id": "6.17",
+       "short": "PCR",
+       "text": "Know how DNA can be amplified using the polymerase chain reaction (PCR)"
+      },
+      {
+       "id": "6.18",
+       "short": "Gel electrophoresis",
+       "text": "Know how gel electrophoresis can be used to separate DNA fragments of different length"
+      },
+      {
+       "id": "6.19",
+       "short": "DNA profiling",
+       "text": "Understand how DNA profiling is used for identification and determining genetic relationships between organisms (plants and animals)"
+      },
+      {
+       "id": "6.20",
+       "short": "Time of death",
+       "text": "Understand how to determine the time of death of a mammal by examining the extent of decomposition, stage of succession, forensic entomology, body temperature and degree of muscle contraction"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WBI15",
+   "title": "Respiration, Internal Environment, Coordination and Gene Technology",
+   "groups": [
+    {
+     "id": "7",
+     "title": "Respiration, Muscles and the Internal Environment",
+     "points": [
+      {
+       "id": "7.1",
+       "short": "Aerobic respiration overall",
+       "text": "(i) understand the overall reaction of aerobic respiration as splitting of the respiratory substrate to release carbon dioxide as a waste product and reuniting hydrogen with atmospheric oxygen with the release of large amounts of energy (ii) understand that respiration is a stepped process, with each step controlled and catalysed by a specific intracellular enzyme (names of specific enzymes are not required)"
+      },
+      {
+       "id": "7.2",
+       "short": "Glycolysis",
+       "text": "Understand the roles of glycolysis in aerobic and anaerobic respiration, including the phosphorylation of hexoses, the production of ATP by substrate level phosphorylation, reduced coenzyme, pyruvate and lactate (details of intermediate stages and compounds are not required)"
+      },
+      {
+       "id": "7.3",
+       "short": "Link reaction & Krebs cycle",
+       "text": "Understand the role of the link reaction and the Krebs cycle in the complete oxidation of glucose and formation of carbon dioxide (CO₂) by decarboxylation, ATP by substrate level phosphorylation, reduced NAD and reduced FAD by dehydrogenation (names of other compounds are not required) and that these steps take place in mitochondria, unlike glycolysis which occurs in the cytoplasm"
+      },
+      {
+       "id": "7.4",
+       "short": "Oxidative phosphorylation",
+       "text": "Understand how ATP is synthesised by oxidative phosphorylation associated with the electron transport chain in mitochondria, including the role of chemiosmosis and ATP synthase"
+      },
+      {
+       "id": "7.5",
+       "short": "Lactate after anaerobic respiration",
+       "text": "Understand what happens to lactate after a period of anaerobic respiration in animals"
+      },
+      {
+       "id": "7.6",
+       "short": "Respiratory quotient",
+       "text": "Understand what is meant by the term respiratory quotient (RQ)"
+      },
+      {
+       "id": "7.7",
+       "short": "CP15: Redox indicator & yeast",
+       "text": "Core practical 15: Use an artificial hydrogen carrier (redox indicator) to investigate respiration in yeast."
+      },
+      {
+       "id": "7.8",
+       "short": "CP16: Respirometer & RQ",
+       "text": "Core practical 16: Use a simple respirometer to determine the rate of respiration and RQ of a suitable material (such as germinating seeds or small invertebrates)."
+      },
+      {
+       "id": "7.9",
+       "short": "Muscles, joints & movement",
+       "text": "Know the way in which muscles, tendons, the skeleton and ligaments interact to enable movement, including antagonistic muscle pairs, extensors and flexors"
+      },
+      {
+       "id": "7.10",
+       "short": "Muscle fibres: fast & slow twitch",
+       "text": "(i) know the structure of a mammalian skeletal muscle fibre (ii) understand the structural and physiological differences between fast and slow twitch muscle fibres"
+      },
+      {
+       "id": "7.11",
+       "short": "Sliding filament theory",
+       "text": "Understand the process of contraction of skeletal muscle in terms of the sliding filament theory, including the role of actin, myosin, troponin, tropomyosin, calcium ions (Ca²⁺), ATP and ATPase"
+      },
+      {
+       "id": "7.12",
+       "short": "Heartbeat control (SAN, AVN)",
+       "text": "(i) know the myogenic nature of cardiac muscle (ii) understand how the normal electrical activity of the heart coordinates the heartbeat, including the roles of the sinoatrial node (SAN), the atrioventricular node (AVN), the bundle of His and the Purkyne fibres (iii) understand how the use of electrocardiograms (ECGs) can aid in the diagnosis of abnormal heart rhythms"
+      },
+      {
+       "id": "7.13",
+       "short": "Cardiac output & ventilation",
+       "text": "(i) be able to calculate cardiac output (ii) understand how variations in ventilation and cardiac output enable rapid delivery of oxygen to tissues and the removal of carbon dioxide from them, including how the heart rate and ventilation rate are controlled and the roles of the cardiovascular control centre and the ventilation centre in the medulla oblongata"
+      },
+      {
+       "id": "7.14",
+       "short": "Adrenaline: fight or flight",
+       "text": "Understand the role of adrenaline in the fight or flight response"
+      },
+      {
+       "id": "7.15",
+       "short": "CP17: Exercise & spirometer",
+       "text": "Core practical 17: Investigate the effects of exercise on tidal volume, breathing rate, respiratory minute ventilation, and oxygen consumption using data from spirometer traces."
+      },
+      {
+       "id": "7.16",
+       "short": "Negative & positive feedback",
+       "text": "(i) understand what is meant by the terms negative feedback and positive feedback control (ii) understand the principle of negative feedback in maintaining systems within narrow limits"
+      },
+      {
+       "id": "7.17",
+       "short": "Homeostasis & thermoregulation",
+       "text": "Understand what is meant by the term homeostasis and its importance in maintaining the body in a state of dynamic equilibrium during exercise, including the role of the hypothalamus in thermoregulation"
+      },
+      {
+       "id": "7.18",
+       "short": "Kidney structure",
+       "text": "Know the gross and microscopic structure of the mammalian kidney"
+      },
+      {
+       "id": "7.19",
+       "short": "Urea & ultrafiltration",
+       "text": "Understand how urea is produced in the liver from excess amino acids (details of the ornithine cycle are not required) and how it is removed from the bloodstream by ultrafiltration"
+      },
+      {
+       "id": "7.20",
+       "short": "Reabsorption & loop of Henle",
+       "text": "Understand how solutes are selectively reabsorbed in the proximal tubule and how the loop of Henle acts as a countercurrent multiplier to increase the reabsorption of water"
+      },
+      {
+       "id": "7.21",
+       "short": "ADH & osmoregulation",
+       "text": "Understand how the pituitary gland and osmoreceptors in the hypothalamus, combined with the action of antidiuretic hormone (ADH), bring about negative feedback control of mammalian plasma concentration and blood volume"
+      },
+      {
+       "id": "7.22",
+       "short": "Transcription factors & hormones",
+       "text": "Understand how genes can be switched on and off by DNA transcription factors, including the role of peptide hormones acting extracellularly and steroid hormones acting intracellularly"
+      }
+     ]
+    },
+    {
+     "id": "8",
+     "title": "Coordination, Response and Gene Technology",
+     "points": [
+      {
+       "id": "8.1",
+       "short": "Neurones & myelination",
+       "text": "Know the structure and function of sensory, relay and motor neurones, including Schwann cells and myelination"
+      },
+      {
+       "id": "8.2",
+       "short": "Stimulus to response",
+       "text": "Understand how the nervous system of organisms can cause effectors to respond to a stimulus"
+      },
+      {
+       "id": "8.3",
+       "short": "Spinal reflex arc",
+       "text": "Know the structure and function of a spinal reflex arc, including grey matter and white matter of the spinal cord"
+      },
+      {
+       "id": "8.4",
+       "short": "Action potentials",
+       "text": "Understand how a nerve impulse (action potential) is conducted along an axon, including changes in membrane permeability to sodium and potassium ions"
+      },
+      {
+       "id": "8.5",
+       "short": "Saltatory conduction",
+       "text": "Understand the role of myelination in saltatory conduction"
+      },
+      {
+       "id": "8.6",
+       "short": "Synapses & the pupil reflex",
+       "text": "(i) know the structure and function of synapses in nerve impulse transmission, including the role of neurotransmitters and acetylcholine (ii) understand how the pupil dilates and contracts"
+      },
+      {
+       "id": "8.7",
+       "short": "Drugs & synapses",
+       "text": "Understand how the effects of drugs can be caused by their influence on nerve impulse transmission, illustrated by nicotine, lidocaine and cobra venom alpha toxin, the use of L-DOPA in the treatment of Parkinson’s disease and the action of MDMA (ecstasy)"
+      },
+      {
+       "id": "8.8",
+       "short": "Rods & rhodopsin",
+       "text": "Understand how the nervous systems of organisms can detect stimuli with reference to rods in the retina of mammals, the roles of rhodopsin, opsin, retinal, sodium ions, cation channels and hyperpolarisation of rod cells in forming action potentials in the optic neurones"
+      },
+      {
+       "id": "8.9",
+       "short": "Habituation",
+       "text": "Understand what is meant by the term habituation"
+      },
+      {
+       "id": "8.10",
+       "short": "CNS & PNS",
+       "text": "Know that the mammalian nervous system consists of the central and peripheral nervous systems"
+      },
+      {
+       "id": "8.11",
+       "short": "Plant responses: phytochrome & auxin",
+       "text": "Understand how phytochrome, auxin (IAA) and gibberellins bring about responses in plants, including their effects on transcription"
+      },
+      {
+       "id": "8.12",
+       "short": "CP18: Amylase in cereal grains",
+       "text": "Core practical 18: Investigate the production of amylase in germinating cereal grains."
+      },
+      {
+       "id": "8.13",
+       "short": "Nervous vs hormonal control",
+       "text": "Understand how coordination in animals is brought about through nervous and hormonal control"
+      },
+      {
+       "id": "8.14",
+       "short": "Brain regions",
+       "text": "Know the location and main functions of the cerebral hemispheres, hypothalamus, pituitary gland, cerebellum and medulla oblongata of the human brain"
+      },
+      {
+       "id": "8.15",
+       "short": "Brain imaging (MRI, PET, CT)",
+       "text": "Understand how magnetic resonance imaging (MRI), functional magnetic resonance imaging (fMRI), positron emission tomography (PET) and computed tomography (CT) are used in medical diagnosis and the investigation of brain structure and function"
+      },
+      {
+       "id": "8.16",
+       "short": "Brain chemicals & ill health",
+       "text": "Understand how imbalances in certain naturally-occurring brain chemicals can contribute to ill health, including dopamine in Parkinson’s disease and serotonin in depression, and to the development of new drugs"
+      },
+      {
+       "id": "8.17",
+       "short": "Drugs from GMOs",
+       "text": "Know how drugs can be produced using genetically modified organisms (plants, animals and microorganisms)"
+      },
+      {
+       "id": "8.18",
+       "short": "Making recombinant DNA",
+       "text": "Understand how recombinant DNA can be produced, including the roles of restriction endonucleases and DNA ligase"
+      },
+      {
+       "id": "8.19",
+       "short": "Inserting recombinant DNA",
+       "text": "Understand how recombinant DNA can be inserted into other cells"
+      },
+      {
+       "id": "8.20",
+       "short": "Microarrays",
+       "text": "Know how microarrays can be used to identify active genes"
+      },
+      {
+       "id": "8.21",
+       "short": "Bioinformatics",
+       "text": "Understand what is meant by the term bioinformatics"
+      },
+      {
+       "id": "8.22",
+       "short": "Risks & benefits of GMOs",
+       "text": "Understand the risks and benefits associated with the use of genetically modified organisms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "WBI16",
+   "title": "Practical Skills in Biology II",
+   "groups": [
+    {
+     "id": "U6.A",
+     "title": "Planning",
+     "points": [
+      {
+       "id": "U6.1",
+       "short": "Choosing apparatus",
+       "text": "Identify the most appropriate apparatus, giving details. Apparatus may include the range and resolution of instruments and/or relevant dimensions of apparatus (for example: the area of a quadrat used for an ecological investigation).",
+       "skill": true
+      },
+      {
+       "id": "U6.2",
+       "short": "Null hypothesis",
+       "text": "Formulate a null hypothesis.",
+       "skill": true
+      },
+      {
+       "id": "U6.3",
+       "short": "Identifying variables",
+       "text": "Identify the dependent and independent variables, standardised or controlled variables.",
+       "skill": true
+      },
+      {
+       "id": "U6.4",
+       "short": "Calibration",
+       "text": "Discuss calibration of instruments – for example, whether a meter reads zero before measurements are made.",
+       "skill": true
+      },
+      {
+       "id": "U6.5",
+       "short": "Measuring variables",
+       "text": "Describe how to measure relevant variables using the most appropriate instrument(s) and techniques.",
+       "skill": true
+      },
+      {
+       "id": "U6.6",
+       "short": "Controlling variables",
+       "text": "Identify and state how to control all other relevant variables to make it a fair test.",
+       "skill": true
+      },
+      {
+       "id": "U6.7",
+       "short": "Repeat readings",
+       "text": "Discuss whether repeat readings are appropriate.",
+       "skill": true
+      },
+      {
+       "id": "U6.8",
+       "short": "Health & safety",
+       "text": "Identify health and safety issues and discuss how they may be dealt with.",
+       "skill": true
+      },
+      {
+       "id": "U6.9",
+       "short": "Ethics of using organisms",
+       "text": "Identify any ethical issues involved with the use of living organisms.",
+       "skill": true
+      },
+      {
+       "id": "U6.10",
+       "short": "Using the data",
+       "text": "Discuss how the data collected will be used.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U6.B",
+     "title": "Implementation and measurements",
+     "points": [
+      {
+       "id": "U6.11",
+       "short": "Improving the experiment",
+       "text": "Comment on how the experiment could have been improved, possibly by using additional apparatus (for example, to reduce errors).",
+       "skill": true
+      },
+      {
+       "id": "U6.12",
+       "short": "Number of readings",
+       "text": "Comment on the number of readings taken.",
+       "skill": true
+      },
+      {
+       "id": "U6.13",
+       "short": "Range of measurements",
+       "text": "Comment on the range of measurements taken.",
+       "skill": true
+      },
+      {
+       "id": "U6.14",
+       "short": "Significant figures",
+       "text": "Comment on significant figures – students may be required to identify and/or round up any incorrect figures in a table of results.",
+       "skill": true
+      },
+      {
+       "id": "U6.15",
+       "short": "Correcting units",
+       "text": "Identify and/or amend units that are incorrect.",
+       "skill": true
+      },
+      {
+       "id": "U6.16",
+       "short": "Anomalous readings",
+       "text": "Identify and check a reading that is inconsistent with other readings – for example, a point that is not on the line of a graph.",
+       "skill": true
+      }
+     ]
+    },
+    {
+     "id": "U6.C",
+     "title": "Analysis",
+     "points": [
+      {
+       "id": "U6.17",
+       "short": "Tabulating data",
+       "text": "Explain how data should be tabulated, with appropriate units.",
+       "skill": true
+      },
+      {
+       "id": "U6.18",
+       "short": "Calculations & sig figs",
+       "text": "Perform calculations, using the correct number of significant figures.",
+       "skill": true
+      },
+      {
+       "id": "U6.19",
+       "short": "Plotting graphs",
+       "text": "Plot results on a graph using an appropriate scale and units – the graph could be logarithmic in nature.",
+       "skill": true
+      },
+      {
+       "id": "U6.20",
+       "short": "Units",
+       "text": "Use the correct units throughout.",
+       "skill": true
+      },
+      {
+       "id": "U6.21",
+       "short": "Trends & patterns",
+       "text": "Comment on the trend/pattern obtained.",
+       "skill": true
+      },
+      {
+       "id": "U6.22",
+       "short": "Gradients & constants",
+       "text": "Determine the relationship between two variables or determine a constant with the aid of the graph – for example, by determining the gradient using a large triangle.",
+       "skill": true
+      },
+      {
+       "id": "U6.23",
+       "short": "Modifications to reduce errors",
+       "text": "Suggest realistic modifications to reduce errors.",
+       "skill": true
+      },
+      {
+       "id": "U6.24",
+       "short": "Modifications to improve",
+       "text": "Suggest realistic modifications to improve the experiment.",
+       "skill": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-"""Collect Edexcel Physics or Chemistry past-paper links from Physics & Maths Tutor (physicsandmathstutor.com).
+"""Collect Edexcel Physics, Chemistry or Biology past-paper links from Physics & Maths Tutor (physicsandmathstutor.com).
 
 Usage:
     pipeline/.venv/bin/python pipeline/scrape_pmt.py                 # old IAL spec + mirrors of the current one
@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from import_links import import_links  # noqa: E402
 
 PAGE = "https://www.physicsandmathstutor.com/past-papers/a-level-{subject}/edexcel-unit-{n}/"
-CODES = {"physics": "PH", "chemistry": "CH"}   # WPH1x / WPH0x / 6PH0x, WCH1x / …
+CODES = {"physics": "PH", "chemistry": "CH", "biology": "BI"}   # WPH1x / WPH0x / 6PH0x, WCH1x / …, WBI1x / …
 UA = "edexcel-ial-arsenal past-paper fetcher"
 
 SERIES = r"(?P<month>January|February|March|April|May|June|July|August|September|October|November|December) (?P<year>\d{4})"
