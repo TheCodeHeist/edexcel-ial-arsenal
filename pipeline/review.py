@@ -231,7 +231,7 @@ class Handler(BaseHTTPRequestHandler):
     def send(self, status, body, ctype="application/json"):
         data = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(status)
-        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Type", re.sub(r"[\r\n]", "", ctype))   # a header value can never start a new header
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -239,7 +239,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def send_file(self, base, rel):
         f = (base / rel).resolve()
-        if not str(f).startswith(str(base.resolve())) or not f.is_file():
+        if not f.is_relative_to(base.resolve()) or not f.is_file():   # no "../" out of the folder being served
             return self.send(404, {"error": "not found"})
         self.send(200, f.read_bytes(), mimetypes.guess_type(f.name)[0] or "application/octet-stream")
 

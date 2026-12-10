@@ -52,7 +52,7 @@ const BYNAME = new Map<string, string>(IDS.map((id) => [CP[id].n.toLowerCase(), 
 for (const [a, n] of Object.entries(ALIAS)) { const id = BYNAME.get(n.toLowerCase()); if (id) NAMES.get(id)!.push(a); }
 
 /** a formula as typed (CH3CH2OH, C2H5OH, CH₃COOH) → a comparable string */
-const fkey = (s: string) => undo(s).replace(/\^/g, '').replace(/[\s·.\-–]/g, '').replace(/C2H5/g, 'CH3CH2').replace(/C3H7/g, 'CH3CH2CH2').replace(/COOH$/, 'COOH');
+const fkey = (s: string) => undo(s).replace(/\^/g, '').replace(/[\s·.\-–]/g, '').replace(/C2H5/g, 'CH3CH2').replace(/C3H7/g, 'CH3CH2CH2');
 const looksLikeFormula = (s: string) => /^[A-Z(][A-Za-z0-9()=\-^+\s₀-₉]*$/.test(undo(s).replace(/\s/g, '')) && /[A-Z].*[A-Z0-9]|[0-9]/.test(s) && !/[a-z]{3}/.test(s);
 
 const label = (id: string) => `${CP[id].n} (${plain(CP[id].st)})`;
@@ -188,4 +188,7 @@ export const cpClass = (id: string) => CLASSN[CP[id].cls];
 export const rxText = (r: Reaction) => rxPlain(r) + (r.need ? `\nBench: ${needPlain(r)}` : '');
 export const stepLine = (r: Reaction) => `${CP[r.a].n} + ${RG[r.b] ? RGTXT(r.b) : CP[r.b].n}${r.need ? ` [${needPlain(r)}]` : ''} → ${r.p.map((p) => CP[p].n).join(' + ')} (${FAM[r.fam][0]}: ${r.mech}; ${plain(r.cond)})`;
 /** HTML from a toast → plain text */
-export const unhtml = (h: string) => h.replace(/<span class="fix">/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+/* The browser's own parser reads the text out (in a detached document, so nothing in it runs or loads): stripping
+   tags and entities by hand gets nested or doubled ones wrong. */
+export const unhtml = (h: string) =>
+  (new DOMParser().parseFromString(h.replace(/<span class="fix">/g, ' <span>'), 'text/html').body.textContent ?? '').replace(/\s+/g, ' ').trim();

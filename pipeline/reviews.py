@@ -17,14 +17,27 @@ and the question comes back for review; an untouched question keeps it.
 
 import hashlib
 import json
+import re
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
+NAME = re.compile(r"[A-Za-z0-9_]+")
+
+
+def safe_name(s):
+    """A subject, paper id or unit code used in a file name. contribute.py gets these from issue text and review.py
+    from the address bar, so anything that could step out of registry/ (a slash, "..") is refused here, at the one
+    place they become paths."""
+    if not isinstance(s, str) or not NAME.fullmatch(s):
+        raise ValueError(f"not a valid name: {s!r}")
+    return s
+
+
 def path(subject, paper_id, kind="reviews"):
-    return ROOT / "registry" / subject / kind / f"{paper_id}.json"
+    return ROOT / "registry" / safe_name(subject) / safe_name(kind) / f"{safe_name(paper_id)}.json"
 
 
 def load_ai(subject, paper_id):
