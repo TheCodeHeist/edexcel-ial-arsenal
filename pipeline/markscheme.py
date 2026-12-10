@@ -356,6 +356,38 @@ def pair(leaf_labels, labelled):
     return match, missing, leftover, notes
 
 
+# Biology's mark schemes word an MCQ's key many ways besides 'The only correct answer is B' (MCQ_KEY):
+# 'Correct answer C', 'D sensory neurone is correct', 'B (-70 mV) is the correct answer', 'A 1 is the correct
+# answer', or just the letter and option ('A cortex'), then why the others are wrong ('B is not correct as …').
+# the words between a letter and what's said about it: not reaching another option letter, and not about one of
+# the question's statements ('A only the first statement is correct' says nothing about A being the answer)
+GAP = r"(?:(?!\b[A-D]\b|✗|statements?\b)[^.;•]){0,60}?"
+BIO_SAYS_KEY = re.compile(r"(?i:correct\s+answer)\s*:?\s*(?:is\s*)?\(?([A-D])\b"
+                          r"|\b([A-D])\b" + GAP + r"\bis\s+(?:the\s+)?(?:only\s+)?correct\b")
+BIO_SAYS_WRONG = re.compile(r"\b[A-D],?\s*(?:is|are)\s+(?:not\s+|in)(?:the\s+)?correct")
+BIO_NOT_CORRECT = re.compile(r"\b(?:not\s+(?:the\s+)?|in)correct(?:\s+answer)?", re.I)
+BIO_LEAD = re.compile(r"^(?:\d{1,2}(?:\([a-z]+\))*\s+)?(?:choose an item[.:]?\s*)?[•\s]*([A-D])\b(?![.,]?\s*(?:is|are)\b)", re.I)
+
+
+def bio_mcq_key(rows):
+    """A Biology MCQ's key from its mark-scheme rows → (letter or None, sure).
+
+    `sure` means the rows say outright that this is an MCQ (a key phrase, or 'X is not correct' about another
+    option); a key read only from the row's leading letter ('A cortex') is not sure, and segment.py takes it
+    only when the question prints options A to D. Two different keys give None: no key beats a wrong one."""
+    text = " ".join(t for row in rows for _, _, t in row.texts)
+    sure = bool(BIO_SAYS_WRONG.search(text))
+    # 'A is not the correct answer C is not …' must not read as 'correct answer C'
+    kept = BIO_NOT_CORRECT.sub(" ✗ ", text)
+    kept = re.sub(r"\b[A-D]\b" + GAP + "✗", "✗", kept)    # 'C 1.3 ✗', 'A, 0 ✗': options ruled out
+    said = {m[1] or m[2] for m in BIO_SAYS_KEY.finditer(kept)}
+    sure = sure or bool(said)
+    if not said:
+        lead = BIO_LEAD.match(" ".join(text.split()))
+        said = {lead[1].upper()} if lead and lead[1].isupper() else set()
+    return (said.pop() if len(said) == 1 else None), sure
+
+
 def mcq_key(rows):
     """'B' from 'The only correct answer is B', or None.
 

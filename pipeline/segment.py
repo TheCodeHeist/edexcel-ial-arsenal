@@ -664,6 +664,56 @@ def render_ms(ms_doc, label, rows, paper_dir, subject, paper_id):
     return crops
 
 
+# WBI15's Question 8 is about a scientific article (or document) students get weeks before the exam. The copy
+# bound into the PDF is its own little booklet: a cover, then pages headed 'Scientific article for use with
+# Question 8', blank pages, sometimes a 'Sources' page; in A papers the Answer Book follows it. A question can't
+# be answered without it, so it is rendered whole, page by page, and kept with the question (Question.article).
+ARTICLE_HEAD = re.compile(r"scientific\s+(?:article|document)s?\s+for\s+use\s+with\s+question\s+(\d{1,2})", re.I)
+ARTICLE_QUESTION = re.compile(r"\b(\d{1,2}):?\s+The\s+scientific\s+(?:article|document)s?\s+you\s+have\s+studied", re.I)
+NEW_BOOKLET = re.compile(r"Please check the examination details|Candidate surname", re.I)
+# what a page prints besides its content: page numbers, paper codes, barcodes, 'Turn over', icon-font glyphs
+FURNITURE = re.compile(r"[\uf000-\uf8ff]|\*P\w+\*|\bP\d{5}\w*|\bTurn over\b|\bPMT\b|\b\d{1,2}\b")
+
+
+def page_text(page):
+    return " ".join(unshift(page.get_text()).split())
+
+
+def article(doc, paper_dir, subject, paper_id):
+    """(question number, its article's page crops) for a paper with a pre-released article, else None.
+    The crops list is empty when the question needs an article this copy of the paper doesn't include."""
+    texts = [page_text(page) for page in doc]
+    asks = next((int(m[1]) for t in texts for m in [ARTICLE_QUESTION.search(t)] if m), None)
+    start = next((i for i, t in enumerate(texts) if ARTICLE_HEAD.search(t)), None)
+    if start is None:
+        return (asks, []) if asks else None
+    number = int(ARTICLE_HEAD.search(texts[start])[1])
+    if "Pearson Edexcel International" in texts[start]:
+        start += 1                  # the booklet's cover (some years print the heading only there): skip it
+    crops = []
+    for i in range(start, len(doc)):
+        if i > start and NEW_BOOKLET.search(texts[i]):
+            break
+        if " ".join(FURNITURE.sub(" ", texts[i]).split()).upper() in ("", "BLANK PAGE"):
+            continue
+        clip = page_frame(doc[i]).from_std(COL_X0 - 8, 24, COL_X1 + 8, 818)
+        pix = doc[i].get_pixmap(dpi=DPI, clip=clip, colorspace=pymupdf.csGRAY)
+        img = Image.frombytes("L", (pix.width, pix.height), pix.samples)
+        box = Image.eval(img, lambda v: 255 - v).point(lambda v: 255 if v > 40 else 0).getbbox()
+        if box:                                    # trim the page's empty margins, keep a little air
+            pad = 12
+            img = img.crop((max(box[0] - pad, 0), max(box[1] - pad, 0),
+                            min(box[2] + pad, img.width), min(box[3] + pad, img.height)))
+        name = f"article_{len(crops) + 1}.webp"
+        buf = io.BytesIO()
+        img.save(buf, "WEBP", quality=QUALITY, method=6)
+        (paper_dir / name).write_bytes(buf.getvalue())
+        crops.append({"src": f"{subject}/{paper_id}/{name}", "w": img.width, "h": img.height,
+                      "region": {"page": i + 1, "x0": round(clip.x0, 1), "y0": round(clip.y0, 1),
+                                 "x1": round(clip.x1, 1), "y1": round(clip.y1, 1)}})
+    return number, crops
+
+
 AB_REF = re.compile(r"[^.]*\bAnswer Book\b[^.]*", re.I)   # WCH16 Oct 2025 A prints it in lower case
 
 
@@ -782,6 +832,10 @@ def text_of(node, lines):
     return " ".join(" ".join(out).split())
 
 
+# A Biology MCQ's options, as text_of() reads them: "(1) A carbon and oxygen B carbon and sulfur C … D …".
+BIO_OPTIONS = re.compile(r"\(1\)\s+A\s.+\sB\s.+\sC\s.+\sD\s")
+
+
 def guess_kind(q, leaf, text):
     """A first guess at the part's kind; the review step can correct it."""
     if leaf.extended or (q.extended and leaf is q):
@@ -852,7 +906,21 @@ def export(doc, questions, lines, paper_id, subject=None):
                 # (without a mark scheme yet, a one-mark part in Section A is taken to be one: it's all MCQs)
                 if kind != "mcq" and leaf.marks == 1 and in_section_a(q) and (markscheme.mcq_key(rows) or not ms_doc):
                     kind = "mcq"
-                answer = markscheme.mcq_key(rows) if kind == "mcq" else None
+                # Biology puts its one-mark MCQs anywhere in the paper, as parts like 2(a)(ii). A part is one when
+                # its mark scheme says so outright (markscheme.bio_mcq_key), or when the question prints options A
+                # to D and the mark scheme leads with a letter (or there's no mark scheme yet). Option text alone
+                # isn't enough: in tables and diagrams it comes out scrambled, and a plain answer can start 'A …'.
+                bio_key, bio_sure = markscheme.bio_mcq_key(rows) if subject == "biology" else (None, False)
+                printed = subject == "biology" and BIO_OPTIONS.search(text)
+                if (kind != "mcq" and subject == "biology" and leaf.marks == 1
+                        and (bio_sure or (printed and (bio_key or not ms_doc)))):
+                    kind = "mcq"
+                if kind != "mcq":
+                    answer = None
+                elif subject == "biology":
+                    answer = bio_key
+                else:
+                    answer = markscheme.mcq_key(rows)
                 if kind == "mcq" and not answer and ms_doc:
                     unmatched.append(f"{leaf.label}: MCQ without 'The only correct answer is …' in its MS row")
                 parts.append({
@@ -871,6 +939,13 @@ def export(doc, questions, lines, paper_id, subject=None):
                 })
         qs.append({"id": f"{paper_id}_q{q.label}", "number": int(q.label), "marks": q.total,
                    "stem": stem, "parts": parts, "check": "pending"})
+    found = article(doc, crops_dir, subject, paper_id) if subject == "biology" else None
+    if found:
+        number, crops = found
+        for q in qs:
+            if q["number"] == number:
+                q["article"] = crops        # empty: this copy of the paper lacks the article (the site says so)
+        print(f"  article for question {number}: " + (f"{len(crops)} pages" if crops else "NOT IN THIS PDF"))
     paper = {"id": paper_id, "subject": subject, "questions": qs}
     (out / "paper.json").write_text(json.dumps(paper, indent=1, ensure_ascii=False) + "\n")
     size = sum(f.stat().st_size for f in crops_dir.glob("*.webp"))
