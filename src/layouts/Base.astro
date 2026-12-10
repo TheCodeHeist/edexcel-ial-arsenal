@@ -80,8 +80,6 @@ const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECT
       try { if (!(pf && pf.reducedMotion) && !sessionStorage.getItem('arsenal-booted')) { r.classList.add('booting'); sessionStorage.setItem('arsenal-booted', '1'); setTimeout(function () { r.classList.remove('booting'); }, 1600); } } catch (e) {}
     })();
   </script>
-  <Analytics />
-  <SpeedInsights />
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -164,5 +162,9 @@ const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECT
     glint('.card,.subject,.panel');
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
+  <!-- At the end of <body>, not in <head>: their custom elements would end <head> early, and the CSP <meta>
+       Astro writes after them would land in <body>, where browsers ignore it. -->
+  <Analytics />
+  <SpeedInsights />
 </body>
 </html>
