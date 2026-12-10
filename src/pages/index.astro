@@ -10,6 +10,8 @@ const motif = { chemistry: 'hex', physics: 'wave', maths: 'graph' } as const;
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const allUnits = SUBJECTS.flatMap((s) => s.units);
 const papers = Object.fromEntries(SUBJECTS.map((s) => [s.id, papersFor(s.id).length]));
+// Biology has past papers but no tools or maintainer yet, so its card goes to the papers and still asks for help.
+const bioPapers = papersFor('biology').length;
 const covered = allUnits.filter((u) => TOOLS.some((t) => t.units.includes(u.code))).length;
 // The hero's first button goes to the subject with the most tools.
 const lead = [...SUBJECTS].sort((a, b) => toolsFor(b.id).length - toolsFor(a.id).length)[0];
@@ -68,12 +70,21 @@ const ring = (i: number, r: number) => { const a = (i * 2 * Math.PI) / SUBJECTS.
           <span class="count"><b>{n}</b> {n === 1 ? 'tool' : 'tools'} · {papers[s.id] ? `${papers[s.id]} past papers` : `${s.units.length} units`}</span>
         </a>
       ); })}
-      <a class="subject glass wanted rise" href={`${REPO}/issues/18`} style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
-        <span class="art"><Art name="helix" size={60} /></span>
-        <h3>Biology</h3>
-        <p>Thanks for asking for Biology! Its past papers are on the way: we're splitting them into questions and checking them now. Took Biology and want to help? The project is open source.</p>
-        <span class="count">Follow it on GitHub →</span>
-      </a>
+      {bioPapers ? (
+        <a class="subject glass wanted rise" href="/papers/biology/" style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
+          <span class="art"><Art name="helix" size={60} /></span>
+          <h3>Biology</h3>
+          <p>Past papers only for now. Took Biology and want to help build its tools? The project is open source.</p>
+          <span class="count"><b>{bioPapers}</b> past papers →</span>
+        </a>
+      ) : (
+        <a class="subject glass wanted rise" href={`${REPO}/issues/18`} style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
+          <span class="art"><Art name="helix" size={60} /></span>
+          <h3>Biology</h3>
+          <p>Thanks for asking for Biology! Its past papers are on the way: we're splitting them into questions and checking them now. Took Biology and want to help? The project is open source.</p>
+          <span class="count">Follow it on GitHub →</span>
+        </a>
+      )}
     </div>
   </section>
 

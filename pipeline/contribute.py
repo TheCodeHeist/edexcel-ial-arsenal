@@ -46,7 +46,7 @@ import reviews  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "registry"
 SITE = "https://ial-arsenal.thecodeheist.is-a.dev"
-SUBJECTS = {"physics": "Physics", "chemistry": "Chemistry", "maths": "Maths"}
+SUBJECTS = {"physics": "Physics", "chemistry": "Chemistry", "biology": "Biology", "maths": "Maths"}
 LETTERS = ("A", "B", "C", "D")
 
 # The forms' field labels (the "### Heading" GitHub writes into the issue body) → our field ids. Kept in step with
@@ -339,7 +339,7 @@ def finish_paper(paper, f, rv):
 def plan_resource(form, issue, author):
     subject = (form.get("subject") or "").strip().lower()
     if subject not in SUBJECTS:
-        raise Invalid("**Subject** should be Physics, Chemistry or Maths.")
+        raise Invalid("**Subject** should be Physics, Chemistry, Biology or Maths.")
     ids, index = parse_points(subject, form.get("points"), "Spec points", units=True)
     url = (form.get("url") or "").strip()
     u = urlparse(url)

@@ -154,7 +154,7 @@ def test_resource():
     rs = {r["id"]: r for r in json.loads((tmp / "registry/physics/resources.json").read_text())["resources"]}
     assert rs["r14"]["points"] == ["WPH14", "WPH15"]
     assert rs["r12"]["preview"] is True and "preview" not in rs["r13"] and "preview" not in rs["r9"]
-    for k, v in [("Link", "javascript:alert(1)"), ("Start at", "soon"), ("Checks", "- [ ] no"), ("Subject", "biology")]:
+    for k, v in [("Link", "javascript:alert(1)"), ("Start at", "soon"), ("Checks", "- [ ] no"), ("Subject", "geography")]:
         assert not contribute.check("resource", body({**fields, k: v, "Link": fields["Link"] + "x" if k != "Link" else v}))["ok"], k
 
 

@@ -12,7 +12,7 @@ body:
     id: subject
     attributes:
       label: Subject
-      description: Physics, Chemistry or Maths.
+      description: Physics, Chemistry, Biology or Maths.
       placeholder: Physics
     validations:
       required: true

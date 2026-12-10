@@ -64,7 +64,7 @@ const words = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9
 /** a query word matches a word in the text: the same, or one a form of the other (quadratic/quadratics, integrate/integration) */
 const hit = (q: string, h: string) => h === q || (Math.min(q.length, h.length) >= 4 && (h.startsWith(q) || q.startsWith(h) || h.slice(0, 6) === q.slice(0, 6)));
 const MONTH: Record<string, string> = { jan: 'January', january: 'January', jun: 'June', june: 'June', may: 'June', oct: 'October', october: 'October', nov: 'October' };
-const SUBJECT = { type: 'string', enum: ['physics', 'chemistry', 'maths'], description: 'Subject, if known' };
+const SUBJECT = { type: 'string', enum: ['physics', 'chemistry', 'biology', 'maths'], description: 'Subject, if known' };
 
 /** Finds papers from loose words: "WPH11 Jan 2019", "physics unit 1 2019", or an exact id like WPH11_2019_01. */
 function matchPapers(idx: Index, a: Record<string, unknown>) {
@@ -90,8 +90,8 @@ export const TOOLS: Tool[] = [
     parameters: { type: 'object', properties: {} },
     async run() {
       const path = location.pathname;
-      const paper = /^\/papers\/(physics|chemistry|maths)\/([a-z0-9_]+)\/?$/.exec(path);
-      const topic = /^\/papers\/(physics|chemistry|maths)\/topics\/([^/]+)\/?$/.exec(path);
+      const paper = /^\/papers\/(physics|chemistry|biology|maths)\/([a-z0-9_]+)\/?$/.exec(path);
+      const topic = /^\/papers\/(physics|chemistry|biology|maths)\/topics\/([^/]+)\/?$/.exec(path);
       const lines = [`Page: ${document.title} (${path})`];
       if (paper) lines.push(`This is a past paper: id ${paper[2].toUpperCase()}. Use open_question with this id to look at one of its questions.`);
       if (topic) lines.push(`This is a topic page: ${topic[1]} in ${topic[2]}. Use find_topic_questions to see its questions.`);

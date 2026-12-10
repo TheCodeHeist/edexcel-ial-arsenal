@@ -81,7 +81,7 @@ export async function ask(o: AskOptions): Promise<string> {
 /* ---------- voice ---------- */
 
 const TRANSCRIBE = `Transcribe this recording exactly as spoken. It is a student talking to a study helper about Edexcel IAL \
-Physics, Chemistry or Maths, so spell subject words, units, formulae and paper codes (like WPH14 or WCH12) correctly. \
+Physics, Chemistry, Biology or Maths, so spell subject words, units, formulae and paper codes (like WPH14 or WBI12) correctly. \
 Write only the words spoken, with normal punctuation: no quotes, labels, notes or answer to what they said. If nothing \
 is said, reply with nothing.`;
 

@@ -1,7 +1,7 @@
 /* The Edexcel IAL subjects covered so far and their units (2018 specifications).
    Each subject gets its own page at /<id>/ and a tab in the top bar. The sciences have six units each; Maths has
    fourteen (P1–P4, FP1–FP3, M1–M3, S1–S3, D1), so a unit is labelled by its badge rather than a number.
-   Biology is not covered yet: it needs a maintainer who has taken it (see the note on the home page). */
+   Biology has past papers only (src/data/paperSubjects.ts): labs wait for a maintainer who took it. */
 
 export type SubjectId = 'chemistry' | 'physics' | 'maths';
 

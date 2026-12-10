@@ -12,7 +12,7 @@
 export type PaperId = string;
 
 /** The registry's subjects, as in registry/<subject>/. */
-export type Subject = 'physics' | 'chemistry' | 'maths';
+export type Subject = 'physics' | 'chemistry' | 'biology' | 'maths';
 
 /** A tag: a spec content statement's number ('106'), or a practical skill ('3.5i'). Unique within a subject
     (see registry/<subject>/topics.json). */
