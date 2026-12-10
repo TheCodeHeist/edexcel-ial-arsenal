@@ -24,7 +24,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   allowlist (Puter, GeoGebra, jsdelivr). A new external script, or a new inline `onclick=`-style handler, is
   blocked until it's added there; prefer `addEventListener` to inline handlers. Vercel's `<Analytics />` and
   `<SpeedInsights />` sit at the end of `<body>`: in `<head>` their custom elements push the CSP `<meta>` into
-  `<body>`, where browsers ignore it.
+  `<body>`, where browsers ignore it. Astro does **not** hash `is:inline` scripts: an inline script must go
+  through `set:html` with its hash added by `Astro.csp.insertScriptHash` (see the before-first-paint script in
+  `src/layouts/Base.astro` and `src/lib/cspInline.ts`). The Graph Lab is the one exception to the strict rule:
+  GeoGebra writes inline scripts that change on every load, so `src/pages/maths/graph-lab.astro` allows inline
+  `<script>` elements on that page only (`script-src-elem 'unsafe-inline'`). Test any CSP change in a real
+  browser with the console open, on a page with GeoGebra too.
 - **Accessibility and motion:** every animation must stop under the Eco preset and under Reduced Motion.
 - **The sidebar layout for Kernel was rejected** ("awful"); it's a floating messenger-style window. Kernel never
   answers a lab's quiz or predict questions unless asked directly.
