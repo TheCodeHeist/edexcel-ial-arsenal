@@ -71,6 +71,8 @@ def subject_of(unit):
 
 
 def out_path(unit):
+    if not re.fullmatch(r"[A-Za-z0-9_]+", unit):   # the unit comes from review.py's address bar: no "../" out of registry/
+        raise ValueError(f"not a unit code: {unit!r}")
     return ROOT / "registry" / subject_of(unit) / "repeats" / f"{unit}.json"
 
 

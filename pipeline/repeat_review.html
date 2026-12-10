@@ -220,7 +220,8 @@ document.addEventListener('keydown', (e) => {
 });
 
 // open the unit in the address, or else the first one with something waiting
-loadUnits().then(() => { const u = location.hash.slice(1) || units.find((x) => x.concern)?.unit; if (u) open(u); });
+// only a unit this tool listed is opened, so the address bar can't point the page's requests somewhere else
+loadUnits().then(() => { const h = location.hash.slice(1); const u = units.find((x) => x.unit === h)?.unit ?? units.find((x) => x.concern)?.unit; if (u) open(u); });
 </script>
 </body>
 </html>
