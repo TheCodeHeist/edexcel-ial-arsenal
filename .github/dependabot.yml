@@ -1,0 +1,37 @@
+# Dependabot: keeps the site's packages, the pipeline's Python packages and the GitHub Actions up to date.
+# Security fixes open their own PRs as soon as they're published (that's a repository setting, not this file).
+# The routine updates below are grouped and come monthly, because every PR triggers a Vercel preview deploy and
+# the free tier's storage is limited.
+version: 2
+updates:
+  - package-ecosystem: npm # covers pnpm-lock.yaml
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      site-minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: deps
+
+  - package-ecosystem: pip
+    directory: /pipeline
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      pipeline:
+        patterns: ["*"]
+    commit-message:
+      prefix: deps(pipeline)
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: deps(actions)
