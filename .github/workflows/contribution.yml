@@ -41,7 +41,7 @@ jobs:
       && !contains(github.event.issue.labels.*.name, 'pr-open')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check the suggestion
         run: |
@@ -93,7 +93,7 @@ jobs:
           perm=$(gh api "repos/$REPO/collaborators/$SENDER/permission" -q .permission)
           case "$perm" in admin|maintain|write) ;; *) echo "$SENDER has $perm access"; exit 1 ;; esac
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Write the change
         run: |
