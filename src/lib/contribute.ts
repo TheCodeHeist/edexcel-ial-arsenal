@@ -18,7 +18,8 @@ export function suggestUrl(form: Form, fields: Record<string, string | undefined
 /** A real paper id (not a mock's key), e.g. WPH11_2019_01 or WPH14_2025_10_A. */
 export const isPaperId = (id: string) => /^W[A-Z]{2}\d{2}_\d{4}_\d{2}(_[A-Z])?$/.test(id);
 
-export const subjectOfPaper = (id: string) => (id.startsWith('WPH') ? 'physics' : id.startsWith('WCH') ? 'chemistry' : 'maths');
+export const subjectOfPaper = (id: string) =>
+  (id.startsWith('WPH') ? 'physics' : id.startsWith('WCH') ? 'chemistry' : id.startsWith('WBI') ? 'biology' : 'maths');
 
 export const paperPage = (id: string, q?: number | string) =>
   `${SITE}/papers/${subjectOfPaper(id)}/${id.toLowerCase()}/${q !== undefined ? `#q${q}` : ''}`;

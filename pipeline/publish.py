@@ -40,6 +40,7 @@ def publish(paper_id):
     # Every crop the registry names must exist, or the site would show broken images.
     named = {Path(c["src"]).name for q in json.loads(registry.read_text())["questions"]
              for c in q["stem"] + q.get("msNotes", [])            # Maths: the mark scheme's notes for examiners
+             + q.get("article", [])                              # Biology Unit 5: the pre-released article
              + [c for p in q["parts"] for c in p.get("intro", []) + p["qp"] + p["ms"]]}
     missing = named - {f.name for f in files}
     if missing:

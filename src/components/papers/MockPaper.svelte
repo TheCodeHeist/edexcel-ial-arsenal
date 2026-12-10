@@ -5,6 +5,7 @@
      options and seed, so it reopens or shares the same mock. */
   import { onMount, untrack } from 'svelte';
   import Seg from '../ui/Seg.svelte';
+  import ArticlePanel from './ArticlePanel.svelte';
   import { CROPS_BASE } from '../../lib/papers/crops';
   import { pick, newSeed, toQuery, fromQuery, KINDS, type MockPool, type MockQuestion, type MockCrop } from '../../lib/papers/mock';
   import type { PartKind } from '../../lib/papers/types';
@@ -158,7 +159,7 @@
       subtitle: u?.title,
       href: `/papers/${subject}/${q.slug}/#q${q.number}`,
       marks: part.marks,
-      qp: [...new Set([...q.stem, ...(part.intro ?? []), ...part.qp].map(url))],
+      qp: [...new Set([...(q.article ?? []), ...q.stem, ...(part.intro ?? []), ...part.qp].map(url))],
       ms: [...new Set([...part.ms, ...(q.msNotes ?? [])].map(url))],
       ...(part.kind === 'mcq' && part.answer ? { answer: `${part.label}: ${part.answer}` } : {}),
     };
@@ -367,6 +368,7 @@
       <li class="qcard panel" id={`mq${i + 1}`}>
         <div class="qhead"><h3>Question {i + 1}</h3><span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span></div>
         {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
+        {#if q.article}<ArticlePanel pages={q.article} number={i + 1} />{/if}
         {#each q.stem as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
         {#each q.parts as part, j}
           <div class="part">

@@ -12,7 +12,7 @@
 export type PaperId = string;
 
 /** The registry's subjects, as in registry/<subject>/. */
-export type Subject = 'physics' | 'chemistry' | 'maths';
+export type Subject = 'physics' | 'chemistry' | 'biology' | 'maths';
 
 /** A tag: a spec content statement's number ('106'), or a practical skill ('3.5i'). Unique within a subject
     (see registry/<subject>/topics.json). */
@@ -94,6 +94,10 @@ export interface Question {
   check: CheckStatus;   // who stands behind the crops; only 'machine' and 'human' reach the site
   msNotes?: Crop[];     // Maths: the mark scheme's notes for examiners after the question's rows
   risks?: string[];     // why the pipeline wants a person to look (see pipeline/risks.py); absent when none
+  /** Biology Unit 5: the scientific article students study before the exam, whole pages, for the question about
+      it. Empty when this copy of the paper doesn't include the article (the site says so and keeps the question
+      out of mocks and the question bank). */
+  article?: Crop[];
 }
 
 /** How far a question's crops and mark-scheme pairing have been checked.

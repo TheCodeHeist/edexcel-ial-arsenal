@@ -431,7 +431,7 @@
       {#if !chat || chat.messages.length === 0}
         <div class="kx-hello">
           {#if !chat?.context}
-            <p class="kx-hi"><b>Hi, I'm Kernel.</b> Ask me about anything in IAL Physics, Chemistry or Maths, or send a photo of a question or your working.</p>
+            <p class="kx-hi"><b>Hi, I'm Kernel.</b> Ask me about anything in IAL Physics, Chemistry, Biology or Maths, or send a photo of a question or your working.</p>
           {/if}
           <div class="kx-suggest">
             {#each chat?.context ? SUGGEST_Q : SUGGEST as sgt (sgt)}

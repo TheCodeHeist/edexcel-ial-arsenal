@@ -191,6 +191,11 @@ def split(doc, paper_id=None):
                         row.label = fix
                         break
                     text = re.sub(r"\(\s*([a-z]+)\s*\)", r"(\1)", t[2])   # '17(b)( i)' -> '17(b)(i)'
+                    text = re.sub(r"^\((\d{1,2})\)(?=\([a-z])", r"\1", text)   # '(2)(a)(iii)' (WBI15 Jun 2026 A)
+                    text = text.replace("©", "(c)")                   # '2©': a font's (c) ligature (WBI16 Jan 2024)
+                    text = re.sub(r"^(\d{1,2}(?:\([a-z]+\))+)\)+", r"\1", text)   # '4(e))' (WBI15 Jun 2021)
+                    text = re.sub(r"(?<=\([a-hjk]\))\((I{1,3}|IV|VI{0,3}|IX|X)\)",
+                                  lambda m: f"({m[1].lower()})", text)   # '8(a)(I)' (WBI12 Jan 2026)
                     # a label wrapped in its narrow cell: '15(b)' then '(ii)' on the next line
                     if i + 1 < len(firsts) and re.fullmatch(r"\((?:[a-hjk]|i|ii|iii|iv|v|vi|vii|viii|ix|x)\)", firsts[i + 1][2]):
                         text += firsts[i + 1][2]
@@ -280,7 +285,14 @@ def order(label):
 def by_label(rows):
     """{label: [Row, …]} — each label's own rows plus the unlabelled rows that follow it."""
     out, current, last = {}, None, (0, 0, 0)
-    for row in rows:
+    skipped = None                          # the last bare number read as text, not a label
+    # the next lettered label after each row ('7(a)'), to see whether a bare number really starts a question
+    after, nxt = [None] * len(rows), None
+    for i in range(len(rows) - 1, -1, -1):
+        after[i] = nxt
+        if rows[i].label and not rows[i].label.isdigit():
+            nxt = order(rows[i].label)[0]
+    for i, row in enumerate(rows):
         if row.kind == "header":
             continue                        # repeated on every page; a continuation keeps the current label
         if row.kind == "total":
@@ -292,8 +304,28 @@ def by_label(rows):
         at = order(row.label) if row.label else None
         if at and at[1:] == (0, ROMAN.index("i")) and last[:2] == (at[0], 8):
             at = (at[0], 9, 0)              # '2(i)' straight after '2(h)' is part (i), not roman i (WCH13 Jun 2024)
+        bare = row.label if row.label and row.label.isdigit() else None
+        if bare and after[i] is not None and after[i] < int(bare):
+            # a number down an indicative-content grid, with the question it sits in still going after it
+            # ('7' beside *6(a)(ii)'s levels, then 6(b): WBI15 Jun 2024)
+            at = None
+        if bare and after[i] == int(bare):
+            # a question with lettered parts never also has a bare label: '5' at the top of a page, when 5(a)(i)
+            # comes next, is aspect 5 of the indicative content running on from the page before (WBI15 Jun 2025 4(c))
+            at = None
+        if bare and skipped is not None and int(bare) == skipped + 1:
+            # numbered rows down an indicative-content grid ('2', '3' … '8' under *6(b), WBI15 Jan 2024): once
+            # the count has been read as text, its next number is text too, not question 7 starting
+            skipped, at = int(bare), None
         if at and last < at and at[0] <= last[0] + 1:
             current, last = row.label, at
+            skipped = None
+        elif at and at[0] == last[0] and at[1] and row.label not in out and current is not None:
+            # a part printed out of order, after a later one of its question: 1(c)(ii) then 1(c)(i) (WBI14
+            # Jun 2024), 4(b)(ii) then 4(b)(i) (WBI14 Jan 2025). Its rows are its own; the order stays put.
+            current = row.label
+        elif bare:
+            skipped = int(bare)
         if current is None or row.kind == "restated":
             continue                        # before the first question (cover, notes); a reprinted question
         out.setdefault(current, []).append(row)
@@ -328,12 +360,47 @@ def pair(leaf_labels, labelled):
     return match, missing, leftover, notes
 
 
+# Biology's mark schemes word an MCQ's key many ways besides 'The only correct answer is B' (MCQ_KEY):
+# 'Correct answer C', 'D sensory neurone is correct', 'B (-70 mV) is the correct answer', 'A 1 is the correct
+# answer', or just the letter and option ('A cortex'), then why the others are wrong ('B is not correct as …').
+# the words between a letter and what's said about it: not reaching another option letter, and not about one of
+# the question's statements ('A only the first statement is correct' says nothing about A being the answer)
+GAP = r"(?:(?!\b[A-D]\b|✗|statements?\b)[^.;•]){0,60}?"
+BIO_SAYS_KEY = re.compile(r"(?i:correct\s+answer)\s*:?\s*(?:is\s*)?\(?([A-D])\b"
+                          r"|\b([A-D])\b" + GAP + r"\bis\s+(?:the\s+)?(?:only\s+)?correct\b")
+BIO_SAYS_WRONG = re.compile(r"\b[A-D],?\s*(?:is|are)\s+(?:not\s+|in)(?:the\s+)?correct")
+BIO_NOT_CORRECT = re.compile(r"\b(?:not\s+(?:the\s+)?|in)correct(?:\s+answer)?", re.I)
+BIO_LEAD = re.compile(r"^(?:\d{1,2}(?:\([a-z]+\))*\s+)?(?:choose an item[.:]?\s*)?[•\s]*([A-D])\b(?![.,]?\s*(?:is|are)\b)", re.I)
+
+
+def bio_mcq_key(rows):
+    """A Biology MCQ's key from its mark-scheme rows → (letter or None, sure).
+
+    `sure` means the rows say outright that this is an MCQ (a key phrase, or 'X is not correct' about another
+    option); a key read only from the row's leading letter ('A cortex') is not sure, and segment.py takes it
+    only when the question prints options A to D. Two different keys give None: no key beats a wrong one."""
+    text = " ".join(t for row in rows for _, _, t in row.texts)
+    # 'Computer' (computer-marked) stands next to the key in some years' MCQ rows (WBI15 Oct 2020)
+    sure = bool(BIO_SAYS_WRONG.search(text) or re.search(r"\bComputer\b", text))
+    # 'A is not the correct answer C is not …' must not read as 'correct answer C'
+    kept = BIO_NOT_CORRECT.sub(" ✗ ", text)
+    kept = re.sub(r"\b[A-D]\b" + GAP + "✗", "✗", kept)    # 'C 1.3 ✗', 'A, 0 ✗': options ruled out
+    said = {m[1] or m[2] for m in BIO_SAYS_KEY.finditer(kept)}
+    sure = sure or bool(said)
+    if not said:
+        lead = BIO_LEAD.match(" ".join(text.split()))
+        said = {lead[1].upper()} if lead and lead[1].isupper() else set()
+    return (said.pop() if len(said) == 1 else None), sure
+
+
 def mcq_key(rows):
-    """'B' from 'The only correct answer is B', or None."""
-    for row in rows:
-        for _, _, text in row.texts:
-            if m := MCQ_KEY.search(text):
-                return m[1] or m[2]
+    """'B' from 'The only correct answer is B', or None.
+
+    None too when the rows hold more than one key: several MCQs sharing one part (WBI11 Jan 2019 1(b), four
+    items in a diagram, marked C, C, C, B) have no single answer, and the first must not stand for all of them."""
+    keys = [m[1] or m[2] for row in rows for _, _, text in row.texts for m in MCQ_KEY.finditer(text)]
+    if keys:
+        return keys[0] if len(keys) == 1 else None
     # Some years print just the letter ('C', then '(1)'). Only trusted when it's the one bare letter in the row.
     bare = {text for row in rows for _, _, text in row.texts if re.fullmatch(r"[A-D]", text)}
     return bare.pop() if len(bare) == 1 else None

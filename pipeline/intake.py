@@ -79,7 +79,8 @@ SUBJECTS = {
     },
 }
 
-# The written practical papers: a skill tag first, then the content the mark scheme marks.
+# Per-unit notes for the readers and auditors. The written practical papers: a skill tag first, then the content
+# the mark scheme marks. Biology Unit 5: its last question is about a pre-released article (segment.py article()).
 PRACTICAL = {
     "WPH13": "Unit 3 is a written practical exam, so a part usually gets the 3.x practical skill it tests first "
              "(planning, measuring, uncertainties, graphs, evaluating) and a content statement from Units 1 or 2 "
@@ -105,6 +106,11 @@ PRACTICAL = {
              "U3.4 controlling variables, U3.6 safety, U3.8 sources of uncertainty, U3.15 calculations, U3.16 graphs, "
              "U3.19 gradients, U3.20–U3.21 modifications, and so on) and (b) the content statement from Units 1 or 2 "
              "whose biology it needs (a core-practical CPn statement when it is that experiment).",
+    "WBI15": "Use an earlier unit's tags only when the part really tests that earlier content. The last question "
+             "(Question 8, Question 9 in a few papers) is about a scientific article students study before the exam. "
+             "The article's pages are shown to students with the question but are NOT in these crops, so a part that "
+             "refers to the article or its paragraphs is not cut off: don't raise that as a concern. Tag those parts "
+             "by the biology the mark scheme gives marks for; it may come from Unit 4 or earlier units.",
     "WBI16": "Unit 6 is a written practical exam, so a part usually gets (a) the U6 skill it tests (U6.2 null "
              "hypothesis, U6.3 variables, U6.6 controlling variables, U6.9 ethics of using organisms, U6.19 plotting "
              "graphs, U6.23–U6.24 modifications, and so on) and (b) the content statement from Units 4, 5, 1 or 2 "

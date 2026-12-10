@@ -33,6 +33,21 @@ const fromSubject = (id: SubjectId): PaperSubject => {
            units: [...s.units.map((u) => ({ code: u.code, badge: u.badge, title: u.title, practical: u.practical })), ...(LEGACY[id] ?? [])] };
 };
 
-export const PAPER_SUBJECTS: PaperSubject[] = [fromSubject('physics'), fromSubject('chemistry'), fromSubject('maths')];
+/* Biology has past papers but no tools page (yet): no labs without someone who took it (docs/decisions.md), so it
+   isn't in SUBJECTS, which drives the top bar and the /<subject>/ pages. */
+const BIOLOGY: PaperSubject = {
+  id: 'biology', name: 'Biology', hue: '--acidbase', tools: false,
+  blurb: 'Molecules and health, cells and biodiversity, ecosystems, immunity, respiration, control and gene technology.',
+  units: [
+    { code: 'WBI11', badge: '1', title: 'Molecules, Diet, Transport and Health' },
+    { code: 'WBI12', badge: '2', title: 'Cells, Development, Biodiversity and Conservation' },
+    { code: 'WBI13', badge: '3', title: 'Practical Skills in Biology I', practical: true },
+    { code: 'WBI14', badge: '4', title: 'Energy, Environment, Microbiology and Immunity' },
+    { code: 'WBI15', badge: '5', title: 'Respiration, Internal Environment, Coordination and Gene Technology' },
+    { code: 'WBI16', badge: '6', title: 'Practical Skills in Biology II', practical: true },
+  ],
+};
+
+export const PAPER_SUBJECTS: PaperSubject[] = [fromSubject('physics'), fromSubject('chemistry'), BIOLOGY, fromSubject('maths')];
 
 export const paperSubject = (id: string) => PAPER_SUBJECTS.find((s) => s.id === id);

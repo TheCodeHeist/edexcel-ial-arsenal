@@ -1,0 +1,1813 @@
+{
+ "id": "WBI11_2020_01",
+ "subject": "biology",
+ "unit": "WBI11",
+ "series": "2020-01",
+ "totalMarks": 80,
+ "durationMin": 90,
+ "source": {
+  "qp": {
+   "url": "https://archive.paperlords.org/library/IAL/Biology/Jan%202020/IAL_BIOLOGY_2020_Jan_U1_QP.pdf",
+   "via": {
+    "name": "PaperLords",
+    "url": "https://www.paperlords.org/ial",
+    "credit": "Collected and kept up to date by the PaperLords team, free for students everywhere."
+   }
+  },
+  "ms": {
+   "url": "https://archive.paperlords.org/library/IAL/Biology/Jan%202020/IAL_BIOLOGY_2020_Jan_U1_MS.pdf",
+   "via": {
+    "name": "PaperLords",
+    "url": "https://www.paperlords.org/ial",
+    "credit": "Collected and kept up to date by the PaperLords team, free for students everywhere."
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "WBI11_2020_01_q1",
+   "number": 1,
+   "marks": 6,
+   "stem": [],
+   "parts": [
+    {
+     "label": "1",
+     "marks": 6,
+     "kind": "short",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q1.webp",
+       "w": 1090,
+       "h": 946,
+       "region": {
+        "page": 2,
+        "x0": 36.0,
+        "y0": 157.0,
+        "x1": 559.0,
+        "y1": 610.7
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q1_ms.webp",
+       "w": 1492,
+       "h": 507,
+       "region": {
+        "page": 3,
+        "x0": 50.6,
+        "y0": 79.0,
+        "x1": 766.2,
+        "y1": 322.0
+       }
+      }
+     ],
+     "text": "1 Polynucleotides include DNA and messenger RNA (mRNA). Some components of polynucleotides are found in both DNA and mRNA. Other components are found only in DNA or in mRNA. A Venn diagram can be drawn to represent this information. Components found in both DNA and mRNA are written in the part of the diagram where the circles overlap. Complete the Venn diagram by writing the name of two components in each part of the diagram. (6) DNA only DNA and mRNA mRNA only",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "pending",
+   "risks": [
+    "1: text after the marks"
+   ]
+  },
+  {
+   "id": "WBI11_2020_01_q2",
+   "number": 2,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "biology/WBI11_2020_01/q2_stem.webp",
+     "w": 1090,
+     "h": 43,
+     "region": {
+      "page": 3,
+      "x0": 36.0,
+      "y0": 58.5,
+      "x1": 559.0,
+      "y1": 78.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "2(a)",
+     "marks": 1,
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q2_a.webp",
+       "w": 1090,
+       "h": 771,
+       "region": {
+        "page": 3,
+        "x0": 36.0,
+        "y0": 91.9,
+        "x1": 559.0,
+        "y1": 461.7
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q2_a_ms.webp",
+       "w": 1492,
+       "h": 399,
+       "region": {
+        "page": 4,
+        "x0": 50.6,
+        "y0": 65.0,
+        "x1": 766.2,
+        "y1": 256.0
+       }
+      }
+     ],
+     "text": "(a) Which diagram shows the direction of blood flow through the vena cava? (1) A C B D",
+     "answerRead": "A",
+     "kindGuessed": "mcq"
+    },
+    {
+     "label": "2(b)",
+     "marks": 1,
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.7",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q2_b.webp",
+       "w": 1090,
+       "h": 486,
+       "region": {
+        "page": 3,
+        "x0": 36.0,
+        "y0": 491.6,
+        "x1": 559.0,
+        "y1": 724.8
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q2_b_ms.webp",
+       "w": 1492,
+       "h": 416,
+       "region": {
+        "page": 4,
+        "x0": 50.6,
+        "y0": 296.0,
+        "x1": 766.2,
+        "y1": 495.0
+       }
+      }
+     ],
+     "text": "(b) Which row in the table describes the blood flow through the pulmonary artery and the pulmonary vein? (1) Blood flow through pulmonary artery Blood flow through pulmonary vein deoxygenated blood oxygenated blood A flowing away from the heart flowing towards the heart deoxygenated blood oxygenated blood B flowing towards the heart flowing away from the heart oxygenated blood deoxygenated blood C flowing away from the heart flowing towards the heart oxygenated blood deoxygenated blood D flowing towards the heart flowing away from the heart",
+     "answerRead": "A",
+     "kindGuessed": "mcq"
+    },
+    {
+     "label": "2(c)",
+     "marks": 3,
+     "kind": "short",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q2_c.webp",
+       "w": 1090,
+       "h": 426,
+       "region": {
+        "page": 4,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 262.8
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q2_c_ms.webp",
+       "w": 1492,
+       "h": 401,
+       "region": {
+        "page": 5,
+        "x0": 50.6,
+        "y0": 83.0,
+        "x1": 766.2,
+        "y1": 275.0
+       }
+      }
+     ],
+     "text": "(c) The table describes the atrioventricular (AV) valves and the semilunar (SL) valves during the cardiac cycle. Which description is true for each stage of the cardiac cycle? (3) AV valves open AV valves open AV valves closed AV valves closed Stage of the and and and and cardiac cycle SL valves open SL valves closed SL valves open SL valves closed atrial systole ventricular systole diastole",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "2(d)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q2_d.webp",
+       "w": 1090,
+       "h": 100,
+       "region": {
+        "page": 4,
+        "x0": 36.0,
+        "y0": 280.9,
+        "x1": 559.0,
+        "y1": 328.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q2_d_ms.webp",
+       "w": 1492,
+       "h": 599,
+       "region": {
+        "page": 6,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 766.2,
+        "y1": 381.0
+       }
+      }
+     ],
+     "text": "(d) Describe how the events of the cardiac cycle change when the demand of body cells for oxygen increases. (2)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "pending",
+   "risks": [
+    "2(c): text after the marks"
+   ]
+  },
+  {
+   "id": "WBI11_2020_01_q3",
+   "number": 3,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "biology/WBI11_2020_01/q3_stem.webp",
+     "w": 1090,
+     "h": 43,
+     "region": {
+      "page": 6,
+      "x0": 36.0,
+      "y0": 58.5,
+      "x1": 559.0,
+      "y1": 78.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "3(a)(i)",
+     "marks": 1,
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q3_a_i.webp",
+       "w": 1090,
+       "h": 1070,
+       "region": {
+        "page": 6,
+        "x0": 36.0,
+        "y0": 82.9,
+        "x1": 559.0,
+        "y1": 596.0
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q3_a_i_ms.webp",
+       "w": 1492,
+       "h": 414,
+       "region": {
+        "page": 7,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 766.2,
+        "y1": 292.0
+       }
+      }
+     ],
+     "text": "(a) (i) The diagrams show symbols for lactase, lactose and the monosaccharides of lactose. lactase lactose monosaccharides Which diagram shows the sequence of events for the hydrolysis of lactose? (1) A B C D",
+     "answerRead": "B",
+     "kindGuessed": "mcq"
+    },
+    {
+     "label": "3(a)(ii)",
+     "marks": 1,
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q3_a_ii.webp",
+       "w": 1090,
+       "h": 267,
+       "region": {
+        "page": 6,
+        "x0": 36.0,
+        "y0": 610.6,
+        "x1": 559.0,
+        "y1": 738.5
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q3_a_ii_ms.webp",
+       "w": 1492,
+       "h": 257,
+       "region": {
+        "page": 7,
+        "x0": 50.6,
+        "y0": 340.0,
+        "x1": 766.2,
+        "y1": 463.0
+       }
+      }
+     ],
+     "text": "(ii) Which of the following are the monosaccharides present in lactose? (1) A fructose and sucrose B galactose and glucose C glucose and fructose D sucrose and galactose",
+     "answerRead": "B",
+     "kindGuessed": "mcq"
+    },
+    {
+     "label": "3(b)",
+     "marks": 1,
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q3_b.webp",
+       "w": 1090,
+       "h": 950,
+       "region": {
+        "page": 7,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 514.6
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q3_b_ms.webp",
+       "w": 1492,
+       "h": 326,
+       "region": {
+        "page": 8,
+        "x0": 50.6,
+        "y0": 80.0,
+        "x1": 766.2,
+        "y1": 236.0
+       }
+      }
+     ],
+     "text": "(b) The graph shows the energy changes for the hydrolysis of lactose, with and without lactase. line P Q Energy R Course of reaction Which row in the table describes line P and identifies the letter that shows the decrease in activation energy due to lactase? (1) Decrease in activation energy Line P due to lactase A reaction with enzyme Q B reaction with enzyme R C reaction without enzyme Q D reaction without enzyme R",
+     "answerRead": "C",
+     "kindGuessed": "mcq"
+    },
+    {
+     "label": "3(c)(i)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "2.7",
+      "2.8"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q3_c_intro.webp",
+       "w": 1090,
+       "h": 669,
+       "region": {
+        "page": 8,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 379.6
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q3_c_i.webp",
+       "w": 1090,
+       "h": 71,
+       "region": {
+        "page": 8,
+        "x0": 36.0,
+        "y0": 393.6,
+        "x1": 559.0,
+        "y1": 427.0
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q3_c_i_ms.webp",
+       "w": 1492,
+       "h": 693,
+       "region": {
+        "page": 9,
+        "x0": 50.6,
+        "y0": 89.0,
+        "x1": 766.2,
+        "y1": 421.0
+       }
+      }
+     ],
+     "text": "(i) Explain why substrate concentration affects the rate of reaction. (2)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "3(c)(ii)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "2.7",
+      "2.8"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q3_c_intro.webp",
+       "w": 1090,
+       "h": 669,
+       "region": {
+        "page": 8,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 379.6
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q3_c_ii.webp",
+       "w": 1090,
+       "h": 719,
+       "region": {
+        "page": 9,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 403.6
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q3_c_ii_ms.webp",
+       "w": 1492,
+       "h": 599,
+       "region": {
+        "page": 10,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 766.2,
+        "y1": 381.0
+       }
+      }
+     ],
+     "text": "(ii) The reaction rate (V) at each substrate concentration can be calculated using the formula V × S V = max K + S Vmax is the maximum rate of reaction K is the substrate concentration when the rate of reaction is half the rate of Vmax S is the substrate concentration. Calculate the reaction rate (V) at a substrate concentration of 4 a.u. (2)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "pending"
+  },
+  {
+   "id": "WBI11_2020_01_q4",
+   "number": 4,
+   "marks": 10,
+   "stem": [
+    {
+     "src": "biology/WBI11_2020_01/q4_stem.webp",
+     "w": 1090,
+     "h": 43,
+     "region": {
+      "page": 10,
+      "x0": 36.0,
+      "y0": 58.5,
+      "x1": 559.0,
+      "y1": 78.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "4(a)(i)",
+     "marks": 3,
+     "kind": "short",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_intro.webp",
+       "w": 1090,
+       "h": 764,
+       "region": {
+        "page": 10,
+        "x0": 36.0,
+        "y0": 82.9,
+        "x1": 559.0,
+        "y1": 448.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_i.webp",
+       "w": 1090,
+       "h": 100,
+       "region": {
+        "page": 10,
+        "x0": 36.0,
+        "y0": 457.7,
+        "x1": 559.0,
+        "y1": 505.1
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_i_ms.webp",
+       "w": 1492,
+       "h": 897,
+       "region": {
+        "page": 11,
+        "x0": 50.6,
+        "y0": 99.0,
+        "x1": 766.2,
+        "y1": 529.0
+       }
+      }
+     ],
+     "text": "(i) Compare and contrast the effect of temperature on the solubilities of sodium chloride and glucose in water. (3)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "4(a)(ii)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_intro.webp",
+       "w": 1090,
+       "h": 764,
+       "region": {
+        "page": 10,
+        "x0": 36.0,
+        "y0": 82.9,
+        "x1": 559.0,
+        "y1": 448.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_ii.webp",
+       "w": 1090,
+       "h": 511,
+       "region": {
+        "page": 11,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 303.5
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_ii_ms.webp",
+       "w": 1492,
+       "h": 383,
+       "region": {
+        "page": 12,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 766.2,
+        "y1": 277.0
+       }
+      }
+     ],
+     "text": "(ii) The formula mass of sodium chloride is 58.44. Calculate the molecular mass of glucose, using the information in the table. (2) Element Atomic mass carbon 12 hydrogen 1 oxygen 16",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(a)(iii)",
+     "marks": 1,
+     "kind": "calc",
+     "topics": [
+      "1.1",
+      "1.2"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_intro.webp",
+       "w": 1090,
+       "h": 764,
+       "region": {
+        "page": 10,
+        "x0": 36.0,
+        "y0": 82.9,
+        "x1": 559.0,
+        "y1": 448.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_iii.webp",
+       "w": 1090,
+       "h": 304,
+       "region": {
+        "page": 11,
+        "x0": 36.0,
+        "y0": 320.8,
+        "x1": 559.0,
+        "y1": 466.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_iii_ms.webp",
+       "w": 1492,
+       "h": 195,
+       "region": {
+        "page": 12,
+        "x0": 50.6,
+        "y0": 320.0,
+        "x1": 766.2,
+        "y1": 413.0
+       }
+      }
+     ],
+     "text": "(iii) Calculate how many times greater the molecular mass of glucose is than the formula mass of sodium chloride. (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(a)(iv)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_intro.webp",
+       "w": 1090,
+       "h": 764,
+       "region": {
+        "page": 10,
+        "x0": 36.0,
+        "y0": 82.9,
+        "x1": 559.0,
+        "y1": 448.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_iv.webp",
+       "w": 1090,
+       "h": 100,
+       "region": {
+        "page": 11,
+        "x0": 36.0,
+        "y0": 483.6,
+        "x1": 559.0,
+        "y1": 531.0
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q4_a_iv_ms.webp",
+       "w": 1492,
+       "h": 508,
+       "region": {
+        "page": 13,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 766.2,
+        "y1": 337.0
+       }
+      }
+     ],
+     "text": "(iv) Suggest why there is a difference in the solubility of sodium chloride and glucose in water. (2)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "4(b)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "1.1",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q4_b.webp",
+       "w": 1090,
+       "h": 71,
+       "region": {
+        "page": 12,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 92.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q4_b_ms.webp",
+       "w": 1492,
+       "h": 507,
+       "region": {
+        "page": 14,
+        "x0": 50.6,
+        "y0": 79.0,
+        "x1": 766.2,
+        "y1": 322.0
+       }
+      }
+     ],
+     "text": "(b) Explain why fatty acids are less soluble in blood than glucose and sodium chloride. (2)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "pending",
+   "risks": [
+    "4(a)(ii): text after the marks"
+   ]
+  },
+  {
+   "id": "WBI11_2020_01_q5",
+   "number": 5,
+   "marks": 11,
+   "stem": [
+    {
+     "src": "biology/WBI11_2020_01/q5_stem.webp",
+     "w": 1090,
+     "h": 677,
+     "region": {
+      "page": 13,
+      "x0": 36.0,
+      "y0": 58.5,
+      "x1": 559.0,
+      "y1": 383.0
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "5(a)(i)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q5_a_i.webp",
+       "w": 1090,
+       "h": 70,
+       "region": {
+        "page": 13,
+        "x0": 36.0,
+        "y0": 387.5,
+        "x1": 559.0,
+        "y1": 421.0
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q5_a_i_ms.webp",
+       "w": 1492,
+       "h": 741,
+       "region": {
+        "page": 15,
+        "x0": 50.6,
+        "y0": 79.0,
+        "x1": 766.2,
+        "y1": 434.0
+       }
+      }
+     ],
+     "text": "(a) (i) Explain why water enters the paramecium. (2)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "5(a)(ii)",
+     "marks": 3,
+     "kind": "short",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q5_a_ii.webp",
+       "w": 1090,
+       "h": 70,
+       "region": {
+        "page": 13,
+        "x0": 36.0,
+        "y0": 563.5,
+        "x1": 559.0,
+        "y1": 597.0
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q5_a_ii_ms.webp",
+       "w": 1492,
+       "h": 383,
+       "region": {
+        "page": 16,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 766.2,
+        "y1": 277.0
+       }
+      }
+     ],
+     "text": "(ii) Explain the importance of the contractile vacuole in the paramecium. (3)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "5(b)",
+     "marks": 6,
+     "kind": "extended",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q5_b_1.webp",
+       "w": 1090,
+       "h": 1522,
+       "region": {
+        "page": 14,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 789.0
+       }
+      },
+      {
+       "src": "biology/WBI11_2020_01/q5_b_2.webp",
+       "w": 1090,
+       "h": 127,
+       "region": {
+        "page": 15,
+        "x0": 36.0,
+        "y0": 55.9,
+        "x1": 559.0,
+        "y1": 116.3
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q5_b_ms_1.webp",
+       "w": 1512,
+       "h": 883,
+       "region": {
+        "page": 17,
+        "x0": 50.6,
+        "y0": 95.0,
+        "x1": 775.8,
+        "y1": 518.0
+       }
+      },
+      {
+       "src": "biology/WBI11_2020_01/q5_b_ms_2.webp",
+       "w": 1512,
+       "h": 971,
+       "region": {
+        "page": 18,
+        "x0": 50.6,
+        "y0": 49.0,
+        "x1": 775.8,
+        "y1": 515.0
+       }
+      }
+     ],
+     "text": "*(b) In an investigation, paramecia were placed in three separate solutions: pond water, solution A and solution B. The paramecia were observed using a light microscope. The number of times that the contractile vacuole pumped water out of the cell in 30-second intervals was recorded. The graphs show the results of this investigation. 4 Mean number of times 3 Paramecia in contractile pond water vacuole pumped 2 in 30 seconds 1 0 0 1 2 3 4 Time / minutes 4 Mean number of times 3 Paramecia in contractile solution A vacuole pumped 2 in 30 seconds 1 0 0 1 2 3 4 Time / minutes 4 Mean number of times 3 Paramecia in contractile solution B vacuole pumped 2 in 30 seconds 1 0 0 1 2 3 4 Time / minutes Explain the results of this investigation. Use the information in the graphs to support your answer. (6)",
+     "kindGuessed": "extended"
+    }
+   ],
+   "check": "pending",
+   "risks": [
+    "5(b): runs across pages"
+   ]
+  },
+  {
+   "id": "WBI11_2020_01_q6",
+   "number": 6,
+   "marks": 12,
+   "stem": [
+    {
+     "src": "biology/WBI11_2020_01/q6_stem.webp",
+     "w": 1090,
+     "h": 745,
+     "region": {
+      "page": 16,
+      "x0": 36.0,
+      "y0": 58.5,
+      "x1": 559.0,
+      "y1": 415.6
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "6(a)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "1.12",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q6_a.webp",
+       "w": 1090,
+       "h": 72,
+       "region": {
+        "page": 16,
+        "x0": 36.0,
+        "y0": 439.6,
+        "x1": 559.0,
+        "y1": 473.5
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q6_a_ms.webp",
+       "w": 1492,
+       "h": 599,
+       "region": {
+        "page": 19,
+        "x0": 50.6,
+        "y0": 79.0,
+        "x1": 766.2,
+        "y1": 366.0
+       }
+      }
+     ],
+     "text": "(a) State two conclusions that can be drawn from these results. (2)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "6(b)(i)",
+     "marks": 3,
+     "kind": "short",
+     "topics": [
+      "1.12",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q6_b_intro.webp",
+       "w": 1090,
+       "h": 71,
+       "region": {
+        "page": 17,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 92.4
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q6_b_i.webp",
+       "w": 1090,
+       "h": 100,
+       "region": {
+        "page": 17,
+        "x0": 36.0,
+        "y0": 96.9,
+        "x1": 559.0,
+        "y1": 144.3
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q6_b_i_ms.webp",
+       "w": 1492,
+       "h": 412,
+       "region": {
+        "page": 20,
+        "x0": 50.6,
+        "y0": 92.0,
+        "x1": 766.2,
+        "y1": 289.0
+       }
+      }
+     ],
+     "text": "(i) Explain why age and smoking were taken into account when determining the hazard ratio. (3)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "6(b)(ii)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "1.12",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q6_b_intro.webp",
+       "w": 1090,
+       "h": 71,
+       "region": {
+        "page": 17,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 92.4
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q6_b_ii.webp",
+       "w": 1090,
+       "h": 101,
+       "region": {
+        "page": 17,
+        "x0": 36.0,
+        "y0": 402.0,
+        "x1": 559.0,
+        "y1": 449.9
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q6_b_ii_ms.webp",
+       "w": 1492,
+       "h": 411,
+       "region": {
+        "page": 20,
+        "x0": 50.6,
+        "y0": 331.0,
+        "x1": 766.2,
+        "y1": 528.0
+       }
+      }
+     ],
+     "text": "(ii) State two factors, other than age and smoking, that may have been considered when adjusting the values for the hazard ratio. (2)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "6(c)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q6_c.webp",
+       "w": 1090,
+       "h": 71,
+       "region": {
+        "page": 18,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 92.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q6_c_ms.webp",
+       "w": 1492,
+       "h": 224,
+       "region": {
+        "page": 21,
+        "x0": 50.6,
+        "y0": 93.0,
+        "x1": 766.2,
+        "y1": 200.0
+       }
+      }
+     ],
+     "text": "(c) Suggest why the hazard ratio for low salt intake was 1.00 for each cause of death. (2)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "6(d)(i)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q6_d_i.webp",
+       "w": 1090,
+       "h": 150,
+       "region": {
+        "page": 18,
+        "x0": 36.0,
+        "y0": 278.7,
+        "x1": 559.0,
+        "y1": 350.1
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q6_d_i_ms.webp",
+       "w": 1492,
+       "h": 507,
+       "region": {
+        "page": 21,
+        "x0": 50.6,
+        "y0": 245.0,
+        "x1": 766.2,
+        "y1": 488.0
+       }
+      }
+     ],
+     "text": "(d) (i) The results of this study suggest that there is a correlation between salt intake and cause of death. State the meaning of the term correlation. (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "6(d)(ii)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q6_d_ii.webp",
+       "w": 1090,
+       "h": 70,
+       "region": {
+        "page": 18,
+        "x0": 36.0,
+        "y0": 451.8,
+        "x1": 559.0,
+        "y1": 485.3
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q6_d_ii_ms.webp",
+       "w": 1492,
+       "h": 383,
+       "region": {
+        "page": 22,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 766.2,
+        "y1": 277.0
+       }
+      }
+     ],
+     "text": "(ii) Suggest why studies of this type are unreliable. (2)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WBI11_2020_01_q7",
+   "number": 7,
+   "marks": 13,
+   "stem": [
+    {
+     "src": "biology/WBI11_2020_01/q7_stem.webp",
+     "w": 1090,
+     "h": 686,
+     "region": {
+      "page": 19,
+      "x0": 36.0,
+      "y0": 58.5,
+      "x1": 559.0,
+      "y1": 387.1
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "7(a)(i)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q7_a_i.webp",
+       "w": 1090,
+       "h": 71,
+       "region": {
+        "page": 19,
+        "x0": 36.0,
+        "y0": 396.8,
+        "x1": 559.0,
+        "y1": 430.2
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q7_a_i_ms.webp",
+       "w": 1492,
+       "h": 320,
+       "region": {
+        "page": 23,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 766.2,
+        "y1": 247.0
+       }
+      }
+     ],
+     "text": "(a) (i) State what is meant by the term partial pressure. (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "7(a)(ii)",
+     "marks": 3,
+     "kind": "short",
+     "topics": [
+      "1.9",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q7_a_ii.webp",
+       "w": 1090,
+       "h": 100,
+       "region": {
+        "page": 19,
+        "x0": 36.0,
+        "y0": 507.9,
+        "x1": 559.0,
+        "y1": 555.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q7_a_ii_ms.webp",
+       "w": 1512,
+       "h": 599,
+       "region": {
+        "page": 24,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 775.8,
+        "y1": 381.0
+       }
+      }
+     ],
+     "text": "(ii) Explain how the structure of haemoglobin causes the oxygen dissociation curve of haemoglobin to be this sigmoidal (S) shape. (3)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "7(b)(i)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "2.1",
+      "1.9"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_intro.webp",
+       "w": 1090,
+       "h": 1060,
+       "region": {
+        "page": 20,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 566.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_i.webp",
+       "w": 1090,
+       "h": 100,
+       "region": {
+        "page": 20,
+        "x0": 36.0,
+        "y0": 578.6,
+        "x1": 559.0,
+        "y1": 626.0
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_i_ms.webp",
+       "w": 1512,
+       "h": 320,
+       "region": {
+        "page": 25,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 775.8,
+        "y1": 247.0
+       }
+      }
+     ],
+     "text": "(i) Suggest why the partial pressure of oxygen in the air in the alveoli is lower than in the atmosphere. (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "7(b)(ii)",
+     "marks": 3,
+     "kind": "short",
+     "topics": [
+      "1.9",
+      "1.7"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_intro.webp",
+       "w": 1090,
+       "h": 1060,
+       "region": {
+        "page": 20,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 566.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_ii.webp",
+       "w": 1090,
+       "h": 100,
+       "region": {
+        "page": 21,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 106.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_ii_ms.webp",
+       "w": 1512,
+       "h": 461,
+       "region": {
+        "page": 25,
+        "x0": 50.6,
+        "y0": 290.0,
+        "x1": 775.8,
+        "y1": 511.0
+       }
+      }
+     ],
+     "text": "(ii) Explain why the partial pressure of oxygen decreases as the blood flows through the arteries and into the veins. (3)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "7(b)(iii)",
+     "marks": 1,
+     "kind": "calc",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_intro.webp",
+       "w": 1090,
+       "h": 1060,
+       "region": {
+        "page": 20,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 566.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_iii.webp",
+       "w": 1090,
+       "h": 488,
+       "region": {
+        "page": 21,
+        "x0": 36.0,
+        "y0": 377.2,
+        "x1": 559.0,
+        "y1": 610.7
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_iii_ms.webp",
+       "w": 1492,
+       "h": 101,
+       "region": {
+        "page": 26,
+        "x0": 50.6,
+        "y0": 79.0,
+        "x1": 766.2,
+        "y1": 127.0
+       }
+      }
+     ],
+     "text": "(iii) Determine the percentage saturation of haemoglobin in the blood as it leaves the lungs of the person at high altitude. Use the point marked X on the graph and the oxygen dissociation curve of haemoglobin. (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(b)(iv)",
+     "marks": 4,
+     "kind": "short",
+     "topics": [
+      "1.9",
+      "2.1"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_intro.webp",
+       "w": 1090,
+       "h": 1060,
+       "region": {
+        "page": 20,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 566.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_iv.webp",
+       "w": 1090,
+       "h": 100,
+       "region": {
+        "page": 22,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 106.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q7_b_iv_ms.webp",
+       "w": 1492,
+       "h": 721,
+       "region": {
+        "page": 26,
+        "x0": 50.6,
+        "y0": 170.0,
+        "x1": 766.2,
+        "y1": 516.0
+       }
+      }
+     ],
+     "text": "(iv) Explain why the percentage saturation of haemoglobin in a person at high altitude is much lower than in a person at sea level. (4)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WBI11_2020_01_q8",
+   "number": 8,
+   "marks": 14,
+   "stem": [
+    {
+     "src": "biology/WBI11_2020_01/q8_stem.webp",
+     "w": 1090,
+     "h": 43,
+     "region": {
+      "page": 24,
+      "x0": 36.0,
+      "y0": 57.5,
+      "x1": 559.0,
+      "y1": 77.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "8(a)(i)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "2.16"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q8_a_intro.webp",
+       "w": 1090,
+       "h": 552,
+       "region": {
+        "page": 24,
+        "x0": 36.0,
+        "y0": 81.9,
+        "x1": 559.0,
+        "y1": 346.3
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q8_a_i.webp",
+       "w": 1090,
+       "h": 559,
+       "region": {
+        "page": 24,
+        "x0": 36.0,
+        "y0": 359.9,
+        "x1": 559.0,
+        "y1": 627.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q8_a_i_ms.webp",
+       "w": 1492,
+       "h": 414,
+       "region": {
+        "page": 27,
+        "x0": 50.6,
+        "y0": 94.0,
+        "x1": 766.2,
+        "y1": 292.0
+       }
+      }
+     ],
+     "text": "(i) Calculate the percentage decrease in the diameter of the lumen of the trachea from a person with cystic fibrosis. Take your measurements between X and Y on each diagram. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "8(a)(ii)",
+     "marks": 6,
+     "kind": "extended",
+     "topics": [
+      "2.16",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q8_a_intro.webp",
+       "w": 1090,
+       "h": 552,
+       "region": {
+        "page": 24,
+        "x0": 36.0,
+        "y0": 81.9,
+        "x1": 559.0,
+        "y1": 346.3
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q8_a_ii.webp",
+       "w": 1090,
+       "h": 71,
+       "region": {
+        "page": 25,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 92.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q8_a_ii_ms_1.webp",
+       "w": 1492,
+       "h": 939,
+       "region": {
+        "page": 28,
+        "x0": 50.6,
+        "y0": 79.0,
+        "x1": 766.2,
+        "y1": 529.0
+       }
+      },
+      {
+       "src": "biology/WBI11_2020_01/q8_a_ii_ms_2.webp",
+       "w": 1512,
+       "h": 317,
+       "region": {
+        "page": 29,
+        "x0": 50.6,
+        "y0": 64.0,
+        "x1": 775.8,
+        "y1": 216.0
+       }
+      }
+     ],
+     "text": "*(ii) Explain why cystic fibrosis causes the differences shown in the diagrams. (6)",
+     "kindGuessed": "extended"
+    },
+    {
+     "label": "8(b)(i)",
+     "marks": 3,
+     "kind": "short",
+     "topics": [
+      "2.17",
+      "2.16"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q8_b_intro.webp",
+       "w": 1090,
+       "h": 608,
+       "region": {
+        "page": 26,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 350.3
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q8_b_i.webp",
+       "w": 1090,
+       "h": 99,
+       "region": {
+        "page": 26,
+        "x0": 36.0,
+        "y0": 359.1,
+        "x1": 559.0,
+        "y1": 406.5
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q8_b_i_ms.webp",
+       "w": 1512,
+       "h": 522,
+       "region": {
+        "page": 29,
+        "x0": 50.6,
+        "y0": 260.0,
+        "x1": 775.8,
+        "y1": 510.0
+       }
+      }
+     ],
+     "text": "(i) Explain how the identification of carriers, using genetic screening, could have contributed to the downward trend shown in this graph. (3)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "8(b)(ii)",
+     "marks": 3,
+     "kind": "short",
+     "topics": [
+      "2.18"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "biology/WBI11_2020_01/q8_b_intro.webp",
+       "w": 1090,
+       "h": 608,
+       "region": {
+        "page": 26,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 350.3
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "biology/WBI11_2020_01/q8_b_ii.webp",
+       "w": 1090,
+       "h": 71,
+       "region": {
+        "page": 27,
+        "x0": 36.0,
+        "y0": 58.9,
+        "x1": 559.0,
+        "y1": 92.4
+       }
+      }
+     ],
+     "ms": [
+      {
+       "src": "biology/WBI11_2020_01/q8_b_ii_ms.webp",
+       "w": 1512,
+       "h": 755,
+       "region": {
+        "page": 30,
+        "x0": 50.6,
+        "y0": 79.0,
+        "x1": 775.8,
+        "y1": 441.0
+       }
+      }
+     ],
+     "text": "(ii) Describe the ethical issues relating to genetic screening. (3)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "machine"
+  }
+ ]
+}

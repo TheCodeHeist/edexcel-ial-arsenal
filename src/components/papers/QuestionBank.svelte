@@ -5,6 +5,7 @@
      The link holds the query, so a search can be shared or bookmarked. */
   import { onMount, tick } from 'svelte';
   import Seg from '../ui/Seg.svelte';
+  import ArticlePanel from './ArticlePanel.svelte';
   import { CROPS_BASE } from '../../lib/papers/crops';
   import type { MockCrop, MockPool, MockQuestion } from '../../lib/papers/mock';
   import type { Bank, BankText } from '../../lib/papers/bank';
@@ -587,6 +588,7 @@
           {:else}
             {@const mq = s.mq}
             {#if mq.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {mq.note}</span></p>{/if}
+            {#if mq.article}<ArticlePanel pages={mq.article} number={mq.number} />{/if}
             {#each mq.stem as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
             {#if ranMode === 'parts'}
               {@const p = mq.parts[s.hit.parts[0]]}

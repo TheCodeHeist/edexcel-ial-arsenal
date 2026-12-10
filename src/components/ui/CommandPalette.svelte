@@ -4,6 +4,7 @@
   import { onMount, tick } from 'svelte';
   import { TOOLS } from '../../data/tools';
   import { SUBJECTS } from '../../data/subjects';
+  import { PAPER_SUBJECTS } from '../../data/paperSubjects';
   import { getPerf, setPerf, setPreset } from '../../lib/perf';
   import { getTheme, setTheme } from '../../lib/theme';
 
@@ -78,11 +79,12 @@
   ];
 
   const PAGES: Omit<CmdItem, 'id'>[] = [
-    { title: 'Past Papers Hub', sub: 'Physics, Chemistry & Maths papers', tag: 'Papers', keywords: 'past papers mark schemes wph wch wma', href: '/papers/' },
+    { title: 'Past Papers Hub', sub: 'Physics, Chemistry, Biology & Maths papers', tag: 'Papers', keywords: 'past papers mark schemes wph wch wbi wma', href: '/papers/' },
     { title: 'Physics Past Papers & Mock Generator', sub: 'WPH11 – WPH16', tag: 'Papers', keywords: 'physics papers wph11 wph12 wph13 wph14 wph15 wph16 mock', href: '/papers/physics/' },
     { title: 'Chemistry Past Papers & Mock Generator', sub: 'WCH11 – WCH16', tag: 'Papers', keywords: 'chemistry papers wch11 wch12 wch13 wch14 wch15 wch16 mock', href: '/papers/chemistry/' },
+    { title: 'Biology Past Papers & Mock Generator', sub: 'WBI11 – WBI16', tag: 'Papers', keywords: 'biology papers wbi11 wbi12 wbi13 wbi14 wbi15 wbi16 mock', href: '/papers/biology/' },
     { title: 'Maths Past Papers & Mock Generator', sub: 'WMA, WFM, WME, WST, WDM', tag: 'Papers', keywords: 'maths papers wma11 wma12 wma13 wma14 pure mechanics stats mock', href: '/papers/maths/' },
-    ...(['physics', 'chemistry', 'maths'] as const).map((id) => ({ title: `${SUBJECTS.find((x) => x.id === id)?.name ?? id} Past-Paper Insights`,
+    ...(['physics', 'chemistry', 'biology', 'maths'] as const).map((id) => ({ title: `${PAPER_SUBJECTS.find((x) => x.id === id)?.name ?? id} Past-Paper Insights`,
       sub: 'Topic frequency, repeated questions, heatmap', tag: 'Papers', keywords: `${id} insights heuristics analysis repeats recurring frequency trends heatmap`, href: `/papers/${id}/insights/` })),
     ...SUBJECTS.map((s) => {
       const n = TOOLS.filter((t) => t.subject === s.id).length;

@@ -15,7 +15,8 @@ export function questionContext(p: Paper, q: Question, subjectId: string, unitTi
     subtitle: unitTitle,
     href: `/papers/${subjectId}/${paperSlug(p)}/#q${q.number}`,
     marks: q.marks,
-    qp: uniq([...q.stem, ...q.parts.flatMap((x) => [...(x.intro ?? []), ...x.qp])].map(cropUrl)),
+    // Biology Unit 5: the scientific article comes first, as a student reads it (its paragraphs are referred to)
+    qp: uniq([...(q.article ?? []), ...q.stem, ...q.parts.flatMap((x) => [...(x.intro ?? []), ...x.qp])].map(cropUrl)),
     ms: uniq([...q.parts.flatMap((x) => x.ms), ...(q.msNotes ?? [])].map(cropUrl)),
     ...(mcq ? { answer: mcq } : {}),
     ...(p.source.ms ? {} : { noMs: true }),
@@ -35,7 +36,7 @@ export function partKContext(p: Paper, q: Question, part: Part, subjectId: strin
     subtitle: unitTitle,
     href: `/papers/${subjectId}/${paperSlug(p)}/#q${q.number}`,
     marks: part.marks,
-    qp: uniq([...q.stem, ...(part.intro ?? []), ...part.qp].map(cropUrl)),
+    qp: uniq([...(q.article ?? []), ...q.stem, ...(part.intro ?? []), ...part.qp].map(cropUrl)),
     ms: uniq([...part.ms, ...(q.msNotes ?? [])].map(cropUrl)),
     ...(part.kind === 'mcq' && part.answer ? { answer: `${part.label}: ${part.answer}` } : {}),
     ...(p.source.ms ? {} : { noMs: true }),
