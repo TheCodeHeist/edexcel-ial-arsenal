@@ -22,6 +22,16 @@ export interface Resource {
   preview?: boolean;
 }
 const RESOURCE_FILES = import.meta.glob<{ resources: Resource[] }>('/registry/*/resources.json', { eager: true, import: 'default' });
+/* Resource links become hrefs and frame sources on the site. contribute.py only accepts http(s) links, but a hand
+   edit to resources.json skips that check, and a javascript: link there would run in every visitor's browser. So the
+   build fails on any other scheme instead of shipping it. */
+for (const [file, { resources }] of Object.entries(RESOURCE_FILES)) {
+  for (const r of resources) {
+    let ok = false;
+    try { ok = ['http:', 'https:'].includes(new URL(r.url).protocol); } catch { /* not a full URL */ }
+    if (!ok) throw new Error(`${file}: resource ${r.id} has a link that isn't http(s): ${r.url}`);
+  }
+}
 export function resourcesFor(subject: Subject, point?: string): Resource[] {
   const all = RESOURCE_FILES[`/registry/${subject}/resources.json`]?.resources ?? [];
   return point ? all.filter((r) => r.points.includes(point)) : all;
