@@ -346,7 +346,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
+   "check": "human",
    "risks": [
     "2(c): text after the marks"
    ]
@@ -1473,7 +1473,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI15_2023_01_q7",
@@ -1691,7 +1691,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending",
+   "check": "human",
    "risks": [
     "7(a)(ii): text after the marks",
     "7(c): runs across pages"
