@@ -17,6 +17,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   topic behind a "+ Unit 4" switch; new circuit features go there. Its solver and board are meant for reuse.
 - **Labs follow the student's course, not "the full science".** Beyond-spec content carries a dashed "beyond"
   chip. Where the spec simplifies (for example star life cycles by mass), we follow Edexcel's version.
+- **A Content Security Policy guards every page** (`security.csp` in `astro.config.mjs`, plus headers in
+  `vercel.json`). Scripts run only from the site, from inline scripts Astro hashes at build time, and from an
+  allowlist (Puter, GeoGebra, jsdelivr). A new external script, or a new inline `onclick=`-style handler, is
+  blocked until it's added there; prefer `addEventListener` to inline handlers. Vercel's `<Analytics />` and
+  `<SpeedInsights />` sit at the end of `<body>`: in `<head>` their custom elements push the CSP `<meta>` into
+  `<body>`, where browsers ignore it.
 - **Accessibility and motion:** every animation must stop under the Eco preset and under Reduced Motion.
 - **The sidebar layout for Kernel was rejected** ("awful"); it's a floating messenger-style window. Kernel never
   answers a lab's quiz or predict questions unless asked directly.
