@@ -38,9 +38,12 @@
     {
      "label": "1(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q1_a_intro.webp",
@@ -71,14 +74,16 @@
      ],
      "ms": [],
      "text": "(i) Which of the following statements are correct for starch? 1. Used as an energy store in both plants and animals. 2. Composed of glucose molecules joined by glycosidic bonds. 3. Contains branched amylopectin molecules and helical amylose molecules. (1) A 1 only B 2 only C 1 and 2 only D 2 and 3 only",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q1_a_intro.webp",
@@ -109,14 +114,16 @@
      ],
      "ms": [],
      "text": "(ii) The formula for glucose is C6H12O6 . Which is the formula for maltose? (1) A C12H22O10 B C12H22O11 C C12H23O10 D C12H23O11",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q1_b_intro.webp",
@@ -147,14 +154,16 @@
      ],
      "ms": [],
      "text": "(i) Which of the following statements are correct for triglycerides? 1. Composed of hydrogen and carbon atoms only. 2. Consist of one glycerol molecule joined to three fatty acid molecules. 3. The bond between a fatty acid and the glycerol is a hydrogen bond. (1) A 1 only B 2 only C 1 and 2 only D 2 and 3 only",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q1_b_intro.webp",
@@ -190,9 +199,11 @@
     {
      "label": "1(c)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_10/q1_c_i.webp",
@@ -209,14 +220,17 @@
      ],
      "ms": [],
      "text": "(c) (i) Proteins contain peptide bonds. Where in the protein are these peptide bonds formed? (1) A Between two R groups B Between an R group and a carboxyl group C Between an R group and an amino group D Between a carboxyl group and an amino group",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(c)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "2.7",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_10/q1_c_ii.webp",
@@ -233,17 +247,12 @@
      ],
      "ms": [],
      "text": "(ii) Enzymes are proteins. Which of the following statements about enzymes are correct? 1. Composed of hydrogen, carbon and oxygen atoms only. 2. Lower the activation energy of a reaction. 3. Only catalyse reactions inside cells. (1) A 1 only B 2 only C 1 and 2 only D 2 and 3 only",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     }
    ],
    "check": "pending",
    "risks": [
-    "1(a)(i): text after the marks",
-    "1(a)(ii): text after the marks",
-    "1(b)(i): text after the marks",
-    "1(b)(ii): text after the marks",
-    "1(c)(i): text after the marks",
-    "1(c)(ii): text after the marks"
+    "1(b)(ii): text after the marks"
    ]
   },
   {
@@ -269,8 +278,10 @@
      "label": "2(a)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q2_a_intro.webp",
@@ -307,8 +318,10 @@
      "label": "2(a)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q2_a_intro.webp",
@@ -345,8 +358,10 @@
      "label": "2(a)(iii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q2_a_intro.webp",
@@ -383,8 +398,10 @@
      "label": "2(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q2_b_intro.webp",
@@ -421,8 +438,10 @@
      "label": "2(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q2_b_intro.webp",
@@ -484,8 +503,10 @@
      "label": "3(a)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q3_a_intro.webp",
@@ -521,9 +542,11 @@
     {
      "label": "3(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q3_a_intro.webp",
@@ -554,14 +577,16 @@
      ],
      "ms": [],
      "text": "(ii) Which is the waist-to-hip ratio for this person? (1) A 0.86 : 1 B 0.87 : 1 C 1.15 : 1 D 1.16 : 1",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(a)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q3_a_intro.webp",
@@ -598,8 +623,11 @@
      "label": "3(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q3_b_intro.webp",
@@ -636,8 +664,11 @@
      "label": "3(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q3_b_intro.webp",
@@ -685,7 +716,6 @@
    ],
    "check": "pending",
    "risks": [
-    "3(a)(ii): text after the marks",
     "3(b)(ii): runs across pages"
    ]
   },
@@ -699,8 +729,10 @@
      "label": "4(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q4_a_intro.webp",
@@ -737,8 +769,10 @@
      "label": "4(a)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q4_a_intro.webp",
@@ -775,8 +809,11 @@
      "label": "4(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q4_b_intro.webp",
@@ -813,8 +850,11 @@
      "label": "4(b)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.5",
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q4_b_intro.webp",
@@ -848,7 +888,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2026_10_q5",
@@ -873,8 +913,10 @@
      "label": "5(a)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q5_a_intro.webp",
@@ -911,8 +953,11 @@
      "label": "5(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.17",
+      "2.18"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q5_a_intro.webp",
@@ -949,8 +994,10 @@
      "label": "5(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q5_b_intro.webp",
@@ -987,8 +1034,11 @@
      "label": "5(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q5_b_intro.webp",
@@ -1050,8 +1100,10 @@
      "label": "6(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_10/q6_a.webp",
@@ -1074,8 +1126,10 @@
      "label": "6(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q6_b_intro.webp",
@@ -1112,8 +1166,10 @@
      "label": "6(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q6_b_intro.webp",
@@ -1150,8 +1206,11 @@
      "label": "6(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q6_b_intro.webp",
@@ -1188,8 +1247,11 @@
      "label": "6(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "2.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_10/q6_c.webp",
@@ -1209,7 +1271,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2026_10_q7",
@@ -1234,8 +1296,10 @@
      "label": "7(a)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q7_a_intro.webp",
@@ -1272,8 +1336,10 @@
      "label": "7(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_10/q7_a_intro.webp",
@@ -1310,8 +1376,11 @@
      "label": "7(b)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_10/q7_b.webp",
@@ -1334,8 +1403,12 @@
      "label": "7(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6",
+      "2.1",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_10/q7_c_1.webp",
@@ -1396,8 +1469,10 @@
      "label": "8(a)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_10/q8_a.webp",
@@ -1420,8 +1495,12 @@
      "label": "8(b)",
      "marks": 5,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10",
+      "1.13",
+      "1.18"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_10/q8_b.webp",
@@ -1444,8 +1523,12 @@
      "label": "8(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13",
+      "1.16",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_10/q8_c_1.webp",

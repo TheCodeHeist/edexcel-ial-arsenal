@@ -47,8 +47,11 @@
      "label": "1(a)",
      "marks": 5,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q1_a.webp",
@@ -84,8 +87,10 @@
      "label": "1(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q1_b.webp",
@@ -147,8 +152,10 @@
      "label": "2(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q2_a.webp",
@@ -184,8 +191,10 @@
      "label": "2(b)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q2_b.webp",
@@ -220,9 +229,11 @@
     {
      "label": "2(c)",
      "marks": 3,
-     "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q2_c.webp",
@@ -258,8 +269,10 @@
      "label": "2(d)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q2_d.webp",
@@ -292,7 +305,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2020_10_q3",
@@ -316,9 +329,12 @@
     {
      "label": "3(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q3_a_intro.webp",
@@ -362,14 +378,17 @@
       }
      ],
      "text": "(i) Which row of the table describes the atria and ventricles during atrial systole? (1) Atria Ventricles A contracted contracted B contracted relaxed C relaxed contracted D relaxed relaxed",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q3_a_intro.webp",
@@ -418,9 +437,11 @@
     {
      "label": "3(a)(iii)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "calc",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q3_a_intro.webp",
@@ -470,8 +491,10 @@
      "label": "3(a)(iv)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q3_a_intro.webp",
@@ -521,8 +544,10 @@
      "label": "3(b)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q3_b.webp",
@@ -555,10 +580,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "3(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2020_10_q4",
@@ -582,9 +604,11 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q4_a_intro.webp",
@@ -633,9 +657,12 @@
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q4_a_intro.webp",
@@ -679,14 +706,18 @@
       }
      ],
      "text": "(ii) Which row of the table identifies the bonds labelled S, T and U? (1) S T U A hydrogen phosphodiester covalent B hydrogen covalent phosphodiester C phosphodiester hydrogen covalent D phosphodiester covalent hydrogen",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q4_a_intro.webp",
@@ -730,14 +761,17 @@
       }
      ],
      "text": "(iii) The base labelled P is adenine. Which is the base labelled Q? (1) A cytosine B guanine C thymine D uracil",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(i)",
      "marks": 5,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q4_b_intro.webp",
@@ -786,9 +820,12 @@
     {
      "label": "4(b)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q4_b_intro.webp",
@@ -832,15 +869,13 @@
       }
      ],
      "text": "(ii) The experiments of Meselson and Stahl disproved the dispersive theory of DNA replication. The diagram shows the expected results if the dispersive theory was correct. Appearance of bands Stage 1 on density gradient One DNA molecule containing heavy nitrogen (N15) Stage 2 Two DNA molecules containing heavy nitrogen (N15) and light nitrogen (N14) Which diagram would show the bands of DNA molecules on the density gradient at stage 2, if the dispersive theory was correct? (1) A B C D",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     }
    ],
    "check": "pending",
    "risks": [
-    "4(a)(ii): text after the marks",
-    "4(a)(iii): text after the marks",
-    "4(b)(i): text after the marks",
-    "4(b)(ii): text after the marks"
+    "4(b)(i): text after the marks"
    ]
   },
   {
@@ -866,8 +901,10 @@
      "label": "5(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q5_a.webp",
@@ -902,9 +939,13 @@
     {
      "label": "5(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.4",
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q5_b_intro.webp",
@@ -948,14 +989,17 @@
       }
      ],
      "text": "(i) Which glycosidic bonds are responsible for the branching in glucomannan? (1) A 1‑4 only B 1‑6 only C both 1‑4 and 1‑6 D neither 1‑4 nor 1‑6",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q5_b_intro.webp",
@@ -1005,8 +1049,11 @@
      "label": "5(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q5_b_intro.webp",
@@ -1056,8 +1103,11 @@
      "label": "5(c)(i)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q5_c_intro.webp",
@@ -1107,8 +1157,11 @@
      "label": "5(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q5_c_intro.webp",
@@ -1155,10 +1208,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(b)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2020_10_q6",
@@ -1183,8 +1233,10 @@
      "label": "6(a)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q6_a.webp",
@@ -1220,8 +1272,10 @@
      "label": "6(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q6_b_intro.webp",
@@ -1271,8 +1325,12 @@
      "label": "6(b)(ii)",
      "marks": 5,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "2.11",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q6_b_intro.webp",
@@ -1319,7 +1377,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2020_10_q7",
@@ -1344,8 +1402,10 @@
      "label": "7(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q7_a.webp",
@@ -1380,9 +1440,12 @@
     {
      "label": "7(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q7_b.webp",
@@ -1412,14 +1475,18 @@
       }
      ],
      "text": "(b) Which type of treatment is warfarin? (1) A anticoagulant B antihypertensive C platelet inhibitor D statin",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q7_c_intro.webp",
@@ -1469,8 +1536,11 @@
      "label": "7(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q7_c_intro.webp",
@@ -1520,8 +1590,11 @@
      "label": "7(d)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q7_d.webp",
@@ -1554,10 +1627,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "7(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2020_10_q8",
@@ -1582,8 +1652,11 @@
      "label": "8(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.5",
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q8_a.webp",
@@ -1619,8 +1692,11 @@
      "label": "8(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.18",
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_10/q8_b.webp",
@@ -1655,9 +1731,11 @@
     {
      "label": "8(c)(i)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "calc",
+     "topics": [
+      "1.18"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q8_c_intro.webp",
@@ -1707,8 +1785,12 @@
      "label": "8(c)(ii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.18",
+      "1.12",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_10/q8_c_intro.webp",
@@ -1755,7 +1837,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   }
  ]
 }

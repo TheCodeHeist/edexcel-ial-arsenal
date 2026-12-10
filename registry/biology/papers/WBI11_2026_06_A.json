@@ -47,9 +47,12 @@
     {
      "label": "1(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q1_a_i.webp",
@@ -79,14 +82,18 @@
       }
      ],
      "text": "1 (a) (i) Which one of these pairs of structures is made of protein? (1) A P and V B P and Q C Q and W D V and W",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q1_a_ii.webp",
@@ -116,14 +123,18 @@
       }
      ],
      "text": "1 (a) (ii) Which one of these pairs of structures is nonpolar (hydrophobic)? (1) A P and Q B Q and U C R and T D U and W",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q1_a_iii.webp",
@@ -153,14 +164,18 @@
       }
      ],
      "text": "1 (a) (iii) Which structure requires ATP to function? (1) A R B T C U D V",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q1_b.webp",
@@ -193,12 +208,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a)(i): text after the marks",
-    "1(a)(ii): text after the marks",
-    "1(a)(iii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2026_06_A_q2",
@@ -223,8 +233,10 @@
      "label": "2(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q2_a.webp",
@@ -259,9 +271,12 @@
     {
      "label": "2(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.13",
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q2_b_intro.webp",
@@ -323,8 +338,10 @@
      "label": "2(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q2_b_intro.webp",
@@ -374,8 +391,10 @@
      "label": "2(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q2_c_intro.webp",
@@ -437,8 +456,10 @@
      "label": "2(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q2_c_intro.webp",
@@ -513,9 +534,12 @@
     {
      "label": "3(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q3_a_intro.webp",
@@ -559,14 +583,17 @@
       }
      ],
      "text": "3 (a) (i) Which row of the table shows the names of these two bonds? (1) Bond J Bond K A covalent ester B covalent hydrogen C hydrogen covalent D hydrogen ester",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(a)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q3_a_intro.webp",
@@ -615,9 +642,12 @@
     {
      "label": "3(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q3_b_intro.webp",
@@ -661,14 +691,17 @@
       }
      ],
      "text": "3 (b) (i) Which row of the table describes the salt and the water? (1) Salt Water A solute solution B solute solvent C solvent solution D solvent solute",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q3_b_intro.webp",
@@ -730,8 +763,10 @@
      "label": "3(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q3_c_intro.webp",
@@ -781,8 +816,10 @@
      "label": "3(c)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q3_c_intro.webp",
@@ -831,8 +868,6 @@
    ],
    "check": "pending",
    "risks": [
-    "3(a)(i): text after the marks",
-    "3(b)(i): text after the marks",
     "3(b)(ii): text after the marks"
    ]
   },
@@ -859,8 +894,10 @@
      "label": "4(a)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q4_a.webp",
@@ -896,8 +933,11 @@
      "label": "4(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q4_b.webp",
@@ -933,8 +973,12 @@
      "label": "4(c)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10",
+      "1.13",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q4_c.webp",
@@ -967,7 +1011,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2026_06_A_q5",
@@ -992,8 +1036,10 @@
      "label": "5(a)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q5_a_intro.webp",
@@ -1043,8 +1089,10 @@
      "label": "5(a)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q5_a_intro.webp",
@@ -1094,8 +1142,11 @@
      "label": "5(a)(iii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q5_a_intro.webp",
@@ -1145,8 +1196,10 @@
      "label": "5(b)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q5_b.webp",
@@ -1182,8 +1235,11 @@
      "label": "5(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15",
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q5_c_intro.webp",
@@ -1233,8 +1289,11 @@
      "label": "5(c)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q5_c_intro.webp",
@@ -1284,8 +1343,11 @@
      "label": "5(c)(iii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q5_c_intro.webp",
@@ -1335,8 +1397,10 @@
      "label": "5(c)(iv)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q5_c_intro.webp",
@@ -1383,7 +1447,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2026_06_A_q6",
@@ -1407,9 +1471,12 @@
     {
      "label": "6(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q6_a.webp",
@@ -1439,14 +1506,18 @@
       }
      ],
      "text": "6 (a) The pressure at the water surface is one atmosphere of pressure (atm). For each 10 m an animal dives, the pressure on it increases by 1 atm of pressure. The diagram shows the depths that three animals can dive to. 0 man pressure at surface = 1 atm walrus 150 dolphin 300 Depth / m 450 600 seal 750 How many times greater is the pressure exerted on the walrus when it dives to 100 m than when it dives to 70 metres? (1) A 1.25 times more B 1.38 times more C 1.43 times more D 1.57 times more",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q6_b_intro.webp",
@@ -1496,8 +1567,11 @@
      "label": "6(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q6_b_intro.webp",
@@ -1546,9 +1620,12 @@
     {
      "label": "6(c)",
      "marks": 6,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "extended",
+     "topics": [
+      "1.9",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q6_c.webp",
@@ -1605,10 +1682,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "6(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2026_06_A_q7",
@@ -1620,8 +1694,10 @@
      "label": "7(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q7_a_intro.webp",
@@ -1671,8 +1747,10 @@
      "label": "7(a)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q7_a_intro.webp",
@@ -1721,9 +1799,11 @@
     {
      "label": "7(b)",
      "marks": 6,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_06_A/q7_b_1.webp",
@@ -1809,8 +1889,10 @@
      "label": "8(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q8_a_intro.webp",
@@ -1860,8 +1942,10 @@
      "label": "8(a)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q8_a_intro.webp",
@@ -1910,9 +1994,11 @@
     {
      "label": "8(b)(i)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q8_b_intro.webp",
@@ -1962,8 +2048,12 @@
      "label": "8(b)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "2.13",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q8_b_intro.webp",
@@ -2013,8 +2103,11 @@
      "label": "8(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_06_A/q8_b_intro.webp",

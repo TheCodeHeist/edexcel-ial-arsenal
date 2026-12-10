@@ -171,7 +171,8 @@
     {
      "label": "1(b)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -217,13 +218,13 @@
       }
      ],
      "text": "(ii) Many treatments use 1 g curcumin extract. A sample of turmeric contains 3 % curcumin. Which is the mass of turmeric for one treatment? (1) A 0.03 g B 3.33 g C 33.3 g D 33.4 g",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     }
    ],
    "check": "pending",
    "risks": [
-    "1(a)(i): text after the marks",
-    "1(b)(ii): text after the marks"
+    "1(a)(i): text after the marks"
    ]
   },
   {
@@ -285,7 +286,8 @@
     {
      "label": "2(b)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -317,7 +319,8 @@
       }
      ],
      "text": "(b) The graph shows the effect of three drugs, J, K and L, on the number of bacteria in a culture. drug J Number of bacteria drug K drug L Time Which row of the table describes each of these three drugs? (1) drug J drug K drug L A not an antibiotic bactericidal antibiotic bacteriostatic antibiotic B not an antibiotic bacteriostatic antibiotic bactericidal antibiotic C bactericidal antibiotic not an antibiotic bacteriostatic antibiotic D bacteriostatic antibiotic not an antibiotic bactericidal antibiotic",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(c)(i)",
@@ -524,10 +527,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2021_01_q3",
@@ -749,7 +749,8 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -781,7 +782,8 @@
       }
      ],
      "text": "(a) (i) Which of the following are greenhouse gases? (1) A carbon dioxide and oxygen B methane and water vapour C carbon dioxide, oxygen and water vapour D methane, carbon dioxide and oxygen",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
@@ -960,10 +962,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2021_01_q5",
@@ -1140,7 +1139,8 @@
     {
      "label": "5(b)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1186,7 +1186,8 @@
       }
      ],
      "text": "(i) Which row of the table shows the products of the light-dependent reactions that are used in the light-independent reactions? (1) ATP produced by NADP A cyclic photophosphorylation oxidised B cyclic photophosphorylation reduced C non-cyclic photophosphorylation oxidised D non-cyclic photophosphorylation reduced",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)(ii)",
@@ -1294,7 +1295,6 @@
    "check": "pending",
    "risks": [
     "5(a)(ii): text after the marks",
-    "5(b)(i): text after the marks",
     "5(b)(iii): text after the marks"
    ]
   },
@@ -1508,7 +1508,8 @@
     {
      "label": "7(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1540,7 +1541,8 @@
       }
      ],
      "text": "(a) (i) Which enzyme is used to cut the DNA into fragments? (1) A DNA polymerase B integrase C restriction enzyme D reverse transcriptase",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(a)(ii)",
@@ -1823,7 +1825,6 @@
    ],
    "check": "pending",
    "risks": [
-    "7(a)(i): text after the marks",
     "7(b)(i): text after the marks",
     "7(b)(ii): text after the marks"
    ]
@@ -2003,7 +2004,8 @@
     {
      "label": "8(b)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -2049,7 +2051,8 @@
       }
      ],
      "text": "(ii) Which row of the table shows the carbohydrates with the median concentration and modal concentration in quince juice? (1) Median Mode A raffinose fructose B raffinose sucrose C sucrose fructose D sucrose raffinose",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "8(b)(iii)",
@@ -2118,8 +2121,7 @@
    "check": "pending",
    "risks": [
     "8(a)(i): text after the marks",
-    "8(b)(i): text after the marks",
-    "8(b)(ii): text after the marks"
+    "8(b)(i): text after the marks"
    ]
   }
  ]

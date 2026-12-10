@@ -46,7 +46,8 @@
     {
      "label": "1(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -78,12 +79,14 @@
       }
      ],
      "text": "(a) Which term describes the events that took place to change the extinct volcano into a habitat for many species? (1) A entomology B evolution C speciation D succession",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -115,7 +118,8 @@
       }
      ],
      "text": "(b) Which term describes the species of lizards found only on Redonda? (1) A Archaea B endemic C epigenetic D sustainable",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(c)",
@@ -192,11 +196,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a): text after the marks",
-    "1(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2025_06_q2",
@@ -472,7 +472,8 @@
     {
      "label": "3(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -504,7 +505,8 @@
       }
      ],
      "text": "(a) Which of the following can also be used to determine the time of death of a mammal? (1) A dendrochronology and degree of muscle contraction B degree of muscle contraction and extent of decomposition C extent of decomposition and polymerase chain reaction D polymerase chain reaction and dendrochronology",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)(i)",
@@ -662,8 +664,7 @@
    ],
    "check": "pending",
    "risks": [
-    "3(b)(ii): text cut by a crop edge",
-    "3(a): text after the marks"
+    "3(b)(ii): text cut by a crop edge"
    ]
   },
   {
@@ -725,7 +726,8 @@
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -757,7 +759,8 @@
       }
      ],
      "text": "(ii) Which is the ratio of Bengal tigers to other types of tigers in the world in 2023? (1) A 0.556 : 1 B 0.798 : 1 C 1.253 : 1 D 1 : 1.798",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(i)",
@@ -862,10 +865,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2025_06_q5",
@@ -889,7 +889,8 @@
     {
      "label": "5(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -921,7 +922,8 @@
       }
      ],
      "text": "(a) Which types of immunity result in the production of antibodies? (1) A artificial active and natural active B artificial active and natural passive C artificial passive and natural active D artificial passive and natural passive",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)(i)",
@@ -1077,10 +1079,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2025_06_q6",
@@ -1104,7 +1103,8 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1136,12 +1136,14 @@
       }
      ],
      "text": "(a) (i) Where in the chloroplast is this DNA located? (1) A intergranal membrane B matrix C stroma D thylakoid space",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1173,12 +1175,14 @@
       }
      ],
      "text": "(ii) Which other structures in a plant cell contain DNA? (1) A amyloplast and mitochondria B mitochondria and nucleus C nucleus and vacuole D vacuole and amyloplast",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1224,7 +1228,8 @@
       }
      ],
      "text": "(i) Which is the mean number of bases in the template (antisense) strand of one region that codes for a protein? (1) A 239 B 476 C 714 D 1 429",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)(ii)",
@@ -1329,12 +1334,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "6(a)(i): text after the marks",
-    "6(a)(ii): text after the marks",
-    "6(b)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2025_06_q7",
@@ -1460,7 +1460,8 @@
     {
      "label": "7(b)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1506,7 +1507,8 @@
       }
      ],
      "text": "(i) Which is the Rf value for beta-carotene in this chromatogram? (1) A 0.75 B 0.87 C 1.16 D 1.33",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(b)(ii)",
@@ -1649,7 +1651,6 @@
    "check": "pending",
    "risks": [
     "7(c): text cut by a crop edge",
-    "7(b)(i): text after the marks",
     "7(c): runs across pages"
    ]
   },

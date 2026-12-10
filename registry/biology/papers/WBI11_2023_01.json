@@ -46,9 +46,11 @@
     {
      "label": "1(a)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q1_a.webp",
@@ -84,8 +86,11 @@
      "label": "1(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q1_b.webp",
@@ -146,8 +151,10 @@
      "label": "2(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q2_a.webp",
@@ -195,8 +202,11 @@
      "label": "2(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.8",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q2_b_intro.webp",
@@ -246,8 +256,10 @@
      "label": "2(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q2_b_intro.webp",
@@ -294,7 +306,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2023_01_q3",
@@ -319,8 +331,11 @@
      "label": "3(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q3_a.webp",
@@ -356,8 +371,11 @@
      "label": "3(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q3_b.webp",
@@ -405,8 +423,11 @@
      "label": "3(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16",
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q3_c.webp",
@@ -439,7 +460,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2023_01_q4",
@@ -450,9 +471,13 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "1.7",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q4_a_intro.webp",
@@ -496,14 +521,19 @@
       }
      ],
      "text": "(i) How many of the following are correct for blood vessel P? (1) • carries blood to the heart • has valves along its length • has an endothelial lining A 0 B 1 C 2 D 3",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.7",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q4_a_intro.webp",
@@ -547,14 +577,18 @@
       }
      ],
      "text": "(ii) Why is blood vessel Q classified as an artery? (1) A because it carries deoxygenated blood B because it carries oxygenated blood C because it carries blood away from the heart D because it carries blood back to the heart",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q4_a_intro.webp",
@@ -598,14 +632,18 @@
       }
      ],
      "text": "(iii) Which blood vessel does the coronary artery branch from? (1) A P B Q C R D S",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(iv)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q4_a_intro.webp",
@@ -649,14 +687,17 @@
       }
      ],
      "text": "(iv) When in the cardiac cycle is valve T open? (1) A atrial systole and cardiac diastole B atrial systole only C cardiac diastole and ventricular systole D ventricular systole only",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q4_b_intro.webp",
@@ -706,8 +747,10 @@
      "label": "4(b)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q4_b_intro.webp",
@@ -757,8 +800,11 @@
      "label": "4(b)(iii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q4_b_intro.webp",
@@ -805,13 +851,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks",
-    "4(a)(ii): text after the marks",
-    "4(a)(iii): text after the marks",
-    "4(a)(iv): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2023_01_q5",
@@ -835,9 +875,14 @@
     {
      "label": "5(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.18",
+      "1.13",
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q5_a_i.webp",
@@ -867,14 +912,18 @@
       }
      ],
      "text": "(a) (i) Which row in the table describes the cholesterol content and antioxidant content of this diet? (1) Cholesterol content Antioxidant content A high high B high low C low high D low low",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(a)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q5_a_ii.webp",
@@ -910,8 +959,11 @@
      "label": "5(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q5_b_intro.webp",
@@ -961,8 +1013,10 @@
      "label": "5(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q5_b_intro.webp",
@@ -1012,8 +1066,10 @@
      "label": "5(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q5_b_intro.webp",
@@ -1063,8 +1119,10 @@
      "label": "5(b)(iv)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q5_b_intro.webp",
@@ -1114,8 +1172,12 @@
      "label": "5(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19",
+      "1.18",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q5_c.webp",
@@ -1148,10 +1210,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2023_01_q6",
@@ -1175,9 +1234,12 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q6_a_intro.webp",
@@ -1221,14 +1283,17 @@
       }
      ],
      "text": "(i) Which describes a phospholipid? (1) A hydrophilic fatty acid head and hydrophobic phosphate tails B hydrophilic phosphate head and hydrophobic fatty acid tails C hydrophobic fatty acid head and hydrophilic phosphate tails D hydrophobic phosphate head and hydrophilic fatty acid tails",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q6_a_intro.webp",
@@ -1278,8 +1343,11 @@
      "label": "6(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q6_b_intro.webp",
@@ -1329,8 +1397,10 @@
      "label": "6(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q6_b_intro.webp",
@@ -1380,8 +1450,10 @@
      "label": "6(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q6_b_intro.webp",
@@ -1428,10 +1500,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "6(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2023_01_q7",
@@ -1456,8 +1525,10 @@
      "label": "7(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q7_a.webp",
@@ -1493,8 +1564,11 @@
      "label": "7(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q7_b.webp",
@@ -1529,9 +1603,11 @@
     {
      "label": "7(c)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "calc",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q7_c_intro.webp",
@@ -1581,8 +1657,11 @@
      "label": "7(c)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6",
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q7_c_intro.webp",
@@ -1632,8 +1711,11 @@
      "label": "7(c)(iii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q7_c_intro.webp",
@@ -1692,7 +1774,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2023_01_q8",
@@ -1717,8 +1799,10 @@
      "label": "8(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q8_a.webp",
@@ -1753,9 +1837,11 @@
     {
      "label": "8(b)",
      "marks": 4,
-     "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_01/q8_b.webp",
@@ -1791,8 +1877,11 @@
      "label": "8(c)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q8_c_intro.webp",
@@ -1842,8 +1931,12 @@
      "label": "8(c)(ii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "2.11",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_01/q8_c_intro.webp",

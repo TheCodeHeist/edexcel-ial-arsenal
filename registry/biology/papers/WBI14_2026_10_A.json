@@ -63,7 +63,7 @@
     {
      "label": "1(b)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -82,12 +82,12 @@
      ],
      "ms": [],
      "text": "1 (b) Which molecule is converted into glucose? (1) A ATP B GALP C NADPH D RuBP",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(c)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -106,12 +106,12 @@
      ],
      "ms": [],
      "text": "1 (c) Glucose is used to synthesise cellulose. Which of the following statements are true for cellulose? 1. Made of alpha (α) glucose 2. Contains 1–4 glycosidic bonds 3. Alternate glucose units are inverted (1) A 1 and 2 only B 1 and 3 only C 2 and 3 only D 1, 2 and 3",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(d)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -130,7 +130,7 @@
      ],
      "ms": [],
      "text": "1 (d) Glucose is used to synthesise amino acids. Which additional elements, other than those supplied by glucose, are needed in amino acids? (1) A carbon and hydrogen B carbon and oxygen C hydrogen and nitrogen D nitrogen and sulfur",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(e)",
@@ -157,12 +157,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(b): text after the marks",
-    "1(c): text after the marks",
-    "1(d): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2026_10_A_q2",
@@ -186,7 +181,7 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -205,7 +200,7 @@
      ],
      "ms": [],
      "text": "2 (a) (i) Which is the location of thylakoids in a plant cell? (1) A cytoplasm B nucleus C stroma D vacuole",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
@@ -306,7 +301,6 @@
    ],
    "check": "pending",
    "risks": [
-    "2(a)(i): text after the marks",
     "2(a)(ii): text after the marks"
    ]
   },
@@ -530,7 +524,7 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -563,12 +557,12 @@
      ],
      "ms": [],
      "text": "4 (a) (i) Which pair of viruses has a similar structure to Zika virus? (1) A Ebola virus and human immunodeficiency virus (HIV) B HIV and tobacco mosaic virus (TMV) C lambda phage (λ phage) and Ebola virus D TMV and λ phage",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -601,7 +595,7 @@
      ],
      "ms": [],
      "text": "4 (a) (ii) Which type of molecule makes up the capsid? (1) A carbohydrate B lipid C nucleic acid D protein",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(i)",
@@ -680,11 +674,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks",
-    "4(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2026_10_A_q5",
@@ -746,7 +736,7 @@
     {
      "label": "5(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -779,7 +769,7 @@
      ],
      "ms": [],
      "text": "5 (a) (ii) Which is the percentage of energy lost between TL 1 and TL 2? (1) A 4.98 % B 16.73 % C 20.10 % D 83.27 %",
-     "kindGuessed": "short"
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(a)(iii)",
@@ -936,8 +926,7 @@
    ],
    "check": "pending",
    "risks": [
-    "5(a)(i): text after the marks",
-    "5(a)(ii): text after the marks"
+    "5(a)(i): text after the marks"
    ]
   },
   {

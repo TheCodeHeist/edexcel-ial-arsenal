@@ -47,8 +47,10 @@
      "label": "1(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q1_a.webp",
@@ -83,9 +85,13 @@
     {
      "label": "1(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.20",
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q1_b.webp",
@@ -115,14 +121,18 @@
       }
      ],
      "text": "(b) Which pair of drugs is used to treat patients who have short blood clotting times? (1) A anticoagulants and antihypertensives B anticoagulants and platelet inhibitors C antihypertensives and statins D platelet inhibitors and statins",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(c)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q1_c.webp",
@@ -155,10 +165,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2025_06_q2",
@@ -182,9 +189,12 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q2_a_intro.webp",
@@ -228,14 +238,18 @@
       }
      ],
      "text": "(i) Which describes this dissociation curve? (1) A linear curve showing a positive correlation B linear curve showing a negative correlation C sigmoid curve showing a negative correlation D sigmoid curve showing a positive correlation",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q2_a_intro.webp",
@@ -279,14 +293,18 @@
       }
      ],
      "text": "(ii) Which name is given to the effect of increasing carbon dioxide concentration on this dissociation curve? (1) A Benedict B Bohr C Fick D Stahl",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q2_b.webp",
@@ -321,9 +339,7 @@
    ],
    "check": "pending",
    "risks": [
-    "2(b): text cut by a crop edge",
-    "2(a)(i): text after the marks",
-    "2(a)(ii): text after the marks"
+    "2(b): text cut by a crop edge"
    ]
   },
   {
@@ -348,9 +364,11 @@
     {
      "label": "3(a)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q3_a.webp",
@@ -385,9 +403,12 @@
     {
      "label": "3(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q3_b_intro.webp",
@@ -431,14 +452,17 @@
       }
      ],
      "text": "(i) Which is the ratio of the diameter of the lumen to the thickness of wall in the vena cava? (1) A 0.06 : 1.00 B 1.00 : 0.02 C 1.00 : 16.67 D 60.00 : 1.00",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q3_b_intro.webp",
@@ -487,8 +511,7 @@
    ],
    "check": "pending",
    "risks": [
-    "3(a): text after the marks",
-    "3(b)(i): text after the marks"
+    "3(a): text after the marks"
    ]
   },
   {
@@ -514,8 +537,11 @@
      "label": "4(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q4_a.webp",
@@ -551,8 +577,10 @@
      "label": "4(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q4_b.webp",
@@ -588,8 +616,12 @@
      "label": "4(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6",
+      "1.8",
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q4_c_1.webp",
@@ -663,8 +695,10 @@
      "label": "5(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q5_a.webp",
@@ -700,8 +734,10 @@
      "label": "5(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q5_b.webp",
@@ -737,8 +773,11 @@
      "label": "5(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.10",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q5_c_intro.webp",
@@ -788,8 +827,11 @@
      "label": "5(c)(ii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.10",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q5_c_intro.webp",
@@ -863,9 +905,13 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.2",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q6_a_intro.webp",
@@ -909,14 +955,19 @@
       }
      ],
      "text": "(i) Which structure prevents large polar (hydrophilic) molecules from diffusing through the membrane? (1) A Q B R C T D V",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "2.2",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q6_a_intro.webp",
@@ -960,14 +1011,18 @@
       }
      ],
      "text": "(ii) Which structure allows ions to diffuse through the membrane? (1) A P B S C T D U",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q6_a_intro.webp",
@@ -1011,14 +1066,18 @@
       }
      ],
      "text": "(iii) Which structure allows the membrane to be fluid? (1) A P B Q C S D U",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q6_b.webp",
@@ -1048,14 +1107,17 @@
       }
      ],
      "text": "(b) The diagram shows a cholesterol molecule. polar (hydrophilic) region non-polar (hydrophobic) region Which diagram shows the correct position of a cholesterol molecule in the membrane? (1) A B C D",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q6_c.webp",
@@ -1091,8 +1153,10 @@
      "label": "6(d)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q6_d_intro.webp",
@@ -1142,8 +1206,10 @@
      "label": "6(d)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q6_d_intro.webp",
@@ -1190,13 +1256,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "6(a)(i): text after the marks",
-    "6(a)(ii): text after the marks",
-    "6(a)(iii): text after the marks",
-    "6(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2025_06_q7",
@@ -1221,8 +1281,11 @@
      "label": "7(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q7_a.webp",
@@ -1258,8 +1321,10 @@
      "label": "7(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q7_b_i.webp",
@@ -1295,8 +1360,11 @@
      "label": "7(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q7_b_ii.webp",
@@ -1332,8 +1400,10 @@
      "label": "7(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q7_b_iii.webp",
@@ -1369,8 +1439,10 @@
      "label": "7(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q7_c_intro.webp",
@@ -1420,8 +1492,10 @@
      "label": "7(c)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q7_c_intro.webp",
@@ -1471,8 +1545,10 @@
      "label": "7(d)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q7_d.webp",
@@ -1533,8 +1609,10 @@
      "label": "8(a)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q8_a.webp",
@@ -1570,8 +1648,10 @@
      "label": "8(b)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_06/q8_b.webp",
@@ -1607,8 +1687,10 @@
      "label": "8(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q8_c_intro.webp",
@@ -1658,8 +1740,11 @@
      "label": "8(c)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q8_c_intro.webp",
@@ -1709,8 +1794,10 @@
      "label": "8(c)(iii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q8_c_intro.webp",
@@ -1760,8 +1847,10 @@
      "label": "8(c)(iv)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q8_c_intro.webp",
@@ -1811,8 +1900,11 @@
      "label": "8(c)(v)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_06/q8_c_intro.webp",

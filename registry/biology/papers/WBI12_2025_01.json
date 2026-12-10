@@ -296,7 +296,8 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -342,7 +343,8 @@
       }
      ],
      "text": "(i) Which is the value for 2pq if p2 = 0.36? (1) A 0.06 B 0.16 C 0.48 D 0.64",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
@@ -433,10 +435,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI12_2025_01_q3",
@@ -621,7 +620,8 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -653,7 +653,8 @@
       }
      ],
      "text": "(a) (i) Which is the correct function of this organelle? (1) A formation of lysosomes B formation of microtubules C formation of ribosomal RNA D formation of vesicles",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
@@ -869,10 +870,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI12_2025_01_q5",
@@ -1007,7 +1005,8 @@
     {
      "label": "5(d)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1053,12 +1052,14 @@
       }
      ],
      "text": "(i) How many of the peony plants in this population are heterozygous for gene PS105? (1) A 15 B 60 C 340 D 350",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(d)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1104,14 +1105,13 @@
       }
      ],
      "text": "(ii) The width of peony leaves is an example of polygenic inheritance. Which row is correct for the width of peony leaves? (1) Leaf width is One gene determines determined by Leaf width shows leaf width multiple alleles for continuous variation several genes A    B    C    D   ",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     }
    ],
    "check": "pending",
    "risks": [
-    "5(a): text after the marks",
-    "5(d)(i): text after the marks",
-    "5(d)(ii): text after the marks"
+    "5(a): text after the marks"
    ]
   },
   {
@@ -1136,7 +1136,8 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1182,12 +1183,14 @@
       }
      ],
      "text": "(i) Which of the labelled structures is a xylem vessel? (1) A W B X C Y D Z",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1233,7 +1236,8 @@
       }
      ],
      "text": "(ii) Which of the labelled structures contains sieve plates? (1) A V B W C X D Y",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(iii)",
@@ -1428,8 +1432,6 @@
    ],
    "check": "pending",
    "risks": [
-    "6(a)(i): text after the marks",
-    "6(a)(ii): text after the marks",
     "6(b)(i): text after the marks"
    ]
   },
@@ -1492,7 +1494,8 @@
     {
      "label": "7(b)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1538,7 +1541,8 @@
       }
      ],
      "text": "(i) Structure Y can be found in the cytoplasm or on the surface of an organelle in a eukaryotic cell. Which organelle would have structure Y on its surface? (1) A Golgi apparatus B mitochondria C rough endoplasmic reticulum D smooth endoplasmic reticulum",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(b)(ii)",
@@ -1594,7 +1598,8 @@
     {
      "label": "7(b)(iii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1640,7 +1645,8 @@
       }
      ],
      "text": "(iii) Which row gives the names of the molecules labelled X and Z? (1) Molecule X Molecule Z A polypeptide DNA strand B polypeptide RNA strand C polysaccharide DNA strand D polysaccharide RNA strand",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(c)(i)",
@@ -1771,8 +1777,6 @@
    ],
    "check": "pending",
    "risks": [
-    "7(b)(i): text after the marks",
-    "7(b)(iii): text after the marks",
     "7(c)(ii): runs across pages"
    ]
   },

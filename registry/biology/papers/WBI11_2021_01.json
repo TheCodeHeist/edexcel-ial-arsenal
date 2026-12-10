@@ -46,9 +46,12 @@
     {
      "label": "1(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q1_a_intro.webp",
@@ -92,14 +95,18 @@
       }
      ],
      "text": "(i) Which diagram shows a mononucleotide? (1) A B C D",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q1_a_intro.webp",
@@ -143,14 +150,18 @@
       }
      ],
      "text": "(ii) Which diagram shows two components joined by a phosphodiester bond? (1) A B C D",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q1_a_intro.webp",
@@ -194,14 +205,19 @@
       }
      ],
      "text": "(iii) Which diagram shows complementary base pairing? (1) A B C D",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9",
+      "2.10",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q1_b_intro.webp",
@@ -251,8 +267,10 @@
      "label": "1(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q1_b_intro.webp",
@@ -301,10 +319,10 @@
    ],
    "check": "pending",
    "risks": [
-    "1(a)(i): text after the marks",
-    "1(a)(ii): text after the marks",
-    "1(a)(iii): text after the marks",
-    "1(b)(i): text after the marks"
+    "1(b)(i): text after the marks",
+    "1(a)(i): MCQ key read from a lone letter",
+    "1(a)(ii): MCQ key read from a lone letter",
+    "1(a)(iii): MCQ key read from a lone letter"
    ]
   },
   {
@@ -330,8 +348,10 @@
      "label": "2(a)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q2_a.webp",
@@ -367,8 +387,10 @@
      "label": "2(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q2_b.webp",
@@ -403,9 +425,11 @@
     {
      "label": "2(c)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q2_c.webp",
@@ -465,9 +489,12 @@
     {
      "label": "3(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q3_a_i.webp",
@@ -497,14 +524,17 @@
       }
      ],
      "text": "(a) (i) Which is the correct statement about the formation of glycogen? (1) A α glucose molecules join together by a condensation reaction B α glucose molecules join together by a hydrolysis reaction C β glucose molecules join together by a condensation reaction D β glucose molecules join together by a hydrolysis reaction",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(a)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q3_a_ii.webp",
@@ -540,8 +570,11 @@
      "label": "3(a)(iii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q3_a_iii.webp",
@@ -577,8 +610,10 @@
      "label": "3(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q3_b_intro.webp",
@@ -628,8 +663,10 @@
      "label": "3(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q3_b_intro.webp",
@@ -678,7 +715,7 @@
    ],
    "check": "pending",
    "risks": [
-    "3(a)(i): text after the marks"
+    "3(a)(i): MCQ key read from a lone letter"
    ]
   },
   {
@@ -704,8 +741,10 @@
      "label": "4(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q4_a_i.webp",
@@ -741,8 +780,11 @@
      "label": "4(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q4_a_ii.webp",
@@ -778,8 +820,10 @@
      "label": "4(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q4_b_intro.webp",
@@ -829,8 +873,11 @@
      "label": "4(b)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q4_b_intro.webp",
@@ -877,7 +924,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2021_01_q5",
@@ -902,8 +949,10 @@
      "label": "5(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q5_a.webp",
@@ -939,8 +988,10 @@
      "label": "5(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q5_b.webp",
@@ -976,8 +1027,10 @@
      "label": "5(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q5_c_intro.webp",
@@ -1027,8 +1080,11 @@
      "label": "5(c)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.5",
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q5_c_intro.webp",
@@ -1075,7 +1131,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2021_01_q6",
@@ -1100,8 +1156,10 @@
      "label": "6(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q6_a_intro.webp",
@@ -1151,8 +1209,10 @@
      "label": "6(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q6_a_intro.webp",
@@ -1201,9 +1261,11 @@
     {
      "label": "6(b)",
      "marks": 6,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "extended",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q6_b_1.webp",
@@ -1288,8 +1350,10 @@
      "label": "7(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q7_a.webp",
@@ -1325,8 +1389,11 @@
      "label": "7(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q7_b.webp",
@@ -1362,8 +1429,10 @@
      "label": "7(c)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q7_c_intro.webp",
@@ -1413,8 +1482,11 @@
      "label": "7(c)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q7_c_intro.webp",
@@ -1463,9 +1535,12 @@
     {
      "label": "7(d)",
      "marks": 6,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "extended",
+     "topics": [
+      "1.10",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q7_d_1.webp",
@@ -1538,9 +1613,12 @@
     {
      "label": "8(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q8_a_i.webp",
@@ -1570,14 +1648,18 @@
       }
      ],
      "text": "(a) (i) Which are the products of lactose digestion? (1) A fructose and galactose B fructose and glucose C galactose and glucose D glucose and glucose",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "8(a)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q8_a_ii.webp",
@@ -1613,8 +1695,10 @@
      "label": "8(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q8_b_intro.webp",
@@ -1664,8 +1748,11 @@
      "label": "8(b)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q8_b_intro.webp",
@@ -1715,8 +1802,10 @@
      "label": "8(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_01/q8_b_intro.webp",
@@ -1766,8 +1855,11 @@
      "label": "8(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_01/q8_c.webp",
@@ -1802,7 +1894,7 @@
    ],
    "check": "pending",
    "risks": [
-    "8(a)(i): text after the marks"
+    "8(a)(i): MCQ key read from a lone letter"
    ]
   }
  ]

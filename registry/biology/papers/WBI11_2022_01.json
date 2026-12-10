@@ -46,9 +46,13 @@
     {
      "label": "1(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q1_a.webp",
@@ -78,14 +82,18 @@
       }
      ],
      "text": "(a) This plant grows from a bulb. The bulb contains starch as an energy storage molecule for the crocus. How many of the following statements are correct for starch in living cells? • starch consists of a mixture of two types of polysaccharide • starch contains only 1–6 bonds • starch is insoluble in water (1) A none B one C two D three",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(i)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q1_b_intro.webp",
@@ -135,8 +143,11 @@
      "label": "1(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q1_b_intro.webp",
@@ -185,9 +196,13 @@
     {
      "label": "1(b)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q1_b_intro.webp",
@@ -231,14 +246,13 @@
       }
      ],
      "text": "(iii) The molecular mass of each of the monosaccharides in gentiobiose is 180. The table shows the molecular mass of the elements present in the monosaccharides. Element Molecular mass carbon 12 hydrogen 1 oxygen 16 Which is the molecular mass of gentiobiose? (1) A 144 B 162 C 342 D 360",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     }
    ],
    "check": "pending",
    "risks": [
-    "1(a): text after the marks",
-    "1(b)(i): text after the marks",
-    "1(b)(iii): text after the marks"
+    "1(b)(i): text after the marks"
    ]
   },
   {
@@ -263,9 +277,12 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q2_a_intro.webp",
@@ -309,14 +326,18 @@
       }
      ],
      "text": "(i) What is the name of the blood vessel labelled G? (1) A aorta B pulmonary artery C pulmonary vein D vena cava",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q2_a_intro.webp",
@@ -360,14 +381,17 @@
       }
      ],
      "text": "(ii) Which row of the table identifies the stages before and after stage F? (1) Stage before stage F Stage after stage F A atrial systole cardiac diastole B atrial systole ventricular systole C ventricular systole atrial systole D ventricular systole cardiac diastole",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q2_b_intro.webp",
@@ -417,8 +441,10 @@
      "label": "2(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q2_b_intro.webp",
@@ -465,11 +491,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(a)(i): text after the marks",
-    "2(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2022_01_q3",
@@ -494,8 +516,10 @@
      "label": "3(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q3_a.webp",
@@ -531,8 +555,10 @@
      "label": "3(b)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q3_b.webp",
@@ -568,8 +594,10 @@
      "label": "3(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q3_c_intro.webp",
@@ -619,8 +647,10 @@
      "label": "3(c)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q3_c_intro.webp",
@@ -667,7 +697,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2022_01_q4",
@@ -692,8 +722,10 @@
      "label": "4(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q4_a.webp",
@@ -729,8 +761,11 @@
      "label": "4(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16",
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q4_b.webp",
@@ -766,8 +801,11 @@
      "label": "4(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.17",
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q4_c.webp",
@@ -800,7 +838,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2022_01_q5",
@@ -825,8 +863,10 @@
      "label": "5(a)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q5_a_i.webp",
@@ -862,8 +902,11 @@
      "label": "5(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q5_a_ii.webp",
@@ -899,8 +942,11 @@
      "label": "5(b)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q5_b_1.webp",
@@ -972,9 +1018,12 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q6_a_intro.webp",
@@ -1018,14 +1067,18 @@
       }
      ],
      "text": "(i) Which part would contain the statement: uses proteins? (1) A II B III C IV D VII",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q6_a_intro.webp",
@@ -1069,14 +1122,18 @@
       }
      ],
      "text": "(ii) Which part would contain the statement: needs energy in the form of ATP? (1) A II B V C VI D VII",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q6_a_intro.webp",
@@ -1120,14 +1177,17 @@
       }
      ],
      "text": "(iii) Which part would contain the statement: solutes can only move down a concentration gradient? (1) A II B III C V D VII",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q6_b.webp",
@@ -1163,8 +1223,11 @@
      "label": "6(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.4",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q6_c_1.webp",
@@ -1211,9 +1274,6 @@
    ],
    "check": "pending",
    "risks": [
-    "6(a)(i): text after the marks",
-    "6(a)(ii): text after the marks",
-    "6(a)(iii): text after the marks",
     "6(c): runs across pages"
    ]
   },
@@ -1239,9 +1299,12 @@
     {
      "label": "7(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q7_a_i.webp",
@@ -1271,14 +1334,18 @@
       }
      ],
      "text": "(a) (i) Which row of the table identifies one lifestyle factor and one non‑lifestyle factor? (1) Lifestyle factor Non‑lifestyle factor A body mass index (BMI) age B gender high alcohol intake C genetics high blood pressure D high blood cholesterol inactivity",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.20",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q7_a_ii.webp",
@@ -1314,8 +1381,11 @@
      "label": "7(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q7_b_intro.webp",
@@ -1365,8 +1435,11 @@
      "label": "7(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q7_b_intro.webp",
@@ -1416,8 +1489,11 @@
      "label": "7(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q7_b_intro.webp",
@@ -1464,10 +1540,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "7(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2022_01_q8",
@@ -1492,8 +1565,11 @@
      "label": "8(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.11",
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q8_a_intro.webp",
@@ -1543,8 +1619,10 @@
      "label": "8(a)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q8_a_intro.webp",
@@ -1594,8 +1672,11 @@
      "label": "8(a)(iii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q8_a_intro.webp",
@@ -1645,8 +1726,10 @@
      "label": "8(b)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_01/q8_b.webp",
@@ -1682,8 +1765,10 @@
      "label": "8(c)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q8_c_intro.webp",
@@ -1733,8 +1818,10 @@
      "label": "8(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q8_c_intro.webp",
@@ -1784,8 +1871,10 @@
      "label": "8(c)(iii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q8_c_intro.webp",
@@ -1835,8 +1924,11 @@
      "label": "8(c)(iv)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_01/q8_c_intro.webp",

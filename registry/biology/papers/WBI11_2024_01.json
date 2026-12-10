@@ -34,8 +34,11 @@
      "label": "1",
      "marks": 5,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q1.webp",
@@ -96,8 +99,10 @@
      "label": "2(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q2_a.webp",
@@ -133,8 +138,10 @@
      "label": "2(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q2_b.webp",
@@ -170,8 +177,10 @@
      "label": "2(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q2_c.webp",
@@ -204,7 +213,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2024_01_q3",
@@ -228,9 +237,13 @@
     {
      "label": "3(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.5",
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q3_a.webp",
@@ -260,14 +273,18 @@
       }
      ],
      "text": "(a) Which pair of membrane transport mechanisms only involves a solute moving down a concentration gradient? (1) A active transport and diffusion B active transport and osmosis C diffusion and facilitated diffusion D facilitated diffusion and osmosis",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q3_b.webp",
@@ -297,14 +314,18 @@
       }
      ],
      "text": "(b) Which of the following transport mechanisms involve carrier proteins in the membrane? • active transport • diffusion • exocytosis (1) A active transport only B active transport and exocytosis C diffusion only D diffusion and exocytosis",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(c)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q3_c.webp",
@@ -334,14 +355,18 @@
       }
      ],
      "text": "(c) Which cell transport mechanism is used to take large particles or bacteria into a cell? (1) A active transport B endocytosis C exocytosis D facilitated diffusion",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(d)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q3_d.webp",
@@ -371,14 +396,20 @@
       }
      ],
      "text": "(d) Which cell transport mechanism moves small lipid-soluble molecules through the membrane? (1) A active transport B diffusion C facilitated diffusion D osmosis",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(e)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.2",
+      "2.5",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q3_e.webp",
@@ -408,14 +439,17 @@
       }
      ],
      "text": "(e) Channel proteins are involved in facilitated diffusion. Which row of the table describes the charge on the R groups on the amino acids of a channel protein? (1) Charge on R groups facing Charge on R groups facing inside the channel the rest of the membrane are mostly are mostly A polar polar B polar non-polar C non-polar polar D non-polar non-polar",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(f)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q3_f_1.webp",
@@ -462,11 +496,6 @@
    ],
    "check": "pending",
    "risks": [
-    "3(a): text after the marks",
-    "3(b): text after the marks",
-    "3(c): text after the marks",
-    "3(d): text after the marks",
-    "3(e): text after the marks",
     "3(f): runs across pages"
    ]
   },
@@ -493,8 +522,10 @@
      "label": "4(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q4_a_intro.webp",
@@ -543,9 +574,11 @@
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q4_a_intro.webp",
@@ -594,9 +627,11 @@
     {
      "label": "4(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q4_b.webp",
@@ -632,8 +667,10 @@
      "label": "4(c)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q4_c_1.webp",
@@ -708,8 +745,10 @@
      "label": "5(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q5_a_intro.webp",
@@ -758,9 +797,12 @@
     {
      "label": "5(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q5_a_intro.webp",
@@ -804,14 +846,18 @@
       }
      ],
      "text": "(ii) Which of the following is the BMI of a person who has a mass of 65 kg and a height of 165 cm? (1) A 23 B 24 C 39 D 40",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q5_a_intro.webp",
@@ -855,14 +901,17 @@
       }
      ],
      "text": "(iii) A person’s BMI is used to put them into a weight category. A person with a BMI of 25 and above, but below 30, is considered to be overweight but not obese. Which describes the body mass of a person who is obese? (1) A BMI > 30 B BMI  30 C BMI < 30 D BMI  30",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q5_b.webp",
@@ -897,9 +946,14 @@
     {
      "label": "5(c)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.4",
+      "1.2",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q5_c_intro.webp",
@@ -943,14 +997,18 @@
       }
      ],
      "text": "(i) Which row of the table describes the action of amylase? (1) Type of reaction Glycosidic bond broken 1 – 4 A condensation B condensation 1 – 6 C hydrolysis 1 – 4 D hydrolysis 1 – 6",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q5_c_intro.webp",
@@ -1000,8 +1058,10 @@
      "label": "5(d)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q5_d_intro.webp",
@@ -1051,8 +1111,10 @@
      "label": "5(d)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q5_d_intro.webp",
@@ -1099,12 +1161,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(a)(ii): text after the marks",
-    "5(a)(iii): text after the marks",
-    "5(c)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2024_01_q6",
@@ -1129,8 +1186,10 @@
      "label": "6(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q6_a.webp",
@@ -1166,8 +1225,10 @@
      "label": "6(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q6_b.webp",
@@ -1203,8 +1264,10 @@
      "label": "6(c)(i)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q6_c_intro.webp",
@@ -1254,8 +1317,10 @@
      "label": "6(c)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q6_c_intro.webp",
@@ -1305,8 +1370,11 @@
      "label": "6(c)(iii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q6_c_intro.webp",
@@ -1353,7 +1421,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2024_01_q7",
@@ -1378,8 +1446,11 @@
      "label": "7(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16",
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q7_a.webp",
@@ -1415,8 +1486,11 @@
      "label": "7(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16",
+      "2.17"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q7_b_intro.webp",
@@ -1466,8 +1540,11 @@
      "label": "7(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.17",
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q7_b_intro.webp",
@@ -1517,8 +1594,11 @@
      "label": "7(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q7_c_1.webp",
@@ -1602,9 +1682,11 @@
     {
      "label": "8(a)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_01/q8_a.webp",
@@ -1640,8 +1722,11 @@
      "label": "8(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q8_b_intro_1.webp",
@@ -1715,8 +1800,11 @@
      "label": "8(b)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q8_b_intro_1.webp",
@@ -1790,8 +1878,11 @@
      "label": "8(b)(iii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q8_b_intro_1.webp",
@@ -1865,8 +1956,12 @@
      "label": "8(b)(iv)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10",
+      "1.5",
+      "1.18"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q8_b_intro_1.webp",
@@ -1952,8 +2047,10 @@
      "label": "8(b)(v)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_01/q8_b_intro_1.webp",

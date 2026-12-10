@@ -46,7 +46,8 @@
     {
      "label": "1(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -78,12 +79,14 @@
       }
      ],
      "text": "(a) Which is the site of photolysis? (1) A P B R C T D V",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -115,12 +118,14 @@
       }
      ],
      "text": "(b) Which contains a gene coding for RUBISCO? (1) A P B Q C S D V",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(c)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -152,12 +157,14 @@
       }
      ],
      "text": "(c) Where do hydrogen ions accumulate for use in photosynthesis? (1) A Q B R C S D V",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(d)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -189,12 +196,14 @@
       }
      ],
      "text": "(d) (i) How many of the structures labelled P, T, U and W are made of phospholipids? (1) A 1 B 2 C 3 D 4",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(d)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -226,7 +235,8 @@
       }
      ],
      "text": "(ii) Which describes a phospholipid? (1) A glycerol attached to two fatty acids and one phosphate group B glycerol attached to two fatty acids and two phosphate groups C glycerol attached to three fatty acids and one phosphate group D glycerol attached to three fatty acids and two phosphate groups",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(e)",
@@ -266,14 +276,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a): text after the marks",
-    "1(b): text after the marks",
-    "1(c): text after the marks",
-    "1(d)(i): text after the marks",
-    "1(d)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2023_10_q2",
@@ -928,7 +931,8 @@
     {
      "label": "5(b)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -974,12 +978,14 @@
       }
      ],
      "text": "(i) Which type of bond is broken in a water molecule? (1) A covalent B glycosidic C hydrogen D ionic",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1025,12 +1031,14 @@
       }
      ],
      "text": "(ii) Which is a fuel that stores hydrogen in plants and seaweeds? (1) A ATP B glucose C glycogen D RUBISCO",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)(iii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1076,7 +1084,8 @@
       }
      ],
      "text": "(iii) Which row of the table shows the reactions that combine hydrogen with carbon dioxide and release oxygen into the atmosphere? (1) Hydrogen is combined with Oxygen is released into carbon dioxide the atmosphere A light-dependent reactions light-dependent reactions B light-dependent reactions light-independent reactions C light-independent reactions light-dependent reactions D light-independent reactions light-independent reactions",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(c)",
@@ -1130,9 +1139,6 @@
    ],
    "check": "pending",
    "risks": [
-    "5(b)(i): text after the marks",
-    "5(b)(ii): text after the marks",
-    "5(b)(iii): text after the marks",
     "5(c): runs across pages"
    ]
   },
@@ -1158,7 +1164,8 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1190,7 +1197,8 @@
       }
      ],
      "text": "(a) (i) Which diagram shows a mononucleotide of DNA? (1) Key Sugar Phosphate Base Bond A B C D",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
@@ -1383,10 +1391,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "6(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2023_10_q7",

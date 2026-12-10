@@ -46,9 +46,12 @@
     {
      "label": "1(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q1_a.webp",
@@ -78,14 +81,17 @@
       }
      ],
      "text": "(a) What is a mutation? (1) A a change in the amino acid sequence in DNA B a change in the amino acid sequence in a protein C a change in the base sequence in DNA D a change in the base sequence in a protein",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q1_b.webp",
@@ -121,8 +127,10 @@
      "label": "1(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q1_c.webp",
@@ -155,10 +163,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2021_10_q2",
@@ -183,8 +188,11 @@
      "label": "2(a)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q2_a_i.webp",
@@ -219,9 +227,12 @@
     {
      "label": "2(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q2_a_ii.webp",
@@ -251,14 +262,18 @@
       }
      ],
      "text": "(ii) Which type of drug is warfarin? (1) A an anticoagulant B an antihypertensive C a platelet inhibitor D a statin",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q2_b.webp",
@@ -293,8 +308,7 @@
    ],
    "check": "pending",
    "risks": [
-    "2(a)(i): text after the marks",
-    "2(a)(ii): text after the marks"
+    "2(a)(i): text after the marks"
    ]
   },
   {
@@ -319,9 +333,12 @@
     {
      "label": "3(a)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.8",
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q3_a.webp",
@@ -357,8 +374,10 @@
      "label": "3(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q3_b.webp",
@@ -394,8 +413,10 @@
      "label": "3(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q3_c.webp",
@@ -455,9 +476,13 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.4",
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q4_a_intro.webp",
@@ -501,14 +526,18 @@
       }
      ],
      "text": "(i) The sugars in the nectar are fructose, glucose and sucrose. Which of these contain glycosidic bonds? (1) A fructose only B sucrose only C fructose and glucose D fructose and sucrose",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q4_a_intro.webp",
@@ -552,14 +581,18 @@
       }
      ],
      "text": "(ii) Which row of the table describes how amino acids are joined together to form a protein? (1) name of bond type of reaction A ester condensation B ester hydrolysis C peptide condensation D peptide hydrolysis",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q4_a_intro.webp",
@@ -603,14 +636,17 @@
       }
      ],
      "text": "(iii) Which row of the table describes a saturated lipid? (1) carbon-carbon double bonds carbon : hydrogen ratio higher than in an unsaturated A absent fatty acid chain lower than in an unsaturated B absent fatty acid chain higher than in an unsaturated C present fatty acid chain lower than in an unsaturated D present fatty acid chain",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q4_b_intro.webp",
@@ -660,8 +696,10 @@
      "label": "4(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q4_b_intro.webp",
@@ -711,8 +749,10 @@
      "label": "4(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q4_b_intro.webp",
@@ -759,12 +799,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks",
-    "4(a)(ii): text after the marks",
-    "4(a)(iii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2021_10_q5",
@@ -789,8 +824,11 @@
      "label": "5(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15",
+      "2.17"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q5_a.webp",
@@ -826,8 +864,11 @@
      "label": "5(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15",
+      "2.17"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q5_b_i.webp",
@@ -863,8 +904,11 @@
      "label": "5(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "2.17"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q5_b_ii.webp",
@@ -900,8 +944,11 @@
      "label": "5(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.18",
+      "2.17"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q5_c.webp",
@@ -934,7 +981,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2021_10_q6",
@@ -959,8 +1006,10 @@
      "label": "6(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q6_a_intro.webp",
@@ -1010,8 +1059,10 @@
      "label": "6(a)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q6_a_intro.webp",
@@ -1061,8 +1112,11 @@
      "label": "6(a)(iii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q6_a_intro.webp",
@@ -1112,8 +1166,10 @@
      "label": "6(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q6_b_intro.webp",
@@ -1163,8 +1219,10 @@
      "label": "6(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q6_b_intro.webp",
@@ -1214,8 +1272,11 @@
      "label": "6(b)(iii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q6_b_intro.webp",
@@ -1290,8 +1351,12 @@
      "label": "7(a)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.18",
+      "1.10",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q7_a_1.webp",
@@ -1339,8 +1404,11 @@
      "label": "7(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.18",
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q7_b_intro.webp",
@@ -1390,8 +1458,12 @@
      "label": "7(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13",
+      "1.10",
+      "1.18"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q7_b_intro.webp",
@@ -1466,8 +1538,11 @@
      "label": "8(a)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.12",
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q8_a_intro.webp",
@@ -1517,8 +1592,10 @@
      "label": "8(a)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q8_a_intro.webp",
@@ -1567,9 +1644,11 @@
     {
      "label": "8(b)",
      "marks": 3,
-     "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2021_10/q8_b.webp",
@@ -1605,8 +1684,10 @@
      "label": "8(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q8_c_intro.webp",
@@ -1655,9 +1736,11 @@
     {
      "label": "8(c)(ii)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "calc",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q8_c_intro.webp",
@@ -1707,8 +1790,10 @@
      "label": "8(c)(iii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q8_c_intro.webp",
@@ -1758,8 +1843,10 @@
      "label": "8(c)(iv)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2021_10/q8_c_intro.webp",

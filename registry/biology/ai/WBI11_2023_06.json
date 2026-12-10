@@ -1,0 +1,288 @@
+{
+ "questions": {
+  "1": {
+   "at": "2026-12-10",
+   "concerns": [],
+   "fingerprint": "bfa9b75683f3",
+   "kinds": {
+    "1(a)(i)": "short",
+    "1(a)(ii)": "short",
+    "1(a)(iii)": "short",
+    "1(b)": "short"
+   },
+   "topics": {
+    "1(a)(i)": [
+     "2.13",
+     "2.9"
+    ],
+    "1(a)(ii)": [
+     "2.13"
+    ],
+    "1(a)(iii)": [
+     "2.13"
+    ],
+    "1(b)": [
+     "2.9",
+     "2.13"
+    ]
+   }
+  },
+  "2": {
+   "at": "2026-12-10",
+   "concerns": [],
+   "fingerprint": "56f2676214d4",
+   "kinds": {
+    "2(a)": "short",
+    "2(b)": "calc",
+    "2(c)": "short"
+   },
+   "topics": {
+    "2(a)": [
+     "1.8"
+    ],
+    "2(b)": [
+     "1.8"
+    ],
+    "2(c)": [
+     "1.8"
+    ]
+   }
+  },
+  "3": {
+   "at": "2026-12-10",
+   "concerns": [],
+   "fingerprint": "b8602c771d2c",
+   "kinds": {
+    "3(a)(i)": "draw",
+    "3(a)(ii)": "short",
+    "3(b)(i)": "short",
+    "3(b)(ii)": "short",
+    "3(b)(iii)": "short"
+   },
+   "topics": {
+    "3(a)(i)": [
+     "1.4",
+     "1.2"
+    ],
+    "3(a)(ii)": [
+     "1.2",
+     "1.4"
+    ],
+    "3(b)(i)": [
+     "1.2",
+     "1.3"
+    ],
+    "3(b)(ii)": [
+     "1.3"
+    ],
+    "3(b)(iii)": [
+     "1.2"
+    ]
+   }
+  },
+  "4": {
+   "at": "2026-12-10",
+   "concerns": [],
+   "fingerprint": "b0b6d1326802",
+   "kinds": {
+    "4(a)(i)": "short",
+    "4(a)(ii)": "short",
+    "4(a)(iii)": "calc",
+    "4(b)": "short"
+   },
+   "topics": {
+    "4(a)(i)": [
+     "1.6"
+    ],
+    "4(a)(ii)": [
+     "1.6",
+     "2.1"
+    ],
+    "4(a)(iii)": [
+     "1.6",
+     "2.1"
+    ],
+    "4(b)": [
+     "2.1",
+     "1.6"
+    ]
+   }
+  },
+  "5": {
+   "at": "2026-12-10",
+   "concerns": [],
+   "fingerprint": "f53079fe3dfd",
+   "kinds": {
+    "5(a)": "short",
+    "5(b)": "short",
+    "5(c)(i)": "short",
+    "5(c)(ii)": "short",
+    "5(c)(iii)": "short",
+    "5(c)(iv)": "short"
+   },
+   "topics": {
+    "5(a)": [
+     "1.11",
+     "1.10"
+    ],
+    "5(b)": [
+     "1.20",
+     "1.11"
+    ],
+    "5(c)(i)": [
+     "2.11",
+     "2.12"
+    ],
+    "5(c)(ii)": [
+     "1.11",
+     "2.7"
+    ],
+    "5(c)(iii)": [
+     "2.7",
+     "2.6"
+    ],
+    "5(c)(iv)": [
+     "1.16",
+     "1.20"
+    ]
+   }
+  },
+  "6": {
+   "at": "2026-12-10",
+   "concerns": [
+    "6(e)(i): in the (e) lead-in graph, the x-axis organism labels under the bars are cut off at the bottom (only the final letters are visible), affecting 6(e)(i)-(iii)"
+   ],
+   "fingerprint": "4889f9466e77",
+   "kinds": {
+    "6(a)": "short",
+    "6(b)": "short",
+    "6(c)": "short",
+    "6(d)": "short",
+    "6(e)(i)": "calc",
+    "6(e)(ii)": "calc",
+    "6(e)(iii)": "short"
+   },
+   "topics": {
+    "6(a)": [
+     "2.6"
+    ],
+    "6(b)": [
+     "1.5"
+    ],
+    "6(c)": [
+     "1.9",
+     "2.6"
+    ],
+    "6(d)": [
+     "1.13",
+     "1.10"
+    ],
+    "6(e)(i)": [
+     "1.13"
+    ],
+    "6(e)(ii)": [
+     "1.13"
+    ],
+    "6(e)(iii)": [
+     "1.13",
+     "1.16"
+    ]
+   }
+  },
+  "7": {
+   "at": "2026-12-10",
+   "concerns": [
+    "7(b): the mark-scheme levels table (Level 1 / Level 2 / Level 3 mark descriptors) is missing from the end of 7(b) mark scheme rows and appears at the start of 8(a) mark scheme rows instead"
+   ],
+   "fingerprint": "efee9981974e",
+   "kinds": {
+    "7(a)": "draw",
+    "7(b)": "extended"
+   },
+   "topics": {
+    "7(a)": [
+     "2.15",
+     "2.17"
+    ],
+    "7(b)": [
+     "2.17",
+     "2.18"
+    ]
+   }
+  },
+  "8": {
+   "at": "2026-12-10",
+   "concerns": [
+    "8(a): mark-scheme rows contain stray Level 1/2/3 descriptors from 7(b) above the 8(a) row"
+   ],
+   "fingerprint": "2a2901905cb5",
+   "kinds": {
+    "8(a)": "short",
+    "8(b)": "extended",
+    "8(c)(i)": "short",
+    "8(c)(ii)": "short",
+    "8(c)(iii)": "short"
+   },
+   "topics": {
+    "8(a)": [
+     "1.12"
+    ],
+    "8(b)": [
+     "1.12",
+     "1.15",
+     "1.16"
+    ],
+    "8(c)(i)": [
+     "1.12",
+     "1.16"
+    ],
+    "8(c)(ii)": [
+     "1.16",
+     "1.12"
+    ],
+    "8(c)(iii)": [
+     "1.15",
+     "1.12"
+    ]
+   }
+  },
+  "9": {
+   "at": "2026-12-10",
+   "concerns": [],
+   "fingerprint": "89025eaa1cc8",
+   "kinds": {
+    "9(a)(i)": "short",
+    "9(a)(ii)": "short",
+    "9(b)(i)": "calc",
+    "9(b)(ii)": "calc",
+    "9(b)(iii)": "short",
+    "9(b)(iv)": "short",
+    "9(b)(v)": "short"
+   },
+   "topics": {
+    "9(a)(i)": [
+     "2.4"
+    ],
+    "9(a)(ii)": [
+     "2.4"
+    ],
+    "9(b)(i)": [
+     "2.4"
+    ],
+    "9(b)(ii)": [
+     "2.4"
+    ],
+    "9(b)(iii)": [
+     "2.4"
+    ],
+    "9(b)(iv)": [
+     "2.4",
+     "2.5"
+    ],
+    "9(b)(v)": [
+     "2.5"
+    ]
+   }
+  }
+ }
+}

@@ -46,7 +46,8 @@
     {
      "label": "1(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -78,12 +79,14 @@
       }
      ],
      "text": "(a) (i) Which letter identifies a xylem vessel? (1) A W B X C Y D Z",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -115,7 +118,8 @@
       }
      ],
      "text": "(ii) Which letter identifies a sclerenchyma fibre? (1) A U B V C W D Z",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(i)",
@@ -220,11 +224,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a)(i): text after the marks",
-    "1(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI12_2019_06_q2",
@@ -381,7 +381,8 @@
     {
      "label": "3(b)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -427,7 +428,8 @@
       }
      ],
      "text": "(i) Which cell is in prophase? (1) A P B Q C R D S",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)(ii)",
@@ -534,7 +536,8 @@
     {
      "label": "3(c)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -580,7 +583,8 @@
       }
      ],
      "text": "(i) Vincristine prevents spindle fibres from shortening during mitosis. This leads to the death of the cell. At which stage of mitosis do the spindle fibres contract? (1) A anaphase B metaphase C prophase D telophase",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(c)(ii)",
@@ -634,11 +638,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "3(b)(i): text after the marks",
-    "3(c)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI12_2019_06_q4",
@@ -662,7 +662,8 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -694,7 +695,8 @@
       }
      ],
      "text": "(a) (i) Which organelle was seen? (1) A centriole B Golgi apparatus C rough endoplasmic reticulum D smooth endoplasmic reticulum",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
@@ -845,10 +847,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI12_2019_06_q5",
@@ -909,7 +908,8 @@
     {
      "label": "5(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -941,7 +941,8 @@
       }
      ],
      "text": "(ii) Which structure in the cells of this plant stores starch? (1) A amyloplast B middle lamella C plasmodesmata D tonoplast",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)(i)",
@@ -1070,10 +1071,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI12_2019_06_q6",
@@ -1097,7 +1095,8 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1129,7 +1128,8 @@
       }
      ],
      "text": "(a) (i) Which of the following can be used to calculate genetic diversity? (1) A Hardy–Weinberg equation B heterozygosity index C index of diversity D mitotic index",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
@@ -1334,7 +1334,6 @@
    ],
    "check": "pending",
    "risks": [
-    "6(a)(i): text after the marks",
     "6(c)(ii): runs across pages"
    ]
   },
@@ -1360,7 +1359,8 @@
     {
      "label": "7(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -1406,7 +1406,8 @@
       }
      ],
      "text": "(i) How many of the labelled structures contain DNA? (1) A 1 B 2 C 3 D 4",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(a)(ii)",
@@ -1634,10 +1635,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "7(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI12_2019_06_q8",

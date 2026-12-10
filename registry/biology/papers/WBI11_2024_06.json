@@ -46,9 +46,12 @@
     {
      "label": "1(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q1_a.webp",
@@ -78,14 +81,18 @@
       }
      ],
      "text": "(a) Enzyme molecules are formed from chains of amino acids joined together. Which pair of elements is found in all amino acids? (1) A carbon and oxygen B carbon and sulfur C nitrogen and magnesium D oxygen and magnesium",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q1_b.webp",
@@ -115,14 +122,18 @@
       }
      ],
      "text": "(b) Which row of the table describes how two amino acids are joined together in an enzyme molecule? (1) Name of bond Reaction that forms the bond A ester condensation B ester hydrolysis C peptide condensation D peptide hydrolysis",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q1_c.webp",
@@ -155,11 +166,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a): text after the marks",
-    "1(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2024_06_q2",
@@ -183,9 +190,12 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q2_a_intro.webp",
@@ -229,14 +239,18 @@
       }
      ],
      "text": "(i) The base labelled Q is thymine. Which is the base labelled P? (1) A adenine B cytosine C guanine D uracil",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q2_a_intro.webp",
@@ -280,14 +294,17 @@
       }
      ],
      "text": "(ii) Which row of the table identifies the bonds labelled R, S and T? (1) R S T A covalent phosphodiester hydrogen B hydrogen covalent phosphodiester C hydrogen phosphodiester covalent D phosphodiester covalent hydrogen",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q2_b.webp",
@@ -323,8 +340,10 @@
      "label": "2(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q2_c.webp",
@@ -357,11 +376,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(a)(i): text after the marks",
-    "2(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2024_06_q3",
@@ -386,8 +401,10 @@
      "label": "3(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q3_a.webp",
@@ -423,8 +440,11 @@
      "label": "3(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.11",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q3_b.webp",
@@ -460,8 +480,10 @@
      "label": "3(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q3_c.webp",
@@ -494,7 +516,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2024_06_q4",
@@ -518,9 +540,12 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q4_a_intro.webp",
@@ -564,14 +589,18 @@
       }
      ],
      "text": "(i) Which pair of blood vessels transports blood to and from the lungs? (1) A P and Q B Q and S C R and P D S and R",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q4_a_intro.webp",
@@ -615,14 +644,19 @@
       }
      ],
      "text": "(ii) Which blood vessels have valves along their length? (1) A P B P and R C Q D Q and R",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.8",
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q4_a_intro.webp",
@@ -666,14 +700,17 @@
       }
      ],
      "text": "(iii) Which blood vessel does the coronary artery branch from? (1) A P B Q C R D S",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q4_b_intro.webp",
@@ -723,8 +760,10 @@
      "label": "4(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q4_b_intro.webp",
@@ -774,8 +813,11 @@
      "label": "4(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q4_c_intro.webp",
@@ -825,8 +867,12 @@
      "label": "4(c)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1",
+      "1.6",
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q4_c_intro.webp",
@@ -873,12 +919,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks",
-    "4(a)(ii): text after the marks",
-    "4(a)(iii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2024_06_q5",
@@ -903,8 +944,11 @@
      "label": "5(a)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15",
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q5_a.webp",
@@ -940,8 +984,11 @@
      "label": "5(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q5_b_intro.webp",
@@ -990,9 +1037,13 @@
     {
      "label": "5(b)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.11",
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q5_b_intro.webp",
@@ -1036,14 +1087,18 @@
       }
      ],
      "text": "(ii) Which is the percentage of the world population who had haemophilia A, in 2021? (1) A 2.35 × 105 B 2.35 × 103 C 2.35 × 10–3 D 2.35 × 10–5",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)(iii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15",
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q5_b_intro.webp",
@@ -1093,8 +1148,10 @@
      "label": "5(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q5_c.webp",
@@ -1127,10 +1184,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(b)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2024_06_q6",
@@ -1154,9 +1208,12 @@
     {
      "label": "6(a)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.4",
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q6_a.webp",
@@ -1191,9 +1248,12 @@
     {
      "label": "6(b)(i)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q6_b_intro.webp",
@@ -1243,8 +1303,11 @@
      "label": "6(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q6_b_intro.webp",
@@ -1294,8 +1357,12 @@
      "label": "6(c)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.4",
+      "2.7",
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q6_c_intro.webp",
@@ -1345,8 +1412,11 @@
      "label": "6(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.5",
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q6_c_intro.webp",
@@ -1421,8 +1491,10 @@
      "label": "7(a)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q7_a.webp",
@@ -1458,8 +1530,12 @@
      "label": "7(b)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.18",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q7_b_1.webp",
@@ -1519,8 +1595,10 @@
      "label": "7(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q7_c_intro.webp",
@@ -1570,8 +1648,11 @@
      "label": "7(c)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q7_c_intro.webp",
@@ -1621,8 +1702,11 @@
      "label": "7(c)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q7_c_intro.webp",
@@ -1697,8 +1781,11 @@
      "label": "8(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q8_a.webp",
@@ -1734,8 +1821,11 @@
      "label": "8(b)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_06/q8_b_1.webp",
@@ -1795,8 +1885,10 @@
      "label": "8(c)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q8_c_intro.webp",
@@ -1846,8 +1938,10 @@
      "label": "8(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q8_c_intro.webp",
@@ -1897,8 +1991,10 @@
      "label": "8(c)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_06/q8_c_intro.webp",

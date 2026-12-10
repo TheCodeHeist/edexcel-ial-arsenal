@@ -46,9 +46,11 @@
     {
      "label": "1(a)(i)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q1_a_i.webp",
@@ -83,9 +85,13 @@
     {
      "label": "1(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.5",
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q1_a_ii.webp",
@@ -115,14 +121,18 @@
       }
      ],
      "text": "(ii) Which type of bond is found in this molecule? (1) A ester B glycosidic C hydrogen D peptide",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q1_b_i.webp",
@@ -152,14 +162,18 @@
       }
      ],
      "text": "(b) (i) How does a nonpolar molecule move through a cell membrane, down a concentration gradient into a cell? (1) A by active transport B by diffusion C by exocytosis D by osmosis",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q1_b_ii.webp",
@@ -189,15 +203,11 @@
       }
      ],
      "text": "(ii) How many of the following statements are correct for the transport of a substance by endocytosis? • transports substances out of the cell • the cell membrane surrounds the substance • can only transport substances down a concentration gradient (1) A none B one C two D three",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a)(ii): text after the marks",
-    "1(b)(i): text after the marks",
-    "1(b)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2022_10_q2",
@@ -221,9 +231,12 @@
     {
      "label": "2(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q2_a.webp",
@@ -253,14 +266,17 @@
       }
      ],
      "text": "(a) What is the name of blood vessel Q? (1) A aorta B pulmonary artery C pulmonary vein D vena cava",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q2_b_intro.webp",
@@ -310,8 +326,10 @@
      "label": "2(b)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q2_b_intro.webp",
@@ -361,8 +379,10 @@
      "label": "2(c)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q2_c_intro.webp",
@@ -412,8 +432,10 @@
      "label": "2(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q2_c_intro.webp",
@@ -460,10 +482,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2022_10_q3",
@@ -488,8 +507,10 @@
      "label": "3(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q3_a.webp",
@@ -524,9 +545,11 @@
     {
      "label": "3(b)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q3_b.webp",
@@ -562,8 +585,10 @@
      "label": "3(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q3_c.webp",
@@ -598,9 +623,12 @@
     {
      "label": "3(d)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.6",
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q3_d.webp",
@@ -661,8 +689,10 @@
      "label": "4(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q4_a.webp",
@@ -697,9 +727,12 @@
     {
      "label": "4(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q4_b.webp",
@@ -729,14 +762,17 @@
       }
      ],
      "text": "(b) The graph shows the energy changes during an enzyme catalysed reaction. Energy Q R S P Time Which arrow shows the energy required to start the reaction? (1) A P B Q C R D S",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q4_c.webp",
@@ -772,8 +808,10 @@
      "label": "4(d)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q4_d.webp",
@@ -806,10 +844,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2022_10_q5",
@@ -834,8 +869,10 @@
      "label": "5(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q5_a.webp",
@@ -870,9 +907,12 @@
     {
      "label": "5(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q5_b.webp",
@@ -902,14 +942,17 @@
       }
      ],
      "text": "(b) What will happen to the rate of diffusion if all three of the following are changed at the same time? • the surface area is halved • the concentration gradient is halved • the diffusion distance is halved (1) A it will stay the same B it will be a quarter of its value C it will halve D it will double",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q5_c.webp",
@@ -945,8 +988,10 @@
      "label": "5(d)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q5_d_1.webp",
@@ -1005,7 +1050,6 @@
    ],
    "check": "pending",
    "risks": [
-    "5(b): text after the marks",
     "5(d): runs across pages"
    ]
   },
@@ -1031,9 +1075,12 @@
     {
      "label": "6(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q6_a.webp",
@@ -1063,14 +1110,18 @@
       }
      ],
      "text": "(a) How many of the following statements are correct for thromboplastin? • it is stored in platelets • it is an active enzyme • it is converted into thrombin (1) A none B one C two D three",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.20",
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q6_b_1.webp",
@@ -1118,8 +1169,11 @@
      "label": "6(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.20",
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q6_c.webp",
@@ -1155,8 +1209,10 @@
      "label": "6(d)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q6_d_intro.webp",
@@ -1206,8 +1262,11 @@
      "label": "6(d)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q6_d_intro.webp",
@@ -1256,7 +1315,6 @@
    ],
    "check": "pending",
    "risks": [
-    "6(a): text after the marks",
     "6(b): runs across pages"
    ]
   },
@@ -1282,9 +1340,12 @@
     {
      "label": "7(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q7_a.webp",
@@ -1314,14 +1375,17 @@
       }
      ],
      "text": "(a) The connecting region is removed from proinsulin, leaving the A chain connected to the B chain by disulfide bridges ( S S ). Which row of the table shows the position of an amino group (NH2) and a carboxyl group (COOH)? (1) Amino group Carboxyl group A position R position P B position P position R C position Q position R D position Q position P",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "calc",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q7_b_intro.webp",
@@ -1370,9 +1434,11 @@
     {
      "label": "7(b)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "calc",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q7_b_intro.webp",
@@ -1422,8 +1488,10 @@
      "label": "7(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q7_c.webp",
@@ -1459,8 +1527,11 @@
      "label": "7(d)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q7_d.webp",
@@ -1496,8 +1567,11 @@
      "label": "7(e)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q7_e_1.webp",
@@ -1556,7 +1630,6 @@
    ],
    "check": "pending",
    "risks": [
-    "7(a): text after the marks",
     "7(e): runs across pages"
    ]
   },
@@ -1583,8 +1656,10 @@
      "label": "8(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2022_10/q8_a.webp",
@@ -1620,8 +1695,10 @@
      "label": "8(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q8_b_intro.webp",
@@ -1671,8 +1748,11 @@
      "label": "8(b)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.10",
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q8_b_intro.webp",
@@ -1721,9 +1801,11 @@
     {
      "label": "8(c)(i)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q8_c_intro_1.webp",
@@ -1784,9 +1866,11 @@
     {
      "label": "8(c)(ii)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q8_c_intro_1.webp",
@@ -1847,9 +1931,11 @@
     {
      "label": "8(c)(iii)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2022_10/q8_c_intro_1.webp",

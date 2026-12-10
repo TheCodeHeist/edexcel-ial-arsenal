@@ -34,8 +34,11 @@
      "label": "1",
      "marks": 5,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q1.webp",
@@ -95,9 +98,12 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q2_a_intro.webp",
@@ -141,14 +147,18 @@
       }
      ],
      "text": "(i) Whose law can be used to calculate the rate of diffusion? (1) A Benedict’s B Fick’s C Meselson’s D Stahl’s",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1",
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q2_a_intro.webp",
@@ -198,8 +208,11 @@
      "label": "2(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.17",
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q2_b.webp",
@@ -234,7 +247,6 @@
    ],
    "check": "pending",
    "risks": [
-    "2(a)(i): text after the marks",
     "2(b): text after the marks"
    ]
   },
@@ -261,8 +273,10 @@
      "label": "3(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q3_a.webp",
@@ -298,8 +312,10 @@
      "label": "3(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q3_b_intro.webp",
@@ -349,8 +365,12 @@
      "label": "3(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.19",
+      "1.18",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q3_b_intro.webp",
@@ -425,8 +445,10 @@
      "label": "4(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q4_a_intro.webp",
@@ -475,9 +497,12 @@
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q4_a_intro.webp",
@@ -521,14 +546,17 @@
       }
      ],
      "text": "(ii) In a population of 2 000 fruit flies, the ratio of red eyes to white eyes was 4 : 1. Which is the number of fruit flies with red eyes in this population? (1) A 400 B 500 C 1 500 D 1 600",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q4_b.webp",
@@ -561,10 +589,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2026_01_q5",
@@ -589,8 +614,10 @@
      "label": "5(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q5_a.webp",
@@ -625,9 +652,12 @@
     {
      "label": "5(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q5_b.webp",
@@ -657,14 +687,18 @@
       }
      ],
      "text": "(b) Smoking is a lifestyle risk factor associated with CHD. Which are non‑lifestyle risk factors associated with CHD? (1) A age and diet high in cholesterol B age and sex C inactivity and diet high in cholesterol D sex and inactivity",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q5_c.webp",
@@ -700,8 +734,10 @@
      "label": "5(d)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q5_d_intro.webp",
@@ -751,8 +787,11 @@
      "label": "5(d)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.17",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q5_d_intro.webp",
@@ -799,10 +838,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2026_01_q6",
@@ -826,9 +862,11 @@
     {
      "label": "6(a)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q6_a.webp",
@@ -863,9 +901,12 @@
     {
      "label": "6(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q6_b.webp",
@@ -895,14 +936,17 @@
       }
      ],
      "text": "(b) Which row of the table is correct for a saturated fatty acid? (1) Contains carbon-carbon Has a higher carbon : hydrogen ratio double bonds than an unsaturated fatty acid A no no B no yes C yes no D yes yes",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(c)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q6_c_intro.webp",
@@ -952,8 +996,10 @@
      "label": "6(c)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q6_c_intro.webp",
@@ -1002,9 +1048,12 @@
     {
      "label": "6(c)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q6_c_intro.webp",
@@ -1048,14 +1097,11 @@
       }
      ],
      "text": "(iii) The pie charts show the proportions of saturated fatty acids and unsaturated fatty acids in three oils. Key saturated fatty acid unsaturated fatty acid Canola oil Peanut oil Sesame oil The melting points of these three oils are 3 °C, –6 °C and –10 °C. Which row of the table shows the melting points for each of these three oils? Use the information in the first melting point graph to help you. (1) Canola Peanut Sesame A 3 °C –10 °C –6 °C B –6 °C 3 °C –10 °C C –10 °C 3 °C –6 °C D –6 °C –10 °C 3 °C",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "6(b): text after the marks",
-    "6(c)(iii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2026_01_q7",
@@ -1079,9 +1125,12 @@
     {
      "label": "7(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q7_a_i.webp",
@@ -1111,14 +1160,18 @@
       }
      ],
      "text": "(a) (i) Which are the products when lactose is digested? (1) A fructose and sucrose B galactose and glucose C galactose and sucrose D glucose and fructose",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q7_a_ii.webp",
@@ -1153,9 +1206,12 @@
     {
      "label": "7(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q7_b.webp",
@@ -1185,14 +1241,18 @@
       }
      ],
      "text": "(b) It is estimated that 68 % of the world’s population are lactose intolerant. In 2024, the world population was 8.1 × 109 people. How many people were lactose intolerant in 2024, to two significant figures? (1) A 2.59 × 109 B 2.6 × 109 C 5.5 × 109 D 5.51 × 109",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q7_c_1.webp",
@@ -1263,8 +1323,6 @@
    ],
    "check": "pending",
    "risks": [
-    "7(a)(i): text after the marks",
-    "7(b): text after the marks",
     "7(c): runs across pages"
    ]
   },
@@ -1291,8 +1349,10 @@
      "label": "8(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q8_a_intro.webp",
@@ -1354,8 +1414,10 @@
      "label": "8(a)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q8_a_intro.webp",
@@ -1405,8 +1467,10 @@
      "label": "8(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q8_b_intro.webp",
@@ -1456,8 +1520,10 @@
      "label": "8(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q8_b_intro.webp",
@@ -1507,8 +1573,10 @@
      "label": "8(b)(iii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q8_b_intro.webp",
@@ -1558,8 +1626,10 @@
      "label": "8(b)(iv)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q8_b_intro.webp",
@@ -1609,8 +1679,11 @@
      "label": "8(c)(i)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q8_c_intro.webp",
@@ -1660,8 +1733,11 @@
      "label": "8(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q8_c_intro.webp",
@@ -1736,8 +1812,12 @@
      "label": "9(a)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "1.8",
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2026_01/q9_a_1.webp",
@@ -1797,8 +1877,11 @@
      "label": "9(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.20",
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q9_b_intro.webp",
@@ -1848,8 +1931,10 @@
      "label": "9(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q9_b_intro.webp",
@@ -1899,8 +1984,10 @@
      "label": "9(b)(iii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q9_b_intro.webp",
@@ -1950,8 +2037,11 @@
      "label": "9(b)(iv)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q9_b_intro.webp",
@@ -2001,8 +2091,11 @@
      "label": "9(b)(v)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2026_01/q9_b_intro.webp",

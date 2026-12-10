@@ -47,8 +47,11 @@
      "label": "1(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q1_a_i.webp",
@@ -84,8 +87,11 @@
      "label": "1(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q1_a_ii.webp",
@@ -120,9 +126,12 @@
     {
      "label": "1(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q1_b.webp",
@@ -152,13 +161,11 @@
       }
      ],
      "text": "(b) The number of people in the world who die from CVD each year is 17.7 million. This is 31% of all total deaths. How many deaths are there in the world each year? (1) A 0.571 × 106 B 5.71 × 106 C 57.1 × 106 D 571.00 × 106",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2019_10_q2",
@@ -182,9 +189,11 @@
     {
      "label": "2(a)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q2_a.webp",
@@ -220,8 +229,10 @@
      "label": "2(b)",
      "marks": 3,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q2_b.webp",
@@ -254,7 +265,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2019_10_q3",
@@ -279,8 +290,10 @@
      "label": "3(a)",
      "marks": 6,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q3_a.webp",
@@ -316,8 +329,10 @@
      "label": "3(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q3_b.webp",
@@ -377,9 +392,12 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q4_a_intro.webp",
@@ -423,14 +441,18 @@
       }
      ],
      "text": "(i) Which row in the table gives the correct number of monosaccharides and disaccharides shown in this graph? (1) Number of monosaccharides Number of disaccharides A 1 4 B 2 3 C 3 2 D 4 1",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q4_a_intro.webp",
@@ -474,14 +496,17 @@
       }
      ],
      "text": "(ii) Which bond joins two monosaccharides together to form a disaccharide? (1) A ester B glycosidic C hydrogen D phosphodiester",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q4_a_intro.webp",
@@ -531,8 +556,11 @@
      "label": "4(a)(iv)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.3"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q4_a_intro.webp",
@@ -582,8 +610,11 @@
      "label": "4(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q4_b.webp",
@@ -616,11 +647,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks",
-    "4(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2019_10_q5",
@@ -645,8 +672,10 @@
      "label": "5(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q5_a.webp",
@@ -682,8 +711,10 @@
      "label": "5(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q5_b_intro.webp",
@@ -744,9 +775,11 @@
     {
      "label": "5(b)(ii)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q5_b_intro.webp",
@@ -808,8 +841,10 @@
      "label": "5(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q5_c_intro.webp",
@@ -859,8 +894,11 @@
      "label": "5(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.5",
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q5_c_intro.webp",
@@ -935,8 +973,11 @@
      "label": "6(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.11",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q6_a.webp",
@@ -972,8 +1013,10 @@
      "label": "6(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q6_b_intro.webp",
@@ -1035,8 +1078,11 @@
      "label": "6(b)(ii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q6_b_intro.webp",
@@ -1107,7 +1153,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2019_10_q7",
@@ -1132,8 +1178,11 @@
      "label": "7(a)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q7_a_intro.webp",
@@ -1183,8 +1232,10 @@
      "label": "7(a)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q7_a_intro.webp",
@@ -1234,8 +1285,11 @@
      "label": "7(a)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q7_a_intro.webp",
@@ -1284,9 +1338,12 @@
     {
      "label": "7(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q7_b_intro.webp",
@@ -1330,14 +1387,18 @@
       }
      ],
      "text": "(i) Which formula can be used to calculate resistance? (1) 8 ηλ A π Δ Pr 4 π Δ Pr 4 B 8 ηλ π 4r C 8 ηλ 8 ηλ D π 4 r",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(b)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q7_b_intro.webp",
@@ -1381,14 +1442,17 @@
       }
      ],
      "text": "(ii) A change in which factor has the biggest effect on resistance? (1) A blood pressure B length of the blood vessel C radius of the blood vessel lumen D thickness of the blood vessel wall",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q7_b_intro.webp",
@@ -1438,8 +1502,10 @@
      "label": "7(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q7_c_intro.webp",
@@ -1489,8 +1555,11 @@
      "label": "7(c)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10",
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q7_c_intro.webp",
@@ -1537,11 +1606,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "7(b)(i): text after the marks",
-    "7(b)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2019_10_q8",
@@ -1565,9 +1630,11 @@
     {
      "label": "8(a)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q8_a.webp",
@@ -1603,8 +1670,10 @@
      "label": "8(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_10/q8_b.webp",
@@ -1652,8 +1721,11 @@
      "label": "8(c)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.17",
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q8_c_intro.webp",
@@ -1703,8 +1775,12 @@
      "label": "8(c)(ii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13",
+      "2.2",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_10/q8_c_intro.webp",

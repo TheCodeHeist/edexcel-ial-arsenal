@@ -47,8 +47,10 @@
      "label": "1(a)",
      "marks": 5,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q1_a.webp",
@@ -83,9 +85,11 @@
     {
      "label": "1(b)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q1_b.webp",
@@ -145,9 +149,12 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q2_a_intro.webp",
@@ -191,14 +198,18 @@
       }
      ],
      "text": "(i) Which arrow shows the activation energy for this reaction? (1) A P B Q C R D S",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q2_a_intro.webp",
@@ -242,14 +253,18 @@
       }
      ],
      "text": "(ii) Which row of the table shows the molecule present at time Y and time Z on this graph? (1) Time Y Time Z A product monophenol reactant o‑diphenol B product o‑diphenol reactant monophenol C reactant monophenol product o‑diphenol D reactant o‑diphenol product monophenol",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q2_a_intro.webp",
@@ -293,14 +308,18 @@
       }
      ],
      "text": "(iii) Which row of the table shows how the length of the arrows P and Q on this graph would change when polyphenol oxidase is present? (1) Change in length of arrow P Q A increase decrease B increase no change C no change decrease D no change no change",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.8",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q2_b_intro.webp",
@@ -350,8 +369,11 @@
      "label": "2(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "2.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q2_b_intro.webp",
@@ -398,12 +420,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(a)(i): text after the marks",
-    "2(a)(ii): text after the marks",
-    "2(a)(iii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2023_10_q3",
@@ -428,8 +445,11 @@
      "label": "3(a)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q3_a.webp",
@@ -465,8 +485,10 @@
      "label": "3(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q3_b_i.webp",
@@ -502,8 +524,10 @@
      "label": "3(b)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q3_b_ii.webp",
@@ -564,8 +588,10 @@
      "label": "4(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q4_a.webp",
@@ -601,8 +627,10 @@
      "label": "4(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q4_b_intro.webp",
@@ -652,8 +680,10 @@
      "label": "4(b)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q4_b_intro.webp",
@@ -700,7 +730,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2023_10_q5",
@@ -725,8 +755,10 @@
      "label": "5(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q5_a_intro.webp",
@@ -776,8 +808,11 @@
      "label": "5(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q5_a_intro.webp",
@@ -826,9 +861,11 @@
     {
      "label": "5(b)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q5_b.webp",
@@ -864,8 +901,10 @@
      "label": "5(c)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q5_c.webp",
@@ -900,9 +939,12 @@
     {
      "label": "5(d)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q5_d_intro.webp",
@@ -946,14 +988,18 @@
       }
      ],
      "text": "(i) Which graph shows the diameter of the blood vessels? (1) A graph 1 B graph 3 C graph 4 D graph 6",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(d)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q5_d_intro.webp",
@@ -997,14 +1043,11 @@
       }
      ],
      "text": "(ii) Which graph shows the permeability of the blood vessels? (1) A graph 1 B graph 2 C graph 3 D graph 6",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(d)(i): text after the marks",
-    "5(d)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2023_10_q6",
@@ -1029,8 +1072,11 @@
      "label": "6(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q6_a.webp",
@@ -1066,8 +1112,10 @@
      "label": "6(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q6_b_1.webp",
@@ -1115,8 +1163,10 @@
      "label": "6(c)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q6_c_intro_1.webp",
@@ -1178,8 +1228,10 @@
      "label": "6(c)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q6_c_intro_1.webp",
@@ -1241,8 +1293,10 @@
      "label": "6(c)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q6_c_intro_1.webp",
@@ -1331,8 +1385,11 @@
      "label": "7(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15",
+      "1.18"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q7_a.webp",
@@ -1368,8 +1425,11 @@
      "label": "7(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.18",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q7_b.webp",
@@ -1405,8 +1465,12 @@
      "label": "7(c)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.5",
+      "2.2",
+      "1.18"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q7_c_intro.webp",
@@ -1456,8 +1520,11 @@
      "label": "7(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q7_c_intro.webp",
@@ -1507,8 +1574,12 @@
      "label": "7(c)(iii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "1.18",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q7_c_intro.webp",
@@ -1583,8 +1654,11 @@
      "label": "8(a)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15",
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q8_a_i.webp",
@@ -1620,8 +1694,10 @@
      "label": "8(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2023_10/q8_a_ii.webp",
@@ -1657,8 +1733,11 @@
      "label": "8(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q8_b_intro.webp",
@@ -1708,8 +1787,11 @@
      "label": "8(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q8_b_intro.webp",
@@ -1759,8 +1841,11 @@
      "label": "8(b)(iii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "1.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2023_10/q8_b_intro.webp",
@@ -1807,7 +1892,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   }
  ]
 }

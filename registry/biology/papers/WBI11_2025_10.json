@@ -47,8 +47,10 @@
      "label": "1(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q1_a.webp",
@@ -84,8 +86,10 @@
      "label": "1(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q1_b.webp",
@@ -146,9 +150,12 @@
     {
      "label": "2(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q2_a.webp",
@@ -178,14 +185,17 @@
       }
      ],
      "text": "(a) Which is a genetic code for leucine? (1) A ATG B GTT C TTA D TTT",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q2_b_intro.webp",
@@ -235,8 +245,10 @@
      "label": "2(b)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q2_b_intro.webp",
@@ -286,8 +298,10 @@
      "label": "2(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q2_c.webp",
@@ -323,8 +337,11 @@
      "label": "2(d)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q2_d.webp",
@@ -357,10 +374,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2025_10_q3",
@@ -384,9 +398,12 @@
     {
      "label": "3(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q3_a.webp",
@@ -416,14 +433,17 @@
       }
      ],
      "text": "(a) Which of the following statements are true for enzymes? (1) 1. Only found inside cells 2. Lower the activation energy of a chemical reaction 3. Consist of carbon, hydrogen and oxygen atoms only A 2 only B 3 only C 1 and 2 only D 1 and 3 only",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q3_b_intro.webp",
@@ -473,8 +493,10 @@
      "label": "3(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q3_b_intro.webp",
@@ -524,8 +546,10 @@
      "label": "3(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q3_b_intro.webp",
@@ -572,10 +596,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "3(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2025_10_q4",
@@ -600,8 +621,10 @@
      "label": "4(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q4_a_intro.webp",
@@ -651,8 +674,11 @@
      "label": "4(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q4_a_intro.webp",
@@ -702,8 +728,10 @@
      "label": "4(b)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q4_b_1.webp",
@@ -776,9 +804,12 @@
     {
      "label": "5(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q5_a.webp",
@@ -808,14 +839,17 @@
       }
      ],
      "text": "(a) Which is the structure of a water molecule? (1) δ+ δ+ O H A δ– B δ– δ– δ– H H O O δ– δ– O H C δ+ D δ+ δ+ δ+ H H O O",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q5_b.webp",
@@ -851,8 +885,10 @@
      "label": "5(c)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q5_c.webp",
@@ -888,8 +924,10 @@
      "label": "5(d)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q5_d.webp",
@@ -925,8 +963,10 @@
      "label": "5(e)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q5_e_1.webp",
@@ -973,7 +1013,6 @@
    ],
    "check": "pending",
    "risks": [
-    "5(a): text after the marks",
     "5(e): runs across pages"
    ]
   },
@@ -999,9 +1038,12 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q6_a_intro.webp",
@@ -1045,14 +1087,18 @@
       }
      ],
      "text": "(i) Which row of the table shows an example of a polysaccharide, a disaccharide and a monosaccharide? (1) Polysaccharide Disaccharide Monosaccharide A fructose maltose sucrose B maltose sucrose fructose C starch maltose sucrose D starch sucrose fructose",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
      "marks": 2,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q6_a_intro.webp",
@@ -1102,8 +1148,11 @@
      "label": "6(a)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q6_a_intro.webp",
@@ -1153,8 +1202,10 @@
      "label": "6(b)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q6_b.webp",
@@ -1190,8 +1241,12 @@
      "label": "6(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "2.5",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q6_c_1.webp",
@@ -1250,7 +1305,6 @@
    ],
    "check": "pending",
    "risks": [
-    "6(a)(i): text after the marks",
     "6(a)(ii): text after the marks",
     "6(c): runs across pages"
    ]
@@ -1278,8 +1332,10 @@
      "label": "7(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q7_a_intro.webp",
@@ -1329,8 +1385,10 @@
      "label": "7(a)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q7_a_intro.webp",
@@ -1380,8 +1438,11 @@
      "label": "7(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q7_b_intro.webp",
@@ -1430,9 +1491,11 @@
     {
      "label": "7(b)(ii)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q7_b_intro.webp",
@@ -1482,8 +1545,11 @@
      "label": "7(c)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q7_c_intro.webp",
@@ -1533,8 +1599,11 @@
      "label": "7(c)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15",
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q7_c_intro.webp",
@@ -1581,7 +1650,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2025_10_q8",
@@ -1606,8 +1675,10 @@
      "label": "8(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2025_10/q8_a.webp",
@@ -1643,8 +1714,10 @@
      "label": "8(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q8_b_intro.webp",
@@ -1694,8 +1767,11 @@
      "label": "8(b)(ii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q8_b_intro.webp",
@@ -1745,8 +1821,10 @@
      "label": "8(b)(iii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q8_b_intro.webp",
@@ -1796,8 +1874,10 @@
      "label": "8(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q8_c_intro.webp",
@@ -1847,8 +1927,12 @@
      "label": "8(c)(ii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10",
+      "1.13",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2025_10/q8_c_intro.webp",

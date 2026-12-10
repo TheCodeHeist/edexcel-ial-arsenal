@@ -34,8 +34,10 @@
      "label": "1",
      "marks": 6,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q1.webp",
@@ -95,9 +97,12 @@
     {
      "label": "2(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q2_a.webp",
@@ -127,14 +132,19 @@
       }
      ],
      "text": "(a) Which diagram shows the direction of blood flow through the vena cava? (1) A C B D",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.7",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q2_b.webp",
@@ -164,14 +174,17 @@
       }
      ],
      "text": "(b) Which row in the table describes the blood flow through the pulmonary artery and the pulmonary vein? (1) Blood flow through pulmonary artery Blood flow through pulmonary vein deoxygenated blood oxygenated blood A flowing away from the heart flowing towards the heart deoxygenated blood oxygenated blood B flowing towards the heart flowing away from the heart oxygenated blood deoxygenated blood C flowing away from the heart flowing towards the heart oxygenated blood deoxygenated blood D flowing towards the heart flowing away from the heart",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q2_c.webp",
@@ -207,8 +220,10 @@
      "label": "2(d)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q2_d.webp",
@@ -243,8 +258,6 @@
    ],
    "check": "pending",
    "risks": [
-    "2(a): text after the marks",
-    "2(b): text after the marks",
     "2(c): text after the marks"
    ]
   },
@@ -270,9 +283,12 @@
     {
      "label": "3(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q3_a_i.webp",
@@ -302,14 +318,18 @@
       }
      ],
      "text": "(a) (i) The diagrams show symbols for lactase, lactose and the monosaccharides of lactose. lactase lactose monosaccharides Which diagram shows the sequence of events for the hydrolysis of lactose? (1) A B C D",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q3_a_ii.webp",
@@ -339,14 +359,18 @@
       }
      ],
      "text": "(ii) Which of the following are the monosaccharides present in lactose? (1) A fructose and sucrose B galactose and glucose C glucose and fructose D sucrose and galactose",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q3_b.webp",
@@ -376,14 +400,18 @@
       }
      ],
      "text": "(b) The graph shows the energy changes for the hydrolysis of lactose, with and without lactase. line P Q Energy R Course of reaction Which row in the table describes line P and identifies the letter that shows the decrease in activation energy due to lactase? (1) Decrease in activation energy Line P due to lactase A reaction with enzyme Q B reaction with enzyme R C reaction without enzyme Q D reaction without enzyme R",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "2.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q3_c_intro.webp",
@@ -433,8 +461,11 @@
      "label": "3(c)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "2.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q3_c_intro.webp",
@@ -481,12 +512,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "3(a)(i): text after the marks",
-    "3(a)(ii): text after the marks",
-    "3(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2020_01_q4",
@@ -511,8 +537,10 @@
      "label": "4(a)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q4_a_intro.webp",
@@ -562,8 +590,10 @@
      "label": "4(a)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q4_a_intro.webp",
@@ -613,8 +643,11 @@
      "label": "4(a)(iii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1",
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q4_a_intro.webp",
@@ -664,8 +697,10 @@
      "label": "4(a)(iv)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q4_a_intro.webp",
@@ -715,8 +750,11 @@
      "label": "4(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.1",
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q4_b.webp",
@@ -777,8 +815,10 @@
      "label": "5(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q5_a_i.webp",
@@ -814,8 +854,10 @@
      "label": "5(a)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q5_a_ii.webp",
@@ -851,8 +893,10 @@
      "label": "5(b)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q5_b_1.webp",
@@ -937,8 +981,11 @@
      "label": "6(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q6_a.webp",
@@ -974,8 +1021,11 @@
      "label": "6(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q6_b_intro.webp",
@@ -1025,8 +1075,11 @@
      "label": "6(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q6_b_intro.webp",
@@ -1076,8 +1129,10 @@
      "label": "6(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q6_c.webp",
@@ -1113,8 +1168,10 @@
      "label": "6(d)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q6_d_i.webp",
@@ -1150,8 +1207,10 @@
      "label": "6(d)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q6_d_ii.webp",
@@ -1184,7 +1243,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2020_01_q7",
@@ -1209,8 +1268,10 @@
      "label": "7(a)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q7_a_i.webp",
@@ -1246,8 +1307,11 @@
      "label": "7(a)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2020_01/q7_a_ii.webp",
@@ -1283,8 +1347,11 @@
      "label": "7(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1",
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q7_b_intro.webp",
@@ -1334,8 +1401,11 @@
      "label": "7(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q7_b_intro.webp",
@@ -1385,8 +1455,10 @@
      "label": "7(b)(iii)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q7_b_intro.webp",
@@ -1436,8 +1508,11 @@
      "label": "7(b)(iv)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q7_b_intro.webp",
@@ -1484,7 +1559,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2020_01_q8",
@@ -1509,8 +1584,10 @@
      "label": "8(a)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q8_a_intro.webp",
@@ -1560,8 +1637,11 @@
      "label": "8(a)(ii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.16",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q8_a_intro.webp",
@@ -1623,8 +1703,11 @@
      "label": "8(b)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.17",
+      "2.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q8_b_intro.webp",
@@ -1674,8 +1757,10 @@
      "label": "8(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.18"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2020_01/q8_b_intro.webp",
@@ -1722,7 +1807,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   }
  ]
 }

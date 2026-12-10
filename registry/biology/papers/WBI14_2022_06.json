@@ -216,7 +216,8 @@
     {
      "label": "2(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -248,7 +249,8 @@
       }
      ],
      "text": "(a) Which method is being used to determine the number of bacteria in this culture? (1) A dilution plating B latency C mass method D optical method (turbidity)",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)",
@@ -290,7 +292,8 @@
     {
      "label": "2(c)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -336,12 +339,14 @@
       }
      ],
      "text": "(i) Which shows the order of the phases of a bacterial growth curve? (1) A exponential → lag → death → stationary B lag → stationary → death → exponential C lag → exponential → stationary → death D stationary → exponential → lag → death",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(c)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -387,7 +392,8 @@
       }
      ],
      "text": "(ii) The bacteria were not growing at their fastest rate in the conditions the student used. How many of the following changes could result in a faster growth rate? • decrease in pH • decrease in temperature • increase in pH • increase in temperature (1) A 1 B 2 C 3 D 4",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(c)(iii)",
@@ -443,9 +449,6 @@
    ],
    "check": "pending",
    "risks": [
-    "2(a): text after the marks",
-    "2(c)(i): text after the marks",
-    "2(c)(ii): text after the marks",
     "2(c)(iii): text after the marks"
    ]
   },
@@ -983,7 +986,8 @@
     {
      "label": "5(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1015,12 +1019,14 @@
       }
      ],
      "text": "(a) (i) Which are the units for the energy content of these organisms? (1) A kJ m–1 year–1 B kJ m–1 year–2 C kJ m–2 year–1 D kJ m–2 year–2",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1052,7 +1058,8 @@
       }
      ],
      "text": "(ii) The energy content of the tree is the net primary productivity (NPP). What is the relationship between NPP, gross primary productivity (GPP) and respiration (R)? (1) A NPP = GPP + R B NPP = GPP – R C NPP = GPP × R D NPP = GPP ÷ R",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(a)(iii)",
@@ -1217,8 +1224,6 @@
    ],
    "check": "pending",
    "risks": [
-    "5(a)(i): text after the marks",
-    "5(a)(ii): text after the marks",
     "5(b): runs across pages"
    ]
   },
@@ -1244,7 +1249,8 @@
     {
      "label": "6(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1276,12 +1282,14 @@
       }
      ],
      "text": "(a) (i) Which structure is RNA? (1) A R B Q C S D T",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1313,12 +1321,14 @@
       }
      ],
      "text": "(ii) How many of the following structures contain protein? • structure Q • structure R • structure S (1) A 0 B 1 C 2 D 3",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(iii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1350,12 +1360,14 @@
       }
      ],
      "text": "(iii) Which virus has structure P and contains RNA? (1) A Ebola virus only B Ebola virus and tobacco mosaic virus (TMV) C Tobacco mosaic virus (TMV) only D Neither Ebola virus nor tobacco mosaic virus (TMV)",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(a)(iv)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1387,7 +1399,8 @@
       }
      ],
      "text": "(iv) The diameter of HIV is 120 nm. Which is the approximate magnification of this drawing? (1) A × 500 B × 5 000 C × 50 000 D × 500 000",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "6(b)(i)",
@@ -1645,13 +1658,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "6(a)(i): text after the marks",
-    "6(a)(ii): text after the marks",
-    "6(a)(iii): text after the marks",
-    "6(a)(iv): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2022_06_q7",

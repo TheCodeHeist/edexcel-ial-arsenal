@@ -47,8 +47,10 @@
      "label": "1(a)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q1_a.webp",
@@ -83,9 +85,12 @@
     {
      "label": "1(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q1_b_intro.webp",
@@ -129,14 +134,19 @@
       }
      ],
      "text": "(i) The amoeba can be roughly spherical, as shown in Shape 1. Which is the surface area of the amoeba in this shape? Use the formula: surface area of a sphere = 4πr2 (1) A 90 000π µm2 B 90 000π µm3 C 360 000π µm2 D 360 000π µm3",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "1.6",
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q1_b_intro.webp",
@@ -180,14 +190,18 @@
       }
      ],
      "text": "(ii) The mass of the amoeba stays the same when it changes from Shape 1 to Shape 2. Which row of the table shows what happens to the surface area and volume of this amoeba when it changes to Shape 2? (1) surface area volume A decreases decreases B increases increases C increases stays the same D stays the same stays the same",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6",
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q1_b_intro.webp",
@@ -234,11 +248,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(b)(i): text after the marks",
-    "1(b)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2024_10_q2",
@@ -263,8 +273,10 @@
      "label": "2(a)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q2_a.webp",
@@ -299,9 +311,13 @@
     {
      "label": "2(b)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "2.6",
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q2_b.webp",
@@ -331,14 +347,17 @@
       }
      ],
      "text": "(b) Which of the following statements about the structure of haemoglobin are correct? 1. \u0007It is a fibrous protein 2. \u0007It has quaternary structure 3. \u0007It contains a non‑protein haem group (1) A 1 only B 3 only C 1 and 2 only D 2 and 3 only",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(c)(i)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q2_c_intro.webp",
@@ -388,8 +407,10 @@
      "label": "2(c)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q2_c_intro.webp",
@@ -436,10 +457,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2024_10_q3",
@@ -463,9 +481,12 @@
     {
      "label": "3(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q3_a_intro.webp",
@@ -509,14 +530,18 @@
       }
      ],
      "text": "(i) Which row of the table shows the genotype and phenotype for individual 1? (1) genotype phenotype A CC unaffected homozygous B Cc unaffected heterozygous C unaffected heterozygous CC D unaffected homozygous Cc",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(a)(ii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q3_a_intro.webp",
@@ -560,14 +585,18 @@
       }
      ],
      "text": "(ii) Which allele combinations could individual 3 have? (1) A CC only B cc only C CC or cc D CC or Cc",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(a)(iii)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "C",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q3_a_intro.webp",
@@ -611,14 +640,17 @@
       }
      ],
      "text": "(iii) What is the probability that a fourth child would be a female with CMT? (1) A 1 in 2 B 1 in 4 C 1 in 8 D 1 in 16",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q3_b_intro.webp",
@@ -667,9 +699,11 @@
     {
      "label": "3(b)(ii)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q3_b_intro.webp",
@@ -719,8 +753,10 @@
      "label": "3(c)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q3_c.webp",
@@ -753,12 +789,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "3(a)(i): text after the marks",
-    "3(a)(ii): text after the marks",
-    "3(a)(iii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2024_10_q4",
@@ -782,9 +813,12 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "D",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q4_a_intro.webp",
@@ -828,14 +862,17 @@
       }
      ],
      "text": "(i) How many times greater is the diameter of the lumen of the aorta than the diameter of the lumen of the capillary? (1) A 17 800 B 17 900 C 178 000 D 179 000",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q4_a_intro.webp",
@@ -885,8 +922,10 @@
      "label": "4(b)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q4_b.webp",
@@ -922,8 +961,11 @@
      "label": "4(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q4_c.webp",
@@ -956,10 +998,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2024_10_q5",
@@ -984,8 +1023,11 @@
      "label": "5(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q5_a.webp",
@@ -1021,8 +1063,10 @@
      "label": "5(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q5_b_intro.webp",
@@ -1072,8 +1116,12 @@
      "label": "5(b)(ii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "2.17",
+      "2.18"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q5_b_intro.webp",
@@ -1132,7 +1180,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2024_10_q6",
@@ -1157,8 +1205,12 @@
      "label": "6(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.10",
+      "1.18",
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q6_a.webp",
@@ -1194,8 +1246,10 @@
      "label": "6(b)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q6_b.webp",
@@ -1243,8 +1297,11 @@
      "label": "6(c)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q6_c_intro.webp",
@@ -1294,8 +1351,10 @@
      "label": "6(c)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q6_c_intro.webp",
@@ -1345,8 +1404,10 @@
      "label": "6(c)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q6_c_intro.webp",
@@ -1396,8 +1457,11 @@
      "label": "6(d)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.7",
+      "1.18"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q6_d.webp",
@@ -1470,8 +1534,10 @@
      "label": "7(a)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q7_a_intro.webp",
@@ -1521,8 +1587,11 @@
      "label": "7(a)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14",
+      "2.11"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q7_a_intro.webp",
@@ -1584,8 +1653,11 @@
      "label": "7(a)(iii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16",
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q7_a_intro.webp",
@@ -1635,8 +1707,10 @@
      "label": "7(b)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q7_b_intro.webp",
@@ -1686,8 +1760,10 @@
      "label": "7(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q7_b_intro.webp",
@@ -1737,8 +1813,10 @@
      "label": "7(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.14"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q7_b_intro.webp",
@@ -1785,7 +1863,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2024_10_q8",
@@ -1810,8 +1888,10 @@
      "label": "8(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2024_10/q8_a.webp",
@@ -1858,9 +1938,12 @@
     {
      "label": "8(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "A",
+     "topics": [
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q8_b_intro.webp",
@@ -1904,14 +1987,19 @@
       }
      ],
      "text": "(i) There were 41 701 men and 68 786 women in the group. Which is the ratio of men to women? (1) A 0.6 : 1 B 1 : 0.6 C 1 : 2 D 2 : 1",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "8(b)(ii)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.16",
+      "1.19"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q8_b_intro.webp",
@@ -1973,8 +2061,10 @@
      "label": "8(b)(iii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.16"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2024_10/q8_b_intro.webp",
@@ -2033,10 +2123,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "8(b)(i): text after the marks"
-   ]
+   "check": "pending"
   }
  ]
 }

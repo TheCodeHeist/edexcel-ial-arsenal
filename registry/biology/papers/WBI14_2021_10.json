@@ -46,7 +46,8 @@
     {
      "label": "1(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -78,12 +79,14 @@
       }
      ],
      "text": "(a) (i) Which row in the table identifies the structures labelled P, Q and V? (1) P Q V A DNA starch grain ribosome B starch grain DNA ribosome C starch grain ribosome DNA D ribosome starch grain DNA",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -115,7 +118,8 @@
       }
      ],
      "text": "(ii) Which structure contains GALP? (1) A Q B R C U D V",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(iii)",
@@ -229,11 +233,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a)(i): text after the marks",
-    "1(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2021_10_q2",
@@ -257,7 +257,8 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "A",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -303,12 +304,14 @@
       }
      ],
      "text": "(i) The rabies virus has an envelope. Which of the following pairs of viruses have an envelope? (1) A Ebola virus and human immunodeficiency virus (HIV) B human immunodeficiency virus (HIV) and tobacco mosaic virus (TMV) C lambda phage (λ phage) and Ebola virus D tobacco mosaic virus (TMV) and lambda phage (λ phage)",
-     "kindGuessed": "short"
+     "answerRead": "A",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -354,12 +357,14 @@
       }
      ],
      "text": "(ii) The structure of the rabies capsid is described as complex. Which of the following has a complex capsid structure? (1) A Ebola virus B human immunodeficiency virus (HIV) C lambda phage (λ phage) D tobacco mosaic virus (TMV)",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(iii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -405,7 +410,8 @@
       }
      ],
      "text": "(iii) Rabies virus is an RNA virus. How many of the following viruses are RNA viruses? • Ebola virus • human immunodeficiency virus (HIV) • lambda phage (λ phage) • tobacco mosaic virus (TMV) (1) A 1 B 2 C 3 D 4",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)(i)",
@@ -549,9 +555,6 @@
    ],
    "check": "pending",
    "risks": [
-    "2(a)(i): text after the marks",
-    "2(a)(ii): text after the marks",
-    "2(a)(iii): text after the marks",
     "2(b)(i): text after the marks"
    ]
   },
@@ -843,7 +846,8 @@
     {
      "label": "4(b)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -889,7 +893,8 @@
       }
      ],
      "text": "(i) Which row of the table shows the newest and oldest rings in this tree? (1) newest ring oldest ring A P Q B P S C S R D S P",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(ii)",
@@ -994,10 +999,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(b)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2021_10_q5",

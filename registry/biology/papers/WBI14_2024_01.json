@@ -46,7 +46,8 @@
     {
      "label": "1(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -78,7 +79,8 @@
       }
      ],
      "text": "(a) Which of the following also act as barriers, protecting the body from infection by bacteria? (1) A antigens and stomach acid B antigens and interferon C interferon and skin D skin and stomach acid",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(b)(i)",
@@ -183,10 +185,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "1(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2024_01_q2",
@@ -210,7 +209,8 @@
     {
      "label": "2(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -242,7 +242,8 @@
       }
      ],
      "text": "(a) (i) Which row of the table shows the products of the light‑dependent reactions that are used in the light‑independent reactions? (1) ATP produced by NADP A cyclic photophosphorylation oxidised B cyclic photophosphorylation reduced C non‑cyclic photophosphorylation oxidised D non‑cyclic photophosphorylation reduced",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(a)(ii)",
@@ -384,10 +385,7 @@
      "kindGuessed": "calc"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(a)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2024_01_q3",
@@ -448,7 +446,8 @@
     {
      "label": "3(b)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -480,7 +479,8 @@
       }
      ],
      "text": "(b) Which row of the table represents sympatric speciation? The shapes shaded dark grey represent the original species and the shapes shaded light grey represent the new species. (1) Original First step in Final species species speciation A B C D",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "3(c)(i)",
@@ -687,10 +687,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "3(b): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI14_2024_01_q4",
@@ -816,7 +813,8 @@
     {
      "label": "4(b)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -848,12 +846,14 @@
       }
      ],
      "text": "(b) Which letter on the diagram indicates the location of pioneer species only? (1) A P B Q C R D S",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(c)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "D",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -899,7 +899,8 @@
       }
      ],
      "text": "(i) Which term describes the changes in soil conditions and organisms with time? (1) A anthropogenic B evolution C speciation D succession",
-     "kindGuessed": "short"
+     "answerRead": "D",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(c)(ii)",
@@ -979,8 +980,6 @@
    ],
    "check": "pending",
    "risks": [
-    "4(b): text after the marks",
-    "4(c)(i): text after the marks",
     "4(c)(ii): runs across pages"
    ]
   },

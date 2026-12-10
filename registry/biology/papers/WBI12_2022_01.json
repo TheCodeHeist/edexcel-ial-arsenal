@@ -374,7 +374,8 @@
     {
      "label": "4(a)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -406,12 +407,14 @@
       }
      ],
      "text": "(a) (i) In which part of the graph is the DNA being replicated? (1) A J B K C L D M",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(a)(ii)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -443,7 +446,8 @@
       }
      ],
      "text": "(ii) In which part of the graph would the condensation of chromosomes be completed? (1) A J B L C M D N",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "4(b)(i)",
@@ -636,11 +640,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "4(a)(i): text after the marks",
-    "4(a)(ii): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI12_2022_01_q5",
@@ -803,7 +803,8 @@
     {
      "label": "5(c)(i)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "C",
      "topics": [],
      "tagStatus": "none",
      "intro": [
@@ -849,7 +850,8 @@
       }
      ],
      "text": "(i) Which type of bacteria was least affected by fucoxanthin? (1) A E. coli B S. aureus C L. monocytogenes D P. aeruginosa",
-     "kindGuessed": "short"
+     "answerRead": "C",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(c)(ii)",
@@ -940,10 +942,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(c)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI12_2022_01_q6",
@@ -1570,7 +1569,8 @@
     {
      "label": "9(a)",
      "marks": 1,
-     "kind": "short",
+     "kind": "mcq",
+     "answer": "B",
      "topics": [],
      "tagStatus": "none",
      "qp": [
@@ -1602,7 +1602,8 @@
       }
      ],
      "text": "(a) Which of the following is a term that would be used to describe the fact that this species of giant tortoise is found only on the Galapagos Islands? (1) A diversity B endemic C isolation D linkage",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "9(b)(i)",
@@ -1899,7 +1900,6 @@
    ],
    "check": "pending",
    "risks": [
-    "9(a): text after the marks",
     "9(b)(i): text after the marks"
    ]
   }

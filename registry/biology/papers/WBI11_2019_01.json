@@ -46,9 +46,12 @@
     {
      "label": "1(a)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q1_a_i.webp",
@@ -78,14 +81,18 @@
       }
      ],
      "text": "(a) (i) Which formula is correct for a monosaccharide? (1) A CnHnO2n B CnH2nOn C C2nHnOn D C2nH2nOn",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "1(a)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q1_a_ii.webp",
@@ -121,8 +128,11 @@
      "label": "1(b)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.2",
+      "1.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q1_b.webp",
@@ -169,7 +179,6 @@
    ],
    "check": "pending",
    "risks": [
-    "1(a)(i): text after the marks",
     "1(b): text after the marks",
     "1(b): mark-scheme label hand-fixed (printed 1(b)(i))",
     "1(b): mark-scheme label hand-fixed (printed 1(b)(ii))",
@@ -199,9 +208,12 @@
     {
      "label": "2(a)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "1.20"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q2_a.webp",
@@ -231,14 +243,17 @@
       }
      ],
      "text": "(a) Which of the following is a medication to control blood pressure? (1) A anticoagulant B antihypertensive C platelet inhibitor D statin",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "2(b)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.18"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q2_b.webp",
@@ -274,8 +289,11 @@
      "label": "2(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.10"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q2_c.webp",
@@ -311,8 +329,10 @@
      "label": "2(d)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q2_d_i.webp",
@@ -348,8 +368,10 @@
      "label": "2(d)(ii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q2_d_ii.webp",
@@ -385,8 +407,11 @@
      "label": "2(d)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.12",
+      "1.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q2_d_iii.webp",
@@ -419,10 +444,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "2(a): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2019_01_q3",
@@ -446,9 +468,11 @@
     {
      "label": "3(a)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q3_a.webp",
@@ -484,8 +508,10 @@
      "label": "3(b)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q3_b_intro.webp",
@@ -535,8 +561,10 @@
      "label": "3(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q3_b_intro.webp",
@@ -586,8 +614,11 @@
      "label": "3(c)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.9",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q3_c.webp",
@@ -648,8 +679,10 @@
      "label": "4(a)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q4_a.webp",
@@ -685,8 +718,10 @@
      "label": "4(b)(i)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q4_b_intro.webp",
@@ -735,9 +770,11 @@
     {
      "label": "4(b)(ii)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q4_b_intro.webp",
@@ -787,8 +824,11 @@
      "label": "4(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.7",
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q4_c.webp",
@@ -821,7 +861,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2019_01_q5",
@@ -846,8 +886,10 @@
      "label": "5(a)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q5_a_intro.webp",
@@ -897,8 +939,10 @@
      "label": "5(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q5_a_intro.webp",
@@ -947,9 +991,12 @@
     {
      "label": "5(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q5_b_intro.webp",
@@ -993,14 +1040,18 @@
       }
      ],
      "text": "(i) How does glycerol pass through the liposome membrane? (1) A active transport B diffusion C endocytosis D osmosis",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "5(b)(ii)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "2.3"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q5_b_intro.webp",
@@ -1050,8 +1101,11 @@
      "label": "5(b)(iii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "2.3"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q5_b_intro.webp",
@@ -1098,10 +1152,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
-   "risks": [
-    "5(b)(i): text after the marks"
-   ]
+   "check": "pending"
   },
   {
    "id": "WBI11_2019_01_q6",
@@ -1126,8 +1177,11 @@
      "label": "6(a)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q6_a_intro.webp",
@@ -1177,8 +1231,11 @@
      "label": "6(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "1.11"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q6_a_intro.webp",
@@ -1228,8 +1285,11 @@
      "label": "6(a)(iii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q6_a_intro.webp",
@@ -1279,8 +1339,11 @@
      "label": "6(b)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.11",
+      "2.7"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q6_b.webp",
@@ -1313,7 +1376,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI11_2019_01_q7",
@@ -1338,8 +1401,10 @@
      "label": "7(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q7_a.webp",
@@ -1386,9 +1451,13 @@
     {
      "label": "7(b)(i)",
      "marks": 1,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "mcq",
+     "answer": "B",
+     "topics": [
+      "2.6",
+      "1.1"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q7_b_intro.webp",
@@ -1432,14 +1501,17 @@
       }
      ],
      "text": "(i) The diagram shows the R group of the amino acids, alanine, aspartate and tryptophan. CH2 H C CH2 C C CH CH3 C HC C CH −O O N C H H alanine aspartate tryptophan Which row of the table describes the solubility of these amino acids in a non‑polar organic solvent? (1) Solubility in a non‑polar organic solvent Most soluble Least soluble A alanine aspartate tryptophan B alanine tryptophan aspartate C aspartate alanine tryptophan D aspartate tryptophan alanine",
-     "kindGuessed": "short"
+     "answerRead": "B",
+     "kindGuessed": "mcq"
     },
     {
      "label": "7(b)(ii)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI11_2019_01/q7_b_intro.webp",
@@ -1489,8 +1561,12 @@
      "label": "7(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.6",
+      "2.7",
+      "2.13"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q7_c_1.webp",
@@ -1561,7 +1637,6 @@
    ],
    "check": "pending",
    "risks": [
-    "7(b)(i): text after the marks",
     "7(c): runs across pages"
    ]
   },
@@ -1588,8 +1663,10 @@
      "label": "8(a)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q8_a.webp",
@@ -1625,8 +1702,10 @@
      "label": "8(b)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q8_b.webp",
@@ -1674,8 +1753,11 @@
      "label": "8(c)",
      "marks": 6,
      "kind": "extended",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.9",
+      "1.6"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI11_2019_01/q8_c_1.webp",
