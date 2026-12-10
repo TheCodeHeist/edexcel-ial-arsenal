@@ -2,6 +2,16 @@
 import Sim from '../../layouts/Sim.astro';
 import App from '../../sims/graph/App.svelte';
 import '../../sims/graph/graph.css';
+
+// GeoGebra writes its own inline <script>s, into this page and into a hidden iframe, and one of them changes on
+// every load, so no hash can allow it. This page alone gets a script-src-elem with 'unsafe-inline'. Astro leaves
+// the hashes out of that directive (a hash would make browsers ignore 'unsafe-inline'), and inline event handlers
+// and eval still fall under the strict script-src / script-src-attr from astro.config.mjs. The hosts must match
+// the script hosts there, because script-src-elem replaces script-src for <script> tags.
+for (const resource of ["'self'", "'unsafe-inline'", 'https://js.puter.com', 'https://www.geogebra.org',
+  'https://cdn.geogebra.org', 'https://cdn.jsdelivr.net']) {
+  Astro.csp?.insertScriptResource({ resource, kind: 'element' });
+}
 ---
 <Sim title="Graph Lab" description="Interactive 2D & 3D GeoGebra graphing calculator for Edexcel IAL Mathematics (P1–P4, FP1–FP3) with presets, exact roots and turning-point inspection, equation testing, and Kernel AI photo-to-graph.">
   <App client:only="svelte" />
