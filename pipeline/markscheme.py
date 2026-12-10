@@ -309,6 +309,10 @@ def by_label(rows):
             # a number down an indicative-content grid, with the question it sits in still going after it
             # ('7' beside *6(a)(ii)'s levels, then 6(b): WBI15 Jun 2024)
             at = None
+        if bare and after[i] == int(bare):
+            # a question with lettered parts never also has a bare label: '5' at the top of a page, when 5(a)(i)
+            # comes next, is aspect 5 of the indicative content running on from the page before (WBI15 Jun 2025 4(c))
+            at = None
         if bare and skipped is not None and int(bare) == skipped + 1:
             # numbered rows down an indicative-content grid ('2', '3' … '8' under *6(b), WBI15 Jan 2024): once
             # the count has been read as text, its next number is text too, not question 7 starting
@@ -376,7 +380,8 @@ def bio_mcq_key(rows):
     option); a key read only from the row's leading letter ('A cortex') is not sure, and segment.py takes it
     only when the question prints options A to D. Two different keys give None: no key beats a wrong one."""
     text = " ".join(t for row in rows for _, _, t in row.texts)
-    sure = bool(BIO_SAYS_WRONG.search(text))
+    # 'Computer' (computer-marked) stands next to the key in some years' MCQ rows (WBI15 Oct 2020)
+    sure = bool(BIO_SAYS_WRONG.search(text) or re.search(r"\bComputer\b", text))
     # 'A is not the correct answer C is not …' must not read as 'correct answer C'
     kept = BIO_NOT_CORRECT.sub(" ✗ ", text)
     kept = re.sub(r"\b[A-D]\b" + GAP + "✗", "✗", kept)    # 'C 1.3 ✗', 'A, 0 ✗': options ruled out

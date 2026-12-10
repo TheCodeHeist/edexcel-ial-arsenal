@@ -500,7 +500,10 @@ def shared_leads(questions, lines, items):
                 by_number[n].lead = bands
 
 
-LEAD_HEADING = re.compile(r"^((Method|Experiment|Procedure|Stage|Part) \d+\b|Data (using|for|from|on)\b|Results:?$)")   # WCH11 Jun 2024 19(b) 'Data using 0.5 g …', WCH13 Oct 2019 4(b) 'Results', each with a table
+LEAD_HEADING = re.compile(r"^((Method|Experiment|Procedure|Stage|Part) \d+\b|Data (using|for|from|on)\b|Results:?$"
+                          r"|The [\w ]{3,40} can be calculated using\b)")
+# WCH11 Jun 2024 19(b) 'Data using 0.5 g …', WCH13 Oct 2019 4(b) 'Results', each with a table; WBI15 Jan 2023 6(c)
+# 'The cardiac index can be calculated using the formula:' and a table, for 6(c)(ii) and (iii)
 
 
 def trailing_leads(questions, lines, items):
@@ -518,7 +521,9 @@ def trailing_leads(questions, lines, items):
             if leaf.children:
                 continue
             span = [l for l in lines if key(leaf.start) <= key(l) < key(order[i + 1].start)]
-            dots = [j for j, l in enumerate(span) if ANSWER_LINE.search(l.text) and answer_space(l.text)]
+            # a calculation's 'Answer ......' line ends its answer space too (WBI15 Jan 2023 6(c)(i))
+            dots = [j for j, l in enumerate(span) if ANSWER_LINE.search(l.text)
+                    and (answer_space(l.text) or re.match(r"Answer\s*[.…]", l.text))]
             head = next((l for l in span[dots[-1] + 1:] if LEAD_HEADING.match(l.text)), None) if dots else None
             if head is None:
                 continue
