@@ -6,9 +6,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
 ## The site
 
 - **No backend, no site-owned keys, ever.** The project has no funding and its maintainers may step away for months;
-  anything that bills monthly or holds a key would die or leak. Kernel runs on the student's own Puter account or
-  Gemini key. Shared key pools and multiple free accounts were rejected (free quotas are tiny, and farming accounts
-  breaks terms of service).
+  anything that bills monthly or holds a key would die or leak. Kernel runs on the student's own Puter account,
+  Gemini key, or key for another service with a free plan (OpenRouter, Groq, Mistral, Cerebras, or any
+  OpenAI-format address). A service is only added as a preset if its API accepts calls straight from a browser
+  (CORS); GitHub Models doesn't, so it isn't one. Shared key pools and multiple free accounts were rejected (free
+  quotas are tiny, and farming accounts breaks terms of service).
 - **Static Astro + Svelte 5 runes, deployed by Vercel on every push to `main`.** Every push is a full deploy of
   ~170 MB on the free tier, so batch small changes into one push rather than pushing ten times an hour.
 - **Past papers are their own section** (`/papers/<subject>/…`), not per subject. Old `/<subject>/papers` URLs

@@ -4,7 +4,7 @@
   import { onMount, tick } from 'svelte';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
-  import { getAI } from '../../lib/ai';
+  import { keyReady } from '../../lib/ai';
   import { kernel, newChat, openKernel, refreshAccount, send } from '../../lib/kernel/store.svelte';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
@@ -109,15 +109,14 @@
 
   async function askKernelExplain() {
     aiNotice = '';
-    const ai = getAI();
-    let ready = ai.provider === 'gemini' ? !!ai.geminiKey : false;
-    if (ai.provider !== 'gemini') {
+    let ready = !!keyReady();
+    if (keyReady() === null) {
       if (kernel.user === undefined) await refreshAccount();
       ready = kernel.user !== null && kernel.user !== undefined;
     }
     openKernel('chat');
     if (!ready) {
-      aiNotice = 'Sign in to Puter (or add your Gemini key) in Kernel first to ask for an explanation.';
+      aiNotice = 'Sign in to Puter (or add your own AI key) in Kernel first to ask for an explanation.';
       return;
     }
     newChat();
