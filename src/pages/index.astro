@@ -68,11 +68,11 @@ const ring = (i: number, r: number) => { const a = (i * 2 * Math.PI) / SUBJECTS.
           <span class="count"><b>{n}</b> {n === 1 ? 'tool' : 'tools'} · {papers[s.id] ? `${papers[s.id]} past papers` : `${s.units.length} units`}</span>
         </a>
       ); })}
-      <a class="subject glass wanted rise" href={REPO} style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
+      <a class="subject glass wanted rise" href={`${REPO}/issues/18`} style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
         <span class="art"><Art name="helix" size={60} /></span>
-        <h3>Biology?</h3>
-        <p>Not covered yet. Took Biology and want to co-maintain it? The project is open source.</p>
-        <span class="count">Contribute on GitHub →</span>
+        <h3>Biology</h3>
+        <p>Thanks for asking for Biology! Its past papers are on the way: we're splitting them into questions and checking them now. Took Biology and want to help? The project is open source.</p>
+        <span class="count">Follow it on GitHub →</span>
       </a>
     </div>
   </section>
