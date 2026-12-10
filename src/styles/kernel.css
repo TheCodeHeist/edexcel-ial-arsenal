@@ -117,6 +117,12 @@
 
 /* what Kernel did with its tools */
 .kx-follow{margin:0;font:500 11.5px/1.3 var(--f-mono);color:var(--muted)}
+.kx-handoff{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rim)}
+.kx-handoff .kx-fine{margin:0}
+.kx-handoff-row{display:flex;flex-wrap:wrap;gap:6px}
+.kx-chip{border:1px solid var(--rim);background:var(--raised);border-radius:999px;padding:6px 13px;cursor:pointer;font:600 12.5px var(--f-body);color:var(--ink)}
+.kx-chip:hover{border-color:var(--accent);color:var(--accent)}
+.kx-handoff-text{width:100%;box-sizing:border-box;border:1px solid var(--rim);border-radius:10px;background:var(--solid);color:var(--ink);font:12px/1.4 var(--f-mono);padding:8px;resize:vertical}
 .kx-tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
 .kx-tools li{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:500 11.5px/1.3 var(--f-mono)}
 .kx-tools li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
