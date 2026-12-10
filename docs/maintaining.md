@@ -82,6 +82,14 @@ Agreed plan for the scale-up (on hold, owner starts it):
 4. The site shows only `checked` files (needs a filter in `mcqWhy()`). Build and push per unit.
 5. Order: WPH11, WCH11, the rest of AS, then A2.
 
+### Security
+
+`SECURITY.md` says how to report a problem privately (GitHub's private vulnerability reporting). Reports, CodeQL
+alerts and Dependabot alerts all appear under the repository's **Security** tab; a private report comes first,
+before any other work. Dependabot opens security-fix PRs as soon as a fix is out, and grouped routine updates
+monthly (`.github/dependabot.yml`). Check those PRs' Vercel preview before merging: a package update can break a
+lab without failing the build.
+
 ## Gotchas
 
 - In zsh, `$VAR` isn't word-split: use `${=VAR}`.
