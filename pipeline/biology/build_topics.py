@@ -99,7 +99,7 @@ SHORT = {
     "8.1": "Neurones & myelination", "8.2": "Stimulus to response", "8.3": "Spinal reflex arc",
     "8.4": "Action potentials", "8.5": "Saltatory conduction", "8.6": "Synapses & the pupil reflex",
     "8.7": "Drugs & synapses", "8.8": "Rods & rhodopsin", "8.9": "Habituation", "8.10": "CNS & PNS",
-    "8.11": "Plant responses: phytochrome & auxin", "8.12": "CP18: Amylase in cereal grains",
+    "8.11": "Plant responses: phytochrome, auxin & gibberellins", "8.12": "CP18: Amylase in cereal grains",
     "8.13": "Nervous vs hormonal control", "8.14": "Brain regions", "8.15": "Brain imaging (MRI, PET, CT)",
     "8.16": "Brain chemicals & ill health", "8.17": "Drugs from GMOs", "8.18": "Making recombinant DNA",
     "8.19": "Inserting recombinant DNA", "8.20": "Microarrays", "8.21": "Bioinformatics", "8.22": "Risks & benefits of GMOs",
