@@ -50,6 +50,15 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **Biology papers go ahead without a maintainer who took Biology** (owner, 2026-12-10, #18). The pipeline's
   checks are the same as for the other subjects, but a Biology student reviewing the topic tags and marking is
   still wanted, and Biology labs stay on hold until one joins.
+- **Biology MCQs are 1-mark parts inside structured questions**, not a section of their own. A part is an MCQ
+  only when its mark-scheme row says so ("the correct answer is…", a wrong-option line, "Computer") or it prints
+  options A to D and the scheme names one letter. The key always comes from the scheme; two letters give no key.
+  Whether a part is an MCQ is the pipeline's call, not the AI reader's.
+- **WBI15's pre-released article** is shown as a panel beside its question (paper, mock, bank, topic pages, Kernel
+  and mock PDF), never cut into the question's crops. A paper whose PDF lacks the article keeps that question out
+  of mocks and the bank and says so.
+- **Biology goes unit by unit, each fully done before the next** (owner, 2026-12-10): WBI15, WBI14, then the AS
+  units. The repeat audit waits until all six are in.
 - **Kind rule:** a "deduce" or "…whether" part whose mark scheme is mostly calculation is `calc`.
 - **Insights say "patterns, not predictions".** Repeats count *series*, not papers, because Pearson's 2025–26 'A'
   papers reuse whole questions from 2020–22.
