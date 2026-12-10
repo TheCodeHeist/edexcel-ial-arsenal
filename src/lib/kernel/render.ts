@@ -40,6 +40,7 @@ export function renderKernel(src: string): string {
     return `kxmath${math.length - 1}xk`;
   });
   const root = DOMPurify.sanitize(marked.parse(cut, { async: false, gfm: true, breaks: true }) as string, { RETURN_DOM: true });
+  if (!root) return ''; // newer DOMPurify types say this can be null; nothing safe to show then
   if (math.length) putMathBack(root, math);
   return DOMPurify.sanitize(root.innerHTML, KATEX_TAGS);
 }
