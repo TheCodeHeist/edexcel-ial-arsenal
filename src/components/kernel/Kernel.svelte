@@ -9,7 +9,7 @@
     kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, send, stop, retry,
     listenForAsks, allowanceSummary, refreshAccount, type KChat,
   } from '../../lib/kernel/store.svelte';
-  import { getAI, onAI, puterSignIn, transcribe, type Provider } from '../../lib/ai';
+  import { getAI, onAI, keyReady, keyService, puterSignIn, transcribe, type Provider } from '../../lib/ai';
   import {
     getVoiceMode, hasLive, canRecord, markLiveBroken, record, toSpeech16k, toWav, isSilent, onDevice,
     MAX_SECONDS, WHISPER_MB, type Recording,
@@ -20,6 +20,7 @@
   let render = $state<((s: string) => string) | null>(null);
   let provider = $state<Provider>('puter');
   let hasKey = $state(false);
+  let keyName = $state('');
   let photo = $state<Blob | null>(null);
   let photoUrl = $state('');
   let signingIn = $state(false);
@@ -230,7 +231,7 @@
 
   const chat = $derived(currentChat());
   const signedIn = $derived(kernel.user !== null && kernel.user !== undefined);
-  const ready = $derived(provider === 'gemini' ? hasKey : signedIn);
+  const ready = $derived(provider === 'puter' ? signedIn : hasKey);
   const allowance = $derived(provider === 'puter' ? allowanceSummary(kernel.usage) : null);
 
   const SUGGEST_Q = ['Explain what this question is asking', 'Give me a hint to start', 'Show a full worked solution', 'How do I get full marks?'];
@@ -302,8 +303,9 @@
     initKernel();
     canTalk = hasLive() || canRecord();
     provider = getAI().provider;
-    hasKey = !!getAI().geminiKey;
-    const offAI = onAI((s) => { provider = s.provider; hasKey = !!s.geminiKey; });
+    hasKey = !!keyReady();
+    keyName = keyService().name;
+    const offAI = onAI((s) => { provider = s.provider; hasKey = !!keyReady(s); keyName = keyService(s).name; });
     const offAsk = listenForAsks();
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && kernel.open) closeKernel(); };
     document.addEventListener('keydown', esc);
@@ -419,11 +421,11 @@
           <p><b>Sign in to use Kernel.</b> It's free: Kernel runs on your own free Puter account, so the site never pays and never sees a key.</p>
           <button type="button" class="btn primary" disabled={signingIn} onclick={signIn}>{signingIn ? 'Opening…' : 'Sign in with Puter'}</button>
           {#if signInMsg}<p class="kx-msg bad" role="alert">{signInMsg}</p>{/if}
-          <button type="button" class="kx-link" onclick={() => (kernel.view = 'settings')}>Or use your own Gemini key</button>
+          <button type="button" class="kx-link" onclick={() => (kernel.view = 'settings')}>Or use your own free Gemini, OpenRouter or Groq key</button>
         </div>
-      {:else if provider === 'gemini' && !ready}
+      {:else if provider !== 'puter' && !ready}
         <div class="kx-gate">
-          <p><b>Add your Gemini key</b> in settings to use Kernel with Gemini.</p>
+          <p><b>{provider === 'gemini' ? 'Add your Gemini key' : keyName === 'Another address' ? 'Add your AI service’s address' : `Add your ${keyName} key`}</b> in settings to use Kernel.</p>
           <button type="button" class="btn primary" onclick={() => (kernel.view = 'settings')}>Open settings</button>
         </div>
       {/if}

@@ -3,16 +3,25 @@
      and their requests use that account's allowance. The script loads only when someone actually uses AI.
    - 'gemini': the student's own Google AI Studio key. It stays in this browser (localStorage) and is only ever sent
      to Google, straight from the browser.
+   - 'other': the student's own key for another service with a free plan (OpenRouter, Groq, Mistral, Cerebras), or
+     any address that speaks the common OpenAI chat format (a model running on their own computer, say). Same rule:
+     the key stays in this browser and goes only to that service. Each preset was checked to accept calls straight
+     from a browser page (CORS), which is what lets this work with no server of ours.
    Nothing here talks to a server of ours, so the AI keeps working whether or not anyone is maintaining the site. */
 
 import { store } from './util';
 
-export type Provider = 'puter' | 'gemini';
+export type Provider = 'puter' | 'gemini' | 'other';
 export interface AISettings {
   provider: Provider;
   geminiKey: string;
   geminiModel: string; // chosen by the student; '' = pick automatically
   geminiAuto: string;  // the automatic pick for the saved key, remembered so we don't list models on every ask
+  otherService: string;                 // a KEY_SERVICES id
+  otherKeys: Record<string, string>;    // one key per service, so switching between them doesn't lose one
+  otherModels: Record<string, string>;  // the student's choice per service; missing or '' = automatic
+  otherAuto: Record<string, string>;    // the automatic pick per service, as for Gemini
+  otherUrl: string;                     // the address for the 'custom' service
 }
 
 export type AIErrorKind = 'signin' | 'key' | 'limit' | 'blocked' | 'model' | 'network' | 'aborted' | 'other';
@@ -47,7 +56,10 @@ export interface AskOptions {
 /* ---------- settings ---------- */
 
 const KEY = 'ai';
-const DEFAULTS: AISettings = { provider: 'puter', geminiKey: '', geminiModel: '', geminiAuto: '' };
+const DEFAULTS: AISettings = {
+  provider: 'puter', geminiKey: '', geminiModel: '', geminiAuto: '',
+  otherService: 'openrouter', otherKeys: {}, otherModels: {}, otherAuto: {}, otherUrl: '',
+};
 let state: AISettings | null = null;
 const subs = new Set<(s: AISettings) => void>();
 
@@ -55,7 +67,9 @@ export function getAI(): AISettings {
   if (!state) {
     const s = store.get<Partial<AISettings>>(KEY, {});
     state = { ...DEFAULTS, ...(s && typeof s === 'object' ? s : {}) };
-    if (state.provider !== 'gemini') state.provider = 'puter';
+    if (state.provider !== 'gemini' && state.provider !== 'other') state.provider = 'puter';
+    for (const k of ['otherKeys', 'otherModels', 'otherAuto'] as const) if (!state[k] || typeof state[k] !== 'object') state[k] = {};
+    if (!KEY_SERVICES.some((v) => v.id === state!.otherService)) state.otherService = 'openrouter';
     if (/latest/.test(state.geminiAuto)) state.geminiAuto = ''; // older builds auto-picked the alias; pick again
   }
   return state;
@@ -67,12 +81,20 @@ export function setAI(patch: Partial<AISettings>) {
 }
 export function onAI(f: (s: AISettings) => void) { subs.add(f); return () => { subs.delete(f); }; }
 
+/** Whether a key-based provider is set up: true or false for Gemini and other keys, null for Puter (whose sign-in
+    has to be checked with Puter itself; see refreshAccount in the Kernel store). */
+export function keyReady(s: AISettings = getAI()): boolean | null {
+  if (s.provider === 'gemini') return !!s.geminiKey;
+  if (s.provider === 'other') { const v = keyService(s); return v.id === 'custom' ? !!s.otherUrl : !!s.otherKeys[v.id]; }
+  return null;
+}
+
 /* ---------- ask ---------- */
 
 export async function ask(o: AskOptions): Promise<string> {
   const s = getAI();
   try {
-    return s.provider === 'gemini' ? await askGemini(s, o) : await askPuter(o);
+    return s.provider === 'gemini' ? await askGemini(s, o) : s.provider === 'other' ? await askOther(s, o) : await askPuter(o);
   } catch (e) {
     throw toAIError(e, o.signal);
   }
@@ -91,6 +113,7 @@ export async function transcribe(audio: Blob, signal?: AbortSignal): Promise<str
   const s = getAI();
   try {
     if (s.provider === 'gemini') return (await askGemini(s, { prompt: TRANSCRIBE, audio, signal })).trim();
+    if (s.provider === 'other') return await transcribeOther(s, audio, signal);
     const p = await loadPuter();
     if (!p.auth.isSignedIn()) throw new AIError('signin', 'Sign in to Puter first (Kernel settings) to use voice typing in this browser.');
     const file = new File([audio], 'speech.wav', { type: audio.type || 'audio/wav' });
@@ -453,18 +476,22 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
 
 /** Interactions input: plain text, or image blocks followed by the text. */
 async function withImages(text: string, urls: string[], extra: Blob[], signal?: AbortSignal, audio: Blob | null = null) {
-  // all at once: a marked question can carry half a dozen crops
-  const got = await Promise.all(urls.map(async (u) => {
-    try { const r = await fetch(u, { signal }); return r.ok ? await r.blob() : null; } catch (e) { if (signal?.aborted) throw e; return null; }
-  }));
-  const blobs = got.filter((b): b is Blob => !!b);
-  blobs.push(...extra);
+  const blobs = [...(await fetchImages(urls, signal)), ...extra];
   if (!blobs.length && !audio) return text;
   return [
     ...(await Promise.all(blobs.map(async (b) => ({ type: 'image', data: await toBase64(b), mime_type: b.type || 'image/jpeg' })))),
     ...(audio ? [{ type: 'audio', data: await toBase64(audio), mime_type: audio.type || 'audio/wav' }] : []),
     { type: 'text', text },
   ];
+}
+
+/** Downloads public images (past-paper crops) to send them inline; one that fails is left out. */
+async function fetchImages(urls: string[], signal?: AbortSignal): Promise<Blob[]> {
+  // all at once: a marked question can carry half a dozen crops
+  const got = await Promise.all(urls.map(async (u) => {
+    try { const r = await fetch(u, { signal }); return r.ok ? await r.blob() : null; } catch (e) { if (signal?.aborted) throw e; return null; }
+  }));
+  return got.filter((b): b is Blob => !!b);
 }
 
 type Part = { type?: string; text?: string };
@@ -578,6 +605,301 @@ function wait(ms: number, signal?: AbortSignal) {
     const t = setTimeout(res, ms);
     signal?.addEventListener('abort', () => { clearTimeout(t); rej(new AIError('aborted', 'Stopped.')); }, { once: true });
   });
+}
+
+/* ---------- other services with a free plan (the student's own key) ---------- */
+
+/** A service that speaks the common OpenAI chat format. `prefer` ranks its models for the automatic pick, best
+    first; models matching none of them come after, in the service's own order. */
+export interface KeyService {
+  id: string;
+  name: string;
+  base: string;          // '' for 'custom': the student types the address
+  keyUrl: string;        // where to make a key
+  free: string;          // the free plan in one line, for the settings
+  prefer: RegExp[];
+  fallback?: string;     // a model to try when there is no pick yet and the model list can't be read
+  speech?: string;       // a speech-to-text model at /audio/transcriptions, for voice typing
+}
+
+/* Free limits change often; the settings lines say "about" and point at the service's own page for the rest. */
+export const KEY_SERVICES: KeyService[] = [
+  {
+    id: 'openrouter', name: 'OpenRouter', base: 'https://openrouter.ai/api/v1', keyUrl: 'https://openrouter.ai/settings/keys',
+    free: 'About 50 free requests a day (1,000 a day if you ever add $10 of credit). One answer can use a few when Kernel uses its tools. Reads photos.',
+    // openrouter/free picks a free model that can do what the request needs (tools, images) for us
+    prefer: [/^openrouter\/free$/, /gemma-4-31b/, /nemotron-3.5-super-vl/, /gemma-4/], fallback: 'openrouter/free',
+  },
+  {
+    id: 'groq', name: 'Groq', base: 'https://api.groq.com/openai/v1', keyUrl: 'https://console.groq.com/keys',
+    free: 'Very fast. Free daily limits for each model. Most of its models can’t read photos.',
+    prefer: [/gpt-oss-120b/, /llama-4-maverick/, /kimi-k2/, /llama-4-scout/, /qwen3?-.*32b/, /llama-3\.3-70b/, /gpt-oss-20b/],
+    speech: 'whisper-large-v3-turbo',
+  },
+  {
+    id: 'mistral', name: 'Mistral', base: 'https://api.mistral.ai/v1', keyUrl: 'https://console.mistral.ai/api-keys',
+    free: 'Free “Experiment” plan (it asks for a phone number when you sign up). Reads photos.',
+    prefer: [/^mistral-medium-latest$/, /^mistral-large-latest$/, /^mistral-small-latest$/, /^mistral-medium/, /^mistral-small/],
+  },
+  {
+    id: 'cerebras', name: 'Cerebras', base: 'https://api.cerebras.ai/v1', keyUrl: 'https://cloud.cerebras.ai',
+    free: 'Very fast. Free daily limits. Can’t read photos.',
+    prefer: [/gpt-oss-120b/, /qwen-3-235b/, /llama-4/, /llama-3\.3-70b/],
+  },
+  {
+    id: 'custom', name: 'Another address', base: '', keyUrl: '',
+    free: 'Any service or app on your own computer (like Ollama or LM Studio) that speaks the OpenAI chat format.',
+    prefer: [],
+  },
+];
+export const keyService = (s: AISettings = getAI()) => KEY_SERVICES.find((v) => v.id === s.otherService) ?? KEY_SERVICES[0];
+
+/* Not chat models: speech, safety filters, embeddings, OCR, images. */
+const NOT_CHAT = /(whisper|tts|speech|transcri|guard|safeguard|moderation|embed|ocr|image|imagen|playai|orpheus|rerank|voxtral|codestral|devstral|compound)/i;
+
+function otherBase(s: AISettings, v = keyService(s)) {
+  const b = v.id === 'custom' ? s.otherUrl.trim().replace(/\/+$/, '').replace(/\/chat\/completions$/, '') : v.base;
+  if (!b) throw new AIError('key', 'Add the address of your AI service in the Kernel settings first.');
+  return b;
+}
+function otherHeaders(v: KeyService, key: string, json = true): Record<string, string> {
+  return {
+    ...(json ? { 'content-type': 'application/json' } : {}),
+    ...(key ? { authorization: `Bearer ${key}` } : {}),
+    // OpenRouter shows which app made a request on the student's own activity page
+    ...(v.id === 'openrouter' ? { 'X-Title': 'Edexcel IAL Arsenal', 'HTTP-Referer': location.origin } : {}),
+  };
+}
+
+/** Lists the chat models a key can use, best first. Doubles as the "does this key work?" check. */
+export async function listOtherModels(s: AISettings, key: string, signal?: AbortSignal): Promise<GeminiModel[]> {
+  const v = keyService(s);
+  try {
+    const base = otherBase(s, v);
+    if (v.id === 'openrouter') {
+      // OpenRouter's model list is public, so check the key on its own endpoint first
+      const k = await fetch(`${base}/key`, { headers: otherHeaders(v, key, false), signal });
+      if (!k.ok) throw await otherError(k, v);
+    }
+    const res = await fetch(`${base}/models`, { headers: otherHeaders(v, key, false), signal });
+    if (!res.ok) throw await otherError(res, v);
+    type M = { id: string; name?: string; pricing?: { prompt?: string; completion?: string }; supported_parameters?: string[] };
+    const j = (await res.json()) as { data?: M[] } | M[];
+    let list = (Array.isArray(j) ? j : j.data ?? []).filter((m) => m && typeof m.id === 'string' && !NOT_CHAT.test(m.id));
+    if (v.id === 'openrouter') {
+      // only the free ones that can use tools: Kernel's site and lab tools are most of what it does
+      list = list.filter((m) => (m.id.endsWith(':free') || m.id === 'openrouter/free') && (m.supported_parameters ?? []).includes('tools'));
+    }
+    const rank = (id: string) => { const i = v.prefer.findIndex((r) => r.test(id)); return i < 0 ? v.prefer.length : i; };
+    return list
+      .map((m, i) => ({ m, i }))
+      .sort((a, b) => rank(a.m.id) - rank(b.m.id) || a.i - b.i)
+      .map(({ m }) => ({ id: m.id, label: m.name || m.id }));
+  } catch (e) {
+    throw toAIError(e, signal);
+  }
+}
+
+type ChatMsg = { role: string; content?: unknown; tool_calls?: object[]; tool_call_id?: string };
+
+async function askOther(s: AISettings, o: AskOptions): Promise<string> {
+  const v = keyService(s);
+  const key = s.otherKeys[v.id] ?? '';
+  if (v.id !== 'custom' && !key) throw new AIError('key', `Add your ${v.name} key in the Kernel settings first.`);
+  const base = otherBase(s, v);
+  const asTool = (t: ToolDef) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.parameters } });
+  let tools = o.tools?.length && o.runTool ? o.tools.map(asTool) : undefined;
+
+  const blobs = [...(await fetchImages(o.imageUrls ?? [], o.signal)), ...(o.image ? [o.image] : []), ...(o.images ?? [])];
+  const content = async (text: string, pics: (Blob | string)[]) => {
+    if (!pics.length) return text;
+    const urls = await Promise.all(pics.map(async (b) => typeof b === 'string' ? b : `data:${b.type || 'image/jpeg'};base64,${await toBase64(b)}`));
+    return [{ type: 'text', text }, ...urls.map((url) => ({ type: 'image_url', image_url: { url } }))];
+  };
+  const sys: ChatMsg[] = o.system ? [{ role: 'system', content: o.system }] : [];
+  let first: ChatMsg[] = [...sys, { role: 'user', content: await content(o.prompt, blobs) }];
+
+  const post = (model: string, messages: ChatMsg[], withTools = true) => fetch(`${base}/chat/completions`, {
+    method: 'POST',
+    headers: otherHeaders(v, key),
+    body: JSON.stringify({ model, messages, stream: true, ...(withTools && tools ? { tools } : {}), ...(o.schema ? { response_format: { type: 'json_object' } } : {}) }),
+    signal: o.signal,
+  });
+
+  /* The first request picks the model: the student's choice, else the remembered automatic pick. If that model is
+     gone (404), busy (5xx) or out of free requests (429; limits are often per model), try the next on the list. A
+     model that can't take photos, tools or a JSON reply (400) gets the request again without them. */
+  const chosen = s.otherModels[v.id] || s.otherAuto[v.id] || '';
+  let ranked: string[] | null = null;
+  const tried: string[] = [];
+  const fails: { model: string; status: number; err: AIError }[] = [];
+  let model = '';
+  let res: Response | null = null;
+  let jsonAsked = !!o.schema;
+  let picsSent = blobs.length > 0;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    let m = attempt === 0 ? chosen : '';
+    if (!m) {
+      if (!ranked) {
+        try { ranked = (await listOtherModels(s, key, o.signal)).map((x) => x.id); }
+        catch (e) { if ((e as AIError).kind === 'key' || o.signal?.aborted) throw e; ranked = []; }
+        if (!ranked.length && v.fallback) ranked = [v.fallback];
+      }
+      m = ranked.find((id) => !tried.includes(id)) ?? '';
+      if (!m) break;
+    }
+    tried.push(m);
+    res = await post(m, first);
+    if (res.ok && res.body) { model = m; if (!s.otherModels[v.id] && m !== chosen) setAI({ otherAuto: { ...s.otherAuto, [v.id]: m } }); break; }
+    const err = await otherError(res, v);
+    if (res.status === 400) {
+      const msg = err.message;
+      let again = false;
+      if (picsSent && /image|vision|multimodal|content.*(type|array)|image_url/i.test(msg)) {
+        // this model can't see pictures: say so in the prompt, so the answer tells the student
+        first = [...sys, { role: 'user', content: `${o.prompt}\n\n(The student attached ${blobs.length === 1 ? 'an image' : `${blobs.length} images`}, but the model you are running on can't read images, so you can't see ${blobs.length === 1 ? 'it' : 'them'}. Say so briefly, and suggest choosing a model or service that reads photos in the Kernel settings, or typing the question out.)` }];
+        picsSent = false; again = true;
+      } else if (tools && /tool|function/i.test(msg)) { tools = undefined; again = true; }
+      else if (jsonAsked && /response_format|json/i.test(msg)) { jsonAsked = false; o = { ...o, schema: undefined }; again = true; }
+      if (again) { tried.pop(); attempt--; continue; }
+    }
+    fails.push({ model: m, status: res.status, err });
+    if (!(res.status === 404 || res.status === 429 || res.status >= 500)) break;
+  }
+  if (!model || !res) {
+    if (!fails.length) throw new AIError('model', `Kernel couldn't find a chat model for your ${v.name} key. Pick one in the Kernel settings.`);
+    if (fails.length === 1) throw fails[0].err;
+    throw new AIError(fails[fails.length - 1].err.kind, `None of the ${v.name} models Kernel tried worked.\n${fails.map((f) => `• ${f.model}: ${f.err.message}`).join('\n')}`);
+  }
+
+  let shown = ''; // text from earlier rounds, so each round's stream continues it
+  const show = (t: string) => o.onText?.(shown + t);
+  const next = async (messages: ChatMsg[], withTools = true) => {
+    const r = await post(model, messages, withTools);
+    if (!r.ok || !r.body) throw await otherError(r, v);
+    return readChat(r, show);
+  };
+
+  let history = first;
+  let r = await readChat(res, show);
+  const notes: string[] = [];
+  for (let round = 0; ; round++) {
+    if (round === 0 && !r.calls.length && o.runTool && tools && CLAIMS.test(r.text)) {
+      // it claimed an action without taking it: once, tell it so and let it actually call the tool
+      history = [...history, { role: 'assistant', content: r.text }, { role: 'user', content: NUDGE }];
+      show('');
+      r = await next(history);
+      continue;
+    }
+    if (!o.runTool || (!r.calls.length && (r.text.trim() || !notes.length))) return shown + r.text;
+    if (!r.calls.length || round >= MAX_ROUNDS) {
+      if (r.text) shown += r.text + '\n\n';
+      return shown + (await next([...sys, { role: 'user', content: wrapUp(o.prompt, notes, r.calls.length > 0) }], false)).text;
+    }
+    const results: { c: ToolCall; out: ToolResult }[] = [];
+    for (const c of r.calls) {
+      let out: ToolResult;
+      try { out = await o.runTool(c); } catch (e) { out = { text: `Error: ${(e as Error).message}` }; }
+      results.push({ c, out });
+      notes.push(toolNote(c.name, out.text));
+      if (out.addTools?.length && tools) tools = [...tools, ...out.addTools.filter((d) => !tools!.some((x) => x.function.name === d.name)).map(asTool)];
+    }
+    if (r.text) shown += r.text + '\n\n';
+    const images = results.flatMap(({ out }) => out.images ?? []);
+    if (images.length) {
+      // A tool put new images in front of Kernel (it opened a question). Images can't ride in a tool result, so ask
+      // once more with them attached and the tool results spelled out, and finish there.
+      const text = `${o.prompt}\n\n---\n\nYou used your tools:\n${notes.slice(-12).join('\n')}\n\nThe attached images are what the tools loaded. Now answer the student's message.`;
+      return shown + (await next([...sys, { role: 'user', content: await content(text, await fetchImages(images, o.signal)) }], false)).text;
+    }
+    history = [
+      ...history,
+      { role: 'assistant', content: r.text || null, tool_calls: r.calls.map((c) => ({ id: c.id, type: 'function', function: { name: c.name, arguments: JSON.stringify(c.input) } })) },
+      ...results.map(({ c, out }) => ({ role: 'tool', tool_call_id: c.id, content: out.text })),
+    ];
+    r = await next(history);
+  }
+}
+
+/** Reads a chat completion: streamed (server-sent events with `choices[0].delta`; tool calls arrive in pieces keyed
+    by index) or a plain JSON reply. Reasoning text some models stream separately is not shown. */
+async function readChat(res: Response, onText?: (s: string) => void): Promise<{ text: string; calls: ToolCall[] }> {
+  let out = '';
+  const parts: { id?: string; name?: string; args: string }[] = [];
+  type TC = { index?: number; id?: string; function?: { name?: string; arguments?: unknown } };
+  type Choice = { delta?: { content?: unknown; tool_calls?: TC[] }; message?: { content?: unknown; tool_calls?: TC[] } };
+  const handle = (j: { choices?: Choice[]; error?: { message?: string } | string }) => {
+    if (j.error) {
+      const m = typeof j.error === 'string' ? j.error : j.error.message || 'The AI sent back an error.';
+      throw new AIError(/quota|rate|limit|exhaust/i.test(m) ? 'limit' : 'other', m);
+    }
+    const ch = j.choices?.[0];
+    const d = ch?.delta ?? ch?.message;
+    if (!d) return;
+    if (typeof d.content === 'string' && d.content) { out += d.content; onText?.(out); }
+    (d.tool_calls ?? []).forEach((t, n) => {
+      const i = t.index ?? n;
+      const p = (parts[i] ??= { args: '' });
+      if (t.id) p.id = t.id;
+      if (t.function?.name) p.name = t.function.name;
+      const a = t.function?.arguments;
+      if (typeof a === 'string') p.args += a; else if (a && typeof a === 'object') p.args = JSON.stringify(a);
+    });
+  };
+  if (!/event-stream/.test(res.headers.get('content-type') ?? '')) handle(await res.json());
+  else {
+    const reader = res.body!.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    const line = (l: string) => {
+      if (!l.startsWith('data:')) return; // comments like ": OPENROUTER PROCESSING" keep the line open
+      const d = l.slice(5).trim();
+      if (!d || d === '[DONE]') return;
+      let j;
+      try { j = JSON.parse(d); } catch { return; }
+      handle(j);
+    };
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let k;
+      while ((k = buf.indexOf('\n')) >= 0) { line(buf.slice(0, k).trim()); buf = buf.slice(k + 1); }
+    }
+    line(buf.trim());
+  }
+  // some models write their reasoning inline between think tags; the student only needs the answer
+  const clean = out.replace(/<think>[\s\S]*?<\/think>\s*/g, '');
+  if (clean !== out) { out = clean; onText?.(out); }
+  const calls = parts.filter((p) => p?.name).map((p, n) => ({ id: p.id || `call_${n}`, name: p.name!, input: parseArgs(p.args) }));
+  return { text: out, calls };
+}
+
+/** Voice typing on another key: the service's own speech-to-text where it has one (Groq runs Whisper). */
+async function transcribeOther(s: AISettings, audio: Blob, signal?: AbortSignal): Promise<string> {
+  const v = keyService(s);
+  if (!v.speech) throw new AIError('model', `${v.name} can't turn recordings into text here. In the Kernel settings, set Voice typing to “On this device”.`);
+  const form = new FormData();
+  form.append('file', new File([audio], 'speech.wav', { type: audio.type || 'audio/wav' }));
+  form.append('model', v.speech);
+  form.append('prompt', 'Edexcel IAL Physics, Chemistry, Biology or Maths. Paper codes like WPH14, WCH12, WBI15, WMA11.');
+  const res = await fetch(`${otherBase(s, v)}/audio/transcriptions`, { method: 'POST', headers: otherHeaders(v, s.otherKeys[v.id] ?? '', false), body: form, signal });
+  if (!res.ok) throw await otherError(res, v);
+  return String(((await res.json()) as { text?: string }).text ?? '').trim();
+}
+
+async function otherError(res: Response, v: KeyService): Promise<AIError> {
+  let msg = '';
+  try {
+    const j = (await res.json()) as { error?: { message?: string } | string; message?: string; detail?: unknown };
+    msg = typeof j.error === 'string' ? j.error : j.error?.message || j.message || (typeof j.detail === 'string' ? j.detail : '');
+  } catch { /* not JSON */ }
+  if (res.status === 401 || res.status === 403) return new AIError('key', `${v.name} didn't accept that key. Check you copied all of it, or make a new one.${msg ? ` (${msg})` : ''}`);
+  if (res.status === 402) return new AIError('limit', `${v.name} says this account needs credit for that model${msg ? ` (${msg})` : ''}. Pick a free model in the Kernel settings.`);
+  if (res.status === 429) return new AIError('limit', `This ${v.name} key has used its free requests for now${msg ? ` (${msg})` : ''}. Try again later, pick another model, or switch to Puter in the Kernel settings.`);
+  if (res.status === 404) return new AIError('model', msg || `That ${v.name} model is no longer available.`);
+  if (res.status >= 500) return new AIError('network', `${v.name} is busy or having trouble right now (${res.status}${msg ? `: ${msg}` : ''}). Try again in a minute.`);
+  return new AIError('other', msg || `${v.name} returned an error (${res.status}).`);
 }
 
 /* ---------- images ---------- */
