@@ -6,9 +6,14 @@
    For a past-paper question the copy is one picture: what to ask, drawn as text at the top, then the question as
    printed, then the official mark scheme. These apps can't see a picture behind a link (they read a page's text),
    and a paste carries one thing only: we tried text and a picture on the clipboard together, and HTML with the
-   picture inside, and each app kept just one of them. One picture with everything in it needs one paste. Labs
-   have no pictures, so they copy text. A small card under the button says what was copied and offers the text
-   instead, or the picture as a file for phones and browsers that can't copy pictures.
+   picture inside, and each app kept just one of them. One picture with everything in it needs one paste.
+
+   A long question (most Biology Unit 5 article questions, many whole multi-part questions; context.ts marks them)
+   would be shrunk by the app until its text can't be read, so it goes as a PDF, page by page at printed size. A
+   page can't put a file on the clipboard (browsers allow only text, HTML and PNG), so the text is copied and the
+   card offers the PDF: Share sends both straight to the app on a phone; on a computer the student saves it and
+   attaches it. Labs have no pictures, so they copy text. The card under the button always says what was copied,
+   why, and what else the student can take instead.
 
    Two places use this: "Copy for another AI" under a Kernel answer that failed, and the button next to every "Ask
    Kernel" button. */
@@ -29,12 +34,17 @@ const clip = (t: string, n: number) => (t.length > n ? t.slice(0, n) + ' …' : 
 const abs = (u: string) => new URL(u, location.origin).href;
 const INTRO = 'I am revising for Edexcel International A Level exams, using the free site Edexcel IAL Arsenal.';
 
-/** What a different AI needs to know about a past-paper question. inPicture: the text is drawn above the question's
-    and mark scheme's crops, in one picture; otherwise it goes alone, as text. */
-function contextLines(cx: KContext, inPicture: boolean): string[] {
+/** How the question travels: drawn as text above its crops in one picture, as text with a PDF of the crops
+    attached, or as text alone. */
+export type SendAs = 'picture' | 'pdf' | 'text';
+
+/** What a different AI needs to know about a past-paper question, worded for how it is sent. */
+function contextLines(cx: KContext, as: SendAs): string[] {
   const out = [`\nThe question: ${cx.title}${cx.subtitle ? ` (${cx.subtitle})` : ''}, ${cx.marks} mark${cx.marks === 1 ? '' : 's'}. ${abs(cx.href)}`];
   const ms = cx.ms.length > 0;
-  if (inPicture) out.push(ms ? 'Below this text: the question as printed, then the official mark scheme. Use the mark scheme to mark and explain, and don\'t invent marks.' : 'Below this text: the question as printed.');
+  const use = ms ? ' Use the mark scheme to mark and explain, and don\'t invent marks.' : '';
+  if (as === 'picture') out.push(`Below this text: the question as printed${ms ? ', then the official mark scheme' : ''}.${use}`);
+  else if (as === 'pdf') out.push(`I am attaching a PDF: the question as printed${ms ? ', then the official mark scheme' : ''}. If you can't see it, ask me to attach it.${use}`);
   else if (cx.qp.length) out.push(`I can send you a picture of the question${ms ? ' and its official mark scheme' : ''} if you need it.`);
   if (!ms && cx.noMs) out.push('Pearson has not published the mark scheme for this paper yet.');
   if (cx.answer) out.push(`Multiple-choice key from the mark scheme: ${cx.answer}`);
@@ -44,9 +54,9 @@ function contextLines(cx: KContext, inPicture: boolean): string[] {
 const llms = () => `\nIf you can browse the web, ${abs('/llms.txt')} explains how to find past papers, mark schemes and topic questions on the site.`;
 
 /** A fresh question for another AI: about a past-paper question, or about what a lab on the page shows. */
-export function askPrompt(o: { ask: string; context?: KContext; page?: { name: string; state?: string }; inPicture?: boolean }): string {
+export function askPrompt(o: { ask: string; context?: KContext; page?: { name: string; state?: string }; as?: SendAs }): string {
   const out = [INTRO];
-  if (o.context) out.push(...contextLines(o.context, !!o.inPicture));
+  if (o.context) out.push(...contextLines(o.context, o.as ?? 'text'));
   if (o.page) {
     out.push(`\nI am on the site's ${o.page.name}: ${location.href.split('#')[0]}`);
     if (o.page.state) out.push(`It shows this right now:\n${o.page.state}`);
@@ -59,13 +69,13 @@ export function askPrompt(o: { ask: string; context?: KContext; page?: { name: s
 export const QUESTION_ASK = 'Please help me with this question. Show me how to start and take it step by step, as the mark scheme would award marks. Check with me before giving the full answer.';
 
 /** The chat as one message a different AI can pick up from. */
-export function handoffPrompt(chat: KChat, inPicture = false): string {
+export function handoffPrompt(chat: KChat, as: SendAs = 'text'): string {
   const msgs = chat.messages.filter((m) => m.text.trim() || m.photo);
   const lastUser = msgs.findLastIndex((m) => m.role === 'user');
   const ask = lastUser >= 0 ? msgs[lastUser] : null;
   const before = msgs.slice(Math.max(0, lastUser - 6), Math.max(0, lastUser)).filter((m) => m.text.trim());
   const out: string[] = [`${INTRO} Please carry on helping me here.`];
-  if (chat.context) out.push(...contextLines(chat.context, inPicture));
+  if (chat.context) out.push(...contextLines(chat.context, as));
   if (before.length) {
     out.push('\nOur chat so far, with the site\'s AI helper:');
     for (const m of before) out.push(`${m.role === 'user' ? 'Me' : 'Helper'}: ${clip(m.text.trim(), 1200)}`);
@@ -78,12 +88,15 @@ export function handoffPrompt(chat: KChat, inPicture = false): string {
   return out.join('\n');
 }
 
-/* ---------- the picture ---------- */
+/* ---------- the picture and the PDF ---------- */
 
 const W = 1100, PAD = 28;
 const loadImg = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
   const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src;
 });
+const loadAll = (cx: KContext) => Promise.all([cx.qp, cx.ms].map((l) => Promise.all(l.map(loadImg))));
+const sectionsOf = ([qp, ms]: HTMLImageElement[][]) =>
+  [{ title: 'The question', imgs: qp }, { title: 'The official mark scheme', imgs: ms }].filter((s) => s.imgs.length);
 
 /** Breaks text into lines that fit the width; a link longer than a line is split wherever it has to be. */
 function wrap(g: CanvasRenderingContext2D, text: string, width: number): string[] {
@@ -106,32 +119,81 @@ function wrap(g: CanvasRenderingContext2D, text: string, width: number): string[
   return lines;
 }
 
-/** One PNG (the clipboard takes no other picture type): the text, then the question's crops, then the mark
-    scheme's, each under a heading. Black on white like the paper itself, whatever the site's palette. */
-export async function questionPicture(text: string, cx: KContext): Promise<Blob> {
-  const [qp, ms] = await Promise.all([cx.qp, cx.ms].map((l) => Promise.all(l.map(loadImg))));
-  const sections = [{ title: 'The question', imgs: qp }, { title: 'The official mark scheme', imgs: ms }].filter((s) => s.imgs.length);
-  const inner = W - 2 * PAD, LH = 28, FONT = '20px system-ui, sans-serif', HEAD = 'bold 22px system-ui, sans-serif';
-  const h = (i: HTMLImageElement) => Math.round(i.naturalHeight * (inner / i.naturalWidth));
-  const c = document.createElement('canvas');
-  let g = c.getContext('2d');
+const FONT = '20px system-ui, sans-serif', HEAD = 'bold 22px system-ui, sans-serif', LH = 28;
+function canvas(w: number, h: number) {
+  const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const g = c.getContext('2d');
   if (!g) throw new Error('no canvas');
-  g.font = FONT;
-  const lines = wrap(g, text.trim(), inner);
-  c.width = W;
-  c.height = PAD + lines.length * LH + sections.reduce((a, s) => a + PAD + 48 + s.imgs.reduce((b, i) => b + h(i) + 12, 0), 0) + PAD;
-  g = c.getContext('2d')!; // resizing resets the drawing state
-  g.fillStyle = 'white'; g.fillRect(0, 0, c.width, c.height);
+  // black on white like the paper itself, whatever the site's palette
+  g.fillStyle = 'white'; g.fillRect(0, 0, w, h);
   g.fillStyle = 'black'; g.textBaseline = 'top'; g.font = FONT;
-  let y = PAD;
-  for (const l of lines) { g.fillText(l, PAD, y); y += LH; }
+  return { c, g };
+}
+const toBlob = (c: HTMLCanvasElement, type: string) =>
+  new Promise<Blob>((r, rej) => c.toBlob((b) => (b ? r(b) : rej(new Error('no picture'))), type, 0.9));
+
+/** The prompt as a block of text, drawn: canvas text takes any character, where a PDF's built-in fonts don't. */
+function textBlock(text: string) {
+  const measure = canvas(1, 1).g;
+  const lines = wrap(measure, text.trim(), W - 2 * PAD);
+  const { c, g } = canvas(W, 2 * PAD + lines.length * LH);
+  lines.forEach((l, k) => g.fillText(l, PAD, PAD + k * LH));
+  return c;
+}
+
+/** One PNG (the clipboard takes no other picture type): the text, then the question's crops, then the mark
+    scheme's, each under a heading. */
+export async function questionPicture(text: string, cx: KContext): Promise<Blob> {
+  const sections = sectionsOf(await loadAll(cx));
+  const top = textBlock(text), inner = W - 2 * PAD;
+  const h = (i: HTMLImageElement) => Math.round(i.naturalHeight * (inner / i.naturalWidth));
+  const { c, g } = canvas(W, top.height + sections.reduce((a, s) => a + 48 + s.imgs.reduce((b, i) => b + h(i) + 12, 0) + PAD, 0));
+  g.drawImage(top, 0, 0);
+  let y = top.height;
   for (const s of sections) {
-    y += PAD;
     g.fillRect(PAD, y, inner, 2);
     g.font = HEAD; g.fillText(s.title, PAD, y + 14); y += 48;
     for (const i of s.imgs) { g.drawImage(i, PAD, y, inner, h(i)); y += h(i) + 12; }
+    y += PAD;
   }
-  return new Promise<Blob>((r, rej) => c.toBlob((b) => (b ? r(b) : rej(new Error('no picture'))), 'image/png'));
+  return toBlob(c, 'image/png');
+}
+
+/** For a question too long for one picture: A4 pages with the text first, then the question's crops at about
+    their printed size, then the mark scheme from a fresh page. pdf-lib is loaded only when this is made. */
+export async function questionPdf(text: string, cx: KContext): Promise<Blob> {
+  const [lib, imgs] = await Promise.all([import('pdf-lib'), loadAll(cx)]);
+  const doc = await lib.PDFDocument.create();
+  doc.setTitle(cx.title);
+  doc.setCreator('Edexcel IAL Arsenal');
+  const bold = await doc.embedFont(lib.StandardFonts.HelveticaBold);
+  const A4 = { w: 595.28, h: 841.89 }, M = 36, CW = A4.w - 2 * M, CH = A4.h - 2 * M;
+  let page = doc.addPage([A4.w, A4.h]), y = M; // y counts down the page from the top
+  const fresh = () => { page = doc.addPage([A4.w, A4.h]); y = M; };
+  const place = async (src: HTMLCanvasElement | HTMLImageElement, w: number, h: number) => {
+    let k = Math.min(CW / w, CH / h);
+    if (y + h * k > A4.h - M) {
+      // shrinking it a little to stay on this page (under its heading, say) beats a mostly empty page
+      const fit = (A4.h - M - y) / h;
+      if (fit >= k * 0.9) k = fit; else fresh();
+    }
+    const { c } = canvas(w, h);
+    c.getContext('2d')!.drawImage(src, 0, 0);
+    const jpg = await doc.embedJpg(await (await toBlob(c, 'image/jpeg')).arrayBuffer());
+    page.drawImage(jpg, { x: M, y: A4.h - y - h * k, width: w * k, height: h * k });
+    y += h * k + 6;
+  };
+  const top = textBlock(text);
+  await place(top, top.width, top.height);
+  for (const [n, s] of sectionsOf(imgs).entries()) {
+    // a heading stays with its first picture; the mark scheme starts a fresh page
+    const i0 = s.imgs[0], first = i0.naturalHeight * Math.min(CW / i0.naturalWidth, CH / i0.naturalHeight);
+    if ((n > 0 && y > M) || y + 24 + first * 0.9 > A4.h - M) fresh();
+    page.drawText(s.title, { x: M, y: A4.h - y - 14, size: 13, font: bold });
+    y += 24;
+    for (const i of s.imgs) await place(i, i.naturalWidth, i.naturalHeight);
+  }
+  return new Blob([new Uint8Array(await doc.save())], { type: 'application/pdf' });
 }
 
 /* ---------- copying ---------- */
@@ -155,20 +217,30 @@ function canCopyPictures(): boolean {
   const supports = (ClipboardItem as unknown as { supports?: (type: string) => boolean }).supports;
   return supports ? supports('image/png') : true;
 }
+/** Phones (and some computers) can hand a file and text straight to an app through the share sheet. */
+function canSharePdf(): boolean {
+  try { return typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File([''], 'q.pdf', { type: 'application/pdf' })] }); }
+  catch { return false; }
+}
+function download(b: Blob, name: string) {
+  const u = URL.createObjectURL(b);
+  Object.assign(document.createElement('a'), { href: u, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(u), 30000);
+}
 
 /* ---------- the card ---------- */
 
-/** What one button copies. prompt(true) is the text drawn into the picture; prompt(false) is sent as text alone. */
+/** What one button copies. prompt(as) words the text for how it travels (see SendAs). */
 export interface CopyJob {
-  prompt: (inPicture: boolean) => string | Promise<string>;
+  prompt: (as: SendAs) => string | Promise<string>;
   context?: KContext;
 }
 
 const LOGOS = APPS.map((a) => `<svg viewBox="${a.box}" aria-hidden="true"><path d="${a.icon}"/></svg>`).join('');
 let openGroup: HTMLElement | null = null;
 
-/** Copies for the button group (a .kx-else holding a .kx-else-card) and opens its card: what was copied, and the
-    other ways to take it. Call it straight from the click, before any await, or the browser refuses the copy. */
+/** Copies for the button group (a .kx-else holding a .kx-else-card) and opens its card: what was copied, why, and
+    the other ways to take it. Call it straight from the click, before any await, or the browser refuses the copy. */
 export function showCopyCard(group: HTMLElement, job: CopyJob) {
   const card = group.querySelector<HTMLElement>('.kx-else-card');
   if (!card) return;
@@ -176,54 +248,76 @@ export function showCopyCard(group: HTMLElement, job: CopyJob) {
   if (openGroup && openGroup !== group) hideCopyCard(openGroup);
   openGroup = group;
   const cx = job.context?.qp.length ? job.context : undefined;
+  const name = (ext: string) => `${(cx?.title ?? 'question').replace(/[^\w.-]+/g, '_')}.${ext}`;
+  // long questions go as a PDF; the rest as one picture where the browser can copy one, else as text
+  const mode: SendAs = !cx ? 'text' : cx.long ? 'pdf' : canCopyPictures() ? 'picture' : 'text';
+
   let picture: Promise<Blob> | null = null;
-  const getPicture = () => (picture ??= Promise.resolve(job.prompt(true)).then((t) => questionPicture(t, cx!)));
-  const asPicture = !!cx && canCopyPictures();
-  const first = asPicture ? copyPicture(getPicture()) : copyText(job.prompt(false));
+  const getPicture = () => (picture ??= Promise.resolve(job.prompt('picture')).then((t) => questionPicture(t, cx!)));
+  let pdf: Promise<Blob> | null = null;
+  let pdfReady: Blob | null = null;
+  const getPdf = () => (pdf ??= Promise.resolve(job.prompt('pdf')).then((t) => questionPdf(t, cx!)).then((b) => (pdfReady = b)));
+  const text = mode === 'pdf' ? job.prompt('pdf') : job.prompt('text');
+  const first = mode === 'picture' ? copyPicture(getPicture()) : copyText(text);
+  if (mode === 'pdf') void getPdf().catch(() => {}); // made now, so Share is ready when tapped
 
   card.innerHTML = `<div class="kx-cc-head"><span class="kx-cc-logos">${LOGOS}</span><b>Ask Claude, ChatGPT or Gemini</b>`
     + '<button type="button" class="kx-cc-x" data-cc="close" aria-label="Close">×</button></div>'
-    + `<p class="kx-cc-msg" role="status">${cx ? 'Making the picture…' : 'Copying…'}</p><div class="kx-cc-row"></div>`
-    + '<textarea class="kx-cc-text" readonly rows="5" hidden aria-label="The question, to copy by hand"></textarea>';
+    + `<p class="kx-cc-msg" role="status">${mode === 'picture' ? 'Making the picture…' : 'Copying…'}</p><div class="kx-cc-row"></div>`
+    + '<textarea class="kx-cc-text" readonly rows="5" hidden aria-label="The question, to copy by hand"></textarea><p class="kx-cc-why"></p>';
   const msg = card.querySelector<HTMLElement>('.kx-cc-msg')!;
   const row = card.querySelector<HTMLElement>('.kx-cc-row')!;
   const area = card.querySelector<HTMLTextAreaElement>('.kx-cc-text')!;
+  const why = card.querySelector<HTMLElement>('.kx-cc-why')!;
   const say = (t: string) => { msg.textContent = t; placeBelow(group); };
   const offer = (list: [string, string][]) => {
     row.innerHTML = list.map(([k, label]) => `<button type="button" class="btn sm" data-cc="${k}">${label}</button>`).join('');
     placeBelow(group);
   };
+  const explain = (t: string) => { why.textContent = t; placeBelow(group); };
   const byHand = async () => {
-    area.value = await job.prompt(false);
+    area.value = await text;
     area.hidden = false;
     say('Your browser didn’t let the site copy. Select the text below and copy it.');
   };
   const PASTE = 'Paste it into your chat and send.';
   const NO_PIC = cx ? ' The AI can’t see the question this way, so save the picture and attach it too.' : '';
+  const LOAD_FAIL = 'Couldn’t load the question’s pictures. Check your connection and try again.';
 
   card.onclick = async (e) => {
     const k = (e.target as Element).closest<HTMLElement>('[data-cc]')?.dataset.cc;
     if (k === 'close') hideCopyCard(group, true);
-    else if (k === 'text') { if (await copyText(job.prompt(false))) say(`Copied as text. ${PASTE}${NO_PIC}`); else await byHand(); }
+    else if (k === 'text') { if (await copyText(text)) say(mode === 'pdf' ? `Text copied again. ${PASTE}` : `Copied as text. ${PASTE}${NO_PIC}`); else await byHand(); }
     else if (k === 'picture') say((await copyPicture(getPicture())) ? `Copied the picture again. ${PASTE}` : 'Your browser didn’t let the site copy the picture. Save it instead.');
-    else if (k === 'save') {
+    else if (k === 'save') { try { download(await getPicture(), name('png')); say('Saved. Attach it in the app with its + or paperclip button.'); } catch { say(LOAD_FAIL); } }
+    else if (k === 'pdf') { try { download(await getPdf(), name('pdf')); say('PDF saved. Paste the text into your chat, attach the PDF with the app’s + or paperclip button, and send.'); } catch { say(LOAD_FAIL); } }
+    else if (k === 'share') {
+      // the share sheet needs the tap itself, so the PDF must already be made
+      if (!pdfReady) { say('Still making the PDF. Tap Share again in a moment.'); return; }
       try {
-        const u = URL.createObjectURL(await getPicture());
-        Object.assign(document.createElement('a'), { href: u, download: `${cx!.title.replace(/[^\w.-]+/g, '_')}.png` }).click();
-        setTimeout(() => URL.revokeObjectURL(u), 30000);
-        say('Saved. Attach it in the app with its + or paperclip button.');
-      } catch { say('Couldn’t load the question’s pictures. Check your connection and try again.'); }
+        await navigator.share({ files: [new File([pdfReady], name('pdf'), { type: 'application/pdf' })], text: await text, title: cx!.title });
+        say('Sent. If the app shows only the PDF, paste the text too: it is still copied.');
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') say('Sharing didn’t work here. Save the PDF instead.');
+      }
     }
   };
 
   void first.then(async (ok) => {
-    if (asPicture && ok) {
+    if (mode === 'pdf') {
+      if (ok) say(`The question’s text is copied. Paste it into your chat, then attach the PDF of the question${cx!.ms.length ? ' and its mark scheme' : ''}.`);
+      else await byHand();
+      offer([...(canSharePdf() ? [['share', 'Share to app']] as [string, string][] : []), ['pdf', 'Save PDF'], ['text', 'Copy text']]);
+      explain('Why a PDF: this question is long. As one picture, the AI app would shrink it until the writing is too small to read. A PDF keeps each page at its printed size. Websites can’t copy files, so it takes two steps: paste, then attach.'
+        + (canSharePdf() ? ' Share to app sends both at once.' : ''));
+    } else if (mode === 'picture' && ok) {
       say(`Copied as one picture: what to ask, then the question, then its official mark scheme. ${PASTE}`);
       offer([['picture', 'Copy again'], ['text', 'Copy as text'], ['save', 'Save picture']]);
-    } else if (asPicture) {
+      explain('Why a picture: these apps can’t open pictures from links, and one paste carries one thing. So everything is in the picture.');
+    } else if (mode === 'picture') {
       // no picture: the crops didn't load, or this browser won't copy one. The text still helps.
       const loaded = await getPicture().then(() => true, () => false);
-      const copied = await copyText(job.prompt(false));
+      const copied = await copyText(text);
       if (copied) say(`${loaded ? 'Your browser didn’t let the site copy the picture' : 'Couldn’t load the question’s pictures'}, so it is copied as text. ${PASTE}${loaded ? NO_PIC : ''}`);
       else await byHand();
       offer(loaded ? [['save', 'Save picture'], ['text', 'Copy text']] : [['text', 'Copy text']]);
@@ -291,7 +385,7 @@ export function listenForElsewhere(): () => void {
     const raw = group.closest('.kx-ask-pair')?.querySelector('[data-kernel]')?.getAttribute('data-kernel');
     let context: KContext | undefined;
     try { context = raw ? JSON.parse(raw) : undefined; } catch { /* malformed: ask without it */ }
-    showCopyCard(group, { prompt: (inPicture) => askPrompt({ ask: QUESTION_ASK, context, inPicture }), context });
+    showCopyCard(group, { prompt: (as) => askPrompt({ ask: QUESTION_ASK, context, as }), context });
   };
   document.addEventListener('click', onClick);
   return () => document.removeEventListener('click', onClick);

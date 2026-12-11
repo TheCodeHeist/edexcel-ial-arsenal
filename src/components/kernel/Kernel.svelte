@@ -472,7 +472,7 @@
                       <button type="button" class="btn" onclick={retry}>Try again</button>
                       <div class="kx-handoff">
                         <p class="kx-fine">Have Claude, ChatGPT or Gemini? Carry on there with your own account:</p>
-                        <AskElsewhere label="Copy this chat for them" prompt={(inPicture) => (chat ? handoffPrompt(chat, inPicture) : '')} context={chat.context} />
+                        <AskElsewhere label="Copy this chat for them" prompt={(as) => (chat ? handoffPrompt(chat, as) : '')} context={chat.context} />
                       </div>
                     {/if}
                   {/if}

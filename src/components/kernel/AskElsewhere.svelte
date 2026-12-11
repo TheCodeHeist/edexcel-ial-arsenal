@@ -3,13 +3,13 @@
      student's own Claude, ChatGPT or Gemini (see handoff.ts), and shows a card saying what was copied. The
      past-paper pages use plain-HTML copies of this markup instead (AskElsewhere.astro), run by
      listenForElsewhere() in handoff.ts, so keep the two in step. */
-  import { showCopyCard } from '../../lib/kernel/handoff';
+  import { showCopyCard, type SendAs } from '../../lib/kernel/handoff';
   import type { KContext } from '../../lib/kernel/store.svelte';
 
   let { prompt, context, label, sm = false }: {
-    /** what to ask; inPicture when it is drawn above the question's crops. May be async: the copy waits for it. */
-    prompt: (inPicture: boolean) => string | Promise<string>;
-    /** a past-paper question: then the copy is one picture with the question and its mark scheme */
+    /** what to ask, worded for how it travels (handoff.ts SendAs). May be async: the copy waits for it. */
+    prompt: (as: SendAs) => string | Promise<string>;
+    /** a past-paper question: then the copy is one picture with the question and its mark scheme, or a PDF */
     context?: KContext;
     /** words beside the icon, where there's room */
     label?: string;

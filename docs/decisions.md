@@ -40,8 +40,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
   drawn as text at the top, then the question's crops, then the mark scheme's. That is because these apps can't
   see a picture behind a link (they read the page's text, so links to our crops showed them nothing), and a paste
   carries one thing only: text plus a picture on the clipboard together, and HTML with the picture inside, were
-  tried in all three apps and each kept just one. Labs copy text, as they have no pictures. The card under the
-  button offers the text instead, and "Save picture" for browsers that can't copy pictures. Logos (in the card)
+  tried in all three apps and each kept just one. **Long questions go as a PDF instead** (`long` in the question's
+  `data-kernel`, set by `src/lib/kernel/context.ts` when the crops pass about 2,800 px at the picture's width):
+  the apps shrink a big picture to a pixel budget (about 1.15 MP for Claude, 2048 px for ChatGPT), so a Biology
+  Unit 5 article question as one picture ended up unreadable. A web page can't put a file on the clipboard
+  (Chrome refuses `application/pdf`; only text, HTML and PNG are allowed), so the text is copied and the card
+  offers "Share to app" (the share sheet, phones) and "Save PDF". That is about 2,300 of 7,500 whole questions
+  and 1,000 of 21,000 single parts. Labs copy text, as they have no pictures. The card always says what was
+  copied and why; Kernel's settings explain the button too. Logos (in the card)
   are monochrome in `currentColor`, from Simple Icons (CC0) and Bootstrap Icons (MIT), only to name the apps;
   Remix Icon's set was rejected because its licence forbids using its icons as brand marks. The card is a popover
   so a scrolling toolbar, a card or Kernel's panel can't clip it.

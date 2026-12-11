@@ -249,6 +249,16 @@
   </section>
 
   <section>
+    <h3 class="kx-h">Using Claude, ChatGPT or Gemini</h3>
+    <p class="kx-fine">Already pay for one of them, or used up Kernel’s free allowance? The copy button next to every “Ask Kernel” copies the question for your own app. The site doesn’t send anything: you paste it into a chat yourself, on your own account.</p>
+    <ul class="kx-fine kx-howto">
+      <li><b>Most questions</b> are copied as one picture: what to ask, the question, then its official mark scheme. Paste it and send.</li>
+      <li><b>Long questions</b>, like Biology Unit 5 article questions, come as a PDF. As one picture they would be shrunk too small for the AI to read. The text is copied: paste it, then attach the PDF. On a phone, <b>Share to app</b> sends both at once.</li>
+      <li><b>Labs</b> copy what the lab shows right now, as text.</li>
+    </ul>
+  </section>
+
+  <section>
     <h3 class="kx-h">Chat history</h3>
     <p class="kx-fine">{kernel.chats.length} chat{kernel.chats.length === 1 ? '' : 's'}, saved in this browser only.</p>
     {#if confirmClear}

@@ -21,6 +21,7 @@ export interface KContext {
   ms: string[];         // mark-scheme crops
   answer?: string;      // MCQ answer(s) from the mark scheme, e.g. '3(a): B'
   noMs?: boolean;       // Pearson hasn't published this paper's mark scheme yet
+  long?: boolean;       // too tall to send other AI apps as one picture: they get a PDF (see handoff.ts)
 }
 
 export interface KMsg {
