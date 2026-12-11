@@ -12,6 +12,7 @@ import ArticlePanel from '../../../../components/papers/ArticlePanel.svelte';
 import { partContext } from '../../../../lib/kernel/context';
 import { topicList, partsByTopic, seriesName, paperSlug, topicIndex, questionNote, resourcesFor, type TaggedPart } from '../../../../lib/papers/registry';
 import { resourceUrl } from '../../../../lib/contribute';
+import { quote } from '../../../../lib/papers/query';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
 import ResourceList from '../../../../components/papers/ResourceList.astro';
 
@@ -45,6 +46,9 @@ for (const x of items) kindCounts[x.part.kind] = (kindCounts[x.part.kind] ?? 0) 
 const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
 /* The lead-in a part needs: its question's opening (if the part isn't the whole question) and its own intro. */
 const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])];
+/* The same parts in the question bank, which makes them into a printable PDF with their mark scheme (a
+   "topical"). Students asked for this not knowing the bank could do it (#34). */
+const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${quote(point.id)}`, mode: 'parts' })}`;
 ---
 <Base
   title={`${point.short} · ${s.name} by topic`}
@@ -56,6 +60,7 @@ const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])]
   <nav class="paper-nav" aria-label="Topics">
     <a class="btn" href={`/papers/${s.id}/topics/`}>All {s.name} topics</a>
     <a class="btn" href={`/papers/${s.id}/resources/#${unit}`}>{unit} resources</a>
+    {items.length > 0 && <a class="btn" href={printUrl} title="Open these parts in the question bank, then download them and their mark scheme as PDFs">Print as PDF</a>}
   </nav>
 
   <header class="panel paper-head rise">
