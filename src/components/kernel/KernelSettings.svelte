@@ -11,7 +11,6 @@
   } from '../../lib/ai';
   import { kernel, refreshAccount, clearChats } from '../../lib/kernel/store.svelte';
   import { getVoiceMode, setVoiceMode, onDevice, deviceModelCached, WHISPER_MB, type VoiceMode } from '../../lib/kernel/voice';
-  import { HANDOFF_APPS, getAskApp, setAskApp, iconBox, type HandoffId } from '../../lib/kernel/handoff';
 
   let s = $state<AISettings>(getAI());
   let puterBusy = $state(false);
@@ -23,7 +22,6 @@
   let models = $state<GeminiModel[]>([]);
   let confirmClear = $state(false);
   let voice = $state<VoiceMode>(getVoiceMode());
-  let askApp = $state<HandoffId>(getAskApp());
   let modelReady = $state(false);
   let dl = $state(-1); // download progress 0–1, or -1 when not downloading
   let dlMsg = $state('');
@@ -251,16 +249,13 @@
   </section>
 
   <section>
-    <h3 class="kx-h">Your other AI app</h3>
-    <p class="kx-fine">The button next to “Ask Kernel” opens this app in a new tab with the question, on your own account there. Its arrow lets you pick another one.</p>
-    <div class="seg kx-seg" role="group" aria-label="Your other AI app" use:indicator>
-      {#each HANDOFF_APPS as a (a.id)}
-        <button type="button" class="kx-app" aria-pressed={askApp === a.id} onclick={() => { askApp = a.id; setAskApp(a.id); }}>
-          <svg viewBox={iconBox(a)} aria-hidden="true"><path d={a.icon} /></svg>{a.name}
-        </button>
-      {/each}
-    </div>
-    {#if askApp === 'gemini'}<p class="kx-fine">Gemini can’t take a question in its link, so the site copies it: paste it in when Gemini opens.</p>{/if}
+    <h3 class="kx-h">Using Claude, ChatGPT or Gemini</h3>
+    <p class="kx-fine">Already pay for one of them, or used up Kernel’s free allowance? The copy button next to every “Ask Kernel” copies the question for your own app. The site doesn’t send anything: you paste it into a chat yourself, on your own account.</p>
+    <ul class="kx-fine kx-howto">
+      <li><b>Most questions</b> are copied as one picture: what to ask, the question, then its official mark scheme. Paste it and send.</li>
+      <li><b>Long questions</b>, like Biology Unit 5 article questions, come as a PDF. As one picture they would be shrunk too small for the AI to read. The text is copied: paste it, then attach the PDF. On a phone, <b>Share to app</b> sends both at once.</li>
+      <li><b>Labs</b> copy what the lab shows right now, as text.</li>
+    </ul>
   </section>
 
   <section>
