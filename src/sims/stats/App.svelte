@@ -8,6 +8,8 @@
   import { kernel, newChat, openKernel, refreshAccount, send } from '../../lib/kernel/store.svelte';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
+  import AskElsewhere from '../../components/kernel/AskElsewhere.svelte';
+  import { askPrompt } from '../../lib/kernel/handoff';
   import Distributions, { DIST_PREFS, type DistPrefs } from './Distributions.svelte';
   import HypothesisTests, { TEST_PREFS, type TestPrefs } from './HypothesisTests.svelte';
   import Correlation, { CORR_PREFS, type CorrPrefs } from './Correlation.svelte';
@@ -167,13 +169,16 @@
 
 <div class="st-ai-bar">
   <span class="st-ai-note">{aiNotice}</span>
-  <button type="button" class="btn sm st-ai-btn" onclick={askKernelExplain} title="Ask Kernel to explain the current calculation">
-    <svg class="st-twinkle" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-      <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z" />
-      <path d="M19 15l1 2.5L22.5 18.5 20 19.5 19 22l-1-2.5-2.5-1 2.5-1L19 15z" opacity=".8" />
-    </svg>
-    Explain with Kernel
-  </button>
+  <span class="kx-ask-pair">
+    <button type="button" class="btn sm st-ai-btn" onclick={askKernelExplain} title="Ask Kernel to explain the current calculation">
+      <svg class="st-twinkle" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z" />
+        <path d="M19 15l1 2.5L22.5 18.5 20 19.5 19 22l-1-2.5-2.5-1 2.5-1L19 15z" opacity=".8" />
+      </svg>
+      Explain with Kernel
+    </button>
+    <AskElsewhere sm prompt={() => askPrompt({ ask: 'Explain the statistical method behind this, the key formula-book steps, and common Edexcel mark-scheme pitfalls.', page: { name: 'Stats Lab', state: currentStateText() } })} />
+  </span>
 </div>
 
 <div bind:this={views.dist}><Distributions prefs={distP} hidden={mode !== 'dist'} bind:stats={stats.dist} /></div>

@@ -15,6 +15,8 @@
   } from '../../lib/papers/solve.svelte';
   import { checkOrQueue, unqueue } from '../../lib/papers/marker';
   import InkPad from './InkPad.svelte';
+  import AskElsewhere from '../kernel/AskElsewhere.svelte';
+  import { askPrompt } from '../../lib/kernel/handoff';
   import { PHOTOS_MAX, photoToJpeg, turnPhoto } from '../../lib/papers/photo';
   import { hasMath, mathify } from '../../lib/papers/typedMath';
   import { explainUrl, isPaperId } from '../../lib/contribute';
@@ -183,16 +185,20 @@
   let whyOpen = $state(false);
   /* the past paper this part is from (a mock's q is "<paper>_q<n>"), for "Improve / write an explanation" */
   const srcPaper = $derived(isPaperId(paper) ? paper : String(q).replace(/_q\d+$/, ''));
-  async function askWhy() {
-    if (!why || !answer) return;
-    const k = await import('../../lib/kernel/store.svelte');
+  function whyAsk(): string {
+    if (!why || !answer) return '';
     const pick = a?.pick as Letter | undefined;
     const lines = [`For ${label}, the answer is ${answer}.`];
     if (pick && pick !== answer) lines.push(`I chose ${pick}.`, `The site says ${pick} is wrong because: ${why.wrong[pick] ?? '(no reason given)'}`);
     lines.push(`It says ${answer} is right because: ${why.right}`);
     lines.push(pick && pick !== answer ? `Explain simply why ${answer} is right and ${pick} is wrong. Check my thinking step by step.` : `Explain simply why ${answer} is right and the others are wrong.`);
+    return lines.join('\n\n');
+  }
+  async function askWhy() {
+    if (!why || !answer) return;
+    const k = await import('../../lib/kernel/store.svelte');
     k.askAbout(ctx);
-    await k.send(lines.join('\n\n'));
+    await k.send(whyAsk());
   }
   async function settings() { (await import('../../lib/kernel/store.svelte')).openKernel('settings'); }
 
@@ -346,7 +352,7 @@
               {#if wrongPick && pick && why.wrong[pick]}<p class="pa-not"><b>Why not {pick}</b> {why.wrong[pick]}</p>{/if}
               <p class="pa-yes"><b>Why {answer}</b> {why.right}</p>
               <div class="pa-whyrow">
-                <button type="button" class="btn" onclick={askWhy}>Ask Kernel about this</button>
+                <span class="kx-ask-pair"><button type="button" class="btn" onclick={askWhy}>Ask Kernel about this</button><AskElsewhere prompt={() => askPrompt({ ask: whyAsk(), context: ctx })} /></span>
                 {#if isPaperId(srcPaper)}<a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener">Improve this explanation</a>{/if}
               </div>
               {#if why.by}<p class="pa-by-credit">Explained by {#if why.by.github}<a href={`https://github.com/${why.by.github}`} rel="noopener">{why.by.name}</a>{:else}{why.by.name}{/if}</p>{/if}
@@ -380,6 +386,7 @@
   .pa-why .pa-yes b { color: var(--good, #2f9e5b); }
   .pa-why .btn, .pa-whybtn { align-self: flex-start; }
   .pa-whyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .pa-whyrow .kx-ask-pair { margin-left: 0; }
   .pa-contrib { font-size: 12.5px; color: var(--muted); }
   .pa-contrib:hover { color: var(--accent); }
   .pa-why .pa-by-credit { font-size: 12px; color: var(--muted); }

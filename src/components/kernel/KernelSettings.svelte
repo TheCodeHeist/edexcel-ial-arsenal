@@ -1,7 +1,8 @@
 <script lang="ts">
   /* Kernel's settings view: who pays for the AI (the student's free Puter account, their own Gemini key, or their
-     own key for another service with a free plan), signing in / pasting the key, and clearing history. The site
-     itself never pays and never holds a key. */
+     own key for another service with a free plan), signing in / pasting the key, which of the student's own AI
+     apps the button next to "Ask Kernel" opens, and clearing history. The site itself never pays and never holds a
+     key. */
   import { onMount } from 'svelte';
   import { indicator } from '../../lib/motion';
   import {
@@ -10,6 +11,7 @@
   } from '../../lib/ai';
   import { kernel, refreshAccount, clearChats } from '../../lib/kernel/store.svelte';
   import { getVoiceMode, setVoiceMode, onDevice, deviceModelCached, WHISPER_MB, type VoiceMode } from '../../lib/kernel/voice';
+  import { HANDOFF_APPS, getAskApp, setAskApp, iconBox, type HandoffId } from '../../lib/kernel/handoff';
 
   let s = $state<AISettings>(getAI());
   let puterBusy = $state(false);
@@ -21,6 +23,7 @@
   let models = $state<GeminiModel[]>([]);
   let confirmClear = $state(false);
   let voice = $state<VoiceMode>(getVoiceMode());
+  let askApp = $state<HandoffId>(getAskApp());
   let modelReady = $state(false);
   let dl = $state(-1); // download progress 0–1, or -1 when not downloading
   let dlMsg = $state('');
@@ -245,6 +248,19 @@
       {/if}
       {#if dlMsg}<p class="kx-msg bad" role="alert">{dlMsg}</p>{/if}
     {/if}
+  </section>
+
+  <section>
+    <h3 class="kx-h">Your other AI app</h3>
+    <p class="kx-fine">The button next to “Ask Kernel” opens this app in a new tab with the question, on your own account there. Its arrow lets you pick another one.</p>
+    <div class="seg kx-seg" role="group" aria-label="Your other AI app" use:indicator>
+      {#each HANDOFF_APPS as a (a.id)}
+        <button type="button" class="kx-app" aria-pressed={askApp === a.id} onclick={() => { askApp = a.id; setAskApp(a.id); }}>
+          <svg viewBox={iconBox(a)} aria-hidden="true"><path d={a.icon} /></svg>{a.name}
+        </button>
+      {/each}
+    </div>
+    {#if askApp === 'gemini'}<p class="kx-fine">Gemini can’t take a question in its link, so the site copies it: paste it in when Gemini opens.</p>{/if}
   </section>
 
   <section>

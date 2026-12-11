@@ -191,6 +191,9 @@
   background:var(--surf-2);color:var(--ink);cursor:pointer;
 }
 :root[data-surface="phone"] .app-action-row:active{transform:scale(.985)}
+:root[data-surface="phone"] .app-action-pair{display:flex;align-items:center;gap:8px}
+:root[data-surface="phone"] .app-action-pair .app-action-row{flex:1;min-width:0}
+:root[data-surface="phone"] .app-action-pair .kx-else .btn{min-height:40px}
 :root[data-surface="phone"] .app-action-i{
   width:36px;height:36px;flex:none;border-radius:var(--r-sm);
   display:grid;place-items:center;

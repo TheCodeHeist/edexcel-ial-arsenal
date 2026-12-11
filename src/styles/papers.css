@@ -43,6 +43,7 @@
 .suggest svg{width:14px;height:14px}
 .qhead .suggest{margin-left:auto}
 .qhead .kx-ask + .suggest{margin-left:0}
+.qhead .kx-ask-pair + .suggest{margin-left:0}
 @media print{ .suggest{display:none !important} }
 /* a topic page's "Learn it": community resources (registry/<subject>/resources.json) */
 .resources{padding:14px 18px;margin-bottom:14px}
@@ -264,6 +265,7 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 :root[data-surface="phone"] .qhead{gap:8px;flex-wrap:wrap;align-items:center}
 :root[data-surface="phone"] .qhead h3{font-size:16px}
 :root[data-surface="phone"] .kx-ask{min-height:34px;padding:5px 10px;font-size:12px}
+:root[data-surface="phone"] .kx-else .btn{min-height:34px}
 :root[data-surface="phone"] .qhead .suggest{min-height:34px;padding:5px 9px}
 :root[data-surface="phone"] .qhead .suggest span{display:none}
 
