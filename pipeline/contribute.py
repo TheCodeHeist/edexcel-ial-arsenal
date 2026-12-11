@@ -196,29 +196,51 @@ def find_part(paper, text, whole_question_ok=False):
 
 def topic_index(subject):
     data = json.loads((REG / subject / "topics.json").read_text())
-    return {p["id"]: p for u in data["units"] for g in u["groups"] for p in g["points"]}
+    return {p["id"]: {**p, "group": f"{u['code']} {g['id']}"} for u in data["units"] for g in u["groups"]
+            for p in g["points"]}
+
+
+def expand_ranges(ids, order):
+    """'1.1-1.12' becomes every spec point from 1.1 to 1.12 in spec order, since students write a whole topic that
+    way. Either end that isn't a spec point, or a range that runs backwards, is left as it was, so it's reported."""
+    pos = {p: i for i, p in enumerate(order)}
+    out = []
+    for i in ids:
+        a, _, b = i.replace("\u2013", "-").partition("-")
+        if b and a.strip() in pos and b.strip() in pos and pos[a.strip()] <= pos[b.strip()]:
+            out += order[pos[a.strip()]:pos[b.strip()] + 1]
+        else:
+            out.append(i)
+    return out
 
 
 def parse_points(subject, text, what, units=False):
-    """Spec point ids from a form field. With `units`, a unit code (WPH14) is allowed too, for something that covers
-    a whole unit, such as a revision guide."""
+    """Spec point ids from a form field. With `units` (a resource), a unit code (WPH14) is allowed too, for
+    something that covers a whole unit such as a revision guide, and any number of points from one topic, for
+    notes on a whole topic. Otherwise at most 6, to keep a part's topics or a resource's reach focused."""
     index = topic_index(subject)
+    order = list(index)
     if units:
         data = json.loads((REG / subject / "topics.json").read_text())
         index |= {u["code"]: {"short": f"the whole of {u['code']} {u['title']}"} for u in data["units"]}
-    ids = [x.strip().rstrip(".") for x in re.split(r"[,;\s]+", text or "") if x.strip().rstrip(".")]
+    text = re.sub(r"\s*[-\u2013]\s*", "-", text or "")
+    ids = [x.strip().rstrip(".") for x in re.split(r"[,;\s]+", text) if x.strip().rstrip(".")]
     if units:
         ids = [i.upper() if re.fullmatch(r"w[a-z]{2}\d{2}", i, re.I) else i for i in ids]
+    ids = list(dict.fromkeys(expand_ranges(ids, order)))
     if not ids:
         raise Invalid(f"**{what}** is empty: give the spec point numbers, separated by commas.")
-    if len(ids) > 6:
-        raise Invalid(f"**{what}**: at most 6 spec points.")
     bad = [i for i in ids if i not in index]
     if bad:
         raise Invalid(f"**{what}**: {', '.join(f'`{b}`' for b in bad)} isn't a {SUBJECTS[subject]} spec point. "
                       f"The numbers are on the Topics page: {SITE}/papers/{subject}/topics/"
                       + (" For a whole unit, give its code, like `WPH14`." if units else ""))
-    return list(dict.fromkeys(ids)), index
+    one_topic = units and len({index[i].get("group", i) for i in ids}) == 1
+    if len(ids) > 6 and not one_topic:
+        raise Invalid(f"**{what}**: at most 6 spec points"
+                      + (", or any number from one topic (like `1.1-1.12`). For a whole unit, give its code, "
+                         "like `WPH14`." if units else "."))
+    return ids, index
 
 
 def page_link(paper, q=None):
