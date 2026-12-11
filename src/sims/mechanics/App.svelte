@@ -8,6 +8,8 @@
   import { kernel, newChat, openKernel, refreshAccount, send } from '../../lib/kernel/store.svelte';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
+  import AskElsewhere from '../../components/kernel/AskElsewhere.svelte';
+  import { askPrompt } from '../../lib/kernel/handoff';
   import InclinedPlane, { INCLINED_PREFS, type InclinedPrefs } from './InclinedPlane.svelte';
   import Pulleys, { PULLEY_PREFS, type PulleyPrefs } from './Pulleys.svelte';
   import Moments, { MOMENT_PREFS, type MomentPrefs } from './Moments.svelte';
@@ -160,13 +162,16 @@
 
 <div class="mc-ai-bar">
   <span class="mc-ai-note">{aiNotice}</span>
-  <button type="button" class="btn sm mc-ai-btn" onclick={askKernelExplain} title="Ask Kernel to explain the current mechanics setup">
-    <svg class="mc-twinkle" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-      <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z" />
-      <path d="M19 15l1 2.5L22.5 18.5 20 19.5 19 22l-1-2.5-2.5-1 2.5-1L19 15z" opacity=".8" />
-    </svg>
-    Explain with Kernel
-  </button>
+  <span class="kx-ask-pair">
+    <button type="button" class="btn sm mc-ai-btn" onclick={askKernelExplain} title="Ask Kernel to explain the current mechanics setup">
+      <svg class="mc-twinkle" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z" />
+        <path d="M19 15l1 2.5L22.5 18.5 20 19.5 19 22l-1-2.5-2.5-1 2.5-1L19 15z" opacity=".8" />
+      </svg>
+      Explain with Kernel
+    </button>
+    <AskElsewhere sm prompt={() => askPrompt({ ask: 'Walk me through the Edexcel M1–M3 equations of motion, force and moment resolution behind this setup, and the common mark-scheme traps (use g = 9.8).', page: { name: 'Mechanics Lab', state: currentStateText() } })} />
+  </span>
 </div>
 
 <div bind:this={views.inclined}><InclinedPlane prefs={inclinedP} hidden={mode !== 'inclined'} bind:stats={stats.inclined} /></div>

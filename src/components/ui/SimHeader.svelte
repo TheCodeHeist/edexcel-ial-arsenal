@@ -10,6 +10,8 @@
   import DataBooklet from './DataBooklet.svelte';
   import { indicator } from '../../lib/motion';
   import { kernel } from '../../lib/kernel/store.svelte';
+  import AskElsewhere from '../kernel/AskElsewhere.svelte';
+  import { askPrompt } from '../../lib/kernel/handoff';
 
   let { title, accent = 1, eyebrow, back, tabs, value, onselect }: {
     title: string; accent?: number; eyebrow: string; back: { href: string; label: string };
@@ -147,10 +149,13 @@
         <button type="button" class="modal-x" aria-label="Close" onclick={() => (toolsSheet = false)}>✕</button>
       </div>
       <div class="app-action-list">
-        <button type="button" class="app-action-row" onclick={() => runTool('ai')}>
-          <span class="app-action-i accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg></span>
-          <span class="app-action-txt"><b>Ask Kernel AI</b><small>Get step-by-step help on this lab</small></span>
-        </button>
+        <div class="app-action-pair">
+          <button type="button" class="app-action-row" onclick={() => runTool('ai')}>
+            <span class="app-action-i accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg></span>
+            <span class="app-action-txt"><b>Ask Kernel AI</b><small>Get step-by-step help on this lab</small></span>
+          </button>
+          <AskElsewhere prompt={() => askPrompt({ ask: 'Help me understand what this lab shows and the Edexcel IAL topic behind it, step by step. I will tell you what I am stuck on.', page: { name: title } })} />
+        </div>
         <button type="button" class="app-action-row" onclick={() => runTool('booklet')}>
           <span class="app-action-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg></span>
           <span class="app-action-txt"><b>Formula &amp; Data Booklet</b><small>Constants, equations, periodic &amp; stat tables</small></span>

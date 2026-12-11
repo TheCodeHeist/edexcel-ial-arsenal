@@ -33,6 +33,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **Accessibility and motion:** every animation must stop under the Eco preset and under Reduced Motion.
 - **The sidebar layout for Kernel was rejected** ("awful"); it's a floating messenger-style window. Kernel never
   answers a lab's quiz or predict questions unless asked directly.
+- **Students' own AI subscriptions are reached by opening the app, never by API.** Claude, ChatGPT and Gemini
+  subscriptions work only inside their apps, and their APIs bill separately. So every "Ask Kernel" button has a
+  split button beside it that opens the student's default app (chosen in Kernel's settings, kept in
+  `localStorage` as `arsenal-ask-app`) in a new tab with the question in the link (ChatGPT's `?q=`, Claude's
+  `?q=` when it works) and on the clipboard (Gemini takes nothing in its link). Logos are monochrome in
+  `currentColor`, from Simple Icons (CC0) and Bootstrap Icons (MIT), only to name the app; Remix Icon's set was
+  rejected because its licence forbids using its icons as brand marks. The menu and its note are popovers so a
+  scrolling toolbar or a card can't clip or shift them.
 
 ## Past papers
 

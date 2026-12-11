@@ -1,0 +1,21 @@
+---
+/* The plain-HTML twin of AskElsewhere.svelte, for pages that show many questions (one island each would be heavy).
+   Put it inside a .kx-ask-pair next to the "Ask Kernel" button whose data-kernel it asks about. handoff.ts's
+   listenForElsewhere() runs it, and CSS shows the default app's logo from <html data-ask-app>. */
+import { HANDOFF_APPS, iconBox } from '../../lib/kernel/handoff';
+---
+<span class="kx-else html">
+  <button type="button" class="btn kx-else-go" title="Ask Claude instead (opens in a new tab)" aria-label="Ask Claude" data-ask-app="default">
+    {HANDOFF_APPS.map((a) => <svg class="kx-else-logo" data-app={a.id} viewBox={iconBox(a)} aria-hidden="true"><path d={a.icon} /></svg>)}
+  </button>
+  <button type="button" class="btn kx-else-more" aria-haspopup="menu" aria-expanded="false" aria-label="Ask a different AI app" title="Ask a different AI app">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <span class="kx-else-menu" role="menu" popover="manual">
+    {HANDOFF_APPS.map((a) => (
+      <button type="button" role="menuitem" data-ask-app={a.id}><svg viewBox={iconBox(a)} aria-hidden="true"><path d={a.icon} /></svg>Ask {a.name}</button>
+    ))}
+    <small>Opens in a new tab, on your own account there.</small>
+  </span>
+  <span class="kx-else-note" role="status" popover="manual"></span>
+</span>

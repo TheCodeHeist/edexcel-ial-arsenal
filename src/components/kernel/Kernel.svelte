@@ -10,7 +10,7 @@
     listenForAsks, allowanceSummary, refreshAccount, type KChat,
   } from '../../lib/kernel/store.svelte';
   import { getAI, onAI, keyReady, keyService, puterSignIn, transcribe, type Provider } from '../../lib/ai';
-  import { HANDOFF_APPS, handOff, handoffPrompt, type HandoffApp } from '../../lib/kernel/handoff';
+  import { HANDOFF_APPS, handOff, handoffPrompt, iconBox, listenForElsewhere, openedNote, type HandoffApp } from '../../lib/kernel/handoff';
   import {
     getVoiceMode, hasLive, canRecord, markLiveBroken, record, toSpeech16k, toWav, isSilent, onDevice,
     MAX_SECONDS, WHISPER_MB, type Recording,
@@ -238,7 +238,7 @@
     const copied = await handOff(app, chat);
     handoffText = copied ? '' : handoffPrompt(chat);
     handoffNote = copied
-      ? `Copied the question and chat. If ${app.name} opens empty, paste it in.`
+      ? openedNote(app, true)
       : `Opened ${app.name}. Your browser didn't let Kernel copy the question, so copy it from the box below.`;
   }
 
@@ -320,9 +320,10 @@
     keyName = keyService().name;
     const offAI = onAI((s) => { provider = s.provider; hasKey = !!keyReady(s); keyName = keyService(s).name; });
     const offAsk = listenForAsks();
+    const offElse = listenForElsewhere();
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && kernel.open) closeKernel(); };
     document.addEventListener('keydown', esc);
-    return () => { stopTalk(true); offAI(); offAsk(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
+    return () => { stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
   });
 </script>
 
@@ -484,7 +485,7 @@
                         <p class="kx-fine">Have Claude, ChatGPT or Gemini? Carry on there with your own account:</p>
                         <div class="kx-handoff-row">
                           {#each HANDOFF_APPS as app (app.id)}
-                            <button type="button" class="kx-chip" onclick={() => carryOn(app)}>{app.name}</button>
+                            <button type="button" class="kx-chip" onclick={() => carryOn(app)}><svg viewBox={iconBox(app)} aria-hidden="true"><path d={app.icon} /></svg>{app.name}</button>
                           {/each}
                         </div>
                         {#if handoffNote}<p class="kx-fine" role="status">{handoffNote}</p>{/if}

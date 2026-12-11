@@ -28,7 +28,9 @@
   } from './engine';
   import { GeoGebraEngine, preloadGeoGebra } from './geogebra';
   import { GRAPH_PRESETS, GRAPH_UNITS, matchPreset, type MathsUnitBadge } from './presets';
-  import { provideGraphTools, type PlotExprArg } from './kernel';
+  import { provideGraphTools, formatAnalysis, type GraphHost, type PlotExprArg } from './kernel';
+  import AskElsewhere from '../../components/kernel/AskElsewhere.svelte';
+  import { askPrompt } from '../../lib/kernel/handoff';
   import { loadKatex, renderMathPreview } from './mathPreview';
   import FunctionsGuide from './FunctionsGuide.svelte';
 
@@ -638,13 +640,16 @@
       notice = 'Sign in to Puter (or add your own AI key) in Kernel first.';
       return;
     }
-    const failures = testReport.results.filter((r) => !r.pass).map((r) => r.message).join(' ');
     newChat();
-    send(`I am testing my equation "${testExpr}" in Graph Lab. GeoGebra reported: ${failures} Give me a hint on how to adjust my equation without giving the full answer straight away.`);
+    send(testHintAsk());
+  }
+  function testHintAsk(): string {
+    const failures = testReport?.results.filter((r) => !r.pass).map((r) => r.message).join(' ') ?? '';
+    return `I am testing my equation "${testExpr}" in Graph Lab. GeoGebra reported: ${failures} Give me a hint on how to adjust my equation without giving the full answer straight away.`;
   }
 
   /* ---------- Host object for Kernel live tools ---------- */
-  const kernelTools = () => provideGraphTools({
+  const graphHost = (): GraphHost => ({
     getMode: () => mode,
     setMode,
     ensureReady,
@@ -723,6 +728,9 @@
       return { preset: hit, analysis: a };
     },
   });
+  const kernelTools = () => provideGraphTools(graphHost());
+  /* what is plotted, as text, for Claude / ChatGPT / Gemini (they can't look at GeoGebra like Kernel can) */
+  const graphText = async () => formatAnalysis(await graphHost().readAnalysis(true));
 
   onMount(() => {
     initTheme();
@@ -835,7 +843,7 @@
       <div class="stage-tools">
         <button type="button" class="btn sm primary" title="Plot a graph from a photo using Kernel AI" onclick={() => photoInputEl?.click()}>{@render twinkle()}Plot from photo</button>
         <input bind:this={photoInputEl} type="file" accept="image/*" hidden onchange={onPickPhoto} />
-        <button type="button" class="btn sm" title="Explain this graph using Kernel AI" onclick={askKernelExplain}>{@render twinkle()}Explain</button>
+        <span class="gl-askpair"><button type="button" class="btn sm" title="Explain this graph using Kernel AI" onclick={askKernelExplain}>{@render twinkle()}Explain</button><AskElsewhere sm prompt={async () => askPrompt({ ask: 'Explain the curves, roots, turning points, asymptotes or intersections plotted here, for Edexcel IAL Maths.', page: { name: 'Graph Lab', state: await graphText() } })} /></span>
         <button type="button" class="btn sm" class:active={showGrid} aria-pressed={showGrid} onclick={toggleGrid}>Grid</button>
         <button type="button" class="btn sm" class:active={showNativeTools} aria-pressed={showNativeTools} onclick={toggleNativeTools}>GGB tools</button>
         <button type="button" class="btn sm" onclick={resetView}>Reset view</button>
@@ -1189,7 +1197,7 @@
               <div class="gl-rbox" class:ok={r.pass} class:no={!r.pass}>{r.message}</div>
             {/each}
             {#if !testReport.allPassed}
-              <button type="button" class="btn sm" title="Ask Kernel AI for a hint" onclick={askKernelHintForTest}>{@render twinkle()}Ask Kernel for a hint</button>
+              <span class="gl-askpair"><button type="button" class="btn sm" title="Ask Kernel AI for a hint" onclick={askKernelHintForTest}>{@render twinkle()}Ask Kernel for a hint</button><AskElsewhere sm prompt={() => askPrompt({ ask: testHintAsk(), page: { name: 'Graph Lab' } })} /></span>
             {/if}
           </div>
         {/if}
