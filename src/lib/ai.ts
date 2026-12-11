@@ -926,10 +926,10 @@ export async function prepareImage(file: Blob, max = 1600): Promise<Blob> {
   }
 }
 
-/** Stacks images (URLs or blobs) one under another into a single JPEG, with a grey rule between them: Puter takes
-    either one file or a list of URLs, so a photo or handwriting has to travel together with the question's crops as
-    one picture. If one of them won't load, falls back to the last blob (the student's own image) alone. */
-export async function stackImages(srcs: (string | Blob)[], W = 1100): Promise<Blob> {
+/** Stacks images (URLs or blobs) one under another into a single JPEG (or PNG, which the clipboard needs), with a
+    grey rule between them: Puter takes either one file or a list of URLs, so a photo or handwriting has to travel
+    together with the question's crops as one picture. If one of them won't load, falls back to the last blob (the student's own image) alone. */
+export async function stackImages(srcs: (string | Blob)[], W = 1100, type: 'image/jpeg' | 'image/png' = 'image/jpeg'): Promise<Blob> {
   const own = srcs.filter((x): x is Blob => typeof x !== 'string');
   const made: string[] = [];
   const load = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
@@ -948,7 +948,7 @@ export async function stackImages(srcs: (string | Blob)[], W = 1100): Promise<Bl
     g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
     let y = 0;
     imgs.forEach((im, k) => { g.drawImage(im, 0, y, W, hs[k]); y += hs[k] + 24; if (k < imgs.length - 1) { g.fillStyle = '#999'; g.fillRect(0, y - 13, W, 2); } });
-    return await new Promise<Blob>((r, rej) => c.toBlob((b) => (b ? r(b) : rej(new Error('no blob'))), 'image/jpeg', 0.85));
+    return await new Promise<Blob>((r, rej) => c.toBlob((b) => (b ? r(b) : rej(new Error('no blob'))), type, 0.85));
   } catch {
     if (own.length) return own[own.length - 1];
     throw new AIError('network', "Couldn't load the question's images. Check your connection and try again.");

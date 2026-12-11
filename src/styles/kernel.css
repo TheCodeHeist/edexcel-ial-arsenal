@@ -119,10 +119,7 @@
 .kx-follow{margin:0;font:500 11.5px/1.3 var(--f-mono);color:var(--muted)}
 .kx-handoff{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rim)}
 .kx-handoff .kx-fine{margin:0}
-.kx-handoff-row{display:flex;flex-wrap:wrap;gap:6px}
-.kx-chip{border:1px solid var(--rim);background:var(--raised);border-radius:999px;padding:6px 13px;cursor:pointer;font:600 12.5px var(--f-body);color:var(--ink)}
-.kx-chip:hover{border-color:var(--accent);color:var(--accent)}
-.kx-handoff-text{width:100%;box-sizing:border-box;border:1px solid var(--rim);border-radius:10px;background:var(--solid);color:var(--ink);font:12px/1.4 var(--f-mono);padding:8px;resize:vertical}
+.kx-handoff .kx-else{align-self:flex-start}
 .kx-tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
 .kx-tools li{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:500 11.5px/1.3 var(--f-mono)}
 .kx-tools li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
@@ -237,29 +234,21 @@
 .kx-else{position:relative;display:inline-flex;align-items:stretch}
 .kx-else .btn{padding:5px 8px;font-size:12.5px}
 .kx-else .btn.sm{padding:4px 7px}
-.kx-else-go{border-radius:999px 0 0 999px}
-.kx-else-more{border-radius:0 999px 999px 0;margin-left:-1px;padding-left:5px !important;padding-right:7px !important}
-.kx-else-go svg{width:14px;height:14px;fill:currentColor}
-.kx-else-more svg{width:12px;height:12px;color:var(--muted)}
-.kx-else.open .kx-else-more{border-color:var(--accent)}
-/* the plain-HTML copies carry every logo and show the default app's, from <html data-ask-app> */
-.kx-else.html .kx-else-logo{display:none}
-:root:not([data-ask-app]) .kx-else.html .kx-else-logo[data-app="claude"],
-:root[data-ask-app="claude"] .kx-else.html .kx-else-logo[data-app="claude"],
-:root[data-ask-app="chatgpt"] .kx-else.html .kx-else-logo[data-app="chatgpt"],
-:root[data-ask-app="gemini"] .kx-else.html .kx-else-logo[data-app="gemini"]{display:block}
-.kx-else-menu{display:none;position:fixed;top:0;left:8px;right:auto;bottom:auto;margin:0;z-index:90;width:214px;box-sizing:border-box;color:var(--ink);flex-direction:column;gap:2px;padding:6px;
+.kx-else-go{display:inline-flex;align-items:center;gap:6px}
+.kx-else-go svg{width:14px;height:14px;flex:none}
+/* the card under the button: what was copied, and the other ways to take it */
+.kx-else-card{display:none;position:fixed;top:0;left:8px;right:auto;bottom:auto;margin:0;z-index:90;width:min(320px,calc(100vw - 16px));box-sizing:border-box;
+  flex-direction:column;gap:8px;padding:10px 12px 12px;color:var(--ink);font-size:12.5px;line-height:1.4;text-align:left;
   border:1px solid var(--rim);border-radius:12px;background:var(--solid);box-shadow:0 14px 34px -10px var(--shadow)}
-.kx-else.open .kx-else-menu{display:flex}
-.kx-else-menu button{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;cursor:pointer;
-  font:600 13px var(--f-body);color:var(--ink);text-align:left}
-.kx-else-menu button:hover,.kx-else-menu button:focus-visible{background:var(--raised);color:var(--accent)}
-.kx-else-menu button svg{width:15px;height:15px;fill:currentColor;flex:none}
-.kx-else-menu small{padding:4px 10px 2px;font-size:11.5px;line-height:1.35;color:var(--muted)}
-.kx-else-note{position:fixed;top:0;left:8px;right:auto;bottom:auto;margin:0;z-index:89;width:max-content;max-width:min(260px,80vw);font-size:12px;line-height:1.35;
-  color:var(--ink);background:var(--solid);border:1px solid var(--rim);border-radius:10px;padding:6px 9px;box-shadow:0 10px 26px -10px var(--shadow)}
-.kx-else-note:empty{display:none}
-.kx-else.open .kx-else-note{display:none}
-.kx-app svg{width:13px;height:13px;fill:currentColor;vertical-align:-2px;margin-right:6px}
-.kx-chip svg{width:13px;height:13px;fill:currentColor;vertical-align:-2px;margin-right:6px}
+.kx-else-card.on{display:flex}
+.kx-cc-head{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.kx-cc-head b{flex:1}
+.kx-cc-logos{display:inline-flex;gap:5px;color:var(--muted)}
+.kx-cc-logos svg{width:13px;height:13px;fill:currentColor}
+.kx-cc-x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:0 2px;cursor:pointer}
+.kx-cc-x:hover{color:var(--accent)}
+.kx-cc-msg{margin:0;color:var(--ink)}
+.kx-cc-row{display:flex;flex-wrap:wrap;gap:6px}
+.kx-cc-row:empty{display:none}
+.kx-cc-text{width:100%;box-sizing:border-box;border:1px solid var(--rim);border-radius:10px;background:var(--raised);color:var(--ink);font:12px/1.4 var(--f-mono);padding:8px;resize:vertical}
 @media print{ .kx-fab,.kx-panel,.kx-scrim,.kx-ask,.kx-else{display:none !important} html.kx-open body{padding-right:0} }
