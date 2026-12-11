@@ -20,7 +20,7 @@ body:
     id: points
     attributes:
       label: Spec points
-      description: The spec point(s) it covers, separated by commas. They're on the subject's Topics page, and filled in if you came from a topic. For something that covers a whole unit, like a revision guide, give the unit code instead (WPH14, WCH15).
+      description: The spec point(s) it covers, separated by commas. They're on the subject's Topics page, and filled in if you came from a topic. Up to 6, or any number from one topic (a range like 1.1-1.12 works). For something that covers a whole unit, like a revision guide, give the unit code instead (WPH14, WCH15).
       placeholder: "106"
     validations:
       required: true

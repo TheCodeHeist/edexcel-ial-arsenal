@@ -154,6 +154,17 @@ def test_resource():
     rs = {r["id"]: r for r in json.loads((tmp / "registry/physics/resources.json").read_text())["resources"]}
     assert rs["r14"]["points"] == ["WPH14", "WPH15"]
     assert rs["r12"]["preview"] is True and "preview" not in rs["r13"] and "preview" not in rs["r9"]
+    # notes on a whole topic may list all its points, or give them as a range; more than 6 across topics may not
+    topic = sorted(json.loads((tmp / "registry/physics/topics.json").read_text())["units"][0]["groups"],
+                   key=lambda g: -len(g["points"]))[0]["points"]
+    first, last = topic[0]["id"], topic[-1]["id"]
+    assert len(topic) > 6
+    for pts in [", ".join(p["id"] for p in topic), f"{first}-{last}", f"{first} \u2013 {last}"]:
+        c = contribute.check("resource", body({**pdf, "Link": "https://example.org/topic.pdf", "Spec points": pts}))
+        assert c["ok"] and c["comment"].count("`") >= 2 * len(topic), (pts, c)
+    others = [p["id"] for p in topic[:6]] + ["WPH14"]
+    assert "at most 6" in contribute.check("resource", body({**pdf, "Spec points": ", ".join(others)}))["comment"]
+    assert not contribute.check("resource", body({**pdf, "Spec points": f"{last}-{first}"}))["ok"]   # backwards
     for k, v in [("Link", "javascript:alert(1)"), ("Start at", "soon"), ("Checks", "- [ ] no"), ("Subject", "geography")]:
         assert not contribute.check("resource", body({**fields, k: v, "Link": fields["Link"] + "x" if k != "Link" else v}))["ok"], k
 
