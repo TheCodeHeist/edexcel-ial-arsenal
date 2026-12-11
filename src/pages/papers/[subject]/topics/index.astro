@@ -35,6 +35,11 @@ const share = uniq.size ? Math.min(99, Math.round((100 * checked) / uniq.size)) 
     </div>
 
     <p class="credit-note panel">
+      Want a topical to print? In the <a href={`/papers/${s.id}/bank/`}>question bank</a>, choose your spec points, press
+      Search, then download the questions and their mark scheme as PDFs.
+    </p>
+
+    <p class="credit-note panel">
       Topics were suggested by an AI reader from each question and its mark scheme.{' '}
       {uniq.size > 0 && checked === uniq.size ? 'All of them have since been checked a second time, spec point by spec point,'
         : share > 0 ? `${share}% of them have since been checked a second time, spec point by spec point; the rest are being checked,`
