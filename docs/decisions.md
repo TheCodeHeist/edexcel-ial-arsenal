@@ -61,6 +61,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **PaperLords is the primary source but its robots.txt blocks AI agents**, so only the owner runs its scraper and
   downloader. PMT is fine for anyone. PaperLords sometimes links the wrong PDF, so every file is checked against
   its own cover (`verify.py`) before cutting.
+- **Current spec only; no old-spec papers** (owner, 2026-12-12, #40). Old-spec units (WPH01–06, WCH01–06,
+  C12/C34 and the rest) don't line up with today's spec points: some topics were dropped or moved and the units
+  are split differently. Mixed in, a search for a current spec point would turn up questions students won't be
+  examined on. Every question also goes through the full cut, read, review and tag pass, so adding about
+  2012–2018 would mean hundreds more papers. Students who want them are pointed to Physics & Maths Tutor.
 - **Missing data is a limitation, not a hunt.** If no mark scheme exists, record it (`notes.json`, shown with a
   "!") and move on. A paper with no mark scheme yet goes live on its question paper and stays out of mocks.
 - **Generated vs human-owned files.** `registry/<s>/papers/*.json` is rebuilt by the pipeline; anything a person or

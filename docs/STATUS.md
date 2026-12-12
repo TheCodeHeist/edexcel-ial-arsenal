@@ -25,7 +25,7 @@ repeat audit → (Physics/Chemistry) MCQ explanations. `pipeline/intake.py statu
 `WST02_2020_10` has no mark scheme anywhere (a recorded limitation, not a job). WCH12/13 June 2024 `_R` papers
 are QP-only and not cut.
 
-**Old spec** (WPH01–06, WCH01–06, C12/C34) is optional and low priority. Nobody plans to transcribe it.
+**Old spec** (WPH01–06, WCH01–06, C12/C34) is not planned (owner, 2026-12-12, #40). Why: [decisions.md](decisions.md#past-papers).
 
 ## Features
 
