@@ -67,6 +67,7 @@ let order = 0;
   title={`${p.unit} ${seriesName(p)}`}
   description={`Edexcel IAL ${s.name} ${p.unit} (${unit?.title}), ${seriesName(p)}: every question${ms ? ' with its mark scheme' : ' (mark scheme not published yet)'}.`}
   tab="papers"
+  resume={`${p.unit} ${seriesName(p)}`}
   status={{ label: `${p.unit} · ${seriesName(p)}`, hint: unit?.title ?? '' }}
   stats={[{ label: 'Marks', value: p.totalMarks }, { label: 'Time', value: `${p.durationMin} min` }, { label: 'Questions', value: p.questions.length || '–' }]}
 >
@@ -122,7 +123,7 @@ let order = 0;
 
   <ol class="questions">
     {p.questions.map((q) => (
-      <li class="qcard panel" id={`q${q.number}`} data-kinds={kindsOf(q).join(' ')}>
+      <li class="qcard panel" id={`q${q.number}`} data-resume-anchor={q.number} data-kinds={kindsOf(q).join(' ')}>
         <div class="qhead">
           <h3><a href={`#q${q.number}`}>Question {q.number}</a></h3>
           <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
@@ -156,7 +157,7 @@ let order = 0;
             {q.article && <ArticlePanel pages={q.article} number={q.number} />}
             {q.stem.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt="" />)}
             {q.parts.map((part, i) => (
-              <div class="part">
+              <div class="part" data-resume-anchor={part.label === String(q.number) ? undefined : part.label}>
                 {part.intro && part.intro.length > 0 && !sameIntro(part.intro, q.parts[i - 1]?.intro) &&
                   part.intro.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt="" />)}
                 {part.qp.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${part.label}`} />)}

@@ -5,7 +5,8 @@
    use:viewIn      the 0.3s view-switch crossfade when an element appears (skipped during the first-load rise-in).
    enter(el)       stagger an element's cards in after a filter change (the CSS reads --i on each child).
    bump(el)        the stat-pill bump when a value changes.
-   glint(sel)      a soft accent light follows a MOUSE pointer across matching glass cards. */
+   glint(sel)      a soft accent light follows a MOUSE pointer across matching glass cards.
+   reveal(sel)     elements below the fold rise in as they scroll into view, staggered within each batch. */
 
 import { isReducedMotion } from './perf';
 
@@ -69,4 +70,26 @@ export function glint(sel: string) {
     }, { passive: true });
   }
   glintSels.add(sel);
+}
+
+/* reveal: each matching element (present now) is hidden with .rv and gets .in the first time it enters the viewport.
+   Elements that scroll in together stagger by --rd. Only elements marked here are ever hidden, so cards a filter
+   redraws later (new nodes) just show. Skipped entirely under reduced motion, leaving everything visible. */
+export function reveal(sel: string) {
+  if (isReducedMotion() || !('IntersectionObserver' in window)) return;
+  const els = [...document.querySelectorAll<HTMLElement>(sel)];
+  const io = new IntersectionObserver((entries) => {
+    let k = 0;
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const el = e.target as HTMLElement;
+      const d = Math.min(k++, 8) * 55;
+      el.style.setProperty('--rd', `${d}ms`);
+      el.classList.add('in');
+      io.unobserve(el);
+      // once it has landed, hand the element back to its own transitions (a card's quick hover lift)
+      setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--rd'); }, d + 800);
+    }
+  }, { rootMargin: '0px 0px -6% 0px' });
+  for (const el of els) { el.classList.add('rv'); io.observe(el); }
 }

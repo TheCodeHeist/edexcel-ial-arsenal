@@ -8,7 +8,8 @@
   import SearchInput from './ui/SearchInput.svelte';
   import { enter } from '../lib/motion';
 
-  let { tools }: { tools: Tool[] } = $props();
+  // quietCount: show "n of N tools" only while a search or filter is on (the flat home page), not all the time.
+  let { tools, quietCount = false }: { tools: Tool[]; quietCount?: boolean } = $props();
   let q = $state('');
   let subject = $state<'all' | Tool['subject']>('all');
   let grid: HTMLElement;
@@ -30,7 +31,7 @@
 <div class="section-h">
   <div>
     <h2>Every tool</h2>
-    <p>{shown.length} of {tools.length} {tools.length === 1 ? 'tool' : 'tools'}{q ? ` matching “${q}”` : ''}</p>
+    <p hidden={quietCount && !q && subject === 'all'}>{shown.length} of {tools.length} {tools.length === 1 ? 'tool' : 'tools'}{q ? ` matching “${q}”` : ''}</p>
   </div>
   <div class="finder">
     <SearchInput bind:value={q} placeholder="Search tools, topics, units…" label="Search tools" oninput={redraw} />

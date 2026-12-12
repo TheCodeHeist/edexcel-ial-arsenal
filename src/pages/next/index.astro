@@ -1,0 +1,99 @@
+---
+/* The redesigned home page, the first view on the flat shell (Shell.astro). It lives at the hidden /next/ route
+   until the redesign replaces the live / page. Order, top to bottom: the masthead (in the shell),
+   the hero, the subjects, then every tool with search and a subject filter.
+   Each fact appears once: the subject cards are the only subject list and carry the counts, search lives in the
+   bar (the tool box only filters the grid), and the bar itself stays empty here until the wordmark scrolls away. */
+import Shell from '../../layouts/Shell.astro';
+import ToolFinder from '../../components/ToolFinder.svelte';
+import NowChip from '../../components/ui/NowChip.svelte';
+import { SUBJECTS } from '../../data/subjects';
+import { TOOLS, toolsFor } from '../../data/tools';
+import { papersFor } from '../../lib/papers/registry';
+
+const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
+const papers = Object.fromEntries(SUBJECTS.map((s) => [s.id, papersFor(s.id).length]));
+// Biology has past papers but no tools or maintainer yet, so its card goes to the papers and still asks for help.
+const bioPapers = papersFor('biology').length;
+// The hero's first button goes to the subject with the most tools.
+const lead = [...SUBJECTS].sort((a, b) => toolsFor(b.id).length - toolsFor(a.id).length)[0];
+// Each subject's tile shows one symbol from the subject itself.
+const glyph = { chemistry: 'Cr', physics: 'λ', maths: '∫' } as const;
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+---
+<Shell
+  description="Interactive simulations, drills and references for Edexcel International A Level Chemistry, Physics and Maths. By students, for students."
+  tab="home"
+  masthead
+>
+  <NowChip slot="bar" client:load />
+  <section class="hero" aria-labelledby="hero-h">
+    <NowChip cls="on-phone" client:load />
+    <h2 id="hero-h">Revise by <span class="nw"><span class="doing">doing<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C42 4 98 2.5 197 6.5" /></svg></span>,</span> not rereading.</h2>
+    <p class="lede">Interactive simulations, drills and references, built around your exam specification.</p>
+    <div class="ctas">
+      <a class="btn big primary" href={`/${lead.id}/`}>Start with {lead.name}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+      <a class="btn big" href="/papers/">Start solving</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="subjects-h">
+    <div class="sec-h">
+      <h2 id="subjects-h">Subjects</h2>
+      <p>Every unit, from the 2018 specifications.</p>
+    </div>
+    <div class="subjects">
+      {SUBJECTS.map((s, i) => { const n = toolsFor(s.id).length; return (
+        <a class="subject" href={`/${s.id}/`} style={`--hue:var(${s.hue});--i:${i + 1}`}>
+          <span class="glyph" aria-hidden="true">{glyph[s.id]}</span>
+          <h3>{s.name}</h3>
+          <p>{s.blurb}</p>
+          <span class="count">{plural(n, 'tool')} · {papers[s.id] ? `${papers[s.id]} past papers` : plural(s.units.length, 'unit')}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      ); })}
+      <div class="subject wanted" style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
+        <span class="glyph" aria-hidden="true">Bi</span>
+        <h3>Biology</h3>
+        {bioPapers ? (
+          <>
+            <p>Past papers only for now. Took Biology? Help build its tools in the open-source project.</p>
+            <span class="count">{bioPapers} past papers</span>
+            <span class="go-row"><a class="go" href="/papers/biology/">Open papers <span aria-hidden="true">→</span></a><a class="go soft" href={`${REPO}/issues/18`}>Help build it <span aria-hidden="true">↗</span></a></span>
+          </>
+        ) : (
+          <>
+            <p>Its past papers are on the way: we're splitting them into questions and checking them now. Took Biology and want to help?</p>
+            <span class="count">Coming soon</span>
+            <span class="go-row"><a class="go" href={`${REPO}/issues/18`}>Follow it on GitHub <span aria-hidden="true">↗</span></a></span>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="all-tools" aria-label="Every tool">
+    <ToolFinder client:load tools={TOOLS} quietCount />
+  </section>
+</Shell>
+
+<script>
+  /* below the fold, the section headings, subject cards and tool cards rise in as they scroll into view */
+  import { reveal } from '../../lib/motion';
+  reveal('.sec-h, #all-tools .section-h, .subject, #all-tools .card');
+</script>
+
+<style>
+  /* keeps the comma on the same line as "doing" */
+  .nw{white-space:nowrap}
+  /* the hand-drawn line under "doing" draws itself in once, after the headline has risen */
+  .doing{position:relative;display:inline-block;color:var(--accent);font-style:italic;padding-right:.06em}
+  .doing svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.22em;overflow:visible}
+  .doing path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;vector-effect:non-scaling-stroke;
+    stroke-dasharray:240;stroke-dashoffset:240;animation:doing-draw 1s var(--ease-out) .8s forwards;opacity:.55}
+  @keyframes doing-draw{to{stroke-dashoffset:0}}
+  :global(:root[data-motion="reduced"]) .doing path{animation:none;stroke-dashoffset:0}
+  @media (prefers-reduced-motion: reduce){ .doing path{animation:none;stroke-dashoffset:0} }
+</style>

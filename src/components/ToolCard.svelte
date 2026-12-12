@@ -9,9 +9,9 @@
   const unitLabel = $derived(unitNs.length === 1 ? `Unit ${unitNs[0]}` : `Units ${unitNs.slice(0, -1).join(', ')} & ${unitNs.at(-1)}`);
 </script>
 
-<a class="card glass" href={tool.href} style="--hue: var({subject.hue}); --i: {i}">
+<a class="card glass" href={tool.href} data-kind={tool.kind.toLowerCase()} style="--hue: var({subject.hue}); --i: {i}">
   <div class="art"><Art name={tool.art} /></div>
-  <div class="kind"><span>{tool.kind}</span><small>{subject.name} · {unitLabel}</small></div>
+  <div class="kind"><span>{tool.kind}</span><small><span class="subj">{subject.name} · </span>{unitLabel}</small></div>
   <h3>{tool.title}</h3>
   <p>{tool.blurb}</p>
   <div class="meta">
