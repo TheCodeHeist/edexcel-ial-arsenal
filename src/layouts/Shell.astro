@@ -11,8 +11,9 @@
    out of search engines with noindex), so the live site is untouched. PREVIEW is where "home" points until then;
    the other tabs go to the live pages until their own redesign lands under /next/ too.
 
-   masthead: the home page shows the big centred wordmark under the bar (its subject cards do the job of the subject
-   pills, so it has none); other views get the small brand in the bar instead. */
+   masthead: the home page shows the big centred wordmark under the bar, and its bar holds the page's own chip
+   (the "bar" slot); its subject cards do the subject pills' job. Every other view gets the small brand and the
+   subject pills in the bar instead, in the same spot. */
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import '../styles/global.css';
@@ -30,11 +31,10 @@ interface Props {
   title?: string;
   description: string;
   tab?: 'home' | 'papers' | SubjectId;
-  status?: { label: string; hint: string };   // the bar's left text; the home page has none
   stats?: Stat[];
   masthead?: boolean;
 }
-const { title, description, tab, status, stats = [], masthead = false } = Astro.props;
+const { title, description, tab, stats = [], masthead = false } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
@@ -90,9 +90,18 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     <header class="bar">
       <a class="bar-brand" href={PREVIEW} aria-label="Edexcel IAL Arsenal, home">
         <img src="/brand/ial-arsenal-logo-colorful.svg" width="24" height="24" alt="" />
-        <span><span class="d">E</span>dexcel IAL Arsenal</span>
+        <span class="bar-word"><span class="d">E</span>dexcel IAL Arsenal</span>
       </a>
-      {status && <p class="bar-crumb"><b>{status.label}</b><span> · {status.hint}</span></p>}
+      {!masthead && (
+        <nav class="tabs bar-nav" aria-label="Subjects">
+          {tabs.map((t) => (
+            <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
+              {tab === t.id && <span class="ind" aria-hidden="true"></span>}
+              <span class="lg">{t.name}</span><span class="sm">{t.short}</span>
+            </a>
+          ))}
+        </nav>
+      )}
       <div class="bar-l"><slot name="bar" /></div>
       <div class="bar-r">
         {stats.length > 0 && <div class="bar-stats">{stats.map((s) => <span class="stat"><small>{s.label}</small><b>{s.value}</b></span>)}</div>}

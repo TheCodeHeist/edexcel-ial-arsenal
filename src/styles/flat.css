@@ -72,7 +72,7 @@
 .flat .contrib-banner .cb-close{width:24px;height:24px;font-size:11px;color:color-mix(in srgb,var(--ink) 55%,transparent)}
 .flat .contrib-banner .cb-close:hover{background:var(--wash)}
 
-/* ---------- the bar (status line + tools), sticky at the top of the canvas ---------- */
+/* ---------- the bar (brand, subject pills or the page's chip, tools), sticky at the top of the canvas ---------- */
 .flat .bar{--ctl:34px;position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;min-height:58px;padding:10px clamp(14px,2vw,22px);isolation:isolate}
 /* the fill sits on ::before: a backdrop-filter on .bar itself would trap the fixed modals inside it */
 .flat .bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;
@@ -84,10 +84,9 @@
 .flat .bar-brand img{width:24px;height:24px}
 .flat:not(.has-masthead) .bar-brand{display:inline-flex}
 .flat.has-masthead.past-mast .bar-brand{display:inline-flex;animation:rise .35s var(--ease-out)}
-.flat.has-masthead.past-mast .bar-crumb{display:none}
-.flat .bar-crumb{flex:1;min-width:0;margin:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.flat .bar-crumb b{color:var(--ink);font-weight:600}
-.flat:not(.has-masthead) .bar-brand+.bar-crumb{border-left:1px solid var(--hair);padding-left:14px}
+.flat .bar-nav{--ctl:34px;flex:none;gap:2px;padding:2px}
+.flat .bar-nav>a{padding:0 12px;font-size:12.5px;font-weight:600}
+.flat .bar-brand+.bar-nav{margin-left:4px}
 .flat .bar-r{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
 .flat .bar-stats{display:flex;gap:6px;margin-right:6px}
 .flat .stat{background:var(--card);border-color:var(--hair);box-shadow:none;padding:6px 10px;height:var(--ctl);align-items:center}
@@ -275,9 +274,17 @@
 }
 
 /* ---------- narrower screens ---------- */
-@media (max-width:1180px){ .flat .bar-stats{display:none} }
+/* As the bar narrows, things give way in this order, so the Continue chip's title and the pills stay readable:
+   stats, the chip's CONTINUE/NEW label, the palette name, the search shortcut and the subject names (short
+   ones instead), then the brand's wordmark (the logo stays), the chip's meta and arrow. */
+@media (max-width:1180px){ .flat .bar-stats{display:none} .flat .now-l{display:none} }
+@media (max-width:1040px){ .flat .bar .cmd-trigger::after{display:none} .flat .bar .perf-btn.cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
+  .flat .bar-nav .lg{display:none} .flat .bar-nav .sm{display:inline} }
+@media (max-width:900px){ .flat .bar-word{display:none} .flat .now-go{display:none} }
+@media (max-width:720px){ .flat .now-m{display:none} }
+.flat .now-t{min-width:6ch}
 @media (max-width:1080px){ .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:860px){ .flat .pal-name{display:none} .flat .pal-pill{padding:0 10px} }
+@media (max-width:1100px){ .flat .pal-name{display:none} .flat .pal-pill{padding:0 10px} }
 
 /* ---------- phone: the canvas goes edge to edge and becomes the app ---------- */
 :root[data-ui="flat"][data-surface="phone"]{--gap:0px}
@@ -288,7 +295,7 @@
 :root[data-surface="phone"][data-contrib-banner="off"] .flat .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
 :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
-:root[data-surface="phone"] .flat .bar-crumb,
+:root[data-surface="phone"] .flat .bar-nav,
 :root[data-surface="phone"] .flat .pal-pill,
 :root[data-surface="phone"] .flat .bar .mode-seg{display:none}
 :root[data-surface="phone"] .flat .bar .perf-wrap>.perf-btn{display:inline-flex}
