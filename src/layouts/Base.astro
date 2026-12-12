@@ -18,8 +18,9 @@ interface Props {
   tab?: 'home' | 'papers' | SubjectId;
   status: { label: string; hint: string };
   stats?: Stat[];
+  resume?: string;          // a page worth coming back to (a past paper): its name for the home page's "Continue" chip
 }
-const { title, description, tab, status, stats = [] } = Astro.props;
+const { title, description, tab, status, stats = [], resume } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const onContribute = Astro.url.pathname.startsWith('/contribute');
 const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/' }, ...SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `/${s.id}/` })),
@@ -55,7 +56,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <script is:inline set:html={boot}></script>
 </head>
-<body>
+<body data-resume-title={resume}>
   <a class="skip" href="#content">Skip to content</a>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   {!onContribute && (
@@ -121,7 +122,10 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <script>
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
+    import { trackResume } from '../lib/resume';
     initSurface();
+    /* past papers: remember the exact question and scroll position (src/lib/resume.ts) */
+    if (document.body.dataset.resumeTitle) trackResume({ title: document.body.dataset.resumeTitle });
     /* the "help improve the site" banner: hidden for good on this device once closed */
     document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
       const root = document.documentElement, el = document.querySelector<HTMLElement>('.contrib-banner')!;

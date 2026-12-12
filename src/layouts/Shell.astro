@@ -1,0 +1,188 @@
+---
+/* The flat app shell (the 2026-12 redesign). The page sits on one flat "canvas" that floats a few pixels inside a
+   tinted frame, like a browser window's web view, instead of glass panels over a glow. Views move onto it one at a
+   time; until they all have, the other pages keep Base.astro, so the two layouts share their head on purpose and
+   Base can be deleted once the last view has moved.
+
+   Everything the shell adds is scoped to <html data-ui="flat"> (src/styles/flat.css), so the shared components
+   (search, settings, booklet, Kernel) keep working on both layouts and only change how they look here.
+
+   While the redesign is in progress the new views live under the hidden /next/ route (not linked anywhere, kept
+   out of search engines with noindex), so the live site is untouched. PREVIEW is where "home" points until then;
+   the other tabs go to the live pages until their own redesign lands under /next/ too.
+
+   masthead: the home page shows the big centred wordmark under the bar, and its bar holds the page's own chip
+   (the "bar" slot); its subject cards do the subject pills' job. Every other view gets the small brand and the
+   subject pills in the bar instead, in the same spot. */
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
+import '../styles/global.css';
+import '../styles/flat.css';
+import ThemePicker from '../components/ui/ThemePicker.svelte';
+import PerfPicker from '../components/ui/PerfPicker.svelte';
+import PalettePill from '../components/ui/PalettePill.svelte';
+import Kernel from '../components/kernel/Kernel.svelte';
+import CommandPalette from '../components/ui/CommandPalette.svelte';
+import DataBooklet from '../components/ui/DataBooklet.svelte';
+import { SUBJECTS, type SubjectId } from '../data/subjects';
+
+export interface Stat { label: string; value: string | number }
+interface Props {
+  title?: string;
+  description: string;
+  tab?: 'home' | 'papers' | SubjectId;
+  stats?: Stat[];
+  masthead?: boolean;
+}
+const { title, description, tab, stats = [], masthead = false } = Astro.props;
+const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
+const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
+const PREVIEW = '/next/';
+const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW }, ...SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `/${s.id}/` })),
+  { id: 'papers', name: 'Past papers', short: 'Papers', href: '/papers/' }];
+// The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
+import boot from '../scripts/boot-site.js?raw';
+import { scriptHash } from '../lib/cspInline';
+Astro.csp?.insertScriptHash(await scriptHash(boot));
+---
+<!doctype html>
+<html lang="en-GB" data-ui="flat">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo-colorful.png', Astro.site)} />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo-colorful.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#eff1f5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IAL Arsenal" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
+  <script is:inline set:html={boot}></script>
+</head>
+<body class:list={['flat', { 'has-masthead': masthead }]}>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="frame" aria-hidden="true"></div>
+
+  <aside class="contrib-banner" aria-label="Help improve the site">
+    <div class="cb-in">
+      <p><b><span class="cb-long">Spotted a mistake, or know a great video for a topic?</span><span class="cb-short">Spotted a mistake?</span></b> <span class="cb-more">Suggest it on GitHub. No coding needed.</span></p>
+      <a class="cb-link" href="/contribute/">How to help <span aria-hidden="true">→</span></a>
+      <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
+    </div>
+  </aside>
+
+  <div class="canvas">
+    <div class="bloom" aria-hidden="true"><i></i><i></i></div>
+
+    <header class="bar">
+      <a class="bar-brand" href={PREVIEW} aria-label="Edexcel IAL Arsenal, home">
+        <img src="/brand/ial-arsenal-logo-colorful.svg" width="24" height="24" alt="" />
+        <span class="bar-word"><span class="d">E</span>dexcel IAL Arsenal</span>
+      </a>
+      {!masthead && (
+        <nav class="tabs bar-nav" aria-label="Subjects">
+          {tabs.map((t) => (
+            <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
+              {tab === t.id && <span class="ind" aria-hidden="true"></span>}
+              <span class="lg">{t.name}</span><span class="sm">{t.short}</span>
+            </a>
+          ))}
+        </nav>
+      )}
+      <div class="bar-l"><slot name="bar" /></div>
+      <div class="bar-r">
+        {stats.length > 0 && <div class="bar-stats">{stats.map((s) => <span class="stat"><small>{s.label}</small><b>{s.value}</b></span>)}</div>}
+        <PalettePill client:load />
+        <CommandPalette client:load />
+        <DataBooklet client:load />
+        <ThemePicker client:load />
+        <PerfPicker client:load />
+      </div>
+    </header>
+
+    {masthead && (
+      <div class="masthead">
+        <h1 class="wordmark"><span class="d">E</span>dexcel IAL Arsenal</h1>
+        <p class="tagline">International A Level · Free · Open source · By students</p>
+      </div>
+    )}
+
+    <main id="content" class="sheet-in">
+      <slot />
+    </main>
+
+    <footer class="foot sheet-in">
+      <div class="foot-top">
+        <div>
+          <p class="foot-mark"><span class="d">E</span>dexcel IAL Arsenal</p>
+          <p class="foot-by">Made by <a href="https://github.com/TheCodeHeist">Md Riyasat Hossain</a></p>
+        </div>
+        <nav aria-label="Site"><a href="/about/">About</a><a href="/contribute/">Contribute</a><a href={REPO}>GitHub <span aria-hidden="true">↗</span></a></nav>
+      </div>
+      <p class="foot-legal">By students, for students · Open source · Not affiliated with Pearson Edexcel</p>
+    </footer>
+  </div>
+
+  <nav class="app-tabbar" aria-label="App navigation">
+    {tabs.map((t) => (
+      <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
+        <span class="app-tab-i" aria-hidden="true">
+          {t.id === 'home' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>}
+          {t.id === 'chemistry' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>}
+          {t.id === 'physics' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/></svg>}
+          {t.id === 'maths' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M5 19V5"/><path d="M6 16c2.5-8 5.5-8 8 0s4.5 1 5-6"/></svg>}
+          {t.id === 'papers' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>}
+        </span>
+        <span class="app-tab-l">{t.short}</span>
+      </a>
+    ))}
+  </nav>
+  <Kernel client:load />
+  <script>
+    import { glint } from '../lib/motion';
+    import { initSurface } from '../lib/surface';
+    initSurface();
+    const root = document.documentElement;
+    /* the search button's shortcut badge reads ⌘K on Apple devices and Ctrl K elsewhere */
+    if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.setAttribute('data-os', 'mac');
+    /* the "help improve the site" ribbon: hidden for good on this device once closed */
+    document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
+      const el = document.querySelector<HTMLElement>('.contrib-banner')!;
+      try { localStorage.setItem('arsenal-contrib-banner', 'false'); } catch {}
+      const hide = () => root.setAttribute('data-contrib-banner', 'off');
+      if (root.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return hide();
+      el.style.overflow = 'hidden';
+      el.animate([{ height: `${el.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0, paddingBlock: '0px' }],
+        { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(hide, hide);
+    });
+    /* On the home page the bar starts without the brand (the big wordmark is right below it) and slides the small
+       brand in once the wordmark has scrolled away. */
+    const mast = document.querySelector('.masthead .wordmark');
+    if (mast && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => document.body.classList.toggle('past-mast', !e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' }).observe(mast);
+    }
+    /* the bar gets a hairline once the page has scrolled under it */
+    const bar = document.querySelector('.bar')!;
+    const onScroll = () => bar.classList.toggle('stuck', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    glint('.card,.subject');
+    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  </script>
+  <!-- At the end of <body>, not in <head>: see the same note in Base.astro. -->
+  <Analytics />
+  <SpeedInsights />
+</body>
+</html>

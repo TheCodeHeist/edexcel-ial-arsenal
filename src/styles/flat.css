@@ -1,0 +1,329 @@
+/* Flat design layer (the 2026-12 redesign), loaded by Shell.astro after global.css and scoped to
+   <html data-ui="flat">, so pages still on Base.astro keep Liquid Glass until their turn.
+
+   The idea: one flat, calm canvas that floats inside a softly tinted frame, like a browser's web view sitting in its
+   window. Colour lives in the frame and in a faint bloom at the top of the canvas, never in translucent glass, so it
+   looks the same in every palette and both modes. Surfaces are solid; depth comes from a 1px hairline and the odd
+   soft shadow on things that float (popovers, modals). Every colour is still a palette token or a color-mix of one. */
+
+:root[data-ui="flat"]{
+  --canvas:color-mix(in srgb,var(--surf) 45%,var(--bg));
+  --card:var(--surf);
+  --card-hover:color-mix(in srgb,var(--hue,var(--accent)) 4%,var(--card));
+  --hair:color-mix(in srgb,var(--ink) 10%,transparent);
+  --hair-2:color-mix(in srgb,var(--ink) 17%,transparent);
+  --wash:color-mix(in srgb,var(--ink) 5%,transparent);
+  --frame:color-mix(in srgb,var(--accent) 18%,var(--bg));
+  --gap:10px;
+  --r-canvas:18px;
+  /* the shared components read these, so overriding them here flattens them without touching their files */
+  --panel:var(--card); --raised:var(--card); --solid:var(--card); --rim:var(--hair); --sheen:transparent; --hl:transparent;
+}
+:root[data-ui="flat"][data-mode="dark"]{
+  --canvas:var(--bg);
+  --card:color-mix(in srgb,var(--surf) 55%,var(--bg));
+  --hair:color-mix(in srgb,var(--ink) 11%,transparent);
+  --frame:color-mix(in srgb,var(--accent) 14%,color-mix(in srgb,var(--bg) 78%,black));
+}
+@supports (corner-shape: squircle){ :root[data-ui="flat"]{ --r-canvas:28px } .flat .canvas{corner-shape:squircle} }
+
+/* ---------- the window: frame + canvas ---------- */
+.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.55}
+.flat .frame{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(55% 60% at 0% 0%,color-mix(in srgb,var(--b1) 42%,transparent),transparent 72%),
+    radial-gradient(45% 55% at 100% 0%,color-mix(in srgb,var(--b2) 34%,transparent),transparent 72%),
+    radial-gradient(60% 50% at 100% 100%,color-mix(in srgb,var(--b3) 30%,transparent),transparent 72%),
+    radial-gradient(50% 50% at 0% 100%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 72%)}
+/* a whisper of grain, so the gradients read as a material rather than a screen fill */
+.flat .frame::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-aurora="off"] .flat .frame::after{display:none}
+
+.flat .canvas{position:relative;z-index:1;display:flex;flex-direction:column;min-height:calc(100dvh - var(--gap) * 2);
+  background:var(--canvas);border:1px solid var(--hair);border-radius:var(--r-canvas);overflow:clip;
+  box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
+:root[data-contrib-banner="off"] .flat{padding-top:var(--gap)}
+/* A modal or the settings popover opened from inside the canvas must sit above the tab bar and the Kernel button. */
+.flat .canvas:has(.modal-bg,.perf-pop,.app-sheet){z-index:120}
+.flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
+.flat main{flex:1}
+
+/* the bloom: a soft wash of two palette hues behind the top of the canvas, fading out downwards */
+.flat .bloom{position:absolute;inset:0 0 auto;height:min(820px,110vh);pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.flat .bloom i{position:absolute;width:62%;aspect-ratio:1.3;border-radius:50%}
+.flat .bloom i:nth-child(1){left:-14%;top:-30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b1) 40%,transparent),transparent);animation:bloom 26s ease-in-out infinite alternate}
+.flat .bloom i:nth-child(2){right:-16%;top:-6%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b2) 32%,transparent),transparent);animation:bloom 32s ease-in-out -9s infinite alternate-reverse}
+@keyframes bloom{to{transform:translate(5%,6%) scale(1.08)}}
+:root[data-aurora="off"] .flat .bloom i,:root[data-motion="reduced"] .flat .bloom i{animation:none}
+@media (prefers-reduced-motion: reduce){ .flat .bloom i{animation:none} }
+
+/* ---------- ribbon (the contribute banner, sitting on the frame) ---------- */
+.flat .contrib-banner{margin:0;padding:7px 8px;background:none;border:0;box-shadow:none;font-size:12.5px;color:var(--ink)}
+.flat .cb-in{justify-content:center;gap:10px;max-width:none}
+.flat .cb-in p{flex:0 1 auto;text-align:center}
+.flat .contrib-banner .cb-more{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.flat .cb-short{display:none}
+:root[data-surface="phone"] .flat .cb-long{display:none}
+:root[data-surface="phone"] .flat .cb-short{display:inline}
+.flat .contrib-banner .cb-link{text-decoration:none}
+.flat .contrib-banner .cb-link:hover{text-decoration:underline}
+.flat .contrib-banner .cb-close{width:24px;height:24px;font-size:11px;color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.flat .contrib-banner .cb-close:hover{background:var(--wash)}
+
+/* ---------- the bar (brand, subject pills or the page's chip, tools), sticky at the top of the canvas ---------- */
+.flat .bar{--ctl:34px;position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;min-height:58px;padding:10px clamp(14px,2vw,22px);isolation:isolate}
+/* the fill sits on ::before: a backdrop-filter on .bar itself would trap the fixed modals inside it */
+.flat .bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:color-mix(in srgb,var(--canvas) 82%,transparent);border-bottom:1px solid var(--hair);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.flat .bar.stuck::before{opacity:1}
+.flat .bar:has(.modal-bg,.perf-pop,.app-sheet){z-index:120}
+.flat .bar-brand{display:none;align-items:center;gap:8px;flex:none;color:var(--ink);text-decoration:none;font:700 16px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+.flat .bar-brand img{width:24px;height:24px}
+.flat:not(.has-masthead) .bar-brand{display:inline-flex}
+.flat.has-masthead.past-mast .bar-brand{display:inline-flex;animation:rise .35s var(--ease-out)}
+.flat .bar-nav{--ctl:34px;flex:none;gap:2px;padding:2px}
+.flat .bar-nav>a{padding:0 12px;font-size:12.5px;font-weight:600}
+.flat .bar-brand+.bar-nav{margin-left:4px}
+.flat .bar-r{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.flat .bar-stats{display:flex;gap:6px;margin-right:6px}
+.flat .stat{background:var(--card);border-color:var(--hair);box-shadow:none;padding:6px 10px;height:var(--ctl);align-items:center}
+.flat .stat small{font-size:10px}
+.flat .stat b{font-size:12.5px}
+/* the bar's left slot (the home page's Continue / New chip, NowChip.svelte) */
+.flat .bar-l{display:flex;min-width:0}
+.flat .bar-l:empty{display:none}
+.flat .now-chip{display:inline-flex;align-items:center;gap:8px;min-width:0;height:34px;padding:0 12px 0 5px;border:1px solid var(--hair);border-radius:999px;
+  background:var(--card);color:var(--ink);text-decoration:none;font-size:13px;white-space:nowrap;animation:rise .4s var(--ease-out);
+  transition:border-color .2s,background-color .2s}
+.flat .now-chip:hover{border-color:var(--hair-2);background:var(--card-hover)}
+.flat .now-i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.flat .now-chip[data-kind="new"] .now-i{background:color-mix(in srgb,var(--amph) 16%,transparent);color:var(--amph)}
+.flat .now-i svg{width:13px;height:13px}
+.flat .now-l{font:600 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .now-t{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.flat .now-m{color:var(--muted);font-variant-numeric:tabular-nums}
+.flat .now-m::before{content:"·";margin-right:8px}
+.flat .now-go{color:var(--muted);transition:transform .25s var(--spring),color .2s}
+.flat .now-chip:hover .now-go{transform:translateX(3px);color:var(--accent)}
+.flat .now-chip.on-phone{display:none}
+:root[data-motion="reduced"] .flat .now-chip{animation:none}
+@media (prefers-reduced-motion: reduce){ .flat .now-chip{animation:none} }
+:root[data-surface="phone"] .flat .bar-l{display:none}
+:root[data-surface="phone"] .flat .now-chip.on-phone{display:inline-flex;max-width:100%;margin-bottom:18px}
+/* search is the bar's widest tool: icon plus its keyboard shortcut (data-os="mac" is set by Shell's script) */
+.flat .bar .perf-btn.cmd-trigger{width:auto;gap:8px;padding:0 6px 0 10px;border:1px solid var(--hair);background:var(--card)}
+.flat .bar .cmd-trigger::after{content:"Ctrl K";padding:3px 6px;border-radius:6px;background:var(--wash);font:600 10.5px/1 var(--f-mono);color:var(--muted)}
+:root[data-os="mac"] .flat .bar .cmd-trigger::after{content:"⌘K"}
+:root[data-surface="phone"] .flat .bar .cmd-trigger,:root[data-surface="tablet"] .flat .bar .cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
+:root[data-surface="phone"] .flat .bar .cmd-trigger::after,:root[data-surface="tablet"] .flat .bar .cmd-trigger::after{display:none}
+/* the palette pill opens Settings, so the gear button itself stays out of the way on wide screens */
+.flat .bar .perf-wrap>.perf-btn{display:none}
+.flat .pal-pill{display:inline-flex;align-items:center;gap:8px;height:var(--ctl);padding:0 12px 0 10px;border:1px solid var(--hair);border-radius:999px;
+  background:var(--card);color:var(--ink);font:500 13px/1 var(--f-body);cursor:pointer;white-space:nowrap;transition:border-color .2s,background-color .2s}
+.flat .pal-pill:hover{border-color:var(--hair-2);background:var(--card-hover)}
+.flat .pal-dots{display:inline-flex}
+.flat .pal-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--card);margin-left:-3px}
+.flat .pal-dots i:first-child{margin-left:0}
+.flat .pal-dots i:nth-child(1){background:var(--ligand)}
+.flat .pal-dots i:nth-child(2){background:var(--accent)}
+.flat .pal-dots i:nth-child(3){background:var(--acidbase)}
+.flat .pal-dots i:nth-child(4){background:var(--amph)}
+.flat .bar .perf-btn,.flat .bar .seg{background:transparent;border-color:transparent}
+.flat .bar .perf-btn:hover{background:var(--wash)}
+.flat .bar .seg{padding:2px;border:1px solid var(--hair);background:var(--card)}
+.flat .bar .seg button{padding:5px 9px}
+.flat .bar .seg svg{width:15px;height:15px;display:block}
+
+/* ---------- shared components, flattened ---------- */
+.flat :is(.glass,.panel,.tabs,.seg,.theme-btn,.perf-btn,.search,.flow,.at,.rx,.ask){
+  -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border-color:var(--hair);box-shadow:none}
+.flat :is(.perf-pop,.theme-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border:1px solid var(--hair);
+  box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
+.flat .modal-bg{background:color-mix(in srgb,var(--bg) 40%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.flat .seg>.ind{box-shadow:none}
+.flat .tabs>a>.ind,.flat .tabs>.ind{box-shadow:none}
+.flat .btn{background:var(--card);border-color:var(--hair);box-shadow:none;transition:border-color .2s,background-color .2s,transform .2s var(--spring)}
+.flat .btn:hover:not(:disabled){border-color:var(--hair-2);background:var(--card-hover)}
+.flat .btn.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.flat .btn.primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink));border-color:transparent}
+.flat .btn:active{transform:scale(.97)}
+.flat .btn.primary svg{transition:transform .25s var(--spring)}
+.flat .btn.primary:hover svg{transform:translateX(3px)}
+.flat .chip{background:transparent;border:1px solid var(--hair);font-size:10.5px;padding:4px 7px;color:var(--muted)}
+.flat .search{height:40px;border-color:var(--hair);transition:border-color .2s,box-shadow .2s}
+.flat .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+/* the spotlight that follows the mouse takes the card's own subject colour */
+.flat .glint::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--hue,var(--accent)) 9%,transparent),transparent 70%)}
+
+/* ---------- masthead (home) ---------- */
+.flat .masthead{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 16px 0}
+.flat .wordmark{font-size:clamp(28px,2.6vw,36px);line-height:1.1;letter-spacing:-.015em}
+.flat .tagline{margin:12px 0 0;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:600 10.5px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.flat .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,7vh,72px) 0 clamp(36px,6vh,64px)}
+.flat .hero h2{font-size:clamp(40px,6.2vw,80px);line-height:1.02;letter-spacing:-.025em;max-width:18ch}
+.flat .hero .lede{margin:22px 0 0;max-width:56ch;font-size:clamp(15.5px,1.4vw,18px);color:var(--muted)}
+.flat .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.flat .ctas .btn.big{--ctl:46px;padding:0 20px;font-weight:600}
+
+/* ---------- sections ---------- */
+.flat .sec{margin-top:clamp(28px,5vh,56px)}
+.flat .sec-h{margin-bottom:20px}
+.flat .sec-h h2,.flat #all-tools h2{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.015em}
+.flat .sec-h>p:last-child,.flat .section-h p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+
+/* subject cards */
+.flat .subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flat .subject{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:20px;border-radius:var(--r-lg);
+  background:var(--card);border:1px solid var(--hair);color:var(--ink);text-decoration:none;
+  transition:transform .3s var(--spring),border-color .25s,background-color .25s}
+.flat .subject .glyph{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r-md);margin-bottom:18px;
+  background:color-mix(in srgb,var(--hue) 13%,transparent);color:var(--hue);font:700 18px/1 var(--f-display)}
+@supports (corner-shape: squircle){ .flat .subject,.flat .subject .glyph,.flat .card{corner-shape:squircle} }
+.flat .subject h3{font-size:24px}
+.flat .subject p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);flex:1}
+.flat .subject .count{align-self:stretch;margin-top:18px;padding-top:14px;border-top:1px solid var(--hair);font:600 10.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.flat .subject .go{margin-top:12px;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
+.flat .subject .go>span{display:inline-block;transition:transform .25s var(--spring)}
+/* the whole card is the link, so its only cue is an arrow in the corner that slides in on hover */
+.flat .subject .arrow{position:absolute;top:20px;right:20px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  color:var(--hue);background:color-mix(in srgb,var(--hue) 12%,transparent);font-size:15px;opacity:0;transform:translateX(-6px);
+  transition:opacity .25s,transform .3s var(--spring)}
+.flat .subject:focus-visible .arrow{opacity:1;transform:none}
+@media (hover:none){ .flat .subject .arrow{opacity:.85;transform:none} }
+.flat .go-row{display:flex;flex-wrap:wrap;gap:4px 16px}
+.flat .go.soft{color:var(--muted)}
+.flat .go.soft:hover{color:var(--ink)}
+.flat .subject.wanted{background:transparent;border:1.5px dashed var(--hair-2)}
+@media (hover:hover){
+  .flat .subject:not(.wanted):hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)}
+  .flat .subject .go:hover>span{transform:translateX(4px)}
+  .flat .subject:hover .arrow{opacity:1;transform:none}
+}
+
+/* ---------- every tool ---------- */
+.flat #all-tools .section-h{align-items:end;margin-bottom:20px}
+.flat #all-tools .finder{gap:8px}
+.flat #all-tools .finder .search{flex:1 1 240px;max-width:300px}
+.flat #all-tools .seg{height:40px;align-items:center}
+.flat #all-tools .seg button{padding:7px 14px}
+.flat .tools{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
+.flat .card{position:relative;gap:0;padding:18px;border-radius:var(--r-lg);transition:transform .3s var(--spring),border-color .25s,background-color .25s}
+/* the card art stays on the subject pages; the home grid is an index, so it stays text-only and dense */
+.flat .tools .card .art{display:none}
+.flat .card .kind{flex-direction:column;align-items:flex-start;gap:12px;margin:0 0 10px}
+.flat .card .kind span{--k:var(--accent);padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--k) 13%,transparent);color:var(--k);font-size:10px;letter-spacing:.12em}
+.flat .card[data-kind="simulation"] .kind>span{display:none}
+.flat .card[data-kind="calculator"] .kind span{--k:var(--amph)}
+.flat .card[data-kind="drill"] .kind span{--k:var(--acidbase)}
+.flat .card[data-kind="reference"] .kind span{--k:var(--ligand)}
+.flat .card .kind small{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.flat .card .kind .subj{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.flat .card .kind small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hue)}
+.flat .card h3{margin:0;font-size:19px}
+.flat .card p{margin:6px 0 0;font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.flat .card .meta{margin:0;padding-top:14px;gap:5px}
+.flat .card .meta .chip:nth-child(n+2){display:none}
+@media (hover:hover){ .flat .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
+.flat .empty-state{border-style:dashed;background:transparent}
+
+/* ---------- footer ---------- */
+.flat .foot{display:block;margin-top:clamp(48px,8vh,88px);padding-top:26px;padding-bottom:28px;border-top:0;position:relative;font-size:13px}
+.flat .foot::before{content:"";position:absolute;top:0;left:clamp(18px,4vw,52px);right:clamp(18px,4vw,52px);border-top:1px solid var(--hair)}
+.flat .foot-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
+.flat .foot-mark{margin:0;font:700 20px/1.2 var(--f-display);color:var(--ink)}
+.flat .foot-by{margin:4px 0 0;color:var(--muted)}
+.flat .foot-by a{color:var(--accent);font-weight:500}
+.flat .foot nav{gap:22px}
+.flat .foot nav a{color:var(--ink);font-weight:500}
+.flat .foot nav a:hover{color:var(--accent)}
+.flat .foot-legal{margin:18px 0 0;font:500 10.5px/1.5 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- motion: calm, short, and all of it off under reduced motion (Eco, the setting, or the OS) ---------- */
+@keyframes flat-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes flat-fade{from{opacity:0}to{opacity:1}}
+/* every load: the bar fades in, then the wordmark, tagline and hero rise one after another (pure CSS, so the
+   first paint already animates and nothing flashes) */
+.flat .bar{animation:flat-fade .5s var(--ease-out) backwards}
+.flat .masthead>*,.flat .hero>*{animation:flat-up .7s var(--ease-out) backwards}
+.flat .masthead>:nth-child(1){animation-delay:.04s}
+.flat .masthead>:nth-child(2){animation-delay:.1s}
+.flat .hero>h2{animation-delay:.16s}
+.flat .hero>.lede{animation-delay:.24s}
+.flat .hero>.ctas{animation-delay:.32s}
+.flat .bloom{animation:flat-fade 1.4s ease-out backwards}
+/* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
+.flat .rv{opacity:0;transform:translateY(16px)}
+.flat .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
+/* hover details: the subject symbol tips, the tool card's subject dot swells */
+.flat .subject .glyph{transition:transform .4s var(--spring)}
+.flat .card .kind small::before{transition:transform .3s var(--spring)}
+@media (hover:hover){
+  .flat .subject:hover .glyph{transform:rotate(-8deg) scale(1.08)}
+  .flat .card:hover .kind small::before{transform:scale(1.6)}
+}
+:root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*){animation:none}
+:root[data-motion="reduced"] .flat .rv{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion: reduce){
+  .flat :is(.bar,.bloom,.masthead>*,.hero>*){animation:none}
+  .flat .rv{opacity:1;transform:none;transition:none}
+}
+
+/* ---------- narrower screens ---------- */
+/* As the bar narrows, things give way in this order, so the Continue chip's title and the pills stay readable:
+   stats, the chip's CONTINUE/NEW label, the palette name, the search shortcut and the subject names (short
+   ones instead), then the brand's wordmark (the logo stays), the chip's meta and arrow. */
+@media (max-width:1180px){ .flat .bar-stats{display:none} .flat .now-l{display:none} }
+@media (max-width:1040px){ .flat .bar .cmd-trigger::after{display:none} .flat .bar .perf-btn.cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
+  .flat .bar-nav .lg{display:none} .flat .bar-nav .sm{display:inline} }
+@media (max-width:900px){ .flat .bar-word{display:none} .flat .now-go{display:none} }
+@media (max-width:720px){ .flat .now-m{display:none} }
+.flat .now-t{min-width:6ch}
+@media (max-width:1080px){ .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1100px){ .flat .pal-name{display:none} .flat .pal-pill{padding:0 10px} }
+
+/* ---------- phone: the canvas goes edge to edge and becomes the app ---------- */
+:root[data-ui="flat"][data-surface="phone"]{--gap:0px}
+:root[data-surface="phone"] .flat{padding-left:0;padding-right:0;padding-top:0}
+:root[data-surface="phone"] .flat .contrib-banner{padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;font-size:12px}
+:root[data-surface="phone"] .flat .canvas{min-height:100dvh;border-width:1px 0 0;border-radius:var(--r-canvas) var(--r-canvas) 0 0;box-shadow:none}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas{border-radius:0;border-top:0}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+:root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
+:root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
+:root[data-surface="phone"] .flat .bar-nav,
+:root[data-surface="phone"] .flat .pal-pill,
+:root[data-surface="phone"] .flat .bar .mode-seg{display:none}
+:root[data-surface="phone"] .flat .bar .perf-wrap>.perf-btn{display:inline-flex}
+:root[data-surface="phone"] .flat .bar-r{gap:2px}
+:root[data-surface="phone"] .flat .masthead{display:none}
+:root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
+:root[data-surface="phone"] .flat .hero{align-items:flex-start;text-align:left;padding:22px 0 8px}
+:root[data-surface="phone"] .flat .hero h2{font-size:clamp(36px,11vw,46px)}
+:root[data-surface="phone"] .flat .hero .lede{margin-top:14px;font-size:15.5px}
+:root[data-surface="phone"] .flat .ctas{display:grid;grid-template-columns:1fr;width:100%;margin-top:22px;gap:8px}
+:root[data-surface="phone"] .flat .ctas .btn{justify-content:center}
+:root[data-surface="phone"] .flat .sec{margin-top:34px}
+/* subjects become a swipeable rail that bleeds off both edges */
+:root[data-surface="phone"] .flat .subjects{display:flex;gap:10px;margin-inline:-18px;padding:2px 18px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
+:root[data-surface="phone"] .flat .subjects::-webkit-scrollbar{display:none}
+:root[data-surface="phone"] .flat .subject{flex:0 0 min(78%,300px);scroll-snap-align:start;padding:18px}
+:root[data-surface="phone"] .flat #all-tools .section-h{flex-direction:column;align-items:stretch}
+:root[data-surface="phone"] .flat #all-tools .finder{flex-direction:column;align-items:stretch}
+:root[data-surface="phone"] .flat #all-tools .finder .search{max-width:none;flex:none}
+:root[data-surface="phone"] .flat #all-tools .seg{align-self:flex-start}
+:root[data-surface="phone"] .flat .tools{gap:10px}
+:root[data-surface="phone"] .flat .card{padding:16px}
+:root[data-surface="phone"] .flat .card p{-webkit-line-clamp:2;line-clamp:2}
+:root[data-surface="phone"] .flat .foot{margin-top:40px}
+:root[data-surface="phone"] .flat .foot nav{gap:18px}
+/* the bottom tab bar: solid, with a hairline, no glass */
+:root[data-ui="flat"][data-surface="phone"] .app-tabbar{background:color-mix(in srgb,var(--canvas) 94%,transparent);box-shadow:none;border-top:1px solid var(--hair);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+/* tablets keep the desktop layout with a slimmer frame */
+:root[data-ui="flat"][data-surface="tablet"]{--gap:8px}

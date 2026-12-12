@@ -7,8 +7,13 @@ import '../styles/sim.css';
 import Kernel from '../components/kernel/Kernel.svelte';
 import SimWorkspace from '../components/ui/SimWorkspace.svelte';
 
+import { TOOLS } from '../data/tools';
+
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
+// Which tool this page is, so the home page's "Continue" chip can show its score (src/lib/resume.ts).
+const trim = (p: string) => p.replace(/\/+$/, '');
+const toolSlug = TOOLS.find((t) => trim(t.href) === trim(Astro.url.pathname))?.slug;
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
 import boot from '../scripts/boot-sim.js?raw';
 import { scriptHash } from '../lib/cspInline';
@@ -39,7 +44,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <script is:inline set:html={boot}></script>
 </head>
-<body class="sim">
+<body class="sim" data-tool={toolSlug} data-resume-title={title}>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <slot />
@@ -49,7 +54,11 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <noscript><p style="text-align:center">This simulation needs JavaScript.</p></noscript>
   <script>
     import { initSurface } from '../lib/surface';
+    import { trackResume } from '../lib/resume';
     initSurface();
+    /* remember exactly where the student is in this tool (view and scroll), in this browser only, for "Continue" */
+    const { tool, resumeTitle } = document.body.dataset;
+    if (tool) trackResume({ title: resumeTitle!, tool });
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
   <!-- At the end of <body>, not in <head>: their custom elements would end <head> early, and the CSP <meta>
