@@ -27,6 +27,7 @@ Layout of a current-spec IAL Physics paper (PDF points, A4 = 595 x 842; see READ
     furniture                      rotated 'DO NOT WRITE IN THIS AREA', barcode and page number at y > 795
 """
 
+import hashlib
 import io
 import json
 import re
@@ -48,10 +49,25 @@ pymupdf.TOOLS.mupdf_display_errors(False)
 CACHE = Path(__file__).resolve().parent / "cache" / "pdf"
 
 
+def file_digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
 def qp_path(paper_id):
-    """The question paper to read: a scan's OCR copy when ocr.py has made one (WBI14 June 2026), else the PDF."""
-    ocr = CACHE / f"{paper_id}_qp_ocr.pdf"
-    return ocr if ocr.exists() else CACHE / f"{paper_id}_qp.pdf"
+    """The question paper to read: a scan's OCR copy when ocr.py has made one (WBI14 June 2026), else the PDF.
+    The copy carries the checksum of the scan it was made from; once the PDF is replaced (a mirror swap) an old copy
+    is ignored, with a warning, until ocr.py is run again."""
+    qp, ocr = CACHE / f"{paper_id}_qp.pdf", CACHE / f"{paper_id}_qp_ocr.pdf"
+    if not ocr.exists():
+        return qp
+    if pymupdf.open(ocr).metadata.get("keywords") == f"ocr-of:{file_digest(qp)}":
+        return ocr
+    print(f"!! {ocr.name} was made from another copy of the paper: ignored (run pipeline/ocr.py again)",
+          file=sys.stderr)
+    return qp
+
+
+is_scan = risks.is_scan
 
 FOOTER_Y = 795      # barcode, page number, 'Turn over' all sit below this
 HEADER_Y = 40       # nothing but furniture above this

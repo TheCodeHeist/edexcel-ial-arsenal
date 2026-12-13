@@ -38,6 +38,10 @@ def changed_questions(paper):
     doc = pymupdf.open(S.qp_path(paper["id"]))
     lines = S.read_lines(doc)
     qs = S.outline(lines)
+    if not qs and paper["questions"]:
+        # nothing to compare is not 'no change': a scan with no OCR copy reads as blank pages
+        sys.exit(f"{paper['id']}: the segmenter finds no questions in {S.qp_path(paper['id']).name}"
+                 + (" (a scan: run pipeline/ocr.py first)" if S.is_scan(paper["id"]) else ""))
     items = S.content_items(doc, lines)
     S.regions(qs, items, doc, S.rubric_items(lines))
     S.reattach_grids(qs, items, lines)

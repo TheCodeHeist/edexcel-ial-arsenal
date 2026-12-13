@@ -158,9 +158,10 @@ def ocr_page(src_page, page):
         rest[max(0, y0 - 3):y1 + 4, x0:x1] = False
         faint[max(0, y0 - 3):y1 + 4, x0:x1] = False
 
-    found = words(img)
-    # labels and marks the block reading missed, from a sparse reading (where nothing was read already)
-    found += [w for w in words(img, psm=11) if LABEL.fullmatch(w[4]) and not any(
+    keep = lambda w: w[5] >= (40 if LABEL.fullmatch(w[4]) else MIN_CONF) and wordy(w[4])
+    found = [w for w in words(img) if keep(w)]
+    # labels and marks the block reading missed, from a sparse reading (where nothing was kept already)
+    found += [w for w in words(img, psm=11) if LABEL.fullmatch(w[4]) and keep(w) and not any(
         w[0] < v[2] and v[0] < w[2] and w[1] < v[3] and v[1] < w[3] for v in found)]
     lines = {}
     for x0, y0, x1, y1, t, conf, key in found:
@@ -168,8 +169,6 @@ def ocr_page(src_page, page):
             continue
         if any(y0 <= b1 + 3 and b0 - 3 <= y1 and x0 < bx1 and bx0 < x1 for b0, b1, bx0, bx1 in dots):
             continue                                  # noise read off a dotted line
-        if conf < (40 if LABEL.fullmatch(t) else MIN_CONF) or not wordy(t):
-            continue
         lines.setdefault(key, []).append((x0, y0, x1, y1, t))
         rest[y0:y1, x0:x1] = False
         faint[y0:y1, x0:x1] = False
@@ -231,7 +230,14 @@ def main():
         ocr_page(src[pno], out[pno])
         print(f"page {pno + 1}/{src.page_count}", end="\r", flush=True)
     path = S.CACHE / f"{pid}_qp_ocr.pdf"
-    out.save(path, garbage=3, deflate=True)
+    # stamped with the scan's checksum, so segment.qp_path() ignores it once the PDF is replaced
+    out.set_metadata({**out.metadata, "keywords": f"ocr-of:{S.file_digest(S.CACHE / f'{pid}_qp.pdf')}"})
+    tmp = path.with_suffix(".tmp")
+    try:                                        # never leave a half-written copy where segment.py looks
+        out.save(tmp, garbage=3, deflate=True)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
     print(f"\nwrote {path}")
 
 
