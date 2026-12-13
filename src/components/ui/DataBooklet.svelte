@@ -211,7 +211,18 @@
     };
     window.addEventListener('arsenal-booklet', onOpen);
     document.addEventListener('keydown', onKey);
+    /* the docked-or-pop-up choice is kept for every page: read it again when this page may be out of date (back
+       from the back/forward cache, prerendered on hover earlier, or changed in another tab) */
+    const sync = () => { docked = store.get('booklet-dock', false); };
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) sync(); };
+    const onStore = (e: StorageEvent) => { if (e.key === 'arsenal-booklet-dock') sync(); };
+    addEventListener('pageshow', onShow);
+    addEventListener('storage', onStore);
+    document.addEventListener('prerenderingchange', sync);
     return () => {
+      removeEventListener('pageshow', onShow);
+      removeEventListener('storage', onStore);
+      document.removeEventListener('prerenderingchange', sync);
       removeEventListener('resize', fit);
       document.documentElement.removeAttribute('data-booklet-docked');
       document.documentElement.style.removeProperty('--db-dock-w');

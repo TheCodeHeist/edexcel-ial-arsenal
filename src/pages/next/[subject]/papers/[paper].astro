@@ -24,6 +24,7 @@ import TypeFilter from '../../../../components/papers/TypeFilter.astro';
 import PaperExplorer from '../../../../components/papers/PaperExplorer.svelte';
 import SolveBar from '../../../../components/papers/SolveBar.svelte';
 import PaperQuestions from '../../../../components/papers/PaperQuestions.astro';
+import { scriptHash } from '../../../../lib/cspInline';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
@@ -46,6 +47,12 @@ const tree: TreeQuestion[] = p.questions.map((q) => ({ n: q.number, marks: q.mar
 const marks = Object.fromEntries(p.questions.map((q) => [q.number, q.marks]));
 const withArticle = p.questions.find((q) => isPublished(q) && q.article?.length);
 const article = withArticle && JSON.stringify({ q: withArticle.number, pages: withArticle.article!.map((c) => ({ src: cropUrl(c), w: c.w, h: c.h })) });
+/* Docks the question tree before the content is drawn, if the student keeps it beside the page (the default): the
+   bundled script below runs too late for that, so the page would appear without it and then jump sideways, and a
+   page transition would show that jump. Runs at the top of the content, where .canvas is already open, so the
+   window can line up with it at once. The same rule as fit() below; change both together. */
+const EX_BOOT = `(function(){var r=document.documentElement,h=false;try{h=localStorage.getItem('arsenal-paper-tree-hidden')==='true'}catch(e){}if(h||r.getAttribute('data-surface')!=='desktop'||innerWidth<1024)return;r.setAttribute('data-explorer','');var c=document.querySelector('.flat .canvas');if(c)r.style.setProperty('--ex-top',c.getBoundingClientRect().top+'px')})()`;
+Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
 const facts = [`${p.totalMarks} marks`, time, p.questions.length ? `${p.questions.length} questions` : ''].filter(Boolean);
 
 /* the paper browser: every unit with papers, its years newest first, each year's series in order */
@@ -87,6 +94,7 @@ const browse = s.units.map((u) => {
   )}
   {tree.length > 0 && <div class="pq-ex-bg" data-ex-close aria-hidden="true" slot="side"></div>}
   {article && <div hidden data-booklet-article={article}></div>}
+  {tree.length > 0 && <script is:inline set:html={EX_BOOT}></script>}
 
   <header class="pq-head">
     <a class="pp-back" href={`${base}/#${p.unit}`}><span aria-hidden="true">←</span> {p.unit} papers</a>
@@ -165,6 +173,12 @@ const browse = s.units.map((u) => {
     // hidden, the tree is still a dropdown from the question bar, whose header can dock it again
     document.querySelector('[data-ex-hide]')?.addEventListener('click', () => setHidden(true));
     document.querySelector('[data-ex-dock]')?.addEventListener('click', () => { qnav.exOpen = false; setHidden(false); });
+    /* The choice is kept for every paper, so read it again whenever this page could be out of date: back from the
+       browser's back/forward cache, prerendered on hover before the choice changed, or changed in another tab. */
+    const sync = () => { hidden = store.get<boolean>('paper-tree-hidden', false); fit(); place(); };
+    addEventListener('pageshow', (e) => { if (e.persisted) sync(); });
+    document.addEventListener('prerenderingchange', sync);
+    addEventListener('storage', (e) => { if (e.key === 'arsenal-paper-tree-hidden') sync(); });
     for (const b of document.querySelectorAll('[data-ex-close]')) b.addEventListener('click', () => (qnav.exOpen = false));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && qnav.exOpen) qnav.exOpen = false; });
   }
