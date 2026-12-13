@@ -8,9 +8,12 @@
 import 'katex/dist/katex.min.css';
 import '../../styles/mathfield.css';
 import { MathfieldElement } from 'mathlive';
+import { LAYOUTS } from './mathKeyboard';
 
 MathfieldElement.fontsDirectory = null;
 MathfieldElement.soundsDirectory = null;
+// our own keys, built for IAL answers (mathKeyboard.ts), in place of MathLive's general-purpose ones
+try { window.mathVirtualKeyboard.layouts = LAYOUTS; } catch { /* the keyboard falls back to MathLive's own */ }
 
 /** A field holding `latex`, ready to go into the page. */
 export function makeField(latex: string, label: string): MathfieldElement {

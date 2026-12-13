@@ -1,6 +1,10 @@
-/* MathLive's on-screen maths keyboard, in the site's colours so it follows light and dark mode and every palette
-   (on its own it follows the system setting, which can disagree with the site's). Solid colours (--bg, --surf), not
-   the see-through --panel and --raised: the keyboard sits over the page. Loaded with the editor only. */
+/* MathLive's on-screen maths keyboard, made to look and feel like the rest of the site (#42). Its keys are ours
+   (lib/papers/mathKeyboard.ts); this file is how they look. Loaded with the editor only.
+
+   Colours: the site's tokens, so it follows light and dark mode and every palette (on its own it follows the system
+   setting, which can disagree with the site's). Solid colours (--bg, --surf), not the see-through --panel and
+   --raised: the keyboard sits over the page. Keys: the site's font and corner radius, flat with a thin rim instead of
+   MathLive's raised look, and taller, so they are easy to hit with a thumb. */
 .ML__keyboard {
   --keyboard-background: var(--bg);
   --keyboard-border: var(--rim);
@@ -19,9 +23,48 @@
   --keycap-text-active: var(--ink);
   --keycap-text-pressed: var(--ink);
   --keycap-shift-text: var(--accent);
-  --keycap-secondary-background: color-mix(in srgb, var(--ink) 10%, var(--surf));
-  --keycap-secondary-background-hover: color-mix(in srgb, var(--ink) 16%, var(--surf));
+  --keycap-secondary-background: color-mix(in srgb, var(--ink) 8%, var(--surf));
+  --keycap-secondary-background-hover: color-mix(in srgb, var(--ink) 14%, var(--surf));
   --keycap-secondary-text: var(--ink);
   --keycap-secondary-border: transparent;
   --keycap-secondary-border-bottom: transparent;
+  --keycap-height: 50px;
+  --keycap-max-width: 76px;
+  --keycap-gap: 6px;
+  --keycap-font-size: 19px;
+  --keycap-small-font-size: 15px;
+  --keyboard-padding-horizontal: 6px;
+  --keyboard-padding-top: 2px;
+  --keyboard-padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  font-family: var(--f-body);
 }
+.ML__keyboard .MLK__plate { border-top: 1px solid var(--rim); }
+
+/* every key: flat, rimmed, rounded like the site's buttons */
+.ML__keyboard .MLK__row > div {
+  border-radius: var(--r-sm, 8px);
+  border: 1px solid var(--rim);
+  box-shadow: none;
+  font-family: var(--f-body);
+}
+.ML__keyboard .MLK__row > div.kb-word, .ML__keyboard .MLK__row > div.kb-unit { font: 600 15px/1 var(--f-body); }
+.ML__keyboard .MLK__row > div.kb-unit { color: var(--muted); }
+.ML__keyboard .MLK__row > div.kb-small { font-size: 13px; letter-spacing: -.01em; }
+/* a set-out key (a root, a modulus) never spills over its neighbour */
+.ML__keyboard .MLK__row > div { overflow: hidden; }
+/* the operators and the cursor keys a shade back, so the numbers stand out as on a calculator */
+.ML__keyboard .MLK__row > div.kb-op, .ML__keyboard .MLK__row > div.kb-move { background: var(--keycap-secondary-background); }
+/* return puts the equation in: the one coloured key, as "Put it in" is the one coloured button */
+.ML__keyboard .MLK__row > div.kb-go { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+.ML__keyboard .MLK__row > div.kb-go svg { color: var(--accent-ink); }
+
+/* the page tabs (123, f(x), αβ m, abc): the site's font, not MathLive's italic serif */
+.ML__keyboard .MLK__toolbar .left > div {
+  font: 600 14px/1 var(--f-body) !important;
+  font-style: normal !important;
+  border-radius: var(--r-sm, 8px) var(--r-sm, 8px) 0 0;
+  padding: 10px 14px;
+}
+.ML__keyboard .MLK__toolbar .left > div.selected { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) { .ML__keyboard * { transition: none !important; animation: none !important; } }
