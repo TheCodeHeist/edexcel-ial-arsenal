@@ -78,7 +78,7 @@ Maths is a full subject here: its own page and unit map (P1–P4, FP1–FP3, M1�
 
 ### 📚 Past papers
 
-Real Edexcel IAL past papers for **Physics, Chemistry and Maths** (Pure, Further Pure, Mechanics, Statistics, Decision), about 560 papers from 2019 to June 2026, cut out question by question with their mark schemes. October 2026 questions are up too, ahead of their mark schemes.
+Real Edexcel IAL past papers for **Physics, Chemistry, Biology and Maths** (Pure, Further Pure, Mechanics, Statistics, Decision), about 700 papers from 2019 to June 2026, cut out question by question with their mark schemes. October 2026 questions are up too, ahead of their mark schemes.
 
 - 🗂️ **Browse by paper** or **by topic**: every question tagged to the bit of the spec it tests.
 - ✍️ **Solve on the page**: pick A–D, type, write with a pen or attach a photo of your working. MCQs check themselves, and you can mark the rest yourself against the mark scheme or have Kernel mark it, a question or a whole paper at a time. Answers stay in your browser, with a backup file to move them between devices.
@@ -113,7 +113,7 @@ It's in beta, so it can get things wrong. Check its working against the mark sch
 
 ### 🌱 Coming soon™
 
-More labs (Maths especially), MCQ explanations for every paper with a mark scheme ([#4](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/4)), difficulty ratings on past-paper questions ([#5](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/5)), topic-sorted notes and lectures ([#6](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/6)), and hopefully **Biology**, once someone who actually survived it joins in (hint hint 👀).
+More labs (Maths especially), MCQ explanations for every paper with a mark scheme ([#4](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/4)), difficulty ratings on past-paper questions ([#5](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/5)), topic-sorted notes and lectures ([#6](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/6)), and **Biology** tools beyond its past papers, once someone who actually survived it joins in (hint hint 👀).
 
 ---
 
@@ -188,7 +188,7 @@ This is a student project and it's always happy to have more hands. Some ways to
 - 🐛 **Spotted a mistake?** A wrong MCQ answer, a dodgy mark scheme crop, wrong topic tags? Press **Suggest a fix** on the question. A short form opens on GitHub with the paper and question filled in, a bot checks it, and once a maintainer approves it the fix goes live. No code needed: [here's how it works](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). Accuracy matters a lot here, so every report helps.
 - 🎥 **Found a video that made a topic click?** Press **Suggest a resource** on its topic page and it can go in that topic's "Learn it" box, credited to its creator (and to you, if you like).
 - ✍️ **Know why an MCQ's answer is right?** After checking an MCQ, press **Explain it for others**. Students who pick the wrong option will see your explanation.
-- 🧬 **Took Biology?** We'd love a co-maintainer for that side. Nobody here has taken it, and we'd rather not guess.
+- 🧬 **Took Biology?** We'd love a co-maintainer for that side. Its past papers are up, but nobody here has taken it, and we'd rather not guess at its tools.
 - 💡 **Got an idea for a tool?** Whatever topic made you want to throw your textbook, tell us about it.
 - 🔧 **Want to code?** Fork it, branch it, send a pull request. New tools, fixes and polish are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the code, and how the no-code suggestions turn into registry data. Coding with an AI agent? Point it at [AGENTS.md](AGENTS.md). Not sure what to pick up? [docs/STATUS.md](docs/STATUS.md) has what's done, what's on hold and an ideas list.
 

@@ -4,8 +4,8 @@ Instructions for AI coding agents (Claude Code, Codex, Gemini CLI, Copilot, Curs
 on Edexcel IAL Arsenal. Humans: the same rules apply to you, and [CONTRIBUTING.md](CONTRIBUTING.md) explains them
 at more length.
 
-The site is free study tools and a past-paper library for Edexcel IAL Physics, Chemistry and Maths students,
-built by students. Students revise from it, so **an error on the site is worse than no content at all.**
+The site is free study tools and a past-paper library for Edexcel IAL Physics, Chemistry, Biology and Maths
+students, built by students. Students revise from it, so **an error on the site is worse than no content at all.**
 
 ## Commands
 
