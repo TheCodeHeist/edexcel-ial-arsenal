@@ -15,8 +15,14 @@ import { kindsOf } from '../../lib/papers/paperView';
 import PartAnswer from './PartAnswer.svelte';
 import ArticlePanel from './ArticlePanel.svelte';
 
-interface Props { p: Paper; s: PaperSubject; unit?: PaperUnit; papersBase: string }
-const { p, s, unit, papersBase } = Astro.props;
+interface Props {
+  p: Paper; s: PaperSubject; unit?: PaperUnit; papersBase: string;
+  /** the question jumper strip (the redesigned page has its question tree instead) */
+  jump?: boolean;
+  /** Biology Unit 5's article opens in the booklet's side panel (DataBooklet.svelte) instead of folded in the card */
+  articleInPanel?: boolean;
+}
+const { p, s, unit, papersBase, jump = true, articleInPanel = false } = Astro.props;
 const topics = topicIndex(p.subject);
 const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
 const repeated = seenElsewhere(p);
@@ -38,7 +44,7 @@ const writable = (q: Question, i: number) => [...(q.parts[i].intro && !sameIntro
   .map((c) => ({ src: cropUrl(c), w: c.w, h: c.h }));
 let order = 0;
 ---
-  <nav class="q-jump" aria-label="Jump to question">
+  {jump && <nav class="q-jump" aria-label="Jump to question">
     <span class="q-jump-lbl">Jump</span>
     <div class="q-jump-track">
     <button type="button" class="q-jump-arrow" data-dir="-1" aria-label="Earlier questions" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
@@ -51,7 +57,7 @@ let order = 0;
     </div>
     <button type="button" class="q-jump-arrow" data-dir="1" aria-label="Later questions" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
     </div>
-  </nav>
+  </nav>}
 
   <ol class="questions">
     {p.questions.map((q) => (
@@ -86,7 +92,10 @@ let order = 0;
         ); })()}
         {isPublished(q) ? (
           <>
-            {q.article && <ArticlePanel pages={q.article} number={q.number} />}
+            {q.article && (articleInPanel && q.article.length > 0
+              ? <><p class="pq-article"><button type="button" class="btn" data-open-article>Read the scientific article</button><span>It opens beside the questions. You get it a few weeks before the exam; the questions point to its paragraphs.</span></p>
+                <noscript><ArticlePanel pages={q.article} number={q.number} /></noscript></>
+              : <ArticlePanel pages={q.article} number={q.number} />)}
             {q.stem.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt="" />)}
             {q.parts.map((part, i) => (
               <div class="part" data-resume-anchor={part.label === String(q.number) ? undefined : part.label}>

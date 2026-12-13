@@ -14,7 +14,7 @@
    masthead: the home page shows the big centred wordmark under the bar, and its bar holds the page's own chip
    (the "bar" slot); its subject cards do the subject pills' job. Every other view gets the small brand and the
    subject pills in the bar instead, in the same spot. */
-import Analytics from '@vercel/analytics/astro';
+import PageAnalytics from '../components/ui/PageAnalytics.astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import '../styles/global.css';
 import '../styles/flat.css';
@@ -46,8 +46,12 @@ const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW },
   ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/` }))];
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
 import boot from '../scripts/boot-site.js?raw';
+import bootTransitions from '../scripts/boot-transitions.js?raw';
 import { scriptHash } from '../lib/cspInline';
+import { SPECULATION_RULES } from '../lib/speculation';
 Astro.csp?.insertScriptHash(await scriptHash(boot));
+Astro.csp?.insertScriptHash(await scriptHash(bootTransitions));
+Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
 ---
 <!doctype html>
 <html lang="en-GB" data-ui="flat">
@@ -75,10 +79,16 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <script is:inline set:html={boot}></script>
+  <script is:inline set:html={bootTransitions}></script>
+  <script is:inline type="speculationrules" set:html={SPECULATION_RULES}></script>
+  <!-- Hold the first frame (and so the page transition) until the whole content area has arrived, so a view never
+       appears half drawn. Chromium only; other browsers ignore it. #site-foot is the footer, right after <main>. -->
+  <link rel="expect" href="#site-foot" blocking="render" />
 </head>
 <body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume}>
   <a class="skip" href="#content">Skip to content</a>
   <div class="frame" aria-hidden="true"></div>
+  <div class="nav-progress" aria-hidden="true"></div>
 
   <aside class="contrib-banner" aria-label="Help improve the site">
     <div class="cb-in">
@@ -87,6 +97,9 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
       <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
     </div>
   </aside>
+
+  <!-- a page's own side window, beside the canvas (the paper page's question tree) -->
+  <slot name="side" />
 
   <div class="canvas">
     <div class="bloom" aria-hidden="true"><i></i><i></i></div>
@@ -101,7 +114,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
           {tabs.map((t) => (
             <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
               {tab === t.id && <span class="ind" aria-hidden="true"></span>}
-              <span class="lg">{t.name}</span><span class="sm">{t.short}</span>
+              <span class="lg" style={`view-transition-name:tab-${t.id}`}>{t.name}</span><span class="sm">{t.short}</span>
             </a>
           ))}
         </nav>
@@ -126,7 +139,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
       <slot />
     </main>
 
-    <footer class="foot sheet-in">
+    <footer class="foot sheet-in" id="site-foot">
       <div class="foot-top">
         <div>
           <p class="foot-mark"><span class="d">E</span>dexcel IAL Arsenal</p>
@@ -186,10 +199,23 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     const onScroll = () => bar.classList.toggle('stuck', scrollY > 8 || canvas.scrollTop > 8);
     addEventListener('scroll', onScroll, { passive: true }); canvas.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     glint('.card,.subject');
+    /* Loading feedback: a thin bar along the top of the frame from the moment a link to another page is clicked
+       until that page takes over. It waits 120 ms before showing, so a page that was prerendered on hover (or is
+       simply fast) never flashes it. Clicks that stay on this page, open a new tab or download are left alone. */
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+      // let the click's own handlers run first: one that calls preventDefault keeps us on this page
+      setTimeout(() => { if (!e.defaultPrevented) root.classList.add('navigating'); }, 0);
+    });
+    /* coming back through the back/forward cache, the old page must not still show the bar */
+    addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('navigating'); });
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
   <!-- At the end of <body>, not in <head>: see the same note in Base.astro. -->
-  <Analytics />
+  <PageAnalytics />
   <SpeedInsights />
 </body>
 </html>

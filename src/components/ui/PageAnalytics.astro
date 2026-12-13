@@ -1,0 +1,25 @@
+---
+/* Vercel Web Analytics for the flat shell, which prerenders pages on hover (src/lib/speculation.ts). The stock
+   <Analytics /> sends its page view as soon as its script runs, and in a prerendered page that happens before anyone
+   has clicked, so every hovered link would count as a visit. This one waits until the page is really shown
+   (prerenderingchange) before it starts. Otherwise it does what the stock component does: the same inject() and
+   pageview() calls, with the route pattern (/next/[subject]/papers) so dynamic pages group together. */
+---
+<vercel-page-analytics data-route={Astro.routePattern} data-path={Astro.url.pathname}></vercel-page-analytics>
+
+<script>
+  import { inject, pageview } from '@vercel/analytics';
+
+  customElements.define('vercel-page-analytics', class extends HTMLElement {
+    connectedCallback() {
+      const { route, path } = this.dataset;
+      const start = () => {
+        inject({ framework: 'astro', disableAutoTrack: true });
+        pageview({ route: route ?? null, path });
+      };
+      if ((document as Document & { prerendering?: boolean }).prerendering) {
+        document.addEventListener('prerenderingchange', start, { once: true });
+      } else start();
+    }
+  });
+</script>

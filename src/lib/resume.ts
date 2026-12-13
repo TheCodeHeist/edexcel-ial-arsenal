@@ -31,6 +31,14 @@ export function markResumeGo(href: string) { try { sessionStorage.setItem(GO, hr
 
 const here = () => location.pathname + location.search + location.hash;
 
+/* The page's scroller. Usually the window; on the redesigned pages the canvas scrolls instead while a side window is
+   open (the docked booklet, a paper's question tree: flat.css), so both saving and restoring use whichever it is. */
+function canvasScroller(): HTMLElement | null {
+  const c = document.querySelector<HTMLElement>('.flat .canvas');
+  return c && getComputedStyle(c).overflowY === 'auto' ? c : null;
+}
+const scrollTop = () => canvasScroller()?.scrollTop ?? scrollY;
+
 function anchorInView(): { anchor: string; offset: number } | undefined {
   // Of the anchors whose bottom is still below the bar, the last one whose top is above it is the one being read.
   let best: { anchor: string; offset: number } | undefined;
@@ -54,8 +62,9 @@ function restore(p: ResumePoint): Promise<void> {
     const apply = () => {
       if (stop) return;
       const el = p.anchor ? document.querySelector<HTMLElement>(`[data-resume-anchor="${CSS.escape(p.anchor)}"]`) : null;
-      const y = el ? el.getBoundingClientRect().top + scrollY - TOP + (p.offset ?? 0) : p.y;
-      scrollTo({ top: Math.max(0, y), behavior: 'instant' as ScrollBehavior });
+      const y = el ? el.getBoundingClientRect().top + scrollTop() - TOP + (p.offset ?? 0) : p.y;
+      const c = canvasScroller();
+      if (c) c.scrollTop = Math.max(0, y); else scrollTo({ top: Math.max(0, y), behavior: 'instant' as ScrollBehavior });
     };
     let n = 0;
     const tick = () => { apply(); if (!stop && ++n < 12) setTimeout(tick, 250); else done(); };
@@ -72,11 +81,12 @@ export async function trackResume(meta: { title: string; tool?: string }) {
 
   const save = () => {
     const a = anchorInView();
-    store.set(KEY, { href: here(), title: meta.title, tool: meta.tool, anchor: a?.anchor, offset: a?.offset, y: Math.round(scrollY), at: Date.now() } satisfies ResumePoint);
+    store.set(KEY, { href: here(), title: meta.title, tool: meta.tool, anchor: a?.anchor, offset: a?.offset, y: Math.round(scrollTop()), at: Date.now() } satisfies ResumePoint);
   };
   let t = 0;
   const later = () => { clearTimeout(t); t = window.setTimeout(save, 400); };
   addEventListener('scroll', later, { passive: true });
+  document.querySelector('.flat .canvas')?.addEventListener('scroll', later, { passive: true });
   addEventListener('hashchange', save);
   addEventListener('pagehide', save);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
