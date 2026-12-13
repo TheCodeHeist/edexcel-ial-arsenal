@@ -50,7 +50,7 @@ function grid(unit: string) {
     ) : (
       <div class="paper-units">
         {s.units.map((u, i) => { const rows = grid(u.code); return rows.length > 0 && (
-          <article class="glass paper-unit rise" style={`--i:${i}`}>
+          <article class="glass paper-unit rise" id={u.code} style={`--i:${i}`}>
             <header>
               <span class={`n${u.badge.length > 1 ? ' wide' : ''}`}>{u.badge}</span>
               <div>

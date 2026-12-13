@@ -17,13 +17,14 @@ export interface Subject {
   name: string;
   short: string;   // tab label on phones
   hue: string;     // the design-system colour token this subject uses for its artwork
+  glyph: string;   // the one symbol from the subject that stands for it on its tile
   blurb: string;
   units: Unit[];
 }
 
 export const SUBJECTS: Subject[] = [
   {
-    id: 'chemistry', name: 'Chemistry', short: 'Chem', hue: '--ligand',
+    id: 'chemistry', name: 'Chemistry', short: 'Chem', hue: '--ligand', glyph: 'Cr',
     blurb: 'Bonding, energetics, equilibria, transition metals and organic synthesis.',
     units: [
       { code: 'WCH11', badge: '1', title: 'Structure, Bonding and Introduction to Organic Chemistry' },
@@ -35,7 +36,7 @@ export const SUBJECTS: Subject[] = [
     ],
   },
   {
-    id: 'physics', name: 'Physics', short: 'Phys', hue: '--accent',
+    id: 'physics', name: 'Physics', short: 'Phys', hue: '--accent', glyph: 'λ',
     blurb: 'Mechanics, waves and electricity, fields, particles and cosmology.',
     units: [
       { code: 'WPH11', badge: '1', title: 'Mechanics and Materials' },
@@ -47,7 +48,7 @@ export const SUBJECTS: Subject[] = [
     ],
   },
   {
-    id: 'maths', name: 'Mathematics', short: 'Maths', hue: '--cond',
+    id: 'maths', name: 'Mathematics', short: 'Maths', hue: '--cond', glyph: '∫',
     blurb: 'Pure, Further Pure, Mechanics, Statistics and Decision.',
     units: [
       { code: 'WMA11', badge: 'P1', title: 'Pure Mathematics 1' },

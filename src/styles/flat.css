@@ -231,6 +231,64 @@
 @media (hover:hover){ .flat .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
 .flat .empty-state{border-style:dashed;background:transparent}
 
+/* ---------- subject page (/next/<subject>/) ---------- */
+/* the bloom takes the subject's own colour, so each subject page has its own tint */
+.flat.has-hue .bloom i:nth-child(1){background:radial-gradient(closest-side,color-mix(in srgb,var(--hue) 34%,transparent),transparent)}
+.flat .s-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(28px,6vh,64px) 0 4px}
+.flat .s-glyph{display:grid;place-items:center;width:58px;height:58px;border-radius:var(--r-lg);margin-bottom:26px;
+  background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue);font:700 25px/1 var(--f-display)}
+@supports (corner-shape: squircle){ .flat .s-glyph,.flat .s-study{corner-shape:squircle} }
+.flat .s-eyebrow{display:flex;align-items:center;gap:8px;margin:0;font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .s-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hue)}
+.flat .s-head h1{margin:14px 0 0;font-size:clamp(48px,7.4vw,96px);line-height:.98;letter-spacing:-.03em}
+.flat .s-head .lede{margin:18px 0 0;max-width:44ch;font-size:clamp(15.5px,1.4vw,18px);color:var(--muted)}
+/* everything past papers can do, as one list card: one row each, the papers row carrying the count */
+.flat .s-study{min-width:0;display:flex;flex-direction:column;padding:6px;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--card)}
+.flat .s-row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:var(--r-md);color:var(--ink);text-decoration:none;transition:background-color .2s}
+.flat .s-row+.s-row{box-shadow:0 -1px 0 var(--hair)}
+.flat .s-row:hover+.s-row,.flat .s-row:hover{box-shadow:none}
+.flat .s-ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:var(--wash);color:var(--muted);transition:background-color .2s,color .2s}
+.flat .s-ic svg{width:16px;height:16px}
+.flat .s-row:first-child .s-ic{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue)}
+.flat .s-tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.flat .s-tx b{font-size:14.5px;font-weight:600}
+.flat .s-tx small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flat .s-n{flex:none;padding:4px 8px;border-radius:999px;background:var(--wash);font:600 11.5px/1 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.flat .s-go{flex:none;width:20px;text-align:center;color:var(--muted);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .25s var(--spring)}
+@media (hover:hover){
+  .flat .s-row:hover{background:var(--card-hover)}
+  .flat .s-row:hover .s-ic{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue)}
+  .flat .s-row:hover .s-go{opacity:1;transform:none;color:var(--hue)}
+}
+.flat .s-row:focus-visible .s-go{opacity:1;transform:none}
+/* the unit pills: a row that scrolls sideways once it outgrows the page (Maths has fourteen units) */
+.flat .unit-rail{position:relative;display:flex;gap:6px;margin:0 0 14px;padding:2px;overflow-x:auto;scrollbar-width:none}
+.flat .unit-rail::-webkit-scrollbar{display:none}
+/* when the row overflows (UnitTools sets these), the side with more pills fades out, so it reads as scrollable */
+.flat .unit-rail.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.flat .unit-rail.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.flat .unit-rail.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.flat .u-pill.named{padding-left:14px}
+.flat .u-pill{display:inline-flex;align-items:center;gap:7px;flex:none;height:36px;padding:0 12px 0 6px;border:1px solid var(--hair);border-radius:999px;
+  background:var(--card);color:var(--ink);font:600 12.5px/1 var(--f-body);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.flat .u-pill:first-child{padding-left:14px}
+.flat .u-pill:hover{border-color:var(--hair-2)}
+.flat .u-pill.empty{color:var(--muted)}
+.flat .u-pill[aria-pressed="true"]{border-color:color-mix(in srgb,var(--hue) 55%,var(--hair));background:color-mix(in srgb,var(--hue) 12%,var(--card));color:var(--ink)}
+.flat .u-b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:999px;background:var(--wash);font:700 11px/1 var(--f-mono);color:var(--muted)}
+.flat .u-pill[aria-pressed="true"] .u-b{background:var(--hue);color:var(--canvas)}
+.flat .u-n{font:600 10.5px/1 var(--f-mono);color:var(--muted)}
+.flat .u-n::before{content:"·";margin-right:6px}
+/* the picked unit's full title and its papers, between the pills and the grid */
+.flat .u-detail{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin:0 0 16px;padding:14px 16px;
+  border-radius:var(--r-lg);background:color-mix(in srgb,var(--hue) 7%,transparent);animation:flat-up .35s var(--ease-out)}
+.flat .u-code{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .u-code em{font-style:normal;padding:3px 6px;border-radius:5px;background:var(--wash)}
+.flat .u-detail h3{margin:6px 0 0;font-size:20px}
+.flat .u-papers{font-size:13.5px;font-weight:600;color:var(--hue);text-decoration:none;white-space:nowrap}
+.flat .u-papers span{display:inline-block;transition:transform .25s var(--spring)}
+.flat .u-papers:hover span{transform:translateX(4px)}
+
 /* ---------- footer ---------- */
 .flat .foot{display:block;margin-top:clamp(48px,8vh,88px);padding-top:26px;padding-bottom:28px;border-top:0;position:relative;font-size:13px}
 .flat .foot::before{content:"";position:absolute;top:0;left:clamp(18px,4vw,52px);right:clamp(18px,4vw,52px);border-top:1px solid var(--hair)}
@@ -249,12 +307,16 @@
 /* every load: the bar fades in, then the wordmark, tagline and hero rise one after another (pure CSS, so the
    first paint already animates and nothing flashes) */
 .flat .bar{animation:flat-fade .5s var(--ease-out) backwards}
-.flat .masthead>*,.flat .hero>*{animation:flat-up .7s var(--ease-out) backwards}
+.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study{animation:flat-up .7s var(--ease-out) backwards}
 .flat .masthead>:nth-child(1){animation-delay:.04s}
 .flat .masthead>:nth-child(2){animation-delay:.1s}
 .flat .hero>h2{animation-delay:.16s}
 .flat .hero>.lede{animation-delay:.24s}
 .flat .hero>.ctas{animation-delay:.32s}
+.flat .s-id>:nth-child(2){animation-delay:.06s}
+.flat .s-id>h1{animation-delay:.12s}
+.flat .s-id>.lede{animation-delay:.2s}
+.flat .s-study{animation-delay:.28s}
 .flat .bloom{animation:flat-fade 1.4s ease-out backwards}
 /* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
 .flat .rv{opacity:0;transform:translateY(16px)}
@@ -266,10 +328,10 @@
   .flat .subject:hover .glyph{transform:rotate(-8deg) scale(1.08)}
   .flat .card:hover .kind small::before{transform:scale(1.6)}
 }
-:root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*){animation:none}
+:root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail){animation:none}
 :root[data-motion="reduced"] .flat .rv{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion: reduce){
-  .flat :is(.bar,.bloom,.masthead>*,.hero>*){animation:none}
+  .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail){animation:none}
   .flat .rv{opacity:1;transform:none;transition:none}
 }
 
@@ -284,6 +346,7 @@
 @media (max-width:720px){ .flat .now-m{display:none} }
 .flat .now-t{min-width:6ch}
 @media (max-width:1080px){ .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:860px){ .flat .s-head{grid-template-columns:minmax(0,1fr);align-items:start} }
 @media (max-width:1100px){ .flat .pal-name{display:none} .flat .pal-pill{padding:0 10px} }
 
 /* ---------- phone: the canvas goes edge to edge and becomes the app ---------- */
@@ -319,6 +382,12 @@
 :root[data-surface="phone"] .flat .tools{gap:10px}
 :root[data-surface="phone"] .flat .card{padding:16px}
 :root[data-surface="phone"] .flat .card p{-webkit-line-clamp:2;line-clamp:2}
+:root[data-surface="phone"] .flat .s-head{gap:22px;padding-top:20px}
+:root[data-surface="phone"] .flat .s-glyph{width:48px;height:48px;font-size:21px;margin-bottom:18px}
+:root[data-surface="phone"] .flat .s-head h1{font-size:clamp(42px,13vw,56px)}
+:root[data-surface="phone"] .flat .s-head .lede{margin-top:12px;font-size:15.5px}
+:root[data-surface="phone"] .flat .unit-rail{margin-inline:-18px;padding-inline:18px}
+:root[data-surface="phone"] .flat .u-detail h3{font-size:17px}
 :root[data-surface="phone"] .flat .foot{margin-top:40px}
 :root[data-surface="phone"] .flat .foot nav{gap:18px}
 /* the bottom tab bar: solid, with a hairline, no glass */

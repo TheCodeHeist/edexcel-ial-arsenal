@@ -17,8 +17,6 @@ const papers = Object.fromEntries(SUBJECTS.map((s) => [s.id, papersFor(s.id).len
 const bioPapers = papersFor('biology').length;
 // The hero's first button goes to the subject with the most tools.
 const lead = [...SUBJECTS].sort((a, b) => toolsFor(b.id).length - toolsFor(a.id).length)[0];
-// Each subject's tile shows one symbol from the subject itself.
-const glyph = { chemistry: 'Cr', physics: 'λ', maths: '∫' } as const;
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 ---
 <Shell
@@ -32,7 +30,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
     <h2 id="hero-h">Revise by <span class="nw"><span class="doing">doing<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C42 4 98 2.5 197 6.5" /></svg></span>,</span> not rereading.</h2>
     <p class="lede">Interactive simulations, drills and references, built around your exam specification.</p>
     <div class="ctas">
-      <a class="btn big primary" href={`/${lead.id}/`}>Start with {lead.name}
+      <a class="btn big primary" href={`/next/${lead.id}/`}>Start with {lead.name}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </a>
       <a class="btn big" href="/papers/">Start solving</a>
@@ -46,8 +44,8 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
     </div>
     <div class="subjects">
       {SUBJECTS.map((s, i) => { const n = toolsFor(s.id).length; return (
-        <a class="subject" href={`/${s.id}/`} style={`--hue:var(${s.hue});--i:${i + 1}`}>
-          <span class="glyph" aria-hidden="true">{glyph[s.id]}</span>
+        <a class="subject" href={`/next/${s.id}/`} style={`--hue:var(${s.hue});--i:${i + 1}`}>
+          <span class="glyph" aria-hidden="true">{s.glyph}</span>
           <h3>{s.name}</h3>
           <p>{s.blurb}</p>
           <span class="count">{plural(n, 'tool')} · {papers[s.id] ? `${papers[s.id]} past papers` : plural(s.units.length, 'unit')}</span>
