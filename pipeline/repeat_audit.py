@@ -6,7 +6,8 @@ Usage (meant for an AI agent, one unit at a time):
     python3 pipeline/repeat_audit.py record <unit> '<json>'   the groups found among them
     python3 pipeline/repeat_audit.py stats [subject]          progress per unit
     python3 pipeline/repeat_audit.py verify-todo <unit>       groups still waiting for the second look
-    python3 pipeline/repeat_audit.py verify-show <unit>       the next groups to check, part by part
+    python3 pipeline/repeat_audit.py verify-show <unit> [n] [points]   the next groups to check, part by part
+                                     (points: a comma list, so two agents can split a unit without overlap)
     python3 pipeline/repeat_audit.py verify-record <unit> '<json>'   verdicts on them
 
 Matching the words of two questions finds a question reused word for word (the site does that itself, at build
@@ -256,11 +257,11 @@ How to check a group (a second look; the first reader may have been too generous
   - Don't relabel and don't add parts; record a verdict for every group shown."""
 
 
-def unverified(unit):
-    """[(gid, point, group)] with no verdict yet, biggest groups first."""
+def unverified(unit, only=None):
+    """[(gid, point, group)] with no verdict yet, biggest groups first; only those points, when given."""
     d = load(unit)
     out = [(f"{pt}#{i}", pt, g) for pt, v in d["points"].items() for i, g in enumerate(v["groups"])
-           if not g.get("checked") and not g.get("concern")]
+           if not g.get("checked") and not g.get("concern") and (only is None or pt in only)]
     return sorted(out, key=lambda x: -len(x[2]["parts"]))
 
 
@@ -272,11 +273,11 @@ def verify_todo(unit):
           f"{sum(g.get('checked') == 'human' for g in gs)} by a person, {sum(bool(g.get('concern')) for g in gs)} waiting for a person")
 
 
-def verify_show(unit, n=12):
+def verify_show(unit, n=12, only=None):
     byp = parts_by_point(unit)
     info = {k: (m, kind, op, t) for xs in byp.values() for k, m, kind, op, t in xs}
     names = shorts(subject_of(unit))
-    left = unverified(unit)[:n]
+    left = unverified(unit, only)[:n]
     if not left:
         print(f"{unit}: nothing left to check")
         return
@@ -366,8 +367,8 @@ def main():
         record(a[1], a[2])
     elif cmd == "verify-todo" and len(a) == 2:
         verify_todo(a[1])
-    elif cmd == "verify-show" and len(a) in (2, 3):
-        verify_show(a[1], int(a[2]) if len(a) == 3 else 12)
+    elif cmd == "verify-show" and len(a) in (2, 3, 4):
+        verify_show(a[1], int(a[2]) if len(a) >= 3 else 12, set(a[3].split(",")) if len(a) == 4 else None)
     elif cmd == "verify-record" and len(a) == 3:
         verify_record(a[1], a[2])
     elif cmd == "mark-seen":
