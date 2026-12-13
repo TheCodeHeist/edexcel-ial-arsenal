@@ -7,7 +7,7 @@ import Base from '../../../../layouts/Base.astro';
 import '../../../../styles/papers.css';
 import { PAPER_SUBJECTS } from '../../../../data/paperSubjects';
 import type { Crop } from '../../../../lib/papers/types';
-import { cropUrl } from '../../../../lib/papers/crops';
+import { cropUrl, ownCrops } from '../../../../lib/papers/crops';
 import ArticlePanel from '../../../../components/papers/ArticlePanel.svelte';
 import { partContext } from '../../../../lib/kernel/context';
 import { topicList, partsByTopic, seriesName, paperSlug, topicIndex, questionNote, resourcesFor, type TaggedPart } from '../../../../lib/papers/registry';
@@ -101,7 +101,7 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
         {questionNote(x.paper, x.question) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(x.paper, x.question)}</span></p>}
         {x.question.article && <ArticlePanel pages={x.question.article} number={x.question.number} />}
         {context(x).map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt="" />)}
-        {x.part.qp.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${x.part.label}`} />)}
+        {ownCrops(x.part).map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${x.part.label}`} />)}
         {x.part.topics.length > 1 && (
           <div class="topics">
             {x.part.topics.filter((t) => t !== point.id).map((t) => topics.get(t)).filter(Boolean).map((t) =>

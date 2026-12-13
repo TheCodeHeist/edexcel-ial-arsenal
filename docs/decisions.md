@@ -103,7 +103,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   tag-audit layer (2026-12-13).
 - **A diagram that holds several MCQs is several MCQ parts** (owner's flag, WBI11 Jan 2019 1(b), 2026-12-13): a
   part worth n marks printing n sub-labels, each with options A to D, is split into n one-mark MCQs keyed from the
-  scheme, the diagram shown once as their lead-in.
+  scheme, the diagram shown once as their lead-in. A part whose own crop lies inside that lead-in isn't shown again
+  under it (`ownCrops`, in `src/lib/papers/crops.ts`): on the paper page, topic pages, the question bank, mocks and
+  their PDFs the lead-in alone stands for those parts (owner, 2026-12-13).
 - **Kind rule:** a "deduce" or "…whether" part whose mark scheme is mostly calculation is `calc`.
 - **Insights say "patterns, not predictions".** Repeats count *series*, not papers, because Pearson's 2025–26 'A'
   papers reuse whole questions from 2020–22.
