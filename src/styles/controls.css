@@ -254,6 +254,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-dock-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
 /* docked (desktop, redesigned pages only): a side window on the right; flat.css moves the page over for it */
 :root{--db-dock-w:clamp(380px,32vw,480px)}
+.db-dock.db-tucked{display:none}
 .db-dock{position:fixed;top:0;right:0;bottom:0;z-index:90;width:var(--db-dock-w);max-height:none;border-radius:0;border-width:0 0 0 1px;
   animation:db-in .32s var(--ease-out)}
 @keyframes db-in{from{opacity:0;transform:translateX(24px)}}
@@ -268,9 +269,11 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-dock .db-tabs-track{flex:1 1 100%}
 .db-dock .db-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 :root[data-booklet-docked] :is(.kx-fab,.kx-panel){right:calc(var(--db-dock-w) + 20px)}
-/* the docked booklet's left edge: drag to resize. A wide invisible hit area with a slim grip that shows on hover. */
-.db-resize{position:absolute;top:0;bottom:0;left:0;z-index:2;width:12px;cursor:ew-resize;touch-action:none;outline:none}
-.db-resize::after{content:"";position:absolute;top:50%;left:3px;width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
+/* the resize handle: the gutter just left of the docked booklet (so the panel must not clip it). A slim grip shows
+   in the middle of the gutter on hover, focus or drag. */
+.db-dock{overflow:visible}
+.db-resize{position:absolute;top:0;bottom:0;left:calc(-1 * var(--db-gutter,10px) - 1px);z-index:2;width:var(--db-gutter,10px);cursor:ew-resize;touch-action:none;outline:none}
+.db-resize::after{content:"";position:absolute;top:50%;left:calc(50% - 2px);width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
   background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
 .db-resize:hover::after,.db-resize:focus-visible::after,.db-resize.on::after{opacity:1;background:var(--accent);height:64px}
 .db-dock:has(.db-resize.on){user-select:none;-webkit-user-select:none;animation:none}
