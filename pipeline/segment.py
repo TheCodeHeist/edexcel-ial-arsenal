@@ -571,6 +571,33 @@ def trailing_leads(questions, lines, items, answer_book=False):
                     later.lead_in = lead
 
 
+def split_mcq_rows(questions, lines):
+    """A part worth n marks that prints n sub-labels inside its diagram, each with its own options A-D, is n
+    one-mark MCQs (WBI11 Jan 2019 1(b): a tree of carbohydrates with (i)-(iv) hanging off it, one '(4)'). The
+    labels sit mid-page, so outline() didn't take them for sub-parts. The part keeps its region, shown once
+    above the four as their shared lead-in; each sub-part's own crop is its prompt line."""
+    for q in questions:
+        for leaf in leaves(q):
+            if leaf is q or leaf.level >= 2:
+                continue
+            inside = sorted((l for l in lines for pg, y0, y1 in leaf.bands
+                             if l.page == pg and y0 <= (l.y0 + l.y1) / 2 <= y1), key=lambda l: (l.page, l.y0))
+            subs = [i for i, l in enumerate(inside) if SUBPART.match(l.text.strip()) and l is not leaf.start]
+            if len(subs) < 2 or leaf.marks != len(subs):
+                continue
+            blocks = [inside[a + 1:b] for a, b in zip(subs, subs[1:] + [len(inside)])]
+            if not all(sorted(m.group(1) for l in blk if (m := re.match(r"([A-D])\s", l.text.strip()))) == list("ABCD")
+                       for blk in blocks):
+                continue
+            leaf.children = []
+            for i in subs:
+                l = inside[i]
+                child = Node(f"{leaf.label}({SUBPART.match(l.text.strip()).group(2)})", leaf.level + 1, l, marks=1)
+                child.bands = [(l.page, l.y0 - 2, l.y1 + 2)]
+                leaf.children.append(child)
+            leaf.marks = 0
+
+
 def leaves(node):
     if not node.children:
         return [node]
@@ -803,25 +830,29 @@ def answer_book(doc):
     # (a leader line can run past the photo's edge to its label: anything touching the photo goes with it)
     on_reprint = lambda it: any(p == it.page and it.x0 <= r[2] + 2 and r[0] - 2 <= it.x1 and it.y0 <= r[3] + 2
                                 and r[1] - 2 <= it.y1 for p, r in reprint)
-    drawn = lambda bands: any(it.kind != "text" and it.page == page and y0 <= (it.y0 + it.y1) / 2 <= y1
-                              and not on_reprint(it) for page, y0, y1 in bands for it in items)
+    drawn = lambda bands, reprints=False: any(it.kind != "text" and it.page == page and y0 <= (it.y0 + it.y1) / 2 <= y1
+                                              and (reprints or not on_reprint(it))
+                                              for page, y0, y1 in bands for it in items)
     # a table, graph or diagram printed above a question's or part's first label (WPH13 Oct 2025 A 4(b): the
     # results table to complete; WPH15 Oct 2025 A 18: the axes for (a)(i)), outermost first
-    def above(node, outer):
+    # (above_pictures keeps the reprints too, for a part that sends the student to the Answer Book's picture)
+    def above(node, outer, outer_all):
         for child in node.children:
             here = outer + ([(node.label, node.bands)] if drawn(node.bands) else [])
+            here_all = outer_all + ([(node.label, node.bands)] if drawn(node.bands, True) else [])
             if child.children:
-                above(child, here)
+                above(child, here, here_all)
             else:
-                child.above = here
+                child.above, child.above_pictures = here, here_all
     # a page holding only a drawing (a grid) after a question's total, before the next question
     # (WPH16 Jun 2026 A 3(c)(ii): 'Plot a graph ... on the grid in the Answer Book')
     starts = sorted(((q.start.page, q) for q in qs), key=lambda s: s[0])
     for q in qs:
         for leaf in leaves(q):
             leaf.above, leaf.orphan = getattr(leaf, "above", []), None
+            leaf.above_pictures = getattr(leaf, "above_pictures", [])
         if q.children:
-            above(q, [])
+            above(q, [], [])
     covered = {page for leaf in order for page, _, _ in leaf.bands}     # a part's own continuation page
     for page in sorted({it.page for it in items} - covered):
         if any(l.page == page for l in lines) or not any(it.page == page and it.kind != "text" for it in items):
@@ -846,6 +877,7 @@ def answer_book(doc):
 
 
 GRID = re.compile(r"\bgrid\b", re.I)
+PICTURE_REF = re.compile(r"\b(image|photograph|micrograph|diagram|map|drawing)s? in the Answer Book(let)?\b", re.I)
 
 
 def book_part(leaf_label, text, book, items, claimed):
@@ -857,7 +889,9 @@ def book_part(leaf_label, text, book, items, claimed):
     if ab is None or not refers_to_answer_book(text):
         return None
     bands = []
-    for key, b in ab.above:
+    # 'Using the image in the answer booklet' (WBI11 Oct 2025 A 8(b)(i)): its picture, even when the question
+    # paper prints the same one (a reprint is otherwise left out)
+    for key, b in (ab.above_pictures if PICTURE_REF.search(text) else ab.above):
         if key not in claimed:
             claimed.add(key)
             bands += b
@@ -1079,6 +1113,7 @@ def main():
     reattach_grids(questions, items, lines)
     shared_leads(questions, lines, items)
     trailing_leads(questions, lines, items, answer_book=paper_id.endswith("_A"))
+    split_mcq_rows(questions, lines)
     print_outline(questions)
     problems = check(questions)
     print(f"\n{len(questions)} questions, {sum(q.total or 0 for q in questions)} marks")
