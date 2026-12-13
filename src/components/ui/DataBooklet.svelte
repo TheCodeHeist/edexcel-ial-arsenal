@@ -175,6 +175,9 @@
     if (want) tab = want;
     if (tucked && open) { tucked = false; return; }
     else if (!open && onMaths() && tab !== 'stats') tab = 'maths';
+    /* the docked-or-pop-up choice is kept for every page, and this page may have been loaded before it last
+       changed (back/forward cache, prerendered on hover, another tab): read it again on each fresh opening */
+    if (!open) docked = store.get('booklet-dock', docked);   // storage blocked: keep this visit's choice
     open = true;
     loadKatex();
     await tick();
