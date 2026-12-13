@@ -1,0 +1,93 @@
+---
+/* The redesigned past-paper page (flat shell), at the hidden /next/<subject>/papers/<paper>/ until it replaces
+   /papers/<subject>/<paper>/. The questions are the same component as the live page (PaperQuestions.astro); what
+   changes is everything around them, cut down so each fact shows once:
+   - one header instead of a status bar, a nav row and a header card: the unit, the series as the title, then
+     marks, time and question count on one line (the old page showed these twice);
+   - one row of actions: Solve, the original PDFs, and Browse (whose button no longer repeats the paper's name);
+   - the credit for where the paper came from, in full, as one quiet line;
+   - no second nav at the bottom: the back link and Browse are at the top, and the marking bar ends the page. */
+import Shell from '../../../../layouts/Shell.astro';
+import '../../../../styles/papers.css';
+import { NEXT_SUBJECTS } from '../../../../data/paperSubjects';
+import type { Paper } from '../../../../lib/papers/types';
+import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, safeUrl, notesFor, NO_MS_YET } from '../../../../lib/papers/registry';
+import { kindCounts } from '../../../../lib/papers/paperView';
+import TypeFilter from '../../../../components/papers/TypeFilter.astro';
+import PaperExplorer from '../../../../components/papers/PaperExplorer.svelte';
+import SolveBar from '../../../../components/papers/SolveBar.svelte';
+import PaperQuestions from '../../../../components/papers/PaperQuestions.astro';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
+}
+const { p } = Astro.props as { p: Paper };
+const s = NEXT_SUBJECTS.find((x) => x.id === p.subject)!;
+const unit = s.units.find((u) => u.code === p.unit);
+const base = `/next/${s.id}/papers`;
+const shown = p.questions.filter(isPublished).length;
+const notes = notesFor(p);
+const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
+const series = seriesName(p).replace(/ \(.*\)$/, '');   // 'January 2024', the variant shown as its own tag
+// a duration isn't recorded for every paper, so it's left out where it's missing
+const hm = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`);
+const time = p.durationMin ? hm(p.durationMin) : '';
+const facts = [`${p.totalMarks} marks`, time, p.questions.length ? `${p.questions.length} questions` : ''].filter(Boolean);
+
+/* the paper browser: every unit with papers, its years newest first, each year's series in order */
+const month = (x: Paper) => seriesName(x, true).split(' ')[0] + (x.variant ? ` (${x.variant})` : '');
+const browse = s.units.map((u) => {
+  const ps = papersForUnit(s.id, u.code);
+  const years = [...new Set(ps.map((x) => x.series.slice(0, 4)))].sort().reverse();
+  return { code: u.code, badge: u.badge, title: u.title, years: years.map((y) => ({
+    year: y,
+    papers: ps.filter((x) => x.series.startsWith(y)).map((x) => ({ slug: paperSlug(x), label: month(x),
+      shown: x.questions.filter(isPublished).length, total: x.questions.length, ...(x.id === p.id ? { current: true } : {}) })),
+  })) };
+}).filter((u) => u.years.length);
+---
+<Shell
+  title={`${p.unit} ${seriesName(p)}`}
+  description={`Edexcel IAL ${s.name} ${p.unit} (${unit?.title}), ${seriesName(p)}: every question${ms ? ' with its mark scheme' : ' (mark scheme not published yet)'}.`}
+  tab={s.id}
+  hue={s.hue}
+  resume={`${p.unit} ${seriesName(p)}`}
+>
+  <header class="pq-head">
+    <a class="pp-back" href={`${base}/#${p.unit}`}><span aria-hidden="true">←</span> {p.unit} papers</a>
+    <p class="s-eyebrow">{p.unit} · {unit?.title}</p>
+    <h1>{series}{p.variant && <span class="pq-variant" title="Pearson's second paper of this series, for another time zone">Paper {p.variant}<span class="sr-only">: Pearson's second paper of this series, for another time zone</span></span>}</h1>
+    <p class="pq-facts">{facts.join(' · ')}</p>
+
+    <div class="pq-acts">
+      <SolveBar client:idle paper={p.id} place="top" />
+      <a class="btn" href={safeUrl(p.source.qp.url)}>Question paper <span class="pq-ext">PDF</span></a>
+      {ms && <a class="btn" href={safeUrl(ms.url)}>Mark scheme <span class="pq-ext">PDF</span></a>}
+      <PaperExplorer client:idle subject={s.id} subjectName={s.name} units={browse} currentUnit={p.unit}
+        currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} base={base} />
+    </div>
+
+    {!ms && (
+      <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>No mark scheme yet</b> {NO_MS_YET} Until
+        then these questions stay out of mock papers; Kernel can still help you work through them.</span></p>
+    )}
+    {notes.paper && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {notes.paper}</span></p>}
+    {p.questions.length === 0 && (
+      <p class="pending-note">This paper hasn't been cut into questions yet; the original question paper above has all of it.</p>
+    )}
+    {shown < p.questions.length && (
+      <p class="pending-note">{p.questions.length - shown} of {p.questions.length} questions are still being checked; use the original paper for those.</p>
+    )}
+    <p class="pq-credit">
+      Questions and mark schemes © Pearson Education Ltd. Question paper shared by{' '}
+      <a href={p.source.qp.via.url}>{p.source.qp.via.name}</a>{!ms ? '' : ms.via.name !== p.source.qp.via.name
+        ? <> and mark scheme by <a href={ms.via.url}>{ms.via.name}</a></> : ', with its mark scheme'}. {p.source.qp.via.credit}
+    </p>
+  </header>
+
+  <div class="pq-body">
+    <TypeFilter counts={kindCounts(p.questions)} noun={['question', 'questions']} />
+    <PaperQuestions p={p} s={s} unit={unit} papersBase={base} />
+    <SolveBar client:idle paper={p.id} place="bottom" />
+  </div>
+</Shell>

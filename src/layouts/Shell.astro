@@ -34,8 +34,10 @@ interface Props {
   masthead?: boolean;
   /** a subject page passes its colour token (e.g. '--ligand'), and the bloom at the top of the canvas takes it */
   hue?: string;
+  /** a page worth coming back to (a past paper): its name for the home page's Continue chip, as on Base.astro */
+  resume?: string;
 }
-const { title, description, tab, stats = [], masthead = false, hue } = Astro.props;
+const { title, description, tab, stats = [], masthead = false, hue, resume } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
@@ -74,7 +76,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <script is:inline set:html={boot}></script>
 </head>
-<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue }]} style={hue ? `--hue:var(${hue})` : undefined}>
+<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume}>
   <a class="skip" href="#content">Skip to content</a>
   <div class="frame" aria-hidden="true"></div>
 
@@ -154,7 +156,10 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <script>
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
+    import { trackResume } from '../lib/resume';
     initSurface();
+    /* past papers: remember the exact question and scroll position (src/lib/resume.ts) */
+    if (document.body.dataset.resumeTitle) trackResume({ title: document.body.dataset.resumeTitle });
     const root = document.documentElement;
     /* the search button's shortcut badge reads ⌘K on Apple devices and Ctrl K elsewhere */
     if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.setAttribute('data-os', 'mac');

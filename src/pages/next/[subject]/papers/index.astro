@@ -2,7 +2,7 @@
 /* The redesigned past-paper browser (flat shell), at the hidden /next/<subject>/papers/ until it replaces
    /papers/<subject>/. Kept short on purpose: a title, then one unit at a time as a year-by-series calendar
    (PaperBrowser.svelte), then the credit every page showing papers must carry, as one line naming and linking both
-   sources. Counts live on the unit pills only. The tiles open the live paper pages until those move too. */
+   sources. Counts live on the unit pills only. The tiles open the redesigned paper pages ([paper].astro). */
 import Shell from '../../../../layouts/Shell.astro';
 import PaperBrowser, { type BrowserUnit, type BrowserPaper } from '../../../../components/PaperBrowser.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';

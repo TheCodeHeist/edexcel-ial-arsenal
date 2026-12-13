@@ -365,6 +365,39 @@
 @supports (corner-shape: squircle){ .flat .pp-tile,.flat .pp-none{corner-shape:squircle} }
 @media (hover:hover){ .flat .pp-tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
 
+/* ---------- one past paper (/next/<subject>/papers/<paper>/) ---------- */
+.flat .pq-head{padding:clamp(22px,4vh,44px) 0 0}
+.flat .pq-head .s-eyebrow{margin-top:22px}
+.flat .pq-head h1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 0;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.025em}
+.flat .pq-variant{padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue);
+  font:700 12px/1 var(--f-mono);letter-spacing:.04em;cursor:help}
+.flat .pq-facts{margin:12px 0 0;font:600 12.5px/1.4 var(--f-mono);color:var(--muted)}
+/* Solve, the originals and Browse: one row of actions */
+.flat .pq-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 0}
+.flat .pq-acts .px{margin-left:auto}
+.flat .pq-acts .px-now{display:none}
+.flat .pq-ext{padding:2px 5px;border-radius:5px;background:var(--wash);font:700 9.5px/1.2 var(--f-mono);letter-spacing:.06em;color:var(--muted)}
+.flat .pq-head .paper-note,.flat .pq-head .pending-note{margin:14px 0 0}
+.flat .pq-head .pending-note{font-size:13px;color:var(--amph)}
+.flat .pq-credit{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--hair);font-size:12.5px;line-height:1.55;color:var(--muted)}
+.flat .pq-credit a{color:var(--accent);font-weight:600;text-decoration:none}
+.flat .pq-credit a:hover{text-decoration:underline}
+.flat .pq-body{margin-top:24px}
+/* the question jumper sticks under the bar, so any question is one tap away while reading */
+.flat .q-jump{position:sticky;top:58px;z-index:30;padding:6px 8px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 88%,transparent)}
+:root[data-surface="tablet"] .flat .q-jump{top:58px}
+.flat .q-jump-pill{border-color:var(--hair);background:var(--card)}
+.flat .q-jump-pill:hover{border-color:color-mix(in srgb,var(--hue) 55%,var(--hair));color:var(--ink)}
+.flat .qcard{border-radius:var(--r-lg);scroll-margin-top:122px}
+:root[data-surface="tablet"] .flat .qcard{scroll-margin-top:122px}
+@supports (corner-shape: squircle){ .flat .qcard{corner-shape:squircle} }
+.flat .paper-note{border-radius:var(--r-md)}
+@media print{
+  .flat{padding:0;background:#fff}
+  .flat :is(.frame,.bloom,.bar,.contrib-banner,.app-tabbar,.foot,.pq-acts,.pp-back,.type-filter){display:none !important}
+  .flat .canvas{border:0;box-shadow:none;background:#fff}
+}
+
 /* ---------- footer ---------- */
 .flat .foot{display:block;margin-top:clamp(48px,8vh,88px);padding-top:26px;padding-bottom:28px;border-top:0;position:relative;font-size:13px}
 .flat .foot::before{content:"";position:absolute;top:0;left:clamp(18px,4vw,52px);right:clamp(18px,4vw,52px);border-top:1px solid var(--hair)}
@@ -465,6 +498,13 @@
 :root[data-surface="phone"] .flat .pp-cell{gap:4px}
 :root[data-surface="phone"] .flat .pp-meta{align-items:flex-start}
 :root[data-surface="phone"] .flat .pp-tile.alt{min-width:34px;padding-inline:6px}
+:root[data-surface="phone"] .flat .pq-head h1{font-size:clamp(32px,9.5vw,42px)}
+/* phone: Solve and Browse side by side, the two PDFs as a smaller pair under them */
+:root[data-surface="phone"] .flat .pq-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root[data-surface="phone"] .flat .pq-acts .px{order:-1;margin:0}
+:root[data-surface="phone"] .flat .pq-acts>:first-child{order:-2}
+:root[data-surface="phone"] .flat .pq-acts .btn{justify-content:center;width:100%}
+:root[data-surface="phone"] .flat .pq-acts>a.btn{min-height:36px;font-size:12.5px}
 :root[data-surface="phone"] .flat .card p{-webkit-line-clamp:2;line-clamp:2}
 :root[data-surface="phone"] .flat .s-head{gap:22px;padding-top:20px}
 :root[data-surface="phone"] .flat .s-glyph{width:48px;height:48px;font-size:21px;margin-bottom:18px}
