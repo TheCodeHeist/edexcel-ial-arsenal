@@ -884,10 +884,14 @@ def answer_book(doc):
         end = nxt.bands[0][1] if nxt is not None and nxt.bands and nxt.bands[0][0] == page else 1e9
         leaf.worded = any(not bare_line(l.text) for l in lines for pg, a, b in leaf.bands
                           if l.page == pg and a <= (l.y0 + l.y1) / 2 <= b)
-        leaf.prefilled = any(re.search(r"[A-Za-z\[]", l.text.split("..")[0]) and ANSWER_LINE.search(l.text)
-                             and not PART.match(l.text.lstrip()) and not SUBPART.match(l.text.lstrip())
-                             and not NOT_CONTENT.match(l.text) and not bare_line(l.text)
-                             for l in lines if l.page == page and y0 <= l.y0 < end)
+        # (judge the words before the dots: the whole line is a long answer line, so bare_line() would call it
+        # empty, and WCH15 Jan 2026 A 19(a)(i) lost its 'Cr [Ar]'; an empty 'Answer ......' stays bare, and so
+        # does 'X = ......', the answer line for a value, which once pulled WPH14 Jun 2026 A 13(b)(ii)'s blank
+        # working lines into its crop)
+        leaf.prefilled = [(l.page, l.y1) for l in lines if l.page == page and y0 <= l.y0 < end
+                          and re.search(r"[A-Za-z\[]", l.text.split("..")[0]) and ANSWER_LINE.search(l.text)
+                          and not PART.match(l.text.lstrip()) and not SUBPART.match(l.text.lstrip())
+                          and not NOT_CONTENT.match(l.text) and "=" not in l.text.split("..")[0] and not bare_line(l.text.split("..")[0])]
     return book, items
 
 
@@ -911,7 +915,10 @@ def book_part(leaf_label, text, book, items, claimed):
             claimed.add(key)
             bands += b
     if printed_in(ab, items):
-        bands += ab.bands
+        # down to a printed start on the answer line below the band ('Cr [Ar] ......'), so the student sees it
+        low = max((y1 for page, y1 in getattr(ab, "prefilled", []) if ab.bands and page == ab.bands[-1][0]),
+                  default=None)
+        bands += ab.bands[:-1] + [(ab.bands[-1][0], ab.bands[-1][1], max(ab.bands[-1][2], low + 2))] if low else ab.bands
     if ab.orphan and GRID.search(text) and ("grid", ab.orphan[0]) not in claimed:
         claimed.add(("grid", ab.orphan[0]))
         bands += ab.orphan[1]

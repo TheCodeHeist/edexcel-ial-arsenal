@@ -53,8 +53,8 @@ These need accounts or permissions only the owner has. Ask in an issue instead o
 ### A new exam series
 
 [pipeline/README.md → A new series](../pipeline/README.md#a-new-series) has the six steps. After the tag audit,
-also run the repeat audit (`repeat_audit.py todo <unit>` → `record`, then `verify-todo` → `verify-record`) and,
-for Physics/Chemistry, MCQ explanations once that tooling exists. Maths 'A' papers need their Answer Book regions
+also run the repeat audit (`repeat_audit.py todo <unit>` → `record`, then `verify-todo` → `verify-record`). That is
+the end of intake: MCQ explanations are not part of it (see below). Maths 'A' papers need their Answer Book regions
 added to `registry/maths/answer-book.json` by hand.
 
 ### After a segmenter change
@@ -71,7 +71,9 @@ Commit a person's review verdicts on their own, as theirs, before your fixes. A 
 ### MCQ explanations
 
 Pilot files: `registry/physics/mcq-why/WPH11_2023_06.json`, `registry/chemistry/mcq-why/WCH11_2023_06.json`.
-Agreed plan for the scale-up (on hold, owner starts it):
+This is a mission of its own, not an intake step. When the owner starts it, it is done fully in one go;
+only after that might it join the intake routine for new series. Agreed plan for the scale-up (on hold, owner
+starts it):
 
 1. A prep script writes per-paper briefs (text, key, options, QP and MS crops; options are often diagrams, so the
    agent must look at the crops) and runs automatic checks: every part covered, a reason for every wrong letter and

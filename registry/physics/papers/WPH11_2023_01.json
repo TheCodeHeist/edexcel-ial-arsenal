@@ -170,7 +170,7 @@
        }
       }
      ],
-     "text": "3 An object of mass m is resting on top of a spring. The spring is compressed a further distance Δx by a vertical force F. The force is removed and the spring returns to its original length as shown. object Δx F When Δx becomes zero the object has a vertical speed v. Which of the following equations describes the energy transfer as the spring returns to its original length? 1 2 F Δx = 1 A 2 – m g Δx 2 m v 2 F Δx = 1 1 B 2 + m g Δx 2 m v C F Δx = 1 2 – m g Δx 2 m v D F Δx = 1 2 + m g Δx 2 m v",
+     "text": "3 An object of mass m is resting on top of a spring. The spring is compressed a further distance Δx by a vertical force F. The force is removed and the spring returns to its original length as shown. object Δx F When Δx becomes zero the object has a vertical speed v. Which of the following equations describes the energy transfer as the spring returns to its original length? 1 2 F Δx = 1 A 2 m v 2 – m g Δx 1 2 F Δx = 1 B 2 m v 2 + m g Δx C F Δx = 1 2 m v 2 – m g Δx D F Δx = 1 2 m v 2 + m g Δx",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -271,7 +271,7 @@
        }
       }
      ],
-     "text": "5 A racing car passes point P at a speed of 35 m s −1. −1, The car accelerates uniformly and after 5.0 s passes point Q at a speed of 50 m s as shown. P Q t = 0.0 s t = 5.0 s 35 m s –1 50 m s –1 s Which of the following expressions gives the distance s, in metres, between the two points? 2 2 50 3 35 A 2 5 × B (35 × 5) + (0.5 × 9.81 × 5 2) C 0.5 × (35 + 50) × 5 D 35 + (9.81 × 5)",
+     "text": "5 A racing car passes point P at a speed of 35 m s −1. The car accelerates uniformly and after 5.0 s passes point Q at a speed of 50 m s −1, as shown. P Q t = 0.0 s t = 5.0 s 35 m s –1 50 m s –1 s Which of the following expressions gives the distance s, in metres, between the two points? 50 2 3 35 2 A 2 × 5 B (35 × 5) + (0.5 × 9.81 × 5 2) C 0.5 × (35 + 50) × 5 D 35 + (9.81 × 5)",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -575,14 +575,14 @@
        }
       }
      ],
-     "text": "11 A stone is projected horizontally from a cliff. –1. The initial horizontal velocity of the stone is 3.8 m s The initial height of the stone is 12 m, as shown. 3.8 m s –1 stone 12 m cliff Calculate the horizontal distance from the bottom of the cliff to where the stone hits the ground.",
+     "text": "11 A stone is projected horizontally from a cliff. The initial horizontal velocity of the stone is 3.8 m s –1. The initial height of the stone is 12 m, as shown. 3.8 m s –1 stone cliff 12 m Calculate the horizontal distance from the bottom of the cliff to where the stone hits the ground.",
      "kindGuessed": "calc"
     }
    ],
+   "check": "human",
    "risks": [
     "11: text after the marks"
-   ],
-   "check": "human"
+   ]
   },
   {
    "id": "WPH11_2023_01_q12",
@@ -681,7 +681,7 @@
        }
       }
      ],
-     "text": "(b) When falling through the liquid, the ball reached terminal velocity. The flow of liquid around the ball was laminar. Calculate the viscosity of the liquid. –4 m s –1 terminal velocity of ball = 5.4 × 10 –2 m radius of ball = 0.50 × 10 –2 N drag force = 1.1 × 10 (2)",
+     "text": "(b) When falling through the liquid, the ball reached terminal velocity. The flow of liquid around the ball was laminar. Calculate the viscosity of the liquid. terminal velocity of ball = 5.4 × 10 –4 m s –1 radius of ball = 0.50 × 10 –2 m drag force = 1.1 × 10 –2 N (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -695,13 +695,13 @@
     {
      "src": "physics/WPH11_2023_01/q13_stem.webp",
      "w": 1090,
-     "h": 521,
+     "h": 518,
      "region": {
       "page": 12,
       "x0": 36.0,
       "y0": 57.0,
       "x1": 559.0,
-      "y1": 306.4
+      "y1": 305.1
      }
     }
    ],
@@ -1060,7 +1060,7 @@
        }
       }
      ],
-     "text": "(ii) The metal part must not compress more than 0.60 mm when a force 5 N is applied. of 9.5 × 10 Deduce whether this metal is suitable for the part. length of part = 0.84 m –3 m 2 cross-sectional area of part = 4.8 × 10 (4)",
+     "text": "(ii) The metal part must not compress more than 0.60 mm when a force of 9.5 × 10 5 N is applied. Deduce whether this metal is suitable for the part. length of part = 0.84 m cross-sectional area of part = 4.8 × 10 –3 m 2 (4)",
      "kindGuessed": "short"
     }
    ],
@@ -1123,7 +1123,7 @@
        }
       }
      ],
-     "text": "–2. (a) The trampoline gives the gymnast a maximum upward acceleration of 14.2 m s Calculate the maximum upward force of the trampoline on the gymnast. mass of gymnast = 58 kg (4)",
+     "text": "(a) The trampoline gives the gymnast a maximum upward acceleration of 14.2 m s –2. Calculate the maximum upward force of the trampoline on the gymnast. mass of gymnast = 58 kg (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1285,9 +1285,6 @@
      "text": "*(c) The vertical acceleration of the gymnast varies while she is in contact with the trampoline. Explain how the forces on the gymnast affect the vertical acceleration while she is in contact with the trampoline. Your answer should identify the forces acting on the gymnast and the directions of the forces. Ignore air resistance. (6)",
      "kindGuessed": "extended"
     }
-   ],
-   "risks": [
-    "15(a): text doesn't start at its label"
    ],
    "check": "human"
   },
@@ -1456,7 +1453,7 @@
        }
       }
      ],
-     "text": "(ii) When the rocket motor is operating, the velocity of the descent module changes –1 during a time of 5.0 seconds. by 0.58 m s mass of descent module = 2950 kg Calculate the average force exerted on the hot gas during this time. (3)",
+     "text": "(ii) When the rocket motor is operating, the velocity of the descent module changes by 0.58 m s –1 during a time of 5.0 seconds. mass of descent module = 2950 kg Calculate the average force exerted on the hot gas during this time. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1678,7 +1675,7 @@
        }
       }
      ],
-     "text": "(i) Show that the drag force acting on the object at terminal velocity was about 200 N. –2 m 3 volume of object = 1.60 × 10 3 kg m –3 density of seawater = 1.03 × 10 (5)",
+     "text": "(i) Show that the drag force acting on the object at terminal velocity was about 200 N. volume of object = 1.60 × 10 –2 m 3 density of seawater = 1.03 × 10 3 kg m –3 (5)",
      "kindGuessed": "calc"
     },
     {
