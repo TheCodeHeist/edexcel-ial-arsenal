@@ -19,6 +19,7 @@ Needs the tesseract program (dnf install tesseract).
 """
 
 import csv
+import hashlib
 import io
 import re
 import subprocess
@@ -223,7 +224,8 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     pid = sys.argv[1]
-    src = pymupdf.open(S.CACHE / f"{pid}_qp.pdf")
+    data = (S.CACHE / f"{pid}_qp.pdf").read_bytes()     # one snapshot: the pages read and the checksum stamped
+    src = pymupdf.open("pdf", data)
     out = pymupdf.open()
     out.insert_pdf(src)
     for pno in range(src.page_count):
@@ -231,7 +233,7 @@ def main():
         print(f"page {pno + 1}/{src.page_count}", end="\r", flush=True)
     path = S.CACHE / f"{pid}_qp_ocr.pdf"
     # stamped with the scan's checksum, so segment.qp_path() ignores it once the PDF is replaced
-    out.set_metadata({**out.metadata, "keywords": f"ocr-of:{S.file_digest(S.CACHE / f'{pid}_qp.pdf')}"})
+    out.set_metadata({**out.metadata, "keywords": f"ocr-of:{hashlib.sha256(data).hexdigest()}"})
     tmp = path.with_suffix(".tmp")
     try:                                        # never leave a half-written copy where segment.py looks
         out.save(tmp, garbage=3, deflate=True)
