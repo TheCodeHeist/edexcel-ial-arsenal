@@ -6,13 +6,20 @@
      marks, time and question count on one line (the old page showed these twice);
    - one row of actions: Solve, the original PDFs, and Browse (whose button no longer repeats the paper's name);
    - the credit for where the paper came from, in full, as one quiet line;
-   - no second nav at the bottom: the back link and Browse are at the top, and the marking bar ends the page. */
+   - no second nav at the bottom: the back link and Browse are at the top, and the marking bar ends the page.
+   One question at a time, picked from a question tree like a code editor's file explorer (QuestionTree.svelte): on a
+   desktop it's a window of its own on the left, beside the canvas, as the docked booklet is on the right (the page
+   gets <html data-explorer> and flat.css makes room); on phones and tablets it opens as a dropdown from a bar that
+   sticks under the top bar. Biology Unit 5's scientific article opens in the booklet's side panel. */
 import Shell from '../../../../layouts/Shell.astro';
 import '../../../../styles/papers.css';
 import { NEXT_SUBJECTS } from '../../../../data/paperSubjects';
 import type { Paper } from '../../../../lib/papers/types';
 import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, safeUrl, notesFor, NO_MS_YET } from '../../../../lib/papers/registry';
-import { kindCounts } from '../../../../lib/papers/paperView';
+import { kindCounts, askedBefore } from '../../../../lib/papers/paperView';
+import { cropUrl } from '../../../../lib/papers/crops';
+import QuestionTree, { type TreeQuestion } from '../../../../components/papers/QuestionTree.svelte';
+import QuestionPager from '../../../../components/papers/QuestionPager.svelte';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
 import PaperExplorer from '../../../../components/papers/PaperExplorer.svelte';
 import SolveBar from '../../../../components/papers/SolveBar.svelte';
@@ -32,6 +39,13 @@ const series = seriesName(p).replace(/ \(.*\)$/, '');   // 'January 2024', the v
 // a duration isn't recorded for every paper, so it's left out where it's missing
 const hm = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`);
 const time = p.durationMin ? hm(p.durationMin) : '';
+// the question tree's rows, and Biology Unit 5's article for the booklet panel
+const starred = askedBefore(p);
+const tree: TreeQuestion[] = p.questions.map((q) => ({ n: q.number, marks: q.marks, ready: isPublished(q), star: starred.has(q.number),
+  parts: q.parts.map((x) => ({ label: x.label, marks: x.marks, kind: x.kind })) }));
+const marks = Object.fromEntries(p.questions.map((q) => [q.number, q.marks]));
+const withArticle = p.questions.find((q) => isPublished(q) && q.article?.length);
+const article = withArticle && JSON.stringify({ q: withArticle.number, pages: withArticle.article!.map((c) => ({ src: cropUrl(c), w: c.w, h: c.h })) });
 const facts = [`${p.totalMarks} marks`, time, p.questions.length ? `${p.questions.length} questions` : ''].filter(Boolean);
 
 /* the paper browser: every unit with papers, its years newest first, each year's series in order */
@@ -53,6 +67,27 @@ const browse = s.units.map((u) => {
   hue={s.hue}
   resume={`${p.unit} ${seriesName(p)}`}
 >
+  {tree.length > 0 && (
+    <aside class="pq-ex" id="pq-ex" slot="side" aria-label="Questions">
+      <div class="pq-ex-head">
+        <div><span class="pq-ex-cap">Questions</span><b>{p.unit} · {seriesName(p, true)}</b></div>
+        <div class="pq-ex-btns">
+          <button type="button" class="modal-x pq-ex-dock" data-ex-dock aria-label="Keep the questions open beside the page" title="Keep open beside the page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
+          </button>
+          <button type="button" class="modal-x pq-ex-hide" data-ex-hide aria-label="Hide the questions" title="Hide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6" /></svg>
+          </button>
+          <button type="button" class="modal-x pq-ex-x" data-ex-close aria-label="Close">✕</button>
+        </div>
+      </div>
+      <TypeFilter counts={kindCounts(p.questions)} noun={['question', 'questions']} />
+      <div class="pq-ex-body"><QuestionTree client:load questions={tree} /></div>
+    </aside>
+  )}
+  {tree.length > 0 && <div class="pq-ex-bg" data-ex-close aria-hidden="true" slot="side"></div>}
+  {article && <div hidden data-booklet-article={article}></div>}
+
   <header class="pq-head">
     <a class="pp-back" href={`${base}/#${p.unit}`}><span aria-hidden="true">←</span> {p.unit} papers</a>
     <p class="s-eyebrow">{p.unit} · {unit?.title}</p>
@@ -86,8 +121,52 @@ const browse = s.units.map((u) => {
   </header>
 
   <div class="pq-body">
-    <TypeFilter counts={kindCounts(p.questions)} noun={['question', 'questions']} />
-    <PaperQuestions p={p} s={s} unit={unit} papersBase={base} />
+    {tree.length > 0 && <QuestionPager client:load place="top" marks={marks} />}
+    <div class="pq-one">
+      <PaperQuestions p={p} s={s} unit={unit} papersBase={base} jump={false} articleInPanel />
+    </div>
+    <noscript><style>.pq-one .qcard{display:block !important}</style></noscript>
+    {tree.length > 0 && <QuestionPager client:load place="bottom" marks={marks} />}
     <SolveBar client:idle paper={p.id} place="bottom" />
   </div>
 </Shell>
+
+<script>
+  /* The question tree's window. On a desktop it's open beside the canvas unless the student hid it (remembered);
+     its top lines up with the canvas's, below the contribute ribbon. Otherwise (phones, tablets, a hidden or too
+     narrow window) it's a dropdown from the question bar (QuestionPager), closed by tapping outside it, Escape, or
+     picking a question. */
+  import { store } from '../../../../lib/util';
+  import { qnav } from '../../../../lib/papers/paperNav.svelte';
+
+  const root = document.documentElement;
+  const canvas = document.querySelector<HTMLElement>('.flat .canvas');
+  if (document.getElementById('pq-ex') && canvas) {
+    let hidden = store.get<boolean>('paper-tree-hidden', false);
+    const wide = () => root.dataset.surface === 'desktop' && innerWidth >= 1024;
+    const fit = () => {
+      const on = wide() && !hidden;
+      if (on === root.hasAttribute('data-explorer')) return;
+      // the canvas becomes (or stops being) the scroller: keep the reading position
+      const was = getComputedStyle(canvas).overflowY === 'auto';
+      const y = was ? canvas.scrollTop : scrollY;
+      root.toggleAttribute('data-explorer', on);
+      const now = getComputedStyle(canvas).overflowY === 'auto';
+      if (now !== was) { if (now) canvas.scrollTop = y; else scrollTo(0, y); }
+    };
+    const place = () => root.style.setProperty('--ex-top', `${canvas.getBoundingClientRect().top}px`);
+    new ResizeObserver(place).observe(canvas);
+    addEventListener('resize', () => { fit(); place(); });
+    fit(); place();
+    const setHidden = (h: boolean) => { hidden = h; store.set('paper-tree-hidden', h); fit(); };
+    // hidden, the tree is still a dropdown from the question bar, whose header can dock it again
+    document.querySelector('[data-ex-hide]')?.addEventListener('click', () => setHidden(true));
+    document.querySelector('[data-ex-dock]')?.addEventListener('click', () => { qnav.exOpen = false; setHidden(false); });
+    for (const b of document.querySelectorAll('[data-ex-close]')) b.addEventListener('click', () => (qnav.exOpen = false));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && qnav.exOpen) qnav.exOpen = false; });
+  }
+  /* Biology Unit 5: the article opens in the booklet's side panel (DataBooklet.svelte) */
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element).closest?.('[data-open-article]')) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'article' }));
+  });
+</script>

@@ -66,6 +66,8 @@ const choices = KINDS.filter((k) => counts[k.kind]);
       status.hidden = !chosen.size;
       const n = cards.length;
       text.textContent = `Showing ${shown} of ${n} ${n === 1 ? root.dataset.noun : root.dataset.nouns}.`;
+      // the redesigned paper page's question tree hides the same questions (QuestionTree.svelte)
+      document.dispatchEvent(new Event('papers:filter'));
     };
     const save = () => {
       try { localStorage.setItem(KEY, JSON.stringify([...chosen])); } catch { /* the filter still works for this page */ }

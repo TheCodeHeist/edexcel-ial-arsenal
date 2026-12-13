@@ -9,7 +9,10 @@
      handle: drag it (or focus it and use the arrow keys) to resize; the width is kept.
      The choice is remembered. Docking is only on the redesigned pages (<html data-ui="flat">), whose bar and layout
      are built to give way for it: the old Liquid Glass header breaks when squeezed, so each page gains docking as it
-     moves to the redesign. It's also off on phones and tablets and in windows too narrow for two columns. */
+     moves to the redesign. It's also off on phones and tablets and in windows too narrow for two columns.
+     A page can lend the panel something to read beside it: the redesigned paper page puts Biology Unit 5's scientific
+     article in an element with data-booklet-article (its question number and page images), which becomes the first
+     tab, "Article"; the 'arsenal-booklet' event with 'article' opens it there. */
   import { onMount, tick } from 'svelte';
   import { store } from '../../lib/util';
   import { carousel } from '../../lib/ui/jumpCarousel';
@@ -17,7 +20,10 @@
   import { MATHS_UNITS, MATHS_BOOKLET_URL } from '../../data/mathsbooklet';
   import MathsTables from './MathsTables.svelte';
 
-  type Tab = 'const' | 'phys' | 'chem' | 'pt' | 'maths' | 'stats';
+  type Tab = 'article' | 'const' | 'phys' | 'chem' | 'pt' | 'maths' | 'stats';
+  // a page's article for this panel (see the note above), read once on mount
+  let article = $state<{ q: number; pages: { src: string; w: number; h: number }[] } | null>(null);
+  const px = (c: { w: number; h: number }) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
   let open = $state(false);
   let tab = $state<Tab>('const');
   let q = $state('');
@@ -37,15 +43,12 @@
     wasDock = d;
     const r = document.documentElement;
     const canvas = document.querySelector<HTMLElement>('.flat .canvas');
-    if (d) {
-      const y = scrollY;
-      r.setAttribute('data-booklet-docked', '');
-      if (canvas) canvas.scrollTop = y;
-    } else {
-      const y = canvas?.scrollTop ?? 0;
-      r.removeAttribute('data-booklet-docked');
-      scrollTo(0, y);
-    }
+    // only when the scroller really changes: a page's own side window may already have made the canvas scroll
+    const scrolls = () => !!canvas && getComputedStyle(canvas).overflowY === 'auto';
+    const before = scrolls();
+    const y = before ? canvas!.scrollTop : scrollY;
+    if (d) r.setAttribute('data-booklet-docked', ''); else r.removeAttribute('data-booklet-docked');
+    if (scrolls() !== before) { if (scrolls()) canvas!.scrollTop = y; else scrollTo(0, y); }
   });
   $effect(() => {
     if (!asDock) return;
@@ -116,7 +119,7 @@
     return html ?? '';
   }
 
-  const TABS: readonly [Tab, string][] = [
+  const BOOK: readonly [Tab, string][] = [
     ['const', 'Constants'],
     ['phys', 'Physics'],
     ['chem', 'Chemistry'],
@@ -124,6 +127,7 @@
     ['maths', 'Maths'],
     ['stats', 'Stat tables'],
   ];
+  const TABS = $derived<readonly [Tab, string][]>(article ? [['article', 'Article'], ...BOOK] : BOOK);
   let mUnit = $state('all');
 
   const needle = $derived(q.trim().toLowerCase());
@@ -174,7 +178,7 @@
     open = true;
     loadKatex();
     await tick();
-    inputEl?.focus();
+    if (tab !== 'article') inputEl?.focus();
   }
 
   function close() { open = false; tucked = false; q = ''; }
@@ -187,6 +191,10 @@
 
   onMount(() => {
     docked = store.get('booklet-dock', false);
+    try {
+      const a = document.querySelector<HTMLElement>('[data-booklet-article]')?.dataset.bookletArticle;
+      if (a) { article = JSON.parse(a); tab = 'article'; }
+    } catch { /* no article: the booklet as usual */ }
     dockW = store.get('booklet-dock-w', 0);
     const fit = () => {
       const r = document.documentElement;
@@ -194,7 +202,7 @@
     };
     fit();
     addEventListener('resize', fit);
-    const onOpen = (e: Event) => { const d = (e as CustomEvent).detail; show(d === 'maths' || d === 'stats' ? d : undefined); };
+    const onOpen = (e: Event) => { const d = (e as CustomEvent).detail; show(d === 'maths' || d === 'stats' || (d === 'article' && article) ? d : undefined); };
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); asDock ? hide() : open && !tucked ? close() : show(); }
       else if (e.key === 'Escape' && open && !dockMounted) close();
@@ -244,8 +252,13 @@
       {/if}
       <div class="modal-head">
         <div>
-          <span class="eyebrow">Edexcel IAL Reference</span>
-          <h3>Formula &amp; Data Booklet</h3>
+          {#if tab === 'article' && article}
+            <span class="eyebrow">For question {article.q}</span>
+            <h3>Scientific article</h3>
+          {:else}
+            <span class="eyebrow">Edexcel IAL Reference</span>
+            <h3>Formula &amp; Data Booklet</h3>
+          {/if}
         </div>
         <div class="db-head-r">
           {#if canDock}
@@ -276,7 +289,7 @@
           </div>
           <button type="button" class="car-arrow" data-dir="1" aria-label="Later sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
         </div>
-        {#if tab !== 'stats'}
+        {#if tab !== 'stats' && tab !== 'article'}
         <div class="search sm db-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
@@ -287,7 +300,12 @@
       </div>
 
       <div class="modal-body db-body">
-        {#if tab === 'const'}
+        {#if tab === 'article' && article}
+          <p class="db-article-note">You get this article a few weeks before the exam. Question {article.q} points to its paragraphs.</p>
+          {#each article.pages as c, i}
+            <img class="crop db-article" src={c.src} {...px(c)} loading="lazy" decoding="async" alt={`Scientific article, page ${i + 1}`} />
+          {/each}
+        {:else if tab === 'const'}
           <div class="db-grid">
             {#each fConst as c}
               <button type="button" class="db-const" onclick={() => copyVal(c.sym, c.val, c.unit)} title="Click to copy value">

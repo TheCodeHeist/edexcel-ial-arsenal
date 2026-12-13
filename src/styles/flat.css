@@ -131,9 +131,18 @@
    view). Same top and bottom as the canvas, the frame's gap between them (the resize gutter), and each scrolls on its
    own: while docked the page stops scrolling and the canvas becomes the scroller. DataBooklet sets --db-dock-top to
    the canvas's top and carries the reading position across. */
-:root[data-ui="flat"][data-booklet-docked]{overflow:hidden;scrollbar-gutter:auto;--db-gutter:var(--gap)}
-:root[data-booklet-docked] body.flat{display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding-right:calc(var(--db-dock-w) + var(--gap) * 2)}
-:root[data-booklet-docked] .flat .canvas{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+/* A paper's question tree is the same on the left (<html data-explorer>, set by the paper page), so either side
+   window, or both, turns the canvas into the page's scroller. */
+:root[data-ui="flat"]:is([data-booklet-docked],[data-explorer]){overflow:hidden;scrollbar-gutter:auto}
+:root[data-ui="flat"][data-booklet-docked]{--db-gutter:var(--gap)}
+:root:is([data-booklet-docked],[data-explorer]) body.flat{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+:root[data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-w) + var(--gap) * 2)}
+:root[data-explorer] body.flat{padding-left:calc(var(--ex-w) + var(--gap) * 2)}
+:root:is([data-booklet-docked],[data-explorer]) .flat .canvas{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+@media (max-width:1400px){
+  :root[data-explorer] .flat :is(.bar .db-lbl,.bar-stats){display:none}
+  :root[data-explorer] .flat .bar .perf-btn.db-btn{width:var(--ctl);padding:0}
+}
 .flat .db-dock{top:var(--db-dock-top,var(--gap));right:var(--gap);bottom:var(--gap);border:1px solid var(--hair);border-radius:var(--r-canvas);
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
 /* the panel can't clip (its resize handle sits outside it, in the gutter), so its scrolling body rounds its own corners */
@@ -383,12 +392,104 @@
 .flat .pq-credit a{color:var(--accent);font-weight:600;text-decoration:none}
 .flat .pq-credit a:hover{text-decoration:underline}
 .flat .pq-body{margin-top:24px}
+/* the question tree's window: on a desktop, a window of its own left of the canvas (the docked booklet's twin);
+   elsewhere, a dropdown under the question bar */
+:root{--ex-w:clamp(232px,17vw,280px)}
+.flat .pq-ex,.flat .pq-ex-bg{display:none}
+.flat .pq-ex{flex-direction:column;background:var(--canvas);border:1px solid var(--hair);overflow:hidden}
+:root[data-explorer] .flat .pq-ex{display:flex;position:fixed;z-index:60;left:var(--gap);top:var(--ex-top,var(--gap));bottom:var(--gap);
+  width:var(--ex-w);border-radius:var(--r-canvas);animation:flat-fade .3s var(--ease-out)}
+@supports (corner-shape: squircle){ :root[data-explorer] .flat .pq-ex{corner-shape:squircle} }
+:root[data-ex-open]:not([data-explorer]) .flat .pq-ex{display:flex;position:fixed;z-index:140;left:50%;transform:translateX(-50%);
+  top:var(--ex-drop,120px);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - var(--ex-drop,120px) - 24px);
+  border-radius:var(--r-lg);box-shadow:var(--shadow);animation:flat-fade .18s var(--ease-out)}
+:root[data-ex-open]:not([data-explorer]) .flat .pq-ex-bg{display:block;position:fixed;inset:0;z-index:139;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.flat .pq-ex-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px 10px 16px;border-bottom:1px solid var(--hair)}
+.flat .pq-ex-cap{display:block;font:600 10px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .pq-ex-head b{display:block;margin-top:3px;font-size:14px}
+.flat .pq-ex-head .modal-x{flex:none}
+.flat .pq-ex-head .modal-x svg{width:16px;height:16px}
+.flat .pq-ex-dock,.flat .pq-ex-x{display:none}
+:root[data-explorer] .flat .pq-ex-hide{display:grid}
+:root:not([data-explorer]) .flat .pq-ex-hide{display:none}
+:root:not([data-explorer]) .flat .pq-ex-x{display:grid}
+@media (min-width:1024px){ :root[data-surface="desktop"]:not([data-explorer]) .flat .pq-ex-dock{display:grid} }
+.flat .pq-ex-btns{display:flex;gap:4px}
+.flat .pq-ex .type-filter{margin:0;padding:10px 12px 8px;border-bottom:1px solid var(--hair)}
+.flat .pq-ex .type-filter .frow b{display:none}
+.flat .pq-ex .fchip{flex:none;padding:3px 9px;font-size:11.5px}
+/* in the tree's window the type chips are one row, with arrows when they don't fit (like every pill row) */
+.flat .pq-ex .tf-track{flex:1 1 auto;min-width:0}
+.flat .pq-ex .tf-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.flat .pq-ex .tf-list::-webkit-scrollbar{display:none}
+.flat .pq-ex .car-arrow{width:26px;height:26px}
+.flat .pq-ex .type-filter-status{margin-top:6px;font-size:12px}
+.flat .pq-ex-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 6px 14px;scrollbar-width:thin}
+/* the tree: a question per row, its parts as a sub-tree hanging from a guide line */
+.flat .qt,.flat .qt-sub{list-style:none;margin:0;padding:0}
+.flat .qt-sub{margin:1px 0 3px 15px;padding-left:5px;border-left:1px solid var(--hair)}
+.flat .qt-row{display:flex;align-items:center;gap:6px;width:100%;height:30px;padding:0 8px 0 4px;border:0;border-radius:8px;background:none;
+  color:var(--ink);font:500 13.5px/1 var(--f-body);text-align:left;cursor:pointer;transition:background-color .15s}
+.flat .qt-row:hover{background:var(--wash)}
+.flat .qt-row.on{background:color-mix(in srgb,var(--hue) 15%,transparent);font-weight:650}
+.flat .qt-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.flat .qt-tw{display:grid;place-items:center;flex:none;width:16px;color:var(--muted)}
+.flat .qt-tw svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s var(--ease-out)}
+.flat .qt-tw svg.down{transform:rotate(90deg)}
+.flat .qt-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flat .qt-p{height:27px;padding-left:9px;color:var(--muted)}
+.flat .qt-p:hover{color:var(--ink)}
+.flat .qt-p .qt-name{font:500 12.5px/1 var(--f-mono)}
+.flat .qt-row.pending .qt-name{color:var(--muted)}
+.flat .qt-star{flex:none;color:var(--amph);font-size:11px}
+.flat .qt-note{flex:none;padding:2px 5px;border-radius:5px;background:var(--wash);font:600 9.5px/1.2 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.flat .qt-end{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.flat .qt-m{font:600 11px/1 var(--f-mono);color:var(--muted)}
+.flat .qt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--accent)}
+.flat .qt-dot.all{background:var(--accent)}
+.flat .qt-score{padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--amph) 20%,transparent);font:700 11px/1.2 var(--f-mono);color:var(--ink)}
+.flat .qt-score.full{background:color-mix(in srgb,var(--good) 22%,transparent)}
+/* one question at a time (before the tree starts, the first; without JavaScript, all of them) */
+.flat .pq-one .qcard{display:none}
+.flat .pq-one .qcard.on,.flat .pq-one:not(.ready) .qcard:first-child{display:block}
+/* the pager under the question, and the question bar where the tree isn't a side window */
+.flat .pq-pager{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
+.flat .pq-pg{display:inline-flex;align-items:center;gap:12px;min-width:0;padding:10px 14px;border:1px solid var(--hair);border-radius:var(--r-lg);
+  background:var(--card);color:var(--ink);font:600 14.5px/1.2 var(--f-body);text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s}
+.flat .pq-pg.next{margin-left:auto;text-align:right}
+.flat .pq-pg small{display:block;margin-bottom:3px;font:600 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .pq-pg svg,.flat .pq-nb svg,.flat .pq-caret{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){ .flat .pq-pg:hover{border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
+@supports (corner-shape: squircle){ .flat .pq-pg{corner-shape:squircle} }
+.flat .pq-top{display:none}
+:root:not([data-explorer]) .flat .pq-top{display:flex;position:sticky;top:58px;z-index:30;align-items:center;gap:6px;margin:0 0 12px;padding:5px;
+  border:1px solid var(--hair);border-radius:999px;background:color-mix(in srgb,var(--canvas) 90%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root[data-surface="phone"] .flat .pq-top{top:54px}
+/* on a phone the dropdown reaches down past the tab bar, which it covers while open */
+:root[data-surface="phone"][data-ex-open] .flat .app-tabbar{visibility:hidden}
+.flat .pq-nb{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--hair);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
+.flat .pq-nb:disabled{opacity:.35;cursor:default}
+.flat .pq-which{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;height:38px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.flat .pq-which b{font-size:15px}
+.flat .pq-which small{font:600 11px/1 var(--f-mono);color:var(--muted);white-space:nowrap}
+.flat .pq-which:hover{background:var(--wash)}
+.flat .pq-caret{transition:transform .2s var(--ease-out)}
+.flat .pq-caret.up{transform:rotate(180deg)}
+/* Biology Unit 5: the article opens in the booklet's side panel */
+.flat .pq-article{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;padding:12px 14px;border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--hue) 8%,transparent);font-size:13px;color:var(--muted)}
+.flat .db-article-note{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.flat img.db-article{display:block;max-width:100%;height:auto;margin:0 0 10px}
 /* the question jumper sticks under the bar, so any question is one tap away while reading */
 .flat .q-jump{position:sticky;top:58px;z-index:30;padding:6px 8px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 88%,transparent)}
 :root[data-surface="tablet"] .flat .q-jump{top:58px}
 .flat .q-jump-pill{border-color:var(--hair);background:var(--card)}
 .flat .q-jump-pill:hover{border-color:color-mix(in srgb,var(--hue) 55%,var(--hair));color:var(--ink)}
 .flat .qcard{border-radius:var(--r-lg);scroll-margin-top:122px}
+/* in a narrow canvas (both side windows open) the question's buttons wrap under its title instead of squeezing it */
+.flat .qhead{flex-wrap:wrap;row-gap:8px}
+.flat .qhead h3,.flat .qhead .btn{white-space:nowrap}
 :root[data-surface="tablet"] .flat .qcard{scroll-margin-top:122px}
 @supports (corner-shape: squircle){ .flat .qcard{corner-shape:squircle} }
 .flat .paper-note{border-radius:var(--r-md)}

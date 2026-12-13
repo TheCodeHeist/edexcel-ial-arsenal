@@ -88,6 +88,9 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     </div>
   </aside>
 
+  <!-- a page's own side window, beside the canvas (the paper page's question tree) -->
+  <slot name="side" />
+
   <div class="canvas">
     <div class="bloom" aria-hidden="true"><i></i><i></i></div>
 
