@@ -1,13 +1,13 @@
 {
  "questions": {
   "1": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "28af99b2fd4d",
+   "fingerprint": "2fb6ed11ca7e",
    "kinds": {
-    "1(a)(i)": "short",
-    "1(a)(ii)": "short",
-    "1(a)(iii)": "short",
+    "1(a)(i)": "mcq",
+    "1(a)(ii)": "mcq",
+    "1(a)(iii)": "mcq",
     "1(b)": "short"
    },
    "topics": {
@@ -18,7 +18,8 @@
      "2.2"
     ],
     "1(a)(iii)": [
-     "2.5"
+     "2.5",
+     "2.2"
     ],
     "1(b)": [
      "2.2",
@@ -27,7 +28,7 @@
    }
   },
   "2": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
    "fingerprint": "080c7a79c263",
    "kinds": {
@@ -57,13 +58,13 @@
    }
   },
   "3": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "e886121c9940",
+   "fingerprint": "993cb2911452",
    "kinds": {
-    "3(a)(i)": "short",
+    "3(a)(i)": "mcq",
     "3(a)(ii)": "calc",
-    "3(b)(i)": "short",
+    "3(b)(i)": "mcq",
     "3(b)(ii)": "draw",
     "3(c)(i)": "short",
     "3(c)(ii)": "short"
@@ -159,11 +160,11 @@
    }
   },
   "6": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "fc6ad9d86765",
+   "fingerprint": "f620b10d28e4",
    "kinds": {
-    "6(a)": "short",
+    "6(a)": "mcq",
     "6(b)(i)": "calc",
     "6(b)(ii)": "short",
     "6(c)": "extended"

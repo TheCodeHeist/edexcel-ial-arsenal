@@ -4,6 +4,7 @@
    from the registry); the page picks from it in the browser. Picking is seeded, so a mock is its link: the
    same options and seed give the same questions (as long as the registry hasn't changed). */
 import type { Paper, PartKind, Question } from './types';
+import { ownCrops } from './crops';
 
 /** A crop as the mock needs it: data-repo path and pixel size. */
 export interface MockCrop { src: string; w: number; h: number }
@@ -85,7 +86,7 @@ export function toMockQuestion(p: Paper, q: Question, source: string, note?: str
       label: x.label, marks: x.marks, kind: x.kind, topics: x.topics,
       ...(x.kind === 'mcq' && x.answer ? { answer: x.answer } : {}),
       ...(x.intro?.length ? { intro: x.intro.map(crop) } : {}),
-      qp: x.qp.map(crop), ms: x.ms.map(crop),
+      qp: ownCrops(x).map(crop), ms: x.ms.map(crop),
     })),
     ...(note ? { note } : {}),
     ...(q.msNotes?.length ? { msNotes: q.msNotes.map(crop) } : {}),
