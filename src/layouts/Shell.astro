@@ -9,8 +9,7 @@
 
    While the redesign is in progress the new views live under the hidden /next/ route (not linked anywhere, kept
    out of search engines with noindex), so the live site is untouched. PREVIEW is where "home" points until then;
-   the subject tabs point at the redesigned subject pages (/next/<subject>/) and Past papers at the live pages
-   until its own redesign lands under /next/ too.
+   the subject tabs point at the redesigned subject pages (/next/<subject>/), Biology included.
 
    masthead: the home page shows the big centred wordmark under the bar, and its bar holds the page's own chip
    (the "bar" slot); its subject cards do the subject pills' job. Every other view gets the small brand and the
@@ -19,19 +18,19 @@ import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import '../styles/global.css';
 import '../styles/flat.css';
-import ThemePicker from '../components/ui/ThemePicker.svelte';
 import PerfPicker from '../components/ui/PerfPicker.svelte';
 import PalettePill from '../components/ui/PalettePill.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
-import { SUBJECTS, type SubjectId } from '../data/subjects';
+import { NEXT_SUBJECTS } from '../data/paperSubjects';
+import type { Subject as PaperSubjectId } from '../lib/papers/types';
 
 export interface Stat { label: string; value: string | number }
 interface Props {
   title?: string;
   description: string;
-  tab?: 'home' | 'papers' | SubjectId;
+  tab?: 'home' | PaperSubjectId;
   stats?: Stat[];
   masthead?: boolean;
   /** a subject page passes its colour token (e.g. '--ligand'), and the bloom at the top of the canvas takes it */
@@ -41,8 +40,9 @@ const { title, description, tab, stats = [], masthead = false, hue } = Astro.pro
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
-const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW }, ...SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/` })),
-  { id: 'papers', name: 'Past papers', short: 'Papers', href: '/papers/' }];
+// No Past papers tab: every subject page leads with its own past papers, so a separate tab only repeated them.
+const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW },
+  ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/` }))];
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
 import boot from '../scripts/boot-site.js?raw';
 import { scriptHash } from '../lib/cspInline';
@@ -111,7 +111,6 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
         <PalettePill client:load />
         <CommandPalette client:load />
         <DataBooklet client:load />
-        <ThemePicker client:load />
         <PerfPicker client:load />
       </div>
     </header>
@@ -147,7 +146,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
           {t.id === 'chemistry' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>}
           {t.id === 'physics' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/></svg>}
           {t.id === 'maths' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M5 19V5"/><path d="M6 16c2.5-8 5.5-8 8 0s4.5 1 5-6"/></svg>}
-          {t.id === 'papers' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>}
+          {t.id === 'biology' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21 14 12"/></svg>}
         </span>
         <span class="app-tab-l">{t.short}</span>
       </a>

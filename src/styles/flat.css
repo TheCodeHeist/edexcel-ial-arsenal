@@ -119,8 +119,7 @@
 :root[data-os="mac"] .flat .bar .cmd-trigger::after{content:"⌘K"}
 :root[data-surface="phone"] .flat .bar .cmd-trigger,:root[data-surface="tablet"] .flat .bar .cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
 :root[data-surface="phone"] .flat .bar .cmd-trigger::after,:root[data-surface="tablet"] .flat .bar .cmd-trigger::after{display:none}
-/* the palette pill opens Settings, so the gear button itself stays out of the way on wide screens */
-.flat .bar .perf-wrap>.perf-btn{display:none}
+/* light/dark/auto lives in Settings, so the bar has the Settings gear and no mode switch (Shell renders no ThemePicker) */
 .flat .pal-pill{display:inline-flex;align-items:center;gap:8px;height:var(--ctl);padding:0 12px 0 10px;border:1px solid var(--hair);border-radius:999px;
   background:var(--card);color:var(--ink);font:500 13px/1 var(--f-body);cursor:pointer;white-space:nowrap;transition:border-color .2s,background-color .2s}
 .flat .pal-pill:hover{border-color:var(--hair-2);background:var(--card-hover)}
@@ -213,8 +212,11 @@
 .flat #all-tools .seg button{padding:7px 14px}
 .flat .tools{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
 .flat .card{position:relative;gap:0;padding:18px;border-radius:var(--r-lg);transition:transform .3s var(--spring),border-color .25s,background-color .25s}
-/* the card art stays on the subject pages; the home grid is an index, so it stays text-only and dense */
-.flat .tools .card .art{display:none}
+/* every tool card leads with a preview thumbnail of the tool (its Art drawing) on a flat, subject-tinted plate */
+.flat .card .art{height:132px;margin:0 0 16px;border-radius:var(--r-md);border:1px solid var(--hair);
+  background:radial-gradient(110% 90% at 50% 110%,color-mix(in srgb,var(--hue) 18%,transparent),transparent 70%),var(--wash)}
+.flat .card .art svg{height:100px}
+@supports (corner-shape: squircle){ .flat .card .art{corner-shape:squircle} }
 .flat .card .kind{flex-direction:column;align-items:flex-start;gap:12px;margin:0 0 10px}
 .flat .card .kind span{--k:var(--accent);padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--k) 13%,transparent);color:var(--k);font-size:10px;letter-spacing:.12em}
 .flat .card[data-kind="simulation"] .kind>span{display:none}
@@ -262,12 +264,30 @@
 }
 .flat .s-row:focus-visible .s-go{opacity:1;transform:none}
 /* the unit pills: a row that scrolls sideways once it outgrows the page (Maths has fourteen units) */
-.flat .unit-rail{position:relative;display:flex;gap:6px;margin:0 0 14px;padding:2px;overflow-x:auto;scrollbar-width:none}
+.flat .unit-track{margin:0 0 14px}
+.flat .unit-rail{position:relative;display:flex;gap:6px;padding:2px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.flat .u-pill{scroll-snap-align:start}
 .flat .unit-rail::-webkit-scrollbar{display:none}
-/* when the row overflows (UnitTools sets these), the side with more pills fades out, so it reads as scrollable */
-.flat .unit-rail.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
-.flat .unit-rail.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
-.flat .unit-rail.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+/* A pill row that outgrows its space is a carousel (src/lib/ui/jumpCarousel.ts): no scrollbar; the end with more
+   beyond it fades and shows a round arrow. Hover an arrow to glide, click it for a page. Any sideways row of pills
+   in the redesign uses this: .car-track > .car-arrow[data-dir="-1"], .car-list, .car-arrow[data-dir="1"]. */
+.flat .car-track{position:relative;display:flex;align-items:center;min-width:0}
+.flat .car-track>.car-list{flex:1;min-width:0;--fl:0px;--fr:0px;transition:--fl .2s,--fr .2s;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.flat .car-track[data-prev]>.car-list{--fl:52px}
+.flat .car-track[data-next]>.car-list{--fr:52px}
+@property --fl{syntax:'<length>';inherits:true;initial-value:0px}
+@property --fr{syntax:'<length>';inherits:true;initial-value:0px}
+.flat .car-arrow{position:absolute;top:50%;z-index:1;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;
+  border:1px solid var(--hair-2);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px -4px var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(-50%) scale(.8);transition:opacity .18s,transform .22s var(--spring),border-color .18s,color .18s}
+.flat .car-arrow[data-dir="-1"]{left:0}
+.flat .car-arrow[data-dir="1"]{right:0}
+.flat .car-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.flat .car-track[data-prev]>.car-arrow[data-dir="-1"],.flat .car-track[data-next]>.car-arrow[data-dir="1"]{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.flat .car-arrow:hover{border-color:var(--hue,var(--accent));color:var(--hue,var(--accent))}
+.flat .car-arrow:active{transform:translateY(-50%) scale(.9)}
 .flat .u-pill.named{padding-left:14px}
 .flat .u-pill{display:inline-flex;align-items:center;gap:7px;flex:none;height:36px;padding:0 12px 0 6px;border:1px solid var(--hair);border-radius:999px;
   background:var(--card);color:var(--ink);font:600 12.5px/1 var(--f-body);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
@@ -288,6 +308,20 @@
 .flat .u-papers{font-size:13.5px;font-weight:600;color:var(--hue);text-decoration:none;white-space:nowrap}
 .flat .u-papers span{display:inline-block;transition:transform .25s var(--spring)}
 .flat .u-papers:hover span{transform:translateX(4px)}
+
+/* a subject without tools yet (Biology): its units as a list of rows, each opening that unit's papers */
+.flat .s-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:10px}
+.flat .s-unit{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--card);
+  color:var(--ink);text-decoration:none;transition:border-color .25s,background-color .25s,transform .3s var(--spring)}
+.flat .s-unit .u-b{min-width:32px;height:32px;font-size:13px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue)}
+.flat .s-unit .s-tx small{font:600 10.5px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.flat .s-unit .s-tx b{font-size:14.5px;line-height:1.35}
+.flat .s-unit.soon{background:transparent;border-style:dashed}
+.flat .s-unit.soon .u-b{background:var(--wash);color:var(--muted)}
+@supports (corner-shape: squircle){ .flat .s-unit{corner-shape:squircle} }
+@media (hover:hover){ .flat a.s-unit:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
+.flat .s-wanted{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
+.flat .s-wanted .btn{margin-top:12px}
 
 /* ---------- footer ---------- */
 .flat .foot{display:block;margin-top:clamp(48px,8vh,88px);padding-top:26px;padding-bottom:28px;border-top:0;position:relative;font-size:13px}
@@ -359,9 +393,7 @@
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
 :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
 :root[data-surface="phone"] .flat .bar-nav,
-:root[data-surface="phone"] .flat .pal-pill,
-:root[data-surface="phone"] .flat .bar .mode-seg{display:none}
-:root[data-surface="phone"] .flat .bar .perf-wrap>.perf-btn{display:inline-flex}
+:root[data-surface="phone"] .flat .pal-pill{display:none}
 :root[data-surface="phone"] .flat .bar-r{gap:2px}
 :root[data-surface="phone"] .flat .masthead{display:none}
 :root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
@@ -386,7 +418,10 @@
 :root[data-surface="phone"] .flat .s-glyph{width:48px;height:48px;font-size:21px;margin-bottom:18px}
 :root[data-surface="phone"] .flat .s-head h1{font-size:clamp(42px,13vw,56px)}
 :root[data-surface="phone"] .flat .s-head .lede{margin-top:12px;font-size:15.5px}
-:root[data-surface="phone"] .flat .unit-rail{margin-inline:-18px;padding-inline:18px}
+:root[data-surface="phone"] .flat .unit-track{margin-inline:-18px}
+:root[data-surface="phone"] .flat .unit-rail{padding-inline:18px}
+:root[data-surface="phone"] .flat .car-arrow[data-dir="-1"]{left:8px}
+:root[data-surface="phone"] .flat .car-arrow[data-dir="1"]{right:8px}
 :root[data-surface="phone"] .flat .u-detail h3{font-size:17px}
 :root[data-surface="phone"] .flat .foot{margin-top:40px}
 :root[data-surface="phone"] .flat .foot nav{gap:18px}
