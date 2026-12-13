@@ -4,8 +4,8 @@
 
    Markup: .q-jump-track > button.q-jump-arrow[data-dir="-1"], .q-jump-list, button.q-jump-arrow[data-dir="1"]
    Any other row of sideways pills uses it too, with its own class names passed in (the owner's rule: a pill row that
-   overflows gets arrows at both ends, never a scrollbar). The redesign's generic version is .car-track / .car-list /
-   .car-arrow, styled in src/styles/flat.css. */
+   overflows gets arrows at both ends, never a scrollbar). The generic version is .car-track / .car-list / .car-arrow,
+   styled in src/styles/controls.css (the unit pills and the Formula & Data Booklet's tabs use it). */
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

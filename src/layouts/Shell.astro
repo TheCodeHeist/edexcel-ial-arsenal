@@ -19,7 +19,6 @@ import SpeedInsights from '@vercel/speed-insights/astro';
 import '../styles/global.css';
 import '../styles/flat.css';
 import PerfPicker from '../components/ui/PerfPicker.svelte';
-import PalettePill from '../components/ui/PalettePill.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
@@ -108,10 +107,9 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
       <div class="bar-l"><slot name="bar" /></div>
       <div class="bar-r">
         {stats.length > 0 && <div class="bar-stats">{stats.map((s) => <span class="stat"><small>{s.label}</small><b>{s.value}</b></span>)}</div>}
-        <PalettePill client:load />
         <CommandPalette client:load />
-        <DataBooklet client:load />
         <PerfPicker client:load />
+        <DataBooklet client:load />
       </div>
     </header>
 

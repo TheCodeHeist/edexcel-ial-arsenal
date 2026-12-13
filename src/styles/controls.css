@@ -225,8 +225,55 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .cmd-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
 .cmd-foot kbd{margin-right:3px}
 
+/* A pill row that outgrows its space is a carousel (src/lib/ui/jumpCarousel.ts): no scrollbar; the end with more
+   beyond it fades and shows a round arrow. Hover an arrow to glide, click it for a page. Any sideways row of pills
+   uses this: .car-track > .car-arrow[data-dir="-1"], .car-list, .car-arrow[data-dir="1"]. */
+.car-track{position:relative;display:flex;align-items:center;min-width:0}
+.car-track>.car-list{flex:1;min-width:0;--fl:0px;--fr:0px;transition:--fl .2s,--fr .2s;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.car-track[data-prev]>.car-list{--fl:52px}
+.car-track[data-next]>.car-list{--fr:52px}
+@property --fl{syntax:'<length>';inherits:true;initial-value:0px}
+@property --fr{syntax:'<length>';inherits:true;initial-value:0px}
+.car-arrow{position:absolute;top:50%;z-index:1;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;
+  border:1px solid var(--rim);background:var(--raised);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px -4px var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(-50%) scale(.8);transition:opacity .18s,transform .22s var(--spring),border-color .18s,color .18s}
+.car-arrow[data-dir="-1"]{left:0}
+.car-arrow[data-dir="1"]{right:0}
+.car-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.car-track[data-prev]>.car-arrow[data-dir="-1"],.car-track[data-next]>.car-arrow[data-dir="1"]{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.car-arrow:hover{border-color:var(--hue,var(--accent));color:var(--hue,var(--accent))}
+.car-arrow:active{transform:translateY(-50%) scale(.9)}
+
 /* Formula & Data Booklet */
 .db-modal{width:min(760px,100%)}
+.db-lbl{display:none}
+.db-head-r{display:flex;gap:6px}
+.db-dock-btn svg{width:16px;height:16px}
+.db-dock-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+/* docked (desktop, redesigned pages only): a side window on the right; flat.css moves the page over for it */
+:root{--db-dock-w:clamp(380px,32vw,480px)}
+.db-dock{position:fixed;top:0;right:0;bottom:0;z-index:90;width:var(--db-dock-w);max-height:none;border-radius:0;border-width:0 0 0 1px;
+  animation:db-in .32s var(--ease-out)}
+@keyframes db-in{from{opacity:0;transform:translateX(24px)}}
+:root[data-motion="reduced"] .db-dock{animation:none}
+@media (prefers-reduced-motion: reduce){ .db-dock{animation:none} }
+.db-dock .db-search{max-width:none}
+/* its section tabs: one line, a carousel when they don't fit (they don't, docked) */
+.db-tabs-track{min-width:0;max-width:100%}
+.db-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.db-tabs::-webkit-scrollbar{display:none}
+.db-tabs button{flex:none}
+.db-dock .db-tabs-track{flex:1 1 100%}
+.db-dock .db-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+:root[data-booklet-docked] :is(.kx-fab,.kx-panel){right:calc(var(--db-dock-w) + 20px)}
+/* the docked booklet's left edge: drag to resize. A wide invisible hit area with a slim grip that shows on hover. */
+.db-resize{position:absolute;top:0;bottom:0;left:0;z-index:2;width:12px;cursor:ew-resize;touch-action:none;outline:none}
+.db-resize::after{content:"";position:absolute;top:50%;left:3px;width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
+  background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
+.db-resize:hover::after,.db-resize:focus-visible::after,.db-resize.on::after{opacity:1;background:var(--accent);height:64px}
+.db-dock:has(.db-resize.on){user-select:none;-webkit-user-select:none;animation:none}
 .db-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .db-tabs button{padding:5px 11px;font-size:12.5px}
 .db-search{flex:1 1 200px;max-width:280px}
@@ -257,7 +304,6 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-empty{text-align:center;color:var(--muted);padding:24px 0;margin:0;font-size:13.5px}
 .db-note{margin:0 0 12px;padding:9px 12px;border-radius:var(--r-sm);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--rim));background:var(--accent-soft);font-size:12.5px;line-height:1.4;color:var(--ink)}
 .db-note a{color:var(--accent);font-weight:600}
-.db-tabs{flex-wrap:wrap}
 .db-units,.mt-seg,.mt-sub{display:flex;flex-wrap:wrap;margin-bottom:12px}
 .db-units button,.mt-seg button,.mt-sub button{padding:5px 10px;font-size:12.5px}
 .db-unit{padding-bottom:6px;border-bottom:1px solid var(--line)}
