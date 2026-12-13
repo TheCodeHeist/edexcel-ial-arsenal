@@ -175,6 +175,9 @@
     if (want) tab = want;
     if (tucked && open) { tucked = false; return; }
     else if (!open && onMaths() && tab !== 'stats') tab = 'maths';
+    /* the docked-or-pop-up choice is kept for every page, and this page may have been loaded before it last
+       changed (back/forward cache, prerendered on hover, another tab): read it again on each fresh opening */
+    if (!open) docked = store.get('booklet-dock', false);
     open = true;
     loadKatex();
     await tick();
@@ -211,19 +214,7 @@
     };
     window.addEventListener('arsenal-booklet', onOpen);
     document.addEventListener('keydown', onKey);
-    /* the docked-or-pop-up choice is kept for every page: read it again when this page may be out of date (back
-       from the back/forward cache, prerendered on hover earlier, or changed in another tab). Only while it's closed:
-       switching mode remounts the panel, which would lose its scroll and the statistics table's inputs. */
-    const sync = () => { if (!open) docked = store.get('booklet-dock', false); };
-    const onShow = (e: PageTransitionEvent) => { if (e.persisted) sync(); };
-    const onStore = (e: StorageEvent) => { if (e.key === 'arsenal-booklet-dock') sync(); };
-    addEventListener('pageshow', onShow);
-    addEventListener('storage', onStore);
-    document.addEventListener('prerenderingchange', sync);
     return () => {
-      removeEventListener('pageshow', onShow);
-      removeEventListener('storage', onStore);
-      document.removeEventListener('prerenderingchange', sync);
       removeEventListener('resize', fit);
       document.documentElement.removeAttribute('data-booklet-docked');
       document.documentElement.style.removeProperty('--db-dock-w');
