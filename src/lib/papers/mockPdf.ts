@@ -145,14 +145,15 @@ class Writer {
     for (const l of lines) { this.need(size * lead); this.text(l, x, size, font); this.y += size * lead; }
     return lines.length * size * lead;
   }
-  /** an image at print size, split at a blank row if it can't fit on one page */
-  async image(cv: HTMLCanvasElement, x = M.left) {
+  /** an image at print size, split at a blank row if it can't fit on one page. An image that would fit on a fresh
+      page moves to one whole, unless `split` says it must start here (right under its heading) */
+  async image(cv: HTMLCanvasElement, x = M.left, split = false) {
     const full = A4.h - M.top - M.bottom;
     let from = 0;
     while (from < cv.height) {
       let rows = cv.height - from;
       if (rows * SCALE > this.left) {
-        if (rows * SCALE <= full && this.left < full) { this.newPage(); continue; }
+        if (!split && rows * SCALE <= full && this.left < full) { this.newPage(); continue; }
         rows = Math.floor(this.left / SCALE);
         if (rows < 120) { this.newPage(); continue; }
         rows = blankRowAbove(cv, from + rows, 90) - from;
@@ -516,21 +517,41 @@ export async function markScheme(questions: MockQuestion[], meta: MockMeta, prog
   w.text(`Total: ${total}`, M.left + 370, 9.5, f.semi);
   credit(w, meta);
 
+  /* A heading must sit on the same page as the start of what it heads: a question's title left at the foot of one
+     page with its rows on the next confused students. So before a heading, make room for it and for the first crop
+     under it: the whole crop when the two fit on one page, else enough of it to split there. Returns whether the
+     crop must be split where this page ends rather than moved to the next. */
+  const full = A4.h - M.top - M.bottom;
+  const keep = (head: number, c?: MockCrop) => {
+    const h = c ? imgs.get(c.src)!.height * SCALE : 40;
+    if (head + h <= full) { w.need(head + h); return false; }
+    w.need(head + 120 * SCALE);
+    return true;
+  };
+
   w.newPage();
   for (const [i, q] of questions.entries()) {
-    w.need(80);
-    if (i > 0) w.y += 12;
+    const first = q.parts[0];
+    const answer = first?.kind === 'mcq' && first.answer ? 16 : 0;
+    const gap = i > 0 ? 12 : 0;
+    let split = keep(gap + 20 + answer, first?.ms[0]);
+    if (w.y > M.top) w.y += gap;
     w.text(`Question ${i + 1}`, M.left, 13, f.display);
     w.text(`${longSource(q.source)}, question ${q.label ?? q.number} · ${q.marks} mark${q.marks === 1 ? '' : 's'}`, A4.w - M.right, 9, f.text, { right: true, grey: true, y: w.y + 3 });
     w.y += 20;
-    for (const p of q.parts) {
-      if (p.kind === 'mcq' && p.answer) { w.need(18); w.text(`Answer: ${p.answer}`, M.left, 11, f.bold); w.y += 16; }
-      for (const c of p.ms) await w.image(imgs.get(c.src)!, M.left - 10);
+    for (const [j, p] of q.parts.entries()) {
+      if (p.kind === 'mcq' && p.answer) {
+        if (j > 0) split = keep(16, p.ms[0]);
+        w.text(`Answer: ${p.answer}`, M.left, 11, f.bold); w.y += 16;
+      }
+      for (const [k, c] of p.ms.entries()) { await w.image(imgs.get(c.src)!, M.left - 10, split && k === 0); split = false; }
+      split = false;
       w.y += 4;
     }
     if (q.msNotes?.length) {
-      w.need(30); w.text('Notes for examiners', M.left, 10, f.bold); w.y += 14;
-      for (const c of q.msNotes) await w.image(imgs.get(c.src)!, M.left - 10);
+      const cut = keep(14, q.msNotes[0]);
+      w.text('Notes for examiners', M.left, 10, f.bold); w.y += 14;
+      for (const [k, c] of q.msNotes.entries()) await w.image(imgs.get(c.src)!, M.left - 10, cut && k === 0);
     }
   }
   footers(w, `${meta.name ?? `${meta.unit} mock paper`}: mark scheme · Edexcel IAL Arsenal`, 1, false);
