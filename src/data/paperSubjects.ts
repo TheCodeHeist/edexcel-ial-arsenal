@@ -13,7 +13,9 @@ export interface PaperUnit {
 export interface PaperSubject {
   id: PaperSubjectId;
   name: string;
+  short: string;     // tab label on phones
   hue: string;
+  glyph: string;     // the symbol on its tile (see subjects.ts)
   blurb: string;
   tools: boolean;    // has a subject page of tools at /<id>/
   units: PaperUnit[];
@@ -29,14 +31,14 @@ const LEGACY: Partial<Record<SubjectId, PaperUnit[]>> = {
 
 const fromSubject = (id: SubjectId): PaperSubject => {
   const s = SUBJECTS.find((x) => x.id === id)!;
-  return { id, name: s.name, hue: s.hue, blurb: s.blurb, tools: true,
+  return { id, name: s.name, short: s.short, hue: s.hue, glyph: s.glyph, blurb: s.blurb, tools: true,
            units: [...s.units.map((u) => ({ code: u.code, badge: u.badge, title: u.title, practical: u.practical })), ...(LEGACY[id] ?? [])] };
 };
 
 /* Biology has past papers but no tools page (yet): no labs without someone who took it (docs/decisions.md), so it
    isn't in SUBJECTS, which drives the top bar and the /<subject>/ pages. */
 const BIOLOGY: PaperSubject = {
-  id: 'biology', name: 'Biology', hue: '--acidbase', tools: false,
+  id: 'biology', name: 'Biology', short: 'Bio', hue: '--acidbase', glyph: 'Bi', tools: false,
   blurb: 'Molecules and health, cells and biodiversity, ecosystems, immunity, respiration, control and gene technology.',
   units: [
     { code: 'WBI11', badge: '1', title: 'Molecules, Diet, Transport and Health' },
@@ -49,5 +51,10 @@ const BIOLOGY: PaperSubject = {
 };
 
 export const PAPER_SUBJECTS: PaperSubject[] = [fromSubject('physics'), fromSubject('chemistry'), BIOLOGY, fromSubject('maths')];
+
+/* The redesign (/next/) gives every subject its own page, Biology included, in this order: the bar's tabs, the phone
+   tab bar and the home page's subject cards all follow it. */
+const NEXT_ORDER: PaperSubjectId[] = ['chemistry', 'physics', 'biology', 'maths'];
+export const NEXT_SUBJECTS: PaperSubject[] = NEXT_ORDER.map((id) => PAPER_SUBJECTS.find((s) => s.id === id)!);
 
 export const paperSubject = (id: string) => PAPER_SUBJECTS.find((s) => s.id === id);

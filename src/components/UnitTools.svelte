@@ -3,12 +3,15 @@
      listed every tool, then a unit map that listed the same tools again as chips; here the units are a row of pills
      above the one grid, so each tool shows once and a unit's full title and its past papers appear only when it's
      picked. The pick lives in the URL hash (#WCH14), so a unit can be linked to and survives a reload.
+     When the pills outgrow the row (Maths has fourteen units) it becomes a carousel with arrows at both ends and no
+     scrollbar, the same one the paper pages' question jumper uses (src/lib/ui/jumpCarousel.ts).
      A science unit's pill reads "4 WCH14"; a Maths unit's reads "FP2", since students know those units by badge.
      The grid is rendered on the server with every tool, so it still works before (or without) JavaScript. */
   import { onMount, tick } from 'svelte';
   import type { Tool } from '../data/tools';
   import type { Subject } from '../data/subjects';
   import ToolCard from './ToolCard.svelte';
+  import { carousel } from '../lib/ui/jumpCarousel';
 
   let { subject, tools, papers }: { subject: Subject; tools: Tool[]; papers: Record<string, number> } = $props();
 
@@ -18,16 +21,12 @@
   const count = (code: string) => tools.filter((t) => t.units.includes(code)).length;
 
   let rail = $state<HTMLDivElement>();
-  // fades whichever end of the pill row still has pills hidden past it
-  function edges() {
-    if (!rail) return;
-    rail.classList.toggle('more-l', rail.scrollLeft > 2);
-    rail.classList.toggle('more-r', rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 2);
-  }
+  const arrows = (track: HTMLElement) => {
+    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
+    return () => c.destroy();
+  };
 
   onMount(() => {
-    edges();
-    addEventListener('resize', edges);
     const fromHash = () => {
       const h = decodeURIComponent(location.hash.slice(1));
       unit = subject.units.some((u) => u.code === h) ? h : 'all';
@@ -38,10 +37,9 @@
     tick().then(() => {
       const on = rail?.querySelector<HTMLElement>('[aria-pressed="true"]');
       if (rail && on) rail.scrollLeft = on.offsetLeft - (rail.clientWidth - on.offsetWidth) / 2;
-      edges();
     });
     addEventListener('hashchange', fromHash);
-    return () => { removeEventListener('hashchange', fromHash); removeEventListener('resize', edges); };
+    return () => removeEventListener('hashchange', fromHash);
   });
 
   // Picking the unit that's already picked goes back to every unit. replaceState, so Back leaves the page as usual.
@@ -51,7 +49,15 @@
   }
 </script>
 
-<div class="unit-rail" role="group" aria-label="Show tools for one unit" bind:this={rail} onscroll={edges}>
+{#snippet arrow(dir: number)}
+  <button type="button" class="car-arrow" data-dir={dir} aria-label={dir < 0 ? 'Earlier units' : 'Later units'} tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={dir < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'} /></svg>
+  </button>
+{/snippet}
+
+<div class="car-track unit-track" {@attach arrows}>
+{@render arrow(-1)}
+<div class="unit-rail car-list" role="group" aria-label="Show tools for one unit" bind:this={rail}>
   <button type="button" class="u-pill" aria-pressed={unit === 'all'} onclick={() => pick('all')}>
     All units <span class="u-n">{tools.length}</span>
   </button>
@@ -63,6 +69,8 @@
       {#if n}<span class="u-n">{n}<span class="sr-only"> {n === 1 ? 'tool' : 'tools'}</span></span>{/if}
     </button>
   {/each}
+</div>
+{@render arrow(1)}
 </div>
 
 {#if picked}

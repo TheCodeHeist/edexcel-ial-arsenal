@@ -2,13 +2,16 @@
    Hover an arrow and the strip glides that way, faster the longer you stay; click it for a page's worth.
    Each end fades out while there's more beyond it, and its arrow only shows then.
 
-   Markup: .q-jump-track > button.q-jump-arrow[data-dir="-1"], .q-jump-list, button.q-jump-arrow[data-dir="1"] */
+   Markup: .q-jump-track > button.q-jump-arrow[data-dir="-1"], .q-jump-list, button.q-jump-arrow[data-dir="1"]
+   Any other row of sideways pills uses it too, with its own class names passed in (the owner's rule: a pill row that
+   overflows gets arrows at both ends, never a scrollbar). The redesign's generic version is .car-track / .car-list /
+   .car-arrow, styled in src/styles/flat.css. */
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function carousel(track: HTMLElement): { destroy(): void } {
-  const list = track.querySelector<HTMLElement>('.q-jump-list');
-  const arrows = [...track.querySelectorAll<HTMLButtonElement>('.q-jump-arrow')];
+export function carousel(track: HTMLElement, sel: { list: string; arrow: string } = { list: '.q-jump-list', arrow: '.q-jump-arrow' }): { destroy(): void } {
+  const list = track.querySelector<HTMLElement>(sel.list);
+  const arrows = [...track.querySelectorAll<HTMLButtonElement>(sel.arrow)];
   if (!list) return { destroy() {} };
 
   const update = () => {
