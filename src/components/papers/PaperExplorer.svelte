@@ -9,8 +9,9 @@
   interface Year { year: string; papers: PaperLink[] }
   interface Unit { code: string; badge: string; title: string; years: Year[] }
 
-  let { subject, subjectName, units, currentUnit, currentYear, currentLabel }: {
-    subject: string; subjectName: string; units: Unit[]; currentUnit: string; currentYear: string; currentLabel: string;
+  // base: where this subject's paper pages live (the redesigned pages pass /next/<subject>/papers)
+  let { subject, subjectName, units, currentUnit, currentYear, currentLabel, base = `/papers/${subject}` }: {
+    subject: string; subjectName: string; units: Unit[]; currentUnit: string; currentYear: string; currentLabel: string; base?: string;
   } = $props();
 
   let open = $state(false);
@@ -77,7 +78,7 @@
     return () => { window.removeEventListener('papers:browse', onBrowse); document.removeEventListener('pointerdown', onDoc); };
   });
 
-  const href = (slug: string) => `/papers/${subject}/${slug}/`;
+  const href = (slug: string) => `${base}/${slug}/`;
   const count = (p: PaperLink) => p.shown === p.total ? `${p.total} q` : `${p.shown}/${p.total} q`;
 </script>
 
@@ -98,7 +99,7 @@
             ← {step === 'paper' ? unit?.code : 'Units'}</button>
         {/if}
         <b class="px-title">{subjectName} papers</b>
-        <a class="px-all" href={`/papers/${subject}/`}>All by year</a>
+        <a class="px-all" href={`${base}/`}>All by year</a>
         <button type="button" class="btn px-close" onclick={() => close()} aria-label="Close">✕</button>
       </div>
       <div class="px-cols">

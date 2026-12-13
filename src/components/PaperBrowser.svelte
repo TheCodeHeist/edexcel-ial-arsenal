@@ -122,7 +122,7 @@
                     {#each ps as p (p.slug)}
                       <!-- an A paper beside its series' main paper shows just "A"; on its own it says its month too -->
                       {@const alt = !!p.variant && ps.length > 1}
-                      <a class="pp-tile" class:alt href={`/papers/${subject}/${p.slug}/`} title={p.variant ? VARIANT(p.variant) : undefined}>
+                      <a class="pp-tile" class:alt href={`/next/${subject}/papers/${p.slug}/`} title={p.variant ? VARIANT(p.variant) : undefined}>
                         <span class="pp-m">
                           {#if !alt}{short}{/if}{#if p.variant}<em>{p.variant}</em>{/if}<span class="sr-only"> ({long} {r.year}{p.variant ? `, paper ${p.variant}` : ''})</span>
                           {#if !p.ms}<i class="pp-dot" title={NO_MS}><span class="sr-only"> (no mark scheme yet)</span></i>{/if}
