@@ -179,6 +179,8 @@
     loadKatex();
     await tick();
     if (tab !== 'article') inputEl?.focus();
+    // the article has no search box: as a pop-up, focus moves into it so the keyboard stays there
+    else if (!dockMounted) document.querySelector<HTMLElement>('.db-modal')?.focus();
   }
 
   function close() { open = false; tucked = false; q = ''; }

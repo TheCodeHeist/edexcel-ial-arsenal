@@ -43,7 +43,10 @@ export function keepAbove(panel: HTMLElement): () => void {
     body.style.paddingBottom = h ? `${h}px` : was;
     if (!h) return;
     const gap = panel.getBoundingClientRect().bottom - (window.innerHeight - h - 8);
-    if (gap > 0) window.scrollBy({ top: gap, behavior: 'smooth' });
+    // on the redesigned pages the canvas, not the window, scrolls while a side window is open (flat.css)
+    const c = document.querySelector<HTMLElement>('.flat .canvas');
+    const scroller = c && getComputedStyle(c).overflowY === 'auto' ? c : window;
+    if (gap > 0) scroller.scrollBy({ top: gap, behavior: 'smooth' });
   };
   kb.addEventListener('geometrychange', fit);
   return () => { kb.removeEventListener('geometrychange', fit); body.style.paddingBottom = was; };

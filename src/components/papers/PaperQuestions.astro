@@ -93,7 +93,8 @@ let order = 0;
         {isPublished(q) ? (
           <>
             {q.article && (articleInPanel && q.article.length > 0
-              ? <p class="pq-article"><button type="button" class="btn" data-open-article>Read the scientific article</button><span>It opens beside the questions. You get it a few weeks before the exam; the questions point to its paragraphs.</span></p>
+              ? <><p class="pq-article"><button type="button" class="btn" data-open-article>Read the scientific article</button><span>It opens beside the questions. You get it a few weeks before the exam; the questions point to its paragraphs.</span></p>
+                <noscript><ArticlePanel pages={q.article} number={q.number} /></noscript></>
               : <ArticlePanel pages={q.article} number={q.number} />)}
             {q.stem.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt="" />)}
             {q.parts.map((part, i) => (

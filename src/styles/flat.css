@@ -138,6 +138,10 @@
 :root:is([data-booklet-docked],[data-explorer]) body.flat{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 :root[data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-w) + var(--gap) * 2)}
 :root[data-explorer] body.flat{padding-left:calc(var(--ex-w) + var(--gap) * 2)}
+/* with both side windows open, the booklet gives way so the paper keeps at least 560px */
+:root[data-explorer][data-booklet-docked]{--db-dock-cap:max(300px,min(var(--db-dock-w),calc(100vw - var(--ex-w) - 560px - var(--gap) * 4)))}
+:root[data-explorer][data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-cap) + var(--gap) * 2)}
+:root[data-explorer][data-booklet-docked] .flat .db-dock{width:var(--db-dock-cap)}
 :root:is([data-booklet-docked],[data-explorer]) .flat .canvas{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 @media (max-width:1400px){
   :root[data-explorer] .flat :is(.bar .db-lbl,.bar-stats){display:none}

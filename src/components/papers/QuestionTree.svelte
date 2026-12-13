@@ -22,10 +22,10 @@
   let opened = $state<number[]>([]);
   const isOpen = (q: TreeQuestion) => q.parts.length > 1 && (opened.includes(q.n) || qnav.q === q.n);
   function toggle(q: TreeQuestion, want?: boolean) {
-    const now = isOpen(q);
+    const now = showParts(q);
     const next = want ?? !now;
     if (next === now) return;
-    if (next) opened = [...opened, q.n];
+    if (next) { if (shut === q.n) shut = 0; if (!opened.includes(q.n)) opened = [...opened, q.n]; }
     else { opened = opened.filter((n) => n !== q.n); if (qnav.q === q.n) shut = q.n; }
   }
   // the open question can be folded too: remember that, until another question opens
@@ -61,7 +61,7 @@
       rows[Math.min(rows.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus();
     } else if (q && !el.dataset.part && q.parts.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       e.preventDefault();
-      if (e.key === 'ArrowRight') { shut = 0; toggle(q, true); } else toggle(q, false);
+      toggle(q, e.key === 'ArrowRight');
     }
   }
 
@@ -69,17 +69,22 @@
     qnav.order = questions.map((q) => q.n);
     const fromHash = (scroll: boolean) => {
       const m = /^#q(\d+)$/.exec(location.hash);
-      const n = m ? Number(m[1]) : qnav.q || questions[0]?.n;
-      if (n !== undefined) openQuestion(qnav.order.includes(n) ? n : questions[0].n, undefined, { scroll });
+      let n = m ? Number(m[1]) : qnav.q || questions[0]?.n;
+      if (n === undefined) return;
+      if (!qnav.order.includes(n)) n = questions[0].n;
+      // a link to a question the type filter hides opens the first one it shows instead (and says so in the hash)
+      if (qnav.hidden.includes(n)) n = qnav.order.find((x) => !qnav.hidden.includes(x)) ?? n;
+      openQuestion(n, undefined, { scroll });
     };
-    fromHash(false);
     const onHash = () => fromHash(true);
     // the type filter has just hidden or shown question cards: hide their rows, and leave a question it hid
     const onFilter = () => {
       qnav.hidden = [...document.querySelectorAll<HTMLElement>('.pq-one .qcard[data-kinds]')].filter((c) => c.hidden).map((c) => Number(c.id.slice(1)));
       if (qnav.hidden.includes(qnav.q)) { const n = qnav.order.find((x) => !qnav.hidden.includes(x)); if (n !== undefined) openQuestion(n); }
     };
-    onFilter();
+    // read the filter's choice first, so a linked question it hides isn't opened
+    qnav.hidden = [...document.querySelectorAll<HTMLElement>('.pq-one .qcard[data-kinds]')].filter((c) => c.hidden).map((c) => Number(c.id.slice(1)));
+    fromHash(false);
     addEventListener('hashchange', onHash);
     document.addEventListener('papers:filter', onFilter);
     return () => { removeEventListener('hashchange', onHash); document.removeEventListener('papers:filter', onFilter); };

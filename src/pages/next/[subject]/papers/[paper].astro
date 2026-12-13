@@ -138,6 +138,7 @@ const browse = s.units.map((u) => {
      picking a question. */
   import { store } from '../../../../lib/util';
   import { qnav } from '../../../../lib/papers/paperNav.svelte';
+  import { onSurface } from '../../../../lib/surface';
 
   const root = document.documentElement;
   const canvas = document.querySelector<HTMLElement>('.flat .canvas');
@@ -157,6 +158,8 @@ const browse = s.units.map((u) => {
     const place = () => root.style.setProperty('--ex-top', `${canvas.getBoundingClientRect().top}px`);
     new ResizeObserver(place).observe(canvas);
     addEventListener('resize', () => { fit(); place(); });
+    // the surface is worked out a frame after a resize, so a window maximised from phone size refits then
+    onSurface(() => { fit(); place(); });
     fit(); place();
     const setHidden = (h: boolean) => { hidden = h; store.set('paper-tree-hidden', h); fit(); };
     // hidden, the tree is still a dropdown from the question bar, whose header can dock it again
