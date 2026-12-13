@@ -1,13 +1,13 @@
 {
  "questions": {
   "1": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "4f10333973ff",
+   "fingerprint": "194d782d7f6c",
    "kinds": {
     "1(a)": "draw",
     "1(b)(i)": "short",
-    "1(b)(ii)": "short"
+    "1(b)(ii)": "mcq"
    },
    "topics": {
     "1(a)": [
@@ -22,12 +22,12 @@
    }
   },
   "2": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "dac68f74f9e7",
+   "fingerprint": "32788d35054f",
    "kinds": {
-    "2(a)(i)": "short",
-    "2(a)(ii)": "short",
+    "2(a)(i)": "mcq",
+    "2(a)(ii)": "mcq",
     "2(a)(iii)": "short",
     "2(b)(i)": "short",
     "2(b)(ii)": "short",
@@ -60,16 +60,16 @@
    }
   },
   "3": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "fe3c332ee6b2",
+   "fingerprint": "64049826e8b9",
    "kinds": {
     "3(a)(i)": "short",
     "3(a)(ii)": "short",
     "3(b)": "short",
     "3(c)(i)": "calc",
     "3(c)(ii)": "short",
-    "3(d)": "short"
+    "3(d)": "mcq"
    },
    "topics": {
     "3(a)(i)": [
@@ -80,7 +80,8 @@
      "2.11"
     ],
     "3(b)": [
-     "2.11"
+     "2.11",
+     "2.14"
     ],
     "3(c)(i)": [
      "2.11"
@@ -90,7 +91,8 @@
      "2.13"
     ],
     "3(d)": [
-     "2.13"
+     "2.13",
+     "2.11"
     ]
    }
   },
@@ -120,12 +122,12 @@
    }
   },
   "5": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "e7d45ee746ca",
+   "fingerprint": "a89e59c75fdb",
    "kinds": {
-    "5(a)(i)": "short",
-    "5(a)(ii)": "short",
+    "5(a)(i)": "mcq",
+    "5(a)(ii)": "mcq",
     "5(b)(i)": "calc",
     "5(b)(ii)": "extended"
    },
@@ -147,13 +149,13 @@
    }
   },
   "6": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "4f33cdd9e81c",
+   "fingerprint": "a528c1307467",
    "kinds": {
     "6(a)": "short",
     "6(b)(i)": "short",
-    "6(b)(ii)": "short",
+    "6(b)(ii)": "mcq",
     "6(b)(iii)": "short"
    },
    "topics": {
@@ -210,11 +212,11 @@
    }
   },
   "8": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "2cb72d284fda",
+   "fingerprint": "17b83f1826d8",
    "kinds": {
-    "8(a)": "short",
+    "8(a)": "mcq",
     "8(b)(i)": "short",
     "8(b)(ii)": "draw",
     "8(b)(iii)": "short",

@@ -28,11 +28,11 @@
    }
   },
   "2": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "56f2676214d4",
+   "fingerprint": "b7692425830b",
    "kinds": {
-    "2(a)": "short",
+    "2(a)": "mcq",
     "2(b)": "calc",
     "2(c)": "short"
    },
@@ -81,12 +81,12 @@
    }
   },
   "4": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "b0b6d1326802",
+   "fingerprint": "55da38492b95",
    "kinds": {
-    "4(a)(i)": "short",
-    "4(a)(ii)": "short",
+    "4(a)(i)": "mcq",
+    "4(a)(ii)": "mcq",
     "4(a)(iii)": "calc",
     "4(b)": "short"
    },
@@ -109,13 +109,13 @@
    }
   },
   "5": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "f53079fe3dfd",
+   "fingerprint": "c940135b043b",
    "kinds": {
     "5(a)": "short",
     "5(b)": "short",
-    "5(c)(i)": "short",
+    "5(c)(i)": "mcq",
     "5(c)(ii)": "short",
     "5(c)(iii)": "short",
     "5(c)(iv)": "short"
@@ -148,14 +148,12 @@
    }
   },
   "6": {
-   "at": "2026-12-10",
-   "concerns": [
-    "6(e)(i): in the (e) lead-in graph, the x-axis organism labels under the bars are cut off at the bottom (only the final letters are visible), affecting 6(e)(i)-(iii)"
-   ],
-   "fingerprint": "4889f9466e77",
+   "at": "2026-12-13",
+   "concerns": [],
+   "fingerprint": "471806cd5fed",
    "kinds": {
-    "6(a)": "short",
-    "6(b)": "short",
+    "6(a)": "mcq",
+    "6(b)": "mcq",
     "6(c)": "short",
     "6(d)": "short",
     "6(e)(i)": "calc",
@@ -211,13 +209,13 @@
    }
   },
   "8": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [
-    "8(a): mark-scheme rows contain stray Level 1/2/3 descriptors from 7(b) above the 8(a) row"
+    "8(a) mark scheme rows include stray level-descriptor rows from Q7 at the top before the 8(a) row"
    ],
-   "fingerprint": "2a2901905cb5",
+   "fingerprint": "937540119534",
    "kinds": {
-    "8(a)": "short",
+    "8(a)": "mcq",
     "8(b)": "extended",
     "8(c)(i)": "short",
     "8(c)(ii)": "short",
@@ -247,11 +245,11 @@
    }
   },
   "9": {
-   "at": "2026-12-10",
+   "at": "2026-12-13",
    "concerns": [],
-   "fingerprint": "89025eaa1cc8",
+   "fingerprint": "32f22d7765fe",
    "kinds": {
-    "9(a)(i)": "short",
+    "9(a)(i)": "mcq",
     "9(a)(ii)": "short",
     "9(b)(i)": "calc",
     "9(b)(ii)": "calc",
