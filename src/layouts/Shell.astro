@@ -9,7 +9,8 @@
 
    While the redesign is in progress the new views live under the hidden /next/ route (not linked anywhere, kept
    out of search engines with noindex), so the live site is untouched. PREVIEW is where "home" points until then;
-   the other tabs go to the live pages until their own redesign lands under /next/ too.
+   the subject tabs point at the redesigned subject pages (/next/<subject>/) and Past papers at the live pages
+   until its own redesign lands under /next/ too.
 
    masthead: the home page shows the big centred wordmark under the bar, and its bar holds the page's own chip
    (the "bar" slot); its subject cards do the subject pills' job. Every other view gets the small brand and the
@@ -33,12 +34,14 @@ interface Props {
   tab?: 'home' | 'papers' | SubjectId;
   stats?: Stat[];
   masthead?: boolean;
+  /** a subject page passes its colour token (e.g. '--ligand'), and the bloom at the top of the canvas takes it */
+  hue?: string;
 }
-const { title, description, tab, stats = [], masthead = false } = Astro.props;
+const { title, description, tab, stats = [], masthead = false, hue } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
-const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW }, ...SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `/${s.id}/` })),
+const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW }, ...SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/` })),
   { id: 'papers', name: 'Past papers', short: 'Papers', href: '/papers/' }];
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
 import boot from '../scripts/boot-site.js?raw';
@@ -72,7 +75,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <script is:inline set:html={boot}></script>
 </head>
-<body class:list={['flat', { 'has-masthead': masthead }]}>
+<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue }]} style={hue ? `--hue:var(${hue})` : undefined}>
   <a class="skip" href="#content">Skip to content</a>
   <div class="frame" aria-hidden="true"></div>
 
