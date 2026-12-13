@@ -1,0 +1,50 @@
+---
+/* The redesigned past-paper browser (flat shell), at the hidden /next/<subject>/papers/ until it replaces
+   /papers/<subject>/. Kept short on purpose: a title, then one unit at a time as a year-by-series calendar
+   (PaperBrowser.svelte), then the credit every page showing papers must carry, as one line naming and linking both
+   sources. Counts live on the unit pills only. The tiles open the live paper pages until those move too. */
+import Shell from '../../../../layouts/Shell.astro';
+import PaperBrowser, { type BrowserUnit, type BrowserPaper } from '../../../../components/PaperBrowser.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { papersForUnit, paperSlug, notesFor, hasMarkScheme } from '../../../../lib/papers/registry';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+// only units with papers (Maths' pre-2019 D1 has none), each paper cut down to what a tile shows
+const units: BrowserUnit[] = s.units
+  .map((u) => ({ code: u.code, badge: u.badge, title: u.title, practical: u.practical,
+    papers: papersForUnit(s.id, u.code).map((p): BrowserPaper => ({
+      slug: paperSlug(p), year: p.series.slice(0, 4), month: p.series.slice(5, 7) as BrowserPaper['month'],
+      variant: p.variant, ms: hasMarkScheme(p), note: notesFor(p).paper })) }))
+  .filter((u) => u.papers.length > 0);
+---
+<Shell
+  title={`${s.name} past papers`}
+  description={`Edexcel IAL ${s.name} past papers by unit and series, question by question, with mark schemes.`}
+  tab={s.id}
+  hue={s.hue}
+>
+  <section class="pp-head" aria-labelledby="pp-h">
+    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
+    <h1 id="pp-h">Past papers</h1>
+    <p class="lede">Every paper, split into questions with mark schemes. Pick a unit, then a series.</p>
+  </section>
+
+  <section class="sec" aria-label="Papers by unit">
+    {units.length === 0 ? (
+      <div class="panel empty-state">
+        <h3>No {s.name} papers yet</h3>
+        <p>{s.name} papers will appear here once they've been split into questions and checked.</p>
+      </div>
+    ) : (
+      <PaperBrowser client:load subject={s.id} units={units} />
+    )}
+    <p class="pp-credit">
+      Papers and mark schemes © Pearson Education Ltd, shared for free by{' '}
+      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
+      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Thank you. Every paper links to its original.
+    </p>
+  </section>
+</Shell>

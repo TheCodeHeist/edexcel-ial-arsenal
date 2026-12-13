@@ -81,7 +81,7 @@
         <h3>{picked.title}</h3>
       </div>
       {#if papers[picked.code]}
-        <a class="u-papers" href={`/papers/${subject.id}/#${picked.code}`}>{papers[picked.code]} past papers <span aria-hidden="true">→</span></a>
+        <a class="u-papers" href={`/next/${subject.id}/papers/#${picked.code}`}>{papers[picked.code]} past papers <span aria-hidden="true">→</span></a>
       {/if}
     </div>
   {/key}

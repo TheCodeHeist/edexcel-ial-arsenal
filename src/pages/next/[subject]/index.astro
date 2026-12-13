@@ -26,9 +26,10 @@ const all = papersFor(s.id).length;
 const perUnit = Object.fromEntries(units.map((u) => [u.code, papersForUnit(s.id, u.code).length]));
 
 // Everything the past-paper library does for this subject, most used first. Icons are 24px line drawings.
+// The papers row opens the redesigned paper browser; the rest open the live pages until they move too.
 const P = `/papers/${s.id}`;
 const study = [
-  { href: `${P}/`, name: 'Past papers', hint: 'Every paper, question by question, with mark schemes', n: all,
+  { href: `/next/${s.id}/papers/`, name: 'Past papers', hint: 'Every paper, question by question, with mark schemes', n: all,
     icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>' },
   { href: `${P}/topics/`, name: 'Practice by topic', hint: 'Questions sorted by spec point',
     icon: '<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/>' },
@@ -84,7 +85,7 @@ const study = [
       </div>
       <div class="s-units">
         {units.map((u) => { const Tag = perUnit[u.code] ? 'a' : 'div'; return (
-          <Tag class:list={['s-unit', { soon: !perUnit[u.code] }]} href={perUnit[u.code] ? `/papers/${s.id}/#${u.code}` : undefined}>
+          <Tag class:list={['s-unit', { soon: !perUnit[u.code] }]} href={perUnit[u.code] ? `/next/${s.id}/papers/#${u.code}` : undefined}>
             <span class="u-b">{u.badge}</span>
             <span class="s-tx"><small>{u.code}{u.practical && ' · Practical'}</small><b>{u.title}</b></span>
             <span class="s-n">{perUnit[u.code] ? `${perUnit[u.code]} papers` : 'Coming soon'}</span>
