@@ -176,8 +176,10 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     }
     /* the bar gets a hairline once the page has scrolled under it */
     const bar = document.querySelector('.bar')!;
-    const onScroll = () => bar.classList.toggle('stuck', scrollY > 8);
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    /* (while the booklet is docked the canvas is the scroller, not the window: see flat.css) */
+    const canvas = document.querySelector<HTMLElement>('.canvas')!;
+    const onScroll = () => bar.classList.toggle('stuck', scrollY > 8 || canvas.scrollTop > 8);
+    addEventListener('scroll', onScroll, { passive: true }); canvas.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     glint('.card,.subject');
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>

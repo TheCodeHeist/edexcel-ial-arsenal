@@ -3,7 +3,10 @@
      Maths formulae; the 'arsenal-booklet' event can name a tab in its detail ('maths' or 'stats').
      On a desktop it can also dock: instead of a modal over the page it rests as a side window on the right and the
      page makes room for it (<html data-booklet-docked>), so a student can keep a paper or a tool open beside it.
-     Docked, its left edge is a handle: drag it (or focus it and use the arrow keys) to resize; the width is kept.
+     Docked, it's a second window inside the frame, the same height as the page's canvas, and each scrolls on its own
+     (flat.css makes the canvas the page's scroller while docked). Its hide button tucks it away without losing its
+     place (tab, search, scroll); the booklet button brings it back. The gutter between the two windows is the resize
+     handle: drag it (or focus it and use the arrow keys) to resize; the width is kept.
      The choice is remembered. Docking is only on the redesigned pages (<html data-ui="flat">), whose bar and layout
      are built to give way for it: the old Liquid Glass header breaks when squeezed, so each page gains docking as it
      moves to the redesign. It's also off on phones and tablets and in windows too narrow for two columns. */
@@ -22,8 +25,39 @@
   let inputEl = $state<HTMLInputElement>();
   let docked = $state(false);
   let canDock = $state(false);
-  const asDock = $derived(open && docked && canDock);
-  $effect(() => { document.documentElement.toggleAttribute('data-booklet-docked', asDock); });
+  let tucked = $state(false);   // docked and hidden: still mounted, so its place is kept
+  const dockMounted = $derived(open && docked && canDock);
+  const asDock = $derived(dockMounted && !tucked);
+  // Docking swaps the page's scroller (the window <-> the canvas), so the reading position is carried across, and the
+  // panel's top is lined up with the canvas's (below the contribute ribbon, if it's showing).
+  let wasDock = false;
+  $effect(() => {
+    const d = asDock;
+    if (d === wasDock) return;
+    wasDock = d;
+    const r = document.documentElement;
+    const canvas = document.querySelector<HTMLElement>('.flat .canvas');
+    if (d) {
+      const y = scrollY;
+      r.setAttribute('data-booklet-docked', '');
+      if (canvas) canvas.scrollTop = y;
+    } else {
+      const y = canvas?.scrollTop ?? 0;
+      r.removeAttribute('data-booklet-docked');
+      scrollTo(0, y);
+    }
+  });
+  $effect(() => {
+    if (!asDock) return;
+    const canvas = document.querySelector<HTMLElement>('.flat .canvas');
+    if (!canvas) return;
+    const place = () => document.documentElement.style.setProperty('--db-dock-top', `${canvas.getBoundingClientRect().top}px`);
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(canvas);
+    return () => ro.disconnect();
+  });
+  function hide() { tucked = true; }
   // the section tabs scroll with arrows when they don't fit on one line (they don't, docked)
   const tabArrows = (track: HTMLElement) => { const c = carousel(track, { list: '.db-tabs', arrow: '.car-arrow' }); return () => c.destroy(); };
   // Docked width in px; 0 means the CSS default (--db-dock-w in controls.css). Clamped so neither side gets unusable.
@@ -135,6 +169,7 @@
 
   async function show(want?: Tab) {
     if (want) tab = want;
+    if (tucked && open) { tucked = false; return; }
     else if (!open && onMaths() && tab !== 'stats') tab = 'maths';
     open = true;
     loadKatex();
@@ -142,7 +177,7 @@
     inputEl?.focus();
   }
 
-  function close() { open = false; q = ''; }
+  function close() { open = false; tucked = false; q = ''; }
 
   function copyVal(sym: string, val: string, unit: string) {
     navigator.clipboard?.writeText(`${val} ${unit}`).catch(() => {});
@@ -161,8 +196,8 @@
     addEventListener('resize', fit);
     const onOpen = (e: Event) => { const d = (e as CustomEvent).detail; show(d === 'maths' || d === 'stats' ? d : undefined); };
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); open ? close() : show(); }
-      else if (e.key === 'Escape' && open) close();
+      if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); asDock ? hide() : open && !tucked ? close() : show(); }
+      else if (e.key === 'Escape' && open && !dockMounted) close();
     };
     window.addEventListener('arsenal-booklet', onOpen);
     document.addEventListener('keydown', onKey);
@@ -182,7 +217,7 @@
   aria-label="Formula and Data Booklet (Alt+B)"
   aria-expanded={asDock || undefined}
   title="Formula & Data Booklet (Alt+B)"
-  onclick={() => (asDock ? close() : show())}
+  onclick={() => (asDock ? hide() : show())}
 >
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
@@ -201,7 +236,7 @@
 {/snippet}
 
 {#snippet panel()}
-    <div class="modal-box glass db-modal" class:db-dock={asDock} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && close()}>
+    <div class="modal-box glass db-modal" class:db-dock={dockMounted} class:db-tucked={tucked} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && (asDock ? hide() : close())}>
       {#if asDock}
         <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
         <div class="db-resize" class:on={dragging} role="separator" aria-orientation="vertical" aria-label="Resize the booklet (left and right arrow keys)"
@@ -221,7 +256,13 @@
               </svg>
             </button>
           {/if}
-          <button type="button" class="modal-x" aria-label="Close" onclick={close}>✕</button>
+          {#if dockMounted}
+            <button type="button" class="modal-x db-hide" aria-label="Hide the booklet (it keeps your place)" title="Hide" onclick={hide}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6" /></svg>
+            </button>
+          {:else}
+            <button type="button" class="modal-x" aria-label="Close" onclick={close}>✕</button>
+          {/if}
         </div>
       </div>
 
@@ -341,9 +382,9 @@
     </div>
 {/snippet}
 
-{#if asDock}
+{#if dockMounted}
   {@render panel()}
-{:else if open}
+{:else if open && !tucked}
   <div class="modal-bg" role="presentation" onclick={close}>
     {@render panel()}
   </div>

@@ -127,11 +127,18 @@
 @media (max-width:1100px){ .flat .bar .db-lbl{display:none} .flat .bar .perf-btn.db-btn{width:var(--ctl);padding:0;border-color:transparent;background:transparent} }
 :root[data-surface="phone"] .flat .bar .db-lbl,:root[data-surface="tablet"] .flat .bar .db-lbl{display:none}
 :root[data-surface="phone"] .flat .bar .perf-btn.db-btn,:root[data-surface="tablet"] .flat .bar .perf-btn.db-btn{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
-/* docked booklet: a second web view beside the canvas, floating in the same frame (Arc's split view) */
-:root[data-booklet-docked] .flat{padding-right:calc(var(--db-dock-w) + var(--gap) * 2)}
-.flat .db-dock{top:var(--gap);right:var(--gap);bottom:var(--gap);border:1px solid var(--hair);border-radius:var(--r-canvas);
+/* Docked booklet: a second window beside the canvas in the same frame, like two apps side by side (Arc's split
+   view). Same top and bottom as the canvas, the frame's gap between them (the resize gutter), and each scrolls on its
+   own: while docked the page stops scrolling and the canvas becomes the scroller. DataBooklet sets --db-dock-top to
+   the canvas's top and carries the reading position across. */
+:root[data-ui="flat"][data-booklet-docked]{overflow:hidden;scrollbar-gutter:auto;--db-gutter:var(--gap)}
+:root[data-booklet-docked] body.flat{display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding-right:calc(var(--db-dock-w) + var(--gap) * 2)}
+:root[data-booklet-docked] .flat .canvas{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.flat .db-dock{top:var(--db-dock-top,var(--gap));right:var(--gap);bottom:var(--gap);border:1px solid var(--hair);border-radius:var(--r-canvas);
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
-@supports (corner-shape: squircle){ .flat .db-dock{corner-shape:squircle} }
+/* the panel can't clip (its resize handle sits outside it, in the gutter), so its scrolling body rounds its own corners */
+.flat .db-dock>.modal-body{border-radius:0 0 calc(var(--r-canvas) - 1px) calc(var(--r-canvas) - 1px)}
+@supports (corner-shape: squircle){ .flat .db-dock,.flat .db-dock>.modal-body{corner-shape:squircle} }
 /* The canvas loses the booklet's width while it's docked, but the give-way rules below follow the window, so the bar
    goes compact here on its own: the open booklet's button is just its (highlighted) icon. */
 :root[data-booklet-docked] .flat :is(.bar .db-lbl,.bar-stats,.now-l){display:none}
