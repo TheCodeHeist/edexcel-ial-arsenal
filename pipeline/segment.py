@@ -501,12 +501,13 @@ def shared_leads(questions, lines, items):
 
 
 LEAD_HEADING = re.compile(r"^((Method|Experiment|Procedure|Stage|Part) \d+\b|Data (using|for|from|on)\b|Results:?$"
-                          r"|The [\w ]{3,40} can be calculated using\b)")
+                          r"|The [\w ]{3,40} can be calculated using\b|The table shows the critical values\b)")
 # WCH11 Jun 2024 19(b) 'Data using 0.5 g …', WCH13 Oct 2019 4(b) 'Results', each with a table; WBI15 Jan 2023 6(c)
-# 'The cardiac index can be calculated using the formula:' and a table, for 6(c)(ii) and (iii)
+# 'The cardiac index can be calculated using the formula:' and a table, for 6(c)(ii) and (iii); WBI16 Oct 2026 3(c)
+# 'The table shows the critical values of t', for 3(c)(iii)
 
 
-def trailing_leads(questions, lines, items):
+def trailing_leads(questions, lines, items, answer_book=False):
     """Move a lead-in printed after a part's answer space to the parts that follow it.
 
     WCH16 Jan 2021 Q2 prints 'Method 2 – Titration' and its steps below 2(c)'s answer lines, with no label of its
@@ -524,7 +525,11 @@ def trailing_leads(questions, lines, items):
             # a calculation's 'Answer ......' line ends its answer space too (WBI15 Jan 2023 6(c)(i))
             dots = [j for j, l in enumerate(span) if ANSWER_LINE.search(l.text)
                     and (answer_space(l.text) or re.match(r"Answer\s*[.…]", l.text))]
-            head = next((l for l in span[dots[-1] + 1:] if LEAD_HEADING.match(l.text)), None) if dots else None
+            # an 'A' paper's parts have no answer space (it is in the Answer Book): the marks line '(3)' ends the
+            # part instead (WBI16 Oct 2026 A 3(c)(ii), then the table of t for (iii)). Only there: elsewhere a
+            # marks line can come before a part's own table (the options of WBI15 Oct 2026 2(a)(i))
+            ends = dots or ([j for j, l in enumerate(span) if MARK.match(l.text.strip())] if answer_book else [])
+            head = next((l for l in span[ends[-1] + 1:] if LEAD_HEADING.match(l.text)), None) if ends else None
             if head is None:
                 continue
             kept, lead = [], []
@@ -1016,7 +1021,7 @@ def main():
     regions(questions, items, doc, rubric_items(lines))
     reattach_grids(questions, items, lines)
     shared_leads(questions, lines, items)
-    trailing_leads(questions, lines, items)
+    trailing_leads(questions, lines, items, answer_book=paper_id.endswith("_A"))
     print_outline(questions)
     problems = check(questions)
     print(f"\n{len(questions)} questions, {sum(q.total or 0 for q in questions)} marks")

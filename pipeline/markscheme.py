@@ -158,10 +158,14 @@ def split(doc, paper_id=None):
         boxes = picture_boxes(page)
         ink = [(r.y0, r.y1) for r in boxes]
         label_x = left + 0.12 * (right - left)          # the Question Number column
+        # 'Clip with 3bii' under a label says two parts are marked together; its '3bii', wrapped onto a line of its
+        # own, can fall into the next row and pass for that row's label (WBI16 Jun 2024 3(b)(i))
+        col = sorted((t for t in texts if t[0] < label_x), key=lambda t: t[1])
+        clip = {b for a, b in zip(col, col[1:]) if re.search(r"(?i)\bclip(\s+with)?$", a[2])}
         for y0, y1 in zip(ys, ys[1:]):
             row = Row(pno, y0, y1, left, right)
             row.texts = [t for t in texts if y0 < t[1] <= y1 + 1]
-            firsts = [t for t in row.texts if t[0] < label_x]
+            firsts = [t for t in row.texts if t[0] < label_x and t not in clip]
             words = " ".join(t[2] for t in row.texts)
             # The column headings, repeated on each page ('Question Number' may be one line or two).
             if re.search(r"\bQuestion\b", words) and re.search(r"\bAnswers?\b", words) and not any(
