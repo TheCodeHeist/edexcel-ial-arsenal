@@ -30,6 +30,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
   GeoGebra writes inline scripts that change on every load, so `src/pages/maths/graph-lab.astro` allows inline
   `<script>` elements on that page only (`script-src-elem 'unsafe-inline'`). Test any CSP change in a real
   browser with the console open, on a page with GeoGebra too.
+- **Typed answers are kept as text with LaTeX between dollar signs** (#42, owner, 2026-12-13). That one format
+  works for Markdown, KaTeX, Kernel and the saved-copy files. Answers typed before #42 are the same format with
+  no dollar signs, so they still work. Outside the dollar signs, `src/lib/papers/typedMath.ts` guesses which words
+  are maths ("quick syntax": `v^2`, `sqrt(2)`, `3x10^8`, units after a number, working one step per line lined up
+  at `=`). It leaves words alone when unsure, because maths shown as plain text is less harmful than prose shown
+  as maths. **Kernel gets the answer as the preview showed it** (LaTeX), with the raw typing underneath, because
+  that is what the student saw and kept. The visual equation editor opens as a popover from the Type box and puts
+  `$...$` into the text. It is not a third mode beside Type and Write.
 - **Accessibility and motion:** every animation must stop under the Eco preset and under Reduced Motion.
 - **The sidebar layout for Kernel was rejected** ("awful"); it's a floating messenger-style window. Kernel never
   answers a lab's quiz or predict questions unless asked directly.

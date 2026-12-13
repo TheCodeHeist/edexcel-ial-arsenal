@@ -5,7 +5,7 @@ when you finish or park something, update the line here in the same PR. Dates ar
 Open work lives in [GitHub issues](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues) and on the
 [project board](https://github.com/users/TheCodeHeist/projects/1); this page is the summary.
 
-_Last updated: 2026-12-10._
+_Last updated: 2026-12-13._
 
 ## Past papers
 
@@ -34,6 +34,7 @@ are QP-only and not cut.
 | Labs (16, under `src/sims/`) | Live. Chemistry: d-Block, Carbon Alchemy, Kinetics, Atoms & Bonding, Energetics, Acid–Base. Physics: Circuit Builder, Projectile, Star, Particle, Waves, Fields. Maths: Decision, Graph, Stats, Mechanics. | |
 | Past-paper browser, topic pages, mock generator, mock PDFs, question bank, Insights | Live | #3 closed |
 | Solve mode (pen pad, typed answers, Kernel marking) on papers and mocks | Done. Owner closed #1 on 2026-12-10. New bugs or ideas go in new issues. | #1 |
+| Maths typesetting for typed answers | **In progress** (2026-12-13). Part 1 (format, typeset preview and self-marking view, aligned working, units, `\ce{}`, shape buttons, LaTeX to Kernel) in its PR. Next: MathLive equation editor in a popover, then phone and palette polish. | #42 |
 | Kernel (AI helper, student's own Puter account, Gemini key, or OpenRouter/Groq/Mistral/Cerebras/custom key) incl. voice typing | Live (beta). "Other key" tested against a local fake server only; not yet with real keys. | #2 closed |
 | Hand-off to the student's own Claude/ChatGPT/Gemini when Kernel can't answer, and `/llms.txt` for AI assistants | Built; copies the chat (as one picture with the question and mark scheme when there is one) | |
 | "Copy for Claude, ChatGPT or Gemini" button beside every "Ask Kernel" (papers, topics, MCQ "why", Mechanics, Stats and Graph Labs, the phone lab menu): one picture with the prompt, question and mark scheme; a PDF (Share / Save) for long questions; text for labs | Built. Tested in a local browser with the clipboard stubbed; pasting into the real apps and Share on a phone still to check | |
