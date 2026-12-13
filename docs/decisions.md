@@ -13,6 +13,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
   quotas are tiny, and farming accounts breaks terms of service).
 - **Static Astro + Svelte 5 runes, deployed by Vercel on every push to `main`.** Every push is a full deploy of
   ~170 MB on the free tier, so batch small changes into one push rather than pushing ten times an hour.
+- **Page changes in the redesign are cross-document view transitions, not a single-page app.** The site stays plain
+  static pages (no client router), and the flat shell (`Shell.astro`, `flat.css`) animates between them: the bar
+  stays put, the content swaps, and the new page's first frame waits until its content has arrived
+  (`rel="expect" blocking="render"`). `<main>` gets its transition name only while a transition runs
+  (`src/scripts/boot-transitions.js`), because a permanent name makes it a stacking context and traps its modals
+  under the bar. Pages arriving through a transition skip their load animations (`vt-in`). Links are prerendered on
+  hover by speculation rules (`src/lib/speculation.ts`), so the shell uses `PageAnalytics.astro` instead of
+  `<Analytics />`: the stock component would count every hovered link as a visit.
 - **Past papers are their own section** (`/papers/<subject>/…`), not per subject. Old `/<subject>/papers` URLs
   redirect via `astro.config.mjs`.
 - **One tool per topic area, gated by switches**, rather than many tiny tools. Circuit Builder holds every circuit
