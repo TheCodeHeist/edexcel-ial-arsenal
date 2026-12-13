@@ -1,0 +1,27 @@
+/* MathLive's on-screen maths keyboard, in the site's colours so it follows light and dark mode and every palette
+   (on its own it follows the system setting, which can disagree with the site's). Solid colours (--bg, --surf), not
+   the see-through --panel and --raised: the keyboard sits over the page. Loaded with the editor only. */
+.ML__keyboard {
+  --keyboard-background: var(--bg);
+  --keyboard-border: var(--rim);
+  --keyboard-toolbar-text: var(--muted);
+  --keyboard-toolbar-background: transparent;
+  --keyboard-toolbar-background-hover: color-mix(in srgb, var(--ink) 8%, transparent);
+  --keyboard-toolbar-background-selected: color-mix(in srgb, var(--accent) 14%, transparent);
+  --keyboard-accent-color: var(--accent);
+  --keyboard-horizontal-rule: 1px solid var(--rim);
+  --keycap-background: var(--surf);
+  --keycap-background-hover: color-mix(in srgb, var(--accent) 8%, var(--surf));
+  --keycap-background-active: color-mix(in srgb, var(--accent) 16%, var(--surf));
+  --keycap-background-pressed: color-mix(in srgb, var(--accent) 22%, var(--surf));
+  --keycap-text: var(--ink);
+  --keycap-text-hover: var(--ink);
+  --keycap-text-active: var(--ink);
+  --keycap-text-pressed: var(--ink);
+  --keycap-shift-text: var(--accent);
+  --keycap-secondary-background: color-mix(in srgb, var(--ink) 10%, var(--surf));
+  --keycap-secondary-background-hover: color-mix(in srgb, var(--ink) 16%, var(--surf));
+  --keycap-secondary-text: var(--ink);
+  --keycap-secondary-border: transparent;
+  --keycap-secondary-border-bottom: transparent;
+}

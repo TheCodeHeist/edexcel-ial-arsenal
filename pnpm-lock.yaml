@@ -32,6 +32,9 @@ importers:
       marked:
         specifier: ^18.4.0
         version: 18.4.0
+      mathlive:
+        specifier: 0.111.4
+        version: 0.111.4
       pdf-lib:
         specifier: 1.17.1
         version: 1.17.1
@@ -1356,6 +1359,9 @@ packages:
     resolution: {integrity: sha512-evbvoaiBPFO2lk2kSkIbrwjPMuX/HjKyefPdZbtwccsJWY91xlLF/SzB5hRsAOwStztmKC09i+IGsUcTYMt//A==}
     engines: {node: '>= 20'}
     hasBin: true
+
+  mathlive@0.111.4:
+    resolution: {integrity: sha512-1E5EOQnUHWn+KfEXaDTmuyxRWZrZw4WlQFyZLzJmjKEPdaX4WAnFqVfZb36mhulykcIl7/W7gKkTmutP2/9wjQ==}
 
   mdast-util-to-hast@13.2.2:
     resolution: {integrity: sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg==}
@@ -3246,6 +3252,8 @@ snapshots:
       source-map-js: 1.2.2
 
   marked@18.4.0: {}
+
+  mathlive@0.111.4: {}
 
   mdast-util-to-hast@13.2.2:
     dependencies:
