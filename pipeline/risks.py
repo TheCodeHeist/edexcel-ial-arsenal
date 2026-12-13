@@ -8,6 +8,7 @@ every MCQ has a key), so what's left is whether the crops are *cut* right. Nobod
 so each question gets a list of risks, and only questions with one go to a person (see reviews.apply):
 
   content cut by a crop edge   a diagram, image or line of text straddles the top or bottom of a crop
+  scanned paper               cut from a scan's OCR copy (ocr.py): every question goes to a person
   part runs across pages       the part is in two crops; easy to lose a line or a diagram at the break
   text after the marks         words after the part's '(n)', e.g. graph axes in the answer space; fine for
                                a drawing question, a sign of a wrong boundary otherwise
@@ -102,7 +103,10 @@ class Pages:
             page = self.doc[number - 1]
             # Graph paper is thousands of tiny lines: cluster drawings into the diagrams they make up.
             found = [("diagram", r) for r in page.cluster_drawings() if r.height < 600 and r.width < 600]
-            found += [("image", pymupdf.Rect(i["bbox"])) for i in page.get_image_info()]
+            # (not a page-sized picture: a background tile, or a scan's whole page, whose figures ocr.py marks
+            # as drawings instead)
+            found += [("image", pymupdf.Rect(i["bbox"])) for i in page.get_image_info()
+                      if not (pymupdf.Rect(i["bbox"]).width > 500 and pymupdf.Rect(i["bbox"]).height > 700)]
             found += [("text", pymupdf.Rect(line["bbox"])) for b in page.get_text("dict")["blocks"]
                       for line in b.get("lines", []) if "".join(s["text"] for s in line["spans"]).strip()]
             self.cache[number] = found
@@ -170,6 +174,9 @@ def assess(paper, qp_doc, ms_doc):
     from_ms = ms_risks(paper["id"], paper, ms_doc)
     for q in paper["questions"]:
         found = edge_risks(q, pages) + text_risks(q) + from_ms.get(q["number"], [])
+        # a scan is cut from its OCR copy (ocr.py), which can misread: a person looks at every question
+        if qp_doc.name.endswith("_qp_ocr.pdf"):
+            found.append("scanned paper: cut from OCR")
         if found:
             q["risks"] = found
         else:
@@ -183,7 +190,8 @@ def main():
     for f in files:
         paper = json.loads(f.read_text())
         ms = pymupdf.open(CACHE / f"{paper['id']}_ms.pdf") if paper["source"].get("ms") else None
-        assess(paper, pymupdf.open(CACHE / f"{paper['id']}_qp.pdf"), ms)
+        ocr = CACHE / f"{paper['id']}_qp_ocr.pdf"           # a scan's OCR copy (see ocr.py)
+        assess(paper, pymupdf.open(ocr if ocr.exists() else CACHE / f"{paper['id']}_qp.pdf"), ms)
         reviews.apply(paper, reviews.load(paper["subject"], paper["id"]))
         f.write_text(json.dumps(paper, indent=1, ensure_ascii=False) + "\n")
         n = sum(1 for q in paper["questions"] if q.get("risks"))

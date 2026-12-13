@@ -35,7 +35,7 @@ def regions(doc, bands):
 
 def changed_questions(paper):
     """Question numbers whose crop regions the current segmenter would change."""
-    doc = pymupdf.open(S.CACHE / f"{paper['id']}_qp.pdf")
+    doc = pymupdf.open(S.qp_path(paper["id"]))
     lines = S.read_lines(doc)
     qs = S.outline(lines)
     items = S.content_items(doc, lines)

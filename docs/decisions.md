@@ -77,6 +77,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **PaperLords is the primary source but its robots.txt blocks AI agents**, so only the owner runs its scraper and
   downloader. PMT is fine for anyone. PaperLords sometimes links the wrong PDF, so every file is checked against
   its own cover (`verify.py`) before cutting.
+- **A scanned paper is cut from an invisible OCR layer, not retyped** (2026-12-14, WBI14 June 2026, which has
+  no other copy: PMT doesn't have it). `ocr.py` lays Tesseract's words, the dotted answer lines and figure boxes
+  over the untouched scan, so students see Pearson's own page and the normal cutter and checks run on it. Its
+  questions are all looked at by a person, as the OCR can misread.
 - **Current spec only; no old-spec papers** (owner, 2026-12-12, #40). Old-spec units (WPH01–06, WCH01–06,
   C12/C34 and the rest) don't line up with today's spec points: some topics were dropped or moved and the units
   are split differently. Mixed in, a search for a current spec point would turn up questions students won't be

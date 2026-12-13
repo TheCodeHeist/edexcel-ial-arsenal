@@ -47,6 +47,12 @@ pymupdf.TOOLS.mupdf_display_errors(False)
 
 CACHE = Path(__file__).resolve().parent / "cache" / "pdf"
 
+
+def qp_path(paper_id):
+    """The question paper to read: a scan's OCR copy when ocr.py has made one (WBI14 June 2026), else the PDF."""
+    ocr = CACHE / f"{paper_id}_qp_ocr.pdf"
+    return ocr if ocr.exists() else CACHE / f"{paper_id}_qp.pdf"
+
 FOOTER_Y = 795      # barcode, page number, 'Turn over' all sit below this
 HEADER_Y = 40       # nothing but furniture above this
 
@@ -1127,7 +1133,7 @@ def write_registry(paper_id, doc, out_dir):
 
 def main():
     paper_id = sys.argv[1] if len(sys.argv) > 1 else "WPH14_2026_06"
-    doc = pymupdf.open(CACHE / f"{paper_id}_qp.pdf")
+    doc = pymupdf.open(qp_path(paper_id))
     lines = read_lines(doc)
     questions = outline(lines)
     items = content_items(doc, lines)
@@ -1143,7 +1149,7 @@ def main():
         print("  !! " + p)
     if "--preview" in sys.argv:
         out = CACHE.parent / "segments" / paper_id / "preview"
-        paths = preview(pymupdf.open(CACHE / f"{paper_id}_qp.pdf"), questions, out)
+        paths = preview(pymupdf.open(qp_path(paper_id)), questions, out)
         print(f"preview: {len(paths)} pages in {out}")
     if "--render" in sys.argv or "--write" in sys.argv:
         out, n, size, unmatched = export(doc, questions, lines, paper_id)

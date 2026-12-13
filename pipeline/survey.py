@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def survey(paper_id):
-    doc = pymupdf.open(S.CACHE / f"{paper_id}_qp.pdf")
+    doc = pymupdf.open(S.qp_path(paper_id))
     questions = S.outline(S.read_lines(doc))
     problems = S.check(questions)
     labelled = M.by_label(M.split(pymupdf.open(S.CACHE / f"{paper_id}_ms.pdf"), paper_id))
