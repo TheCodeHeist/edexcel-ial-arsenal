@@ -120,6 +120,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   papers reuse whole questions from 2020–22.
 - **MCQ explanations are for students, not examiners:** very short, plain sentences, a reason for every wrong
   letter, no "accept/allow/ECF". Drafted by AI, checked by a second blind pass, unresolved ones go to a person.
+- **MCQ explanations are a separate mission, not an intake step** (owner, 2026-12-14). Intake ends at the repeat
+  audit, so the past papers themselves get finished first. When the owner starts MCQ explanations they are done
+  fully in one go; only then might they join the intake routine for new series.
 - **Resources are links, never copies, and never chosen by an agent.** Every entry links to the original and
   credits its maker; it gets in only through a reviewed suggestion. Kernel may recommend only what
   `find_resources` returns. The weekly link check (`check_links.py`) opens an issue but never deletes an entry,
