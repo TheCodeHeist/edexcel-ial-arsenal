@@ -369,6 +369,7 @@
   transition:transform .3s var(--spring),border-color .25s,background-color .25s}
 .flat .pp-cell{display:flex;gap:6px}
 .flat .pp-tile{flex:1;min-width:0}
+/* the Paper A tile never shrinks: the main tile beside it gives up the room instead */
 .flat .pp-tile.alt{flex:0 0 auto;min-width:46px;align-items:center}
 .flat .pp-m{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;line-height:1.3}
 .flat .pp-m em{padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue);font:700 10px/1.2 var(--f-mono);font-style:normal}
@@ -640,7 +641,10 @@
 :root[data-surface="phone"] .flat .pp-m{font-size:14px}
 :root[data-surface="phone"] .flat .pp-cell{gap:4px}
 :root[data-surface="phone"] .flat .pp-meta{align-items:flex-start}
-:root[data-surface="phone"] .flat .pp-tile.alt{min-width:34px;padding-inline:6px}
+:root[data-surface="phone"] .flat .pp-tile.alt{padding-inline:6px}
+/* the tiles are too narrow on a phone for the month and the no-mark-scheme dot side by side: the dot moves to the
+   corner (the bottom one, so it never meets a note's "!" at the top) */
+:root[data-surface="phone"] .flat .pp-tile .pp-dot{position:absolute;right:6px;bottom:6px}
 :root[data-surface="phone"] .flat .pq-head h1{font-size:clamp(32px,9.5vw,42px)}
 /* phone: Solve and Browse side by side, the two PDFs as a smaller pair under them */
 :root[data-surface="phone"] .flat .pq-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
