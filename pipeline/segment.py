@@ -331,8 +331,23 @@ def content_items(doc, lines):
         prev = l
     fr = frames(doc)
     for pno, page in enumerate(doc):
-        for d in page.get_drawings():
-            r = pymupdf.Rect(fr[pno].to_std(*d["rect"]))
+        # A drawing counts only where it shows: a hatched key square's lines are clipped to the square, but their
+        # own boxes reach 60 pt past it, into the next part's label (WBI13 Oct 2026 3(c)(i)). get_drawings'
+        # extended form gives each clip (a 'scissor' at a nesting level) before the paths it applies to.
+        clips = {}
+        for d in page.get_drawings(extended=True):
+            if d["type"] in ("clip", "group"):
+                clips = {k: v for k, v in clips.items() if k < d["level"]}
+                if d["type"] == "clip":
+                    clips[d["level"]] = pymupdf.Rect(d["scissor"])
+                continue
+            x0, y0, x1, y1 = d["rect"]
+            for k, c in clips.items():                    # by hand: a rule or grid line has no height, so a
+                if k < d["level"]:                        # Rect intersection would call it empty
+                    x0, y0, x1, y1 = max(x0, c.x0), max(y0, c.y0), min(x1, c.x1), min(y1, c.y1)
+            if x0 > x1 or y0 > y1:
+                continue                                  # wholly clipped away
+            r = pymupdf.Rect(fr[pno].to_std(x0, y0, x1, y1))
             if r.x1 < COL_X0 or r.x0 > COL_X1 or r.y1 < COL_Y0 or r.y0 > COL_Y1:
                 continue                                  # margins, crop marks
             if r.width > 500 and r.height > 700:

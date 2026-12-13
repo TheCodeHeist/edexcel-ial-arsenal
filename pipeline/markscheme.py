@@ -32,7 +32,7 @@ LABEL = re.compile(r"^\*?(\d{1,2})\s*(?:\(?([a-hjk])\)?)?\s*(?:\(?(i|ii|iii|iv|v
 # The same label with the start of its answer on the same line: '18(b)(iii) Shorter wire gives…'
 LABEL_LEAD = re.compile(r"^\*?(\d{1,2})\s*(?:\(([a-hjk])\))?\s*(?:\((i|ii|iii|iv|v|vi|vii|viii|ix|x)\))?\*?(?=\s+\S)")
 TOTAL_ROW = re.compile(r"^\(?Total for (question|section|paper)", re.I)
-HEADING_WORDS = re.compile(r"^(Question|Number|Question Number|Answers?|Acceptable( Answers?)?|Additional( Guidance)?|Guidance|Mark|Marks|Mar|k)$", re.I)   # "Mar" + "k": Mark wrapped in its cell
+HEADING_WORDS = re.compile(r"^(Question|Number|Question Number|Answers?|Acceptable( Answers?)?|Additional( Guidance)?|Guidance|Mark|Marks|Mar|k|Ma|rk)$", re.I)   # "Mar" + "k", "Ma" + "rk": Mark wrapped in its cell (WBI13 Jan 2021 p15)
 NEXT_NOTE = re.compile(r"^.{0,80}\bin question \d{1,2}\.?$", re.I)
 # The wordings Pearson has used: 'The only correct answer is B', 'The only correct answer D because…',
 # 'D is the correct answer (as …)', 'B is the only correct answer'. 'A is not the correct answer' never matches.

@@ -60,8 +60,11 @@
      "label": "1(a)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.3",
+      "2.2"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q1_a.webp",
@@ -97,8 +100,11 @@
      "label": "1(b)(i)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.3",
+      "U3.4"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q1_b_i.webp",
@@ -133,9 +139,12 @@
     {
      "label": "1(b)(ii)",
      "marks": 4,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "U3.16",
+      "U3.17"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q1_b_ii.webp",
@@ -183,8 +192,11 @@
      "label": "1(b)(iii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "U3.22"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q1_b_iii.webp",
@@ -220,8 +232,11 @@
      "label": "1(c)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "2.2",
+      "2.5"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q1_c.webp",
@@ -254,7 +269,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI13_2026_06_A_q2",
@@ -279,8 +294,11 @@
      "label": "2(a)(i)",
      "marks": 1,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "3.14",
+      "U3.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q2_a_i.webp",
@@ -316,8 +334,11 @@
      "label": "2(a)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "3.14",
+      "4.1"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q2_a_ii.webp",
@@ -353,8 +374,10 @@
      "label": "2(a)(iii)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "3.14"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q2_a_iii.webp",
@@ -390,8 +413,10 @@
      "label": "2(b)",
      "marks": 5,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "3.15"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q2_b.webp",
@@ -427,8 +452,10 @@
      "label": "2(c)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.2"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI13_2026_06_A/q2_c_intro.webp",
@@ -478,8 +505,10 @@
      "label": "2(c)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.4"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI13_2026_06_A/q2_c_intro.webp",
@@ -528,9 +557,12 @@
     {
      "label": "2(c)(iii)",
      "marks": 3,
-     "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "kind": "draw",
+     "topics": [
+      "U3.7",
+      "U3.17"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI13_2026_06_A/q2_c_intro.webp",
@@ -580,8 +612,11 @@
      "label": "2(c)(iv)",
      "marks": 3,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.22",
+      "U3.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI13_2026_06_A/q2_c_intro.webp",
@@ -628,7 +663,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending"
+   "check": "machine"
   },
   {
    "id": "WBI13_2026_06_A_q3",
@@ -653,8 +688,11 @@
      "label": "3(a)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.15",
+      "U3.12"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q3_a.webp",
@@ -690,19 +728,21 @@
      "label": "3(b)(i)",
      "marks": 1,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI13_2026_06_A/q3_b_intro.webp",
        "w": 1090,
-       "h": 524,
+       "h": 520,
        "region": {
         "page": 11,
         "x0": 36.0,
         "y0": 47.2,
         "x1": 559.0,
-        "y1": 298.2
+        "y1": 296.2
        }
       }
      ],
@@ -741,19 +781,21 @@
      "label": "3(b)(ii)",
      "marks": 2,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "1.8"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI13_2026_06_A/q3_b_intro.webp",
        "w": 1090,
-       "h": 524,
+       "h": 520,
        "region": {
         "page": 11,
         "x0": 36.0,
         "y0": 47.2,
         "x1": 559.0,
-        "y1": 298.2
+        "y1": 296.2
        }
       }
      ],
@@ -792,8 +834,11 @@
      "label": "3(c)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.15",
+      "U3.3"
+     ],
+     "tagStatus": "suggested",
      "qp": [
       {
        "src": "biology/WBI13_2026_06_A/q3_c.webp",
@@ -829,8 +874,10 @@
      "label": "3(d)(i)",
      "marks": 2,
      "kind": "calc",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.15"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI13_2026_06_A/q3_d_intro.webp",
@@ -880,8 +927,11 @@
      "label": "3(d)(ii)",
      "marks": 4,
      "kind": "short",
-     "topics": [],
-     "tagStatus": "none",
+     "topics": [
+      "U3.22",
+      "U3.7"
+     ],
+     "tagStatus": "suggested",
      "intro": [
       {
        "src": "biology/WBI13_2026_06_A/q3_d_intro.webp",
