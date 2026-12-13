@@ -5,7 +5,7 @@ when you finish or park something, update the line here in the same PR. Dates ar
 Open work lives in [GitHub issues](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues) and on the
 [project board](https://github.com/users/TheCodeHeist/projects/1); this page is the summary.
 
-_Last updated: 2026-12-13._
+_Last updated: 2026-12-14._
 
 ## Past papers
 
@@ -18,7 +18,7 @@ mission, not an intake step (see the MCQ row below).
 | Physics | WPH11–16 (current spec) | All questions checked (machine or human, 0 pending). Tag audit complete. Answer Book crops for 'A' papers done. |
 | Chemistry | WCH11–16 (current spec) | All six units complete: cut, read, reviewed, tag-audited (5,539/5,539 parts). |
 | Maths | WMA, WFM, WME, WST, WDM | 267 papers, all questions checked (0 pending). Tag audit complete (6,115/6,115). Answer Book regions hand-listed in `registry/maths/answer-book.json`. |
-| Biology | WBI11–16 (current spec) | **Complete** ([#18](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/18)), unit by unit (U5, U4, U6, U1, then U2 and U3). All 144 papers cut (MCQ keys from the mark schemes; WBI15's pre-released article shown beside its question) and crops published. Every question checked by the AI reader or the owner, every part's tags audited: WBI15 (178 questions), WBI14 (186), WBI16 (89), WBI11 (219, 986 parts), **WBI12** (2026-12-14: 193 questions, 900 parts) and **WBI13** (2026-12-14: 78 questions, 496 parts). Only checked questions reach the site. **Repeat audit done for all six units** and every group checked by a second AI reader: WBI11 144, WBI12 123, WBI13 62, WBI14 109, WBI15 115, WBI16 59 groups. Gaps: WBI14_2026_06 is a scan (needs OCR); WBI14_2019_10 is old-spec; WBI15_2020_10's PDF lacks its article. To do: re-cut the already-reviewed papers the clip fix tightens (separate PR, owner 2026-12-14); MCQ explanations. |
+| Biology | WBI11–16 (current spec) | **Complete** ([#18](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/18)), unit by unit (U5, U4, U6, U1, then U2 and U3). All 144 papers cut (MCQ keys from the mark schemes; WBI15's pre-released article shown beside its question) and crops published. Every question checked by the AI reader or the owner, every part's tags audited: WBI15 (178 questions), WBI14 (186), WBI16 (89), WBI11 (219, 986 parts), **WBI12** (2026-12-14: 193 questions, 900 parts) and **WBI13** (2026-12-14: 78 questions, 496 parts). Only checked questions reach the site. **Repeat audit done for all six units** and every group checked by a second AI reader: WBI11 144, WBI12 123, WBI13 62, WBI14 109, WBI15 115, WBI16 59 groups. Gaps: WBI14_2026_06 is a scan (needs OCR); WBI14_2019_10 is old-spec; WBI15_2020_10's PDF lacks its article. The reviewed papers the clip fix tightens were re-cut, re-read and re-checked (2026-12-14). Not yet: MCQ explanations, a separate mission. |
 | All | | Repeat audit done for all 28 Physics, Chemistry and Maths units (powers "Asked N times" and Insights); Biology's is done too (all six units, 2026-12-14). |
 
 **Waiting on Pearson:** October 2026 Physics and Chemistry papers are live from their question papers only
