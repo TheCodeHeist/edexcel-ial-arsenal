@@ -42,7 +42,7 @@ def changed_questions(paper):
     S.regions(qs, items, doc, S.rubric_items(lines))
     S.reattach_grids(qs, items, lines)
     S.shared_leads(qs, lines, items)
-    S.trailing_leads(qs, lines, items)
+    S.trailing_leads(qs, lines, items, answer_book=paper["id"].endswith("_A"))
     old = {q["number"]: [(c["region"]["page"], c["region"]["y0"], c["region"]["y1"])
                          for c in q["stem"] + [c for p in q["parts"] for c in p.get("intro", []) + p["qp"]]]
            for q in paper["questions"]}
