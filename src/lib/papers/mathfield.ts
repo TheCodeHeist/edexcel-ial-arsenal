@@ -31,6 +31,24 @@ export function latexOf(mf: MathfieldElement): string {
   return mf.getValue('latex-expanded').replace(/\\placeholder(?:\[[^\]]*\])?\{\}/g, '').trim();
 }
 
+/* The on-screen keyboard is laid over the bottom of the page, so on a phone it covered the panel's own field and
+   "Put it in" button, and the page couldn't scroll them back up. While it shows, the page gets that much room at
+   the bottom and the panel is scrolled to sit just above it. Returns the clean-up for when the panel closes. */
+export function keepAbove(panel: HTMLElement): () => void {
+  const kb = window.mathVirtualKeyboard;
+  const body = document.body;
+  const was = body.style.paddingBottom;
+  const fit = () => {
+    const h = kb.visible ? kb.boundingRect.height : 0;
+    body.style.paddingBottom = h ? `${h}px` : was;
+    if (!h) return;
+    const gap = panel.getBoundingClientRect().bottom - (window.innerHeight - h - 8);
+    if (gap > 0) window.scrollBy({ top: gap, behavior: 'smooth' });
+  };
+  kb.addEventListener('geometrychange', fit);
+  return () => { kb.removeEventListener('geometrychange', fit); body.style.paddingBottom = was; };
+}
+
 /** Puts the on-screen keyboard away (it lives outside the panel, so closing the panel doesn't hide it). */
 export function hideKeyboard() {
   try { window.mathVirtualKeyboard?.hide(); } catch { /* no keyboard was shown */ }

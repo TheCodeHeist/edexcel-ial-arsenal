@@ -29,7 +29,10 @@
   --keycap-secondary-border: transparent;
   --keycap-secondary-border-bottom: transparent;
   --keycap-height: 50px;
-  --keycap-max-width: 76px;
+  --keycap-max-width: 88px;
+  /* MathLive sizes keys for ten to a row (10cqw); ours are eight to a row, so each takes an eighth of the width.
+     Without this a phone's keys came out about 31px wide with empty space either side. */
+  --keycap-width: min(88px, 12.5cqw);
   --keycap-gap: 6px;
   --keycap-font-size: 19px;
   --keycap-small-font-size: 15px;

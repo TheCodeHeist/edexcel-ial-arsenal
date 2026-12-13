@@ -30,11 +30,14 @@
     return () => el.removeEventListener('keydown', key);
   }
 
+  let panel: HTMLDivElement | undefined = $state();
   onMount(() => {
     let gone = false;
+    let unkeep = () => {};
     import('../../lib/papers/mathfield').then((m) => {
       if (gone || !host) return;
       lib = m;
+      if (panel) unkeep = m.keepAbove(panel);
       // svelte-ignore state_referenced_locally
       mf = m.makeField(latex, label);
       // Enter (or the keyboard's return key) puts the equation in, as "Put it in" does
@@ -43,11 +46,11 @@
       ready = true;
       requestAnimationFrame(() => mf?.focus());
     }, () => { failed = true; });
-    return () => { gone = true; lib?.hideKeyboard(); mf?.remove(); };
+    return () => { gone = true; unkeep(); lib?.hideKeyboard(); mf?.remove(); };
   });
 </script>
 
-<div class="eq" role="group" aria-label={editing ? 'Edit the equation' : 'Write an equation'} {@attach escapes}>
+<div class="eq" bind:this={panel} role="group" aria-label={editing ? 'Edit the equation' : 'Write an equation'} {@attach escapes}>
   <div class="eq-field" bind:this={host}>
     {#if failed}<p class="eq-msg" role="alert">The equation editor didn't load. Check your connection, or type the maths in the box instead.</p>
     {:else if !ready}<p class="eq-msg" aria-busy="true">Loading the equation editor…</p>{/if}
@@ -71,6 +74,8 @@
   .eq-field :global(math-field:focus-within) { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 0; border-color: transparent; }
   .eq-msg { margin: 0; padding: 12px 4px; font-size: 13px; color: var(--muted); }
   .eq-hint { margin: 0; font-size: 12.5px; color: var(--muted); }
+  /* the hint is for a physical keyboard; on a touch screen the maths keys do its job and the room is needed */
+  @media (pointer: coarse) { .eq-hint { display: none; } }
   .eq-hint kbd { font: 600 11.5px/1 var(--f-mono); padding: 2px 5px; border-radius: 5px; border: 1px solid var(--rim); }
   .eq-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   :global(:root[data-surface="phone"]) .eq-field :global(math-field) { font-size: 20px; }
