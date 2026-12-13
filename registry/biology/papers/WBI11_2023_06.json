@@ -1429,13 +1429,13 @@
       {
        "src": "biology/WBI11_2023_06/q6_e_intro.webp",
        "w": 1090,
-       "h": 1329,
+       "h": 1522,
        "region": {
         "page": 16,
         "x0": 36.0,
         "y0": 58.9,
         "x1": 559.0,
-        "y1": 696.2
+        "y1": 788.8
        }
       }
      ],
@@ -1482,13 +1482,13 @@
       {
        "src": "biology/WBI11_2023_06/q6_e_intro.webp",
        "w": 1090,
-       "h": 1329,
+       "h": 1522,
        "region": {
         "page": 16,
         "x0": 36.0,
         "y0": 58.9,
         "x1": 559.0,
-        "y1": 696.2
+        "y1": 788.8
        }
       }
      ],
@@ -1536,13 +1536,13 @@
       {
        "src": "biology/WBI11_2023_06/q6_e_intro.webp",
        "w": 1090,
-       "h": 1329,
+       "h": 1522,
        "region": {
         "page": 16,
         "x0": 36.0,
         "y0": 58.9,
         "x1": 559.0,
-        "y1": 696.2
+        "y1": 788.8
        }
       }
      ],
@@ -1578,7 +1578,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "machine"
+   "check": "pending"
   },
   {
    "id": "WBI11_2023_06_q7",
@@ -1676,7 +1676,7 @@
      ],
      "ms": [
       {
-       "src": "biology/WBI11_2023_06/q7_b_ms.webp",
+       "src": "biology/WBI11_2023_06/q7_b_ms_1.webp",
        "w": 1629,
        "h": 893,
        "region": {
@@ -1686,6 +1686,18 @@
         "x1": 815.7,
         "y1": 510.0
        }
+      },
+      {
+       "src": "biology/WBI11_2023_06/q7_b_ms_2.webp",
+       "w": 1508,
+       "h": 578,
+       "region": {
+        "page": 29,
+        "x0": 64.2,
+        "y0": 76.0,
+        "x1": 787.2,
+        "y1": 353.0
+       }
       }
      ],
      "text": "*(b) A group of women, who had recently given birth to healthy babies, were asked about their opinions on screening for four different genetic disorders, A, B, C and D. They were asked three questions about each disorder: 1 Would they be screened themselves with a blood test? 2 Would they have amniocentesis to screen for the genetic disorders? 3 \u0007Would they have a pregnancy termination (abortion) if an unborn child was found to have the genetic disorder? The graph shows the percentage of women who said yes to each question for each disorder. 100 80 Percentage of 60 women saying yes to the 40 question (%) 20 0 Disorder A Disorder B Disorder C Disorder D Key blood test amniocentesis termination The table gives some information about each of these genetic disorders. Genetic disorder Information muscles are weak and movement is difficult A symptoms can be managed some types are lethal in childhood treatable B does not shorten life expectancy treatable C most individuals live into adulthood intellectual disability D medical care results in individuals leading healthy lives Discuss the responses to the three questions. (6)",
@@ -1694,7 +1706,8 @@
    ],
    "check": "pending",
    "risks": [
-    "7(b): runs across pages"
+    "7(b): runs across pages",
+    "7(b): mark-scheme label hand-fixed (blank on page 29: 8(a))"
    ]
   },
   {
@@ -1741,19 +1754,7 @@
      ],
      "ms": [
       {
-       "src": "biology/WBI11_2023_06/q8_a_ms_1.webp",
-       "w": 1508,
-       "h": 509,
-       "region": {
-        "page": 29,
-        "x0": 64.2,
-        "y0": 109.0,
-        "x1": 787.2,
-        "y1": 353.0
-       }
-      },
-      {
-       "src": "biology/WBI11_2023_06/q8_a_ms_2.webp",
+       "src": "biology/WBI11_2023_06/q8_a_ms.webp",
        "w": 1493,
        "h": 212,
        "region": {

@@ -168,8 +168,12 @@ def split(doc, paper_id=None):
             firsts = [t for t in row.texts if t[0] < label_x and t not in clip]
             words = " ".join(t[2] for t in row.texts)
             # The column headings, repeated on each page ('Question Number' may be one line or two).
+            # (Not when it also holds a line of answer text: a box pasted over a page, its hidden headings still
+            # in the text layer, WBI11 Jun 2023 p29's levels for 7(b).)
             if re.search(r"\bQuestion\b", words) and re.search(r"\bAnswers?\b", words) and not any(
-                    LABEL.match(t[2]) for t in firsts):
+                    LABEL.match(t[2]) for t in firsts) and not any(
+                    len(t[2].split()) >= 5 and not re.search(r"\b(Question|Answers?|Guidance|Mark)\b", t[2], re.I)
+                    for t in row.texts):
                 row.kind = "header"
             elif not row.texts and any(a < y1 - 2 and b > y0 + 2 for a, b in ink) and not any(
                     r.y0 < y1 - 2 and r.y1 > y0 + 2 for r in tints):   # (a 2026 A paper's reprinted question is on a tint)
@@ -213,8 +217,11 @@ def split(doc, paper_id=None):
                     row.label = fixes[blank]
                 # The question reprinted on a tint between the answer rows (2026 A papers). It keeps its label
                 # (the part's label cell can start here, the answer rows under it unlabelled) but is not cropped.
-                if tints and all(any(r.x0 <= t[0] <= r.x1 and r.y0 <= t[1] <= r.y1 + 1 for r in tints)
-                                 for t in row.texts if not (row.label and t[0] < label_x)):
+                # It needs some text on the tint: an answer starting left of label_x (WBI11 Oct 2025 *8(c)(ii), a
+                # narrow label column) leaves nothing to test, which must not count as all of it being reprinted.
+                rest = [t for t in row.texts if not (row.label and t[0] < label_x)]
+                if tints and rest and all(any(r.x0 <= t[0] <= r.x1 and r.y0 <= t[1] <= r.y1 + 1 for r in tints)
+                                          for t in rest):
                     row.kind = "restated"
             # A table inside an answer can draw a rule that passes for a row border just under the label, leaving
             # the label's top in an empty sliver above (WCH14 June 2021 17(c)(ii)): take the sliver back.

@@ -309,6 +309,13 @@ def denominator(line, above):
                 and not ANSWER_LINE.search(above.text))
 
 
+def fill_in_end(line):
+    """A short blank that ends a printed sentence ('.................... .'): the last line of a fill-in
+    description, content the student needs (WBI11 Jan 2022 1(b)(i)). An answer line can end the same way
+    ('.......... .', WCH16 Oct 2026 2(b)(v)) but runs the width of the page."""
+    return bool(re.search(r"[.…]{10,}[ \t\u2009\u00a0]+[.,;]\s*$", line.text)) and line.x1 - line.x0 < 300
+
+
 def content_items(doc, lines):
     """What's actually printed in the column, page by page: text (minus answer lines and section
     headers), vector drawings (minus the page frame and question-separating hairlines) and images
@@ -316,7 +323,8 @@ def content_items(doc, lines):
     items = []
     prev = None
     for l in lines:
-        if answer_space(l.text) and not denominator(l, prev) or NOT_CONTENT.match(l.text) or TOTAL.match(l.text):
+        if (answer_space(l.text) and not denominator(l, prev) and not fill_in_end(l) or NOT_CONTENT.match(l.text)
+                or TOTAL.match(l.text)):
             prev = l
             continue
         items.append(Item(l.page, l.y0, l.y1, "text", l.x0, l.x1))
@@ -340,6 +348,16 @@ def content_items(doc, lines):
             if x1 - x0 > 500 and y1 - y0 > 700:
                 continue                                  # a page-sized background tile (WCH12 Jun 2026 p17-19)
             items.append(Item(pno, y0, y1, "image", x0, x1))
+        # sideways text inside the column: a bar chart's category labels under its axis (WBI11 Jun 2023 6(e)).
+        # read_lines() leaves all rotated text out (the 'DO NOT WRITE' margins); a crop must still reach them.
+        for b in page.get_text("dict")["blocks"]:
+            for l in b.get("lines", []):
+                if l["dir"] == (1.0, 0.0) or not "".join(s["text"] for s in l["spans"]).strip():
+                    continue
+                x0, y0, x1, y1 = fr[pno].to_std(*l["bbox"])
+                if x1 < COL_X0 + 5 or x0 > COL_X1 - 5:
+                    continue                              # the margins
+                items.append(Item(pno, y0, y1, "text", x0, x1))
     return items
 
 
@@ -724,7 +742,8 @@ def article(doc, paper_dir, subject, paper_id):
     return number, crops
 
 
-AB_REF = re.compile(r"[^.]*\bAnswer Book\b[^.]*", re.I)   # WCH16 Oct 2025 A prints it in lower case
+# WCH16 Oct 2025 A prints it in lower case; WBI11 Oct 2025 A 8(b)(i) calls it 'the answer booklet'
+AB_REF = re.compile(r"[^.]*\bAnswer Book(let)?\b[^.]*", re.I)
 
 
 def refers_to_answer_book(text):
@@ -756,12 +775,36 @@ def answer_book(doc):
         qs = outline(lines)
     except ValueError:
         return {}, []
-    items = [it for it in content_items(doc, lines) if it.page >= first]
+    # In the Answer Book a fill-in description's blanks ('.......... .') are only the student's lines, with
+    # nothing printed around them (WBI11 Jan 2026 A 1): not content, unlike the question paper's last blank.
+    blanks = {(l.page, round(l.y0)) for l in lines if re.fullmatch(r"[.…\s\u2009\u00a0,;]+", l.text)}
+    items = [it for it in content_items(doc, lines) if it.page >= first
+             and not (it.kind == "text" and (it.page, round(it.y0)) in blanks)]
     regions(qs, items, doc, rubric_items(lines))
     book = {leaf.label: leaf for q in qs for leaf in leaves(q)}
     order = [leaf for q in qs for leaf in leaves(q)]
+    # A photo the question paper already prints, reprinted in the Answer Book for the student to measure (WBI11
+    # Oct 2026 A 7: the octopus, for 7(a)(i)), with the labels' leader lines drawn on it, is nothing to complete:
+    # it mustn't go to the question's first part that mentions the Answer Book (7(b), a table).
+    fr = frames(doc)
+    # It must carry no words the question paper's copy lacks: WBI11 Oct 2025 A 8(b)(i)'s aorta gains the X and Y
+    # to measure between only in the Answer Book.
+    def words_on(page, rect):
+        r = pymupdf.Rect(rect) + (-2, -2, 2, 2)
+        return {w[4] for w in doc[page].get_text("words") if pymupdf.Rect(w[:4]).intersects(r)}
+    in_qp = {}
+    for p in range(first):
+        for x in doc[p].get_image_info(hashes=True):
+            if x.get("digest"):
+                in_qp.setdefault(x["digest"], set()).update(words_on(p, x["bbox"]))
+    reprint = [(p, fr[p].to_std(*x["bbox"])) for p in range(first, doc.page_count)
+               for x in doc[p].get_image_info(hashes=True)
+               if x.get("digest") in in_qp and words_on(p, x["bbox"]) <= in_qp[x["digest"]]]
+    # (a leader line can run past the photo's edge to its label: anything touching the photo goes with it)
+    on_reprint = lambda it: any(p == it.page and it.x0 <= r[2] + 2 and r[0] - 2 <= it.x1 and it.y0 <= r[3] + 2
+                                and r[1] - 2 <= it.y1 for p, r in reprint)
     drawn = lambda bands: any(it.kind != "text" and it.page == page and y0 <= (it.y0 + it.y1) / 2 <= y1
-                              for page, y0, y1 in bands for it in items)
+                              and not on_reprint(it) for page, y0, y1 in bands for it in items)
     # a table, graph or diagram printed above a question's or part's first label (WPH13 Oct 2025 A 4(b): the
     # results table to complete; WPH15 Oct 2025 A 18: the axes for (a)(i)), outermost first
     def above(node, outer):
@@ -793,9 +836,11 @@ def answer_book(doc):
         # lines are trimmed from the band, so look down to where the next part starts.
         page, y0, _ = leaf.bands[-1] if leaf.bands else (None, 0, 0)
         end = nxt.bands[0][1] if nxt is not None and nxt.bands and nxt.bands[0][0] == page else 1e9
+        leaf.worded = any(not bare_line(l.text) for l in lines for pg, a, b in leaf.bands
+                          if l.page == pg and a <= (l.y0 + l.y1) / 2 <= b)
         leaf.prefilled = any(re.search(r"[A-Za-z\[]", l.text.split("..")[0]) and ANSWER_LINE.search(l.text)
                              and not PART.match(l.text.lstrip()) and not SUBPART.match(l.text.lstrip())
-                             and not NOT_CONTENT.match(l.text)
+                             and not NOT_CONTENT.match(l.text) and not bare_line(l.text)
                              for l in lines if l.page == page and y0 <= l.y0 < end)
     return book, items
 
@@ -824,12 +869,24 @@ def book_part(leaf_label, text, book, items, claimed):
     return SimpleNamespace(label=leaf_label, bands=bands) if bands else None
 
 
+def bare_line(text):
+    """An Answer Book line that prints nothing for the student: the label ('8 (b) (i)'), the marks ('(2)'), an
+    empty 'Answer ..........', an answer line or a fill-in blank."""
+    t = text.strip()
+    return (not t or re.fullmatch(r"\*?\d{0,2}(\s*\((?:[a-hjk]|i|ii|iii|iv|v|vi|vii|viii|ix|x)\))*", t) is not None
+            or MARK.match(t) is not None or re.fullmatch(r"Answer\s*[.…\s\u2009]*", t) is not None
+            or re.fullmatch(r"(\*?\d{0,2}\s*(\([a-z]+\)\s*)*)?Use the grid on the (facing|opposite|next) page\.?", t)
+            is not None
+            or re.fullmatch(r"[.…\s\u2009\u00a0,;]+", t) is not None or answer_space(t))
+
+
 def printed_in(node, items):
-    """Is something more than the label and answer lines printed in the node's Answer Book space?"""
+    """Is something more than the label and answer lines printed in the node's Answer Book space? A drawing,
+    a picture, or a line of words (answer_book counts them): not merely a tall space, which once let an empty
+    '(i) (2) Answer ....' box through (WBI11 Oct 2025 A 8(b)(i), whose aorta is the question paper's)."""
     inside = [it for page, y0, y1 in node.bands for it in items
               if it.page == page and y0 <= (it.y0 + it.y1) / 2 <= y1]
-    rows = {(it.page, round(it.y0)) for it in inside if it.kind == "text"}      # beyond the label and '(n)' lines
-    return (any(it.kind != "text" for it in inside) or len(rows) > 2 or sum(y1 - y0 for _, y0, y1 in node.bands) > 60
+    return (any(it.kind != "text" for it in inside) or getattr(node, "worded", False)
             or getattr(node, "prefilled", False))
 
 
