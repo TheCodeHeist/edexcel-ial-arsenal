@@ -7437,9 +7437,15 @@
         "via": "paperlords",
         "sha256": "2d48315a3c5e5ee09f53bfabc3340098356d217a6b596016fe9097d72b64c0bd",
         "check": {
-          "status": "unreadable",
-          "cover": {},
-          "sha256": "2d48315a3c5e5ee09f53bfabc3340098356d217a6b596016fe9097d72b64c0bd"
+          "status": "ok",
+          "cover": {
+            "kind": "qp",
+            "code": "WBI14",
+            "variant": "",
+            "series": "2026-06"
+          },
+          "sha256": "2d48315a3c5e5ee09f53bfabc3340098356d217a6b596016fe9097d72b64c0bd",
+          "by_eye": true
         }
       },
       "ms": {
