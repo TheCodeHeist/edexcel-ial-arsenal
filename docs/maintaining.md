@@ -96,4 +96,8 @@ lab without failing the build.
 - A registry file's `check` can be stale; re-run `reviews.apply` before committing.
 - `ai_read.py show` stitches from the data repo checkout, so run `publish.py --no-push` before viewing re-cut crops.
 - Vite's dev server refuses a symlinked `node_modules` in a worktree: run `pnpm install` there.
+- Testing page transitions: Playwright launches Chrome with `PaintHolding` disabled, so its browsers never run the
+  new page's side of a cross-document transition. Launch Chrome yourself and attach over CDP. Any attached DevTools
+  blocks prerendering (`PrerenderingDisabledByDevTools`), and a CDP screencast suppresses the transition. Serve
+  `dist/` with a plain static server: `astro preview` breaks these transitions too.
 - Never use the class name `.wrap` inside a lab; it's the page wrapper. Scope generic class names under the tab's root.

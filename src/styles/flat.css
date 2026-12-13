@@ -551,6 +551,44 @@
   .flat .rv{opacity:1;transform:none;transition:none}
 }
 
+/* ---------- page to page: cross-document view transitions (on in hub.css; the timing classes come from
+   src/scripts/boot-transitions.js) ----------
+   The bar stays put while the content swaps: the old page fades out quickly and the new one rises in, so a click
+   reads as one motion instead of a cut. The frame, bloom and footer (the root) crossfade, so a subject's colour
+   eases in instead of snapping. Each tab label has its own name (set in Shell.astro) so it is drawn above the
+   sliding pill: snapshots paint on top of the page, and the pill's snapshot used to hide the label under it.
+   The labels swap at once, except the one the pill is heading for: its new look (light text for the pill) waits
+   until the pill gets there, or it would sit invisible on the bar while the pill is still on its way.
+   A page that arrived through a transition skips its load animations (the bar's and bloom's fades, the heading
+   rising in): the transition already brought the page in, and playing both made a finished page look like it was
+   still loading. Under .theming (the theme switch's own reveal, theme.ts) none of this applies. */
+.flat .bar{view-transition-name:bar}
+.flat .bar-nav .lg{view-transition-class:tab-l}
+.flat .bar-nav a[aria-current="page"] .lg{view-transition-class:tab-l tab-on}
+::view-transition-old(*.tab-l){animation:vt-out .1s ease both}
+::view-transition-new(*.tab-l){animation:vt-fade .1s ease both}
+::view-transition-old(*.tab-on),::view-transition-new(*.tab-on){animation-delay:.26s}
+:root.vt .flat main{view-transition-name:page}
+:root.vt-in .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
+::view-transition-group(page){animation:none}
+::view-transition-old(page){animation:vt-out .14s ease-in both}
+::view-transition-new(page){animation:vt-rise .34s var(--ease-out) .05s both}
+:root[data-ui="flat"]:not(.theming)::view-transition-old(root){animation:vt-out .28s ease both;mix-blend-mode:plus-lighter}
+:root[data-ui="flat"]:not(.theming)::view-transition-new(root){animation:vt-fade .28s ease both;mix-blend-mode:plus-lighter}
+/* loading feedback (Shell.astro adds .navigating on a click to another page): a thin accent bar along the top of
+   the frame that runs towards the end but never reaches it, since we can't know how long the next page will take */
+.flat .nav-progress{position:fixed;inset:0 0 auto;z-index:200;height:2px;pointer-events:none;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;opacity:0}
+:root.navigating .flat .nav-progress{opacity:1;transition:opacity .15s .12s;animation:nav-run 8s cubic-bezier(.1,.75,.3,1) .12s both}
+@keyframes nav-run{from{transform:scaleX(0)}10%{transform:scaleX(.3)}to{transform:scaleX(.92)}}
+:root[data-motion="reduced"] .flat .nav-progress{animation:none;transform:scaleX(.6)}
+@media (prefers-reduced-motion: reduce){ .flat .nav-progress{animation:none!important;transform:scaleX(.6)} }
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-fade{from{opacity:0}}
+@keyframes vt-rise{from{opacity:0;transform:translateY(10px)}}
+:root[data-motion="reduced"]::view-transition-group(*),:root[data-motion="reduced"]::view-transition-old(*),
+:root[data-motion="reduced"]::view-transition-new(*){animation:none!important}
+
 /* ---------- narrower screens ---------- */
 /* As the bar narrows, things give way in this order, so the Continue chip's title and the pills stay readable:
    stats, the chip's CONTINUE/NEW label, the booklet's label, the search shortcut and the subject names (short
