@@ -22,8 +22,10 @@
   },
   "2": {
    "at": "2026-12-13",
-   "concerns": [],
-   "fingerprint": "92845d8561c3",
+   "concerns": [
+    "2(a): Answer Book table crop is missing the tissue names (Phloem, Sclerenchyma, Xylem) in the Tissue column, and they are not listed in the question text."
+   ],
+   "fingerprint": "5b046a7e5f69",
    "kinds": {
     "2(a)": "short",
     "2(b)": "short"
@@ -197,8 +199,10 @@
   },
   "8": {
    "at": "2026-12-13",
-   "concerns": [],
-   "fingerprint": "2b6571401c48",
+   "concerns": [
+    "8(e)(i): Answer Book table crop is cut off at the bottom, missing the Number of red pandas row."
+   ],
+   "fingerprint": "145054a04aeb",
    "kinds": {
     "8(a)(i)": "mcq",
     "8(a)(ii)": "short",
