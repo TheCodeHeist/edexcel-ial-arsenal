@@ -8,6 +8,8 @@
    tags KaTeX uses for screen readers. */
 import { marked } from 'marked';
 import katex from 'katex';
+// \ce{...} for chemical formulae and equations, in Kernel's replies and in students' typed answers
+import 'katex/contrib/mhchem';
 import DOMPurify from 'dompurify';
 import 'katex/dist/katex.min.css';
 

@@ -451,7 +451,8 @@
               {#if m.role === 'user'}
                 <div class="kx-bubble">
                   {#if m.photo}<img class="kx-photo" src={m.photo} alt="Attached" />{/if}
-                  <p>{m.text}</p>
+                  <!-- a typed answer carried in from a paper has its maths in $...$: shown set out, as on the paper page -->
+                  {#if render && /\$[^$]+\$/.test(m.text)}<div class="kx-md">{@html render(m.text)}</div>{:else}<p>{m.text}</p>{/if}
                 </div>
               {:else}
                 <div class="kx-answer">

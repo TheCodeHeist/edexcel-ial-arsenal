@@ -105,6 +105,7 @@
 .kx-msg-row.user{display:flex;justify-content:flex-end}
 .kx-bubble{max-width:86%;padding:9px 13px;border-radius:16px 16px 4px 16px;background:var(--accent);color:var(--accent-ink)}
 .kx-bubble p{margin:0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.kx-bubble .kx-md{font-size:14px;line-height:1.5;overflow-x:auto}.kx-bubble .kx-md p{white-space:normal}.kx-bubble .kx-md p+p{margin-top:6px}
 .kx-photo{display:block;max-width:100%;max-height:200px;border-radius:10px;margin-bottom:6px}
 .kx-answer{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;max-width:92%;width:fit-content;padding:9px 13px;border-radius:16px 16px 16px 4px;
   background:color-mix(in srgb,var(--ink) 7%,var(--solid));border:1px solid var(--line)}

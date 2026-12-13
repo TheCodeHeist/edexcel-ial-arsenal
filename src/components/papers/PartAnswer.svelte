@@ -122,12 +122,41 @@
   function fit(t: HTMLTextAreaElement) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; }
   function onInk(ink: Ink) { edited(id, (x) => { x.ink = rawInk(ink); }); }
 
-  const SYMBOLS = ['²', '³', '⁻¹', '×', '÷', '±', '√', 'π', '°', 'Ω', 'μ', 'λ', 'θ', 'Δ', 'Σ', '→', '⇌', '≈', '≤', '≥', '∝', '½'];
+  /* The symbol bar. Shapes (fraction, root, power…) go in as a skeleton with the cursor where the first thing is typed
+     (¦ marks the spot); selected text goes inside the skeleton. Quick syntax where it exists, so the box stays
+     readable; LaTeX between dollar signs for what quick syntax can't say (vectors, matrices, limits, chemistry).
+     The preview shows each one set out. Maths papers get the shapes first, Chemistry the chemistry. */
+  type Tool = { label: string; title: string; ins: string };
+  const SHAPES: Tool[] = [
+    { label: 'a⁄b', title: 'Fraction: (top)/(bottom)', ins: '(¦)/()' },
+    { label: '√', title: 'Square root', ins: 'sqrt(¦)' },
+    { label: 'xⁿ', title: 'Power', ins: '^(¦)' },
+    { label: 'xₙ', title: 'Subscript', ins: '_(¦)' },
+    { label: '∫ab', title: 'Integral with limits', ins: '$\\int_{¦}^{} \\, dx$' },
+    { label: 'Σ', title: 'Sum with limits', ins: '$\\sum_{r=1}^{n} ¦$' },
+    { label: '(x y)', title: 'Column vector', ins: '$\\begin{pmatrix} ¦ \\\\  \\end{pmatrix}$' },
+    { label: '[2×2]', title: '2 × 2 matrix', ins: '$\\begin{pmatrix} ¦ &  \\\\  &  \\end{pmatrix}$' },
+  ];
+  const CHEM: Tool[] = [
+    { label: 'H₂O', title: 'Formula or equation, set out properly: \\ce{2H2 + O2 -> 2H2O}, state symbols like (aq) work inside', ins: '\\ce{¦}' },
+    { label: '⇌', title: 'Equilibrium arrow', ins: '⇌' },
+  ];
+  const SYMBOLS = ['²', '³', '⁻¹', '×', '÷', '±', 'π', '°', 'Ω', 'μ', 'λ', 'θ', 'Δ', '→', '≈', '≤', '≥', '≠', '∝', '½']
+    .map((s): Tool => ({ label: s, title: s, ins: s }));
+  // a mock's q starts with the paper it came from
+  const unit = $derived(isPaperId(paper) ? paper : String(q));
+  const subject = $derived(/^W(MA|FM|ME|ST|DM)/.test(unit) ? 'maths' : /^WCH/.test(unit) ? 'chem' : 'other');
+  const tools = $derived(subject === 'chem' ? [...CHEM, ...SYMBOLS, ...SHAPES] : [...SHAPES, ...(subject === 'maths' ? [] : CHEM), ...SYMBOLS]);
   let box: HTMLTextAreaElement | undefined = $state();
-  function insert(sym: string) {
+  function insert(ins: string) {
     if (!box) return;
     const [s, e] = [box.selectionStart ?? box.value.length, box.selectionEnd ?? box.value.length];
-    box.setRangeText(sym, s, e, 'end');
+    const [before, after = ''] = ins.split('¦');
+    const picked = box.value.slice(s, e);
+    box.setRangeText(before + picked + after, s, e, 'end');
+    // the cursor goes where the student types next: after what was selected, or into the empty slot
+    const at = s + before.length + picked.length;
+    box.setSelectionRange(at, at);
     box.focus();
     box.dispatchEvent(new Event('input', { bubbles: true }));
   }
@@ -172,7 +201,8 @@
     const pic = a?.ink?.strokes.length ? await inkPicture(a.ink, a.ink.over ? over : []) : photos.length ? await photoBlob(photos[0]) : null;
     const lines = [`Here is my answer to ${label}.`];
     if (isMcq && a?.pick) lines.push(`I chose ${a.pick}.`);
-    if (a?.text?.trim()) lines.push(`My typed answer:\n${a.text.trim()}`);
+    // the maths as the preview set it out (LaTeX), so Kernel reads a fraction as a fraction
+    if (a?.text?.trim()) lines.push(`My typed answer:\n\n${mathify(a.text.trim(), { md: false })}`);
     if (pic) lines.push(a?.ink?.strokes.length ? 'My handwritten working is in the attached picture.' : 'A photo of my working on paper is attached.');
     if (res && !old) lines.push(`It was marked ${res.got}/${res.max}${res.by === 'kernel' && res.feedback ? ` with this feedback: ${res.feedback}` : ''}.`);
     if (topics.length) lines.push(`This part is on spec point${topics.length === 1 ? '' : 's'} ${topics.map((t) => `${t.id} (${t.short})`).join(', ')}.`);
@@ -207,7 +237,7 @@
   /* a typed answer with maths in it is shown back, set properly, under the box */
   const preview = $derived(!isMcq && mode === 'type' && !!a?.text && hasMath(a.text));
   $effect(() => {
-    if (solve.on && (res?.feedback || preview) && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
+    if (solve.on && (res?.feedback || preview || selfOpen) && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
   });
 
   /* While the student writes on the question, the pad shows the question's crops: hide the printed copy above it. */
@@ -253,7 +283,7 @@
         </div>
       {:else if mode === 'type'}
         <textarea bind:this={box} class="pa-text" rows={Math.min(8, 2 + marks)} value={a?.text ?? ''} oninput={onText}
-          placeholder={kind === 'calc' ? 'Show your working, then your answer with its unit… (x^2, sqrt(2), 3x10^8 all work)' : 'Write your answer…'}
+          placeholder={kind === 'calc' ? 'Show your working, one step per line, then your answer with its unit… (x^2, sqrt(2), 3x10^8 all work)' : 'Write your answer…'}
           aria-label={`Answer to ${label}`} spellcheck="true" onpaste={onPaste} {@attach (t) => { fit(t); }}></textarea>
         {#if preview && render}
           <div class="pa-preview" aria-label="How your answer reads">
@@ -261,8 +291,8 @@
             <div class="kx-md">{@html render(mathify(a?.text ?? ''))}</div>
           </div>
         {/if}
-        <div class="pa-syms" aria-label="Insert a symbol">
-          {#each SYMBOLS as sym (sym)}<button type="button" onmousedown={(e) => e.preventDefault()} onclick={() => insert(sym)}>{sym}</button>{/each}
+        <div class="pa-syms" role="toolbar" aria-label="Insert maths">
+          {#each tools as t (t.label)}<button type="button" title={t.title} aria-label={t.title} onmousedown={(e) => e.preventDefault()} onclick={() => insert(t.ins)}>{t.label}</button>{/each}
         </div>
       {:else}
         {#key solve.answers}
@@ -325,6 +355,10 @@
 
       {#if selfOpen}
         <div class="pa-self">
+          {#if a?.text?.trim()}
+            <p class="pa-cap">Your answer</p>
+            <div class="pa-yours kx-md">{#if render}{@html render(mathify(a.text))}{:else}<p>{a.text}</p>{/if}</div>
+          {/if}
           <p class="pa-cap">Mark scheme</p>
           {#each ctx.ms as src (src)}<img class="crop" {src} alt={`Mark scheme for ${label}`} loading="lazy" />{/each}
           <div class="pa-score">
@@ -434,6 +468,12 @@
   .pa-preview { padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--rim); font-size: 15px; overflow-x: auto; }
   .pa-preview .pa-cap { display: block; margin-bottom: 2px; }
   .pa-preview :global(p) { margin: 0; }
+  /* working is set out from the left, as on paper, not centred like a formula in a book */
+  .pa-preview :global(.katex-display), .pa-yours :global(.katex-display) { text-align: left; margin: 4px 0; }
+  .pa-preview :global(.katex-display > .katex), .pa-yours :global(.katex-display > .katex) { text-align: left; }
+  .pa-yours { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--rim); background: var(--raised); font-size: 15px; overflow-x: auto; }
+  .pa-yours :global(p) { margin: 0; }
+  .pa-yours :global(p + p) { margin-top: 6px; }
 
   .pa-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .pa-discuss { margin-left: auto; }
