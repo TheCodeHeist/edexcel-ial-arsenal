@@ -176,7 +176,7 @@ const browse = s.units.map((u) => {
     /* The choice is kept for every paper, so read it again whenever this page could be out of date: back from the
        browser's back/forward cache, prerendered on hover before the choice changed, or changed in another tab. */
     // docking from here closes the dropdown, as the dock button does, or Hide would bring it straight back
-    const sync = () => { hidden = store.get<boolean>('paper-tree-hidden', false); if (!hidden) qnav.exOpen = false; fit(); place(); };
+    const sync = () => { hidden = store.get<boolean>('paper-tree-hidden', hidden); if (!hidden) qnav.exOpen = false; fit(); place(); };
     addEventListener('pageshow', (e) => { if (e.persisted) sync(); });
     document.addEventListener('prerenderingchange', sync);
     addEventListener('storage', (e) => { if (e.key === 'arsenal-paper-tree-hidden') sync(); });
