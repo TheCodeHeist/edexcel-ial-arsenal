@@ -106,6 +106,15 @@ usually after the alternative was tried. Add a short entry when you make a new d
   scheme, the diagram shown once as their lead-in. A part whose own crop lies inside that lead-in isn't shown again
   under it (`ownCrops`, in `src/lib/papers/crops.ts`): on the paper page, topic pages, the question bank, mocks and
   their PDFs the lead-in alone stands for those parts (owner, 2026-12-13).
+- **A drawing counts only where its clip path shows it** (2026-12-14): a hatched key square's lines are clipped to the
+  square but their own boxes reach well past it, and once pulled a chart's foot into the next part (WBI13 Oct 2026
+  3(c)(i)). The cutter trims each drawing to its clip. Papers already reviewed whose crops this only tightens are
+  re-cut later in a separate PR (owner), as a re-cut sends their changed questions back for checking.
+- **WBI13's "draw a table" parts lead with Units (U3.17), then Using the data (U3.7)**, all in the same order, so the
+  repeat audit (which groups parts by their first tag) sees them together.
+- **A gap in Pearson's own Answer Book gets a note, not an edit**: WBI12 Jan 2026 A leaves 2(a)'s tissue names and
+  8(e)(i)'s row label out; the note gives them from the January 2026 paper. Likewise where only shading marks the
+  answer (WBI12 Jan 2022 1(c)) or the mark scheme's totals disagree with the paper (WBI13 Jan 2026 Q3).
 - **Kind rule:** a "deduce" or "…whether" part whose mark scheme is mostly calculation is `calc`.
 - **Insights say "patterns, not predictions".** Repeats count *series*, not papers, because Pearson's 2025–26 'A'
   papers reuse whole questions from 2020–22.
