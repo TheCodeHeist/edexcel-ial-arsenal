@@ -3,6 +3,7 @@
      Maths formulae; the 'arsenal-booklet' event can name a tab in its detail ('maths' or 'stats').
      On a desktop it can also dock: instead of a modal over the page it rests as a side window on the right and the
      page makes room for it (<html data-booklet-docked>), so a student can keep a paper or a tool open beside it.
+     Docked, its left edge is a handle: drag it (or focus it and use the arrow keys) to resize; the width is kept.
      The choice is remembered. Docking is only on the redesigned pages (<html data-ui="flat">), whose bar and layout
      are built to give way for it: the old Liquid Glass header breaks when squeezed, so each page gains docking as it
      moves to the redesign. It's also off on phones and tablets and in windows too narrow for two columns. */
@@ -25,6 +26,39 @@
   $effect(() => { document.documentElement.toggleAttribute('data-booklet-docked', asDock); });
   // the section tabs scroll with arrows when they don't fit on one line (they don't, docked)
   const tabArrows = (track: HTMLElement) => { const c = carousel(track, { list: '.db-tabs', arrow: '.car-arrow' }); return () => c.destroy(); };
+  // Docked width in px; 0 means the CSS default (--db-dock-w in controls.css). Clamped so neither side gets unusable.
+  let dockW = $state(0);
+  const clampW = (w: number) => Math.round(Math.min(Math.max(w, 320), Math.min(760, innerWidth * 0.6)));
+  $effect(() => {
+    const r = document.documentElement;
+    if (asDock && dockW) r.style.setProperty('--db-dock-w', `${clampW(dockW)}px`);
+    else r.style.removeProperty('--db-dock-w');
+  });
+  let dragging = $state(false);
+  function startResize(e: PointerEvent) {
+    e.preventDefault();
+    const h = e.currentTarget as HTMLElement;
+    h.setPointerCapture(e.pointerId);
+    dragging = true;
+    const move = (ev: PointerEvent) => { dockW = clampW(innerWidth - ev.clientX - 8); };
+    const up = () => {
+      dragging = false;
+      h.removeEventListener('pointermove', move);
+      store.set('booklet-dock-w', dockW);
+    };
+    h.addEventListener('pointermove', move);
+    h.addEventListener('pointerup', up, { once: true });
+    h.addEventListener('pointercancel', up, { once: true });
+  }
+  function keyResize(e: KeyboardEvent) {
+    const cur = dockW || (e.currentTarget as HTMLElement).parentElement!.offsetWidth;
+    const step = e.shiftKey ? 80 : 24;
+    if (e.key === 'ArrowLeft') dockW = clampW(cur + step);
+    else if (e.key === 'ArrowRight') dockW = clampW(cur - step);
+    else return;
+    e.preventDefault();
+    store.set('booklet-dock-w', dockW);
+  }
   function toggleDock() { docked = !docked; store.set('booklet-dock', docked); }
 
   /* KaTeX is loaded the first time the booklet opens; until then each formula shows its plain-text fallback. */
@@ -118,6 +152,7 @@
 
   onMount(() => {
     docked = store.get('booklet-dock', false);
+    dockW = store.get('booklet-dock-w', 0);
     const fit = () => {
       const r = document.documentElement;
       canDock = r.dataset.ui === 'flat' && r.dataset.surface === 'desktop' && innerWidth >= 1100;
@@ -134,6 +169,7 @@
     return () => {
       removeEventListener('resize', fit);
       document.documentElement.removeAttribute('data-booklet-docked');
+      document.documentElement.style.removeProperty('--db-dock-w');
       window.removeEventListener('arsenal-booklet', onOpen);
       document.removeEventListener('keydown', onKey);
     };
@@ -166,6 +202,11 @@
 
 {#snippet panel()}
     <div class="modal-box glass db-modal" class:db-dock={asDock} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && close()}>
+      {#if asDock}
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+        <div class="db-resize" class:on={dragging} role="separator" aria-orientation="vertical" aria-label="Resize the booklet (left and right arrow keys)"
+          aria-valuenow={dockW || undefined} tabindex="0" onpointerdown={startResize} onkeydown={keyResize}></div>
+      {/if}
       <div class="modal-head">
         <div>
           <span class="eyebrow">Edexcel IAL Reference</span>
