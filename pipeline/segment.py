@@ -27,6 +27,7 @@ Layout of a current-spec IAL Physics paper (PDF points, A4 = 595 x 842; see READ
     furniture                      rotated 'DO NOT WRITE IN THIS AREA', barcode and page number at y > 795
 """
 
+import hashlib
 import io
 import json
 import re
@@ -46,6 +47,27 @@ import risks  # noqa: E402
 pymupdf.TOOLS.mupdf_display_errors(False)
 
 CACHE = Path(__file__).resolve().parent / "cache" / "pdf"
+
+
+def file_digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def qp_path(paper_id):
+    """The question paper to read: a scan's OCR copy when ocr.py has made one (WBI14 June 2026), else the PDF.
+    The copy carries the checksum of the scan it was made from; once the PDF is replaced (a mirror swap) an old copy
+    is ignored, with a warning, until ocr.py is run again."""
+    qp, ocr = CACHE / f"{paper_id}_qp.pdf", CACHE / f"{paper_id}_qp_ocr.pdf"
+    if not ocr.exists():
+        return qp
+    if pymupdf.open(ocr).metadata.get("keywords") == f"ocr-of:{file_digest(qp)}":
+        return ocr
+    print(f"!! {ocr.name} was made from another copy of the paper: ignored (run pipeline/ocr.py again)",
+          file=sys.stderr)
+    return qp
+
+
+is_scan = risks.is_scan
 
 FOOTER_Y = 795      # barcode, page number, 'Turn over' all sit below this
 HEADER_Y = 40       # nothing but furniture above this
@@ -1127,7 +1149,7 @@ def write_registry(paper_id, doc, out_dir):
 
 def main():
     paper_id = sys.argv[1] if len(sys.argv) > 1 else "WPH14_2026_06"
-    doc = pymupdf.open(CACHE / f"{paper_id}_qp.pdf")
+    doc = pymupdf.open(qp_path(paper_id))
     lines = read_lines(doc)
     questions = outline(lines)
     items = content_items(doc, lines)
@@ -1143,7 +1165,7 @@ def main():
         print("  !! " + p)
     if "--preview" in sys.argv:
         out = CACHE.parent / "segments" / paper_id / "preview"
-        paths = preview(pymupdf.open(CACHE / f"{paper_id}_qp.pdf"), questions, out)
+        paths = preview(pymupdf.open(qp_path(paper_id)), questions, out)
         print(f"preview: {len(paths)} pages in {out}")
     if "--render" in sys.argv or "--write" in sys.argv:
         out, n, size, unmatched = export(doc, questions, lines, paper_id)
