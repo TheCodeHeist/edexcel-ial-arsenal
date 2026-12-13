@@ -52,7 +52,7 @@
       "3.6",
       "4.2"
      ],
-     "tagStatus": "suggested",
+     "tagStatus": "audited",
      "qp": [
       {
        "src": "biology/WBI12_2026_01/q1_a.webp",
@@ -90,10 +90,10 @@
      "kind": "mcq",
      "answer": "C",
      "topics": [
-      "3.3",
-      "4.14"
+      "4.14",
+      "3.3"
      ],
-     "tagStatus": "suggested",
+     "tagStatus": "audited",
      "qp": [
       {
        "src": "biology/WBI12_2026_01/q1_b.webp",
@@ -228,7 +228,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
+   "check": "human",
    "risks": [
     "2(a): text after the marks",
     "2(b): text after the marks"
@@ -493,7 +493,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
+   "check": "human",
    "risks": [
     "3(b)(ii): text after the marks"
    ]
@@ -799,7 +799,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
+   "check": "human",
    "risks": [
     "4(c): runs across pages"
    ]
@@ -1023,7 +1023,7 @@
      "kindGuessed": "short"
     }
    ],
-   "check": "pending",
+   "check": "human",
    "risks": [
     "5(b)(ii): runs across pages"
    ]
@@ -1356,7 +1356,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending",
+   "check": "human",
    "risks": [
     "6(c): runs across pages"
    ]
@@ -1565,7 +1565,7 @@
      "kindGuessed": "extended"
     }
    ],
-   "check": "pending",
+   "check": "human",
    "risks": [
     "7(c): runs across pages"
    ]
