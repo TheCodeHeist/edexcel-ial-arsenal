@@ -217,11 +217,11 @@ def split(doc, paper_id=None):
                     row.label = fixes[blank]
                 # The question reprinted on a tint between the answer rows (2026 A papers). It keeps its label
                 # (the part's label cell can start here, the answer rows under it unlabelled) but is not cropped.
-                # It needs some text on the tint: an answer starting left of label_x (WBI11 Oct 2025 *8(c)(ii), a
-                # narrow label column) leaves nothing to test, which must not count as all of it being reprinted.
-                rest = [t for t in row.texts if not (row.label and t[0] < label_x)]
-                if tints and rest and all(any(r.x0 <= t[0] <= r.x1 and r.y0 <= t[1] <= r.y1 + 1 for r in tints)
-                                          for t in rest):
+                # Only the label itself is set aside: an answer starting left of label_x (WBI11 Oct 2025 *8(c)(ii),
+                # a narrow label column) is tested like the rest, and isn't on a tint.
+                rest = [t for t in row.texts if not (row.label and t[0] < label_x and LABEL.match(t[2]))]
+                if tints and all(any(r.x0 <= t[0] <= r.x1 and r.y0 <= t[1] <= r.y1 + 1 for r in tints)
+                                 for t in rest):
                     row.kind = "restated"
             # A table inside an answer can draw a rule that passes for a row border just under the label, leaving
             # the label's top in an empty sliver above (WCH14 June 2021 17(c)(ii)): take the sliver back.
