@@ -1,7 +1,14 @@
 <script lang="ts">
   /* Interactive Edexcel IAL Formula & Data Booklet modal (Alt+B or top-bar button). On Maths pages it opens on the
-     Maths formulae; the 'arsenal-booklet' event can name a tab in its detail ('maths' or 'stats'). */
+     Maths formulae; the 'arsenal-booklet' event can name a tab in its detail ('maths' or 'stats').
+     On a desktop it can also dock: instead of a modal over the page it rests as a side window on the right and the
+     page makes room for it (<html data-booklet-docked>), so a student can keep a paper or a tool open beside it.
+     The choice is remembered. Docking is only on the redesigned pages (<html data-ui="flat">), whose bar and layout
+     are built to give way for it: the old Liquid Glass header breaks when squeezed, so each page gains docking as it
+     moves to the redesign. It's also off on phones and tablets and in windows too narrow for two columns. */
   import { onMount, tick } from 'svelte';
+  import { store } from '../../lib/util';
+  import { carousel } from '../../lib/ui/jumpCarousel';
   import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
   import { MATHS_UNITS, MATHS_BOOKLET_URL } from '../../data/mathsbooklet';
   import MathsTables from './MathsTables.svelte';
@@ -12,6 +19,13 @@
   let q = $state('');
   let copied = $state('');
   let inputEl = $state<HTMLInputElement>();
+  let docked = $state(false);
+  let canDock = $state(false);
+  const asDock = $derived(open && docked && canDock);
+  $effect(() => { document.documentElement.toggleAttribute('data-booklet-docked', asDock); });
+  // the section tabs scroll with arrows when they don't fit on one line (they don't, docked)
+  const tabArrows = (track: HTMLElement) => { const c = carousel(track, { list: '.db-tabs', arrow: '.car-arrow' }); return () => c.destroy(); };
+  function toggleDock() { docked = !docked; store.set('booklet-dock', docked); }
 
   /* KaTeX is loaded the first time the booklet opens; until then each formula shows its plain-text fallback. */
   type Katex = typeof import('katex').default;
@@ -103,6 +117,13 @@
   }
 
   onMount(() => {
+    docked = store.get('booklet-dock', false);
+    const fit = () => {
+      const r = document.documentElement;
+      canDock = r.dataset.ui === 'flat' && r.dataset.surface === 'desktop' && innerWidth >= 1100;
+    };
+    fit();
+    addEventListener('resize', fit);
     const onOpen = (e: Event) => { const d = (e as CustomEvent).detail; show(d === 'maths' || d === 'stats' ? d : undefined); };
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); open ? close() : show(); }
@@ -111,6 +132,8 @@
     window.addEventListener('arsenal-booklet', onOpen);
     document.addEventListener('keydown', onKey);
     return () => {
+      removeEventListener('resize', fit);
+      document.documentElement.removeAttribute('data-booklet-docked');
       window.removeEventListener('arsenal-booklet', onOpen);
       document.removeEventListener('keydown', onKey);
     };
@@ -118,16 +141,19 @@
 </script>
 
 <button
-  class="perf-btn tool-icon"
+  class="perf-btn tool-icon db-btn"
   type="button"
   aria-label="Formula and Data Booklet (Alt+B)"
+  aria-expanded={asDock || undefined}
   title="Formula & Data Booklet (Alt+B)"
-  onclick={() => show()}
+  onclick={() => (asDock ? close() : show())}
 >
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
   </svg>
+  <!-- the redesign's bar shows this label; elsewhere it stays hidden (controls.css) -->
+  <span class="db-lbl" aria-hidden="true">Formula and Data booklet</span>
 </button>
 
 {#snippet formula(plain: string, parts: string[])}
@@ -138,22 +164,35 @@
   {/if}
 {/snippet}
 
-{#if open}
-  <div class="modal-bg" role="presentation" onclick={close}>
-    <div class="modal-box glass db-modal" role="dialog" aria-modal="true" aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && close()}>
+{#snippet panel()}
+    <div class="modal-box glass db-modal" class:db-dock={asDock} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && close()}>
       <div class="modal-head">
         <div>
           <span class="eyebrow">Edexcel IAL Reference</span>
           <h3>Formula &amp; Data Booklet</h3>
         </div>
-        <button type="button" class="modal-x" aria-label="Close" onclick={close}>✕</button>
+        <div class="db-head-r">
+          {#if canDock}
+            <button type="button" class="modal-x db-dock-btn" aria-pressed={docked} onclick={toggleDock}
+              aria-label={docked ? 'Open as a pop-up instead' : 'Keep it open beside the page'} title={docked ? 'Pop-up' : 'Dock to the side'}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M14 4v16" />{#if docked}<path d="M10 10l-2 2 2 2" />{:else}<path d="M7 10l2 2-2 2" />{/if}
+              </svg>
+            </button>
+          {/if}
+          <button type="button" class="modal-x" aria-label="Close" onclick={close}>✕</button>
+        </div>
       </div>
 
       <div class="db-bar">
-        <div class="seg db-tabs" role="group" aria-label="Booklet section">
-          {#each TABS as [id, label]}
-            <button type="button" aria-pressed={tab === id} onclick={() => (tab = id)}>{label}</button>
-          {/each}
+        <div class="car-track db-tabs-track" {@attach tabArrows}>
+          <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+          <div class="seg db-tabs car-list" role="group" aria-label="Booklet section">
+            {#each TABS as [id, label]}
+              <button type="button" aria-pressed={tab === id} onclick={() => (tab = id)}>{label}</button>
+            {/each}
+          </div>
+          <button type="button" class="car-arrow" data-dir="1" aria-label="Later sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
         </div>
         {#if tab !== 'stats'}
         <div class="search sm db-search">
@@ -259,5 +298,12 @@
         {/if}
       </div>
     </div>
+{/snippet}
+
+{#if asDock}
+  {@render panel()}
+{:else if open}
+  <div class="modal-bg" role="presentation" onclick={close}>
+    {@render panel()}
   </div>
 {/if}

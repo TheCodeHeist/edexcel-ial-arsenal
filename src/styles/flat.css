@@ -119,17 +119,32 @@
 :root[data-os="mac"] .flat .bar .cmd-trigger::after{content:"⌘K"}
 :root[data-surface="phone"] .flat .bar .cmd-trigger,:root[data-surface="tablet"] .flat .bar .cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
 :root[data-surface="phone"] .flat .bar .cmd-trigger::after,:root[data-surface="tablet"] .flat .bar .cmd-trigger::after{display:none}
+/* the booklet is the bar's last button and says what it is, as a pill like search */
+.flat .bar .perf-btn.db-btn{width:auto;gap:8px;padding:0 12px 0 10px;border:1px solid var(--hair);background:var(--card)}
+.flat .bar .db-btn:hover{border-color:var(--hair-2);background:var(--card-hover)}
+.flat .bar .db-lbl{display:inline;font:500 13px/1 var(--f-body);white-space:nowrap}
+.flat .bar .db-btn[aria-expanded="true"]{border-color:color-mix(in srgb,var(--accent) 50%,var(--hair));background:var(--accent-soft);color:var(--accent)}
+@media (max-width:1100px){ .flat .bar .db-lbl{display:none} .flat .bar .perf-btn.db-btn{width:var(--ctl);padding:0;border-color:transparent;background:transparent} }
+:root[data-surface="phone"] .flat .bar .db-lbl,:root[data-surface="tablet"] .flat .bar .db-lbl{display:none}
+:root[data-surface="phone"] .flat .bar .perf-btn.db-btn,:root[data-surface="tablet"] .flat .bar .perf-btn.db-btn{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
+/* docked booklet: a second web view beside the canvas, floating in the same frame (Arc's split view) */
+:root[data-booklet-docked] .flat{padding-right:calc(var(--db-dock-w) + var(--gap) * 2)}
+.flat .db-dock{top:var(--gap);right:var(--gap);bottom:var(--gap);border:1px solid var(--hair);border-radius:var(--r-canvas);
+  box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
+@supports (corner-shape: squircle){ .flat .db-dock{corner-shape:squircle} }
+/* The canvas loses the booklet's width while it's docked, but the give-way rules below follow the window, so the bar
+   goes compact here on its own: the open booklet's button is just its (highlighted) icon. */
+:root[data-booklet-docked] .flat :is(.bar .db-lbl,.bar-stats,.now-l){display:none}
+:root[data-booklet-docked] .flat .bar .cmd-trigger::after{display:none}
+:root[data-booklet-docked] .flat .bar :is(.perf-btn.db-btn,.perf-btn.cmd-trigger){width:var(--ctl);padding:0}
+:root[data-booklet-docked] .flat .bar .perf-btn.cmd-trigger{border-color:transparent;background:transparent}
+:root[data-booklet-docked] .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1560px){ :root[data-booklet-docked] .flat .bar-nav .lg{display:none} :root[data-booklet-docked] .flat .bar-nav .sm{display:inline} }
+@media (max-width:1340px){ :root[data-booklet-docked] .flat .bar-word{display:none} }
+:root[data-booklet-docked] .flat .s-head h1{font-size:clamp(44px,4.6vw,72px)}
+:root[data-booklet-docked] .flat .hero h2{font-size:clamp(38px,4.4vw,64px)}
+@media (max-width:1280px){ :root[data-booklet-docked] .flat .s-head{grid-template-columns:minmax(0,1fr);align-items:start} }
 /* light/dark/auto lives in Settings, so the bar has the Settings gear and no mode switch (Shell renders no ThemePicker) */
-.flat .pal-pill{display:inline-flex;align-items:center;gap:8px;height:var(--ctl);padding:0 12px 0 10px;border:1px solid var(--hair);border-radius:999px;
-  background:var(--card);color:var(--ink);font:500 13px/1 var(--f-body);cursor:pointer;white-space:nowrap;transition:border-color .2s,background-color .2s}
-.flat .pal-pill:hover{border-color:var(--hair-2);background:var(--card-hover)}
-.flat .pal-dots{display:inline-flex}
-.flat .pal-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--card);margin-left:-3px}
-.flat .pal-dots i:first-child{margin-left:0}
-.flat .pal-dots i:nth-child(1){background:var(--ligand)}
-.flat .pal-dots i:nth-child(2){background:var(--accent)}
-.flat .pal-dots i:nth-child(3){background:var(--acidbase)}
-.flat .pal-dots i:nth-child(4){background:var(--amph)}
 .flat .bar .perf-btn,.flat .bar .seg{background:transparent;border-color:transparent}
 .flat .bar .perf-btn:hover{background:var(--wash)}
 .flat .bar .seg{padding:2px;border:1px solid var(--hair);background:var(--card)}
@@ -268,26 +283,7 @@
 .flat .unit-rail{position:relative;display:flex;gap:6px;padding:2px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
 .flat .u-pill{scroll-snap-align:start}
 .flat .unit-rail::-webkit-scrollbar{display:none}
-/* A pill row that outgrows its space is a carousel (src/lib/ui/jumpCarousel.ts): no scrollbar; the end with more
-   beyond it fades and shows a round arrow. Hover an arrow to glide, click it for a page. Any sideways row of pills
-   in the redesign uses this: .car-track > .car-arrow[data-dir="-1"], .car-list, .car-arrow[data-dir="1"]. */
-.flat .car-track{position:relative;display:flex;align-items:center;min-width:0}
-.flat .car-track>.car-list{flex:1;min-width:0;--fl:0px;--fr:0px;transition:--fl .2s,--fr .2s;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
-.flat .car-track[data-prev]>.car-list{--fl:52px}
-.flat .car-track[data-next]>.car-list{--fr:52px}
-@property --fl{syntax:'<length>';inherits:true;initial-value:0px}
-@property --fr{syntax:'<length>';inherits:true;initial-value:0px}
-.flat .car-arrow{position:absolute;top:50%;z-index:1;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;
-  border:1px solid var(--hair-2);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px -4px var(--shadow);
-  opacity:0;pointer-events:none;transform:translateY(-50%) scale(.8);transition:opacity .18s,transform .22s var(--spring),border-color .18s,color .18s}
-.flat .car-arrow[data-dir="-1"]{left:0}
-.flat .car-arrow[data-dir="1"]{right:0}
-.flat .car-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.flat .car-track[data-prev]>.car-arrow[data-dir="-1"],.flat .car-track[data-next]>.car-arrow[data-dir="1"]{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
-.flat .car-arrow:hover{border-color:var(--hue,var(--accent));color:var(--hue,var(--accent))}
-.flat .car-arrow:active{transform:translateY(-50%) scale(.9)}
+/* the unit pills use the shared pill carousel (.car-track, in controls.css) */
 .flat .u-pill.named{padding-left:14px}
 .flat .u-pill{display:inline-flex;align-items:center;gap:7px;flex:none;height:36px;padding:0 12px 0 6px;border:1px solid var(--hair);border-radius:999px;
   background:var(--card);color:var(--ink);font:600 12.5px/1 var(--f-body);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
@@ -371,7 +367,7 @@
 
 /* ---------- narrower screens ---------- */
 /* As the bar narrows, things give way in this order, so the Continue chip's title and the pills stay readable:
-   stats, the chip's CONTINUE/NEW label, the palette name, the search shortcut and the subject names (short
+   stats, the chip's CONTINUE/NEW label, the booklet's label, the search shortcut and the subject names (short
    ones instead), then the brand's wordmark (the logo stays), the chip's meta and arrow. */
 @media (max-width:1180px){ .flat .bar-stats{display:none} .flat .now-l{display:none} }
 @media (max-width:1040px){ .flat .bar .cmd-trigger::after{display:none} .flat .bar .perf-btn.cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
@@ -381,7 +377,6 @@
 .flat .now-t{min-width:6ch}
 @media (max-width:1080px){ .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:860px){ .flat .s-head{grid-template-columns:minmax(0,1fr);align-items:start} }
-@media (max-width:1100px){ .flat .pal-name{display:none} .flat .pal-pill{padding:0 10px} }
 
 /* ---------- phone: the canvas goes edge to edge and becomes the app ---------- */
 :root[data-ui="flat"][data-surface="phone"]{--gap:0px}
@@ -393,7 +388,6 @@
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
 :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
 :root[data-surface="phone"] .flat .bar-nav,
-:root[data-surface="phone"] .flat .pal-pill{display:none}
 :root[data-surface="phone"] .flat .bar-r{gap:2px}
 :root[data-surface="phone"] .flat .masthead{display:none}
 :root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
