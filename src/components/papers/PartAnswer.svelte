@@ -18,7 +18,8 @@
   import AskElsewhere from '../kernel/AskElsewhere.svelte';
   import { askPrompt } from '../../lib/kernel/handoff';
   import { PHOTOS_MAX, photoToJpeg, turnPhoto } from '../../lib/papers/photo';
-  import { hasMath, mathify } from '../../lib/papers/typedMath';
+  import { hasMath, mathify, toTex } from '../../lib/papers/typedMath';
+  import EquationEditor from './EquationEditor.svelte';
   import { explainUrl, isPaperId } from '../../lib/contribute';
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
@@ -161,6 +162,86 @@
     box.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
+  /* ---------- the equation panel (#42): a visual editor whose LaTeX goes into the text between dollar signs ---------- */
+  let eqOpen = $state(false);
+  let eqLatex = $state('');
+  let eqEditing = $state(false);
+  let eqSeq = $state(0);
+  /** the stretch of the text the equation replaces: an equation being edited (dollars and all), the selection, or the cursor */
+  let eqRange: [number, number] = [0, 0];
+  let eqDisplay = false;
+  const MATH_IN_TEXT = /\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g;
+  function openEquation() {
+    if (!box) return;
+    if (eqOpen) { eqOpen = false; return; }
+    const v = box.value, s = box.selectionStart ?? v.length, e = box.selectionEnd ?? v.length;
+    // the cursor inside an equation already in the text: edit that one
+    for (const m of v.matchAll(MATH_IN_TEXT)) {
+      const from = m.index, to = m.index + m[0].length;
+      if (s > from && s < to) { showEquation((m[1] ?? m[2]).trim(), [from, to], m[1] !== undefined); return; }
+    }
+    // selected quick syntax ("sqrt(2)/2") starts the editor off with that maths
+    showEquation(e > s ? toTex(v.slice(s, e)) : '', [s, e], false, e > s);
+  }
+  function showEquation(tex: string, range: [number, number], display: boolean, editing = true) {
+    eqLatex = tex; eqRange = range; eqDisplay = display; eqEditing = editing && !!tex;
+    eqSeq++; eqOpen = true;
+  }
+  function putEquation(tex: string) {
+    eqOpen = false;
+    if (!box) return;
+    const [s, e] = eqRange;
+    const v = box.value;
+    // several rows (aligned working, a matrix written row by row) read better as a block of their own
+    const block = eqDisplay || /\\begin\{(?:aligned|align|gathered)/.test(tex);
+    const pad = (c: string | undefined) => (c && /\S/.test(c) ? ' ' : '');
+    const ins = `${pad(v[s - 1])}${block ? `$$${tex}$$` : `$${tex}$`}${pad(v[e])}`;
+    box.setRangeText(ins, s, e, 'end');
+    box.focus();
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  function closeEquation() { eqOpen = false; box?.focus(); }
+
+  /* Tapping an equation in "How it reads" opens it in the editor, when it is one written between dollar signs in the
+     text (KaTeX keeps each equation's LaTeX in its MathML annotation, so the two can be matched up). Equations the
+     site worked out from quick syntax have no LaTeX in the text to edit, so they aren't offered. */
+  function editableMath(el: HTMLElement) {
+    const find = (tex: string): [number, number, boolean] | null => {
+      const v = box?.value ?? '';
+      for (const [w, d] of [['$$', true], ['$', false]] as const) {
+        const at = v.indexOf(`${w}${tex}${w}`);
+        if (at >= 0) return [at, at + tex.length + 2 * w.length, d];
+      }
+      return null;
+    };
+    const mark = () => {
+      for (const k of el.querySelectorAll<HTMLElement>('.katex')) {
+        const tex = k.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? '';
+        if (!tex || !find(tex)) continue;
+        k.classList.add('pa-eq');
+        k.tabIndex = 0;
+        k.setAttribute('role', 'button');
+        k.dataset.tex = tex;
+        k.title = 'Edit this equation';
+      }
+    };
+    const open = (t: EventTarget | null) => {
+      const k = (t as HTMLElement | null)?.closest<HTMLElement>('.katex.pa-eq');
+      const hit = k?.dataset.tex !== undefined ? find(k.dataset.tex) : null;
+      if (!k || !hit) return false;
+      showEquation(k.dataset.tex!, [hit[0], hit[1]], hit[2]);
+      return true;
+    };
+    const click = (e: MouseEvent) => { open(e.target); };
+    const key = (e: KeyboardEvent) => { if ((e.key === 'Enter' || e.key === ' ') && open(e.target)) e.preventDefault(); };
+    mark();
+    const watch = new MutationObserver(mark);
+    watch.observe(el, { childList: true, subtree: true });
+    el.addEventListener('click', click);
+    el.addEventListener('keydown', key);
+    return () => { watch.disconnect(); el.removeEventListener('click', click); el.removeEventListener('keydown', key); };
+  }
+
   const queued = $derived(!!solve.queued[id]);
   async function check() {
     if (busy) { ctl?.abort(); return; }
@@ -285,13 +366,21 @@
         <textarea bind:this={box} class="pa-text" rows={Math.min(8, 2 + marks)} value={a?.text ?? ''} oninput={onText}
           placeholder={kind === 'calc' ? 'Show your working, one step per line, then your answer with its unit… (x^2, sqrt(2), 3x10^8 all work)' : 'Write your answer…'}
           aria-label={`Answer to ${label}`} spellcheck="true" onpaste={onPaste} {@attach (t) => { fit(t); }}></textarea>
+        {#if eqOpen}
+          {#key eqSeq}
+            <EquationEditor latex={eqLatex} editing={eqEditing} label={`Equation for ${label}`} ondone={putEquation} oncancel={closeEquation} />
+          {/key}
+        {/if}
         {#if preview && render}
           <div class="pa-preview" aria-label="How your answer reads">
             <span class="pa-cap">How it reads</span>
-            <div class="kx-md">{@html render(mathify(a?.text ?? ''))}</div>
+            <div class="kx-md" {@attach editableMath}>{@html render(mathify(a?.text ?? ''))}</div>
           </div>
         {/if}
         <div class="pa-syms" role="toolbar" aria-label="Insert maths">
+          <button type="button" class="pa-eqbtn" class:lead={subject === 'maths'} aria-expanded={eqOpen} onmousedown={(e) => e.preventDefault()} onclick={openEquation}
+            title="Write an equation that looks like it does on paper (with the cursor in an equation, edit that one)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12" /></svg>Equation</button>
           {#each tools as t (t.label)}<button type="button" title={t.title} aria-label={t.title} onmousedown={(e) => e.preventDefault()} onclick={() => insert(t.ins)}>{t.label}</button>{/each}
         </div>
       {:else}
@@ -461,6 +550,13 @@
     background: var(--raised); color: var(--ink); font: 500 15px/1.5 var(--f-body); }
   .pa-text:focus { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 0; border-color: transparent; }
   .pa-syms { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pa-syms .pa-eqbtn { display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; font-weight: 600; font-size: 13px; }
+  .pa-eqbtn svg { width: 14px; height: 14px; }
+  .pa-syms .pa-eqbtn.lead, .pa-syms .pa-eqbtn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--raised)); }
+  .pa-preview :global(.katex.pa-eq) { cursor: pointer; border-radius: 4px; }
+  .pa-preview :global(.katex.pa-eq:hover) { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .pa-preview :global(.katex.pa-eq:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
   .pa-syms button { min-width: 30px; height: 28px; padding: 0 6px; border-radius: 7px; border: 1px solid var(--rim); background: var(--raised);
     color: var(--ink); font: 500 14px/1 var(--f-body); cursor: pointer; }
   .pa-syms button:hover { border-color: var(--accent); color: var(--accent); }

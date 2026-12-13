@@ -1,0 +1,34 @@
+/* The visual equation editor: MathLive's <math-field>, with its on-screen maths keyboard for phones (#42).
+   It is large (about 230 KB gzipped), so nothing imports this file directly: the equation panel loads it with
+   import() the first time a student opens it, and the service worker keeps the chunk for offline use after that.
+
+   MathLive draws with the KaTeX fonts, which the site already bundles for Kernel (katex.min.css). So fontsDirectory
+   is null (no second copy of the fonts, no requests to a folder that isn't there) and the keyboard's click sounds
+   are off. MathLive ships mhchem, so \ce{...} can be edited in the field as well as typed in the text box. */
+import 'katex/dist/katex.min.css';
+import '../../styles/mathfield.css';
+import { MathfieldElement } from 'mathlive';
+
+MathfieldElement.fontsDirectory = null;
+MathfieldElement.soundsDirectory = null;
+
+/** A field holding `latex`, ready to go into the page. */
+export function makeField(latex: string, label: string): MathfieldElement {
+  const mf = new MathfieldElement();
+  mf.value = latex;
+  mf.smartFence = true;
+  // the keyboard comes up by itself on a touch screen; elsewhere the field's own keyboard button shows it
+  mf.mathVirtualKeyboardPolicy = 'auto';
+  mf.setAttribute('aria-label', label);
+  return mf;
+}
+
+/** What the field holds, as LaTeX KaTeX can set: MathLive's own macros expanded, empty slots dropped. */
+export function latexOf(mf: MathfieldElement): string {
+  return mf.getValue('latex-expanded').replace(/\\placeholder(?:\[[^\]]*\])?\{\}/g, '').trim();
+}
+
+/** Puts the on-screen keyboard away (it lives outside the panel, so closing the panel doesn't hide it). */
+export function hideKeyboard() {
+  try { window.mathVirtualKeyboard?.hide(); } catch { /* no keyboard was shown */ }
+}
