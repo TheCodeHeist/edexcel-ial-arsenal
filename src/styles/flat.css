@@ -149,6 +149,7 @@
 @media (max-width:1560px){ :root[data-booklet-docked] .flat .bar-nav .lg{display:none} :root[data-booklet-docked] .flat .bar-nav .sm{display:inline} }
 @media (max-width:1340px){ :root[data-booklet-docked] .flat .bar-word{display:none} }
 :root[data-booklet-docked] .flat .s-head h1{font-size:clamp(44px,4.6vw,72px)}
+:root[data-booklet-docked] .flat .pp-head h1{font-size:clamp(40px,4.2vw,64px)}
 :root[data-booklet-docked] .flat .hero h2{font-size:clamp(38px,4.4vw,64px)}
 @media (max-width:1280px){ :root[data-booklet-docked] .flat .s-head{grid-template-columns:minmax(0,1fr);align-items:start} }
 /* light/dark/auto lives in Settings, so the bar has the Settings gear and no mode switch (Shell renders no ThemePicker) */
@@ -326,6 +327,44 @@
 .flat .s-wanted{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
 .flat .s-wanted .btn{margin-top:12px}
 
+/* ---------- past-paper browser (/next/<subject>/papers/) ---------- */
+.flat .pp-head{padding:clamp(24px,5vh,52px) 0 4px}
+.flat .pp-back{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid var(--hair);border-radius:999px;
+  background:var(--card);color:var(--muted);font:600 12.5px/1 var(--f-body);text-decoration:none;transition:color .2s,border-color .2s}
+.flat .pp-back span{transition:transform .25s var(--spring)}
+.flat .pp-back:hover{color:var(--ink);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair))}
+.flat .pp-back:hover span{transform:translateX(-3px)}
+.flat .pp-head h1{margin:22px 0 0;font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-.03em}
+.flat .pp-head .lede{margin:14px 0 0;max-width:52ch;font-size:clamp(15px,1.3vw,17px);color:var(--muted)}
+/* the credit every page showing papers carries: one quiet line under the calendar, never hidden */
+.flat .pp-credit{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--hair);font-size:12.5px;line-height:1.55;color:var(--muted)}
+.flat .pp-credit a{color:var(--accent);font-weight:600;text-decoration:none}
+.flat .pp-credit a:hover{text-decoration:underline}
+.flat .pp-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:600 11.5px/1.4 var(--f-mono);color:var(--muted);white-space:nowrap}
+.flat .pp-key{display:inline-flex;align-items:center;gap:7px;font-weight:500}
+.flat .pp-dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--amph)}
+/* the picked unit as a calendar: a row per year, a column per series, a tile per paper */
+.flat .pp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.flat .pp-table .pp-ycol{width:64px}
+/* the series header row is for screen readers: every tile already names its month */
+.flat .pp-table thead th{height:0;padding:0;overflow:hidden;font-size:0;line-height:0}
+.flat .pp-table tbody th{padding:0 8px 0 2px;text-align:left;vertical-align:top;font:600 13px/48px var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.flat .pp-table td{padding:5px;vertical-align:top}
+.flat .pp-table tbody tr{animation:flat-up .4s var(--ease-out) backwards;animation-delay:calc(min(var(--i,0),12) * 25ms)}
+.flat .pp-tile{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:48px;padding:8px 12px;
+  border:1px solid var(--hair);border-radius:var(--r-md);background:var(--card);color:var(--ink);text-decoration:none;
+  transition:transform .3s var(--spring),border-color .25s,background-color .25s}
+.flat .pp-cell{display:flex;gap:6px}
+.flat .pp-tile{flex:1;min-width:0}
+.flat .pp-tile.alt{flex:0 0 auto;min-width:46px;align-items:center}
+.flat .pp-m{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;line-height:1.3}
+.flat .pp-m em{padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue);font:700 10px/1.2 var(--f-mono);font-style:normal}
+.flat .pp-bang{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;
+  background:color-mix(in srgb,var(--amph) 16%,transparent);color:var(--amph);font:700 11px/1 var(--f-mono)}
+.flat .pp-none{display:block;height:48px;border:1px dashed var(--hair);border-radius:var(--r-md)}
+@supports (corner-shape: squircle){ .flat .pp-tile,.flat .pp-none{corner-shape:squircle} }
+@media (hover:hover){ .flat .pp-tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
+
 /* ---------- footer ---------- */
 .flat .foot{display:block;margin-top:clamp(48px,8vh,88px);padding-top:26px;padding-bottom:28px;border-top:0;position:relative;font-size:13px}
 .flat .foot::before{content:"";position:absolute;top:0;left:clamp(18px,4vw,52px);right:clamp(18px,4vw,52px);border-top:1px solid var(--hair)}
@@ -344,7 +383,7 @@
 /* every load: the bar fades in, then the wordmark, tagline and hero rise one after another (pure CSS, so the
    first paint already animates and nothing flashes) */
 .flat .bar{animation:flat-fade .5s var(--ease-out) backwards}
-.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study{animation:flat-up .7s var(--ease-out) backwards}
+.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up .7s var(--ease-out) backwards}
 .flat .masthead>:nth-child(1){animation-delay:.04s}
 .flat .masthead>:nth-child(2){animation-delay:.1s}
 .flat .hero>h2{animation-delay:.16s}
@@ -354,6 +393,8 @@
 .flat .s-id>h1{animation-delay:.12s}
 .flat .s-id>.lede{animation-delay:.2s}
 .flat .s-study{animation-delay:.28s}
+.flat .pp-head>h1{animation-delay:.06s}
+.flat .pp-head>.lede{animation-delay:.12s}
 .flat .bloom{animation:flat-fade 1.4s ease-out backwards}
 /* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
 .flat .rv{opacity:0;transform:translateY(16px)}
@@ -365,10 +406,10 @@
   .flat .subject:hover .glyph{transform:rotate(-8deg) scale(1.08)}
   .flat .card:hover .kind small::before{transform:scale(1.6)}
 }
-:root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail){animation:none}
+:root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr){animation:none}
 :root[data-motion="reduced"] .flat .rv{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion: reduce){
-  .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail){animation:none}
+  .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr){animation:none}
   .flat .rv{opacity:1;transform:none;transition:none}
 }
 
@@ -414,6 +455,16 @@
 :root[data-surface="phone"] .flat #all-tools .seg{align-self:flex-start}
 :root[data-surface="phone"] .flat .tools{gap:10px}
 :root[data-surface="phone"] .flat .card{padding:16px}
+:root[data-surface="phone"] .flat .pp-head{padding-top:18px}
+:root[data-surface="phone"] .flat .pp-head h1{margin-top:18px;font-size:clamp(38px,11vw,48px)}
+:root[data-surface="phone"] .flat .pp-table .pp-ycol{width:42px}
+:root[data-surface="phone"] .flat .pp-table tbody th{padding-right:4px;font-size:12px}
+:root[data-surface="phone"] .flat .pp-table td{padding:3px}
+:root[data-surface="phone"] .flat .pp-tile{padding:7px 9px}
+:root[data-surface="phone"] .flat .pp-m{font-size:14px}
+:root[data-surface="phone"] .flat .pp-cell{gap:4px}
+:root[data-surface="phone"] .flat .pp-meta{align-items:flex-start}
+:root[data-surface="phone"] .flat .pp-tile.alt{min-width:34px;padding-inline:6px}
 :root[data-surface="phone"] .flat .card p{-webkit-line-clamp:2;line-clamp:2}
 :root[data-surface="phone"] .flat .s-head{gap:22px;padding-top:20px}
 :root[data-surface="phone"] .flat .s-glyph{width:48px;height:48px;font-size:21px;margin-bottom:18px}
