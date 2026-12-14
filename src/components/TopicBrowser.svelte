@@ -63,6 +63,7 @@
   const matchCount = $derived(matches.reduce((n, m) => n + m.points.length, 0));
 
   let rail = $state<HTMLDivElement>();
+  let searchEl = $state<HTMLInputElement>();
   const arrows = (track: HTMLElement) => {
     const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
     return () => c.destroy();
@@ -92,6 +93,11 @@
     q = '';
     history.replaceState(history.state, '', `#${code}`);
   }
+
+  function clearSearch() {
+    q = '';
+    searchEl?.focus();
+  }
 </script>
 
 {#snippet arrow(dir: number)}
@@ -117,7 +123,7 @@
 {/snippet}
 
 <div class="tp-bar">
-  <SearchInput bind:value={q} placeholder="Find a topic, code or keyword…" label="Find a topic across all units" />
+  <SearchInput bind:value={q} bind:input={searchEl} placeholder="Find a topic, code or keyword…" label="Find a topic across all units" />
   <a class="tp-print" href={`/papers/${subject}/bank/`} title="Pick spec points in the question bank and download them with their mark scheme as PDFs">
     Print a topical PDF <span aria-hidden="true">→</span>
   </a>
@@ -140,7 +146,7 @@
 {#if query}
   <div class="tp-match-bar" role="status" aria-live="polite">
     <span>{matchCount} {matchCount === 1 ? 'topic' : 'topics'} matching “{query}”</span>
-    <button type="button" class="tp-clear" onclick={() => { q = ''; }}>Clear</button>
+    <button type="button" class="tp-clear" onclick={clearSearch}>Clear</button>
   </div>
   {#if matches.length}
     <div class="tp-groups">
