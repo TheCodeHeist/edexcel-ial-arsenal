@@ -357,11 +357,18 @@
 
   async function go(n: number, selectIdx = 0) {
     if (n < 1 || n > pages || n === page) return;
+    const prev = page;
     page = n;
-    writeLink();
-    await showPage(selectIdx);
-    await tick();
-    document.getElementById('bank-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    exOpen = false;
+    try {
+      await showPage(selectIdx);
+      writeLink();
+      await tick();
+      document.getElementById('bank-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      page = prev;
+      error = { msg: e instanceof Error ? e.message : String(e) };
+    }
   }
   function pageList(cur: number, last: number): (number | '…')[] {
     const set = new Set([1, last, cur - 2, cur - 1, cur, cur + 1, cur + 2].filter((x) => x >= 1 && x <= last));
@@ -927,7 +934,12 @@
         {#if pages > 1}
           <div class="mk-ex-foot">
             <button type="button" class="btn" disabled={page <= 1 || pageBusy} onclick={() => go(page - 1)}>← Prev</button>
-            <span>{page}/{pages}</span>
+            <select class="mk-pg-sel" aria-label="Jump to result page" value={String(page)} disabled={pageBusy}
+              onchange={(e) => go(Number(e.currentTarget.value))}>
+              {#each Array.from({ length: pages }, (_, i) => i + 1) as p}
+                <option value={String(p)}>{p} / {pages}</option>
+              {/each}
+            </select>
             <button type="button" class="btn" disabled={page >= pages || pageBusy} onclick={() => go(page + 1)}>Next →</button>
           </div>
         {/if}

@@ -44,7 +44,13 @@ export function mountExplorerDock(onDockChange?: (docked: boolean) => void): Exp
   fit();
   place();
 
-  const setHidden = (h: boolean) => { hidden = h; store.set('paper-tree-hidden', h); fit(); };
+  const setHidden = (h: boolean) => {
+    const restore = h && !!document.getElementById('pq-ex')?.contains(document.activeElement);
+    hidden = h;
+    store.set('paper-tree-hidden', h);
+    fit();
+    if (restore) requestAnimationFrame(() => document.querySelector<HTMLElement>('.pq-which')?.focus());
+  };
   return {
     hide: () => setHidden(true),
     dock: () => setHidden(false),
