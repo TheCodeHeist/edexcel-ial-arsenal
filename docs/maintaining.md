@@ -102,4 +102,7 @@ lab without failing the build.
   new page's side of a cross-document transition. Launch Chrome yourself and attach over CDP. Any attached DevTools
   blocks prerendering (`PrerenderingDisabledByDevTools`), and a CDP screencast suppresses the transition. Serve
   `dist/` with a plain static server: `astro preview` breaks these transitions too.
+  "A transition ran" (`pagereveal`'s `viewTransition`) is not the same as "it looked right": record the window
+  (ffmpeg `x11grab`) and step through the frames. To keep prerendering on, drive a Chrome that has no DevTools
+  attached with real X input (XTest), on a separate X display so the test doesn't fight your own mouse.
 - Never use the class name `.wrap` inside a lab; it's the page wrapper. Scope generic class names under the tab's root.
