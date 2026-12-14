@@ -40,7 +40,7 @@
   let mcq = $state(true);           // false only from an old link (mcq=0); the type filter replaced the checkbox
   let types = $state<PartKind[]>([]);
   let chosen = $state<string[]>([]);
-  const filterCount = $derived(types.length + chosen.length);
+  const filterCount = $derived(types.filter((k) => unit.kinds[k]).length + chosen.length);
   let showTopics = $state(false);
   const unit = $derived(units.find((u) => u.code === unitCode) ?? units[0]);
   const hasMcq = $derived(unit.mcqShare > 0);
@@ -106,6 +106,7 @@
       mockKey = keyFor(query);
       initSolve(mockKey);   // before the answer areas mount, so they find this mock's answers
       poolInfo = p; questions = qs; seed = withSeed; scores = {};
+      if (flat) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
       history.replaceState(null, '', `?${query}`);
       resetTimer();
       phase = 'paper';
@@ -119,6 +120,7 @@
 
   function backToSetup() {
     phase = 'setup'; stopTimer(); mcq = true;   // an old mcq=0 link's choice doesn't carry over; types do
+    if (flat) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
     history.replaceState(null, '', location.pathname);
   }
 
@@ -490,6 +492,9 @@
               <span>Question {i + 1} is based on the pre-released scientific article ({q.article.length} pages).</span>
               <button type="button" class="btn" onclick={() => openArticle(q, i + 1)}>Open article</button>
             </div>
+            <div class="mock-article-print">
+              {#each q.article as c, pi}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Scientific article page ${pi + 1}`} />{/each}
+            </div>
           {:else}
             <ArticlePanel pages={q.article} number={i + 1} />
           {/if}
@@ -653,7 +658,10 @@
   :global(:root[data-surface="tablet"]) .mock-bar { top: calc(72px + env(safe-area-inset-top, 0px)); }
   :global(:root[data-surface="tablet"]) .mock-jump { position: static; }
 
+  .mock-article-print { display: none; }
+
   @media print {
-    .mock-bar, .mock-end, .mock-total .btn, .mock-jump, .step-btn { display: none !important; }
+    .mock-bar, .mock-end, .mock-total .btn, .mock-jump, .step-btn, .pq-article { display: none !important; }
+    .mock-article-print { display: block; }
   }
 </style>

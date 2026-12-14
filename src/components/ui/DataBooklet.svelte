@@ -210,6 +210,11 @@
     addEventListener('resize', fit);
     const onOpen = (e: Event) => {
       const d = (e as CustomEvent).detail;
+      if (d === null) {
+        article = null;
+        if (tab === 'article') { tab = 'const'; if (open) close(); }
+        return;
+      }
       if (d && typeof d === 'object' && Array.isArray(d.pages)) {
         const changed = d.pages[0]?.src !== article?.pages[0]?.src;
         article = d;
