@@ -638,8 +638,11 @@
    reads as one motion instead of a cut. The frame, bloom and footer (the root) crossfade, so a subject's colour
    eases in instead of snapping. Each tab label has its own name (set in Shell.astro) so it is drawn above the
    sliding pill: snapshots paint on top of the page, and the pill's snapshot used to hide the label under it.
-   The labels swap at once, except the one the pill is heading for: its new look (light text for the pill) waits
-   until the pill gets there, or it would sit invisible on the bar while the pill is still on its way.
+   The label groups are lifted above the pill's group (z-index), so the pill never covers a label on its way. The
+   labels swap at once, except the one the pill is heading for: its new look (the pill's text colour) waits the
+   0.1s the pill takes to get there, or it would sit invisible on the bar before the pill arrives.
+   The content fades through rather than crossfading: the old page is gone before the new one rises in, so two
+   pages' headings are never drawn over each other.
    A page that arrived through a transition skips its load animations (the bar's and bloom's fades, the heading
    rising in): the transition already brought the page in, and playing both made a finished page look like it was
    still loading. Under .theming (the theme switch's own reveal, theme.ts) none of this applies. */
@@ -648,12 +651,13 @@
 .flat .bar-nav a[aria-current="page"] .lg{view-transition-class:tab-l tab-on}
 ::view-transition-old(*.tab-l){animation:vt-out .1s ease both}
 ::view-transition-new(*.tab-l){animation:vt-fade .1s ease both}
-::view-transition-old(*.tab-on),::view-transition-new(*.tab-on){animation-delay:.26s}
+::view-transition-group(*.tab-l){z-index:2}
+::view-transition-old(*.tab-on),::view-transition-new(*.tab-on){animation-delay:.1s}
 :root.vt .flat main{view-transition-name:page}
 :root.vt-in .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
 ::view-transition-group(page){animation:none}
-::view-transition-old(page){animation:vt-out .14s ease-in both}
-::view-transition-new(page){animation:vt-rise .34s var(--ease-out) .05s both}
+::view-transition-old(page){animation:vt-out .1s ease-in both}
+::view-transition-new(page){animation:vt-rise .26s var(--ease-out) .09s both}
 :root[data-ui="flat"]:not(.theming)::view-transition-old(root){animation:vt-out .28s ease both;mix-blend-mode:plus-lighter}
 :root[data-ui="flat"]:not(.theming)::view-transition-new(root){animation:vt-fade .28s ease both;mix-blend-mode:plus-lighter}
 /* loading feedback (Shell.astro adds .navigating on a click to another page): a thin accent bar along the top of
