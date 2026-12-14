@@ -279,10 +279,10 @@ function footers(w: Writer, label: string, from: number, turnOver: boolean) {
   });
 }
 
-/** The site's black-and-white logo (assets/ial-arsenal-logo-bw, served from /brand/) and name, at the top of a
+/** The site's black-and-white logo (assets/ial-arsenal-logo2-bw, served from /brand/) and name, at the top of a
     cover. The colour logo is for screens; this one prints cleanly on any printer. */
 async function logo(w: Writer) {
-  const r = await fetch('/brand/ial-arsenal-logo-bw.png');
+  const r = await fetch('/brand/ial-arsenal-logo2-bw.png');
   const s = 40;
   if (r.ok) {
     const img = await w.doc.embedPng(await r.arrayBuffer());

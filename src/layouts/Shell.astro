@@ -22,6 +22,7 @@ import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
+import Logo from '../components/ui/Logo.astro';
 import { NEXT_SUBJECTS } from '../data/paperSubjects';
 import type { Subject as PaperSubjectId } from '../lib/papers/types';
 
@@ -65,10 +66,10 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo-colorful.png', Astro.site)} />
+  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo2-colorful.png', Astro.site)} />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo-colorful.png" />
+  <link rel="icon" href="/favicon2.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo2-colorful.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#eff1f5" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -107,7 +108,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
 
     <header class="bar">
       <a class="bar-brand" href={PREVIEW} aria-label="Edexcel IAL Arsenal, home">
-        <img src="/brand/ial-arsenal-logo-colorful.svg" width="24" height="24" alt="" />
+        <Logo size={24} />
         <span class="bar-word"><span class="d">E</span>dexcel IAL Arsenal</span>
       </a>
       {!masthead && (

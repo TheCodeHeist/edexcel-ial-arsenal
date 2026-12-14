@@ -81,7 +81,7 @@
 .flat .bar.stuck::before{opacity:1}
 .flat .bar:has(.modal-bg,.perf-pop,.app-sheet){z-index:120}
 .flat .bar-brand{display:none;align-items:center;gap:8px;flex:none;color:var(--ink);text-decoration:none;font:700 16px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
-.flat .bar-brand img{width:24px;height:24px}
+.flat .bar-brand img,.flat .bar-brand svg{width:24px;height:24px;flex:none}
 .flat:not(.has-masthead) .bar-brand{display:inline-flex}
 .flat.has-masthead.past-mast .bar-brand{display:inline-flex;animation:rise .35s var(--ease-out)}
 .flat .bar-nav{--ctl:34px;flex:none;gap:2px;padding:2px}
