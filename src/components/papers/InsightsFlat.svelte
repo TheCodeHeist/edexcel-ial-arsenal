@@ -25,6 +25,7 @@
   let data = $state<UnitInsights | null>(null);
   let loading = $state(false);
   let failed = $state(false);
+  let pickSeq = 0;
   const cache = new Map<string, UnitInsights>();
 
   const unitCarousel = (track: HTMLElement) => {
@@ -39,26 +40,30 @@
   }
 
   async function pick(code: string, l: Lens = lens, m: 'list' | 'matrix' = topicMode) {
+    const seq = ++pickSeq;
     unit = code; lens = l; topicMode = m;
-    repLimit = 15;
+    repLimit = REP_INIT;
+    hoverCell = null; focusCell = null;
     history.replaceState(null, '', hashFor(code, l, m));
-    if (cache.has(code)) { data = cache.get(code)!; return; }
+    if (cache.has(code)) { loading = false; failed = false; data = cache.get(code)!; return; }
     loading = true; failed = false; data = null;
     try {
       const r = await fetch(`/papers/${subject}/insights/${code}.json`);
       if (!r.ok) throw new Error(String(r.status));
       const d = (await r.json()) as UnitInsights;
       cache.set(code, d);
-      if (unit === code) data = d;
+      if (seq === pickSeq) data = d;
     } catch {
-      if (unit === code) failed = true;
+      if (seq === pickSeq) failed = true;
     } finally {
-      if (unit === code) loading = false;
+      if (seq === pickSeq) loading = false;
     }
   }
 
   function applyHash() {
-    const [code, v] = decodeURIComponent(location.hash.slice(1)).split('/');
+    let raw = '';
+    try { raw = decodeURIComponent(location.hash.slice(1)); } catch { raw = ''; }
+    const [code, v] = raw.split('/');
     const target = code && units.some((u) => u.code === code) ? code : units[0]?.code;
     if (!target) return;
     if (v === 'heatmap') pick(target, 'topics', 'matrix');
@@ -75,10 +80,12 @@
 
   function setLens(l: Lens) {
     lens = l;
+    hoverCell = null; focusCell = null;
     if (unit) history.replaceState(null, '', hashFor(unit, l, topicMode));
   }
   function setTopicMode(m: 'list' | 'matrix') {
     topicMode = m;
+    hoverCell = null; focusCell = null;
     if (unit) history.replaceState(null, '', hashFor(unit, lens, m));
   }
 
@@ -156,7 +163,10 @@
   });
 
   /* matrix (heatmap) */
-  let hover = $state<{ t: string; p: string; m: number } | null>(null);
+  type CellReadout = { t: string; p: string; m: number };
+  let hoverCell = $state<CellReadout | null>(null);
+  let focusCell = $state<CellReadout | null>(null);
+  const activeCell = $derived(focusCell ?? hoverCell);
   const maxCell = $derived(data ? Math.max(1, ...data.topics.flatMap((t) => t.marks)) : 1);
   const STEPS = [[1, 2], [3, 5], [6, 9], [10, Infinity]] as const;
   const step = (m: number) => (m <= 0 ? 0 : STEPS.findIndex(([a, b]) => m >= a && m <= b) + 1);
@@ -183,9 +193,11 @@
 
   /* ---- repeats (searchable + filterable + paginated) ---- */
   type RepKind = 'all' | 'asked' | 'same' | 'similar';
+  const REP_INIT = 15;
+  const REP_STEP = 20;
   let repKind = $state<RepKind>('all');
   let repQ = $state('');
-  let repLimit = $state(15);
+  let repLimit = $state(REP_INIT);
 
   function lines(c: InsightCluster) {
     if (c.level === 'same') return [c.qs];
@@ -258,6 +270,12 @@
     topicMode = 'list';
     topicQ = '';
     setLens('topics');
+  }
+  function jumpToRepeats() {
+    repQ = '';
+    repKind = 'all';
+    repLimit = REP_INIT;
+    setLens('repeats');
   }
 </script>
 
@@ -368,7 +386,7 @@
               {/each}
             </ul>
             {#if repeatTotal > topRepeats.length}
-              <button type="button" class="if-more" onclick={() => setLens('repeats')}>Browse all {repeatTotal} repeats →</button>
+              <button type="button" class="if-more" onclick={jumpToRepeats}>Browse all {repeatTotal} repeats →</button>
             {/if}
           {:else}
             <p class="if-empty">No repeated questions recorded for {data.unit} yet.</p>
@@ -446,7 +464,7 @@
       {:else}
         <div class="if-mhead">
           <p class="if-read" aria-live="polite">
-            {#if hover}<b>{hover.t}</b> · {hover.p} · {hover.m ? `${fmt(hover.m)} mark${hover.m === 1 ? '' : 's'}` : 'not set'}
+            {#if activeCell}<b>{activeCell.t}</b> · {activeCell.p} · {activeCell.m ? `${fmt(activeCell.m)} mark${activeCell.m === 1 ? '' : 's'}` : 'not set'}
             {:else}Hover a square to read it; click to open that paper.{/if}
           </p>
           <div class="if-legend" aria-label="Marks on the point in that paper">
@@ -454,7 +472,7 @@
             {#each STEPS as [a, b], i}<span class="key"><i class="s{i + 1}"></i>{b === Infinity ? `${a}+` : `${a}–${b}`}</span>{/each}
           </div>
         </div>
-        <div class="if-scroll panel" role="presentation" onmouseleave={() => (hover = null)}>
+        <div class="if-scroll panel" role="presentation" onmouseleave={() => (hoverCell = null)}>
           <table class="if-heat">
             <thead>
               <tr><th></th>{#each years as y}<th colspan={y.n} class="yr">{y.y}</th>{/each}</tr>
@@ -469,9 +487,10 @@
                   <tr>
                     <th scope="row"><a href={s.seen ? topicHref(s.topic.id) : undefined} title={s.topic.text}><span class="tp-id">{s.topic.id}</span>{s.topic.short}</a></th>
                     {#each s.topic.marks as m, i}
-                      <td class="s{step(m)}" onmouseenter={() => (hover = { t: s.topic.short, p: data!.papers[i].label, m })}>
+                      <td class="s{step(m)}" onmouseenter={() => (hoverCell = { t: s.topic.short, p: data!.papers[i].label, m })}>
                         {#if m > 0}<a href={paperHref(data.papers[i].slug)} aria-label={`${s.topic.short}, ${data.papers[i].label}: ${fmt(m)} marks`}
-                          onfocus={() => (hover = { t: s.topic.short, p: data!.papers[i].label, m })}></a>{/if}
+                          onfocus={() => (focusCell = { t: s.topic.short, p: data!.papers[i].label, m })}
+                          onblur={() => (focusCell = null)}></a>{/if}
                       </td>
                     {/each}
                   </tr>
@@ -487,8 +506,8 @@
 
     {:else}
       <div class="if-toolbar">
-        <SearchInput bind:value={repQ} placeholder="Filter repeated questions…" label="Filter repeated questions" size="sm" oninput={() => (repLimit = 15)} />
-        <Seg label="Repeat type" bind:value={repKind} onchange={() => (repLimit = 15)}
+        <SearchInput bind:value={repQ} placeholder="Filter repeated questions…" label="Filter repeated questions" size="sm" oninput={() => (repLimit = REP_INIT)} />
+        <Seg label="Repeat type" bind:value={repKind} onchange={() => (repLimit = REP_INIT)}
           options={[['all', 'All'], ['asked', 'Same idea'], ['same', 'Word for word', 'Exact'], ['similar', 'Similar']]} />
         <span class="if-rcount">{shownRepeats.length} {shownRepeats.length === 1 ? 'group' : 'groups'}</span>
       </div>
@@ -518,7 +537,7 @@
         </ul>
         {#if shownRepeats.length > repLimit}
           <div class="if-load-more">
-            <button type="button" class="btn" onclick={() => (repLimit += 20)}>Show more ({shownRepeats.length - repLimit} left)</button>
+            <button type="button" class="btn" onclick={() => (repLimit += REP_STEP)}>Show more ({shownRepeats.length - repLimit} left)</button>
           </div>
         {/if}
       {/if}
@@ -567,7 +586,7 @@
   .if-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .if-table th, .if-table td { padding: 9px 12px; text-align: left; vertical-align: middle; border-top: 1px solid var(--hair); }
   .if-table thead th { border-top: 0; font: 600 11px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-  .if-table thead button { all: unset; cursor: pointer; color: inherit; }
+  .if-table thead button { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; color: inherit; border-radius: 4px; }
   .if-table thead button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .if-table tbody th { font-weight: 550; min-width: 220px; }
   .if-table tbody th a { color: inherit; text-decoration: none; }
