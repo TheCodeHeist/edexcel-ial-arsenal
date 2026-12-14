@@ -74,6 +74,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
   small greyscale WebP. No paid storage. **Push crops before the registry**, or the site shows broken images.
 - **Credit is a moral obligation, not small print.** Pearson owns the papers; PaperLords and Physics & Maths Tutor
   shared them. Every paper page names and links its archive. Our mock PDFs carry our logo, never Pearson's.
+- **Every PDF we make carries a faint diagonal watermark** (2026-12-14): "Edexcel IAL Arsenal" and the site's
+  address across each page of the mock and question-bank papers and mark schemes, drawn over the scans at low
+  opacity so the questions stay readable. A printed page passed around still says where it came from and that it was
+  free. The Kernel hand-off PDF (sent to another AI, not printed) has none, so nothing gets in the AI's way.
 - **PaperLords is the primary source but its robots.txt blocks AI agents**, so only the owner runs its scraper and
   downloader. PMT is fine for anyone. PaperLords sometimes links the wrong PDF, so every file is checked against
   its own cover (`verify.py`) before cutting.
