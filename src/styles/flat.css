@@ -44,8 +44,8 @@
   background:var(--canvas);border:1px solid var(--hair);border-radius:var(--r-canvas);overflow:clip;
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
 :root[data-contrib-banner="off"] .flat{padding-top:var(--gap)}
-/* A modal or the settings popover opened from inside the canvas must sit above the tab bar and the Kernel button. */
-.flat .canvas:has(.modal-bg,.perf-pop,.app-sheet){z-index:120}
+/* A modal, settings popover, or mobile explorer dropdown opened from inside the canvas must sit above the tab bar and Kernel button. */
+.flat .canvas:has(.modal-bg,.perf-pop,.app-sheet),:root[data-ex-open] .flat .canvas{z-index:120}
 .flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
 .flat main{flex:1}
 
@@ -547,7 +547,20 @@
   background:var(--accent);color:var(--accent-ink);font:700 10.5px/1 var(--f-mono)}
 .flat .mk-filters{margin-top:16px;display:grid;gap:16px}
 .flat .mock-bar{top:58px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 92%,transparent)}
+.flat .mk-bar-flat{display:flex;flex-direction:column;gap:10px;padding:10px 14px}
+.flat .mk-bar-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;width:100%}
+.flat .mk-bar-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto}
+.flat .mk-bar-more{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--hair);width:100%}
+.flat .mk-bar-msg{display:flex;flex-wrap:wrap;gap:8px;width:100%;font-size:12.5px}
+.flat .mk-ex-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--hair);
+  font:600 12px/1 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.flat .mk-ex-foot b{font-size:15px;color:var(--ink)}
+.flat .mk-ex-foot .btn{min-height:28px;padding:3px 9px;font-size:11.5px}
+.flat .mk-pg-sel{border:1px solid var(--hair);border-radius:8px;background:var(--card);color:var(--ink);font:600 11.5px/1 var(--f-mono);padding:4px 6px}
+.flat .mk-inline-ms{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.flat .mk-inline-ms h4{margin:0 0 10px;font:600 11.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .flat .mock-jump{position:static;margin-bottom:14px}
+.flat .bk-unit-track{margin:0}
 @media (max-width:740px){ .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:1180px){ :root[data-booklet-docked] .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
 
@@ -563,8 +576,11 @@
 .flat .bk-drawer{padding-top:14px;border-top:1px solid var(--hair);display:grid;gap:12px}
 .flat .bank-results{scroll-margin-top:72px}
 @media print{
+  :root[data-ui="flat"]:is([data-booklet-docked],[data-explorer]){overflow:visible !important}
+  :root:is([data-booklet-docked],[data-explorer]) body.flat{display:block !important;height:auto !important;overflow:visible !important;padding:0 !important}
+  :root:is([data-booklet-docked],[data-explorer]) .flat .canvas{overflow:visible !important;height:auto !important}
   .flat{padding:0;background:#fff}
-  .flat :is(.frame,.bloom,.bar,.contrib-banner,.app-tabbar,.foot,.pq-acts,.pp-back,.type-filter){display:none !important}
+  .flat :is(.frame,.bloom,.bar,.contrib-banner,.app-tabbar,.foot,.pq-acts,.pp-back,.type-filter,.pq-ex,.pq-ex-bg,.pq-top,.pq-pager){display:none !important}
   .flat .canvas{border:0;box-shadow:none;background:#fff}
 }
 
@@ -728,6 +744,11 @@
 :root[data-surface="phone"] .flat .pq-which b{font-size:13.5px}
 :root[data-surface="phone"] .flat .mk-row{grid-template-columns:minmax(0,1fr)}
 :root[data-surface="phone"] .flat .mock-bar{top:54px;margin-inline:-18px;padding-inline:14px}
+:root[data-surface="phone"] .flat .mk-bar-flat{position:static;margin-inline:0;border-inline:1px solid var(--hair);border-radius:var(--r-lg)}
+:root[data-surface="phone"] .flat .mk-bar-r{margin-left:0;width:100%}
+:root[data-surface="phone"] .flat .mk-bar-r .btn{flex:1 1 auto;justify-content:center}
+:root[data-surface="phone"] .flat .bk-unit-track{margin-inline:-14px}
+:root[data-surface="phone"] .flat .bk-unit-track .unit-rail{padding-inline:14px}
 :root[data-surface="phone"] .flat .bk-top{flex-direction:column;align-items:stretch}
 :root[data-surface="phone"] .flat .bk-top .btn.big{width:100%;justify-content:center}
 :root[data-surface="phone"] .flat .bk-total{margin-left:0;width:100%}

@@ -3,7 +3,7 @@
      Setup → the paper (timer, questions as printed, no sources or topics to give hints) → marking (each
      question's source and mark scheme, a box for the marks you gave yourself, the total). The link holds the
      options and seed, so it reopens or shares the same mock. */
-  import { onMount, untrack } from 'svelte';
+  import { onMount, tick as svelteTick, untrack } from 'svelte';
   import Seg from '../ui/Seg.svelte';
   import ArticlePanel from './ArticlePanel.svelte';
   import { CROPS_BASE } from '../../lib/papers/crops';
@@ -13,6 +13,7 @@
   import { solve, initSolve, answered, stale, readSolveOn, setSolveOn, type Letter } from '../../lib/papers/solve.svelte';
   import PartAnswer from './PartAnswer.svelte';
   import { carousel } from '../../lib/ui/jumpCarousel';
+  import { mountExplorerDock, type ExplorerDock } from '../../lib/papers/explorerDock';
   import SolveBar from './SolveBar.svelte';
 
   interface Point { id: string; short: string; text: string; n: number }
@@ -57,7 +58,89 @@
   let poolInfo = $state<MockPool | null>(null);
   let scores = $state<Record<number, number | undefined>>({});
   let toolsOpen = $state(false);
+  let cur = $state(0);
+  let exOpen = $state(false);
+  let moreOpen = $state(false);
+  let exTree = $state<HTMLElement>();
+  let dock: ExplorerDock | null = null;
   const pools = new Map<string, MockPool>();
+
+  $effect(() => {
+    if (!flat || phase === 'setup' || !questions.length) {
+      dock?.destroy();
+      dock = null;
+      return;
+    }
+    const d = mountExplorerDock((on) => { if (on) exOpen = false; });
+    dock = d;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && exOpen) exOpen = false; };
+    addEventListener('keydown', onKey);
+    return () => { removeEventListener('keydown', onKey); d.destroy(); if (dock === d) dock = null; };
+  });
+
+  let wasExOpen = false;
+  $effect(() => {
+    if (!flat) return;
+    const open = exOpen;
+    const restore = wasExOpen && !open && !document.documentElement.hasAttribute('data-explorer')
+      && !!document.getElementById('pq-ex')?.contains(document.activeElement);
+    wasExOpen = open;
+    document.documentElement.toggleAttribute('data-ex-open', open);
+    if (restore) document.querySelector<HTMLElement>('.pq-which')?.focus();
+  });
+
+  function openQ(idx: number, partLabel?: string) {
+    if (idx < 0 || idx >= questions.length) return;
+    cur = idx;
+    exOpen = false;
+    svelteTick().then(() => {
+      const card = document.getElementById(`mq${idx + 1}`);
+      const target = partLabel ? card?.querySelector<HTMLElement>(`[data-part="${CSS.escape(partLabel)}"]`) ?? card : card;
+      if (!target) return;
+      const bar = document.querySelector('.flat .bar')?.getBoundingClientRect().bottom ?? 0;
+      const topBar = document.querySelector<HTMLElement>('.pq-top');
+      const covered = (topBar && topBar.offsetParent ? Math.max(bar, topBar.getBoundingClientRect().bottom) : bar) + 12;
+      const dy = target.getBoundingClientRect().top - covered;
+      if (partLabel || dy < 0) {
+        const c = document.querySelector<HTMLElement>('.flat .canvas');
+        if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
+      }
+    });
+  }
+
+  function openMockDropdown(el: HTMLElement) {
+    const bar = el.closest<HTMLElement>('.pq-top');
+    if (bar && !exOpen) {
+      const dy = bar.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top || '0');
+      if (dy > 1) {
+        const c = document.querySelector<HTMLElement>('.flat .canvas');
+        if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
+      }
+      document.documentElement.style.setProperty('--ex-drop', `${Math.round(bar.getBoundingClientRect().bottom + 8)}px`);
+    }
+    exOpen = !exOpen;
+  }
+
+  function treeKeys(e: KeyboardEvent) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const rows = [...(exTree?.querySelectorAll<HTMLButtonElement>('button.qt-row') ?? [])].filter((b) => b.offsetParent);
+    const i = rows.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0) return;
+    e.preventDefault();
+    rows[Math.min(rows.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus();
+  }
+
+  const subLabel = (label: string) => label.replace(/^\d+/, '') || label;
+  const partDone = (q: MockQuestion, part: MockQuestion['parts'][number]) => {
+    const a = solve.answers[partId(q, part)];
+    if (a?.result && !stale(a)) return { done: true, got: a.result.got, max: a.result.max };
+    return { done: answered(a, part.kind) };
+  };
+  const qSolve = (q: MockQuestion) => {
+    let any = 0;
+    for (const p of q.parts) if (partDone(q, p).done) any++;
+    return { any: any > 0, all: any === q.parts.length };
+  };
 
   const total = $derived(questions.reduce((n, q) => n + q.marks, 0));
   const minutes = $derived(poolInfo ? Math.round(total * poolInfo.minutesPerMark) : 0);
@@ -105,7 +188,7 @@
       const query = toQuery({ ...o, seed: withSeed });
       mockKey = keyFor(query);
       initSolve(mockKey);   // before the answer areas mount, so they find this mock's answers
-      poolInfo = p; questions = qs; seed = withSeed; scores = {};
+      poolInfo = p; questions = qs; seed = withSeed; scores = {}; cur = 0; exOpen = false; moreOpen = false;
       if (flat) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
       history.replaceState(null, '', `?${query}`);
       resetTimer();
@@ -203,8 +286,12 @@
     try { await navigator.clipboard.writeText(location.href); copied = true; setTimeout(() => (copied = false), 1600); } catch { /* the address bar has it */ }
   }
   function startMarking() {
-    stopTimer(); phase = 'marking';
-    requestAnimationFrame(() => document.getElementById('marking')?.scrollIntoView({ behavior: 'smooth' }));
+    stopTimer(); phase = 'marking'; moreOpen = false;
+    if (flat) {
+      openQ(0);
+    } else {
+      requestAnimationFrame(() => document.getElementById('marking')?.scrollIntoView({ behavior: 'smooth' }));
+    }
   }
   // ---- PDFs (pdf-lib is loaded only when asked for)
   let pdfBusy = $state('');
@@ -426,6 +513,212 @@
       {#if error}<p class="err" role="alert">{error}</p>{/if}
     </div>
   </div>
+  {/if}
+{:else if flat}
+  <aside class="pq-ex" id="pq-ex" aria-label="Mock questions">
+    <div class="pq-ex-head">
+      <div><span class="pq-ex-cap">{phase === 'marking' ? 'Marking' : 'Questions'} · {questions.length}</span><b>{poolInfo?.unit} mock</b></div>
+      <div class="pq-ex-btns">
+        <button type="button" class="modal-x pq-ex-dock" aria-label="Keep the questions open beside the page" title="Keep open beside the page" onclick={() => { exOpen = false; dock?.dock(); }}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
+        </button>
+        <button type="button" class="modal-x pq-ex-hide" aria-label="Hide the questions" title="Hide" onclick={() => dock?.hide()}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6" /></svg>
+        </button>
+        <button type="button" class="modal-x pq-ex-x" aria-label="Close" onclick={() => (exOpen = false)}>✕</button>
+      </div>
+    </div>
+    <div class="pq-ex-body">
+      <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+      <ul class="qt" bind:this={exTree} onkeydown={treeKeys} aria-label="Mock questions">
+        {#each questions as q, i (q.paper + q.number)}
+          {@const sc = scoreOf(i)}
+          {@const st = qSolve(q)}
+          <li>
+            <button type="button" class="qt-row qt-q" class:on={cur === i} aria-current={cur === i ? 'true' : undefined}
+              aria-expanded={q.parts.length > 1 ? cur === i : undefined} onclick={() => openQ(i)}>
+              <span class="qt-tw" aria-hidden="true">{#if q.parts.length > 1}<svg viewBox="0 0 24 24" class:down={cur === i}><path d="M9 6l6 6-6 6" /></svg>{/if}</span>
+              <span class="qt-name">Question {i + 1}</span>
+              <span class="qt-end">
+                {#if sc !== undefined}<span class="qt-score" class:full={sc === q.marks}>{sc}/{q.marks}</span>
+                {:else}{#if st.any}<i class="qt-dot" class:all={st.all} title={st.all ? 'Answered' : 'Partly answered'}><span class="sr-only">{st.all ? ' answered' : ' partly answered'}</span></i>{/if}<span class="qt-m">{q.marks}m</span>{/if}
+              </span>
+            </button>
+            {#if cur === i && q.parts.length > 1}
+              <ul class="qt-sub">
+                {#each q.parts as p (p.label)}
+                  {@const ps = partDone(q, p)}
+                  <li>
+                    <button type="button" class="qt-row qt-p" onclick={() => openQ(i, p.label)}>
+                      <span class="qt-name">{subLabel(p.label)}<span class="sr-only"> of question {i + 1}</span></span>
+                      <span class="qt-end">
+                        {#if ps.max !== undefined}<span class="qt-score" class:full={ps.got === ps.max}>{ps.got}/{ps.max}</span>
+                        {:else}{#if ps.done}<i class="qt-dot all" title="Answered"><span class="sr-only"> answered</span></i>{/if}<span class="qt-m">{p.marks}m</span>{/if}
+                      </span>
+                    </button>
+                  </li>
+                {/each}
+              </ul>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    </div>
+    {#if phase === 'marking'}
+      <div class="mk-ex-foot" aria-live="polite">
+        <b>{scored} / {total}</b>
+        <span>{total ? Math.round((100 * scored) / total) : 0}%</span>
+      </div>
+    {/if}
+  </aside>
+  <div class="pq-ex-bg" aria-hidden="true" onclick={() => (exOpen = false)}></div>
+
+  <div class="mock-bar panel mk-bar-flat">
+    <div class="mk-bar-main">
+      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta"> · {total} marks</span></div>
+      <div class="timer" class:over={left < 0} aria-live="off">
+        <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
+        {#if phase === 'paper'}
+          {#if running}<button type="button" class="btn" onclick={stopTimer}>Pause</button>
+          {:else}<button type="button" class="btn primary" onclick={startTimer}>{elapsed ? 'Resume' : 'Start'}</button>{/if}
+        {/if}
+      </div>
+      <div class="mk-bar-r">
+        {#if mockKey}<SolveBar paper={mockKey} place="top" />{/if}
+        {#if phase === 'paper'}
+          <button type="button" class="btn" onclick={startMarking}>Mark answers</button>
+        {:else}
+          <button type="button" class="btn" onclick={() => (phase = 'paper')}>Back to paper</button>
+        {/if}
+        <button type="button" class="btn" aria-expanded={moreOpen} onclick={() => (moreOpen = !moreOpen)}>
+          {moreOpen ? 'Hide tools' : 'PDF & tools'}
+        </button>
+      </div>
+    </div>
+    {#if moreOpen}
+      <div class="mk-bar-more">
+        <button type="button" class="btn primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Question paper (PDF)</button>
+        <button type="button" class="btn" disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</button>
+        <button type="button" class="btn" onclick={() => print()}>Print</button>
+        <button type="button" class="btn" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
+        <button type="button" class="btn" disabled={loading} onclick={() => make()}>New questions</button>
+        <button type="button" class="btn" onclick={backToSetup}>Change options</button>
+      </div>
+    {/if}
+    {#if pdfBusy || error}
+      <div class="mk-bar-msg">
+        {#if pdfBusy}<span class="busy" aria-live="polite">{pdfBusy}</span>{/if}
+        {#if error}<span class="err" role="alert">{error}</span>{/if}
+      </div>
+    {/if}
+  </div>
+
+  <div class="pq-top">
+    <button type="button" class="pq-nb" disabled={cur <= 0} aria-label="Previous question" onclick={() => openQ(cur - 1)}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+    </button>
+    <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={(e) => openMockDropdown(e.currentTarget)}>
+      <b>Question {cur + 1}</b>
+      <small>{questions[cur]?.marks ?? 0} mark{questions[cur]?.marks === 1 ? '' : 's'} · {cur + 1} of {questions.length}</small>
+      <svg class="pq-caret" class:up={exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </button>
+    <button type="button" class="pq-nb" disabled={cur >= questions.length - 1} aria-label="Next question" onclick={() => openQ(cur + 1)}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+    </button>
+  </div>
+
+  <div class="pq-one ready">
+    <ol class="questions mock-qs">
+      {#each questions as q, i (q.paper + q.number)}
+        <li class="qcard panel" class:on={i === cur} id={`mq${i + 1}`}>
+          <div class="qhead">
+            <h3>Question {i + 1}</h3>
+            <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
+            {#if phase === 'marking'}
+              <a class="src" href={`${papersBase}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
+              <div class="score-wrap">
+                <button type="button" class="step-btn" aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</button>
+                <label class="score">
+                  <input type="number" inputmode="numeric" min="0" max={q.marks} value={scoreOf(i) ?? ''}
+                    title={scores[i] === undefined && auto(q) !== undefined ? 'From your answers above (Kernel and the MCQ keys); change it if you disagree' : undefined}
+                    oninput={(e) => setScore(i, e.currentTarget.value, q.marks)} aria-label={`Marks for question ${i + 1}`} />
+                  <span>/ {q.marks}</span>
+                </label>
+                <button type="button" class="step-btn" aria-label={`Add 1 mark to question ${i + 1}`} onclick={() => stepScore(i, 1, q.marks)}>+</button>
+              </div>
+            {/if}
+          </div>
+          {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
+          {#if q.article}
+            <div class="pq-article">
+              <span>Question {i + 1} is based on the pre-released scientific article ({q.article.length} pages).</span>
+              <button type="button" class="btn" onclick={() => openArticle(q, i + 1)}>Open article</button>
+            </div>
+            <div class="mock-article-print">
+              {#each q.article as c, pi}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Scientific article page ${pi + 1}`} />{/each}
+            </div>
+          {/if}
+          {#each q.stem as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
+          {#each q.parts as part, j}
+            <div class="part" data-part={part.label}>
+              {#if part.intro?.length && !sameIntro(part.intro, q.parts[j - 1]?.intro)}
+                {#each part.intro as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
+              {/if}
+              {#each part.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${i + 1}, part ${part.label}`} />{/each}
+              {#if mockKey}
+                <PartAnswer paper={mockKey} q={`${q.paper}_q${q.number}`} label={part.label} id={partId(q, part)} kind={part.kind} marks={part.marks}
+                  answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} topics={learn(part.topics)} />
+              {/if}
+            </div>
+          {/each}
+          {#if phase === 'marking'}
+            <div class="mk-inline-ms">
+              <h4>Mark scheme</h4>
+              {#each q.parts as part}
+                <div class="ms-part">
+                  {#if q.parts.length > 1}<p class="plabel">{part.label}</p>{/if}
+                  {#if part.kind === 'mcq' && part.answer}<p class="answer">Answer: <b>{part.answer}</b></p>{/if}
+                  {#each part.ms as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Mark scheme for ${part.label}`} />{/each}
+                </div>
+              {/each}
+              {#if q.msNotes?.length}
+                <div class="ms-notes"><p class="ms-cap">Notes for examiners</p>
+                  {#each q.msNotes as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="Notes for examiners" />{/each}
+                </div>
+              {/if}
+            </div>
+          {/if}
+        </li>
+      {/each}
+    </ol>
+  </div>
+
+  <nav class="pq-pager" aria-label="Questions">
+    {#if cur > 0}
+      <button type="button" class="pq-pg prev" onclick={() => openQ(cur - 1)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        <span><small>Previous</small>Question {cur}</span>
+      </button>
+    {:else}<span></span>{/if}
+    {#if cur < questions.length - 1}
+      <button type="button" class="pq-pg next" onclick={() => openQ(cur + 1)}>
+        <span><small>Next</small>Question {cur + 2}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+      </button>
+    {:else if phase === 'paper'}
+      <button type="button" class="btn primary big" onclick={startMarking}>Mark my answers</button>
+    {/if}
+  </nav>
+
+  {#if mockKey}<SolveBar paper={mockKey} place="bottom" />{/if}
+
+  {#if phase === 'marking'}
+    <div class="mock-total panel" aria-live="polite">
+      <b>{scored} / {total}</b>
+      <span>{total ? Math.round((100 * scored) / total) : 0}%{marked < questions.length ? ` · ${questions.length - marked} question${questions.length - marked === 1 ? '' : 's'} not marked yet` : ''}</span>
+      <span class="spacer"></span>
+      <button type="button" class="btn" disabled={loading} onclick={() => make()}>Another mock like this</button>
+    </div>
   {/if}
 {:else}
   <div class="mock-bar panel" class:tools-open={toolsOpen}>
@@ -661,7 +954,8 @@
   .mock-article-print { display: none; }
 
   @media print {
-    .mock-bar, .mock-end, .mock-total .btn, .mock-jump, .step-btn, .pq-article { display: none !important; }
+    .mock-bar, .mock-end, .mock-total .btn, .mock-jump, .step-btn, .pq-article, .pq-ex, .pq-ex-bg, .pq-top, .pq-pager { display: none !important; }
     .mock-article-print { display: block; }
+    .pq-one .qcard { display: block !important; }
   }
 </style>

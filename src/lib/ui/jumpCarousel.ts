@@ -7,7 +7,7 @@
    overflows gets arrows at both ends, never a scrollbar). The generic version is .car-track / .car-list / .car-arrow,
    styled in src/styles/controls.css (the unit pills and the Formula & Data Booklet's tabs use it). */
 
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = () => document.documentElement.dataset.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function carousel(track: HTMLElement, sel: { list: string; arrow: string } = { list: '.q-jump-list', arrow: '.q-jump-arrow' }): { destroy(): void } {
   const list = track.querySelector<HTMLElement>(sel.list);
