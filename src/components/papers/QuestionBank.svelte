@@ -181,7 +181,7 @@
       let fq, aq;
       try { fq = parse(formQuery); } catch (e) { throw e instanceof QueryError ? new Error(`The form made a query the parser didn't accept: ${e.message}`) : e; }
       try { aq = parse(advanced); } catch (e) {
-        if (e instanceof QueryError) { error = { msg: e.message, pos: e.pos, src: advanced }; showRef = true; return; }
+        if (e instanceof QueryError) { error = { msg: e.message, pos: e.pos, src: advanced }; showQuery = true; showRef = true; return; }
         throw e;
       }
       const b = await loadBank();
