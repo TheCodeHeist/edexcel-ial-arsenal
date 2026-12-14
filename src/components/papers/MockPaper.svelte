@@ -19,7 +19,20 @@
   interface Group { title: string; unit: string; points: Point[] }
   interface Unit { code: string; badge: string; title: string; questions: number; paperMarks: number; minutesPerMark: number; mcqShare: number; groups: Group[]; kinds: Record<string, number> }
 
-  let { subject, subjectName, units }: { subject: string; subjectName: string; units: Unit[] } = $props();
+  let { subject, subjectName, units, flat = false }: { subject: string; subjectName: string; units: Unit[]; flat?: boolean } = $props();
+  const papersBase = $derived(flat ? `/next/${subject}/papers` : `/papers/${subject}`);
+  const topicsBase = $derived(flat ? `/next/${subject}/topics` : `/papers/${subject}/topics`);
+  let showFilters = $state(false);
+  const unitCarousel = (track: HTMLElement) => {
+    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
+    return () => c.destroy();
+  };
+  function openArticle(q: MockQuestion, num: number) {
+    if (!q.article?.length) return;
+    dispatchEvent(new CustomEvent('arsenal-booklet', {
+      detail: { q: num, pages: q.article.map((c) => ({ src: url(c), w: c.w, h: c.h })) },
+    }));
+  }
 
   // ---- options
   let unitCode = $state(untrack(() => units[0].code));   // the first unit to start with; the list itself never changes
@@ -27,6 +40,7 @@
   let mcq = $state(true);           // false only from an old link (mcq=0); the type filter replaced the checkbox
   let types = $state<PartKind[]>([]);
   let chosen = $state<string[]>([]);
+  const filterCount = $derived(types.length + chosen.length);
   let showTopics = $state(false);
   const unit = $derived(units.find((u) => u.code === unitCode) ?? units[0]);
   const hasMcq = $derived(unit.mcqShare > 0);
@@ -122,6 +136,7 @@
     if (o.topics) chosen = o.topics;
     if (o.mcq === false) mcq = false;
     if (o.kinds) types = o.kinds;
+    if ((o.topics?.length ?? 0) + (o.kinds?.length ?? 0) > 0) showFilters = true;
     if (o.seed) make(o.seed, { unit: u.code, marks: o.marks ?? targets[length], topics: o.topics ?? [], mcq: o.mcq !== false,
                                kinds: o.kinds ?? [] });
   });
@@ -148,7 +163,7 @@
   // ---- display
   /* a part's spec points as "Learn it" links for after marking: names from the mock's unit, pages from the topics */
   const pointNames = $derived(new Map(units.flatMap((u) => u.groups.flatMap((g) => g.points.map((p) => [p.id, p.short] as const)))));
-  const learn = (ids: string[]) => ids.filter((t) => pointNames.has(t)).map((t) => ({ id: t, short: pointNames.get(t)!, href: `/papers/${subject}/topics/${t}/` }));
+  const learn = (ids: string[]) => ids.filter((t) => pointNames.has(t)).map((t) => ({ id: t, short: pointNames.get(t)!, href: `${topicsBase}/${encodeURIComponent(t)}/` }));
   const url = (c: MockCrop) => `${CROPS_BASE}/${c.src}`;
   /* what Kernel sees when marking a part: the question as printed (stem, lead-in, the part) and its mark scheme */
   function partCtx(q: MockQuestion, part: MockQuestion['parts'][number]): KContext {
@@ -157,7 +172,7 @@
       id: `${q.paper}_${part.label}`,
       title: `${q.source} · ${part.label}`,
       subtitle: u?.title,
-      href: `/papers/${subject}/${q.slug}/#q${q.number}`,
+      href: `${papersBase}/${q.slug}/#q${q.number}`,
       marks: part.marks,
       qp: [...new Set([...(q.article ?? []), ...q.stem, ...(part.intro ?? []), ...part.qp].map(url))],
       ms: [...new Set([...part.ms, ...(q.msNotes ?? [])].map(url))],
@@ -230,6 +245,106 @@
 </script>
 
 {#if phase === 'setup'}
+  {#if flat}
+    <div class="car-track unit-track" {@attach unitCarousel}>
+      <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier units" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+      </button>
+      <div class="unit-rail car-list" role="group" aria-label="Pick a unit">
+        {#each units as u (u.code)}
+          {@const named = u.badge.length > 1}
+          <button type="button" class="u-pill" class:named aria-pressed={u.code === unitCode} title={`${u.code}: ${u.title}`} onclick={() => pickUnit(u.code)}>
+            {#if named}{u.badge}<span class="sr-only"> ({u.code})</span>{:else}<span class="u-b">{u.badge}</span>{u.code}{/if}
+            <span class="u-n">{u.questions}<span class="sr-only"> questions</span></span>
+          </button>
+        {/each}
+      </div>
+      <button type="button" class="car-arrow" data-dir="1" aria-label="Later units" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+      </button>
+    </div>
+
+    <div class="u-detail">
+      <div>
+        <span class="u-code">{unit.code}</span>
+        <h3>{unit.title}</h3>
+      </div>
+      <div class="pp-meta">
+        <span>{unit.questions} questions · {unit.paperMarks} marks full paper</span>
+      </div>
+    </div>
+
+    <div class="panel mock-setup mk-flat">
+      <div class="mk-row">
+        <fieldset>
+          <legend>Length</legend>
+          <Seg label="Length" bind:value={length} options={[
+            ['quick', `Quick · ${targets.quick}m`, `${targets.quick}m`],
+            ['half', `Half · ${targets.half}m`, `${targets.half}m`],
+            ['full', `Full · ${targets.full}m`, `${targets.full}m`],
+          ]} />
+          <p class="hint">About {Math.round(marks * unit.minutesPerMark)} min at Pearson's pace.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Answer</legend>
+          <Seg label="Answer" value={solve.on ? 'page' : 'paper'} onchange={(v) => setSolveOn(v === 'page')} options={[
+            ['paper', 'On paper', 'Paper'],
+            ['page', 'On this page', 'Here'],
+          ]} />
+          <p class="hint">{solve.on ? 'Type or write under each question; mark with Kernel.' : 'Work on paper or print a PDF, then mark at the end.'}</p>
+        </fieldset>
+      </div>
+
+      <div class="mk-narrow">
+        <div class="mk-narrow-bar">
+          <button type="button" class="btn" aria-expanded={showFilters} onclick={() => (showFilters = !showFilters)}>
+            {showFilters ? 'Hide filters' : 'Filter by type or topic'}
+            {#if filterCount > 0}<span class="mk-badge">{filterCount}</span>{/if}
+          </button>
+          {#if filterCount > 0}
+            <button type="button" class="btn" onclick={() => { types = []; chosen = []; }}>Clear filters</button>
+          {/if}
+        </div>
+        {#if showFilters}
+          <div class="mk-filters">
+            {#if kindChoices.length > 1}
+              <fieldset>
+                <legend>Question types <small>{types.length ? `${types.length} chosen` : 'any'}</small></legend>
+                <div class="tchips">
+                  {#each kindChoices as k (k.kind)}
+                    <button type="button" class="fchip" aria-pressed={types.includes(k.kind)} onclick={() => toggleType(k.kind)}>
+                      {k.label} <small>{unit.kinds[k.kind]}</small></button>
+                  {/each}
+                </div>
+              </fieldset>
+            {/if}
+            <fieldset>
+              <legend>Topics <small>{chosen.length ? `${chosen.length} chosen` : 'any'}</small></legend>
+              <div class="topic-pick">
+                {#each unit.groups as g (g.unit + g.title)}
+                  <div class="tgroup">
+                    <h4>{g.unit === unit.code ? '' : `${g.unit} · `}{g.title}</h4>
+                    <div class="tchips">
+                      {#each g.points as p (p.id)}
+                        <button type="button" class="fchip" aria-pressed={chosen.includes(p.id)} title={p.text} onclick={() => toggle(p.id)}>
+                          {p.short} <small>{p.n}</small></button>
+                      {/each}
+                    </div>
+                  </div>
+                {/each}
+              </div>
+            </fieldset>
+          </div>
+        {/if}
+      </div>
+
+      <div class="go">
+        <button type="button" class="btn primary big" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</button>
+        {#if error}<p class="err" role="alert">{error}</p>{/if}
+      </div>
+    </div>
+  {:else}
   <div class="panel mock-setup rise">
     <fieldset>
       <legend>Unit</legend>
@@ -309,6 +424,7 @@
       {#if error}<p class="err" role="alert">{error}</p>{/if}
     </div>
   </div>
+  {/if}
 {:else}
   <div class="mock-bar panel" class:tools-open={toolsOpen}>
     <div class="mock-bar-top">
@@ -368,7 +484,16 @@
       <li class="qcard panel" id={`mq${i + 1}`}>
         <div class="qhead"><h3>Question {i + 1}</h3><span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span></div>
         {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
-        {#if q.article}<ArticlePanel pages={q.article} number={i + 1} />{/if}
+        {#if q.article}
+          {#if flat}
+            <div class="pq-article">
+              <span>Question {i + 1} is based on the pre-released scientific article ({q.article.length} pages).</span>
+              <button type="button" class="btn" onclick={() => openArticle(q, i + 1)}>Open article</button>
+            </div>
+          {:else}
+            <ArticlePanel pages={q.article} number={i + 1} />
+          {/if}
+        {/if}
         {#each q.stem as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
         {#each q.parts as part, j}
           <div class="part">
@@ -402,7 +527,7 @@
           <li class="qcard panel" id={`mm${i + 1}`}>
             <div class="qhead">
               <h3>Question {i + 1}</h3>
-              <a class="src" href={`/papers/${subject}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
+              <a class="src" href={`${papersBase}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
               <div class="score-wrap">
                 <button type="button" class="step-btn" aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</button>
                 <label class="score">
