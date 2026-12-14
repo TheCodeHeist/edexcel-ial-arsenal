@@ -9,6 +9,7 @@
   import CommandPalette from './CommandPalette.svelte';
   import DataBooklet from './DataBooklet.svelte';
   import { indicator } from '../../lib/motion';
+  import { focusTrap } from '../../lib/a11y';
   import { kernel } from '../../lib/kernel/store.svelte';
   import AskElsewhere from '../kernel/AskElsewhere.svelte';
   import { askPrompt } from '../../lib/kernel/handoff';
@@ -118,7 +119,7 @@
   {#if modeSheet}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div class="app-sheet-bg" onclick={() => (modeSheet = false)}></div>
-    <div class="app-sheet" role="dialog" aria-modal="true" aria-label={`Switch ${title} mode`}>
+    <div class="app-sheet" role="dialog" aria-modal="true" aria-label={`Switch ${title} mode`} tabindex="-1" use:focusTrap={() => (modeSheet = false)}>
       <div class="app-sheet-grab" aria-hidden="true"><i></i></div>
       <div class="app-sheet-head">
         <b>{title} · Modes</b>
@@ -142,7 +143,7 @@
   {#if toolsSheet}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div class="app-sheet-bg" onclick={() => (toolsSheet = false)}></div>
-    <div class="app-sheet" role="dialog" aria-modal="true" aria-label="Tools and settings">
+    <div class="app-sheet" role="dialog" aria-modal="true" aria-label="Tools and settings" tabindex="-1" use:focusTrap={() => (toolsSheet = false)}>
       <div class="app-sheet-grab" aria-hidden="true"><i></i></div>
       <div class="app-sheet-head">
         <b>Tools &amp; Settings</b>

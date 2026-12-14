@@ -101,7 +101,17 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
         {questionNote(x.paper, x.question) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(x.paper, x.question)}</span></p>}
         {x.question.article && <ArticlePanel pages={x.question.article} number={x.question.number} />}
         {context(x).map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt="" />)}
-        {ownCrops(x.part).map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${x.part.label}`} />)}
+        {ownCrops(x.part).map((c, ci) => {
+          const clean = x.part.text?.replace(/\s+/g, ' ').trim();
+          const alt = ci > 0 ? `Question ${x.part.label} (continued)` : clean ? `Question ${x.part.label}: ${clean.length > 260 ? `${clean.slice(0, 257)}…` : clean}` : `Question ${x.part.label}`;
+          return <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt={alt} />;
+        })}
+        {x.part.text && (
+          <div class="q-text-alt">
+            <span class="q-text-note">Question {x.part.label} · Extracted text (equations may look plain)</span>
+            {x.part.text}
+          </div>
+        )}
         {x.part.topics.length > 1 && (
           <div class="topics">
             {x.part.topics.filter((t) => t !== point.id).map((t) => topics.get(t)).filter(Boolean).map((t) =>

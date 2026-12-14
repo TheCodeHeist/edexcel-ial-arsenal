@@ -6,7 +6,7 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body);transition:background-color .4s;min-height:100dvh;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 4px var(--bg)}
 a{color:var(--accent)}
 sub,sup{font-size:.68em;line-height:0;position:relative;vertical-align:baseline}
 sup{top:-.42em}
@@ -79,13 +79,69 @@ p{text-wrap:pretty}
 :root[data-glass="off"] :is(.hud,.zb){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 :root[data-glass="off"] .glint::after{display:none}
 
-/* Text size scale (compact / large) — scales readable copy without breaking canvas/SVG coordinates */
+/* Text size scale (legacy compact/large + new 90%–150% Accessibility control) — scales UI copy without breaking canvas/SVG coords */
 :root[data-text="compact"]{--ts:0.91}
 :root[data-text="large"]{--ts:1.12}
-:root[data-text] body{font-size:calc(15px * var(--ts,1))}
-:root[data-text] :is(.sb-l,.why,.card p,.subject p,.rx-looks,.flow-tip,.prose p,.prose li){font-size:calc(13.5px * var(--ts,1))}
-:root[data-text] :is(.eq,.opts button){font-size:calc(14px * var(--ts,1))}
-:root[data-text] .qprompt{font-size:calc(19px * var(--ts,1))}
+:root[data-a11y-text]{--ts:var(--a11y-scale,1)}
+:root:is([data-text],[data-a11y-text]) body{font-size:calc(15px * var(--ts,1))}
+:root:is([data-text],[data-a11y-text]) :is(.sb-l,.why,.card p,.subject p,.rx-looks,.flow-tip,.prose p,.prose li,.ins-help,.pp-txt .vn,.cmd-txt small){font-size:calc(13.5px * var(--ts,1))}
+:root:is([data-text],[data-a11y-text]) :is(.btn,.fchip,.seg button,.tabs a,.tabs button,.eq,.opts button,.pp-txt .nm,.cmd-txt b){font-size:calc(13.5px * var(--ts,1))}
+:root:is([data-text],[data-a11y-text]) :is(.chip,.eyebrow,.stat small,.pp-lbl){font-size:calc(11.5px * var(--ts,1))}
+:root:is([data-text],[data-a11y-text]) .qprompt{font-size:calc(19px * var(--ts,1))}
+:root:is([data-text],[data-a11y-text]) h2{font-size:clamp(calc(20px * var(--ts,1)),2.4vw,calc(28px * var(--ts,1)))}
+:root:is([data-text],[data-a11y-text]) h3{font-size:calc(20px * var(--ts,1))}
+:root[data-a11y-text] :is(.tabs,.seg,.frow,.top-tools,.qhead){flex-wrap:wrap}
+
+/* Dyslexia-friendly font (Atkinson Hyperlegible) */
+:root[data-font="dyslexia"]{
+  --f-body:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-display:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+/* Relaxed text spacing & shorter line length (WCAG 1.4.12 / dyslexia comfort) */
+:root[data-spacing="relaxed"] body{
+  letter-spacing:.04em;
+  word-spacing:.12em;
+  line-height:1.75;
+}
+:root[data-spacing="relaxed"] :is(p,li,.prose,.why,.q-text-alt){
+  text-align:left;
+  text-wrap:pretty;
+  max-width:68ch;
+  line-height:1.75;
+}
+:root[data-spacing="relaxed"] :is(h1,h2,h3){letter-spacing:.02em;line-height:1.3}
+
+/* Reading guide / horizontal ruler (follows pointer and keyboard focus) */
+.a11y-guide{
+  position:fixed;
+  left:0;right:0;
+  top:calc(var(--gy, 40vh) - 22px);
+  height:44px;
+  pointer-events:none;
+  z-index:90;
+  background:color-mix(in srgb,var(--accent) 10%,transparent);
+  border-top:2px solid color-mix(in srgb,var(--accent) 55%,transparent);
+  border-bottom:2px solid color-mix(in srgb,var(--accent) 55%,transparent);
+}
+@media print{ .a11y-guide{display:none!important} }
+
+/* Past-paper extracted text alternative (shown visually when "Read questions as text" is toggled on) */
+.q-text-alt{display:none;margin:10px 0 4px;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--rim);background:var(--raised);color:var(--ink);font-size:calc(14.5px * var(--ts,1));line-height:1.65;white-space:pre-line}
+.q-text-alt .q-text-note{display:block;margin-bottom:6px;font:600 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+:root[data-read-text="on"] .q-text-alt{display:block}
+
+/* Colour-blind & non-colour cues: pair right/wrong buttons with ✓ / ✕ markers so colour is never the sole indicator */
+:root[data-colorblind="on"] :is(.opts button.right,.qz button.right,.idgrid button.right,.pa-mcq button.right,.rq-opts button.right,.opt.right)::after{content:" ✓";font-weight:800}
+:root[data-colorblind="on"] :is(.opts button.wrong,.qz button.wrong,.idgrid button.wrong,.pa-mcq button.wrong,.rq-opts button.wrong,.opt.wrong)::after{content:" ✕";font-weight:800}
+
+/* Reflow safety at 200% zoom / narrow viewports (WCAG 1.4.4, 1.4.10) */
+@media (max-width:480px){
+  .top{gap:10px}
+  .top-tools{flex-wrap:wrap}
+  .seg{flex-wrap:wrap;border-radius:var(--r-lg)}
+  .subtabs{overflow-x:auto;scrollbar-width:thin}
+}
 
 /* Live 3D FPS badge (FpsMeter in perf.ts) */
 .fps-pill{position:absolute;top:10px;right:10px;z-index:5;padding:3px 8px;border-radius:999px;pointer-events:none;

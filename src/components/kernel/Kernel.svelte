@@ -445,7 +445,7 @@
           </div>
         </div>
       {:else}
-        <ol class="kx-msgs">
+        <ol class="kx-msgs" role="log" aria-live="polite" aria-relevant="additions" aria-busy={kernel.busy} aria-label="Kernel conversation">
           {#each chat.messages as m (m.id)}
             <li class="kx-msg-row {m.role}">
               {#if m.role === 'user'}

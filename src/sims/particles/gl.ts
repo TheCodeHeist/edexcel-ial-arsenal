@@ -250,6 +250,17 @@ export abstract class Stage3D<L> {
     this.kick();
   }
   resetView() { this.zoom = 1; this.camera.position.copy(this.#home); this.controls.target.copy(this.#target); this.controls.update(); this.kick(); }
+  /** Orbit the camera by spherical angles (radians) for keyboard users. */
+  rotateBy(dTheta: number, dPhi: number) {
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    const sph = new THREE.Spherical().setFromVector3(offset);
+    sph.theta += dTheta;
+    sph.phi = Math.max(0.15, Math.min(Math.PI - 0.15, sph.phi + dPhi));
+    offset.setFromSpherical(sph);
+    this.camera.position.copy(this.controls.target).add(offset);
+    this.controls.update();
+    this.kick();
+  }
   /** Move the camera's home (and go there). */
   setHome(cam: [number, number, number], target: [number, number, number] = [0, 0, 0]) {
     this.#home.set(...cam); this.#target.set(...target); this.resetView();

@@ -45,8 +45,9 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <script is:inline set:html={boot}></script>
 </head>
 <body class="sim" data-tool={toolSlug} data-resume-title={title}>
+  <a class="skip" href="#content">Skip to content</a>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap">
+  <div class="wrap" id="content" tabindex="-1">
     <slot />
   </div>
   <SimWorkspace client:load />

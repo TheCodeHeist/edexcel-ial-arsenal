@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && svelte-check --threshold warning && astro build",
+    "build": "astro check && svelte-check --threshold warning && astro build && node scripts/a11y-check.mjs",
+    "a11y": "node scripts/a11y-check.mjs",
     "preview": "astro preview",
     "check": "astro check && svelte-check --threshold warning"
   },
@@ -27,6 +28,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/three": "0.187.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
     "svelte-check": "^4.7.9",
     "typescript": "^6.0.3"
   }

@@ -1,17 +1,62 @@
-/* All seven palettes × light/dark, switched by <html data-palette="…" data-mode="light|dark">. Copied verbatim from design-system/css/playground.css §2, plus Monochrome (ours, see design-system/PALETTES.md). */
-:root[data-palette="catppuccin"][data-mode="light"]{--bg:#eff1f5;--surf:#ffffff;--ink:#4c4f69;--muted:#6c6f85;--line:#ccd0da;--accent:#1e66f5;--accent-ink:#ffffff;--redox:#d20f39;--ligand:#8839ef;--acidbase:#40a02b;--amph:#df8e1d;--cond:#ea76cb;--b1:#7287fd;--b2:#ea76cb;--b3:#179299;--hl:rgba(255,255,255,.75);--shadow:#4c4f6926;--sheen:rgba(255,255,255,.55);color-scheme:light}
+/* All eight palettes × light/dark, switched by <html data-palette="…" data-mode="light|dark">.
+   Every palette meets WCAG AA (4.5:1 text) on both --bg and --surf; High Contrast (hc) meets WCAG AAA (7:1). */
+:root[data-palette="catppuccin"][data-mode="light"]{--bg:#eff1f5;--surf:#ffffff;--ink:#4c4f69;--muted:#696b81;--line:#ccd0da;--accent:#145ff5;--accent-ink:#ffffff;--redox:#d20f39;--ligand:#8839ef;--acidbase:#317a21;--amph:#df8e1d;--cond:#ea76cb;--b1:#7287fd;--b2:#ea76cb;--b3:#179299;--hl:rgba(255,255,255,.75);--shadow:#4c4f6926;--sheen:rgba(255,255,255,.55);color-scheme:light}
 :root[data-palette="catppuccin"][data-mode="dark"]{--bg:#1e1e2e;--surf:#313244;--ink:#cdd6f4;--muted:#a6adc8;--line:#45475a;--accent:#89b4fa;--accent-ink:#1e1e2e;--redox:#f38ba8;--ligand:#cba6f7;--acidbase:#a6e3a1;--amph:#f9e2af;--cond:#f5c2e7;--b1:#cba6f7;--b2:#89b4fa;--b3:#f5c2e7;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
-:root[data-palette="tokyo"][data-mode="light"]{--bg:#e1e2e7;--surf:#f4f5f9;--ink:#3760bf;--muted:#6172b0;--line:#c4c8da;--accent:#2e7de9;--accent-ink:#ffffff;--redox:#f52a65;--ligand:#9854f1;--acidbase:#587539;--amph:#b15c00;--cond:#007197;--b1:#2e7de9;--b2:#9854f1;--b3:#007197;--hl:rgba(255,255,255,.75);--shadow:#3760bf26;--sheen:rgba(255,255,255,.55);color-scheme:light}
+:root[data-palette="tokyo"][data-mode="light"]{--bg:#e1e2e7;--surf:#f4f5f9;--ink:#3760bf;--muted:#4f609e;--line:#c4c8da;--accent:#155fc5;--accent-ink:#ffffff;--redox:#c40940;--ligand:#9854f1;--acidbase:#506b34;--amph:#b15c00;--cond:#007197;--b1:#2e7de9;--b2:#9854f1;--b3:#007197;--hl:rgba(255,255,255,.75);--shadow:#3760bf26;--sheen:rgba(255,255,255,.55);color-scheme:light}
 :root[data-palette="tokyo"][data-mode="dark"]{--bg:#1a1b26;--surf:#24283b;--ink:#c0caf5;--muted:#9aa5ce;--line:#3b4261;--accent:#7aa2f7;--accent-ink:#1a1b26;--redox:#f7768e;--ligand:#bb9af7;--acidbase:#9ece6a;--amph:#e0af68;--cond:#7dcfff;--b1:#7aa2f7;--b2:#bb9af7;--b3:#7dcfff;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
-:root[data-palette="nord"][data-mode="light"]{--bg:#e5e9f0;--surf:#f6f8fb;--ink:#2e3440;--muted:#4c566a;--line:#d1d8e3;--accent:#5e81ac;--accent-ink:#ffffff;--redox:#bf616a;--ligand:#9a6f94;--acidbase:#6d8a55;--amph:#b97d1e;--cond:#4f8a89;--b1:#88c0d0;--b2:#81a1c1;--b3:#b48ead;--hl:rgba(255,255,255,.75);--shadow:#2e344026;--sheen:rgba(255,255,255,.55);color-scheme:light}
-:root[data-palette="nord"][data-mode="dark"]{--bg:#2e3440;--surf:#3b4252;--ink:#eceff4;--muted:#c0c8d6;--line:#4c566a;--accent:#88c0d0;--accent-ink:#2e3440;--redox:#bf616a;--ligand:#b48ead;--acidbase:#a3be8c;--amph:#ebcb8b;--cond:#8fbcbb;--b1:#5e81ac;--b2:#88c0d0;--b3:#b48ead;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
-:root[data-palette="rosepine"][data-mode="light"]{--bg:#faf4ed;--surf:#fffaf3;--ink:#575279;--muted:#797593;--line:#dfdad9;--accent:#286983;--accent-ink:#ffffff;--redox:#b4637a;--ligand:#907aa9;--acidbase:#56949f;--amph:#ea9d34;--cond:#d7827e;--b1:#d7827e;--b2:#907aa9;--b3:#56949f;--hl:rgba(255,255,255,.75);--shadow:#57527926;--sheen:rgba(255,255,255,.55);color-scheme:light}
-:root[data-palette="rosepine"][data-mode="dark"]{--bg:#232136;--surf:#2a273f;--ink:#e0def4;--muted:#908caa;--line:#44415a;--accent:#9ccfd8;--accent-ink:#232136;--redox:#eb6f92;--ligand:#c4a7e7;--acidbase:#3e8fb0;--amph:#f6c177;--cond:#ea9a97;--b1:#ea9a97;--b2:#c4a7e7;--b3:#3e8fb0;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
-:root[data-palette="gruvbox"][data-mode="light"]{--bg:#fbf1c7;--surf:#fdf6dc;--ink:#3c3836;--muted:#7c6f64;--line:#d5c4a1;--accent:#076678;--accent-ink:#ffffff;--redox:#9d0006;--ligand:#8f3f71;--acidbase:#79740e;--amph:#b57614;--cond:#427b58;--b1:#d79921;--b2:#689d6a;--b3:#d65d0e;--hl:rgba(255,255,255,.75);--shadow:#3c383626;--sheen:rgba(255,255,255,.55);color-scheme:light}
-:root[data-palette="gruvbox"][data-mode="dark"]{--bg:#282828;--surf:#3c3836;--ink:#ebdbb2;--muted:#a89984;--line:#504945;--accent:#83a598;--accent-ink:#282828;--redox:#fb4934;--ligand:#d3869b;--acidbase:#b8bb26;--amph:#fabd2f;--cond:#8ec07c;--b1:#fe8019;--b2:#83a598;--b3:#8ec07c;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
-:root[data-palette="everforest"][data-mode="light"]{--bg:#fdf6e3;--surf:#fffbef;--ink:#5c6a72;--muted:#829181;--line:#e0dcc7;--accent:#3a94c5;--accent-ink:#ffffff;--redox:#f85552;--ligand:#df69ba;--acidbase:#8da101;--amph:#dfa000;--cond:#f57d26;--b1:#93b259;--b2:#35a77c;--b3:#e66868;--hl:rgba(255,255,255,.75);--shadow:#5c6a7226;--sheen:rgba(255,255,255,.55);color-scheme:light}
-:root[data-palette="everforest"][data-mode="dark"]{--bg:#2d353b;--surf:#343f44;--ink:#d3c6aa;--muted:#9da9a0;--line:#475258;--accent:#7fbbb3;--accent-ink:#2d353b;--redox:#e67e80;--ligand:#d699b6;--acidbase:#a7c080;--amph:#dbbc7f;--cond:#e69875;--b1:#a7c080;--b2:#83c092;--b3:#e69875;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
-:root[data-palette="mono"][data-mode="light"]{--bg:#ededed;--surf:#fafafa;--ink:#1c1c1c;--muted:#5e5e5e;--line:#d0d0d0;--accent:#262626;--accent-ink:#ffffff;--redox:#3a3a3a;--ligand:#636363;--acidbase:#767676;--amph:#8a8a8a;--cond:#505050;--b1:#4a4a4a;--b2:#7a7a7a;--b3:#a3a3a3;--hl:rgba(255,255,255,.75);--shadow:#1c1c1c26;--sheen:rgba(255,255,255,.55);color-scheme:light}
+:root[data-palette="nord"][data-mode="light"]{--bg:#e5e9f0;--surf:#f6f8fb;--ink:#2e3440;--muted:#4c566a;--line:#d1d8e3;--accent:#4a6990;--accent-ink:#ffffff;--redox:#ac4650;--ligand:#9a6f94;--acidbase:#576e44;--amph:#b97d1e;--cond:#4f8a89;--b1:#88c0d0;--b2:#81a1c1;--b3:#b48ead;--hl:rgba(255,255,255,.75);--shadow:#2e344026;--sheen:rgba(255,255,255,.55);color-scheme:light}
+:root[data-palette="nord"][data-mode="dark"]{--bg:#2e3440;--surf:#3b4252;--ink:#eceff4;--muted:#c0c8d6;--line:#4c566a;--accent:#88c0d0;--accent-ink:#2e3440;--redox:#d9a2a8;--ligand:#b48ead;--acidbase:#a3be8c;--amph:#ebcb8b;--cond:#8fbcbb;--b1:#5e81ac;--b2:#88c0d0;--b3:#b48ead;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
+:root[data-palette="rosepine"][data-mode="light"]{--bg:#faf4ed;--surf:#fffaf3;--ink:#575279;--muted:#6f6b89;--line:#dfdad9;--accent:#286983;--accent-ink:#ffffff;--redox:#ab526c;--ligand:#907aa9;--acidbase:#44757e;--amph:#ea9d34;--cond:#d7827e;--b1:#d7827e;--b2:#907aa9;--b3:#56949f;--hl:rgba(255,255,255,.75);--shadow:#57527926;--sheen:rgba(255,255,255,.55);color-scheme:light}
+:root[data-palette="rosepine"][data-mode="dark"]{--bg:#232136;--surf:#2a273f;--ink:#e0def4;--muted:#938fac;--line:#44415a;--accent:#9ccfd8;--accent-ink:#232136;--redox:#eb6f92;--ligand:#c4a7e7;--acidbase:#479cbe;--amph:#f6c177;--cond:#ea9a97;--b1:#ea9a97;--b2:#c4a7e7;--b3:#3e8fb0;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
+:root[data-palette="gruvbox"][data-mode="light"]{--bg:#fbf1c7;--surf:#fdf6dc;--ink:#3c3836;--muted:#766a5f;--line:#d5c4a1;--accent:#076678;--accent-ink:#ffffff;--redox:#9d0006;--ligand:#8f3f71;--acidbase:#726d0d;--amph:#b57614;--cond:#427b58;--b1:#d79921;--b2:#689d6a;--b3:#d65d0e;--hl:rgba(255,255,255,.75);--shadow:#3c383626;--sheen:rgba(255,255,255,.55);color-scheme:light}
+:root[data-palette="gruvbox"][data-mode="dark"]{--bg:#282828;--surf:#3c3836;--ink:#ebdbb2;--muted:#afa28e;--line:#504945;--accent:#8cab9f;--accent-ink:#282828;--redox:#fc7f70;--ligand:#d3869b;--acidbase:#b8bb26;--amph:#fabd2f;--cond:#8ec07c;--b1:#fe8019;--b2:#83a598;--b3:#8ec07c;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
+:root[data-palette="everforest"][data-mode="light"]{--bg:#fdf6e3;--surf:#fffbef;--ink:#5c6a72;--muted:#657364;--line:#e0dcc7;--accent:#2e769e;--accent-ink:#ffffff;--redox:#e00d09;--ligand:#df69ba;--acidbase:#677601;--amph:#dfa000;--cond:#f57d26;--b1:#93b259;--b2:#35a77c;--b3:#e66868;--hl:rgba(255,255,255,.75);--shadow:#5c6a7226;--sheen:rgba(255,255,255,.55);color-scheme:light}
+:root[data-palette="everforest"][data-mode="dark"]{--bg:#2d353b;--surf:#343f44;--ink:#d3c6aa;--muted:#a1ada4;--line:#475258;--accent:#7fbbb3;--accent-ink:#2d353b;--redox:#ea9193;--ligand:#d699b6;--acidbase:#a7c080;--amph:#dbbc7f;--cond:#e69875;--b1:#a7c080;--b2:#83c092;--b3:#e69875;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
+:root[data-palette="mono"][data-mode="light"]{--bg:#ededed;--surf:#fafafa;--ink:#1c1c1c;--muted:#5e5e5e;--line:#d0d0d0;--accent:#262626;--accent-ink:#ffffff;--redox:#3a3a3a;--ligand:#636363;--acidbase:#696969;--amph:#8a8a8a;--cond:#505050;--b1:#4a4a4a;--b2:#7a7a7a;--b3:#a3a3a3;--hl:rgba(255,255,255,.75);--shadow:#1c1c1c26;--sheen:rgba(255,255,255,.55);color-scheme:light}
 :root[data-palette="mono"][data-mode="dark"]{--bg:#141414;--surf:#212121;--ink:#e8e8e8;--muted:#a0a0a0;--line:#383838;--accent:#f0f0f0;--accent-ink:#141414;--redox:#d6d6d6;--ligand:#adadad;--acidbase:#999999;--amph:#858585;--cond:#c2c2c2;--b1:#bdbdbd;--b2:#8a8a8a;--b3:#5c5c5c;--hl:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.38);--sheen:rgba(255,255,255,.05);color-scheme:dark}
+:root[data-palette="hc"][data-mode="light"]{--bg:#ffffff;--surf:#f4f4f4;--ink:#000000;--muted:#262626;--line:#000000;--accent:#0035b3;--accent-ink:#ffffff;--redox:#a60000;--ligand:#5b00a3;--acidbase:#005a1b;--amph:#6b4300;--cond:#00546b;--b1:#0035b3;--b2:#5b00a3;--b3:#005a1b;--hl:transparent;--shadow:rgba(0,0,0,.18);--sheen:transparent;color-scheme:light}
+:root[data-palette="hc"][data-mode="dark"]{--bg:#000000;--surf:#121212;--ink:#ffffff;--muted:#e6e6e6;--line:#ffffff;--accent:#7cc4ff;--accent-ink:#000000;--redox:#ff8585;--ligand:#dbb2ff;--acidbase:#6ef08d;--amph:#ffda66;--cond:#7be8ff;--b1:#7cc4ff;--b2:#dbb2ff;--b3:#6ef08d;--hl:transparent;--shadow:rgba(0,0,0,.6);--sheen:transparent;color-scheme:dark}
+/* High Contrast: strong solid surfaces, no faint borders or drifting background blobs. */
+:root[data-palette="hc"]{--panel:var(--surf);--raised:var(--surf);--solid:var(--surf);--rim:var(--ink);--accent-soft:color-mix(in srgb,var(--accent) 18%,transparent)}
+:root[data-palette="hc"] .aurora{display:none}
+:root[data-palette="hc"] :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock,.sheet,.modal-box){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surf);border:2px solid var(--line);box-shadow:none}
+:root[data-palette="hc"] a:not(.btn):not(.chip):not(.card):not(.subject):not(.q-jump-pill){text-decoration:underline;text-underline-offset:2px}
 /* Monochrome greys the colourful brand logo too (physical colours inside the sims stay: they are data). */
 :root[data-palette="mono"] img[src*="ial-arsenal-logo"],:root[data-palette="mono"] image[href*="ial-arsenal-logo"]{filter:grayscale(1)}
+
+/* Colour-blind-friendly semantic tokens (Okabe–Ito): replaces red/green right-wrong, subject/category accents, and chart series. */
+:root[data-colorblind="on"][data-mode="light"]{--good:#005a9c;--bad:#b83d00;--acidbase:#005a9c;--redox:#b83d00;--ligand:#8a3370;--amph:#8a6400;--cond:#006e52;--ch1:#005a9c;--ch2:#b83d00;--ch3:#006e52;--ch4:#8a3370;--ch5:#8a6400;--ch6:#2678b2;--ch7:#333333;--ch8:#6e4a00}
+:root[data-colorblind="on"][data-mode="dark"]{--good:#66bfff;--bad:#ff944d;--acidbase:#66bfff;--redox:#ff944d;--ligand:#f09bd4;--amph:#f5d858;--cond:#5cd6b5;--ch1:#66bfff;--ch2:#ff944d;--ch3:#5cd6b5;--ch4:#f09bd4;--ch5:#f5d858;--ch6:#99d6ff;--ch7:#e6e6e6;--ch8:#ffb870}
+:root[data-colorblind="on"][data-palette="hc"][data-mode="light"]{--good:#004785;--bad:#9c3200;--acidbase:#004785;--redox:#9c3200;--ligand:#6e1f58;--amph:#6b4b00;--cond:#005941}
+
+/* OS high-contrast preference: tighten borders and remove translucency when the student hasn't already picked High Contrast. */
+@media (prefers-contrast: more){
+  :root{--rim:var(--ink);--panel:var(--surf);--solid:var(--surf)}
+  .aurora{display:none}
+  :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock,.sheet,.modal-box){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:var(--ink)}
+}
+
+/* Windows High Contrast / Forced Colors Mode: ensure borders, focus rings and active states stay clear under OS overrides. */
+@media (forced-colors: active){
+  :root{
+    --bg:Canvas;--surf:Canvas;--panel:Canvas;--raised:Canvas;--solid:Canvas;
+    --ink:CanvasText;--muted:CanvasText;--line:CanvasText;--rim:CanvasText;
+    --accent:Highlight;--accent-ink:HighlightText;--accent-soft:Canvas;
+    --good:Highlight;--bad:LinkText;--hl:transparent;--sheen:transparent;--shadow:transparent;
+  }
+  .aurora,.bloom{display:none!important}
+  :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock,.sheet,.modal-box,.card,.subject,.btn,.chip,.fchip){
+    border:1px solid CanvasText!important;
+    background:Canvas!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  a{color:LinkText}
+  :is([aria-pressed="true"],[aria-selected="true"],[aria-current="page"],.btn.pri){
+    background:Highlight!important;color:HighlightText!important;border-color:Highlight!important;
+    forced-color-adjust:none;
+  }
+  :focus-visible{outline:3px solid Highlight!important;outline-offset:2px!important}
+  /* Preserve physical swatch colours (e.g. d-block test tubes) where colour is scientific data; labels sit beside them. */
+  .tube-liquid,.swatch-true{forced-color-adjust:none}
+}

@@ -21,7 +21,7 @@
   }
 </script>
 
-<div class="statusbar" aria-live="polite">
+<div class="statusbar" role="status" aria-live="polite" aria-atomic="true">
   <p class="sb-l" bind:this={left}><b>{label}</b> · {hint}</p>
   <div class="sb-r">
     {#each stats as [k, v] (label + k)}

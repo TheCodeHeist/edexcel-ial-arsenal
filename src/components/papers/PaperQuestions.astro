@@ -36,6 +36,11 @@ const span = (a: { from: string; to: string }) => (a.from === a.to ? `in ${a.fro
 
 /* Crops are 150 dpi; at 96 px per inch they come out the size of the printed page. */
 const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
+const partAlt = (label: string, text?: string, idx = 0) => {
+  if (idx > 0) return `Question ${label} (continued)`;
+  const clean = text?.replace(/\s+/g, ' ').trim();
+  return clean ? `Question ${label}: ${clean.length > 260 ? `${clean.slice(0, 257)}…` : clean}` : `Question ${label}`;
+};
 const firstPage = (q: Question) => (q.stem[0] ?? q.parts[0]?.qp[0])?.region.page;
 const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringify(a ?? []) === JSON.stringify(b ?? []);
 /* Solve mode: what a student can write on (the crops printed in this part's block: its lead-in if shown here, and
@@ -101,7 +106,13 @@ let order = 0;
               <div class="part" data-resume-anchor={part.label === String(q.number) ? undefined : part.label}>
                 {part.intro && part.intro.length > 0 && !sameIntro(part.intro, q.parts[i - 1]?.intro) &&
                   part.intro.map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt="" />)}
-                {ownCrops(part).map((c) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${part.label}`} />)}
+                {ownCrops(part).map((c, ci) => <img class="crop" src={cropUrl(c)} {...size(c)} loading="lazy" decoding="async" alt={partAlt(part.label, part.text, ci)} />)}
+                {part.text && (
+                  <div class="q-text-alt">
+                    <span class="q-text-note">Question {part.label} · Extracted text (equations may look plain)</span>
+                    {part.text}
+                  </div>
+                )}
                 {part.topics.length > 0 && (
                   <div class="topics">
                     {part.topics.map((t) => topics.get(t)).filter(Boolean).map((t) => <a class="chip" href={`/papers/${s.id}/topics/${t!.id}/`} title={t!.text}>{t!.short}</a>)}

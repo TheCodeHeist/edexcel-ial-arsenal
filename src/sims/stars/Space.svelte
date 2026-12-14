@@ -60,6 +60,12 @@
   // a new canvas element appeared: build on it
   $effect(() => { void gen; if (canvas && Ctor && !cosmos && !lost) build(); });
 
+  function onCanvasKey(e: KeyboardEvent) {
+    if (!cosmos) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); cosmos.zoomBy(0.8); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); cosmos.zoomBy(1.25); }
+    else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); cosmos.resetView(); }
+  }
   // jump straight to a new star (first load, a new mass); glide along the timeline
   $effect(() => {
     if (!cosmos) return;
@@ -72,8 +78,8 @@
 
 <div class="space">
   {#key gen}
-    <canvas bind:this={canvas} use:watchLoss
-      aria-label="3D view of the star at this stage of its life. Drag to turn it."></canvas>
+    <canvas bind:this={canvas} use:watchLoss tabindex="0" onkeydown={onCanvasKey}
+      aria-label="3D view of the star at this stage of its life. Drag to turn, or press plus and minus to zoom and R to reset."></canvas>
   {/key}
   {#if failed}
     <p class="nogl">This view needs WebGL, which this browser has turned off. Everything else on the page still works.</p>
