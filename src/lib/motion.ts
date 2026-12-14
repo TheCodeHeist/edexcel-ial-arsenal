@@ -74,7 +74,9 @@ export function glint(sel: string) {
 
 /* reveal: each matching element (present now) is hidden with .rv and gets .in the first time it enters the viewport.
    Elements that scroll in together stagger by --rd. Only elements marked here are ever hidden, so cards a filter
-   redraws later (new nodes) just show. Skipped entirely under reduced motion, leaving everything visible. */
+   redraws later (new nodes) just show. Skipped entirely under reduced motion, leaving everything visible.
+   Elements already on screen when it runs are left alone: hiding them would blank them for a frame and fade them
+   back in, which after a page-to-page transition looks like the new page loading twice. */
 export function reveal(sel: string) {
   if (isReducedMotion() || !('IntersectionObserver' in window)) return;
   const els = [...document.querySelectorAll<HTMLElement>(sel)];
@@ -91,5 +93,10 @@ export function reveal(sel: string) {
       setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--rd'); }, d + 800);
     }
   }, { rootMargin: '0px 0px -6% 0px' });
-  for (const el of els) { el.classList.add('rv'); io.observe(el); }
+  const fold = innerHeight * 0.94;
+  for (const el of els) {
+    const r = el.getBoundingClientRect();
+    if (r.top < fold && r.bottom > 0) continue;
+    el.classList.add('rv'); io.observe(el);
+  }
 }
