@@ -7,6 +7,7 @@
 import Shell from '../../layouts/Shell.astro';
 import ToolFinder from '../../components/ToolFinder.svelte';
 import NowChip from '../../components/ui/NowChip.svelte';
+import Logo from '../../components/ui/Logo.astro';
 import { SUBJECTS, type SubjectId } from '../../data/subjects';
 import { NEXT_SUBJECTS } from '../../data/paperSubjects';
 import { TOOLS, toolsFor } from '../../data/tools';
@@ -25,6 +26,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
   <NowChip slot="bar" client:load />
   <section class="hero" aria-labelledby="hero-h">
     <NowChip cls="on-phone" client:load />
+    <Logo class="hero-logo" size={64} />
     <h2 id="hero-h">Revise by <span class="nw"><span class="doing">doing<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C42 4 98 2.5 197 6.5" /></svg></span>,</span> not rereading.</h2>
     <p class="lede">Interactive simulations, drills and references, built around your exam specification.</p>
     <div class="ctas">
