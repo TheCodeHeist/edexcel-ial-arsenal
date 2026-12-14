@@ -173,7 +173,7 @@
 
   /* ---- searching ---- */
   let busy = $state(false);
-  let error = $state<{ msg: string; pos?: number; src?: string } | null>(null);
+  let error = $state<{ msg: string; pos?: number; src?: string; fromPage?: boolean } | null>(null);
   let hits = $state.raw<Hit[]>([]);
   let searched = $state(false);
   let ran = $state('');          // the query that produced the results, as shown
@@ -214,6 +214,7 @@
       stats = { questions: found.length, parts, marks, papers: papers.size,
                 units: units.map((u) => [u.code, byUnit.get(u.code) ?? 0] as [string, number]).filter(([, n]) => n) };
       if (mode === 'parts') found = toParts(found);
+      const seq = ++navSeq;
       hits = sortHits(b, found, order, seed);
       ranMode = mode;
       ran = combined();
@@ -221,7 +222,7 @@
       if (!opts.keepPage) page = 1;
       page = Math.min(Math.max(1, page), pages || 1);
       writeLink();
-      await showPage();
+      await showPage(0, seq);
       if (!opts.fromLink) document.getElementById('bank-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) {
       error = { msg: e instanceof Error ? e.message : String(e) };
@@ -263,8 +264,9 @@
   const pages = $derived(Math.ceil(hits.length / per));
   let shown = $state.raw<{ hit: Hit; mq?: MockQuestion; key: string }[]>([]);
   let pageBusy = $state(false);
+  let navSeq = 0;
 
-  async function showPage(selectIdx = 0) {
+  async function showPage(selectIdx = 0, seq = ++navSeq) {
     const b = bank!;
     const slice = hits.slice((page - 1) * per, page * per);
     pageBusy = true;
@@ -274,10 +276,12 @@
         const qs = await pool(paper.unit);
         return { hit, mq: qs.get(`${paper.id}#${q.n}`), key: `${hit.qi}.${hit.parts.join('.')}` };
       }));
+      if (seq !== navSeq) return false;
       shown = out;
       cur = Math.min(Math.max(0, selectIdx), Math.max(0, out.length - 1));
+      return true;
     } finally {
-      pageBusy = false;
+      if (seq === navSeq) pageBusy = false;
     }
   }
 
@@ -358,16 +362,20 @@
   async function go(n: number, selectIdx = 0) {
     if (n < 1 || n > pages || n === page) return;
     const prev = page;
+    const seq = ++navSeq;
     page = n;
     exOpen = false;
     try {
-      await showPage(selectIdx);
+      const applied = await showPage(selectIdx, seq);
+      if (!applied || seq !== navSeq) return;
+      if (error?.fromPage) error = null;
       writeLink();
       await tick();
       document.getElementById('bank-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) {
+      if (seq !== navSeq) return;
       page = prev;
-      error = { msg: e instanceof Error ? e.message : String(e) };
+      error = { msg: e instanceof Error ? e.message : String(e), fromPage: true };
     }
   }
   function pageList(cur: number, last: number): (number | '…')[] {
@@ -382,9 +390,12 @@
     const first = (page - 1) * Number(perPageWas);
     perPageWas = perPage;
     if (!searched) return;
+    const seq = ++navSeq;
     page = Math.floor(first / per) + 1;
     writeLink();
-    showPage();
+    showPage(0, seq).catch((e) => {
+      if (seq === navSeq) error = { msg: e instanceof Error ? e.message : String(e), fromPage: true };
+    });
   }
 
   /* ---- display ---- */
@@ -1143,4 +1154,7 @@
   :global(:root[data-surface="phone"]) .go .btn.big { width: 100%; justify-content: center; min-height: 48px; }
   :global(:root[data-surface="phone"]) .pager .of { flex-basis: 100%; text-align: center; }
   :global(:root[data-surface="phone"]) .kinds { margin-left: 0; }
+  @media print {
+    .pq-one .bank-list .qcard { display: block !important; }
+  }
 </style>
