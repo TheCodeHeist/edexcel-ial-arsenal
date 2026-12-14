@@ -1,0 +1,46 @@
+---
+/* The redesigned Insights page (flat shell), at the hidden /next/<subject>/insights/ until it replaces
+   /papers/<subject>/insights/. Auto-loads the first unit behind the shared unit-pill carousel and organises
+   everything into three non-overlapping lenses (Overview briefing + paper make-up, unified Topics list/matrix,
+   and searchable paginated Repeats). Data is fetched from /papers/<subject>/insights/<unit>.json. */
+import Shell from '../../../../layouts/Shell.astro';
+import '../../../../styles/papers.css';
+import InsightsFlat from '../../../../components/papers/InsightsFlat.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { insightUnits } from '../../../../lib/papers/insightsData';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+const units = insightUnits(s.id);
+---
+<Shell
+  title={`${s.name} past-paper insights`}
+  description={`Patterns in Edexcel IAL ${s.name} past papers, unit by unit: how often each spec point is set, which haven't come up lately, which questions have been set before, and how the papers are made up.`}
+  tab={s.id}
+  hue={s.hue}
+>
+  <section class="pp-head" aria-labelledby="ins-h">
+    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
+    <h1 id="ins-h">Insights</h1>
+    <p class="lede">Patterns in past papers — what comes up every series, what hasn't lately, and how marks are shared.</p>
+  </section>
+
+  <section class="sec" aria-label="Past-paper insights by unit">
+    {units.length === 0 ? (
+      <div class="panel empty-state">
+        <h3>No {s.name} papers yet</h3>
+        <p>Insights appear once {s.name} papers are split into questions and checked.</p>
+      </div>
+    ) : (
+      <InsightsFlat client:load subject={s.id} units={units} />
+    )}
+    <p class="pp-credit">
+      Patterns, not predictions: these figures describe what has been set, and Pearson can set any point on the spec in
+      any series. Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}
+      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
+      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>.
+    </p>
+  </section>
+</Shell>
