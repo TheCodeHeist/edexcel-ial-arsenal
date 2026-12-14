@@ -131,7 +131,7 @@ const browse = s.units.map((u) => {
   <div class="pq-body">
     {tree.length > 0 && <QuestionPager client:load place="top" marks={marks} />}
     <div class="pq-one">
-      <PaperQuestions p={p} s={s} unit={unit} papersBase={base} jump={false} articleInPanel />
+      <PaperQuestions p={p} s={s} unit={unit} papersBase={base} topicsBase={`/next/${s.id}/topics`} jump={false} articleInPanel />
     </div>
     <noscript><style>.pq-one .qcard{display:block !important}</style></noscript>
     {tree.length > 0 && <QuestionPager client:load place="bottom" marks={marks} />}

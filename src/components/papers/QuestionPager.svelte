@@ -5,7 +5,9 @@
      opening the tree as a dropdown (flat.css shows it only there). */
   import { qnav, step, shown } from '../../lib/papers/paperNav.svelte';
 
-  let { place, marks }: { place: 'top' | 'bottom'; marks: Record<number, number> } = $props();
+  let { place, marks, labels }: { place: 'top' | 'bottom'; marks: Record<number, number>; labels?: Record<number, string> } = $props();
+
+  const name = (n: number) => labels?.[n] ?? `Question ${n}`;
 
   const list = $derived(shown());
   const i = $derived(list.indexOf(qnav.q));
@@ -36,7 +38,7 @@
   <div class="pq-top">
     <button type="button" class="pq-nb" disabled={prev === undefined} aria-label="Previous question" onclick={() => step(-1)}>{@render arrow(-1)}</button>
     <button type="button" class="pq-which" aria-expanded={qnav.exOpen} aria-controls="pq-ex" onclick={(e) => openTree(e.currentTarget)}>
-      {#if qnav.q}<b>Question {qnav.q}</b><small>{plural(marks[qnav.q] ?? 0)} · {i + 1} of {list.length}</small>{:else}<b>Questions</b>{/if}
+      {#if qnav.q}<b>{name(qnav.q)}</b><small>{plural(marks[qnav.q] ?? 0)} · {i + 1} of {list.length}</small>{:else}<b>Questions</b>{/if}
       <svg class="pq-caret" class:up={qnav.exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
     </button>
     <button type="button" class="pq-nb" disabled={next === undefined} aria-label="Next question" onclick={() => step(1)}>{@render arrow(1)}</button>
@@ -44,10 +46,10 @@
 {:else}
   <nav class="pq-pager" aria-label="Questions">
     {#if prev !== undefined}
-      <button type="button" class="pq-pg prev" onclick={() => step(-1)}>{@render arrow(-1)}<span><small>Previous</small>Question {prev}</span></button>
+      <button type="button" class="pq-pg prev" onclick={() => step(-1)}>{@render arrow(-1)}<span><small>Previous</small>{name(prev)}</span></button>
     {:else}<span></span>{/if}
     {#if next !== undefined}
-      <button type="button" class="pq-pg next" onclick={() => step(1)}><span><small>Next</small>Question {next}</span>{@render arrow(1)}</button>
+      <button type="button" class="pq-pg next" onclick={() => step(1)}><span><small>Next</small>{name(next)}</span>{@render arrow(1)}</button>
     {/if}
   </nav>
 {/if}

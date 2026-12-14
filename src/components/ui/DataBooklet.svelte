@@ -23,6 +23,7 @@
   type Tab = 'article' | 'const' | 'phys' | 'chem' | 'pt' | 'maths' | 'stats';
   // a page's article for this panel (see the note above), read once on mount
   let article = $state<{ q: number; pages: { src: string; w: number; h: number }[] } | null>(null);
+  let bodyEl = $state<HTMLDivElement>();
   const px = (c: { w: number; h: number }) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
   let open = $state(false);
   let tab = $state<Tab>('const');
@@ -207,7 +208,17 @@
     };
     fit();
     addEventListener('resize', fit);
-    const onOpen = (e: Event) => { const d = (e as CustomEvent).detail; show(d === 'maths' || d === 'stats' || (d === 'article' && article) ? d : undefined); };
+    const onOpen = (e: Event) => {
+      const d = (e as CustomEvent).detail;
+      if (d && typeof d === 'object' && Array.isArray(d.pages)) {
+        const changed = d.pages[0]?.src !== article?.pages[0]?.src;
+        article = d;
+        show('article');
+        if (changed) tick().then(() => { if (bodyEl) bodyEl.scrollTop = 0; });
+        return;
+      }
+      show(d === 'maths' || d === 'stats' || (d === 'article' && article) ? d : undefined);
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); asDock ? hide() : open && !tucked ? close() : show(); }
       else if (e.key === 'Escape' && open && !dockMounted) close();
@@ -304,7 +315,7 @@
         {/if}
       </div>
 
-      <div class="modal-body db-body">
+      <div class="modal-body db-body" bind:this={bodyEl}>
         {#if tab === 'article' && article}
           <p class="db-article-note">You get this article a few weeks before the exam. Question {article.q} points to its paragraphs.</p>
           {#each article.pages as c, i}

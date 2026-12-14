@@ -17,12 +17,14 @@ import ArticlePanel from './ArticlePanel.svelte';
 
 interface Props {
   p: Paper; s: PaperSubject; unit?: PaperUnit; papersBase: string;
+  /** where topic chips link (defaults to the live /papers/<subject>/topics; /next/ passes its own) */
+  topicsBase?: string;
   /** the question jumper strip (the redesigned page has its question tree instead) */
   jump?: boolean;
   /** Biology Unit 5's article opens in the booklet's side panel (DataBooklet.svelte) instead of folded in the card */
   articleInPanel?: boolean;
 }
-const { p, s, unit, papersBase, jump = true, articleInPanel = false } = Astro.props;
+const { p, s, unit, papersBase, topicsBase = `/papers/${s.id}/topics`, jump = true, articleInPanel = false } = Astro.props;
 const topics = topicIndex(p.subject);
 const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
 const repeated = seenElsewhere(p);
@@ -115,7 +117,7 @@ let order = 0;
                 )}
                 {part.topics.length > 0 && (
                   <div class="topics">
-                    {part.topics.map((t) => topics.get(t)).filter(Boolean).map((t) => <a class="chip" href={`/papers/${s.id}/topics/${t!.id}/`} title={t!.text}>{t!.short}</a>)}
+                    {part.topics.map((t) => topics.get(t)).filter(Boolean).map((t) => <a class="chip" href={`${topicsBase}/${encodeURIComponent(t!.id)}/`} title={t!.text}>{t!.short}</a>)}
                   </div>
                 )}
                 {asked.get(part.label) && (() => { const a = asked.get(part.label)!; return (
@@ -131,7 +133,7 @@ let order = 0;
                 <PartAnswer client:idle paper={p.id} q={q.number} label={part.label} kind={part.kind} marks={part.marks}
                   answer={part.kind === 'mcq' ? part.answer : undefined} why={part.kind === 'mcq' ? mcqWhy(p, part.label) : undefined} ctx={partKContext(p, q, part, s.id, unit?.title)}
                   over={writable(q, i)} order={order++}
-                  topics={part.topics.map((t) => topics.get(t)).filter((t) => !!t).map((t) => ({ id: t.id, short: t.short, href: `/papers/${s.id}/topics/${t.id}/` }))} />
+                  topics={part.topics.map((t) => topics.get(t)).filter((t) => !!t).map((t) => ({ id: t.id, short: t.short, href: `${topicsBase}/${encodeURIComponent(t.id)}/` }))} />
               </div>
             ))}
             {ms ? <details class="ms">

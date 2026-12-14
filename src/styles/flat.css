@@ -422,6 +422,9 @@
 .flat .pq-variant{padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue);
   font:700 12px/1 var(--f-mono);letter-spacing:.04em;cursor:help}
 .flat .pq-facts{margin:12px 0 0;font:600 12.5px/1.4 var(--f-mono);color:var(--muted)}
+.flat .tp-spec{margin:14px 0 0;max-width:68ch;font-size:15px;line-height:1.55;color:var(--muted)}
+.flat .tp-learn{margin-top:20px}
+.flat .qt-tp{padding-left:10px}
 /* Solve, the originals and Browse: one row of actions */
 .flat .pq-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 0}
 .flat .pq-acts .px{margin-left:auto}
@@ -512,7 +515,7 @@
 .flat .pq-nb{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--hair);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
 .flat .pq-nb:disabled{opacity:.35;cursor:default}
 .flat .pq-which{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;height:38px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
-.flat .pq-which b{font-size:15px}
+.flat .pq-which b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flat .pq-which small{font:600 11px/1 var(--f-mono);color:var(--muted);white-space:nowrap}
 .flat .pq-which:hover{background:var(--wash)}
 .flat .pq-caret{transition:transform .2s var(--ease-out)}
@@ -694,6 +697,10 @@
 :root[data-surface="phone"] .flat .pq-acts>:first-child{order:-2}
 :root[data-surface="phone"] .flat .pq-acts .btn{justify-content:center;width:100%}
 :root[data-surface="phone"] .flat .pq-acts>a.btn{min-height:36px;font-size:12.5px}
+:root[data-surface="phone"] .flat .pq-acts.tp-acts{display:flex;flex-wrap:wrap}
+:root[data-surface="phone"] .flat .pq-acts.tp-acts .btn{width:auto;flex:1 1 auto}
+:root[data-surface="phone"] .flat .pq-which{gap:6px}
+:root[data-surface="phone"] .flat .pq-which b{font-size:13.5px}
 :root[data-surface="phone"] .flat .card p{-webkit-line-clamp:2;line-clamp:2}
 :root[data-surface="phone"] .flat .s-head{gap:22px;padding-top:20px}
 :root[data-surface="phone"] .flat .s-glyph{width:48px;height:48px;font-size:21px;margin-bottom:18px}

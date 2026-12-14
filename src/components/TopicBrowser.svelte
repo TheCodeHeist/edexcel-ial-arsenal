@@ -108,7 +108,7 @@
 
 {#snippet pointRow(p: TopicBrowserPoint)}
   {#if p.n > 0}
-    <a class="tp-row" href={`/papers/${subject}/topics/${encodeURIComponent(p.id)}/`} title={p.text}>
+    <a class="tp-row" href={`/next/${subject}/topics/${encodeURIComponent(p.id)}/`} title={p.text}>
       <span class="tp-id">{p.id}</span>
       <span class="tp-short">{p.short}</span>
       <span class="tp-n">{p.n}<span class="sr-only"> {p.n === 1 ? 'part' : 'parts'}</span></span>
