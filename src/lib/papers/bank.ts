@@ -10,7 +10,7 @@ export interface BankTopic {
   short: string;
   text: string;
   unit: string;          // the unit whose spec lists it
-  group: string;         // its spec heading's id, e.g. '4.4'
+  group: string;         // its spec heading's id, e.g. '6'
   core?: number;         // a core practical's number
   skill?: true;          // a practical-skills tag
 }
