@@ -28,7 +28,7 @@ export interface TopicList {
 export interface TopicUnit {
   code: string;                 // 'WPH14'
   title: string;
-  groups: { id: string; title: string; points: TopicPoint[] }[];   // spec headings: '4.4' Electric and Magnetic Fields
+  groups: { id: string; title: string; points: TopicPoint[] }[];   // spec headings: '6' Electric and Magnetic Fields
 }
 
 export interface TopicPoint {

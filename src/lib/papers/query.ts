@@ -72,7 +72,7 @@ export const FIELDS: Field[] = [
   { name: 'answer', kind: 'str', help: 'multiple-choice key', eg: 'B', values: ['A', 'B', 'C', 'D'], get: (r) => r.part.a ?? '' },
   { name: 'topic', aliases: ['t', 'spec'], kind: 'topic', help: "the part's spec points: id with '=', name or wording with '~'", eg: '106, 4.*, ~"momentum"', get: (r) => r.part.t, sort: true },
   { name: 'qtopic', kind: 'topic', help: 'spec points of any part of the question', eg: '~"capacitor"', get: (r) => r.q.parts.flatMap((p) => p.t) },
-  { name: 'group', aliases: ['heading'], kind: 'set', help: "the spec headings of the part's points", eg: '4.4, P1.*', get: (r, c) => r.part.t.map((i) => c.bank.topics[i].group) },
+  { name: 'group', aliases: ['heading'], kind: 'set', help: "the spec headings of the part's points", eg: '6, P1.*', get: (r, c) => r.part.t.map((i) => c.bank.topics[i].group) },
   { name: 'topicunit', kind: 'set', help: "the units whose spec lists the part's points", eg: 'WPH12', get: (r, c) => r.part.t.map((i) => c.bank.topics[i].unit) },
   { name: 'tags', kind: 'num', help: 'how many spec points the part is tagged with', eg: '0', get: (r) => r.part.t.length },
   { name: 'core', aliases: ['cp'], kind: 'set', help: 'core practical numbers the part is tagged with', eg: '5', get: (r, c) => r.part.t.map((i) => c.bank.topics[i].core).filter((x) => x !== undefined).map(String) },
