@@ -1,0 +1,75 @@
+---
+/* The redesigned Practice by topic browser (flat shell), at the hidden /next/<subject>/topics/ until it replaces
+   /papers/<subject>/topics/. Keeps the page calm: one unit at a time behind the same unit pills as the paper
+   browser, plus instant search across every unit so a student who only knows a keyword finds it straight away.
+   The four redundant nav buttons and two heavy callout boxes from the live page are gone: printing a topical sits
+   as one quiet link beside the search field, and the AI-tag note + source credit sit as one line under the list.
+   Each topic link still opens /papers/<subject>/topics/<id>/ until the individual topic page moves too. */
+import Shell from '../../../../layouts/Shell.astro';
+import TopicBrowser, { type TopicBrowserUnit } from '../../../../components/TopicBrowser.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { topicList, partsByTopic } from '../../../../lib/papers/registry';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+const list = topicList(s.id);
+const parts = partsByTopic(s.id);
+
+/* how many distinct parts have had their tags checked (by the spec-point audit or a person) */
+const uniq = new Map([...parts.values()].flat().map((x) => [`${x.paper.id} ${x.part.label}`, x.part]));
+const checked = [...uniq.values()].filter((p) => p.tagStatus === 'audited' || p.tagStatus === 'reviewed').length;
+const share = uniq.size ? Math.min(99, Math.round((100 * checked) / uniq.size)) : 0;
+
+const units: TopicBrowserUnit[] = (list?.units ?? []).map((u) => {
+  const meta = s.units.find((x) => x.code === u.code);
+  const groups = u.groups.map((g) => ({
+    id: g.id,
+    title: g.title,
+    points: g.points.map((p) => ({ id: p.id, short: p.short, text: p.text, n: parts.get(p.id)?.length ?? 0 })),
+  }));
+  const allPoints = groups.flatMap((g) => g.points);
+  return {
+    code: u.code,
+    badge: meta?.badge ?? u.code,
+    title: u.title,
+    practical: meta?.practical,
+    tagged: allPoints.filter((p) => p.n > 0).length,
+    parts: allPoints.reduce((sum, p) => sum + p.n, 0),
+    groups,
+  };
+});
+---
+<Shell
+  title={`${s.name} practice by topic`}
+  description={`Every Edexcel IAL ${s.name} past-paper question, sorted by specification topic, with mark schemes.`}
+  tab={s.id}
+  hue={s.hue}
+>
+  <section class="pp-head" aria-labelledby="tp-h">
+    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
+    <h1 id="tp-h">Practice by topic</h1>
+    <p class="lede">Every past-paper question part sorted by specification point, with its mark scheme.</p>
+  </section>
+
+  <section class="sec" aria-label="Topics by unit">
+    {units.length === 0 ? (
+      <div class="panel empty-state">
+        <h3>No {s.name} topics yet</h3>
+        <p>{s.name} questions will be sorted by topic once its papers are in.</p>
+      </div>
+    ) : (
+      <TopicBrowser client:load subject={s.id} units={units} />
+    )}
+    <p class="pp-credit">
+      Topics were suggested by an AI reader from each question and its mark scheme.{' '}
+      {uniq.size > 0 && checked === uniq.size ? 'All of them have since been checked a second time, spec point by spec point,'
+        : share > 0 ? `${share}% of them have since been checked a second time, spec point by spec point; the rest are being checked,`
+        : 'They are being checked,'}{' '}
+      but a question can still sit under a neighbouring point. Questions and mark schemes © Pearson Education Ltd,
+      shared for free by{' '}<a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
+      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>.
+    </p>
+  </section>
+</Shell>
