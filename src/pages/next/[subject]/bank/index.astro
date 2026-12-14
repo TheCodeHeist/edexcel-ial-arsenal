@@ -1,0 +1,73 @@
+---
+/* The redesigned Question bank (flat shell), at the hidden /next/<subject>/bank/ until it replaces
+   /papers/<subject>/bank/. Cuts the status bar, three redundant nav buttons, and the wall of filter controls:
+   search input + Search button lead at the top, Units and Question types sit cleanly below, and Spec points,
+   More filters (series, marks, flags, sort, show) and the Query language tuck behind toggle buttons until needed.
+   Data is still fetched from /papers/<subject>/bank/data.json when Search is pressed. */
+import Shell from '../../../../layouts/Shell.astro';
+import '../../../../styles/papers.css';
+import QuestionBank from '../../../../components/papers/QuestionBank.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { bank } from '../../../../lib/papers/bankData';
+import { KINDS } from '../../../../lib/papers/mock';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+const b = bank(s.id);
+
+const years = [...new Set(b.papers.map((p) => Number(p.series.slice(0, 4))))].sort();
+const kinds: Record<string, number> = {};
+const perTopic = new Map<number, number>();
+const perUnit: Record<string, number> = {};
+for (const q of b.questions) {
+  const unit = b.papers[q.p].unit;
+  perUnit[unit] = (perUnit[unit] ?? 0) + 1;
+  for (const x of q.parts) {
+    kinds[x.k] = (kinds[x.k] ?? 0) + 1;
+    for (const t of x.t) perTopic.set(t, (perTopic.get(t) ?? 0) + 1);
+  }
+}
+const units = b.units.map((u) => ({ ...u, questions: perUnit[u.code] ?? 0 }));
+const topicUnits = [...new Set(b.topics.map((t) => t.unit))].map((code) => ({
+  code,
+  title: s.units.find((u) => u.code === code)?.title ?? code,
+  groups: b.groups.filter((g) => g.unit === code).map((g) => ({
+    id: g.id, title: g.title,
+    points: b.topics.map((t, i) => ({ t, i })).filter(({ t, i }) => t.group === g.id && t.unit === code && perTopic.has(i))
+      .map(({ t, i }) => ({ id: t.id, short: t.short, text: t.text, n: perTopic.get(i)! })),
+  })).filter((g) => g.points.length),
+})).filter((u) => u.groups.length);
+const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: kinds[k.kind] }));
+---
+<Shell
+  title={`${s.name} question bank`}
+  description={`Search every checked Edexcel IAL ${s.name} past-paper question by unit, year, topic, type and marks, sort them, and print them as PDFs with mark schemes.`}
+  tab={s.id}
+  hue={s.hue}
+>
+  <section class="pp-head" aria-labelledby="bk-h">
+    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
+    <h1 id="bk-h">Question bank</h1>
+    <p class="lede">Search every checked {s.name} question, filter by unit, topic or type, and export as printable PDFs.</p>
+  </section>
+
+  <section class="sec" aria-label="Search the question bank">
+    {b.questions.length === 0 ? (
+      <div class="panel empty-state">
+        <h3>No {s.name} questions yet</h3>
+        <p>The bank fills as {s.name} papers are split into questions and checked.</p>
+      </div>
+    ) : (
+      <QuestionBank client:load subject={s.id} subjectName={s.name} units={units} years={years}
+        kinds={kindChoices} topicUnits={topicUnits} total={b.questions.length} flat />
+    )}
+    <p class="pp-credit">
+      Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}
+      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
+      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Every question is shown with the
+      paper it came from.
+    </p>
+  </section>
+</Shell>

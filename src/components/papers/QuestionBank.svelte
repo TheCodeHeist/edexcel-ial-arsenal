@@ -16,10 +16,18 @@
   interface TopicUnit { code: string; title: string; groups: { id: string; title: string; points: Point[] }[] }
   interface Unit { code: string; badge: string; title: string; level?: string; questions: number }
 
-  let { subject, subjectName, units, years, kinds, topicUnits, total }: {
+  let { subject, subjectName, units, years, kinds, topicUnits, total, flat = false }: {
     subject: string; subjectName: string; units: Unit[]; years: number[];
-    kinds: { kind: PartKind; label: string; n: number }[]; topicUnits: TopicUnit[]; total: number;
+    kinds: { kind: PartKind; label: string; n: number }[]; topicUnits: TopicUnit[]; total: number; flat?: boolean;
   } = $props();
+  const papersBase = $derived(flat ? `/next/${subject}/papers` : `/papers/${subject}`);
+  const topicsBase = $derived(flat ? `/next/${subject}/topics` : `/papers/${subject}/topics`);
+  function openArticle(mq: MockQuestion) {
+    if (!mq.article?.length) return;
+    dispatchEvent(new CustomEvent('arsenal-booklet', {
+      detail: { q: mq.number, pages: mq.article.map((c) => ({ src: url(c), w: c.w, h: c.h })) },
+    }));
+  }
 
   /* ---- the form ---- */
   let fUnits = $state<string[]>([]);
@@ -46,6 +54,13 @@
   let showTopics = $state(false);
   let topicFilter = $state('');
   let showRef = $state(false);
+  let showMore = $state(false);
+  let showQuery = $state(false);
+  const moreCount = $derived(
+    (fLevel ? 1 : 0) + (fFrom || fTo ? 1 : 0) + (fMonths.length && fMonths.length < 3 ? 1 : 0) + (fVariant !== 'any' ? 1 : 0)
+    + (fMarksMin || fMarksMax ? 1 : 0) + (fQMin || fQMax ? 1 : 0) + (fSynoptic ? 1 : 0) + (fSkill ? 1 : 0) + (fHuman ? 1 : 0)
+    + (sortKeys.length ? 1 : 0) + (mode !== 'questions' ? 1 : 0),
+  );
 
   const hasLevels = $derived(new Set(units.map((u) => u.level).filter(Boolean)).size > 1);
   const topicName = $derived(new Map(topicUnits.flatMap((u) => u.groups.flatMap((g) => g.points.map((p) => [p.id, p.short] as const)))));
@@ -107,6 +122,7 @@
   function editAsQuery() {
     advanced = combined();
     clearForm(); sortKeys = [];
+    showQuery = true;
     showRef = true;
   }
 
@@ -223,6 +239,7 @@
     const p = new URLSearchParams(location.search);
     if (!p.has('q')) return;
     advanced = p.get('q') ?? '';
+    if (advanced.trim()) showQuery = true;
     if (p.get('mode') === 'parts') mode = 'parts';
     const per = p.get('per');
     if (per === '10' || per === '50') perPage = perPageWas = per;
@@ -366,7 +383,205 @@
   });
 </script>
 
-<form class="panel bank-form rise" onsubmit={(e) => { e.preventDefault(); search(); }}>
+<form class="panel bank-form" class:rise={!flat} class:bk-flat={flat} onsubmit={(e) => { e.preventDefault(); search(); }}>
+  {#if flat}
+    <div class="bk-top">
+      <label class="search md bk-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <span class="sr-only">Words in the question</span>
+        <input type="search" placeholder="Search words in questions, e.g. terminal velocity…" autocomplete="off" bind:value={fText} />
+      </label>
+      <button type="submit" class="btn primary big" disabled={busy}>{busy ? 'Searching…' : 'Search'}</button>
+    </div>
+
+    <div class="bk-quick">
+      <fieldset>
+        <legend>Units <small>{fUnits.length ? `${fUnits.length} chosen` : 'all'}</small></legend>
+        <div class="chips">
+          {#each units as u (u.code)}
+            <button type="button" class="fchip" aria-pressed={fUnits.includes(u.code)} title={u.title}
+              onclick={() => (fUnits = toggle(fUnits, u.code))}>{u.code} <small>{u.questions}</small></button>
+          {/each}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Question types <small>{fKinds.length ? `${fKinds.length} chosen` : 'any'}</small></legend>
+        <div class="chips">
+          {#each kinds as k (k.kind)}
+            <button type="button" class="fchip" aria-pressed={fKinds.includes(k.kind)} onclick={() => (fKinds = toggle(fKinds, k.kind))}>{k.label} <small>{k.n}</small></button>
+          {/each}
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="bk-toggles">
+      <button type="button" class="btn" aria-expanded={showTopics} onclick={() => (showTopics = !showTopics)}>
+        {showTopics ? 'Hide spec points' : 'Spec points'}
+        {#if fTopics.length}<span class="mk-badge">{fTopics.length}</span>{/if}
+      </button>
+      <button type="button" class="btn" aria-expanded={showMore} onclick={() => (showMore = !showMore)}>
+        {showMore ? 'Hide more filters' : 'More filters'}
+        {#if moreCount > 0}<span class="mk-badge">{moreCount}</span>{/if}
+      </button>
+      <button type="button" class="btn" aria-expanded={showQuery} onclick={() => (showQuery = !showQuery)}>
+        {showQuery ? 'Hide query' : 'Query'}
+        {#if advanced.trim()}<span class="mk-badge">1</span>{/if}
+      </button>
+      {#if formCount || advanced.trim() || sortKeys.length}
+        <button type="button" class="btn" onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</button>
+      {/if}
+      <span class="hint bk-total">{total.toLocaleString('en-GB')} questions</span>
+    </div>
+
+    {#if fTopics.length && !showTopics}
+      <p class="picked bk-picked">
+        {fTopics.slice(0, 4).map((id) => topicName.get(id) ?? id).join(' · ')}{fTopics.length > 4 ? ` +${fTopics.length - 4}` : ''}
+        <button type="button" class="linkish" onclick={() => (fTopics = [])}>Clear</button>
+      </p>
+    {/if}
+
+    {#if showTopics}
+      <div class="bk-drawer">
+        <div class="inline">
+          <input class="textin" type="search" placeholder="Narrow the list: momentum, 4.12 …" bind:value={topicFilter} aria-label="Narrow the spec points"
+            onkeydown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
+          {#if fTopics.length}<button type="button" class="btn" onclick={() => (fTopics = [])}>Clear ({fTopics.length})</button>{/if}
+        </div>
+        <div class="topic-pick">
+          {#each filteredTopicUnits as u (u.code)}
+            <details open={!!topicFilter.trim() || filteredTopicUnits.length === 1}>
+              <summary><b>{u.code}</b> {u.title}</summary>
+              {#each u.groups as g (g.id)}
+                <div class="tgroup">
+                  <h4>{g.id} {g.title}</h4>
+                  <div class="chips">
+                    {#each g.points as p (p.id)}
+                      <button type="button" class="fchip" aria-pressed={fTopics.includes(p.id)} title={`${p.id}: ${p.text}`}
+                        onclick={() => (fTopics = toggle(fTopics, p.id))}>{p.short} <small>{p.n}</small></button>
+                    {/each}
+                  </div>
+                </div>
+              {/each}
+            </details>
+          {:else}
+            <p class="hint">No spec point matches that.</p>
+          {/each}
+        </div>
+      </div>
+    {/if}
+
+    {#if showMore}
+      <div class="bk-drawer">
+        <div class="row cols">
+          <fieldset>
+            <legend>Series</legend>
+            <div class="inline">
+              <label>From <select bind:value={fFrom}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</select></label>
+              <label>to <select bind:value={fTo}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</select></label>
+            </div>
+            <div class="chips">
+              {#each MONTHS as [m, name] (m)}
+                <button type="button" class="fchip" aria-pressed={fMonths.includes(m)} onclick={() => (fMonths = toggle(fMonths, m))}>{name}</button>
+              {/each}
+            </div>
+            <div class="inline">
+              <span class="lbl">Paper</span>
+              <Seg label="Paper" bind:value={fVariant} options={[['any', 'Any'], ['main', 'Main'], ['A', 'A papers']]} />
+            </div>
+            {#if hasLevels}
+              <div class="inline">
+                <span class="lbl">Level</span>
+                <Seg label="Level" bind:value={fLevel} options={[['', 'Any'], ['AS', 'AS'], ['A2', 'A2']]} />
+              </div>
+            {/if}
+          </fieldset>
+
+          <fieldset>
+            <legend>Marks &amp; flags</legend>
+            <div class="inline">
+              <span class="lbl">Part marks</span>
+              <input class="numin" inputmode="numeric" placeholder="min" bind:value={fMarksMin} aria-label="Fewest marks for a part" />
+              <span>to</span>
+              <input class="numin" inputmode="numeric" placeholder="max" bind:value={fMarksMax} aria-label="Most marks for a part" />
+            </div>
+            <div class="inline">
+              <span class="lbl">Question</span>
+              <input class="numin" inputmode="numeric" placeholder="min" bind:value={fQMin} aria-label="Fewest marks for the whole question" />
+              <span>to</span>
+              <input class="numin" inputmode="numeric" placeholder="max" bind:value={fQMax} aria-label="Most marks for the whole question" />
+            </div>
+            <label class="check"><input type="checkbox" bind:checked={fSynoptic} /> Synoptic: tests another unit's spec</label>
+            <label class="check"><input type="checkbox" bind:checked={fSkill} /> Practical skills</label>
+            <label class="check"><input type="checkbox" bind:checked={fHuman} /> Checked by a person</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sort &amp; show</legend>
+            {#each sortKeys as k, i (i)}
+              <div class="inline sortrow">
+                <span class="lbl">{i ? 'then' : 'by'}</span>
+                <select bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</select>
+                {#if k.field !== 'random'}
+                  <button type="button" class="btn" onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</button>
+                {/if}
+                <button type="button" class="btn" aria-label="Remove this sort" onclick={() => (sortKeys = sortKeys.filter((_, j) => j !== i))}>×</button>
+              </div>
+            {/each}
+            {#if sortKeys.length < 3}
+              <button type="button" class="btn" onclick={() => (sortKeys = [...sortKeys, { field: sortKeys.length ? 'marks' : 'date', desc: !sortKeys.length }])}>Add a sort</button>
+            {/if}
+            <Seg label="Show" bind:value={mode} options={[['questions', 'Whole questions'], ['parts', 'Matching parts']]} />
+            <div class="inline"><span class="lbl">Per page</span><Seg label="Per page" bind:value={perPage} onchange={changePer} options={[['10', '10'], ['20', '20'], ['50', '50']]} /></div>
+          </fieldset>
+        </div>
+      </div>
+    {/if}
+
+    {#if showQuery}
+      <fieldset class="bk-drawer">
+        <legend>Query <small>combined with any filters above · Ctrl+Enter searches</small></legend>
+        <textarea class="query" class:bad={error?.src !== undefined} rows="2" spellcheck="false" bind:value={advanced} onkeydown={onKey}
+          placeholder={'e.g. kind = calc and marks >= 4 and year >= 2021 order by marks desc'} aria-label="Query"></textarea>
+        {#if error?.src !== undefined}
+          <div class="qerr" role="alert">
+            <pre aria-hidden="true">{error.src}{'\n'}{' '.repeat(Math.min(error.pos ?? 0, error.src.length))}^</pre>
+            <p>{error.msg}</p>
+          </div>
+        {/if}
+        <div class="inline">
+          <button type="button" class="linkish" aria-expanded={showRef} onclick={() => (showRef = !showRef)}>{showRef ? 'Hide' : 'Show'} the query language</button>
+          {#if formQuery}<button type="button" class="linkish" onclick={editAsQuery}>Turn the filters into a query</button>{/if}
+        </div>
+        {#if showRef}
+          <div class="ref">
+            <p>Conditions are joined with <code>and</code>, <code>or</code>, <code>not</code> and brackets (a space means
+              <code>and</code>). Compare with <code>=</code> (or <code>:</code>), <code>!=</code>, <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code>
+              <code>&gt;=</code>, <code>~</code> (contains, or <code>/regex/</code>), <code>in (a, b)</code>,
+              <code>between 2 and 5</code> or <code>2..5</code>. Sort with <code>order by year desc, marks</code>.</p>
+            <p class="eg">Try:
+              {#each EXAMPLES as ex}<button type="button" class="chip" onclick={() => (advanced = ex)}>{ex}</button>{/each}
+            </p>
+            <table>
+              <thead><tr><th>Field</th><th>What it is</th><th>Example</th></tr></thead>
+              <tbody>
+                {#each FIELDS.filter((f) => f.name !== 'random') as f (f.name)}
+                  <tr>
+                    <td><code>{f.name}</code>{#if f.aliases}<small> {f.aliases.join(', ')}</small>{/if}{#if f.sort}<small class="sortable" title="can be sorted by"> ↕</small>{/if}</td>
+                    <td>{f.help}{f.kind === 'bool' ? ' (on its own)' : f.kind === 'set' || f.kind === 'topic' ? ' (any of them)' : ''}</td>
+                    <td>{#if f.eg}<code>{f.eg}</code>{/if}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        {/if}
+      </fieldset>
+    {/if}
+
+    {#if error && error.src === undefined}<p class="err" role="alert">{error.msg}</p>{/if}
+    {#if formQuery}<p class="asq">As a query: <code>{formQuery}{orderQuery}</code></p>{/if}
+  {:else}
   <div class="row">
     <fieldset>
       <legend>Units <small>{fUnits.length ? `${fUnits.length} chosen` : 'all'}</small></legend>
@@ -544,6 +759,7 @@
     {#if error && error.src === undefined}<p class="err" role="alert">{error.msg}</p>{/if}
   </div>
   {#if formQuery}<p class="asq">As a query: <code>{formQuery}{orderQuery}</code></p>{/if}
+  {/if}
 </form>
 
 <div id="bank-results" class="bank-results">
@@ -579,16 +795,25 @@
         {@const x = info(s.hit)}
         <li class="qcard panel">
           <div class="qhead">
-            <h3><a href={`/papers/${subject}/${x.slug}/#q${x.q.n}`}>{x.paper.source} · Q{ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}</a></h3>
+            <h3><a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>{x.paper.source} · Q{ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}</a></h3>
             <span class="marks">{ranMode === 'parts' ? `${x.marks} mark${x.marks === 1 ? '' : 's'}` : `${x.q.m} mark${x.q.m === 1 ? '' : 's'}`}</span>
             <span class="kinds">{#each x.kinds as k}<span class="chip">{KIND_LABEL[k] ?? k}</span>{/each}</span>
           </div>
           {#if !s.mq}
-            <p class="pending">This question's pictures couldn't be found. <a href={`/papers/${subject}/${x.slug}/#q${x.q.n}`}>Open the paper</a>.</p>
+            <p class="pending">This question's pictures couldn't be found. <a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>Open the paper</a>.</p>
           {:else}
             {@const mq = s.mq}
             {#if mq.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {mq.note}</span></p>{/if}
-            {#if mq.article}<ArticlePanel pages={mq.article} number={mq.number} />{/if}
+            {#if mq.article}
+              {#if flat}
+                <div class="pq-article">
+                  <span>Question {mq.number} is based on the pre-released scientific article ({mq.article.length} pages).</span>
+                  <button type="button" class="btn" onclick={() => openArticle(mq)}>Open article</button>
+                </div>
+              {:else}
+                <ArticlePanel pages={mq.article} number={mq.number} />
+              {/if}
+            {/if}
             {#each mq.stem as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
             {#if ranMode === 'parts'}
               {@const p = mq.parts[s.hit.parts[0]]}
@@ -609,7 +834,7 @@
             {/if}
             {#if x.topics.length}
               <div class="topics">
-                {#each x.topics as t (t.id)}<a class="chip" href={`/papers/${subject}/topics/${t.id}/`} title={t.text}>{t.short}</a>{/each}
+                {#each x.topics as t (t.id)}<a class="chip" href={`${topicsBase}/${encodeURIComponent(t.id)}/`} title={t.text}>{t.short}</a>{/each}
               </div>
             {/if}
             {#if !mq.parts.some((p) => p.ms.length || p.answer) && !mq.msNotes?.length}

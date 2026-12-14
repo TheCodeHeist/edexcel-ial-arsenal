@@ -54,7 +54,7 @@ for (const x of items) kindCounts[x.part.kind] = (kindCounts[x.part.kind] ?? 0) 
 const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
 /* The lead-in a part needs: its question's opening (if the part isn't the whole question) and its own intro. */
 const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])];
-const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${quote(point.id)}`, mode: 'parts' })}`;
+const printUrl = `/next/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${quote(point.id)}`, mode: 'parts' })}`;
 
 const treeParts: TreeTopicPart[] = items.map((x, idx) => ({
   n: idx + 1,

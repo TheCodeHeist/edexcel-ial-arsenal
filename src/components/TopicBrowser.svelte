@@ -124,7 +124,7 @@
 
 <div class="tp-bar">
   <SearchInput bind:value={q} bind:input={searchEl} placeholder="Find a topic, code or keyword…" label="Find a topic across all units" />
-  <a class="tp-print" href={`/papers/${subject}/bank/`} title="Pick spec points in the question bank and download them with their mark scheme as PDFs">
+  <a class="tp-print" href={`/next/${subject}/bank/`} title="Pick spec points in the question bank and download them with their mark scheme as PDFs">
     Print a topical PDF <span aria-hidden="true">→</span>
   </a>
 </div>
