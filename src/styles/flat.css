@@ -550,6 +550,18 @@
 .flat .mock-jump{position:static;margin-bottom:14px}
 @media (max-width:740px){ .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:1180px){ :root[data-booklet-docked] .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- question bank (/next/<subject>/bank/) ---------- */
+.flat .bk-flat{gap:16px}
+.flat .bk-top{display:flex;gap:10px;align-items:center}
+.flat .bk-search{flex:1 1 auto;min-width:0;height:44px}
+.flat .bk-top .btn.big{--ctl:44px;padding:0 22px;flex:none}
+.flat .bk-quick{display:grid;gap:14px}
+.flat .bk-toggles{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:14px;border-top:1px solid var(--hair)}
+.flat .bk-total{margin-left:auto;font:600 11.5px/1 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.flat .bk-picked{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.flat .bk-drawer{padding-top:14px;border-top:1px solid var(--hair);display:grid;gap:12px}
+.flat .bank-results{scroll-margin-top:72px}
 @media print{
   .flat{padding:0;background:#fff}
   .flat :is(.frame,.bloom,.bar,.contrib-banner,.app-tabbar,.foot,.pq-acts,.pp-back,.type-filter){display:none !important}
@@ -716,6 +728,9 @@
 :root[data-surface="phone"] .flat .pq-which b{font-size:13.5px}
 :root[data-surface="phone"] .flat .mk-row{grid-template-columns:minmax(0,1fr)}
 :root[data-surface="phone"] .flat .mock-bar{top:54px;margin-inline:-18px;padding-inline:14px}
+:root[data-surface="phone"] .flat .bk-top{flex-direction:column;align-items:stretch}
+:root[data-surface="phone"] .flat .bk-top .btn.big{width:100%;justify-content:center}
+:root[data-surface="phone"] .flat .bk-total{margin-left:0;width:100%}
 :root[data-surface="phone"] .flat .card p{-webkit-line-clamp:2;line-clamp:2}
 :root[data-surface="phone"] .flat .s-head{gap:22px;padding-top:20px}
 :root[data-surface="phone"] .flat .s-glyph{width:48px;height:48px;font-size:21px;margin-bottom:18px}
