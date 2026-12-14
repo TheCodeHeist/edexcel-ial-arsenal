@@ -26,14 +26,14 @@ const all = papersFor(s.id).length;
 const perUnit = Object.fromEntries(units.map((u) => [u.code, papersForUnit(s.id, u.code).length]));
 
 // Everything the past-paper library does for this subject, most used first. Icons are 24px line drawings.
-// Papers and topics open the redesigned views; the rest open the live pages until they move too.
+// Papers, topics and mocks open the redesigned views; the rest open the live pages until they move too.
 const P = `/papers/${s.id}`;
 const study = [
   { href: `/next/${s.id}/papers/`, name: 'Past papers', hint: 'Every paper, question by question, with mark schemes', n: all,
     icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>' },
   { href: `/next/${s.id}/topics/`, name: 'Practice by topic', hint: 'Questions sorted by spec point',
     icon: '<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/>' },
-  { href: `${P}/mock/`, name: 'Mock paper', hint: 'Real questions, your units, a timer',
+  { href: `/next/${s.id}/mock/`, name: 'Mock paper', hint: 'Real questions, your units, a timer',
     icon: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>' },
   { href: `${P}/bank/`, name: 'Question bank', hint: 'Search, filter and print questions',
     icon: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>' },

@@ -1,0 +1,62 @@
+---
+/* The redesigned Mock paper page (flat shell), at the hidden /next/<subject>/mock/ until it replaces
+   /papers/<subject>/mock/. Cuts the status bar, three redundant nav buttons, and heavy setup card grid:
+   units use the same pill carousel as the paper and topic browsers, length and answer mode sit side by side,
+   optional type/topic filters stay tucked away until needed, and the source credit sits as one quiet line.
+   The question pool JSON is shared with the live mock page (/papers/<subject>/mock/<unit>.json). */
+import Shell from '../../../../layouts/Shell.astro';
+import '../../../../styles/papers.css';
+import MockPaper from '../../../../components/papers/MockPaper.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { topicList } from '../../../../lib/papers/registry';
+import { pool } from '../../../../lib/papers/mockPool';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+const list = topicList(s.id);
+
+const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x.p.questions.length > 0).map(({ u, p }) => {
+  const present = new Map<string, number>();
+  for (const q of p.questions) for (const t of new Set(q.parts.flatMap((x) => x.topics))) present.set(t, (present.get(t) ?? 0) + 1);
+  const groups = (list?.units ?? []).flatMap((tu) => tu.groups.map((g) => ({
+    title: `${g.id} ${g.title}`, unit: tu.code,
+    points: g.points.filter((pt) => present.has(pt.id)).map((pt) => ({ id: pt.id, short: pt.short, text: pt.text, n: present.get(pt.id)! })),
+  }))).filter((g) => g.points.length > 0)
+    .sort((a, b) => Number(b.unit === u.code) - Number(a.unit === u.code));
+  const kinds: Record<string, number> = {};
+  for (const q of p.questions) for (const k of new Set(q.parts.map((x) => x.kind))) kinds[k] = (kinds[k] ?? 0) + 1;
+  return { code: u.code, badge: u.badge, title: u.title, questions: p.questions.length, paperMarks: p.paperMarks,
+           minutesPerMark: p.minutesPerMark, mcqShare: p.mcqShare, groups, kinds };
+});
+---
+<Shell
+  title={`${s.name} mock paper`}
+  description={`Make an Edexcel IAL ${s.name} mock paper from real past-paper questions, by unit and topic, with a timer and mark schemes.`}
+  tab={s.id}
+  hue={s.hue}
+>
+  <section class="pp-head" aria-labelledby="mk-h">
+    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
+    <h1 id="mk-h">Mock paper</h1>
+    <p class="lede">Real past-paper questions, picked to the length you want, with a timer and mark schemes.</p>
+  </section>
+
+  <section class="sec" aria-label="Mock paper setup and exam">
+    {units.length === 0 ? (
+      <div class="panel empty-state">
+        <h3>No {s.name} mocks yet</h3>
+        <p>Mocks can be made once {s.name} papers have been split into questions and checked.</p>
+      </div>
+    ) : (
+      <MockPaper client:load subject={s.id} subjectName={s.name} units={units} flat />
+    )}
+    <p class="pp-credit">
+      Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}
+      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
+      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Each question's paper is named
+      with its mark scheme.
+    </p>
+  </section>
+</Shell>
