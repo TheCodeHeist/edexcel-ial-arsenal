@@ -35,8 +35,13 @@ function apply() {
 }
 
 function load() {
-  const p = store.get<string>('palette', 'catppuccin');
-  state.palette = (p in PALETTES ? p : 'catppuccin') as PaletteId;
+  const saved = store.get<string | null>('palette', null);
+  if (saved && saved in PALETTES) {
+    state.palette = saved as PaletteId;
+  } else {
+    const moreContrast = typeof matchMedia !== 'undefined' && matchMedia('(prefers-contrast: more)').matches;
+    state.palette = moreContrast ? 'hc' : 'catppuccin';
+  }
   const m = store.get<string>('mode', 'auto');
   state.mode = m === 'light' || m === 'dark' ? m : 'auto';
 }

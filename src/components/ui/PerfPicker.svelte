@@ -1,18 +1,26 @@
 <script lang="ts">
-  /* Settings popover: palette circles + display & performance controls. Shared by the hub and every simulation. */
-  import { onMount } from 'svelte';
+  /* Settings popover: Theme (incl. High Contrast), Accessibility, Performance & Layout controls.
+     Shared by the hub and every simulation. Reachable by keyboard and from Ctrl+K. */
+  import { onMount, tick } from 'svelte';
   import { PALETTES, type PaletteId } from '../../data/palettes';
   import { initTheme, onTheme, getTheme, setTheme, type ThemeState, type Mode } from '../../lib/theme';
-  import { initPerf, onPerf, getPerf, setPerf, setPreset, resetPerf, type PerfState, type ResScale, type FpsCap, type TextScale } from '../../lib/perf';
+  import { initPerf, onPerf, getPerf, setPerf, setPreset, resetPerf, type PerfState, type ResScale, type FpsCap } from '../../lib/perf';
   import { initSurface, onSurface, getSurface, setSurfacePref, type SurfaceState, type SurfacePref } from '../../lib/surface';
+  import {
+    initA11y, onA11y, getA11y, setA11y, resetA11y, hasCustomA11y, TEXT_SIZES, announce, focusTrap,
+    type A11ySettings, type FontPref, type SpacingPref,
+  } from '../../lib/a11y';
   import { indicator } from '../../lib/motion';
   import ProgressModal from './ProgressModal.svelte';
+  import KeyboardHelp from './KeyboardHelp.svelte';
 
   let t = $state<ThemeState | null>(null);
   let p = $state<PerfState | null>(null);
   let sf = $state<SurfaceState | null>(null);
+  let a = $state<A11ySettings | null>(null);
   let open = $state(false);
   let host: HTMLElement;
+  let a11yHeading = $state<HTMLElement>();
 
   const ids = Object.keys(PALETTES) as PaletteId[];
 
@@ -33,16 +41,20 @@
     [30, '30 fps'],
   ];
 
-  const TEXT_OPTS: [TextScale, string][] = [
-    ['compact', 'Small'],
-    ['default', 'Normal'],
-    ['large', 'Large'],
-  ];
-
   const MODE_OPTS: [Mode, string][] = [
     ['auto', 'Auto'],
     ['light', 'Light'],
     ['dark', 'Dark'],
+  ];
+
+  const FONT_OPTS: [FontPref, string][] = [
+    ['default', 'Default'],
+    ['dyslexia', 'Dyslexia'],
+  ];
+
+  const SPACING_OPTS: [SpacingPref, string][] = [
+    ['default', 'Normal'],
+    ['relaxed', 'Relaxed'],
   ];
 
   const SURFACE_OPTS: [SurfacePref, string][] = [
@@ -52,8 +64,10 @@
   ];
 
   const active = $derived(
-    (p ? p.preset !== 'full' || p.showFps || p.textScale !== 'default' : false) ||
-    (sf ? sf.pref !== 'auto' : false)
+    (p ? p.preset !== 'full' || p.showFps : false) ||
+    (sf ? sf.pref !== 'auto' : false) ||
+    (a ? hasCustomA11y(a) : false) ||
+    (t ? t.palette === 'hc' : false)
   );
   const presetLabel = $derived(
     !p ? '' : p.preset === 'full' ? 'Full' : p.preset === 'balanced' ? 'Balanced' : p.preset === 'eco' ? 'Eco' : 'Custom'
@@ -69,22 +83,46 @@
     if (p) setPerf({ [k]: !p[k] });
   }
 
+  function flipA11y(k: 'colorBlind' | 'readingGuide' | 'readAsText') {
+    if (!a) return;
+    const next = !a[k];
+    setA11y({ [k]: next });
+    const labels: Record<typeof k, string> = {
+      colorBlind: 'Colour-blind mode',
+      readingGuide: 'Reading guide',
+      readAsText: 'Read questions as text',
+    };
+    announce(`${labels[k]} ${next ? 'on' : 'off'}`);
+  }
+
   function resetAll(e: MouseEvent) {
     resetPerf();
+    resetA11y();
     setSurfacePref('auto');
     setTheme({ palette: 'catppuccin', mode: 'auto' }, e);
+    announce('All display, performance and accessibility settings reset to defaults');
+  }
+
+  async function openAtA11y() {
+    open = true;
+    window.dispatchEvent(new CustomEvent('arsenal-pop', { detail: host }));
+    await tick();
+    a11yHeading?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
   onMount(() => {
     initTheme();
     initPerf();
     initSurface();
+    initA11y();
     t = getTheme();
     p = getPerf();
     sf = getSurface();
+    a = getA11y();
     const offT = onTheme((s) => (t = s));
     const offP = onPerf((s) => (p = s));
     const offS = onSurface((s) => (sf = s));
+    const offA = onA11y((s) => (a = s));
     const close = (e: Event) => { if (!host.contains(e.target as Node)) open = false; };
     const otherPop = (e: Event) => { if ((e as CustomEvent).detail !== host) open = false; };
     const onOpenSettings = () => {
@@ -95,14 +133,17 @@
     document.addEventListener('click', close);
     window.addEventListener('arsenal-pop', otherPop);
     window.addEventListener('arsenal-settings', onOpenSettings);
+    window.addEventListener('arsenal-a11y', openAtA11y);
     document.addEventListener('keydown', esc);
     return () => {
       offT();
       offP();
       offS();
+      offA();
       document.removeEventListener('click', close);
       window.removeEventListener('arsenal-pop', otherPop);
       window.removeEventListener('arsenal-settings', onOpenSettings);
+      window.removeEventListener('arsenal-a11y', openAtA11y);
       document.removeEventListener('keydown', esc);
     };
   });
@@ -116,7 +157,7 @@
     aria-haspopup="true"
     aria-expanded={open}
     aria-label={p ? `Settings (${presetLabel})` : 'Settings'}
-    title="Settings & themes"
+    title="Settings, themes & accessibility"
     onclick={toggle}
   >
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -126,10 +167,10 @@
     {#if active}<i class="perf-dot" aria-hidden="true"></i>{/if}
   </button>
 
-  {#if open && p && t}
+  {#if open && p && t && a}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div class="perf-scrim" onclick={() => (open = false)}></div>
-    <div class="perf-pop" role="dialog" aria-label="Settings">
+    <div class="perf-pop" role="dialog" aria-modal="true" aria-label="Settings and accessibility" tabindex="-1" use:focusTrap={() => (open = false)}>
       <div class="tp-h">
         <b>Theme</b>
         <b class="tp-note">{t.name} · {t.variant}</b>
@@ -176,6 +217,87 @@
 
       <div class="pp-sep" aria-hidden="true"></div>
 
+      <div class="tp-h" bind:this={a11yHeading}>
+        <b>Accessibility</b>
+        <b class="tp-note">{a.textSize}%{a.font === 'dyslexia' ? ' · Dyslexia' : ''}{t.palette === 'hc' ? ' · AAA' : ''}</b>
+      </div>
+
+      <div class="pp-group">
+        <span class="pp-lbl">Text size</span>
+        <div class="seg pp-seg pp-seg-xs" role="group" aria-label="Text size percentage" use:indicator>
+          {#each TEXT_SIZES as pct}
+            <button type="button" aria-pressed={a.textSize === pct} onclick={() => setA11y({ textSize: pct })}>{pct}%</button>
+          {/each}
+        </div>
+      </div>
+
+      <div class="pp-group">
+        <span class="pp-lbl">Font</span>
+        <div class="seg pp-seg" role="group" aria-label="Reading font" use:indicator>
+          {#each FONT_OPTS as [val, label]}
+            <button type="button" aria-pressed={a.font === val} onclick={() => setA11y({ font: val })}>{label}</button>
+          {/each}
+        </div>
+      </div>
+
+      <div class="pp-group">
+        <span class="pp-lbl">Spacing</span>
+        <div class="seg pp-seg" role="group" aria-label="Text spacing" use:indicator>
+          {#each SPACING_OPTS as [val, label]}
+            <button type="button" aria-pressed={a.spacing === val} onclick={() => setA11y({ spacing: val })}>{label}</button>
+          {/each}
+        </div>
+      </div>
+
+      <div class="pp-list" style="margin-top:8px">
+        <button type="button" class="pp-row" role="switch" aria-checked={p.reducedMotion} onclick={() => flip('reducedMotion')}>
+          <span class="pp-txt">
+            <span class="nm">Reduce motion</span>
+            <span class="vn">{p.reducedMotion ? 'Stops animations, spin & transitions' : 'Smooth animations (follows OS)'}</span>
+          </span>
+          <span class="sw-track" aria-hidden="true"><i></i></span>
+        </button>
+
+        <button type="button" class="pp-row" role="switch" aria-checked={!p.glass} onclick={() => flip('glass')}>
+          <span class="pp-txt">
+            <span class="nm">Reduce transparency</span>
+            <span class="vn">{!p.glass ? 'Solid panels · no blur' : 'Translucent glass surfaces'}</span>
+          </span>
+          <span class="sw-track" aria-hidden="true"><i></i></span>
+        </button>
+
+        <button type="button" class="pp-row" role="switch" aria-checked={a.colorBlind} onclick={() => flipA11y('colorBlind')}>
+          <span class="pp-txt">
+            <span class="nm">Colour-blind mode</span>
+            <span class="vn">{a.colorBlind ? 'Blue & orange right/wrong + Okabe–Ito charts' : 'Standard palette colours'}</span>
+          </span>
+          <span class="sw-track" aria-hidden="true"><i></i></span>
+        </button>
+
+        <button type="button" class="pp-row" role="switch" aria-checked={a.readingGuide} onclick={() => flipA11y('readingGuide')}>
+          <span class="pp-txt">
+            <span class="nm">Reading guide</span>
+            <span class="vn">{a.readingGuide ? 'Horizontal ruler follows pointer & focus' : 'Off'}</span>
+          </span>
+          <span class="sw-track" aria-hidden="true"><i></i></span>
+        </button>
+
+        <button type="button" class="pp-row" role="switch" aria-checked={a.readAsText} onclick={() => flipA11y('readAsText')}>
+          <span class="pp-txt">
+            <span class="nm">Read questions as text</span>
+            <span class="vn">{a.readAsText ? 'Shows extracted text under paper crops' : 'Show printed paper crops only'}</span>
+          </span>
+          <span class="sw-track" aria-hidden="true"><i></i></span>
+        </button>
+      </div>
+
+      <div class="pp-a11y-links">
+        <button type="button" class="pp-reset" onclick={() => { open = false; window.dispatchEvent(new CustomEvent('arsenal-shortcuts')); }}>Keyboard shortcuts (?)</button>
+        <a class="pp-reset" href="/accessibility/">Accessibility statement</a>
+      </div>
+
+      <div class="pp-sep" aria-hidden="true"></div>
+
       <div class="tp-h">
         <b>Performance</b>
         <b class="tp-note">{presetLabel}{p.autoTuned ? ' · Auto' : ''}</b>
@@ -194,14 +316,6 @@
       </div>
 
       <div class="pp-list">
-        <button type="button" class="pp-row" role="switch" aria-checked={p.glass} onclick={() => flip('glass')}>
-          <span class="pp-txt">
-            <span class="nm">Liquid glass</span>
-            <span class="vn">{p.glass ? 'Translucent blur surfaces' : 'Flat solid UI · faster GPU'}</span>
-          </span>
-          <span class="sw-track" aria-hidden="true"><i></i></span>
-        </button>
-
         <button type="button" class="pp-row" role="switch" aria-checked={p.aurora} onclick={() => flip('aurora')}>
           <span class="pp-txt">
             <span class="nm">Aurora glow</span>
@@ -214,14 +328,6 @@
           <span class="pp-txt">
             <span class="nm">3D bloom</span>
             <span class="vn">{p.bloom ? 'Post-processing glow pass' : 'Direct render · lighter 3D'}</span>
-          </span>
-          <span class="sw-track" aria-hidden="true"><i></i></span>
-        </button>
-
-        <button type="button" class="pp-row" role="switch" aria-checked={p.reducedMotion} onclick={() => flip('reducedMotion')}>
-          <span class="pp-txt">
-            <span class="nm">Reduced motion</span>
-            <span class="vn">{p.reducedMotion ? 'Snappy UI · no spin or glint' : 'Smooth spring animations'}</span>
           </span>
           <span class="sw-track" aria-hidden="true"><i></i></span>
         </button>
@@ -253,15 +359,6 @@
         </div>
       </div>
 
-      <div class="pp-group">
-        <span class="pp-lbl">Text size</span>
-        <div class="seg pp-seg" role="group" aria-label="Text size" use:indicator>
-          {#each TEXT_OPTS as [val, label]}
-            <button type="button" aria-pressed={p.textScale === val} onclick={() => setPerf({ textScale: val })}>{label}</button>
-          {/each}
-        </div>
-      </div>
-
       {#if sf}
         <div class="pp-group">
           <span class="pp-lbl">Layout</span>
@@ -285,3 +382,4 @@
 </div>
 
 <ProgressModal />
+<KeyboardHelp />

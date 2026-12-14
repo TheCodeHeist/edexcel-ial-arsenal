@@ -31,7 +31,7 @@
 .k.fixed,.k.found{border-color:var(--good);background:color-mix(in srgb,var(--good) 20%,transparent)}
 .k.pivot,.k.mid{border-color:var(--amph);background:color-mix(in srgb,var(--amph) 25%,transparent)}
 .k.gone,.k.del{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--ink) 18%,transparent) 0 3px,transparent 3px 6px)}
-.k.tree,.k.crit{border-color:var(--good);background:var(--good)} .k.rej{border-color:var(--redox);border-style:dashed}
+.k.tree,.k.crit{border-color:var(--good);background:var(--good)} .k.rej{border-color:var(--bad);border-style:dashed}
 .k.focus{border-color:var(--accent);background:var(--accent)} .k.odd{border-color:var(--redox);border-radius:50%}
 .k.repeat{border-color:var(--ligand);background:var(--ligand)} .k.circ{border-color:var(--accent);border-radius:50%}
 .k.dummy{border-style:dashed} .k.float{border-style:dashed;border-color:var(--muted)} .k.must{border-color:var(--accent);background:var(--accent)}

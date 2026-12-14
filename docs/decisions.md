@@ -46,7 +46,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
   as maths. **Kernel gets the answer as the preview showed it** (LaTeX), with the raw typing underneath, because
   that is what the student saw and kept. The visual equation editor opens as a popover from the Type box and puts
   `$...$` into the text. It is not a third mode beside Type and Write.
-- **Accessibility and motion:** every animation must stop under the Eco preset and under Reduced Motion.
+- **Accessibility and motion:** every animation must stop under the Eco preset and under Reduced Motion. All eight palettes meet WCAG 2.1 AA (4.5:1) on both `--bg` and `--surf`, and the High Contrast palette (`hc`) meets WCAG AAA (7:1). Accessibility preferences (`arsenal-a11y`) default to OS signals (`prefers-contrast: more`, `prefers-reduced-motion: reduce`, `prefers-reduced-transparency: reduce`) and are restored before first paint in `boot-site.js` / `boot-sim.js`. Colour-blind mode overrides `--good`/`--bad` and `--ch1`–`--ch8` with an Okabe–Ito palette and pairs right/wrong states with ✓/✕ markers. `scripts/a11y-check.mjs` enforces palette contrast and runs `axe-core` on key built pages during `pnpm run build`.
 - **The sidebar layout for Kernel was rejected** ("awful"); it's a floating messenger-style window. Kernel never
   answers a lab's quiz or predict questions unless asked directly.
 - **Students' own AI subscriptions are reached by copying the question, never by API or a new tab.** Claude,

@@ -6,9 +6,9 @@
 
 :root{
   /* first-paint default (Catppuccin Latte); the palette rules take over as soon as data-palette is set */
-  --bg:#eff1f5; --surf:#ffffff; --ink:#4c4f69; --muted:#6c6f85; --line:#ccd0da;
-  --accent:#1e66f5; --accent-ink:#ffffff;
-  --redox:#d20f39; --ligand:#8839ef; --acidbase:#40a02b; --amph:#df8e1d; --cond:#ea76cb;
+  --bg:#eff1f5; --surf:#ffffff; --ink:#4c4f69; --muted:#696b81; --line:#ccd0da;
+  --accent:#145ff5; --accent-ink:#ffffff;
+  --redox:#d20f39; --ligand:#8839ef; --acidbase:#317a21; --amph:#df8e1d; --cond:#ea76cb;
   --b1:#7287fd; --b2:#ea76cb; --b3:#179299;
   --hl:rgba(255,255,255,.75); --shadow:rgba(76,79,105,.14); --sheen:rgba(255,255,255,.55);
   --f-display:'PT Serif',Georgia,'Times New Roman',serif;

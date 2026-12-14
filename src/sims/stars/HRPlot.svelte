@@ -163,6 +163,33 @@
   <text class="axl" transform="translate({compact ? 12 : 14} {(MT + h - MB) / 2}) rotate(-90)">luminosity / L☉</text>
 </svg>
 
+{#if stars.length > 0 || now}
+  <div class="sr-only">
+    {#if now}
+      <p>Current plotted star: surface temperature {Math.round(now.T)} K, luminosity {short(now.L)} solar luminosities{nowNote ? `, ${nowNote}` : ''}.</p>
+    {/if}
+    {#if stars.length > 0}
+      <table>
+        <caption>{label} — plotted stars</caption>
+        <thead>
+          <tr><th scope="col">Star</th><th scope="col">Group</th><th scope="col">Temperature (K)</th><th scope="col">Luminosity (L☉)</th><th scope="col">Radius (R☉)</th></tr>
+        </thead>
+        <tbody>
+          {#each stars as d (d.id)}
+            <tr>
+              <th scope="row">{d.label ?? d.id}</th>
+              <td>{d.group ?? '—'}</td>
+              <td>{Math.round(d.T)}</td>
+              <td>{short(d.L)}</td>
+              <td>{short(d.R)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {/if}
+  </div>
+{/if}
+
 <style>
   .hr{width:100%;height:auto;display:block;font-family:var(--f-mono);overflow:visible}
   .sky{stroke:var(--rim)}

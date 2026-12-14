@@ -142,6 +142,18 @@ A few house rules:
   credited on every paper.
 - Keep everything client-side. The site never holds anyone's keys or runs a server of its own.
 
+### Accessibility checks
+
+`pnpm run build` runs `scripts/a11y-check.mjs` automatically after the Astro build. It checks:
+
+1. **Palette contrast:** every palette in `src/styles/palettes.css` passes WCAG 2.1 AA (4.5:1) on both `--bg` and `--surf`, and the High Contrast palette passes WCAG AAA (7:1).
+2. **Automated axe-core audit:** key built pages (home, subject hub, a lab, past papers hub/mock builder, a past paper, and `/accessibility/`) pass with zero serious or critical violations.
+
+When adding a new page, palette or lab, also check by hand:
+- **Keyboard only:** every control is reachable with `Tab`, focus rings are visible, modals trap focus cleanly and close on `Esc`, and 3D views support arrow keys, `+`/`−` and `R`.
+- **Zoom & reflow:** 200% browser zoom and 150% text size do not clip controls or force horizontal scrolling.
+- **Colour & screen readers:** never rely on colour alone (pair with text, icons or patterns), provide `alt` text or a data table for charts and crops, and announce dynamic lab results in an `aria-live` status region.
+
 ### Using an AI agent
 
 Agents are welcome here (the project itself is built with them). [AGENTS.md](AGENTS.md) holds the rules they need:

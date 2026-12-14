@@ -84,8 +84,12 @@ function load() {
   const saved = store.get<Partial<PerfSettings> | null>('perf', null);
   if (!saved || typeof saved !== 'object') {
     const low = isLowEndDevice();
+    const osReduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const osReduceTransparency = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-transparency: reduce)').matches;
     autoTuned = low;
     Object.assign(state, DEFAULTS, low ? PRESETS.balanced : PRESETS.full);
+    if (osReduceMotion) state.reducedMotion = true;
+    if (osReduceTransparency) state.glass = false;
     return;
   }
   autoTuned = false;

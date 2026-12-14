@@ -7,6 +7,7 @@
   import { PAPER_SUBJECTS } from '../../data/paperSubjects';
   import { getPerf, setPerf, setPreset } from '../../lib/perf';
   import { getTheme, setTheme } from '../../lib/theme';
+  import { getA11y, setA11y, focusTrap } from '../../lib/a11y';
 
   interface CmdItem {
     id: string;
@@ -142,6 +143,54 @@
       run: () => setPerf({ glass: !getPerf().glass }),
     },
     {
+      id: 'act-a11y',
+      title: 'Open Accessibility Settings',
+      sub: 'High contrast, text size, dyslexia font, reading guide & more',
+      tag: 'Action',
+      keywords: 'accessibility a11y high contrast dyslexia font spacing text size colour blind colorblind reading guide screen reader',
+      run: () => setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-a11y')), 0),
+    },
+    {
+      id: 'act-hc',
+      title: 'Toggle High Contrast Theme (WCAG AAA)',
+      sub: 'Switch between High Contrast and Catppuccin',
+      tag: 'Action',
+      keywords: 'high contrast aaa theme palette accessibility low vision',
+      run: () => setTheme({ palette: getTheme().palette === 'hc' ? 'catppuccin' : 'hc' }),
+    },
+    {
+      id: 'act-cb',
+      title: 'Toggle Colour-Blind Mode',
+      sub: 'Blue & orange right/wrong + Okabe–Ito chart series',
+      tag: 'Action',
+      keywords: 'colour blind colorblind deuteranopia protanopia okabe ito accessibility',
+      run: () => setA11y({ colorBlind: !getA11y().colorBlind }),
+    },
+    {
+      id: 'act-guide',
+      title: 'Toggle Reading Guide Ruler',
+      sub: 'Horizontal reading band that follows pointer and keyboard focus',
+      tag: 'Action',
+      keywords: 'reading guide ruler dyslexia focus line accessibility',
+      run: () => setA11y({ readingGuide: !getA11y().readingGuide }),
+    },
+    {
+      id: 'act-shortcuts',
+      title: 'Keyboard Shortcuts Help (?)',
+      sub: 'View navigation and lab keyboard controls',
+      tag: 'Action',
+      keywords: 'keyboard shortcuts help keys navigation accessibility',
+      run: () => window.dispatchEvent(new CustomEvent('arsenal-shortcuts')),
+    },
+    {
+      id: 'act-a11y-page',
+      title: 'Accessibility Statement',
+      sub: 'What is supported, known gaps, and how to report an issue',
+      tag: 'Hub',
+      keywords: 'accessibility statement wcag screen reader keyboard report',
+      href: '/accessibility/',
+    },
+    {
       id: 'act-mode',
       title: 'Toggle Light / Dark Mode',
       sub: 'Flip between light and dark theme',
@@ -227,7 +276,7 @@
 
 {#if open}
   <div class="modal-bg" role="presentation" onclick={close}>
-    <div class="modal-box glass cmd-modal" role="dialog" aria-modal="true" aria-label="Quick search" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && close()}>
+    <div class="modal-box glass cmd-modal" role="dialog" aria-modal="true" aria-label="Quick search" tabindex="-1" use:focusTrap={close} onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && close()}>
       <div class="cmd-in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />

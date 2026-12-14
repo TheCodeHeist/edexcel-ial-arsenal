@@ -43,6 +43,17 @@
     el.addEventListener('webglcontextrestored', restart);
     return { destroy() { el.removeEventListener('webglcontextlost', onLost); el.removeEventListener('webglcontextrestored', restart); } };
   }
+  function onCanvasKey(e: KeyboardEvent) {
+    if (!scene) return;
+    const step = e.shiftKey ? 0.28 : 0.14;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); scene.rotateBy(step, 0); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); scene.rotateBy(-step, 0); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); scene.rotateBy(0, -step); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); scene.rotateBy(0, step); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); scene.zoomBy(0.8); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); scene.zoomBy(1.25); }
+    else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); scene.resetView(); }
+  }
   $effect(() => { void gen; if (canvas && Ctor && !scene && !lost) build(); });
   $effect(() => { scene?.set($state.snapshot(look) as L); });
   $effect(() => { if (scene) scene.autoRotate = spin; });
@@ -50,7 +61,7 @@
 
 <div class="space">
   {#key gen}
-    <canvas bind:this={canvas} use:watchLoss aria-label={label}></canvas>
+    <canvas bind:this={canvas} use:watchLoss tabindex="0" onkeydown={onCanvasKey} aria-label={`${label}. Use arrow keys to rotate, plus and minus to zoom, R to reset.`}></canvas>
   {/key}
   {#if failed}
     <p class="nogl">This view needs WebGL, which this browser has turned off. Everything else on the page still works.</p>

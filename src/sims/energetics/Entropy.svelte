@@ -133,7 +133,7 @@
           {/if}
 
           <!-- Current T marker -->
-          <circle cx={xT(prefs.T)} cy={yG(th.dg)} r="6.5" fill={th.feasible ? 'var(--good)' : 'var(--redox)'} stroke="var(--solid)" stroke-width="2" />
+          <circle cx={xT(prefs.T)} cy={yG(th.dg)} r="6.5" fill={th.feasible ? 'var(--good)' : 'var(--bad)'} stroke="var(--solid)" stroke-width="2" />
         </svg>
       </div>
     </div>
