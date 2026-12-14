@@ -7,6 +7,8 @@
   import Seg from '../ui/Seg.svelte';
   import ArticlePanel from './ArticlePanel.svelte';
   import { CROPS_BASE } from '../../lib/papers/crops';
+  import { carousel } from '../../lib/ui/jumpCarousel';
+  import { mountExplorerDock, type ExplorerDock } from '../../lib/papers/explorerDock';
   import type { MockCrop, MockPool, MockQuestion } from '../../lib/papers/mock';
   import type { Bank, BankText } from '../../lib/papers/bank';
   import { parse, run, sortHits, toParts, quote, FIELDS, QueryError, type Hit, type Node, type SortKey } from '../../lib/papers/query';
@@ -22,6 +24,14 @@
   } = $props();
   const papersBase = $derived(flat ? `/next/${subject}/papers` : `/papers/${subject}`);
   const topicsBase = $derived(flat ? `/next/${subject}/topics` : `/papers/${subject}/topics`);
+  const unitCarousel = (track: HTMLElement) => {
+    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
+    return () => c.destroy();
+  };
+  let cur = $state(0);
+  let exOpen = $state(false);
+  let exTree = $state<HTMLElement>();
+  let dock: ExplorerDock | null = null;
   function openArticle(mq: MockQuestion) {
     if (!mq.article?.length) return;
     dispatchEvent(new CustomEvent('arsenal-booklet', {
@@ -254,7 +264,7 @@
   let shown = $state.raw<{ hit: Hit; mq?: MockQuestion; key: string }[]>([]);
   let pageBusy = $state(false);
 
-  async function showPage() {
+  async function showPage(selectIdx = 0) {
     const b = bank!;
     const slice = hits.slice((page - 1) * per, page * per);
     pageBusy = true;
@@ -265,16 +275,91 @@
         return { hit, mq: qs.get(`${paper.id}#${q.n}`), key: `${hit.qi}.${hit.parts.join('.')}` };
       }));
       shown = out;
+      cur = Math.min(Math.max(0, selectIdx), Math.max(0, out.length - 1));
     } finally {
       pageBusy = false;
     }
   }
 
-  async function go(n: number) {
+  $effect(() => {
+    if (!flat || !searched || !shown.length) {
+      dock?.destroy();
+      dock = null;
+      return;
+    }
+    const d = mountExplorerDock((on) => { if (on) exOpen = false; });
+    dock = d;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && exOpen) exOpen = false; };
+    addEventListener('keydown', onKey);
+    return () => { removeEventListener('keydown', onKey); d.destroy(); if (dock === d) dock = null; };
+  });
+
+  let wasExOpen = false;
+  $effect(() => {
+    if (!flat) return;
+    const open = exOpen;
+    const restore = wasExOpen && !open && !document.documentElement.hasAttribute('data-explorer')
+      && !!document.getElementById('pq-ex')?.contains(document.activeElement);
+    wasExOpen = open;
+    document.documentElement.toggleAttribute('data-ex-open', open);
+    if (restore) document.querySelector<HTMLElement>('.pq-which')?.focus();
+  });
+
+  function openHit(idx: number) {
+    if (idx < 0 || idx >= shown.length) return;
+    cur = idx;
+    exOpen = false;
+    tick().then(() => {
+      const card = document.querySelector<HTMLElement>('.bank-list .qcard.on');
+      if (!card) return;
+      const bar = document.querySelector('.flat .bar')?.getBoundingClientRect().bottom ?? 0;
+      const topBar = document.querySelector<HTMLElement>('.pq-top');
+      const covered = (topBar && topBar.offsetParent ? Math.max(bar, topBar.getBoundingClientRect().bottom) : bar) + 12;
+      const dy = card.getBoundingClientRect().top - covered;
+      if (dy < 0) {
+        const c = document.querySelector<HTMLElement>('.flat .canvas');
+        if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
+      }
+    });
+  }
+
+  async function stepHit(dir: 1 | -1) {
+    if (dir > 0) {
+      if (cur < shown.length - 1) openHit(cur + 1);
+      else if (page < pages && !pageBusy) await go(page + 1, 0);
+    } else {
+      if (cur > 0) openHit(cur - 1);
+      else if (page > 1 && !pageBusy) await go(page - 1, per - 1);
+    }
+  }
+
+  function openBankDropdown(el: HTMLElement) {
+    const bar = el.closest<HTMLElement>('.pq-top');
+    if (bar && !exOpen) {
+      const dy = bar.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top || '0');
+      if (dy > 1) {
+        const c = document.querySelector<HTMLElement>('.flat .canvas');
+        if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
+      }
+      document.documentElement.style.setProperty('--ex-drop', `${Math.round(bar.getBoundingClientRect().bottom + 8)}px`);
+    }
+    exOpen = !exOpen;
+  }
+
+  function bankTreeKeys(e: KeyboardEvent) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const rows = [...(exTree?.querySelectorAll<HTMLButtonElement>('button.qt-row') ?? [])].filter((b) => b.offsetParent);
+    const i = rows.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0) return;
+    e.preventDefault();
+    rows[Math.min(rows.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus();
+  }
+
+  async function go(n: number, selectIdx = 0) {
     if (n < 1 || n > pages || n === page) return;
     page = n;
     writeLink();
-    await showPage();
+    await showPage(selectIdx);
     await tick();
     document.getElementById('bank-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -397,11 +482,23 @@
     <div class="bk-quick">
       <fieldset>
         <legend>Units <small>{fUnits.length ? `${fUnits.length} chosen` : 'all'}</small></legend>
-        <div class="chips">
-          {#each units as u (u.code)}
-            <button type="button" class="fchip" aria-pressed={fUnits.includes(u.code)} title={u.title}
-              onclick={() => (fUnits = toggle(fUnits, u.code))}>{u.code} <small>{u.questions}</small></button>
-          {/each}
+        <div class="car-track unit-track bk-unit-track" {@attach unitCarousel}>
+          <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier units" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <div class="unit-rail car-list" role="group" aria-label="Filter by units">
+            {#each units as u (u.code)}
+              {@const named = u.badge.length > 1}
+              <button type="button" class="u-pill" class:named aria-pressed={fUnits.includes(u.code)} title={`${u.code}: ${u.title}`}
+                onclick={() => (fUnits = toggle(fUnits, u.code))}>
+                {#if named}{u.badge}<span class="sr-only"> ({u.code})</span>{:else}<span class="u-b">{u.badge}</span>{u.code}{/if}
+                <span class="u-n">{u.questions}<span class="sr-only"> questions</span></span>
+              </button>
+            {/each}
+          </div>
+          <button type="button" class="car-arrow" data-dir="1" aria-label="Later units" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
         </div>
       </fieldset>
 
@@ -786,14 +883,79 @@
       {/if}
     </div>
 
-    {#if pages > 1}
+    {#if flat && shown.length}
+      {@const curItem = shown[cur] ?? shown[0]}
+      {@const curInfo = info(curItem.hit)}
+      {@const curSrc = curInfo.paper.source.replace(/ · no mark scheme yet$/, '')}
+      {@const curLabel = `${curSrc} · Q${ranMode === 'parts' ? curInfo.q.parts[curItem.hit.parts[0]].l : curInfo.q.n}`}
+      {@const curMarks = ranMode === 'parts' ? curInfo.marks : curInfo.q.m}
+      {@const absIdx = (page - 1) * per + cur + 1}
+
+      <aside class="pq-ex" id="pq-ex" aria-label="Search results">
+        <div class="pq-ex-head">
+          <div><span class="pq-ex-cap">Results · {hits.length}</span><b>Page {page} of {pages}</b></div>
+          <div class="pq-ex-btns">
+            <button type="button" class="modal-x pq-ex-dock" aria-label="Keep results open beside the page" title="Keep open beside the page" onclick={() => { exOpen = false; dock?.dock(); }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
+            </button>
+            <button type="button" class="modal-x pq-ex-hide" aria-label="Hide results" title="Hide" onclick={() => dock?.hide()}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6" /></svg>
+            </button>
+            <button type="button" class="modal-x pq-ex-x" aria-label="Close" onclick={() => (exOpen = false)}>✕</button>
+          </div>
+        </div>
+        <div class="pq-ex-body">
+          <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+          <ul class="qt" bind:this={exTree} onkeydown={bankTreeKeys} aria-label="Search results">
+            {#each shown as s, idx (s.key)}
+              {@const xi = info(s.hit)}
+              {@const noMs = / · no mark scheme yet$/.test(xi.paper.source)}
+              {@const lbl = `${xi.paper.source.replace(/ · no mark scheme yet$/, '')} · Q${ranMode === 'parts' ? xi.q.parts[s.hit.parts[0]].l : xi.q.n}`}
+              {@const mk = ranMode === 'parts' ? xi.marks : xi.q.m}
+              <li>
+                <button type="button" class="qt-row qt-tp" class:on={cur === idx} aria-current={cur === idx ? 'true' : undefined} onclick={() => openHit(idx)}>
+                  <span class="qt-name">{lbl}</span>
+                  <span class="qt-end">
+                    {#if noMs}<i class="pp-dot" title="No mark scheme yet"><span class="sr-only"> (no mark scheme yet)</span></i>{/if}
+                    <span class="qt-m">{mk}m</span>
+                  </span>
+                </button>
+              </li>
+            {/each}
+          </ul>
+        </div>
+        {#if pages > 1}
+          <div class="mk-ex-foot">
+            <button type="button" class="btn" disabled={page <= 1 || pageBusy} onclick={() => go(page - 1)}>← Prev</button>
+            <span>{page}/{pages}</span>
+            <button type="button" class="btn" disabled={page >= pages || pageBusy} onclick={() => go(page + 1)}>Next →</button>
+          </div>
+        {/if}
+      </aside>
+      <div class="pq-ex-bg" aria-hidden="true" onclick={() => (exOpen = false)}></div>
+
+      <div class="pq-top">
+        <button type="button" class="pq-nb" disabled={absIdx <= 1 || pageBusy} aria-label="Previous result" onclick={() => stepHit(-1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={(e) => openBankDropdown(e.currentTarget)}>
+          <b>{curLabel}</b>
+          <small>{curMarks} mark{curMarks === 1 ? '' : 's'} · {absIdx} of {hits.length}</small>
+          <svg class="pq-caret" class:up={exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+        <button type="button" class="pq-nb" disabled={absIdx >= hits.length || pageBusy} aria-label="Next result" onclick={() => stepHit(1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      </div>
+    {:else if pages > 1}
       {@render pager()}
     {/if}
 
+    <div class:pq-one={flat} class:ready={flat}>
     <ol class="questions bank-list" class:loading={pageBusy}>
-      {#each shown as s (s.key)}
+      {#each shown as s, idx (s.key)}
         {@const x = info(s.hit)}
-        <li class="qcard panel">
+        <li class="qcard panel" class:on={flat && idx === cur}>
           <div class="qhead">
             <h3><a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>{x.paper.source} · Q{ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}</a></h3>
             <span class="marks">{ranMode === 'parts' ? `${x.marks} mark${x.marks === 1 ? '' : 's'}` : `${x.q.m} mark${x.q.m === 1 ? '' : 's'}`}</span>
@@ -860,8 +1022,25 @@
         </li>
       {/each}
     </ol>
+    </div>
 
-    {#if pages > 1}
+    {#if flat && shown.length}
+      {@const absIdx = (page - 1) * per + cur + 1}
+      <nav class="pq-pager" aria-label="Results">
+        {#if absIdx > 1}
+          <button type="button" class="pq-pg prev" disabled={pageBusy} onclick={() => stepHit(-1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+            <span><small>Previous</small>Result {absIdx - 1}</span>
+          </button>
+        {:else}<span></span>{/if}
+        {#if absIdx < hits.length}
+          <button type="button" class="pq-pg next" disabled={pageBusy} onclick={() => stepHit(1)}>
+            <span><small>Next</small>Result {absIdx + 1}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        {/if}
+      </nav>
+    {:else if pages > 1}
       {@render pager()}
     {/if}
   {/if}
