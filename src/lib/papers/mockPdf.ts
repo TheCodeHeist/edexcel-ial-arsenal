@@ -231,10 +231,37 @@ async function fonts(doc: Doc): Promise<Fonts> {
   }
 }
 
-/** The frame, the site in the margins, page numbers and 'Turn over' below the frame. */
+/** A faint diagonal watermark across the middle of a page: the site's name, and its address under it. It is drawn
+    last, over the scans, because a crop is an opaque picture that would hide anything drawn under it; it is light
+    enough that the questions and mark-scheme rows stay easy to read and photocopy. So a printed page that gets
+    passed around (or a PDF reshared on its own) still says where it came from and that it was free. */
+function watermark(p: PDFPage, f: Fonts) {
+  const angle = Math.atan2(A4.h, A4.w);              // corner to corner, bottom-left to top-right
+  const cos = Math.cos(angle), sin = Math.sin(angle);
+  const diag = Math.hypot(A4.w, A4.h);
+  const lines: [string, PDFFont, number][] = [
+    ['Edexcel IAL Arsenal', f.display, 0],
+    [SITE, f.mono, 0],
+  ];
+  lines[0][2] = Math.min(64, (diag * 0.62) / f.display.widthOfTextAtSize(lines[0][0], 1));
+  lines[1][2] = Math.min(lines[0][2] * 0.32, (diag * 0.5) / f.mono.widthOfTextAtSize(lines[1][0], 1));
+  // each line is centred on the page's centre, the name just above the diagonal and the address just below it
+  const offsets = [lines[0][2] * 0.12, -lines[1][2] * 1.5];
+  lines.forEach(([text, font, size], k) => {
+    const half = font.widthOfTextAtSize(text, size) / 2, up = offsets[k];
+    p.drawText(text, {
+      x: A4.w / 2 - half * cos - up * sin,
+      y: A4.h / 2 - half * sin + up * cos,
+      size, font, rotate: lib.radians(angle), color: grey(0.5), opacity: 0.11,
+    });
+  });
+}
+
+/** The frame, the site in the margins, page numbers and 'Turn over' below the frame, and the watermark. */
 function footers(w: Writer, label: string, from: number, turnOver: boolean) {
   const side = `Edexcel IAL Arsenal  ·  free past-paper practice  ·  ${SITE}`;
   w.pages.forEach((p, i) => {
+    watermark(p, w.f);
     p.drawRectangle({ x: FRAME.x0, y: FRAME.bottom, width: FRAME.x1 - FRAME.x0, height: A4.h - FRAME.top - FRAME.bottom,
       borderColor: grey(0.55), borderWidth: 0.7 });
     const sw = w.f.mono.widthOfTextAtSize(side, 6.5);
