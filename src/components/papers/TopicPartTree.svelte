@@ -21,8 +21,17 @@
 
   let { parts }: { parts: TreeTopicPart[] } = $props();
 
-  // phones and tablets: the tree's dropdown is open (for the stylesheet: <html data-ex-open>)
-  $effect(() => { document.documentElement.toggleAttribute('data-ex-open', qnav.exOpen); });
+  // phones and tablets: the tree's dropdown is open (for the stylesheet: <html data-ex-open>);
+  // if closing it hides the focused control inside the dropdown, return focus to the selector bar.
+  let wasExOpen = false;
+  $effect(() => {
+    const open = qnav.exOpen;
+    const restore = wasExOpen && !open && !document.documentElement.hasAttribute('data-explorer')
+      && !!document.getElementById('pq-ex')?.contains(document.activeElement);
+    wasExOpen = open;
+    document.documentElement.toggleAttribute('data-ex-open', open);
+    if (restore) document.querySelector<HTMLElement>('.pq-which')?.focus();
+  });
 
   let tree = $state<HTMLElement>();
   function keys(e: KeyboardEvent) {
