@@ -28,7 +28,7 @@
     text: string;
     /** published past-paper parts tagged with this spec point */
     parts: number;
-    /** true when at least one spec-point resource covers this point */
+    /** true when at least one resource explicitly covers this point */
     covered: boolean;
     suggestUrl: string;
   }
@@ -47,11 +47,13 @@
     suggestUrl: string;
     /** resource ids tagged with the unit code itself (whole-unit guides) */
     whole: string[];
-    /** spec points in this unit with at least one point-level resource */
+    /** spec points in this unit explicitly covered by at least one resource */
     covered: number;
     totalPoints: number;
     /** distinct resources covering this unit or any of its spec points */
     count: number;
+    /** distinct published part counts for multi-point buckets in this unit, keyed by point ids joined with '\0' */
+    bucketParts: Record<string, number>;
     groups: ResourceGroup[];
   }
 </script>
@@ -64,7 +66,7 @@
      practise every covered spec point. */
   import { onMount, tick } from 'svelte';
   import SearchInput from '../ui/SearchInput.svelte';
-  import RecallQuiz from './RecallQuiz.svelte';
+  import ResourceCard from './ResourceCard.svelte';
   import { carousel } from '../../lib/ui/jumpCarousel';
 
   let {
@@ -85,8 +87,6 @@
   let q = $state('');
   let kindFilter = $state<'all' | Resource['type']>('all');
   let gapsOpen = $state(false);
-  let playing = $state<Record<string, boolean>>({});
-  let previewing = $state<Record<string, boolean>>({});
 
   let rail = $state<HTMLDivElement>();
   let searchEl = $state<HTMLInputElement>();
@@ -213,24 +213,32 @@
 
   const topicHref = (id: string) => `/next/${subject}/topics/${encodeURIComponent(id)}/`;
 
+  /* Uses en-dash range notation (1.1–1.12) ONLY when the covered points form a contiguous slice of the group;
+     non-contiguous sets list the actual spec-point IDs so intervening uncovered points are never implied. */
   function rangeLabel(pts: ResourcePoint[], allInGroup: ResourcePoint[]): string {
     if (pts.length === 1) return pts[0].id;
     const i0 = allInGroup.findIndex((p) => p.id === pts[0].id);
     const contiguous = i0 >= 0 && pts.every((p, k) => allInGroup[i0 + k]?.id === p.id);
     if (contiguous) return `${pts[0].id}–${pts[pts.length - 1].id}`;
-    if (pts.length <= 3) return pts.map((p) => p.id).join(', ');
-    return `${pts[0].id}–${pts[pts.length - 1].id}`;
+    if (pts.length <= 4) return pts.map((p) => p.id).join(', ');
+    return `${pts.slice(0, 3).map((p) => p.id).join(', ')} +${pts.length - 3}`;
   }
 
   /* ---- active unit breakdown (deduplicated per topic group) ---- */
+  interface PlacedCard {
+    res: ResourceView;
+    anchor: boolean;
+  }
+
   interface PointBucket {
     key: string;
     points: ResourcePoint[];
-    anchors: string[];
+    anchorSet: Set<string>;
     range: string;
     allOfGroup: boolean;
     totalParts: number;
-    items: ResourceView[];
+    ownItems: PlacedCard[];
+    wholeRefs: ResourceView[];
   }
 
   interface CoveredGroupView {
@@ -245,19 +253,31 @@
     const u = picked;
     if (!u) return null;
 
-    const whole = u.whole.map((id) => resById.get(id)).filter((r): r is ResourceView => !!r && activeIds.has(r.id));
-    const wholeSet = new Set(u.whole);
+    // Track emitted r-<id> and p-<id> fragment targets across the active unit so every HTML id is strictly unique.
+    const resAnchored = new Set<string>();
+    const whole: PlacedCard[] = u.whole
+      .map((id) => resById.get(id))
+      .filter((r): r is ResourceView => !!r && activeIds.has(r.id))
+      .map((res) => {
+        const anchor = !resAnchored.has(res.id);
+        resAnchored.add(res.id);
+        return { res, anchor };
+      });
+    const wholeActiveIds = new Set(whole.map((w) => w.res.id));
+
     const unitPointIds = new Set(u.groups.flatMap((g) => g.points.map((p) => p.id)));
+    // Include resources even if they also carry the unit code, so any explicitly tagged spec points retain their
+    // #p-<id> fragment targets and practice/suggest controls (linking back to the Whole unit card rather than
+    // duplicating the full embed).
     const pointRes = resources.filter(
-      (r) => activeIds.has(r.id) && !wholeSet.has(r.id) && r.points.some((id) => unitPointIds.has(id)),
+      (r) => activeIds.has(r.id) && r.points.some((id) => unitPointIds.has(id)),
     );
 
-    // Track emitted p-<id> anchors across the whole unit so HTML ids stay unique even if a resource spans groups.
     const anchored = new Set<string>();
     const coveredGroups: CoveredGroupView[] = [];
     const gapGroups: { id: string; title: string; points: ResourcePoint[] }[] = [];
 
-    // First reserve anchors for single-point buckets so #p-<id> prefers the dedicated point header when both exist.
+    // Reserve anchors for single-point buckets first so #p-<id> prefers the dedicated point header when both exist.
     const singleTargets = new Set<string>();
     for (const g of u.groups) {
       for (const r of pointRes) {
@@ -288,29 +308,45 @@
         const coveredInGroup = new Set<string>();
         const buckets: PointBucket[] = sorted.map(([key, b]) => {
           for (const p of b.points) coveredInGroup.add(p.id);
-          const anchors: string[] = [];
+          const anchorSet = new Set<string>();
           if (b.points.length === 1) {
             const id = b.points[0].id;
             if (!anchored.has(id)) {
               anchored.add(id);
-              anchors.push(id);
+              anchorSet.add(id);
             }
           } else {
             for (const p of b.points) {
               if (!singleTargets.has(p.id) && !anchored.has(p.id)) {
                 anchored.add(p.id);
-                anchors.push(p.id);
+                anchorSet.add(p.id);
               }
             }
           }
+          const ownItems: PlacedCard[] = [];
+          const wholeRefs: ResourceView[] = [];
+          for (const item of b.items) {
+            if (wholeActiveIds.has(item.id)) {
+              wholeRefs.push(item);
+            } else {
+              const anchor = !resAnchored.has(item.id);
+              resAnchored.add(item.id);
+              ownItems.push({ res: item, anchor });
+            }
+          }
+          const totalParts =
+            b.points.length === 1
+              ? b.points[0].parts
+              : (u.bucketParts[key] ?? b.points.reduce((n, p) => n + p.parts, 0));
           return {
             key,
             points: b.points,
-            anchors,
+            anchorSet,
             range: rangeLabel(b.points, g.points),
             allOfGroup: b.points.length === g.points.length,
-            totalParts: b.points.reduce((n, p) => n + p.parts, 0),
-            items: b.items,
+            totalParts,
+            ownItems,
+            wholeRefs,
           };
         });
         coveredGroups.push({
@@ -327,7 +363,7 @@
     }
 
     const gapCount = gapGroups.reduce((n, g) => n + g.points.length, 0);
-    const activeCount = new Set([...whole, ...pointRes].map((r) => r.id)).size;
+    const activeCount = new Set([...whole.map((w) => w.res.id), ...pointRes.map((r) => r.id)]).size;
     return { whole, coveredGroups, gapGroups, gapCount, activeCount };
   });
 
@@ -456,104 +492,6 @@
   </div>
 {/snippet}
 
-{#snippet resourceItem(r: ResourceView, unitBadges: string[] = [], hitPoints: ResourcePoint[] = [], withAnchor = true)}
-  <li class="res-card" id={withAnchor ? `r-${r.id}` : undefined}>
-    <div class="res-card-meta">
-      <span class="res-kind">{r.typeLabel}</span>
-      {#if r.time}<span class="res-time">from {r.time}</span>{/if}
-      {#each unitBadges as code (code)}<span class="res-ubadge">{code}</span>{/each}
-      <span class="res-creator">{`${r.creator}${r.site && !r.yt ? ` · ${r.site}` : ''}`}</span>
-    </div>
-
-    <a class="res-title" href={r.href} target="_blank" rel="noopener nofollow">
-      {r.title} <span class="res-ext" aria-hidden="true">↗</span>
-    </a>
-
-    <p class="res-why">{r.why}</p>
-
-    {#if r.yt}
-      <div class="res-embed res-yt">
-        {#if playing[r.id]}
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${r.yt}?autoplay=1&rel=0${r.start ? `&start=${r.start}` : ''}`}
-            title={r.title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowfullscreen
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
-        {:else}
-          <button
-            type="button"
-            class="res-play"
-            aria-label={`Play “${r.title}” here${r.time ? `, from ${r.time}` : ''}`}
-            onclick={() => (playing[r.id] = true)}
-          >
-            <img src={`https://i.ytimg.com/vi/${r.yt}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />
-            <span class="res-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>
-            <span class="res-play-note">Plays on YouTube’s player{r.time ? `, from ${r.time}` : ''}</span>
-          </button>
-        {/if}
-      </div>
-    {/if}
-
-    {#if r.pdf}
-      <div class="res-pdf" class:drive={r.pdf.drive}>
-        <button
-          type="button"
-          class="btn res-pdf-btn"
-          aria-expanded={!!previewing[r.id]}
-          onclick={() => (previewing[r.id] = !previewing[r.id])}
-        >
-          {previewing[r.id] ? 'Close preview' : 'Preview here'}
-        </button>
-        {#if previewing[r.id]}
-          <div class="res-pdf-frame">
-            <iframe src={r.pdf.src} title={r.title} loading="lazy"></iframe>
-            <p>Not loading? Use the title link above to open it directly.</p>
-          </div>
-        {/if}
-      </div>
-    {/if}
-
-    {#if hitPoints.length > 0}
-      <div class="res-pt-chips" aria-label="Matching spec points">
-        {#each hitPoints as p (p.id)}
-          {#if p.parts > 0}
-            <a class="res-pt-chip" href={topicHref(p.id)} title={p.text}>
-              <span class="tp-id">{p.id}</span><span>{p.short}</span><span class="tp-n">{p.parts}</span>
-            </a>
-          {:else}
-            <span class="res-pt-chip none" title={p.text}>
-              <span class="tp-id">{p.id}</span><span>{p.short}</span>
-            </span>
-          {/if}
-        {/each}
-      </div>
-    {/if}
-
-    {#if r.recall.length > 0}
-      <RecallQuiz items={r.recall} addUrl={r.recallAddUrl} />
-    {/if}
-
-    <p class="res-by">
-      {#if r.by}
-        <span>Suggested by {' '}{#if r.by.github}<a href={`https://github.com/${r.by.github}`} target="_blank" rel="noopener">{r.by.name}</a>{:else}{r.by.name}{/if}</span>
-      {/if}
-      {#if r.recall.length === 0}
-        <a
-          class="res-recall-add"
-          href={r.recallAddUrl}
-          target="_blank"
-          rel="noopener"
-          title="Write a few questions that help others check what they learnt from this (opens GitHub)"
-        >
-          Add questions to check yourself <span aria-hidden="true">↗</span>
-        </a>
-      {/if}
-    </p>
-  </li>
-{/snippet}
-
 <div class="tp-bar res-bar">
   <SearchInput
     bind:value={q}
@@ -631,7 +569,7 @@
       </header>
       <ul class="res-cards">
         {#each searchResults.matchedResources as m (m.res.id)}
-          {@render resourceItem(m.res, m.unitCodes, m.hitPoints, false)}
+          <ResourceCard r={m.res} {subject} unitBadges={m.unitCodes} hitPoints={m.hitPoints} />
         {/each}
       </ul>
     </section>
@@ -725,8 +663,8 @@
               </a>
             </header>
             <ul class="res-cards">
-              {#each unitView.whole as r (r.id)}
-                {@render resourceItem(r)}
+              {#each unitView.whole as w (w.res.id)}
+                <ResourceCard r={w.res} {subject} anchor={w.anchor} />
               {/each}
             </ul>
           </section>
@@ -751,7 +689,7 @@
               {#each g.buckets as b (b.key)}
                 {#if b.points.length === 1}
                   {@const p = b.points[0]}
-                  <div class="res-bucket" id={b.anchors[0] ? `p-${b.anchors[0]}` : undefined}>
+                  <div class="res-bucket" id={b.anchorSet.has(p.id) ? `p-${p.id}` : undefined}>
                     <div class="res-bhead">
                       <span class="tp-id">{p.id}</span>
                       <h4 title={p.text}>{p.short}</h4>
@@ -766,31 +704,47 @@
                         </a>
                       </div>
                     </div>
-                    <ul class="res-cards">
-                      {#each b.items as r (r.id)}{@render resourceItem(r)}{/each}
-                    </ul>
+                    {#if b.ownItems.length > 0}
+                      <ul class="res-cards">
+                        {#each b.ownItems as item (item.res.id)}<ResourceCard r={item.res} {subject} anchor={item.anchor} />{/each}
+                      </ul>
+                    {/if}
+                    {#if b.wholeRefs.length > 0}
+                      <p class="res-whole-ref">
+                        Covered in Whole unit:
+                        {#each b.wholeRefs as wr, wi (wr.id)}{wi > 0 ? ', ' : ' '}<a href={`#r-${wr.id}`} onclick={(e) => { e.preventDefault(); scrollTarget(`r-${wr.id}`); }}>{wr.title} ↑</a>{/each}
+                      </p>
+                    {/if}
                   </div>
                 {:else}
                   <div class="res-bucket multi">
-                    {#each b.anchors as aid (aid)}<span id={`p-${aid}`} class="res-anchor"></span>{/each}
                     {#if !wholeTopicOnly}
                       <div class="res-bhead">
                         <span class="res-range">{b.range}</span>
                         <h4>{b.allOfGroup ? `Covers all ${b.points.length} spec points in this topic` : `Covers ${b.points.length} spec points`}</h4>
                       </div>
                     {/if}
-                    <ul class="res-cards">
-                      {#each b.items as r (r.id)}{@render resourceItem(r)}{/each}
-                    </ul>
+                    {#if b.ownItems.length > 0}
+                      <ul class="res-cards">
+                        {#each b.ownItems as item (item.res.id)}<ResourceCard r={item.res} {subject} anchor={item.anchor} />{/each}
+                      </ul>
+                    {/if}
+                    {#if b.wholeRefs.length > 0}
+                      <p class="res-whole-ref">
+                        Covered in Whole unit:
+                        {#each b.wholeRefs as wr, wi (wr.id)}{wi > 0 ? ', ' : ' '}<a href={`#r-${wr.id}`} onclick={(e) => { e.preventDefault(); scrollTarget(`r-${wr.id}`); }}>{wr.title} ↑</a>{/each}
+                      </p>
+                    {/if}
                     {#if b.points.length <= 4}
                       <div class="res-pt-chips" aria-label="Covered spec points">
                         {#each b.points as p (p.id)}
+                          {@const pid = b.anchorSet.has(p.id) ? `p-${p.id}` : undefined}
                           {#if p.parts > 0}
-                            <a class="res-pt-chip" href={topicHref(p.id)} title={p.text}>
+                            <a class="res-pt-chip" id={pid} href={topicHref(p.id)} title={p.text}>
                               <span class="tp-id">{p.id}</span><span>{p.short}</span><span class="tp-n">{p.parts}</span>
                             </a>
                           {:else}
-                            <span class="res-pt-chip none" title={p.text}>
+                            <span class="res-pt-chip none" id={pid} title={p.text}>
                               <span class="tp-id">{p.id}</span><span>{p.short}</span>
                             </span>
                           {/if}
@@ -803,7 +757,9 @@
                           {#if b.totalParts > 0}<span class="tp-n">{b.totalParts} {b.totalParts === 1 ? 'part' : 'parts'}</span>{/if}
                         </summary>
                         <ul class="tp-list">
-                          {#each b.points as p (p.id)}<li>{@render practiceRow(p)}</li>{/each}
+                          {#each b.points as p (p.id)}
+                            <li id={b.anchorSet.has(p.id) ? `p-${p.id}` : undefined}>{@render practiceRow(p)}</li>
+                          {/each}
                         </ul>
                       </details>
                     {/if}
