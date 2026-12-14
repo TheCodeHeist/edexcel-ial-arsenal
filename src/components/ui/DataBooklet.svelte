@@ -207,7 +207,11 @@
     };
     fit();
     addEventListener('resize', fit);
-    const onOpen = (e: Event) => { const d = (e as CustomEvent).detail; show(d === 'maths' || d === 'stats' || (d === 'article' && article) ? d : undefined); };
+    const onOpen = (e: Event) => {
+      const d = (e as CustomEvent).detail;
+      if (d && typeof d === 'object' && Array.isArray(d.pages)) { article = d; show('article'); return; }
+      show(d === 'maths' || d === 'stats' || (d === 'article' && article) ? d : undefined);
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); asDock ? hide() : open && !tucked ? close() : show(); }
       else if (e.key === 'Escape' && open && !dockMounted) close();
