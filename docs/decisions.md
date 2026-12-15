@@ -21,6 +21,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
   under the bar. Pages arriving through a transition skip their load animations (`vt-in`). Links are prerendered on
   hover by speculation rules (`src/lib/speculation.ts`), so the shell uses `PageAnalytics.astro` instead of
   `<Analytics />`: the stock component would count every hovered link as a visit.
+- **Between the redesign's hub views, a small router of our own swaps the page in place** (`src/lib/softnav.ts`).
+  Some browsers draw an empty frame while they swap documents, whatever the site does (Chromium-based Vivaldi on
+  Linux did it on every site, MDN included), so the hub views (home, subjects, past-paper and topic lists, bank,
+  mock, insights, resources, about) fetch the next page and swap its `<body>` inside a same-document view transition.
+  It's not Astro's `<ClientRouter />`, which Astro doesn't support with its CSP: ours only swaps to a page whose CSP
+  is identical, and falls back to a normal load otherwise (or on any error). Paper and topic pages (`hardNav` on
+  `Shell`) still load normally, because their scripts expect a fresh document. Page scripts on soft pages register
+  with `onPage(import.meta.url, init)` and clean up on its `AbortSignal`; see `docs/maintaining.md`.
 - **Past papers are their own section** (`/papers/<subject>/…`), not per subject. Old `/<subject>/papers` URLs
   redirect via `astro.config.mjs`.
 - **One tool per topic area, gated by switches**, rather than many tiny tools. Circuit Builder holds every circuit

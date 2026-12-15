@@ -72,6 +72,7 @@ const EX_BOOT = `(function(){var r=document.documentElement,h=false;try{h=localS
 Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
 ---
 <Shell
+  hardNav
   title={`${point.short} · ${s.name} by topic`}
   description={`Every Edexcel IAL ${s.name} past-paper question on: ${point.text}`}
   tab={s.id}
