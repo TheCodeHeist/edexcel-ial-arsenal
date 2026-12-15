@@ -63,6 +63,14 @@ function canonicalPath(hrefOrPath: string): string {
     return trimSlash(hrefOrPath);
   }
 }
+function canonicalHref(href: string): string {
+  try {
+    const u = new URL(href, location.href);
+    return `${canonicalPath(u.pathname)}${u.search}${u.hash}`;
+  } catch {
+    return href;
+  }
+}
 
 /** Scroll back to a saved point, re-applying while late images shift the page, until the student scrolls. */
 function restore(p: ResumePoint): Promise<void> {
@@ -99,7 +107,7 @@ export async function trackResume(meta: { title: string; tool?: string }) {
   if (
     go &&
     saved &&
-    canonicalPath(go) === canonicalPath(saved.href) &&
+    canonicalHref(go) === canonicalHref(saved.href) &&
     canonicalPath(location.pathname) === canonicalPath(saved.href)
   ) {
     await restore(saved);
