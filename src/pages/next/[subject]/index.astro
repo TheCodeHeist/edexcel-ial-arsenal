@@ -102,5 +102,6 @@ const study = [
 <script>
   /* below the fold, the heading, the unit pills and the tool cards rise in as they scroll into view */
   import { reveal } from '../../../lib/motion';
-  reveal('.sec-h, .unit-track, .tools .card, .s-unit, .s-wanted');
+  import { onPage } from '../../../lib/softnav';
+  onPage(import.meta.url, (signal) => reveal('.sec-h, .unit-track, .tools .card, .s-unit, .s-wanted', signal));
 </script>

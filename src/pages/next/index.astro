@@ -61,7 +61,8 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 <script>
   /* below the fold, the section headings, subject cards and tool cards rise in as they scroll into view */
   import { reveal } from '../../lib/motion';
-  reveal('.sec-h, #all-tools .section-h, .subject, #all-tools .card');
+  import { onPage } from '../../lib/softnav';
+  onPage(import.meta.url, (signal) => reveal('.sec-h, #all-tools .section-h, .subject, #all-tools .card', signal));
 </script>
 
 <style>
