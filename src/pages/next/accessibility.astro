@@ -44,7 +44,11 @@ import Shell from '../../layouts/Shell.astro';
 </Shell>
 
 <script>
-  document.getElementById('open-a11y-btn')?.addEventListener('click', () => {
-    setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-a11y')), 0);
+  import { onPage } from '../../lib/softnav';
+  // runs again each time this page is swapped in (src/lib/softnav.ts); the button is new each time
+  onPage(import.meta.url, () => {
+    document.getElementById('open-a11y-btn')?.addEventListener('click', () => {
+      setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-a11y')), 0);
+    });
   });
 </script>

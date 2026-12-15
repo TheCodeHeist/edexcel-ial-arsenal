@@ -68,6 +68,7 @@ const browse = s.units.map((u) => {
 }).filter((u) => u.years.length);
 ---
 <Shell
+  hardNav
   title={`${p.unit} ${seriesName(p)}`}
   description={`Edexcel IAL ${s.name} ${p.unit} (${unit?.title}), ${seriesName(p)}: every question${ms ? ' with its mark scheme' : ' (mark scheme not published yet)'}.`}
   tab={s.id}

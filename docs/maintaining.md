@@ -105,4 +105,9 @@ lab without failing the build.
   "A transition ran" (`pagereveal`'s `viewTransition`) is not the same as "it looked right": record the window
   (ffmpeg `x11grab`) and step through the frames. To keep prerendering on, drive a Chrome that has no DevTools
   attached with real X input (XTest), on a separate X display so the test doesn't fight your own mouse.
+- Scripts on the redesign's hub views run once per tab, not once per page: the soft navigation
+  (`src/lib/softnav.ts`) swaps pages without reloading. A `<script>` that works on the page's elements must wrap that
+  work in `onPage(import.meta.url, (signal) => { … })`, pass `{ signal }` to listeners on `window` or `document`, and
+  disconnect observers when `signal` aborts. Otherwise it only runs on the first page, or its listeners pile up. A
+  page whose script can't do that passes `hardNav` to `Shell` and loads normally.
 - Never use the class name `.wrap` inside a lab; it's the page wrapper. Scope generic class names under the tab's root.

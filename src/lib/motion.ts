@@ -77,7 +77,7 @@ export function glint(sel: string) {
    redraws later (new nodes) just show. Skipped entirely under reduced motion, leaving everything visible.
    Elements already on screen when it runs are left alone: hiding them would blank them for a frame and fade them
    back in, which after a page-to-page transition looks like the new page loading twice. */
-export function reveal(sel: string) {
+export function reveal(sel: string, signal?: AbortSignal) {
   if (isReducedMotion() || !('IntersectionObserver' in window)) return;
   const els = [...document.querySelectorAll<HTMLElement>(sel)];
   const io = new IntersectionObserver((entries) => {
@@ -93,6 +93,8 @@ export function reveal(sel: string) {
       setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--rd'); }, d + 800);
     }
   }, { rootMargin: '0px 0px -6% 0px' });
+  // a page swapped out by the soft navigation stops watching its elements
+  signal?.addEventListener('abort', () => io.disconnect());
   const fold = innerHeight * 0.94;
   for (const el of els) {
     const r = el.getBoundingClientRect();

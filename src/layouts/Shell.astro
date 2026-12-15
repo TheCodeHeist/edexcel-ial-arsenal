@@ -38,8 +38,11 @@ interface Props {
   hue?: string;
   /** a page worth coming back to (a past paper): its name for the home page's Continue chip, as on Base.astro */
   resume?: string;
+  /** load this page normally instead of swapping it in (src/lib/softnav.ts): pages whose scripts expect a fresh
+      document, like the paper and topic pages */
+  hardNav?: boolean;
 }
-const { title, description, tab, stats = [], masthead = false, hue, resume } = Astro.props;
+const { title, description, tab, stats = [], masthead = false, hue, resume, hardNav = false } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
@@ -89,7 +92,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
        appears half drawn. Chromium only; other browsers ignore it. #site-foot is the footer, right after <main>. -->
   <link rel="expect" href="#site-foot" blocking="render" />
 </head>
-<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume}>
+<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume} data-softnav={hardNav ? undefined : ''}>
   <a class="skip" href="#content">Skip to content</a>
   <div class="frame" aria-hidden="true"></div>
   <div class="nav-progress" aria-hidden="true"></div>
@@ -173,38 +176,17 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
+    import { initSoftNav, onPage } from '../lib/softnav';
+    /* Once per tab: these hold for every page, including ones swapped in by the soft navigation (src/lib/softnav.ts). */
     initSurface();
-    /* past papers: remember the exact question and scroll position (src/lib/resume.ts) */
-    if (document.body.dataset.resumeTitle) trackResume({ title: document.body.dataset.resumeTitle });
+    initSoftNav();
     const root = document.documentElement;
     /* the search button's shortcut badge reads ⌘K on Apple devices and Ctrl K elsewhere */
     if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.setAttribute('data-os', 'mac');
-    /* the "help improve the site" ribbon: hidden for good on this device once closed */
-    document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
-      const el = document.querySelector<HTMLElement>('.contrib-banner')!;
-      try { localStorage.setItem('arsenal-contrib-banner', 'false'); } catch {}
-      const hide = () => root.setAttribute('data-contrib-banner', 'off');
-      if (root.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return hide();
-      el.style.overflow = 'hidden';
-      el.animate([{ height: `${el.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0, paddingBlock: '0px' }],
-        { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(hide, hide);
-    });
-    /* On the home page the bar starts without the brand (the big wordmark is right below it) and slides the small
-       brand in once the wordmark has scrolled away. */
-    const mast = document.querySelector('.masthead .wordmark');
-    if (mast && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => document.body.classList.toggle('past-mast', !e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' }).observe(mast);
-    }
-    /* the bar gets a hairline once the page has scrolled under it */
-    const bar = document.querySelector('.bar')!;
-    /* (while the booklet is docked the canvas is the scroller, not the window: see flat.css) */
-    const canvas = document.querySelector<HTMLElement>('.canvas')!;
-    const onScroll = () => bar.classList.toggle('stuck', scrollY > 8 || canvas.scrollTop > 8);
-    addEventListener('scroll', onScroll, { passive: true }); canvas.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    glint('.card,.subject');
     /* Loading feedback: a thin bar along the top of the frame from the moment a link to another page is clicked
        until that page takes over. It waits 120 ms before showing, so a page that was prerendered on hover (or is
-       simply fast) never flashes it. Clicks that stay on this page, open a new tab or download are left alone. */
+       simply fast) never flashes it. Clicks that stay on this page, open a new tab or download are left alone, and so
+       are soft navigations, which cancel the click and show the bar themselves. */
     document.addEventListener('click', (e) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
@@ -216,6 +198,38 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     /* coming back through the back/forward cache, the old page must not still show the bar */
     addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('navigating'); });
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    glint('.card,.subject');
+
+    /* Every page, the first and each one swapped in after it. Listeners on window or document take the signal, so
+       they go when the page does; listeners on the page's own elements go with the elements. */
+    onPage(import.meta.url, (signal) => {
+      /* past papers: remember the exact question and scroll position (src/lib/resume.ts) */
+      if (document.body.dataset.resumeTitle) trackResume({ title: document.body.dataset.resumeTitle });
+      /* the "help improve the site" ribbon: hidden for good on this device once closed */
+      document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
+        const el = document.querySelector<HTMLElement>('.contrib-banner')!;
+        try { localStorage.setItem('arsenal-contrib-banner', 'false'); } catch {}
+        const hide = () => root.setAttribute('data-contrib-banner', 'off');
+        if (root.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return hide();
+        el.style.overflow = 'hidden';
+        el.animate([{ height: `${el.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0, paddingBlock: '0px' }],
+          { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(hide, hide);
+      });
+      /* On the home page the bar starts without the brand (the big wordmark is right below it) and slides the small
+         brand in once the wordmark has scrolled away. */
+      const mast = document.querySelector('.masthead .wordmark');
+      if (mast && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(([e]) => document.body.classList.toggle('past-mast', !e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' });
+        io.observe(mast);
+        signal.addEventListener('abort', () => io.disconnect());
+      }
+      /* the bar gets a hairline once the page has scrolled under it */
+      const bar = document.querySelector('.bar')!;
+      /* (while the booklet is docked the canvas is the scroller, not the window: see flat.css) */
+      const canvas = document.querySelector<HTMLElement>('.canvas')!;
+      const onScroll = () => bar.classList.toggle('stuck', scrollY > 8 || canvas.scrollTop > 8);
+      addEventListener('scroll', onScroll, { passive: true, signal }); canvas.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    });
   </script>
   <!-- At the end of <body>, not in <head>: see the same note in Base.astro. -->
   <PageAnalytics />
