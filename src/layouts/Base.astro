@@ -9,6 +9,7 @@ import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
+import LayoutPrompt from '../components/ui/LayoutPrompt.svelte';
 import Logo from '../components/ui/Logo.astro';
 import { SUBJECTS, type SubjectId } from '../data/subjects';
 
@@ -120,6 +121,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     ))}
   </nav>
   <Kernel client:load />
+  <LayoutPrompt client:load />
   <script>
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';

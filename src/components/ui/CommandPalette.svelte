@@ -8,6 +8,7 @@
   import { getPerf, setPerf, setPreset } from '../../lib/perf';
   import { getTheme, setTheme } from '../../lib/theme';
   import { getA11y, setA11y, focusTrap } from '../../lib/a11y';
+  import { getLayout, setLayout, mapHrefToLayout } from '../../lib/layoutChoice';
 
   interface CmdItem {
     id: string;
@@ -94,6 +95,14 @@
   ];
 
   const ITEMS: CmdItem[] = [
+    {
+      id: 'act-layout',
+      title: 'Switch Site Design: Classic / New (Beta)',
+      sub: 'Switch between Classic Liquid Glass and the flat redesign (Beta)',
+      tag: 'Action',
+      keywords: 'redesign beta new classic layout design flat glass switch version',
+      run: () => setLayout(getLayout() === 'next' ? 'classic' : 'next'),
+    },
     {
       id: 'act-booklet',
       title: 'Open Formula & Data Booklet',
@@ -234,7 +243,7 @@
   function pickItem(item: CmdItem) {
     close();
     if (item.run) item.run();
-    else if (item.href) window.location.href = item.href;
+    else if (item.href) window.location.href = mapHrefToLayout(item.href, getLayout());
   }
 
   function onInputKey(e: KeyboardEvent) {

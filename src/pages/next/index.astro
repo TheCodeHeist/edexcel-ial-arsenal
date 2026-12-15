@@ -33,7 +33,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
       <a class="btn big primary" href={`/next/${lead.id}/`}>Start with {lead.name}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </a>
-      <a class="btn big" href="/papers/">Start solving</a>
+      <a class="btn big" href={`/next/${lead.id}/papers/`}>Start solving</a>
     </div>
   </section>
 
