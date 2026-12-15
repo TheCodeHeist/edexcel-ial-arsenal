@@ -87,16 +87,31 @@ export function mapHrefToLayout(href: string, target: LayoutChoice): string {
   }
 }
 
-export function setLayout(next: LayoutChoice, opts: { navigate?: boolean } = {}) {
-  store.set(KEY, next);
-  listeners.forEach((fn) => fn(next));
-  if (opts.navigate !== false && typeof window !== 'undefined') {
-    const mapped = mapPathToLayout(location.pathname, next);
-    if (mapped) {
-      const hash = location.hash || mapped.fallbackHash || '';
-      location.replace(`${mapped.pathname}${location.search}${hash}`);
-    }
+export function setLayout(next: LayoutChoice, opts: { navigate?: boolean } = {}): boolean {
+  const willNavigate =
+    opts.navigate !== false && typeof window !== 'undefined' ? mapPathToLayout(location.pathname, next) : null;
+  if (
+    willNavigate &&
+    typeof document !== 'undefined' &&
+    document.querySelector('.mock-bar') &&
+    !window.confirm(
+      'Switching site design will reload this page and reset your active mock timer and self-marks (written answers stay saved). Switch anyway?',
+    )
+  ) {
+    return false;
   }
+
+  store.set(KEY, next);
+  if (getSavedLayout() !== next) {
+    return false;
+  }
+
+  listeners.forEach((fn) => fn(next));
+  if (willNavigate) {
+    const hash = location.hash || willNavigate.fallbackHash || '';
+    location.replace(`${willNavigate.pathname}${location.search}${hash}`);
+  }
+  return true;
 }
 
 export function onLayout(fn: (choice: LayoutChoice) => void): () => void {

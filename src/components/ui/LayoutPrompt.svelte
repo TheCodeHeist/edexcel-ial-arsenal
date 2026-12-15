@@ -15,13 +15,34 @@
     if (getSavedLayout() === null) {
       open = true;
     }
+    const blockCmd = (e: KeyboardEvent) => {
+      if (open && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    window.addEventListener('keydown', blockCmd, true);
+    return () => {
+      window.removeEventListener('keydown', blockCmd, true);
+      document.documentElement.removeAttribute('data-layout-prompt');
+    };
+  });
+
+  $effect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.toggleAttribute('data-layout-prompt', open);
+    }
   });
 
   function choose(choice: LayoutChoice) {
-    open = false;
-    announce(choice === 'next' ? 'Selected new redesign (Beta)' : 'Selected classic layout');
     const alreadyThere = (choice === 'next') === onFlatPage;
-    setLayout(choice, { navigate: !alreadyThere });
+    const saved = setLayout(choice, { navigate: !alreadyThere });
+    open = false;
+    if (saved) {
+      announce(choice === 'next' ? 'Selected new redesign (Beta)' : 'Selected classic layout');
+    } else if (!alreadyThere) {
+      announce('Could not save layout preference in browser storage');
+    }
   }
 
   function dismiss() {

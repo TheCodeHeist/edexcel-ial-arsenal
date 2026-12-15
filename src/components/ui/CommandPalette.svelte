@@ -231,6 +231,7 @@
   $effect(() => { void results; sel = 0; });
 
   async function show() {
+    if (document.documentElement.hasAttribute('data-layout-prompt')) return;
     open = true;
     q = '';
     sel = 0;

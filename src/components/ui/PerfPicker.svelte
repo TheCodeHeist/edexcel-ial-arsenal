@@ -114,12 +114,18 @@
 
   function pickLayout(next: LayoutChoice) {
     if (ly === next && document.documentElement.hasAttribute('data-ui') === (next === 'next')) {
-      setLayout(next, { navigate: false });
+      if (!setLayout(next, { navigate: false })) {
+        announce('Could not save layout preference in browser storage');
+      }
+      return;
+    }
+    const ok = setLayout(next);
+    if (!ok) {
+      if (getLayout() !== next) announce('Layout switch cancelled or browser storage unavailable');
       return;
     }
     open = false;
     announce(next === 'next' ? 'Switching to new redesign (Beta)' : 'Switching to classic layout');
-    setLayout(next);
   }
 
   onMount(() => {
