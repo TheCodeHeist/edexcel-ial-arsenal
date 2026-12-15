@@ -43,7 +43,7 @@
 .flat .canvas{position:relative;z-index:1;display:flex;flex-direction:column;min-height:calc(100dvh - var(--gap) * 2);
   background:var(--canvas);border:1px solid var(--hair);border-radius:var(--r-canvas);overflow:clip;
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
-:root[data-contrib-banner="off"] .flat{padding-top:var(--gap)}
+:root[data-contrib-banner="off"] .flat,.flat:not(:has(.contrib-banner)){padding-top:var(--gap)}
 /* A modal, settings popover, or mobile explorer dropdown opened from inside the canvas must sit above the tab bar and Kernel button. */
 .flat .canvas:has(.modal-bg,.perf-pop,.app-sheet),:root[data-ex-open] .flat .canvas{z-index:120}
 .flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
@@ -195,12 +195,12 @@
 
 /* ---------- masthead (home) ---------- */
 .flat .masthead{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 16px 0}
-.flat .wordmark{font-size:clamp(28px,2.6vw,36px);line-height:1.1;letter-spacing:-.015em}
+.flat .wordmark{display:inline-flex;align-items:center;gap:.34em;font-size:clamp(28px,2.6vw,36px);line-height:1.1;letter-spacing:-.015em}
+.flat .wordmark .mast-logo{width:.98em;height:.98em;flex:none}
 .flat .tagline{margin:12px 0 0;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:600 10.5px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
 
 /* ---------- hero ---------- */
-.flat .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(36px,6.5vh,68px) 0 clamp(36px,6vh,64px)}
-.flat .hero .hero-logo{width:64px;height:64px;margin-bottom:22px;filter:drop-shadow(0 12px 24px color-mix(in srgb,var(--accent) 28%,transparent))}
+.flat .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,7vh,72px) 0 clamp(36px,6vh,64px)}
 .flat .hero h2{font-size:clamp(40px,6.2vw,80px);line-height:1.02;letter-spacing:-.025em;max-width:18ch}
 .flat .hero .lede{margin:22px 0 0;max-width:56ch;font-size:clamp(15.5px,1.4vw,18px);color:var(--muted)}
 .flat .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
@@ -270,6 +270,8 @@
 .flat .card .meta .chip:nth-child(n+2){display:none}
 @media (hover:hover){ .flat .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
 .flat .empty-state{border-style:dashed;background:transparent}
+.flat .flat-prose{max-width:76ch;border-radius:var(--r-lg)}
+@supports (corner-shape: squircle){ .flat .flat-prose{corner-shape:squircle} }
 
 /* ---------- subject page (/next/<subject>/) ---------- */
 /* the bloom takes the subject's own colour, so each subject page has its own tint */
@@ -684,7 +686,6 @@
 .flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up .7s var(--ease-out) backwards}
 .flat .masthead>:nth-child(1){animation-delay:.04s}
 .flat .masthead>:nth-child(2){animation-delay:.1s}
-.flat .hero>.hero-logo{animation-delay:.12s}
 .flat .hero>h2{animation-delay:.16s}
 .flat .hero>.lede{animation-delay:.24s}
 .flat .hero>.ctas{animation-delay:.32s}
@@ -772,8 +773,8 @@
 :root[data-surface="phone"] .flat{padding-left:0;padding-right:0;padding-top:0}
 :root[data-surface="phone"] .flat .contrib-banner{padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;font-size:12px}
 :root[data-surface="phone"] .flat .canvas{min-height:100dvh;border-width:1px 0 0;border-radius:var(--r-canvas) var(--r-canvas) 0 0;box-shadow:none}
-:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas{border-radius:0;border-top:0}
-:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas,:root[data-surface="phone"] .flat:not(:has(.contrib-banner)) .canvas{border-radius:0;border-top:0}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar,:root[data-surface="phone"] .flat:not(:has(.contrib-banner)) .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
 :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
 :root[data-surface="phone"] .flat .bar-nav,
@@ -781,7 +782,6 @@
 :root[data-surface="phone"] .flat .masthead{display:none}
 :root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
 :root[data-surface="phone"] .flat .hero{align-items:flex-start;text-align:left;padding:22px 0 8px}
-:root[data-surface="phone"] .flat .hero .hero-logo{width:48px;height:48px;margin-bottom:14px}
 :root[data-surface="phone"] .flat .hero h2{font-size:clamp(36px,11vw,46px)}
 :root[data-surface="phone"] .flat .hero .lede{margin-top:14px;font-size:15.5px}
 :root[data-surface="phone"] .flat .ctas{display:grid;grid-template-columns:1fr;width:100%;margin-top:22px;gap:8px}
