@@ -33,6 +33,37 @@ let scrollT = 0; // the pending save of the scroll position into history.state
 
 const key = (u: URL) => u.pathname + u.search;
 
+/* With the booklet docked or a question tree open the canvas scrolls instead of the window (flat.css), so the reading
+   position is read from, and put back on, whichever one is the scroller now. */
+const canvasScrolls = () => {
+  const c = document.querySelector<HTMLElement>('.flat .canvas');
+  return c && getComputedStyle(c).overflowY === 'auto' ? c : null;
+};
+const getY = () => Math.round(canvasScrolls()?.scrollTop ?? scrollY);
+const setY = (y: number) => { const c = canvasScrolls(); if (c) c.scrollTop = y; else scrollTo(0, y); };
+const saveY = () => { clearTimeout(scrollT); history.replaceState({ ...history.state, soft: 1, y: getY() }, ''); };
+
+/* Back from a page that loads normally (a paper, a topic) makes a new document, and scrollRestoration is manual, so
+   the position is put back here. The list may still be filling in, so it keeps trying for a moment, and stops as soon
+   as the student scrolls, taps or presses a key. */
+function restoreOnLoad() {
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  const y = Number(history.state?.y) || 0;
+  if (!y || !document.body.hasAttribute('data-softnav') || (nav?.type !== 'back_forward' && nav?.type !== 'reload')) return;
+  const until = performance.now() + 2500;
+  let stop = false;
+  const end = () => { stop = true; };
+  const on = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+  for (const t of on) addEventListener(t, end, { passive: true, once: true });
+  let held = 0;
+  const step = () => {
+    if (!stop && Math.abs(getY() - y) > 2) { setY(y); held = 0; } else held++;
+    if (!stop && held < 20 && performance.now() < until) return void requestAnimationFrame(step);
+    for (const t of on) removeEventListener(t, end);
+  };
+  step();
+}
+
 /** Registers a page script. `url` is the script's own import.meta.url. */
 export function onPage(url: string, init: Init) {
   inits.set(new URL(url, location.href).pathname, init);
@@ -134,7 +165,7 @@ async function go(url: URL, push: boolean, y = 0) {
     if (id !== navId) return;
     clearTimeout(scrollT);
     if (push) {
-      history.replaceState({ ...history.state, soft: 1, y: scrollY }, '');
+      saveY();
       history.pushState({ soft: 1, y: 0 }, '', url.href);
     }
     here = key(url);
@@ -153,7 +184,7 @@ async function go(url: URL, push: boolean, y = 0) {
       root.classList.add('vt-in');
       root.classList.remove('navigating');
       const target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
-      if (target) target.scrollIntoView(); else scrollTo(0, y);
+      if (target) target.scrollIntoView(); else setY(y);
       await runScripts(body);
     };
 
@@ -179,6 +210,7 @@ export function initSoftNav() {
   here = key(new URL(location.href));
   for (const s of document.scripts) if (!s.src && s.textContent) ran.add(s.textContent);
   history.scrollRestoration = 'manual';
+  restoreOnLoad();
 
   // hovering (or focusing, or touching) a link fetches its page, and keeps the browser from also prerendering it:
   // the speculation rules skip [data-no-prerender]
@@ -204,10 +236,14 @@ export function initSoftNav() {
   });
 
   // keep this entry's scroll position current, so Back and Forward return to it
-  addEventListener('scroll', () => {
+  // (capturing, because the canvas's own scroll event doesn't reach the window)
+  addEventListener('scroll', (e) => {
+    if (e.target !== document && !(e.target as Element).classList?.contains('canvas')) return;
     clearTimeout(scrollT);
-    scrollT = window.setTimeout(() => history.replaceState({ ...history.state, soft: 1, y: scrollY }, ''), 150);
-  }, { passive: true });
+    scrollT = window.setTimeout(saveY, 150);
+  }, { passive: true, capture: true });
+  // a link that loads a new document leaves before that timer is done
+  document.addEventListener('click', (e) => { if ((e.target as Element | null)?.closest?.('a[href]')) saveY(); }, { capture: true });
 
   addEventListener('popstate', (e) => {
     const url = new URL(location.href);

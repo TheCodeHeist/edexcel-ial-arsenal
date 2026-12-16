@@ -34,6 +34,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   leave room for it there (`--kx-keep` in `flat.css`).
 - **A phone turned sideways keeps the phone layout.** There's too little height for the tablet or desktop one, most of
   all in the labs. Desktop Mode still gets the desktop layout (`surface.ts`, repeated in `boot-site.js`).
+- **The Solve switch is remembered for papers and for mocks apart** (`solve-on`, `solve-mock-on`): answering a mock on
+  the page must not put answer boxes on every paper opened afterwards.
+- **The docked booklet stays open from page to page** in the same tab, at the same section and place. Each page has its
+  own copy of the panel, so the last one leaves a note in sessionStorage for the next.
+- **During a mock the title and intro are hidden, and only one bar sticks** (the mock's bar beside the docked question
+  tree, else the question bar, which then carries the clock): the question needs the screen more.
 - **Search reads a static index.** `/search.json` (papers, spec points, resources) is built with the site and fetched
   the first time search opens; `src/lib/searchIndex.ts` ranks it. Opening search and pressing Enter must never change
   a setting, so actions like "Switch Site Design" are only found by typing.

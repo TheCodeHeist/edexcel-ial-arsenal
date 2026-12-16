@@ -2,7 +2,7 @@
 /* One past paper's questions: the question jumper, then every question as printed, with its repeats, topics, answer
    box (Solve mode) and mark scheme. Shared by the live paper page (/papers/<subject>/<paper>/) and the redesigned one
    (/next/<subject>/papers/<paper>/), so a fix to how questions show lands on both. papersBase is where links to other
-   papers point (each page links within its own route); topic and insight links always go to the live pages. */
+   papers point (each page links within its own route), and the insights link follows it. */
 import AskElsewhere from '../kernel/AskElsewhere.astro';
 import type { Crop, Paper, Question } from '../../lib/papers/types';
 import type { PaperSubject, PaperUnit } from '../../data/paperSubjects';
@@ -25,6 +25,7 @@ interface Props {
   articleInPanel?: boolean;
 }
 const { p, s, unit, papersBase, topicsBase = `/papers/${s.id}/topics`, jump = true, articleInPanel = false } = Astro.props;
+const insightsBase = papersBase.startsWith('/next/') ? `/next/${s.id}/insights` : `/papers/${s.id}/insights`;   // each design links to its own
 const topics = topicIndex(p.subject);
 const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
 const repeated = seenElsewhere(p);
@@ -93,7 +94,7 @@ let order = 0;
               {x.all.map((o) => o.here
                 ? <span class="here" title="This question">{o.name} · Q{o.n}</span>
                 : <a href={`${papersBase}/${o.slug}/#q${o.n}`} title={o.same ? 'The same question' : 'A question built the same way'}>{o.name} · Q{o.n}{!o.same && <small> similar</small>}</a>)}
-              <a class="more" href={`/papers/${s.id}/insights/#${p.unit}/repeats`}>All repeats</a>
+              <a class="more" href={`${insightsBase}/#${p.unit}/repeats`}>All repeats</a>
             </p>
           </div>
         ); })()}
@@ -123,11 +124,14 @@ let order = 0;
                 {asked.get(part.label) && (() => { const a = asked.get(part.label)!; return (
                   <div class="seen-in part-seen">
                     <p><span class="star" aria-hidden="true">★</span><b>Asked {a.times} times</b>, {span(a)}: {a.label}.{a.checked === 'human' ? <span class="by" title="A person checked that these ask the same thing"> ✓ Checked</span> : a.checked === 'machine' ? <span class="by" title="Grouped by an AI reader comparing every question on this spec point, then checked by a second AI reader"> · AI-checked</span> : <span class="by" title="Grouped by an AI reader comparing every question on this spec point; not checked yet"> · AI-grouped</span>}</p>
-                    <p class="seen-list">
-                      {a.all.map((o) => o.here
-                        ? <span class="here" title="This part">{o.name} · Q{o.part}</span>
-                        : <a href={`${papersBase}/${o.slug}/#q${o.n}`}>{o.name} · Q{o.part}</a>)}
-                    </p>
+                    <details class="seen-more" open>
+                      <summary>See the papers</summary>
+                                          <p class="seen-list">
+                        {a.all.map((o) => o.here
+                          ? <span class="here" title="This part">{o.name} · Q{o.part}</span>
+                          : <a href={`${papersBase}/${o.slug}/#q${o.n}`}>{o.name} · Q{o.part}</a>)}
+                      </p>
+                    </details>
                   </div>
                 ); })()}
                 <PartAnswer client:idle paper={p.id} q={q.number} label={part.label} kind={part.kind} marks={part.marks}

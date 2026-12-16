@@ -243,7 +243,7 @@
     if (perPage !== '20') p.set('per', perPage);
     if (page > 1) p.set('page', String(page));
     if (/\brandom\b/.test(ran)) p.set('seed', seed);
-    history.replaceState(null, '', `?${p}`);
+    history.replaceState(history.state, '', `?${p}`);
   }
 
   onMount(() => {

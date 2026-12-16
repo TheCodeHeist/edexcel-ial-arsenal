@@ -421,11 +421,11 @@
     <div class="panel mock-setup mk-flat">
       <div class="mk-row">
         <fieldset>
-          <legend>Length</legend>
+          <legend>Length <small>in marks</small></legend>
           <Seg label="Length" bind:value={length} options={[
-            ['quick', `Quick · ${targets.quick}m`, `${targets.quick}m`],
-            ['half', `Half · ${targets.half}m`, `${targets.half}m`],
-            ['full', `Full · ${targets.full}m`, `${targets.full}m`],
+            ['quick', `Quick · ${targets.quick} marks`, `Quick ${targets.quick}`],
+            ['half', `Half · ${targets.half} marks`, `Half ${targets.half}`],
+            ['full', `Full · ${targets.full} marks`, `Full ${targets.full}`],
           ]} />
           <p class="hint">About {Math.round(marks * unit.minutesPerMark)} min at Pearson's pace.</p>
         </fieldset>
@@ -630,7 +630,7 @@
 
   <div class="mock-bar panel mk-bar-flat">
     <div class="mk-bar-main">
-      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta"> · {total} marks</span></div>
+      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta">{" · "}{total} marks</span></div>
       <div class="timer" class:over={left < 0} aria-live="off">
         <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
         {#if phase === 'paper'}
@@ -674,7 +674,7 @@
     </button>
     <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={(e) => openMockDropdown(e.currentTarget)}>
       <b>Question {cur + 1}</b>
-      <small>{questions[cur]?.marks ?? 0} mark{questions[cur]?.marks === 1 ? '' : 's'} · {cur + 1} of {questions.length}</small>
+      <small>{questions[cur]?.marks ?? 0} mark{questions[cur]?.marks === 1 ? '' : 's'} · {cur + 1} of {questions.length}{#if phase === 'paper' && elapsed}{' · '}<span class="pq-clock" class:over={left < 0}>{left < 0 ? '+' : ''}{clock(left)}</span>{/if}</small>
       <svg class="pq-caret" class:up={exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
     </button>
     <button type="button" class="pq-nb" disabled={cur >= questions.length - 1} aria-label="Next question" onclick={() => openQ(cur + 1)}>
@@ -778,7 +778,7 @@
 {:else}
   <div class="mock-bar panel" class:tools-open={toolsOpen}>
     <div class="mock-bar-top">
-      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta"> · {total} marks · {minutes} min</span></div>
+      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta">{" · "}{total} marks · {minutes} min</span></div>
       <div class="timer" class:over={left < 0} aria-live="off">
         <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
         {#if phase === 'paper'}
