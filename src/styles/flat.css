@@ -148,6 +148,9 @@
    the canvas's top and carries the reading position across. */
 /* A paper's question tree is the same on the left (<html data-explorer>, set by the paper page), so either side
    window, or both, turns the canvas into the page's scroller. */
+/* The window's scrollbar is thin everywhere because the canvas's is: the same width comes off the right either way, so
+   the bar's buttons stay put when a side window opens or the next page has one. Change the two together. */
+:root[data-ui="flat"]{scrollbar-width:thin}
 :root[data-ui="flat"]:is([data-booklet-docked],[data-explorer]){overflow:hidden;scrollbar-gutter:auto}
 :root[data-ui="flat"][data-booklet-docked]{--db-gutter:var(--gap)}
 :root:is([data-booklet-docked],[data-explorer]) body.flat{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
