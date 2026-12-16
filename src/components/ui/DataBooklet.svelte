@@ -67,36 +67,41 @@
   const tabArrows = (track: HTMLElement) => { const c = carousel(track, { list: '.db-tabs', arrow: '.car-arrow' }); return () => c.destroy(); };
   // Docked width in px; 0 means the CSS default (--db-dock-w in controls.css). Clamped so neither side gets unusable.
   let dockW = $state(0);
-  const clampW = (w: number) => Math.round(Math.min(Math.max(w, 320), Math.min(760, innerWidth * 0.6)));
+  let winW = $state(0);   // the window's width, so a kept width is clamped again when the window shrinks
+  const clampW = (w: number) => Math.round(Math.min(Math.max(w, 320), Math.min(760, winW * 0.6)));
   $effect(() => {
     const r = document.documentElement;
     if (asDock && dockW) r.style.setProperty('--db-dock-w', `${clampW(dockW)}px`);
     else r.style.removeProperty('--db-dock-w');
   });
   let dragging = $state(false);
+  /* What's kept is the width it really got, as for the question list (explorerDock.ts): with that list open too,
+     flat.css caps the booklet, and the next drag or key press has to start from what the student sees. */
+  async function keepW() {
+    await tick();
+    if (boxEl?.offsetWidth) dockW = clampW(boxEl.offsetWidth);
+    store.set('booklet-dock-w', dockW);
+  }
   function startResize(e: PointerEvent) {
+    if (e.button !== 0) return;
     e.preventDefault();
     const h = e.currentTarget as HTMLElement;
     h.setPointerCapture(e.pointerId);
     dragging = true;
-    const move = (ev: PointerEvent) => { dockW = clampW(innerWidth - ev.clientX - 8); };
-    const up = () => {
-      dragging = false;
-      h.removeEventListener('pointermove', move);
-      store.set('booklet-dock-w', dockW);
-    };
-    h.addEventListener('pointermove', move);
-    h.addEventListener('pointerup', up, { once: true });
-    h.addEventListener('pointercancel', up, { once: true });
+    const box = boxEl!.getBoundingClientRect();
+    const right = box.right + e.clientX - box.left;   // keep the grabbed point under the pointer
+    const move = (ev: PointerEvent) => { dockW = clampW(right - ev.clientX); };
+    const end = new AbortController();
+    const up = () => { end.abort(); dragging = false; void keepW(); };
+    h.addEventListener('pointermove', move, { signal: end.signal });
+    h.addEventListener('pointerup', up, { signal: end.signal });
+    h.addEventListener('pointercancel', up, { signal: end.signal });
   }
   function keyResize(e: KeyboardEvent) {
-    const cur = dockW || (e.currentTarget as HTMLElement).parentElement!.offsetWidth;
-    const step = e.shiftKey ? 80 : 24;
-    if (e.key === 'ArrowLeft') dockW = clampW(cur + step);
-    else if (e.key === 'ArrowRight') dockW = clampW(cur - step);
-    else return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
-    store.set('booklet-dock-w', dockW);
+    dockW = clampW(boxEl!.offsetWidth + (e.key === 'ArrowLeft' ? 1 : -1) * (e.shiftKey ? 80 : 24));
+    void keepW();
   }
   function toggleDock() { docked = !docked; store.set('booklet-dock', docked); }
 
@@ -236,6 +241,7 @@
     dockW = store.get('booklet-dock-w', 0);
     const fit = () => {
       const r = document.documentElement;
+      winW = innerWidth;
       canDock = r.dataset.ui === 'flat' && r.dataset.surface === 'desktop' && innerWidth >= 1100;
     };
     fit();

@@ -168,6 +168,7 @@
 :root[data-explorer][data-booklet-docked]{--db-dock-cap:max(300px,min(var(--db-dock-w),calc(100vw - var(--ex-w) - 650px - var(--gap) * 4)))}
 :root[data-explorer][data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-cap) + var(--gap) * 2)}
 :root[data-explorer][data-booklet-docked] .flat .db-dock{width:var(--db-dock-cap)}
+:root[data-explorer][data-booklet-docked] :is(.kx-fab,.kx-panel){right:calc(var(--db-dock-cap) + 20px)}
 :root:is([data-booklet-docked],[data-explorer]) .flat .canvas{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 @media (max-width:1400px){
   :root[data-explorer] .flat :is(.bar .db-lbl,.bar-stats){display:none}
