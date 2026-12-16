@@ -68,6 +68,8 @@
 /* A modal, settings popover, or mobile explorer dropdown opened from inside the canvas must sit above the tab bar and Kernel button. */
 .flat .canvas:has(.modal-bg,.perf-pop,.app-sheet),:root[data-ex-open] .flat .canvas{z-index:120}
 .flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
+/* With a side window open the canvas is narrow, and 4vw still goes by the whole window: the room goes to the content */
+:root:is([data-booklet-docked],[data-explorer]) .flat .sheet-in{padding-inline:14px}
 .flat main{flex:1}
 
 /* the bloom: a soft wash of two palette hues behind the top of the canvas, fading out downwards.
