@@ -93,6 +93,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   costly part of the student's own allowance. The words come from the PDFs' text, where equations and diagrams are
   garbled, so every place that gives Kernel that text says so and tells it to open the question before working it out.
   A page that shows questions must name each card's question in `data-kq` (or have an "Ask Kernel" button).
+- **Kernel gets the last photo again with each follow-up**, so "what about line 3?" works. Only the last one, and only while
+  its message is among the ten Kernel is told about, because every picture costs some of the student's allowance. Photos are
+  kept in IndexedDB on the device (`src/lib/kernel/photos.ts`) and go when their chat does.
 - **The sidebar layout for Kernel was rejected** ("awful"); it's a floating messenger-style window. Kernel never
   answers a lab's quiz or predict questions unless asked directly.
 - **Students' own AI subscriptions are reached by copying the question, never by API or a new tab.** Claude,
