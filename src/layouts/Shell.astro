@@ -134,6 +134,10 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
         <CommandPalette client:load />
         <DataBooklet client:load />
         <PerfPicker client:load />
+        {/* phones only (flat.css): Kernel lives in the bar there, because its floating button covers the page */}
+        <button type="button" class="bar-kx" data-kernel-open aria-haspopup="dialog" aria-label="Ask Kernel, the AI helper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>
+        </button>
       </div>
     </header>
 
@@ -177,9 +181,11 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
     import { initSoftNav, onPage } from '../lib/softnav';
+    import { initCropZoom } from '../lib/ui/cropZoom';
     /* Once per tab: these hold for every page, including ones swapped in by the soft navigation (src/lib/softnav.ts). */
     initSurface();
     initSoftNav();
+    initCropZoom();
     const root = document.documentElement;
     /* the search button's shortcut badge reads ⌘K on Apple devices and Ctrl K elsewhere */
     if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.setAttribute('data-os', 'mac');

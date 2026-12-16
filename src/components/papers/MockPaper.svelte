@@ -15,6 +15,7 @@
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { mountExplorerDock, type ExplorerDock } from '../../lib/papers/explorerDock';
   import SolveBar from './SolveBar.svelte';
+  import { store } from '../../lib/util';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
@@ -177,7 +178,8 @@
     return pools.get(code)!;
   }
 
-  async function make(withSeed = newSeed(), opts?: { unit: string; marks: number; topics: string[]; mcq: boolean; kinds: PartKind[] }) {
+  type MakeOptions = { unit: string; marks: number; topics: string[]; mcq: boolean; kinds: PartKind[] };
+  async function make(withSeed = newSeed(), opts?: MakeOptions) {
     loading = true; error = '';
     try {
       const o = opts ?? { unit: unitCode, marks, topics: [...chosen], mcq: hasMcq && mcq,
@@ -186,12 +188,13 @@
       const qs = pick(p, { ...o, seed: withSeed });
       if (!qs.length) { error = 'No checked questions match those topics and types yet. Pick more, or none.'; return; }
       const query = toQuery({ ...o, seed: withSeed });
+      resetTimer();         // first, so the mock being left saves its own clock and length
       mockKey = keyFor(query);
       initSolve(mockKey);   // before the answer areas mount, so they find this mock's answers
       poolInfo = p; questions = qs; seed = withSeed; scores = {}; cur = 0; exOpen = false; moreOpen = false;
       if (flat) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
       history.replaceState(null, '', `?${query}`);
-      resetTimer();
+      restoreTimer(query);
       phase = 'paper';
       window.scrollTo({ top: 0 });
     } catch (e) {
@@ -202,7 +205,7 @@
   }
 
   function backToSetup() {
-    phase = 'setup'; stopTimer(); mcq = true;   // an old mcq=0 link's choice doesn't carry over; types do
+    stopTimer(); phase = 'setup'; mcq = true;   // an old mcq=0 link's choice doesn't carry over; types do
     if (flat) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
     history.replaceState(null, '', location.pathname);
   }
@@ -213,7 +216,21 @@
 
   onMount(() => {
     readSolveOn();
-    const o = fromQuery(location.search);
+    readSaved();
+    addEventListener('pagehide', saveTimer);
+    // back from the browser's page cache with the clock still set: carry on from where it stood when the page was left
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted && running) started = Date.now() - elapsed; };
+    addEventListener('pageshow', onShow);
+    openFrom(location.search);
+    return () => {
+      removeEventListener('pagehide', saveTimer); removeEventListener('pageshow', onShow);
+      saveTimer(); clearInterval(tick);
+    };
+  });
+
+  /* Set the options from a mock's link and, if it has a seed, make those same questions. */
+  function openFrom(search: string) {
+    const o = fromQuery(search);
     const u = units.find((x) => x.code === o.unit);
     if (!u) return;
     unitCode = u.code;
@@ -224,20 +241,49 @@
     if ((o.topics?.length ?? 0) + (o.kinds?.length ?? 0) > 0) showFilters = true;
     if (o.seed) make(o.seed, { unit: u.code, marks: o.marks ?? targets[length], topics: o.topics ?? [], mcq: o.mcq !== false,
                                kinds: o.kinds ?? [] });
-  });
+  }
 
   // ---- timer
   let running = $state(false);
   let elapsed = $state(0);          // ms
   let started = 0;
   let tick: ReturnType<typeof setInterval> | undefined;
+  /* The clock is kept in this browser for the last mock worked on, so a reload, Back or a look at another page never
+     loses it. Time away isn't counted: it carries on from where it stood, running if it was running. */
+  interface SavedTimer { subject: string; query: string; unit: string; minutes: number; elapsed: number; running: boolean }
+  let saved = $state<SavedTimer | null>(null);
+  let query = '';                   // the open mock's link, which the saved clock belongs to
+  function readSaved() {
+    const s = store.get<SavedTimer | null>('mock-timer', null);
+    saved = s && s.subject === subject && s.query && s.elapsed > 0 ? s : null;
+  }
+  function saveTimer() {
+    if (phase !== 'paper' || !query || !elapsed) return;
+    store.set('mock-timer', { subject, query, unit: poolInfo?.unit ?? unitCode, minutes, elapsed, running } satisfies SavedTimer);
+  }
+  function restoreTimer(q: string) {
+    query = q;
+    readSaved();
+    if (saved?.query !== q) return;
+    elapsed = saved.elapsed;
+    if (saved.running) startTimer();
+  }
   function startTimer() {
     if (running) return;
     running = true; started = Date.now() - elapsed;
-    tick = setInterval(() => (elapsed = Date.now() - started), 250);
+    let sec = 0;
+    tick = setInterval(() => {
+      elapsed = Date.now() - started;
+      const s = Math.floor(elapsed / 1000);
+      if (s !== sec) { sec = s; saveTimer(); }
+    }, 250);
   }
-  function stopTimer() { running = false; clearInterval(tick); }
-  function resetTimer() { stopTimer(); elapsed = 0; }
+  function stopTimer() {
+    const was = running;
+    running = false; clearInterval(tick);
+    if (was) { elapsed = Date.now() - started; saveTimer(); readSaved(); }
+  }
+  function resetTimer() { stopTimer(); elapsed = 0; query = ''; }
   const left = $derived(minutes * 60000 - elapsed);
   function clock(ms: number) {
     const s = Math.floor(Math.abs(ms) / 1000);
@@ -287,6 +333,7 @@
   }
   function startMarking() {
     stopTimer(); phase = 'marking'; moreOpen = false;
+    store.set('mock-timer', null); saved = null;   // finished: no longer a mock to carry on with
     if (flat) {
       openQ(0);
     } else {
@@ -335,6 +382,14 @@
 
 {#if phase === 'setup'}
   {#if flat}
+    {#if saved}
+      {@const s = saved}
+      {@const togo = s.minutes * 60000 - s.elapsed}
+      <div class="panel mk-resume">
+        <span>You have a <b>{s.unit}</b> mock on the go: <b>{clock(togo)}</b> {togo < 0 ? 'over time' : 'left'}.</span>
+        <button type="button" class="btn" disabled={loading} onclick={() => openFrom(`?${s.query}`)}>Carry on</button>
+      </div>
+    {/if}
     <div class="car-track unit-track" {@attach unitCarousel}>
       <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier units" tabindex="-1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>

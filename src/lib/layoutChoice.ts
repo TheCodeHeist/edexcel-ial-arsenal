@@ -95,7 +95,7 @@ export function setLayout(next: LayoutChoice, opts: { navigate?: boolean } = {})
     typeof document !== 'undefined' &&
     document.querySelector('.mock-bar') &&
     !window.confirm(
-      'Switching site design will reload this page and reset your active mock timer and self-marks (written answers stay saved). Switch anyway?',
+      'Switching site design will reload this page and clear the marks you gave yourself on this mock (your timer and written answers stay saved). Switch anyway?',
     )
   ) {
     return false;

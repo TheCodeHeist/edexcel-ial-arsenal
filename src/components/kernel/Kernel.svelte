@@ -243,6 +243,8 @@
     if (kernel.open && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
   });
   $effect(() => { document.documentElement.classList.toggle('kx-open', kernel.open); });
+  // the redesign's phone bar has its own Kernel button, which shows the same "still answering" dot
+  $effect(() => { document.documentElement.classList.toggle('kx-busy', kernel.busy && !kernel.open); });
   $effect(() => { if (!kernel.open || !ready) untrack(() => stopTalk()); });
   $effect(() => {
     // follow the stream
