@@ -214,6 +214,13 @@
     return m >= u.paperMarks ? 'full' : m <= Math.min(20, u.paperMarks) ? 'quick' : 'half';
   }
 
+  /* While a mock is on the page, <body class="in-mock"> makes room for the question (flat.css). */
+  function inMock(_bar: HTMLElement) {
+    const body = document.body;
+    body.classList.add('in-mock');
+    return { destroy: () => body.classList.remove('in-mock') };
+  }
+
   onMount(() => {
     readSolveOn();
     readSaved();
@@ -628,7 +635,7 @@
   </aside>
   <div class="pq-ex-bg" aria-hidden="true" onclick={() => (exOpen = false)}></div>
 
-  <div class="mock-bar panel mk-bar-flat">
+  <div class="mock-bar panel mk-bar-flat" use:inMock>
     <div class="mk-bar-main">
       <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta">{" · "}{total} marks</span></div>
       <div class="timer" class:over={left < 0} aria-live="off">

@@ -20,9 +20,11 @@
   let sf = $state<SurfaceState | null>(null);
   let a = $state<A11ySettings | null>(null);
   let ly = $state<LayoutChoice>('classic');
-  // the redesign has no glass panels, so its blur switch is worded for what it does there
+  // the redesign has no glass or blur, in its pages or its labs, so it needs no switch for them. Its glow holds still,
+  // and its labs have none.
   let flat = $state(false);
-  onMount(() => { flat = document.documentElement.dataset.ui === 'flat'; });
+  let flatLab = $state(false);
+  onMount(() => { const d = document.documentElement.dataset; flat = d.ui === 'flat'; flatLab = d.labUi === 'flat'; });
   let open = $state(false);
   let host: HTMLElement;
   let a11yHeading = $state<HTMLElement>();
@@ -300,13 +302,15 @@
           <span class="sw-track" aria-hidden="true"><i></i></span>
         </button>
 
-        <button type="button" class="pp-row" role="switch" aria-checked={!p.glass} onclick={() => flip('glass')}>
-          <span class="pp-txt">
-            <span class="nm">{flat ? 'Turn off blur' : 'Reduce transparency'}</span>
-            <span class="vn">{!p.glass ? 'Solid panels, no blur' : flat ? 'A few bars are slightly see-through' : 'Some panels are see-through'}</span>
-          </span>
-          <span class="sw-track" aria-hidden="true"><i></i></span>
-        </button>
+        {#if !flat && !flatLab}
+          <button type="button" class="pp-row" role="switch" aria-checked={!p.glass} onclick={() => flip('glass')}>
+            <span class="pp-txt">
+              <span class="nm">Reduce transparency</span>
+              <span class="vn">{!p.glass ? 'Solid panels, no blur' : 'Some panels are see-through'}</span>
+            </span>
+            <span class="sw-track" aria-hidden="true"><i></i></span>
+          </button>
+        {/if}
 
         <button type="button" class="pp-row" role="switch" aria-checked={a.colorBlind} onclick={() => flipA11y('colorBlind')}>
           <span class="pp-txt">
@@ -358,13 +362,15 @@
       </div>
 
       <div class="pp-list">
-        <button type="button" class="pp-row" role="switch" aria-checked={p.aurora} onclick={() => flip('aurora')}>
-          <span class="pp-txt">
-            <span class="nm">Aurora glow</span>
-            <span class="vn">{p.aurora ? 'Drifting ambient blobs' : 'Clean static background'}</span>
-          </span>
-          <span class="sw-track" aria-hidden="true"><i></i></span>
-        </button>
+        {#if !flatLab}
+          <button type="button" class="pp-row" role="switch" aria-checked={p.aurora} onclick={() => flip('aurora')}>
+            <span class="pp-txt">
+              <span class="nm">{flat ? 'Background glow' : 'Aurora glow'}</span>
+              <span class="vn">{flat ? (p.aurora ? 'Soft colour behind the page' : 'Plain background') : p.aurora ? 'Drifting ambient blobs' : 'Clean static background'}</span>
+            </span>
+            <span class="sw-track" aria-hidden="true"><i></i></span>
+          </button>
+        {/if}
 
         <button type="button" class="pp-row" role="switch" aria-checked={p.bloom} onclick={() => flip('bloom')}>
           <span class="pp-txt">

@@ -5,6 +5,7 @@
      The link holds the query, so a search can be shared or bookmarked. */
   import { onMount, tick } from 'svelte';
   import Seg from '../ui/Seg.svelte';
+  import { thousands } from '../../lib/fmt';
   import ArticlePanel from './ArticlePanel.svelte';
   import { CROPS_BASE } from '../../lib/papers/crops';
   import { carousel } from '../../lib/ui/jumpCarousel';
@@ -546,7 +547,7 @@
       {#if formCount || advanced.trim() || sortKeys.length}
         <button type="button" class="btn" onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</button>
       {/if}
-      {#if !ran}<span class="hint bk-total">{total.toLocaleString('en-GB')} questions</span>{/if}
+      {#if !ran}<span class="hint bk-total">{thousands(total)} questions</span>{/if}
     </div>
 
     {#if fTopics.length && !showTopics}

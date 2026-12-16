@@ -15,6 +15,10 @@
   color-mix(in srgb,var(--surf) 45%,var(--bg));background-repeat:no-repeat}
 :root[data-lab-ui="flat"][data-mode="dark"] body{background-color:var(--bg)}
 :root[data-lab-ui="flat"] .aurora{display:none}
+/* no blur anywhere, as on the redesign's pages (flat.css says why); what sits over content gets a solid fill */
+:root[data-lab-ui="flat"] :is(.hud,.zb,.dock,.sheet,.app-sheet-bg,.board-selbar,.app-deck-bar,.app-tabbar),
+:root[data-lab-ui="flat"] .top::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-lab-ui="flat"][data-lab-ui][data-mode] :is(.dock,.sheet,.app-sheet,.app-deck-bar,.app-tabbar),:root[data-lab-ui="flat"]:is([data-surface="phone"],[data-surface="tablet"]) .top::before{background:var(--panel)}
 :root[data-lab-ui="flat"] :is(.glass,.panel,.tabs,.seg,.theme-btn,.perf-btn,.search,.flow,.at,.rx,.ask){
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel);border-color:var(--rim);box-shadow:none}
 :root[data-lab-ui="flat"] :is(.theme-pop,.perf-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel);

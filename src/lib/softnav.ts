@@ -36,8 +36,8 @@ const key = (u: URL) => u.pathname + u.search;
 /* With the booklet docked or a question tree open the canvas scrolls instead of the window (flat.css), so the reading
    position is read from, and put back on, whichever one is the scroller now. */
 const canvasScrolls = () => {
-  const c = document.querySelector<HTMLElement>('.flat .canvas');
-  return c && getComputedStyle(c).overflowY === 'auto' ? c : null;
+  const r = document.documentElement;   // the same two attributes flat.css goes by; asking for the computed style would force one
+  return r.hasAttribute('data-booklet-docked') || r.hasAttribute('data-explorer') ? document.querySelector<HTMLElement>('.flat .canvas') : null;
 };
 const getY = () => Math.round(canvasScrolls()?.scrollTop ?? scrollY);
 const setY = (y: number) => { const c = canvasScrolls(); if (c) c.scrollTop = y; else scrollTo(0, y); };
@@ -169,6 +169,8 @@ async function go(url: URL, push: boolean, y = 0) {
       history.pushState({ soft: 1, y: 0 }, '', url.href);
     }
     here = key(url);
+    // read before the swap: at the top already, the new page needs no scrolling, which would force an extra layout
+    const wasDown = getY() > 0;
 
     const swap = async () => {
       ctrl.abort();
@@ -184,7 +186,7 @@ async function go(url: URL, push: boolean, y = 0) {
       root.classList.add('vt-in');
       root.classList.remove('navigating');
       const target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
-      if (target) target.scrollIntoView(); else setY(y);
+      if (target) target.scrollIntoView(); else if (y || wasDown) setY(y);
       await runScripts(body);
     };
 
