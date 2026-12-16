@@ -7,8 +7,8 @@
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
   import {
-    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, rememberHere, dockKernel, send, stop, retry,
-    listenForAsks, allowanceSummary, refreshAccount, type KChat,
+    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, pinChat, renameChat, rememberHere, dockKernel, send, stop, retry, swapAnswer, askFromSearch,
+    listenForAsks, allowanceSummary, refreshAccount, MAX_PHOTOS, type KChat, type KMsg,
   } from '../../lib/kernel/store.svelte';
   import { getAI, onAI, keyReady, keyService, puterSignIn, transcribe, type Provider } from '../../lib/ai';
   import { handoffCover, handoffPrompt, listenForElsewhere } from '../../lib/kernel/handoff';
@@ -28,8 +28,9 @@
   let provider = $state<Provider>('puter');
   let hasKey = $state(false);
   let keyName = $state('');
-  let photo = $state<Blob | null>(null);
-  let photoUrl = $state('');
+  let photos = $state.raw<{ blob: Blob; url: string }[]>([]);
+  let photoMsg = $state('');
+  let dropping = $state(false);     // a picture is being dragged over the panel
   let signingIn = $state(false);
   let signInMsg = $state('');
   let scroller = $state<HTMLElement>();
@@ -193,7 +194,7 @@
     if (drop) { r.onresult = null; r.abort(); } else r.stop();
   }
 
-  let stick = true; // keep scrolled to the bottom while an answer streams, unless the student scrolls up
+  let stick = $state(true); // keep scrolled to the bottom while an answer streams, unless the student scrolls up
 
   /* The floating window moves by its header and resizes from every edge and corner, like any window. Until it's first
      moved or resized it sits in its corner (kernel.css). After that its place is kept, and shown pulled back inside the
@@ -299,8 +300,8 @@
     // follow the stream (only while open: closed, measuring the panel would force a layout as every page loads)
     if (!kernel.open) return;
     void chat?.messages.at(-1)?.text; void chat?.id; void kernel.view;
-    void kernel.busy; // "Continue in another AI" appears below the answer once it is finished
-    if (stick && scroller) tick().then(() => scroller && (scroller.scrollTop = scroller.scrollHeight));
+    void kernel.busy; // the buttons appear below the answer once it is finished
+    if (untrack(() => stick) && scroller) tick().then(() => scroller && (scroller.scrollTop = scroller.scrollHeight));
   });
   $effect(() => rememberHere(kernel.current, kernel.draft));
   // a draft brought over from the last page can be more than one line
@@ -318,16 +319,18 @@
   function submit() {
     if (kernel.busy) { stop(); return; }
     const t = kernel.draft;
-    if (!t.trim() && !photo) return;
+    if (!t.trim() && !photos.length) return;
     stopTalk(true);
     stick = true;
-    send(t, photo);
+    send(t, photos.map((p) => p.blob));
     kernel.draft = '';
-    clearPhoto();
+    clearPhotos();
     if (input) input.style.height = '';
   }
   function keydown(e: KeyboardEvent) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); }
+    // the up arrow in an empty box edits the last message, as in other chat apps
+    if (e.key === 'ArrowUp' && !kernel.draft && !photos.length && lastAsked && !kernel.busy) { e.preventDefault(); startEdit(lastAsked); }
   }
   function grow() {
     if (!input) return;
@@ -335,14 +338,73 @@
     input.style.height = Math.min(input.scrollHeight, 160) + 'px';
   }
   function pick(e: Event) {
-    const f = (e.target as HTMLInputElement).files?.[0];
-    (e.target as HTMLInputElement).value = '';
-    if (!f) return;
-    clearPhoto();
-    photo = f;
-    photoUrl = URL.createObjectURL(f);
+    const el = e.target as HTMLInputElement;
+    addPhotos([...(el.files ?? [])]);
+    el.value = '';
   }
-  function clearPhoto() { if (photoUrl) URL.revokeObjectURL(photoUrl); photo = null; photoUrl = ''; }
+  /** Pictures chosen, pasted or dropped. They wait above the text box until the message is sent. */
+  function addPhotos(files: File[]) {
+    if (!files.length) return;
+    const pics = files.filter((f) => f.type.startsWith('image/'));
+    const room = MAX_PHOTOS - photos.length;
+    photoMsg = pics.length < files.length ? 'Kernel can only look at pictures. For a PDF, send a screenshot of the page.'
+      : pics.length > room ? `You can send up to ${MAX_PHOTOS} pictures in one message.` : '';
+    photos = [...photos, ...pics.slice(0, room).map((blob) => ({ blob, url: URL.createObjectURL(blob) }))];
+  }
+  function dropPhoto(url: string) { URL.revokeObjectURL(url); photos = photos.filter((p) => p.url !== url); photoMsg = ''; input?.focus(); }
+  function clearPhotos() { for (const p of photos) URL.revokeObjectURL(p.url); photos = []; photoMsg = ''; }
+  function paste(e: ClipboardEvent) {
+    const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'));
+    // Word and spreadsheets put a picture of the text beside the text itself: the words are what's wanted there
+    if (!files.length || e.clipboardData?.getData('text/plain')) return;
+    e.preventDefault();
+    addPhotos(files);
+  }
+  const hasFiles = (e: DragEvent) => ready && kernel.view === 'chat' && !!e.dataTransfer?.types.includes('Files');
+  function dragOver(e: DragEvent) { if (hasFiles(e)) { e.preventDefault(); dropping = true; } }
+  function dragLeave(e: DragEvent) { if (!panel?.contains(e.relatedTarget as Node | null)) dropping = false; }
+  function drop(e: DragEvent) {
+    dropping = false;
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    addPhotos([...(e.dataTransfer?.files ?? [])]);
+    input?.focus();
+  }
+
+  /* Under each answer: Copy, and for the newest one Try again and three ways to reword it. Those are sent as ordinary
+     messages, so the first answer stays in the chat to compare with. */
+  const REWORD = [['Simpler', 'Explain that more simply.'], ['Shorter', 'Make that shorter.'], ['More detail', 'Explain that in more detail.']];
+  let copied = $state('');
+  let copiedT: ReturnType<typeof setTimeout> | undefined;
+  async function copy(m: KMsg) {
+    try { await navigator.clipboard.writeText(m.text); copied = m.id; } catch { copied = '!' + m.id; }
+    clearTimeout(copiedT);
+    copiedT = setTimeout(() => (copied = ''), 2000);
+  }
+  function toLatest() { stick = true; scroller?.scrollTo({ top: scroller.scrollHeight }); input?.focus(); }
+
+  /* Editing the last message asks it again in the new words, with the same pictures. */
+  const lastAsked = $derived(chat?.messages.findLast((m) => m.role === 'user'));
+  let editing = $state<string | null>(null);
+  let editText = $state('');
+  function startEdit(m: KMsg) { editing = m.id; editText = m.text; }
+  function stopEdit() { editing = null; tick().then(() => input?.focus()); }
+  function saveEdit() {
+    const t = editText.trim();
+    if (!t || kernel.busy) return;
+    stopEdit();
+    stick = true;
+    retry(t);
+  }
+  $effect(() => { void kernel.current; void kernel.view; editing = null; });
+  /** Puts the cursor at the end of a text box that has just appeared, and makes the box fit its words. */
+  function typeHere(el: HTMLInputElement | HTMLTextAreaElement) {
+    const fit = () => { if (el instanceof HTMLTextAreaElement) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 220) + 'px'; } };
+    fit();
+    el.addEventListener('input', fit);
+    el.focus();
+    el.setSelectionRange(el.value.length, el.value.length);
+  }
 
   async function signIn() {
     signingIn = true; signInMsg = '';
@@ -366,6 +428,22 @@
   let gone = $state.raw<KChat | null>(null);
   $effect(() => { if (kernel.view !== 'history' || !kernel.open) gone = null; });
   const past = $derived(kernel.chats.filter((c) => c.messages.length));
+  /* The history: pinned chats first, then by day. Search looks in the titles and in what was said. */
+  let find = $state('');
+  let naming = $state<string | null>(null);
+  let newName = $state('');
+  $effect(() => { if (kernel.view !== 'history') { find = ''; naming = null; } });
+  const groups = $derived.by(() => {
+    if (kernel.view !== 'history') return [];
+    const words = find.toLowerCase().split(/\s+/).filter(Boolean);
+    const has = (c: KChat) => { const t = [c.title, ...c.messages.map((m) => m.text)].join(' ').toLowerCase(); return words.every((w) => t.includes(w)); };
+    const today = new Date().setHours(0, 0, 0, 0);
+    const day = (c: KChat) => c.pinned ? 'Pinned' : c.at >= today ? 'Today' : c.at >= today - 864e5 ? 'Yesterday' : c.at >= today - 6 * 864e5 ? 'Last 7 days' : 'Older';
+    const by = new Map<string, KChat[]>();
+    for (const c of past) if (!words.length || has(c)) by.set(day(c), [...(by.get(day(c)) ?? []), c]);
+    return ['Pinned', 'Today', 'Yesterday', 'Last 7 days', 'Older'].flatMap((name) => (by.has(name) ? [{ name, chats: by.get(name)! }] : []));
+  });
+  function saveName(c: KChat) { if (naming !== c.id) return; naming = null; renameChat(c, newName); }
   const preview = (c: KChat) => c.messages.find((m) => m.role === 'user')?.text ?? (c.context ? 'Past-paper question' : 'Empty chat');
 
   onMount(() => {
@@ -384,10 +462,20 @@
     const offElse = listenForElsewhere();
     const esc = (e: KeyboardEvent) => {
       // docked, it's part of the page: Escape hides it only from inside
+      if (e.key === 'Escape' && (editing || naming) && panel?.contains(document.activeElement)) { if (editing) stopEdit(); naming = null; return; }
+      // Alt+K opens Kernel, or jumps into it when it's open beside the page. (The key's place, not its letter: on a Mac
+      // Option+K types a symbol. Ctrl+Alt is how some keyboards type symbols, so that's left alone.)
+      if (e.altKey && e.code === 'KeyK' && !e.ctrlKey && !e.metaKey && !document.documentElement.hasAttribute('data-layout-prompt')) {
+        e.preventDefault();
+        if (!kernel.open) openKernel(); else if (panel?.contains(document.activeElement)) closeKernel(); else input?.focus();
+        return;
+      }
       if (e.key === 'Escape' && kernel.open && (!docked || panel?.contains(document.activeElement))) closeKernel();
     };
     document.addEventListener('keydown', esc);
-    return () => { clearTimeout(movedT); removeEventListener('resize', measure); stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
+    const searched = (e: Event) => { stick = true; askFromSearch(String((e as CustomEvent).detail), ready); };
+    addEventListener('arsenal-kernel-ask', searched);
+    return () => { removeEventListener('arsenal-kernel-ask', searched); clearTimeout(movedT); removeEventListener('resize', measure); stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
   });
 </script>
 
@@ -417,7 +505,9 @@
   {#if kernel.busy && !kernel.open}<i class="kx-fab-dot" aria-hidden="true"></i>{/if}
 </button>
 
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_interactive_supports_focus -->
 <div id="kernel-panel" class="kx-panel" class:open={kernel.open} class:docked class:placed={!docked && !!placed} class:resizing role="dialog" aria-label="Kernel, the AI helper" inert={!kernel.open}
+  ondragover={dragOver} ondragleave={dragLeave} ondrop={drop}
   bind:this={panel} style:--kx-w={size ? size.w + 'px' : null} style:--kx-h={size ? size.h + 'px' : null}
   style:--kx-x={placed ? placed.x + 'px' : null} style:--kx-y={placed ? placed.y + 'px' : null} style:--kx-pw={placed ? placed.w + 'px' : null} style:--kx-ph={placed ? placed.h + 'px' : null}>
   {#if asDock}
@@ -492,19 +582,39 @@
         {/if}
       </div>
       {#if past.length}
-        <ul class="kx-history">
-          {#each past as c (c.id)}
-            <li class:current={c.id === kernel.current}>
-              <button type="button" class="kx-hrow" onclick={() => selectChat(c.id)}>
-                <b>{c.title}</b>
-                <small>{c.context && c.title !== preview(c) ? preview(c) + ' · ' : ''}{when(c.at)}</small>
-              </button>
-              <button type="button" class="kx-icon-btn sm" aria-label={`Delete chat: ${c.title}`} title="Delete" onclick={() => (gone = deleteChat(c.id))}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
-              </button>
-            </li>
-          {/each}
-        </ul>
+        {#if past.length > 4 || find}
+          <input class="kx-find" type="search" placeholder="Search your chats" aria-label="Search your chats" bind:value={find} />
+        {/if}
+        {#each groups as g (g.name)}
+          <h3 class="kx-h kx-day">{g.name}</h3>
+          <ul class="kx-history">
+            {#each g.chats as c (c.id)}
+              <li class:current={c.id === kernel.current}>
+                {#if naming === c.id}
+                  <form class="kx-name" onsubmit={(e) => { e.preventDefault(); saveName(c); }}>
+                    <input use:typeHere bind:value={newName} maxlength="80" aria-label="Chat name" onblur={() => saveName(c)} />
+                  </form>
+                {:else}
+                  <button type="button" class="kx-hrow" onclick={() => selectChat(c.id)}>
+                    <b>{c.title}</b>
+                    <small>{c.title !== preview(c) && (c.context || c.named) ? preview(c) + ' · ' : ''}{when(c.at)}</small>
+                  </button>
+                  <button type="button" class="kx-icon-btn sm" class:on={c.pinned} aria-pressed={!!c.pinned} aria-label={`Pin chat: ${c.title}`} title={c.pinned ? 'Unpin' : 'Pin to the top'} onclick={() => pinChat(c)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3ZM12 15v5" /></svg>
+                  </button>
+                  <button type="button" class="kx-icon-btn sm" aria-label={`Rename chat: ${c.title}`} title="Rename" onclick={() => { newName = c.title; naming = c.id; }}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19Z" /></svg>
+                  </button>
+                  <button type="button" class="kx-icon-btn sm" aria-label={`Delete chat: ${c.title}`} title="Delete" onclick={() => (gone = deleteChat(c.id))}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+                  </button>
+                {/if}
+              </li>
+            {/each}
+          </ul>
+        {:else}
+          <p class="kx-empty">No chats with “{find}”.</p>
+        {/each}
       {:else}
         <p class="kx-empty">No chats yet. Ask Kernel something, or press <b>Ask Kernel</b> on any past-paper question.</p>
       {/if}
@@ -556,11 +666,26 @@
           {#each chat.messages as m (m.id)}
             <li class="kx-msg-row {m.role}">
               {#if m.role === 'user'}
-                <div class="kx-bubble">
-                  {#if m.photo}<img class="kx-photo" src={m.photo} alt="Attached" />{/if}
-                  <!-- a typed answer carried in from a paper has its maths in $...$: shown set out, as on the paper page -->
-                  {#if render && /\$[^$]+\$/.test(m.text)}<div class="kx-md">{@html render(m.text)}</div>{:else}<p>{m.text}</p>{/if}
-                </div>
+                {#if editing === m.id}
+                  <form class="kx-edit" onsubmit={(e) => { e.preventDefault(); saveEdit(); }}>
+                    <textarea use:typeHere bind:value={editText} rows="1" aria-label="Edit your message"
+                      onkeydown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); saveEdit(); } }}></textarea>
+                    <div><button type="button" class="btn sm" onclick={stopEdit}>Cancel</button><button type="submit" class="btn sm primary" disabled={!editText.trim()}>Ask again</button></div>
+                  </form>
+                {:else}
+                  {#if m === lastAsked && !kernel.busy && ready}
+                    <button type="button" class="kx-icon-btn sm kx-pen" aria-label="Edit your message" title="Edit" onclick={() => startEdit(m)}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19Z" /></svg>
+                    </button>
+                  {/if}
+                  <div class="kx-bubble">
+                    {#if m.photo}
+                      <div class="kx-photos" class:many={m.more?.length}>{#each [m.photo, ...(m.more ?? [])] as src, i (i)}<img class="kx-photo" {src} alt={m.more?.length ? `Attached, ${i + 1}` : 'Attached'} />{/each}</div>
+                    {/if}
+                    <!-- a typed answer carried in from a paper has its maths in $...$: shown set out, as on the paper page -->
+                    {#if render && /\$[^$]+\$/.test(m.text)}<div class="kx-md">{@html render(m.text)}</div>{:else}<p>{m.text}</p>{/if}
+                  </div>
+                {/if}
               {:else}
                 <div class="kx-answer">
                   {#if m.follow}<p class="kx-follow">Carried on in {m.follow}</p>{/if}
@@ -577,7 +702,8 @@
                   {#if m.error}
                     <p class="kx-msg bad" role="alert">{m.error}</p>
                     {#if m === chat.messages.at(-1)}
-                      <button type="button" class="btn" onclick={retry}>Try again</button>
+                      <button type="button" class="btn" onclick={() => { stick = true; retry(); }}>Try again</button>
+                      {#if m.before}<button type="button" class="btn" onclick={() => swapAnswer(m)}>Back to the earlier answer</button>{/if}
                       <div class="kx-handoff">
                         <p class="kx-fine">Have Claude, ChatGPT or Gemini? Carry on there with your own account:</p>
                         {@render elsewhere(chat)}
@@ -585,19 +711,44 @@
                     {/if}
                   {/if}
                 </div>
+                {#if m.text && !m.live}
+                  {@const last = m === chat.messages.at(-1) && !m.error && !kernel.busy}
+                  <div class="kx-acts" aria-live="off">
+                    <button type="button" class="kx-icon-btn sm" aria-label="Copy this answer" title="Copy" onclick={() => copy(m)}>
+                      {#if copied === m.id}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{:else}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>{/if}
+                    </button>
+                    <span class="kx-fine" role="status">{copied === m.id ? 'Copied' : copied === '!' + m.id ? 'Couldn’t copy' : ''}</span>
+                    {#if last}
+                      {#if ready}
+                        <button type="button" class="kx-icon-btn sm" aria-label="Try again" title="Try again" onclick={() => { stick = true; retry(); }}>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8L20 8.5" /><path d="M20 3.5v5h-5" /></svg>
+                        </button>
+                        {#each REWORD as [label, ask] (label)}<button type="button" class="kx-re" title={ask} onclick={() => { stick = true; send(ask); }}>{label}</button>{/each}
+                      {/if}
+                      {#if m.before}<button type="button" class="kx-re" onclick={() => swapAnswer(m)}>Other version</button>{/if}
+                      {@render elsewhere(chat)}
+                    {/if}
+                  </div>
+                {/if}
               {/if}
             </li>
           {/each}
         </ol>
-        {#if !kernel.busy && !chat.messages.at(-1)?.error}
-          <div class="kx-continue">{@render elsewhere(chat)}</div>
-        {/if}
       {/if}
     </div>
 
     <form class="kx-composer" onsubmit={(e) => { e.preventDefault(); submit(); }}>
-      {#if photoUrl}
-        <div class="kx-attach"><img src={photoUrl} alt="Your attachment" /><button type="button" aria-label="Remove photo" onclick={clearPhoto}>×</button></div>
+      {#if !stick && chat?.messages.length}
+        <button type="button" class="kx-latest" aria-label="Jump to the latest message" title="Latest" onclick={toLatest}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+        </button>
+      {/if}
+      {#if photos.length}
+        <div class="kx-attached">
+          {#each photos as p, i (p.url)}
+            <div class="kx-attach"><img src={p.url} alt={`Picture ${i + 1} to send`} /><button type="button" aria-label={`Remove picture ${i + 1}`} onclick={() => dropPhoto(p.url)}>×</button></div>
+          {/each}
+        </div>
       {/if}
       <div class="kx-inputrow">
         {#if recBar}
@@ -613,7 +764,7 @@
             <span class="kx-wave" aria-hidden="true">{#each levels as l, i (i)}<i style:--l={l}></i>{/each}</span>
           </div>
         {:else}
-        <button type="button" class="kx-icon-btn" title="Attach a photo" aria-label="Attach a photo" disabled={!ready} onclick={() => fileIn?.click()}>
+        <button type="button" class="kx-icon-btn" title="Attach photos (or paste or drop them)" aria-label="Attach photos" disabled={!ready || photos.length >= MAX_PHOTOS} onclick={() => fileIn?.click()}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z" /><circle cx="12" cy="13" r="3.5" /></svg>
         </button>
         <textarea
@@ -624,6 +775,7 @@
           aria-label="Message Kernel"
           disabled={!ready}
           oninput={grow}
+          onpaste={paste}
           onkeydown={keydown}
         ></textarea>
         {/if}
@@ -645,7 +797,7 @@
             </button>
           {/if}
         {/if}
-        <button type="submit" class="kx-send" class:stop={kernel.busy} disabled={!ready || recBar || (!kernel.busy && !kernel.draft.trim() && !photo)}
+        <button type="submit" class="kx-send" class:stop={kernel.busy} disabled={!ready || recBar || (!kernel.busy && !kernel.draft.trim() && !photos.length)}
           aria-label={kernel.busy ? 'Stop' : 'Send'} title={kernel.busy ? 'Stop' : 'Send'}>
           {#if kernel.busy}
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" /></svg>
@@ -654,10 +806,12 @@
           {/if}
         </button>
       </div>
+      {#if photoMsg}<p class="kx-fine kx-micmsg" role="alert">{photoMsg}</p>{/if}
       {#if micMsg}<p class="kx-fine kx-micmsg" role="alert">{micMsg}</p>
       {:else if micNote}<p class="kx-fine kx-micnote" role="status">{micNote}</p>{/if}
-      <input bind:this={fileIn} type="file" accept="image/*" hidden onchange={pick} />
+      <input bind:this={fileIn} type="file" accept="image/*" multiple hidden onchange={pick} />
       <p class="kx-fine kx-disclaim">Kernel is in beta and can make mistakes. Check important answers against the mark scheme.</p>
     </form>
   {/if}
+  {#if dropping}<div class="kx-drop" aria-hidden="true"><b>Drop your pictures here</b></div>{/if}
 </div>

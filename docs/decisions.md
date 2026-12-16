@@ -95,6 +95,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **Kernel gets the last photo again with each follow-up**, so "what about line 3?" works. Only the last one, and only while
   its message is among the ten Kernel is told about, because every picture costs some of the student's allowance. Photos are
   kept in IndexedDB on the device (`src/lib/kernel/photos.ts`) and go when their chat does.
+- **"Simpler", "Shorter" and "More detail" are sent as ordinary messages**, so the first answer stays to compare with. Only "Try again"
+  replaces an answer, and the old one can be brought back, so a failed or worse second try loses nothing.
+- **A message takes four pictures at most**, because each costs some of the student's allowance. On Puter, several go as a list
+  of separate pictures; stacked into one like a single photo is, they'd be too tall to read.
 - **On the redesign, Kernel is a window beside the page** (owner, 2026-12-16), opened by the glowing "Ask" button in the top bar.
   There is no floating bubble there: it covered the paper and looked like a support chat. It can pop out as a floating
   window, which moves by its header and resizes from every edge (owner, 2026-12-16; also on Classic and in the labs). An earlier sidebar was rejected as "awful"; this one is the booklet's window, not a drawer of its own.
