@@ -431,7 +431,7 @@
       {/if}
 
       <div class="pp-sep" aria-hidden="true"></div>
-      <div class="pp-group" style="margin-top:0">
+      <div class="pp-updates">
         <span class="pp-lbl">Updates</span>
         <div class="pp-upd">
           {#if upd === 'new'}
