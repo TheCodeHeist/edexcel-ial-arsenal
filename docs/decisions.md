@@ -29,6 +29,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
   is identical, and falls back to a normal load otherwise (or on any error). Paper and topic pages (`hardNav` on
   `Shell`) still load normally, because their scripts expect a fresh document. Page scripts on soft pages register
   with `onPage(import.meta.url, init)` and clean up on its `AbortSignal`; see `docs/maintaining.md`.
+- **On phones, the redesign has Kernel in the top bar, not as a floating button.** The bubble covered counts, buttons
+  and question text wherever it sat. Tablets and desktops keep the bubble; the "Next question" button and the footer
+  leave room for it there (`--kx-keep` in `flat.css`).
+- **A mock's clock doesn't count time away.** It's saved in the browser and carries on from where it stood after a
+  reload, Back or a visit to another page (`MockPaper.svelte`, `mock-timer`). Only the last mock's clock is kept.
 - **Past papers are their own section** (`/papers/<subject>/…`), not per subject. Old `/<subject>/papers` URLs
   redirect via `astro.config.mjs`.
 - **One tool per topic area, gated by switches**, rather than many tiny tools. Circuit Builder holds every circuit

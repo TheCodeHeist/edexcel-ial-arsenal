@@ -506,6 +506,13 @@
 .flat .pq-one .qcard.on,.flat .pq-one:not(.ready) .qcard:first-child{display:block}
 /* the pager under the question, and the question bar where the tree isn't a side window */
 .flat .pq-pager{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
+/* Kernel's floating button fills the bottom-right 88px of the window. Where the content reaches under it, the next
+   button and the footer's links stop short of it, so neither is ever covered. */
+.flat{--kx-keep:0px}
+@media (max-width:1600px){ .flat{--kx-keep:max(0px,calc(88px - var(--gap) - clamp(18px,4vw,52px)))} }
+:root[data-booklet-docked] .flat{--kx-keep:max(0px,calc(88px - clamp(18px,4vw,52px)))}
+:root[data-surface="phone"] .flat{--kx-keep:0px}
+.flat .pq-pager,.flat .foot-top{padding-right:var(--kx-keep)}
 .flat .pq-pg{display:inline-flex;align-items:center;gap:12px;min-width:0;padding:10px 14px;border:1px solid var(--hair);border-radius:var(--r-lg);
   background:var(--card);color:var(--ink);font:600 14.5px/1.2 var(--f-body);text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s}
 .flat .pq-pg.next{margin-left:auto;text-align:right}
@@ -546,7 +553,23 @@
 @supports (corner-shape: squircle){ .flat .qcard{corner-shape:squircle} }
 .flat .paper-note{border-radius:var(--r-md)}
 
+.flat .bar-kx{display:none}
+/* the enlarged question (src/lib/ui/cropZoom.ts) */
+.flat .cz{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--canvas);color:var(--ink)}
+.flat .cz[open]{display:flex;flex-direction:column}
+.flat .cz-bar{display:flex;align-items:center;gap:8px;flex:none;padding:calc(8px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 8px calc(16px + env(safe-area-inset-left,0px));border-bottom:1px solid var(--hair)}
+.flat .cz-bar span{flex:1;font-size:13px;color:var(--muted)}
+.flat .cz-bar .btn{justify-content:center;width:44px;height:44px;padding:0;font-size:18px}
+.flat .cz-view{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+/* it takes the focus when the window opens, and a ring around the whole screen says nothing */
+.flat .cz-view:focus-visible{outline:none}
+.flat .cz-view img.crop{max-width:none;margin-bottom:8px}
+
 /* ---------- mock paper (/next/<subject>/mock/) ---------- */
+/* back on the setup screen, the mock you left is one tap away */
+.flat .mk-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px;padding:12px 16px;border-radius:var(--r-lg)}
+.flat .mk-resume span{font-size:14px;color:var(--muted)}
+.flat .mk-resume b{color:var(--ink)}
 .flat .mk-flat{gap:20px}
 .flat .mk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 .flat .mk-narrow{padding-top:16px;border-top:1px solid var(--hair)}
@@ -783,6 +806,12 @@
 /* the bottom tab bar has the subjects here: the pills would repeat them and push search, the booklet and Settings off the screen */
 :root[data-surface="phone"] .flat .bar-nav{display:none}
 :root[data-surface="phone"] .flat .bar-r{gap:2px}
+/* Kernel is a button in the bar on a phone: its floating bubble sat on top of counts, buttons and text */
+:root[data-surface="phone"] .flat .kx-fab{display:none}
+:root[data-surface="phone"] .flat .bar-kx{position:relative;display:grid;place-items:center;width:var(--ctl);height:var(--ctl);margin-left:4px;padding:0;border:0;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);cursor:pointer}
+:root[data-surface="phone"] .flat .bar-kx svg{width:18px;height:18px}
+:root[data-surface="phone"].kx-busy .flat .bar-kx::after{content:"";position:absolute;top:-1px;right:-1px;width:10px;height:10px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--canvas)}
 :root[data-surface="phone"] .flat .masthead{display:none}
 :root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
 :root[data-surface="phone"] .flat .hero{align-items:flex-start;text-align:left;padding:22px 0 8px}
@@ -830,9 +859,24 @@
 :root[data-surface="phone"] .flat .res-empty-acts .btn{flex:1 1 auto;justify-content:center}
 :root[data-surface="phone"] .flat .pq-head h1{font-size:clamp(32px,9.5vw,42px)}
 /* phone: Solve and Browse side by side, the two PDFs as a smaller pair under them */
-:root[data-surface="phone"] .flat .pq-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root[data-surface="phone"] .flat .pq-acts{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px}
+/* (the order goes on Solve's own button: its parent here is the island's wrapper, which has no box to order) */
+:root[data-surface="phone"] .flat .pq-acts .sb-top{display:contents}
+:root[data-surface="phone"] .flat .pq-acts .sb-toggle{order:-2;min-height:42px}
+:root[data-surface="phone"] .flat .pq-acts .sb-stat{grid-column:1/-1;padding:4px 2px}
 :root[data-surface="phone"] .flat .pq-acts .px{order:-1;margin:0}
-:root[data-surface="phone"] .flat .pq-acts>:first-child{order:-2}
+:root[data-surface="phone"] .flat .pq-acts .px-trigger{padding-inline:8px}
+/* the papers panel drops over the page, as wide as both columns (Browse is the right-hand one) */
+:root[data-surface="phone"] .flat .pq-acts .px-panel{position:absolute;right:0;width:calc(200% + 8px);margin:0}
+/* its own buttons keep their size (a rule below makes the row's buttons full width), and it's only as tall as its list */
+:root[data-surface="phone"] .flat .pq-acts .px-head .btn{width:auto;flex:none;min-height:34px;white-space:nowrap}
+:root[data-surface="phone"] .flat .pq-acts .px-cols{height:auto;max-height:min(380px,46dvh)}
+:root[data-surface="phone"] .flat .pq-acts .px-col{max-height:inherit}
+:root[data-surface="phone"] .flat .px-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-surface="phone"] .flat .px-all{flex:none}
+/* a printed question is shown at about half size on a phone: a tap enlarges it (src/lib/ui/cropZoom.ts) */
+:root[data-surface="phone"] .flat .qcard img.crop[width]{cursor:zoom-in}
+:root[data-surface="phone"] .flat .qcard:has(img.crop[width]) .qhead::after{content:"Tap the question to enlarge it";flex-basis:100%;font-size:12px;color:var(--muted)}
 :root[data-surface="phone"] .flat .pq-acts .btn{justify-content:center;width:100%}
 :root[data-surface="phone"] .flat .pq-acts>a.btn{min-height:36px;font-size:12.5px}
 :root[data-surface="phone"] .flat .pq-acts.tp-acts{display:flex;flex-wrap:wrap}

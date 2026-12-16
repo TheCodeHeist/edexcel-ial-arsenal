@@ -409,9 +409,10 @@ export function retry() {
   send(q.text);
 }
 
-/** Wire up data-kernel buttons anywhere on the page. Returns a cleanup. */
+/** Wire up data-kernel buttons, and plain data-kernel-open ones, anywhere on the page. Returns a cleanup. */
 export function listenForAsks(): () => void {
   const onClick = (e: MouseEvent) => {
+    if ((e.target as Element | null)?.closest?.('[data-kernel-open]')) { openKernel(); return; }
     const el = (e.target as Element | null)?.closest?.('[data-kernel]');
     if (!el) return;
     e.preventDefault();
