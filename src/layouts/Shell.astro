@@ -133,7 +133,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
         <DataBooklet client:load />
         <PerfPicker client:load />
         {/* Kernel's one place on these pages: a floating button covered the page. Its glowing edge is in flat.css. */}
-        <button type="button" class="bar-kx" data-kernel-open aria-haspopup="dialog" aria-label="Ask Kernel, the AI helper">
+        <button type="button" class="bar-kx" data-kernel-open aria-haspopup="dialog" aria-keyshortcuts="Alt+K" title="Ask Kernel (Alt+K)" aria-label="Ask Kernel, the AI helper">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9Z" /><path class="tw" d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z" /></svg><span>Ask</span>
         </button>
       </div>

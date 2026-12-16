@@ -50,6 +50,7 @@
         <ul class="kb-list">
           <li><span>Quick search &amp; jump</span><span class="kb-keys"><kbd>Ctrl</kbd><kbd>K</kbd> / <kbd>⌘</kbd><kbd>K</kbd></span></li>
           <li><span>Formula &amp; Data Booklet</span><span class="kb-keys"><kbd>Alt</kbd><kbd>B</kbd></span></li>
+          <li><span>Kernel, the AI helper</span><span class="kb-keys"><kbd>Alt</kbd><kbd>K</kbd></span></li>
           <li><span>Show / hide this help</span><span class="kb-keys"><kbd>?</kbd></span></li>
           <li><span>Close open dialog or panel</span><span class="kb-keys"><kbd>Esc</kbd></span></li>
           <li><span>Move between controls</span><span class="kb-keys"><kbd>Tab</kbd> / <kbd>Shift</kbd><kbd>Tab</kbd></span></li>

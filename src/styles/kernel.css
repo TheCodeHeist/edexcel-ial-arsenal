@@ -116,6 +116,8 @@
 .kx-bubble p{margin:0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .kx-bubble .kx-md{font-size:14px;line-height:1.5;overflow-x:auto}.kx-bubble .kx-md p{white-space:normal}.kx-bubble .kx-md p+p{margin-top:6px}
 .kx-photo{display:block;max-width:100%;max-height:200px;border-radius:10px;margin-bottom:6px}
+.kx-photos.many{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.kx-photos.many .kx-photo{width:100%;height:110px;object-fit:cover;margin:0}
 .kx-answer{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;max-width:92%;width:fit-content;padding:9px 13px;border-radius:16px 16px 16px 4px;
   background:color-mix(in srgb,var(--ink) 7%,var(--solid));border:1px solid var(--line)}
 .kx-answer:has(.kx-md){width:auto}
@@ -130,7 +132,17 @@
 .kx-handoff{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rim)}
 .kx-handoff .kx-fine{margin:0}
 .kx-handoff .kx-else{align-self:flex-start}
-.kx-continue{display:flex;margin-top:12px}
+/* the buttons under an answer */
+.kx-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0 -6px}
+.kx-acts .kx-icon-btn+.kx-fine:empty{display:none}
+.kx-acts .kx-else{margin-left:6px}
+.kx-re{border:1px solid var(--rim);background:none;border-radius:999px;padding:5px 11px;cursor:pointer;font:500 12.5px/1.4 var(--f-body);color:var(--ink);transition:border-color .2s,color .2s}
+.kx-re:hover{border-color:var(--accent);color:var(--accent)}
+/* editing the last message */
+.kx-pen{align-self:center;margin-right:4px}
+.kx-edit{width:100%;display:flex;flex-direction:column;gap:8px}
+.kx-edit textarea{width:100%;box-sizing:border-box;resize:none;border:1px solid var(--accent);border-radius:14px;background:var(--raised);color:var(--ink);font:500 14px/1.5 var(--f-body);padding:9px 13px;outline:none}
+.kx-edit div{display:flex;justify-content:flex-end;gap:6px}
 .kx-tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
 .kx-tools li{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:500 11.5px/1.3 var(--f-mono)}
 .kx-tools li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
@@ -163,10 +175,17 @@
 .kx-hrow:hover{background:var(--accent-soft)}
 .kx-hrow b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kx-hrow small{display:block;font:500 11px/1.4 var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* (16px on touch screens, or an iPhone zooms the page in) */
+.kx-find,.kx-name input{width:100%;box-sizing:border-box;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rim);background:var(--raised);color:var(--ink);font:500 13.5px var(--f-body);outline:none;-webkit-user-select:text;user-select:text}
+.kx-find:focus,.kx-name input:focus{border-color:var(--accent)}
+@media (pointer:coarse){.kx-find,.kx-name input,.kx-edit textarea{font-size:16px}}
+.kx-name{flex:1;padding:6px 4px}
+.kx-h.kx-day{margin:18px 10px 8px}
+.kx-h.kx-day:first-of-type{margin-top:12px}
 .kx-empty{margin:20px 4px;font-size:13.5px;line-height:1.55;color:var(--muted)}
 
 /* composer */
-.kx-composer{flex:none;border-top:1px solid var(--line);padding:10px 10px max(8px,env(safe-area-inset-bottom));background:var(--solid)}
+.kx-composer{position:relative;flex:none;border-top:1px solid var(--line);padding:10px 10px max(8px,env(safe-area-inset-bottom));background:var(--solid)}
 .kx-inputrow{display:flex;align-items:flex-end;gap:6px;border:1px solid var(--rim);background:var(--raised);border-radius:22px;padding:4px}
 .kx-inputrow:focus-within{border-color:var(--accent)}
 .kx-inputrow textarea{flex:1;min-width:0;resize:none;border:0;background:none;outline:none;color:var(--ink);font:500 14px/1.45 var(--f-body);padding:7px 4px;max-height:160px;
@@ -179,8 +198,13 @@
 .kx-send:disabled{opacity:.35;cursor:default}
 .kx-send:active:not(:disabled){transform:scale(.9)}
 .kx-send.stop{background:var(--ink);color:var(--bg)}
+.kx-attached{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
 .kx-attach{position:relative;display:inline-block;margin:0 0 8px 4px}
-.kx-attach img{display:block;height:64px;border-radius:10px;border:1px solid var(--rim)}
+.kx-latest{position:absolute;left:50%;top:-46px;margin-left:-18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1px solid var(--rim);background:var(--solid);color:var(--ink);box-shadow:0 6px 16px -6px var(--shadow)}
+.kx-latest:hover{color:var(--accent);border-color:var(--accent)}
+.kx-latest svg{width:17px;height:17px}
+.kx-drop{position:absolute;inset:8px;z-index:5;display:grid;place-items:center;border:2px dashed var(--accent);border-radius:16px;background:color-mix(in srgb,var(--accent-soft) 60%,var(--solid));color:var(--ink);font-size:15px;pointer-events:none}
+.kx-attach img{display:block;height:64px;max-width:120px;object-fit:cover;border-radius:10px;border:1px solid var(--rim)}
 .kx-attach button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:1px solid var(--rim);background:var(--solid);color:var(--ink);cursor:pointer;line-height:1}
 .kx-disclaim{text-align:center;margin-top:6px;font-size:11px}
 .kx-mic.on{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}

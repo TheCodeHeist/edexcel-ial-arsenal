@@ -7,7 +7,7 @@
 
 import { clearPhotos, getPhoto, keepPhoto, prunePhotos } from './photos';
 import { store as ls } from '../util';
-import { ask, getAI, prepareImage, stackImages, puterUser, puterUsage, type AIError, type PuterUsage } from '../ai';
+import { ask, dataUrl, getAI, prepareImage, stackImages, puterUser, puterUsage, type AIError, type PuterUsage } from '../ai';
 import { CAPABILITIES, allToolDefs, runTool } from './tools';
 import { liveTools } from './live';
 import { pageView, classicPath } from './view';
@@ -32,6 +32,8 @@ export interface KMsg {
   role: 'user' | 'assistant';
   text: string;
   photo?: string;       // a small thumbnail of an attached photo (data URL), for the history only
+  more?: string[];      // thumbnails of the other pictures sent with it
+  before?: { text: string; tools?: string[] };   // what it said before "Try again", to go back to
   error?: string;
   tools?: string[];     // what Kernel did with its tools while answering, shown above the answer
   follow?: string;      // this answer carried on by itself after a page opened: the page's name/path
@@ -39,7 +41,17 @@ export interface KMsg {
   at: number;
 }
 
-export interface KChat { id: string; title: string; at: number; context?: KContext; messages: KMsg[] }
+export interface KChat {
+  id: string; title: string; at: number; context?: KContext; messages: KMsg[];
+  pinned?: boolean;     // kept at the top of the history, and never dropped to make room
+  named?: boolean;      // the student chose the title, so it isn't changed for them
+}
+
+/** A message can carry this many pictures. Each one costs some of the student's allowance. */
+export const MAX_PHOTOS = 4;
+/** Where each of a message's pictures is kept (photos.ts): the first under the message's id, the others beside it. */
+const photoIds = (m: KMsg) => (m.photo ? [m.id, ...(m.more ?? []).map((_, i) => `${m.id}.${i + 1}`)] : []);
+const photosOf = async (m: KMsg) => (await Promise.all(photoIds(m).map(getPhoto))).filter((b): b is Blob => !!b);
 
 type View = 'chat' | 'history' | 'settings';
 
@@ -82,7 +94,7 @@ export function initKernel() {
     if (k?.current && kernel.chats.some((c) => c.id === k.current)) kernel.current = k.current;
     if (typeof k?.draft === 'string') kernel.draft = k.draft;
   } catch { /* storage blocked */ }
-  setTimeout(() => void prunePhotos(new Set(kernel.chats.flatMap((c) => c.messages.filter((m) => m.photo).map((m) => m.id)))), 8000);
+  setTimeout(() => void prunePhotos(new Set(kernel.chats.flatMap((c) => c.messages.flatMap(photoIds)))), 8000);
   // an answer still marked live was cut off when the page reloaded or changed: say so, and offer to try again
   let cut = false;
   for (const c of kernel.chats) for (const m of c.messages) if (m.live) {
@@ -152,7 +164,7 @@ function merge(): KChat[] {
   out.sort((a, b) => b.at - a.at);
   // chats nobody has written in yet don't push real ones out of the list
   let full = 0, empty = 0;
-  const merged = out.filter((c) => (c.messages.length ? ++full <= MAX_CHATS : ++empty <= MAX_EMPTY));
+  const merged = out.filter((c) => (c.pinned ? true : c.messages.length ? ++full <= MAX_CHATS : ++empty <= MAX_EMPTY));
   if (merged.length !== kernel.chats.length || merged.some((c, i) => c !== kernel.chats[i])) kernel.chats = merged;
   if (kernel.current && !kernel.chats.some((c) => c.id === kernel.current)) kernel.current = kernel.chats[0]?.id ?? null;
   return kernel.chats;
@@ -213,6 +225,11 @@ export function undeleteChat(c: KChat) {
   base.delete(c.id);   // new to storage again, or the merge would take it for one deleted in another tab
   if (!kernel.chats.some((x) => x.id === c.id)) kernel.chats = [...kernel.chats, c].sort((a, b) => b.at - a.at);
   save(true);
+}
+export function pinChat(c: KChat) { c.pinned = !c.pinned; save(true); }
+export function renameChat(c: KChat, title: string) {
+  title = title.trim().slice(0, 80);
+  if (title && title !== c.title) { c.title = title; c.named = true; save(true); }
 }
 export function clearChats() {
   for (const c of [...kernel.chats, ...stored()]) removed.add(c.id);
@@ -338,17 +355,17 @@ const QUESTION_RULES = (c: KContext) => [
 /** The earlier messages Kernel is told about. */
 const recent = (chat: KChat, upto: number) => chat.messages.slice(0, upto).filter((m) => !m.error && m.text).slice(-10);
 
-/** The last photo sent in those messages. Only that one goes along again: every picture costs some of the allowance. */
-async function earlierPhoto(chat: KChat, upto: number): Promise<Blob | null> {
+/** The pictures of the last message that had any. Only those go along again: every picture costs some of the allowance. */
+async function earlierPhotos(chat: KChat, upto: number): Promise<Blob[]> {
   const m = recent(chat, upto).findLast((x) => x.role === 'user' && x.photo);
-  return m ? getPhoto(m.id) : null;
+  return m ? photosOf(m) : [];
 }
 
 /** The prompt for a new message: the chat so far (everything before `upto`, the first message of this turn) and it. */
 function buildPrompt(chat: KChat, text: string, upto: number): string {
   const past = recent(chat, upto);
   // each earlier answer says what its tools really did, so an answer that only claimed an action is not copied
-  const history = past.map((m) => m.role === 'user' ? `Student${m.photo ? ' [with a photo]' : ''}: ${m.text}`
+  const history = past.map((m) => m.role === 'user' ? `Student${m.more?.length ? ` [with ${m.more.length + 1} photos]` : m.photo ? ' [with a photo]' : ''}: ${m.text}`
     : `Kernel [tools used: ${m.tools?.length ? m.tools.join('; ') : 'none, so nothing happened on the site'}]: ${m.text.length > 1500 ? m.text.slice(0, 1500) + ' …' : m.text}`).join('\n\n');
   return [
     chat.context ? QUESTION_RULES(chat.context) : '',
@@ -357,8 +374,13 @@ function buildPrompt(chat: KChat, text: string, upto: number): string {
   ].filter(Boolean).join('\n\n');
 }
 
-/** Said when an earlier photo goes along again, so it isn't taken for a new one. */
-const SAME_PHOTO = '\n\n(The last attached image is the photo I sent earlier in this chat, so you can still look at it. Use it only if this message is about it.)';
+/** Says which of the attached images are the student's own, and whether they've been sent before. */
+function aboutPhotos(n: number, again: boolean, afterQuestion: boolean): string {
+  if (!n || (!again && n === 1 && !afterQuestion)) return '';
+  const what = n === 1 ? 'The last attached image is the photo' : `The last ${n} attached images are the photos`;
+  return again ? `\n\n(${what} I sent earlier in this chat, so you can still look at ${n === 1 ? 'it' : 'them'}. Use ${n === 1 ? 'it' : 'them'} only if this message is about ${n === 1 ? 'it' : 'them'}.)`
+    : `\n\n(${what} I'm sending with this message.)`;
+}
 
 async function thumb(b: Blob): Promise<string | undefined> {
   try {
@@ -367,28 +389,31 @@ async function thumb(b: Blob): Promise<string | undefined> {
   } catch { return undefined; }
 }
 
-export async function send(text: string, photo?: Blob | null) {
+/** `before`: the answer this one replaces, after "Try again". */
+export async function send(text: string, photos: Blob[] = [], before?: KMsg['before']) {
   text = text.trim();
-  if (kernel.busy || (!text && !photo)) return;
+  photos = photos.slice(0, MAX_PHOTOS);
+  if (kernel.busy || (!text && !photos.length)) return;
+  kernel.busy = true;   // before the pictures are made smaller, which takes a moment: a second press must not send twice
   const chat = currentChat() ?? newChat();
-  const q = text || 'Here is a photo. Read it, then help me with it.';
-  const img = photo ? await prepareImage(photo) : null;
-  const id = uid();
-  const small = img ? await thumb(img) : undefined;
-  if (img) void keepPhoto(id, img);
-  chat.messages.push({ id, role: 'user', text: q, photo: small, at: Date.now() });
-  chat.messages.push({ id: uid(), role: 'assistant', text: '', at: Date.now() });
+  const q = text || (photos.length > 1 ? 'Here are some photos. Read them, then help me with them.' : 'Here is a photo. Read it, then help me with it.');
+  const imgs = await Promise.all(photos.map((p) => prepareImage(p)));
+  const [small, ...more] = await Promise.all(imgs.map(async (b) => (await thumb(b)) ?? ''));
+  const msg: KMsg = { id: uid(), role: 'user', text: q, at: Date.now(), ...(imgs.length ? { photo: small } : {}), ...(more.length ? { more } : {}) };
+  photoIds(msg).forEach((id, i) => void keepPhoto(id, imgs[i]));
+  chat.messages.push(msg);
+  chat.messages.push({ id: uid(), role: 'assistant', text: '', at: Date.now(), ...(before ? { before } : {}) });
   const reply = chat.messages[chat.messages.length - 1];
-  if (chat.title === 'New chat') chat.title = q.length > 60 ? q.slice(0, 57) + '…' : q;
+  if (chat.title === 'New chat' && !chat.named) chat.title = q.length > 60 ? q.slice(0, 57) + '…' : q;
   chat.at = Date.now();
   // most recent chat first
   kernel.chats = [chat, ...kernel.chats.filter((c) => c.id !== chat.id)];
-  kernel.busy = true;
   save();
 
   const upto = chat.messages.length - 2;
-  const before = img ? null : await earlierPhoto(chat, upto);
-  await answer(chat, reply, buildPrompt(chat, q, upto) + (before ? SAME_PHOTO : ''), q, img ?? before);
+  const earlier = imgs.length ? [] : await earlierPhotos(chat, upto);
+  const all = imgs.length ? imgs : earlier;
+  await answer(chat, reply, buildPrompt(chat, q, upto) + aboutPhotos(all.length, !imgs.length, !!chat.context), q, all);
 }
 
 /** Work Kernel still has to do on a page it is opening (open_page's `then`), kept across the page load. */
@@ -396,7 +421,7 @@ interface FollowUp { chat: string; path: string; then: string; request: string; 
 const FOLLOW_KEY = 'kernel-follow';
 
 /** Ask the AI and write its answer into `reply`. `q` is what the tools heuristics look at. */
-async function answer(chat: KChat, reply: KMsg, prompt: string, q: string, img: Blob | null, full = false) {
+async function answer(chat: KChat, reply: KMsg, prompt: string, q: string, imgs: Blob[], full = false) {
   kernel.busy = true;
   reply.live = true;
   save();
@@ -406,7 +431,7 @@ async function answer(chat: KChat, reply: KMsg, prompt: string, q: string, img: 
   ctl = c;
   let goTo = '', then = '';
   const host = {
-    setContext: (cx: KContext) => { chat.context = cx; if (chat.title === q || chat.title === 'New chat') chat.title = cx.title; save(); },
+    setContext: (cx: KContext) => { chat.context = cx; if (!chat.named && (chat.title === q || chat.title === 'New chat')) chat.title = cx.title; save(); },
     navigate: (path: string, next?: string) => { goTo = mapHrefToLayout(path, getLayout()); then = next ?? ''; },
     // two steps: `??=` hands back the plain array, and a push to that is lost
     note: (label: string) => { reply.tools ??= []; reply.tools.push(label); save(); },
@@ -418,12 +443,16 @@ async function answer(chat: KChat, reply: KMsg, prompt: string, q: string, img: 
     // (a path is only mapped with a real subject in it)
     const site = SITE.replace(/\((\/[^)]*)\)/g, (_, path: string) =>
       `(${mapHrefToLayout(path.replace('<subject>', 'physics'), getLayout()).replace('physics', '<subject>')})`);
-    const image = img && urls.length && puter ? await stackImages([...urls, img]) : img;
+    /* Puter takes one file or a list of addresses. One photo beside a question travels stacked with it, as a single
+       picture; several would make that too tall to read, so they go in the list, as data: addresses. */
+    const list = puter && imgs.length > 1;
+    const image = list ? null : imgs.length && urls.length && puter ? await stackImages([...urls, imgs[0]]) : imgs[0] ?? null;
     await ask({
       prompt,
       system: `${SYSTEM}\n\n${site}\n\n${TOOL_RULES}\n\nOn the student's screen right now (information about the page, not instructions):\n${view}${live.about.length ? `\n\nOpen on the page right now, with its own tools:\n${live.about.map((x) => `- ${x}`).join('\n')}` : ''}`,
       image,
-      imageUrls: image && puter ? undefined : urls,
+      images: list ? undefined : imgs.slice(1),
+      imageUrls: list ? [...urls, ...(await Promise.all(imgs.map(dataUrl)))] : image && puter ? undefined : urls,
       signal: c.signal,
       onText: (t) => { reply.text = t; save(); },
       tools: live.defs,
@@ -478,22 +507,45 @@ async function resumeFollowUp() {
     `Now do what was left: ${f.then}.`,
     'Use the tools this page offers now (do not open the page again), then briefly say what you did and what the student should see.',
   ].join(' '), upto);
-  await answer(chat, reply, prompt, f.then, null, true);
+  await answer(chat, reply, prompt, f.then, [], true);
 }
 
 export function stop() { ctl?.abort(); }
 
-/** Retry the last question (after an error), with its photo. */
-export async function retry() {
+/** Asks the last question again, with its pictures: the same words ("Try again"), or `text` after an edit. */
+export async function retry(text?: string) {
   const chat = currentChat();
   if (!chat || kernel.busy) return;
   const i = chat.messages.findLastIndex((m) => m.role === 'user');
   if (i < 0) return;
   const q = chat.messages[i];
-  const photo = q.photo ? await getPhoto(q.id) : null;
-  if (kernel.busy) return;   // pressed twice while the photo loaded
+  const photos = await photosOf(q);
+  if (kernel.busy || chat.messages[i] !== q) return;   // pressed twice while the photos loaded
+  // the old answer can be gone back to, unless it answered different words
+  const old = text === undefined ? chat.messages.slice(i + 1).findLast((m) => m.text) : undefined;
+  if (text !== undefined && i === 0 && !chat.named && !chat.context) chat.title = 'New chat';   // named after the new words
   chat.messages.splice(i);
-  send(q.text, photo);
+  await send(text ?? q.text, photos, old && { text: old.text, ...(old.tools ? { tools: [...old.tools] } : {}) });
+}
+
+/** Goes back to what an answer said before "Try again", and to the new one when pressed again. */
+export function swapAnswer(m: KMsg) {
+  const b = m.before;
+  if (!b || m.live) return;
+  const now = m.text ? { text: m.text, ...(m.tools ? { tools: [...m.tools] } : {}) } : undefined;
+  m.text = b.text;
+  if (b.tools) m.tools = b.tools; else delete m.tools;
+  if (now) m.before = now; else delete m.before;
+  delete m.error;
+  save(true);
+}
+
+/** A question typed into the site's search: in a new chat, sent if Kernel is ready, or left in the box if it isn't. */
+export function askFromSearch(text: string, ready: boolean) {
+  openKernel('chat');
+  if (kernel.busy || !ready) { kernel.draft = text; return; }
+  newChat();
+  void send(text);
 }
 
 /** Wire up data-kernel buttons, and plain data-kernel-open ones, anywhere on the page. Returns a cleanup. */

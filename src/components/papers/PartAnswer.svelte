@@ -292,7 +292,7 @@
     if (topics.length) lines.push(`This part is on spec point${topics.length === 1 ? '' : 's'} ${topics.map((t) => `${t.id} (${t.short})`).join(', ')}.`);
     lines.push(res && res.got < res.max ? 'Help me understand what I missed and how to get full marks.' : 'Go through it with me: is my method right, and how could I make it better?');
     k.askAbout(ctx);
-    await k.send(lines.join('\n\n'), pic);
+    await k.send(lines.join('\n\n'), pic ? [pic] : []);
   }
   /* An MCQ with a written reason: after a wrong pick, why the key is right and why the pick is not; after a right
      pick, the same behind a "Why" toggle. "Ask Kernel" carries it all into a chat. */

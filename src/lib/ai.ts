@@ -973,7 +973,7 @@ export async function prepareImage(file: Blob, max = 1600): Promise<Blob> {
 }
 
 /** A picture as a data: URL, the form Puter turns a File into itself. */
-async function dataUrl(b: Blob): Promise<string> { return `data:${b.type || 'image/jpeg'};base64,${await toBase64(b)}`; }
+export async function dataUrl(b: Blob): Promise<string> { return `data:${b.type || 'image/jpeg'};base64,${await toBase64(b)}`; }
 
 /** Stacks images (URLs or blobs) one under another into a single JPEG (or PNG, which the clipboard needs), with a
     grey rule between them: Puter takes either one file or a list of URLs, so a photo or handwriting has to travel

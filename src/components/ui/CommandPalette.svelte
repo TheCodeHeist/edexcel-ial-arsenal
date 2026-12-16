@@ -257,10 +257,15 @@
     if (!s || words.length < 3) return null;
     return { id: 'bank-search', title: `Search questions for “${words}”`, sub: `${s.name} Question Bank`, tag: 'Bank', keywords: '', href: `/papers/${s.id}/bank/?q=${encodeURIComponent(words)}` };
   });
+  /* And last, the AI helper, for anything that's really a question. Kernel.svelte listens for this. */
+  const toKernel = $derived.by((): CmdItem | null => {
+    const words = q.trim();
+    return words.length < 3 ? null : { id: 'ask-kernel', title: `Ask Kernel: “${words}”`, sub: 'The AI helper, in a new chat', tag: 'AI', keywords: '',
+      run: () => setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-kernel-ask', { detail: words })), 0) };
+  });
   const results = $derived.by(() => {
     if (!q.trim()) return start;
-    const found = rank([...ITEMS, ...index], q, here, 20);
-    return inQuestions ? [...found, inQuestions] : found;
+    return [...rank([...ITEMS, ...index], q, here, 20), inQuestions, toKernel].filter((x): x is CmdItem => !!x);
   });
 
   $effect(() => { void results; sel = 0; });
@@ -381,7 +386,7 @@
 
       <div class="cmd-foot">
         <span><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>↵</kbd> open</span>
-        <span><kbd>Alt+B</kbd> data booklet</span>
+        <span><kbd>Alt+B</kbd> data booklet · <kbd>Alt+K</kbd> Kernel</span>
       </div>
     </div>
   </div>
