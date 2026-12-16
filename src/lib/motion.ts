@@ -57,6 +57,9 @@ export function indicator(c: HTMLElement) {
   views ??= new IntersectionObserver(onSeen);
   if (inds.size === 0) document.fonts?.ready.then(() => requestAnimationFrame(() => syncInd(inds, true)));
   inds.add(c);
+  // said now, not when the pill is added: a selected button that has already had its own background would fade it out
+  // behind the pill, which looks like two pills whenever a container is made afresh (the side window's Booklet tab)
+  c.classList.add('has-ind');
   const mo = new MutationObserver(() => syncInd([c]));
   mo.observe(c, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-pressed'] });
   sizes.observe(c); views.observe(c);
