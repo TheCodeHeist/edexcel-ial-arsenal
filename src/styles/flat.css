@@ -49,8 +49,9 @@
 .flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
 .flat main{flex:1}
 
-/* the bloom: a soft wash of two palette hues behind the top of the canvas, fading out downwards */
-.flat .bloom{position:absolute;inset:0 0 auto;height:min(820px,110vh);pointer-events:none;overflow:hidden;
+/* the bloom: a soft wash of two palette hues behind the top of the canvas, fading out downwards.
+   z-index:-1 keeps it above the canvas's own fill but under everything on it: without it the wash tints the cards and text */
+.flat .bloom{position:absolute;z-index:-1;inset:0 0 auto;height:min(820px,110vh);pointer-events:none;overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
 .flat .bloom i{position:absolute;width:62%;aspect-ratio:1.3;border-radius:50%}
 .flat .bloom i:nth-child(1){left:-14%;top:-30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b1) 40%,transparent),transparent);animation:bloom 26s ease-in-out infinite alternate}
@@ -80,6 +81,8 @@
   -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
 .flat .bar.stuck::before{opacity:1}
 .flat .bar:has(.modal-bg,.perf-pop,.app-sheet){z-index:120}
+/* this bar has no light/dark switch of its own, so Settings shows the Appearance row on every screen, not only phones (app-shell.css) */
+.flat .pp-mode-row{display:flex}
 .flat .bar-brand{display:none;align-items:center;gap:8px;flex:none;color:var(--ink);text-decoration:none;font:700 16px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
 .flat .bar-brand img,.flat .bar-brand svg{width:24px;height:24px;flex:none}
 .flat:not(.has-masthead) .bar-brand{display:inline-flex}
@@ -777,7 +780,8 @@
 :root[data-surface="phone"][data-contrib-banner="off"] .flat .bar,:root[data-surface="phone"] .flat:not(:has(.contrib-banner)) .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
 :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
-:root[data-surface="phone"] .flat .bar-nav,
+/* the bottom tab bar has the subjects here: the pills would repeat them and push search, the booklet and Settings off the screen */
+:root[data-surface="phone"] .flat .bar-nav{display:none}
 :root[data-surface="phone"] .flat .bar-r{gap:2px}
 :root[data-surface="phone"] .flat .masthead{display:none}
 :root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
