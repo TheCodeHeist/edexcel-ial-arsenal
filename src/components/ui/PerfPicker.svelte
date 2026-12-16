@@ -300,7 +300,7 @@
         <button type="button" class="pp-row" role="switch" aria-checked={!p.glass} onclick={() => flip('glass')}>
           <span class="pp-txt">
             <span class="nm">Reduce transparency</span>
-            <span class="vn">{!p.glass ? 'Solid panels · no blur' : 'Translucent glass surfaces'}</span>
+            <span class="vn">{!p.glass ? 'Solid panels, no blur' : 'Some panels are see-through'}</span>
           </span>
           <span class="sw-track" aria-hidden="true"><i></i></span>
         </button>

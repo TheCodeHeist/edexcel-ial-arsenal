@@ -32,6 +32,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **On phones, the redesign has Kernel in the top bar, not as a floating button.** The bubble covered counts, buttons
   and question text wherever it sat. Tablets and desktops keep the bubble; the "Next question" button and the footer
   leave room for it there (`--kx-keep` in `flat.css`).
+- **A phone turned sideways keeps the phone layout.** There's too little height for the tablet or desktop one, most of
+  all in the labs. Desktop Mode still gets the desktop layout (`surface.ts`, repeated in `boot-site.js`).
+- **Search reads a static index.** `/search.json` (papers, spec points, resources) is built with the site and fetched
+  the first time search opens; `src/lib/searchIndex.ts` ranks it. Opening search and pressing Enter must never change
+  a setting, so actions like "Switch Site Design" are only found by typing.
 - **A mock's clock doesn't count time away.** It's saved in the browser and carries on from where it stood after a
   reload, Back or a visit to another page (`MockPaper.svelte`, `mock-timer`). Only the last mock's clock is kept.
 - **Past papers are their own section** (`/papers/<subject>/…`), not per subject. Old `/<subject>/papers` URLs

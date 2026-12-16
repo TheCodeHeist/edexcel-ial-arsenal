@@ -197,6 +197,18 @@
   }
   .lp-note b { color: var(--ink); }
   .lp-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+  /* phones, either way up: each choice is one row with a small picture, so both, and the buttons, fit on the screen */
+  :global(:root[data-surface="phone"]) .lp-modal { max-height: 96dvh; }
+  :global(:root[data-surface="phone"]) .lp-lede { font-size: 13.5px; line-height: 1.45; }
+  :global(:root[data-surface="phone"]) .lp-body { gap: 10px; }
+  :global(:root[data-surface="phone"]) .lp-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 3px 12px; align-items: center; padding: 10px; }
+  :global(:root[data-surface="phone"]) .lp-thumb { grid-row: 1 / span 2; }
+  :global(:root[data-surface="phone"]) .lp-actions { position: sticky; bottom: -16px; margin: 0 -16px -16px; padding: 10px 16px 16px; background: var(--solid, var(--surf)); }
+  @media (max-height: 500px) {
+    :global(:root[data-surface="phone"]) .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :global(:root[data-surface="phone"]) .lp-actions { flex-direction: row; }
+    :global(:root[data-surface="phone"]) .lp-actions .btn { width: auto; flex: 1; justify-content: center; }
+  }
   @media (max-width: 560px) {
     .lp-grid { grid-template-columns: minmax(0, 1fr); }
     .lp-head { padding: 16px 16px 12px; }
