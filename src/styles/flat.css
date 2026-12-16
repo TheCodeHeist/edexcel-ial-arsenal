@@ -167,18 +167,28 @@
 /* with both side windows open, the booklet gives way so the paper keeps at least 650px, which its top bar needs */
 :root[data-explorer][data-booklet-docked]{--db-dock-cap:max(300px,min(var(--db-dock-w),calc(100vw - var(--ex-w) - 650px - var(--gap) * 4)))}
 :root[data-explorer][data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-cap) + var(--gap) * 2)}
-:root[data-explorer][data-booklet-docked] .flat .db-dock{width:var(--db-dock-cap)}
-:root[data-explorer][data-booklet-docked] :is(.kx-fab,.kx-panel){right:calc(var(--db-dock-cap) + 20px)}
+:root[data-explorer][data-booklet-docked] .flat :is(.db-dock,.kx-panel.docked){width:var(--db-dock-cap)}
+:root[data-explorer][data-booklet-docked] .kx-panel:not(.docked){right:calc(var(--db-dock-cap) + 20px)}
 :root:is([data-booklet-docked],[data-explorer]) .flat .canvas{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 @media (max-width:1400px){
   :root[data-explorer] .flat :is(.bar .db-lbl,.bar-stats){display:none}
   :root[data-explorer] .flat .bar .perf-btn.db-btn{width:var(--ctl);padding:0}
 }
-.flat .db-dock{top:var(--db-dock-top,var(--gap));right:var(--gap);bottom:var(--gap);border:1px solid var(--hair);border-radius:var(--r-canvas);
+/* the list can be dragged wide enough to leave the bar 830px: short subject names make room for the Ask button */
+@media (max-width:1500px){ :root[data-explorer] .flat .bar-nav .lg{display:none} :root[data-explorer] .flat .bar-nav .sm{display:inline} }
+/* dragged wide (explorerDock.ts sets data-ex-wide), the list squeezes the bar on bigger screens too */
+@media (max-width:1960px){
+  :root[data-ex-wide][data-explorer] .flat :is(.bar .db-lbl,.bar-stats,.bar-nav .lg){display:none}
+  :root[data-ex-wide][data-explorer] .flat .bar-nav .sm{display:inline}
+  :root[data-ex-wide][data-explorer] .flat .bar .perf-btn.db-btn{width:var(--ctl);padding:0}
+  :root[data-ex-wide][data-explorer][data-booklet-docked] .flat .bar-word{display:none}
+}
+@media (max-width:1250px){ :root[data-explorer][data-booklet-docked] .flat .bar-kx{margin-left:0;padding:0;width:var(--ctl);justify-content:center} :root[data-explorer][data-booklet-docked] .flat .bar-kx span{display:none} }
+.flat :is(.db-dock,.kx-panel.docked){top:var(--db-dock-top,var(--gap));right:var(--gap);bottom:var(--gap);border:1px solid var(--hair);border-radius:var(--r-canvas);
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
 /* the panel can't clip (its resize handle sits outside it, in the gutter), so its scrolling body rounds its own corners */
 .flat .db-dock>.modal-body{border-radius:0 0 calc(var(--r-canvas) - 1px) calc(var(--r-canvas) - 1px)}
-@supports (corner-shape: squircle){ .flat .db-dock,.flat .db-dock>.modal-body{corner-shape:squircle} }
+@supports (corner-shape: squircle){ .flat .db-dock,.flat .db-dock>.modal-body,.flat .kx-panel.docked,.flat .kx-panel.docked>:last-child{corner-shape:squircle} }
 /* The canvas loses the booklet's width while it's docked, but the give-way rules below follow the window, so the bar
    goes compact here on its own: the open booklet's button is just its (highlighted) icon. */
 :root[data-booklet-docked] .flat :is(.bar .db-lbl,.bar-stats,.now-l){display:none}
@@ -188,10 +198,62 @@
 :root[data-booklet-docked] .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1560px){ :root[data-booklet-docked] .flat .bar-nav .lg{display:none} :root[data-booklet-docked] .flat .bar-nav .sm{display:inline} }
 @media (max-width:1340px){ :root[data-booklet-docked] .flat .bar-word{display:none} }
+@media (max-width:1760px){ :root[data-explorer][data-booklet-docked] .flat .bar-word{display:none} }
 :root[data-booklet-docked] .flat .s-head h1{font-size:calc(clamp(44px,4.6vw,72px)*var(--th))}
 :root[data-booklet-docked] .flat .pp-head h1{font-size:calc(clamp(40px,4.2vw,64px)*var(--th))}
 :root[data-booklet-docked] .flat .hero h2{font-size:calc(clamp(38px,4.4vw,64px)*var(--th))}
 @media (max-width:1280px){ :root[data-booklet-docked] .flat .s-head{grid-template-columns:minmax(0,1fr);align-items:start} }
+/* Kernel's button, and its only one on these pages: a pill whose edge is a ring of the palette's hues with a soft glow of the
+   same. The ring holds still at rest, as everything in the redesign does (a light that always moves keeps a weak device
+   busy for as long as the page is open). It turns, and the sparkle twinkles, once as the page loads, while pointed at,
+   and while Kernel is answering. */
+@property --kx-a{syntax:"<angle>";inherits:false;initial-value:210deg}
+.flat .kx-fab{display:none}
+.flat .bar-kx{position:relative;display:inline-flex;align-items:center;gap:6px;height:var(--ctl);margin-left:4px;padding:0 13px 0 10px;border:1.5px solid transparent;border-radius:999px;cursor:pointer;
+  color:var(--ink);font:650 13px/1 var(--f-body);
+  background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--kx-a),var(--accent),var(--ligand),var(--redox),var(--amph),var(--accent)) border-box;
+  box-shadow:0 0 12px -1px color-mix(in srgb,var(--accent) 48%,transparent),0 0 5px -1px color-mix(in srgb,var(--ligand) 45%,transparent);
+  transition:box-shadow .25s,transform .25s var(--spring);animation:kx-turn 2.6s var(--ease-out) .5s 1}
+.flat .bar-kx svg{width:17px;height:17px;flex:none;color:var(--accent);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 60%,transparent))}
+.flat .bar-kx svg path{fill:color-mix(in srgb,currentColor 26%,transparent);transform-box:fill-box;transform-origin:center}
+.flat .bar-kx .tw{color:var(--ligand);stroke:var(--ligand)}
+.flat .bar-kx:hover,:root.kx-busy .flat .bar-kx{box-shadow:0 0 18px 0 color-mix(in srgb,var(--accent) 58%,transparent),0 0 8px 0 color-mix(in srgb,var(--ligand) 52%,transparent)}
+.flat .bar-kx:is(:hover,:focus-visible),:root.kx-busy .flat .bar-kx{animation:kx-turn 3s linear infinite}
+.flat .bar-kx:is(:hover,:focus-visible) svg path,:root.kx-busy .flat .bar-kx svg path{animation:kx-twinkle 1.4s ease-in-out infinite}
+.flat .bar-kx:is(:hover,:focus-visible) .tw,:root.kx-busy .flat .bar-kx .tw{animation-delay:-.7s}
+.flat .bar-kx:active{transform:scale(.96)}
+.flat .bar-kx[aria-expanded="true"]{background:linear-gradient(var(--accent-soft),var(--accent-soft)) padding-box,linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--kx-a),var(--accent),var(--ligand),var(--redox),var(--amph),var(--accent)) border-box}
+@keyframes kx-turn{to{--kx-a:570deg}}
+@keyframes kx-twinkle{50%{transform:scale(.62);opacity:.55}}
+:root.kx-busy .flat .bar-kx::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--canvas)}
+:root:is([data-motion="reduced"],[data-lite]) .flat .bar-kx,:root:is([data-motion="reduced"],[data-lite]) .flat .bar-kx svg path{animation:none!important}
+@media (prefers-reduced-motion: reduce){ .flat .bar-kx,.flat .bar-kx svg path{animation:none!important} }
+/* high contrast: a plain solid edge says "button" better than a glow */
+:root[data-palette="hc"] .flat .bar-kx{border-color:var(--ink);background:var(--bg);box-shadow:none}
+@media (forced-colors: active){ .flat .bar-kx{border-color:ButtonText;background:ButtonFace;box-shadow:none} }
+/* told once to students who knew the floating button */
+.kx-moved{position:fixed;z-index:80;display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 20px));padding:10px 10px 10px 14px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--hair));
+  border-radius:var(--r-md);background:var(--card);color:var(--ink);box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent);font-size:13px;line-height:1.45}
+.kx-moved .btn{flex:none}
+
+/* Kernel's panel in the redesign's look: a plain card with a hairline under its header, not a coloured title bar. Docked, it
+   has the booklet's place and shape; popped out, it floats bottom right with nothing under it, as there's no bubble. */
+.flat .kx-head{padding:10px 10px 10px 14px;color:var(--ink);background:none;border-bottom:1px solid var(--hair)}
+.flat .kx-head .kx-icon-btn{color:var(--muted);opacity:1}
+.flat .kx-head :is(.kx-icon-btn:hover,.kx-icon-btn.on){color:var(--accent);background:var(--accent-soft)}
+.flat .kx-logo{background:var(--accent-soft);color:var(--accent)}
+/* the note under the text box already says it's a beta, and the buttons need the room */
+.flat .kx-beta{display:none}
+.flat .kx-online{box-shadow:0 0 0 2px var(--card)}
+:root:not([data-surface="phone"]) .flat .kx-panel:not(.docked){border-radius:var(--r-canvas);box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
+.flat .kx-meter,.flat .kx-composer{background:none}
+.flat .kx-inputrow{background:var(--canvas)}
+/* answers read as text on the page, the full width of the panel: a bubble takes room that working and equations need */
+.flat .kx-answer{max-width:none;width:auto;padding:0;border:0;border-radius:0;background:none}
+.flat .kx-panel.docked{z-index:90;width:var(--db-dock-w);height:auto;overflow:visible;transform:none;transition:none}
+.flat .kx-panel.docked .kx-maxbtn{display:none}
+.flat .kx-panel.docked .kx-head{padding-left:10px}
+:root:not([data-surface="phone"]) .flat .kx-panel:not(.docked){bottom:max(20px,env(safe-area-inset-bottom));transform-origin:100% 0}
 /* light/dark/auto lives in Settings, so the bar has the Settings gear and no mode switch (Shell renders no ThemePicker) */
 .flat .bar .perf-btn,.flat .bar .seg{background:transparent;border-color:transparent}
 .flat .bar .perf-btn:hover{background:var(--wash)}
@@ -543,13 +605,6 @@
 .flat .pq-one .qcard.on,.flat .pq-one:not(.ready) .qcard:first-child{display:block}
 /* the pager under the question, and the question bar where the tree isn't a side window */
 .flat .pq-pager{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
-/* Kernel's floating button fills the bottom-right 88px of the window. Where the content reaches under it, the next
-   button and the footer's links stop short of it, so neither is ever covered. */
-.flat{--kx-keep:0px}
-@media (max-width:1600px){ .flat{--kx-keep:max(0px,calc(88px - var(--gap) - clamp(18px,4vw,52px)))} }
-:root[data-booklet-docked] .flat{--kx-keep:max(0px,calc(88px - clamp(18px,4vw,52px)))}
-:root[data-surface="phone"] .flat{--kx-keep:0px}
-.flat .pq-pager,.flat .foot-top{padding-right:var(--kx-keep)}
 .flat .pq-pg{display:inline-flex;align-items:center;gap:12px;min-width:0;padding:10px 14px;border:1px solid var(--hair);border-radius:var(--r-lg);
   background:var(--card);color:var(--ink);font:600 14.5px/1.2 var(--f-body);text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s}
 .flat .pq-pg.next{margin-left:auto;text-align:right}
@@ -600,7 +655,6 @@
 @supports (corner-shape: squircle){ .flat .qcard{corner-shape:squircle} }
 .flat .paper-note{border-radius:var(--r-md)}
 
-.flat .bar-kx{display:none}
 /* the enlarged question (src/lib/ui/cropZoom.ts) */
 .flat .cz{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--canvas);color:var(--ink)}
 .flat .cz[open]{display:flex;flex-direction:column}
@@ -859,12 +913,9 @@
 /* the bottom tab bar has the subjects here: the pills would repeat them and push search, the booklet and Settings off the screen */
 :root[data-surface="phone"] .flat .bar-nav{display:none}
 :root[data-surface="phone"] .flat .bar-r{gap:2px}
-/* Kernel is a button in the bar on a phone: its floating bubble sat on top of counts, buttons and text */
-:root[data-surface="phone"] .flat .kx-fab{display:none}
-:root[data-surface="phone"] .flat .bar-kx{position:relative;display:grid;place-items:center;width:var(--ctl);height:var(--ctl);margin-left:4px;padding:0;border:0;border-radius:50%;
-  background:var(--accent);color:var(--accent-ink);cursor:pointer}
-:root[data-surface="phone"] .flat .bar-kx svg{width:18px;height:18px}
-:root[data-surface="phone"].kx-busy .flat .bar-kx::after{content:"";position:absolute;top:-1px;right:-1px;width:10px;height:10px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--canvas)}
+/* just the icon on a phone: the bar has no room for the word */
+:root[data-surface="phone"] .flat .bar-kx{width:var(--ctl);padding:0;margin-left:4px;justify-content:center}
+:root[data-surface="phone"] .flat .bar-kx span{display:none}
 /* no wordmark on a phone, but it's still the page's main heading, so it stays for screen readers */
 :root[data-surface="phone"] .flat .masthead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 :root[data-surface="phone"] .flat .now-chip.on-phone .now-l{display:inline}

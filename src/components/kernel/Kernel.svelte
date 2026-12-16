@@ -1,12 +1,13 @@
 <script lang="ts">
-  /* Kernel, the AI helper: the floating bubble and the panel it opens. A right-hand sidebar on wide screens (the page
-     makes room for it, so a past-paper question stays readable beside the chat), a full-screen sheet on phones.
+  /* Kernel, the AI helper. On the redesigned pages the "Ask" button in the top bar opens it as a window beside the page
+     (shared with the formula booklet, lib/ui/sideWindow.svelte.ts), or popped out as a floating one. Classic pages and the
+     labs have the floating bubble and window. On phones it's a full-screen sheet everywhere.
      Every AI interaction on the site lands here: "Ask Kernel" on a question opens that question's chat.
      Mounted once per page (Base.astro, Sim.astro); state lives in src/lib/kernel/store.svelte.ts. */
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
   import {
-    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, rememberHere, send, stop, retry,
+    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, rememberHere, dockKernel, send, stop, retry,
     listenForAsks, allowanceSummary, refreshAccount, type KChat,
   } from '../../lib/kernel/store.svelte';
   import { getAI, onAI, keyReady, keyService, puterSignIn, transcribe, type Provider } from '../../lib/ai';
@@ -19,6 +20,8 @@
   import { store } from '../../lib/util';
   import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
   import { onScreen } from '../../lib/kernel/view';
+  import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideDrag, sideKey } from '../../lib/ui/sideWindow.svelte';
+  import SideTabs from '../ui/SideTabs.svelte';
   import KernelSettings from './KernelSettings.svelte';
 
   let render = $state<((s: string) => string) | null>(null);
@@ -192,46 +195,86 @@
 
   let stick = true; // keep scrolled to the bottom while an answer streams, unless the student scrolls up
 
-  /* Resizing (wider screens): the window is pinned bottom-right, so it grows from its left and top edges. CSS caps it
-     at the viewport (minus margins), so a saved size can never push it off a smaller screen. */
-  const MIN_W = 320, MIN_H = 400, GAP_X = 40, GAP_Y = 112;
-  const maxW = () => innerWidth - GAP_X, maxH = () => innerHeight - GAP_Y;
-  let size = $state<{ w: number; h: number } | null>(store.get('kernel-size', null));
+  /* The floating window moves by its header and resizes from every edge and corner, like any window. Until it's first
+     moved or resized it sits in its corner (kernel.css). After that its place is kept, and shown pulled back inside the
+     browser window whenever that is too small for it, so it can't get lost; the kept place itself doesn't change, so it
+     goes back when there's room again. w of 9999 = maximised (kernel.css clamps it). */
+  interface Box { w: number; h: number; x?: number; y?: number }
+  const MIN_W = 320, MIN_H = 320, EDGE = 8;
+  const SHEET = '(max-width:600px),(max-height:500px) and (pointer:coarse)';   // full screen: nothing to move (kernel.css)
+  let size = $state<Box | null>(store.get('kernel-size', null));
+  let win = $state({ w: 0, h: 0, sheet: false });
   let resizing = $state(false);
   let panel = $state<HTMLElement>();
   const maxed = $derived(!!size && size.w >= 9999);
+  const placed = $derived.by(() => {
+    if (!size || maxed || size.x === undefined || size.y === undefined || win.sheet || !win.w) return null;
+    const w = Math.min(size.w, win.w - 2 * EDGE), h = Math.min(size.h, win.h - 2 * EDGE);
+    const inside = (v: number, len: number, all: number) => Math.max(EDGE, Math.min(v, all - len - EDGE));
+    return { w, h, x: inside(size.x, w, win.w), y: inside(size.y, h, win.h) };
+  });
+  const measure = () => { win = { w: document.documentElement.clientWidth, h: innerHeight, sheet: matchMedia(SHEET).matches }; };
 
-  function startResize(e: PointerEvent, mode: 'x' | 'y' | 'xy') {
-    if (e.button !== 0 || !panel) return;
+  /** A drag of the window: 'move', or the edges being pulled ('n', 'se', …). */
+  function startDrag(e: PointerEvent, what: string) {
+    if (e.button !== 0 || !panel || docked || win.sheet) return;
+    if (what === 'move' && (e.target as Element).closest('button')) return;
     e.preventDefault();
+    measure();
     const r = panel.getBoundingClientRect();
-    const sx = e.clientX, sy = e.clientY, sw = r.width, sh = r.height;
     const el = e.currentTarget as HTMLElement;
     el.setPointerCapture(e.pointerId);
-    resizing = true;
+    const far = (v: number, lo: number, hi: number) => Math.round(Math.max(lo, Math.min(v, hi)));
     const move = (ev: PointerEvent) => {
-      const w = mode === 'y' ? sw : Math.round(Math.min(maxW(), Math.max(MIN_W, sw + sx - ev.clientX)));
-      const h = mode === 'x' ? sh : Math.round(Math.min(maxH(), Math.max(MIN_H, sh + sy - ev.clientY)));
-      size = { w, h };
+      const dx = ev.clientX - e.clientX, dy = ev.clientY - e.clientY;
+      if (!resizing && Math.hypot(dx, dy) < 3) return;   // a click or double-click on the header isn't a move
+      resizing = true;
+      let { left, top, right, bottom } = r;
+      if (what === 'move') {
+        left = far(left + dx, EDGE, win.w - r.width - EDGE); top = far(top + dy, EDGE, win.h - r.height - EDGE);
+        right = left + r.width; bottom = top + r.height;
+      } else {
+        if (what.includes('w')) left = far(left + dx, EDGE, right - MIN_W);
+        if (what.includes('e')) right = far(right + dx, left + MIN_W, win.w - EDGE);
+        if (what.includes('n')) top = far(top + dy, EDGE, bottom - MIN_H);
+        if (what.includes('s')) bottom = far(bottom + dy, top + MIN_H, win.h - EDGE);
+      }
+      size = { x: Math.round(left), y: Math.round(top), w: Math.round(right - left), h: Math.round(bottom - top) };
     };
-    const up = () => {
-      resizing = false;
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerup', up);
-      el.removeEventListener('pointercancel', up);
-      store.set('kernel-size', size);
-    };
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerup', up);
-    el.addEventListener('pointercancel', up);
+    const end = new AbortController();
+    const up = () => { end.abort(); if (resizing) store.set('kernel-size', size); resizing = false; };
+    el.addEventListener('pointermove', move, { signal: end.signal });
+    el.addEventListener('pointerup', up, { signal: end.signal });
+    el.addEventListener('pointercancel', up, { signal: end.signal });
   }
-  /** Toggle between the largest the screen allows and the size before. 9999 = "as big as it fits" (CSS clamps it). */
-  let before: { w: number; h: number } | null = null;
+  /** Toggle between the largest the screen allows and the place and size before. */
+  let before: Box | null = null;
   function toggleMax() {
+    if (docked || win.sheet) return;
     if (maxed) { size = before; before = null; }
     else { before = size; size = { w: 9999, h: 9999 }; }
     store.set('kernel-size', size);
   }
+
+  /* Docked, Kernel is a window beside the canvas, sharing that place with the booklet. The panel stays mounted when it's
+     hidden, so the chat keeps its scroll position. */
+  const docked = $derived(kernel.dock && side.can);
+  const asDock = $derived(docked && kernel.open);
+  $effect(() => { const d = asDock; untrack(() => (d ? takeSide('kernel') : leaveSide('kernel'))); });
+  $effect(() => { if (side.show === 'booklet' && asDock) closeKernel(); });
+  $effect(() => { if (asDock) return lineUp(); });
+  // the redesign's bar button is plain HTML from the layout: tell screen readers whether it has Kernel open
+  $effect(() => { document.querySelector('.bar-kx')?.setAttribute('aria-expanded', String(kernel.open)); });
+  /* Students who used the old floating button are told once where Kernel went. */
+  let moved = $state<{ top: number; right: number } | null>(null);
+  function tellMoved() {
+    const b = document.querySelector<HTMLElement>('.flat .bar-kx');
+    if (!b || document.documentElement.dataset.surface !== 'desktop' || kernel.open || !past.length || store.get('kernel-moved', false)) return;
+    const r = b.getBoundingClientRect();
+    moved = { top: Math.round(r.bottom + 10), right: Math.round(Math.max(10, document.documentElement.clientWidth - r.right)) };
+  }
+  function gotIt() { moved = null; store.set('kernel-moved', true); }
+  $effect(() => { if (kernel.open && moved) gotIt(); });
 
   const chat = $derived(currentChat());
   const signedIn = $derived(kernel.user !== null && kernel.user !== undefined);
@@ -263,7 +306,8 @@
   // a draft brought over from the last page can be more than one line
   $effect(() => { if (kernel.open && input) untrack(grow); });
   $effect(() => {
-    if (kernel.open && kernel.view === 'chat' && matchMedia('(min-width: 761px)').matches) tick().then(() => input?.focus());
+    // (once signed in: until then the box is disabled and can't take the focus)
+    if (kernel.open && ready && kernel.view === 'chat' && matchMedia('(min-width: 761px)').matches) tick().then(() => input?.focus());
   });
 
   function onScroll() {
@@ -316,7 +360,7 @@
   function onLink(e: MouseEvent) {
     const a = (e.target as Element).closest?.<HTMLAnchorElement>('.kx-md a[href]');
     if (!a || a.target || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    if (matchMedia('(max-width:600px),(max-height:500px) and (pointer:coarse)').matches) closeKernel();
+    if (win.sheet) closeKernel();
   }
   // a deleted chat can be brought back until the list is left
   let gone = $state.raw<KChat | null>(null);
@@ -325,7 +369,12 @@
   const preview = (c: KChat) => c.messages.find((m) => m.role === 'user')?.text ?? (c.context ? 'Past-paper question' : 'Empty chat');
 
   onMount(() => {
+    measure();
+    addEventListener('resize', measure);
+    startSide();
     initKernel();
+    sideReady('kernel');
+    const movedT = setTimeout(tellMoved, 1500);
     canTalk = hasLive() || canRecord();
     provider = getAI().provider;
     hasKey = !!keyReady();
@@ -333,9 +382,12 @@
     const offAI = onAI((s) => { provider = s.provider; hasKey = !!keyReady(s); keyName = keyService(s).name; });
     const offAsk = listenForAsks();
     const offElse = listenForElsewhere();
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && kernel.open) closeKernel(); };
+    const esc = (e: KeyboardEvent) => {
+      // docked, it's part of the page: Escape hides it only from inside
+      if (e.key === 'Escape' && kernel.open && (!docked || panel?.contains(document.activeElement))) closeKernel();
+    };
     document.addEventListener('keydown', esc);
-    return () => { stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
+    return () => { clearTimeout(movedT); removeEventListener('resize', measure); stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
   });
 </script>
 
@@ -350,6 +402,13 @@
   </svg>
 {/snippet}
 
+{#if moved}
+  <div class="kx-moved" role="status" style:top={`${moved.top}px`} style:right={`${moved.right}px`}>
+    <span><b>Kernel moved up here.</b> Press <b>Ask</b> to open your chats.</span>
+    <button type="button" class="btn sm" onclick={gotIt}>Got it</button>
+  </div>
+{/if}
+
 <button type="button" class="kx-fab" class:open={kernel.open} aria-expanded={kernel.open} aria-controls="kernel-panel"
   aria-label={kernel.open ? 'Close Kernel' : 'Ask Kernel, the AI helper'} title={kernel.open ? 'Close' : 'Ask Kernel (beta)'}
   onclick={() => (kernel.open ? closeKernel() : openKernel())}>
@@ -358,16 +417,24 @@
   {#if kernel.busy && !kernel.open}<i class="kx-fab-dot" aria-hidden="true"></i>{/if}
 </button>
 
-<div id="kernel-panel" class="kx-panel" class:open={kernel.open} class:resizing role="dialog" aria-label="Kernel, the AI helper" inert={!kernel.open}
-  bind:this={panel} style:--kx-w={size ? size.w + 'px' : null} style:--kx-h={size ? size.h + 'px' : null}>
+<div id="kernel-panel" class="kx-panel" class:open={kernel.open} class:docked class:placed={!docked && !!placed} class:resizing role="dialog" aria-label="Kernel, the AI helper" inert={!kernel.open}
+  bind:this={panel} style:--kx-w={size ? size.w + 'px' : null} style:--kx-h={size ? size.h + 'px' : null}
+  style:--kx-x={placed ? placed.x + 'px' : null} style:--kx-y={placed ? placed.y + 'px' : null} style:--kx-pw={placed ? placed.w + 'px' : null} style:--kx-ph={placed ? placed.h + 'px' : null}>
+  {#if asDock}
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+    <div class="db-resize" class:on={side.dragging} role="separator" aria-orientation="vertical" aria-label="Resize Kernel (left and right arrow keys)"
+      aria-valuenow={side.w || undefined} tabindex="0" onpointerdown={(e) => sideDrag(e, panel!)} onkeydown={(e) => sideKey(e, panel!)}></div>
+  {/if}
+  {#if !docked}
+    {#each ['n', 's', 'w', 'e', 'nw', 'ne', 'sw', 'se'] as edge (edge)}
+      <!-- svelte-ignore a11y_no_static_element_interactions -->
+      <div class="kx-grip {edge}" onpointerdown={(e) => startDrag(e, edge)}></div>
+    {/each}
+  {/if}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div class="kx-grip x" onpointerdown={(e) => startResize(e, 'x')} ondblclick={toggleMax}></div>
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div class="kx-grip y" onpointerdown={(e) => startResize(e, 'y')} ondblclick={toggleMax}></div>
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div class="kx-grip xy" title="Drag to resize · double-click to maximise" onpointerdown={(e) => startResize(e, 'xy')} ondblclick={toggleMax}></div>
-  <header class="kx-head">
-    <div class="kx-title">
+  <header class="kx-head" onpointerdown={(e) => startDrag(e, 'move')} ondblclick={(e) => { if (!(e.target as Element).closest('button')) toggleMax(); }}>
+    {#if docked}<SideTabs me="kernel" />{/if}
+    <div class="kx-title" class:sr-only={docked}>
       <span class="kx-logo">{@render sparkle()}<i class="kx-online" class:off={!ready} aria-hidden="true"></i></span>
       <div>
         <b>Kernel <span class="kx-beta">Beta</span></b>
@@ -393,8 +460,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
         {/if}
       </button>
-      <button type="button" class="kx-icon-btn" title="Minimise" aria-label="Close Kernel" onclick={closeKernel}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      {#if side.can}
+        <button type="button" class="kx-icon-btn" title={docked ? 'Pop out' : 'Dock to the side'} aria-label={docked ? 'Pop out as a floating window' : 'Keep it open beside the page'} onclick={() => dockKernel(!docked)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" />{#if docked}<rect x="11" y="11" width="7" height="6" rx="1" />{:else}<path d="M14 4v16M7 10l2 2-2 2" />{/if}</svg>
+        </button>
+      {/if}
+      <button type="button" class="kx-icon-btn" title={docked ? 'Hide' : 'Minimise'} aria-label={docked ? 'Hide Kernel (it keeps your place)' : 'Close Kernel'} onclick={closeKernel}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{#if docked}<path d="M6 6l6 6-6 6M13 6l6 6-6 6" />{:else}<path d="M6 9l6 6 6-6" />{/if}</svg>
       </button>
     </div>
   </header>

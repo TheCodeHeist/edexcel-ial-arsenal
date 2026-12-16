@@ -17,6 +17,8 @@ export interface ExplorerDock { destroy: () => void }
 
 const MIN_W = 208, MAX_W = 560;
 const root = () => document.documentElement;
+/** Wider than this, the list squeezes the top bar, which then goes compact (flat.css). Also in explorerBoot.ts. */
+const tellWide = (w: number) => root().toggleAttribute('data-ex-wide', w > 330);
 
 /** The mounted dock's "bring the side window back", for the question bar's button. False if it belongs in a dropdown. */
 let bringBack: (() => boolean) | null = null;
@@ -56,6 +58,7 @@ export function mountExplorerDock(setOpen: (open: boolean) => void): ExplorerDoc
     mode = store.get<Mode>('paper-tree-mode', mode) === 'drop' ? 'drop' : 'side';
     const w = store.get<number>('paper-tree-w', 0);
     if (w > 0) r.style.setProperty('--ex-want', `${w}px`);
+    tellWide(w);
   };
   const wide = () => r.dataset.surface === 'desktop' && innerWidth >= 1024;
   const fit = () => {
@@ -105,7 +108,7 @@ export function mountExplorerDock(setOpen: (open: boolean) => void): ExplorerDoc
   /* ---------- resizing ---------- */
   const handle = () => aside()?.querySelector<HTMLElement>('[data-ex-resize]');
   const tell = () => { const h = handle(), w = aside()?.offsetWidth; if (h && w) h.setAttribute('aria-valuenow', String(w)); };
-  const want = (w: number) => r.style.setProperty('--ex-want', `${Math.round(Math.min(Math.max(w, MIN_W), MAX_W))}px`);
+  const want = (w: number) => { r.style.setProperty('--ex-want', `${Math.round(Math.min(Math.max(w, MIN_W), MAX_W))}px`); tellWide(w); };
   // what's kept is the width it really got, after flat.css's cap, so the next drag or key press starts from there
   const keepW = () => { const w = aside()?.offsetWidth; if (w) { want(w); store.set('paper-tree-w', w); tell(); } };
   function drag(e: PointerEvent, h: HTMLElement) {

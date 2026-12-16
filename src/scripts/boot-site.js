@@ -37,6 +37,15 @@
     else if (w <= 640 || (c && w <= 760)) sf = 'phone';
     else if (c && w <= 1180) sf = 'tablet';
   }
+  /* Kernel or the booklet was open beside the last page: make room now, so the page doesn't jump when it loads
+     (sideWindow.svelte.ts, with the same limits) */
+  try {
+    if (isFlat && sf === 'desktop' && w >= 1100 && sessionStorage.getItem('arsenal-side')) {
+      var dw = parseInt(g('booklet-dock-w', 0), 10);
+      r.setAttribute('data-booklet-docked', '');
+      if (dw > 0) r.style.setProperty('--db-dock-w', Math.round(Math.min(Math.max(dw, 320), Math.min(760, w * 0.6))) + 'px');
+    }
+  } catch (e) {}
   r.setAttribute('data-surface', sf); if (dm) r.setAttribute('data-desktop-mode', '1');
   var pf = g('perf', null);
   var osRm = matchMedia('(prefers-reduced-motion: reduce)').matches;
