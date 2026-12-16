@@ -10,6 +10,7 @@
     KEY_SERVICES, keyService, listOtherModels, type AISettings, type GeminiModel,
   } from '../../lib/ai';
   import { kernel, refreshAccount, clearChats } from '../../lib/kernel/store.svelte';
+  import AboutMe from './AboutMe.svelte';
   import { getVoiceMode, setVoiceMode, onDevice, deviceModelCached, WHISPER_MB, type VoiceMode } from '../../lib/kernel/voice';
 
   let s = $state<AISettings>(getAI());
@@ -228,6 +229,8 @@
       <p class="kx-fine">Your key stays in this browser and is only ever sent to Google. On the free tier Google may use what you send to improve its products, and keeps a chat for a day when Kernel uses its tools, so don't send anything private.</p>
     </section>
   {/if}
+
+  <AboutMe />
 
   <section>
     <h3 class="kx-h">Voice typing</h3>

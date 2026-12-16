@@ -264,7 +264,7 @@
             <button type="button" class="modal-x db-dock-btn" aria-pressed={docked} onclick={toggleDock}
               aria-label={docked ? 'Open as a pop-up instead' : 'Keep it open beside the page'} title={docked ? 'Pop-up' : 'Dock to the side'}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M14 4v16" />{#if docked}<path d="M10 10l-2 2 2 2" />{:else}<path d="M7 10l2 2-2 2" />{/if}
+                <rect x="3" y="4" width="18" height="16" rx="2.5" />{#if docked}<rect x="11" y="11" width="7" height="6" rx="1" />{:else}<path d="M14 4v16M7 10l2 2-2 2" />{/if}
               </svg>
             </button>
           {/if}

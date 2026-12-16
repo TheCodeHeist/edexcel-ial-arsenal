@@ -14,6 +14,7 @@ import { liveTools, findLiveTool, runLiveTool } from './live';
 import { pick, toQuery, newSeed, type MockPool } from '../papers/mock';
 import type { Bank, BankText } from '../papers/bank';
 import { getIndex, getPaper, getJson, here, questionText, TEXT_WARNING, type Index } from './data';
+import { makeQuiz, QUIZ_SIZES, type Quiz } from './quiz';
 import { onScreen, openPaper, pageView, wordsInView } from './view';
 
 /** What a tool may do to Kernel and the page. Supplied by the store for each answer. */
@@ -22,6 +23,8 @@ export interface ToolHost {
   setContext(c: KContext): void;
   /** go to a page on the site once the answer has finished; `then` is work Kernel carries on with once it has loaded */
   navigate(path: string, then?: string): void;
+  /** show a quiz in the chat, which the site runs and marks */
+  quiz(q: Quiz): void;
   /** a short line shown in the chat, so the student can see what Kernel did */
   note(label: string): void;
 }
@@ -393,6 +396,40 @@ export const TOOLS: Tool[] = [
           (unmatched.length ? `\nNo topic matched: ${unmatched.join(', ')}` : '') +
           '\nKeep your answer short: say what you built and wish them luck. Don\'t list the questions again.',
       };
+    },
+  },
+  {
+    name: 'start_quiz',
+    label: 'quiz you with real multiple-choice questions, marked with the official keys',
+    description: 'Start a quiz of real past-paper multiple-choice questions in this chat. The site shows them one at a time and marks them with the official mark scheme. Use this whenever the student asks to be quizzed or tested. Never write quiz questions of your own. Physics, Chemistry and Biology units 1, 2, 4 and 5 have them; maths papers and units 3 and 6 have no multiple choice (offer build_mock).',
+    parameters: {
+      type: 'object',
+      properties: {
+        subject: SUBJECT,
+        unit: { type: 'string', description: 'Unit code like WPH11, or its number with the subject' },
+        topic: { type: 'string', description: 'A topic in words ("moments") or a spec id, optional' },
+        count: { type: 'integer', description: `How many questions, 1 to ${QUIZ_SIZES.at(-1)}. Default 5.` },
+      },
+      required: ['unit'],
+    },
+    async run(a, host) {
+      const idx = await getIndex();
+      const codes = matchUnits(idx, str(a.unit), str(a.subject).toLowerCase());
+      if (codes.length !== 1) return { text: codes.length ? `"${str(a.unit)}" could be ${codes.join(', ')}. Ask which subject they mean.` : `There is no unit "${str(a.unit)}".` };
+      const unit = idx.units.find((u) => u.code === codes[0])!;
+      const said = str(a.topic), w = words(said);
+      const own = idx.topics.filter((t) => t.subject === unit.subject && t.unit === unit.code);
+      const scored = own.map((t) => ({ t, n: w.reduce((n, q) => n + (words(t.short).some((h) => hit(q, h)) ? 3 : words(`${t.text} ${t.group}`).some((h) => hit(q, h)) ? 1 : 0), 0) })).filter((x) => x.n > 0);
+      const top = Math.max(0, ...scored.map((x) => x.n));
+      const exact = own.filter((t) => t.id === said);
+      const topics = exact.length ? exact : scored.filter((x) => x.n === top).map((x) => x.t);
+      if (said && !topics.length) return { text: `No ${unit.code} topic matches "${said}". Try other words, or leave the topic out.` };
+      const n = Math.max(1, Math.min(QUIZ_SIZES.at(-1)!, Math.round(Number(a.count)) || 5));
+      const quiz = await makeQuiz({ subject: unit.subject, unit: unit.code, topics: topics.map((t) => t.id), topic: topics.length === 1 ? topics[0].short : said, n }).catch(() => null);
+      if (!quiz) return { text: `${unit.code} has no multiple-choice questions${said ? ` on ${said}` : ''} on the site. Say so, and offer a mock paper (build_mock) instead. Don't make any up.` };
+      host.quiz(quiz);
+      host.note(`Started a ${unit.code} quiz · ${quiz.items.length} question${quiz.items.length === 1 ? '' : 's'}`);
+      return { text: `The quiz is on screen in the chat now: ${quiz.items.length} real questions from ${unit.code}${said ? ` on ${topics.map((t) => t.short).join(', ')}` : ''}. The student answers with the buttons and the site marks it. Say one short friendly line. Don't write out questions or answers.` };
     },
   },
   {

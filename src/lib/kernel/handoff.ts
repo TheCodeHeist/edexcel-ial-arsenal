@@ -20,6 +20,7 @@
 
    Two places use this: "Continue in another AI" under the last answer of a Kernel chat (worded differently when the
    answer failed), and the button next to every "Ask Kernel" button. */
+import { quizWords } from './quiz';
 import type { KChat, KContext, KMsg } from './store.svelte';
 
 /* The marks, shown in the card only to name the apps the copy is for: Claude and Gemini from Simple Icons (CC0);
@@ -77,10 +78,11 @@ const MESSAGE_MAX = 3000, CHAT_MAX = 14000;
 /** The chat as one message a different AI can pick up from. It ends with what the student wants next: what they are
     typing, else a question that has no answer yet, else nothing, and the AI is told to wait for it. */
 export function handoffPrompt(chat: KChat, as: SendAs = 'text', draft = ''): string {
-  const msgs = chat.messages.filter((m) => m.text.trim() || m.photo);
+  const msgs = chat.messages.filter((m) => m.text.trim() || m.photo || m.quiz);
+  const said = (m: KMsg) => `${m.quote ? `(about “${m.quote}”) ` : ''}${m.quiz ? `${quizWords(m.quiz)} ` : ''}${m.text.trim()}`;
   const last = chat.messages.at(-1);
   const lastUser = msgs.findLastIndex((m) => m.role === 'user');
-  const answered = last?.role === 'assistant' && !last.error && !!last.text.trim();
+  const answered = last?.role === 'assistant' && !last.error && (!!last.text.trim() || !!last.quiz);
   const waiting = !answered && lastUser >= 0 ? msgs[lastUser] : null;
   const photo = (m: KMsg) => (m.photo ? ' (I attached a photo here. Ask me for it if you need it.)' : '');
 
@@ -89,7 +91,7 @@ export function handoffPrompt(chat: KChat, as: SendAs = 'text', draft = ''): str
   let room = CHAT_MAX;
   const history = waiting ? msgs.slice(0, lastUser) : msgs;
   for (const m of [...history].reverse()) {
-    const line = `${m.role === 'user' ? 'Me' : 'Helper'}: ${clip(m.text.trim(), MESSAGE_MAX)}${photo(m)}`;
+    const line = `${m.role === 'user' ? 'Me' : 'Helper'}: ${clip(said(m), MESSAGE_MAX)}${photo(m)}`;
     if (line.length > room) break;
     room -= line.length;
     lines.unshift(line);
@@ -102,7 +104,7 @@ export function handoffPrompt(chat: KChat, as: SendAs = 'text', draft = ''): str
     if (lines.length < history.length) out.push('(The start of the chat is left out.)');
     out.push(...lines);
   }
-  if (waiting) out.push(`\nMy question${draft.trim() ? '' : ' now'}: ${waiting.text.trim()}${photo(waiting)}`);
+  if (waiting) out.push(`\nMy question${draft.trim() ? '' : ' now'}: ${said(waiting)}${photo(waiting)}`);
   if (draft.trim()) out.push(`\nMy question now: ${draft.trim()}`);
   else if (!waiting) out.push('\nThat is where we got to. Tell me briefly that you are ready, then wait for my next question.');
   out.push(llms());
