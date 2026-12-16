@@ -59,9 +59,18 @@ usually after the alternative was tried. Add a short entry when you make a new d
   palettes' own values fail contrast as small text on the tinted canvas. Use `--hue-ink` for text, `--hue` for shapes.
 - **During a mock the title and intro are hidden, and only one bar sticks** (the mock's bar beside the docked question
   tree, else the question bar, which then carries the clock): the question needs the screen more.
-- **Search reads a static index.** `/search.json` (papers, spec points, resources) is built with the site and fetched
-  the first time search opens; `src/lib/searchIndex.ts` ranks it. Opening search and pressing Enter must never change
-  a setting, so actions like "Switch Site Design" are only found by typing.
+- **Search is a control centre** (owner, 2026-12-16: one box that can "control everything", as versatile as Raycast but
+  simpler). Everything it can do is in `src/lib/control/`; `index.ts` says how to add to it. The rules it keeps:
+  - It loads after the page has settled, so no page carries it. Papers, topics and resources are a static index
+    (`/search.json`), fetched the first time it opens and ranked by `src/lib/searchIndex.ts`.
+  - Opening it and pressing Enter must never change a setting. Before anything is typed, the chosen row is always
+    something that only opens; entries that change something are marked `changes`.
+  - A command says what it understood before it runs, and names any words it couldn't place. Deleting or resetting takes
+    a second press.
+  - Quick answers show how the sum was read (2π binds tighter than ÷, as on an exam calculator) and which constants were
+    used, from the data booklet. What could mean two things isn't guessed: `e` on its own gives no answer, "mr co2" gives
+    both Co₂ and CO₂. °C to K adds 273, and an answer that uses a constant rounded to 3 s.f. is given to 3 s.f.
+  - Page actions press the page's own buttons, so the two can't drift apart.
 - **A mock's clock doesn't count time away.** It's saved in the browser and carries on from where it stood after a
   reload, Back or a visit to another page (`MockPaper.svelte`, `mock-timer`). Only the last mock's clock is kept.
 - **Past papers are their own section** (`/papers/<subject>/…`), not per subject. Old `/<subject>/papers` URLs

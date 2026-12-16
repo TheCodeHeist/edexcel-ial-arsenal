@@ -219,8 +219,8 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .modal-x:hover{color:var(--ink);border-color:var(--accent)}
 .modal-body{flex:1;overflow-y:auto;padding:12px 16px 16px}
 
-/* Command Palette */
-.cmd-modal{width:min(580px,100%)}
+/* The control centre (Ctrl+K, CommandPalette.svelte) */
+.cmd-modal{width:min(620px,100%)}
 .cmd-in{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .cmd-in svg{width:17px;height:17px;color:var(--muted);flex:none}
 .cmd-in input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15px;color:var(--ink)}
@@ -230,16 +230,53 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .cmd-in kbd,.cmd-foot kbd{font:600 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--raised);color:var(--muted)}
 .cmd-list{overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:2px}
 .cmd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid transparent;background:none;border-radius:var(--r-md);padding:9px 11px;cursor:pointer;text-align:left}
-.cmd-row.sel,.cmd-row:hover{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+/* not .sel: that's the dropdowns' class, which is sized for a finger on phones */
+.cmd-row.cmd-at,.cmd-line.cmd-at{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.cmd-line{display:flex;align-items:center;flex:none;border:1px solid transparent;border-radius:var(--r-md)}
+.cmd-line .cmd-row{flex:1;min-width:0;border:0}
+.cmd-group{margin:8px 11px 3px;font:600 11px/1.3 var(--f-body);color:var(--muted)}
+.cmd-group:first-child{margin-top:3px}
+/* what else a row can do: the dots, or the right arrow */
+.cmd-more,.cmd-back,.cmd-x{flex:none;display:grid;place-items:center;width:32px;height:32px;margin-right:6px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.cmd-more:hover,.cmd-back:hover,.cmd-x:hover{color:var(--accent);background:var(--raised)}
+.cmd-more svg{width:17px;height:17px;fill:currentColor}
+.cmd-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cmd-x{width:26px;height:26px;margin:0;font-size:12px}
+.cmd-of{display:flex;align-items:center;gap:4px;padding:6px 14px 6px 8px;border-bottom:1px solid var(--line)}
+/* an answer: the answer itself is what's wanted, so it's the largest thing on the row */
+.cmd-row.big b{font-size:19px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.cmd-row.big small{white-space:normal}
+.cmd-row.danger b{color:var(--bad)}
+/* on or off, for settings: drawn like the switches in Settings */
+.cmd-sw{flex:none;position:relative;width:32px;height:19px;border-radius:999px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:background-color .2s}
+.cmd-sw i{position:absolute;top:2.5px;left:2.5px;width:14px;height:14px;border-radius:50%;background:var(--solid);box-shadow:0 1px 2px var(--shadow);transition:transform .2s}
+.cmd-sw.on{background:var(--accent)}
+.cmd-sw.on i{transform:translateX(13px)}
+.cmd-msg{margin:0;font-size:12.5px;color:var(--good);font-weight:600}
+.cmd-msg.show{padding:8px 16px;border-top:1px solid var(--line)}
+.cmd-msg.bad{color:var(--bad)}
 .cmd-txt{min-width:0}
 .cmd-txt b{display:block;font-size:14px;font-weight:650;color:var(--ink)}
 .cmd-txt small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmd-tag{flex:none;font:600 10px/1 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
+.cmd-tag{flex:none;font:600 11px/1 var(--f-body);padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
 .cmd-tag.tag-chem{color:var(--ligand);background:color-mix(in srgb,var(--ligand) 14%,transparent)}
-.cmd-tag.tag-phys{color:var(--accent);background:var(--accent-soft)}
-.cmd-tag.tag-action{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.cmd-tag:is(.tag-phys,.tag-ai,.tag-answer){color:var(--accent);background:var(--accent-soft)}
+.cmd-tag:is(.tag-action,.tag-this-page){color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
 .cmd-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
-.cmd-foot kbd{margin-right:3px}
+.cmd-foot kbd{margin-right:4px}
+.cmd-keys{display:flex;gap:14px}
+.cmd-foot button{border:0;background:none;padding:4px 6px;margin:-4px -6px;border-radius:var(--r-sm);font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.cmd-foot button:hover{color:var(--accent)}
+/* a timer started from the control centre (lib/control/timer.ts), on every page until it's closed */
+.ctl-timer{position:fixed;z-index:110;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;padding:5px 6px 5px 16px;border:1px solid var(--rim);border-radius:999px;background:var(--solid);color:var(--ink);
+  box-shadow:0 12px 32px -14px var(--shadow)}
+.ctl-timer b{min-width:3.4em;font:700 16px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.ctl-timer.done{border-color:var(--accent)}
+.ctl-timer.done b{color:var(--accent)}
+.ctl-timer button{min-height:32px;padding:0 11px;border:0;border-radius:999px;background:none;font:600 13px/1 var(--f-body);color:var(--muted);cursor:pointer}
+.ctl-timer button:hover{color:var(--accent);background:var(--accent-soft)}
+:root[data-surface="phone"] .ctl-timer{bottom:calc(86px + env(safe-area-inset-bottom,0px));left:12px}
+@media print{.ctl-timer{display:none}}
 
 /* A pill row that outgrows its space is a carousel (src/lib/ui/jumpCarousel.ts): no scrollbar; the end with more
    beyond it fades and shows a round arrow. Hover an arrow to glide, click it for a page. Any sideways row of pills
