@@ -36,7 +36,8 @@
 :root[data-motion="reduced"] .kx-panel,:root[data-motion="reduced"] .kx-fab-i{transition:none}
 
 /* Phones: the chat takes the whole screen, like Messenger; the launcher hides while it's open. */
-@media (max-width:600px){
+/* (and phones turned sideways, where a floating window would be a strip) */
+@media (max-width:600px),(max-height:500px) and (pointer:coarse){
   .kx-grip,.kx-maxbtn{display:none}
   .kx-panel{inset:0;width:100%;height:100dvh;border-radius:0;border:0;padding-top:env(safe-area-inset-top);transform-origin:bottom right;transform:translateY(30px);}
   .kx-fab{right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px}

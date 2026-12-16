@@ -1,24 +1,14 @@
 <script lang="ts">
   /* Global Command Palette (Ctrl+K / ⌘K or top-bar search button).
-     Jump to any simulation, topic/sub-tab, past paper hub, or quick action. */
+     Jump to any lab or lab tab, page, past paper, topic, resource or quick action (ranked by lib/searchIndex.ts). */
   import { onMount, tick } from 'svelte';
   import { TOOLS } from '../../data/tools';
-  import { SUBJECTS } from '../../data/subjects';
   import { PAPER_SUBJECTS } from '../../data/paperSubjects';
-  import { getPerf, setPerf, setPreset } from '../../lib/perf';
+  import { setPreset } from '../../lib/perf';
   import { getTheme, setTheme } from '../../lib/theme';
   import { getA11y, setA11y, focusTrap } from '../../lib/a11y';
+  import { indexItems, rank, type CmdItem } from '../../lib/searchIndex';
   import { getLayout, setLayout, mapHrefToLayout } from '../../lib/layoutChoice';
-
-  interface CmdItem {
-    id: string;
-    title: string;
-    sub: string;
-    tag: string;
-    keywords: string;
-    href?: string;
-    run?: () => void;
-  }
 
   let open = $state(false);
   let q = $state('');
@@ -80,29 +70,33 @@
     { title: 'Hubble’s Law & Dark Matter', sub: 'Star Lab', tag: 'Phys', keywords: 'hubble redshift cosmology dark matter fate', href: '/physics/star-lab/#hubble' },
   ];
 
-  const PAGES: Omit<CmdItem, 'id'>[] = [
-    { title: 'Past Papers Hub', sub: 'Physics, Chemistry, Biology & Maths papers', tag: 'Papers', keywords: 'past papers mark schemes wph wch wbi wma', href: '/papers/' },
-    { title: 'Physics Past Papers & Mock Generator', sub: 'WPH11 – WPH16', tag: 'Papers', keywords: 'physics papers wph11 wph12 wph13 wph14 wph15 wph16 mock', href: '/papers/physics/' },
-    { title: 'Chemistry Past Papers & Mock Generator', sub: 'WCH11 – WCH16', tag: 'Papers', keywords: 'chemistry papers wch11 wch12 wch13 wch14 wch15 wch16 mock', href: '/papers/chemistry/' },
-    { title: 'Biology Past Papers & Mock Generator', sub: 'WBI11 – WBI16', tag: 'Papers', keywords: 'biology papers wbi11 wbi12 wbi13 wbi14 wbi15 wbi16 mock', href: '/papers/biology/' },
-    { title: 'Maths Past Papers & Mock Generator', sub: 'WMA, WFM, WME, WST, WDM', tag: 'Papers', keywords: 'maths papers wma11 wma12 wma13 wma14 pure mechanics stats mock', href: '/papers/maths/' },
-    ...(['physics', 'chemistry', 'biology', 'maths'] as const).map((id) => ({ title: `${PAPER_SUBJECTS.find((x) => x.id === id)?.name ?? id} Past-Paper Insights`,
-      sub: 'Topic frequency, repeated questions, heatmap', tag: 'Papers', keywords: `${id} insights heuristics analysis repeats recurring frequency trends heatmap`, href: `/papers/${id}/insights/` })),
-    ...SUBJECTS.map((s) => {
+  /* Every view of every subject. The addresses are the Classic ones; mapHrefToLayout turns them into the redesign's. */
+  const VIEWS: [path: string, title: string, sub: string, keywords: string][] = [
+    ['', 'Past Papers', 'Every paper, question by question, with mark schemes', 'past papers solve answer questions mark schemes qp ms pdf print series'],
+    ['topics/', 'Practice by Topic', 'Past-paper questions sorted by spec point', 'topics topical practice spec points questions'],
+    ['mock/', 'Mock Paper', 'Real questions, your units, a timer', 'mock exam test generator timer practice solve random print pdf'],
+    ['bank/', 'Question Bank', 'Search, filter and print questions', 'question bank search filter questions print pdf worksheet topical'],
+    ['insights/', 'Insights', 'What comes up, and what hasn’t lately', 'insights heuristics analysis repeats recurring frequency trends heatmap predictions'],
+    ['resources/', 'Resources', 'Videos and notes picked by students', 'resources videos notes lectures guides learn revision'],
+  ];
+  const PAGES: CmdItem[] = [
+    ...PAPER_SUBJECTS.flatMap((s) => {
       const n = TOOLS.filter((t) => t.subject === s.id).length;
-      return { title: `${s.name} Hub`, sub: n ? `All ${n} ${s.name} ${n === 1 ? 'tool' : 'tools'} & unit map` : 'Unit map & past papers (tools on the way)', tag: 'Hub', keywords: `${s.id} ${s.short} subject units`, href: `/${s.id}/` };
+      const codes = `${s.name} ${s.short} ${s.units.map((u) => `${u.code} ${u.badge}`).join(' ')}`;
+      return [
+        // Biology has no Classic subject page, so its address is already the redesign's
+        { id: `hub-${s.id}`, title: s.name, sub: n ? `All ${n} ${s.name} tools, past papers and more` : 'Past papers, topics, mocks and more', tag: 'Hub', subject: s.id, boost: 3,
+          keywords: `${codes} hub subject units tools labs home`, href: s.tools ? `/${s.id}/` : `/next/${s.id}/` },
+        ...VIEWS.map(([path, title, sub, kw]) => ({ id: `view-${s.id}-${path || 'papers'}`, title: `${s.name} ${title}`, sub, tag: 'Page', subject: s.id, boost: 2,
+          keywords: `${kw} ${codes}`, href: `/papers/${s.id}/${path}` })),
+      ];
     }),
+    { id: 'pg-home', title: 'Home', sub: 'Subjects and every tool', tag: 'Page', keywords: 'home start index all tools labs', href: '/' },
+    { id: 'pg-about', title: 'About', sub: 'What this site is and who makes it', tag: 'Page', keywords: 'about credits sources who made team licence contact', href: '/about/' },
+    { id: 'pg-contribute', title: 'Contribute', sub: 'Suggest a fix, a video or notes. No coding needed', tag: 'Page', keywords: 'contribute help suggest fix mistake error report bug feedback github', href: '/contribute/' },
   ];
 
   const ITEMS: CmdItem[] = [
-    {
-      id: 'act-layout',
-      title: 'Switch Site Design: Classic / New (Beta)',
-      sub: 'Switch between Classic Liquid Glass and the flat redesign (Beta)',
-      tag: 'Action',
-      keywords: 'redesign beta new classic layout design flat glass switch version',
-      run: () => setLayout(getLayout() === 'next' ? 'classic' : 'next'),
-    },
     {
       id: 'act-booklet',
       title: 'Open Formula & Data Booklet',
@@ -130,7 +124,7 @@
     {
       id: 'act-eco',
       title: 'Switch to Eco / Battery Saver Mode',
-      sub: 'Flat UI, no aurora, no bloom, 1× 3D, 30 fps',
+      sub: 'Plain backgrounds, no glow, simpler 3D, 30 fps',
       tag: 'Action',
       keywords: 'eco battery performance lag smooth fast potato',
       run: () => setPreset('eco'),
@@ -138,18 +132,10 @@
     {
       id: 'act-full',
       title: 'Switch to Full Graphics Mode',
-      sub: 'Liquid glass, aurora glow, 3D bloom, 60 fps',
+      sub: 'Background glow, 3D bloom, 60 fps',
       tag: 'Action',
-      keywords: 'full graphics liquid glass bloom high quality',
+      keywords: 'full graphics bloom glow high quality',
       run: () => setPreset('full'),
-    },
-    {
-      id: 'act-glass',
-      title: 'Toggle Flat UI / Liquid Glass',
-      sub: 'Switch translucent blur surfaces on or off',
-      tag: 'Action',
-      keywords: 'flat ui liquid glass blur',
-      run: () => setPerf({ glass: !getPerf().glass }),
     },
     {
       id: 'act-a11y',
@@ -207,34 +193,85 @@
       keywords: 'light dark theme appearance',
       run: () => setTheme({ mode: getTheme().effective === 'dark' ? 'light' : 'dark' }),
     },
+    {
+      id: 'act-auto',
+      title: 'Match My Device’s Light / Dark Mode',
+      sub: 'Auto: follows your phone or computer’s setting',
+      tag: 'Action',
+      keywords: 'auto automatic system light dark theme appearance',
+      run: () => setTheme({ mode: 'auto' }),
+    },
     ...TOOLS.map((t) => ({
       id: `tool-${t.slug}`,
       title: t.title,
       sub: `${t.units.join(' · ')} — ${t.topics.slice(0, 3).join(', ')}`,
       tag: t.subject === 'chemistry' ? 'Chem' : t.subject === 'maths' ? 'Maths' : 'Phys',
-      keywords: `${t.title} ${t.subject} ${t.units.join(' ')} ${t.topics.join(' ')}`,
+      keywords: `lab tool simulation ${t.subject} ${t.units.join(' ')} ${t.topics.join(' ')}`,
+      subject: t.subject,
+      boost: 1.5,
       href: t.href,
     })),
     ...SUBTABS.map((s, i) => ({ id: `sub-${i}`, ...s })),
-    ...PAGES.map((p, i) => ({ id: `pg-${i}`, ...p })),
+    ...PAGES,
+    {
+      id: 'act-layout',
+      title: 'Switch Site Design: Classic / New (Beta)',
+      sub: 'Switch between the Classic site and the redesign (Beta)',
+      tag: 'Action',
+      keywords: 'redesign beta new classic layout design switch version',
+      run: () => setLayout(getLayout() === 'next' ? 'classic' : 'next'),
+    },
   ];
 
+  /* ---- papers, topics and resources: fetched the first time search opens ---- */
+  let index = $state.raw<CmdItem[]>([]);
+  let loading = $state(false);
+  let failed = $state(false);
+  async function loadIndex() {
+    if (index.length || loading) return;
+    loading = true; failed = false;
+    try {
+      const r = await fetch('/search.json');
+      if (!r.ok) throw new Error(String(r.status));
+      index = indexItems(await r.json());
+    } catch { failed = true; }   // offline, say: the pages, labs and actions still work
+    finally { loading = false; }
+  }
+
+  let here = $state<string>();      // the subject of the page search was opened on
+
+  /* Before anything is typed: where a student is likely to be going. The subject they're in, or else every
+     subject's papers, then the booklet and the settings people look for. Nothing here changes the site on Enter. */
+  const START = ['act-booklet', 'act-progress', 'act-mode', 'act-a11y'];
+  const start = $derived.by(() => {
+    const ids = here
+      ? [...VIEWS.map(([p]) => `view-${here}-${p || 'papers'}`), ...START, ...PAPER_SUBJECTS.filter((s) => s.id !== here).map((s) => `hub-${s.id}`)]
+      : [...PAPER_SUBJECTS.flatMap((s) => [`hub-${s.id}`, `view-${s.id}-papers`]), ...START];
+    return ids.map((id) => ITEMS.find((x) => x.id === id)).filter((x): x is CmdItem => !!x);
+  });
+
+  /* Words that match nothing here may still be in a question: hand them to the subject's question bank. */
+  const inQuestions = $derived.by((): CmdItem | null => {
+    const words = q.trim();
+    const s = PAPER_SUBJECTS.find((x) => x.id === here);
+    if (!s || words.length < 3) return null;
+    return { id: 'bank-search', title: `Search questions for “${words}”`, sub: `${s.name} Question Bank`, tag: 'Bank', keywords: '', href: `/papers/${s.id}/bank/?q=${encodeURIComponent(words)}` };
+  });
   const results = $derived.by(() => {
-    const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (!terms.length) return ITEMS.slice(0, 14);
-    return ITEMS.filter((it) => {
-      const hay = `${it.title} ${it.sub} ${it.tag} ${it.keywords}`.toLowerCase();
-      return terms.every((t) => hay.includes(t));
-    }).slice(0, 16);
+    if (!q.trim()) return start;
+    const found = rank([...ITEMS, ...index], q, here, 20);
+    return inQuestions ? [...found, inQuestions] : found;
   });
 
   $effect(() => { void results; sel = 0; });
 
   async function show() {
     if (document.documentElement.hasAttribute('data-layout-prompt')) return;
+    here = PAPER_SUBJECTS.find((s) => location.pathname.split('/').includes(s.id))?.id;
     open = true;
     q = '';
     sel = 0;
+    loadIndex();
     await tick();
     inputEl?.focus();
   }
@@ -244,12 +281,23 @@
   function pickItem(item: CmdItem) {
     close();
     if (item.run) item.run();
-    else if (item.href) window.location.href = mapHrefToLayout(item.href, getLayout());
+    else if (item.href) {
+      // a real link click, so the redesign's in-place navigation (softnav.ts) handles it like any other link
+      const a = document.createElement('a');
+      a.href = mapHrefToLayout(item.href, getLayout());
+      document.body.append(a);
+      a.click();
+      a.remove();
+    }
+  }
+  function move(to: number) {
+    sel = Math.max(0, Math.min(results.length - 1, to));
+    tick().then(() => document.getElementById(`cmd-${sel}`)?.scrollIntoView({ block: 'nearest' }));
   }
 
   function onInputKey(e: KeyboardEvent) {
-    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(results.length - 1, sel + 1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(sel + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(sel - 1); }
     else if (e.key === 'Enter' && results[sel]) { e.preventDefault(); pickItem(results[sel]); }
     else if (e.key === 'Escape') { e.preventDefault(); close(); }
   }
@@ -298,14 +346,20 @@
           onkeydown={onInputKey}
           placeholder="Jump to a lab, topic, paper, or action…"
           aria-label="Search labs, topics, papers and actions"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="cmd-list"
+          aria-activedescendant={results.length ? `cmd-${sel}` : undefined}
+          autocomplete="off"
         />
         <kbd>Esc</kbd>
       </div>
 
-      <div class="cmd-list" role="listbox">
+      <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Results">
         {#each results as item, i (item.id)}
           <button
             type="button"
+            id={`cmd-${i}`}
             class="cmd-row"
             class:sel={i === sel}
             role="option"
@@ -320,8 +374,9 @@
             <span class="cmd-tag tag-{item.tag.toLowerCase()}">{item.tag}</span>
           </button>
         {:else}
-          <p class="db-empty">No matches for “{q}”.</p>
+          <p class="db-empty">{loading ? 'Searching papers and topics…' : `No matches for “${q}”.`}</p>
         {/each}
+        {#if failed}<p class="db-empty">Papers and topics couldn't load. Check your connection and open search again.</p>{/if}
       </div>
 
       <div class="cmd-foot">
