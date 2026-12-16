@@ -33,6 +33,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   and question text wherever it sat.
 - **A phone turned sideways keeps the phone layout.** There's too little height for the tablet or desktop one, most of
   all in the labs. Desktop Mode still gets the desktop layout (`surface.ts`, repeated in `boot-site.js`).
+- **The live version is in `/version.json` only, never in the pages** (`src/lib/update.ts`). Stamped into every page, it would make
+  them all new on every deploy, and Vercel keeps a copy of each. A tab notes the version when it opens and offers a refresh when a
+  newer one is live. It never refreshes by itself, and stays quiet during a mock.
 - **The Solve switch is remembered for papers and for mocks apart** (`solve-on`, `solve-mock-on`): answering a mock on
   the page must not put answer boxes on every paper opened afterwards.
 - **The docked booklet stays open from page to page** in the same tab, at the same section and place. Each page has its

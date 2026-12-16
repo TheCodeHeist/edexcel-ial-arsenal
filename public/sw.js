@@ -49,6 +49,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/version.json') return; // asks which version is live: a kept copy would be a wrong answer
 
   // Immutable Vite/Astro hashed assets & static brand artwork: cache-first in static cache
   if (url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/brand/') || url.pathname === '/favicon2.svg') {
