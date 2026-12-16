@@ -189,6 +189,14 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .pp-beta{padding:2px 5px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:700 9.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
 .seg button[aria-pressed="true"] .pp-beta{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
 .pp-hint{margin:0 4px 8px;font:500 11px/1.35 var(--f-body);color:var(--muted)}
+.pp-upd{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+/* "The site has been updated" (lib/update.ts). At the top, clear of the bars and buttons phones and labs have at the bottom. */
+.upd{position:fixed;z-index:120;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 20px));
+  display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--rim));border-radius:18px;background:var(--solid);color:var(--ink);
+  font:500 13.5px/1.45 var(--f-body);box-shadow:0 18px 44px -16px var(--shadow)}
+.upd div{flex:none;display:flex;gap:6px}
+@media (max-width:560px){.upd{width:calc(100vw - 20px);flex-direction:column;align-items:stretch;padding:12px 14px}.upd div{justify-content:flex-end}}
+@media print{.upd{display:none}}
 .pp-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
 .pp-reset{border:0;background:none;padding:4px 6px;border-radius:var(--r-sm);cursor:pointer;
   font:600 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .2s,background-color .2s}

@@ -12,6 +12,7 @@
   } from '../../lib/a11y';
   import { indicator } from '../../lib/motion';
   import { initLayout, onLayout, getLayout, setLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
+  import { checkVersion, refresh } from '../../lib/update';
   import ProgressModal from './ProgressModal.svelte';
   import KeyboardHelp from './KeyboardHelp.svelte';
 
@@ -26,6 +27,14 @@
   let flatLab = $state(false);
   onMount(() => { const d = document.documentElement.dataset; flat = d.ui === 'flat'; flatLab = d.labUi === 'flat'; });
   let open = $state(false);
+  let upd = $state<'' | 'busy' | 'new' | 'same' | 'offline'>('');
+  let updDate = $state('');
+  async function checkUpdate() {
+    upd = 'busy';
+    const { state, version } = await checkVersion();
+    upd = state;
+    updDate = version ? new Date(version.at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  }
   let host: HTMLElement;
   let a11yHeading = $state<HTMLElement>();
 
@@ -420,6 +429,20 @@
           <p class="pp-hint" style="margin-top:6px">Browser Desktop Mode detected · showing desktop layout.</p>
         {/if}
       {/if}
+
+      <div class="pp-sep" aria-hidden="true"></div>
+      <div class="pp-group" style="margin-top:0">
+        <span class="pp-lbl">Updates</span>
+        <div class="pp-upd">
+          {#if upd === 'new'}
+            <button type="button" class="btn sm primary" onclick={() => refresh()}>Refresh to update</button>
+          {:else}
+            <button type="button" class="btn sm" disabled={upd === 'busy'} onclick={checkUpdate}>{upd === 'busy' ? 'Checking…' : 'Check for updates'}</button>
+          {/if}
+          <button type="button" class="btn sm" title="Throws away this browser's copies of pages and files and loads them again" onclick={() => refresh(true)}>Reload everything</button>
+        </div>
+        <p class="pp-hint" role="status">{upd === 'new' ? `A newer version is ready, from ${updDate}.` : upd === 'same' ? `You have the newest version, from ${updDate}.` : upd === 'offline' ? 'Couldn’t check. Are you online?' : 'If something looks wrong, reload everything. Your saved answers, chats and scores stay.'}</p>
+      </div>
 
       <div class="pp-foot">
         <button type="button" class="pp-reset" onclick={() => { open = false; window.dispatchEvent(new CustomEvent('arsenal-progress')); }}>Progress &amp; backup</button>
