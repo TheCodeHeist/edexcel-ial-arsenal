@@ -4,10 +4,15 @@
 import { PAPER_SUBJECTS } from '../data/paperSubjects';
 
 export interface SearchIndex {
-  papers: [subject: string, unit: string, slug: string, series: string][];
+  papers: [subject: string, unit: string, slug: string, series: string, questions: number][];
   topics: [subject: string, unit: string, id: string, short: string, text: string][];
   resources: [subject: string, title: string, creator: string, points: string[]][];
+  /** what a mock or a quiz can be made from: a full paper's marks, Pearson's minutes per mark, multiple-choice parts */
+  units: [code: string, marks: number, minutesPerMark: number, mcqs: number][];
 }
+
+/** Something else an entry can do, under its "more" button. */
+export interface CmdAction { title: string; sub?: string; href?: string; newTab?: boolean; run?: () => unknown; keep?: boolean }
 
 export interface CmdItem {
   id: string;
@@ -21,7 +26,24 @@ export interface CmdItem {
   /** nudges whole kinds up or down when words match equally well */
   boost?: number;
   href?: string;
-  run?: () => void;
+  /** what Enter does, when it isn't a link. A promise is waited for; an Error it throws is shown to the student.
+      `want` is set when they typed "on" or "off". */
+  run?: (want?: boolean) => unknown;
+  /** the heading it sits under before anything is typed */
+  group?: string;
+  /** a switch (or one of a set): whether it's on now */
+  on?: () => boolean;
+  /** running it changes something, so it's never what Enter does before anything is typed */
+  changes?: boolean;
+  /** the control centre stays open after it */
+  keep?: boolean;
+  /** picking it puts these words in the box, to be finished */
+  fill?: string;
+  /** an answer, shown large */
+  big?: string;
+  /** asks for a second press, with these words, before it runs */
+  danger?: string;
+  more?: () => CmdAction[];
 }
 
 const LONG: Record<string, string> = { Jan: 'january', Jun: 'june', Oct: 'october' };
