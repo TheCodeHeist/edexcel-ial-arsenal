@@ -45,6 +45,8 @@ usually after the alternative was tried. Add a short entry when you make a new d
   a slow processor. So on its pages and in the labs' flat look: nothing moves on its own in the background, nothing
   blurs what's behind it, `:has()` stays off big containers, and scripts don't measure the page while it loads (use an
   observer's first report instead). A device that looks weak also skips the load-in animations (`data-lite`).
+- **The fonts are our own files, with no preload** (`src/styles/fonts.css`, `src/assets/fonts/`). They arrive sooner than
+  from Google and work offline, and no page view is sent to Google. Preloading them delayed the first text on slow connections.
 - **The 404 and offline pages use the new shell for everyone**: one file can't know the student's design, and its links
   take a Classic student back to Classic pages.
 - **In light mode flat pages darken muted and subject-coloured text** (`--muted-0`, `--hue-ink` in `flat.css`), because the
