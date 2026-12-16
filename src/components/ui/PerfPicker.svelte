@@ -20,6 +20,9 @@
   let sf = $state<SurfaceState | null>(null);
   let a = $state<A11ySettings | null>(null);
   let ly = $state<LayoutChoice>('classic');
+  // the redesign has no glass panels, so its blur switch is worded for what it does there
+  let flat = $state(false);
+  onMount(() => { flat = document.documentElement.dataset.ui === 'flat'; });
   let open = $state(false);
   let host: HTMLElement;
   let a11yHeading = $state<HTMLElement>();
@@ -299,8 +302,8 @@
 
         <button type="button" class="pp-row" role="switch" aria-checked={!p.glass} onclick={() => flip('glass')}>
           <span class="pp-txt">
-            <span class="nm">Reduce transparency</span>
-            <span class="vn">{!p.glass ? 'Solid panels, no blur' : 'Some panels are see-through'}</span>
+            <span class="nm">{flat ? 'Turn off blur' : 'Reduce transparency'}</span>
+            <span class="vn">{!p.glass ? 'Solid panels, no blur' : flat ? 'A few bars are slightly see-through' : 'Some panels are see-through'}</span>
           </span>
           <span class="sw-track" aria-hidden="true"><i></i></span>
         </button>

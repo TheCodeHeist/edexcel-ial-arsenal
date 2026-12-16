@@ -411,7 +411,7 @@
     <div class="u-detail">
       <div>
         <span class="u-code">{unit.code}</span>
-        <h3>{unit.title}</h3>
+        <h2>{unit.title}</h2>
       </div>
       <div class="pp-meta">
         <span>{unit.questions} questions · {unit.paperMarks} marks full paper</span>
@@ -682,6 +682,7 @@
     </button>
   </div>
 
+  <h2 class="sr-only">Questions</h2>
   <div class="pq-one ready">
     <ol class="questions mock-qs">
       {#each questions as q, i (q.paper + q.number)}

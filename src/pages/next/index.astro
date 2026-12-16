@@ -7,18 +7,16 @@
 import Shell from '../../layouts/Shell.astro';
 import ToolFinder from '../../components/ToolFinder.svelte';
 import NowChip from '../../components/ui/NowChip.svelte';
-import { SUBJECTS, type SubjectId } from '../../data/subjects';
+import type { SubjectId } from '../../data/subjects';
 import { NEXT_SUBJECTS } from '../../data/paperSubjects';
 import { TOOLS, toolsFor } from '../../data/tools';
 import { papersFor } from '../../lib/papers/registry';
 
 const papers = Object.fromEntries(NEXT_SUBJECTS.map((s) => [s.id, papersFor(s.id).length]));
-// The hero's first button goes to the subject with the most tools.
-const lead = [...SUBJECTS].sort((a, b) => toolsFor(b.id).length - toolsFor(a.id).length)[0];
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 ---
 <Shell
-  description="Interactive simulations, drills and references for Edexcel International A Level Chemistry, Physics and Maths. By students, for students."
+  description="Past papers, interactive simulations, drills and references for Edexcel International A Level Chemistry, Physics, Biology and Maths. By students, for students."
   tab="home"
   masthead
 >
@@ -26,12 +24,12 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
   <section class="hero" aria-labelledby="hero-h">
     <NowChip cls="on-phone" client:load />
     <h2 id="hero-h">Revise by <span class="nw"><span class="doing">doing<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C42 4 98 2.5 197 6.5" /></svg></span>,</span> not rereading.</h2>
-    <p class="lede">Interactive simulations, drills and references, built around your exam specification.</p>
+    <p class="lede">Past papers question by question, with simulations, drills and references built around your exam specification.</p>
     <div class="ctas">
-      <a class="btn big primary" href={`/next/${lead.id}/`}>Start with {lead.name}
+      <a class="btn big primary" href="#subjects-h">Pick your subject
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </a>
-      <a class="btn big" href={`/next/${lead.id}/papers/`}>Start solving</a>
+      <a class="btn big" href="#all-tools">See every tool</a>
     </div>
   </section>
 
