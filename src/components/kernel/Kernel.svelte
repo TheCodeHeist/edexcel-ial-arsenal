@@ -6,7 +6,7 @@
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
   import {
-    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, send, stop, retry,
+    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, rememberHere, send, stop, retry,
     listenForAsks, allowanceSummary, refreshAccount, type KChat,
   } from '../../lib/kernel/store.svelte';
   import { getAI, onAI, keyReady, keyService, puterSignIn, transcribe, type Provider } from '../../lib/ai';
@@ -259,6 +259,7 @@
     void kernel.busy; // "Continue in another AI" appears below the answer once it is finished
     if (stick && scroller) tick().then(() => scroller && (scroller.scrollTop = scroller.scrollHeight));
   });
+  $effect(() => rememberHere(kernel.current, kernel.draft));
   // a draft brought over from the last page can be more than one line
   $effect(() => { if (kernel.open && input) untrack(grow); });
   $effect(() => {

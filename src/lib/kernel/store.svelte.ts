@@ -65,6 +65,11 @@ let ctl: AbortController | null = null;
 /** Called once by the panel on mount. */
 export function initKernel() {
   if (loaded) return;
+  // prepared ahead of a click (prerendered on hover): wait until it's really opened, or it starts from old chats
+  if ((document as { prerendering?: boolean }).prerendering) {
+    document.addEventListener('prerenderingchange', initKernel, { once: true });
+    return;
+  }
   loaded = true;
   kernel.chats = stored();
   for (const c of kernel.chats) base.set(c.id, JSON.stringify(c));
@@ -88,7 +93,6 @@ export function initKernel() {
   // when a save is actually waiting, so a page that changed nothing never overwrites chats another tab saved
   addEventListener('pagehide', () => {
     if (pending) save(true);
-    try { sessionStorage.setItem(HERE_KEY, JSON.stringify({ current: kernel.current, draft: kernel.draft })); } catch { /* storage blocked */ }
   });
   // another tab saved its chats: take in what it changed, keeping what this tab changed and hasn't saved yet
   addEventListener('storage', (e) => { if (e.key === 'arsenal-' + KEY) merge(); });
@@ -102,6 +106,11 @@ export function initKernel() {
   resumeFollowUp();
   // Kernel stays open across pages (after open_page, or when the student follows a link with the chat open)
   try { if (sessionStorage.getItem('arsenal-kernel-open') === '1') openKernel(); } catch { /* storage blocked */ }
+}
+/** Keeps this tab's open chat and draft as they change. Not on leaving: a page prepared ahead of a click reads them as
+    this one goes, and could be first. */
+export function rememberHere(current: string | null, draft: string) {
+  if (loaded) try { sessionStorage.setItem(HERE_KEY, JSON.stringify({ current, draft })); } catch { /* storage blocked */ }
 }
 function rememberOpen(v: boolean) { try { sessionStorage.setItem('arsenal-kernel-open', v ? '1' : '0'); } catch { /* storage blocked */ } }
 
