@@ -50,27 +50,36 @@
 /* a whisper of grain, so the gradients read as a material rather than a screen fill */
 .flat .frame::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-:root[data-aurora="off"] .flat .frame::after{display:none}
+:root[data-aurora="off"] .flat .frame::after,:root[data-surface="phone"] .flat .frame::after{display:none}   /* a phone's canvas covers the frame */
+/* Nothing in the redesign blurs what's behind it: the blur is worked out again on every frame the page scrolls, which
+   a weak device can't keep up with. Whatever sits over content gets a solid fill instead. These are the parts shared
+   with Classic that blur there (the rest are under "shared components, flattened"); add any new one here, not with a
+   rule for every element, which costs more than it saves. */
+.flat :is(.app-sheet-bg,.mock-bar,.bank-bar,.q-jump,.ip-bar){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.flat :is(.mock-bar,.bank-bar,.q-jump,.ip-bar){background:var(--card)!important}
+/* Keep :has() off big containers (body, .canvas, main): the browser then re-checks the whole page on every change
+   inside, which nearly doubled the styling work while Home loads. The shell, or the part itself, puts a class on
+   <body> instead: no-ribbon and prose-page (Shell.astro), in-mock (MockPaper.svelte). */
 
 .flat .canvas{position:relative;z-index:1;display:flex;flex-direction:column;min-height:calc(100dvh - var(--gap) * 2);
   background:var(--canvas);border:1px solid var(--hair);border-radius:var(--r-canvas);overflow:clip;
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
-:root[data-contrib-banner="off"] .flat,.flat:not(:has(.contrib-banner)){padding-top:var(--gap)}
+:root[data-contrib-banner="off"] .flat,.flat.no-ribbon{padding-top:var(--gap)}
 /* A modal, settings popover, or mobile explorer dropdown opened from inside the canvas must sit above the tab bar and Kernel button. */
 .flat .canvas:has(.modal-bg,.perf-pop,.app-sheet),:root[data-ex-open] .flat .canvas{z-index:120}
 .flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
 .flat main{flex:1}
 
 /* the bloom: a soft wash of two palette hues behind the top of the canvas, fading out downwards.
-   z-index:-1 keeps it above the canvas's own fill but under everything on it: without it the wash tints the cards and text */
+   z-index:-1 keeps it above the canvas's own fill but under everything on it: without it the wash tints the cards and text.
+   It holds still. Drifting, it made the browser redraw most of the window on every frame, for as long as the page was
+   open: without a graphics card that took a whole processor core. */
 .flat .bloom{position:absolute;z-index:-1;inset:0 0 auto;height:min(820px,110vh);pointer-events:none;overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
 .flat .bloom i{position:absolute;width:62%;aspect-ratio:1.3;border-radius:50%}
-.flat .bloom i:nth-child(1){left:-14%;top:-30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b1) 40%,transparent),transparent);animation:bloom 26s ease-in-out infinite alternate}
-.flat .bloom i:nth-child(2){right:-16%;top:-6%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b2) 32%,transparent),transparent);animation:bloom 32s ease-in-out -9s infinite alternate-reverse}
-@keyframes bloom{to{transform:translate(5%,6%) scale(1.08)}}
-:root[data-aurora="off"] .flat .bloom i,:root[data-motion="reduced"] .flat .bloom i{animation:none}
-@media (prefers-reduced-motion: reduce){ .flat .bloom i{animation:none} }
+.flat .bloom i:nth-child(1){left:-14%;top:-30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b1) 40%,transparent),transparent)}
+.flat .bloom i:nth-child(2){right:-16%;top:-6%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b2) 32%,transparent),transparent)}
+:root[data-aurora="off"] .flat .bloom{display:none}
 
 /* ---------- ribbon (the contribute banner, sitting on the frame) ---------- */
 .flat .contrib-banner{margin:0;padding:7px 8px;background:none;border:0;box-shadow:none;font-size:12.5px;color:var(--ink)}
@@ -87,10 +96,9 @@
 
 /* ---------- the bar (brand, subject pills or the page's chip, tools), sticky at the top of the canvas ---------- */
 .flat .bar{--ctl:34px;position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;min-height:58px;padding:10px clamp(14px,2vw,22px);isolation:isolate}
-/* the fill sits on ::before: a backdrop-filter on .bar itself would trap the fixed modals inside it */
+/* the fill sits on ::before, so it can fade in once the page has scrolled under the bar */
 .flat .bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;
-  background:color-mix(in srgb,var(--canvas) 96%,transparent);border-bottom:1px solid var(--hair);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+  background:var(--canvas);border-bottom:1px solid var(--hair)}
 .flat .bar.stuck::before{opacity:1}
 .flat .bar:has(.modal-bg,.perf-pop,.app-sheet){z-index:120}
 /* this bar has no light/dark switch of its own, so Settings shows the Appearance row on every screen, not only phones (app-shell.css) */
@@ -195,7 +203,7 @@
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border-color:var(--hair);box-shadow:none}
 .flat :is(.perf-pop,.theme-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border:1px solid var(--hair);
   box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
-.flat .modal-bg{background:color-mix(in srgb,var(--bg) 40%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.flat .modal-bg{background:color-mix(in srgb,var(--bg) 66%,transparent)}
 .flat .seg>.ind{box-shadow:none}
 .flat .tabs>a>.ind,.flat .tabs>.ind{box-shadow:none}
 .flat .btn{background:var(--card);border-color:var(--hair);box-shadow:none;transition:border-color .2s,background-color .2s,transform .2s var(--spring)}
@@ -288,7 +296,7 @@
 .flat .card .meta .chip:nth-child(n+2){display:none}
 @media (hover:hover){ .flat .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
 .flat .empty-state{border-style:dashed;background:transparent}
-.flat main:has(>.sec>.flat-prose)>*{max-width:860px;margin-inline:auto}
+.flat.prose-page main>*{max-width:860px;margin-inline:auto}
 .flat .flat-prose{border-radius:var(--r-lg)}
 @supports (corner-shape: squircle){ .flat .flat-prose{corner-shape:squircle} }
 
@@ -538,8 +546,7 @@
 @supports (corner-shape: squircle){ .flat .pq-pg{corner-shape:squircle} }
 .flat .pq-top{display:none}
 :root:not([data-explorer]) .flat .pq-top{display:flex;position:sticky;top:58px;z-index:30;align-items:center;gap:6px;margin:0 0 12px;padding:5px;
-  border:1px solid var(--hair);border-radius:999px;background:color-mix(in srgb,var(--canvas) 90%,transparent);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  border:1px solid var(--hair);border-radius:999px;background:var(--canvas)}
 :root[data-surface="phone"] .flat .pq-top{top:54px}
 /* on a phone the dropdown reaches down past the tab bar, which it covers while open */
 :root[data-surface="phone"][data-ex-open] .flat .app-tabbar{visibility:hidden}
@@ -594,8 +601,8 @@
 
 /* ---------- mock paper (/next/<subject>/mock/) ---------- */
 /* once the mock is made, its questions have the page: the title and intro step aside (kept for screen readers) */
-.flat main:has(.mk-bar-flat) .pp-head{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
-.flat main:has(.mk-bar-flat) .pp-head+.sec{margin-top:clamp(12px,2vh,20px)}
+.flat.in-mock main .pp-head{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.flat.in-mock main .pp-head+.sec{margin-top:clamp(12px,2vh,20px)}
 /* back on the setup screen, the mock you left is one tap away */
 .flat .mk-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px;padding:12px 16px;border-radius:var(--r-lg)}
 .flat .mk-resume span{font-size:14px;color:var(--muted)}
@@ -736,13 +743,15 @@
 .flat .foot nav a:hover{color:var(--accent)}
 .flat .foot-legal{margin:18px 0 0;font:500 11px/1.5 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
-/* ---------- motion: calm, short, and all of it off under reduced motion (Eco, the setting, or the OS) ---------- */
+/* ---------- motion: calm, short, and all of it off under reduced motion (Eco, the setting, or the OS) ----------
+   <html data-lite> is a device that looks weak and whose owner hasn't chosen a performance setting (boot-site.js,
+   perf.ts): it skips the load-in animations, which run just when it's busiest, and keeps the rest. */
 @keyframes flat-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes flat-fade{from{opacity:0}to{opacity:1}}
 /* every load: the bar fades in, then the wordmark, tagline and hero rise one after another (pure CSS, so the
    first paint already animates and nothing flashes) */
 .flat .bar{animation:flat-fade .5s var(--ease-out) backwards}
-.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up .7s var(--ease-out) backwards}
+.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up .5s var(--ease-out) backwards}
 .flat .masthead>:nth-child(1){animation-delay:.04s}
 .flat .masthead>:nth-child(2){animation-delay:.1s}
 .flat .hero>h2{animation-delay:.16s}
@@ -754,7 +763,6 @@
 .flat .s-study{animation-delay:.28s}
 .flat .pp-head>h1{animation-delay:.06s}
 .flat .pp-head>.lede{animation-delay:.12s}
-.flat .bloom{animation:flat-fade 1.4s ease-out backwards}
 /* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
 .flat .rv{opacity:0;transform:translateY(16px)}
 .flat .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
@@ -765,10 +773,10 @@
   .flat .subject:hover .glyph{transform:rotate(-8deg) scale(1.08)}
   .flat .card:hover .kind small::before{transform:scale(1.6)}
 }
-:root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
-:root[data-motion="reduced"] .flat .rv{opacity:1;transform:none;transition:none}
+:root:is([data-motion="reduced"],[data-lite]) .flat :is(.bar,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
+:root:is([data-motion="reduced"],[data-lite]) .flat .rv{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion: reduce){
-  .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
+  .flat :is(.bar,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
   .flat .rv{opacity:1;transform:none;transition:none}
 }
 
@@ -783,7 +791,7 @@
    0.1s the pill takes to get there, or it would sit invisible on the bar before the pill arrives.
    The content fades through rather than crossfading: the old page is gone before the new one rises in, so two
    pages' headings are never drawn over each other.
-   A page that arrived through a transition skips its load animations (the bar's and bloom's fades, the heading
+   A page that arrived through a transition skips its load animations (the bar's fade, the heading
    rising in): the transition already brought the page in, and playing both made a finished page look like it was
    still loading. Under .theming (the theme switch's own reveal, theme.ts) none of this applies. */
 .flat .bar{view-transition-name:bar}
@@ -794,7 +802,7 @@
 ::view-transition-group(*.tab-l){z-index:2}
 ::view-transition-old(*.tab-on),::view-transition-new(*.tab-on){animation-delay:.1s}
 :root.vt .flat main{view-transition-name:page}
-:root.vt-in .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
+:root.vt-in .flat :is(.bar,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
 ::view-transition-group(page){animation:none}
 ::view-transition-old(page){animation:vt-out .1s ease-in both}
 ::view-transition-new(page){animation:vt-rise .26s var(--ease-out) .09s both}
@@ -831,8 +839,8 @@
 :root[data-surface="phone"] .flat{padding-left:0;padding-right:0;padding-top:0}
 :root[data-surface="phone"] .flat .contrib-banner{padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;font-size:12px}
 :root[data-surface="phone"] .flat .canvas{min-height:100dvh;border-width:1px 0 0;border-radius:var(--r-canvas) var(--r-canvas) 0 0;box-shadow:none}
-:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas,:root[data-surface="phone"] .flat:not(:has(.contrib-banner)) .canvas{border-radius:0;border-top:0}
-:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar,:root[data-surface="phone"] .flat:not(:has(.contrib-banner)) .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas,:root[data-surface="phone"] .flat.no-ribbon .canvas{border-radius:0;border-top:0}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar,:root[data-surface="phone"] .flat.no-ribbon .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
 :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
 /* the bottom tab bar has the subjects here: the pills would repeat them and push search, the booklet and Settings off the screen */
@@ -928,8 +936,8 @@
 :root[data-surface="phone"] .flat .qhead::after{order:3}
 @media (max-width:350px){ :root[data-surface="phone"] .flat .qhead .suggest span{display:none} }
 /* during a mock the top bar scrolls away, so only the question bar stays over the paper */
-:root[data-surface="phone"] .flat .canvas:has(.mk-bar-flat) .bar{position:relative}
-:root[data-surface="phone"] .flat .canvas:has(.mk-bar-flat) .pq-top{top:calc(6px + env(safe-area-inset-top,0px))}
+:root[data-surface="phone"] .flat.in-mock .canvas .bar{position:relative}
+:root[data-surface="phone"] .flat.in-mock .canvas .pq-top{top:calc(6px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .mk-row{grid-template-columns:minmax(0,1fr)}
 :root[data-surface="phone"] .flat .mock-bar{top:54px;margin-inline:-18px;padding-inline:14px}
 :root[data-surface="phone"] .flat .mk-bar-r{margin-left:0;width:100%}
@@ -957,8 +965,7 @@
 :root[data-surface="phone"] .flat .res-gaps-box>summary::after{position:absolute;right:16px;top:16px}
 :root[data-surface="phone"] .flat .foot nav{gap:18px}
 /* the bottom tab bar: solid, with a hairline, no glass */
-:root[data-ui="flat"][data-surface="phone"] .app-tabbar{background:color-mix(in srgb,var(--canvas) 94%,transparent);box-shadow:none;border-top:1px solid var(--hair);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+:root[data-ui="flat"][data-surface="phone"] .app-tabbar{background:var(--canvas);box-shadow:none;border-top:1px solid var(--hair)}
 
 /* tablets keep the desktop layout with a slimmer frame */
 :root[data-ui="flat"][data-surface="tablet"]{--gap:8px}

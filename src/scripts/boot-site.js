@@ -48,7 +48,7 @@
   } else {
     var n = navigator, low = (n.connection && n.connection.saveData) || (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4);
     if (low || matchMedia('(prefers-reduced-transparency: reduce)').matches) r.setAttribute('data-glass', 'off');
-    if (low) r.setAttribute('data-aurora', 'off');
+    if (low) { r.setAttribute('data-aurora', 'off'); r.setAttribute('data-lite', ''); }   // data-lite: flat.css, "motion"
     if (osRm) r.setAttribute('data-motion', 'reduced');
   }
   var a11y = g('a11y', null);

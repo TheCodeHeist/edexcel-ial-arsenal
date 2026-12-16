@@ -247,7 +247,8 @@
   $effect(() => { document.documentElement.classList.toggle('kx-busy', kernel.busy && !kernel.open); });
   $effect(() => { if (!kernel.open || !ready) untrack(() => stopTalk()); });
   $effect(() => {
-    // follow the stream
+    // follow the stream (only while open: closed, measuring the panel would force a layout as every page loads)
+    if (!kernel.open) return;
     void chat?.messages.at(-1)?.text; void chat?.id; void kernel.view;
     if (stick && scroller) tick().then(() => scroller && (scroller.scrollTop = scroller.scrollHeight));
   });

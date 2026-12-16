@@ -7,6 +7,7 @@
      It renders nothing on the server and appears once mounted, so a returning student never sees "New" flash first. */
   import { onMount } from 'svelte';
   import { TOOLS } from '../../data/tools';
+  import { dayMonth } from '../../lib/fmt';
   import { readProgress } from '../../lib/progress';
   import { readResume, markResumeGo } from '../../lib/resume';
   import { mapHrefToLayout } from '../../lib/layoutChoice';
@@ -34,7 +35,7 @@
       return;
     }
     const newest = [...TOOLS].sort((a, b) => b.added.localeCompare(a.added))[0];
-    const meta = new Date(newest.added).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    const meta = dayMonth(newest.added);
     chip = { kind: 'new', href: newest.href, title: newest.title, meta };
   });
 </script>

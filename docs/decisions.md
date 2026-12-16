@@ -41,6 +41,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **The labs have one version, with two looks.** `boot-sim.js` sets `data-lab-ui="flat"` for students on the new
   design and `flat-lab.css` swaps glass for flat cards; layout and behaviour are the same in both. It isn't
   `data-ui="flat"`, which also turns on docking and other things made for the redesigned pages' bar.
+- **The redesign must never be heavier than Classic** (owner, 2026-12-16), judged on a computer with no graphics card and
+  a slow processor. So on its pages and in the labs' flat look: nothing moves on its own in the background, nothing
+  blurs what's behind it, `:has()` stays off big containers, and scripts don't measure the page while it loads (use an
+  observer's first report instead). A device that looks weak also skips the load-in animations (`data-lite`).
 - **The 404 and offline pages use the new shell for everyone**: one file can't know the student's design, and its links
   take a Classic student back to Classic pages.
 - **In light mode flat pages darken muted and subject-coloured text** (`--muted-0`, `--hue-ink` in `flat.css`), because the

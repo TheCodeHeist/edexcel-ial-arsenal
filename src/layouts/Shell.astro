@@ -41,8 +41,10 @@ interface Props {
   /** load this page normally instead of swapping it in (src/lib/softnav.ts): pages whose scripts expect a fresh
       document, like the paper and topic pages */
   hardNav?: boolean;
+  /** a page of plain reading (About and the like): its content keeps to a narrower column */
+  prose?: boolean;
 }
-const { title, description, tab, stats = [], masthead = false, hue, resume, hardNav = false } = Astro.props;
+const { title, description, tab, stats = [], masthead = false, hue, resume, hardNav = false, prose = false } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
@@ -92,7 +94,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
        appears half drawn. Chromium only; other browsers ignore it. #site-foot is the footer, right after <main>. -->
   <link rel="expect" href="#site-foot" blocking="render" />
 </head>
-<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume} data-softnav={hardNav ? undefined : ''}>
+<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue, 'no-ribbon': onContribute, 'prose-page': prose }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume} data-softnav={hardNav ? undefined : ''}>
   <a class="skip" href="#content">Skip to content</a>
   <div class="frame" aria-hidden="true"></div>
   <div class="nav-progress" aria-hidden="true"></div>
@@ -234,7 +236,8 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
       /* (while the booklet is docked the canvas is the scroller, not the window: see flat.css) */
       const canvas = document.querySelector<HTMLElement>('.canvas')!;
       const onScroll = () => bar.classList.toggle('stuck', scrollY > 8 || canvas.scrollTop > 8);
-      addEventListener('scroll', onScroll, { passive: true, signal }); canvas.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      addEventListener('scroll', onScroll, { passive: true, signal }); canvas.addEventListener('scroll', onScroll, { passive: true });
+      requestAnimationFrame(() => setTimeout(onScroll));   // after the first frame: asking for the position now would force a layout
     });
   </script>
   <!-- At the end of <body>, not in <head>: see the same note in Base.astro. -->

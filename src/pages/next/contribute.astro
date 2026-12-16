@@ -12,6 +12,7 @@ const people = [...rows.reduce((m, c) => {
 }, new Map<string, { name: string; github?: string; n: number }>()).values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
 ---
 <Shell
+  prose
   title="Contribute"
   description="Help improve Edexcel IAL Arsenal: fix a mistake, explain an MCQ or share a good video or notes. No coding needed."
   stats={[{ label: 'Live suggestions', value: rows.length }, { label: 'Contributors', value: people.length }]}

@@ -32,6 +32,7 @@
      so a student who only remembers a keyword finds its spec point straight away.
      The picked unit lives in the URL hash (#WCH14), so a unit can be linked to and survives a reload.
      The first unit is rendered on the server, so topics show before JavaScript runs. */
+  import { thousands } from '../lib/fmt';
   import { onMount, tick } from 'svelte';
   import SearchInput from './ui/SearchInput.svelte';
   import { carousel } from '../lib/ui/jumpCarousel';
@@ -176,7 +177,7 @@
         <h2 id="tp-unit">{picked.title}</h2>
       </div>
       <div class="pp-meta">
-        <span>{picked.tagged} {picked.tagged === 1 ? 'topic' : 'topics'} · {picked.parts.toLocaleString('en-GB')} {picked.parts === 1 ? 'part' : 'parts'}</span>
+        <span>{picked.tagged} {picked.tagged === 1 ? 'topic' : 'topics'} · {thousands(picked.parts)} {picked.parts === 1 ? 'part' : 'parts'}</span>
       </div>
     </div>
 
