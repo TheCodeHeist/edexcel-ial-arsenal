@@ -555,11 +555,12 @@
   .if-ch p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
   .if-ch > span { font: 600 11px/1.2 var(--f-mono); color: var(--muted); }
   .if-n { flex: none; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--h) 13%, transparent); color: var(--h); font: 700 11.5px/1 var(--f-mono); }
-  .if-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  /* minmax(0, 1fr), here and in the lists below: a plain grid column grows to its longest line and spills out of the card */
+  .if-mini { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .if-mini a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px; border-radius: var(--r-md);
     color: var(--ink); text-decoration: none; font-size: 13.5px; transition: background-color .15s; }
   .if-mini a:hover { background: var(--card-hover); }
-  .if-ml { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .if-ml { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
   .if-mv { flex: none; font: 600 11.5px/1 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
   .if-more { align-self: flex-start; margin-top: auto; padding: 4px 0; border: 0; background: none; color: var(--h); font: 600 13px/1 var(--f-body); cursor: pointer; }
   .if-more:hover { text-decoration: underline; }
@@ -567,8 +568,8 @@
 
   .if-makeup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .if-mk { padding: 16px; border-radius: var(--r-lg); display: grid; gap: 14px; align-content: start; }
-  .if-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .if-bars li { display: grid; gap: 5px; }
+  .if-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .if-bars li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
   .if-bh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13.5px; }
   .if-bn { font-weight: 600; min-width: 0; }
   .if-bv { flex: none; font: 500 12px/1 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -626,8 +627,8 @@
   .s4 { background: var(--h) !important; }
   .if-foot-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
 
-  .if-reps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .if-rep { padding: 14px 16px; border-radius: var(--r-lg); display: grid; gap: 8px; }
+  .if-reps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .if-rep { padding: 14px 16px; border-radius: var(--r-lg); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .if-rh { display: flex; align-items: center; gap: 8px; font: 600 11px/1 var(--f-mono); color: var(--muted); }
   .if-rtag { padding: 3px 7px; border-radius: 6px; background: var(--wash); text-transform: uppercase; letter-spacing: .05em; }
   .if-ok { color: var(--good); }

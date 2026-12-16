@@ -170,7 +170,7 @@
     needle ? ELEMENTS.filter((e) => `${e.z} ${e.sym} ${e.name} ${e.ar}`.toLowerCase().includes(needle)) : ELEMENTS
   );
 
-  const onMaths = () => /^\/(papers\/)?maths(\/|$)/.test(location.pathname);
+  const onMaths = () => /^\/(next\/)?(papers\/)?maths(\/|$)/.test(location.pathname);
 
   async function show(want?: Tab) {
     if (want) tab = want;
