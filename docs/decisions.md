@@ -38,6 +38,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
   the page must not put answer boxes on every paper opened afterwards.
 - **The docked booklet stays open from page to page** in the same tab, at the same section and place. Each page has its
   own copy of the panel, so the last one leaves a note in sessionStorage for the next.
+- **The question list (paper, topic, mock and bank pages) behaves like the booklet** (owner, 2026-12-16). It's a side
+  window or a dropdown, whichever was used last; hiding the side window only tucks it away, so the question bar brings
+  it back as a side window. Its width is dragged from the gutter and kept. One controller does all four pages
+  (`explorerDock.ts`), with the same rule before first paint in `explorerBoot.ts`.
 - **The labs have one version, with two looks.** `boot-sim.js` sets `data-lab-ui="flat"` for students on the new
   design and `flat-lab.css` swaps glass for flat cards; layout and behaviour are the same in both. It isn't
   `data-ui="flat"`, which also turns on docking and other things made for the redesigned pages' bar.
@@ -82,6 +86,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
   that is what the student saw and kept. The visual equation editor opens as a popover from the Type box and puts
   `$...$` into the text. It is not a third mode beside Type and Write.
 - **Accessibility and motion:** every animation must stop under the Eco preset and under Reduced Motion. All eight palettes meet WCAG 2.1 AA (4.5:1) on both `--bg` and `--surf`, and the High Contrast palette (`hc`) meets WCAG AAA (7:1). Accessibility preferences (`arsenal-a11y`) default to OS signals (`prefers-contrast: more`, `prefers-reduced-motion: reduce`, `prefers-reduced-transparency: reduce`) and are restored before first paint in `boot-site.js` / `boot-sim.js`. Colour-blind mode overrides `--good`/`--bad` and `--ch1`–`--ch8` with an Okabe–Ito palette and pairs right/wrong states with ✓/✕ markers. `scripts/a11y-check.mjs` enforces palette contrast and runs `axe-core` on key built pages during `pnpm run build`.
+- **Kernel is told what's on screen with every message** (`src/lib/kernel/view.ts`): the page, the paper, the question in
+  front of the student and its words. It isn't sent the pictures until it opens the question, because they're the
+  costly part of the student's own allowance. The words come from the PDFs' text, where equations and diagrams are
+  garbled, so every place that gives Kernel that text says so and tells it to open the question before working it out.
+  A page that shows questions must name each card's question in `data-kq` (or have an "Ask Kernel" button).
 - **The sidebar layout for Kernel was rejected** ("awful"); it's a floating messenger-style window. Kernel never
   answers a lab's quiz or predict questions unless asked directly.
 - **Students' own AI subscriptions are reached by copying the question, never by API or a new tab.** Claude,

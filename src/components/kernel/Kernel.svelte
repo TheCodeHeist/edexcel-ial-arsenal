@@ -17,6 +17,8 @@
     MAX_SECONDS, WHISPER_MB, type Recording,
   } from '../../lib/kernel/voice';
   import { store } from '../../lib/util';
+  import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
+  import { onScreen } from '../../lib/kernel/view';
   import KernelSettings from './KernelSettings.svelte';
 
   let render = $state<((s: string) => string) | null>(null);
@@ -238,6 +240,10 @@
 
   const SUGGEST_Q = ['Explain what this question is asking', 'Give me a hint to start', 'Show a full worked solution', 'How do I get full marks?'];
   const SUGGEST = ['What can you do?', 'Find me a June 2019 physics unit 1 question on moments', 'How do I balance a redox equation?', 'When do I use the chain rule?'];
+  // with a question on screen, the first suggestions are about it
+  const SUGGEST_PAGE = ['Explain the question on my screen', 'Give me a hint for this question', 'What’s in this paper?', 'What can you do?'];
+  let onQuestion = $state(false);
+  $effect(() => { if (kernel.open) { void chat?.id; onQuestion = !!onScreen(); } });
 
   $effect(() => {
     if (kernel.open && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
@@ -413,7 +419,7 @@
         <div class="kx-context">
           <div class="kx-ctx-head">
             <div><b>{cx.title}</b><small>{cx.subtitle ? cx.subtitle + ' · ' : ''}{cx.marks} mark{cx.marks === 1 ? '' : 's'}</small></div>
-            <a class="kx-ctx-link" href={cx.href}>Open</a>
+            <a class="kx-ctx-link" href={mapHrefToLayout(cx.href, getLayout())}>Open</a>
           </div>
           <div class="kx-crops">
             {#each cx.qp as u (u)}<img src={u} alt="" loading="lazy" decoding="async" />{/each}
@@ -442,7 +448,7 @@
             <p class="kx-hi"><b>Hi, I'm Kernel.</b> Ask me about anything in IAL Physics, Chemistry, Biology or Maths, or send a photo of a question or your working.</p>
           {/if}
           <div class="kx-suggest">
-            {#each chat?.context ? SUGGEST_Q : SUGGEST as sgt (sgt)}
+            {#each chat?.context ? SUGGEST_Q : onQuestion ? SUGGEST_PAGE : SUGGEST as sgt (sgt)}
               <button type="button" disabled={!ready || kernel.busy} onclick={() => { stick = true; send(sgt); }}>{sgt}</button>
             {/each}
           </div>
