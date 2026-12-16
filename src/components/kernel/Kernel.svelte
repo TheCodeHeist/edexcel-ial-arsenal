@@ -7,7 +7,7 @@
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
   import {
-    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, pinChat, renameChat, rememberHere, dockKernel, send, stop, retry, swapAnswer, askFromSearch,
+    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, pinChat, renameChat, rememberHere, dockKernel, send, stop, retry, swapAnswer, askFromSearch, lookAt, putAway, setHelp, HELP,
     listenForAsks, allowanceSummary, refreshAccount, MAX_PHOTOS, type KChat, type KMsg,
   } from '../../lib/kernel/store.svelte';
   import { getAI, onAI, keyReady, keyService, puterSignIn, transcribe, type Provider } from '../../lib/ai';
@@ -20,9 +20,13 @@
   import { store } from '../../lib/util';
   import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
   import { onScreen } from '../../lib/kernel/view';
+  import { getPaper } from '../../lib/kernel/data';
   import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideDrag, sideKey } from '../../lib/ui/sideWindow.svelte';
   import SideTabs from '../ui/SideTabs.svelte';
   import KernelSettings from './KernelSettings.svelte';
+  import QuizCard from './QuizCard.svelte';
+  import QuizSetup from './QuizSetup.svelte';
+  import AskSelection from './AskSelection.svelte';
 
   let render = $state<((s: string) => string) | null>(null);
   let provider = $state<Provider>('puter');
@@ -287,7 +291,35 @@
   // with a question on screen, the first suggestions are about it
   const SUGGEST_PAGE = ['Explain the question on my screen', 'Give me a hint for this question', 'What’s in this paper?', 'What can you do?'];
   let onQuestion = $state(false);
-  $effect(() => { if (kernel.open) { void chat?.id; onQuestion = !!onScreen(); } });
+  /* The question on screen, when this chat is about another one: it can be added. Looked up again each time the student
+     comes over to Kernel, because the page moves on while the chat stays open. */
+  let nearby = $state.raw<{ paper: string; question: number } | null>(null);
+  function lookAround() {
+    const q = onScreen();
+    onQuestion = !!q;
+    const ids = [chat?.context, ...(chat?.also ?? [])].map((c) => c?.id ?? '');
+    nearby = q && chat?.context && !ids.some((id) => id.startsWith(`${q.paper}_q${q.question}`) || new RegExp(`^${q.paper}_${q.question}(\\(|$)`).test(id)) ? { paper: q.paper, question: q.question } : null;
+  }
+  $effect(() => { if (kernel.open) { void chat?.id; void chat?.context?.id; lookAround(); } });
+  async function addNearby() {
+    const q = nearby, c = chat;
+    if (!q || !c) return;
+    const cx = (await getPaper(q.paper).catch(() => null))?.questions.find((x) => x.number === q.question)?.context;
+    if (cx) lookAt(c, cx);
+    nearby = null;
+  }
+  /* The help menu above the text box. */
+  let helpOpen = $state(false);
+  let helpBox = $state<HTMLElement>();
+  const help = $derived(HELP.find((h) => h.id === kernel.help)!);
+  $effect(() => { if (!kernel.open || kernel.view !== 'chat') helpOpen = false; });
+  function helpKey(e: KeyboardEvent) {
+    const all = [...(helpBox?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])];
+    const i = all.indexOf(document.activeElement as HTMLElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); all[(i + 1) % all.length]?.focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); all[(i - 1 + all.length) % all.length]?.focus(); }
+  }
+  function toggleHelp() { helpOpen = !helpOpen; if (helpOpen) tick().then(() => helpBox?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus()); }
 
   $effect(() => {
     if (kernel.open && !render) import('../../lib/kernel/render').then((m) => (render = (s) => m.renderKernel(s, true)), () => {});
@@ -319,10 +351,11 @@
   function submit() {
     if (kernel.busy) { stop(); return; }
     const t = kernel.draft;
-    if (!t.trim() && !photos.length) return;
+    if (!t.trim() && !photos.length && !kernel.quote) return;
     stopTalk(true);
     stick = true;
-    send(t, photos.map((p) => p.blob));
+    send(t, photos.map((p) => p.blob), { quote: kernel.quote });
+    kernel.quote = '';
     kernel.draft = '';
     clearPhotos();
     if (input) input.style.height = '';
@@ -384,7 +417,8 @@
   function toLatest() { stick = true; scroller?.scrollTo({ top: scroller.scrollHeight }); input?.focus(); }
 
   /* Editing the last message asks it again in the new words, with the same pictures. */
-  const lastAsked = $derived(chat?.messages.findLast((m) => m.role === 'user'));
+  // (not across a quiz: asking again would throw the quiz away with everything else after the message)
+  const lastAsked = $derived.by(() => { const i = chat?.messages.findLastIndex((m) => m.role === 'user') ?? -1; return i >= 0 && !chat!.messages.slice(i + 1).some((m) => m.quiz) ? chat!.messages[i] : undefined; });
   let editing = $state<string | null>(null);
   let editText = $state('');
   function startEdit(m: KMsg) { editing = m.id; editText = m.text; }
@@ -462,6 +496,7 @@
     const offElse = listenForElsewhere();
     const esc = (e: KeyboardEvent) => {
       // docked, it's part of the page: Escape hides it only from inside
+      if (e.key === 'Escape' && helpOpen) { helpOpen = false; helpBox?.querySelector('button')?.focus(); return; }
       if (e.key === 'Escape' && (editing || naming) && panel?.contains(document.activeElement)) { if (editing) stopEdit(); naming = null; return; }
       // Alt+K opens Kernel, or jumps into it when it's open beside the page. (The key's place, not its letter: on a Mac
       // Option+K types a symbol. Ctrl+Alt is how some keyboards type symbols, so that's left alone.)
@@ -473,9 +508,11 @@
       if (e.key === 'Escape' && kernel.open && (!docked || panel?.contains(document.activeElement))) closeKernel();
     };
     document.addEventListener('keydown', esc);
+    const outside = (e: PointerEvent) => { if (helpOpen && !helpBox?.contains(e.target as Node)) helpOpen = false; };
+    document.addEventListener('pointerdown', outside);
     const searched = (e: Event) => { stick = true; askFromSearch(String((e as CustomEvent).detail), ready); };
     addEventListener('arsenal-kernel-ask', searched);
-    return () => { removeEventListener('arsenal-kernel-ask', searched); clearTimeout(movedT); removeEventListener('resize', measure); stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
+    return () => { removeEventListener('arsenal-kernel-ask', searched); document.removeEventListener('pointerdown', outside); clearTimeout(movedT); removeEventListener('resize', measure); stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
   });
 </script>
 
@@ -489,6 +526,8 @@
     <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z" />
   </svg>
 {/snippet}
+
+<AskSelection />
 
 {#if moved}
   <div class="kx-moved" role="status" style:top={`${moved.top}px`} style:right={`${moved.right}px`}>
@@ -507,6 +546,7 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_interactive_supports_focus -->
 <div id="kernel-panel" class="kx-panel" class:open={kernel.open} class:docked class:placed={!docked && !!placed} class:resizing role="dialog" aria-label="Kernel, the AI helper" inert={!kernel.open}
+  onpointerenter={lookAround} onfocusin={lookAround}
   ondragover={dragOver} ondragleave={dragLeave} ondrop={drop}
   bind:this={panel} style:--kx-w={size ? size.w + 'px' : null} style:--kx-h={size ? size.h + 'px' : null}
   style:--kx-x={placed ? placed.x + 'px' : null} style:--kx-y={placed ? placed.y + 'px' : null} style:--kx-pw={placed ? placed.w + 'px' : null} style:--kx-ph={placed ? placed.h + 'px' : null}>
@@ -528,7 +568,7 @@
       <span class="kx-logo">{@render sparkle()}<i class="kx-online" class:off={!ready} aria-hidden="true"></i></span>
       <div>
         <b>Kernel <span class="kx-beta">Beta</span></b>
-        <small>{kernel.view === 'history' ? 'Your chats' : kernel.view === 'settings' ? 'Settings' : !ready ? 'Sign in to start' : kernel.busy ? 'Typing…' : 'Your AI study buddy'}</small>
+        <small>{kernel.view === 'history' ? 'Your chats' : kernel.view === 'settings' ? 'Settings' : kernel.view === 'quiz' ? 'Quiz' : !ready ? 'Sign in to start' : kernel.busy ? 'Typing…' : 'Your AI study buddy'}</small>
       </div>
     </div>
     <div class="kx-actions">
@@ -573,6 +613,8 @@
 
   {#if kernel.view === 'settings'}
     <div class="kx-body"><KernelSettings /></div>
+  {:else if kernel.view === 'quiz'}
+    <div class="kx-body"><QuizSetup /></div>
   {:else if kernel.view === 'history'}
     <div class="kx-body">
       <div role="status">
@@ -624,6 +666,17 @@
     <div class="kx-body kx-chat" bind:this={scroller} onscroll={onScroll} onclick={onLink}>
       {#if chat?.context}
         {@const cx = chat.context}
+        {#if chat.also?.length || nearby}
+          <div class="kx-qs" role="group" aria-label="Questions in this chat">
+            {#each [cx, ...(chat.also ?? [])].sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true })) as c (c.id)}
+              <span class="kx-q" class:on={c.id === cx.id}>
+                <button type="button" aria-pressed={c.id === cx.id} disabled={kernel.busy} onclick={() => { if (chat && c.id !== cx.id) lookAt(chat, $state.snapshot(c)); }}>{c.title}</button>
+                <button type="button" aria-label={`Take ${c.title} out of this chat`} title="Remove" disabled={kernel.busy} onclick={() => chat && putAway(chat, c.id)}>×</button>
+              </span>
+            {/each}
+            {#if nearby}<button type="button" class="kx-re" disabled={kernel.busy} onclick={addNearby}>+ Add Q{nearby.question}, on your screen</button>{/if}
+          </div>
+        {/if}
         <div class="kx-context">
           <div class="kx-ctx-head">
             <div><b>{cx.title}</b><small>{cx.subtitle ? cx.subtitle + ' · ' : ''}{cx.marks} mark{cx.marks === 1 ? '' : 's'}</small></div>
@@ -632,7 +685,7 @@
           <div class="kx-crops">
             {#each cx.qp as u (u)}<img src={u} alt="" loading="lazy" decoding="async" />{/each}
           </div>
-          <p class="kx-fine">Kernel can see this question and its official mark scheme.</p>
+          <p class="kx-fine">{cx.unanswered ? 'Kernel can see this question. It gets the answer once you have picked one.' : cx.noMs ? 'Kernel can see this question. Pearson hasn’t published its mark scheme yet.' : 'Kernel can see this question and its official mark scheme.'}</p>
         </div>
       {/if}
 
@@ -659,6 +712,7 @@
             {#each chat?.context ? SUGGEST_Q : onQuestion ? SUGGEST_PAGE : SUGGEST as sgt (sgt)}
               <button type="button" disabled={!ready || kernel.busy} onclick={() => { stick = true; send(sgt); }}>{sgt}</button>
             {/each}
+            {#if !chat?.context}<button type="button" onclick={() => (kernel.view = 'quiz')}>Quiz me with past-paper questions</button>{/if}
           </div>
         </div>
       {:else}
@@ -682,6 +736,7 @@
                     {#if m.photo}
                       <div class="kx-photos" class:many={m.more?.length}>{#each [m.photo, ...(m.more ?? [])] as src, i (i)}<img class="kx-photo" {src} alt={m.more?.length ? `Attached, ${i + 1}` : 'Attached'} />{/each}</div>
                     {/if}
+                    {#if m.quote}<blockquote class="kx-quoted">{m.quote}</blockquote>{/if}
                     <!-- a typed answer carried in from a paper has its maths in $...$: shown set out, as on the paper page -->
                     {#if render && /\$[^$]+\$/.test(m.text)}<div class="kx-md">{@html render(m.text)}</div>{:else}<p>{m.text}</p>{/if}
                   </div>
@@ -696,9 +751,10 @@
                   {/if}
                   {#if m.text}
                     {#if render}<div class="kx-md">{@html render(m.text)}</div>{:else}<p class="kx-plain">{m.text}</p>{/if}
-                  {:else if !m.error}
+                  {:else if !m.error && (!m.quiz || m.live)}
                     <span class="kx-typing" aria-label="Kernel is thinking"><i></i><i></i><i></i></span>
                   {/if}
+                  {#if m.quiz}<QuizCard quiz={m.quiz} {ready} again={() => (kernel.view = 'quiz')} />{/if}
                   {#if m.error}
                     <p class="kx-msg bad" role="alert">{m.error}</p>
                     {#if m === chat.messages.at(-1)}
@@ -712,7 +768,7 @@
                   {/if}
                 </div>
                 {#if m.text && !m.live}
-                  {@const last = m === chat.messages.at(-1) && !m.error && !kernel.busy}
+                  {@const last = m === chat.messages.at(-1) && !m.error && !kernel.busy && !m.quiz}
                   <div class="kx-acts" aria-live="off">
                     <button type="button" class="kx-icon-btn sm" aria-label="Copy this answer" title="Copy" onclick={() => copy(m)}>
                       {#if copied === m.id}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{:else}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>{/if}
@@ -743,6 +799,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
         </button>
       {/if}
+      {#if kernel.quote}
+        <div class="kx-quote"><span><b>About:</b> {kernel.quote}</span><button type="button" aria-label="Remove the selected words" onclick={() => { kernel.quote = ''; input?.focus(); }}>×</button></div>
+      {/if}
       {#if photos.length}
         <div class="kx-attached">
           {#each photos as p, i (p.url)}
@@ -750,6 +809,21 @@
           {/each}
         </div>
       {/if}
+      <div class="kx-tools-row">
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div class="kx-help" bind:this={helpBox} onkeydown={helpKey}>
+          <button type="button" class="kx-re" aria-haspopup="menu" aria-expanded={helpOpen} title="How should Kernel help?" onclick={toggleHelp}>{help.label}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg></button>
+          {#if helpOpen}
+            <div class="kx-menu" role="menu" aria-label="How should Kernel help?">
+              {#each HELP as h (h.id)}
+                <button type="button" role="menuitemradio" aria-checked={h.id === kernel.help} onclick={() => { setHelp(h.id); helpOpen = false; input?.focus(); }}><b>{h.label}</b><small>{h.about}</small></button>
+              {/each}
+            </div>
+          {/if}
+        </div>
+        <button type="button" class="kx-re" onclick={() => (kernel.view = 'quiz')}>Quiz me</button>
+      </div>
       <div class="kx-inputrow">
         {#if recBar}
           <button type="button" class="kx-icon-btn kx-rec-bin" title="Discard recording" aria-label="Discard recording" onclick={() => stopTalk(true)}>
@@ -797,7 +871,7 @@
             </button>
           {/if}
         {/if}
-        <button type="submit" class="kx-send" class:stop={kernel.busy} disabled={!ready || recBar || (!kernel.busy && !kernel.draft.trim() && !photos.length)}
+        <button type="submit" class="kx-send" class:stop={kernel.busy} disabled={!ready || recBar || (!kernel.busy && !kernel.draft.trim() && !photos.length && !kernel.quote)}
           aria-label={kernel.busy ? 'Stop' : 'Send'} title={kernel.busy ? 'Stop' : 'Send'}>
           {#if kernel.busy}
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" /></svg>

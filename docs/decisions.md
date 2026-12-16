@@ -95,6 +95,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **Kernel gets the last photo again with each follow-up**, so "what about line 3?" works. Only the last one, and only while
   its message is among the ten Kernel is told about, because every picture costs some of the student's allowance. Photos are
   kept in IndexedDB on the device (`src/lib/kernel/photos.ts`) and go when their chat does.
+- **Kernel helps step by step unless the student picks another way** (owner, 2026-12-16): all the steps in one message, or one at a
+  time if they ask. Their choice is kept. What a message plainly asks for still wins.
+- **"Quiz me" is run by the site, not the AI** (`src/lib/kernel/quiz.ts`). Questions are the printed ones and keys are the mark
+  schemes', so nothing is made up, and it works signed out. For a hint, Kernel is given neither the key nor the mark scheme.
 - **"Simpler", "Shorter" and "More detail" are sent as ordinary messages**, so the first answer stays to compare with. Only "Try again"
   replaces an answer, and the old one can be brought back, so a failed or worse second try loses nothing.
 - **A message takes four pictures at most**, because each costs some of the student's allowance. On Puter, several go as a list

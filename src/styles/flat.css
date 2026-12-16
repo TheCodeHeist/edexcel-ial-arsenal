@@ -252,7 +252,15 @@
 .flat .kx-answer{max-width:none;width:auto;padding:0;border:0;border-radius:0;background:none}
 .flat .kx-panel.docked{z-index:90;width:var(--db-dock-w);height:auto;overflow:visible;transform:none;transition:none}
 .flat .kx-panel.docked .kx-maxbtn{display:none}
-.flat .kx-panel.docked .kx-head{padding-left:10px}
+/* Kernel and the booklet share this place, so their two headers match to the pixel: switching tabs must not move anything.
+   (The booklet's is inside the top bar's markup, whose smaller switches would otherwise apply to it.) */
+.flat .kx-panel.docked .kx-head,.flat .db-dock .modal-head{box-sizing:border-box;height:60px;padding:0 10px}
+.flat .side-tabs.side-tabs.side-tabs{padding:3px;border:1px solid var(--hair);background:var(--card)}
+.flat .side-tabs.side-tabs.side-tabs button{padding:6px 13px;font-size:13px;line-height:20px}
+.flat .db-dock .db-head-r{gap:2px}
+.flat .db-dock .modal-head .modal-x{width:34px;height:34px;border-color:transparent;background:none;box-shadow:none;color:var(--muted)}
+.flat .db-dock .modal-head .modal-x svg{width:17px;height:17px}
+.flat .db-dock .modal-head .modal-x:hover{color:var(--accent);background:var(--accent-soft)}
 :root:not([data-surface="phone"]) .flat .kx-panel:not(.docked){bottom:max(20px,env(safe-area-inset-bottom));transform-origin:100% 0}
 /* light/dark/auto lives in Settings, so the bar has the Settings gear and no mode switch (Shell renders no ThemePicker) */
 .flat .bar .perf-btn,.flat .bar .seg{background:transparent;border-color:transparent}

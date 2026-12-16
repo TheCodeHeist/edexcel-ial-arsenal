@@ -137,7 +137,9 @@
 .kx-acts .kx-icon-btn+.kx-fine:empty{display:none}
 .kx-acts .kx-else{margin-left:6px}
 .kx-re{border:1px solid var(--rim);background:none;border-radius:999px;padding:5px 11px;cursor:pointer;font:500 12.5px/1.4 var(--f-body);color:var(--ink);transition:border-color .2s,color .2s}
-.kx-re:hover{border-color:var(--accent);color:var(--accent)}
+.kx-re:disabled{opacity:.45;cursor:default}
+.kx-re[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.kx-re:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 /* editing the last message */
 .kx-pen{align-self:center;margin-right:4px}
 .kx-edit{width:100%;display:flex;flex-direction:column;gap:8px}
@@ -164,6 +166,55 @@
 .kx-md .katex{font-size:1.08em}
 .kx-md .kx-math{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%}
 .kx-md .katex-display{margin:.5em 0}
+
+/* questions in this chat */
+.kx-qs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.kx-q{display:inline-flex;align-items:center;border:1px solid var(--rim);border-radius:999px;overflow:hidden;font:500 12.5px/1.4 var(--f-body)}
+.kx-q button{border:0;background:none;color:var(--ink);font:inherit;padding:5px 4px 5px 11px;cursor:pointer}
+.kx-q button+button{padding:5px 10px 5px 4px;color:var(--muted)}
+.kx-q button:hover:not(:disabled){color:var(--accent)}
+.kx-q.on{border-color:var(--accent);background:var(--accent-soft)}
+/* words selected on the page */
+.kx-asksel{position:fixed;z-index:98;background:var(--solid);box-shadow:0 8px 22px -8px var(--shadow)}
+.kx-asksel svg{width:14px;height:14px;color:var(--accent)}
+.kx-quote{display:flex;align-items:flex-start;gap:8px;margin:0 2px 8px;padding:7px 8px 7px 11px;border-left:3px solid var(--accent);border-radius:8px;background:var(--accent-soft);font-size:12.5px;line-height:1.45}
+.kx-quote span{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere}
+.kx-quote button{border:0;background:none;color:var(--muted);font-size:17px;line-height:1;cursor:pointer;padding:2px 4px}
+.kx-quoted{margin:0 0 6px;padding-left:9px;border-left:2px solid currentColor;font-size:13px;line-height:1.45;opacity:.9;max-height:8.7em;overflow:auto;overflow-wrap:anywhere}
+/* how to help, and quiz me */
+.kx-tools-row{display:flex;gap:6px;margin:0 2px 8px}
+.kx-help{position:relative}
+.kx-help>.kx-re{display:inline-flex;align-items:center;gap:5px}
+.kx-help>.kx-re svg{width:12px;height:12px;color:var(--muted)}
+.kx-menu{position:absolute;left:0;bottom:calc(100% + 6px);z-index:6;width:min(290px,80vw);padding:5px;border:1px solid var(--rim);border-radius:14px;background:var(--solid);box-shadow:0 14px 34px -10px var(--shadow)}
+.kx-menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:10px;color:var(--ink);cursor:pointer}
+.kx-menu b{display:block;font-size:13.5px}
+.kx-menu small{display:block;margin-top:1px;font:500 12px/1.4 var(--f-body);color:var(--muted)}
+.kx-menu button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.kx-menu [aria-checked="true"]{background:var(--accent-soft)}
+/* a quiz */
+.kx-quiz{width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--rim);border-radius:var(--r-md);background:var(--raised)}
+.kx-answer:has(.kx-quiz){width:100%;box-sizing:border-box}
+.kx-quiz header{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.kx-quiz header span{flex:none;color:var(--muted);font:600 12px/1.6 var(--f-mono)}
+.kx-qdots{display:flex;flex-wrap:wrap;gap:5px}
+.kx-qdots button{min-width:28px;height:28px;padding:0 4px;border-radius:999px;border:1px solid var(--rim);background:none;color:var(--muted);font:600 12px/1 var(--f-mono);cursor:pointer}
+.kx-qdots .right{color:var(--good);border-color:var(--good)}.kx-qdots .wrong{color:var(--bad);border-color:var(--bad)}
+.kx-qdots .on{background:var(--accent-soft);color:var(--ink);box-shadow:0 0 0 1px var(--accent)}
+.kx-qpaper{max-height:min(420px,48vh);min-height:60px;overflow-y:auto;border-radius:var(--r-sm);background:#fff}
+.kx-qpaper img{display:block;width:100%;height:auto}
+:root[data-mode="dark"] .kx-qpaper{background:var(--solid)}
+:root[data-mode="dark"] .kx-qpaper img{filter:invert(.88) hue-rotate(180deg)}
+.kx-qopts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kx-qopts button{height:42px;border-radius:12px;border:1px solid var(--rim);background:var(--solid);color:var(--ink);font:650 15px/1 var(--f-body);cursor:pointer}
+.kx-qopts button:hover:not([aria-disabled="true"]){border-color:var(--accent);color:var(--accent)}
+.kx-qopts [aria-disabled="true"]{cursor:default}
+.kx-qopts .right{border-color:var(--good);color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.kx-qopts .wrong{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.kx-qres,.kx-qend{margin:0;font-size:13.5px;line-height:1.5}
+.kx-qres b{color:var(--good)}.kx-qres b.bad{color:var(--bad)}
+.kx-quiz .kx-acts{margin:0}
+.kx-quiz a{color:var(--accent)}
 
 /* history */
 .kx-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding:6px 8px 6px 12px;border:1px solid var(--rim);border-radius:var(--r-md);background:var(--raised);font-size:13px}
@@ -264,6 +315,17 @@
 .kx-field select{font-family:var(--f-body);text-transform:none;letter-spacing:0}
 .danger-btn{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--rim))}
 
+/* about me */
+.kx-units{width:100%}
+.kx-units summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:3px 0}
+.kx-units summary small{margin-left:8px;font:500 12px var(--f-mono);color:var(--muted)}
+.kx-units div{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 4px}
+.kx-units .kx-re small{margin-left:5px;font:500 11px var(--f-mono);color:var(--muted)}
+.kx-note{width:100%;display:flex;flex-direction:column;gap:5px}
+.kx-note textarea{width:100%;box-sizing:border-box;resize:vertical;padding:8px 12px;border-radius:14px;border:1px solid var(--rim);background:var(--solid);color:var(--ink);font:500 13.5px/1.5 var(--f-body);outline:none}
+.kx-note textarea:focus{border-color:var(--accent)}
+@media (pointer:coarse){.kx-note textarea{font-size:16px}}
+
 /* "Ask Kernel" on past-paper questions */
 .kx-ask{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12.5px}
 .kx-ask svg{width:14px;height:14px;color:var(--accent)}
@@ -293,4 +355,4 @@
 .kx-cc-why:empty{display:none}
 .kx-howto{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .kx-cc-text{width:100%;box-sizing:border-box;border:1px solid var(--rim);border-radius:10px;background:var(--raised);color:var(--ink);font:12px/1.4 var(--f-mono);padding:8px;resize:vertical}
-@media print{ .kx-fab,.kx-panel,.kx-scrim,.kx-ask,.kx-else{display:none !important} html.kx-open body{padding-right:0} }
+@media print{ .kx-fab,.kx-panel,.kx-asksel,.kx-scrim,.kx-ask,.kx-else{display:none !important} html.kx-open body{padding-right:0} }
