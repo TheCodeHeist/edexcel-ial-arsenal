@@ -38,6 +38,13 @@ usually after the alternative was tried. Add a short entry when you make a new d
   the page must not put answer boxes on every paper opened afterwards.
 - **The docked booklet stays open from page to page** in the same tab, at the same section and place. Each page has its
   own copy of the panel, so the last one leaves a note in sessionStorage for the next.
+- **The labs have one version, with two looks.** `boot-sim.js` sets `data-lab-ui="flat"` for students on the new
+  design and `flat-lab.css` swaps glass for flat cards; layout and behaviour are the same in both. It isn't
+  `data-ui="flat"`, which also turns on docking and other things made for the redesigned pages' bar.
+- **The 404 and offline pages use the new shell for everyone**: one file can't know the student's design, and its links
+  take a Classic student back to Classic pages.
+- **In light mode flat pages darken muted and subject-coloured text** (`--muted-0`, `--hue-ink` in `flat.css`), because the
+  palettes' own values fail contrast as small text on the tinted canvas. Use `--hue-ink` for text, `--hue` for shapes.
 - **During a mock the title and intro are hidden, and only one bar sticks** (the mock's bar beside the docked question
   tree, else the question bar, which then carries the clock): the question needs the screen more.
 - **Search reads a static index.** `/search.json` (papers, spec points, resources) is built with the site and fetched

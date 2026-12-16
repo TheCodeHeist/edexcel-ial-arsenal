@@ -130,6 +130,7 @@ const browse = s.units.map((u) => {
   </header>
 
   <div class="pq-body">
+    <h2 class="sr-only">Questions</h2>
     {tree.length > 0 && <QuestionPager client:load place="top" marks={marks} />}
     <div class="pq-one">
       <PaperQuestions p={p} s={s} unit={unit} papersBase={base} topicsBase={`/next/${s.id}/topics`} jump={false} articleInPanel />

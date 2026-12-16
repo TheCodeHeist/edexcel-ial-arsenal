@@ -306,7 +306,7 @@
     <div class="u-detail">
       <div>
         <span class="u-code">{data.unit}</span>
-        <h3>{data.title}</h3>
+        <h2>{data.title}</h2>
       </div>
       <div class="pp-meta">
         <span>{data.papers.length} papers · {seriesLabel(series[0])}–{seriesLabel(series[series.length - 1])}</span>
@@ -323,7 +323,7 @@
       <div class="if-cards">
         <section class="panel if-card" aria-labelledby="if-staples">
           <header class="if-ch">
-            <div><h4 id="if-staples">Expect these</h4><p>Set in at least 3 of every 4 series</p></div>
+            <div><h3 id="if-staples">Expect these</h3><p>Set in at least 3 of every 4 series</p></div>
             <span class="if-n">{counts.staple}</span>
           </header>
           {#if topStaples.length}
@@ -347,7 +347,7 @@
 
         <section class="panel if-card" aria-labelledby="if-due">
           <header class="if-ch">
-            <div><h4 id="if-due">Not seen lately</h4><p>Overdue relative to usual gap</p></div>
+            <div><h3 id="if-due">Not seen lately</h3><p>Overdue relative to usual gap</p></div>
             <span class="if-n">{counts.due}</span>
           </header>
           {#if topDue.length}
@@ -371,7 +371,7 @@
 
         <section class="panel if-card" aria-labelledby="if-rep">
           <header class="if-ch">
-            <div><h4 id="if-rep">Most repeated</h4><p>Same idea asked across series</p></div>
+            <div><h3 id="if-rep">Most repeated</h3><p>Same idea asked across series</p></div>
             <span class="if-n">{repeatTotal}</span>
           </header>
           {#if topRepeats.length}
@@ -396,7 +396,7 @@
 
       {#snippet makeupCard(title: string, rows: MakeupRow[])}
         <section class="panel if-mk">
-          <header class="if-ch"><h4>{title}</h4><span>avg share · marks/paper</span></header>
+          <header class="if-ch"><h3>{title}</h3><span>avg share · marks/paper</span></header>
           <ul class="if-bars">
             {#each rows as r (r.name)}
               <li>
@@ -551,7 +551,7 @@
   .if-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
   .if-card { padding: 16px; border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 12px; }
   .if-ch { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .if-ch h4 { margin: 0; font-size: 16px; line-height: 1.25; }
+  .if-ch h3 { margin: 0; font-size: 16px; line-height: 1.25; }
   .if-ch p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
   .if-ch > span { font: 600 11px/1.2 var(--f-mono); color: var(--muted); }
   .if-n { flex: none; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--h) 13%, transparent); color: var(--h); font: 700 11.5px/1 var(--f-mono); }
@@ -562,7 +562,7 @@
   .if-mini a:hover { background: var(--card-hover); }
   .if-ml { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
   .if-mv { flex: none; font: 600 11.5px/1 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-  .if-more { align-self: flex-start; margin-top: auto; padding: 4px 0; border: 0; background: none; color: var(--h); font: 600 13px/1 var(--f-body); cursor: pointer; }
+  .if-more { align-self: flex-start; margin-top: auto; padding: 4px 0; border: 0; background: none; color: var(--hue-ink, var(--h)); font: 600 13px/1 var(--f-body); cursor: pointer; }
   .if-more:hover { text-decoration: underline; }
   .if-empty { margin: 0; font-size: 13px; color: var(--muted); }
 

@@ -492,7 +492,7 @@
       <label class="search md bk-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <span class="sr-only">Words in the question</span>
-        <input type="search" placeholder="Search words in questions, e.g. terminal velocity…" autocomplete="off" bind:value={fText} />
+        <input type="search" placeholder="Search, e.g. terminal velocity" autocomplete="off" bind:value={fText} />
       </label>
       <button type="submit" class="btn primary big" disabled={busy}>{busy ? 'Searching…' : 'Search'}</button>
     </div>
@@ -546,7 +546,7 @@
       {#if formCount || advanced.trim() || sortKeys.length}
         <button type="button" class="btn" onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</button>
       {/if}
-      <span class="hint bk-total">{total.toLocaleString('en-GB')} questions</span>
+      {#if !ran}<span class="hint bk-total">{total.toLocaleString('en-GB')} questions</span>{/if}
     </div>
 
     {#if fTopics.length && !showTopics}

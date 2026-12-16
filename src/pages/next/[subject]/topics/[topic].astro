@@ -73,7 +73,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
 ---
 <Shell
   hardNav
-  title={`${point.short} · ${s.name} by topic`}
+  title={`${point.short} (${unit} ${point.id}) · ${s.name} by topic`}
   description={`Every Edexcel IAL ${s.name} past-paper question on: ${point.text}`}
   tab={s.id}
   hue={s.hue}
@@ -152,7 +152,8 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
   <div class="pq-body">
     {treeParts.length > 0 && <QuestionPager client:load place="top" marks={partMarks} labels={partLabels} />}
     <div class="pq-one">
-      <ol class="questions">
+      <h2 class="sr-only">Questions</h2>
+        <ol class="questions">
         {items.map((x, idx) => {
           const articleData = x.question.article?.length
             ? JSON.stringify({ q: x.question.number, pages: x.question.article.map((c) => ({ src: cropUrl(c), w: c.w, h: c.h })) })

@@ -154,7 +154,7 @@
         <section class="tp-group" style={`--i:${i}`} aria-label={`${m.unit.code}: ${m.unit.title}`}>
           <header class="tp-gh">
             <span class="tp-gid">{m.unit.code}</span>
-            <h4>{m.unit.title}</h4>
+            <h3>{m.unit.title}</h3>
           </header>
           <ul class="tp-list">
             {#each m.points as p (p.id)}<li>{@render pointRow(p)}</li>{/each}
@@ -173,7 +173,7 @@
     <div class="u-detail">
       <div>
         <span class="u-code">{picked.code}{#if picked.practical}<em>Practical</em>{/if}</span>
-        <h3 id="tp-unit">{picked.title}</h3>
+        <h2 id="tp-unit">{picked.title}</h2>
       </div>
       <div class="pp-meta">
         <span>{picked.tagged} {picked.tagged === 1 ? 'topic' : 'topics'} · {picked.parts.toLocaleString('en-GB')} {picked.parts === 1 ? 'part' : 'parts'}</span>
@@ -185,7 +185,7 @@
         <section class="tp-group" style={`--i:${i}`}>
           <header class="tp-gh">
             <span class="tp-gid">{g.id}</span>
-            <h4>{g.title}</h4>
+            <h3>{g.title}</h3>
           </header>
           <ul class="tp-list">
             {#each g.points as p (p.id)}<li>{@render pointRow(p)}</li>{/each}
