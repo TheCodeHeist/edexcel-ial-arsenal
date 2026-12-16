@@ -150,6 +150,8 @@ const browse = s.units.map((u) => {
   import { onSurface } from '../../../../lib/surface';
 
   const root = document.documentElement;
+  // on a phone the list of papers that asked a part before starts folded: it could be taller than the question itself
+  if (root.dataset.surface === 'phone') for (const d of document.querySelectorAll<HTMLDetailsElement>('.seen-more')) d.open = false;
   const canvas = document.querySelector<HTMLElement>('.flat .canvas');
   if (document.getElementById('pq-ex') && canvas) {
     let hidden = store.get<boolean>('paper-tree-hidden', false);

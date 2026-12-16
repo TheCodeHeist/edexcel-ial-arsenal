@@ -77,7 +77,7 @@
 .flat .bar{--ctl:34px;position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;min-height:58px;padding:10px clamp(14px,2vw,22px);isolation:isolate}
 /* the fill sits on ::before: a backdrop-filter on .bar itself would trap the fixed modals inside it */
 .flat .bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;
-  background:color-mix(in srgb,var(--canvas) 82%,transparent);border-bottom:1px solid var(--hair);
+  background:color-mix(in srgb,var(--canvas) 96%,transparent);border-bottom:1px solid var(--hair);
   -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
 .flat .bar.stuck::before{opacity:1}
 .flat .bar:has(.modal-bg,.perf-pop,.app-sheet){z-index:120}
@@ -284,8 +284,8 @@
   background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue);font:700 25px/1 var(--f-display)}
 .flat .s-glyph svg{width:28px;height:28px}
 @supports (corner-shape: squircle){ .flat .s-glyph,.flat .s-study{corner-shape:squircle} }
-.flat .s-eyebrow{display:flex;align-items:center;gap:8px;margin:0;font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.flat .s-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hue)}
+.flat .s-eyebrow{display:flex;align-items:center;gap:8px;margin:0;font:600 11px/1.45 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .s-eyebrow::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--hue)}
 .flat .s-head h1{margin:14px 0 0;font-size:clamp(48px,7.4vw,96px);line-height:.98;letter-spacing:-.03em}
 .flat .s-head .lede{margin:18px 0 0;max-width:44ch;font-size:clamp(15.5px,1.4vw,18px);color:var(--muted)}
 /* everything past papers can do, as one list card: one row each, the papers row carrying the count */
@@ -470,11 +470,9 @@
 .flat .pq-ex .type-filter{margin:0;padding:10px 12px 8px;border-bottom:1px solid var(--hair)}
 .flat .pq-ex .type-filter .frow b{display:none}
 .flat .pq-ex .fchip{flex:none;padding:3px 9px;font-size:11.5px}
-/* in the tree's window the type chips are one row, with arrows when they don't fit (like every pill row) */
+/* in the tree's window the type chips wrap: one row there had space for only one and a half of them */
 .flat .pq-ex .tf-track{flex:1 1 auto;min-width:0}
-.flat .pq-ex .tf-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0}
-.flat .pq-ex .tf-list::-webkit-scrollbar{display:none}
-.flat .pq-ex .car-arrow{width:26px;height:26px}
+.flat .pq-ex .tf-list{gap:5px}
 .flat .pq-ex .type-filter-status{margin-top:6px;font-size:12px}
 .flat .pq-ex-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 6px 14px;scrollbar-width:thin}
 /* the tree: a question per row, its parts as a sub-tree hanging from a guide line */
@@ -532,6 +530,8 @@
 .flat .pq-which{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;height:38px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
 .flat .pq-which b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flat .pq-which small{font:600 11px/1 var(--f-mono);color:var(--muted);white-space:nowrap}
+.flat .pq-clock{color:var(--ink)}
+.flat .pq-clock.over{color:var(--bad)}
 .flat .pq-which:hover{background:var(--wash)}
 .flat .pq-caret{transition:transform .2s var(--ease-out)}
 .flat .pq-caret.up{transform:rotate(180deg)}
@@ -549,6 +549,15 @@
 /* in a narrow canvas (both side windows open) the question's buttons wrap under its title instead of squeezing it */
 .flat .qhead{flex-wrap:wrap;row-gap:8px}
 .flat .qhead h3,.flat .qhead .btn{white-space:nowrap}
+/* the mark scheme opens from a button, not a line of blue text */
+.flat .ms:not(.article)>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 12px;border:1px solid var(--hair);border-radius:999px;
+  background:var(--card);color:var(--ink);font-size:13.5px;transition:border-color .2s,background-color .2s}
+.flat .ms:not(.article)>summary:hover{border-color:var(--hair-2);background:var(--card-hover)}
+.flat .ms:not(.article)>summary::before{content:"";width:7px;height:7px;margin:0 2px 0 1px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.flat .ms[open]:not(.article)>summary::before{transform:translateY(-2px) rotate(45deg)}
+.flat .ms[open]:not(.article)>summary{margin-bottom:6px}
+.flat .seen-more>summary{display:none}
+:root[data-surface="phone"] .flat .seen-more>summary{display:block;width:max-content;padding:8px 0 4px;font-weight:600;color:var(--accent);cursor:pointer}
 :root[data-surface="tablet"] .flat .qcard{scroll-margin-top:122px}
 @supports (corner-shape: squircle){ .flat .qcard{corner-shape:squircle} }
 .flat .paper-note{border-radius:var(--r-md)}
@@ -566,6 +575,9 @@
 .flat .cz-view img.crop{max-width:none;margin-bottom:8px}
 
 /* ---------- mock paper (/next/<subject>/mock/) ---------- */
+/* once the mock is made, its questions have the page: the title and intro step aside (kept for screen readers) */
+.flat main:has(.mk-bar-flat) .pp-head{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.flat main:has(.mk-bar-flat) .pp-head+.sec{margin-top:clamp(12px,2vh,20px)}
 /* back on the setup screen, the mock you left is one tap away */
 .flat .mk-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px;padding:12px 16px;border-radius:var(--r-lg)}
 .flat .mk-resume span{font-size:14px;color:var(--muted)}
@@ -578,6 +590,9 @@
   background:var(--accent);color:var(--accent-ink);font:700 10.5px/1 var(--f-mono)}
 .flat .mk-filters{margin-top:16px;display:grid;gap:16px}
 .flat .mock-bar{top:58px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 92%,transparent)}
+:root[data-ui="flat"] .flat .mock-bar.mk-bar-flat{position:static;margin-inline:0;border:1px solid var(--hair);border-radius:var(--r-lg)}
+/* it stays in view only beside the docked question tree; everywhere else the question bar sticks, and has the clock */
+:root[data-ui="flat"][data-explorer] .flat .mock-bar.mk-bar-flat{position:sticky;top:66px}
 .flat .mk-bar-flat{display:flex;flex-direction:column;gap:10px;padding:10px 14px}
 .flat .mk-bar-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;width:100%}
 .flat .mk-bar-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto}
@@ -881,11 +896,23 @@
 :root[data-surface="phone"] .flat .pq-acts>a.btn{min-height:36px;font-size:12.5px}
 :root[data-surface="phone"] .flat .pq-acts.tp-acts{display:flex;flex-wrap:wrap}
 :root[data-surface="phone"] .flat .pq-acts.tp-acts .btn{width:auto;flex:1 1 auto}
-:root[data-surface="phone"] .flat .pq-which{gap:6px}
-:root[data-surface="phone"] .flat .pq-which b{font-size:13.5px}
+/* the question's name over its marks, so neither is cut short */
+:root[data-surface="phone"] .flat .pq-which{display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:center;gap:3px 8px;height:44px;padding:0 4px}
+:root[data-surface="phone"] .flat .pq-which b{font-size:14px;line-height:1.2}
+:root[data-surface="phone"] .flat .pq-which small{grid-column:1;grid-row:2}
+:root[data-surface="phone"] .flat .pq-which .pq-caret{grid-column:2;grid-row:1/3;align-self:center}
+/* the question's buttons get a row of their own, with words on both */
+:root[data-surface="phone"] .flat .qhead:has(.kx-ask-pair)::before{content:"";order:1;flex-basis:100%;margin-top:-8px}
+:root[data-surface="phone"] .flat .qhead .kx-ask-pair{order:2;margin-left:0}
+:root[data-surface="phone"] .flat .qhead .suggest{order:2;margin-left:auto}
+:root[data-surface="phone"] .flat .qhead .suggest span{display:inline}
+:root[data-surface="phone"] .flat .qhead::after{order:3}
+@media (max-width:350px){ :root[data-surface="phone"] .flat .qhead .suggest span{display:none} }
+/* during a mock the top bar scrolls away, so only the question bar stays over the paper */
+:root[data-surface="phone"] .flat .canvas:has(.mk-bar-flat) .bar{position:relative}
+:root[data-surface="phone"] .flat .canvas:has(.mk-bar-flat) .pq-top{top:calc(6px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .mk-row{grid-template-columns:minmax(0,1fr)}
 :root[data-surface="phone"] .flat .mock-bar{top:54px;margin-inline:-18px;padding-inline:14px}
-:root[data-surface="phone"] .flat .mk-bar-flat{position:static;margin-inline:0;border-inline:1px solid var(--hair);border-radius:var(--r-lg)}
 :root[data-surface="phone"] .flat .mk-bar-r{margin-left:0;width:100%}
 :root[data-surface="phone"] .flat .mk-bar-r .btn{flex:1 1 auto;justify-content:center}
 :root[data-surface="phone"] .flat .bk-unit-track{margin-inline:-14px}

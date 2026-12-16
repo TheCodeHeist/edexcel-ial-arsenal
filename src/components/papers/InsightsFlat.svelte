@@ -44,7 +44,7 @@
     unit = code; lens = l; topicMode = m;
     repLimit = REP_INIT;
     hoverCell = null; focusCell = null;
-    history.replaceState(null, '', hashFor(code, l, m));
+    history.replaceState(history.state, '', hashFor(code, l, m));
     if (cache.has(code)) { loading = false; failed = false; data = cache.get(code)!; return; }
     loading = true; failed = false; data = null;
     try {
@@ -81,12 +81,12 @@
   function setLens(l: Lens) {
     lens = l;
     hoverCell = null; focusCell = null;
-    if (unit) history.replaceState(null, '', hashFor(unit, l, topicMode));
+    if (unit) history.replaceState(history.state, '', hashFor(unit, l, topicMode));
   }
   function setTopicMode(m: 'list' | 'matrix') {
     topicMode = m;
     hoverCell = null; focusCell = null;
-    if (unit) history.replaceState(null, '', hashFor(unit, lens, m));
+    if (unit) history.replaceState(history.state, '', hashFor(unit, lens, m));
   }
 
   /* ---- shared stats ---- */

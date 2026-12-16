@@ -15,6 +15,7 @@
      tab, "Article"; the 'arsenal-booklet' event with 'article' opens it there. */
   import { onMount, tick } from 'svelte';
   import { store } from '../../lib/util';
+  import { focusTrap } from '../../lib/a11y';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
   import { MATHS_UNITS, MATHS_BOOKLET_URL } from '../../data/mathsbooklet';
@@ -189,6 +190,37 @@
 
   function close() { open = false; tucked = false; q = ''; }
 
+  /* Docked, it stays open from page to page: each page has its own copy of this panel, so the last one leaves a note
+     (for this tab only) and the next one opens at the same section, search and scroll position. */
+  const KEEP = 'arsenal-booklet-open';
+  let bodyY = 0;   // followed as it scrolls: by the time the page is swapped out, the panel itself reads 0
+  interface Kept { tab: Tab; q: string; tucked: boolean; y: number; unit: string }
+  function keep() {
+    try {
+      if (dockMounted) sessionStorage.setItem(KEEP, JSON.stringify({ tab, q, tucked, y: bodyY, unit: mUnit } satisfies Kept));
+      else sessionStorage.removeItem(KEEP);
+    } catch { /* no storage: it just closes with the page */ }
+  }
+  async function reopen() {
+    let k: Kept | null = null;
+    try { k = JSON.parse(sessionStorage.getItem(KEEP) ?? 'null'); } catch { /* nothing kept */ }
+    if (!k || !docked || !canDock) return;
+    tab = k.tab === 'article' && !article ? 'const' : k.tab;
+    q = k.q; tucked = k.tucked; mUnit = k.unit;
+    open = true;
+    loadKatex();
+    await tick();
+    if (bodyEl) bodyEl.scrollTop = k.y;
+  }
+
+  // as a pop-up it's a modal, so Tab stays inside it and closing it gives the focus back; docked, it's part of the page
+  let boxEl = $state<HTMLDivElement>();
+  $effect(() => {
+    if (!open || dockMounted || !boxEl) return;
+    const t = focusTrap(boxEl);
+    return () => t.destroy();
+  });
+
   function copyVal(sym: string, val: string, unit: string) {
     navigator.clipboard?.writeText(`${val} ${unit}`).catch(() => {});
     copied = sym;
@@ -207,7 +239,10 @@
       canDock = r.dataset.ui === 'flat' && r.dataset.surface === 'desktop' && innerWidth >= 1100;
     };
     fit();
+    if (!(document as { prerendering?: boolean }).prerendering) void reopen();
+    else document.addEventListener('prerenderingchange', () => void reopen(), { once: true });
     addEventListener('resize', fit);
+    addEventListener('pagehide', keep);
     const onOpen = (e: Event) => {
       const d = (e as CustomEvent).detail;
       if (d === null) {
@@ -231,9 +266,14 @@
     window.addEventListener('arsenal-booklet', onOpen);
     document.addEventListener('keydown', onKey);
     return () => {
+      keep();
       removeEventListener('resize', fit);
-      document.documentElement.removeAttribute('data-booklet-docked');
-      document.documentElement.style.removeProperty('--db-dock-w');
+      removeEventListener('pagehide', keep);
+      // the next page's copy opens docked again, so the page keeps its room rather than jumping wide and back
+      if (!asDock) {
+        document.documentElement.removeAttribute('data-booklet-docked');
+        document.documentElement.style.removeProperty('--db-dock-w');
+      }
       window.removeEventListener('arsenal-booklet', onOpen);
       document.removeEventListener('keydown', onKey);
     };
@@ -265,7 +305,7 @@
 {/snippet}
 
 {#snippet panel()}
-    <div class="modal-box glass db-modal" class:db-dock={dockMounted} class:db-tucked={tucked} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && (asDock ? hide() : close())}>
+    <div bind:this={boxEl} class="modal-box glass db-modal" class:db-dock={dockMounted} class:db-tucked={tucked} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && (asDock ? hide() : close())}>
       {#if asDock}
         <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
         <div class="db-resize" class:on={dragging} role="separator" aria-orientation="vertical" aria-label="Resize the booklet (left and right arrow keys)"
@@ -320,7 +360,7 @@
         {/if}
       </div>
 
-      <div class="modal-body db-body" bind:this={bodyEl}>
+      <div class="modal-body db-body" bind:this={bodyEl} onscroll={() => { if (bodyEl?.isConnected && !tucked) bodyY = bodyEl.scrollTop; }}>
         {#if tab === 'article' && article}
           <p class="db-article-note">You get this article a few weeks before the exam. Question {article.q} points to its paragraphs.</p>
           {#each article.pages as c, i}
