@@ -29,9 +29,8 @@ usually after the alternative was tried. Add a short entry when you make a new d
   is identical, and falls back to a normal load otherwise (or on any error). Paper and topic pages (`hardNav` on
   `Shell`) still load normally, because their scripts expect a fresh document. Page scripts on soft pages register
   with `onPage(import.meta.url, init)` and clean up on its `AbortSignal`; see `docs/maintaining.md`.
-- **On phones, the redesign has Kernel in the top bar, not as a floating button.** The bubble covered counts, buttons
-  and question text wherever it sat. Tablets and desktops keep the bubble; the "Next question" button and the footer
-  leave room for it there (`--kx-keep` in `flat.css`).
+- **The redesign has Kernel in the top bar, not as a floating button**, on every screen. The bubble covered counts, buttons
+  and question text wherever it sat.
 - **A phone turned sideways keeps the phone layout.** There's too little height for the tablet or desktop one, most of
   all in the labs. Desktop Mode still gets the desktop layout (`surface.ts`, repeated in `boot-site.js`).
 - **The Solve switch is remembered for papers and for mocks apart** (`solve-on`, `solve-mock-on`): answering a mock on
@@ -96,7 +95,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **Kernel gets the last photo again with each follow-up**, so "what about line 3?" works. Only the last one, and only while
   its message is among the ten Kernel is told about, because every picture costs some of the student's allowance. Photos are
   kept in IndexedDB on the device (`src/lib/kernel/photos.ts`) and go when their chat does.
-- **The sidebar layout for Kernel was rejected** ("awful"); it's a floating messenger-style window. Kernel never
+- **On the redesign, Kernel is a window beside the page** (owner, 2026-12-16), opened by the glowing "Ask" button in the top bar.
+  There is no floating bubble there: it covered the paper and looked like a support chat. It can pop out as a floating
+  window, which moves by its header and resizes from every edge (owner, 2026-12-16; also on Classic and in the labs). An earlier sidebar was rejected as "awful"; this one is the booklet's window, not a drawer of its own.
+- **Kernel and the booklet share one side window, with tabs** (`src/lib/ui/sideWindow.svelte.ts`). With the question list open
+  too, a third side window would leave the paper unreadable. Both use the same width.
+- **The Ask button's ring holds still at rest.** It turns once as the page loads, on hover, and while Kernel answers. A light
+  that never stops keeps weak devices busy, which is why the redesign's background glow was stopped too.
+- **Classic pages and the labs keep the bubble and the floating window.** Kernel never
   answers a lab's quiz or predict questions unless asked directly.
 - **Students' own AI subscriptions are reached by copying the question, never by API or a new tab.** Claude,
   ChatGPT and Gemini subscriptions work only inside their apps, and their APIs bill separately. So every "Ask

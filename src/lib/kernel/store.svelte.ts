@@ -56,6 +56,7 @@ export const kernel = $state({
   user: undefined as string | null | undefined,   // Puter: undefined = not checked yet, null = signed out
   usage: null as PuterUsage | null,
   draft: '',
+  dock: true,        // beside the page where there's room (the redesign on a desktop), or popped out as a floating window
 });
 
 const HERE_KEY = 'arsenal-kernel-here';   // this tab's open chat and draft, for the next page
@@ -71,6 +72,7 @@ export function initKernel() {
     return;
   }
   loaded = true;
+  kernel.dock = ls.get<boolean>('kernel-dock', true) !== false;
   kernel.chats = stored();
   for (const c of kernel.chats) base.set(c.id, JSON.stringify(c));
   kernel.current = kernel.chats[0]?.id ?? null;
@@ -178,6 +180,8 @@ export function openKernel(view: View = 'chat') {
   refreshAccount();
 }
 export function closeKernel() { kernel.open = false; rememberOpen(false); }
+/** Keeps Kernel beside the page, or pops it out, and shows it. */
+export function dockKernel(on: boolean) { kernel.dock = on; ls.set('kernel-dock', on); openKernel(kernel.view); }
 export function toggleKernel() { if (kernel.open) closeKernel(); else openKernel(); }
 
 export function newChat(context?: KContext): KChat {
@@ -495,7 +499,7 @@ export async function retry() {
 /** Wire up data-kernel buttons, and plain data-kernel-open ones, anywhere on the page. Returns a cleanup. */
 export function listenForAsks(): () => void {
   const onClick = (e: MouseEvent) => {
-    if ((e.target as Element | null)?.closest?.('[data-kernel-open]')) { openKernel(); return; }
+    if ((e.target as Element | null)?.closest?.('[data-kernel-open]')) { toggleKernel(); return; }
     const el = (e.target as Element | null)?.closest?.('[data-kernel]');
     if (!el) return;
     e.preventDefault();

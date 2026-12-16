@@ -254,16 +254,21 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-modal{width:min(760px,100%)}
 .db-lbl{display:none}
 .db-head-r{display:flex;gap:6px}
+/* the side window's tabs (SideTabs.svelte) */
+.side-tabs{flex:none}
+.side-tabs button{position:relative;padding:6px 13px;font-size:12.5px}
+.side-dot{position:absolute;top:2px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--good)}
 .db-dock-btn svg{width:16px;height:16px}
 .db-dock-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
 /* docked (desktop, redesigned pages only): a side window on the right; flat.css moves the page over for it */
 :root{--db-dock-w:clamp(380px,32vw,480px)}
 .db-dock.db-tucked{display:none}
-.db-dock{position:fixed;top:0;right:0;bottom:0;z-index:90;width:var(--db-dock-w);max-height:none;border-radius:0;border-width:0 0 0 1px;
-  animation:db-in .32s var(--ease-out)}
+.db-dock{position:fixed;top:0;right:0;bottom:0;z-index:90;width:var(--db-dock-w);max-height:none;border-radius:0;border-width:0 0 0 1px;animation:none}
+/* the slide-in plays only as the side window opens (sideWindow.svelte.ts), never on a tab switch, a resize or a page load */
+:root[data-side-in] :is(.db-dock,.kx-panel.docked){animation:db-in .32s var(--ease-out)}
 @keyframes db-in{from{opacity:0;transform:translateX(24px)}}
-:root[data-motion="reduced"] .db-dock{animation:none}
-@media (prefers-reduced-motion: reduce){ .db-dock{animation:none} }
+:root[data-motion="reduced"] :is(.db-dock,.kx-panel.docked){animation:none!important}
+@media (prefers-reduced-motion: reduce){ :is(.db-dock,.kx-panel.docked){animation:none!important} }
 .db-dock .db-search{max-width:none}
 /* its section tabs: one line, a carousel when they don't fit (they don't, docked) */
 .db-tabs-track{min-width:0;max-width:100%}
@@ -272,7 +277,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-tabs button{flex:none}
 .db-dock .db-tabs-track{flex:1 1 100%}
 .db-dock .db-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-:root[data-booklet-docked] :is(.kx-fab,.kx-panel){right:calc(var(--db-dock-w) + 20px)}
+:root[data-booklet-docked] :is(.kx-fab,.kx-panel:not(.docked)){right:calc(var(--db-dock-w) + 20px)}
 /* the resize handle: the gutter just left of the docked booklet (so the panel must not clip it). A slim grip shows
    in the middle of the gutter on hover, focus or drag. */
 .db-dock{overflow:visible}
@@ -280,9 +285,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-resize::after{content:"";position:absolute;top:50%;left:calc(50% - 2px);width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
   background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
 .db-resize:hover::after,.db-resize:focus-visible::after,.db-resize.on::after{opacity:1;background:var(--accent);height:64px}
-/* don't switch the panel's animation off here: switching it back on at the end of a drag would play the slide-in again,
-   which looks like the booklet closing and reopening */
-.db-dock:has(.db-resize.on){user-select:none;-webkit-user-select:none}
+:is(.db-dock,.kx-panel.docked):has(.db-resize.on){user-select:none;-webkit-user-select:none}
 .db-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .db-tabs button{padding:5px 11px;font-size:12.5px}
 .db-search{flex:1 1 200px;max-width:280px}
