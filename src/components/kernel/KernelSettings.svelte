@@ -254,6 +254,7 @@
     <ul class="kx-fine kx-howto">
       <li><b>Most questions</b> are copied as one picture: what to ask, the question, then its official mark scheme. Paste it and send.</li>
       <li><b>Long questions</b>, like Biology Unit 5 article questions, come as a PDF. As one picture they would be shrunk too small for the AI to read. The text is copied: paste it, then attach the PDF. On a phone, <b>Share to app</b> sends both at once.</li>
+      <li><b>A chat with Kernel</b> can go too: press <b>Continue in another AI</b> under the last answer. The new app gets the chat so far, and anything you are typing.</li>
       <li><b>Labs</b> copy what the lab shows right now, as text.</li>
     </ul>
   </section>

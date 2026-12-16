@@ -112,7 +112,15 @@ usually after the alternative was tried. Add a short entry when you make a new d
   copied and why; Kernel's settings explain the button too. Logos (in the card)
   are monochrome in `currentColor`, from Simple Icons (CC0) and Bootstrap Icons (MIT), only to name the apps;
   Remix Icon's set was rejected because its licence forbids using its icons as brand marks. The card is a popover
-  so a scrolling toolbar, a card or Kernel's panel can't clip it.
+  so a scrolling toolbar, a card or Kernel's panel can't clip it. **A whole Kernel chat** can be taken along the same
+  way. Past 1,500 characters it goes as text with a PDF of the question, because a long chat drawn into the picture
+  would be too small to read. It is a copy, not a live link, and nothing comes back into Kernel.
+- **Outside AIs get small linked text pages, not a connector or one big file.** A connector (MCP) needs a server,
+  which we don't run. `/kernel/index.json` is about 690 KB, too much for a chat app to read in one go, and Claude
+  opens only addresses it has already seen in the chat, so it can't build a paper's address from a pattern. So
+  `/llms.txt` links to a subject, then a unit, then one paper (about 15 KB), each by full address. The pages say
+  that the text is machine-read and that written mark scheme answers aren't in it, so the AI asks or opens the PDF
+  instead of guessing. It is on WPH11 only until the real apps have been tried.
 
 ## Past papers
 

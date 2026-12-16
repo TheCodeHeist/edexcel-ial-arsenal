@@ -10,7 +10,7 @@
     listenForAsks, allowanceSummary, refreshAccount, type KChat,
   } from '../../lib/kernel/store.svelte';
   import { getAI, onAI, keyReady, keyService, puterSignIn, transcribe, type Provider } from '../../lib/ai';
-  import { handoffPrompt, listenForElsewhere } from '../../lib/kernel/handoff';
+  import { handoffCover, handoffPrompt, listenForElsewhere } from '../../lib/kernel/handoff';
   import AskElsewhere from './AskElsewhere.svelte';
   import {
     getVoiceMode, hasLive, canRecord, markLiveBroken, record, toSpeech16k, toWav, isSilent, onDevice,
@@ -256,6 +256,7 @@
     // follow the stream (only while open: closed, measuring the panel would force a layout as every page loads)
     if (!kernel.open) return;
     void chat?.messages.at(-1)?.text; void chat?.id; void kernel.view;
+    void kernel.busy; // "Continue in another AI" appears below the answer once it is finished
     if (stick && scroller) tick().then(() => scroller && (scroller.scrollTop = scroller.scrollHeight));
   });
   $effect(() => {
@@ -324,6 +325,11 @@
     return () => { stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
   });
 </script>
+
+<!-- takes the chat, and anything being typed, to the student's own AI app -->
+{#snippet elsewhere(c: KChat)}
+  <AskElsewhere label="Continue in another AI" prompt={(as) => handoffPrompt(c, as, kernel.draft)} context={c.context} cover={c.context ? handoffCover(c.context) : ''} />
+{/snippet}
 
 {#snippet sparkle()}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -482,7 +488,7 @@
                       <button type="button" class="btn" onclick={retry}>Try again</button>
                       <div class="kx-handoff">
                         <p class="kx-fine">Have Claude, ChatGPT or Gemini? Carry on there with your own account:</p>
-                        <AskElsewhere label="Copy this chat for them" prompt={(as) => (chat ? handoffPrompt(chat, as) : '')} context={chat.context} />
+                        {@render elsewhere(chat)}
                       </div>
                     {/if}
                   {/if}
@@ -491,6 +497,9 @@
             </li>
           {/each}
         </ol>
+        {#if !kernel.busy && !chat.messages.at(-1)?.error}
+          <div class="kx-continue">{@render elsewhere(chat)}</div>
+        {/if}
       {/if}
     </div>
 

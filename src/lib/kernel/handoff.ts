@@ -15,9 +15,12 @@
    attaches it. Labs have no pictures, so they copy text. The card under the button always says what was copied,
    why, and what else the student can take instead.
 
-   Two places use this: "Copy for another AI" under a Kernel answer that failed, and the button next to every "Ask
-   Kernel" button. */
-import type { KChat, KContext } from './store.svelte';
+   A whole Kernel chat can be taken along too. It is text, and drawn into a picture a long one would be too small to
+   read, so past CHAT_PICTURE characters the chat is copied as text and the question it is about goes as the PDF.
+
+   Two places use this: "Continue in another AI" under the last answer of a Kernel chat (worded differently when the
+   answer failed), and the button next to every "Ask Kernel" button. */
+import type { KChat, KContext, KMsg } from './store.svelte';
 
 /* The marks, shown in the card only to name the apps the copy is for: Claude and Gemini from Simple Icons (CC0);
    OpenAI's from Bootstrap Icons (MIT), on its 16-unit box. They are the companies' trademarks. */
@@ -68,25 +71,46 @@ export function askPrompt(o: { ask: string; context?: KContext; page?: { name: s
 /** What to ask about a past-paper question when the student hasn't typed anything yet. */
 export const QUESTION_ASK = 'Please help me with this question. Show me how to start and take it step by step, as the mark scheme would award marks. Check with me before giving the full answer.';
 
-/** The chat as one message a different AI can pick up from. */
-export function handoffPrompt(chat: KChat, as: SendAs = 'text'): string {
+/** The most of one message, and of a whole chat, that is copied. Enough to carry on from, and short enough to paste. */
+const MESSAGE_MAX = 3000, CHAT_MAX = 14000;
+
+/** The chat as one message a different AI can pick up from. It ends with what the student wants next: what they are
+    typing, else a question that has no answer yet, else nothing, and the AI is told to wait for it. */
+export function handoffPrompt(chat: KChat, as: SendAs = 'text', draft = ''): string {
   const msgs = chat.messages.filter((m) => m.text.trim() || m.photo);
+  const last = chat.messages.at(-1);
   const lastUser = msgs.findLastIndex((m) => m.role === 'user');
-  const ask = lastUser >= 0 ? msgs[lastUser] : null;
-  const before = msgs.slice(Math.max(0, lastUser - 6), Math.max(0, lastUser)).filter((m) => m.text.trim());
+  const answered = last?.role === 'assistant' && !last.error && !!last.text.trim();
+  const waiting = !answered && lastUser >= 0 ? msgs[lastUser] : null;
+  const photo = (m: KMsg) => (m.photo ? ' (I attached a photo here. Ask me for it if you need it.)' : '');
+
+  // the newest messages are the ones that matter, so the oldest are what a long chat loses
+  const lines: string[] = [];
+  let room = CHAT_MAX;
+  const history = waiting ? msgs.slice(0, lastUser) : msgs;
+  for (const m of [...history].reverse()) {
+    const line = `${m.role === 'user' ? 'Me' : 'Helper'}: ${clip(m.text.trim(), MESSAGE_MAX)}${photo(m)}`;
+    if (line.length > room) break;
+    room -= line.length;
+    lines.unshift(line);
+  }
+
   const out: string[] = [`${INTRO} Please carry on helping me here.`];
   if (chat.context) out.push(...contextLines(chat.context, as));
-  if (before.length) {
-    out.push('\nOur chat so far, with the site\'s AI helper:');
-    for (const m of before) out.push(`${m.role === 'user' ? 'Me' : 'Helper'}: ${clip(m.text.trim(), 1200)}`);
+  if (lines.length) {
+    out.push('\nOur chat so far, with the site\'s AI helper. It can make mistakes, so check what it said:');
+    if (lines.length < history.length) out.push('(The start of the chat is left out.)');
+    out.push(...lines);
   }
-  if (ask) {
-    out.push(`\nMy question now: ${ask.text.trim()}`);
-    if (ask.photo) out.push('(I had attached a photo there. I will send it again here.)');
-  }
+  if (waiting) out.push(`\nMy question${draft.trim() ? '' : ' now'}: ${waiting.text.trim()}${photo(waiting)}`);
+  if (draft.trim()) out.push(`\nMy question now: ${draft.trim()}`);
+  else if (!waiting) out.push('\nThat is where we got to. Tell me briefly that you are ready, then wait for my next question.');
   out.push(llms());
   return out.join('\n');
 }
+
+/** The words on the PDF that goes with a copied chat: what the PDF is, as the chat itself is pasted. */
+export const handoffCover = (cx: KContext) => [INTRO, ...contextLines(cx, 'picture')].join('\n');
 
 /* ---------- the picture and the PDF ---------- */
 
@@ -234,7 +258,11 @@ function download(b: Blob, name: string) {
 export interface CopyJob {
   prompt: (as: SendAs) => string | Promise<string>;
   context?: KContext;
+  /** set when it is a whole chat: the words for the PDF if the chat is too long to draw in the picture */
+  cover?: string;
 }
+/** The longest chat, in characters, that is still easy to read when drawn above the question in one picture. */
+const CHAT_PICTURE = 1500;
 
 const LOGOS = APPS.map((a) => `<svg viewBox="${a.box}" aria-hidden="true"><path d="${a.icon}"/></svg>`).join('');
 let openGroup: HTMLElement | null = null;
@@ -250,21 +278,23 @@ export function showCopyCard(group: HTMLElement, job: CopyJob) {
   const cx = job.context?.qp.length ? job.context : undefined;
   const name = (ext: string) => `${(cx?.title ?? 'question').replace(/[^\w.-]+/g, '_')}.${ext}`;
   // long questions go as a PDF; the rest as one picture where the browser can copy one, else as text
-  const mode: SendAs = !cx ? 'text' : cx.long ? 'pdf' : canCopyPictures() ? 'picture' : 'text';
+  const asText = job.prompt('text');
+  const longChat = job.cover !== undefined && typeof asText === 'string' && asText.length > CHAT_PICTURE;
+  const mode: SendAs = !cx ? 'text' : cx.long || longChat ? 'pdf' : canCopyPictures() ? 'picture' : 'text';
 
   let picture: Promise<Blob> | null = null;
   const getPicture = () => (picture ??= Promise.resolve(job.prompt('picture')).then((t) => questionPicture(t, cx!)));
   let pdf: Promise<Blob> | null = null;
   let pdfReady: Blob | null = null;
-  const getPdf = () => (pdf ??= Promise.resolve(job.prompt('pdf')).then((t) => questionPdf(t, cx!)).then((b) => (pdfReady = b)));
-  const text = mode === 'pdf' ? job.prompt('pdf') : job.prompt('text');
+  const getPdf = () => (pdf ??= Promise.resolve(job.cover ?? job.prompt('pdf')).then((t) => questionPdf(t, cx!)).then((b) => (pdfReady = b)));
+  const text = mode === 'pdf' ? job.prompt('pdf') : asText;
   const first = mode === 'picture' ? copyPicture(getPicture()) : copyText(text);
   if (mode === 'pdf') void getPdf().catch(() => {}); // made now, so Share is ready when tapped
 
-  card.innerHTML = `<div class="kx-cc-head"><span class="kx-cc-logos">${LOGOS}</span><b>Ask Claude, ChatGPT or Gemini</b>`
+  card.innerHTML = `<div class="kx-cc-head"><span class="kx-cc-logos">${LOGOS}</span><b>${job.cover !== undefined ? 'Continue in' : 'Ask'} Claude, ChatGPT or Gemini</b>`
     + '<button type="button" class="kx-cc-x" data-cc="close" aria-label="Close">×</button></div>'
     + `<p class="kx-cc-msg" role="status">${mode === 'picture' ? 'Making the picture…' : 'Copying…'}</p><div class="kx-cc-row"></div>`
-    + '<textarea class="kx-cc-text" readonly rows="5" hidden aria-label="The question, to copy by hand"></textarea><p class="kx-cc-why"></p>';
+    + '<textarea class="kx-cc-text" readonly rows="5" hidden aria-label="The text, to copy by hand"></textarea><p class="kx-cc-why"></p>';
   const msg = card.querySelector<HTMLElement>('.kx-cc-msg')!;
   const row = card.querySelector<HTMLElement>('.kx-cc-row')!;
   const area = card.querySelector<HTMLTextAreaElement>('.kx-cc-text')!;
@@ -305,10 +335,12 @@ export function showCopyCard(group: HTMLElement, job: CopyJob) {
 
   void first.then(async (ok) => {
     if (mode === 'pdf') {
-      if (ok) say(`The question’s text is copied. Paste it into your chat, then attach the PDF of the question${cx!.ms.length ? ' and its mark scheme' : ''}.`);
+      if (ok) say(`${longChat ? 'This chat is copied as text' : 'The question’s text is copied'}. Paste it into your chat, then attach the PDF of the question${cx!.ms.length ? ' and its mark scheme' : ''}.`);
       else await byHand();
       offer([...(canSharePdf() ? [['share', 'Share to app']] as [string, string][] : []), ['pdf', 'Save PDF'], ['text', 'Copy text']]);
-      explain('Why a PDF: this question is long. As one picture, the AI app would shrink it until the writing is too small to read. A PDF keeps each page at its printed size. Websites can’t copy files, so it takes two steps: paste, then attach.'
+      explain((longChat
+        ? 'Why a PDF: the AI can’t see the question from the chat’s text, and one paste carries one thing. Websites can’t copy files, so it takes two steps: paste, then attach.'
+        : 'Why a PDF: this question is long. As one picture, the AI app would shrink it until the writing is too small to read. A PDF keeps each page at its printed size. Websites can’t copy files, so it takes two steps: paste, then attach.')
         + (canSharePdf() ? ' Share to app sends both at once.' : ''));
     } else if (mode === 'picture' && ok) {
       say(`Copied as one picture: what to ask, then the question, then its official mark scheme. ${PASTE}`);
@@ -342,8 +374,8 @@ export function hideCopyCard(group: HTMLElement, focusButton = false) {
 }
 
 /** The card is a popover: the browser draws it above the whole page, so a toolbar that scrolls sideways (Graph
-    Lab's, on a phone), a card or Kernel's panel can't cut it off. This pins it under its button, right edges lined
-    up, kept on the screen. Call it after any change. */
+    Lab's, on a phone), a card or Kernel's panel can't cut it off. This pins it under its button, or over it near
+    the bottom of the screen, right edges lined up, kept on the screen. Call it after any change. */
 export function placeBelow(group: HTMLElement) {
   const card = group.querySelector<HTMLElement>('.kx-else-card');
   if (!card) return;
@@ -358,7 +390,9 @@ export function placeBelow(group: HTMLElement) {
   const w = document.documentElement.clientWidth;
   // measured from the left, which every browser agrees on
   card.style.left = `${Math.round(Math.max(8, Math.min(r.right - card.offsetWidth, w - card.offsetWidth - 8)))}px`;
-  card.style.top = `${Math.round(r.bottom + 6)}px`;
+  // above the button when there is only room there: the one under a Kernel chat sits near the bottom of the screen
+  const h = card.offsetHeight, above = r.bottom + 6 + h > innerHeight - 8 && r.top - 6 - h >= 8;
+  card.style.top = `${Math.round(above ? r.top - 6 - h : r.bottom + 6)}px`;
 }
 
 /* One set of page listeners for every card: a click elsewhere or Escape closes it, and it follows its button when
