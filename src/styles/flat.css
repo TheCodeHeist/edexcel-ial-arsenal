@@ -164,8 +164,8 @@
 :root:is([data-booklet-docked],[data-explorer]) body.flat{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 :root[data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-w) + var(--gap) * 2)}
 :root[data-explorer] body.flat{padding-left:calc(var(--ex-w) + var(--gap) * 2)}
-/* with both side windows open, the booklet gives way so the paper keeps at least 560px */
-:root[data-explorer][data-booklet-docked]{--db-dock-cap:max(300px,min(var(--db-dock-w),calc(100vw - var(--ex-w) - 560px - var(--gap) * 4)))}
+/* with both side windows open, the booklet gives way so the paper keeps at least 650px, which its top bar needs */
+:root[data-explorer][data-booklet-docked]{--db-dock-cap:max(300px,min(var(--db-dock-w),calc(100vw - var(--ex-w) - 650px - var(--gap) * 4)))}
 :root[data-explorer][data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-cap) + var(--gap) * 2)}
 :root[data-explorer][data-booklet-docked] .flat .db-dock{width:var(--db-dock-cap)}
 :root:is([data-booklet-docked],[data-explorer]) .flat .canvas{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -472,11 +472,23 @@
 .flat .pq-body{margin-top:24px}
 /* the question tree's window: on a desktop, a window of its own left of the canvas (the docked booklet's twin);
    elsewhere, a dropdown under the question bar */
-:root{--ex-w:clamp(232px,17vw,280px)}
+/* --ex-want: the width the student dragged it to (explorerDock.ts), capped so the page and its top bar keep room; with the
+   booklet docked too, the cap leaves space for both */
+:root{--ex-w:min(var(--ex-want,clamp(232px,17vw,280px)),max(232px,100vw - 860px),40vw)}
+:root[data-booklet-docked]{--ex-w:min(var(--ex-want,clamp(232px,17vw,280px)),max(232px,100vw - 990px),40vw)}
 .flat .pq-ex,.flat .pq-ex-bg{display:none}
 .flat .pq-ex{flex-direction:column;background:var(--canvas);border:1px solid var(--hair);overflow:hidden}
 :root[data-explorer] .flat .pq-ex{display:flex;position:fixed;z-index:60;left:var(--gap);top:var(--ex-top,var(--gap));bottom:var(--gap);
-  width:var(--ex-w);border-radius:var(--r-canvas);animation:flat-fade .3s var(--ease-out)}
+  width:var(--ex-w);border-radius:var(--r-canvas);overflow:visible;animation:flat-fade .3s var(--ease-out)}
+/* docked, it can't clip (the resize handle sits outside it, in the gutter), so its last part rounds its own corners */
+:root[data-explorer] .flat .pq-ex>:last-child{border-radius:0 0 calc(var(--r-canvas) - 1px) calc(var(--r-canvas) - 1px)}
+/* the resize handle, the booklet's twin (.db-resize in controls.css): the gutter just right of the window */
+.flat .pq-ex-resize{display:none;position:absolute;top:0;bottom:0;right:calc(-1 * var(--gap) - 1px);z-index:2;width:var(--gap);cursor:ew-resize;touch-action:none;outline:none}
+:root[data-explorer] .flat .pq-ex-resize{display:block}
+.flat .pq-ex-resize::after{content:"";position:absolute;top:50%;left:calc(50% - 2px);width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
+  background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
+.flat .pq-ex-resize:is(:hover,:focus-visible,.on)::after{opacity:1;background:var(--accent);height:64px}
+:root[data-ex-drag]{user-select:none;-webkit-user-select:none;cursor:ew-resize}
 @supports (corner-shape: squircle){ :root[data-explorer] .flat .pq-ex{corner-shape:squircle} }
 :root[data-ex-open]:not([data-explorer]) .flat .pq-ex{display:flex;position:fixed;z-index:140;left:50%;transform:translateX(-50%);
   top:var(--ex-drop,120px);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - var(--ex-drop,120px) - 24px);
@@ -488,8 +500,8 @@
 .flat .pq-ex-head .modal-x{flex:none}
 .flat .pq-ex-head .modal-x svg{width:16px;height:16px}
 .flat .pq-ex-dock,.flat .pq-ex-x{display:none}
-:root[data-explorer] .flat .pq-ex-hide{display:grid}
-:root:not([data-explorer]) .flat .pq-ex-hide{display:none}
+:root[data-explorer] .flat :is(.pq-ex-hide,.pq-ex-drop){display:grid}
+:root:not([data-explorer]) .flat :is(.pq-ex-hide,.pq-ex-drop){display:none}
 :root:not([data-explorer]) .flat .pq-ex-x{display:grid}
 @media (min-width:1024px){ :root[data-surface="desktop"]:not([data-explorer]) .flat .pq-ex-dock{display:grid} }
 .flat .pq-ex-btns{display:flex;gap:4px}

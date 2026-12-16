@@ -7,9 +7,10 @@
   import Seg from '../ui/Seg.svelte';
   import { thousands } from '../../lib/fmt';
   import ArticlePanel from './ArticlePanel.svelte';
+  import ExplorerHead from './ExplorerHead.svelte';
   import { CROPS_BASE } from '../../lib/papers/crops';
   import { carousel } from '../../lib/ui/jumpCarousel';
-  import { mountExplorerDock, type ExplorerDock } from '../../lib/papers/explorerDock';
+  import { mountExplorerDock, toggleExplorer } from '../../lib/papers/explorerDock';
   import type { MockCrop, MockPool, MockQuestion } from '../../lib/papers/mock';
   import type { Bank, BankText } from '../../lib/papers/bank';
   import { parse, run, sortHits, toParts, quote, FIELDS, QueryError, type Hit, type Node, type SortKey } from '../../lib/papers/query';
@@ -32,7 +33,6 @@
   let cur = $state(0);
   let exOpen = $state(false);
   let exTree = $state<HTMLElement>();
-  let dock: ExplorerDock | null = null;
   function openArticle(mq: MockQuestion) {
     if (!mq.article?.length) return;
     dispatchEvent(new CustomEvent('arsenal-booklet', {
@@ -287,16 +287,9 @@
   }
 
   $effect(() => {
-    if (!flat || !searched || !shown.length) {
-      dock?.destroy();
-      dock = null;
-      return;
-    }
-    const d = mountExplorerDock((on) => { if (on) exOpen = false; });
-    dock = d;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && exOpen) exOpen = false; };
-    addEventListener('keydown', onKey);
-    return () => { removeEventListener('keydown', onKey); d.destroy(); if (dock === d) dock = null; };
+    if (!flat || !searched || !shown.length) return;
+    const d = mountExplorerDock((open) => { exOpen = open; });
+    return d.destroy;
   });
 
   let wasExOpen = false;
@@ -336,19 +329,6 @@
       if (cur > 0) openHit(cur - 1);
       else if (page > 1 && !pageBusy) await go(page - 1, per - 1);
     }
-  }
-
-  function openBankDropdown(el: HTMLElement) {
-    const bar = el.closest<HTMLElement>('.pq-top');
-    if (bar && !exOpen) {
-      const dy = bar.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top || '0');
-      if (dy > 1) {
-        const c = document.querySelector<HTMLElement>('.flat .canvas');
-        if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
-      }
-      document.documentElement.style.setProperty('--ex-drop', `${Math.round(bar.getBoundingClientRect().bottom + 8)}px`);
-    }
-    exOpen = !exOpen;
   }
 
   function bankTreeKeys(e: KeyboardEvent) {
@@ -911,18 +891,7 @@
       {@const absIdx = (page - 1) * per + cur + 1}
 
       <aside class="pq-ex" id="pq-ex" aria-label="Search results">
-        <div class="pq-ex-head">
-          <div><span class="pq-ex-cap">Results · {hits.length}</span><b>Page {page} of {pages}</b></div>
-          <div class="pq-ex-btns">
-            <button type="button" class="modal-x pq-ex-dock" aria-label="Keep results open beside the page" title="Keep open beside the page" onclick={() => { exOpen = false; dock?.dock(); }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
-            </button>
-            <button type="button" class="modal-x pq-ex-hide" aria-label="Hide results" title="Hide" onclick={() => dock?.hide()}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6" /></svg>
-            </button>
-            <button type="button" class="modal-x pq-ex-x" aria-label="Close" onclick={() => (exOpen = false)}>✕</button>
-          </div>
-        </div>
+        <ExplorerHead cap={`Results · ${hits.length}`} title={`Page ${page} of ${pages}`} noun="results" />
         <div class="pq-ex-body">
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <ul class="qt" bind:this={exTree} onkeydown={bankTreeKeys} aria-label="Search results">
@@ -956,13 +925,13 @@
           </div>
         {/if}
       </aside>
-      <div class="pq-ex-bg" aria-hidden="true" onclick={() => (exOpen = false)}></div>
+      <div class="pq-ex-bg" data-ex-close aria-hidden="true"></div>
 
       <div class="pq-top">
         <button type="button" class="pq-nb" disabled={absIdx <= 1 || pageBusy} aria-label="Previous result" onclick={() => stepHit(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
         </button>
-        <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={(e) => openBankDropdown(e.currentTarget)}>
+        <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={() => (exOpen = toggleExplorer(exOpen))}>
           <b>{curLabel}</b>
           <small>{curMarks} mark{curMarks === 1 ? '' : 's'} · {absIdx} of {hits.length}</small>
           <svg class="pq-caret" class:up={exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
@@ -979,7 +948,7 @@
     <ol class="questions bank-list" class:loading={pageBusy}>
       {#each shown as s, idx (s.key)}
         {@const x = info(s.hit)}
-        <li class="qcard panel" class:on={flat && idx === cur}>
+        <li class="qcard panel" class:on={flat && idx === cur} data-kq={`${x.paper.id}_${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : `q${x.q.n}`}`}>
           <div class="qhead">
             <h3><a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>{x.paper.source} · Q{ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}</a></h3>
             <span class="marks">{ranMode === 'parts' ? `${x.marks} mark${x.marks === 1 ? '' : 's'}` : `${x.q.m} mark${x.q.m === 1 ? '' : 's'}`}</span>

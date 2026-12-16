@@ -13,8 +13,9 @@
   import { solve, initSolve, answered, stale, readSolveOn, setSolveOn, type Letter } from '../../lib/papers/solve.svelte';
   import PartAnswer from './PartAnswer.svelte';
   import { carousel } from '../../lib/ui/jumpCarousel';
-  import { mountExplorerDock, type ExplorerDock } from '../../lib/papers/explorerDock';
+  import { mountExplorerDock, toggleExplorer } from '../../lib/papers/explorerDock';
   import SolveBar from './SolveBar.svelte';
+  import ExplorerHead from './ExplorerHead.svelte';
   import { store } from '../../lib/util';
 
   interface Point { id: string; short: string; text: string; n: number }
@@ -63,20 +64,12 @@
   let exOpen = $state(false);
   let moreOpen = $state(false);
   let exTree = $state<HTMLElement>();
-  let dock: ExplorerDock | null = null;
   const pools = new Map<string, MockPool>();
 
   $effect(() => {
-    if (!flat || phase === 'setup' || !questions.length) {
-      dock?.destroy();
-      dock = null;
-      return;
-    }
-    const d = mountExplorerDock((on) => { if (on) exOpen = false; });
-    dock = d;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && exOpen) exOpen = false; };
-    addEventListener('keydown', onKey);
-    return () => { removeEventListener('keydown', onKey); d.destroy(); if (dock === d) dock = null; };
+    if (!flat || phase === 'setup' || !questions.length) return;
+    const d = mountExplorerDock((open) => { exOpen = open; });
+    return d.destroy;
   });
 
   let wasExOpen = false;
@@ -107,19 +100,6 @@
         if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
       }
     });
-  }
-
-  function openMockDropdown(el: HTMLElement) {
-    const bar = el.closest<HTMLElement>('.pq-top');
-    if (bar && !exOpen) {
-      const dy = bar.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top || '0');
-      if (dy > 1) {
-        const c = document.querySelector<HTMLElement>('.flat .canvas');
-        if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
-      }
-      document.documentElement.style.setProperty('--ex-drop', `${Math.round(bar.getBoundingClientRect().bottom + 8)}px`);
-    }
-    exOpen = !exOpen;
   }
 
   function treeKeys(e: KeyboardEvent) {
@@ -578,18 +558,7 @@
   {/if}
 {:else if flat}
   <aside class="pq-ex" id="pq-ex" aria-label="Mock questions">
-    <div class="pq-ex-head">
-      <div><span class="pq-ex-cap">{phase === 'marking' ? 'Marking' : 'Questions'} · {questions.length}</span><b>{poolInfo?.unit} mock</b></div>
-      <div class="pq-ex-btns">
-        <button type="button" class="modal-x pq-ex-dock" aria-label="Keep the questions open beside the page" title="Keep open beside the page" onclick={() => { exOpen = false; dock?.dock(); }}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
-        </button>
-        <button type="button" class="modal-x pq-ex-hide" aria-label="Hide the questions" title="Hide" onclick={() => dock?.hide()}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6" /></svg>
-        </button>
-        <button type="button" class="modal-x pq-ex-x" aria-label="Close" onclick={() => (exOpen = false)}>✕</button>
-      </div>
-    </div>
+    <ExplorerHead cap={`${phase === 'marking' ? 'Marking' : 'Questions'} · ${questions.length}`} title={`${poolInfo?.unit} mock`} noun="questions" />
     <div class="pq-ex-body">
       <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
       <ul class="qt" bind:this={exTree} onkeydown={treeKeys} aria-label="Mock questions">
@@ -633,7 +602,7 @@
       </div>
     {/if}
   </aside>
-  <div class="pq-ex-bg" aria-hidden="true" onclick={() => (exOpen = false)}></div>
+  <div class="pq-ex-bg" data-ex-close aria-hidden="true"></div>
 
   <div class="mock-bar panel mk-bar-flat" use:inMock>
     <div class="mk-bar-main">
@@ -679,7 +648,7 @@
     <button type="button" class="pq-nb" disabled={cur <= 0} aria-label="Previous question" onclick={() => openQ(cur - 1)}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
     </button>
-    <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={(e) => openMockDropdown(e.currentTarget)}>
+    <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={() => (exOpen = toggleExplorer(exOpen))}>
       <b>Question {cur + 1}</b>
       <small>{questions[cur]?.marks ?? 0} mark{questions[cur]?.marks === 1 ? '' : 's'} · {cur + 1} of {questions.length}{#if phase === 'paper' && elapsed}{' · '}<span class="pq-clock" class:over={left < 0}>{left < 0 ? '+' : ''}{clock(left)}</span>{/if}</small>
       <svg class="pq-caret" class:up={exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
@@ -693,7 +662,7 @@
   <div class="pq-one ready">
     <ol class="questions mock-qs">
       {#each questions as q, i (q.paper + q.number)}
-        <li class="qcard panel" class:on={i === cur} id={`mq${i + 1}`}>
+        <li class="qcard panel" class:on={i === cur} id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
           <div class="qhead">
             <h3>Question {i + 1}</h3>
             <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
@@ -839,7 +808,7 @@
   {/if}
   <ol class="questions mock-qs">
     {#each questions as q, i (q.paper + q.number)}
-      <li class="qcard panel" id={`mq${i + 1}`}>
+      <li class="qcard panel" id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
         <div class="qhead"><h3>Question {i + 1}</h3><span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span></div>
         {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
         {#if q.article}
