@@ -6,7 +6,7 @@
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
   import {
-    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, send, stop, retry,
+    kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, send, stop, retry,
     listenForAsks, allowanceSummary, refreshAccount, type KChat,
   } from '../../lib/kernel/store.svelte';
   import { getAI, onAI, keyReady, keyService, puterSignIn, transcribe, type Provider } from '../../lib/ai';
@@ -246,7 +246,7 @@
   $effect(() => { if (kernel.open) { void chat?.id; onQuestion = !!onScreen(); } });
 
   $effect(() => {
-    if (kernel.open && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
+    if (kernel.open && !render) import('../../lib/kernel/render').then((m) => (render = (s) => m.renderKernel(s, true)), () => {});
   });
   $effect(() => { document.documentElement.classList.toggle('kx-open', kernel.open); });
   // the redesign's phone bar has its own Kernel button, which shows the same "still answering" dot
@@ -259,6 +259,8 @@
     void kernel.busy; // "Continue in another AI" appears below the answer once it is finished
     if (stick && scroller) tick().then(() => scroller && (scroller.scrollTop = scroller.scrollHeight));
   });
+  // a draft brought over from the last page can be more than one line
+  $effect(() => { if (kernel.open && input) untrack(grow); });
   $effect(() => {
     if (kernel.open && kernel.view === 'chat' && matchMedia('(min-width: 761px)').matches) tick().then(() => input?.focus());
   });
@@ -309,6 +311,16 @@
     if (d < 864e5) return `${Math.floor(d / 36e5)} h ago`;
     return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
   };
+  /* Kernel covers a phone's whole screen, so a link to a page here closes it, or the student would see nothing happen. */
+  function onLink(e: MouseEvent) {
+    const a = (e.target as Element).closest?.<HTMLAnchorElement>('.kx-md a[href]');
+    if (!a || a.target || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (matchMedia('(max-width:600px),(max-height:500px) and (pointer:coarse)').matches) closeKernel();
+  }
+  // a deleted chat can be brought back until the list is left
+  let gone = $state.raw<KChat | null>(null);
+  $effect(() => { if (kernel.view !== 'history' || !kernel.open) gone = null; });
+  const past = $derived(kernel.chats.filter((c) => c.messages.length));
   const preview = (c: KChat) => c.messages.find((m) => m.role === 'user')?.text ?? (c.context ? 'Past-paper question' : 'Empty chat');
 
   onMount(() => {
@@ -400,15 +412,21 @@
     <div class="kx-body"><KernelSettings /></div>
   {:else if kernel.view === 'history'}
     <div class="kx-body">
-      {#if kernel.chats.length}
+      <div role="status">
+        {#if gone}
+          <div class="kx-undo"><span>Deleted “{gone.title}”</span>
+            <button type="button" class="btn sm" onclick={() => { if (gone) undeleteChat(gone); gone = null; }}>Undo</button></div>
+        {/if}
+      </div>
+      {#if past.length}
         <ul class="kx-history">
-          {#each kernel.chats as c (c.id)}
+          {#each past as c (c.id)}
             <li class:current={c.id === kernel.current}>
               <button type="button" class="kx-hrow" onclick={() => selectChat(c.id)}>
                 <b>{c.title}</b>
                 <small>{c.context && c.title !== preview(c) ? preview(c) + ' · ' : ''}{when(c.at)}</small>
               </button>
-              <button type="button" class="kx-icon-btn sm" aria-label={`Delete chat: ${c.title}`} title="Delete" onclick={() => deleteChat(c.id)}>
+              <button type="button" class="kx-icon-btn sm" aria-label={`Delete chat: ${c.title}`} title="Delete" onclick={() => (gone = deleteChat(c.id))}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
               </button>
             </li>
@@ -419,7 +437,8 @@
       {/if}
     </div>
   {:else}
-    <div class="kx-body kx-chat" bind:this={scroller} onscroll={onScroll}>
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+    <div class="kx-body kx-chat" bind:this={scroller} onscroll={onScroll} onclick={onLink}>
       {#if chat?.context}
         {@const cx = chat.context}
         <div class="kx-context">

@@ -146,6 +146,8 @@
 .kx-md .katex-display{margin:.5em 0}
 
 /* history */
+.kx-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding:6px 8px 6px 12px;border:1px solid var(--rim);border-radius:var(--r-md);background:var(--raised);font-size:13px}
+.kx-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kx-history{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .kx-history li{display:flex;align-items:center;gap:4px;border-radius:var(--r-md)}
 .kx-history li.current{background:var(--accent-soft)}

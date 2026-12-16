@@ -5,6 +5,7 @@
    Anything on the page can hand Kernel a past-paper question: an element with data-kernel='<KContext JSON>' opens
    the panel on that question's chat (see the paper and topic pages), or call askAbout() directly. */
 
+import { clearPhotos, getPhoto, keepPhoto, prunePhotos } from './photos';
 import { store as ls } from '../util';
 import { ask, getAI, prepareImage, stackImages, puterUser, puterUsage, type AIError, type PuterUsage } from '../ai';
 import { CAPABILITIES, allToolDefs, runTool } from './tools';
@@ -43,7 +44,7 @@ export interface KChat { id: string; title: string; at: number; context?: KConte
 type View = 'chat' | 'history' | 'settings';
 
 const KEY = 'kernel-chats';
-const MAX_CHATS = 40;
+const MAX_CHATS = 40, MAX_EMPTY = 5;
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
 export const kernel = $state({
@@ -57,6 +58,7 @@ export const kernel = $state({
   draft: '',
 });
 
+const HERE_KEY = 'arsenal-kernel-here';   // this tab's open chat and draft, for the next page
 let loaded = false;
 let ctl: AbortController | null = null;
 
@@ -67,6 +69,13 @@ export function initKernel() {
   kernel.chats = stored();
   for (const c of kernel.chats) base.set(c.id, JSON.stringify(c));
   kernel.current = kernel.chats[0]?.id ?? null;
+  // back to the chat this tab had open, and what was half typed in it: not just to the newest chat
+  try {
+    const k = JSON.parse(sessionStorage.getItem(HERE_KEY) ?? 'null') as { current?: string; draft?: string } | null;
+    if (k?.current && kernel.chats.some((c) => c.id === k.current)) kernel.current = k.current;
+    if (typeof k?.draft === 'string') kernel.draft = k.draft;
+  } catch { /* storage blocked */ }
+  setTimeout(() => void prunePhotos(new Set(kernel.chats.flatMap((c) => c.messages.filter((m) => m.photo).map((m) => m.id)))), 8000);
   // an answer still marked live was cut off when the page reloaded or changed: say so, and offer to try again
   let cut = false;
   for (const c of kernel.chats) for (const m of c.messages) if (m.live) {
@@ -77,7 +86,10 @@ export function initKernel() {
   if (cut) save(true);
   // flush the latest words to storage when the page goes away, rather than losing the last 400 ms of them; only
   // when a save is actually waiting, so a page that changed nothing never overwrites chats another tab saved
-  addEventListener('pagehide', () => { if (pending) save(true); });
+  addEventListener('pagehide', () => {
+    if (pending) save(true);
+    try { sessionStorage.setItem(HERE_KEY, JSON.stringify({ current: kernel.current, draft: kernel.draft })); } catch { /* storage blocked */ }
+  });
   // another tab saved its chats: take in what it changed, keeping what this tab changed and hasn't saved yet
   addEventListener('storage', (e) => { if (e.key === 'arsenal-' + KEY) merge(); });
   // localStorage 'kernel-debug' = '1': the tools on window.__kernel, to drive a lab from the console without an AI
@@ -127,7 +139,9 @@ function merge(): KChat[] {
   }
   for (const t of theirs.values()) if (!removed.has(t.id)) { out.push(t); base.set(t.id, JSON.stringify(t)); }
   out.sort((a, b) => b.at - a.at);
-  const merged = out.slice(0, MAX_CHATS);
+  // chats nobody has written in yet don't push real ones out of the list
+  let full = 0, empty = 0;
+  const merged = out.filter((c) => (c.messages.length ? ++full <= MAX_CHATS : ++empty <= MAX_EMPTY));
   if (merged.length !== kernel.chats.length || merged.some((c, i) => c !== kernel.chats[i])) kernel.chats = merged;
   if (kernel.current && !kernel.chats.some((c) => c.id === kernel.current)) kernel.current = kernel.chats[0]?.id ?? null;
   return kernel.chats;
@@ -158,6 +172,9 @@ export function closeKernel() { kernel.open = false; rememberOpen(false); }
 export function toggleKernel() { if (kernel.open) closeKernel(); else openKernel(); }
 
 export function newChat(context?: KContext): KChat {
+  // already in a blank chat: stay in it, so pressing New chat twice doesn't make two
+  const now = currentChat();
+  if (!context && now && !now.context && !now.messages.length) { kernel.view = 'chat'; return now; }
   const c: KChat = { id: uid(), title: context?.title ?? 'New chat', at: Date.now(), context, messages: [] };
   kernel.chats.unshift(c);
   kernel.current = c.id;
@@ -168,15 +185,26 @@ export function newChat(context?: KContext): KChat {
 
 export function selectChat(id: string) { kernel.current = id; kernel.view = 'chat'; }
 
-export function deleteChat(id: string) {
+/** Deletes a chat and hands it back, for undeleteChat. */
+export function deleteChat(id: string): KChat | null {
+  const gone = kernel.chats.find((c) => c.id === id) ?? null;
+  if (gone?.messages.some((m) => m.live)) stop();   // don't spend the allowance on an answer nobody will see
   removed.add(id);
   kernel.chats = kernel.chats.filter((c) => c.id !== id);
   if (kernel.current === id) kernel.current = kernel.chats[0]?.id ?? null;
+  save(true);
+  return gone;
+}
+export function undeleteChat(c: KChat) {
+  removed.delete(c.id);
+  base.delete(c.id);   // new to storage again, or the merge would take it for one deleted in another tab
+  if (!kernel.chats.some((x) => x.id === c.id)) kernel.chats = [...kernel.chats, c].sort((a, b) => b.at - a.at);
   save(true);
 }
 export function clearChats() {
   for (const c of [...kernel.chats, ...stored()]) removed.add(c.id);
   kernel.chats = []; kernel.current = null; save(true);
+  void clearPhotos();
 }
 
 /** Open Kernel on a past-paper question: back to its chat if there is one, otherwise a new chat. */
@@ -294,11 +322,20 @@ const QUESTION_RULES = (c: KContext) => [
   'They may have moved on since: if another question is on their screen now and the message reads as being about that one, open it with open_question and answer about it.',
 ].filter(Boolean).join(' ');
 
+/** The earlier messages Kernel is told about. */
+const recent = (chat: KChat, upto: number) => chat.messages.slice(0, upto).filter((m) => !m.error && m.text).slice(-10);
+
+/** The last photo sent in those messages. Only that one goes along again: every picture costs some of the allowance. */
+async function earlierPhoto(chat: KChat, upto: number): Promise<Blob | null> {
+  const m = recent(chat, upto).findLast((x) => x.role === 'user' && x.photo);
+  return m ? getPhoto(m.id) : null;
+}
+
 /** The prompt for a new message: the chat so far (everything before `upto`, the first message of this turn) and it. */
 function buildPrompt(chat: KChat, text: string, upto: number): string {
-  const past = chat.messages.slice(0, upto).filter((m) => !m.error && m.text).slice(-10);
+  const past = recent(chat, upto);
   // each earlier answer says what its tools really did, so an answer that only claimed an action is not copied
-  const history = past.map((m) => m.role === 'user' ? `Student: ${m.text}`
+  const history = past.map((m) => m.role === 'user' ? `Student${m.photo ? ' [with a photo]' : ''}: ${m.text}`
     : `Kernel [tools used: ${m.tools?.length ? m.tools.join('; ') : 'none, so nothing happened on the site'}]: ${m.text.length > 1500 ? m.text.slice(0, 1500) + ' …' : m.text}`).join('\n\n');
   return [
     chat.context ? QUESTION_RULES(chat.context) : '',
@@ -306,6 +343,9 @@ function buildPrompt(chat: KChat, text: string, upto: number): string {
     text,
   ].filter(Boolean).join('\n\n');
 }
+
+/** Said when an earlier photo goes along again, so it isn't taken for a new one. */
+const SAME_PHOTO = '\n\n(The last attached image is the photo I sent earlier in this chat, so you can still look at it. Use it only if this message is about it.)';
 
 async function thumb(b: Blob): Promise<string | undefined> {
   try {
@@ -320,7 +360,10 @@ export async function send(text: string, photo?: Blob | null) {
   const chat = currentChat() ?? newChat();
   const q = text || 'Here is a photo. Read it, then help me with it.';
   const img = photo ? await prepareImage(photo) : null;
-  chat.messages.push({ id: uid(), role: 'user', text: q, photo: img ? await thumb(img) : undefined, at: Date.now() });
+  const id = uid();
+  const small = img ? await thumb(img) : undefined;
+  if (img) void keepPhoto(id, img);
+  chat.messages.push({ id, role: 'user', text: q, photo: small, at: Date.now() });
   chat.messages.push({ id: uid(), role: 'assistant', text: '', at: Date.now() });
   const reply = chat.messages[chat.messages.length - 1];
   if (chat.title === 'New chat') chat.title = q.length > 60 ? q.slice(0, 57) + '…' : q;
@@ -330,7 +373,9 @@ export async function send(text: string, photo?: Blob | null) {
   kernel.busy = true;
   save();
 
-  await answer(chat, reply, buildPrompt(chat, q, chat.messages.length - 2), q, img);
+  const upto = chat.messages.length - 2;
+  const before = img ? null : await earlierPhoto(chat, upto);
+  await answer(chat, reply, buildPrompt(chat, q, upto) + (before ? SAME_PHOTO : ''), q, img ?? before);
 }
 
 /** Work Kernel still has to do on a page it is opening (open_page's `then`), kept across the page load. */
@@ -425,15 +470,17 @@ async function resumeFollowUp() {
 
 export function stop() { ctl?.abort(); }
 
-/** Retry the last question (after an error). */
-export function retry() {
+/** Retry the last question (after an error), with its photo. */
+export async function retry() {
   const chat = currentChat();
   if (!chat || kernel.busy) return;
   const i = chat.messages.findLastIndex((m) => m.role === 'user');
   if (i < 0) return;
   const q = chat.messages[i];
+  const photo = q.photo ? await getPhoto(q.id) : null;
+  if (kernel.busy) return;   // pressed twice while the photo loaded
   chat.messages.splice(i);
-  send(q.text);
+  send(q.text, photo);
 }
 
 /** Wire up data-kernel buttons, and plain data-kernel-open ones, anywhere on the page. Returns a cleanup. */
