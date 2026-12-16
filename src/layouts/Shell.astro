@@ -175,6 +175,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
   <Kernel client:load />
   <LayoutPrompt client:load />
   <script>
+    import { initUpdates } from '../lib/update';
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
@@ -201,6 +202,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     });
     /* coming back through the back/forward cache, the old page must not still show the bar */
     addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('navigating'); });
+    initUpdates();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
     glint('.card,.subject');
 

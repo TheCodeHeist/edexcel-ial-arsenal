@@ -119,6 +119,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <Kernel client:load />
   <LayoutPrompt client:load />
   <script>
+    import { initUpdates } from '../lib/update';
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
@@ -137,6 +138,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
         { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(hide, hide);
     });
     glint('.card,.subject,.panel');
+    initUpdates();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
   <!-- At the end of <body>, not in <head>: their custom elements would end <head> early, and the CSP <meta>
