@@ -62,10 +62,10 @@ export function createContributionMotion(dialog: HTMLDialogElement) {
     clear(); closing = false; outsideStart = false;
     anchor = trigger.classList.contains('contrib-card') ? trigger : null;
     const sourceIcon = anchor?.querySelector('[data-card-icon]');
-    if (icon) {
+    if (icon && sourceIcon) {       // otherwise the form has already put its own there
       icon.replaceChildren();
-      if (sourceIcon) icon.append(sourceIcon.cloneNode(true));
-      icon.hidden = !sourceIcon;
+      icon.append(sourceIcon.cloneNode(true));
+      icon.hidden = false;
     }
     const cardTitle = anchor?.querySelector('b')?.textContent;
     if (title && cardTitle) title.textContent = cardTitle;

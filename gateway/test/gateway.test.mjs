@@ -124,7 +124,7 @@ test('a failed, borrowed or broken person check posts nothing', async () => {
 test('bad answers get the same messages as the form', async () => {
   const bad = async (fields, more) => (await send(suggestion({ fields: { ...FIX, ...fields }, ...more }))).message;
   assert.match(await bad({ answer: 'E' }), /corrected MCQ answer/);
-  assert.match(await bad({ paper: '../../etc' }), /paper code/);
+  assert.match(await bad({ paper: '../../etc' }), /Choose a paper/);
   assert.match(await bad({ credit: 'My GitHub username' }), /credit option/);
   assert.match(await bad({ details: 'hi <!-- psst -->' }), /HTML/);
   assert.match(await bad({ details: 'abc\u202edef' }), /hidden characters/);

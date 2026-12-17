@@ -41,6 +41,9 @@ export function readSuggestUrl(href: string, origin: string): { kind: Contributi
  *  pipeline/contribute.py reads (FIELDS). */
 export interface ContributionDraft { title: string; fields: [label: string, value: string][] }
 
+/** A problem with one answer: the form shows it beside that field (its `name`), or beside the numbered question. */
+export interface DraftProblem extends Error { field?: string; question?: number }
+
 /* Someone who isn't signed in is sent to GitHub's sign-in page with this whole link inside its address. Above about
    6,700 characters that page fails or forgets the post (measured 2026-12-17), so longer posts are copied instead. */
 const LONGEST_SIGN_IN = 6400;
