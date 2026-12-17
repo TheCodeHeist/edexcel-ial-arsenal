@@ -55,6 +55,25 @@ async function load(c: MockCrop): Promise<HTMLCanvasElement> {
   return cv;
 }
 
+/** Older papers' question crops (2019 to 2021 mostly) caught the line of the page's printed frame: a grey line down
+    the very first pixels of the left edge. Painted out, since the PDF has a frame of its own. Only for question
+    crops: a line at the edge of a mark-scheme crop is its table's border, and it starts a little further in. */
+function eraseFrameLine(cv: HTMLCanvasElement) {
+  const g = cv.getContext('2d')!;
+  const grey = (x: number) => {                               // how much of this column isn't white
+    const d = g.getImageData(x, 0, 1, cv.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] < 235) n++;
+    return n / cv.height;
+  };
+  // the line is 1 to 3 pixels wide: from the first pixel, or (WMA13 January 2020) the second, with white after it
+  const clear = grey(0) > 0.8 ? 3 : grey(2) > 0.8 && grey(5) < 0.2 ? 5 : 0;
+  if (!clear) return;
+  g.fillStyle = '#fff';
+  g.fillRect(0, 0, clear, cv.height);
+  g.fillRect(0, cv.height - 5, 8, 5);                         // a few crops end at the frame's rounded corner
+}
+
 /** The printed question number at the top-left of a question's first crop, in pixels; undefined if unsure.
     `digits` is how many digits the original number has: Chemistry's type leaves as wide a gap after a '1' as some
     papers leave before the text, so only knowing that a digit is still to come tells the two apart. */
@@ -104,13 +123,14 @@ function findNumber(cv: HTMLCanvasElement, digits: number) {
   // A number on its own (Maths prints '4.' alone above a centred instruction or a figure) counts too: it's the
   // first thing at the top-left of a question's first crop.
   // (a few rows of ink are a speck, or the tip of a number beside a tall fraction, not the number)
-  if (width < 3 || width > 45 || bot - top > 40 || rowsIn(c0, c1).length < 9) return undefined;
-  return { x0: c0, y0: top, x1: c1, y1: bot };
+  const own = rowsIn(c0, c1);
+  if (width < 3 || width > 45 || bot - top > 40 || own.length < 9) return undefined;
+  // its own top and bottom, not the line's: the tail of a 'y' further along would put the new number too low
+  return { x0: c0, y0: own[0], x1: c1, y1: own[own.length - 1] + 1 };
 }
 
-/** The number again, for the crops findNumber can't read: older Maths scans keep the line of the page's printed
-    frame down their left edge, tall maths beside a number makes its line look too high, and in '20:This' the text
-    starts right after the colon. This looks only at the strip down the left side, and reads one printed shape
+/** The number again, for the crops findNumber can't read: tall maths beside a number makes
+    its line look too high, and in '20:This' the text starts right after the colon. This looks only at the strip down the left side, and reads one printed shape
     after another: an asterisk, the digits, then a full stop or a colon. Letters aren't taken for a number, because
     a number has a stop after it or a clear gap. */
 function findNumberAlone(cv: HTMLCanvasElement, digits: number) {
@@ -118,11 +138,9 @@ function findNumberAlone(cv: HTMLCanvasElement, digits: number) {
   const px = cv.getContext('2d')!.getImageData(0, 0, w, H).data;
   const ink = (x: number, y: number) => px[(y * w + x) * 4] < INK;
   const count = (x: number) => { let n = 0; for (let y = 0; y < H; y++) if (ink(x, y)) n++; return n; };
-  let left = 0;
-  for (let x = 0; x < 8; x++) if (count(x) > (x < 4 ? 0 : H * 0.6)) left = x + 2;   // past the frame's line, often faint (no number starts at 0–3)
-  let at = left;                                                        // the number is the left-most print
-  while (at < left + 60 && !count(at)) at++;
-  const strip = at + (digits === 2 ? 30 : 20);
+  let left = 0;                                                         // the number is the left-most print
+  while (left < 60 && !count(left)) left++;
+  const strip = left + (digits === 2 ? 30 : 20);
   const inkIn = (x0: number, x1: number, y: number) => { for (let x = x0; x < x1; x++) if (ink(x, y)) return true; return false; };
   let top = 0;
   while (top < H && !inkIn(left, strip, top)) top++;
@@ -444,6 +462,7 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
   const f = await fonts(doc);
   const crops = questions.flatMap((q) => [...(q.article ?? []), ...q.stem, ...q.parts.flatMap((p) => [...(p.intro ?? []), ...p.qp])]);
   const imgs = await loadAll(crops, progress);
+  for (const cv of imgs.values()) eraseFrameLine(cv);
   const total = questions.reduce((n, q) => n + q.marks, 0);
   const w = new Writer(doc, f);
   const width = A4.w - M.left - M.right;
