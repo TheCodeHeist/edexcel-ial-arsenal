@@ -26,6 +26,8 @@ import { EX_BOOT } from '../../../../lib/papers/explorerBoot';
 import PaperExplorer from '../../../../components/papers/PaperExplorer.svelte';
 import SolveBar from '../../../../components/papers/SolveBar.svelte';
 import PaperQuestions from '../../../../components/papers/PaperQuestions.astro';
+import OwnAI from '../../../../components/kernel/OwnAI.svelte';
+import { textPageOf } from '../../../../lib/papers/textUnits';
 import { scriptHash } from '../../../../lib/cspInline';
 
 export function getStaticPaths() {
@@ -52,6 +54,12 @@ const article = withArticle && JSON.stringify({ q: withArticle.number, pages: wi
 // docks the question tree before the content is drawn (see explorerBoot.ts)
 Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
 const facts = [`${p.totalMarks} marks`, time, p.questions.length ? `${p.questions.length} questions` : ''].filter(Boolean);
+
+/* the whole paper, for the student's own AI (OwnAI.svelte) */
+const via = [...new Map([p.source.qp, ...(ms ? [ms] : [])].map((x) => [x.via.name, x.via])).values()];
+const href = `/papers/${s.id}/${paperSlug(p)}/`;   // either design opens it
+const ownPaper = { id: p.id, title: `${p.unit} ${seriesName(p)}`, unitTitle: unit?.title ?? '', href, text: textPageOf(href), ms: !!ms,
+  credit: via.map((v) => `Shared by ${v.name} (${v.url}). ${v.credit}`).join(' ') };
 
 /* the paper browser: every unit with papers, its years newest first, each year's series in order */
 const month = (x: Paper) => seriesName(x, true).split(' ')[0] + (x.variant ? ` (${x.variant})` : '');
@@ -94,6 +102,7 @@ const browse = s.units.map((u) => {
       <SolveBar client:idle paper={p.id} place="top" />
       <a class="btn" href={safeUrl(p.source.qp.url)}>Question paper <span class="pq-ext">PDF</span></a>
       {ms && <a class="btn" href={safeUrl(ms.url)}>Mark scheme <span class="pq-ext">PDF</span></a>}
+      {shown > 0 && <OwnAI client:idle paper={ownPaper} />}
       <PaperExplorer client:idle subject={s.id} subjectName={s.name} units={browse} currentUnit={p.unit}
         currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} base={base} />
     </div>

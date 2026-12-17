@@ -248,6 +248,8 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 :root[data-surface="phone"] .paper-head h2{font-size:22px}
 :root[data-surface="phone"] .paper-head .credit{font-size:12.5px;line-height:1.45}
 :root[data-surface="phone"] .paper-head .originals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root[data-surface="phone"] .paper-head .originals .own-ai{grid-column:1/-1}
+:root[data-surface="phone"] .paper-head .originals .own-ai>.btn{width:100%}
 :root[data-surface="phone"] .paper-head .originals .btn{justify-content:center;text-align:center;font-size:12px;padding:8px 8px;min-height:42px}
 
 :root[data-surface="phone"] .q-jump{

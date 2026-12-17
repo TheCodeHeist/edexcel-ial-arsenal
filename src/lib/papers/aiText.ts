@@ -3,16 +3,18 @@
    -> subject -> unit -> paper. Nothing asks the AI to work out an address. Each page is small, because an AI has to
    read all of it.
 
-   This is a trial on one unit (TEXT_UNITS): whether the real apps can follow and read these pages has to be seen
-   before the other units get them.
+   This is a trial on one unit (TEXT_UNITS, in textUnits.ts). Gemini reads a paper's page when it's given that page's
+   address, but doesn't follow the links to it (tried 2026-12-17), so the site always hands over the paper's own address
+   (ownAi.ts, handoff.ts).
 
    The question text is pulled out of the PDF by a program and the mark schemes are pictures, so every paper page
    says what is missing and where the real thing is. An AI that isn't told would fill the gaps with guesses. */
 import { PAPER_SUBJECTS } from '../../data/paperSubjects';
 import { NO_MS_YET, hasMarkScheme, isPublished, notesFor, paperSlug, papersForUnit, questionNote, safeUrl, seriesName, topicIndex } from './registry';
+import { TEXT_UNITS } from './textUnits';
 import type { Paper, Question } from './types';
 
-export const TEXT_UNITS = ['WPH11'];
+export { TEXT_UNITS };
 
 /** The subjects and units that have text pages. */
 export const textSubjects = PAPER_SUBJECTS

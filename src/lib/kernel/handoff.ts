@@ -20,6 +20,7 @@
 
    Two places use this: "Continue in another AI" under the last answer of a Kernel chat (worded differently when the
    answer failed), and the button next to every "Ask Kernel" button. */
+import { textPageOf } from '../papers/textUnits';
 import { quizWords } from './quiz';
 import type { KChat, KContext, KMsg } from './store.svelte';
 
@@ -36,7 +37,7 @@ const APPS = [
 
 const clip = (t: string, n: number) => (t.length > n ? t.slice(0, n) + ' …' : t);
 const abs = (u: string) => new URL(u, location.origin).href;
-const INTRO = 'I am revising for Edexcel International A Level exams, using the free site Edexcel IAL Arsenal.';
+export const INTRO = 'I am revising for Edexcel International A Level exams, using the free site Edexcel IAL Arsenal.';
 
 /** How the question travels: drawn as text above its crops in one picture, as text with a PDF of the crops
     attached, or as text alone. */
@@ -55,7 +56,13 @@ function contextLines(cx: KContext, as: SendAs): string[] {
   return out;
 }
 
-const llms = () => `\nIf you can browse the web, ${abs('/llms.txt')} explains how to find past papers, mark schemes and topic questions on the site.`;
+/** Where the AI can read more. A question's own paper by its exact address, if it has a text page: Gemini opens an
+    address it's given, but not the links inside that page. */
+const llms = (cx?: KContext) => {
+  const page = cx && textPageOf(cx.href);
+  return page ? `\nIf you can open web pages, this is the whole paper as text (equations may be garbled and diagrams are missing): ${abs(page)}`
+    : `\nIf you can browse the web, ${abs('/llms.txt')} explains how to find past papers, mark schemes and topic questions on the site.`;
+};
 
 /** A fresh question for another AI: about a past-paper question, or about what a lab on the page shows. */
 export function askPrompt(o: { ask: string; context?: KContext; page?: { name: string; state?: string }; as?: SendAs }): string {
@@ -65,7 +72,7 @@ export function askPrompt(o: { ask: string; context?: KContext; page?: { name: s
     out.push(`\nI am on the site's ${o.page.name}: ${location.href.split('#')[0]}`);
     if (o.page.state) out.push(`It shows this right now:\n${o.page.state}`);
   }
-  out.push(`\n${o.ask}`, llms());
+  out.push(`\n${o.ask}`, llms(o.context));
   return out.join('\n');
 }
 
@@ -107,7 +114,7 @@ export function handoffPrompt(chat: KChat, as: SendAs = 'text', draft = ''): str
   if (waiting) out.push(`\nMy question${draft.trim() ? '' : ' now'}: ${said(waiting)}${photo(waiting)}`);
   if (draft.trim()) out.push(`\nMy question now: ${draft.trim()}`);
   else if (!waiting) out.push('\nThat is where we got to. Tell me briefly that you are ready, then wait for my next question.');
-  out.push(llms());
+  out.push(llms(chat.context));
   return out.join('\n');
 }
 
@@ -117,7 +124,7 @@ export const handoffCover = (cx: KContext) => [INTRO, ...contextLines(cx, 'pictu
 /* ---------- the picture and the PDF ---------- */
 
 const W = 1100, PAD = 28;
-const loadImg = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
+export const loadImg = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
   const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src;
 });
 const loadAll = (cx: KContext) => Promise.all([cx.qp, cx.ms].map((l) => Promise.all(l.map(loadImg))));
@@ -146,7 +153,7 @@ function wrap(g: CanvasRenderingContext2D, text: string, width: number): string[
 }
 
 const FONT = '20px system-ui, sans-serif', HEAD = 'bold 22px system-ui, sans-serif', LH = 28;
-function canvas(w: number, h: number) {
+export function canvas(w: number, h: number) {
   const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
   const g = c.getContext('2d');
   if (!g) throw new Error('no canvas');
@@ -155,11 +162,11 @@ function canvas(w: number, h: number) {
   g.fillStyle = 'black'; g.textBaseline = 'top'; g.font = FONT;
   return { c, g };
 }
-const toBlob = (c: HTMLCanvasElement, type: string) =>
+export const toBlob = (c: HTMLCanvasElement, type: string) =>
   new Promise<Blob>((r, rej) => c.toBlob((b) => (b ? r(b) : rej(new Error('no picture'))), type, 0.9));
 
 /** The prompt as a block of text, drawn: canvas text takes any character, where a PDF's built-in fonts don't. */
-function textBlock(text: string) {
+export function textBlock(text: string) {
   const measure = canvas(1, 1).g;
   const lines = wrap(measure, text.trim(), W - 2 * PAD);
   const { c, g } = canvas(W, 2 * PAD + lines.length * LH);
@@ -226,7 +233,7 @@ export async function questionPdf(text: string, cx: KContext): Promise<Blob> {
 
 /** Text may still be being worked out (a lab reading its graph): a ClipboardItem can wait for it while the click
     still counts as the student's, which writeText after an await can't. */
-async function copyText(text: string | Promise<string>): Promise<boolean> {
+export async function copyText(text: string | Promise<string>): Promise<boolean> {
   try {
     if (typeof text === 'string') await navigator.clipboard.writeText(text);
     else await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then((t) => new Blob([t], { type: 'text/plain' })) })]);
@@ -244,11 +251,11 @@ function canCopyPictures(): boolean {
   return supports ? supports('image/png') : true;
 }
 /** Phones (and some computers) can hand a file and text straight to an app through the share sheet. */
-function canSharePdf(): boolean {
+export function canSharePdf(): boolean {
   try { return typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File([''], 'q.pdf', { type: 'application/pdf' })] }); }
   catch { return false; }
 }
-function download(b: Blob, name: string) {
+export function download(b: Blob, name: string) {
   const u = URL.createObjectURL(b);
   Object.assign(document.createElement('a'), { href: u, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(u), 30000);
@@ -266,7 +273,7 @@ export interface CopyJob {
 /** The longest chat, in characters, that is still easy to read when drawn above the question in one picture. */
 const CHAT_PICTURE = 1500;
 
-const LOGOS = APPS.map((a) => `<svg viewBox="${a.box}" aria-hidden="true"><path d="${a.icon}"/></svg>`).join('');
+export const LOGOS = APPS.map((a) => `<svg viewBox="${a.box}" aria-hidden="true"><path d="${a.icon}"/></svg>`).join('');
 let openGroup: HTMLElement | null = null;
 
 /** Copies for the button group (a .kx-else holding a .kx-else-card) and opens its card: what was copied, why, and

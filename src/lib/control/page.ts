@@ -55,6 +55,8 @@ export function pageActions(): CmdItem[] {
       add(ms ? 'pdf-ms' : 'pdf-qp', ms ? 'Mark scheme PDF' : 'Question paper PDF', 'The original, where it was shared from', `pdf download original print ${ms ? 'mark scheme ms' : 'question paper qp'}`, () => a.click(), { changes: false });
     }
   }
+  const own = document.querySelector<HTMLButtonElement>('.own-ai>button');
+  if (seen(own)) add('own-ai', 'Use this paper in your own AI', 'A study pack for Claude, ChatGPT or Gemini', 'claude chatgpt gemini study pack pdf own ai tutor project gem', () => setTimeout(() => own.click(), 0), { changes: false });
   // a mock's own bar: its clock, marking and PDFs, under the names on the buttons
   const bar = document.querySelector('.mock-bar');
   if (bar) for (const b of bar.querySelectorAll<HTMLButtonElement>('button')) {
