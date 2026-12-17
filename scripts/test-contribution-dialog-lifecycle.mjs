@@ -43,7 +43,7 @@ const inits = [];
 let ctrl = new w.AbortController();
 const onPage = (_url, init) => { inits.push(init); init(ctrl.signal); };
 const deps = { SITE, ...data, ...saved, createPaperPicker, isPaperId, contributionPost, isContributionProduction, readSuggestUrl, subjectOfPaper, makeCorrectionDraft,
-  makeSuggestionDraft, createContributionMotion, onPage };
+  makeSuggestionDraft, createContributionMotion, onPage, GATEWAY: { url: '', siteKey: '' } };
 const component = await read('src/components/contribute/ContributionDialog.astro');
 const script = component.split('<script>')[1].split('</script>')[0]
   .replace(/^\s*import .*?;\s*$/gm, '').replace(/import\.meta\.url/g, JSON.stringify('/contribution'));

@@ -35,6 +35,9 @@ pnpm test        # runs the Worker in Cloudflare's runtime on your computer, wit
 
 It has its own `package.json` so the site doesn't install Cloudflare's tools.
 
+To try the form with it, build the site with `PUBLIC_GATEWAY_URL` and `PUBLIC_GATEWAY_SITE_KEY` set. Turnstile has
+public test keys for this.
+
 ## What the form sends
 
 `POST /submit` with JSON. The form has to run Turnstile with the action `suggest`, and get a new token for every try.
@@ -53,11 +56,8 @@ The reply is `{ok: true}`, or `{ok: false, code, message, again}`. `message` is 
 is. `again` says whether trying again could help; if not, offer GitHub. `My GitHub username` isn't allowed as credit
 here. `GET /status` gives `{open: true}` when it's worth showing "Send" at all.
 
-The form needs this note next to the button:
-
-> Sent privately to the two maintainers. If it's useful, they post it publicly on GitHub with the name you chose, or no
-> name. Leave out personal information. To stop spam, Cloudflare checks that you're a person, and we count how many
-> suggestions come from your connection each day. We don't save your address.
+The form's side is `src/lib/gateway.ts`. The note it shows above the Send button (`ContributionDialog.astro`) is our
+privacy promise: if the gateway ever keeps or shares more than it says, change the note first.
 
 ## Setting it up (owner)
 
@@ -79,6 +79,10 @@ Secrets go from you to Cloudflare. Never put one in a chat, an issue, a file in 
 6. **Queue repo:** add the labels `publish` and `published`.
 7. **Public repo:** set the Actions variable `CONTRIBUTION_APP_LOGIN` to the App's login, like `name-of-app[bot]`.
    Without it the bot refuses the copies.
+
+8. **The site:** put the Worker's address and the Turnstile site key in `src/lib/gatewayConfig.mjs`, and say in
+   CONTRIBUTING.md that an account isn't needed. The address is public, and by default it's named after your Cloudflare
+   account's email, so change the `workers.dev` name in the dashboard first if you don't want that shown.
 
 Before opening it to students, try it from start to finish with a test suggestion, and check in Cloudflare's dashboard
 that the Worker stays inside the free plan's 10 ms of CPU time.

@@ -82,7 +82,7 @@ import PaperPicker from './PaperPicker.astro';
       <label><span>Page it's about <small>(optional)</small></span><input name="page" type="url" maxlength="500" placeholder="https://…" /></label>
     </fieldset>
     <fieldset data-credit>
-      <label>Credit<select name="credit"><option>Don't credit me</option><option>The name below</option><option>My GitHub username</option></select></label>
+      <label>Credit<select name="credit"><option>Don't credit me</option><option>The name below</option><option value="My GitHub username">My GitHub username (needs an account)</option></select></label>
       <label data-name-field hidden>Name to show<input name="name" maxlength="40" disabled /></label>
     </fieldset>
     <p class="correction-note" data-mode></p>
@@ -92,11 +92,13 @@ import PaperPicker from './PaperPicker.astro';
   <section data-result hidden aria-labelledby="contribution-check">
     <h3 id="contribution-check" tabindex="-1" data-check>Check it before you post</h3>
     <p class="correction-next" data-next role="status"></p>
+    <div data-person hidden></div>
     <dl data-draft></dl>
     <textarea data-post rows="6" readonly hidden aria-label="Your suggestion, to copy"></textarea>
     <div class="correction-actions">
       <button type="button" class="btn" data-edit>Change something</button>
       <button type="button" class="btn" data-copy>Copy it</button>
+      <button type="button" class="btn primary" data-send hidden>Send</button>
       <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
       <button type="button" class="btn primary" data-done hidden>Done</button>
     </div>
@@ -154,6 +156,7 @@ import PaperPicker from './PaperPicker.astro';
   import { createPaperPicker } from '../../lib/paperPicker';
   import { loadSubject, loadResources, subjectNow, resourcesNow, pointsExample, pointsProblem, linkProblem } from '../../lib/suggestionData';
   import { savedSuggestion, saveSuggestion, forgetSuggestion } from '../../lib/savedSuggestion';
+  import { GATEWAY } from '../../lib/gatewayConfig.mjs';
   import { onPage } from '../../lib/softnav';
   onPage(import.meta.url, (signal) => {
     const dialog = document.querySelector<HTMLDialogElement>('#contribution-dialog');
@@ -251,6 +254,56 @@ import PaperPicker from './PaperPicker.astro';
     let post: ReturnType<typeof contributionPost> | null = null;
     let source = { key: '', kind: kind as ContributionKind, context: {} as Record<string, string>, explanation: '' };   // the button it was opened from
 
+    // Sending without a GitHub account. `gateway` stays null until it has said it's open, so anything going wrong
+    // leaves the GitHub route as it always was.
+    type Gateway = typeof import('../../lib/gateway');
+    const send = get<HTMLButtonElement>('[data-send]');
+    const personBox = get('[data-person]');
+    const mode = get('[data-mode]');
+    let gateway: Gateway | null = null;
+    let asking = false;
+    let sending = false;   // whether the suggestion being checked goes through the gateway
+    let outgoing: Parameters<Gateway['sendSuggestion']>[0] | null = null;
+    let person: ReturnType<Gateway['personCheck']> | null = null;
+    // One receipt for each finished text, so sending the same one again can't make two.
+    const receipts = new Map<string, string>();
+    /** Credit by GitHub username needs GitHub: nothing else proves the name is theirs. */
+    const direct = () => !!gateway && (kind === 'feedback' || credit.value !== 'My GitHub username');
+    function describe() {
+      mode.textContent = direct() ? 'No account needed. A maintainer checks everything before it goes on the site.'
+        : preview ? 'This is a test copy of the site: you can try the form, but nothing can be sent from here.'
+        : gateway ? "To be credited by your GitHub username, you'll post this from your own GitHub account. Posts are public, so leave out personal information."
+        : asking ? 'A maintainer checks everything before it goes on the site.'
+        : "You'll need a free GitHub account to post it. Posts are public, so leave out personal information. A maintainer checks everything before it goes on the site.";
+      steps[2].textContent = direct() ? 'Sent' : 'Post on GitHub';
+    }
+    async function askGateway() {
+      if (!GATEWAY.url || gateway || asking) return;
+      asking = true;
+      try {
+        const loaded = await import('../../lib/gateway');
+        if (await loaded.gatewayOpen()) gateway = loaded;
+      } catch { /* GitHub, then */ }
+      asking = false;
+      if (!form.hidden) describe();   // someone already past the form keeps the way they were given
+    }
+    /** Cloudflare wants a box ticked: say so if Send was already pressed, or it would look stuck. */
+    function askForTick() {
+      if (!send.disabled) return;
+      send.textContent = 'Waiting for you…';
+      next.textContent = 'Tick the box below and it will send.';
+      get('.correction-body').scrollTop = 0;
+    }
+    function stopChecking() { person?.remove(); person = null; personBox.hidden = true; }
+    /** Shows the way on through GitHub, or through a copy when the post is too long for a link. */
+    function offerGitHub(main: boolean) {
+      copy.hidden = !post!.long && !preview;   // only needed when GitHub can't be given the text in the link
+      copy.classList.toggle('primary', main && post!.long && !preview);
+      proceed.hidden = preview || post!.long;
+      proceed.classList.toggle('primary', main || post!.long);
+      if (preview) proceed.removeAttribute('href'); else proceed.href = post!.url;
+    }
+
     function field(selector: string, on: boolean) {
       const box = within<HTMLElement>(selector);
       const control = box.querySelector<HTMLInputElement | HTMLSelectElement>('input,select')!;
@@ -263,8 +316,8 @@ import PaperPicker from './PaperPicker.astro';
       chooser.hidden = hint.hidden = form.hidden = n > 0;
       if (n > 0) kept.hidden = true;
       result.hidden = n === 0;
-      // Once GitHub is open the answers are there, so only what to do next is left here.
-      heading.textContent = n === 2 ? 'Now press Create on GitHub' : 'Check it before you post';
+      // Once it's sent, or GitHub is open with the answers, only what happens next is left here.
+      heading.textContent = sending ? (n === 2 ? 'Sent. Thank you!' : 'Check it before you send') : n === 2 ? 'Now press Create on GitHub' : 'Check it before you post';
       review.hidden = edit.hidden = n === 2;
       done.hidden = n !== 2;
       proceed.textContent = n === 2 ? 'Open GitHub again' : 'Continue to GitHub';
@@ -335,6 +388,7 @@ import PaperPicker from './PaperPicker.astro';
       get('[data-name-field]').hidden = !named;
       name.disabled = !named;
       name.required = named;
+      describe();
       clearProblem();
     }
     /** The lists a choice needs, asked for only once it's picked. */
@@ -428,9 +482,7 @@ import PaperPicker from './PaperPicker.astro';
       trigger = from;
       source = { key: JSON.stringify([to, context]), kind: to, context, explanation: from.dataset.explanation || '' };
       const saved = fillIn();
-      get('[data-mode]').textContent = preview
-        ? 'This is a test copy of the site: you can try the form, but nothing can be sent from here.'
-        : "You'll need a free GitHub account to post it. Posts are public, so leave out personal information. A maintainer checks everything before it goes on the site.";
+      void askGateway();
       step(0);
       kept.hidden = !saved;
       choose(radios.find(r => r.value === saved?.kind)?.value as ContributionKind || to);
@@ -479,10 +531,11 @@ import PaperPicker from './PaperPicker.astro';
       try {
         const fields = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,String(value)]));
         checkFacts(fields);
+        const questions = kind === 'recall' ? readQuestions() : [];
         const draft = kind === 'correction'
           ? makeCorrectionDraft({ paper: fields.paper, part: fields.part, what: fields.what,
               answer: fields.answer || '', topics: fields.topics || '', details: fields.details, credit: fields.credit, name: fields.name || '' })
-          : makeSuggestionDraft(kind, fields, kind === 'recall' ? readQuestions() : []);
+          : makeSuggestionDraft(kind, fields, questions);
         post = contributionPost(kind, draft);
         review.replaceChildren(...draft.fields.filter(([label, value]) => value && label !== 'Checks').map(([label, value]) => {
           const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -493,12 +546,22 @@ import PaperPicker from './PaperPicker.astro';
         }));
         postText.value = post.body;
         postText.hidden = true;
-        copy.hidden = !post.long && !preview;   // only needed when GitHub can't be given the text in the link
-        copy.classList.toggle('primary', post.long && !preview);
+        stopChecking();
+        sending = direct();
         step(1);
-        proceed.hidden = preview || post.long;
-        if (preview) proceed.removeAttribute('href'); else proceed.href = post.url;
-        next.textContent = preview ? 'This is a test copy of the site, so this can\'t be sent.'
+        offerGitHub(true);
+        send.hidden = !sending;
+        send.disabled = edit.disabled = false;
+        send.textContent = 'Send';
+        if (sending) {
+          copy.hidden = proceed.hidden = true;
+          if (!receipts.has(post.body)) receipts.set(post.body, crypto.randomUUID());
+          outgoing = { kind, receipt: receipts.get(post.body)!, fields, questions };
+          personBox.hidden = false;
+          person = gateway!.personCheck(personBox, askForTick);
+        }
+        next.textContent = sending ? "This goes privately to the two maintainers. If it's useful, they post it publicly on GitHub with the name you chose, or no name. Leave out personal information. To stop spam, Cloudflare checks that you're a person, and we count how many suggestions come from your connection each day. We don't save your address."
+          : preview ? 'This is a test copy of the site, so this can\'t be sent.'
           : post.long ? 'This one is too long to carry over for you. Press Copy it first.'
           : 'Nothing is sent yet. GitHub opens with all of this already written: sign in if it asks, then press the green Create button.';
         heading.focus({ preventScroll: true });
@@ -506,7 +569,38 @@ import PaperPicker from './PaperPicker.astro';
         showProblem(error instanceof Error ? error : new Error('Check your answers.'));
       }
     });
-    edit.addEventListener('click', () => { step(0); firstField()?.focus(); });
+    edit.addEventListener('click', () => { stopChecking(); step(0); describe(); firstField()?.focus(); });
+    send.addEventListener('click', async () => {
+      const mine = person, what = outgoing, from = source.key, way = gateway;
+      if (!mine || !what || !way) return;
+      send.disabled = edit.disabled = true;
+      send.textContent = 'Sending…';
+      if (mine.asks) askForTick();
+      let reply: Awaited<ReturnType<Gateway['sendSuggestion']>>;
+      try {
+        const token = await mine.token();
+        if (person === mine) send.textContent = 'Sending…';
+        reply = await way.sendSuggestion(what, token);
+      } catch (error) { reply = { ok: false, again: true, message: error instanceof Error ? error.message : "It didn't send. Try again." }; }
+      if (reply.ok) forgetSuggestion(from);   // even if the form was closed while it was sending
+      if (person !== mine) return;
+      edit.disabled = false;
+      if (reply.ok) {
+        stopChecking();
+        send.hidden = copy.hidden = proceed.hidden = true;
+        step(2);
+        next.textContent = "A maintainer will read it. If it's right, it goes on the site with one of the next updates.";
+        heading.focus({ preventScroll: true });
+        return;
+      }
+      next.textContent = reply.message;
+      send.hidden = !reply.again;
+      send.disabled = false;
+      send.textContent = 'Send';
+      if (!reply.again) stopChecking();
+      offerGitHub(!reply.again);
+      get('.correction-body').scrollTop = 0;   // where the message is
+    });
     copy.addEventListener('click', async () => {
       let copied = true;
       try { await navigator.clipboard.writeText(postText.value); }
@@ -518,6 +612,10 @@ import PaperPicker from './PaperPicker.astro';
       next.textContent = said + ' Now continue to GitHub, sign in if it asks, paste it into the big box, then press the green Create button.';
     });
     proceed.addEventListener('click', () => {
+      stopChecking();
+      sending = false;
+      send.hidden = true;
+      steps[2].textContent = 'Post on GitHub';
       step(2);
       next.textContent = 'Your suggestion is open in a new tab. ' + (post?.long ? 'Paste it into the big box, then press' : 'Press')
         + ' the green Create button there. That sends it: until you do, nothing is sent.';
@@ -526,6 +624,7 @@ import PaperPicker from './PaperPicker.astro';
     done.addEventListener('click', () => { forgetSuggestion(source.key); motion.close(); });
     get('[data-close]').addEventListener('click', motion.close);
     dialog.addEventListener('close',()=>{
+      stopChecking();
       if (signal.aborted) return;
       if (trigger?.isConnected) trigger.focus({preventScroll:true});
       trigger=null;

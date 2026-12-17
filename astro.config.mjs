@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
+import { GATEWAY } from './src/lib/gatewayConfig.mjs';
 
 
 // Static site: every page is pre-rendered at build time into dist/.
@@ -38,6 +39,7 @@ export default defineConfig({
           'https://js.puter.com', // Kernel's default AI provider (ai.ts)
           'https://www.geogebra.org', 'https://cdn.geogebra.org', // the Graph lab (geogebra.ts)
           'https://cdn.jsdelivr.net', // transformers.js for on-device voice typing (voice.ts)
+          ...(GATEWAY.url ? ['https://challenges.cloudflare.com'] : []), // the suggestion form's person check (gateway.ts)
           // the one inline handler: the paper page's "Browse papers"
           { resource: "'unsafe-hashes'", kind: 'attribute' },
         ],

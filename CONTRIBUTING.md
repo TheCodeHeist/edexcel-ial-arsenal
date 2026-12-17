@@ -3,7 +3,7 @@
 Thanks for wanting to help! There are three ways in:
 
 - **No code:** suggest a fix, an MCQ explanation or a resource from the site. The plain-words guide is on the site
-  at [/contribute/](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). You need a free GitHub account, nothing else.
+  at [/contribute/](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). You don't need an account.
 - **Code:** fork, branch and open a pull request. See [Working on the code](#working-on-the-code) below.
 - **Code with an AI agent:** welcome! Point your agent (Claude Code, Codex, Gemini CLI, Copilot, Cursor…) at
   [AGENTS.md](AGENTS.md). Most of them read it on their own. Say in your PR that an agent helped.
@@ -15,7 +15,9 @@ how to work on the code.
 
 ## How suggestions become registry data
 
-The site is a static Astro build with no server or database of its own. Suggestions run entirely on GitHub:
+The site is a static Astro build. A suggestion sent from the form goes through a small gateway to a private queue, and
+a maintainer's `publish` label copies it to this repo ([gateway/README.md](gateway/README.md)). When the gateway is
+closed, or the student wants credit by GitHub username, they post it on GitHub themselves. From there it's the same:
 
 ```
 site "Suggest" button

@@ -300,6 +300,8 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - Students who send this way can't be credited by GitHub username, because nothing proves it's theirs.
 - The Worker runs the form's own checking code instead of a copy. Two copies would drift, and the student would get an
   error the form didn't warn about.
+- The form asks the gateway if it's open each time the form is opened, and shows Send only after a yes. Anything else
+  leaves the GitHub route as it was. Its code and Cloudflare's script load only when a form is opened.
 - It checks the queue every ten minutes instead of using GitHub webhooks: one less public address and secret.
 - The daily limit per connection is 20, not 3, because a whole school can share one address.
 
