@@ -1,7 +1,7 @@
 ---
 /* The one form behind every Suggest button, in both layouts (src/lib/contribute.ts makes the links). Wherever it's
-   opened from it looks the same: what would you like to do, fill it in, check it, press Create on GitHub. The button
-   only decides which choice is already picked and what's filled in, so someone who pressed the wrong one can switch
+   opened from it looks the same: what would you like to do, fill it in, check it, send it. Sending goes through the
+   gateway when it's open (src/lib/gateway.ts), and otherwise by pressing Create on GitHub. The button only decides which choice is already picked and what's filled in, so someone who pressed the wrong one can switch
    without starting again. */
 import '../../styles/contribution-dialog.css';
 import { CONTRIBUTIONS } from '../../lib/contribute';
@@ -89,13 +89,15 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
     <p role="status" data-status class="correction-note"></p>
   </form>
   <section data-result hidden aria-labelledby="contribution-check">
-    <h3 id="contribution-check" tabindex="-1" data-check>Check it before you post</h3>
-    <dl data-draft></dl>
-    <textarea data-post rows="6" readonly hidden aria-label="Your suggestion, to copy"></textarea>
+    <h3 id="contribution-check" tabindex="-1" data-check>Check it</h3>
     <p class="correction-note" data-next role="status"></p>
+    <div data-person hidden></div>
+    <textarea data-post rows="6" readonly hidden aria-label="Your suggestion, to copy"></textarea>
+    <dl data-draft></dl>
     <div class="correction-actions">
       <button type="button" class="btn" data-edit>Change something</button>
       <button type="button" class="btn" data-copy>Copy it</button>
+      <button type="button" class="btn primary" data-send hidden>Send</button>
       <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
     </div>
   </section>
@@ -145,6 +147,7 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
   import { makeCorrectionDraft } from '../../lib/correctionDraft';
   import { makeSuggestionDraft, type RecallQuestion } from '../../lib/suggestionDraft';
   import { createContributionMotion } from '../../lib/contributionMotion';
+  import { GATEWAY } from '../../lib/gatewayConfig.mjs';
   import { onPage } from '../../lib/softnav';
   onPage(import.meta.url, (signal) => {
     const dialog = document.querySelector<HTMLDialogElement>('#contribution-dialog');
@@ -225,6 +228,57 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
     let trigger: HTMLElement | null = null;
     let post: ReturnType<typeof contributionPost> | null = null;
 
+    // Sending without a GitHub account. `gateway` stays null until it has said it's open, so anything going wrong
+    // leaves the GitHub route as it always was.
+    const send = dialog.querySelector<HTMLButtonElement>('[data-send]')!;
+    const edit = dialog.querySelector<HTMLButtonElement>('[data-edit]')!;
+    const actions = dialog.querySelector<HTMLElement>('.correction-actions')!;
+    const personBox = dialog.querySelector<HTMLElement>('[data-person]')!;
+    const check = dialog.querySelector<HTMLElement>('[data-check]')!;
+    const mode = dialog.querySelector<HTMLElement>('[data-mode]')!;
+    let gateway: typeof import('../../lib/gateway') | null = null;
+    let asking = false;
+    let outgoing: Parameters<typeof import('../../lib/gateway').sendSuggestion>[0] | null = null;
+    let person: ReturnType<typeof import('../../lib/gateway').personCheck> | null = null;
+    // One receipt for each finished text, so sending the same one again can't make two.
+    const receipts = new Map<string, string>();
+    /** Credit by GitHub username needs GitHub: nothing else proves the name is theirs. */
+    const direct = () => !!gateway && (kind === 'feedback' || credit.value !== 'My GitHub username');
+    function describe() {
+      mode.textContent = direct() ? 'No account needed. A maintainer checks everything before it goes on the site.'
+        : preview ? 'This is a test copy of the site: you can try the form, but nothing can be sent from here.'
+        : gateway ? "To be credited by your GitHub username, you'll post this from your own GitHub account. Posts are public, so leave out personal information."
+        : asking ? 'A maintainer checks everything before it goes on the site.'
+        : "You'll need a free GitHub account to post it. Posts are public, so leave out personal information. A maintainer checks everything before it goes on the site.";
+      steps[2].textContent = direct() ? 'Sent' : 'Post on GitHub';
+    }
+    async function askGateway() {
+      if (!GATEWAY.url || gateway || asking) return;
+      asking = true;
+      try {
+        const loaded = await import('../../lib/gateway');
+        if (await loaded.gatewayOpen()) gateway = loaded;
+      } catch { /* GitHub, then */ }
+      asking = false;
+      if (!form.hidden) describe();   // someone already on the last step keeps the way they were given
+    }
+    /** Cloudflare wants a box ticked: say so if Send was already pressed, or it would look stuck. */
+    function askForTick() {
+      if (!send.disabled) return;
+      send.textContent = 'Waiting for you…';
+      next.textContent = 'Tick the box below and it will send.';
+      dialog!.querySelector('.correction-body')!.scrollTop = 0;
+    }
+    function stopChecking() { person?.remove(); person = null; personBox.hidden = true; }
+    /** Shows the way on through GitHub, or through a copy when the post is too long for a link. */
+    function offerGitHub(main: boolean) {
+      copy.hidden = !post!.long && !preview;   // only needed when GitHub can't be given the text in the link
+      copy.classList.toggle('primary', main && post!.long && !preview);
+      proceed.hidden = preview || post!.long;
+      proceed.classList.toggle('primary', main || post!.long);
+      if (preview) proceed.removeAttribute('href'); else proceed.href = post!.url;
+    }
+
     function field(selector: string, on: boolean) {
       const box = within<HTMLElement>(selector);
       const control = box.querySelector<HTMLInputElement | HTMLSelectElement>('input,select')!;
@@ -255,6 +309,7 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
       name.disabled = !named;
       name.required = named;
       status.textContent = '';
+      describe();
     }
     /** Picks one of the choices. Whatever is typed under the others stays there. */
     function choose(to: ContributionKind) {
@@ -295,9 +350,7 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
       const where = within<HTMLElement>('[data-context]');
       where.hidden = !fromQuestion;
       where.textContent = known.paper + ' · Question ' + (from.dataset.correctionQuestion || known.part);
-      dialog!.querySelector<HTMLElement>('[data-mode]')!.textContent = preview
-        ? 'This is a test copy of the site: you can try the form, but nothing can be sent from here.'
-        : "You'll need a free GitHub account to post it. Posts are public, so leave out personal information. A maintainer checks everything before it goes on the site.";
+      void askGateway();
       step(0);
       choose(to);
       motion.open(from, firstField());
@@ -326,10 +379,12 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
           try { link = new URL(given.trim()); } catch { throw new Error('Enter the full link, starting with https://'); }
           if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Use a public http(s) link without a username or password in it.');
         }
+        if (kind === 'correction' && fromQuestion) fields.paper = within<HTMLInputElement>('[name="paper"]').value;
+        const questions = kind === 'recall' ? readQuestions() : [];
         const draft = kind === 'correction'
-          ? makeCorrectionDraft({ paper: fromQuestion ? within<HTMLInputElement>('[name="paper"]').value : fields.paper, part: fields.part, what: fields.what,
+          ? makeCorrectionDraft({ paper: fields.paper, part: fields.part, what: fields.what,
               answer: fields.answer || '', topics: fields.topics || '', details: fields.details, credit: fields.credit, name: fields.name || '' })
-          : makeSuggestionDraft(kind, fields, kind === 'recall' ? readQuestions() : []);
+          : makeSuggestionDraft(kind, fields, questions);
         post = contributionPost(kind, draft);
         review.replaceChildren(...draft.fields.filter(([label, value]) => value && label !== 'Checks').map(([label, value]) => {
           const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -340,37 +395,84 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
         }));
         postText.value = post.body;
         postText.hidden = true;
-        copy.hidden = !post.long && !preview;   // only needed when GitHub can't be given the text in the link
-        copy.classList.toggle('primary', post.long && !preview);
-        proceed.hidden = preview || post.long;
-        if (preview) proceed.removeAttribute('href'); else proceed.href = post.url;
-        next.textContent = preview ? 'This is a test copy of the site, so this can\'t be sent.'
+        review.hidden = actions.hidden = false;
+        stopChecking();
+        const sending = direct();
+        check.textContent = sending ? 'Check it before you send' : 'Check it before you post';
+        send.hidden = !sending;
+        send.disabled = edit.disabled = false;
+        send.textContent = 'Send';
+        offerGitHub(true);
+        if (sending) {
+          copy.hidden = proceed.hidden = true;
+          if (!receipts.has(post.body)) receipts.set(post.body, crypto.randomUUID());
+          outgoing = { kind, receipt: receipts.get(post.body)!, fields, questions };
+          personBox.hidden = false;
+          person = gateway!.personCheck(personBox, askForTick);
+        }
+        next.textContent = sending ? "This goes privately to the two maintainers. If it's useful, they post it publicly on GitHub with the name you chose, or no name. Leave out personal information. To stop spam, Cloudflare checks that you're a person, and we count how many suggestions come from your connection each day. We don't save your address."
+          : preview ? 'This is a test copy of the site, so this can\'t be sent.'
           : post.long ? 'This one is too long to carry over for you. Press Copy it first.'
           : 'GitHub opens with all of this already written. Sign in if it asks, then press the green Create button. Nothing is sent until you do.';
         step(1);
         dialog.querySelector('.correction-body')!.scrollTop = 0;
-        dialog.querySelector<HTMLElement>('[data-check]')!.focus({ preventScroll: true });
+        check.focus({ preventScroll: true });
       } catch(error) {
         status.textContent = error instanceof Error ? error.message : 'Check your answers.';
       }
     });
-    dialog.querySelector('[data-edit]')!.addEventListener('click', () => { step(0); firstField()?.focus(); });
+    edit.addEventListener('click', () => { stopChecking(); step(0); describe(); firstField()?.focus(); });
+    send.addEventListener('click', async () => {
+      const mine = person, what = outgoing;
+      if (!mine || !what || !gateway) return;
+      send.disabled = edit.disabled = true;
+      send.textContent = 'Sending…';
+      if (mine.asks) askForTick();
+      let result: Awaited<ReturnType<typeof gateway.sendSuggestion>>;
+      try { result = await mine.token().then((token) => {
+        send.textContent = 'Sending…';
+        return gateway!.sendSuggestion(what, token);
+      }); }
+      catch (error) { result = { ok: false, again: true, message: error instanceof Error ? error.message : "It didn't send. Try again." }; }
+      if (person !== mine) return;   // the form was closed in the meantime
+      send.textContent = 'Send';
+      edit.disabled = false;
+      if (result.ok) {
+        stopChecking();
+        step(2);
+        review.hidden = actions.hidden = true;
+        check.textContent = 'Sent. Thank you!';
+        next.textContent = "A maintainer will read it. If it's right, it goes on the site with one of the next updates.";
+        dialog.querySelector('.correction-body')!.scrollTop = 0;
+        check.focus({ preventScroll: true });
+        return;
+      }
+      next.textContent = result.message;
+      send.hidden = !result.again;
+      send.disabled = false;
+      if (!result.again) stopChecking();
+      offerGitHub(!result.again);
+      dialog.querySelector('.correction-body')!.scrollTop = 0;   // where the message is
+    });
     copy.addEventListener('click', async () => {
       let copied = true;
       try { await navigator.clipboard.writeText(postText.value); }
       catch { copied = false; postText.hidden = false; postText.focus(); postText.select(); }
-      const done = copied ? 'Copied.' : 'Copy the text in the box above.';
+      const done = copied ? 'Copied.' : 'Copy the text in the box below.';
       if (preview || !post?.long) { next.textContent = done; return; }
       proceed.hidden = false;
       copy.classList.remove('primary');
       next.textContent = done + ' Now continue to GitHub, sign in if it asks, paste it into the big box, then press the green Create button.';
     });
     proceed.addEventListener('click', () => {
+      stopChecking();
+      send.hidden = true;
+      steps[2].textContent = 'Post on GitHub';
       step(2);
       next.textContent = (post?.long ? 'On GitHub, paste it into the big box, then' : 'On GitHub,') + ' press the green Create button. That sends it.';
     });
     dialog.querySelector('[data-close]')!.addEventListener('click', motion.close);
-    dialog.addEventListener('close',()=>{if (!signal.aborted && trigger?.isConnected) trigger.focus({preventScroll:true});trigger=null;});
+    dialog.addEventListener('close',()=>{stopChecking();if (!signal.aborted && trigger?.isConnected) trigger.focus({preventScroll:true});trigger=null;});
 
     // A Suggest button opened in a new tab lands on the Contribute page with its answers in the address.
     const asked = readSuggestUrl(location.href, location.origin);
