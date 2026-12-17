@@ -1,6 +1,6 @@
 # Contributing to Edexcel IAL Arsenal
 
-Thanks for wanting to help! There are two ways in:
+Thanks for wanting to help! There are three ways in:
 
 - **No code:** suggest a fix, an MCQ explanation or a resource from the site. The plain-words guide is on the site
   at [/contribute/](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). You need a free GitHub account, nothing else.
@@ -152,7 +152,7 @@ They also run each kind of suggestion end to end against a temporary copy of the
 To add a new kind of contribution (for example difficulty ratings, #5): add a
 `plan_<kind>` function in `contribute.py` that validates the form and returns what it would write, register it in
 `PLANS`, add the label to `KINDS` in `pipeline/contribution_guard.py`, add it to `CONTRIBUTIONS` in `src/lib/contribute.ts` with
-its fields in `ContributionDialog.astro` and a card on the Contribute page, and add a button that links to it with
+its picture in `ContributionIcon.astro`, its fields in `ContributionDialog.astro` and its line in `ContributionGuide.astro`, and add a button that links to it with
 `suggestUrl()`.
 
 ---

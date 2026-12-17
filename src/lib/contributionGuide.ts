@@ -11,5 +11,5 @@ export function contributionGuideData() {
     const p = m.get(k) ?? { name: c.name, github: c.github, n: 0 };
     p.n++; m.set(k, p); return m;
   }, new Map<string, { name: string; github?: string; n: number }>()).values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
-  return { people, stats: [{ label: 'Live suggestions', value: rows.length }, { label: 'Contributors', value: people.length }] };
+  return { people, stats: [{ label: 'Credited suggestions', value: rows.length }, { label: 'Contributors', value: people.length }] };
 }
