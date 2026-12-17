@@ -38,7 +38,7 @@
 .qhead h3{margin:0;font-size:17px}
 .qhead h3 a{color:inherit;text-decoration:none}
 .qhead .marks{font:600 11.5px/1 var(--f-mono);color:var(--muted)}
-/* "Suggest a fix" / "Suggest a resource": opens a prefilled GitHub issue form (src/lib/contribute.ts) */
+/* "Suggest a fix" / "Share a video or notes": opens the contribution form (src/lib/contribute.ts) */
 .suggest{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12.5px;color:var(--muted);text-decoration:none}
 .suggest svg{width:14px;height:14px}
 .qhead .suggest{margin-left:auto}

@@ -259,14 +259,21 @@ usually after the alternative was tried. Add a short entry when you make a new d
   Nothing a student answers is saved: it's a check, not a score.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
-## Issue #8 — native draft integration (2026-12-17)
+## Issue #8 — one route for every suggestion (2026-12-17)
 
-- Both layouts share the contribution guide and native draft components. Keep original GitHub form links as the
-  no-JavaScript and modifier-click fallback. The enhanced forms review drafts locally on preview origins; only on
-  the canonical site and its official Vercel deployment do they offer a continuation to GitHub. Submitted GitHub issues are public.
-- Register dialog and guide scripts through the existing `onPage` lifecycle, cancelling modal motion and closing
-  detached dialogs on navigation. Do not replace the upstream soft router, persistent chrome, paper explorer, or
-  Kernel/Booklet window architecture. No account-free transport or moderation changes in this stage.
+- Every way to contribute opens the same form on the site, with the same five choices in the same words, and the owner
+  wants nothing to land on GitHub's own issue forms. Most students have never used GitHub, and one sent a feature request
+  through the resource form. Links go to `/contribute/?do=…`, so a new tab opens the same form. Don't link to `issues/new`
+  from a page; the build checks this.
+- The choices stay at the top of the form wherever it's opened from, so a wrong button costs one press. Switching keeps
+  what was typed.
+- The last step is an ordinary GitHub post, already written. GitHub can't prefill an issue form's dropdowns, so students
+  had to answer those twice. Its first line is a hidden marker that tells the bot the kind; only the first line counts,
+  and labels already on the issue win.
+- The limit for carrying a post over in the link is set by GitHub's sign-in page, not the issue page: signed out, a link
+  of about 5,000 characters gave an error or lost the post. Longer ones are copied and pasted.
+- The form needs JavaScript, and the Contribute page says so. There is no second route to keep working without it.
+- Official production origins can hand over to GitHub; test copies of the site only show the check step.
 
 ## Issue #8 — moderation and resource safety (2026-12-17)
 

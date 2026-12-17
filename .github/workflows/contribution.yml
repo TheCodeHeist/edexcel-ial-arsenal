@@ -1,6 +1,8 @@
 # Community contributions (CONTRIBUTING.md, "How suggestions become registry data").
 #
-#   check  An issue from one of the contribution forms is opened or edited: pipeline/contribute.py checks it
+#   check  A suggestion is opened or edited. One sent from the site is an ordinary issue whose first line names its
+#          kind (form_kind in pipeline/contribution_guard.py), so it gets its labels here, in the same job: labels
+#          added with GITHUB_TOKEN don't start another run. Then pipeline/contribute.py checks it
 #          against the registry and the bot replies (one comment, kept up to date) with what it would change
 #          or what to fix. Labels: needs-review | needs-changes, plus manual-fix when a person has to do it.
 #   apply  A maintainer adds the `approved` label: the change is written into registry/ on a branch and a PR
@@ -36,7 +38,8 @@ jobs:
     if: >-
       (github.event.action == 'opened' || github.event.action == 'edited')
       && github.event.issue.state == 'open'
-      && contains(github.event.issue.labels.*.name, 'contribution')
+      && (contains(github.event.issue.labels.*.name, 'contribution')
+        || contains(github.event.issue.body, '<!-- arsenal-form: '))
       && !contains(github.event.issue.labels.*.name, 'pr-open')
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -57,7 +60,14 @@ jobs:
               gh issue edit "$NUMBER" --repo "$REPO" --remove-label approved
             fi
           fi
-          kind=$(python3 -c 'import json, os; from pipeline.contribution_guard import KINDS; l = set(json.loads(os.environ["LABELS"])); k = l & KINDS; print(next(iter(k)) if len(k) == 1 else "")')
+          # Both values come from a fixed list in contribution_guard.py, never from the issue's own text.
+          read_form='import json, os, sys; from pipeline.contribution_guard import form_kind; kind, add = form_kind(json.loads(os.environ["LABELS"]), os.environ["BODY"]); print(kind if sys.argv[1] == "kind" else "\n".join(add))'
+          kind=$(python3 -c "$read_form" kind)
+          add=$(python3 -c "$read_form" labels)
+          for label in $add; do
+            gh label create "$label" --repo "$REPO" 2> /dev/null || true   # a label that isn't there yet can't be added
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label "$label"
+          done
           if [ -z "$kind" ]; then echo "not a contribution form"; exit 0; fi
           printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
           python3 pipeline/contribute.py check --kind "$kind" --body "$RUNNER_TEMP/body.md" --issue "$NUMBER" --author "$AUTHOR" > "$RUNNER_TEMP/out.json"

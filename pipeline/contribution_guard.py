@@ -1,13 +1,33 @@
-"""Fail closed on stale approval events. No network or registry writes here."""
+"""Which kind a suggestion is, and failing closed on stale approval events. No network or registry writes here."""
 import json
+import re
 import sys
 from pathlib import Path
 
 KINDS = frozenset(("correction", "resource", "mcq-explanation", "recall"))
 
 
+# The site's posts are ordinary issues, which a student can't label, so their first line says which kind they are
+# (contributionPost in src/lib/contribute.ts). Only the first line counts: anything further down is the student's text.
+FORM_RE = re.compile(r"\s*<!-- arsenal-form: ([a-z-]+) -->")
+
+
 class StaleApproval(ValueError):
     pass
+
+
+def form_kind(labels, body):
+    """(kind to check, labels to add) for a new or edited issue. The kind is "" when there's nothing to check:
+    feedback goes straight to the maintainers, and other issues aren't ours. Labels already there win."""
+    labels = set(labels)
+    if labels & (KINDS | {"contribution", "feedback"}):
+        kinds = labels & KINDS
+        return (next(iter(kinds)) if "contribution" in labels and len(kinds) == 1 else ""), []
+    m = FORM_RE.match(body or "")
+    kind = m.group(1) if m else ""
+    if kind == "feedback":
+        return "", ["feedback"]
+    return (kind, ["contribution", kind]) if kind in KINDS else ("", [])
 
 
 def issue_kind(issue):

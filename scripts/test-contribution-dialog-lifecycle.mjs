@@ -1,11 +1,11 @@
-/* Exercise the actual dialog scripts with built HTML and a simulated upstream page lifecycle.
+/* Exercise the actual contribution form's script with built HTML and a simulated upstream page lifecycle.
    No network, external navigation, account, Turnstile or repository writes are used. */
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import ts from 'typescript';
-import { SITE, REPO, fixUrl, isContributionProduction } from '../src/lib/contribute.ts';
-import { makeCorrectionDraft, normalizeCorrectionContext } from '../src/lib/correctionDraft.ts';
+import { SITE, CONTRIBUTIONS, contributionPost, isContributionProduction, readSuggestUrl, subjectOfPaper } from '../src/lib/contribute.ts';
+import { makeCorrectionDraft } from '../src/lib/correctionDraft.ts';
 import { makeSuggestionDraft } from '../src/lib/suggestionDraft.ts';
 import { createContributionMotion } from '../src/lib/contributionMotion.ts';
 const origin = process.argv[2] || 'https://preview.example';
@@ -31,26 +31,28 @@ w.HTMLDialogElement.prototype.close = function () {
 const inits = [];
 let ctrl = new w.AbortController();
 const onPage = (_url, init) => { inits.push(init); init(ctrl.signal); };
-const deps = { SITE, REPO, fixUrl, isContributionProduction, makeCorrectionDraft, normalizeCorrectionContext,
+const deps = { SITE, contributionPost, isContributionProduction, readSuggestUrl, subjectOfPaper, makeCorrectionDraft,
   makeSuggestionDraft, createContributionMotion, onPage };
-for (const kind of ['Correction', 'Suggestion']) {
-  const component = await read('src/components/papers/' + kind + 'Dialog.astro');
-  const script = component.split('<script>')[1].split('</script>')[0]
-    .replace(/^\s*import .*?;\s*$/gm, '').replace(/import\.meta\.url/g, JSON.stringify('/' + kind))
-    ;
-  const { outputText } = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } });
-  new w.Function(...Object.keys(deps), outputText)(...Object.values(deps));
-}
+const component = await read('src/components/contribute/ContributionDialog.astro');
+const script = component.split('<script>')[1].split('</script>')[0]
+  .replace(/^\s*import .*?;\s*$/gm, '').replace(/import\.meta\.url/g, JSON.stringify('/contribution'));
+const { outputText } = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } });
+new w.Function(...Object.keys(deps), outputText)(...Object.values(deps));
 
-const correction = () => doc.querySelector('#correction-dialog');
-const suggestion = () => doc.querySelector('#suggestion-dialog');
+const form = () => doc.querySelector('#contribution-dialog');
 function click(a) {
   assert.ok(a, 'context link exists');
   const event = new w.MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
   a.dispatchEvent(event);
   assert.ok(event.defaultPrevented, 'ordinary click intercepted');
 }
-function card(form) { return doc.querySelector('.contrib-card[href*="template=' + form + '.yml"]'); }
+function card(kind) { return doc.querySelector('.contrib-card[href*="do=' + kind + '"]'); }
+const picked = (dialog) => dialog.querySelector('[data-kinds] input:checked').value;
+function pick(dialog, kind) {
+  const radio = dialog.querySelector('[data-kinds] input[value="' + kind + '"]');
+  radio.checked = true;
+  radio.dispatchEvent(new w.Event('change', { bubbles: true }));
+}
 function field(dialog, name, value) {
   const f = dialog.querySelector('[data-kind]:not([disabled]) [name="' + name + '"]') ??
     dialog.querySelector('[name="' + name + '"]');
@@ -58,52 +60,76 @@ function field(dialog, name, value) {
   if (f.type === 'checkbox') f.checked = value; else f.value = value;
   f.dispatchEvent(new w.Event('input', { bubbles: true }));
 }
-async function draft(dialog, kind) {
+function draft(dialog) {
   const form = dialog.querySelector('form');
   form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
   assert.equal(dialog.querySelector('[data-result]').hidden, false, dialog.querySelector('[data-status]').textContent);
-  assert.ok(dialog.querySelector('[data-draft]').value.length > 0);
+  assert.equal(dialog.querySelector('form').hidden, true);
+  assert.ok(dialog.querySelectorAll('[data-draft] dt').length > 0);
   const proceed = dialog.querySelector('[data-continue]');
   assert.equal(proceed.hidden, !production);
   assert.equal(proceed.hasAttribute('href'), production);
-  if (production) assert.equal(new URL(proceed.href).origin, 'https://github.com');
+  if (production) {
+    const url = new URL(proceed.href);
+    assert.equal(url.origin, 'https://github.com');
+    assert.equal(url.searchParams.has('template'), false);
+    assert.ok(url.searchParams.get('body').startsWith('<!-- arsenal-form: ' + picked(dialog) + ' -->'));
+  }
   assert.equal(dialog.querySelector('[data-sandbox-submit]'), null);
 }
 function close(dialog) { dialog.querySelector('[data-close]').click(); assert.equal(dialog.open, false); }
 
 try {
-  click(card('correction'));
-  const firstCorrection = correction();
-  assert.ok(firstCorrection.open);
-  for (const [k,v] of Object.entries({paper:'WPH11_2020_01', freePart:'2', what:'Something else', details:'Synthetic correction for a draft only.'})) field(firstCorrection,k,v);
-  await draft(firstCorrection,'correction');
-  close(firstCorrection);
+  const first = form();
+  const answers = {
+    correction: {paper:'WPH11_2020_01', part:'2', what:'Something else', details:'Synthetic correction for a draft only.'},
+    'mcq-explanation': {paper:'WPH11_2020_01',part:'2',right:'Synthetic explanation for regression tests.',wrong_A:'Synthetic incorrect option explanation.',checks:true},
+    resource: {subject:'Physics',points:'1.1',url:'https://example.org/notes',title:'Synthetic resource',type:'Notes or revision sheet',creator:'Example',why:'A synthetic description for testing.',checks:true},
+    recall: {resource:'r12',checks:true},
+    feedback: {kind:'An idea',details:'Synthetic feedback to exercise local draft review.'},
+  };
+  for (const { kind, label } of CONTRIBUTIONS) {
+    const trigger = card(kind);
+    click(trigger);
+    assert.ok(first.open);
+    assert.equal(picked(first), kind);
+    assert.equal(first.querySelector('[data-dialog-title]').textContent, label);
+    assert.equal(trigger.querySelector('b').textContent, label, 'the card and the form use the same words');
+    for (const [k,v] of Object.entries(answers[kind])) field(first,k,v);
+    if (kind === 'recall') {
+      first.querySelector('[data-question-text]').value='Synthetic question for regression tests?';
+      first.querySelector('[data-answer]').value='Synthetic answer';
+    }
+    draft(first);
+    first.querySelector('[data-edit]').click();
+    assert.equal(first.querySelector('form').hidden, false);
+    draft(first);
+    close(first);
+    assert.equal(doc.activeElement, trigger);
+  }
 
-  click(card('resource'));
-  const firstSuggestion = suggestion();
-  assert.ok(firstSuggestion.open);
-  for (const [k,v] of Object.entries({subject:'Physics',points:'1.1',url:'https://example.org/notes',title:'Synthetic resource',type:'Notes or revision sheet',creator:'Example',why:'A synthetic description for testing.',checks:true})) field(firstSuggestion,k,v);
-  await draft(firstSuggestion,'resource'); close(firstSuggestion);
-
-  click(card('mcq-explanation'));
-  for (const [k,v] of Object.entries({paper:'WPH11_2020_01',part:'2',right:'Synthetic explanation for regression tests.',wrong_A:'Synthetic incorrect option explanation.',checks:true})) field(firstSuggestion,k,v);
-  await draft(firstSuggestion,'mcq-explanation'); close(firstSuggestion);
-
-  click(card('recall'));
-  field(firstSuggestion,'resource','r12');
-  firstSuggestion.querySelector('[data-question-text]').value='Synthetic question for regression tests?';
-  firstSuggestion.querySelector('[data-answer]').value='Synthetic answer';
-  field(firstSuggestion,'checks',true);
-  await draft(firstSuggestion,'recall'); close(firstSuggestion);
-
-  click(card('feedback'));
-  field(firstSuggestion,'kind','An idea');
-  field(firstSuggestion,'details','Synthetic feedback to exercise local draft review.');
-  await draft(firstSuggestion,'feedback');
+  // Switching keeps what was typed and what the button knew.
+  const paperLink = doc.createElement('a');
+  paperLink.href = '/contribute/?do=correction&paper=WPH11_2020_01&part=2';
+  paperLink.dataset.correctionParts = JSON.stringify([{label:'2',mcq:true}]);
+  paperLink.dataset.correctionQuestion = '2';
+  doc.body.append(paperLink);
+  click(paperLink);
+  assert.match(first.querySelector('[data-context]').textContent,/WPH11_2020_01 · Question 2/);
+  field(first,'details','Synthetic text that must survive a switch.');
+  pick(first,'mcq-explanation');
+  assert.equal(first.querySelector('[data-kind="mcq-explanation"] [name="paper"]').value,'WPH11_2020_01');
+  pick(first,'feedback');
+  assert.equal(first.querySelector('[data-credit]').hidden,true);
+  pick(first,'correction');
+  assert.equal(first.querySelector('[data-kind="correction"] [name="details"]').value,'Synthetic text that must survive a switch.');
+  field(first,'what','The MCQ answer is wrong'); field(first,'answer','B');
+  draft(first);
+  assert.match(first.querySelector('[data-post]').value,/### Paper\n\nWPH11_2020_01\n/);
 
   // Navigating away with an open modal must close it and remove old delegated listeners.
   ctrl.abort();
-  assert.equal(firstSuggestion.open,false);
+  assert.equal(first.open,false);
   function swap(html, pathname) {
     const parsed = new w.DOMParser().parseFromString(html,'text/html');
     doc.body.replaceWith(doc.adoptNode(parsed.body));
@@ -112,28 +138,35 @@ try {
     for (const init of inits) init(ctrl.signal);
   }
   swap(resourceHtml,'/next/physics/resources/');
-  const secondSuggestion = suggestion();
-  assert.ok(secondSuggestion && secondSuggestion !== firstSuggestion);
-  const link = [...doc.querySelectorAll('a[href*="template=resource.yml"]')].find(a=>new URL(a.href).searchParams.get('points'));
+  const second = form();
+  assert.ok(second && second !== first);
+  const link = [...doc.querySelectorAll('a[href*="do=resource"]')].find(a=>new URL(a.href).searchParams.get('points'));
   click(link);
-  assert.ok(secondSuggestion.open);
-  assert.equal(firstSuggestion.open,false);
-  assert.equal(secondSuggestion.querySelector('[data-kind="resource"] [name="subject"]').value,'Physics');
-  assert.equal(secondSuggestion.querySelector('[name="points"]').value,new URL(link.href).searchParams.get('points'));
+  assert.ok(second.open);
+  assert.equal(first.open,false);
+  assert.equal(second.querySelector('[data-kind="resource"] [name="subject"]').value,'Physics');
+  assert.equal(second.querySelector('[name="points"]').value,new URL(link.href).searchParams.get('points'));
   ctrl.abort();
-  assert.equal(secondSuggestion.open,false);
+  assert.equal(second.open,false);
 
   swap(guideHtml,'/next/contribute/');
   click(card('feedback'));
-  assert.ok(suggestion().open);
-  assert.equal(firstSuggestion.open,false);
-  assert.equal(secondSuggestion.open,false);
-  assert.equal(suggestion().querySelector('[name="page"]').value,SITE+'/next/contribute/');
-  close(suggestion());
+  assert.ok(form().open);
+  assert.equal(first.open,false);
+  assert.equal(second.open,false);
+  assert.equal(form().querySelector('[name="page"]').value,SITE+'/next/contribute/');
+  close(form());
   click(card('correction'));
-  assert.ok(correction().open);
-  assert.equal(firstCorrection.open,false);
+  assert.ok(form().open);
   ctrl.abort();
-  assert.equal(correction().open,false);
-  console.log('PASS: five drafts, production/preview handoff, abort cleanup and page swaps at '+origin);
+  assert.equal(form().open,false);
+
+  // A Suggest button opened in a new tab: the Contribute page opens the same form, filled in.
+  swap(guideHtml,'/next/contribute/?do=correction&paper=WPH11_2020_01&part=2');
+  assert.ok(form().open);
+  assert.equal(picked(form()),'correction');
+  assert.equal(form().querySelector('[data-kind="correction"] [name="paper"]').value,'WPH11_2020_01');
+  assert.equal(form().querySelector('[data-kind="correction"] input[name="part"]').value,'2');
+  ctrl.abort();
+  console.log('PASS: five drafts, switching, new-tab links, production/preview handoff, abort cleanup and page swaps at '+origin);
 } finally { ctrl.abort(); w.close(); }

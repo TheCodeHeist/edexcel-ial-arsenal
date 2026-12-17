@@ -2,7 +2,7 @@
 /* The redesigned single-topic page (flat shell), at the hidden /next/<subject>/topics/<topic>/ until it replaces
    /papers/<subject>/topics/<topic>/. Mirrors the redesigned past-paper page:
    - one calm header: back link to the unit's topics, unit/group eyebrow, short title, full spec statement, one
-     facts line (parts · marks · papers), one action row (Print as PDF, unit resources, and Suggest a resource when
+     facts line (parts · marks · papers), one action row (Print as PDF, unit resources, and Share a video or notes when
      no resources exist yet — avoiding an empty "Learn it" box above every question), and one quiet credit line;
    - one part at a time behind the same docked left-hand explorer window (TopicPartTree.svelte, remembering the same
      docked/hidden choice as the paper page) + previous/next pager + phone/tablet dropdown;
@@ -114,7 +114,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
       <a class="btn" href={`/next/${s.id}/resources/#${unit}`}>{unit} resources</a>
       {!hasResources && (
         <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it">
-          Suggest a resource <span aria-hidden="true">↗</span>
+          Share a video or notes
         </a>
       )}
     </div>
@@ -132,7 +132,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
       <div class="res-head">
         <h2 id="res-h">Learn it</h2>
         <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Suggest a resource
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Share a video or notes
         </a>
       </div>
       {resources.length > 0 && <ResourceList resources={resources} subject={s.id} />}
