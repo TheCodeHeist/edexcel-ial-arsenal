@@ -3,49 +3,22 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
-import { webcrypto } from 'node:crypto';
 import ts from 'typescript';
-import { SITE, REPO, fixUrl } from '../src/lib/contribute.ts';
+import { SITE, REPO, fixUrl, isContributionProduction } from '../src/lib/contribute.ts';
 import { makeCorrectionDraft, normalizeCorrectionContext } from '../src/lib/correctionDraft.ts';
 import { makeSuggestionDraft } from '../src/lib/suggestionDraft.ts';
 import { createContributionMotion } from '../src/lib/contributionMotion.ts';
-import { correctionPayload, suggestionPayload, SANDBOX_ORIGIN, SANDBOX_ENDPOINT } from '../src/lib/sandboxSubmission.mjs';
-import { mountSandboxSubmission } from '../src/lib/sandboxSubmissionUI.mjs';
-const sandboxEnabled = process.argv.includes('--sandbox');
-const sandboxOrigin = sandboxEnabled ? SANDBOX_ORIGIN : 'https://preview.example';
+const origin = process.argv[2] || 'https://preview.example';
+const production = isContributionProduction(origin);
 
 const read = p => readFile(new URL('../' + p, import.meta.url), 'utf8');
 const guideHtml = await read('dist/next/contribute/index.html');
 const resourceHtml = await read('dist/next/physics/resources/index.html');
 const dom = new JSDOM(guideHtml, {
-  url: sandboxOrigin + '/next/contribute/', runScripts: 'outside-only',
+  url: origin + '/next/contribute/', runScripts: 'outside-only',
 });
 const w = dom.window, doc = w.document;
-Object.defineProperty(w,'crypto',{value:webcrypto});
-const requests = [], challenges = [];
-let removals = 0;
-w.turnstile = {
-  render(_target, opts) { challenges.push(opts); return challenges.length; },
-  remove() { removals++; }
-};
-w.fetch = async (url, opts) => {
-  assert.ok(sandboxEnabled, 'disabled preview must never send');
-  assert.equal(opts.method, 'POST');
-  assert.equal(opts.credentials, 'omit');
-  assert.equal(opts.redirect, 'error');
-  assert.ok(url.startsWith(SANDBOX_ENDPOINT + '/submit/'));
-  const kind = url.split('/').at(-1);
-  const receipt = opts.headers['X-Submission-ID'];
-  requests.push({kind, payload:JSON.parse(opts.body),receipt});
-  return {status:201,json:async()=>({ok:true,submitted:true,mode:'sandbox',state:'received',issue:requests.length,receipt})};
-};
-async function until(test, description) {
-  for(let n=0;n<100;n++){
-    if(test())return;
-    await new Promise(resolve=>setTimeout(resolve,5));
-  }
-  assert.fail(description);
-}
+w.fetch = async () => { throw new Error('Draft must not send requests'); };
 w.matchMedia = () => ({ matches: false });
 w.HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', ''); };
 w.HTMLDialogElement.prototype.close = function () {
@@ -55,13 +28,13 @@ w.HTMLDialogElement.prototype.close = function () {
 const inits = [];
 let ctrl = new w.AbortController();
 const onPage = (_url, init) => { inits.push(init); init(ctrl.signal); };
-const deps = { SITE, REPO, fixUrl, makeCorrectionDraft, normalizeCorrectionContext,
-  makeSuggestionDraft, createContributionMotion, correctionPayload, suggestionPayload, mountSandboxSubmission, onPage };
+const deps = { SITE, REPO, fixUrl, isContributionProduction, makeCorrectionDraft, normalizeCorrectionContext,
+  makeSuggestionDraft, createContributionMotion, onPage };
 for (const kind of ['Correction', 'Suggestion']) {
   const component = await read('src/components/papers/' + kind + 'Dialog.astro');
   const script = component.match(/<script>\s*([\s\S]*?)<\/script>/)[1]
     .replace(/^\s*import .*?;\s*$/gm, '').replace(/import\.meta\.url/g, JSON.stringify('/' + kind))
-    .replace(/import\.meta\.env\.PUBLIC_CONTRIBUTION_SANDBOX/g, JSON.stringify(String(sandboxEnabled)));
+    ;
   const { outputText } = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } });
   new w.Function(...Object.keys(deps), outputText)(...Object.values(deps));
 }
@@ -87,35 +60,11 @@ async function draft(dialog, kind) {
   form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
   assert.equal(dialog.querySelector('[data-result]').hidden, false, dialog.querySelector('[data-status]').textContent);
   assert.ok(dialog.querySelector('[data-draft]').value.length > 0);
-  assert.ok(dialog.querySelector('[data-continue]').hidden, 'preview cannot send through enhanced UI');
-  assert.ok(!dialog.querySelector('[data-continue]').hasAttribute('href'));
-  const box = dialog.querySelector('[data-sandbox-submit]');
-  if (!sandboxEnabled) {
-    assert.equal(box.hidden, true);
-    assert.equal(box.querySelector('[data-sandbox-start]').disabled,true);
-    assert.equal(box.querySelector('[data-sandbox-send]').disabled,true);
-    assert.equal(challenges.length,0);
-    assert.equal(requests.length,0);
-    return;
-  }
-  const start=box.querySelector('[data-sandbox-start]'), send=box.querySelector('[data-sandbox-send]');
-  const before=requests.length, widgetCount=challenges.length;
-  await until(()=>!box.hidden&&!start.disabled,'sandbox receipt prepared');
-  assert.equal(send.disabled,true);
-  assert.equal(requests.length,before,'review must not send');
-  assert.equal(challenges.length,widgetCount,'review must not load challenge');
-  start.click();
-  await until(()=>challenges.length>widgetCount,'challenge mounted after explicit click');
-  assert.equal(challenges.at(-1).action,kind);
-  challenges.at(-1).callback('synthetic-challenge-proof');
-  assert.equal(send.disabled,false);
-  assert.equal(requests.length,before,'challenge must not send');
-  send.click();
-  await until(()=>box.querySelector('[data-sandbox-status]').textContent.includes('Received in private sandbox'),'receipt confirmed');
-  assert.equal(requests.length,before+1);
-  assert.equal(requests.at(-1).kind,kind);
-  assert.ok(!JSON.stringify([...Array(w.localStorage.length)].map((_,i)=>w.localStorage.getItem(w.localStorage.key(i)))).includes('synthetic-challenge-proof'));
-  assert.ok(!JSON.stringify([...Array(w.localStorage.length)].map((_,i)=>w.localStorage.getItem(w.localStorage.key(i)))).includes('Synthetic'));
+  const proceed = dialog.querySelector('[data-continue]');
+  assert.equal(proceed.hidden, !production);
+  assert.equal(proceed.hasAttribute('href'), production);
+  if (production) assert.equal(new URL(proceed.href).origin, 'https://github.com');
+  assert.equal(dialog.querySelector('[data-sandbox-submit]'), null);
 }
 function close(dialog) { dialog.querySelector('[data-close]').click(); assert.equal(dialog.open, false); }
 
@@ -183,34 +132,5 @@ try {
   assert.equal(firstCorrection.open,false);
   ctrl.abort();
   assert.equal(correction().open,false);
-  if (sandboxEnabled) {
-    assert.deepEqual(requests.map(r=>r.kind),['correction','resource','mcq-explanation','recall','feedback']);
-    assert.equal(requests[0].payload.paper,'WPH11_2020_01');
-    assert.equal(requests[1].payload.url,'https://example.org/notes');
-    assert.equal(requests[3].payload.questions[0].kind,'card');
-    assert.ok(!Object.hasOwn(requests[4].payload,'credit'));
-    assert.equal(new Set(requests.map(r=>r.receipt)).size,5);
-    assert.ok(removals>=5);
-    // Navigation invalidates an active widget: a late token after abort cannot send.
-    swap(guideHtml,'/next/contribute/');
-    click(card('feedback'));
-    const dlg=suggestion();
-    field(dlg,'kind','An idea');
-    field(dlg,'details','A different synthetic draft to check page abort.');
-    dlg.querySelector('form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
-    const box=dlg.querySelector('[data-sandbox-submit]'),start=box.querySelector('[data-sandbox-start]');
-    await until(()=>!box.hidden&&!start.disabled,'receipt prepared for abort test');
-    const previous=challenges.length;
-    start.click();
-    await until(()=>challenges.length>previous,'active widget');
-    const late=challenges.at(-1);
-    ctrl.abort();
-    late.callback('late-token');
-    assert.equal(box.hidden,true);
-    assert.equal(box.querySelector('[data-sandbox-send]').disabled,true);
-    assert.equal(requests.length,5);
-    console.log('PASS: five mocked private submissions, explicit challenge/send, receipts and late-token rejection after page abort');
-  } else {
-    console.log('PASS: five preview drafts, zero challenge/send calls, abort cleanup, two page swaps and contextual links');
-  }
+  console.log('PASS: five drafts, production/preview handoff, abort cleanup and page swaps at '+origin);
 } finally { ctrl.abort(); w.close(); }
