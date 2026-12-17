@@ -19,3 +19,6 @@ for (const [paper,part,ok] of contexts) {
 }
 assert.deepEqual(normalizeCorrectionContext(' wch14_2025_10_a ','12(B)(I)'),{paper:'WCH14_2025_10_A',part:'12(b)(i)',question:12});
 console.log('21 correction draft checks passed');
+
+assert.doesNotThrow(() => makeCorrectionDraft(base, {...data, credit:'The name below', name:'x'.repeat(40)}));
+assert.throws(() => makeCorrectionDraft(base, {...data, credit:'The name below', name:'x'.repeat(41)}));

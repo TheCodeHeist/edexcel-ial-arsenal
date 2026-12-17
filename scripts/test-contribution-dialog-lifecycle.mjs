@@ -9,7 +9,10 @@ import { makeCorrectionDraft, normalizeCorrectionContext } from '../src/lib/corr
 import { makeSuggestionDraft } from '../src/lib/suggestionDraft.ts';
 import { createContributionMotion } from '../src/lib/contributionMotion.ts';
 const origin = process.argv[2] || 'https://preview.example';
-const production = isContributionProduction(origin);
+const production = origin === SITE || origin === 'https://edexcel-ial-arsenal.vercel.app';
+assert.equal(isContributionProduction(origin), production);
+assert.equal(isContributionProduction('https://edexcel-ial-arsenal.vercel.app.example.org'), false);
+assert.equal(isContributionProduction('http://edexcel-ial-arsenal.vercel.app'), false);
 
 const read = p => readFile(new URL('../' + p, import.meta.url), 'utf8');
 const guideHtml = await read('dist/next/contribute/index.html');

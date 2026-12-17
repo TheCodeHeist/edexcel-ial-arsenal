@@ -79,7 +79,7 @@ const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r),
       f.src = pdf.dataset.pdf!;
       f.title = pdf.dataset.title ?? 'PDF';
       f.referrerPolicy = 'no-referrer';
-      // Arbitrary PDF hosts may change content; deny scripts, popups and top navigation.
+      // Direct PDF frames omit sandbox for Chromium's native viewer; hosts may change content.
       // The fixed Drive viewer requires scripts and its own origin to function.
       if (box.classList.contains('drive')) f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
       f.loading = 'lazy';
