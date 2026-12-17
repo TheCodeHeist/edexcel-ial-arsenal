@@ -5,6 +5,8 @@
      The link holds the query, so a search can be shared or bookmarked. */
   import { onMount, tick } from 'svelte';
   import Seg from '../ui/Seg.svelte';
+  import OwnAI from '../kernel/OwnAI.svelte';
+  import type { OwnPaper, PackItem } from '../../lib/kernel/ownAi';
   import { thousands } from '../../lib/fmt';
   import ArticlePanel from './ArticlePanel.svelte';
   import ExplorerHead from './ExplorerHead.svelte';
@@ -444,6 +446,33 @@
     }
   }
 
+  /* ---- the same questions, for the student's own AI (OwnAI.svelte) ---- */
+  async function packItems(): Promise<PackItem[]> {
+    const b = bank!, out: PackItem[] = [];
+    const list = pdfScope === 'page' ? hits.slice((page - 1) * per, page * per) : hits;
+    const words = await loadText().catch(() => undefined);   // only helps apps that can't see the pictures
+    // far more than a pack can hold; it stops at what fits and says how many that was
+    for (const hit of list.slice(0, PDF_MAX)) {
+      const q = b.questions[hit.qi], paper = b.papers[q.p];
+      const mq = (await pool(paper.unit)).get(`${paper.id}#${q.n}`);
+      if (!mq) continue;
+      const m = asMock(hit, mq), url = (c: MockCrop) => `${CROPS_BASE}/${c.src}`;
+      const keys = m.parts.filter((x) => x.kind === 'mcq' && x.answer).map((x) => `${x.label}: ${x.answer}`).join(', ');
+      out.push({
+        name: `${m.source} · ${m.label ?? `Q${m.number}`}`, marks: m.marks, note: m.note, noMs: m.noMs, ...(keys ? { answer: keys } : {}),
+        qp: [...new Set([...(m.article ?? []), ...m.stem, ...m.parts.flatMap((x) => [...(x.intro ?? []), ...x.qp])].map(url))],
+        ms: [...new Set([...m.parts.flatMap((x) => x.ms), ...(m.msNotes ?? [])].map(url))],
+        text: (ranMode === 'parts' ? hit.parts.slice(0, 1) : q.parts.map((_, i) => i)).map((i) => `${q.parts[i].l} ${words?.[hit.qi]?.[i] ?? ''}`).join(' ').replace(/\s+/g, ' ').trim(),
+      });
+    }
+    return out;
+  }
+  const ownSet = (): OwnPaper => ({
+    id: `${subject}_question_bank${pdfScope === 'page' ? `_page${page}` : ''}`, title: `${subjectName} question bank`, unitTitle: ran ? `questions matching ${ran}` : 'every question',
+    href: location.pathname + location.search, text: '', ms: true, set: { one: ranMode === 'parts' ? 'part' : 'question', items: packItems, of: pdfScope === 'page' ? undefined : hits.length },
+    credit: 'Collected and shared for free by PaperLords (https://www.paperlords.org/ial) and Physics & Maths Tutor (https://www.physicsandmathstutor.com/).',
+  });
+
   /* ---- copy link ---- */
   let copied = $state(false);
   async function copyLink() {
@@ -876,6 +905,7 @@
           <Seg label="PDF of" bind:value={pdfScope} options={[['all', hits.length > PDF_MAX ? `First ${PDF_MAX}` : `All ${hits.length}`], ['page', 'This page']]} />
           <button type="button" class="btn primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Questions (PDF)</button>
           <button type="button" class="btn" disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</button>
+          {#key hits}{#key `${pdfScope}${page}`}<OwnAI paper={ownSet()} />{/key}{/key}
           <button type="button" class="btn" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
           {#if pdfBusy}<span class="busy" aria-live="polite">{pdfBusy}</span>{/if}
         </div>

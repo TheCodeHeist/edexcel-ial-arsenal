@@ -109,7 +109,7 @@ It's in beta, so it can get things wrong. Check its working against the mark sch
 - **Seven colour themes** (Catppuccin, Tokyo Night, Nord, Rosé Pine, Gruvbox, Everforest and our own grayscale **Monochrome**), each with light and dark modes. Pick one once and every tool follows it.
 - **A formula and data booklet** one keypress away (Alt+B): Physics equations, Chemistry data, the periodic table, and the full IAL Maths formula book with its statistical tables (normal, binomial, Poisson, χ², correlation).
 - **A control centre** (Ctrl+K or ⌘K): one box that finds any lab, paper or topic, changes any setting ("dark", "bigger text"), runs commands ("mock p1 45 min", "timer 25", "wph11 jan 2019 q3"), answers sums, unit conversions and molar masses, and passes anything else to Kernel.
-- **Study packs for your own AI**: "Use in your own AI" on any paper makes one PDF of its questions and official mark schemes to attach in Claude, ChatGPT or Gemini, and gives you instructions that set the app up as a tutor.
+- **Study packs for your own AI**: "Use in your own AI" on any paper, topic or question bank search makes one PDF of the questions and official mark schemes to attach in Claude, ChatGPT or Gemini, and gives you instructions that set the app up as a tutor.
 - **Works offline.** Install it as an app (it's a PWA), and the pages you've visited keep working with no signal.
 - **Revision progress** across every lab, with a backup file you can export and import to move it to another device.
 - **Performance settings** for older phones and laptops: a flat UI mode, 3D quality, bloom and frame-rate controls, and auto-tuning that picks sensible defaults for your device.

@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* "Use in your own AI" on a paper page: takes the whole paper to the student's own Claude, ChatGPT or Gemini. This is
+  /* "Use in your own AI" on a paper, a topic or the question bank: takes those questions to the student's own Claude, ChatGPT or Gemini. This is
      only the button and the card's frame; what's in the card (OwnAICard.svelte) and the PDF maker (ownAi.ts) load when
      it's first pointed at or opened, so a page nobody uses it on pays nothing for it.
 
@@ -46,7 +46,7 @@
 
 <div class="own-ai">
   <button type="button" class="btn" bind:this={btn} popovertarget="own-card" aria-expanded={open} aria-haspopup="dialog" onpointerenter={() => void load()} onclick={toggle}>Use in your own AI</button>
-  <div class="kx-else-card own-card" class:on={open} id="own-card" bind:this={box} popover="auto" role="dialog" aria-label="Use this paper in Claude, ChatGPT or Gemini"
+  <div class="kx-else-card own-card" class:on={open} id="own-card" bind:this={box} popover="auto" role="dialog" aria-label="Use {paper.set ? 'these questions' : 'this paper'} in Claude, ChatGPT or Gemini"
     ontoggle={(e) => { open = e.newState === 'open'; }}>
     {#if Card}<Card {paper} {close} />
     {:else}<p class="kx-cc-msg" role="status">{failed ? 'This couldn’t load. Check your connection and try again.' : 'Getting ready…'}</p>{/if}

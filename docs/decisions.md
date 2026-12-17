@@ -156,7 +156,8 @@ usually after the alternative was tried. Add a short entry when you make a new d
   followed by its own mark scheme, not all the questions and then all the answers, because an app may hand the AI only
   a few pages. Several ChatGPT plans read only a PDF's words (OpenAI's help pages), so each question's text lies
   invisibly behind its picture, and the prompt asks the AI to say if it can't see the pictures. If one picture won't load,
-  no PDF is made: the AI would guess at the gap. "About me" goes into the tutor instructions only if the student ticks it.
+  no PDF is made: the AI would guess at the gap. Topics and searches work the same way and stop at about 90 pages,
+  because Claude reads a PDF's pictures only up to 100; the pack and the page both say how many questions fitted. "About me" goes into the tutor instructions only if the student ticks it.
 
 ## Past papers
 
