@@ -150,6 +150,13 @@ usually after the alternative was tried. Add a short entry when you make a new d
   `/llms.txt` links to a subject, then a unit, then one paper (about 15 KB), each by full address. The pages say
   that the text is machine-read and that written mark scheme answers aren't in it, so the AI asks or opens the PDF
   instead of guessing. It is on WPH11 only until the real apps have been tried.
+  Gemini opened a paper's page from its own address but not by following links (owner, 2026-12-17), so prompts always
+  carry the paper's address, never a trail to it.
+- **A whole paper goes to an outside AI as one PDF, made in the browser** (`src/lib/kernel/ownAi.ts`). Each question is
+  followed by its own mark scheme, not all the questions and then all the answers, because an app may hand the AI only
+  a few pages. Several ChatGPT plans read only a PDF's words (OpenAI's help pages), so each question's text lies
+  invisibly behind its picture, and the prompt asks the AI to say if it can't see the pictures. If one picture won't load,
+  no PDF is made: the AI would guess at the gap. "About me" goes into the tutor instructions only if the student ticks it.
 
 ## Past papers
 

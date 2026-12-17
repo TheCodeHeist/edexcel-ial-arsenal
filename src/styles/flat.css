@@ -995,6 +995,8 @@
 :root[data-surface="phone"] .flat .qcard:has(img.crop[width]) .qhead::after{content:"Tap the question to enlarge it";flex-basis:100%;font-size:12px;color:var(--muted)}
 :root[data-surface="phone"] .flat .pq-acts .btn{justify-content:center;width:100%}
 :root[data-surface="phone"] .flat .pq-acts>a.btn{min-height:36px;font-size:12.5px}
+:root[data-surface="phone"] .flat .pq-acts .own-ai{grid-column:1/-1}
+:root[data-surface="phone"] .flat .pq-acts .own-ai>.btn{min-height:36px;font-size:12.5px}
 :root[data-surface="phone"] .flat .pq-acts.tp-acts{display:flex;flex-wrap:wrap}
 :root[data-surface="phone"] .flat .pq-acts.tp-acts .btn{width:auto;flex:1 1 auto}
 /* the question's name over its marks, so neither is cut short */
