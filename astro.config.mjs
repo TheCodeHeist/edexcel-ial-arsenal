@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
+import { sandboxBuildEnabled } from './src/lib/sandboxBuild.mjs';
+const sandboxEnabled = sandboxBuildEnabled(process.env);
 
 
 // Static site: every page is pre-rendered at build time into dist/.
@@ -8,6 +10,7 @@ import svelte from '@astrojs/svelte';
 export default defineConfig({
   site: 'https://ial-arsenal.thecodeheist.is-a.dev',
   integrations: [svelte()],
+  vite: { define: { 'import.meta.env.PUBLIC_CONTRIBUTION_SANDBOX': JSON.stringify(sandboxEnabled ? 'true' : 'false') } },
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   /* Content Security Policy, written into each page as a <meta> tag. Its job is to stop a script that slipped into
@@ -33,6 +36,7 @@ export default defineConfig({
       scriptDirective: {
         resources: [
           "'self'",
+          ...(sandboxEnabled ? ['https://challenges.cloudflare.com'] : []),
           // wasm: on-device voice typing runs Whisper in WebAssembly
           "'wasm-unsafe-eval'",
           'https://js.puter.com', // Kernel's default AI provider (ai.ts)

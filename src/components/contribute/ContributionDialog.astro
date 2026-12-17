@@ -98,6 +98,13 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
       <button type="button" class="btn" data-copy>Copy it</button>
       <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
     </div>
+    <div data-sandbox-submit hidden>
+      <p class="correction-note">Private test queue. Nothing is published.</p>
+      <button type="button" class="btn" data-sandbox-start disabled>Verify security challenge</button>
+      <div data-sandbox-challenge></div>
+      <button type="button" class="btn primary" data-sandbox-send hidden disabled>Send test contribution</button>
+      <p class="correction-note" role="status" data-sandbox-status></p>
+    </div>
   </section>
   </div>
   <template data-question-template>
@@ -145,6 +152,8 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
   import { makeCorrectionDraft } from '../../lib/correctionDraft';
   import { makeSuggestionDraft, type RecallQuestion } from '../../lib/suggestionDraft';
   import { createContributionMotion } from '../../lib/contributionMotion';
+  import { SANDBOX_CONFIG, correctionPayload, suggestionPayload } from '../../lib/sandboxSubmission.mjs';
+  import { mountSandboxSubmission } from '../../lib/sandboxSubmissionUI.mjs';
   import { onPage } from '../../lib/softnav';
   onPage(import.meta.url, (signal) => {
     const dialog = document.querySelector<HTMLDialogElement>('#contribution-dialog');
@@ -213,6 +222,7 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
     const copy = dialog.querySelector<HTMLButtonElement>('[data-copy]')!;
     const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
     const preview = !isContributionProduction(location.origin);
+    const sandbox = mountSandboxSubmission(dialog, preview && import.meta.env.PUBLIC_CONTRIBUTION_SANDBOX === 'true', signal, SANDBOX_CONFIG);
 
     // "Fix a mistake" asks for the paper and question, unless it was opened from a question, which knows its parts.
     const fix = groups.find(group => group.dataset.kind === 'correction')!;
@@ -270,7 +280,10 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
 
     function open(to: ContributionKind, context: Record<string, string>, from: HTMLElement) {
       trigger = from;
+      sandbox.reset();
       form.reset();
+      const githubCredit = [...credit.options].find(option => option.value === 'My GitHub username');
+      if (githubCredit) githubCredit.disabled = sandbox.allowed;
       recallList.replaceChildren();
       addQuestion();
       let parts: { label: string; mcq: boolean }[] = [];
@@ -295,7 +308,7 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
       const where = within<HTMLElement>('[data-context]');
       where.hidden = !fromQuestion;
       where.textContent = known.paper + ' · Question ' + (from.dataset.correctionQuestion || known.part);
-      dialog!.querySelector<HTMLElement>('[data-mode]')!.textContent = preview
+      dialog!.querySelector<HTMLElement>('[data-mode]')!.textContent = sandbox.allowed ? 'Private sandbox: review and verify before sending. Nothing is published.' : preview
         ? 'This is a test copy of the site: you can try the form, but nothing can be sent from here.'
         : "You'll need a free GitHub account to post it. Posts are public, so leave out personal information. A maintainer checks everything before it goes on the site.";
       step(0);
@@ -318,6 +331,7 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
     form.addEventListener('change', update);
     form.addEventListener('submit', event => {
       event.preventDefault();
+      sandbox.reset();
       try {
         const fields = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,String(value)]));
         const given = kind === 'resource' ? fields.url : kind === 'recall' && !/^r\d+$/i.test(fields.resource || '') ? fields.resource : kind === 'feedback' ? fields.page : '';
@@ -326,10 +340,11 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
           try { link = new URL(given.trim()); } catch { throw new Error('Enter the full link, starting with https://'); }
           if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Use a public http(s) link without a username or password in it.');
         }
-        const draft = kind === 'correction'
-          ? makeCorrectionDraft({ paper: fromQuestion ? within<HTMLInputElement>('[name="paper"]').value : fields.paper, part: fields.part, what: fields.what,
-              answer: fields.answer || '', topics: fields.topics || '', details: fields.details, credit: fields.credit, name: fields.name || '' })
-          : makeSuggestionDraft(kind, fields, kind === 'recall' ? readQuestions() : []);
+        const correction = { paper: fromQuestion ? within<HTMLInputElement>('[name="paper"]').value : fields.paper, part: fields.part, what: fields.what,
+              answer: fields.answer || '', topics: fields.topics || '', details: fields.details, credit: fields.credit, name: fields.name || '' };
+        const questions = kind === 'recall' ? readQuestions() : [];
+        const draft = kind === 'correction' ? makeCorrectionDraft(correction) : makeSuggestionDraft(kind, fields, questions);
+        const payload = sandbox.allowed ? (kind === 'correction' ? correctionPayload(correction.paper, correction) : suggestionPayload(kind, fields, questions)) : null;
         post = contributionPost(kind, draft);
         review.replaceChildren(...draft.fields.filter(([label, value]) => value && label !== 'Checks').map(([label, value]) => {
           const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -348,13 +363,14 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
           : post.long ? 'This one is too long to carry over for you. Press Copy it first.'
           : 'GitHub opens with all of this already written. Sign in if it asks, then press the green Create button. Nothing is sent until you do.';
         step(1);
+        if (payload) { next.textContent = 'Review your draft before sending to the private test queue.'; void sandbox.prepare(kind, payload); }
         dialog.querySelector('.correction-body')!.scrollTop = 0;
         dialog.querySelector<HTMLElement>('[data-check]')!.focus({ preventScroll: true });
       } catch(error) {
         status.textContent = error instanceof Error ? error.message : 'Check your answers.';
       }
     });
-    dialog.querySelector('[data-edit]')!.addEventListener('click', () => { step(0); firstField()?.focus(); });
+    dialog.querySelector('[data-edit]')!.addEventListener('click', () => { sandbox.reset(); step(0); firstField()?.focus(); });
     copy.addEventListener('click', async () => {
       let copied = true;
       try { await navigator.clipboard.writeText(postText.value); }

@@ -20,7 +20,7 @@ export const SITE_KEY=configured?.siteKey||'';
 export const SANDBOX_CONFIG=configured;
 const kinds=['correction','resource','mcq-explanation','recall','feedback'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-export function sandboxAllowed(enabled,origin,config=configured){return enabled===true&&!!config&&origin===config.origin;}
+export function sandboxAllowed(enabled,origin,config=configured){return enabled===true&&!!config&&origin===config.origin&&!['https://ial-arsenal.thecodeheist.is-a.dev','https://edexcel-ial-arsenal.vercel.app'].includes(origin);}
 export function correctionPayload(paper,input){
   if(input.credit==='My GitHub username')throw Error('Choose anonymous or named credit for account-free submission.');
   const name=input.credit==='The name below'?input.name.trim():'';
