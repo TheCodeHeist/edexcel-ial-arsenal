@@ -39,7 +39,7 @@ import '../../styles/contribution-dialog.css';
       <select name="credit"><option>Don't credit me</option><option>The name below</option><option>My GitHub username</option></select>
     </label>
     <label data-name-field hidden>Name to show
-      <input name="name" maxlength="60" placeholder="A first name or nickname" disabled />
+      <input name="name" maxlength="40" placeholder="A first name or nickname" disabled />
     </label>
     <p class="correction-note" data-mode></p>
     <button class="btn primary correction-primary" type="submit">Review draft</button>
@@ -65,7 +65,7 @@ import '../../styles/contribution-dialog.css';
 </dialog>
 
 <script>
-  import { SITE, fixUrl } from '../../lib/contribute';
+  import { isContributionProduction, fixUrl } from '../../lib/contribute';
   import { makeCorrectionDraft, normalizeCorrectionContext } from '../../lib/correctionDraft';
   import { createContributionMotion } from '../../lib/contributionMotion';
   import { correctionPayload } from '../../lib/sandboxSubmission.mjs';
@@ -92,7 +92,7 @@ import '../../styles/contribution-dialog.css';
     const next = dialog.querySelector<HTMLElement>('[data-next]')!;
     const status = dialog.querySelector<HTMLElement>('[data-status]')!;
     const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
-    const preview = location.origin !== new URL(SITE).origin;
+    const preview = !isContributionProduction(location.origin);
     let base = '';
     let general = false;
     let trigger: HTMLAnchorElement | null = null;

@@ -9,13 +9,13 @@
 .correction-dialog::backdrop { background: color-mix(in srgb, var(--shadow) 75%, var(--ink) 25%); }
 /* Browsers without the transparency media feature still honour the site's glass switch. */
 @media (min-width: 761px) {
-  :root[data-surface="desktop"]:not([data-glass="off"]) .correction-dialog::backdrop {
+  :root:not([data-ui="flat"])[data-surface="desktop"]:not([data-glass="off"]) .correction-dialog::backdrop {
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     background: color-mix(in srgb, var(--shadow) 88%, var(--ink) 12%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  :root[data-surface="desktop"]:not([data-glass="off"]) .correction-dialog::backdrop {
+  :root:not([data-ui="flat"])[data-surface="desktop"]:not([data-glass="off"]) .correction-dialog::backdrop {
     -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--shadow) 75%, var(--ink) 25%);
   }
 }

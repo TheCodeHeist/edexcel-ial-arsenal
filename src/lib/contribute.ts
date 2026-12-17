@@ -6,6 +6,9 @@
 export const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 export const SITE = 'https://ial-arsenal.thecodeheist.is-a.dev';
 
+export const isContributionProduction = (origin: string) =>
+  origin === SITE || origin === 'https://edexcel-ial-arsenal.vercel.app';
+
 type Form = 'correction' | 'resource' | 'mcq-explanation' | 'recall' | 'feedback';
 
 export function suggestUrl(form: Form, fields: Record<string, string | undefined> = {}, title?: string): string {

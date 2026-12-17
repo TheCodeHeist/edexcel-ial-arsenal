@@ -90,7 +90,7 @@ import '../../styles/contribution-dialog.css';
 </style>
 
 <script>
-  import { SITE, REPO } from '../../lib/contribute';
+  import { isContributionProduction, REPO } from '../../lib/contribute';
   import { makeSuggestionDraft, type SuggestionKind, type RecallQuestion } from '../../lib/suggestionDraft';
   import { createContributionMotion } from '../../lib/contributionMotion';
   import { suggestionPayload } from '../../lib/sandboxSubmission.mjs';
@@ -156,7 +156,7 @@ import '../../styles/contribution-dialog.css';
     const status = dialog.querySelector<HTMLElement>('[data-status]')!;
     const next = dialog.querySelector<HTMLElement>('[data-next]')!;
     const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
-    const preview = location.origin !== new URL(SITE).origin;
+    const preview = !isContributionProduction(location.origin);
     let kind: SuggestionKind = 'resource';
     let trigger: HTMLAnchorElement | null = null;
     let base = '';

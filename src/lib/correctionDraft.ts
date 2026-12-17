@@ -9,7 +9,7 @@ export function makeCorrectionDraft(base: string, input: CorrectionInput) {
   const topics = input.what === types[1] ? input.topics.trim() : "";
   const answer = input.what === types[0] ? input.answer : "";
   const name = input.credit === credits[1] ? input.name.trim() : "";
-  if (!types.includes(input.what) || !credits.includes(input.credit) || !details || !input.part || details.length > 1000 || topics.length > 160 || name.length > 60) throw new Error("Check the required fields.");
+  if (!types.includes(input.what) || !credits.includes(input.credit) || !details || !input.part || details.length > 1000 || topics.length > 160 || name.length > 40) throw new Error("Check the required fields.");
   if (input.what === types[0] && !/^[A-D]$/.test(answer)) throw new Error("Choose the corrected MCQ answer.");
   if (input.what === types[1] && !topics) throw new Error("Enter the corrected topic codes.");
   if (input.credit === credits[1] && !name) throw new Error("Enter the name to credit.");
