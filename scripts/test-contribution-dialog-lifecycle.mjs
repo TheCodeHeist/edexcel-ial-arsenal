@@ -118,6 +118,7 @@ try {
     assert.ok(first.open);
     assert.equal(picked(first), kind);
     assert.equal(first.querySelector('[data-dialog-title]').textContent, label);
+    assert.equal(first.querySelector('[data-dialog-icon] svg').innerHTML, trigger.querySelector('svg').innerHTML);
     assert.equal(trigger.querySelector('b').textContent, label, 'the card and the form use the same words');
     await settle();
     if (kind === 'correction' || kind === 'mcq-explanation') await pickPaper(first, 'WPH11_2020_01', '2');
@@ -216,7 +217,7 @@ try {
   assert.ok(form().open);
   assert.equal(first.open,false);
   assert.equal(second.open,false);
-  assert.equal(form().querySelector('[name="page"]').value,SITE+'/next/contribute/');
+  assert.equal(form().querySelector('[name="page"]').value,'', 'the Contribute page is not the one with the problem');
   close(form());
   click(card('correction'));
   assert.ok(form().open);
