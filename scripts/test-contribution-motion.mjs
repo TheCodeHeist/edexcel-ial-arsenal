@@ -6,7 +6,7 @@ const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleK
 const {cardMorph,createContributionMotion}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
 let checks=0;
 function check(ok,label){assert.ok(ok,label);checks++;}
-const rect=(x,y,width,height)=>({x,y,width,height});
+const rect=(x,y,width,height)=>({x,y,width,height,left:x,top:y,right:x+width,bottom:y+height});
 const card=rect(40,100,240,160), modal=rect(200,50,600,800), viewport={width:1000,height:900};
 const morph=cardMorph(card,modal,viewport);
 check(morph.transform==='translate(-160px, 50px)'&&morph.clipPath==='inset(0px 360px 640px 0px round 14px)','exact geometry without scale');
