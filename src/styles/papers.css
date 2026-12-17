@@ -79,7 +79,7 @@
 .res-pdf{margin:6px 0 2px}
 .res-pdf-btn{font-size:12.5px}
 .res-pdf-frame{margin-top:8px}
-.res-pdf-frame iframe{display:block;width:100%;height:min(75vh,720px);border:1px solid var(--rim);border-radius:var(--r-md);background:var(--panel)}
+.res-pdf-frame iframe{display:block;width:100%;height:auto;aspect-ratio:210 / 297;max-height:85dvh;min-height:min(320px,70dvh);border:1px solid var(--rim);border-radius:var(--r-md);background:var(--panel)}
 .res-pdf-frame p{margin:4px 0 0;font-size:12px;color:var(--muted)}
 :root[data-surface="phone"] .res-pdf:not(.drive){display:none}
 :root[data-surface="phone"] .res-embed{max-width:none}

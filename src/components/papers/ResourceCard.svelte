@@ -76,7 +76,7 @@
       </button>
       {#if previewing}
         <div class="res-pdf-frame">
-          <iframe src={r.pdf.src} title={r.title} loading="lazy"></iframe>
+          <iframe src={r.pdf.src} title={r.title} loading="lazy" referrerpolicy="no-referrer" sandbox={r.pdf.drive ? 'allow-scripts allow-same-origin' : undefined}></iframe>
           <p>Not loading? Use the title link above to open it directly.</p>
         </div>
       {/if}
@@ -113,7 +113,7 @@
         href={r.recallAddUrl}
         target="_blank"
         rel="noopener"
-        title="Write a few questions that help others check what they learnt from this (opens GitHub)"
+        title="Write a few questions that help others check what they learnt from this"
       >
         Add questions to check yourself <span aria-hidden="true">↗</span>
       </a>
