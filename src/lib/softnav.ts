@@ -179,6 +179,20 @@ async function go(url: URL, push: boolean, y = 0) {
       const desc = doc.querySelector('meta[name="description"]')?.getAttribute('content');
       if (desc) document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
       const body = document.adoptNode(doc.body);
+      // Keep the shared tab bar across hub navigation, using the destination's selected tab.
+      const oldTabs = document.body.querySelector<HTMLElement>(':scope > .app-tabbar');
+      const newTabs = body.querySelector<HTMLElement>(':scope > .app-tabbar');
+      if (oldTabs && newTabs) {
+        const oldLinks = [...oldTabs.querySelectorAll<HTMLAnchorElement>('a[href]')];
+        const newLinks = [...newTabs.querySelectorAll<HTMLAnchorElement>('a[href]')];
+        if (oldLinks.length === newLinks.length && oldLinks.every((a, i) => a.getAttribute('href') === newLinks[i].getAttribute('href'))) {
+          oldLinks.forEach((a, i) => {
+            const current = newLinks[i].getAttribute('aria-current');
+            if (current === null) a.removeAttribute('aria-current'); else a.setAttribute('aria-current', current);
+          });
+          newTabs.replaceWith(oldTabs);
+        }
+      }
       document.body.replaceWith(body);
       // islands that just left the page unmount on this event (Astro's astro-island runtime)
       document.dispatchEvent(new Event('astro:after-swap'));

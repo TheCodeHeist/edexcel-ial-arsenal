@@ -1042,6 +1042,11 @@
 :root[data-surface="phone"] .flat .foot nav{gap:18px}
 /* the bottom tab bar: solid, with a hairline, no glass */
 :root[data-ui="flat"][data-surface="phone"] .app-tabbar{background:var(--canvas);box-shadow:none;border-top:1px solid var(--hair)}
+/* Keep the shared phone navigation out of the page's root crossfade. */
+:root.vt[data-ui="flat"][data-surface="phone"]:not(.theming) .app-tabbar{view-transition-name:app-tabbar}
+:root[data-ui="flat"]:not(.theming)::view-transition-group(app-tabbar){animation:none;z-index:3}
+:root[data-ui="flat"]:not(.theming)::view-transition-old(app-tabbar){animation:none;opacity:0}
+:root[data-ui="flat"]:not(.theming)::view-transition-new(app-tabbar){animation:none;opacity:1}
 
 /* tablets keep the desktop layout with a slimmer frame */
 :root[data-ui="flat"][data-surface="tablet"]{--gap:8px}
