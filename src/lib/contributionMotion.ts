@@ -59,7 +59,7 @@ export function createContributionMotion(dialog: HTMLDialogElement) {
   }
   function open(trigger: HTMLElement,focusTarget?: HTMLElement | null) {
     if (dialog.open) return;
-    clear(); closing = false;
+    clear(); closing = false; outsideStart = false;
     anchor = trigger.classList.contains('contrib-card') ? trigger : null;
     const sourceIcon = anchor?.querySelector('[data-card-icon]');
     if (icon) {
@@ -122,6 +122,15 @@ export function createContributionMotion(dialog: HTMLDialogElement) {
       active.oncancel = finish;
     } catch { finish(); }
   }
+  // Dismiss only when a primary gesture starts and ends on the backdrop.
+  let outsideStart = false;
+  const outside = (event: MouseEvent) => {
+    const r = dialog.getBoundingClientRect();
+    return event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom);
+  };
+  dialog.addEventListener('pointerdown', event => { outsideStart = event.isPrimary && event.button === 0 && outside(event); });
+  dialog.addEventListener('pointercancel', () => { outsideStart = false; });
+  dialog.addEventListener('click', event => { const dismiss = outsideStart && outside(event); outsideStart = false; if (dismiss) close(); });
   dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
   dialog.addEventListener('close',()=>{if (!dialog.open) {clear();closing=false;anchor=null;}});
   // The page lifecycle can end while a native modal is open or animating.
