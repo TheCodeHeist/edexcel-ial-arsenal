@@ -35,7 +35,7 @@ const deps = { SITE, REPO, fixUrl, isContributionProduction, makeCorrectionDraft
   makeSuggestionDraft, createContributionMotion, onPage };
 for (const kind of ['Correction', 'Suggestion']) {
   const component = await read('src/components/papers/' + kind + 'Dialog.astro');
-  const script = component.match(/<script>\s*([\s\S]*?)<\/script>/)[1]
+  const script = component.split('<script>')[1].split('</script>')[0]
     .replace(/^\s*import .*?;\s*$/gm, '').replace(/import\.meta\.url/g, JSON.stringify('/' + kind))
     ;
   const { outputText } = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } });
