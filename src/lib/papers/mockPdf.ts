@@ -103,8 +103,54 @@ function findNumber(cv: HTMLCanvasElement, digits: number) {
   const width = c1 - c0;
   // A number on its own (Maths prints '4.' alone above a centred instruction or a figure) counts too: it's the
   // first thing at the top-left of a question's first crop.
-  if (width < 3 || width > 45 || bot - top > 40) return undefined;
+  // (a few rows of ink are a speck, or the tip of a number beside a tall fraction, not the number)
+  if (width < 3 || width > 45 || bot - top > 40 || rowsIn(c0, c1).length < 9) return undefined;
   return { x0: c0, y0: top, x1: c1, y1: bot };
+}
+
+/** The number again, for the crops findNumber can't read: older Maths scans keep the line of the page's printed
+    frame down their left edge, tall maths beside a number makes its line look too high, and in '20:This' the text
+    starts right after the colon. This looks only at the strip down the left side, and reads one printed shape
+    after another: an asterisk, the digits, then a full stop or a colon. Letters aren't taken for a number, because
+    a number has a stop after it or a clear gap. */
+function findNumberAlone(cv: HTMLCanvasElement, digits: number) {
+  const w = cv.width, H = Math.min(cv.height, 120);
+  const px = cv.getContext('2d')!.getImageData(0, 0, w, H).data;
+  const ink = (x: number, y: number) => px[(y * w + x) * 4] < INK;
+  const count = (x: number) => { let n = 0; for (let y = 0; y < H; y++) if (ink(x, y)) n++; return n; };
+  let left = 0;
+  for (let x = 0; x < 8; x++) if (count(x) > (x < 4 ? 0 : H * 0.6)) left = x + 2;   // past the frame's line, often faint (no number starts at 0–3)
+  let at = left;                                                        // the number is the left-most print
+  while (at < left + 60 && !count(at)) at++;
+  const strip = at + (digits === 2 ? 30 : 20);
+  const inkIn = (x0: number, x1: number, y: number) => { for (let x = x0; x < x1; x++) if (ink(x, y)) return true; return false; };
+  let top = 0;
+  while (top < H && !inkIn(left, strip, top)) top++;
+  let bot = top;
+  while (bot < H && inkIn(left, strip, bot)) bot++;
+  if (bot - top < 9 || bot - top > 26) return undefined;                 // one line of print, not a drawing
+  const col = (x: number) => { for (let y = top; y < bot; y++) if (ink(x, y)) return true; return false; };
+  const next = (x: number) => {                                         // the next printed shape from x on
+    while (x < w && !col(x)) x++;
+    let end = x;
+    while (end + 1 < w && col(end + 1)) end++;
+    const ys: number[] = [];
+    for (let y = top; y < bot; y++) if (inkIn(x, end + 1, y)) ys.push(y);
+    return { x, end, ys, tall: ys.length ? ys[ys.length - 1] - ys[0] + 1 : 0 };
+  };
+  let s = next(left);
+  const x0 = s.x;
+  if (s.tall < 12 && s.ys[0] < top + 4 && s.ys[s.ys.length - 1] < bot - 4) s = next(s.end + 1);   // the asterisk
+  const d0 = s.x;
+  if (digits === 2 && s.end - d0 < 13) s = next(s.end + 1);
+  const wide = s.end - d0;
+  if (s.tall < 9 || wide < 3 || wide > (digits === 2 ? 30 : 14)) return undefined;
+  let x1 = s.end;
+  const after = next(x1 + 1);
+  const stop = after.x - x1 < 9 && after.end - after.x < 6
+    && (after.tall < 6 || (after.ys.length <= 12 && after.tall - after.ys.length >= 3));
+  if (stop) x1 = after.end; else if (after.x - x1 < 9) return undefined;
+  return { x0, y0: top, x1, y1: bot };
 }
 
 function paintOut(cv: HTMLCanvasElement, n: NonNullable<Img['number']>) {
@@ -492,7 +538,8 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
       const cv = imgs.get(c.src)!;
       if (!numbered && !c.src.endsWith('_lead.webp')) {
         numbered = true;
-        const num = findNumber(cv, String(q.number).length);
+        const digits = String(q.number).length;
+        const num = findNumber(cv, digits) ?? findNumberAlone(cv, digits);
         const k = cv.width * SCALE > FRAME.x1 - 3 - M.left ? (FRAME.x1 - 3 - M.left) / (cv.width * SCALE) : 1;
         if (num) {
           const own = cloneCanvas(cv);
