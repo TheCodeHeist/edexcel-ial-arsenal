@@ -111,7 +111,7 @@ async function checkPages() {
       const cards = [...doc.querySelectorAll('.contrib-grid .contrib-card')];
       const templates = cards.map(a => new URL(a.href).searchParams.get('do')).filter(Boolean);
       const flat = file === path.join(dist, 'next/contribute/index.html');
-      const sandboxAbsent = !doc.querySelector('[data-sandbox-submit], [data-sandbox-start], [data-sandbox-send]');
+      const sandboxAbsent = doc.querySelectorAll('[data-sandbox-submit][hidden]').length === 1 && !!doc.querySelector('[data-sandbox-start][disabled]') && !!doc.querySelector('[data-sandbox-send][hidden][disabled]');
       if (cards.length !== 6 || templates.join(',') !== 'correction,mcq-explanation,resource,recall,feedback' ||
         cards.some(a => !a.querySelector('[data-card-icon]')) || doc.querySelectorAll('.contrib-detail').length !== 4 ||
         doc.querySelectorAll('#contribution-dialog').length !== 1 ||

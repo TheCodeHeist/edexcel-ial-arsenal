@@ -8,7 +8,19 @@ import { SITE, CONTRIBUTIONS, contributionPost, isContributionProduction, readSu
 import { makeCorrectionDraft } from '../src/lib/correctionDraft.ts';
 import { makeSuggestionDraft } from '../src/lib/suggestionDraft.ts';
 import { createContributionMotion } from '../src/lib/contributionMotion.ts';
-const origin = process.argv[2] || 'https://preview.example';
+import { sandboxAllowed, correctionPayload, suggestionPayload } from '../src/lib/sandboxSubmission.mjs';
+const sandboxEnabled = process.argv.includes('--sandbox');
+const SANDBOX_CONFIG = {origin:'https://isolated-sandbox.example',endpoint:'https://queue.example',siteKey:'testpublickey123'};
+const origin = sandboxEnabled ? SANDBOX_CONFIG.origin : process.argv[2] || 'https://preview.example';
+const prepared = new WeakMap();
+function mountSandboxSubmission(dialog,enabled,signal,config) {
+  const allowed = sandboxAllowed(enabled,origin,config);
+  const box = dialog.querySelector('[data-sandbox-submit]');
+  const start = box.querySelector('[data-sandbox-start]');
+  const reset = () => { box.hidden=true; start.disabled=true; prepared.delete(dialog); };
+  reset(); dialog.addEventListener('close',reset); signal.addEventListener('abort',reset,{once:true});
+  return {allowed,reset,prepare(kind,payload){if(allowed){prepared.set(dialog,{kind,payload});box.hidden=false;start.disabled=false;}}};
+}
 const production = origin === SITE || origin === 'https://edexcel-ial-arsenal.vercel.app';
 assert.equal(isContributionProduction(origin), production);
 assert.equal(isContributionProduction('https://edexcel-ial-arsenal.vercel.app.example.org'), false);
@@ -32,10 +44,10 @@ const inits = [];
 let ctrl = new w.AbortController();
 const onPage = (_url, init) => { inits.push(init); init(ctrl.signal); };
 const deps = { SITE, contributionPost, isContributionProduction, readSuggestUrl, subjectOfPaper, makeCorrectionDraft,
-  makeSuggestionDraft, createContributionMotion, onPage };
+  makeSuggestionDraft, createContributionMotion, onPage, SANDBOX_CONFIG, correctionPayload, suggestionPayload, mountSandboxSubmission };
 const component = await read('src/components/contribute/ContributionDialog.astro');
 const script = component.split('<script>')[1].split('</script>')[0]
-  .replace(/^\s*import .*?;\s*$/gm, '').replace(/import\.meta\.url/g, JSON.stringify('/contribution'));
+  .replace(/^\s*import .*?;\s*$/gm, '').replace(/import\.meta\.url/g, JSON.stringify('/contribution')).replace(/import\.meta\.env\.PUBLIC_CONTRIBUTION_SANDBOX/g, JSON.stringify(String(sandboxEnabled)));
 const { outputText } = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } });
 new w.Function(...Object.keys(deps), outputText)(...Object.values(deps));
 
@@ -75,7 +87,11 @@ function draft(dialog) {
     assert.equal(url.searchParams.has('template'), false);
     assert.ok(url.searchParams.get('body').startsWith('<!-- arsenal-form: ' + picked(dialog) + ' -->'));
   }
-  assert.equal(dialog.querySelector('[data-sandbox-submit]'), null);
+  const box=dialog.querySelector('[data-sandbox-submit]');
+  assert.equal(box.hidden,!sandboxEnabled);
+  assert.equal(box.querySelector('[data-sandbox-start]').disabled,!sandboxEnabled);
+  if(sandboxEnabled){assert.equal(prepared.get(dialog).kind,picked(dialog));assert.ok(prepared.get(dialog).payload);}
+
 }
 function close(dialog) { dialog.querySelector('[data-close]').click(); assert.equal(dialog.open, false); }
 
@@ -103,6 +119,8 @@ try {
     draft(first);
     first.querySelector('[data-edit]').click();
     assert.equal(first.querySelector('form').hidden, false);
+    assert.equal(first.querySelector('[data-sandbox-submit]').hidden,true);
+    assert.equal(prepared.has(first),false);
     draft(first);
     close(first);
     assert.equal(doc.activeElement, trigger);

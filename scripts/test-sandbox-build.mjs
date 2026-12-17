@@ -18,8 +18,10 @@ const cases=[
   [{...opt,CF_PAGES:'1',CF_PAGES_BRANCH:'main'},false],
   [{...opt,CF_PAGES:'1'},false],
 ];
+cases.push([{...opt,CF_PAGES:'1',CF_PAGES_BRANCH:'issue-8/contributions-only',CI:'true'},false]);
 for(const [env,expected] of cases)assert.equal(sandboxBuildEnabled(env),expected);
 for(const origin of ['https://ial-arsenal.thecodeheist.is-a.dev','https://issue-8-upstream-integration.ial-arsenal-dev.pages.dev','https://localhost:4321',cfg.origin+'.example.org'])assert.equal(sandboxAllowed(true,origin,cfg),false);
+for(const origin of ['https://ial-arsenal.thecodeheist.is-a.dev','https://edexcel-ial-arsenal.vercel.app']) assert.equal(sandboxAllowed(true,origin,{...cfg,origin}),false);
 assert.equal(sandboxAllowed(false,cfg.origin,cfg),false);
 assert.equal(sandboxAllowed(true,cfg.origin,cfg),true);
 assert.equal(sandboxAllowed(true,cfg.origin),false);
@@ -32,4 +34,4 @@ if(process.argv.includes('--dist')){
     assert.ok(!/<script[^>]+src=["']https:\/\/challenges\.cloudflare\.com/i.test(html));
   }
 }
-console.log('PASS: 16 build/origin gates'+(process.argv.includes('--dist')?' and both deployed-layout CSP defaults':''));
+console.log('PASS: build/origin gates'+(process.argv.includes('--dist')?' and both deployed-layout CSP defaults':''));
