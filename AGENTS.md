@@ -80,7 +80,8 @@ same PR. Put progress notes in the GitHub issue, not only in your own memory.
 
 ## Community contributions
 
-No-code suggestions come in as GitHub issue forms (`.github/ISSUE_TEMPLATE/`), are checked by
+No-code suggestions are written in the site's own form (`ContributionDialog.astro`; link to it with `suggestUrl()`,
+never to GitHub's `issues/new`) and posted as GitHub issues in the shape of `.github/ISSUE_TEMPLATE/`. They are checked by
 `.github/workflows/contribution.yml` → `pipeline/contribute.py`, and land as PRs once a maintainer adds the
 `approved` label. CONTRIBUTING.md has the full flow. If you change a form, its field `label:`s and dropdown
 options must match `FIELDS`, `WHAT` and `TYPES` in `contribute.py`. The test enforces this. The issue body is

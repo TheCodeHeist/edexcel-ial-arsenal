@@ -19,7 +19,8 @@ The site is a static Astro build with no server or database of its own. Suggesti
 
 ```
 site "Suggest" button
-  → GitHub issue form, prefilled from the URL  (.github/ISSUE_TEMPLATE/*.yml)
+  → the form on the site                       (src/components/contribute/ContributionDialog.astro)
+  → a GitHub post that's already written       (contributionPost() in src/lib/contribute.ts)
   → bot checks it and replies                  (.github/workflows/contribution.yml → pipeline/contribute.py check)
   → maintainer adds the `approved` label
   → bot writes the change on a branch, opens a PR  (contribute.py apply)
@@ -35,9 +36,17 @@ site "Suggest" button
 | `resource.yml` | `contribution`, `resource` | A video, lecture, notes or worked examples for spec points (#6) |
 | `feedback.yml` | `feedback` | Bugs and ideas. Never applied automatically: a normal issue |
 
-The site's buttons build their URLs in `src/lib/contribute.ts`. Both layouts offer native drafts for the five contribution forms, using the original form links as their no-JavaScript and modifier-click fallback. On the canonical website and its official Vercel deployment, a draft can be reviewed and then opened on GitHub; enhanced drafts on preview hosts only offer review and copying, not submission. GitHub fills a form's `input` and `textarea`
-fields from query parameters named after their `id`s, so the paper, part, topic and page arrive filled in.
-Dropdowns can't be prefilled that way. Confirm the correction type, MCQ answer (if applicable), credit and other dropdown choices again on GitHub before submitting.
+Students don't use these GitHub forms from the site. Every "Suggest" button links to `/contribute/?do=<kind>&…`
+(`suggestUrl()` in `src/lib/contribute.ts`), and a click opens the one form both layouts share,
+`src/components/contribute/ContributionDialog.astro`: pick what you'd like to do, fill it in, check it, press Create
+on GitHub. The last step opens an ordinary GitHub post that's already written (`contributionPost()`). Its first line
+is a hidden marker, `<!-- arsenal-form: <kind> -->`, and the rest has the same `### Label` sections an issue form
+writes, so `contribute.py` reads both the same way. The workflow adds the labels from the marker, since students can't
+set labels themselves. A post too long for GitHub's sign-in page is copied and pasted instead. On test copies of the
+site the form works but nothing can be sent. `scripts/check-contribution-context.mjs` (part of the build) fails if any
+page links straight to `issues/new`.
+
+The issue forms stay for people who start on GitHub itself.
 
 ### Where an approved change lands
 
@@ -62,7 +71,7 @@ point back to the discussion.
 
 | Label | Set by | Meaning |
 |---|---|---|
-| `contribution` + kind | the form | Which form it came from; the workflow keys off these |
+| `contribution` + kind | the bot, from the post's first line (or the issue form) | What kind of suggestion it is; the workflow keys off these |
 | `needs-changes` | bot | The check failed; the bot's comment says what to fix. Editing the issue re-runs the check |
 | `needs-review` | bot | The check passed; waiting for a maintainer |
 | `manual-fix` | bot | Can't be applied automatically |
@@ -120,20 +129,23 @@ For a `manual-fix` issue, make the change yourself (for a crop: `label-fixes.jso
 
 The `label:` of each field is what `contribute.py` reads back (GitHub writes `### <label>` into the issue body),
 so a form's labels and `FIELDS` in `pipeline/contribute.py` must match, and so must the option text of the
-"What's wrong?" and "Type" dropdowns (`WHAT`, `TYPES`). The test checks this:
+"What's wrong?" and "Type" dropdowns (`WHAT`, `TYPES`). The site's form must match too: its labels are in
+`src/lib/correctionDraft.ts` and `src/lib/suggestionDraft.ts`. The tests check this:
 
 ```sh
 python3 pipeline/test_contribute.py
 python3 pipeline/test_contribution_guard.py
 python3 pipeline/test_resource_safety.py
 node scripts/test-resource-registry.mjs
+node scripts/test-contribution-post.mjs
 ```
 
 It also runs each kind of suggestion end to end against a temporary copy of the registry.
 
 To add a new kind of contribution (for example difficulty ratings, #5): add a form with a new kind label, a
 `plan_<kind>` function in `contribute.py` that validates the form and returns what it would write, register it in
-`PLANS`, add the label to `KINDS` in `pipeline/contribution_guard.py`, and add a button that links to it with
+`PLANS`, add the label to `KINDS` in `pipeline/contribution_guard.py`, add it to `CONTRIBUTIONS` in `src/lib/contribute.ts` with
+its fields in `ContributionDialog.astro` and a card on the Contribute page, and add a button that links to it with
 `suggestUrl()`.
 
 ---

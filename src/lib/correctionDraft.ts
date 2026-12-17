@@ -1,30 +1,24 @@
-/* Keep the draft client-side. GitHub dropdown choices are included in the text for confirmation, not assumed prefilled. */
+/* Checks a correction before it's posted. Client-side only; pipeline/contribute.py stays the authority. */
+import { paperPage, type ContributionDraft } from './contribute.ts';
+
 export interface CorrectionInput {
-  part: string; what: string; answer: string; topics: string; details: string; credit: string; name: string;
+  paper: string; part: string; what: string; answer: string; topics: string; details: string; credit: string; name: string;
 }
-export function makeCorrectionDraft(base: string, input: CorrectionInput) {
+export function makeCorrectionDraft(input: CorrectionInput): ContributionDraft {
   const types = ["The MCQ answer is wrong", "The topic tags are wrong", "A picture is cut off, missing or wrong", "The mark scheme doesn't match the question", "Something else"];
   const credits = ["My GitHub username", "The name below", "Don't credit me"];
+  const { paper, part, question } = normalizeCorrectionContext(input.paper, input.part);
   const details = input.details.trim();
   const topics = input.what === types[1] ? input.topics.trim() : "";
   const answer = input.what === types[0] ? input.answer : "";
   const name = input.credit === credits[1] ? input.name.trim() : "";
-  if (!types.includes(input.what) || !credits.includes(input.credit) || !details || !input.part || details.length > 1000 || topics.length > 160 || name.length > 40) throw new Error("Check the required fields.");
+  if (!types.includes(input.what) || !credits.includes(input.credit) || !details || details.length > 1000 || topics.length > 160 || name.length > 40) throw new Error("Check the required fields.");
   if (input.what === types[0] && !/^[A-D]$/.test(answer)) throw new Error("Choose the corrected MCQ answer.");
   if (input.what === types[1] && !topics) throw new Error("Enter the corrected topic codes.");
   if (input.credit === credits[1] && !name) throw new Error("Enter the name to credit.");
-  const url = new URL(base);
-  if (url.origin !== "https://github.com" || url.pathname !== "/TheCodeHeist/edexcel-ial-arsenal/issues/new" || url.searchParams.get("template") !== "correction.yml") throw new Error("Invalid correction form.");
-  const paper = url.searchParams.get("paper") || "";
-  const page = url.searchParams.get("page") || "";
-  const note = ["Correction type: " + input.what, answer && "Correct MCQ answer: " + answer, topics && "Correct topics: " + topics, "Credit: " + input.credit, name && "Name: " + name].filter(Boolean).join("\n") + "\n\n" + details;
-  url.searchParams.set("part", input.part);
-  url.searchParams.set("title", "Fix: " + paper + " " + input.part);
-  url.searchParams.set("details", note);
-  for (const [key, value] of [["topics", topics], ["name", name]]) {
-    if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
-  }
-  return { text: "Paper: " + paper + "\nQuestion or part: " + input.part + "\nPage: " + page + "\n\n" + note, url: url.toString() };
+  return { title: `Fix: ${paper} ${part}`, fields: [["Paper", paper], ["Question or part", part], ["What's wrong?", input.what],
+    ["Correct MCQ answer", answer], ["Correct topics", topics], ["Tell us more", details], ["Page", paperPage(paper, question)],
+    ["Credit", input.credit], ["Name to show", name]] };
 }
 
 export function normalizeCorrectionContext(paper: string,part: string) {

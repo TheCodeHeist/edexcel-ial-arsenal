@@ -49,7 +49,7 @@ const resources: ResourceView[] = rawResources.map((r) => ({
   pdf: previewOf(r),
   site: siteOf(r.url),
   recall: recallFor(s.id, r.id),
-  recallAddUrl: recallUrl(r.id, r.title),
+  recallAddUrl: recallUrl(r.id),
 }));
 
 const units: ResourceUnit[] = (list?.units ?? []).map((u) => {

@@ -109,12 +109,13 @@ async function checkPages() {
     if (file === path.join(dist, 'contribute/index.html') || file === path.join(dist, 'next/contribute/index.html')) {
       const doc = window.document;
       const cards = [...doc.querySelectorAll('.contrib-grid .contrib-card')];
-      const templates = cards.map(a => new URL(a.href).searchParams.get('template')).filter(Boolean);
+      const templates = cards.map(a => new URL(a.href).searchParams.get('do')).filter(Boolean);
       const flat = file === path.join(dist, 'next/contribute/index.html');
       const sandboxAbsent = !doc.querySelector('[data-sandbox-submit], [data-sandbox-start], [data-sandbox-send]');
-      if (cards.length !== 6 || templates.join(',') !== 'correction.yml,mcq-explanation.yml,resource.yml,recall.yml,feedback.yml' ||
+      if (cards.length !== 6 || templates.join(',') !== 'correction,mcq-explanation,resource,recall,feedback' ||
         cards.some(a => !a.querySelector('[data-card-icon]')) || doc.querySelectorAll('.contrib-detail').length !== 4 ||
-        doc.querySelectorAll('#correction-dialog').length !== 1 || doc.querySelectorAll('#suggestion-dialog').length !== 1 ||
+        doc.querySelectorAll('#contribution-dialog').length !== 1 ||
+        [...doc.querySelectorAll('#contribution-dialog [data-kinds] input')].map(i => i.value).join(',') !== templates.join(',') ||
         (doc.documentElement.getAttribute('data-ui') === 'flat') !== flat ||
         !doc.querySelector('footer a[href="' + (flat ? '/next/contribute/' : '/contribute/') + '"]') || !sandboxAbsent) {
         failures.push(path.relative(ROOT, file) + ': shared contribution guide contract failed');

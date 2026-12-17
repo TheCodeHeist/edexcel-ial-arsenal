@@ -1,4 +1,5 @@
 """Offline shell checks for the moderation workflows. No real gh calls or pushes."""
+import json
 import os
 from pathlib import Path
 import re
@@ -56,6 +57,32 @@ class WorkflowTests(unittest.TestCase):
                     else:
                         self.assertEqual(result.returncode, 0)
                         self.assertIn(expected, log.read_text())
+
+    def test_site_posts_are_labelled_then_checked(self):
+        # The real check step, with a fake gh that only records what it was asked to do.
+        run = run_blocks("contribution.yml")[0]
+        correction = "\n\n".join(["<!-- arsenal-form: correction -->", "### Paper\n\nnot-a-paper"])
+        for labels, body, expected, checked in (
+            ([], correction, ["contribution", "correction"], True),
+            ([], "<!-- arsenal-form: feedback -->\n\n### What kind?\n\nAn idea", ["feedback"], False),
+            ([], "<!-- arsenal-form: $(touch pwned) -->", [], False),
+            (["contribution", "correction"], "### Paper\n\nnot-a-paper", [], True),
+        ):
+            with self.subTest(labels=labels, body=body), tempfile.TemporaryDirectory() as directory:
+                d = Path(directory)
+                gh, log = d / "gh", d / "calls"
+                gh.write_text('#!/bin/bash\nprintf "%s\\n" "$*" >> "$LOG"\n')
+                gh.chmod(0o755)
+                log.write_text("")
+                (d / "event.json").write_text(json.dumps({"action": "opened"}))
+                subprocess.run(["bash", "-e", "-c", run], cwd=ROOT, check=True, capture_output=True, env={
+                    **os.environ, "PATH": str(d) + ":" + os.environ["PATH"], "LOG": str(log), "REPO": "synthetic",
+                    "NUMBER": "1", "AUTHOR": "student", "LABELS": json.dumps(labels), "BODY": body,
+                    "GITHUB_EVENT_PATH": str(d / "event.json"), "RUNNER_TEMP": directory})
+                calls = log.read_text().splitlines()
+                added = [c.split("--add-label ")[1] for c in calls if c.startswith("issue edit") and "--add-label" in c]
+                self.assertEqual(added, expected + (["needs-changes"] if checked else []))
+                self.assertEqual(any(c.startswith("issue comment") for c in calls), checked)
 
     def test_creation_only_git_lease(self):
         # Exercise the exact lease syntax in a temporary bare remote, never GitHub.

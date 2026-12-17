@@ -1,7 +1,7 @@
-"""Community contributions: turn a GitHub issue form into registry data.
+"""Community contributions: turn a suggestion posted on GitHub into registry data.
 
 Anyone with a GitHub account can suggest a fix, a resource or an MCQ explanation from the site: each "Suggest"
-button opens one of the issue forms in .github/ISSUE_TEMPLATE/ with the paper, part or topic filled in. The
+button opens the site's form, which writes the post in the shape of the issue forms in .github/ISSUE_TEMPLATE/. The
 workflow in .github/workflows/contribution.yml then runs this script:
 
     python pipeline/contribute.py check --kind correction --body body.md

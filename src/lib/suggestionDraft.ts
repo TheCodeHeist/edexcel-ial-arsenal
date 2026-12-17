@@ -1,7 +1,9 @@
 /* Client-side draft validation only; the existing bot remains authoritative. */
-export type SuggestionKind = 'resource' | 'mcq-explanation' | 'recall' | 'feedback';
+import type { ContributionDraft, ContributionKind } from './contribute.ts';
+
+export type SuggestionKind = Exclude<ContributionKind, 'correction'>;
 export interface RecallQuestion { kind: string; q: string; answer: string; options: string[]; correct: number; why: string; }
-export function makeSuggestionDraft(kind: SuggestionKind, input: Record<string, string>, items: RecallQuestion[] = []) {
+export function makeSuggestionDraft(kind: SuggestionKind, input: Record<string, string>, items: RecallQuestion[] = []): ContributionDraft {
   if (kind === 'recall' || kind === 'feedback') return makeExtraSuggestionDraft(kind, input, items);
   const line=(key: string,max: number,min=0)=>{
     const value=(input[key]??"").replace(/\s+/gu," ").trim();
@@ -13,8 +15,7 @@ export function makeSuggestionDraft(kind: SuggestionKind, input: Record<string, 
   const name=credit==="The name below"?line("name",40,1):"";
   if(input.checks!=="yes")throw Error("Confirm the required check.");
   let title;
-  const fields: string[][]=[];
-  const prefill: Record<string, string>={};
+  const fields: ContributionDraft['fields']=[];
   if(kind==="resource"){
     const subject=line("subject",20,1),points=line("points",300,1),url=line("url",500,1),label=line("title",120,1),type=line("type",40,1),creator=line("creator",80,1),time=line("time",8),why=line("why",600,10);
     if(!["Physics","Chemistry","Biology","Maths"].includes(subject))throw Error("Choose a subject.");
@@ -22,8 +23,7 @@ export function makeSuggestionDraft(kind: SuggestionKind, input: Record<string, 
     if(!["Video","Lecture or playlist","Notes or revision sheet","Worked examples","Interactive or simulation","Something else"].includes(type))throw Error("Choose a resource type.");
     if(time&&!/^(?:\d{1,2}:)?\d{1,2}:\d{2}$/.test(time))throw Error("Use a time like 2:15 or 1:02:15.");
     title="Resource: "+label;
-    fields.push(["Subject",subject],["Spec points",points],["Link",url],["Title",label],["Type",type],["Made by",creator],["Start at",time],["Why it's good",why],["Checks","[x] Links to the creator's original work."]);
-    Object.assign(prefill,{subject,points,url,creator,time,why});
+    fields.push(["Subject",subject],["Spec points",points],["Link",url],["Title",label],["Type",type],["Made by",creator],["Start at",time],["Why it's good",why],["Checks","- [x] This links to the original, made and shared by its creator (not a re-upload of someone else's work)."]);
   }else if(kind==="mcq-explanation"){
     const paper=line("paper",32,1).toUpperCase(),part=line("part",40,1).toLowerCase(),idea=line("idea",300),right=line("right",700,20);
     if(!/^W[A-Z]{2}\d{2}_\d{4}_\d{2}(?:_[A-Z])?$/.test(paper))throw Error("Enter a paper code such as WPH11_2019_01.");
@@ -32,12 +32,10 @@ export function makeSuggestionDraft(kind: SuggestionKind, input: Record<string, 
     const count=wrong.filter(([,value])=>!!value).length;
     if(count<1||count>3)throw Error("Explain at least one wrong option and leave the correct option empty.");
     title="MCQ explanation: "+paper+" "+part;
-    fields.push(["Paper",paper],["Question or part",part],["The key idea",idea],["Why the answer is right",right],...wrong.map(([L,value])=>["Why "+L+" is wrong",value]),["Checks","[x] Wrote it myself and checked the mark scheme."]);
-    Object.assign(prefill,{paper,part,idea,right},Object.fromEntries(wrong.map(([L,value])=>["wrong_"+L,value])));
+    fields.push(["Paper",paper],["Question or part",part],["The key idea",idea],["Why the answer is right",right],...wrong.map(([L,value]): [string,string]=>["Why "+L+" is wrong",value]),["Checks","- [x] I wrote this myself and checked it against the mark scheme."]);
   }else throw Error("Unknown contribution type.");
   fields.push(["Credit",credit],["Name to show",name]);
-  if(name)Object.assign(prefill,{name});
-  return {title,prefill,text:fields.map(([label,value])=>label+": "+(value||"(blank)")).join("\n\n")};
+  return {title,fields};
 }
 
 export function formatRecallQuestions(items: RecallQuestion[]) {
@@ -67,7 +65,7 @@ export function formatRecallQuestions(items: RecallQuestion[]) {
   }).join("\n\n");
 }
 
-function makeExtraSuggestionDraft(kind: 'recall' | 'feedback', input: Record<string, string>, items: RecallQuestion[]): {title: string; prefill: Record<string, string>; text: string} {
+function makeExtraSuggestionDraft(kind: 'recall' | 'feedback', input: Record<string, string>, items: RecallQuestion[]): ContributionDraft {
   const clean=(key: string,max: number,min=0,multiline=false)=>{
     const raw=input[key]||"";
     const value=(multiline?raw.replace(/\r\n?/g,"\n"):raw.replace(/\s+/gu," ")).trim();
@@ -78,7 +76,7 @@ function makeExtraSuggestionDraft(kind: 'recall' | 'feedback', input: Record<str
     const type=clean("kind",40,1),details=clean("details",3000,1,true),page=clean("page",500);
     if(!["Something's broken","An idea","Something else"].includes(type))throw Error("Choose a feedback type.");
     if(page&&!/^https?:\/\/[^\s/?#@]+(?:[/?#][^\s]*)?$/i.test(page))throw Error("Enter a full page URL, or leave it blank.");
-    return {title:"Feedback: "+type,prefill:{details,page},text:"What kind?: "+type+"\n\nTell us more:\n"+details+"\n\nPage: "+(page||"(blank)")};
+    return {title:"Feedback: "+type,fields:[["What kind?",type],["Tell us more",details],["Page",page]]};
   }
   if(kind!=="recall")throw Error("Unknown contribution type.");
   const resource=clean("resource",500,1),credit=clean("credit",40,1);
@@ -87,5 +85,6 @@ function makeExtraSuggestionDraft(kind: 'recall' | 'feedback', input: Record<str
   if(input.checks!=="yes")throw Error("Confirm you wrote and checked the questions.");
   const name=credit==="The name below"?clean("name",40,1):"";
   const questions=formatRecallQuestions(items);
-  return {title:"Recall: "+resource.slice(0,120),prefill:{resource,questions,name},text:"Resource: "+resource+"\n\nQuestions:\n"+questions+"\n\nChecks: [x] Wrote and checked every answer.\n\nCredit: "+credit+"\n\nName to show: "+(name||"(blank)")};
+  return {title:"Recall: "+resource.slice(0,120),fields:[["Resource",resource],["Questions",questions],
+    ["Checks","- [x] I wrote these myself and checked every answer against the resource and the spec."],["Credit",credit],["Name to show",name]]};
 }

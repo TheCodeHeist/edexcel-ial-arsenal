@@ -115,7 +115,7 @@
         rel="noopener"
         title="Write a few questions that help others check what they learnt from this"
       >
-        Add questions to check yourself <span aria-hidden="true">↗</span>
+        Write recall questions
       </a>
     {/if}
   </p>

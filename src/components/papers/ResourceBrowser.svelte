@@ -486,8 +486,8 @@
     {:else}
       <span class="res-gap-topic plain" title={p.text}>{p.short}</span>
     {/if}
-    <a class="res-sug-pill" href={p.suggestUrl} target="_blank" rel="noopener" title={`Suggest a resource for ${p.id} ${p.short}`}>
-      Suggest <span aria-hidden="true">↗</span>
+    <a class="res-sug-pill" href={p.suggestUrl} target="_blank" rel="noopener" title={`Share a video or notes for ${p.id} ${p.short}`}>
+      Suggest
     </a>
   </div>
 {/snippet}
@@ -519,7 +519,7 @@
   {/if}
   <a class="btn primary res-suggest-btn" href={suggestUrl} target="_blank" rel="noopener" title="Know a clear video, lecture or set of notes? Suggest it">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-    Suggest a resource
+    Share a video or notes
   </a>
 </div>
 
@@ -702,7 +702,7 @@
                             Practise {p.parts} {p.parts === 1 ? 'part' : 'parts'} <span aria-hidden="true">→</span>
                           </a>
                         {/if}
-                        <a class="res-sug-pill" href={p.suggestUrl} target="_blank" rel="noopener" title={`Suggest another resource for ${p.id}`}>
+                        <a class="res-sug-pill" href={p.suggestUrl} target="_blank" rel="noopener" title={`Share another video or notes for ${p.id}`}>
                           + Suggest
                         </a>
                       </div>
