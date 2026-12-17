@@ -12,18 +12,18 @@
     "test:contribution": "python3 pipeline/test_contribute.py && python3 pipeline/test_contribution_guard.py && python3 pipeline/test_resource_safety.py && python3 pipeline/test_moderation_workflows.py && node scripts/test-correction-draft.mjs && node scripts/test-suggestion-draft.mjs && node scripts/test-suggestion-data.mjs && node scripts/test-contribution-post.mjs && node scripts/test-resource-registry.mjs && node scripts/test-contribution-motion.mjs && node scripts/test-contribution-sizing.mjs && node scripts/test-contribution-gateway.mjs && node scripts/test-contribution-dialog-lifecycle.mjs && node scripts/test-contribution-dialog-lifecycle.mjs https://ial-arsenal.thecodeheist.is-a.dev && node scripts/test-contribution-dialog-lifecycle.mjs https://edexcel-ial-arsenal.vercel.app"
   },
   "dependencies": {
-    "@astrojs/svelte": "^9.1.6",
+    "@astrojs/svelte": "^9.1.7",
     "@pdf-lib/fontkit": "1.1.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "dompurify": "^3.5.1",
     "katex": "^0.19.1",
-    "marked": "^18.4.0",
+    "marked": "^18.4.1",
     "mathlive": "0.111.4",
     "pdf-lib": "1.17.1",
     "perfect-freehand": "^1.2.3",
-    "svelte": "^5.60.2",
+    "svelte": "^5.61.0",
     "three": "0.187.0",
     "uqr": "0.1.3"
   },
@@ -32,7 +32,7 @@
     "@types/three": "0.187.0",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
-    "svelte-check": "^4.7.9",
+    "svelte-check": "^4.8.0",
     "typescript": "^6.0.3"
   }
 }
