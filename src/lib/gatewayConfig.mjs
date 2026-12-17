@@ -4,6 +4,6 @@
 const env = import.meta.env ?? process.env;
 
 export const GATEWAY = {
-  url: env.PUBLIC_GATEWAY_URL || '',
-  siteKey: env.PUBLIC_GATEWAY_SITE_KEY || '',   // Turnstile's "are you a person" check
+  url: env.PUBLIC_GATEWAY_URL || 'https://arsenal-gateway.thecodeheist.workers.dev',
+  siteKey: env.PUBLIC_GATEWAY_SITE_KEY || '0x4AAAAAAG0o4KHQX6gcXRV0',   // Turnstile's "are you a person" check
 };

@@ -193,7 +193,7 @@ One theme for the whole site. The palette and mode are saved in `localStorage` a
 
 This is a student project and it's always happy to have more hands. Some ways to help:
 
-- 🐛 **Spotted a mistake?** A wrong MCQ answer, a dodgy mark scheme crop, wrong topic tags? Press **Suggest a fix** on the question. A short form opens with the paper and question filled in, you post it on GitHub with one press, a bot checks it, and once a maintainer approves it the fix goes live. No code needed: [here's how it works](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). Accuracy matters a lot here, so every report helps.
+- 🐛 **Spotted a mistake?** A wrong MCQ answer, a dodgy mark scheme crop, wrong topic tags? Press **Suggest a fix** on the question. A short form opens with the paper and question filled in, you send it with one press, a bot checks it, and once a maintainer approves it the fix goes live. No code needed: [here's how it works](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). Accuracy matters a lot here, so every report helps.
 - 🎥 **Found a video that made a topic click?** Press **Suggest a resource** on its topic page and it can go in that topic's "Learn it" box, credited to its creator (and to you, if you like).
 - ✍️ **Know why an MCQ's answer is right?** After checking an MCQ, press **Explain it for others**. Students who pick the wrong option will see your explanation.
 - 🧬 **Took Biology?** We'd love a co-maintainer for that side. Its past papers are up, but nobody here has taken it, and we'd rather not guess at its tools.
