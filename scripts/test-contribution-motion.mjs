@@ -51,6 +51,13 @@ controller.close();check(!m.dialog.open&&m.animations.length===10,'reduced close
 m.view.rm=false;m.view.coarse=true;const prev=m.focus.n;controller.open(m.trigger,m.focus);check(m.focus.n===prev,'touch focus preserved');
 let prevented=false;m.events.cancel({preventDefault(){prevented=true}});check(prevented&&m.dialog.open&&m.dialog.dataset.contribMotion==='closing','escape');
 m.animations[15].finish();check(!m.dialog.open,'escape close');
+const outsideTest=mock(), outsideMotion=createContributionMotion(outsideTest.dialog);
+outsideMotion.open(outsideTest.trigger);outsideTest.animations[0].finish();
+const outsideEvent={target:outsideTest.dialog,clientX:0,clientY:0,isPrimary:true,button:0};
+outsideTest.events.pointerdown({...outsideEvent,clientX:300,clientY:300});outsideTest.events.click(outsideEvent);
+check(!outsideTest.dialog.dataset.contribMotion,'inside-start drag does not dismiss');
+outsideTest.events.pointerdown(outsideEvent);outsideTest.events.click(outsideEvent);
+check(outsideTest.dialog.dataset.contribMotion==='closing','backdrop click animates dismissal');outsideTest.animations[5].finish();
 const interrupted=mock(),rapid=createContributionMotion(interrupted.dialog);
 rapid.open(interrupted.trigger,interrupted.focus);
 interrupted.dialog.painted={transform:'matrix(1, 0, 0, 1, -40, 12)',opacity:'.8',clipPath:'inset(0px 90px 100px 0px round 14px)'};
