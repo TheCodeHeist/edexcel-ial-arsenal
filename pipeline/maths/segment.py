@@ -40,6 +40,8 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import units  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from crops import erase_frame_line  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "pipeline" / "cache"
@@ -1888,7 +1890,8 @@ def ms_x_range(ms_doc):
 
 def render_bands(doc, bands, name, out_dir, paper_id, x0=COL_X0, x1=None):
     crops = []
-    x1 = x1 if x1 is not None else right_edge(doc)
+    question = x1 is None               # mark-scheme bands always come with their table's own edges
+    x1 = right_edge(doc) if question else x1
     for i, (page, y0, y1) in enumerate(bands):
         fname = name + (f"_{i + 1}" if len(bands) > 1 else "") + ".webp"
         px1 = min(x1, doc[page].rect.width - 4)
@@ -1900,6 +1903,8 @@ def render_bands(doc, bands, name, out_dir, paper_id, x0=COL_X0, x1=None):
             draw, sc = ImageDraw.Draw(img), DPI / 72
             for mx0, my0, mx1, my1 in mk:
                 draw.rectangle([(mx0 - x0) * sc, (my0 - y0) * sc, (mx1 - x0) * sc, (my1 - y0) * sc], fill=255)
+        if question:
+            erase_frame_line(img)
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=QUALITY, method=6)
         (out_dir / fname).write_bytes(buf.getvalue())

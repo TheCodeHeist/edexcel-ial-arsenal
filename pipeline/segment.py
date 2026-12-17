@@ -41,6 +41,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import markscheme  # noqa: E402
+from crops import erase_frame_line  # noqa: E402
 import reviews  # noqa: E402
 import risks  # noqa: E402
 
@@ -729,6 +730,7 @@ def render(doc, node, paper_dir, subject, paper_id, suffix=""):
         clip = page_frame(doc[page]).from_std(COL_X0, y0, COL_X1, y1)
         pix = doc[page].get_pixmap(dpi=DPI, clip=clip, colorspace=pymupdf.csGRAY)
         img = Image.frombytes("L", (pix.width, pix.height), pix.samples)
+        erase_frame_line(img)
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=QUALITY, method=6)
         (paper_dir / name).write_bytes(buf.getvalue())
