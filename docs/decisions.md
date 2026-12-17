@@ -283,6 +283,26 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - The form needs JavaScript, and the Contribute page says so. There is no second route to keep working without it.
 - Official production origins can hand over to GitHub; test copies of the site only show the check step.
 
+## Issue #8 — the suggestion gateway (2026-12-17)
+
+**Not live.** It needs a yes from both maintainers before it's switched on, and it's closed until then.
+
+- The gateway in `gateway/` is the one exception to "client-side only". Most students have no GitHub account, and a page
+  can't post to GitHub for them without holding a key. It may only pass suggestions on. Accounts, saved work, AI and
+  anything else that would like a server are still a no.
+- The site can't depend on it. Closed, broken or over a limit, the form still offers GitHub.
+- It runs on the owner's Cloudflare account, next to the GitHub App and the queue repo the owner already has, on the free
+  plan with no card, so the worst a flood can do is stop it. It's based on what arsendiac's sandbox Worker proved.
+- Posts land in a private queue first, so nobody can put words on the public repo without a maintainer reading them.
+  A maintainer's `publish` label copies one across, and then the usual `approved` label and PR still apply.
+- It stores no suggestion text, names or IP addresses. The ledger has keyed hashes: one per suggestion for 30 days, to
+  stop double posts, and one per connection, different each day and deleted the next, to count to the daily limit.
+- Students who send this way can't be credited by GitHub username, because nothing proves it's theirs.
+- The Worker runs the form's own checking code instead of a copy. Two copies would drift, and the student would get an
+  error the form didn't warn about.
+- It checks the queue every ten minutes instead of using GitHub webhooks: one less public address and secret.
+- The daily limit per connection is 20, not 3, because a whole school can share one address.
+
 ## Issue #8 — moderation and resource safety (2026-12-17)
 
 - Keep the existing GitHub issue-to-PR flow and human registry layers. Restrict check and apply job permissions

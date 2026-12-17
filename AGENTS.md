@@ -42,7 +42,8 @@ same PR. Put progress notes in the GitHub issue, not only in your own memory.
 
 1. **Client-side only.** No server, database, API route or serverless function of ours, and no keys held or paid
    for by the site. AI (Kernel) runs on the student's own Puter account or their own Gemini key. If a feature
-   seems to need a backend, stop and ask.
+   seems to need a backend, stop and ask. The one exception is the suggestion gateway in `gateway/`, which only passes
+   suggestions on ([docs/decisions.md](docs/decisions.md)). Don't add anything else to it.
 2. **Never make up exam content.** No invented MCQ keys, mark-scheme answers, marks, spec points or explanations
    presented as fact. Keys come from Pearson's mark schemes. Anything an AI drafts (explanations, topic tags) is
    labelled and goes through review before it ships.

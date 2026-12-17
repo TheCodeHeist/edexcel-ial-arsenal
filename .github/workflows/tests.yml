@@ -34,3 +34,10 @@ jobs:
         run: pnpm run build
       - name: Contribution tests
         run: pnpm run test:contribution
+      # The Worker runs the form's own checks, so a change to the form can break it too.
+      - name: Gateway tests
+        working-directory: gateway
+        run: |
+          pnpm install --ignore-workspace --frozen-lockfile
+          pnpm run check
+          pnpm test
