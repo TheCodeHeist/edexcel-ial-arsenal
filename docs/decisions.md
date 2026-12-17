@@ -272,6 +272,8 @@ usually after the alternative was tried. Add a short entry when you make a new d
   and labels already on the issue win.
 - The limit for carrying a post over in the link is set by GitHub's sign-in page, not the issue page: signed out, a link
   of about 5,000 characters gave an error or lost the post. Longer ones are copied and pasted.
+- GitHub's own issue forms were removed (owner, 2026-12-17), so "New issue" on GitHub points to the site too. Blank
+  issues must stay on in `.github/ISSUE_TEMPLATE/config.yml`: the site's posts are blank issues with the text filled in.
 - The form needs JavaScript, and the Contribute page says so. There is no second route to keep working without it.
 - Official production origins can hand over to GitHub; test copies of the site only show the check step.
 

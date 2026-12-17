@@ -27,26 +27,29 @@ site "Suggest" button
   → maintainer reviews the diff and merges → Vercel deploys it
 ```
 
-### The forms
+### The form
 
-| Form | Labels it adds | What it's for |
+| Choice on the site | Labels the bot adds | What it's for |
 |---|---|---|
-| `correction.yml` | `contribution`, `correction` | Wrong MCQ key, wrong topic tags, a bad crop, a mark-scheme mismatch, anything else on a question |
-| `mcq-explanation.yml` | `contribution`, `mcq-explanation` | Why an MCQ's key is right and why each other option is wrong (#4) |
-| `resource.yml` | `contribution`, `resource` | A video, lecture, notes or worked examples for spec points (#6) |
-| `feedback.yml` | `feedback` | Bugs and ideas. Never applied automatically: a normal issue |
+| Fix a mistake | `contribution`, `correction` | Wrong MCQ key, wrong topic tags, a bad crop, a mark-scheme mismatch, anything else on a question |
+| Explain an MCQ | `contribution`, `mcq-explanation` | Why an MCQ's key is right and why each other option is wrong (#4) |
+| Share a video or notes | `contribution`, `resource` | A video, lecture, notes or worked examples for spec points (#6) |
+| Write recall questions | `contribution`, `recall` | Quick self-check questions for a resource already on the site |
+| Idea or problem | `feedback` | Bugs and ideas. Never applied automatically: a normal issue |
 
-Students don't use these GitHub forms from the site. Every "Suggest" button links to `/contribute/?do=<kind>&…`
+Every "Suggest" button links to `/contribute/?do=<kind>&…`
 (`suggestUrl()` in `src/lib/contribute.ts`), and a click opens the one form both layouts share,
 `src/components/contribute/ContributionDialog.astro`: pick what you'd like to do, fill it in, check it, press Create
 on GitHub. The last step opens an ordinary GitHub post that's already written (`contributionPost()`). Its first line
-is a hidden marker, `<!-- arsenal-form: <kind> -->`, and the rest has the same `### Label` sections an issue form
-writes, so `contribute.py` reads both the same way. The workflow adds the labels from the marker, since students can't
+is a hidden marker, `<!-- arsenal-form: <kind> -->`, and the rest is `### Label` sections that
+`contribute.py` reads. The workflow adds the labels from the marker, since students can't
 set labels themselves. A post too long for GitHub's sign-in page is copied and pasted instead. On test copies of the
 site the form works but nothing can be sent. `scripts/check-contribution-context.mjs` (part of the build) fails if any
 page links straight to `issues/new`.
 
-The issue forms stay for people who start on GitHub itself.
+There are no GitHub issue forms. Someone who presses "New issue" on GitHub is pointed to the site, or can write a blank
+issue, which the bot leaves alone. Keep `blank_issues_enabled: true` in `.github/ISSUE_TEMPLATE/config.yml`: the site's
+posts need it.
 
 ### Where an approved change lands
 
@@ -71,7 +74,7 @@ point back to the discussion.
 
 | Label | Set by | Meaning |
 |---|---|---|
-| `contribution` + kind | the bot, from the post's first line (or the issue form) | What kind of suggestion it is; the workflow keys off these |
+| `contribution` + kind | the bot, from the post's first line | What kind of suggestion it is; the workflow keys off these |
 | `needs-changes` | bot | The check failed; the bot's comment says what to fix. Editing the issue re-runs the check |
 | `needs-review` | bot | The check passed; waiting for a maintainer |
 | `manual-fix` | bot | Can't be applied automatically |
@@ -122,15 +125,14 @@ For a `manual-fix` issue, make the change yourself (for a crop: `label-fixes.jso
 ### One-time repo setup
 
 - Labels: `contribution`, `correction`, `resource`, `mcq-explanation`, `feedback`, `needs-review`,
-  `recall`, `needs-changes`, `manual-fix`, `approved`, `pr-open`. GitHub ignores a form's labels that don't exist yet.
+  `recall`, `needs-changes`, `manual-fix`, `approved`, `pr-open`. The workflow creates a missing `contribution`, kind or `feedback` label itself.
 - Settings → Actions → General → Workflow permissions: allow **"GitHub Actions to create and approve pull requests"**.
 
-### Changing a form
+### Changing the form
 
-The `label:` of each field is what `contribute.py` reads back (GitHub writes `### <label>` into the issue body),
-so a form's labels and `FIELDS` in `pipeline/contribute.py` must match, and so must the option text of the
-"What's wrong?" and "Type" dropdowns (`WHAT`, `TYPES`). The site's form must match too: its labels are in
-`src/lib/correctionDraft.ts` and `src/lib/suggestionDraft.ts`. The tests check this:
+Each answer is posted as `### <label>` and read back by that label, so the labels in `src/lib/correctionDraft.ts` and
+`src/lib/suggestionDraft.ts` must match `FIELDS` in `pipeline/contribute.py`, and the "What's wrong?" and "Type" options
+in `ContributionDialog.astro` must match `WHAT` and `TYPES`. The tests check this:
 
 ```sh
 python3 pipeline/test_contribute.py
@@ -142,7 +144,7 @@ node scripts/test-contribution-post.mjs
 
 It also runs each kind of suggestion end to end against a temporary copy of the registry.
 
-To add a new kind of contribution (for example difficulty ratings, #5): add a form with a new kind label, a
+To add a new kind of contribution (for example difficulty ratings, #5): add a
 `plan_<kind>` function in `contribute.py` that validates the form and returns what it would write, register it in
 `PLANS`, add the label to `KINDS` in `pipeline/contribution_guard.py`, add it to `CONTRIBUTIONS` in `src/lib/contribute.ts` with
 its fields in `ContributionDialog.astro` and a card on the Contribute page, and add a button that links to it with

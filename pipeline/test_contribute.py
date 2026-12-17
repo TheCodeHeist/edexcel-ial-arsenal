@@ -1,4 +1,4 @@
-"""Tests for contribute.py: the issue forms match its field list, and each kind of suggestion is checked and
+"""Tests for contribute.py: the site's form matches its options, and each kind of suggestion is checked and
 applied correctly. Runs on a temporary copy of the registry files it needs, never the real ones.
 
     python3 pipeline/test_contribute.py
@@ -16,12 +16,12 @@ import contribute  # noqa: E402
 import reviews  # noqa: E402
 
 REAL = Path(__file__).resolve().parent.parent
-FORMS = REAL / ".github" / "ISSUE_TEMPLATE"
+DIALOG = REAL / "src" / "components" / "contribute" / "ContributionDialog.astro"
 PAPER = "WPH11_2023_06"         # has MCQ explanations (the pilot) and a mark scheme
 
 
 def body(fields):
-    """What GitHub writes into an issue from a form: '### Label' then the answer."""
+    """What the site's form writes into a post: '### Label' then the answer."""
     return "\n\n".join(f"### {k}\n\n{v if v else '_No response_'}" for k, v in fields.items()) + "\n"
 
 
@@ -48,21 +48,13 @@ def part(p, label):
     return next(x for q in p["questions"] for x in q["parts"] if x["label"] == label)
 
 
-def test_form_labels_known():
-    for f in FORMS.glob("*.yml"):
-        if f.name in ("config.yml", "feedback.yml"):
-            continue
-        labels = re.findall(r"^\s+label:\s*(.+?)\s*$", f.read_text(), re.M)
-        # checkbox option labels are indented deeper and start with "- label:", so they aren't caught here
-        for label in labels:
-            assert label.strip("\"'") in contribute.FIELDS, f"{f.name}: {label!r} missing from contribute.FIELDS"
-        text = f.read_text()
-        for opt in contribute.WHAT:
-            if f.name == "correction.yml":
-                assert opt in text, f"correction.yml lacks option {opt!r}"
-        if f.name == "resource.yml":
-            for opt in contribute.TYPES:
-                assert opt in text, f"resource.yml lacks type {opt!r}"
+def test_form_options_known():
+    """The site's dropdowns offer exactly the answers contribute.py understands. The field labels are checked by
+    scripts/test-contribution-post.mjs, which sends the site's real posts through `check`."""
+    page = DIALOG.read_text()
+    for name, known in (("what", contribute.WHAT), ("type", contribute.TYPES)):
+        select = re.search(rf'<select name="{name}".*?</select>', page, re.S).group(0)
+        assert re.findall(r"<option>(.+?)</option>", select) == list(known), f"{name}: options differ from contribute.py"
 
 
 def test_labels():

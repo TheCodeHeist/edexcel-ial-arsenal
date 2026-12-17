@@ -46,7 +46,7 @@ export interface ContributionDraft { title: string; fields: [label: string, valu
 const LONGEST_SIGN_IN = 6400;
 
 /** The finished GitHub post for a draft. The first line is hidden on GitHub and tells the bot which kind it is
- *  (form_kind in pipeline/contribution_guard.py); the rest has the same shape an issue form would write. */
+ *  (form_kind in pipeline/contribution_guard.py); the rest is the `### Label` sections contribute.py reads. */
 export function contributionPost(kind: ContributionKind, draft: ContributionDraft) {
   const marker = `<!-- arsenal-form: ${kind} -->`;
   // a line of the student's own that starts with ### would read as the start of another answer

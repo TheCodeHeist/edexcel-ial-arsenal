@@ -1,7 +1,7 @@
 """Community contributions: turn a suggestion posted on GitHub into registry data.
 
 Anyone with a GitHub account can suggest a fix, a resource or an MCQ explanation from the site: each "Suggest"
-button opens the site's form, which writes the post in the shape of the issue forms in .github/ISSUE_TEMPLATE/. The
+button opens the site's form (src/components/contribute/ContributionDialog.astro), which writes the post. The
 workflow in .github/workflows/contribution.yml then runs this script:
 
     python pipeline/contribute.py check --kind correction --body body.md
@@ -50,8 +50,8 @@ SITE = "https://ial-arsenal.thecodeheist.is-a.dev"
 SUBJECTS = {"physics": "Physics", "chemistry": "Chemistry", "biology": "Biology", "maths": "Maths"}
 LETTERS = ("A", "B", "C", "D")
 
-# The forms' field labels (the "### Heading" GitHub writes into the issue body) → our field ids. Kept in step with
-# .github/ISSUE_TEMPLATE/*.yml; pipeline/test_contribute.py checks every label there is known here.
+# The form's field labels (the "### Heading" lines in a post) → our field ids. Kept in step with
+# src/lib/correctionDraft.ts and suggestionDraft.ts; scripts/test-contribution-post.mjs checks they're known here.
 FIELDS = {
     "Paper": "paper",
     "Question or part": "part",
