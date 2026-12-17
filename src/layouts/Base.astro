@@ -123,6 +123,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
+    import { initWebMcp } from '../lib/webmcp';
     initSurface();
     /* past papers: remember the exact question and scroll position (src/lib/resume.ts) */
     if (document.body.dataset.resumeTitle) trackResume({ title: document.body.dataset.resumeTitle });
@@ -139,6 +140,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     });
     glint('.card,.subject,.panel');
     initUpdates();
+    initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
   <!-- At the end of <body>, not in <head>: their custom elements would end <head> early, and the CSP <meta>

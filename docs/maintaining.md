@@ -35,6 +35,7 @@ These need accounts or permissions only the owner has. Ask in an issue instead o
 
 - Running the PaperLords scraper and downloader (`./get-papers.sh`). Agents must never fetch from PaperLords.
 - Pushing crops to the data repo (`publish.py`). A co-maintainer can cut and check papers locally, then hand over.
+- Registering for browser origin trials ([WebMCP](#webmcp-origin-trial)).
 - Vercel settings, repo settings, secrets, Actions permissions, labels, the project board.
 - Starting bulk AI jobs that spend the owner's quota (MCQ explanation scale-up, big reading rounds).
 - Closing #1 and #8.
@@ -91,6 +92,19 @@ alerts and Dependabot alerts all appear under the repository's **Security** tab;
 before any other work. Dependabot opens security-fix PRs as soon as a fix is out, and grouped routine updates
 monthly (`.github/dependabot.yml`). Check those PRs' Vercel preview before merging: a package update can break a
 lab without failing the build.
+
+### WebMCP origin trial
+
+Until Chrome and Edge turn WebMCP on for everyone, a visitor's browser offers our tools to its AI only if the visitor
+switched the flag on, or the site sends a trial token. A token belongs to one address and runs out, so renew it.
+
+1. Register `https://ial-arsenal.thecodeheist.is-a.dev` for "WebMCP" at
+   [Chrome's origin trials](https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241). Edge has its own trial and token.
+2. Add the token to the headers in `vercel.json`: `{ "key": "Origin-Trial", "value": "<token>" }`. It is public, not a
+   secret. Several tokens go in one value, separated by commas.
+
+To check a page, open it in a browser with the API on and run this in the console:
+`(await document.modelContext.getTools()).map((t) => t.name)`.
 
 ## Gotchas
 

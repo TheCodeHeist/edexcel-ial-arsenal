@@ -27,6 +27,9 @@ export interface ToolHost {
   quiz(q: Quiz): void;
   /** a short line shown in the chat, so the student can see what Kernel did */
   note(label: string): void;
+  /** the AI is not Kernel but one in the student's browser (webmcp.ts): it can't be sent pictures, and a page opens
+      straight after the tool has answered */
+  outside?: true;
 }
 
 interface Tool extends ToolDef {
@@ -235,6 +238,15 @@ export const TOOLS: Tool[] = [
       host.setContext(q.context);
       host.note(`Opened ${q.context.title}`);
       const { qp, ms, answer } = q.context;
+      if (host.outside) {
+        // already in front of them, perhaps in a mock they are sitting: leave the page alone
+        const there = seen?.paper === id && seen.question === n;
+        if (!there) host.navigate(`${href}#q${n}`);
+        const at = (urls: string[]) => urls.map((u) => new URL(u, location.origin).href).join(' ');
+        return {
+          text: `${q.context.title} is ${there ? 'on screen already' : 'opening on screen'}: ${href}#q${n}. Look at the page to see it as printed.\nPictures of the question: ${at(qp)}\n${ms.length ? `Pictures of its official mark scheme: ${at(ms)}` : 'Pearson has not published its mark scheme yet, so say your answer is your own working.'}${answer ? `\nMultiple-choice key from the mark scheme: ${answer}.` : ''}\n${questionText(q)}\n${TEXT_WARNING}`,
+        };
+      }
       return {
         text: `Loaded ${q.context.title}. Its images: ${qp.length} of the question, then ${ms.length ? `${ms.length} of its official mark scheme` : 'none of a mark scheme, because Pearson has not published it yet (say your answer is your own working)'}.${answer ? ` Multiple-choice key from the mark scheme: ${answer}.` : ''} Link: ${href}#q${n}\n${questionText(q)}\n${TEXT_WARNING}`,
         images: [...qp, ...ms],
@@ -390,11 +402,11 @@ export const TOOLS: Tool[] = [
       host.navigate(path);
       host.note(`Built a ${unit.code} mock · ${total} marks`);
       return {
-        text: `Built a ${unit.code} (${unit.title}) mock: ${qs.length} questions, ${total} marks, about ${Math.round(total * pool.minutesPerMark)} minutes. It opens at ${path} when you finish, with a timer and the mark schemes at the end.\n` +
+        text: `Built a ${unit.code} (${unit.title}) mock: ${qs.length} questions, ${total} marks, about ${Math.round(total * pool.minutesPerMark)} minutes. It opens at ${path} ${host.outside ? 'now' : 'when you finish'}, with a timer and the mark schemes at the end.\n` +
           qs.map((q) => `- ${q.source} Q${q.number} (${q.marks} marks)`).join('\n') +
           (o.topics.length ? `\nTopics: ${o.topics.map((id) => idx.topics.find((x) => x.subject === unit.subject && x.id === id)?.short ?? id).join(', ')}` : '') +
           (unmatched.length ? `\nNo topic matched: ${unmatched.join(', ')}` : '') +
-          '\nKeep your answer short: say what you built and wish them luck. Don\'t list the questions again.',
+          (host.outside ? '' : '\nKeep your answer short: say what you built and wish them luck. Don\'t list the questions again.'),
       };
     },
   },
@@ -452,6 +464,7 @@ export const TOOLS: Tool[] = [
       const then = str(a.then);
       host.navigate(path, then || undefined);
       host.note(`Opening ${path}`);
+      if (host.outside) return { text: `Opening ${path} now.` };
       return {
         text: then
           ? `The page ${path} opens when you finish this answer, and then you automatically carry on with: ${then}. So end now with one short line such as "Opening it now…"; do not explain how to do it by hand and do not ask the student to ask again.`

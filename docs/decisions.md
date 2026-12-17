@@ -152,6 +152,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
   instead of guessing. It is on WPH11 only until the real apps have been tried.
   Gemini opened a paper's page from its own address but not by following links (owner, 2026-12-17), so prompts always
   carry the paper's address, never a trail to it.
+- **WebMCP is the connector we can have** (owner, 2026-12-17). The browser runs the tools in the open page, so it needs no
+  server. It offers Kernel's own tools and the open lab's, so there is one set to keep right, with shorter descriptions and
+  without the quiz (it runs in Kernel's chat) or clicking (a browser's AI has its own). The API is still a draft: Chrome and
+  Edge have it on `document.modelContext`, while the spec moved it to `window.toolManager` with the fields nested. We send both shapes.
+  Some lab tools' descriptions are longer than Chrome's suggested 500 characters, because that is where the AI learns how to wire a circuit.
 - **A paper's symbols are read from the font, never mended afterwards.** The wrong characters are often ordinary ones
   (`O` for =, `3` for −), and the same code can be ≤ in one paper and ≥ in the next, so search and replace would put
   wrong maths in front of students. `pipeline/symbols.py` names each glyph by its number in the original font, and

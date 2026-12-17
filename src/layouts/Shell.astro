@@ -179,6 +179,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
+    import { initWebMcp } from '../lib/webmcp';
     import { initSoftNav, onPage } from '../lib/softnav';
     import { initCropZoom } from '../lib/ui/cropZoom';
     /* Once per tab: these hold for every page, including ones swapped in by the soft navigation (src/lib/softnav.ts). */
@@ -203,6 +204,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     /* coming back through the back/forward cache, the old page must not still show the bar */
     addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('navigating'); });
     initUpdates();
+    initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
     glint('.card,.subject');
 

@@ -54,11 +54,13 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     import { initUpdates } from '../lib/update';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
+    import { initWebMcp } from '../lib/webmcp';
     initSurface();
     /* remember exactly where the student is in this tool (view and scroll), in this browser only, for "Continue" */
     const { tool, resumeTitle } = document.body.dataset;
     if (tool) trackResume({ title: resumeTitle!, tool });
     initUpdates();
+    initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
   <!-- At the end of <body>, not in <head>: their custom elements would end <head> early, and the CSP <meta>
