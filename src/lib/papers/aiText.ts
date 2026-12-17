@@ -95,8 +95,10 @@ ${credits.map((v) => `Source: ${v.name} (${v.url}). ${v.credit}`).join('\n')}
 ${note ? `Note for students: ${note}\n` : ''}
 ## Read this first
 
-- A program pulled this text out of the PDF. Equations and tables are often garbled, diagrams are missing, and so is
-  anything printed before the first part of a question. If a question doesn't make sense without them, say so and ask
+- A program pulled this text out of the PDF. The symbols are right, but everything is on one line: powers look like
+  ordinary numbers (10−6 or 10–6 means 10 to the power −6, m s−2 means metres per second squared), and the pieces of
+  fractions and tables can be out of order. Diagrams are missing, and so is anything printed before the first part of
+  a question. If a question doesn't make sense without them, say so and ask
   the student for a picture of it. Don't guess what it says.
 ${ms ? MS_ADVICE : NO_MS_ADVICE}
 - The specification points were tagged by this site, not by Pearson.

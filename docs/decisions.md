@@ -152,6 +152,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
   instead of guessing. It is on WPH11 only until the real apps have been tried.
   Gemini opened a paper's page from its own address but not by following links (owner, 2026-12-17), so prompts always
   carry the paper's address, never a trail to it.
+- **A paper's symbols are read from the font, never mended afterwards.** The wrong characters are often ordinary ones
+  (`O` for =, `3` for −), and the same code can be ≤ in one paper and ≥ in the next, so search and replace would put
+  wrong maths in front of students. `pipeline/symbols.py` names each glyph by its number in the original font, and
+  Claude looked at a picture of every one. The layout still comes from the PDF as it is: mended fonts moved some crop edges by
+  a point, which would have lapsed their reviews.
 - **A whole paper goes to an outside AI as one PDF, made in the browser** (`src/lib/kernel/ownAi.ts`). Each question is
   followed by its own mark scheme, not all the questions and then all the answers, because an app may hand the AI only
   a few pages. Several ChatGPT plans read only a PDF's words (OpenAI's help pages), so each question's text lies
