@@ -285,7 +285,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
 
 ## Issue #8 — the suggestion gateway (2026-12-17)
 
-**Not live.** It needs a yes from both maintainers before it's switched on, and it's closed until then.
+Live since 2026-12-18, with a yes from both maintainers.
 
 - The gateway in `gateway/` is the one exception to "client-side only". Most students have no GitHub account, and a page
   can't post to GitHub for them without holding a key. It may only pass suggestions on. Accounts, saved work, AI and
