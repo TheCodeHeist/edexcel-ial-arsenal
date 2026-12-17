@@ -21,6 +21,8 @@ function check(kind, body) {
   return JSON.parse(python('pipeline/contribute.py', 'check', '--kind', kind, '--body', file, '--issue', '1', '--author', 'student'));
 }
 
+const known = new Set(JSON.parse(python('-c', 'import json, sys; sys.path.insert(0, "pipeline"); import contribute; print(json.dumps(list(contribute.FIELDS)))')));
+
 const PAPER = 'WPH11_2023_06';
 const paper = JSON.parse(readFileSync(path.join(root, `registry/physics/papers/${PAPER}.json`), 'utf8'));
 const mcq = paper.questions.flatMap(q => q.parts).find(p => p.kind === 'mcq' && p.answer);
@@ -48,6 +50,7 @@ try {
     assert.equal(url.searchParams.get('body'), post.body);
     assert.deepEqual(formKind([], post.body), kind === 'feedback' ? ['', ['feedback']] : [kind, ['contribution', kind]]);
     if (kind === 'feedback') continue;
+    for (const [label] of drafts[kind].fields) assert.ok(known.has(label), `contribute.py doesn't know the field ${label}`);
     const out = check(kind, post.body);
     assert.ok(out.ok, `${kind}: ${out.comment}`);
     assert.ok(!out.manual, kind);
@@ -59,7 +62,7 @@ try {
   assert.equal(formKind([], sneaky.body)[0], 'correction');
   assert.deepEqual(formKind([], 'Hello\n<!-- arsenal-form: correction -->'), ['', []]);
   assert.deepEqual(formKind([], '<!-- arsenal-form: approved -->'), ['', []]);
-  // Labels already on the issue (an issue form, or a maintainer's choice) win.
+  // Labels already on the issue (an old issue form's, or a maintainer's choice) win.
   assert.deepEqual(formKind(['contribution', 'resource'], sneaky.body), ['resource', []]);
   assert.deepEqual(formKind(['feedback'], sneaky.body), ['', []]);
 
