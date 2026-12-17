@@ -234,7 +234,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **YouTube videos play on the page, but only after a click.** Until then only the thumbnail loads, so a page of
   many videos stays fast; the player is YouTube's own (youtube-nocookie.com), so the creator keeps the view. PDFs get
   "Preview here" only when their site allows framing (Pearson's and many others don't): `contribute.py` checks the
-  headers only after maintainer approval and stores `preview: true`. Direct previews require HTTPS and are sandboxed. Google Drive files retain their fixed viewer.
+  headers only after maintainer approval and stores `preview: true`. Direct PDF previews require HTTPS and suppress the referrer; Chromium's native PDF viewer requires an unsandboxed frame. Google Drive files retain their fixed viewer.
 - **Recall questions are written by people, not drafted by AI.** They sit under a resource as a quick self-check,
   labelled "written by students, checked by a maintainer", and come in only through the `recall` form and its PR.
   Nothing a student answers is saved: it's a check, not a score.
@@ -244,7 +244,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
 
 - Both layouts share the contribution guide and native draft components. Keep original GitHub form links as the
   no-JavaScript and modifier-click fallback. The enhanced forms review drafts locally on preview origins; only on
-  the canonical site do they offer a continuation to GitHub. Submitted GitHub issues are public.
+  the canonical site and its official Vercel deployment do they offer a continuation to GitHub. Submitted GitHub issues are public.
 - Register dialog and guide scripts through the existing `onPage` lifecycle, cancelling modal motion and closing
   detached dialogs on navigation. Do not replace the upstream soft router, persistent chrome, paper explorer, or
   Kernel/Booklet window architecture. No account-free transport or moderation changes in this stage.
@@ -256,21 +256,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   match the approval before applying and before pushing. Never replace an existing contribution branch.
 - Check unapproved resources without network access. Approved PDF frame probes and weekly link checks share
   public-address-only DNS resolution, pinned connections and bounded, revalidated redirects. Frame compatibility
-  is not a malware scan. Direct PDF previews are HTTPS-only and sandboxed with no referrer; the fixed Drive
+  is not a malware scan. Direct PDF previews are HTTPS-only with no referrer and no sandbox attribute for native PDF viewer compatibility; the fixed Drive
   viewer keeps the capabilities it needs. A failed weekly check must not close a previous report.
 - Accept an App author only when the owner has configured its exact login, with explicit anonymous or named
   credit. No gateway, App credentials, repository variables, production settings or registry content are changed
   in U3. Live issue-to-PR verification must use isolated fixtures, not the production registry.
 
-## Issue #8 — disabled gateway client integration (2026-12-17)
-
-- Keep the static site and the separately maintained private sandbox Worker. Reuse its tested five-payload
-  protocol, Turnstile challenge, receipt/digest flow and diagnostic allowlist. Do not copy the private Worker
-  repository into the public fork or change its deployment, credentials, routes or allowed origins.
-- A true build flag AND the original exact sandbox origin are required. Cloudflare Pages may opt in only on the
-  historical dedicated sandbox branch with an explicitly true flag. The upstream integration preview and
-  production are not authorized origins; the normal build does not add Turnstile to script CSP. No implicit opt-in.
-- Adapt the client to upstream's onPage signal: close, edit and page-abort remove the widget and invalidate late
-  callbacks. A started request may finish and persist its receipt; never automatically resend. Verification and
-  sending are separate user actions. Keep public GitHub account fallback and clear public-visibility notice;
-  no public submission activation or production App installation in U4.

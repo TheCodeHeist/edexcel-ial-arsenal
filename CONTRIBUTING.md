@@ -35,9 +35,9 @@ site "Suggest" button
 | `resource.yml` | `contribution`, `resource` | A video, lecture, notes or worked examples for spec points (#6) |
 | `feedback.yml` | `feedback` | Bugs and ideas. Never applied automatically: a normal issue |
 
-The site's buttons build their URLs in `src/lib/contribute.ts`. Both layouts offer native drafts for the five contribution forms, using the original form links as their no-JavaScript and modifier-click fallback. On the canonical website, a draft can be reviewed and then opened on GitHub; enhanced drafts on preview hosts only offer review and copying, not submission. GitHub fills a form's `input` and `textarea`
+The site's buttons build their URLs in `src/lib/contribute.ts`. Both layouts offer native drafts for the five contribution forms, using the original form links as their no-JavaScript and modifier-click fallback. On the canonical website and its official Vercel deployment, a draft can be reviewed and then opened on GitHub; enhanced drafts on preview hosts only offer review and copying, not submission. GitHub fills a form's `input` and `textarea`
 fields from query parameters named after their `id`s, so the paper, part, topic and page arrive filled in.
-Dropdowns can't be prefilled that way, which is why paper, part and subject are text inputs.
+Dropdowns can't be prefilled that way. Confirm the correction type, MCQ answer (if applicable), credit and other dropdown choices again on GitHub before submitting.
 
 ### Where an approved change lands
 
@@ -78,6 +78,8 @@ point back to the discussion.
    An existing contribution branch is never overwritten; inspect it manually. The PR remains the final gate.
 4. Merge. Vercel deploys and the issue closes.
 
+If approval fails, inspect the Actions log and any existing `contribution/issue-<n>` branch or PR. Do not delete a branch with an active PR or work worth retaining. Once a maintainer confirms that an orphaned branch is safe to remove, delete it, remove `pr-open` if present and no PR exists, remove `approved`, review the current issue again and re-add `approved`. Never overwrite an existing branch.
+
 To reject, comment and close the issue. To block someone who abuses the forms, use GitHub's
 [block user](https://docs.github.com/en/communities/maintaining-your-safety-on-github/blocking-a-user-from-your-personal-account)
 or the repo's interaction limits.
@@ -96,7 +98,7 @@ For a `manual-fix` issue, make the change yourself (for a crop: `label-fixes.jso
   resource checks do not fetch links. PDF frame checks run only after approval; they and the weekly link checker
   resolve all addresses, reject non-public answers and pin connections to a checked address. Redirects repeat
   these checks, with no HTTPS downgrade. This checks destinations and framing, not the safety of the content.
-- Direct PDF previews require HTTPS, suppress the referrer and are sandboxed without scripts or popups. The
+- Direct PDF previews require HTTPS, suppress the referrer and omit the sandbox attribute for Chromium's native PDF viewer. The
   fixed Google Drive viewer needs scripts and its own origin; YouTube click-to-play is unchanged. The original
   link remains available. Maintainers must still inspect the original resource and its creator before approval.
 - Only `registry/` is committed by the bot. The check job has no contents-write or PR-write access. The approval
@@ -107,24 +109,6 @@ For a `manual-fix` issue, make the change yourself (for a crop: `label-fixes.jso
   No App or gateway is enabled by this change.
 - Workflow runs and PRs from `GITHUB_TOKEN` don't trigger other workflows. Vercel's GitHub app still builds a
   preview for each PR.
-
-### Private gateway experiment (disabled by default)
-
-The separate, previously tested Worker can accept structured anonymous or named submissions into an isolated
-private repository. The site remains static. Its client exists in both native dialogs, but production and
-the normal integration preview cannot initiate that transport. An explicitly true
-`PUBLIC_CONTRIBUTION_SANDBOX` build flag is required and the browser must be on the original exact sandbox
-origin. On Pages only the original dedicated sandbox branch may opt in; no repository settings are changed here.
-Turnstile is loaded only after an explicit verification click in that mode. A separate send click is required.
-
-A receipt is stored locally by a digest of the draft (not the raw content or challenge token). Delivery failures
-do not prove that no issue was created, so retry only the same receipt with a new challenge. The private queue
-receipt does not signify public approval. No automatic retry or fallback to another repository.
-
-To test without submitting anything, run the three sandbox test scripts under `scripts/` and the built
-dialog lifecycle test with `--sandbox`, which uses a fake challenge and fake transport. Actual private-sandbox
-enablement, public issue visibility notices, exact GitHub App scope and production authorization are separate
-decisions requiring owner review. Keep the existing GitHub account forms available.
 
 ### One-time repo setup
 
