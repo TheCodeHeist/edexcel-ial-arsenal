@@ -3,7 +3,7 @@
    -> subject -> unit -> paper. Nothing asks the AI to work out an address. Each page is small, because an AI has to
    read all of it.
 
-   This is a trial on one unit (TEXT_UNITS, in textUnits.ts). Gemini reads a paper's page when it's given that page's
+   Physics, Chemistry and Biology have them (TEXT_SUBJECTS, in textUnits.ts, says why Maths doesn't). Gemini reads a paper's page when it's given that page's
    address, but doesn't follow the links to it (tried 2026-12-17), so the site always hands over the paper's own address
    (ownAi.ts, handoff.ts).
 
@@ -11,15 +11,13 @@
    says what is missing and where the real thing is. An AI that isn't told would fill the gaps with guesses. */
 import { PAPER_SUBJECTS } from '../../data/paperSubjects';
 import { NO_MS_YET, hasMarkScheme, isPublished, notesFor, paperSlug, papersForUnit, questionNote, safeUrl, seriesName, topicIndex } from './registry';
-import { TEXT_UNITS } from './textUnits';
+import { TEXT_SUBJECTS } from './textUnits';
 import type { Paper, Question } from './types';
 
-export { TEXT_UNITS };
-
-/** The subjects and units that have text pages. */
+/** The subjects that have text pages, with their units that have papers. */
 export const textSubjects = PAPER_SUBJECTS
-  .map((s) => ({ ...s, units: s.units.filter((u) => TEXT_UNITS.includes(u.code)) }))
-  .filter((s) => s.units.length);
+  .filter((s) => TEXT_SUBJECTS.includes(s.id))
+  .map((s) => ({ ...s, units: s.units.filter((u) => papersForUnit(s.id, u.code).length) }));
 type TextSubject = (typeof textSubjects)[number];
 type TextUnit = TextSubject['units'][number];
 
@@ -42,7 +40,7 @@ Open the unit you need. Each unit page lists its papers.
 
 ${s.units.map((u) => `- ${u.code} ${u.title}: ${root}${unitTextPath(s, u.code)}`).join('\n')}
 
-This is a trial, so only the units above have text pages. Every ${s.name} paper, with pictures: ${root}/papers/${s.id}/
+Every ${s.name} paper, with pictures: ${root}/papers/${s.id}/
 Guide to the whole site: ${root}/llms.txt
 `;
 }
@@ -74,6 +72,14 @@ function questionLines(p: Paper, q: Question, page: string): string {
   return `${head}\n\nAs printed, with pictures: ${page}#q${q.number}${note ? `\nNote for students: ${note}` : ''}\n\n${parts.join('\n\n')}`;
 }
 
+/* What goes wrong in one subject's text and not in the others'. */
+const SUBJECT_ADVICE: Record<string, string> = {
+  chemistry: `- Small numbers and charges in formulae sit on the same line and can be out of order: "H2PO– 4" is the ion H2PO4 with
+  a 1− charge. A drawn structure leaves only its letters behind ("NH2", "HN"), so you can't tell what the compound is
+  from them. Ask for a picture whenever a question or its options show structures.
+`,
+};
+
 const MS_ADVICE = `- The only mark scheme answers here are the multiple-choice ones. For every other question, open the mark scheme PDF
   or ask the student for a picture of it. Don't make up marks or mark scheme points: if you haven't seen the mark
   scheme, say that your answer is your own.`;
@@ -97,10 +103,10 @@ ${note ? `Note for students: ${note}\n` : ''}
 
 - A program pulled this text out of the PDF. The symbols are right, but everything is on one line: powers look like
   ordinary numbers (10−6 or 10–6 means 10 to the power −6, m s−2 means metres per second squared), and the pieces of
-  fractions and tables can be out of order. Diagrams are missing, and so is anything printed before the first part of
-  a question. If a question doesn't make sense without them, say so and ask
-  the student for a picture of it. Don't guess what it says.
-${ms ? MS_ADVICE : NO_MS_ADVICE}
+  fractions and tables can be out of order. Diagrams and graphs are missing, though their labels may be mixed into
+  the text. Anything printed before the first part of a question is missing too. If a question doesn't make sense
+  without them, say so and ask the student for a picture of it. Don't guess what it says.
+${SUBJECT_ADVICE[s.id] ?? ''}${ms ? MS_ADVICE : NO_MS_ADVICE}
 - The specification points were tagged by this site, not by Pearson.
 
 ${p.questions.map((q) => questionLines(p, q, page)).join('\n\n')}

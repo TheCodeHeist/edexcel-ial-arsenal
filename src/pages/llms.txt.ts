@@ -26,8 +26,9 @@ when you mark or explain; don't invent marks or answers.
 ## Past papers as text (start here)
 
 Small plain-text pages: a unit's list of papers, then a page for each paper with its questions, marks, topics,
-multiple-choice answers and PDF links. Follow the links as they are written. This is a trial, so only these have
-text pages so far:
+multiple-choice answers and PDF links. Follow the links as they are written. Physics, Chemistry and Biology have
+them. Maths doesn't, because its equations can't be read from the PDFs as text: ask the student for a picture of the
+question, or use its page on the site.
 
 ${asTextPages.join('\n')}
 

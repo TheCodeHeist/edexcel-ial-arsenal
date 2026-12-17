@@ -149,7 +149,8 @@ usually after the alternative was tried. Add a short entry when you make a new d
   opens only addresses it has already seen in the chat, so it can't build a paper's address from a pattern. So
   `/llms.txt` links to a subject, then a unit, then one paper (about 15 KB), each by full address. The pages say
   that the text is machine-read and that written mark scheme answers aren't in it, so the AI asks or opens the PDF
-  instead of guessing. It is on WPH11 only until the real apps have been tried.
+  instead of guessing. Physics, Chemistry and Biology have them (owner, 2026-12-17). **Maths doesn't**: its
+  equations come out in pieces, and some questions lose theirs altogether, which invites an AI to make one up.
   Gemini opened a paper's page from its own address but not by following links (owner, 2026-12-17), so prompts always
   carry the paper's address, never a trail to it.
 - **WebMCP is the connector we can have** (owner, 2026-12-17). The browser runs the tools in the open page, so it needs no
