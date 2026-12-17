@@ -187,3 +187,9 @@ export function notesFor(p: Paper): PaperNotes {
 export function questionNote(p: Paper, q: Question): string | undefined {
   return notesFor(p).questions?.[String(q.number)];
 }
+
+let withMcqs: Set<string> | undefined;
+/** Units whose papers have multiple-choice questions (no Maths or practical paper does). */
+export function mcqUnits(): Set<string> {
+  return withMcqs ??= new Set(Object.values(PAPER_FILES).filter((p) => p.questions.some((q) => q.parts.some((x) => x.kind === 'mcq'))).map((p) => p.unit));
+}

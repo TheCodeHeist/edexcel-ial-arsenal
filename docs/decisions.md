@@ -274,6 +274,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   of about 5,000 characters gave an error or lost the post. Longer ones are copied and pasted.
 - GitHub's own issue forms were removed (owner, 2026-12-17), so "New issue" on GitHub points to the site too. Blank
   issues must stay on in `.github/ISSUE_TEMPLATE/config.yml`: the site's posts are blank issues with the text filled in.
+- Papers, questions and resources are picked from lists, never typed: students don't know our ids (`WPH11_2019_01`, `r15`).
+  The lists are small static files of their own (`src/pages/suggest/`) because Kernel's index is many times the size.
+- The form repeats the bot's checks (`suggestionData.ts`) so a mistake shows before it's posted. It must never be stricter
+  than `contribute.py`, which stays the authority; `test-suggestion-data.mjs` compares them.
+- A half-written suggestion is kept in the tab until it's posted, under the button it came from. A draft about one question
+  must not turn up under another.
 - The form needs JavaScript, and the Contribute page says so. There is no second route to keep working without it.
 - Official production origins can hand over to GitHub; test copies of the site only show the check step.
 
