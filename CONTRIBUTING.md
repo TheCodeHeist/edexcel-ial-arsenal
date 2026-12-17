@@ -1,6 +1,6 @@
 # Contributing to Edexcel IAL Arsenal
 
-Thanks for wanting to help! There are two ways in:
+Thanks for wanting to help! There are three ways in:
 
 - **No code:** suggest a fix, an MCQ explanation or a resource from the site. The plain-words guide is on the site
   at [/contribute/](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). You don't need an account.
@@ -42,7 +42,9 @@ site "Suggest" button
 Every "Suggest" button links to `/contribute/?do=<kind>&…`
 (`suggestUrl()` in `src/lib/contribute.ts`), and a click opens the one form both layouts share,
 `src/components/contribute/ContributionDialog.astro`: pick what you'd like to do, fill it in, check it, press Create
-on GitHub. The last step opens an ordinary GitHub post that's already written (`contributionPost()`). Its first line
+on GitHub. Papers, questions and resources are picked from lists (`/suggest/*.json`, built from the registry), and
+`src/lib/suggestionData.ts` says what the bot would turn down before it's posted. Answers are kept in the browser tab until
+they're posted, so closing the form doesn't lose them. The last step opens an ordinary GitHub post that's already written (`contributionPost()`). Its first line
 is a hidden marker, `<!-- arsenal-form: <kind> -->`, and the rest is `### Label` sections that
 `contribute.py` reads. The workflow adds the labels from the marker, since students can't
 set labels themselves. A post too long for GitHub's sign-in page is copied and pasted instead. On test copies of the
@@ -100,6 +102,12 @@ or the repo's interaction limits.
 
 For a `manual-fix` issue, make the change yourself (for a crop: `label-fixes.json` or the segmenter, then
 `recut.py`; for a student-facing note: the Notes box in `review.py`), and close the issue with a link to the commit.
+If they asked for credit, add it in the same PR (it isn't automatic, because the bot didn't make the change):
+
+```sh
+gh issue view <n> --json body -q .body > /tmp/body.md
+python3 pipeline/contribute.py credit --kind correction --body /tmp/body.md --issue <n> --author <their GitHub name>
+```
 
 ### Safety
 
@@ -134,22 +142,19 @@ For a `manual-fix` issue, make the change yourself (for a crop: `label-fixes.jso
 
 Each answer is posted as `### <label>` and read back by that label, so the labels in `src/lib/correctionDraft.ts` and
 `src/lib/suggestionDraft.ts` must match `FIELDS` in `pipeline/contribute.py`, and the "What's wrong?" and "Type" options
-in `ContributionDialog.astro` must match `WHAT` and `TYPES`. The tests check this:
+in `ContributionDialog.astro` must match `WHAT` and `TYPES`. The tests check this, and
+GitHub runs them on every PR (`.github/workflows/tests.yml`):
 
 ```sh
-python3 pipeline/test_contribute.py
-python3 pipeline/test_contribution_guard.py
-python3 pipeline/test_resource_safety.py
-node scripts/test-resource-registry.mjs
-node scripts/test-contribution-post.mjs
+pnpm run build && pnpm run test:contribution
 ```
 
-It also runs each kind of suggestion end to end against a temporary copy of the registry.
+They also run each kind of suggestion end to end against a temporary copy of the registry.
 
 To add a new kind of contribution (for example difficulty ratings, #5): add a
 `plan_<kind>` function in `contribute.py` that validates the form and returns what it would write, register it in
 `PLANS`, add the label to `KINDS` in `pipeline/contribution_guard.py`, add it to `CONTRIBUTIONS` in `src/lib/contribute.ts` with
-its fields in `ContributionDialog.astro` and a card on the Contribute page, and add a button that links to it with
+its picture in `ContributionIcon.astro`, its fields in `ContributionDialog.astro` and its line in `ContributionGuide.astro`, and add a button that links to it with
 `suggestUrl()`.
 
 ---

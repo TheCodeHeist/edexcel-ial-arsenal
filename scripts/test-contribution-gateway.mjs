@@ -8,6 +8,9 @@ import * as contribute from '../src/lib/contribute.ts';
 import { makeCorrectionDraft } from '../src/lib/correctionDraft.ts';
 import { makeSuggestionDraft } from '../src/lib/suggestionDraft.ts';
 import { createContributionMotion } from '../src/lib/contributionMotion.ts';
+import { createPaperPicker } from '../src/lib/paperPicker.ts';
+import * as data from '../src/lib/suggestionData.ts';
+import * as saved from '../src/lib/savedSuggestion.ts';
 
 const read = (p) => readFile(new URL('../' + p, import.meta.url), 'utf8');
 const html = await read('dist/contribute/index.html');
@@ -16,9 +19,15 @@ const script = (await read('src/components/contribute/ContributionDialog.astro')
 const { outputText } = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } });
 const settle = () => new Promise((r) => setTimeout(r, 20));
 
-async function page({ open = true, replies = [], load, tick } = {}) {
+async function page({ open = true, replies = [], load, tick, kind = 'feedback' } = {}) {
   const dom = new JSDOM(html, { url: contribute.SITE + '/contribute/', runScripts: 'outside-only' });
   const w = dom.window, doc = w.document, ctrl = new w.AbortController(), sent = [];
+  // The form may read its own lists, as built, and nothing else.
+  globalThis.fetch = w.fetch = async (url) => {
+    assert.match(String(url), /^\/suggest\/\w+\.json$/);
+    return { ok: true, json: async () => JSON.parse(await read('dist' + url)) };
+  };
+  for (const name of ['Option', 'sessionStorage']) Object.defineProperty(globalThis, name, { value: w[name], configurable: true, writable: true });
   w.matchMedia = () => ({ matches: false });
   w.HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', ''); };
   w.HTMLDialogElement.prototype.close = function () { this.removeAttribute('open'); this.dispatchEvent(new w.Event('close')); };
@@ -28,14 +37,16 @@ async function page({ open = true, replies = [], load, tick } = {}) {
     personCheck: (_box, onAsk) => { if (tick) return tick(onAsk); checks++; return { token: async () => 'token' + ++n, remove: () => { checks--; } }; },
     sendSuggestion: async (what, token) => { sent.push({ ...structuredClone(what), token }); return replies.shift() ?? { ok: true }; },
   };
-  const deps = { ...contribute, makeCorrectionDraft, makeSuggestionDraft, createContributionMotion, GATEWAY: { url: 'https://gateway.test', siteKey: 'k' },
+  const deps = { ...contribute, ...data, ...saved, createPaperPicker, makeCorrectionDraft, makeSuggestionDraft, createContributionMotion, GATEWAY: { url: 'https://gateway.test', siteKey: 'k' },
     loadGateway: load ?? (async () => gateway), onPage: (_u, init) => init(ctrl.signal) };
   new w.Function(...Object.keys(deps), outputText)(...Object.values(deps));
   const dialog = doc.querySelector('#contribution-dialog'), $ = (s) => dialog.querySelector(s);
   const set = (name, value) => { const f = $(`[data-kind]:not([disabled]) [name="${name}"]`) ?? $(`[name="${name}"]`); f.value = value; f.dispatchEvent(new w.Event('input', { bubbles: true })); };
-  doc.querySelector('.contrib-card[href*="do=correction"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+  doc.querySelector(`.contrib-card[href*="do=${kind}"]`).dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
   await settle();
-  for (const [k, v] of Object.entries({ paper: 'wph11_2020_01', part: '2', what: 'Something else', details: 'Synthetic correction, used only here.' })) set(k, v);
+  for (const [k, v] of Object.entries(kind === 'feedback' ? { kind: 'An idea', details: 'Synthetic idea, used only here.' }
+    : { subject: 'Physics', points: 'WPH11', url: 'https://example.org/synthetic-gateway', title: 'Synthetic', type: 'Video', creator: 'Example', why: 'Synthetic, used only here.' })) set(k, v);
+  if (kind === 'resource') $('[data-kind="resource"] [name="checks"]').checked = true;
   const check = () => { $('form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); assert.equal($('[data-result]').hidden, false, $('[data-status]').textContent); };
   const shown = () => ['[data-send]', '[data-continue]', '[data-copy]'].filter((s) => !$(s).hidden).join(' ');
   return { w, $, set, check, shown, sent, press: async () => { $('[data-send]').click(); await settle(); }, checks: () => checks, end: () => { ctrl.abort(); w.close(); } };
@@ -49,12 +60,15 @@ assert.equal(p.shown(), '[data-send]');
 assert.match(p.$('[data-next]').textContent, /We don't save your address/);
 await p.press();
 assert.equal(p.sent.length, 1);
-assert.equal(p.sent[0].kind, 'correction');
-assert.equal(p.sent[0].fields.paper, 'wph11_2020_01');
+assert.equal(p.sent[0].kind, 'feedback');
+assert.equal(p.sent[0].fields.details, 'Synthetic idea, used only here.');
+assert.equal(p.w.sessionStorage.getItem('arsenal-suggestion'), '[]', 'what was sent is no longer kept as a draft');
 assert.match(p.sent[0].receipt, /^[0-9a-f-]{36}$/);
 assert.equal(p.$('[data-check]').textContent, 'Sent. Thank you!');
 assert.equal(p.$('[aria-current="step"]').textContent, 'Sent');
-assert.equal(p.$('.correction-actions').hidden, true);
+assert.equal(p.shown(), '');
+assert.equal(p.$('[data-done]').hidden, false);
+assert.equal(p.$('[data-edit]').hidden, true);
 assert.equal(p.checks(), 0, 'the person check is taken away again');
 p.end();
 
@@ -80,7 +94,8 @@ assert.equal(p.$('[aria-current="step"]').textContent, 'Post on GitHub');
 p.end();
 
 // Credit by GitHub username goes through GitHub.
-p = await page();
+p = await page({ kind: 'resource' });
+assert.match(p.$('[data-mode]').textContent, /^No account needed/);
 p.set('credit', 'My GitHub username');
 assert.match(p.$('[data-mode]').textContent, /your own GitHub account/);
 p.check();

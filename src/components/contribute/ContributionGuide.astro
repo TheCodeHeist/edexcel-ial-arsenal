@@ -1,5 +1,6 @@
 ---
 /* One guide for Base and Shell. Its cards open the form both layouts carry (ContributionDialog.astro). */
+import ContributionIcon from './ContributionIcon.astro';
 import { REPO, CONTRIBUTIONS, suggestUrl, type ContributionKind } from '../../lib/contribute';
 import { GATEWAY } from '../../lib/gatewayConfig.mjs';
 import type { contributionGuideData } from '../../lib/contributionGuide';
@@ -11,7 +12,18 @@ interface Props {
 const { people, flat = false } = Astro.props;
 const Heading = flat ? 'h1' : 'h2';
 const SectionHeading = flat ? 'h2' : 'h3';
-const label = (kind: ContributionKind) => CONTRIBUTIONS.find((c) => c.kind === kind)!.label;
+// The cards say what the form says (CONTRIBUTIONS), then what only someone choosing needs to know.
+const MORE: Partial<Record<ContributionKind, string>> = {
+  'mcq-explanation': 'Students who pick a wrong answer see it.',
+  resource: 'We link to the original, so its creator gets the credit.',
+};
+const WHERE: Record<ContributionKind, [string, string?]> = {
+  correction: ['On each question of a paper: ', 'Suggest a fix'],
+  'mcq-explanation': ['After checking an MCQ: ', 'Explain it for others'],
+  resource: ['On a topic page: ', 'Share a video or notes'],
+  recall: ['Under a video or notes: ', 'Write recall questions'],
+  feedback: ['Any time'],
+};
 ---
   <article class:list={['prose', 'contrib', flat ? 'contrib-flat' : 'panel']}>
     {flat && <a class="pp-back" href="/next/"><span aria-hidden="true">←</span> Home</a>}
@@ -22,38 +34,16 @@ const label = (kind: ContributionKind) => CONTRIBUTIONS.find((c) => c.kind === k
 
     <SectionHeading class="contrib-section-title">What would you like to do?</SectionHeading>
     <div class="contrib-grid">
-      <a class="contrib-card" href={suggestUrl('correction')} target="_blank" rel="noopener">
-        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01"/></svg>
-        <b>{label('correction')}</b>
-        <span>A wrong MCQ answer, wrong topic tags, a cut-off picture, or a mark scheme that doesn't match.</span>
-        <small>On a paper: <em>Suggest a fix</em> on each question</small>
-      </a>
-      <a class="contrib-card" href={suggestUrl('mcq-explanation')} target="_blank" rel="noopener">
-        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 5 2 2 3-3m-5 8 2 2 3-3m-5 8 2 2 3-3M12 6h9M12 13h9M12 20h9"/></svg>
-        <b>{label('mcq-explanation')}</b>
-        <span>Why the answer is right and why each wrong option is wrong, in plain words. Students who pick a wrong answer see it.</span>
-        <small>After checking an MCQ: <em>Explain it for others</em></small>
-      </a>
-      <a class="contrib-card" href={suggestUrl('resource')} target="_blank" rel="noopener">
-        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7c-2.5-2.5-5-3-9-3v15c4 0 6.5.5 9 2 2.5-1.5 5-2 9-2V4c-4 0-6.5.5-9 3Zm0 0v14"/></svg>
-        <b>{label('resource')}</b>
-        <span>A video, lecture, notes or worked examples that explain a spec point well. We link to the original, so its creator gets the credit.</span>
-        <small>On a topic page: <em>Share a video or notes</em></small>
-      </a>
-      <a class="contrib-card" href={suggestUrl('recall')} target="_blank" rel="noopener">
-        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
-        <b>{label('recall')}</b>
-        <span>A few quick questions, flashcards or multiple choice, that help others check what they took away from a video or notes on the site.</span>
-        <small>Under a video or notes: <em>Write recall questions</em></small>
-      </a>
-      <a class="contrib-card" href={suggestUrl('feedback')} target="_blank" rel="noopener">
-        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4A8.5 8.5 0 1 1 20 11.5Z"/></svg>
-        <b>{label('feedback')}</b>
-        <span>Something broken or confusing, or something you'd like the site to do.</span>
-        <small>Any time</small>
-      </a>
+      {CONTRIBUTIONS.map(({ kind, label, hint }) => (
+        <a class="contrib-card" href={suggestUrl(kind)} target="_blank" rel="noopener">
+          <ContributionIcon kind={kind} />
+          <b>{label}</b>
+          <span>{hint}{MORE[kind] && ` ${MORE[kind]}`}</span>
+          <small>{WHERE[kind][0]}{WHERE[kind][1] && <em>{WHERE[kind][1]}</em>}</small>
+        </a>
+      ))}
       <a class="contrib-card contrib-track" href={REPO + '/issues?q=is%3Aissue+label%3Acontribution%2Cfeedback'} target="_blank" rel="noopener noreferrer">
-        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17v-5a5 5 0 0 0-5-5h-1m3-3-3 3 3 3"/></svg>
+        <ContributionIcon kind="track" />
         <b>Track contributions</b>
         <span>See public suggestions, follow their review status and find out what's been accepted.</span>
         <small>View issues on GitHub ↗</small>
@@ -103,7 +93,7 @@ const label = (kind: ContributionKind) => CONTRIBUTIONS.find((c) => c.kind === k
         <summary>Credit and contributors</summary>
         <div class="contrib-detail-body">
           <p>When you suggest something you choose how you're thanked: by your GitHub username, by a name you type (a first
-            name or nickname is fine), or not at all. Your name appears next to what you added and in the list below.</p>
+            name or nickname is fine), or not at all. Your name goes in the list below, and next to a resource or an MCQ explanation you added.</p>
 
           <h3>Thank you</h3>
           {people.length ? (
@@ -153,6 +143,7 @@ const label = (kind: ContributionKind) => CONTRIBUTIONS.find((c) => c.kind === k
   .contrib { margin-inline: auto; min-width: 0; }
   .contrib-flat { position: relative; padding: clamp(24px, 4vw, 54px) 0 32px; }
   .contrib-flat .contrib-title { font-size: clamp(30px, 4vw, 48px); line-height: 1.12; margin: 0 0 12px; }
+  .contrib-flat > .pp-back { margin-bottom: 18px; }
   .contrib-flat > p:not(.eyebrow) { max-width: 76ch; }
   .contrib-flat .contrib-section-title { font-size: clamp(20px, 2.3vw, 28px); margin: 28px 0 12px; }
   .contrib-flat .contrib-card { background: var(--card); border-color: var(--hair); }
@@ -166,7 +157,7 @@ const label = (kind: ContributionKind) => CONTRIBUTIONS.find((c) => c.kind === k
     color: inherit; text-decoration: none; transition: border-color .15s, background-color .15s; }
   .contrib-card:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 5%, transparent); }
   .contrib-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .contrib-card-icon { color: var(--accent); flex: none; margin-bottom: 3px; }
+  .contrib-card :global(.contrib-card-icon) { color: var(--accent); flex: none; margin-bottom: 3px; }
   .contrib-track { background-color: color-mix(in srgb, var(--accent) 4%, transparent); }
   :global(:root[data-motion="reduced"]) .contrib-card { transition: none; }
   @media (prefers-reduced-motion: reduce) { .contrib-card { transition: none; } }

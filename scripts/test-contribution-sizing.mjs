@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const css=await readFile(new URL('../src/styles/contribution-dialog.css',import.meta.url),'utf8');
-assert.match(css,/width: 60vw; height: 60dvh;[^\n]*max-height: 60dvh/);
+assert.match(css,/width: 60vw; height: min\(86dvh, 860px\);[^\n]*max-height: 86dvh/);
 assert.match(css,/width: 100%; height: 90dvh; max-width: none; max-height: 90dvh/);
 assert.match(css,/width: 80vw; height: auto;[^\n]*max-height: 90dvh/);
 assert.match(css,/\(max-height: 600px\) and \(pointer: coarse\)/);

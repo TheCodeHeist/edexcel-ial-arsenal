@@ -113,6 +113,16 @@ def test_manual_and_bad_input():
         raise AssertionError("a manual fix must not apply")
     except contribute.Invalid:
         pass
+    # the maintainer makes the fix, then adds the credit the bot promised
+    assert "once a maintainer has made the fix" in c["comment"]
+    contribute.credit_by_hand("correction", b, 1, "a")
+    people = json.loads((contribute.REG / "contributors.json").read_text())["contributions"]
+    assert [x["name"] for x in people if x["issue"] == 1] == ["a"], people
+    try:
+        contribute.credit_by_hand("correction", b.replace("My GitHub username", "Don't credit me"), 2, "a")
+        raise AssertionError("someone who asked not to be credited was")
+    except contribute.Invalid:
+        pass
     assert not contribute.check("correction", b.replace(PAPER, "WPH99_2001_01"))["ok"]
     assert not contribute.check("correction", b.replace("### Question or part\n\n20", "### Question or part\n\n99(z)"))["ok"]
 
