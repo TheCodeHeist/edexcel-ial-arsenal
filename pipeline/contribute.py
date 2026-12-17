@@ -12,6 +12,9 @@ workflow in .github/workflows/contribution.yml then runs this script:
         Once a maintainer labels the issue `approved`: writes the change into the registry and prints JSON:
         {"title", "body"} for the pull request. Nothing goes live until that PR is merged.
 
+    python pipeline/contribute.py credit --kind correction --body body.md --issue 12 --author someone
+        For a fix a maintainer made by hand: adds the person to registry/contributors.json, if they asked for credit.
+
 Kinds (one per form): correction, resource, mcq-explanation, recall. Feedback issues are never applied.
 
 Where each change lands, so the pipeline never overwrites it:
@@ -242,6 +245,11 @@ def expand_ranges(ids, order):
     return out
 
 
+def topic_end(index, order):
+    """The last spec point of the subject's first topic, for an example in that subject's own numbering."""
+    return [p for p in order if index[p]["group"] == index[order[0]]["group"]][-1]
+
+
 def parse_points(subject, text, what, units=False):
     """Spec point ids from a form field. With `units` (a resource), a unit code (WPH14) is allowed too, for
     something that covers a whole unit such as a revision guide, and any number of points from one topic, for
@@ -262,12 +270,12 @@ def parse_points(subject, text, what, units=False):
     if bad:
         raise Invalid(f"**{what}**: {', '.join(f'`{b}`' for b in bad)} isn't a {SUBJECTS[subject]} spec point. "
                       f"The numbers are on the Topics page: {SITE}/papers/{subject}/topics/"
-                      + (" For a whole unit, give its code, like `WPH14`." if units else ""))
+                      + (f" For a whole unit, give its code, like `{data['units'][0]['code']}`." if units else ""))
     one_topic = units and len({index[i].get("group", i) for i in ids}) == 1
     if len(ids) > 6 and not one_topic:
         raise Invalid(f"**{what}**: at most 6 spec points"
-                      + (", or any number from one topic (like `1.1-1.12`). For a whole unit, give its code, "
-                         "like `WPH14`." if units else "."))
+                      + (f", or any number from one topic (like `{order[0]}-{topic_end(index, order)}`). For a whole unit, give "
+                         f"its code, like `{data['units'][0]['code']}`." if units else "."))
     return ids, index
 
 
@@ -616,7 +624,8 @@ def check(kind, body, issue=0, author=""):
                     if not author else "Edit the issue (the **···** menu at the top right of your post, then **Edit**) "
                     "and this check runs again.")}
     who = plan["credit"]
-    credit = (f"You'll be credited as **{who['name']}**." if who else "You asked not to be credited.")
+    credit = ("You asked not to be credited." if not who else f"You'll be credited as **{who['name']}**" +
+              (" once a maintainer has made the fix." if plan["manual"] else "."))
     lead = ("Thanks! Here's what this would change on the site once a maintainer approves it:"
             if not plan["manual"] else "Thanks! A maintainer will take a look:")
     return {"ok": True, "manual": plan["manual"], "comment":
@@ -637,9 +646,20 @@ def apply(kind, body, issue, author):
     return {"title": plan["title"], "body": body}
 
 
+def credit_by_hand(kind, body, issue, author):
+    """Apply can't credit a fix it doesn't make, so a maintainer runs this after making one by hand."""
+    plan = PLANS[kind](parse(body), issue, author)
+    if not plan["manual"]:
+        raise Invalid("Approve this one instead: that makes the change and adds the credit.")
+    if not plan["credit"]:
+        raise Invalid("They asked not to be credited, so there's nothing to add.")
+    add_credit(kind, issue, plan["credit"])
+    return {"credited": plan["credit"]["name"]}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("action", choices=["check", "apply"])
+    ap.add_argument("action", choices=["check", "apply", "credit"])
     ap.add_argument("--kind", required=True, choices=sorted(PLANS))
     ap.add_argument("--body", required=True, help="a file holding the issue body")
     ap.add_argument("--issue", type=int, default=0)
@@ -662,7 +682,7 @@ def main():
         print(json.dumps(check(a.kind, body, a.issue, a.author)))
     else:
         try:
-            print(json.dumps(apply(a.kind, body, a.issue, a.author)))
+            print(json.dumps((credit_by_hand if a.action == "credit" else apply)(a.kind, body, a.issue, a.author)))
         except Invalid as e:
             print(json.dumps({"error": str(e)}))
             sys.exit(1)

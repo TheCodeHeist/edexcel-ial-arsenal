@@ -483,7 +483,7 @@
               <p class="pa-yes"><b>Why {answer}</b> {why.right}</p>
               <div class="pa-whyrow">
                 <span class="kx-ask-pair"><button type="button" class="btn" onclick={askWhy}>Ask Kernel about this</button><AskElsewhere prompt={(as) => askPrompt({ ask: whyAsk(), context: ctx, as })} context={ctx} /></span>
-                {#if isPaperId(srcPaper)}<a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener">Improve this explanation</a>{/if}
+                {#if isPaperId(srcPaper)}<a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener" data-explanation={JSON.stringify({ idea: why.idea, right: why.right, wrong: why.wrong })}>Improve this explanation</a>{/if}
               </div>
               {#if why.by}<p class="pa-by-credit">Explained by {#if why.by.github}<a href={`https://github.com/${why.by.github}`} rel="noopener">{why.by.name}</a>{:else}{why.by.name}{/if}</p>{/if}
             </div>

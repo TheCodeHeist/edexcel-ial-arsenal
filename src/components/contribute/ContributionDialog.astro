@@ -5,6 +5,7 @@
    without starting again. */
 import '../../styles/contribution-dialog.css';
 import { CONTRIBUTIONS } from '../../lib/contribute';
+import PaperPicker from './PaperPicker.astro';
 ---
 <dialog id="contribution-dialog" class="correction-dialog" aria-labelledby="contribution-title">
   <header class="correction-head">
@@ -20,12 +21,10 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
     {CONTRIBUTIONS.map((c) => <label><input type="radio" name="contribution-kind" value={c.kind} data-hint={c.hint} /><span>{c.label}</span></label>)}
   </fieldset>
   <p class="correction-note" data-hint-text aria-live="polite"></p>
+  <p class="correction-note correction-kept" data-kept hidden>We kept what you wrote last time. <button type="button" class="picker-change" data-start-again>Start again</button></p>
   <form data-form>
     <fieldset data-kind="correction" hidden disabled>
-      <p class="correction-context" data-context hidden></p>
-      <label data-paper-field>Paper<input name="paper" maxlength="32" placeholder="WPH11_2019_01" /></label>
-      <label data-free-part-field>Question or part<input name="part" maxlength="40" placeholder="3 or 12(b)(i)" /></label>
-      <label data-part-field hidden>Question or part<select name="part" disabled></select></label>
+      <PaperPicker />
       <label>What's wrong?
         <select name="what" required>
           <option value="">Choose one</option>
@@ -37,11 +36,11 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
         </select>
       </label>
       <label data-answer-field hidden>Correct MCQ answer
-        <select name="answer" disabled><option value="">Choose the answer</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+        <select name="answer" disabled><option value="">Choose the answer</option>{['A','B','C','D'].map(letter => <option value={letter}>{letter}</option>)}</select>
       </label>
       <label data-topics-field hidden>Correct topics
-        <input name="topics" maxlength="160" placeholder="Spec point codes, separated by commas" disabled />
-        <small>List every spec point the part should have.</small>
+        <input name="topics" maxlength="160" disabled />
+        <small>List every spec point the part should have, with commas between them. <a data-topics-link target="_blank" rel="noopener" hidden>Find the numbers</a></small>
       </label>
       <label>Tell us more
         <textarea name="details" rows="4" minlength="10" maxlength="1000" required placeholder="What's wrong, and how do you know?"></textarea>
@@ -50,7 +49,7 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
     </fieldset>
     <fieldset data-kind="resource" hidden disabled>
       <label>Subject<select name="subject" required><option value="">Choose a subject</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Maths</option></select></label>
-      <label>Spec points<input name="points" maxlength="300" required placeholder="1.1–1.12 or WPH14" /><small>Use a topic's spec codes or the unit code for a whole unit.</small></label>
+      <label>Spec points<input name="points" maxlength="300" required /><small>The numbers this covers, or the unit code if it covers a whole unit. <a data-points-link target="_blank" rel="noopener" hidden>Find the numbers</a></small></label>
       <label>Link<input name="url" type="url" maxlength="500" required placeholder="https://…" /></label>
       <label>Title<input name="title" maxlength="120" required /></label>
       <label>Type<select name="type" required><option value="">Choose a type</option><option>Video</option><option>Lecture or playlist</option><option>Notes or revision sheet</option><option>Worked examples</option><option>Interactive or simulation</option><option>Something else</option></select></label>
@@ -60,16 +59,17 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
       <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> This links to the original work, shared by its creator.</label>
     </fieldset>
     <fieldset data-kind="mcq-explanation" hidden disabled>
-      <label>Paper<input name="paper" required maxlength="32" placeholder="WPH11_2019_01" /></label>
-      <label>Question or part<input name="part" required maxlength="40" placeholder="3" /></label>
+      <PaperPicker mcq />
+      <p class="correction-note" data-improving hidden>The explanation on the site now is filled in below. Change what you like: yours replaces it.</p>
       <label>The key idea<input name="idea" maxlength="300" placeholder="Optional" /></label>
-      <label>Why the answer is right<textarea name="right" rows="4" required minlength="20" maxlength="700"></textarea></label>
-      <p class="correction-note">Explain at least one wrong option. Leave the correct option empty.</p>
-      {['A','B','C','D'].map(letter => <label>Why {letter} is wrong<textarea name={'wrong_'+letter} maxlength="500" rows="2"></textarea></label>)}
-      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote this myself and checked it against the published mark scheme.</label>
+      <label><span data-right-label>Why the answer is right</span><textarea name="right" rows="4" required minlength="20" maxlength="700"></textarea></label>
+      <p class="correction-note">Explain at least one wrong option. All three is best.</p>
+      {['A','B','C','D'].map(letter => <label data-wrong={letter}>Why {letter} is wrong<textarea name={'wrong_'+letter} maxlength="500" rows="2"></textarea></label>)}
+      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote or improved this myself and checked it against the published mark scheme.</label>
     </fieldset>
     <fieldset data-kind="recall" hidden disabled>
-      <label>Resource<input name="resource" maxlength="500" required placeholder="r12 or the resource link" /><small>Choose a resource already on the Arsenal.</small></label>
+      <label>Video or notes<select name="resource" required><option value="">Choose one that's on the site</option></select></label>
+      <p class="field-error" data-resources-problem hidden>The list didn't load. Check your connection. <button type="button" class="picker-change" data-resources-retry>Try again</button></p>
       <p class="correction-note">Add up to ten questions. Choose flashcard or multiple choice for each.</p>
       <div data-recall-list class="recall-editor"></div>
       <button type="button" class="btn" data-add-question>Add another question</button>
@@ -90,13 +90,14 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
   </form>
   <section data-result hidden aria-labelledby="contribution-check">
     <h3 id="contribution-check" tabindex="-1" data-check>Check it before you post</h3>
+    <p class="correction-next" data-next role="status"></p>
     <dl data-draft></dl>
     <textarea data-post rows="6" readonly hidden aria-label="Your suggestion, to copy"></textarea>
-    <p class="correction-note" data-next role="status"></p>
     <div class="correction-actions">
       <button type="button" class="btn" data-edit>Change something</button>
       <button type="button" class="btn" data-copy>Copy it</button>
       <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
+      <button type="button" class="btn primary" data-done hidden>Done</button>
     </div>
   </section>
   </div>
@@ -138,25 +139,31 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
   /* The way on stays in view however long the answers are. */
   [data-result] .correction-actions { position: sticky; bottom: -20px; margin-bottom: -20px; padding: 12px 0 20px; background: var(--solid, var(--surf)); border-top: 1px solid var(--rim); }
   [data-check]:focus { outline: none; }
+  .correction-next { margin: 0; }
 </style>
 
 <script>
-  import { SITE, isContributionProduction, readSuggestUrl, contributionPost, subjectOfPaper, type ContributionKind } from '../../lib/contribute';
+  import { SITE, isContributionProduction, readSuggestUrl, contributionPost, isPaperId, subjectOfPaper, type ContributionKind, type DraftProblem } from '../../lib/contribute';
   import { makeCorrectionDraft } from '../../lib/correctionDraft';
   import { makeSuggestionDraft, type RecallQuestion } from '../../lib/suggestionDraft';
   import { createContributionMotion } from '../../lib/contributionMotion';
+  import { createPaperPicker } from '../../lib/paperPicker';
+  import { loadSubject, loadResources, subjectNow, resourcesNow, pointsExample, pointsProblem, linkProblem } from '../../lib/suggestionData';
+  import { savedSuggestion, saveSuggestion, forgetSuggestion } from '../../lib/savedSuggestion';
   import { onPage } from '../../lib/softnav';
   onPage(import.meta.url, (signal) => {
     const dialog = document.querySelector<HTMLDialogElement>('#contribution-dialog');
     if (!dialog || typeof dialog.showModal !== 'function') return;
     const motion = createContributionMotion(dialog);
     signal.addEventListener('abort', () => motion.dispose(), { once: true });
-    const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
+    const get = <T extends HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
+    const form = get<HTMLFormElement>('[data-form]');
     const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-kind]')];
-    const creditGroup = form.querySelector<HTMLFieldSetElement>('[data-credit]')!;
-    const recallList = form.querySelector<HTMLElement>('[data-recall-list]')!;
-    const questionTemplate = dialog.querySelector<HTMLTemplateElement>('[data-question-template]')!;
-    const addButton = form.querySelector<HTMLButtonElement>('[data-add-question]')!;
+    const groupOf = (k: ContributionKind) => groups.find(group => group.dataset.kind === k)!;
+    const creditGroup = get<HTMLFieldSetElement>('[data-credit]');
+    const recallList = get('[data-recall-list]');
+    const questionTemplate = get<HTMLTemplateElement>('[data-question-template]');
+    const addButton = get<HTMLButtonElement>('[data-add-question]');
     const questionCards = () => [...recallList.querySelectorAll<HTMLFieldSetElement>('[data-question]')];
     function updateCards() {
       const cards = questionCards();
@@ -174,56 +181,71 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
       });
       addButton.disabled = cards.length >= 10;
     }
-    function addQuestion(focus = false) {
+    const QUESTION = { kind: '[data-question-kind]', q: '[data-question-text]', answer: '[data-answer]', correct: '[data-correct]', why: '[data-why]' };
+    type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+    function addQuestion(focus = false, from?: RecallQuestion) {
       if (questionCards().length >= 10) return;
       recallList.append(questionTemplate.content.cloneNode(true));
+      const card = questionCards().at(-1)!;
+      if (from) {
+        for (const key of ['kind', 'q', 'answer', 'why'] as const) card.querySelector<Control>(QUESTION[key])!.value = from[key];
+        card.querySelector<Control>(QUESTION.correct)!.value = from.correct < 0 ? '' : String(from.correct);
+        card.querySelectorAll<HTMLInputElement>('[data-option]').forEach((input, i) => { input.value = from.options[i] || ''; });
+      }
       updateCards();
-      if (focus) questionCards().at(-1)?.querySelector<HTMLElement>('[data-question-text]')?.focus();
+      if (focus) card.querySelector<HTMLElement>('[data-question-text]')?.focus();
     }
     function readQuestions(): RecallQuestion[] {
       return questionCards().map(card => {
-        const value = (selector: string) => card.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(selector)!.value;
-        const correct = value('[data-correct]');
-        return {kind:value('[data-question-kind]'), q:value('[data-question-text]'), answer:value('[data-answer]'),
+        const value = (selector: string) => card.querySelector<Control>(selector)!.value;
+        const correct = value(QUESTION.correct);
+        return {kind:value(QUESTION.kind), q:value(QUESTION.q), answer:value(QUESTION.answer),
           options:[...card.querySelectorAll<HTMLInputElement>('[data-option]')].map(input=>input.value),
-          correct:correct === '' ? -1 : Number(correct), why:value('[data-why]')};
+          correct:correct === '' ? -1 : Number(correct), why:value(QUESTION.why)};
       });
     }
-    addButton.addEventListener('click',()=>{addQuestion(true);update();});
+    addButton.addEventListener('click',()=>{addQuestion(true);changed();});
     recallList.addEventListener('click',event=>{
       const button = event.target instanceof Element ? event.target.closest('[data-remove-question]') : null;
       if (!button || questionCards().length <= 1) return;
       button.closest('[data-question]')?.remove();
-      update();
+      changed();
       if (!addButton.disabled) addButton.focus();
       else questionCards().at(-1)?.querySelector<HTMLElement>('[data-question-text]')?.focus();
     });
     const radios = [...dialog.querySelectorAll<HTMLInputElement>('[data-kinds] input')];
     const steps = [...dialog.querySelectorAll<HTMLElement>('[data-step]')];
-    const chooser = dialog.querySelector<HTMLElement>('[data-kinds]')!;
-    const hint = dialog.querySelector<HTMLElement>('[data-hint-text]')!;
-    const title = dialog.querySelector<HTMLElement>('[data-dialog-title]')!;
+    const chooser = get('[data-kinds]');
+    const hint = get('[data-hint-text]');
+    const title = get('[data-dialog-title]');
+    const kept = get('[data-kept]');
     const credit = form.elements.namedItem('credit') as HTMLSelectElement;
     const name = form.elements.namedItem('name') as HTMLInputElement;
-    const result = dialog.querySelector<HTMLElement>('[data-result]')!;
-    const review = dialog.querySelector<HTMLElement>('[data-draft]')!;
-    const postText = dialog.querySelector<HTMLTextAreaElement>('[data-post]')!;
-    const status = dialog.querySelector<HTMLElement>('[data-status]')!;
-    const next = dialog.querySelector<HTMLElement>('[data-next]')!;
-    const copy = dialog.querySelector<HTMLButtonElement>('[data-copy]')!;
-    const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
+    const result = get('[data-result]');
+    const heading = get('[data-check]');
+    const review = get('[data-draft]');
+    const postText = get<HTMLTextAreaElement>('[data-post]');
+    const status = get('[data-status]');
+    const next = get('[data-next]');
+    const edit = get<HTMLButtonElement>('[data-edit]');
+    const copy = get<HTMLButtonElement>('[data-copy]');
+    const proceed = get<HTMLAnchorElement>('[data-continue]');
+    const done = get<HTMLButtonElement>('[data-done]');
     const preview = !isContributionProduction(location.origin);
 
-    // "Fix a mistake" asks for the paper and question, unless it was opened from a question, which knows its parts.
-    const fix = groups.find(group => group.dataset.kind === 'correction')!;
+    const fix = groupOf('correction'), explain = groupOf('mcq-explanation'), share = groupOf('resource'), recall = groupOf('recall');
     const within = <T extends HTMLElement>(selector: string) => fix.querySelector<T>(selector)!;
-    const partList = within<HTMLSelectElement>('select[name="part"]');
     const what = within<HTMLSelectElement>('[name="what"]');
-    let fromQuestion = false;
+    const answer = within<HTMLSelectElement>('[name="answer"]');
+    const sharedSubject = share.querySelector<HTMLSelectElement>('[name="subject"]')!;
+    const resource = recall.querySelector<HTMLSelectElement>('[name="resource"]')!;
+    const fixPaper = createPaperPicker(within('[data-picker]'), { onChange: () => update() });
+    const explainPaper = createPaperPicker(explain.querySelector<HTMLElement>('[data-picker]')!, { mcqOnly: true, onChange: () => update() });
 
     let kind: ContributionKind = 'resource';
     let trigger: HTMLElement | null = null;
     let post: ReturnType<typeof contributionPost> | null = null;
+    let source = { key: '', kind: kind as ContributionKind, context: {} as Record<string, string>, explanation: '' };   // the button it was opened from
 
     function field(selector: string, on: boolean) {
       const box = within<HTMLElement>(selector);
@@ -235,27 +257,108 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
     function step(n: number) {
       steps.forEach((el, i) => { if (i === n) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); });   // 0 fill in, 1 check, 2 on GitHub
       chooser.hidden = hint.hidden = form.hidden = n > 0;
+      if (n > 0) kept.hidden = true;
       result.hidden = n === 0;
+      // Once GitHub is open the answers are there, so only what to do next is left here.
+      heading.textContent = n === 2 ? 'Now press Create on GitHub' : 'Check it before you post';
+      review.hidden = edit.hidden = n === 2;
+      done.hidden = n !== 2;
+      proceed.textContent = n === 2 ? 'Open GitHub again' : 'Continue to GitHub';
+      proceed.classList.toggle('primary', n !== 2);
+      get('.correction-body').scrollTop = 0;
+    }
+    /** Says what's wrong beside the answer it's about. */
+    function showProblem(error: DraftProblem) {
+      clearProblem();
+      const group = groupOf(kind), card = error.question ? questionCards()[error.question - 1] : undefined;
+      const usable = (el?: HTMLElement | null) => !!el && !el.closest('[hidden]') && !(el as HTMLInputElement).disabled;
+      const control = card?.querySelector<HTMLElement>('[data-question-text]')
+        ?? [...form.querySelectorAll<HTMLElement>(error.field === 'wrong' ? '[name^="wrong_"]' : `[name="${error.field || 'none'}"]`)]
+          .find(el => (group.contains(el) || creditGroup.contains(el)) && usable(el));
+      if (!control) { status.textContent = error.message || 'Check your answers.'; return; }
+      const note = document.createElement('p');
+      note.className = 'field-error';
+      note.id = 'contribution-problem';
+      note.textContent = error.message;
+      (card ?? control.closest('label'))!.after(note);
+      control.setAttribute('aria-invalid', 'true');
+      control.setAttribute('aria-describedby', note.id);
+      control.focus({ preventScroll: true });
+      (card ?? control).scrollIntoView?.({ block: 'center' });
+    }
+    function clearProblem() {
+      status.textContent = '';
+      dialog!.querySelector('#contribution-problem')?.remove();
+      const control = form.querySelector('[aria-describedby="contribution-problem"]');
+      control?.removeAttribute('aria-invalid');
+      control?.removeAttribute('aria-describedby');
+    }
+    /** An example in the subject's own numbering, and a link to its list. */
+    function numbering(input: HTMLInputElement, link: HTMLAnchorElement, subject: string, units: boolean) {
+      const data = subject ? subjectNow(subject) : undefined;
+      const eg = data && pointsExample(data);
+      input.placeholder = eg ? (units ? `${eg.range} or ${eg.unit}` : eg.some) : '';
+      link.hidden = !subject;
+      if (subject) link.href = `/papers/${subject}/topics/`;
     }
     /** Shows the fields that go with the current answers. */
     function update() {
-      const mcq = !fromQuestion || partList.selectedOptions[0]?.dataset.mcq === 'true';
-      what.options[1].disabled = !mcq;
-      if (!mcq && what.selectedIndex === 1) what.value = '';
-      field('[data-paper-field]', !fromQuestion);
-      field('[data-free-part-field]', !fromQuestion);
-      field('[data-part-field]', fromQuestion);
-      within<HTMLElement>('[data-part-field]').hidden = !fromQuestion || partList.options.length === 1;
-      field('[data-answer-field]', what.selectedIndex === 1);
-      field('[data-topics-field]', what.selectedIndex === 2);
+      const key = what.options[1], tags = what.options[2];
+      key.disabled = fixPaper.hasMcq() === false;
+      if (key.disabled && what.selectedIndex === 1) what.value = '';
+      // A new answer belongs to an MCQ, and tags to one part; a picture or mark scheme can be about the whole question.
+      fixPaper.allow(part => what.value === key.value ? part.answer !== undefined : what.value !== tags.value || !part.whole);
+      field('[data-answer-field]', what.value === key.value);
+      field('[data-topics-field]', what.value === tags.value);
+      const now = fixPaper.part()?.answer;
+      for (const option of answer.options) {
+        option.disabled = !!now && option.value === now;
+        if (option.value) option.text = option.value + (option.disabled ? ' (the answer now)' : '');
+      }
+      if (answer.selectedOptions[0]?.disabled) answer.value = '';
+      const paper = within<HTMLSelectElement>('[name="paper"]').value;
+      numbering(within<HTMLInputElement>('[name="topics"]'), within<HTMLAnchorElement>('[data-topics-link]'), paper && subjectOfPaper(paper), false);
+      numbering(share.querySelector<HTMLInputElement>('[name="points"]')!, share.querySelector<HTMLAnchorElement>('[data-points-link]')!, sharedSubject.value.toLowerCase(), true);
+
+      const right = explainPaper.part()?.answer;
+      explain.querySelector<HTMLElement>('[data-right-label]')!.textContent = right ? `Why ${right} is right` : 'Why the answer is right';
+      for (const box of explain.querySelectorAll<HTMLElement>('[data-wrong]')) {
+        box.hidden = box.querySelector('textarea')!.disabled = box.dataset.wrong === right;
+      }
       creditGroup.hidden = creditGroup.disabled = kind === 'feedback';
       const named = kind !== 'feedback' && credit.value === 'The name below';
       updateCards();
-      dialog!.querySelector<HTMLElement>('[data-name-field]')!.hidden = !named;
+      get('[data-name-field]').hidden = !named;
       name.disabled = !named;
       name.required = named;
-      status.textContent = '';
+      clearProblem();
     }
+    /** The lists a choice needs, asked for only once it's picked. */
+    async function fetchLists() {
+      const subject = sharedSubject.value.toLowerCase();
+      if (kind === 'resource' && subject) loadSubject(subject).then(update, () => { /* the bot still checks the numbers */ });
+      if (kind === 'resource') loadResources().catch(() => { /* only used to notice a repeat */ });
+      if (kind === 'recall') await fillResources();
+    }
+    async function fillResources(want = resource.value || resource.dataset.want || '') {
+      resource.dataset.want = want;
+      const problem = get('[data-resources-problem]');
+      problem.hidden = true;
+      try {
+        const all = await loadResources();
+        const first = resource.options[0];
+        resource.replaceChildren(first, ...[...new Set(all.map(r => r.subject))].map(subject => {
+          const list = document.createElement('optgroup');
+          list.label = subject;
+          list.append(...all.filter(r => r.subject === subject).map(r => new Option(`${r.title} (${r.creator})`, r.id)));
+          return list;
+        }));
+        const wanted = resource.dataset.want?.trim();
+        resource.value = all.find(r => r.id === wanted?.toLowerCase() || r.url === wanted)?.id ?? '';
+      } catch { problem.hidden = false; }
+    }
+    get('[data-resources-retry]').addEventListener('click', () => fillResources());
+    resource.addEventListener('change', () => { resource.dataset.want = resource.value; });
     /** Picks one of the choices. Whatever is typed under the others stays there. */
     function choose(to: ContributionKind) {
       kind = to;
@@ -265,22 +368,23 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
       hint.textContent = radio.dataset.hint || '';
       title.textContent = radio.nextElementSibling!.textContent;
       update();
+      void fetchLists();
     }
     const firstField = () => [...form.querySelectorAll<HTMLElement>('input,select,textarea')].find(el => !el.closest('[hidden]'));
 
-    function open(to: ContributionKind, context: Record<string, string>, from: HTMLElement) {
-      trigger = from;
+    /** Remembers the answers as they're typed, under the button the form was opened from. */
+    function changed() {
+      update();
+      saveSuggestion(source.key, { kind, questions: readQuestions(), values: [...form.querySelectorAll<Control>('[name]')].map(el =>
+        [el.closest<HTMLElement>('[data-kind]')?.dataset.kind || '', el.name, el instanceof HTMLInputElement && el.type === 'checkbox' ? el.checked : el.value]) });
+    }
+    function fillIn() {
+      const { context, key, explanation } = source;
       form.reset();
       recallList.replaceChildren();
-      addQuestion();
-      let parts: { label: string; mcq: boolean }[] = [];
-      try { parts = JSON.parse(from.dataset.correctionParts || '[]'); } catch { /* the paper and question are asked for instead */ }
-      fromQuestion = Array.isArray(parts) && parts.length > 0;
-      partList.replaceChildren(...(fromQuestion ? parts : []).map(p => {
-        const option = new Option(p.label, p.label);
-        option.dataset.mcq = String(p.mcq);
-        return option;
-      }));
+      const saved = savedSuggestion(key);
+      const was = (group: string, field: string) => saved?.values.find(([g, n]) => g === group && n === field)?.[2];
+      for (const question of saved?.questions.length ? saved.questions : [undefined]) addQuestion(false, question);
       // What the button knows goes into every choice, so it's still there after a switch.
       const place = /\/(physics|chemistry|biology|maths)\//.exec(location.pathname)?.[1] || (context.paper ? subjectOfPaper(context.paper) : '');
       const known: Record<string, string> = {
@@ -288,18 +392,41 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
         page: SITE + location.pathname,
         ...context,
       };
-      for (const group of groups) for (const key of ['paper', 'part', 'subject', 'points', 'resource', 'page']) {
-        for (const control of group.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name="' + key + '"]')) control.value = known[key] || '';
+      for (const group of groups) for (const field of ['subject', 'points', 'page']) {
+        for (const control of group.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name="' + field + '"]')) control.value = known[field] || '';
       }
-      if (partList.selectedIndex < 0) partList.selectedIndex = 0;
-      const where = within<HTMLElement>('[data-context]');
-      where.hidden = !fromQuestion;
-      where.textContent = known.paper + ' · Question ' + (from.dataset.correctionQuestion || known.part);
-      dialog!.querySelector<HTMLElement>('[data-mode]')!.textContent = preview
+      let old: { idea?: string; right?: string; wrong?: Record<string, string> } = {};
+      try { old = JSON.parse(explanation || '{}'); } catch { /* then it starts empty */ }
+      explain.querySelector<HTMLElement>('[data-improving]')!.hidden = !old.right;
+      for (const [field, text] of Object.entries({ idea: old.idea, right: old.right, ...Object.fromEntries(Object.entries(old.wrong ?? {}).map(([l, t]) => ['wrong_' + l, t])) })) {
+        const control = explain.querySelector<Control>('[name="' + field + '"]');
+        if (control) control.value = text || '';
+      }
+      for (const control of form.querySelectorAll<Control>('[name]')) {
+        const value = was(control.closest<HTMLElement>('[data-kind]')?.dataset.kind || '', control.name);
+        if (value === undefined || ['paper', 'part', 'resource'].includes(control.name)) continue;
+        if (control instanceof HTMLInputElement && control.type === 'checkbox') control.checked = value === true;
+        else control.value = String(value);
+      }
+      for (const [picker, group] of [[fixPaper, 'correction'], [explainPaper, 'mcq-explanation']] as const) {
+        const paper = String(was(group, 'paper') || known.paper || ''), part = String(was(group, 'part') || (paper === known.paper ? known.part : '') || '');
+        void picker.set(paper, part, isPaperId(known.paper || '') && paper === known.paper);
+      }
+      resource.dataset.want = String(was('recall', 'resource') || known.resource || '');
+      resource.value = '';
+      kept.hidden = !saved;
+      return saved;
+    }
+    function open(to: ContributionKind, context: Record<string, string>, from: HTMLElement) {
+      trigger = from;
+      source = { key: JSON.stringify([to, context]), kind: to, context, explanation: from.dataset.explanation || '' };
+      const saved = fillIn();
+      get('[data-mode]').textContent = preview
         ? 'This is a test copy of the site: you can try the form, but nothing can be sent from here.'
         : "You'll need a free GitHub account to post it. Posts are public, so leave out personal information. A maintainer checks everything before it goes on the site.";
       step(0);
-      choose(to);
+      kept.hidden = !saved;
+      choose(radios.find(r => r.value === saved?.kind)?.value as ContributionKind || to);
       motion.open(from, firstField());
     }
     document.addEventListener('click', event => {
@@ -312,22 +439,37 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
     }, { signal });
     chooser.addEventListener('change', event => {
       choose((event.target as HTMLInputElement).value as ContributionKind);
-      dialog.querySelector<HTMLElement>('[data-dialog-icon]')!.hidden = true;   // it's the first choice's picture
+      get('[data-dialog-icon]').hidden = true;   // it's the first choice's picture
     });
-    form.addEventListener('input', update);
-    form.addEventListener('change', update);
+    get('[data-start-again]').addEventListener('click', () => {
+      forgetSuggestion(source.key);
+      fillIn();
+      choose(source.kind);
+      firstField()?.focus();
+    });
+    form.addEventListener('input', changed);
+    form.addEventListener('change', event => { changed(); if (event.target === sharedSubject) void fetchLists(); });
+    /** What the bot would turn down, said now, while it's easy to change. */
+    function checkFacts(fields: Record<string, string>) {
+      const stop = (message: string, field: string) => { if (message) throw Object.assign(new Error(message), { field }); };
+      if (kind === 'resource') {
+        stop(linkProblem(fields.url, resourcesNow()), 'url');
+        const data = subjectNow(fields.subject.toLowerCase());
+        if (data) stop(pointsProblem(data, fields.subject, fields.points, true), 'points');
+      }
+      if (kind === 'feedback' && fields.page) stop(linkProblem(fields.page), 'page');
+      if (kind === 'correction' && fields.topics) {
+        const subject = subjectOfPaper(fields.paper), data = subjectNow(subject);
+        if (data) stop(pointsProblem(data, subject[0].toUpperCase() + subject.slice(1), fields.topics), 'topics');
+      }
+    }
     form.addEventListener('submit', event => {
       event.preventDefault();
       try {
         const fields = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,String(value)]));
-        const given = kind === 'resource' ? fields.url : kind === 'recall' && !/^r\d+$/i.test(fields.resource || '') ? fields.resource : kind === 'feedback' ? fields.page : '';
-        if (given) {
-          let link: URL;
-          try { link = new URL(given.trim()); } catch { throw new Error('Enter the full link, starting with https://'); }
-          if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Use a public http(s) link without a username or password in it.');
-        }
+        checkFacts(fields);
         const draft = kind === 'correction'
-          ? makeCorrectionDraft({ paper: fromQuestion ? within<HTMLInputElement>('[name="paper"]').value : fields.paper, part: fields.part, what: fields.what,
+          ? makeCorrectionDraft({ paper: fields.paper, part: fields.part, what: fields.what,
               answer: fields.answer || '', topics: fields.topics || '', details: fields.details, credit: fields.credit, name: fields.name || '' })
           : makeSuggestionDraft(kind, fields, kind === 'recall' ? readQuestions() : []);
         post = contributionPost(kind, draft);
@@ -342,35 +484,43 @@ import { CONTRIBUTIONS } from '../../lib/contribute';
         postText.hidden = true;
         copy.hidden = !post.long && !preview;   // only needed when GitHub can't be given the text in the link
         copy.classList.toggle('primary', post.long && !preview);
+        step(1);
         proceed.hidden = preview || post.long;
         if (preview) proceed.removeAttribute('href'); else proceed.href = post.url;
         next.textContent = preview ? 'This is a test copy of the site, so this can\'t be sent.'
           : post.long ? 'This one is too long to carry over for you. Press Copy it first.'
-          : 'GitHub opens with all of this already written. Sign in if it asks, then press the green Create button. Nothing is sent until you do.';
-        step(1);
-        dialog.querySelector('.correction-body')!.scrollTop = 0;
-        dialog.querySelector<HTMLElement>('[data-check]')!.focus({ preventScroll: true });
+          : 'Nothing is sent yet. GitHub opens with all of this already written: sign in if it asks, then press the green Create button.';
+        heading.focus({ preventScroll: true });
       } catch(error) {
-        status.textContent = error instanceof Error ? error.message : 'Check your answers.';
+        showProblem(error instanceof Error ? error : new Error('Check your answers.'));
       }
     });
-    dialog.querySelector('[data-edit]')!.addEventListener('click', () => { step(0); firstField()?.focus(); });
+    edit.addEventListener('click', () => { step(0); firstField()?.focus(); });
     copy.addEventListener('click', async () => {
       let copied = true;
       try { await navigator.clipboard.writeText(postText.value); }
       catch { copied = false; postText.hidden = false; postText.focus(); postText.select(); }
-      const done = copied ? 'Copied.' : 'Copy the text in the box above.';
-      if (preview || !post?.long) { next.textContent = done; return; }
+      const said = copied ? 'Copied.' : 'Copy the text in the box below.';
+      if (preview || !post?.long) { next.textContent = said; return; }
       proceed.hidden = false;
       copy.classList.remove('primary');
-      next.textContent = done + ' Now continue to GitHub, sign in if it asks, paste it into the big box, then press the green Create button.';
+      next.textContent = said + ' Now continue to GitHub, sign in if it asks, paste it into the big box, then press the green Create button.';
     });
     proceed.addEventListener('click', () => {
       step(2);
-      next.textContent = (post?.long ? 'On GitHub, paste it into the big box, then' : 'On GitHub,') + ' press the green Create button. That sends it.';
+      next.textContent = 'Your suggestion is open in a new tab. ' + (post?.long ? 'Paste it into the big box, then press' : 'Press')
+        + ' the green Create button there. That sends it: until you do, nothing is sent.';
+      heading.focus({ preventScroll: true });
     });
-    dialog.querySelector('[data-close]')!.addEventListener('click', motion.close);
-    dialog.addEventListener('close',()=>{if (!signal.aborted && trigger?.isConnected) trigger.focus({preventScroll:true});trigger=null;});
+    done.addEventListener('click', () => { forgetSuggestion(source.key); motion.close(); });
+    get('[data-close]').addEventListener('click', motion.close);
+    dialog.addEventListener('close',()=>{
+      if (signal.aborted) return;
+      if (trigger?.isConnected) trigger.focus({preventScroll:true});
+      trigger=null;
+      // The address asked for the form once. Without this, a refresh would open it again.
+      if (readSuggestUrl(location.href, location.origin)) history.replaceState(history.state, '', location.pathname);
+    });
 
     // A Suggest button opened in a new tab lands on the Contribute page with its answers in the address.
     const asked = readSuggestUrl(location.href, location.origin);
