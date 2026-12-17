@@ -139,12 +139,17 @@ def test_resource():
     r = data["resources"][0]
     assert r["points"] == ["28"] and r["time"] == "2:15" and r["by"] == {"name": "Ria b"} and r["id"] == "r9"
     assert not contribute.check("resource", b, 10, "ria")["ok"]              # already on the site
-    # a PDF is checked for previews once, when suggested
+    # Checking an unapproved PDF must never call the network probe.
     pdf = {**fields, "Link": "https://example.org/framed/notes.pdf", "Type": "Notes or revision sheet", "Start at": ""}
-    assert "can be previewed" in contribute.check("resource", body(pdf), 12, "ria")["comment"]
+    previous = contribute.PREVIEW
+    def forbidden_probe(url):
+        raise AssertionError("unapproved URL was fetched")
+    contribute.PREVIEW = forbidden_probe
+    assert contribute.check("resource", body(pdf), 12, "ria")["ok"]
+    contribute.PREVIEW = previous
     contribute.apply("resource", body(pdf), 12, "ria")
     no = {**pdf, "Link": "https://example.org/blocked/notes.pdf"}
-    assert "link only" in contribute.check("resource", body(no), 13, "ria")["comment"]
+    assert contribute.check("resource", body(no), 13, "ria")["ok"]
     contribute.apply("resource", body(no), 13, "ria")
     # a whole-unit resource, such as a revision guide, takes unit codes; a part's topics never do
     guide = {**pdf, "Link": "https://example.org/guide.pdf", "Spec points": "wph14, WPH15"}
@@ -222,6 +227,36 @@ A: The displacement."""
         assert not contribute.check("recall", body({**fields, k: v}), 23)["ok"], (k, v)
     ok = contribute.check("recall", body({**fields, "Questions": "Q: What is the unit\nof acceleration?\nA: m s⁻²"}), 24)
     assert ok["ok"] and "What is the unit of acceleration?" in ok["comment"], ok
+
+
+def test_account_free_author():
+    app = "arsenal-contributions-test[bot]"
+    marker = "<!-- arsenal-submission: 71c54968-430a-41a2-9922-e45a48bdca7d -->\n\n"
+    anonymous = marker + body({"Credit": "Don't credit me", "Name to show": ""})
+    named = marker + body({"Credit": "The name below", "Name to show": "Kai"})
+    for draft, expected in [(anonymous, None), (named, {"name": "Kai"})]:
+        author = contribute.validated_contribution_author(draft, app, "Bot", app)
+        assert author == ""
+        assert contribute.credit_of(contribute.parse(draft), author) == expected
+    assert contribute.validated_contribution_author(anonymous, "student", "User", app) == "student"
+    assert contribute.credit_of({"credit": "My GitHub username"}, "student") == {
+        "name": "student", "github": "student"}
+    bad = [
+        (anonymous, "other[bot]", "Bot", app),
+        (anonymous, app, "User", app),
+        (anonymous, app, "Bot", ""),
+        (body({"Credit": "My GitHub username"}), app, "Bot", app),
+        (body({"Credit": "Don't credit me", "Name to show": "Kai"}), app, "Bot", app),
+        (body({"Credit": "The name below", "Name to show": ""}), app, "Bot", app),
+        (body({"Credit": ""}), app, "Bot", app),
+    ]
+    for args in bad:
+        try:
+            contribute.validated_contribution_author(*args)
+        except contribute.Invalid:
+            pass
+        else:
+            raise AssertionError("Accepted an invalid account-free identity or credit.")
 
 
 if __name__ == "__main__":

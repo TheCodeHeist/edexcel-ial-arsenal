@@ -73,8 +73,9 @@ point back to the discussion.
 
 1. Read the issue and the bot's comment, which says exactly what would change.
 2. If it's right, add the **`approved`** label. The bot opens `contribution/issue-<n>` as a PR that closes the issue.
-3. **Review the PR's diff before merging.** The PR is the real gate: the contributor could edit the issue after
-   the bot's check, and the PR is built from the issue as it is when you approve it.
+3. **Review the PR's diff before merging.** The workflow requires a human maintainer and rechecks the live issue
+   against the approval event before applying a change and before pushing. If a draft changes, review it again.
+   An existing contribution branch is never overwritten; inspect it manually. The PR remains the final gate.
 4. Merge. Vercel deploys and the issue closes.
 
 To reject, comment and close the issue. To block someone who abuses the forms, use GitHub's
@@ -89,16 +90,28 @@ For a `manual-fix` issue, make the change yourself (for a crop: `label-fixes.jso
 - The issue body is untrusted. The workflow never puts it in a shell command: it goes through an environment
   variable into a file, and only `contribute.py` reads it.
 - `contribute.py` checks every value against the registry: the paper exists, the part exists and is an MCQ where
-  it must be, topic ids are real spec points. Links must be `http(s)`, text is length-limited and flattened to one
-  line, and names lose Markdown and HTML characters. Svelte and Astro escape everything when it's shown.
-- Only `registry/` is committed by the bot, and `apply` refuses anyone without write access.
+  it must be, topic ids are real spec points. Duplicate form fields and oversize bodies are rejected. Text is
+  length-limited and names lose Markdown and HTML characters. Svelte and Astro escape text when it is shown.
+- Resource URLs must use public HTTP(S) domain names without credentials or non-default ports. Unapproved
+  resource checks do not fetch links. PDF frame checks run only after approval; they and the weekly link checker
+  resolve all addresses, reject non-public answers and pin connections to a checked address. Redirects repeat
+  these checks, with no HTTPS downgrade. This checks destinations and framing, not the safety of the content.
+- Direct PDF previews require HTTPS, suppress the referrer and are sandboxed without scripts or popups. The
+  fixed Google Drive viewer needs scripts and its own origin; YouTube click-to-play is unchanged. The original
+  link remains available. Maintainers must still inspect the original resource and its creator before approval.
+- Only `registry/` is committed by the bot. The check job has no contents-write or PR-write access. The approval
+  job verifies the sender is a human with write access, verifies the issue snapshot, and creates a new branch
+  only if it doesn't exist. Any existing branch or failure needs manual review.
+- Account-free App authors are rejected unless the owner explicitly configures the exact bot login
+  (`CONTRIBUTION_APP_LOGIN`). They may choose anonymous or named credit, never GitHub username credit.
+  No App or gateway is enabled by this change.
 - Workflow runs and PRs from `GITHUB_TOKEN` don't trigger other workflows. Vercel's GitHub app still builds a
   preview for each PR.
 
 ### One-time repo setup
 
 - Labels: `contribution`, `correction`, `resource`, `mcq-explanation`, `feedback`, `needs-review`,
-  `needs-changes`, `manual-fix`, `approved`, `pr-open`. GitHub ignores a form's labels that don't exist yet.
+  `recall`, `needs-changes`, `manual-fix`, `approved`, `pr-open`. GitHub ignores a form's labels that don't exist yet.
 - Settings → Actions → General → Workflow permissions: allow **"GitHub Actions to create and approve pull requests"**.
 
 ### Changing a form
@@ -109,13 +122,16 @@ so a form's labels and `FIELDS` in `pipeline/contribute.py` must match, and so m
 
 ```sh
 python3 pipeline/test_contribute.py
+python3 pipeline/test_contribution_guard.py
+python3 pipeline/test_resource_safety.py
+node scripts/test-resource-registry.mjs
 ```
 
 It also runs each kind of suggestion end to end against a temporary copy of the registry.
 
 To add a new kind of contribution (for example difficulty ratings, #5): add a form with a new kind label, a
 `plan_<kind>` function in `contribute.py` that validates the form and returns what it would write, register it in
-`PLANS`, add the label to the two `next(...)` lookups in the workflow, and add a button that links to it with
+`PLANS`, add the label to `KINDS` in `pipeline/contribution_guard.py`, and add a button that links to it with
 `suggestUrl()`.
 
 ---

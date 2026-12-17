@@ -234,7 +234,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **YouTube videos play on the page, but only after a click.** Until then only the thumbnail loads, so a page of
   many videos stays fast; the player is YouTube's own (youtube-nocookie.com), so the creator keeps the view. PDFs get
   "Preview here" only when their site allows framing (Pearson's and many others don't): `contribute.py` checks the
-  headers once, when the resource is suggested, and stores `preview: true`. Google Drive files always preview.
+  headers only after maintainer approval and stores `preview: true`. Direct previews require HTTPS and are sandboxed. Google Drive files retain their fixed viewer.
 - **Recall questions are written by people, not drafted by AI.** They sit under a resource as a quick self-check,
   labelled "written by students, checked by a maintainer", and come in only through the `recall` form and its PR.
   Nothing a student answers is saved: it's a check, not a score.
@@ -248,3 +248,16 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - Register dialog and guide scripts through the existing `onPage` lifecycle, cancelling modal motion and closing
   detached dialogs on navigation. Do not replace the upstream soft router, persistent chrome, paper explorer, or
   Kernel/Booklet window architecture. No account-free transport or moderation changes in this stage.
+
+## Issue #8 — moderation and resource safety (2026-12-17)
+
+- Keep the existing GitHub issue-to-PR flow and human registry layers. Restrict check and apply job permissions
+  separately; only a human maintainer can approve, and current issue state, author, kind and body must still
+  match the approval before applying and before pushing. Never replace an existing contribution branch.
+- Check unapproved resources without network access. Approved PDF frame probes and weekly link checks share
+  public-address-only DNS resolution, pinned connections and bounded, revalidated redirects. Frame compatibility
+  is not a malware scan. Direct PDF previews are HTTPS-only and sandboxed with no referrer; the fixed Drive
+  viewer keeps the capabilities it needs. A failed weekly check must not close a previous report.
+- Accept an App author only when the owner has configured its exact login, with explicit anonymous or named
+  credit. No gateway, App credentials, repository variables, production settings or registry content are changed
+  in U3. Live issue-to-PR verification must use isolated fixtures, not the production registry.
