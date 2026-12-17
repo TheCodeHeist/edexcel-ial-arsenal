@@ -39,6 +39,7 @@ These need accounts or permissions only the owner has. Ask in an issue instead o
 - Vercel settings, repo settings, secrets, Actions permissions, labels, the project board.
 - Starting bulk AI jobs that spend the owner's quota (MCQ explanation scale-up, big reading rounds).
 - Closing #1 and #8.
+- The suggestion gateway: its Cloudflare account, secrets and deploys ([gateway/README.md](../gateway/README.md)).
 
 ## Reviewing a PR
 
