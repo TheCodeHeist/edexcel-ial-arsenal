@@ -7,6 +7,7 @@
    - one part at a time behind the same docked left-hand explorer window (TopicPartTree.svelte, remembering the same
      docked/hidden choice as the paper page) + previous/next pager + phone/tablet dropdown;
    - Biology Unit 5 scientific articles open in the right-hand booklet panel (DataBooklet.svelte), per part. */
+import OwnAI from '../../../../components/kernel/OwnAI.svelte';
 import AskElsewhere from '../../../../components/kernel/AskElsewhere.astro';
 import Shell from '../../../../layouts/Shell.astro';
 import '../../../../styles/papers.css';
@@ -56,6 +57,11 @@ for (const x of items) kindCounts[x.part.kind] = (kindCounts[x.part.kind] ?? 0) 
 const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
 /* The lead-in a part needs: its question's opening (if the part isn't the whole question) and its own intro. */
 const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])];
+const href = `/papers/${s.id}/topics/${encodeURIComponent(point.id)}/`;
+/* these questions, for the student's own AI (OwnAI.svelte) */
+const via = [...new Map(items.flatMap((x) => [x.paper.source.qp, x.paper.source.ms]).filter((x) => !!x).map((x) => [x.via.name, x.via])).values()];
+const ownSet = { id: `${unit}_${point.id.replace(/[^\w.-]+/g, '_')}`, title: `${unit} ${point.id} ${point.short}`, unitTitle: point.text, href, text: '', ms: items.some((x) => x.paper.source.ms),
+  credit: via.map((v) => `Shared by ${v.name} (${v.url}). ${v.credit}`).join(' '), set: { one: 'part' as const } };
 const printUrl = `/next/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${quote(point.id)}`, mode: 'parts' })}`;
 
 const treeParts: TreeTopicPart[] = items.map((x, idx) => ({
@@ -104,6 +110,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
           Print as PDF <span class="pq-ext">BANK</span>
         </a>
       )}
+      {items.length > 0 && <OwnAI client:idle paper={ownSet} />}
       <a class="btn" href={`/next/${s.id}/resources/#${unit}`}>{unit} resources</a>
       {!hasResources && (
         <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it (opens GitHub)">
