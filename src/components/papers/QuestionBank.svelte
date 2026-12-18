@@ -1098,7 +1098,7 @@
   .numin { width: 4.5em; }
   .textin { width: 100%; box-sizing: border-box; }
   .query { width: 100%; box-sizing: border-box; font: 500 13.5px/1.5 var(--f-mono); resize: vertical; min-height: 3.2em; }
-  .query.bad { border-color: var(--redox, #c92a2a); }
+  .query.bad { border-color: var(--redox); }
   .check { display: flex; gap: 8px; align-items: center; font-size: 13.5px; }
   .hint { margin: 0; font-size: 12.5px; color: var(--muted); }
   .picked { font-size: 12.5px; color: var(--muted); }
@@ -1107,9 +1107,9 @@
   .topic-pick summary b { font-family: var(--f-mono); font-size: 12px; margin-right: 6px; }
   .tgroup { margin: 6px 0 8px 12px; }
   .tgroup h4 { margin: 0 0 6px; font: 600 12px/1.3 var(--f-mono); color: var(--muted); }
-  .qerr { border-left: 3px solid var(--redox, #c92a2a); padding: 4px 10px; }
+  .qerr { border-left: 3px solid var(--redox); padding: 4px 10px; }
   .qerr pre { margin: 0; font: 500 12.5px/1.4 var(--f-mono); white-space: pre; overflow-x: auto; color: var(--muted); }
-  .qerr p { margin: 4px 0 0; color: var(--redox, #c92a2a); font-size: 13.5px; }
+  .qerr p { margin: 4px 0 0; color: var(--redox); font-size: 13.5px; }
   .linkish { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; }
   .ref { font-size: 13px; border: 1px dashed var(--line); border-radius: var(--r-md, 12px); padding: 10px 12px; display: grid; gap: 8px; }
   .ref p { margin: 0; max-width: 90ch; }
@@ -1123,7 +1123,7 @@
   .ref .sortable { color: var(--accent); }
   .sortrow select { min-width: 12em; }
   .go { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
-  .err { margin: 0; color: var(--redox, #c92a2a); font-size: 14px; flex-basis: 100%; }
+  .err { margin: 0; color: var(--redox); font-size: 14px; flex-basis: 100%; }
   .asq { margin: 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
 
   .bank-results { scroll-margin-top: 12px; }

@@ -512,8 +512,8 @@
     background: color-mix(in srgb, var(--accent) 5%, transparent); font-size: 14px; line-height: 1.5; }
   .pa-why p { margin: 0; }
   .pa-why b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-  .pa-why .pa-not b { color: var(--bad, #d14343); }
-  .pa-why .pa-yes b { color: var(--good, #2f9e5b); }
+  .pa-why .pa-not b { color: var(--bad); }
+  .pa-why .pa-yes b { color: var(--good); }
   .pa-why .btn, .pa-whybtn { align-self: flex-start; }
   .pa-whyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
   .pa-whyrow .kx-ask-pair { margin-left: 0; }
