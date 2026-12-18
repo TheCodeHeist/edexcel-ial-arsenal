@@ -919,7 +919,7 @@
   .tchips .fchip { font-size: 12.5px; font-weight: 600; }
   .tchips small { opacity: .6; margin-left: 2px; font-weight: 500; }
   .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .err { margin: 0; color: var(--redox, #c92a2a); font-size: 14px; }
+  .err { margin: 0; color: var(--redox); font-size: 14px; }
 
   .mock-bar { position: sticky; top: 8px; z-index: 36; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
     padding: 10px 14px; margin-bottom: 14px; border-radius: var(--r-lg);
@@ -933,7 +933,7 @@
   .mock-bar .what { font-size: 14px; }
   .timer { display: flex; gap: 8px; align-items: center; }
   .timer .t { font: 700 20px/1 var(--f-mono); font-variant-numeric: tabular-nums; min-width: 4.5ch; }
-  .timer.over .t { color: var(--redox, #c92a2a); }
+  .timer.over .t { color: var(--redox); }
   .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
   .mock-end { margin-top: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-radius: var(--r-lg); }
   .mock-end p { margin: 0; }
