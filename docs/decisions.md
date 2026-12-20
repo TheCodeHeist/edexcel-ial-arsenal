@@ -173,6 +173,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   invisibly behind its picture, and the prompt asks the AI to say if it can't see the pictures. If one picture won't load,
   no PDF is made: the AI would guess at the gap. Topics and searches work the same way and stop at about 90 pages,
   because Claude reads a PDF's pictures only up to 100; the pack and the page both say how many questions fitted. "About me" goes into the tutor instructions only if the student ticks it.
+- **One component per piece of UI, named after shadcn/ui's list** (owner, 2026-12-20, issue #136). The site had 18
+  overlays built about six ways, and a phone fix had to be made in each. Now every reusable piece (Dialog, Drawer,
+  Sheet, Popover, Tabs, Button, Badge …) is a primitive in `src/components/ui/<name>/` that owns its behaviour, its
+  phone form and its looks, and features only compose them ([docs/components.md](components.md)). It is shadcn's
+  convention and names, not shadcn itself: no Tailwind, no bits-ui or other new dependency, and the components are
+  ours, styled with the site's own tokens. `scripts/ui-check.mjs` fails the build if a hand-built copy is added.
 
 ## Past papers
 

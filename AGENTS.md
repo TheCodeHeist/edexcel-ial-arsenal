@@ -71,6 +71,11 @@ same PR. Put progress notes in the GitHub issue, not only in your own memory.
   …). Never hard-code a hex. Use `src/components/ui/` and the classes in `src/styles/` before writing new ones.
   The brand book is `design-system/DESIGN.md`. Every page must work in light and dark mode, in all palettes, and
   on a phone (`:root[data-surface="phone"]` rules).
+- **Components (shadcn-style):** every piece of UI used in more than one place (dialog, drawer, popover, menu, tabs,
+  button, badge …) is its own component in `src/components/ui/<name>/`, named after shadcn/ui's list. Features use
+  those and never hand-build a modal, a `role="dialog"`, a segmented control, focus trapping or a bare z-index.
+  If a piece is missing, build the primitive first, in its own PR. Read [docs/components.md](docs/components.md).
+  `scripts/ui-check.mjs` (part of `pnpm run build`) fails the build on new hand-built copies.
 - **Edexcel spelling and notation:** sulfur, aluminium, colourless, and Edexcel's units and symbols.
 - **Student-facing text:** plain words and short sentences, written for a stuck 17-year-old. No marketing tone.
   The site is non-commercial: "by students, for students".

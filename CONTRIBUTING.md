@@ -175,7 +175,8 @@ past-paper pipeline has its own [README](pipeline/README.md).
 A few house rules:
 
 - Use the shared components in `src/components/ui/` and the design tokens (`var(--accent)` and friends), not new
-  one-off styles or hard-coded colours.
+  one-off styles or hard-coded colours. Every reusable piece of UI is its own component, named after shadcn/ui's
+  list: [docs/components.md](docs/components.md) explains how, and the build checks that no new copies appear.
 - Edexcel spellings and notation (sulfur, aluminium, colourless).
 - Never commit past-paper PDFs or question images. They come from PhysicsAndMathsTutor and PaperLords, who are
   credited on every paper.

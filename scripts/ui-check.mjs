@@ -1,0 +1,88 @@
+/* Keeps UI pieces in their own components (docs/components.md, issue #136). Run by `pnpm run build`.
+
+   Counts the things only a primitive in src/components/ui/<name>/ should write: hand-built dialogs, popovers, menus,
+   tab rows and segmented controls, its own focus trapping, the unit-picker pill row, and bare z-index numbers. The
+   copies that exist today are listed in scripts/ui-check-baseline.json. The check fails when a file has more of any
+   kind than its baseline, so no new copies appear while #136 moves the old ones onto primitives.
+
+   node scripts/ui-check.mjs            check against the baseline
+   node scripts/ui-check.mjs --update   write the current counts as the new baseline (after moving copies over) */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const SRC = path.join(ROOT, 'src');
+const BASELINE = path.join(ROOT, 'scripts', 'ui-check-baseline.json');
+
+// What each kind looks like in source. Kept narrow on purpose: a false alarm here would block a deploy.
+const KINDS = {
+  dialog: { re: /role=["'{]?\s*["']?dialog\b|<dialog\b|\.showModal\(|createElement\(\s*['"]dialog['"]/g, use: 'ui/dialog, ui/drawer or ui/sheet' },
+  popover: { re: /\bpopover=["'{]/g, use: 'ui/popover' },
+  menu: { re: /role=["']menu["']/g, use: 'ui/dropdown-menu' },
+  tablist: { re: /role=["']tablist["']/g, use: 'ui/tabs' },
+  seg: { re: /class=["'][^"']*\bseg\b/g, use: 'ui/toggle-group' },
+  focusTrap: { re: /\bfocusTrap\b/g, use: 'the primitive, which traps focus itself' },
+  unitPills: { re: /class=["'][^"']*\bu-pill\b/g, use: 'blocks/unit-picker' },
+  zIndex: { re: /z-index\s*:\s*-?\d{2,}/g, use: 'a --z-* token from src/styles/tokens.css' },
+};
+
+// Primitives live in a folder of their own under ui/. The flat files beside them are features (docs/components.md).
+const isPrimitive = (rel) => /^src\/components\/ui\/[^/]+\//.test(rel);
+// Where focusTrap is defined, not used.
+const SKIP = new Set(['src/lib/a11y.ts']);
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else if (/\.(svelte|astro|ts|js|mjs|css)$/.test(e.name)) out.push(p);
+  }
+  return out;
+}
+
+const counts = {};
+for (const file of walk(SRC)) {
+  const rel = path.relative(ROOT, file).split(path.sep).join('/');
+  if (isPrimitive(rel) || SKIP.has(rel)) continue;
+  const text = fs.readFileSync(file, 'utf8');
+  for (const [kind, { re }] of Object.entries(KINDS)) {
+    const n = (text.match(re) || []).length;
+    if (n) (counts[rel] ??= {})[kind] = n;
+  }
+}
+
+const sorted = Object.fromEntries(Object.keys(counts).sort().map((f) => [f, counts[f]]));
+
+if (process.argv.includes('--update')) {
+  fs.writeFileSync(BASELINE, JSON.stringify(sorted, null, 1) + '\n');
+  const total = Object.values(sorted).reduce((s, k) => s + Object.values(k).reduce((a, b) => a + b, 0), 0);
+  console.log(`ui-check: baseline written (${total} copies left in ${Object.keys(sorted).length} files).`);
+  process.exit(0);
+}
+
+const base = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')) : {};
+const grew = [], shrank = [];
+for (const [file, kinds] of Object.entries(sorted)) {
+  for (const [kind, n] of Object.entries(kinds)) {
+    const was = base[file]?.[kind] ?? 0;
+    if (n > was) grew.push(`  ${file}: ${n - was} more ${kind} (use ${KINDS[kind].use})`);
+  }
+}
+for (const [file, kinds] of Object.entries(base)) {
+  for (const [kind, was] of Object.entries(kinds)) {
+    if ((sorted[file]?.[kind] ?? 0) < was) shrank.push(`${file} (${kind})`);
+  }
+}
+
+if (grew.length) {
+  console.error('ui-check: new hand-built UI outside src/components/ui/. Use the component instead (docs/components.md):');
+  console.error(grew.join('\n'));
+  console.error('If a primitive is missing, build it first, in its own folder under src/components/ui/.');
+  process.exit(1);
+}
+if (shrank.length) {
+  console.log(`ui-check: passed, and ${shrank.length} old copies are gone. Run \`node scripts/ui-check.mjs --update\` to lower the baseline.`);
+} else {
+  console.log('ui-check: passed.');
+}
