@@ -1,9 +1,11 @@
 <script lang="ts">
   /* The control centre (Ctrl+K, ⌘K, or the search button): one box that finds anything on the site, changes settings,
      runs commands ("mock p1 45 min", "timer 25"), answers sums, and hands the rest to Kernel. This file only draws it
-     and works the keys; everything it can do is in lib/control/, loaded once the page has settled. */
+     and works the keys; everything it can do is in lib/control/, loaded once the page has settled.
+     It is a Dialog (ui/dialog): on a wide screen a window near the top with the box focused; on a phone the usual
+     sheet, half-way up, that rises when the box is tapped. */
   import { onMount, tick } from 'svelte';
-  import { focusTrap } from '../../lib/a11y';
+  import * as Dialog from './dialog';
   import type { CmdAction, CmdItem } from '../../lib/searchIndex';
   import type { Session } from '../../lib/control';
 
@@ -45,7 +47,6 @@
     open = true;
     q = ''; sel = 0; more = null; sure = ''; msg = ''; failed = ''; list = []; busy = false;
     loading = true;
-    tick().then(() => inputEl?.focus());
     try {
       const c = await load();
       session = c.begin();
@@ -109,9 +110,11 @@
       if (more) { if (acts[sel]) act(acts[sel]); } else if (list[sel]) pick(list[sel], e.ctrlKey || e.metaKey);
     }
   }
-  /* Escape goes back one step: out of the other actions, then out of what's typed, then closes. */
-  function escape() {
-    if (more) back(); else if (sure) sure = ''; else if (q) { q = ''; typed(); inputEl?.focus(); } else close();
+  /* Escape goes back one step: out of the other actions, then out of what's typed, then closes. Returns true while
+     it still had something to undo, so the Dialog stays open. */
+  function escape(): boolean {
+    if (more) back(); else if (sure) sure = ''; else if (q) { q = ''; typed(); inputEl?.focus(); } else return false;
+    return true;
   }
 
   /* Pressing a row leaves the focus in the box, so the keys still work after it. */
@@ -152,16 +155,15 @@
   </svg>
 </button>
 
-{#if open}
-  <div class="modal-bg" role="presentation" onclick={close}>
-    <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <div class="modal-box glass cmd-modal" role="dialog" aria-modal="true" aria-label="Search and control centre" tabindex="-1" use:focusTrap={escape} onclick={(e) => e.stopPropagation()}>
+<Dialog.Root bind:open>
+  <Dialog.Content size="md" label="Search and control centre" class="cmd-modal" onEscape={escape}>
       <div class="cmd-in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
         </svg>
         <input
           bind:this={inputEl}
+          data-autofocus
           type="text"
           inputmode="search"
           enterkeyhint="go"
@@ -227,6 +229,5 @@
         <span class="cmd-keys"><span><kbd>↑</kbd><kbd>↓</kbd>choose</span><span><kbd>↵</kbd>do it</span><span><kbd>{more ? '←' : '→'}</kbd>{more ? 'back' : 'more'}</span></span>
         <button type="button" onclick={() => { q = 'help'; typed(); inputEl?.focus(); }}>What can I type?</button>
       </div>
-    </div>
-  </div>
-{/if}
+  </Dialog.Content>
+</Dialog.Root>

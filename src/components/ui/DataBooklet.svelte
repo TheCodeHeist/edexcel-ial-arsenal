@@ -13,10 +13,12 @@
      moves to the redesign. It's also off on phones and tablets and in windows too narrow for two columns.
      A page can lend the panel something to read beside it: the redesigned paper page puts Biology Unit 5's scientific
      article in an element with data-booklet-article (its question number and page images), which becomes the first
-     tab, "Article"; the 'arsenal-booklet' event with 'article' opens it there. */
+     tab, "Article"; the 'arsenal-booklet' event with 'article' opens it there.
+     As a pop-up it is a Dialog (ui/dialog), so on a phone it is the usual sheet: half-way up, rising while the
+     filter box has focus. Docked it is its own side window, until the sidebar primitive exists (#136). */
   import { onMount, tick, untrack } from 'svelte';
   import { store } from '../../lib/util';
-  import { focusTrap } from '../../lib/a11y';
+  import * as Dialog from './dialog';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
   import { MATHS_UNITS, MATHS_BOOKLET_URL } from '../../data/mathsbooklet';
@@ -129,10 +131,10 @@
     if (!open) docked = store.get('booklet-dock', docked);   // storage blocked: keep this visit's choice
     open = true;
     loadKatex();
+    // docked, the filter box takes the focus; as a pop-up the Dialog decides (the box on a wide screen, the sheet
+    // itself on a phone, so no keyboard pops up before it's wanted)
     await tick();
-    if (tab !== 'article') inputEl?.focus();
-    // the article has no search box: as a pop-up, focus moves into it so the keyboard stays there
-    else if (!dockMounted) document.querySelector<HTMLElement>('.db-modal')?.focus();
+    if (dockMounted && tab !== 'article') inputEl?.focus();
   }
 
   function close() { open = false; tucked = false; q = ''; }
@@ -160,13 +162,8 @@
     if (bodyEl) bodyEl.scrollTop = k.y;
   }
 
-  // as a pop-up it's a modal, so Tab stays inside it and closing it gives the focus back; docked, it's part of the page
+  // docked, the panel itself (the resize handle drags it); as a pop-up the Dialog owns focus, Escape and the backdrop
   let boxEl = $state<HTMLDivElement>();
-  $effect(() => {
-    if (!open || dockMounted || !boxEl) return;
-    const t = focusTrap(boxEl);
-    return () => t.destroy();
-  });
 
   function copyVal(sym: string, val: string, unit: string) {
     navigator.clipboard?.writeText(`${val} ${unit}`).catch(() => {});
@@ -203,7 +200,6 @@
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); asDock ? hide() : open && !tucked ? close() : show(); }
-      else if (e.key === 'Escape' && open && !dockMounted) close();
     };
     window.addEventListener('arsenal-booklet', onOpen);
     document.addEventListener('keydown', onKey);
@@ -241,43 +237,18 @@
   {/if}
 {/snippet}
 
-{#snippet panel()}
-    <div bind:this={boxEl} class="modal-box glass db-modal" class:db-dock={dockMounted} class:db-tucked={tucked} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && (asDock ? hide() : close())}>
-      {#if asDock}
-        <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-        <div class="db-resize" class:on={side.dragging} role="separator" aria-orientation="vertical" aria-label="Resize the booklet (left and right arrow keys)"
-          aria-valuenow={side.w || undefined} tabindex="0" onpointerdown={(e) => sideDrag(e, boxEl!)} onkeydown={(e) => sideKey(e, boxEl!)}></div>
-      {/if}
-      <div class="modal-head">
-        {#if asDock}<SideTabs me="booklet" />{/if}
-        <div class:sr-only={asDock}>
-          {#if tab === 'article' && article}
-            <span class="eyebrow">For question {article.q}</span>
-            <h3>Scientific article</h3>
-          {:else}
-            <span class="eyebrow">Edexcel IAL Reference</span>
-            <h3>Formula &amp; Data Booklet</h3>
-          {/if}
-        </div>
-        <div class="db-head-r">
-          {#if side.can}
-            <button type="button" class="modal-x db-dock-btn" aria-pressed={docked} onclick={toggleDock}
+{#snippet dockButton()}
+  {#if side.can}
+    <button type="button" class="modal-x db-dock-btn" aria-pressed={docked} onclick={toggleDock}
               aria-label={docked ? 'Open as a pop-up instead' : 'Keep it open beside the page'} title={docked ? 'Pop-up' : 'Dock to the side'}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="16" rx="2.5" />{#if docked}<rect x="11" y="11" width="7" height="6" rx="1" />{:else}<path d="M14 4v16M7 10l2 2-2 2" />{/if}
               </svg>
             </button>
-          {/if}
-          {#if dockMounted}
-            <button type="button" class="modal-x db-hide" aria-label="Hide the booklet (it keeps your place)" title="Hide" onclick={hide}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6" /></svg>
-            </button>
-          {:else}
-            <button type="button" class="modal-x" aria-label="Close" onclick={close}>✕</button>
-          {/if}
-        </div>
-      </div>
+  {/if}
+{/snippet}
 
+{#snippet contents()}
       <div class="db-bar">
         <div class="car-track db-tabs-track" {@attach tabArrows}>
           <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
@@ -293,12 +264,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
           </svg>
-          <input bind:this={inputEl} type="search" bind:value={q} placeholder={tab === 'maths' ? 'Filter formulae…' : 'Filter constants, equations, elements…'} aria-label="Filter data booklet" />
+          <input bind:this={inputEl} data-autofocus type="search" bind:value={q} placeholder={tab === 'maths' ? 'Filter formulae…' : 'Filter constants, equations, elements…'} aria-label="Filter data booklet" />
         </div>
         {/if}
       </div>
 
-      <div class="modal-body db-body" bind:this={bodyEl} onscroll={() => { if (bodyEl?.isConnected && !tucked) bodyY = bodyEl.scrollTop; }}>
+      <div class="{dockMounted ? 'modal-body' : 'ui-dialog-body'} db-body" bind:this={bodyEl} onscroll={() => { if (bodyEl?.isConnected && !tucked) bodyY = bodyEl.scrollTop; }}>
         {#if tab === 'article' && article}
           <p class="db-article-note">You get this article a few weeks before the exam. Question {article.q} points to its paragraphs.</p>
           {#each article.pages as c, i}
@@ -396,13 +367,39 @@
           </div>
         {/if}
       </div>
-    </div>
 {/snippet}
 
 {#if dockMounted}
-  {@render panel()}
-{:else if open && !tucked}
-  <div class="modal-bg" role="presentation" onclick={close}>
-    {@render panel()}
+  <!-- docked: a side window that is part of the page (not a dialog) -->
+  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+  <div bind:this={boxEl} class="modal-box glass db-modal db-dock" class:db-tucked={tucked} role="complementary" aria-label="Edexcel IAL Formula and Data Booklet" onkeydown={(e) => e.key === 'Escape' && asDock && hide()}>
+    {#if asDock}
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+      <div class="db-resize" class:on={side.dragging} role="separator" aria-orientation="vertical" aria-label="Resize the booklet (left and right arrow keys)"
+        aria-valuenow={side.w || undefined} tabindex="0" onpointerdown={(e) => sideDrag(e, boxEl!)} onkeydown={(e) => sideKey(e, boxEl!)}></div>
+    {/if}
+    <div class="modal-head">
+      {#if asDock}<SideTabs me="booklet" />{/if}
+      <div class="sr-only"><h3>Formula &amp; Data Booklet</h3></div>
+      <div class="db-head-r">
+        {@render dockButton()}
+        <button type="button" class="modal-x db-hide" aria-label="Hide the booklet (it keeps your place)" title="Hide" onclick={hide}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6" /></svg>
+        </button>
+      </div>
+    </div>
+    {@render contents()}
   </div>
 {/if}
+
+<!-- as a pop-up: a Dialog (a sheet on a phone) -->
+<Dialog.Root bind:open={() => open && !dockMounted, (v) => { if (!v && !dockMounted) close(); }}>
+  <Dialog.Content size="lg" class="db-modal" label={tab === 'article' && article ? 'Scientific article' : 'Edexcel IAL Formula and Data Booklet'}>
+    {#if tab === 'article' && article}
+      <Dialog.Header eyebrow={`For question ${article.q}`} title="Scientific article" actions={dockButton} />
+    {:else}
+      <Dialog.Header eyebrow="Edexcel IAL Reference" title="Formula & Data Booklet" actions={dockButton} />
+    {/if}
+    {@render contents()}
+  </Dialog.Content>
+</Dialog.Root>

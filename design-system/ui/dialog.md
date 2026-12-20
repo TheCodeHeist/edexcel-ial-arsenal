@@ -48,7 +48,7 @@ until it closes. On a phone it comes up from the bottom as a sheet (the same she
 | `align` | `top` | `top` sits it near the top of the screen, like the site's other windows. `center` centres it. |
 | `label` | | A name for screen readers when there is no `Title`. |
 | `dismissible` | `true` | `false`: Escape, the backdrop and swiping don't close it. Only its own buttons do. |
-| `onEscape` | | Called on Escape. Return `true` to keep it open (for example, to clear a search box first). |
+| `onEscape` | | Called on Escape. Return `true` to keep it open (the search palette clears its box first, then closes on the next Escape). |
 | `snapPoints`, `snap` | | Phone sheet only: see [Drawer](drawer.md#snap-points). Leave them out: every sheet opens half-way and drags up. |
 | `class` | | Added to the window, for layout tweaks only (a max height, a grid). |
 
@@ -63,11 +63,14 @@ until it closes. On a phone it comes up from the bottom as a sheet (the same she
 ## Behaviour
 
 - Opens with `showModal()`, so it is in the top layer: no z-index, and the page behind is inert.
-- Focus goes to the first thing that asks for it (`autofocus`), else the first control (usually Close), and back to
+- Focus goes to the first thing that asks for it (`data-autofocus`), else the first control (usually Close), and back to
   whatever had it before when the dialog closes. As a phone sheet it focuses the sheet itself, so no keyboard pops
   up on its own.
 - On a phone it is a sheet with no visible close button: a tap outside, a drag down or Escape closes it (see
   [Drawer](drawer.md#no-close-button)).
+- Escape is caught as a key press, not through the `<dialog>`'s `cancel` event: Chrome stops sending `cancel` after
+  one has been stopped, until the page sees another click or key, which would break an Escape that goes back a
+  step. `cancel` (Android's back gesture) just closes it.
 - Escape, a click on the backdrop (a press that starts and ends there, so a text selection dragged out of the
   window doesn't close it) and Close all set `open` to `false`.
 - The page doesn't scroll behind it (`html.ui-locked`; several open at once are counted).

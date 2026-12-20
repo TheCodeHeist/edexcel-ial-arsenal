@@ -220,7 +220,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .modal-body{flex:1;overflow-y:auto;padding:12px 16px 16px}
 
 /* The control centre (Ctrl+K, CommandPalette.svelte) */
-.cmd-modal{width:min(620px,100%)}
+.ui-dialog-box.cmd-modal{--ui-dialog-w:620px}
 .cmd-in{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .cmd-in svg{width:17px;height:17px;color:var(--muted);flex:none}
 .cmd-in input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15px;color:var(--ink)}
@@ -228,7 +228,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 /* the box around them shows the focus; the page-wide focus rule would draw a square inside it */
 :is(.cmd-in,.search) input:focus-visible{box-shadow:none;outline:none}
 .cmd-in kbd,.cmd-foot kbd{font:600 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--raised);color:var(--muted)}
-.cmd-list{overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:2px}
+.cmd-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px;display:flex;flex-direction:column;gap:2px}
 .cmd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid transparent;background:none;border-radius:var(--r-md);padding:9px 11px;cursor:pointer;text-align:left}
 /* not .sel: that's the dropdowns' class, which is sized for a finger on phones */
 .cmd-row.cmd-at,.cmd-line.cmd-at{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
@@ -300,7 +300,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .car-arrow:active{transform:translateY(-50%) scale(.9)}
 
 /* Formula & Data Booklet */
-.db-modal{width:min(760px,100%)}
+.ui-dialog-box.db-modal{--ui-dialog-w:760px}
 .db-lbl{display:none}
 .db-head-r{display:flex;gap:6px}
 /* the side window's tabs (SideTabs.svelte) */
@@ -335,7 +335,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
   background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
 .db-resize:hover::after,.db-resize:focus-visible::after,.db-resize.on::after{opacity:1;background:var(--accent);height:64px}
 :is(.db-dock,.kx-panel.docked):has(.db-resize.on){user-select:none;-webkit-user-select:none}
-.db-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.db-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .db-tabs button{padding:5px 11px;font-size:12.5px}
 .db-search{flex:1 1 200px;max-width:280px}
 .db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
