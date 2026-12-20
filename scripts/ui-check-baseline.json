@@ -33,7 +33,7 @@
  "src/components/papers/InkPad.svelte": {
   "dialog": 1,
   "menu": 3,
-  "zIndex": 3
+  "zIndex": 2
  },
  "src/components/papers/InsightsFlat.svelte": {
   "unitPills": 1
@@ -43,8 +43,7 @@
   "zIndex": 2
  },
  "src/components/papers/PaperExplorer.svelte": {
-  "dialog": 1,
-  "zIndex": 1
+  "dialog": 1
  },
  "src/components/papers/QuestionBank.svelte": {
   "unitPills": 1,
@@ -68,8 +67,7 @@
  },
  "src/components/ui/LayoutPrompt.svelte": {
   "dialog": 1,
-  "focusTrap": 2,
-  "zIndex": 1
+  "focusTrap": 2
  },
  "src/components/ui/MathsTables.svelte": {
   "seg": 3
@@ -109,37 +107,19 @@
  "src/lib/ui/cropZoom.ts": {
   "dialog": 2
  },
- "src/sims/carbon/carbon.css": {
-  "zIndex": 1
- },
- "src/sims/circuit/circuit.css": {
-  "zIndex": 1
- },
  "src/sims/graph/FunctionsGuide.svelte": {
   "dialog": 1
  },
  "src/sims/stars/Life.svelte": {
   "seg": 1
  },
- "src/styles/app-shell.css": {
-  "zIndex": 12
- },
- "src/styles/base.css": {
-  "zIndex": 2
- },
  "src/styles/controls.css": {
-  "zIndex": 6
+  "zIndex": 1
  },
  "src/styles/flat.css": {
-  "zIndex": 11
- },
- "src/styles/kernel.css": {
-  "zIndex": 5
+  "zIndex": 2
  },
  "src/styles/papers.css": {
   "zIndex": 2
- },
- "src/styles/sim.css": {
-  "zIndex": 3
  }
 }
