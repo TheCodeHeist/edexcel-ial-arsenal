@@ -16,8 +16,10 @@ const { title, description } = Astro.props;
 const trim = (p: string) => p.replace(/\/+$/, '');
 const toolSlug = TOOLS.find((t) => trim(t.href) === trim(Astro.url.pathname))?.slug;
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
-import boot from '../scripts/boot-sim.js?raw';
+import bootRaw from '../scripts/boot-sim.js?raw';
+import { withSurfaceRule } from '../lib/bootScript';
 import { scriptHash } from '../lib/cspInline';
+const boot = withSurfaceRule(bootRaw);
 Astro.csp?.insertScriptHash(await scriptHash(boot));
 ---
 <!doctype html>

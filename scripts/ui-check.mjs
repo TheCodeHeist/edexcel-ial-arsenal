@@ -1,7 +1,8 @@
 /* Keeps UI pieces in their own components (docs/components.md, issue #136). Run by `pnpm run build`.
 
    Counts the things only a primitive in src/components/ui/<name>/ should write: hand-built dialogs, popovers, menus,
-   tab rows and segmented controls, its own focus trapping, the unit-picker pill row, and bare z-index numbers. The
+   tab rows and segmented controls, its own focus trapping, the unit-picker pill row, and bare z-index numbers. It
+   also counts code that asks the window's width whether this is a phone: src/scripts/surface-rule.js decides that. The
    copies that exist today are listed in scripts/ui-check-baseline.json. The check fails when a file has more of any
    kind than its baseline, so no new copies appear while #136 moves the old ones onto primitives.
 
@@ -25,6 +26,8 @@ const KINDS = {
   focusTrap: { re: /\bfocusTrap\b/g, use: 'the primitive, which traps focus itself' },
   unitPills: { re: /class=["'][^"']*\bu-pill\b/g, use: 'blocks/unit-picker' },
   zIndex: { re: /z-index\s*:\s*-?\d{2,}/g, use: 'a --z-* token from src/styles/tokens.css' },
+  // "is this a phone?" asked of the window's width: the answer is data-surface (src/scripts/surface-rule.js)
+  phoneCheck: { re: /matchMedia\(\s*['"`]\s*\(\s*(?:max|min)-width/g, use: 'isPhone() or watchSurface() from src/lib/surface.ts' },
 };
 
 // Primitives live in a folder of their own under ui/. The flat files beside them are features (docs/components.md).

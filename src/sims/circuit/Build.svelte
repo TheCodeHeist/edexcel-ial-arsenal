@@ -1,6 +1,7 @@
 <script lang="ts">
   /* Build: parts bin | the board with its tools | the inspector. Keyboard: Delete removes the selection, R rotates,
      Ctrl+Z / Ctrl+Shift+Z (or Ctrl+Y) undo and redo, Escape clears the selection. */
+  import { watchSurface } from '../../lib/surface';
   import Board, { type Flow } from './Board.svelte';
   import Tray from './Tray.svelte';
   import Inspector from './Inspector.svelte';
@@ -23,11 +24,7 @@
 
   /* phones get their own zoom (the whole board would be too small to edit); the board then scrolls inside its frame */
   let narrow = $state(false);
-  $effect(() => {
-    const mq = matchMedia('(max-width: 760px)'), set = () => (narrow = mq.matches);
-    set(); mq.addEventListener('change', set);
-    return () => mq.removeEventListener('change', set);
-  });
+  $effect(() => watchSurface((s) => (narrow = s.surface === 'phone')));
   const zoom = $derived(narrow ? (prefs.zoomMobile ?? 1) : prefs.zoom);
   const setZoom = (z: number) => { if (narrow) prefs.zoomMobile = z; else prefs.zoom = z; };
   const step = (d: number) => { const i = ZOOMS.findIndex((z) => z >= zoom - 1e-9); setZoom(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, (i < 0 ? 0 : i) + d))]); };

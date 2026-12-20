@@ -55,10 +55,12 @@ const HOME_ICON = '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 
 const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW, icon: HOME_ICON },
   ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/`, icon: s.icon }))];
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
-import boot from '../scripts/boot-site.js?raw';
+import bootRaw from '../scripts/boot-site.js?raw';
+import { withSurfaceRule } from '../lib/bootScript';
 import bootTransitions from '../scripts/boot-transitions.js?raw';
 import { scriptHash } from '../lib/cspInline';
 import { SPECULATION_RULES } from '../lib/speculation';
+const boot = withSurfaceRule(bootRaw);
 Astro.csp?.insertScriptHash(await scriptHash(boot));
 Astro.csp?.insertScriptHash(await scriptHash(bootTransitions));
 Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));

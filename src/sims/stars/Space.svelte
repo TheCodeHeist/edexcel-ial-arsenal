@@ -4,6 +4,7 @@
      (or pinch) to zoom.
      If the graphics driver resets and the WebGL context is lost, the view rebuilds itself on a fresh canvas (a lost
      context can't always be restored on the old one), so it never needs a page refresh. */
+  import { isPhone } from '../../lib/surface';
   import { onMount } from 'svelte';
   import type { Cosmos, Look } from './cosmos';
   import { isReducedMotion, onPerf } from '../../lib/perf';
@@ -29,7 +30,7 @@
   function build() {
     if (!Ctor || !canvas) return;
     try {
-      cosmos = new Ctor(canvas, matchMedia('(max-width: 760px)').matches);
+      cosmos = new Ctor(canvas, isPhone());
       lastM = NaN; // the next look snaps
     } catch {
       failed = true;

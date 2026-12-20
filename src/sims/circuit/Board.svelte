@@ -10,6 +10,7 @@
        drag from a terminal, a wire or (mouse) any grid point to draw a wire; it bends once to make an L
        tap a wire or part to select it.
      Without one (Predict, I–V Lab) it only displays; onpick reports a tap on a part. */
+  import { watchSurface } from '../../lib/surface';
   import { onMount } from 'svelte';
   import Symbol from './Symbol.svelte';
   import { KINDS, LAMPS, LEDS, terminals, angleOf, key, onSeg, same, type CircuitData, type Part, type Pt } from './parts';
@@ -32,11 +33,7 @@
 
   // a fitted board on a phone is drawn small, so its labels and readouts are drawn bigger to stay readable
   let small = $state(false);
-  $effect(() => {
-    const mq = matchMedia('(max-width: 560px)'), set = () => (small = mq.matches);
-    set(); mq.addEventListener('change', set);
-    return () => mq.removeEventListener('change', set);
-  });
+  $effect(() => watchSurface((s) => (small = s.surface === 'phone')));
   const ts = $derived(fit && small ? 1.75 : 1);
 
   /* ---------- what to draw ---------- */

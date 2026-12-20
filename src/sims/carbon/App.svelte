@@ -1,6 +1,7 @@
 <script lang="ts">
   /* Carbon Alchemy. Four modes with hash routes: #lab #synthesis #identify #codex, and #reactions / #flowchart /
      #tests / #preparation for the codex sections. */
+  import { watchSurface } from '../../lib/surface';
   import { onMount, tick } from 'svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -61,13 +62,12 @@
   const count = $derived(app.tab === 'lab' ? (app.prefs.free ? LABSET.size : app.labFound) : app.syn.start.length + app.syn.made.length);
 
   onMount(() => {
-    const mq = matchMedia('(max-width: 760px)');
-    const set = () => (phone = mq.matches); set(); mq.addEventListener('change', set);
+    const offSurface = watchSurface((s) => (phone = s.surface === 'phone'));
     addEventListener('hashchange', fromHash);
     glint('.cc,.rgc,.rxc,.tcx,.tech,.proc,.flow,.tp-row,.opt,.tbtn');
     const off = installDnd({ active: () => app.active, closeDrawer: () => { drawerOpen = false; } });
     const offKernel = provideCarbonTools(app, setTab);   // Kernel, the site's AI tutor, can drive the lab while it is open
-    return () => { mq.removeEventListener('change', set); removeEventListener('hashchange', fromHash); off(); offKernel(); document.documentElement.classList.remove('docked'); };
+    return () => { offSurface(); removeEventListener('hashchange', fromHash); off(); offKernel(); document.documentElement.classList.remove('docked'); };
   });
 </script>
 

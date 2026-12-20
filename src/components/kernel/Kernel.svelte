@@ -4,6 +4,7 @@
      labs have the floating bubble and window. On phones it's a full-screen sheet everywhere.
      Every AI interaction on the site lands here: "Ask Kernel" on a question opens that question's chat.
      Mounted once per page (Base.astro, Sim.astro); state lives in src/lib/kernel/store.svelte.ts. */
+  import { isPhone } from '../../lib/surface';
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
   import {
@@ -340,7 +341,7 @@
   $effect(() => { if (kernel.open && input) untrack(grow); });
   $effect(() => {
     // (once signed in: until then the box is disabled and can't take the focus)
-    if (kernel.open && ready && kernel.view === 'chat' && matchMedia('(min-width: 761px)').matches) tick().then(() => input?.focus());
+    if (kernel.open && ready && kernel.view === 'chat' && !isPhone()) tick().then(() => input?.focus());
   });
 
   function onScroll() {

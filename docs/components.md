@@ -61,8 +61,10 @@ A primitive with one part (a `Button`, a `Badge`) exports it by name: `import { 
    clicks outside, swipe to close, ARIA roles and the reduced-motion version all live in the primitive. A feature
    never writes `role="dialog"`, a backdrop, an Escape handler or `focusTrap` itself.
 2. **The primitive owns its phone form.** A `Dialog` turns itself into a bottom sheet on a phone, and so does a
-   `Popover`. Features don't write phone rules for them. "Phone" means `data-surface="phone"` from `surface.ts`,
-   never a width of their own (#136 step 1b).
+   `Popover`. Features don't write phone rules for them. "Phone" means `data-surface="phone"`, decided by one rule
+   (`src/scripts/surface-rule.js`, which the boot scripts and `surface.ts` share). In code, ask `isPhone()` or
+   follow `watchSurface()` from `src/lib/surface.ts`; never test the window's width for it (ui-check fails a
+   `matchMedia('(max-width…')`). A CSS width query that only reflows content to fit the space is fine.
 3. **Looks come from tokens only:** colours, `--scrim`, the `--z-*` stacking scale and the `--sheet-*` values in
    `tokens.css`. No hex, no `rgba()`, no bare z-index numbers. It has to work in every palette, in light and dark,
    with glass on or off, and in the redesign (`data-ui="flat"`).
