@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2022_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Wave speed $v = f \\lambda = \\frac{\\lambda}{T}$, so you need one distance (wavelength) and one time or rate (period or frequency).",
+      "right": "Since $f = \\frac{1}{T}$ and $v = f \\lambda$, wave speed is $v = \\frac{\\lambda}{T}$. So knowing period and wavelength lets you calculate the wave speed.",
+      "wrong": {
+        "A": "Amplitude does not affect wave speed, and there is no distance quantity like wavelength to pair with frequency.",
+        "B": "Amplitude does not affect wave speed, and there is no time or frequency quantity to pair with wavelength.",
+        "C": "Period and frequency both measure time ($f = 1/T$). Without a distance such as wavelength, you cannot calculate speed."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Emission is a downward arrow. Longer wavelength means smaller photon energy ($E = \\frac{hc}{\\lambda}$), so choose the smallest downward jump.",
+      "right": "Arrow A points downwards (emission) across the smallest gap between energy levels. The smallest energy drop emits the photon with the longest wavelength.",
+      "wrong": {
+        "B": "Arrow B points downwards across the largest gap, which emits the highest-energy photon with the shortest wavelength, not the longest.",
+        "C": "Arrow C points upwards, which shows an electron absorbing a photon rather than emitting one.",
+        "D": "Arrow D points upwards, which shows absorption of a photon rather than emission."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Heating an NTC thermistor lowers its resistance, increasing circuit current and the p.d. across the fixed resistor.",
+      "right": "A warmer NTC thermistor has lower resistance, so total resistance falls and ammeter current increases. Across the fixed resistor, $V = I R$ increases too.",
+      "wrong": {
+        "A": "An NTC thermistor's resistance drops when heated, so current increases rather than decreases, raising the voltmeter reading too.",
+        "B": "Lower thermistor resistance lets more current flow, so the ammeter reading increases, not decreases.",
+        "C": "Ammeter current does increase, and the voltmeter is across the fixed resistor (not the thermistor), so $V = I R$ increases too."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "At the centre of both a compression and a rarefaction, molecules on either side move symmetrically, leaving zero displacement at the centre.",
+      "right": "At a compression, molecules on both sides moved inward; at a rarefaction, they moved outward equally. In both centres, the net displacement is zero, so both students are right.",
+      "wrong": {
+        "B": "Both statements are true: molecules at the centre of both a compression and a rarefaction have zero displacement from their equilibrium position.",
+        "C": "Student 1 is right, and Student 2 is right too: at the centre of a rarefaction, neighbouring molecules moved equally apart, leaving zero displacement at the centre.",
+        "D": "Student 2 is right, and Student 1 is right too: at the centre of a compression, neighbouring molecules moved equally inward, leaving zero displacement at the centre."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Match the three $I$–$V$ graphs: straight line is ohmic, flattening S-curve is filament bulb, one-way turn-on is diode.",
+      "right": "Left is an ohmic conductor, middle is a filament bulb (resistance rises as it heats), and right is a diode. An NTC thermistor would curve steeper as it heats, so it is not shown.",
+      "wrong": {
+        "A": "A diode is shown on the right: almost no reverse current, and a steep turn-on in the forward direction.",
+        "B": "A filament bulb is shown in the middle: the curve flattens at larger voltages because heating raises its resistance.",
+        "D": "An ohmic conductor is shown on the left: a straight line through the origin."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Heating a metal gives lattice ions more energy, increasing their vibration amplitude and causing more frequent electron collisions.",
+      "right": "At higher temperature, the metal lattice ions vibrate with a larger amplitude. Conduction electrons collide with them more often, increasing resistance.",
+      "wrong": {
+        "A": "Higher temperature gives ions more thermal energy, so the amplitude of lattice vibrations increases, not decreases.",
+        "C": "Changing the number of conduction electrons explains semiconductors (like thermistors and LDRs), not metals.",
+        "D": "In a metal the number of free conduction electrons stays practically constant; even if it increased, resistance would decrease, not increase."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Total charge $Q = I t$, and the number of electrons is $N = \\frac{Q}{e} = \\frac{I t}{e}$.",
+      "right": "The total charge passing in $45\\text{ s}$ is $Q = 1.25 \\times 45\\text{ C}$. Dividing by one electron's charge $e = 1.60 \\times 10^{-19}\\text{ C}$ gives $\\frac{1.25 \\times 45}{1.60 \\times 10^{-19}}$.",
+      "wrong": {
+        "B": "This multiplies $I$ by $e$ and divides by $t$, instead of finding $Q = I t$ and dividing by $e$.",
+        "C": "This is upside down: $\\frac{e}{Q}$ gives $\\frac{1}{N}$ instead of the number of electrons $N$.",
+        "D": "This leaves $I = 1.25$ out of the numerator and puts it on the bottom with $e$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Light hitting a flat glass surface reflects (partially polarised) and refracts into the block, without passing a slit or sharp obstacle.",
+      "right": "Because the ray hits a wide, flat surface rather than passing through a narrow gap or past an edge, diffraction does not occur.",
+      "wrong": {
+        "B": "Light reflected from a glass surface becomes partially plane polarised, so polarisation does occur.",
+        "C": "Some of the light always bounces off the glass surface, so reflection does occur.",
+        "D": "Light entering the glass slows down and bends towards the normal, so refraction does occur."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "In an ultrasound scan, part of each pulse reflects at every boundary between different tissue layers.",
+      "right": "As one pulse travels into the body, a partial reflection happens at each layer or organ boundary it meets, so several echoes return.",
+      "wrong": {
+        "A": "Multiple returned pulses come from reflections at different depths, not from interference inside the body.",
+        "C": "High frequency gives a short wavelength for finer detail, but it does not cause one pulse to return as multiple pulses.",
+        "D": "Ultrasound actually has a very small wavelength, and wavelength does not explain why multiple pulses return."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Potential difference $V = \\frac{W}{Q}$, so $1\\text{ V} = 1\\text{ J C}^{-1}$ (joules per coulomb).",
+      "right": "Since $V = \\frac{\\text{work done}}{\\text{charge}} = \\frac{\\text{J}}{\\text{C}}$, the volt is equivalent to $\\text{J C}^{-1}$.",
+      "wrong": {
+        "A": "$\\text{C s}^{-1}$ is charge per second ($Q/t$), which is the ampere ($\\text{A}$), the unit of current.",
+        "B": "$\\text{J s}^{-1}$ is energy per second ($E/t$), which is the watt ($\\text{W}$), the unit of power.",
+        "D": "$\\text{J s}$ is energy $\\times$ time, which is the unit of the Planck constant $h$, not the volt."
+      },
+      "checked": "machine"
+    }
+  }
+}

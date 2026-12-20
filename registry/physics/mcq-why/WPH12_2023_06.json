@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2023_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Diffraction is the spreading out of waves when they pass through a gap or around an object.",
+      "right": "When waves pass an object or edge, they bend and spread into the space behind it. That process is called diffraction.",
+      "wrong": {
+        "B": "Interference is when two or more waves overlap and combine their displacements, not waves spreading past an object.",
+        "C": "Reflection is when waves bounce back off a boundary, not spreading out past an object.",
+        "D": "Refraction is when waves change direction because their speed changes across a boundary, not spreading out past an object."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Frequency is inversely proportional to time period: $f = \\frac{1}{T}$.",
+      "right": "Since $f = \\frac{1}{T}$, decreasing the time period $T$ means more complete waves pass each second, so frequency increases.",
+      "wrong": {
+        "A": "Amplitude depends on the energy of the wave, not on its time period.",
+        "C": "Wave speed depends on the medium; a shorter time period alone does not make the wave speed increase.",
+        "D": "Wavelength depends on both speed and time period ($\\lambda = v T$). In the same medium, a shorter time period actually gives a smaller wavelength."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "When light enters glass from air, its speed and wavelength decrease, and some light is reflected, while frequency stays constant.",
+      "right": "Frequency is set by the light source and never changes when light crosses a boundary into a new medium.",
+      "wrong": {
+        "B": "Some of the incident light is reflected at the surface, so the refracted ray carries less intensity than the incident ray.",
+        "C": "Glass is optically denser than air, so the light slows down and its speed decreases.",
+        "D": "Since $v = f \\lambda$ and frequency $f$ stays the same, a drop in speed $v$ means wavelength $\\lambda$ also decreases."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "For a uniform wire with constant current $I$, $V = I R = I \\frac{\\rho L}{A}$, so p.d. is directly proportional to length.",
+      "right": "Doubling the length doubles the resistance and doubles the p.d. So the graph is a straight line through the origin with a positive gradient.",
+      "wrong": {
+        "A": "A horizontal line means p.d. stays constant as length increases, ignoring that a longer wire has more resistance.",
+        "B": "A downward line means p.d. decreases with length, but a longer wire has greater resistance and takes a larger p.d.",
+        "D": "A curved line means p.d. is not proportional to length, whereas for a uniform wire at constant current $V \\propto L$ is linear."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "de Broglie wavelength $\\lambda = \\frac{h}{m v}$, so speed $v = \\frac{h}{\\lambda m}$.",
+      "right": "Put $h = 6.63 \\times 10^{-34}\\text{ J s}$, $m = 9.11 \\times 10^{-31}\\text{ kg}$, and $\\lambda = 1.55 \\times 10^{-9}\\text{ m}$ into $v = \\frac{h}{\\lambda m}$.",
+      "wrong": {
+        "A": "This puts $m$ on top and $h \\lambda$ on the bottom, giving $\\frac{m}{h \\lambda}$ instead of $\\frac{h}{\\lambda m}$.",
+        "B": "This is upside down: $\\frac{\\lambda m}{h}$ gives $\\frac{1}{v}$ instead of $v$.",
+        "C": "This puts $\\lambda$ in the numerator instead of the denominator, giving $\\frac{h \\lambda}{m}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Phase difference $= \\frac{\\text{path difference}}{\\lambda} \\times 2\\pi$.",
+      "right": "Path difference is $18\\text{ cm} = 1.5 \\lambda$. Removing one whole wavelength leaves $0.5 \\lambda$, which is a phase difference of $0.5 \\times 2\\pi = \\pi\\text{ radians}$.",
+      "wrong": {
+        "A": "$0\\text{ radians}$ happens when the path difference is a whole number of wavelengths ($0, 12\\text{ cm}, 24\\text{ cm}, \\dots$), not $1.5 \\lambda$.",
+        "B": "$\\frac{\\pi}{2}\\text{ radians}$ corresponds to a quarter-wavelength offset ($0.25\\lambda$ or $1.25\\lambda$), not $1.5\\lambda$.",
+        "D": "$\\frac{3\\pi}{2}\\text{ radians}$ corresponds to a three-quarter wavelength offset ($0.75\\lambda$ or $1.75\\lambda$), not $1.5\\lambda$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Coherent waves keep a constant phase difference, which is only possible if they have the same frequency.",
+      "right": "To keep a constant phase difference over time, two waves must oscillate at the exact same rate, so they must have the same frequency.",
+      "wrong": {
+        "A": "Coherent waves only need a constant phase difference, not specifically $180°$ (antiphase).",
+        "B": "Coherent waves only need a constant phase difference; that difference does not have to be $0°$ (in phase).",
+        "C": "Two waves can have different amplitudes and still stay in step with a constant phase difference."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "In $n \\lambda = d \\sin \\theta$, decreasing the angle $\\theta$ (and distance on the screen) needs a smaller $\\lambda$ or larger grating spacing $d$.",
+      "right": "For $n = 1$, $\\sin \\theta = \\frac{\\lambda}{d}$. Using light with a smaller wavelength decreases $\\sin \\theta$, bringing the first order maximum closer to the centre.",
+      "wrong": {
+        "A": "Moving the laser closer to the grating does not change the diffraction angle $\\theta$ or the grating-to-screen distance.",
+        "B": "Moving the screen further away gives the diffracted beams more distance to spread apart, increasing the spacing on the screen.",
+        "C": "More lines per millimetre makes the slit spacing $d$ smaller, so $\\sin \\theta = \\frac{\\lambda}{d}$ gets bigger and the maxima spread further apart."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "The Sun's total power $P = I \\times 4\\pi r^2$ is the same at every orbit, so $I_{\\text{E}} r_{\\text{E}}^2 = I_{\\text{J}} r_{\\text{J}}^2$.",
+      "right": "Since $I_{\\text{E}} \\times 4\\pi r_{\\text{E}}^2 = I_{\\text{J}} \\times 4\\pi r_{\\text{J}}^2$, the $4\\pi$ cancels. Rearranging gives $I_{\\text{E}} = I_{\\text{J}} \\times \\frac{(7.78 \\times 10^{11})^2}{(1.49 \\times 10^{11})^2}$.",
+      "wrong": {
+        "B": "The $4\\pi$ appears in the sphere's area for both planets, so it cancels out and should not be multiplied in.",
+        "C": "Intensity follows the inverse square law ($1/r^2$), not $1/r$, so both orbital radii must be squared.",
+        "D": "Two errors: $4\\pi$ should cancel out, and both orbital distances must be squared."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "In a metal filament, cooling lowers the amplitude of lattice ion vibrations, so electrons collide less often and resistance falls.",
+      "right": "A cooler filament has less thermal energy, so its lattice vibrations decrease. Electrons travel through with fewer collisions, lowering the resistance.",
+      "wrong": {
+        "B": "Lattice vibrations increase when temperature rises, not when temperature decreases.",
+        "C": "A metal filament is not a semiconductor; its number of conduction electrons stays practically constant as temperature changes.",
+        "D": "A metal filament is not a semiconductor, and cooling does not create extra conduction electrons."
+      },
+      "checked": "machine"
+    }
+  }
+}

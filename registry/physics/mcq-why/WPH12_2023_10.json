@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2023_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "In $n \\lambda = d \\sin \\theta$, $n$ is the integer order of the diffraction maximum, which is a pure number with no units.",
+      "right": "$n$ simply counts the order of the maximum ($0, 1, 2, \\dots$), so it is dimensionless and has no units.",
+      "wrong": {
+        "B": "$\\lambda$ is the wavelength of the light, which is a distance measured in metres ($\\text{m}$).",
+        "C": "$d$ is the spacing between grating slits, which is a distance measured in metres ($\\text{m}$).",
+        "D": "$\\theta$ is the diffraction angle, which is measured in degrees or radians."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Resistance $R = \\frac{V}{I}$. Above $0.7\\text{ V}$, current rises steeply for a small increase in p.d., so resistance drops.",
+      "right": "Above $0.7\\text{ V}$ the current shoots up steeply compared with the p.d., so the ratio $\\frac{V}{I}$ gets smaller and the diode's resistance decreases.",
+      "wrong": {
+        "A": "Look closely at the left side of the graph: the line sits slightly below the axis, showing a tiny reverse current.",
+        "B": "Because there is a tiny reverse current on the left of the graph, $R = \\frac{V}{I}$ is very large, not infinite.",
+        "D": "Between $0$ and $0.7\\text{ V}$ the curve already lies slightly above the horizontal axis, so a tiny forward current flows."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Higher frequency ultrasound has a shorter wavelength ($\\lambda = v / f$), so it resolves smaller structures and gives finer detail.",
+      "right": "Increasing the frequency decreases the wavelength, so the ultrasound diffracts less and resolves smaller details in the scan.",
+      "wrong": {
+        "A": "Longer pulses overlap more when reflecting from nearby boundaries, which reduces detail rather than increasing it.",
+        "C": "Increasing intensity makes the echoes stronger, but it does not shorten the wavelength or improve the detail.",
+        "D": "Increasing the wavelength increases diffraction and blurs small features, reducing detail."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "From $I = n q v A$, drift velocity is $v = \\frac{I}{n q A}$. A huge $n$ makes $v$ very small.",
+      "right": "Copper has a huge number of conduction electrons per unit volume ($n \\sim 10^{28}\\text{ m}^{-3}$). Since $v = \\frac{I}{n q A}$, dividing by this enormous $n$ makes $v$ tiny.",
+      "wrong": {
+        "A": "$q$ is in the denominator of $v = \\frac{I}{n q A}$, so a very small charge $q$ would make $v$ larger, not smaller.",
+        "B": "$A$ is in the denominator of $v = \\frac{I}{n q A}$, so a very small cross-sectional area would make $v$ larger, not smaller.",
+        "C": "$I$ is in the numerator of $v = \\frac{I}{n q A}$, so a very large current would make $v$ larger, not smaller."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "A displacement–time graph has time on the horizontal axis, so it shows the time period $T$, not the wavelength $\\lambda$.",
+      "right": "The horizontal axis is time, not distance. To find wavelength $\\lambda$ you would need the wave speed $v$ or a displacement–distance graph, so $\\lambda$ cannot be read directly.",
+      "wrong": {
+        "A": "This is true: the time for one complete cycle (about $6.3\\text{ ms}$) can be read straight off the time axis. The question asks for the false statement.",
+        "C": "This is true: displacement–time graphs work for longitudinal waves too, showing how particles oscillate back and forth over time.",
+        "D": "This is true: displacement–time graphs apply to transverse waves just as well as longitudinal ones."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Each loop of a standing wave is half a wavelength ($\\frac{\\lambda}{2}$). Three loops equal $\\frac{3}{2}\\lambda$.",
+      "right": "There are $3$ loops between V and Y, so $0.6\\text{ m} = \\frac{3}{2}\\lambda$. Therefore $\\lambda = \\frac{2}{3} \\times 0.6 = 0.4\\text{ m}$.",
+      "wrong": {
+        "A": "$0.2\\text{ m}$ is the length of one loop ($0.6 \\div 3$), which is half a wavelength ($\\frac{\\lambda}{2}$), not the full wavelength.",
+        "C": "$0.6\\text{ m}$ is the whole string length VY (which holds $1.5$ wavelengths), not one wavelength.",
+        "D": "You multiplied $0.6$ by $\\frac{3}{2}$ instead of $\\frac{2}{3}$. Since $1.5\\lambda = 0.6$, $\\lambda$ must be smaller than $0.6\\text{ m}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Adjacent loops on a standing wave are in antiphase ($180°$ apart); every second loop moves together (in phase).",
+      "right": "VW and WX always move in opposite directions, and WX and XY move in opposite directions. So VW and XY move up and down together and are in phase.",
+      "wrong": {
+        "A": "VW and WX are neighbouring loops, so when VW moves up, WX moves down. They are in antiphase, not in phase.",
+        "B": "WX and XY are neighbouring loops, so they always move in opposite directions (antiphase).",
+        "D": "Not all sections are out of phase: VW and XY are separated by one loop (WX), so they vibrate in phase."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Wave speed on a string is $v = \\sqrt{\\frac{T}{\\mu}}$, where $\\mu = \\frac{m}{l}$. Keeping $v$ constant means $T = \\mu v^2 \\propto \\mu$.",
+      "right": "Same mass $m$ but double length $2l$ halves the mass per unit length $\\mu = \\frac{m}{l}$. From $T = \\mu v^2$, keeping $v$ constant halves the tension to $\\frac{T}{2}$.",
+      "wrong": {
+        "A": "Doubling length with the same mass halves $\\mu$ rather than multiplying it by $4$, and $T = \\mu v^2$ scales linearly with $\\mu$.",
+        "B": "Doubling length with the same mass halves $\\mu$, so tension must also halve, not double.",
+        "D": "$T = \\mu v^2$ is proportional to $\\mu$, not $\\mu^2$. Halving $\\mu$ gives $\\frac{T}{2}$, not $\\frac{T}{4}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Photon energy $\\Delta E = h f$. The lowest frequency comes from the smallest energy gap between any two levels.",
+      "right": "The smallest gap is between $-1.36$ and $-2.42$ ($\\times 10^{-19}\\text{ J}$). Since $h f = \\Delta E$, $f = \\frac{2.42 \\times 10^{-19} - 1.36 \\times 10^{-19}}{6.63 \\times 10^{-34}}$.",
+      "wrong": {
+        "A": "$5.42 \\times 10^{-19}\\text{ J}$ is the largest gap (from $0$ to $-5.42$), which gives the highest frequency, not the lowest.",
+        "B": "$1.36 \\times 10^{-19}\\text{ J}$ is the gap from $0$ to $-1.36$, which is bigger than the gap between $-1.36$ and $-2.42$ ($1.06 \\times 10^{-19}\\text{ J}$).",
+        "C": "To find the energy gap between $-2.42$ and $-1.36$, subtract the magnitudes ($2.42 - 1.36$), do not add them."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Light reflected off a flat non-metal surface (like glass) is plane polarised, so a polarising filter can block the glare.",
+      "right": "In Photograph Y the polarising filter blocks the reflected glare (showing reflected light is plane polarised), while unpolarised light transmitted from inside the car still passes through.",
+      "wrong": {
+        "A": "Light coming from objects inside the car and transmitted through the windscreen is unpolarised, not plane polarised.",
+        "B": "This is the wrong way round: the filter blocks the reflected glare (showing it is plane polarised), not the light transmitted from inside.",
+        "D": "If reflected light were unpolarised, a polarising filter could not block the glare in Photograph Y."
+      },
+      "checked": "machine"
+    }
+  }
+}

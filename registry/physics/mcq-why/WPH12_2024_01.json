@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2024_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "When light hits a boundary from air into glass, part of the ray reflects and the rest transmits into the glass.",
+      "right": "At an air–glass boundary, some light is always reflected and the rest is transmitted into the glass.",
+      "wrong": {
+        "B": "Glass has a higher refractive index than air, so light slows down and bends towards the normal, not away from it.",
+        "C": "Total internal reflection can only happen when light travels into a lower refractive index (such as glass to air), not from air to glass.",
+        "D": "A ray only travels along the normal if it hits straight on at $0°$; otherwise it bends towards the normal."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "More light on an LDR frees more conduction electrons, which lowers the LDR's resistance.",
+      "right": "Higher light intensity gives more electrons energy to become conduction electrons, so their number increases and the LDR's resistance decreases.",
+      "wrong": {
+        "A": "More light frees more charge carriers, so the number of conduction electrons increases, not decreases.",
+        "B": "Both are backwards: brighter light creates more conduction electrons, which makes the resistance fall, not rise.",
+        "D": "More conduction electrons lets current flow more easily, so the resistance decreases, not increases."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "de Broglie wavelength $\\lambda = \\frac{h}{m v}$, so velocity $v = \\frac{h}{m \\lambda}$.",
+      "right": "Put $h = 6.63 \\times 10^{-34}\\text{ J s}$ and electron mass $m = 9.11 \\times 10^{-31}\\text{ kg}$ into $v = \\frac{h}{m \\lambda}$. This gives $\\frac{6.63 \\times 10^{-34}}{9.11 \\times 10^{-31} \\times 3.5 \\times 10^{-10}}$.",
+      "wrong": {
+        "B": "This leaves out the electron mass $m$, so $\\frac{h}{\\lambda}$ gives momentum $p$, not velocity $v$.",
+        "C": "This is upside down: $\\frac{m \\lambda}{h}$ gives $\\frac{1}{v}$ instead of $v$.",
+        "D": "This leaves out the electron mass and flips the fraction upside down, giving $\\frac{1}{\\text{momentum}}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "One electronvolt ($1\\text{ eV}$) is the energy transferred when one electron moves across a potential difference of $1\\text{ V}$.",
+      "right": "From $W = Q V$, accelerating one electron (charge $e$) across a potential difference of $1\\text{ V}$ changes its energy by $1\\text{ eV}$.",
+      "wrong": {
+        "A": "Accelerating $1\\text{ C}$ across $1\\text{ V}$ gives $1\\text{ J}$ of energy, not $1\\text{ eV}$.",
+        "B": "A charge of $1\\text{ C}$ passing a point in $1\\text{ s}$ describes a current of $1\\text{ A}$, not an energy.",
+        "D": "A current of $1\\text{ A}$ for $1\\text{ s}$ is $Q = I t = 1\\text{ C}$ of charge, not an energy."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "A closed switch creates a zero-resistance path around the $5\\,\\Omega$ resistor, leaving only the $10\\,\\Omega$ resistor across the cell.",
+      "right": "Closing the switch shorts out the $5\\,\\Omega$ resistor completely. The $10\\,\\Omega$ resistor is connected straight across the $1.5\\text{ V}$ cell, so the voltmeter reads $1.50\\text{ V}$.",
+      "wrong": {
+        "A": "$0.15$ is the current in amps ($1.5 \\div 10$), not the potential difference in volts.",
+        "B": "$0.50\\text{ V}$ would be the p.d. across the $5\\,\\Omega$ resistor when the switch is open, not across the $10\\,\\Omega$ resistor when closed.",
+        "C": "$1.00\\text{ V}$ would be the p.d. across the $10\\,\\Omega$ resistor if the switch were still open."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "For a uniform wire with constant current $I$, $V = I R = I \\frac{\\rho d}{A}$, so $V$ is proportional to length $d$.",
+      "right": "Since $V \\propto d$ and $V = 0$ when $d = 0$, the graph of $V$ against $d$ is a straight line with a positive gradient starting at the origin.",
+      "wrong": {
+        "A": "When $d = 0$ there is no wire between the leads, so $V$ must start at $0$, not negative, and stay positive rather than rising only up to zero.",
+        "B": "When $d = 0$ both voltmeter leads touch the same spot, so $V$ must be $0$, not negative. The line must start at the origin.",
+        "D": "As $d$ increases, the resistance between the leads increases, so $V$ must increase, not decrease."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Find the time period $T$ in horizontal divisions from the trace, convert to seconds, then use $f = \\frac{1}{T}$.",
+      "right": "From one peak to the next peak is $4$ horizontal divisions, so $T = 4 \\times 0.015\\text{ s}$. Then $f = \\frac{1}{T} = \\frac{1}{4 \\times 0.015}$.",
+      "wrong": {
+        "A": "$4 \\times 0.015$ gives the time period $T$ in seconds, not the frequency $f = 1/T$.",
+        "B": "$2 \\times 0.015$ is only half a time period (crest to trough), and it is not inverted to give frequency.",
+        "C": "$2$ divisions is only half a cycle (crest to trough), so $\\frac{1}{2 \\times 0.015}$ gives twice the true frequency."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Light from a point source spreads over a sphere of area $4\\pi r^2$, so intensity follows the inverse square law: $I \\propto \\frac{1}{r^2}$.",
+      "right": "Doubling the distance from $d$ to $2d$ spreads the same power over $2^2 = 4$ times the area. So the intensity drops by a factor of $4$, to $\\frac{I}{4}$.",
+      "wrong": {
+        "A": "Intensity drops with $1/r^2$, not $1/r$. Doubling distance divides intensity by $4$, not $2$.",
+        "C": "$I$ already includes the $4\\pi d^2$ area of the sphere, and doubling $d$ multiplies area by $4$, not $2\\pi d^2$.",
+        "D": "$I$ is already intensity (power per unit area), not power $P$. Dividing $I$ by $4\\pi d^2$ divides by the sphere's area twice."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Two polarising filters transmit maximum intensity when their axes are parallel (relative rotation is $0°$ or $180°$).",
+      "right": "X and Y start parallel. Rotating X by $270°$ and Y by $90°$ gives a relative rotation of $270° - 90° = 180°$, so their axes are parallel again and intensity is a maximum.",
+      "wrong": {
+        "A": "Rotating X by $90°$ and Y by $180°$ leaves them $90°$ apart (crossed), so minimum light gets through.",
+        "B": "Rotating X by $180°$ and Y by $270°$ leaves them $90°$ apart (crossed), giving minimum intensity.",
+        "D": "Rotating X by $360°$ and Y by $270°$ leaves them $90°$ apart (crossed), giving minimum intensity."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "When an electron drops from $E_2$ to $E_1$, the energy drop equals the emitted photon energy: $E_2 - E_1 = \\frac{hc}{\\lambda}$.",
+      "right": "Rearranging $E_2 - E_1 = \\frac{hc}{\\lambda}$ gives $E_2 = \\frac{hc}{\\lambda} + E_1$.",
+      "wrong": {
+        "A": "Since $E_2$ is the higher energy level, you must add $E_1$ to the photon energy, not subtract it.",
+        "C": "Two errors: photon energy is $\\frac{hc}{\\lambda}$ (not $\\frac{h\\lambda}{c}$), and $E_1$ should be added, not subtracted.",
+        "D": "Photon energy is $h f = \\frac{hc}{\\lambda}$. Here $c$ and $\\lambda$ are swapped to $\\frac{h\\lambda}{c}$."
+      },
+      "checked": "machine"
+    }
+  }
+}

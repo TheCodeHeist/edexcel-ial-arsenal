@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Potential difference is energy transferred per unit charge: $V = W / Q$, so $1\\text{ V} = 1\\text{ J C}^{-1}$.",
+      "right": "By definition, $V = W / Q$. Work $W$ is in joules ($\\text{J}$) and charge $Q$ is in coulombs ($\\text{C}$), so the volt is equivalent to $\\text{J C}^{-1}$.",
+      "wrong": {
+        "A": "Joules per second ($\\text{J s}^{-1}$) is energy per unit time, which is the watt (power), not the volt.",
+        "B": "Power divided by time ($\\text{W s}^{-1}$) is the rate of change of power, not potential difference.",
+        "D": "Power divided by charge ($\\text{W C}^{-1}$) is $\\text{J s}^{-1}\\text{ C}^{-1}$, which is volts per second, not volts."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Absorption moves an electron up to a higher level; the smallest upward gap absorbs the lowest frequency ($\\Delta E = hf$).",
+      "right": "Absorbing a photon lifts an electron from a lower level to a higher one. Because $\\Delta E = hf$, the lowest frequency comes from the smallest upward energy gap, which is from level $4$ to level $5$.",
+      "wrong": {
+        "A": "Jumping from $1$ to $5$ is the largest upward energy gap, so it absorbs the highest frequency photon, not the lowest.",
+        "B": "Level $1$ to $2$ is an absorption transition, but the gap is much bigger than between levels $4$ and $5$, so it needs a higher frequency.",
+        "D": "Going down from $5$ to $4$ releases energy by emitting a photon, rather than absorbing incident radiation."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "For an NTC thermistor, higher $V$ causes heating, lowering resistance $R = V/I$, so $I$ rises faster and the curve bends up.",
+      "right": "As potential difference $V$ increases, current heats the thermistor and lowers its resistance. Since $I = V/R$, $I$ increases more steeply as $V$ rises, giving a curve that bends upwards toward the $I$-axis.",
+      "wrong": {
+        "A": "A straight line through the origin means constant resistance, which is an ohmic fixed resistor, not a thermistor.",
+        "B": "Here the curve flattens out, showing resistance increasing with $V$. That is the graph for a filament lamp, not an NTC thermistor.",
+        "C": "A line sloping down from a positive $I$-intercept does not match any standard component and does not pass through $(0, 0)$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Use the de Broglie equation $\\lambda = h / p = h / (m v)$, rearranged to $v = h / (m \\lambda)$.",
+      "right": "Rearranging $\\lambda = \\frac{h}{m v}$ gives $v = \\frac{h}{m \\lambda}$. Using Planck's constant $h = 6.63 \\times 10^{-34}\\text{ J s}$ and the electron mass $m = 9.11 \\times 10^{-31}\\text{ kg}$ gives $\\frac{6.63 \\times 10^{-34}}{(9.11 \\times 10^{-31})(5.47 \\times 10^{-10})}$.",
+      "wrong": {
+        "B": "This puts the electron charge $1.60 \\times 10^{-19}\\text{ C}$ instead of the electron mass $9.11 \\times 10^{-31}\\text{ kg}$ in the denominator.",
+        "C": "This is upside down: it gives $1/v$ instead of $v$.",
+        "D": "Two errors: the fraction is upside down ($1/v$), and it uses electron charge $1.60 \\times 10^{-19}$ instead of electron mass $9.11 \\times 10^{-31}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Heating an NTC thermistor frees many more conduction electrons, increasing charge carrier density $n$ and lowering resistance.",
+      "right": "An NTC thermistor is a semiconductor. Heating it gives more electrons enough energy to break free as conduction electrons, greatly increasing $n$ and causing resistance to drop.",
+      "wrong": {
+        "A": "At higher temperatures, lattice ions vibrate more, so collisions happen more frequently, not less.",
+        "C": "Increasing temperature makes lattice ions vibrate more energetically, not less.",
+        "D": "Ions do vibrate more when heated, which tends to raise resistance slightly, but in an NTC thermistor the huge rise in conduction electrons outweighs this and lowers resistance."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Terminal p.d. is $V = \\varepsilon - Ir$. Comparing with $y = mx + c$, $V$ against $I$ has gradient $-r$ and $y$-intercept $\\varepsilon$.",
+      "right": "From $\\varepsilon = V + Ir$, rearranging gives $V = -rI + \\varepsilon$. Plotting $V$ on the $y$-axis and $I$ on the $x$-axis gives a straight line whose $y$-intercept (at $I = 0$) is the e.m.f. $\\varepsilon$.",
+      "wrong": {
+        "A": "Area under a $V$–$I$ graph has units of $\\text{V A} = \\text{W}$ (power), not joules (energy).",
+        "B": "Since $V = -rI + \\varepsilon$, the gradient is $-r$ (negative), not $+r$.",
+        "C": "Two quantities are directly proportional only if their graph is a straight line through the origin. Here $V$ decreases linearly as $I$ increases."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Total resistance in the circuit is $R + r$. Use $I = \\varepsilon / R_{\\text{total}}$.",
+      "right": "The cell's internal resistance $r$ is in series with the variable resistor $R$, so the total resistance is $R + r$. Dividing the cell's e.m.f. $\\varepsilon$ by total resistance gives $I = \\frac{\\varepsilon}{R + r}$.",
+      "wrong": {
+        "A": "This ignores the internal resistance $r$ inside the cell.",
+        "B": "This divides by the internal resistance $r$ alone, ignoring the external variable resistor $R$. It only gives the short-circuit current when $R = 0$.",
+        "D": "Resistances in series add ($R + r$), they do not subtract ($R - r$)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Light is a transverse wave: oscillations are perpendicular to energy transfer, so together they lie in a single flat plane.",
+      "right": "In plane-polarised light, the oscillations stay along one fixed direction perpendicular to the wave travel. That oscillation line and the direction of energy transfer together define a single plane.",
+      "wrong": {
+        "B": "A single oscillation direction is perpendicular to energy transfer, not the whole plane. A plane containing the oscillations must also contain the direction of energy transfer.",
+        "C": "Two errors: plane-polarised light has oscillations in a single plane, not many, and that plane includes the direction of energy transfer.",
+        "D": "Oscillations in many planes describes unpolarised light, whereas plane-polarised light oscillates in only one plane."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "For a uniform wire carrying a steady current, potential difference is proportional to length: $V_{\\text{out}} / V_0 = L_{\\text{out}} / L_{\\text{total}}$.",
+      "right": "Because the wire XY is uniform, resistance is proportional to length. By potential division, the p.d. across XZ is the fraction $\\frac{\\text{XZ}}{\\text{XY}}$ of the total p.d. $V_0$, so $V = \\frac{\\text{XZ}}{\\text{XY}} V_0$.",
+      "wrong": {
+        "B": "This divides by ZY instead of the full wire length XY. The total p.d. $V_0$ is across the whole wire XY.",
+        "C": "The fraction $\\frac{\\text{ZY}}{\\text{XY}}$ gives the p.d. across the right section ZY, not across XZ.",
+        "D": "This flips the ratio, which would make the output p.d. larger than the supply voltage $V_0$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "At a node (X), the two opposing waves always cancel ($\\pi$ out of phase). At an antinode (Y), they reinforce ($2\\pi$ or $0$ in phase).",
+      "right": "X is a node with zero amplitude because the two progressive waves always meet in antiphase (phase difference $\\pi$). Y is an antinode with maximum amplitude because they always meet in phase (phase difference $2\\pi$).",
+      "wrong": {
+        "A": "At Y, the string oscillates with maximum amplitude (antinode), so the two waves must reinforce in phase ($2\\pi$), not cancel ($\\pi$).",
+        "C": "This swaps X and Y. X is a node (zero motion, phase difference $\\pi$) and Y is an antinode (maximum motion, phase difference $2\\pi$).",
+        "D": "If both waves were in phase ($2\\pi$) at X, X would be an antinode of maximum displacement, not a stationary node."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2021_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Power $P = E / t$, and energy $E = F d$ has base units $\\text{kg m}^2\\text{ s}^{-2}$.",
+      "right": "Dividing energy ($\\text{kg m}^2\\text{ s}^{-2}$) by time ($\\text{s}$) gives $\\text{kg m}^2\\text{ s}^{-3}$, which is the base unit of power, the watt.",
+      "wrong": {
+        "A": "The coulomb is charge $Q = I t$, so its base units are $\\text{A s}$.",
+        "B": "The joule is energy or work $F d$, so its base units are $\\text{kg m}^2\\text{ s}^{-2}$.",
+        "C": "The volt is energy per charge ($W / Q$), so its base units are $\\text{kg m}^2\\text{ s}^{-3}\\text{ A}^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Wave speed is distance travelled per cycle divided by the time for one cycle: $v = \\lambda / T$.",
+      "right": "Since $v = f \\lambda$ and $f = 1 / T$, substituting gives $v = \\lambda / T$.",
+      "wrong": {
+        "A": "Amplitude $A$ does not determine wave speed, and multiplying by $T$ gives units of $\\text{m s}$ instead of $\\text{m s}^{-1}$.",
+        "B": "Amplitude $A$ is the maximum displacement, not the distance travelled by the wave in one period $T$.",
+        "C": "Multiplying $\\lambda$ by $T$ gives units of $\\text{m s}$, which is the wrong arrangement of $v = f \\lambda$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Light spreads over a sphere of area $4\\pi r^2$, so useful light power is $I \\times 4\\pi r^2$, and bulb input power is useful power divided by efficiency.",
+      "right": "At distance $r = 2.0\\text{ m}$, useful light power is $0.14 \\times 4\\pi \\times (2.0)^2$. Since efficiency is $0.12$, total bulb power is $(0.14) \\times (4\\pi) \\times (2.0)^2 / 0.12$.",
+      "wrong": {
+        "A": "Multiplying by $0.12$ instead of dividing gives a power smaller than the useful light output, reversing the efficiency equation.",
+        "C": "This both multiplies by $0.12$ instead of dividing and uses $\\pi r^2$ instead of the sphere area $4\\pi r^2$.",
+        "D": "This uses $\\pi r^2$ (the area of a circle) instead of $4\\pi r^2$ (the surface area of a sphere)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "The speed of a transverse wave on a string is $v = \\sqrt{T / \\mu}$.",
+      "right": "From $v = \\sqrt{T / \\mu}$, increasing the tension $T$ increases the wave speed $v$.",
+      "wrong": {
+        "A": "Changing the frequency only changes the wavelength ($\\lambda = v / f$); it does not change the wave speed on the string.",
+        "B": "Changing the string's length does not change $T$ or mass per unit length $\\mu$, so wave speed stays the same.",
+        "C": "Increasing mass per unit length $\\mu$ makes the string heavier per metre, which decreases $v = \\sqrt{T / \\mu}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "From the de Broglie equation $\\lambda = h / (m v)$, speed is $v = h / (m \\lambda)$.",
+      "right": "Convert $656\\text{ nm}$ to $656 \\times 10^{-9}\\text{ m}$ and use $m = 9.11 \\times 10^{-31}\\text{ kg}$ and $h = 6.63 \\times 10^{-34}\\text{ J s}$. Then $v = h / (\\lambda m)$ puts $6.63 \\times 10^{-34}$ on top and the product below.",
+      "wrong": {
+        "B": "This is upside down: it calculates $(\\lambda m) / h = 1 / v$ instead of $v$.",
+        "C": "This rearranges $\\lambda = h / (m v)$ wrongly to put $\\lambda h$ on top and $m$ on the bottom.",
+        "D": "This swaps $h$ and $m$, calculating $m / (\\lambda h)$ instead of $h / (\\lambda m)$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "On an $I$–$V$ graph, gradient steeper at higher $V$ means resistance $V / I$ decreases as the component warms up.",
+      "right": "Here $I$ is on the vertical axis and $V$ is on the horizontal axis, and the curve gets steeper at larger $V$. Resistance falls as current heats the component, which is a thermistor.",
+      "wrong": {
+        "A": "A diode conducts in one direction only and shows zero current when $V$ is negative.",
+        "B": "A filament bulb gets hotter and its resistance rises, so an $I$–$V$ graph flattens out at high $V$ rather than curving upwards.",
+        "C": "An ohmic conductor has constant resistance, so its $I$–$V$ graph is a straight line through the origin."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "In a longitudinal wave, particles oscillate around equilibrium; compressions and rarefactions are points of zero (minimum) displacement.",
+      "right": "At both compressions and rarefactions, particles on either side are shifted towards or away from that point equally, leaving the particle at that exact point at zero displacement.",
+      "wrong": {
+        "A": "Rarefactions are half a cycle from compressions and also sit at zero displacement, so it is not compressions only.",
+        "B": "Compressions also have zero (minimum) displacement because particles either side shift towards them equally.",
+        "D": "Maximum displacement occurs midway between a compression and a rarefaction; both compressions and rarefactions have minimum displacement."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Emitted photon energies equal the difference $\\Delta E$ between any two energy levels visited on the way down.",
+      "right": "Starting at $-0.54\\text{ eV}$ and dropping to $-13.60\\text{ eV}$ can happen directly or in steps through $-0.85$, $-1.51$ and $-3.40\\text{ eV}$. No pair of levels in the diagram has a gap of $0.54\\text{ eV}$.",
+      "wrong": {
+        "A": "A photon of $0.31\\text{ eV}$ is emitted if the electron drops from $-0.54\\text{ eV}$ to $-0.85\\text{ eV}$.",
+        "C": "A photon of $12.09\\text{ eV}$ is emitted if the electron drops from $-1.51\\text{ eV}$ to $-13.60\\text{ eV}$ on its way down.",
+        "D": "A photon of $13.06\\text{ eV}$ is emitted if the electron jumps straight from $-0.54\\text{ eV}$ to $-13.60\\text{ eV}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "The ultrasound pulse travels down to the seabed and back up, a total distance of $2d$ in time $t$.",
+      "right": "Total distance $= v t = 2d$, so dividing by $2$ gives the water depth $d = v t / 2$.",
+      "wrong": {
+        "A": "$v t$ is the full round-trip distance down and back ($2d$), forgetting to divide by $2$.",
+        "B": "$v / f$ gives the wavelength $\\lambda$ of the ultrasound, not the depth of the water.",
+        "D": "$v / (2f)$ is half the wavelength $\\lambda / 2$, which does not depend on the echo time $t$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Two waves from the same in-phase source interfere constructively when their path difference is a whole number of wavelengths ($n \\lambda$).",
+      "right": "With wavelength $\\lambda = 8.0\\text{ cm}$, a path difference of $16.0\\text{ cm} = 2\\lambda$ is a whole number of wavelengths, so the waves arrive in phase and interfere constructively.",
+      "wrong": {
+        "B": "A path difference of $3\\lambda / 2$ is an odd number of half-wavelengths, so the waves meet in antiphase and cancel.",
+        "C": "A phase difference of $180^\\circ$ means the waves are in antiphase, causing destructive interference.",
+        "D": "A phase difference of $3\\pi$ radians is $1.5$ cycles (antiphase), causing destructive interference."
+      },
+      "checked": "machine"
+    }
+  }
+}

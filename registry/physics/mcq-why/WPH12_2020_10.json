@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2020_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Wave speed $v = f \\lambda$ needs frequency $f$ (from a time graph) and wavelength $\\lambda$ (from a distance graph).",
+      "right": "Wavelength $\\lambda$ comes from the displacement–distance graph, and period $T$ (so $f = 1 / T$) comes from the displacement–time graph. Combining both gives speed $v = f \\lambda$.",
+      "wrong": {
+        "A": "Amplitude is the maximum displacement on the vertical axis, so it can be read from either graph alone.",
+        "B": "Frequency is $1 / T$, where period $T$ is read directly from the displacement–time graph alone.",
+        "D": "Wavelength is read directly from the displacement–distance graph alone."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "A path difference of one wavelength $\\lambda$ corresponds to a phase difference of $360^\\circ$.",
+      "right": "A path difference of $3\\lambda / 8$ gives a phase difference of $(3 / 8) \\times 360^\\circ = 135^\\circ$.",
+      "wrong": {
+        "A": "$34^\\circ$ comes from multiplying $3 / 8$ by $90^\\circ$ instead of $360^\\circ$.",
+        "B": "$68^\\circ$ comes from multiplying $3 / 8$ by $180^\\circ$ instead of $360^\\circ$.",
+        "D": "$270^\\circ$ comes from multiplying $3 / 8$ by $720^\\circ$ instead of $360^\\circ$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Diffraction grating equation: $n \\lambda = d \\sin \\theta$, with $d = 1 / N$ and $\\tan \\theta = \\text{opposite} / \\text{adjacent}$.",
+      "right": "With $300\\text{ lines per mm}$, slit spacing is $d = (1 / 300)\\text{ mm}$. For $n = 1$, $\\lambda = d \\sin \\theta = \\sin \\theta / 300$. From the right-angled triangle, $\\tan \\theta = 0.40 / 2.00$, so $\\theta = \\tan^{-1}(0.40 / 2.00)$.",
+      "wrong": {
+        "A": "This uses $d = 300\\text{ mm}$ instead of $1 / 300\\text{ mm}$, and uses $\\sin^{-1}$ instead of $\\tan^{-1}$ with opposite over adjacent.",
+        "B": "This gets $\\theta = \\tan^{-1}(0.40 / 2.00)$ right, but uses $d = 300\\text{ mm}$ instead of $1 / 300\\text{ mm}$.",
+        "C": "This uses $\\sin^{-1}(0.40 / 2.00)$, treating $2.00\\text{ m}$ as the hypotenuse instead of the adjacent distance to the screen."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "The seven SI base quantities include mass, length, time and electric current; derived quantities are built from them.",
+      "right": "Power is energy per unit time ($P = E / t$), built from mass, length and time, so power is a derived quantity.",
+      "wrong": {
+        "A": "Electric current is an SI base quantity (unit: ampere), not a derived quantity.",
+        "C": "The coulomb ($1\\text{ C} = 1\\text{ A s}$) is a derived unit; the ampere is the SI base unit.",
+        "D": "The volt ($1\\text{ V} = 1\\text{ kg m}^2\\text{ s}^{-3}\\text{ A}^{-1}$) is a derived unit, not a base unit."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Large differences in density and acoustic impedance cause nearly total reflection of ultrasound at a tissue–air boundary.",
+      "right": "Air inside the lungs has a much lower density than chest tissue, so almost all the ultrasound reflects back at the lung boundary and cannot image deeper.",
+      "wrong": {
+        "B": "Pulse duration sets image resolution, not whether ultrasound can enter the lungs.",
+        "C": "Short-wavelength ultrasound is used precisely for imaging; wavelength does not stop it entering air.",
+        "D": "Medical ultrasound is non-ionising and at diagnostic intensities does not damage the lungs."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "When $I$ increases faster than $V$ on an $I$–$V$ graph, resistance $V / I$ falls as the component warms.",
+      "right": "With $I$ on the vertical axis and $V$ on the horizontal axis, the curve gets steeper as $V$ rises, meaning resistance decreases. This matches a thermistor warming up.",
+      "wrong": {
+        "A": "A diode conducts only for positive potential difference above a threshold and blocks reverse current.",
+        "B": "A filament lamp gets hotter and its resistance rises, so its $I$–$V$ graph flattens at high $V$ rather than getting steeper.",
+        "C": "A fixed resistor obeys Ohm's law, giving a straight line through the origin."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Resistivity is $\\rho = R A / l$, where $R = V / I$, cross-sectional area $A = x^2$ and length $l = x$.",
+      "right": "For a cube of side $x$, $A = x^2$ and $l = x$, while $R = V / I$. Substituting gives $\\rho = (V / I)(x^2 / x) = V x / I$.",
+      "wrong": {
+        "B": "This multiplies $R = V / I$ by $l / A = 1 / x$ instead of $A / l = x$, dividing by $x$ instead of multiplying.",
+        "C": "This uses $I / V$ (which is $1 / R$) in place of $R = V / I$, giving $I x / V$ instead of $V x / I$.",
+        "D": "This is completely upside down: $I / (V x)$ equals $1 / \\rho$ rather than $\\rho$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Polarisation restricts wave oscillations to one plane perpendicular to the wave's direction of travel.",
+      "right": "Only transverse waves have oscillations perpendicular to the direction of energy transfer, so only transverse waves can be polarised.",
+      "wrong": {
+        "A": "Longitudinal waves oscillate parallel to travel, so their oscillations cannot be restricted to one perpendicular plane.",
+        "B": "Transverse waves oscillate perpendicular to travel, so they can be polarised.",
+        "C": "This swaps the two wave types: longitudinal waves cannot be polarised, whereas transverse waves can."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "In $I = n q v A$, two copper wires in series carry the same current $I$ and have the same $n$ and $q$.",
+      "right": "Since $I$, $n$ and $q$ are identical for both copper wires in series, $v = I / (n q A)$ can only differ if cross-sectional area $A$ is different.",
+      "wrong": {
+        "A": "Both wires are made of copper, so they have the same charge carrier density $n$.",
+        "C": "Because the two wires are connected in series, the exact same current $I$ flows through both.",
+        "D": "Wire length does not appear in $I = n q v A$ and does not affect drift velocity for a given current."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "In a potential divider with negligible internal resistance, the potential differences across the series components always sum to the supply e.m.f.",
+      "right": "The fixed resistor and LDR are in series across the $12.0\\text{ V}$ battery, so the voltmeter reading plus the p.d. across the LDR always equals $12.0\\text{ V}$.",
+      "wrong": {
+        "A": "When the LDR resistance halves, it takes a smaller share of $12.0\\text{ V}$, so the voltmeter across the fixed resistor reads higher, not half.",
+        "B": "Brighter light lowers the LDR's resistance, so the fixed resistor takes a larger share of $12.0\\text{ V}$ and the voltmeter reading increases.",
+        "C": "Changing light intensity changes the LDR's resistance, which changes how the $12.0\\text{ V}$ is shared."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2024_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Light intensity is the power of light hitting a surface per unit area: $I = P / A$.",
+      "right": "Intensity measures how much power arrives on each square metre of a surface. That is the power of light incident on a surface per unit area.",
+      "wrong": {
+        "A": "Energy per unit area ignores time. Intensity uses power (energy per second) per unit area.",
+        "C": "Total energy output is just energy from the source. Intensity depends on power and divides by the area it hits.",
+        "D": "Total power output is just power $P$. Intensity divides that power by the area $A$ of the surface."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "An emission spectrum forms when excited electrons drop to lower energy levels and emit photons.",
+      "right": "To emit light, an electron must lose energy. It moves from a higher level to a lower energy level and emits a photon.",
+      "wrong": {
+        "A": "Moving up and absorbing a photon takes energy in. That creates an absorption spectrum, not an emission spectrum.",
+        "B": "Moving to a higher energy level needs energy input, so the electron cannot emit a photon while moving up.",
+        "C": "Dropping to a lower level releases energy, so a photon is emitted, not absorbed."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Speed = total distance ÷ time. An echo travels to the wall and back, so total distance is $2d$.",
+      "right": "The sound travels a distance $d$ to the wall and $d$ back to the student. Total distance is $2d$ in time $t$, so speed is $\\frac{2d}{t}$.",
+      "wrong": {
+        "B": "This uses only $d$, the one-way distance to the wall. The echo travels there and back, so double the distance.",
+        "C": "Halving $t$ would give $\\frac{d}{t/2} = \\frac{2d}{t}$. Putting $2$ in the bottom divides by $2t$ and makes the speed too small.",
+        "D": "This is upside down: time divided by distance instead of distance divided by time, with the $2$ on the wrong side."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Frequency $f = 1 / T$, where the time period $T$ is the time for one complete wave cycle.",
+      "right": "The wave crosses zero going up at $0.1\\text{ s}$ and next crosses zero going up at $0.7\\text{ s}$. One full period is $T = (0.7 - 0.1)\\text{ s}$, so $f = \\frac{1}{(0.7 - 0.1)}$.",
+      "wrong": {
+        "A": "At $0.7\\text{ s}$ the wave has completed more than one cycle, because it started below zero at $t = 0$.",
+        "C": "$0.4\\text{ s}$ is not a full period. The wave starts below zero at $t = 0$ and is moving downwards at $0.4\\text{ s}$.",
+        "D": "From $0.1\\text{ s}$ to $0.4\\text{ s}$ is only half a cycle (up to the peak and back to zero), so $0.4 - 0.1$ gives half the period."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Higher temperature makes metal ions vibrate with larger amplitude, causing more frequent collisions with electrons.",
+      "right": "Heating gives the lattice ions more energy, so their vibration amplitude increases. Electrons collide with them more often, so resistance increases.",
+      "wrong": {
+        "A": "Both go the wrong way. Warmer ions vibrate more, not less, and that raises resistance.",
+        "B": "Lattice vibrations do increase, which gets in the way of electrons more. In a metal wire, resistance increases too.",
+        "C": "Resistance does increase, because the lattice ions vibrate with a larger amplitude, not a smaller one."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "An NTC thermistor's resistance drops as temperature rises, increasing total current and voltage across the fixed resistor.",
+      "right": "A warmer thermistor has lower resistance, so total resistance falls and ammeter current increases. Since $V = I R$ across the fixed resistor, the voltmeter reading increases too.",
+      "wrong": {
+        "A": "The thermistor's resistance drops when heated, so current increases, not decreases. Higher current raises the voltage across the fixed resistor.",
+        "B": "Lower thermistor resistance lets more current flow, so the ammeter reading increases, not decreases.",
+        "C": "Current does increase, so $V = I R$ across the fixed resistor must also increase, not decrease."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "de Broglie wavelength $\\lambda = \\frac{h}{m v}$, so to get $0.25\\lambda$ you need momentum $mv$ to be $4$ times bigger.",
+      "right": "Particle Y has momentum $0.5m \\times 8v = 4mv$. Multiplying momentum by $4$ divides the wavelength by $4$, giving $0.25\\lambda$.",
+      "wrong": {
+        "A": "$0.25m \\times v = 0.25mv$, which makes momentum $4$ times smaller and gives $4\\lambda$, not $0.25\\lambda$.",
+        "C": "$m \\times 2v = 2mv$, which doubles momentum and only halves the wavelength to $0.5\\lambda$.",
+        "D": "$2m \\times 4v = 8mv$, which makes momentum $8$ times bigger and gives $0.125\\lambda$, not $0.25\\lambda$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Series resistances add. Parallel resistors combine as $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$. A bypass wire shorts out a resistor.",
+      "right": "The wire across the $4\\,\\Omega$ resistor shorts it out, so ignore it. The $7\\,\\Omega$ and $18\\,\\Omega$ parallel pair has resistance $\\frac{1}{(\\frac{1}{7} + \\frac{1}{18})}$, added in series to $15\\,\\Omega$.",
+      "wrong": {
+        "A": "You forgot to take the reciprocal of $(\\frac{1}{7} + \\frac{1}{18})$. Adding reciprocals gives $1/R$ for the parallel pair, not $R$.",
+        "B": "Two errors: it does not take the reciprocal of $(\\frac{1}{7} + \\frac{1}{18})$, and it includes $4\\,\\Omega$ even though the bypass wire shorts it out.",
+        "D": "It adds $\\frac{1}{4}$ for the $4\\,\\Omega$ resistor, but the bypass wire across it has zero resistance and shorts it out completely."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Shift the wave slightly in its travel direction to see which way each point on the string moves next.",
+      "right": "Move the wave slightly right. Lower points to the left of F arrive first, so F goes down, then up, then down. The crest to the left of G arrives first, so G goes up, then down, then up.",
+      "wrong": {
+        "A": "G starts by moving up (not down) as the crest arrives, and because neither point starts at a crest or trough, one full wave takes three moves, not two.",
+        "B": "After moving down then up (F) or up then down (G), one full wave has not passed yet. Both points must reverse once more to finish the cycle.",
+        "D": "This is backwards: it matches a wave travelling to the left, not to the right."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Power in one resistor: $P = I V$, where $I = \\frac{V_{\\text{total}}}{R_{\\text{total}}}$ and $V_{20} = I \\times 20$.",
+      "right": "Total resistance is $(20 + 30)\\,\\Omega$, so current is $\\frac{1.5}{(20 + 30)}$. The p.d. across the $20\\,\\Omega$ resistor is $\\frac{1.5 \\times 20}{(20 + 30)}$. Multiplying $I \\times V$ gives the power.",
+      "wrong": {
+        "A": "This is $\\frac{V}{R_{\\text{total}}}$, which gives the circuit current $I$, not the power transferred.",
+        "B": "This is $I \\times 20$, which gives the potential difference across the $20\\,\\Omega$ resistor, not its power.",
+        "D": "Both fractions are upside down, so this gives $\\frac{1}{\\text{power}}$ instead of power."
+      },
+      "checked": "machine"
+    }
+  }
+}

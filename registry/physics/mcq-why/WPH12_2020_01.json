@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2020_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Two waves from the same source interfere constructively when their path difference is $n \\lambda$ or phase difference is $2 n \\pi$.",
+      "right": "A path difference of one wavelength $\\lambda$ puts the waves in phase, so crests meet crests and constructive interference occurs.",
+      "wrong": {
+        "A": "A path difference of $\\lambda / 2$ puts the waves in antiphase, causing destructive interference.",
+        "C": "A phase difference of $\\pi / 2$ is a quarter cycle, giving neither full constructive nor full destructive interference.",
+        "D": "A phase difference of $\\pi$ radians ($180^\\circ$) puts the waves in antiphase, causing destructive interference."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "In a plane-polarised transverse wave, oscillations happen in a single line (direction) perpendicular to wave travel.",
+      "right": "Polarisation restricts a transverse wave so that particles oscillate along one single direction perpendicular to the direction of wave travel.",
+      "wrong": {
+        "A": "An unpolarised transverse wave has oscillations in all directions inside a single plane perpendicular to wave travel; the single plane of polarisation contains the wave travel direction instead.",
+        "B": "An unpolarised transverse wave has oscillations in many planes that include the direction of wave travel.",
+        "C": "Longitudinal waves oscillate parallel to wave travel and cannot be polarised, nor do polarised waves oscillate in many directions."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Series resistors add ($R = R_1 + R_2$), while identical parallel resistors share current ($1 / R = 1 / R_1 + 1 / R_2$).",
+      "right": "In series, $R = 5 + 5 = 10\\ \\Omega$. In parallel, $1 / R = 1 / 5 + 1 / 5 = 2 / 5$, so $R = 2.5\\ \\Omega$.",
+      "wrong": {
+        "A": "This swaps the two answers, putting the parallel value ($2.5\\ \\Omega$) under series and the series value ($10\\ \\Omega$) under parallel.",
+        "B": "This gives the parallel resistance ($2.5\\ \\Omega$) for both, forgetting that series resistors add directly.",
+        "C": "This gives the series resistance ($10\\ \\Omega$) for both, forgetting that parallel paths reduce total resistance."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Resistance $R = V / I$ is infinite whenever there is a non-zero potential difference $V$ with zero current $I$.",
+      "right": "At both X (reverse bias) and Y (positive bias below the threshold voltage), the graph lies on the horizontal axis with $I = 0$ and $V \\neq 0$, so resistance is infinite.",
+      "wrong": {
+        "B": "At Z there is a large current $I$ for a small positive $V$, so the resistance $V / I$ is small and finite.",
+        "C": "At Y the current is also zero for a non-zero positive $V$, so Y has infinite resistance too.",
+        "D": "At Z current is flowing ($I > 0$), so resistance $V / I$ is finite, not infinite."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Drift velocity comes from $I = n q v A$, rearranged to $v = I / (n q A)$.",
+      "right": "Put $I = 0.93\\text{ A}$, $n = 8.4 \\times 10^{28}\\text{ m}^{-3}$, $q = 1.6 \\times 10^{-19}\\text{ C}$ and $A = 5.0 \\times 10^{-7}\\text{ m}^2$ into $v = I / (n q A)$.",
+      "wrong": {
+        "A": "This misses the charge $q = 1.6 \\times 10^{-19}\\text{ C}$ on each electron in the denominator.",
+        "B": "This is upside down: it gives $(n q A) / I = 1 / v$ instead of $v$.",
+        "C": "This is both upside down and omits the electron charge $q = 1.6 \\times 10^{-19}\\text{ C}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "By $h f = \\phi + E_{k,\\text{max}}$, photon energy depends on frequency $f$, and electrons absorb single photons instantly.",
+      "right": "Increasing light frequency $f$ increases each photon's energy $h f$, so the maximum kinetic energy of emitted electrons increases.",
+      "wrong": {
+        "A": "Photoelectrons are emitted immediately with no time delay as long as the frequency is above the threshold.",
+        "C": "Higher intensity means more photons per second, releasing more electrons per second, not faster individual electrons.",
+        "D": "Threshold requires frequency above a minimum, which means wavelength must be below a threshold value, not above it."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Heating a negative temperature coefficient thermistor lowers its resistance, lowering total resistance and changing the potential divider ratio.",
+      "right": "As thermistor resistance drops, total resistance falls so ammeter current $A$ increases. The fixed resistor has a larger share of the supply p.d., so $V_2$ increases, leaving a smaller p.d. $V_1$ across the thermistor.",
+      "wrong": {
+        "B": "Since current through the fixed resistor increases, $V_2 = I R$ must increase rather than stay the same.",
+        "C": "This gives the changes if the thermistor cooled down and its resistance increased instead of decreased.",
+        "D": "Heating the thermistor lowers its resistance, so all three readings change: $V_1$ falls while $V_2$ and $A$ rise."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "All waves can reflect, refract and diffract; transverse and longitudinal waves differ in oscillation direction and polarisation.",
+      "right": "Refraction happens whenever any wave changes speed across a boundary, so both transverse waves (like light) and longitudinal waves (like sound) can be refracted.",
+      "wrong": {
+        "A": "Only electromagnetic waves travel at $c$ in a vacuum; other transverse waves, such as water waves or waves on strings, travel much slower.",
+        "B": "Transverse waves have vibrations perpendicular to wave travel, not parallel (parallel is longitudinal).",
+        "D": "Light and surface water waves are transverse waves that travel through liquids."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "For $n \\lambda = d \\sin \\theta$ with $\\tan \\theta = x / D$, the laser beam hits the grating at $90^\\circ$ and the grating must be parallel to the screen.",
+      "right": "Setting the grating parallel to the screen ensures the beam hits the grating normally and the grating-to-screen distance is perpendicular to the screen for $\\tan \\theta = x / D$.",
+      "wrong": {
+        "A": "A protractor is too imprecise for small angles; $\\theta$ is calculated from distances using $\\tan \\theta = x / D$.",
+        "B": "If the grating were parallel to the laser beam, light would skim past instead of passing through the slits.",
+        "D": "Bright dots on a screen are centimetres apart, so a metre rule is used rather than a micrometer."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Diffraction is a wave-only behaviour; observing it with electrons proved electrons have wave properties.",
+      "right": "Electrons accelerated through a crystal or thin graphite film produced concentric diffraction rings, directly showing their wave nature.",
+      "wrong": {
+        "B": "Polarisation only applies to transverse waves and was not the experiment that showed electron wave behaviour.",
+        "C": "Particles like balls also bounce (reflect), so reflection alone does not prove wave nature.",
+        "D": "Refraction is not how electron wave nature was demonstrated; electron diffraction through crystal planes gave the key evidence."
+      },
+      "checked": "machine"
+    }
+  }
+}

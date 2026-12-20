@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2025_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Refractive index is $n = c / v$, so the speed of light in a medium is $v = c / n$.",
+      "right": "Rearranging $n = \\frac{c}{v}$ gives $v = \\frac{3.00 \\times 10^8}{1.47} = 2.04 \\times 10^8\\text{ m s}^{-1}$.",
+      "wrong": {
+        "A": "$1.59 \\times 10^8\\text{ m s}^{-1}$ comes from $3.00 \\times 10^8 \\times (1 - 0.47)$, subtracting $47\\%$ instead of dividing by $1.47$.",
+        "C": "$3.00 \\times 10^8\\text{ m s}^{-1}$ is the speed of light in a vacuum, not in vegetable oil. Light slows down inside oil.",
+        "D": "$4.41 \\times 10^8\\text{ m s}^{-1}$ comes from multiplying $3.00 \\times 10^8 \\times 1.47$, which is faster than light in a vacuum and impossible."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "When light travels toward a less optically dense medium at an angle greater than the critical angle, total internal reflection occurs.",
+      "right": "Since the angle of incidence $i$ in Perspex exceeds the critical angle for the Perspex–air boundary, total internal reflection happens. All the light reflects back into the Perspex and none passes into the air.",
+      "wrong": {
+        "A": "Once $i$ exceeds the critical angle, no light can refract out into the air.",
+        "B": "Total internal reflection keeps all the light inside the Perspex, so none is transmitted into the air.",
+        "D": "Partial reflection and partial refraction only happen when $i$ is less than the critical angle."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Potential difference is energy per unit charge: $V = W / Q$, so $Q = W / V$ gives $1\\text{ C} = 1\\text{ J V}^{-1}$.",
+      "right": "Rearranging $V = W / Q$ gives $Q = W / V$. Energy $W$ is in joules ($\\text{J}$) and potential difference $V$ is in volts ($\\text{V}$), so the coulomb is equivalent to $\\text{J V}^{-1}$.",
+      "wrong": {
+        "A": "$\\text{A s}^{-1}$ is current divided by time, whereas charge is current multiplied by time ($\\text{A s}$).",
+        "C": "From $P = VI$, $\\text{W A}^{-1}$ equals $\\text{V}$ (the volt), not the coulomb.",
+        "D": "From $P = VI$, $\\text{W V}^{-1}$ equals $\\text{A}$ (the ampere, $\\text{C s}^{-1}$), not the coulomb."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "For the fundamental frequency on a plucked string, $f = \\frac{1}{2l} \\sqrt{\\frac{T}{\\mu}}$. Decreasing $l$ raises $f$.",
+      "right": "Since $f = \\frac{1}{2l} \\sqrt{\\frac{T}{\\mu}}$, frequency is inversely proportional to vibrating length $l$. Decreasing $l$ shortens the wavelength ($\\lambda = 2l$) while wave speed stays constant, increasing $f$.",
+      "wrong": {
+        "B": "Decreasing the hanging mass $m$ reduces the tension $T = mg$, which lowers wave speed and decreases $f$.",
+        "C": "Increasing the string's cross-sectional area increases its mass per unit length $\\mu$, which lowers wave speed and decreases $f$.",
+        "D": "Increasing $\\mu$ makes the string heavier per metre, reducing wave speed $v = \\sqrt{T / \\mu}$ and decreasing $f$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Emission means an arrow pointing down. Shortest wavelength $\\lambda$ means highest photon energy $\\Delta E = hc / \\lambda$, so the longest downward arrow.",
+      "right": "Only downward arrows represent photon emission. Comparing the two downward arrows, transition A ($0\\text{ eV}$ to $-13.6\\text{ eV}$, a $13.6\\text{ eV}$ drop) has a much larger energy drop than D, so it emits the highest-energy, shortest-wavelength photon.",
+      "wrong": {
+        "B": "Arrow B points upwards from $-13.6\\text{ eV}$ to $0\\text{ eV}$, which represents absorption (ionisation), not emission.",
+        "C": "Arrow C points upwards from $-3.39\\text{ eV}$ to $0\\text{ eV}$, so an electron absorbs energy rather than emitting a photon.",
+        "D": "Arrow D is an emission transition, but the drop from $0\\text{ eV}$ to $-3.39\\text{ eV}$ ($3.39\\text{ eV}$) is much smaller than A ($13.6\\text{ eV}$), giving a longer wavelength."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Heating an NTC thermistor lowers its resistance. That raises total circuit current (ammeter) and lowers the thermistor's share of p.d. (voltmeter).",
+      "right": "As temperature rises, the NTC thermistor's resistance drops, reducing total circuit resistance so the ammeter current increases. Higher current increases the p.d. across the fixed resistor, leaving a smaller share of the battery e.m.f. across the thermistor, so the voltmeter reading decreases.",
+      "wrong": {
+        "A": "The thermistor's resistance falls, not rises, when heated. Lower total resistance means current increases, and the thermistor's voltage share drops.",
+        "B": "The voltmeter reading decreases as expected, but total resistance is now lower, so the ammeter reading increases rather than decreases.",
+        "C": "Current increases, which increases the p.d. across the fixed series resistor. That leaves less of the supply e.m.f. across the thermistor, so the voltmeter decreases."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Find the path difference between the two routes, then convert to phase difference with $\\Delta\\phi = \\frac{2\\pi}{\\lambda} \\times \\text{path difference}$.",
+      "right": "The top route is $4 + 4 = 8\\text{ m}$ and the bottom route is $3 + 6 = 9\\text{ m}$, giving a path difference of $9 - 8 = 1\\text{ m}$. Since $\\lambda = 2\\text{ m}$, a $1\\text{ m}$ difference is $\\lambda / 2$, so the phase difference is $\\pi\\text{ rad}$.",
+      "wrong": {
+        "A": "A phase difference of $0$ happens only when the path difference is $0$ or a whole number of wavelengths ($2\\text{ m}, 4\\text{ m}, \\dots$).",
+        "B": "A phase difference of $\\pi / 4$ corresponds to a path difference of $\\lambda / 8 = 0.25\\text{ m}$, not $1\\text{ m}$.",
+        "C": "A phase difference of $\\pi / 2$ corresponds to a path difference of $\\lambda / 4 = 0.5\\text{ m}$, not $1\\text{ m}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Convert energy from kilojoules to joules ($6.0\\text{ kJ} = 6000\\text{ J}$), then use $Q = W / V$.",
+      "right": "Energy $W = 6.0\\text{ kJ} = 6000\\text{ J}$ and e.m.f. $V = 1.5\\text{ V}$. From $W = QV$, charge $Q = \\frac{6000}{1.5} = 4000\\text{ C}$.",
+      "wrong": {
+        "A": "$0.25\\text{ C}$ comes from dividing $1.5 / 6.0$ (upside down) and forgetting to convert $\\text{kJ}$ to $\\text{J}$.",
+        "B": "$4.0\\text{ C}$ comes from dividing $6.0 / 1.5$, forgetting to convert $6.0\\text{ kJ}$ into $6000\\text{ J}$.",
+        "D": "$9000\\text{ C}$ comes from multiplying $6000 \\times 1.5$ instead of dividing $6000 / 1.5$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "By $hf = \\phi + E_{k,\\max}$, maximum kinetic energy depends on frequency $f$ and work function $\\phi$, while emission rate depends on intensity.",
+      "right": "Each photon gives all its energy $hf$ to one electron: $E_{k,\\max} = hf - \\phi$. For a given metal, increasing the light's frequency $f$ increases photon energy and therefore increases the maximum kinetic energy of emitted photoelectrons.",
+      "wrong": {
+        "A": "Higher intensity means more photons per second, not more energy per photon, so $E_{k,\\max}$ does not depend on intensity.",
+        "B": "For light above the threshold frequency, the number of photoelectrons emitted per second depends on intensity (photon arrival rate), not frequency.",
+        "D": "The work function sets the minimum frequency needed for emission, while the rate of photoelectron emission depends on the light's intensity."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "In series, both wires carry the same current $I = nqvA$. Same material means the same $n$, so $v \\propto 1 / A \\propto 1 / d^2$.",
+      "right": "Since $d_X = 2 d_Y$, wire X has $2^2 = 4$ times the cross-sectional area of wire Y. With the same $I$ and $n$ in $I = nqvA$, electrons in the narrower wire Y must drift $4$ times faster: $4v$.",
+      "wrong": {
+        "A": "$0.25v$ is $4$ times slower instead of $4$ times faster. Electrons must move faster through the narrower wire Y to carry the same current.",
+        "B": "$0.5v$ goes the wrong way (slower in the narrower wire) and treats area as proportional to $d$ rather than $d^2$.",
+        "C": "$2v$ comes from halving the diameter without squaring it. Cross-sectional area is $A = \\pi d^2 / 4$, so halving $d$ cuts area by $4$."
+      },
+      "checked": "machine"
+    }
+  }
+}

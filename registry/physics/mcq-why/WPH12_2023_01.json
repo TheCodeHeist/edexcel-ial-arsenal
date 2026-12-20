@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2023_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "An ohmic resistor at constant temperature obeys $I \\propto V$, giving a straight $I$–$V$ line through the origin.",
+      "right": "The graph is a straight line passing through $(0, 0)$, so resistance $R = V/I$ stays constant. That describes a resistor at constant temperature.",
+      "wrong": {
+        "A": "A diode only conducts easily in one direction above about $0.7\\text{ V}$, so its $I$–$V$ graph is asymmetric and curved.",
+        "B": "A filament lamp heats up as current increases, raising its resistance so the $I$–$V$ graph flattens into a curve.",
+        "D": "A thermistor's resistance drops as it warms up with larger currents, making its $I$–$V$ graph curve steeper rather than staying straight."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "When light enters glass from air, its speed and wavelength decrease and some light reflects, while frequency stays constant.",
+      "right": "Frequency is set by the light source and stays the same whenever light crosses into a different medium.",
+      "wrong": {
+        "A": "Some incident light reflects off the glass surface, so the transmitted wave has a smaller amplitude inside the glass.",
+        "C": "Glass has a higher refractive index than air, so light slows down when entering the block.",
+        "D": "Since $v = f \\lambda$ and $f$ is unchanged, a lower speed $v$ means the wavelength $\\lambda$ decreases too."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Total internal reflection (TIR) can only happen when light travels from a higher refractive index into a lower refractive index.",
+      "right": "Here the ray travels from air ($n \\approx 1.0$) into glass ($n \\approx 1.5$), which is optically denser. TIR cannot take place at any angle.",
+      "wrong": {
+        "B": "A critical angle only exists when light travels from glass to air, not from air to glass.",
+        "C": "Going from air into glass, there is no critical angle; the ray always refracts into the glass.",
+        "D": "Even from glass to air, TIR needs $i$ greater than the critical angle, and from air to glass TIR never happens at all."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "In the diffraction grating formula $n \\lambda = d \\sin \\theta$, $d$ is the grating spacing: the distance between adjacent lines.",
+      "right": "$d$ represents the distance between adjacent lines (slits) on the diffraction grating.",
+      "wrong": {
+        "B": "The distance from the grating to the screen is used with $\\tan \\theta$ to find angles, and does not appear in $n \\lambda = d \\sin \\theta$.",
+        "C": "The number of lines per metre is $N$, where $d = \\frac{1}{N}$, not $d$ itself.",
+        "D": "The order of the maximum is $n$, not $d$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Distance $= \\text{speed} \\times \\text{one-way time}$. Convert milliseconds to seconds and halve the echo time.",
+      "right": "The echo time $6.0\\text{ ms} = 0.0060\\text{ s}$ is for the round trip. One-way time is $0.0030\\text{ s}$, so distance $= 340 \\times 0.0030\\text{ m}$.",
+      "wrong": {
+        "A": "This halves $6.0$ to $3.0$, but forgets to convert milliseconds to seconds ($1\\text{ ms} = 0.001\\text{ s}$).",
+        "B": "Two errors: it forgets to convert $\\text{ms}$ to $\\text{s}$ and uses the round-trip time instead of half.",
+        "D": "$0.0060\\text{ s}$ is the total time there and back, so $340 \\times 0.0060$ gives twice the distance to the object."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Less light on an LDR raises its resistance, lowering total current and the voltage across the fixed resistor.",
+      "right": "Dimmer light increases the LDR's resistance, so total resistance rises and the ammeter current decreases. With less current in the fixed resistor, $V = I R$ decreases too.",
+      "wrong": {
+        "B": "Dimmer light raises the LDR's resistance, so current must fall, not rise, and the fixed resistor gets a smaller p.d.",
+        "C": "Ammeter current does decrease, but the voltmeter is across the fixed resistor, not the LDR. Lower current means $V = I R$ decreases.",
+        "D": "Higher LDR resistance lowers total current, so the ammeter reading decreases, not increases."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Count every distinct downward transition possible between $n = 3$, $n = 2$, and $n = 1$.",
+      "right": "From $n = 3$, electrons can drop from $n = 3 \\to 2$, $n = 3 \\to 1$, and then $n = 2 \\to 1$. Those $3$ different energy gaps emit $3$ frequencies.",
+      "wrong": {
+        "A": "An electron does not have to drop straight from $n = 3$ to $n = 1$; it can also step down via $n = 2$.",
+        "B": "There are $2$ jumps starting from $n = 3$ ($3 \\to 2$ and $3 \\to 1$), plus a third jump from $n = 2 \\to 1$.",
+        "D": "With only $3$ energy levels there are only $3$ pairs of levels, so $4$ different transitions is impossible."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "In a longitudinal wave, compressions are high-pressure regions and rarefactions are low-pressure regions where particles are furthest apart.",
+      "right": "At a rarefaction, particles are pulled furthest apart from each other, so the pressure is a minimum.",
+      "wrong": {
+        "A": "At the centre of a compression, particles on both sides push inward, so the particle displacement there is zero, not maximum.",
+        "B": "Particles are packed closest together at a compression, so the pressure is a maximum there, not a minimum.",
+        "C": "At the centre of a rarefaction, particle displacement is zero. Because displacement has a sign (positive or negative), the minimum (most negative) displacement occurs halfway between a compression and a rarefaction."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Potential difference $V = \\frac{W}{Q}$, so energy transferred $W = V Q$.",
+      "right": "Since $0.4\\text{ C}$ of charge passes through the $1.5\\text{ V}$ cell, the energy transferred is $W = V Q = 1.5 \\times 0.4\\text{ J}$. The $30\\text{ s}$ is not needed.",
+      "wrong": {
+        "A": "Do not multiply by $30\\text{ s}$ because $0.4\\text{ C}$ is already the total charge $Q$, not the current $I$.",
+        "C": "Dividing $V Q$ by $30\\text{ s}$ gives power $P = \\frac{W}{t}$ in watts, not energy in joules.",
+        "D": "This divides voltage by $(Q \\times t)$, which gives neither energy nor power."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "On a stationary wave, adjacent nodes are separated by half a wavelength ($\\frac{\\lambda}{2}$), not a full wavelength.",
+      "right": "One full wavelength holds two loops (three nodes), so adjacent nodes are only $\\frac{\\lambda}{2}$ apart. Saying they are one wavelength apart is not correct.",
+      "wrong": {
+        "A": "This is true: all points inside one loop vibrate up and down together in phase. The question asks for the incorrect statement.",
+        "B": "This is true: antinodes are the points with maximum oscillation amplitude.",
+        "D": "This is true: energy stays trapped in each loop, so net energy transfer along a stationary wave is zero."
+      },
+      "checked": "machine"
+    }
+  }
+}

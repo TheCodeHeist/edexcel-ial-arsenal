@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2024_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Heating a metal wire increases lattice vibrations and raises resistance. Heating a thermistor frees more charge carriers and lowers resistance.",
+      "right": "As temperature rises, the thermistor's resistance decreases (more charge carriers are released) and the metal wire's resistance increases (more collisions with vibrating ions).",
+      "wrong": {
+        "A": "A thermistor's resistance decreases when heated, which is right. But a metal wire's resistance increases when hotter, not decreases.",
+        "C": "Both are backwards: a thermistor's resistance drops with temperature, while a metal wire's rises.",
+        "D": "A metal wire's resistance increases when heated, which is right. But a thermistor's resistance decreases, not increases."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Potential differences around a series loop add up to the battery e.m.f. Components in parallel share the same p.d.",
+      "right": "The left resistor takes $3.3\\text{ V}$, leaving $10 - 3.3\\text{ V}$ across the parallel pair. Because $R_1$ and $R_2$ are in parallel, $R_1$ gets the full $(10 - 3.3)\\text{ V}$.",
+      "wrong": {
+        "A": "Two errors: it uses $3.3\\text{ V}$ (the left resistor's p.d.) instead of $10 - 3.3\\text{ V}$, and it halves the voltage as if $R_1$ and $R_2$ were in series.",
+        "B": "$3.3\\text{ V}$ is the p.d. across the single resistor on the left, not across the parallel combination.",
+        "C": "$R_1$ and $R_2$ are in parallel, not in series. Parallel branches each get the full $(10 - 3.3)\\text{ V}$, so do not multiply by $\\frac{1}{2}$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Snell's law at a boundary: $n_1 \\sin \\theta_1 = n_2 \\sin \\theta_2$, where both angles are measured to the normal.",
+      "right": "Both $15°$ (in oil) and $17°$ (in water) are measured to the normal. So $n_{\\text{oil}} \\sin 15° = 1.33 \\sin 17°$, giving $n_{\\text{oil}} = \\frac{1.33 \\sin 17°}{\\sin 15°}$.",
+      "wrong": {
+        "A": "This puts $1.33$ in the denominator with $\\sin 15°$, instead of multiplying $\\sin 17°$ in the water.",
+        "C": "This is completely upside down: it gives $\\frac{1}{n_{\\text{oil}}}$ instead of $n_{\\text{oil}}$.",
+        "D": "This swaps the angles ($15°$ and $17°$) in Snell's law: $1.33$ belongs with water's angle $17°$, not oil's angle $15°$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Diffraction is a wave property: waves spread out and interfere when passing through tiny gaps.",
+      "right": "When fast electrons pass through thin graphite, they diffract and form rings on a screen. That is direct evidence that electrons behave like waves.",
+      "wrong": {
+        "A": "Attraction to positive charges comes from the electric force on a charged particle, not wave behaviour.",
+        "B": "Absorbing one photon to jump between energy levels shows particle-like, quantised energy transfer.",
+        "D": "In the photoelectric effect, one photon knocks out one electron, which shows particle behaviour, not wave behaviour."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Cell e.m.f. $\\varepsilon = V + I r$, where $V$ is the terminal p.d. and $I = V / R$ through the external resistor.",
+      "right": "The $6\\,\\Omega$ resistor has $1.2\\text{ V}$ across it, so current is $I = \\frac{1.2}{6}\\text{ A}$. Lost volts inside the cell are $I r = \\frac{1.2 \\times 0.5}{6}$, so $\\varepsilon = 1.2 + \\frac{1.2 \\times 0.5}{6}$.",
+      "wrong": {
+        "A": "It subtracts the lost volts $Ir$ instead of adding them. The e.m.f. must be larger than the terminal p.d. $1.2\\text{ V}$.",
+        "B": "$1.2\\text{ V}$ is only the terminal p.d. Because the cell has $0.5\\,\\Omega$ internal resistance, some volts are lost inside the cell.",
+        "D": "The current fraction is upside down: $I = V/R = \\frac{1.2}{6}$, not $\\frac{6}{1.2}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Threshold frequency $f_0$ is the minimum light frequency needed for photons to free electrons from a surface ($h f_0 = \\phi$).",
+      "right": "An electron needs at least the work function $\\phi$ of energy to escape the surface. So $f_0$ is the minimum frequency of light that can cause an electron to leave a surface.",
+      "wrong": {
+        "A": "At the threshold frequency, electrons only just escape with zero kinetic energy, not maximum kinetic energy.",
+        "B": "Light emitted when electrons fall to the ground state makes an emission spectrum, which is not the photoelectric effect.",
+        "D": "Threshold frequency is a minimum, not a maximum, and the electron must leave the surface completely rather than just become excited."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Add series resistors ($2 + 3$), combine that branch in parallel with $4\\,\\Omega$, then add $6\\,\\Omega$ in series.",
+      "right": "The $2\\,\\Omega$ and $3\\,\\Omega$ resistors are in series, giving $(2 + 3)\\,\\Omega$. That branch is in parallel with $4\\,\\Omega$, giving $\\frac{1}{\\frac{1}{2+3} + \\frac{1}{4}}$, plus $6\\,\\Omega$ in series.",
+      "wrong": {
+        "A": "This puts the $6\\,\\Omega$ resistor inside the parallel reciprocal as if it were in parallel with the rest, rather than in series.",
+        "B": "You forgot to take the reciprocal of the parallel part $\\left(\\frac{1}{2+3} + \\frac{1}{4}\\right)$, so this adds $1/R_{\\text{parallel}}$ to $6$.",
+        "C": "The $2\\,\\Omega$ and $3\\,\\Omega$ resistors are in series, not in parallel, so use $\\frac{1}{2+3}$, not $\\frac{1}{2} + \\frac{1}{3}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Wave speed on a string is $v = \\sqrt{\\frac{T}{\\mu}}$. Mass per unit length $\\mu$ depends only on material and diameter, not total length.",
+      "right": "Same material and diameter means mass per unit length $\\mu$ is unchanged. Doubling tension to $2T$ multiplies $v = \\sqrt{\\frac{T}{\\mu}}$ by $\\sqrt{2}$, giving $\\sqrt{2}v$.",
+      "wrong": {
+        "A": "This divides $v$ by $\\sqrt{2}$ instead of multiplying by $\\sqrt{2}$. Since $\\mu$ stays the same and $T$ doubles, wave speed goes up, not down.",
+        "B": "This halves $v$ instead of multiplying by $\\sqrt{2}$. Doubling $T$ with unchanged $\\mu$ increases wave speed by $\\sqrt{2}$.",
+        "D": "Wave speed depends on $\\sqrt{T}$, not $T$ directly. Doubling tension multiplies speed by $\\sqrt{2}$, not $2$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Total current in the main branch equals the sum of the currents in the parallel branches.",
+      "right": "The $4.7\\,\\Omega$ resistor is in the main branch, so its current is $I = \\frac{V}{R} = \\frac{1.4}{4.7}\\text{ A}$. The bottom branch takes $0.13\\text{ A}$, so $R$ gets the rest: $\\frac{1.4}{4.7} - 0.13$.",
+      "wrong": {
+        "B": "The main-branch current splits between $R$ and the ammeter branch, so subtract $0.13\\text{ A}$ instead of adding it.",
+        "C": "Ohm's law is $I = V/R$, not $R/V$. Put $1.4\\text{ V}$ on top and $4.7\\,\\Omega$ on the bottom.",
+        "D": "Two errors: $I = V/R$ is upside down ($\\frac{4.7}{1.4}$), and $0.13\\text{ A}$ should be subtracted, not added."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Photoelectric equation: $\\frac{hc}{\\lambda} = \\phi + \\frac{1}{2}m v_{\\max}^2$. Rearrange into $y = m x + c$ with $y = \\frac{1}{\\lambda}$ and $x = \\frac{1}{2}m v_{\\max}^2$.",
+      "right": "Rearranging gives $\\frac{1}{\\lambda} = \\frac{1}{hc}\\left(\\frac{1}{2}m v_{\\max}^2\\right) + \\frac{\\phi}{hc}$. So $\\text{gradient} = \\frac{1}{hc}$, which gives $h = \\frac{1}{c \\times \\text{gradient}}$.",
+      "wrong": {
+        "A": "The equation has $\\frac{hc}{\\lambda}$, not $\\frac{h}{\\lambda}$. Because the axes are $1/\\lambda$ and kinetic energy, you need $c$ as well: $\\text{gradient} = \\frac{1}{hc}$.",
+        "C": "Since $\\text{gradient} = \\frac{1}{hc}$, $c$ belongs in the denominator with the gradient, not on top.",
+        "D": "The gradient equals $\\frac{1}{hc}$, not $h$. You forgot to take the reciprocal and divide by $c$."
+      },
+      "checked": "machine"
+    }
+  }
+}
