@@ -1,11 +1,14 @@
 /* Surface detection engine: classifies the current viewport as 'phone', 'tablet', or 'desktop'
    while respecting mobile browser "Desktop Mode" bypasses.
    - Stored override key: arsenal-surface ('auto' | 'app' | 'desktop') in localStorage.
-   - The inline pre-paint script in Base.astro and Sim.astro runs the same logic before first paint
-     so there is zero layout flash; this module keeps data-surface updated on resize / orientationchange
-     and exposes reactive subscriptions for Svelte components. */
+   - The rule itself is src/scripts/surface-rule.js, the only definition of "phone" on the site (#136 step 1b).
+     The boot scripts run that same rule before first paint (src/lib/bootScript.ts), so there is no layout flash;
+     this module keeps data-surface updated on resize / orientationchange and lets components follow it.
+   - Components never test the window's width to decide "is this a phone": they read data-surface, or use
+     isPhone() / watchSurface() below. (CSS width queries that only reflow content to fit are fine.) */
 
 import { store } from './util';
+import { arsenalSurface } from '../scripts/surface-rule.js';
 
 export type Surface = 'phone' | 'tablet' | 'desktop';
 export type SurfacePref = 'auto' | 'app' | 'desktop';
@@ -22,43 +25,10 @@ let desktopModeBypass = false;
 const listeners = new Set<(s: SurfaceState) => void>();
 let started = false;
 
+/** What kind of screen this is, by the site's one rule (src/scripts/surface-rule.js, shared with the boot scripts). */
 export function detectSurface(override: SurfacePref = pref): { surface: Surface; desktopModeBypass: boolean } {
   if (typeof window === 'undefined') return { surface: 'desktop', desktopModeBypass: false };
-
-  const w = window.innerWidth;
-  if (override === 'desktop') return { surface: 'desktop', desktopModeBypass: false };
-  if (override === 'app') return { surface: w <= 680 ? 'phone' : 'tablet', desktopModeBypass: false };
-
-  const coarse = matchMedia('(pointer: coarse)').matches;
-  const sw = Math.min(screen.width || w, screen.height || w);
-  const ua = navigator.userAgent || '';
-  const isIPad =
-    /iPad/i.test(ua) ||
-    (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
-
-  // A phone turned sideways is still a phone. Desktop Mode also makes a phone's window wide, but wider than its screen
-  // is long (about 980px), or taller than it is wide; turned sideways, the window is just the screen's long side.
-  if (coarse && sw < 600 && w > window.innerHeight && w <= Math.max(screen.width || 0, screen.height || 0)) {
-    return { surface: 'phone', desktopModeBypass: false };
-  }
-
-  // Explicit Desktop Mode bypass on phones: physical screen is phone-sized, but browser widened layout viewport
-  const phoneDesktopBypass = sw < 600 && w >= 800;
-  // Explicit Desktop Mode bypass on Android tablets: touch hardware + desktop UA + wide spoofed viewport
-  const androidTabletDesktopBypass =
-    coarse && !isIPad && w >= 980 && !/Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-
-  if (phoneDesktopBypass || androidTabletDesktopBypass) {
-    return { surface: 'desktop', desktopModeBypass: true };
-  }
-
-  if (w <= 640 || (coarse && w <= 760)) {
-    return { surface: 'phone', desktopModeBypass: false };
-  }
-  if (coarse && w <= 1180) {
-    return { surface: 'tablet', desktopModeBypass: false };
-  }
-  return { surface: 'desktop', desktopModeBypass: false };
+  return arsenalSurface(override);
 }
 
 function apply() {
@@ -124,4 +94,17 @@ export function initSurface() {
     matchMedia('(pointer: coarse)').addEventListener('change', schedule);
   } catch { /* older Safari */ }
   apply();
+}
+
+/** True on a phone, by the site's one rule. Read it when needed; use watchSurface() to follow changes. */
+export function isPhone(): boolean {
+  return typeof document !== 'undefined' && document.documentElement.dataset.surface === 'phone';
+}
+
+/** Calls f now and whenever the surface changes (a resize, turning the phone, the Settings choice). Returns the
+    function that stops it. */
+export function watchSurface(f: (s: SurfaceState) => void): () => void {
+  initSurface();
+  f(getSurface());
+  return onSurface(f);
 }

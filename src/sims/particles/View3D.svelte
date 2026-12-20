@@ -2,6 +2,7 @@
   /* The frame round any 3D view: loads its scene module on demand (three.js is the biggest thing on the page), shows
      a plain message without WebGL, rebuilds on a fresh canvas if the graphics driver drops the context, and adds the
      zoom buttons. HUD chips go in as children. onscene hands the live scene to the parent (for picks and buttons). */
+  import { isPhone } from '../../lib/surface';
   import { onMount } from 'svelte';
   import type { Stage3D } from './gl';
 
@@ -26,7 +27,7 @@
   });
   function build() {
     if (!Ctor || !canvas) return;
-    try { scene = new Ctor(canvas, matchMedia('(max-width: 760px)').matches); onscene?.(scene); }
+    try { scene = new Ctor(canvas, isPhone()); onscene?.(scene); }
     catch { failed = true; }
   }
   let retry = 0;

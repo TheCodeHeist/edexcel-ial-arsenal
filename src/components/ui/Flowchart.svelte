@@ -16,6 +16,7 @@
      arrow. Below 760px the map is transposed so chains run downwards; it scales to fit (never below 74%) and shows a
      "scroll sideways" hint if it is still too wide.
      edges="curve": reciprocal pairs bow apart (d-Block); edges="straight": reciprocal pairs run side by side. */
+  import { watchSurface } from '../../lib/surface';
   import type { Snippet } from 'svelte';
   import { onMount } from 'svelte';
 
@@ -82,11 +83,9 @@
   $effect(() => { void W; fit(); });
 
   onMount(() => {
-    const mq = matchMedia('(max-width: 759.98px)');
-    const set = () => { narrow = mq.matches; };
-    set(); mq.addEventListener('change', set);
+    const off = watchSurface((s) => { narrow = s.surface === 'phone'; });
     const ro = new ResizeObserver(fit); ro.observe(scroller);
-    return () => { mq.removeEventListener('change', set); ro.disconnect(); };
+    return () => { off(); ro.disconnect(); };
   });
 </script>
 

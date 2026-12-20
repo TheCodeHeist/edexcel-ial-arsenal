@@ -27,16 +27,8 @@
   var pal = g('palette', null); if (!pal) pal = matchMedia('(prefers-contrast: more)').matches ? 'hc' : 'catppuccin';
   r.setAttribute('data-palette', pal); r.setAttribute('data-mode', m);
   if (g('contrib-banner', true) === false) r.setAttribute('data-contrib-banner', 'off');
-  var sp = g('surface', 'auto'), w = window.innerWidth, sf = 'desktop', dm = false;
-  if (sp === 'app') sf = w <= 680 ? 'phone' : 'tablet';
-  else if (sp !== 'desktop') {
-    var c = matchMedia('(pointer: coarse)').matches, sw = Math.min(screen.width || w, screen.height || w), ua = navigator.userAgent || '';
-    var ip = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
-    if (c && sw < 600 && w > window.innerHeight && w <= Math.max(screen.width || 0, screen.height || 0)) sf = 'phone';   // turned sideways (surface.ts)
-    else if ((sw < 600 && w >= 800) || (c && !ip && w >= 980 && !/Android|iPhone|iPad|iPod|Mobile/i.test(ua))) { sf = 'desktop'; dm = true; }
-    else if (w <= 640 || (c && w <= 760)) sf = 'phone';
-    else if (c && w <= 1180) sf = 'tablet';
-  }
+  // the one surface rule (src/scripts/surface-rule.js), pasted in front of this script by src/lib/bootScript.ts
+  var sr = arsenalSurface(g('surface', 'auto')), sf = sr.surface, dm = sr.desktopModeBypass, w = window.innerWidth;
   /* Kernel or the booklet was open beside the last page: make room now, so the page doesn't jump when it loads
      (sideWindow.svelte.ts, with the same limits) */
   try {

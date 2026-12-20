@@ -5,6 +5,7 @@
 <script lang="ts">
   /* Binaries: five systems, each showing one way binaries matter in the course. The 3D view, the light curve, the
      radial velocities and the Doppler-shifted Hα lines all come from one orbit (binary.ts), so they always agree. */
+  import { isPhone } from '../../lib/surface';
   import { onMount, onDestroy } from 'svelte';
   import Plot from '../circuit/Plot.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -59,7 +60,7 @@
     let dead = false;
     import('./binary3d').then(({ BinaryScene }) => {
       if (dead || !canvas) return;
-      try { scene = new BinaryScene(canvas, matchMedia('(max-width: 760px)').matches); } catch { failed = true; }
+      try { scene = new BinaryScene(canvas, isPhone()); } catch { failed = true; }
     }).catch(() => { failed = true; });
     return () => { dead = true; scene?.dispose(); scene = null; };
   });
