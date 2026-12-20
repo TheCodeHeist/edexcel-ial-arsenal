@@ -39,7 +39,7 @@
 </script>
 
 <Dialog.Root bind:open>
-  <Dialog.Content size="lg" class="gl-guide-modal" label="GeoGebra functions and commands guide" snapPoints={[0.55, 0.94]}>
+  <Dialog.Content size="lg" class="gl-guide-modal" label="GeoGebra functions and commands guide">
       <Dialog.Header eyebrow="Beginner guide · Edexcel IAL syntax" title="GeoGebra Functions & Commands" />
 
       <div class="gl-guide-bar">

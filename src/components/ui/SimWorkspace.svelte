@@ -12,7 +12,7 @@
 
   type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'stock' | 'notebook';
   type PaneIcon = 'stage' | 'sliders' | 'book' | 'grid' | 'flask';
-  interface Pane { id: PaneId; label: string; icon: PaneIcon; defaultH: number }
+  interface Pane { id: PaneId; label: string; icon: PaneIcon }
   const SNAPS = [0.34, 0.5, 0.7] as const;
 
   let active = $state(false);
@@ -91,7 +91,7 @@
     openPane = p.id;
     applyAttrs();
     if (wasOpen) { fireResize(); return; }   // switching panels keeps the height it was at
-    snap = p.defaultH >= 60 ? 2 : 1;
+    snap = 1;   // every panel opens half-way, like every other sheet
     await tick();
     if (!cap) return;
     stopEngine();
@@ -100,6 +100,8 @@
       onSnap: (i) => { snap = i; },
       onDismiss: closed,
     }));
+    // typing in a panel (Graph Lab's equations, a search) raises it to its top height while the keyboard is up
+    engine.expandWhileTyping((n) => !!n.closest('.layout:not([hidden])>:not(.stage)'));
     engine.enter();
   }
 
@@ -179,20 +181,20 @@
 
       if (hasTray && hasInspector) {
         nextStageLabel = 'Board';
-        next.push({ id: 'parts', label: 'Parts', icon: 'grid', defaultH: 50 });
-        next.push({ id: 'inspector', label: 'Inspector', icon: 'sliders', defaultH: 48 });
+        next.push({ id: 'parts', label: 'Parts', icon: 'grid' });
+        next.push({ id: 'inspector', label: 'Inspector', icon: 'sliders' });
       } else if (hasShelf && hasNb) {
         nextStageLabel = 'Bench';
         nextStageIcon = 'flask';
-        next.push({ id: 'stock', label: 'Stock', icon: 'grid', defaultH: 50 });
-        next.push({ id: 'notebook', label: 'Notebook', icon: 'book', defaultH: 62 });
+        next.push({ id: 'stock', label: 'Stock', icon: 'grid' });
+        next.push({ id: 'notebook', label: 'Notebook', icon: 'book' });
       } else if (hasSide) {
         const isGraph = vis.classList.contains('gl-two');
         nextStageLabel = isGraph ? 'Graph' : 'Stage';
-        next.push({ id: 'controls', label: isGraph ? 'Equations' : 'Controls', icon: 'sliders', defaultH: 48 });
+        next.push({ id: 'controls', label: isGraph ? 'Equations' : 'Controls', icon: 'sliders' });
         const hasLearn = kids.some((el) => !el.classList.contains('stage') && !el.classList.contains('side'));
         if (hasLearn) {
-          next.push({ id: 'learn', label: 'Learn', icon: 'book', defaultH: 64 });
+          next.push({ id: 'learn', label: 'Learn', icon: 'book' });
         }
       }
 

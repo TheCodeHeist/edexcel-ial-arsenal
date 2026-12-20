@@ -11,7 +11,7 @@
   import { tick, type Snippet } from 'svelte';
   import { useDialog, lockScroll, sheetForm } from './context.svelte';
   import Notch from './Notch.svelte';
-  import { SheetMotion, dialogSurface, type SnapPoint } from './sheet';
+  import { SheetMotion, dialogSurface, SHEET_SNAPS, type SnapPoint } from './sheet';
   import type { HTMLDialogAttributes } from 'svelte/elements';
 
   let {
@@ -26,9 +26,10 @@
     align?: 'top' | 'center';
     /** 'drawer' is always a bottom sheet; Drawer.Content sets it */
     kind?: 'dialog' | 'drawer';
-    /** sheet form only: the heights it rests at, lowest first, as a share of the screen (0.5) or pixels ('320px') */
+    /** sheet form only: the heights it rests at, lowest first, as a share of the screen (0.5) or pixels ('320px').
+        Leave it out for the usual two: half the screen, and nearly all of it (SHEET_SNAPS). */
     snapPoints?: readonly SnapPoint[];
-    /** sheet form only: which snap point it is at (an index into snapPoints); bind it to follow or set it */
+    /** sheet form only: which snap point it opens at and is at (an index into snapPoints); bind it to follow it */
     snap?: number;
     /** false: no closing by backdrop, Escape or swipe; only its own buttons close it */
     dismissible?: boolean;
@@ -49,10 +50,11 @@
   let back: HTMLElement | null = null;
   let closing = false;
   let downOnBackdrop = false;
-  const multi = $derived((snapPoints?.length ?? 0) > 1);
+  const points = $derived(snapPoints ?? SHEET_SNAPS);
+  const multi = $derived(points.length > 1);
 
   const config = () => ({
-    snapPoints, snap, dismissible, closeThreshold,
+    snapPoints: points, snap, dismissible, closeThreshold,
     onSnap: (i: number) => { snap = i; },
     onDismiss: () => { ctx.open = false; },
   });
@@ -91,8 +93,11 @@
       dlg.style.removeProperty('--ui-scrim-o');
       dlg.showModal();
       unlock = lockScroll();
-      if (sheet) engine = new SheetMotion(dialogSurface(dlg, b), config);
-      void tick().then(() => { focusFirst(b); engine?.enter(); });
+      if (sheet) {
+        engine = new SheetMotion(dialogSurface(dlg, b), config);
+        engine.expandWhileTyping((n) => b.contains(n));
+      }
+      void tick().then(() => { focusFirst(b, sheet); engine?.enter(); });
     } else if (dlg.open && !closing) {
       closing = true;
       void (engine ? engine.exit() : fadeOut(b)).then(finish);
@@ -103,11 +108,12 @@
   $effect(() => () => { engine?.destroy(); unlock?.(); });
 
   /* showModal() picks its focus before the content has rendered, so it lands on the notch or on nothing. Once the
-     content is there, focus what asked for it ([autofocus]), else the first control (usually Close), else the box. */
+     content is there, focus what asked for it ([autofocus]), else the first control (usually Close), else the box.
+     A sheet focuses itself instead of its first control, so a search box in it doesn't bring up the keyboard (and
+     raise the sheet) before the student has asked for it. */
   const FOCUSABLE = 'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
-  function focusFirst(b: HTMLElement) {
-    const pick = b.querySelector<HTMLElement>('[autofocus]')
-      ?? [...b.querySelectorAll<HTMLElement>(FOCUSABLE)].find((n) => !n.classList.contains('ui-notch'));
+  function focusFirst(b: HTMLElement, sheet: boolean) {
+    const pick = b.querySelector<HTMLElement>('[autofocus]') ?? (sheet ? null : [...b.querySelectorAll<HTMLElement>(FOCUSABLE)].find((n) => !n.classList.contains('ui-notch')));
     (pick ?? b).focus({ preventScroll: true });
   }
 
@@ -128,7 +134,7 @@
   onclose={() => { ctx.open = false; if (shown) finish(); }}
   onpointerdown={(e) => { downOnBackdrop = e.target === el; }}
   onclick={(e) => { if (downOnBackdrop && e.target === el && dismissible) ctx.open = false; downOnBackdrop = false; }}>
-  <div bind:this={box} class="ui-dialog-box {cls}" tabindex="-1" data-snaps={snapPoints?.length ? '' : undefined}>
+  <div bind:this={box} class="ui-dialog-box {cls}" tabindex="-1" data-snaps>
     <Notch engine={() => engine} steps={multi} />
     {#if shown}{@render children()}{/if}
   </div>

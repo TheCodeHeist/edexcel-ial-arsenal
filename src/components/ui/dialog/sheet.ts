@@ -8,6 +8,8 @@
      way down from the lowest point, it closes.
    - Pulled above its highest point it gives a little and springs back (rubber band). It opens with a soft spring
      and slides away fast when closed. The notch lights up while it's held.
+   - While a text field inside it has focus (so a phone keyboard is up), it goes all the way up; when the field
+     loses focus it goes back to the height it was at. If the student moves it in between, that height stays.
    - Under reduced motion it moves without animating.
 
    The engine only works in one number, y: how far below its highest point the sheet is (0 = fully up). A
@@ -15,6 +17,10 @@
    it); the lab workspace resizes (its panel's height, so the stage above stays in view). */
 
 export type SnapPoint = number | `${number}px`;
+
+/** Every sheet rests at these unless it is given its own: half the screen when it opens, nearly all of it when
+   dragged up. The content never decides the height, so even a one-line sheet can be pulled up the same way. */
+export const SHEET_SNAPS: readonly SnapPoint[] = [0.5, 0.94];
 
 export interface SheetConfig {
   snapPoints?: readonly SnapPoint[];
@@ -51,7 +57,10 @@ const OPEN_EASE = 'cubic-bezier(.32,1.28,.5,1)';   // a small overshoot: the she
 const SETTLE_EASE = 'cubic-bezier(.2,.85,.25,1)';  // --sheet-ease
 const AWAY_EASE = 'cubic-bezier(.4,0,.8,.4)';
 const rubber = (over: number) => 36 * (1 - Math.exp(-over / 90));
-const screenH = () => window.visualViewport?.height ?? innerHeight;
+// the layout viewport: unlike visualViewport it doesn't shrink when a phone keyboard opens, so the sheet keeps its size
+const screenH = () => document.documentElement.clientHeight || innerHeight;
+// inputs that don't bring up a keyboard
+const NO_KEYS = new Set(['button', 'checkbox', 'color', 'file', 'hidden', 'image', 'radio', 'range', 'reset', 'submit']);
 
 /** Snap points in pixels, or null when there are none. */
 export function snapPixels(points: readonly SnapPoint[] | undefined): number[] | null {
@@ -106,12 +115,17 @@ export class SheetMotion {
   private dragged = false;
   private anim: Animation | null = null;
   private readonly off: (() => void)[] = [];
+  private typing: { back: number } | null = null;   // raised for a text field; where to go back to
+  private auto = false;                             // the engine, not the student, is moving it
+  private gone = false;
+
+  private on(t: EventTarget, k: string, f: (e: never) => void, o?: AddEventListenerOptions) {
+    t.addEventListener(k, f as EventListener, o);
+    this.off.push(() => t.removeEventListener(k, f as EventListener, o));
+  }
 
   constructor(private s: SheetSurface, private cfg: () => SheetConfig) {
-    const on = (t: EventTarget, k: string, f: (e: never) => void, o?: AddEventListenerOptions) => {
-      t.addEventListener(k, f as EventListener, o);
-      this.off.push(() => t.removeEventListener(k, f as EventListener, o));
-    };
+    const on = this.on.bind(this);
     on(s.root, 'pointerdown', (e: PointerEvent) => this.down(e));
     on(window, 'pointermove', (e: PointerEvent) => this.move(e));
     on(window, 'pointerup', (e: PointerEvent) => this.up(e));
@@ -160,9 +174,41 @@ export class SheetMotion {
 
   /** Moves to a snap point (the notch's tap and arrow keys use this). */
   goTo(i: number) {
+    if (this.gone) return;
+    if (!this.auto) this.typing = null;   // the student chose a height: keep it after typing too
     const n = this.offsets.length, to = Math.min(Math.max(i, 0), n - 1);
     if (to !== this.index()) { this.cfg().onSnap(to); buzz(); }
     void this.animateTo(this.offsets[to], 320, SETTLE_EASE);
+  }
+
+  private autoGo(i: number) {
+    this.auto = true;
+    this.goTo(i);
+    this.auto = false;
+  }
+
+  /** Raises the sheet all the way while a text field for which inside() is true has focus, and lowers it back
+     afterwards (unless the student moved it meanwhile). */
+  expandWhileTyping(inside: (el: Element) => boolean) {
+    const typed = (el: EventTarget | null): boolean => el instanceof HTMLElement && inside(el) &&
+      (el.matches('textarea,math-field,[contenteditable]:not([contenteditable="false"])') ||
+        (el instanceof HTMLInputElement && !NO_KEYS.has(el.type)));
+    this.on(document, 'focusin', (e: FocusEvent) => {
+      if (!typed(e.target) || this.typing) return;
+      const top = this.offsets.length - 1, at = this.index();
+      if (at === top) return;
+      this.typing = { back: at };
+      this.autoGo(top);
+    });
+    this.on(document, 'focusout', () => {
+      // focus moves in two steps (out, then in); look once it has landed
+      setTimeout(() => {
+        if (!this.typing || typed(document.activeElement)) return;
+        const { back } = this.typing;
+        this.typing = null;
+        this.autoGo(back);
+      }, 0);
+    });
   }
 
   /** The snap point after this one, wrapping round to the first: what a tap on the notch does. */
@@ -234,6 +280,7 @@ export class SheetMotion {
   get snapCount() { return this.offsets.length; }
 
   destroy() {
+    this.gone = true;
     this.anim?.cancel();
     this.off.forEach((f) => f());
     this.s.held(false);
