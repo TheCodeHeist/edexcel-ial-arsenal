@@ -2,8 +2,10 @@
   /* Browse a subject's papers without leaving the paper you're on: a panel of columns, unit → year → series,
      like a column file browser. It opens on the paper you're reading; picking a unit or a year fills the next
      column, and a series opens that paper. On a phone the columns become steps with a back button.
-     Opened by its own button, or by anything that dispatches 'papers:browse' on window (the bottom bar). */
+     Opened by its own button, or by anything that dispatches 'papers:browse' on window (the bottom bar).
+     The panel is a Popover (ui/popover): it hangs from the button, and is a bottom sheet on a phone. */
   import { onMount, tick } from 'svelte';
+  import * as Popover from '../ui/popover';
 
   interface PaperLink { slug: string; label: string; shown: number; total: number; current?: boolean }
   interface Year { year: string; papers: PaperLink[] }
@@ -19,7 +21,7 @@
   let year = $state('');
   let step = $state<'unit' | 'year' | 'paper'>('paper');   // which column a phone shows
   let panel: HTMLElement | undefined = $state();
-  let trigger: HTMLButtonElement | undefined = $state();
+  let wrap: HTMLElement | undefined = $state();
 
   const unit = $derived(units.find((u) => u.code === unitCode));
   const yearRow = $derived(unit?.years.find((y) => y.year === year));
@@ -27,14 +29,11 @@
   function reset() {
     unitCode = currentUnit; year = currentYear; step = 'paper';
   }
-  async function show() {
+  function show() {
     reset(); open = true;
-    await tick();
-    panel?.querySelector<HTMLElement>('[aria-current="page"], [aria-pressed="true"]')?.focus();
   }
-  function close(refocus = true) {
+  function close() {
     open = false;
-    if (refocus) trigger?.focus();
   }
   function pickUnit(code: string) {
     unitCode = code;
@@ -47,7 +46,6 @@
 
   /* arrow keys move within a column, left/right between columns */
   function keys(e: KeyboardEvent) {
-    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     const t = e.target as HTMLElement;
     const col = t.closest<HTMLElement>('.px-col');
     if (!col) return;
@@ -69,30 +67,22 @@
   }
 
   onMount(() => {
-    const onBrowse = () => { show(); trigger?.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
-    const onDoc = (e: PointerEvent) => {
-      if (open && panel && !panel.contains(e.target as Node) && !trigger?.contains(e.target as Node)) close(false);
-    };
+    const onBrowse = () => { show(); wrap?.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
     window.addEventListener('papers:browse', onBrowse);
-    document.addEventListener('pointerdown', onDoc);
-    return () => { window.removeEventListener('papers:browse', onBrowse); document.removeEventListener('pointerdown', onDoc); };
+    return () => window.removeEventListener('papers:browse', onBrowse);
   });
-
   const href = (slug: string) => `${base}/${slug}/`;
   const count = (p: PaperLink) => p.shown === p.total ? `${p.total} q` : `${p.shown}/${p.total} q`;
 </script>
 
-<div class="px">
-  <button type="button" class="btn px-trigger" bind:this={trigger} aria-expanded={open} aria-haspopup="true"
-    onclick={() => (open ? close() : show())}>
+<div class="px" bind:this={wrap}>
+  <Popover.Root bind:open>
+  <Popover.Trigger class="btn px-trigger" onclick={() => { if (!open) reset(); }}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6v14H3zM10 5h5v14h-5zM16 5h5v14h-5z" /></svg>
     <span>Browse papers</span><span class="px-now">{currentUnit} · {currentLabel}</span>
-  </button>
-
-  {#if open}
-    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <div class="px-panel panel" bind:this={panel} role="dialog" aria-label={`Browse ${subjectName} papers`} tabindex="-1" onkeydown={keys}
-      data-step={step}>
+  </Popover.Trigger>
+  <Popover.Content class="px-panel" label={`Browse ${subjectName} papers`} align="end" onkeydown={keys} data-step={step}>
+    <div class="px-in" bind:this={panel}>
       <div class="px-head">
         {#if step !== 'unit'}
           <button type="button" class="btn px-back" onclick={() => (step = step === 'paper' ? 'year' : 'unit')}>
@@ -100,7 +90,7 @@
         {/if}
         <b class="px-title">{subjectName} papers</b>
         <a class="px-all" href={`${base}/`}>All by year</a>
-        <button type="button" class="btn px-close" onclick={() => close()} aria-label="Close">✕</button>
+        <Popover.Close class="btn px-close" />
       </div>
       <div class="px-cols">
         <div class="px-col px-units" role="group" aria-label="Unit">
@@ -123,7 +113,7 @@
         </div>
         <div class="px-col px-papers" role="group" aria-label="Paper">
           {#each yearRow?.papers ?? [] as p (p.slug)}
-            <a class="px-item" href={href(p.slug)} aria-current={p.current ? 'page' : undefined}>
+            <a class="px-item" href={href(p.slug)} aria-current={p.current ? 'page' : undefined} data-autofocus={p.current ? '' : undefined}>
               <span class="px-main"><span class="px-name">{p.label}</span><span class="px-code">{unit?.code} · {year}</span></span>
               <span class="px-sub">{count(p)}</span>
             </a>
@@ -131,21 +121,22 @@
         </div>
       </div>
     </div>
-  {/if}
+  </Popover.Content>
+  </Popover.Root>
 </div>
 
 <style>
   .px { position: relative; }
-  .px-trigger { gap: 8px; }
-  .px-trigger svg { width: 16px; height: 16px; flex: none; }
+  .px :global(.px-trigger) { gap: 8px; }
+  .px :global(.px-trigger svg) { width: 16px; height: 16px; flex: none; }
   .px-now { font: 600 11.5px/1 var(--f-mono); color: var(--muted); }
-  .px-panel { position: absolute; z-index: var(--z-chrome); top: calc(100% + 6px); right: 0; width: min(720px, calc(100vw - 32px));
-    padding: 10px; border-radius: var(--r-lg); box-shadow: var(--shadow-lg, 0 18px 50px rgba(0,0,0,.25)); }
+  /* the panel is drawn by Popover.Content, outside this component's scope */
+  :global(.px-panel) { width: min(720px, calc(100vw - 32px)); padding: 10px; }
   .px-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 8px; }
   .px-title { font-size: 14px; }
   .px-all { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
   .px-all:hover { text-decoration: underline; }
-  .px-close { padding: 4px 9px; min-height: 0; }
+  .px-head :global(.px-close) { padding: 4px 9px; min-height: 0; }
   .px-back { display: none; padding: 4px 10px; min-height: 0; font-size: 12.5px; }
   .px-cols { display: grid; grid-template-columns: 1.5fr .8fr 1fr; gap: 6px; height: min(400px, 60vh); }
   .px-col { overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 4px;
@@ -170,25 +161,23 @@
   /* narrow (a phone, or a narrow window): the panel opens in the page under the button, one column at a time */
   @media (max-width: 640px) {
     .px { flex: 1 1 100%; }
-    .px-trigger { width: 100%; justify-content: center; }
-    .px-panel { position: static; width: auto; margin-top: 8px; }
+    .px :global(.px-trigger) { width: 100%; justify-content: center; }
     .px-cols { grid-template-columns: 1fr; height: min(420px, 62vh); }
     .px-back { display: inline-flex; }
-    [data-step="unit"] .px-years, [data-step="unit"] .px-papers,
-    [data-step="year"] .px-units, [data-step="year"] .px-papers,
-    [data-step="paper"] .px-units, [data-step="paper"] .px-years { display: none; }
+    :global([data-step="unit"]) .px-years, :global([data-step="unit"]) .px-papers,
+    :global([data-step="year"]) .px-units, :global([data-step="year"]) .px-papers,
+    :global([data-step="paper"]) .px-units, :global([data-step="paper"]) .px-years { display: none; }
     .px-now { display: none; }
   }
   :global(:root[data-surface="phone"]) .px { flex: 1 1 100%; }
-  :global(:root[data-surface="phone"]) .px-trigger { width: 100%; justify-content: center; min-height: 42px; }
-  :global(:root[data-surface="phone"]) .px-panel { position: static; width: auto; margin-top: 8px; }
+  :global(:root[data-surface="phone"]) .px :global(.px-trigger) { width: 100%; justify-content: center; min-height: 42px; }
   :global(:root[data-surface="phone"]) .px-cols { grid-template-columns: 1fr; height: min(420px, 62vh); }
   :global(:root[data-surface="phone"]) .px-back { display: inline-flex; }
-  :global(:root[data-surface="phone"]) [data-step="unit"] .px-years,
-  :global(:root[data-surface="phone"]) [data-step="unit"] .px-papers,
-  :global(:root[data-surface="phone"]) [data-step="year"] .px-units,
-  :global(:root[data-surface="phone"]) [data-step="year"] .px-papers,
-  :global(:root[data-surface="phone"]) [data-step="paper"] .px-units,
-  :global(:root[data-surface="phone"]) [data-step="paper"] .px-years { display: none; }
+  :global(:root[data-surface="phone"]) :global([data-step="unit"]) .px-years,
+  :global(:root[data-surface="phone"]) :global([data-step="unit"]) .px-papers,
+  :global(:root[data-surface="phone"]) :global([data-step="year"]) .px-units,
+  :global(:root[data-surface="phone"]) :global([data-step="year"]) .px-papers,
+  :global(:root[data-surface="phone"]) :global([data-step="paper"]) .px-units,
+  :global(:root[data-surface="phone"]) :global([data-step="paper"]) .px-years { display: none; }
   :global(:root[data-surface="phone"]) .px-item { min-height: 44px; }
 </style>

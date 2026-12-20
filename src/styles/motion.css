@@ -37,7 +37,7 @@
 .entry.fresh{animation:slidein .45s var(--ease-out),flash 1.2s ease}
 .swap{animation:fadeSwap .45s var(--ease-out)}
 .ask:not([hidden]){animation:popin .32s var(--spring)}
-.theme-pop,.perf-pop{animation:popin .3s var(--spring);transform-origin:top right}
+.theme-pop{animation:popin .3s var(--spring);transform-origin:top right}
 .qz{animation:fadeSwap .35s var(--ease-out)}
 
 /* answer feedback: right pulses, wrong shakes */

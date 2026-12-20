@@ -56,11 +56,6 @@
   --ctl:38px;
   border-bottom:1px solid var(--rim);
 }
-/* Elevate .wrap and .top stacking contexts whenever a modal or settings sheet inside them is open, so they sit above .app-tabbar, .app-deck-bar, and .kx-fab */
-:root[data-surface="phone"] .wrap:has(.modal-bg,.perf-pop),
-:root[data-surface="tablet"] .wrap:has(.modal-bg,.perf-pop),
-:root[data-surface="phone"] .top:has(.modal-bg,.perf-pop),
-:root[data-surface="tablet"] .top:has(.modal-bg,.perf-pop){z-index:calc(var(--z-lift) - 10)}
 :root[data-surface="phone"] .top::before,
 :root[data-surface="tablet"] .top::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -283,11 +278,6 @@
   width:52px;height:52px;
 }
 
-/* Shared modals (CommandPalette, DataBooklet, ProgressModal) → bottom sheets on phone */
-:root[data-surface="phone"] .modal-bg{
-  align-items:end;
-  padding:0;
-}
 :root[data-surface="phone"] .modal-box{
   width:100%;
   max-height:var(--sheet-max-h);
@@ -362,7 +352,6 @@
 :root[data-surface="phone"] .frow::-webkit-scrollbar{display:none}
 :root[data-surface="phone"] .frow>*{flex:none}
 
-:root[data-motion="reduced"] .perf-pop,
 :root[data-motion="reduced"] .modal-box{animation:none}
 
 /* Flat-UI compatibility for app chrome */

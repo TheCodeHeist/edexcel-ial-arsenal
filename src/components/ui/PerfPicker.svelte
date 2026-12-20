@@ -1,22 +1,22 @@
 <script lang="ts">
   /* Settings popover: Theme (incl. High Contrast), Accessibility, Performance & Layout controls.
      Shared by the hub and every simulation. Reachable by keyboard and from Ctrl+K.
-     On a wide screen it hangs from the gear button (a popover; ui/popover will take it over, #136). On a phone it is
-     a Drawer (ui/drawer): half-way up, drag for more, tap outside to close. The same settings are drawn in both. */
+     A Popover (ui/popover): it hangs from the gear button on a wide screen, and is a bottom sheet on a phone (half-way
+     up, drag for more, tap outside to close). The popover closes itself on Escape or a press outside. */
   import { onMount, tick } from 'svelte';
   import { PALETTES, type PaletteId } from '../../data/palettes';
   import { initTheme, onTheme, getTheme, setTheme, type ThemeState, type Mode } from '../../lib/theme';
   import { initPerf, onPerf, getPerf, setPerf, setPreset, resetPerf, type PerfState, type ResScale, type FpsCap } from '../../lib/perf';
   import { initSurface, onSurface, getSurface, setSurfacePref, type SurfaceState, type SurfacePref } from '../../lib/surface';
   import {
-    initA11y, onA11y, getA11y, setA11y, resetA11y, hasCustomA11y, TEXT_SIZES, announce, focusTrap,
+    initA11y, onA11y, getA11y, setA11y, resetA11y, hasCustomA11y, TEXT_SIZES, announce,
     type A11ySettings, type FontPref, type SpacingPref,
   } from '../../lib/a11y';
   import { indicator } from '../../lib/motion';
   import { initLayout, onLayout, getLayout, setLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
   import { checkVersion, refresh } from '../../lib/update';
   import ProgressModal from './ProgressModal.svelte';
-  import * as Drawer from './drawer';
+  import * as Popover from './popover';
   import KeyboardHelp from './KeyboardHelp.svelte';
 
   let t = $state<ThemeState | null>(null);
@@ -30,7 +30,6 @@
   let flatLab = $state(false);
   onMount(() => { const d = document.documentElement.dataset; flat = d.ui === 'flat'; flatLab = d.labUi === 'flat'; });
   let open = $state(false);
-  const phone = $derived(sf?.surface === 'phone');
   let upd = $state<'' | 'busy' | 'new' | 'same' | 'offline'>('');
   let updDate = $state('');
   async function checkUpdate() {
@@ -93,10 +92,9 @@
     !p ? '' : p.preset === 'full' ? 'Full' : p.preset === 'balanced' ? 'Balanced' : p.preset === 'eco' ? 'Eco' : 'Custom'
   );
 
-  function toggle(e: MouseEvent) {
-    e.stopPropagation();
-    open = !open;
-    if (open) window.dispatchEvent(new CustomEvent('arsenal-pop', { detail: host }));
+  // runs before the trigger flips open: tell any other settings popover to close when this one is opening
+  function toggle() {
+    if (!open) window.dispatchEvent(new CustomEvent('arsenal-pop', { detail: host }));
   }
 
   function flip(k: 'glass' | 'aurora' | 'bloom' | 'reducedMotion' | 'showFps') {
@@ -162,40 +160,31 @@
     const offS = onSurface((s) => (sf = s));
     const offA = onA11y((s) => (a = s));
     const offL = onLayout((s) => (ly = s));
-    const close = (e: Event) => { if (!host.contains(e.target as Node)) open = false; };
     const otherPop = (e: Event) => { if ((e as CustomEvent).detail !== host) open = false; };
     const onOpenSettings = () => {
       open = true;
       window.dispatchEvent(new CustomEvent('arsenal-pop', { detail: host }));
     };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') open = false; };
-    document.addEventListener('click', close);
     window.addEventListener('arsenal-pop', otherPop);
     window.addEventListener('arsenal-settings', onOpenSettings);
     window.addEventListener('arsenal-a11y', openAtA11y);
-    document.addEventListener('keydown', esc);
     return () => {
       offT();
       offP();
       offS();
       offA();
       offL();
-      document.removeEventListener('click', close);
       window.removeEventListener('arsenal-pop', otherPop);
       window.removeEventListener('arsenal-settings', onOpenSettings);
       window.removeEventListener('arsenal-a11y', openAtA11y);
-      document.removeEventListener('keydown', esc);
     };
   });
 </script>
 
 <div class="perf-wrap" bind:this={host}>
-  <button
-    class="perf-btn"
-    class:active
-    type="button"
-    aria-haspopup="true"
-    aria-expanded={open}
+  <Popover.Root bind:open>
+  <Popover.Trigger
+    class="perf-btn{active ? ' active' : ''}"
     aria-label={p ? `Settings (${presetLabel})` : 'Settings'}
     title="Settings, themes & accessibility"
     onclick={toggle}
@@ -205,20 +194,12 @@
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
     </svg>
     {#if active}<i class="perf-dot" aria-hidden="true"></i>{/if}
-  </button>
+  </Popover.Trigger>
 
-  {#if open && p && t && a && !phone}
-    <div class="perf-pop" role="dialog" aria-modal="true" aria-label="Settings and accessibility" tabindex="-1" use:focusTrap={() => (open = false)}>
-      {@render settings(p, t, a)}
-    </div>
-  {/if}
-
-  <!-- inside .perf-wrap, so a tap in it doesn't count as a click outside the settings -->
-  <Drawer.Root bind:open={() => open && phone, (v) => { if (!v) open = false; }}>
-    <Drawer.Content label="Settings and accessibility" class="perf-sheet">
-      <Drawer.Body>{#if p && t && a}{@render settings(p, t, a)}{/if}</Drawer.Body>
-    </Drawer.Content>
-  </Drawer.Root>
+  <Popover.Content class="perf-pop" label="Settings and accessibility" align="end" gap={10}>
+    {#if p && t && a}{@render settings(p, t, a)}{/if}
+  </Popover.Content>
+  </Popover.Root>
 </div>
 
 {#snippet settings(p: PerfState, t: ThemeState, a: A11ySettings)}

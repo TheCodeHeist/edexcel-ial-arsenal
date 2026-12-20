@@ -21,6 +21,8 @@
    Two places use this: "Continue in another AI" under the last answer of a Kernel chat (worded differently when the
    answer failed), and the button next to every "Ask Kernel" button. */
 import { textPageOf } from '../papers/textUnits';
+import { openPopover, type PopoverHandle } from '../../components/ui/popover/popover';
+import { NOTCH_HTML } from '../../components/ui/dialog/native';
 import { quizWords } from './quiz';
 import type { KChat, KContext, KMsg } from './store.svelte';
 
@@ -275,14 +277,15 @@ const CHAT_PICTURE = 1500;
 
 export const LOGOS = APPS.map((a) => `<svg viewBox="${a.box}" aria-hidden="true"><path d="${a.icon}"/></svg>`).join('');
 let openGroup: HTMLElement | null = null;
+let handle: PopoverHandle | null = null;
 
 /** Copies for the button group (a .kx-else holding a .kx-else-card) and opens its card: what was copied, why, and
     the other ways to take it. Call it straight from the click, before any await, or the browser refuses the copy. */
 export function showCopyCard(group: HTMLElement, job: CopyJob) {
   const card = group.querySelector<HTMLElement>('.kx-else-card');
   if (!card) return;
-  listen();
   if (openGroup && openGroup !== group) hideCopyCard(openGroup);
+  const reopen = openGroup !== group;
   openGroup = group;
   const cx = job.context?.qp.length ? job.context : undefined;
   const name = (ext: string) => `${(cx?.title ?? 'question').replace(/[^\w.-]+/g, '_')}.${ext}`;
@@ -300,8 +303,8 @@ export function showCopyCard(group: HTMLElement, job: CopyJob) {
   const first = mode === 'picture' ? copyPicture(getPicture()) : copyText(text);
   if (mode === 'pdf') void getPdf().catch(() => {}); // made now, so Share is ready when tapped
 
-  card.innerHTML = `<div class="kx-cc-head"><span class="kx-cc-logos">${LOGOS}</span><b>${job.cover !== undefined ? 'Continue in' : 'Ask'} Claude, ChatGPT or Gemini</b>`
-    + '<button type="button" class="kx-cc-x" data-cc="close" aria-label="Close">×</button></div>'
+  card.innerHTML = NOTCH_HTML + `<div class="kx-cc-head"><span class="kx-cc-logos">${LOGOS}</span><b>${job.cover !== undefined ? 'Continue in' : 'Ask'} Claude, ChatGPT or Gemini</b>`
+    + '<button type="button" class="kx-cc-x" data-cc="close" data-popover-close aria-label="Close">×</button></div>'
     + `<p class="kx-cc-msg" role="status">${mode === 'picture' ? 'Making the picture…' : 'Copying…'}</p><div class="kx-cc-row"></div>`
     + '<textarea class="kx-cc-text" readonly rows="5" hidden aria-label="The text, to copy by hand"></textarea><p class="kx-cc-why"></p>';
   const msg = card.querySelector<HTMLElement>('.kx-cc-msg')!;
@@ -370,51 +373,27 @@ export function showCopyCard(group: HTMLElement, job: CopyJob) {
       if (cx) offer([['save', 'Save picture']]);
     }
   });
-  card.classList.add('on');
-  placeBelow(group);
+  const go = group.querySelector<HTMLElement>('.kx-else-go') ?? group;
+  // pressed again while its card is open: the card stays, with the new copy in it
+  if (reopen || !handle) handle = openPopover(card, go, { align: 'end', onDismiss: () => hideCopyCard(group) });
+  else handle.update();
 }
 
 export function hideCopyCard(group: HTMLElement, focusButton = false) {
   const card = group.querySelector<HTMLElement>('.kx-else-card');
-  if (card) { card.classList.remove('on'); card.innerHTML = ''; card.onclick = null; }
-  if (openGroup === group) openGroup = null;
-  placeBelow(group);
+  if (openGroup !== group) return;
+  const h = handle;
+  openGroup = null;
+  handle = null;
+  void h?.close().then(() => { if (card && openGroup !== group) { card.innerHTML = ''; card.onclick = null; } });
   if (focusButton) group.querySelector<HTMLElement>('.kx-else-go')?.focus();
 }
 
-/** The card is a popover: the browser draws it above the whole page, so a toolbar that scrolls sideways (Graph
-    Lab's, on a phone), a card or Kernel's panel can't cut it off. This pins it under its button, or over it near
-    the bottom of the screen, right edges lined up, kept on the screen. Call it after any change. */
+/** The card is a Popover (ui/popover/popover.ts): above the whole page, so a toolbar that scrolls sideways (Graph
+    Lab's, on a phone), a card or Kernel's panel can't cut it off. Under its button, right edges lined up, or over it
+    near the bottom of the screen; a bottom sheet on a phone. Call it after the card's content changes size. */
 export function placeBelow(group: HTMLElement) {
-  const card = group.querySelector<HTMLElement>('.kx-else-card');
-  if (!card) return;
-  const on = card.classList.contains('on');
-  if (typeof card.showPopover === 'function') { // older browsers: CSS alone shows it, in place
-    const shown = card.matches(':popover-open');
-    if (on && !shown) card.showPopover();
-    else if (!on && shown) card.hidePopover();
-  }
-  if (!on) return;
-  const r = group.getBoundingClientRect();
-  const w = document.documentElement.clientWidth;
-  // measured from the left, which every browser agrees on
-  card.style.left = `${Math.round(Math.max(8, Math.min(r.right - card.offsetWidth, w - card.offsetWidth - 8)))}px`;
-  // above the button when there is only room there: the one under a Kernel chat sits near the bottom of the screen
-  const h = card.offsetHeight, above = r.bottom + 6 + h > innerHeight - 8 && r.top - 6 - h >= 8;
-  card.style.top = `${Math.round(above ? r.top - 6 - h : r.bottom + 6)}px`;
-}
-
-/* One set of page listeners for every card: a click elsewhere or Escape closes it, and it follows its button when
-   the page scrolls. */
-let listening = false;
-function listen() {
-  if (listening) return;
-  listening = true;
-  document.addEventListener('click', (e) => { if (openGroup && !openGroup.contains(e.target as Node)) hideCopyCard(openGroup); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openGroup) hideCopyCard(openGroup, true); });
-  const follow = () => { if (openGroup) placeBelow(openGroup); };
-  addEventListener('scroll', follow, true);
-  addEventListener('resize', follow);
+  if (openGroup === group) handle?.update();
 }
 
 /* The plain-HTML buttons (the past-paper and topic pages render one per question at build time, too many for an

@@ -53,7 +53,7 @@
   }
 </script>
 
-<div class="kx-cc-head"><span class="kx-cc-logos">{@html LOGOS}</span><b>Use {paper.set ? 'these questions' : 'this paper'} in your own AI</b><button type="button" class="kx-cc-x" aria-label="Close" onclick={close}>×</button></div>
+<div class="kx-cc-head"><span class="kx-cc-logos">{@html LOGOS}</span><b>Use {paper.set ? 'these questions' : 'this paper'} in your own AI</b><button type="button" class="kx-cc-x" data-popover-close aria-label="Close" onclick={close}>×</button></div>
 
 <section>
   <h3>Study pack</h3>

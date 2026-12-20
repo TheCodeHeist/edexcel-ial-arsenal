@@ -108,10 +108,10 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 |---|---|---|
 | `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide, the search palette (CommandPalette), the booklet as a pop-up (DataBooklet; docked it waits for `sidebar`), LayoutPrompt; ContributionDialog stays an Astro `<dialog>` but is the same sheet on a phone (`dialog/native.ts`) ([page](../design-system/ui/dialog.md)) | none. cropZoom's full-screen picture viewer is left on purpose: dragging it pans the picture |
 | `alert-dialog` | planned | 7 `confirm()` calls (the browser's own box, which can't be styled) |
-| `drawer` | built: SimHeader's Modes and Tools sheets, Carbon's phone drawer (`sims/carbon/PhoneDrawer.svelte`), and the engine and notch behind `SimWorkspace`'s docked lab panels and PerfPicker's settings on a phone ([page](../design-system/ui/drawer.md)) | still to move: the phone form of every Popover |
+| `drawer` | built: SimHeader's Modes and Tools sheets, Carbon's phone drawer (`sims/carbon/PhoneDrawer.svelte`), and the engine and notch behind `SimWorkspace`'s docked lab panels and every Popover on a phone ([page](../design-system/ui/drawer.md)) | none |
 | `sheet` | planned | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
 | `sidebar` | planned | the docked windows beside the page: the booklet, Kernel docked and the question list. Today two separate systems run them (`sideWindow.svelte.ts` and `explorerDock.ts`) and switch on at different widths (1100px and 1024px) |
-| `popover` | planned | `.perf-pop`, OwnAI's and AskElsewhere's cards, PaperExplorer's `.px-panel`, InkPad's pen-size box |
+| `popover` | built: settings (PerfPicker), OwnAI's and AskElsewhere's cards (the plain-HTML one through `openPopover`), PaperExplorer's panel, InkPad's thickness box; a bottom sheet on a phone ([page](../design-system/ui/popover.md)) | none |
 | `dropdown-menu` | planned | Kernel's `.kx-menu`, InkPad's `.ip-menu` |
 | `command` | planned | the search list inside CommandPalette (which becomes Command inside a Dialog) |
 | `sonner` (shadcn/ui calls it `toast`) | planned | InkPad's and Carbon Alchemy's own toasts, the update notice `.upd` |

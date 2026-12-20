@@ -1,0 +1,40 @@
+/* Popover (design-system/ui/popover.md): a small window beside the button that opened it. popover.ts places it and,
+   on a phone, turns it into the same bottom sheet as a Drawer ([data-sheet]). Its surface comes from the --overlay-*
+   tokens, like a Dialog's; a feature only adds its own width, padding and layout through its class.
+
+   The base rules are wrapped in :where() so a feature's one class beats them without !important. */
+:where(.ui-popover){display:none;position:fixed;inset:auto;top:0;left:0;margin:0;z-index:var(--z-float);box-sizing:border-box;
+  width:max-content;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;
+  padding:12px;color:var(--ink);text-align:left;border-radius:var(--r-lg);
+  background:var(--overlay-bg);-webkit-backdrop-filter:var(--overlay-blur);backdrop-filter:var(--overlay-blur);
+  border:var(--overlay-border-w) solid var(--overlay-border);box-shadow:var(--overlay-shadow)}
+:where(.ui-popover)[data-open]{display:block}
+:where(.ui-popover):focus{outline:0}
+:where(.ui-popover)::backdrop{background:transparent}
+@supports (corner-shape: squircle){ :where(.ui-popover){corner-shape:squircle} }
+.ui-popover:not([data-sheet])[data-open]{animation:ui-pop-in .16s var(--sheet-ease)}
+@keyframes ui-pop-in{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.ui-popover[data-side="top"]:not([data-sheet])[data-open]{animation-name:ui-pop-in-up}
+@keyframes ui-pop-in-up{from{opacity:0;transform:translateY(4px) scale(.98)}}
+
+/* On a phone: the bottom sheet. Full width, the height comes from its snap points (--ui-sheet-h, sheet.ts), never
+   its content, and it hangs --ui-sheet-under below the screen so its spring never shows a gap. The notch stays at
+   the top while the content scrolls under it. */
+.ui-popover[data-sheet]{--ui-sheet-under:48px;inset:auto 0 calc(-1 * var(--ui-sheet-under)) 0;width:100%;max-width:none;
+  height:calc(var(--ui-sheet-h,var(--sheet-max-h)) + var(--ui-sheet-under));max-height:none;
+  padding:0 16px calc(var(--ui-sheet-under) + 16px + env(safe-area-inset-bottom,0px));
+  border-radius:var(--sheet-r);border-bottom:0;box-shadow:var(--sheet-shadow);will-change:transform}
+.ui-popover[data-sheet]::backdrop{background:var(--scrim);opacity:var(--ui-scrim-o,1);transition:opacity .25s}
+.ui-popover[data-sheet][data-dragging]::backdrop{transition:none}
+.ui-popover[data-sheet] > .ui-grab{display:flex;justify-content:center;position:sticky;top:0;z-index:1;margin:0 -16px 4px;
+  padding:6px 0 4px;background:inherit;border-radius:inherit}
+.ui-popover[data-sheet] [data-drag-handle]{touch-action:none;cursor:grab}
+.ui-popover[data-sheet][data-dragging]{cursor:grabbing;user-select:none;-webkit-user-select:none}
+/* no close button to see on a sheet (a tap outside, a drag down or Escape closes it); a keyboard still finds it */
+.ui-popover[data-sheet] [data-popover-close]:not(:focus-visible){position:absolute;width:1px;height:1px;min-width:0;min-height:0;
+  padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+:root[data-motion="reduced"] .ui-popover{animation:none!important}
+:root[data-motion="reduced"] .ui-popover::backdrop{transition:none}
+@media (prefers-reduced-motion: reduce){ .ui-popover{animation:none!important} }
+@media print{ .ui-popover{display:none!important} }
