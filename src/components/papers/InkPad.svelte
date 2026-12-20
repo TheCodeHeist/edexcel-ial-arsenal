@@ -22,6 +22,7 @@
      The drawing lives in `doc`, a plain object in pad units (see ink.ts); every finished change is handed to
      `onchange` as a fresh copy to be saved. The parent remounts the pad to load different ink. */
   import * as Popover from '../ui/popover';
+  import { toast } from '../ui/toast';
   import { onMount, tick } from 'svelte';
   import {
     W, INKS, HIGHLIGHTS, SHAPES, blank, bounds, cropHeights, drawPaper, drawStroke, eraseArea, inkBottom, lassoed, strokeBox, touches,
@@ -49,7 +50,6 @@
   let shapesOpen = $state(false);
   let eraserOpen = $state(false);
   let barOpen = $state(false);
-  let toast = $state('');
   let selection = $state<number[]>([]);
 
   let wrap: HTMLDivElement | undefined = $state();
@@ -314,10 +314,14 @@
     past.push(doc.strokes); doc.strokes = future.pop()!; selection = []; commit();
   }
   function moreSpace() { doc.h = Math.min(MAX_H, doc.h + GROW); sync(); redraw(); onchange({ ...doc, strokes: [...doc.strokes] }); }
+  // done straight away, with Undo on a toast (and in the pad's own history): no "are you sure?" first
   function clearAll() {
-    if (!doc.strokes.length || !confirm('Clear everything on this pad? (You can undo.)')) return;
+    if (!doc.strokes.length) return;
+    const before = doc.strokes;
     selection = [];
     change([]);
+    // put back under anything drawn since, so the Undo never rubs out new work
+    toast('Pad cleared.', { id: 'ink-clear', action: { label: 'Undo', run: () => change([...before, ...doc.strokes]) } });
   }
   function deleteSelection() {
     if (!selection.length) return;
@@ -338,13 +342,30 @@
     let strokes = doc.strokes;
     if (!on) {
       const onQ = strokes.filter((s) => { for (let i = 1; i < s.p.length; i += 3) if (s.p[i] >= overH) return false; return true; });
-      if (onQ.length && !confirm('Remove what you drew on the question? (You can undo.)')) return;
       strokes = strokes.filter((s) => !onQ.includes(s));
     }
+    const before = { strokes: doc.strokes, h: doc.h };
     past.push(doc.strokes); future = [];
-    doc.strokes = strokes.map((s) => ({ ...s, p: s.p.map((v, i) => (i % 3 === 1 ? v + dy : v)) }));
+    doc.strokes = shiftInk(strokes, dy);
     doc.over = on;
     doc.h = Math.max(on ? overH + 300 : height, doc.h + dy);
+    selection = [];
+    commit();
+    if (!on && strokes.length < before.strokes.length) {
+      const after = new Set(doc.strokes);
+      toast('Removed what you drew on the question.', { id: 'ink-over', action: { label: 'Undo', run: () => putBackOver(before, after) } });
+    }
+  }
+  const shiftInk = (strokes: Stroke[], dy: number) => strokes.map((s) => ({ ...s, p: s.p.map((v, i) => (i % 3 === 1 ? v + dy : v)) }));
+  /* The toast's Undo for turning "write on the question" off: the question and what was drawn on it come back, and
+     anything drawn since moves down with the rest of the working. */
+  function putBackOver(before: { strokes: Stroke[]; h: number }, after: Set<Stroke>) {
+    if (isOver()) return;
+    const since = doc.strokes.filter((s) => !after.has(s));
+    past.push(doc.strokes); future = [];
+    doc.strokes = [...before.strokes, ...shiftInk(since, overH)];
+    doc.over = true;
+    doc.h = Math.max(before.h, doc.h + overH);
     selection = [];
     commit();
   }
@@ -647,8 +668,8 @@
   }
   const shapeTool = $derived(SHAPES.includes(inkPrefs.tool as InkTool) ? inkPrefs.tool : 'line');
 
-  let toastTimer: ReturnType<typeof setTimeout> | undefined;
-  function say(t: string) { toast = t; clearTimeout(toastTimer); toastTimer = setTimeout(() => (toast = ''), 3500); }
+  // the pad's hints (which eraser, pen found) replace each other instead of stacking up
+  const say = (t: string) => toast(t, { id: 'ink-hint', duration: 3500 });
 
   function keys(e: KeyboardEvent) {
     const mod = e.ctrlKey || e.metaKey;
@@ -839,7 +860,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div class="ip side-{inkPrefs.bar}" class:focus class:upright={inkPrefs.bar === 'left' || inkPrefs.bar === 'right'} bind:this={wrap} tabindex="-1" onkeydown={keys} oncontextmenu={sideButton} role="group" aria-label={`Working for ${label}`}>
   <div class="ip-side">
-  <div class="ip-bar" role="toolbar" aria-label="Pen tools">
+  <div class="ip-bar" data-toast-avoid role="toolbar" aria-label="Pen tools">
     <div class="ip-group">
       {#each ['pen', 'hi'] as t (t)}
         <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === t} title={tip(t)} aria-label={NAMES[t]} aria-keyshortcuts={KEYS[t]} onclick={() => pick(t as PadTool)}>{@render icon(ICON[t])}</button>
@@ -991,7 +1012,6 @@
       </div>
     </Popover.Content>
   </Popover.Root>
-  {#if toast}<p class="ip-toast" role="status">{toast}</p>{/if}
 </div>
 
 <style>
@@ -1057,8 +1077,6 @@
   :global(:root[data-mode="dark"]) .ip-thick-erase { background: color-mix(in srgb, var(--surf) 70%, #000); }
   .ip-ring { width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; border: 1.5px solid var(--ink); opacity: .7; }
   :global(.ip-thick) output { min-width: 30px; text-align: right; font: 600 12px/1 var(--f-mono); color: var(--ink); }
-  .ip-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 7px 12px; border-radius: 16px;
-    background: var(--ink); color: var(--bg); font-size: 12.5px; width: max-content; max-width: calc(100vw - 32px); text-align: center; line-height: 1.35; pointer-events: none; z-index: 6; }
 
   /* The toolbar floats: on the page it sticks while a long pad scrolls past (clear of the site's sticky header and
      tab bar, --ip-head / --ip-foot), and it can sit on any side (inkPrefs.bar): above or below the sheet, or down

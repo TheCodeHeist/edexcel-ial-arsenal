@@ -5,6 +5,7 @@
      scheme with the student's own AI; "Mark it myself" shows the mark scheme and takes their own score; an MCQ with
      a key checks itself. Answers and marks are kept in this browser (solve.svelte.ts). */
   import { carousel } from '../../lib/ui/jumpCarousel';
+  import { toast } from '../ui/toast';
   import { onMount } from 'svelte';
   import type { PartKind } from '../../lib/papers/types';
   import type { McqWhy } from '../../lib/papers/registry';
@@ -82,9 +83,15 @@
     finally { photoBusy = false; if (picker) picker.value = ''; }
   }
   function dropPhoto(i: number) {
-    if (!confirm('Remove this photo?')) return;
+    const gone = photos[i];
     bigPhoto = -1;
     edited(id, (x) => { x.photos = (x.photos ?? []).filter((_, k) => k !== i); });
+    toast('Photo removed.', { id: 'photo-removed', action: { label: 'Undo', run: () => edited(id, (x) => {
+      const now = [...(x.photos ?? [])];
+      if (now.length >= PHOTOS_MAX) return;
+      now.splice(Math.min(i, now.length), 0, gone);
+      x.photos = now;
+    }) } });
   }
   async function turn(i: number) {
     const next = await turnPhoto(photos[i]);

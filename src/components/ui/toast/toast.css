@@ -1,0 +1,40 @@
+/* Toast (src/components/ui/toast; design-system/ui/toast.md). The region is a list fixed to the bottom middle of the
+   screen, in the top layer; each toast is a small card from the overlay tokens, so palettes, glass and the flat
+   redesign are handled in tokens.css. --ui-toast-lift (toast.ts) keeps it above the tab bar or a pen toolbar. */
+
+.ui-toaster{position:fixed;inset:auto 0 calc(14px + var(--ui-toast-lift,0px) + env(safe-area-inset-bottom,0px));
+  width:auto;height:auto;margin:0 auto;padding:0 12px;border:0;background:none;overflow:visible;color:var(--ink);font-family:var(--f-body);
+  display:none;flex-direction:column;align-items:center;gap:8px;list-style:none;pointer-events:none}
+.ui-toaster:popover-open{display:flex}
+/* the labs keep their controls along the bottom (play bars, docked panels): there, toasts come from the top */
+:root:has(body.sim) .ui-toaster{inset:max(14px,env(safe-area-inset-top,0px)) 0 auto;flex-direction:column-reverse}
+
+.ui-toast{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:max-content;max-width:min(440px,100%);
+  min-height:44px;padding:8px 8px 8px 16px;border-radius:var(--r-lg);pointer-events:auto;touch-action:pan-y;
+  background:var(--overlay-bg);-webkit-backdrop-filter:var(--overlay-blur);backdrop-filter:var(--overlay-blur);
+  border:var(--overlay-border-w) solid var(--overlay-border);box-shadow:var(--overlay-shadow);
+  animation:ui-toast-in .32s var(--spring)}
+@supports (corner-shape: squircle){ .ui-toast{corner-shape:squircle} }
+/* no buttons: even padding all round */
+.ui-toast:not(:has(.ui-toast-actions)){padding-right:16px}
+.ui-toast-actions{flex:none;display:flex;gap:6px}
+.ui-toast-text{margin:0;font-size:13.5px;line-height:1.4;font-weight:550}
+.ui-toast[data-tone="bad"] .ui-toast-text{color:var(--bad)}
+.ui-toast[data-tone="good"] .ui-toast-text{color:var(--good)}
+.ui-toast-action{flex:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--rim);
+  background:var(--raised);color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .2s}
+.ui-toast-cancel{flex:none;min-height:32px;padding:0 10px;border-radius:999px;border:0;background:none;color:var(--muted);
+  font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.ui-toast-action:hover{border-color:var(--accent)}
+.ui-toast-cancel:hover{color:var(--ink)}
+.ui-toast :is(.ui-toast-action,.ui-toast-cancel):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:root:is([data-surface="phone"],[data-surface="tablet"]) .ui-toast :is(.ui-toast-action,.ui-toast-cancel){min-height:38px}
+/* a long note on a phone: the words take the full width, the buttons go under them on the right */
+:root[data-surface="phone"] .ui-toast{flex-wrap:wrap;width:100%;padding:10px 10px 10px 14px}
+:root[data-surface="phone"] .ui-toast-text{flex:1 1 180px}
+:root[data-surface="phone"] .ui-toast-actions{margin-left:auto}
+
+@keyframes ui-toast-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+:root[data-motion="reduced"] .ui-toast{animation:none}
+@media (prefers-reduced-motion: reduce){ .ui-toast{animation:none} }
+@media print{ .ui-toaster{display:none!important} }

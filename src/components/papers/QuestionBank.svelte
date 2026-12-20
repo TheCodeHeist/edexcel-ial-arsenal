@@ -4,6 +4,7 @@
      results come a page at a time, and the crops are fetched only for the page shown, from each unit's mock pool.
      The link holds the query, so a search can be shared or bookmarked. */
   import { onMount, tick } from 'svelte';
+  import { ask } from '../ui/alert-dialog';
   import Seg from '../ui/Seg.svelte';
   import OwnAI from '../kernel/OwnAI.svelte';
   import type { OwnPaper, PackItem } from '../../lib/kernel/ownAi';
@@ -409,7 +410,11 @@
     if (pdfBusy || !bank) return;
     const list = pdfScope === 'page' ? hits.slice((page - 1) * per, page * per) : hits.slice(0, PDF_MAX);
     if (pdfScope === 'all' && list.length > 60
-        && !confirm(`That's ${list.length} ${ranMode === 'parts' ? 'parts' : 'questions'}${hits.length > PDF_MAX ? ` (the first ${PDF_MAX} of ${hits.length})` : ''}: the PDF may take a minute or two and be large. Make it?`)) return;
+        && !(await ask({
+          title: 'Make a big PDF?',
+          description: `That's ${list.length} ${ranMode === 'parts' ? 'parts' : 'questions'}${hits.length > PDF_MAX ? ` (the first ${PDF_MAX} of ${hits.length})` : ''}. The PDF may take a minute or two, and the file will be large.`,
+          confirm: 'Make the PDF',
+        }))) return;
     const label = which === 'paper' ? 'Making the questions…' : 'Making the mark scheme…';
     pdfBusy = `${label} loading`;
     try {

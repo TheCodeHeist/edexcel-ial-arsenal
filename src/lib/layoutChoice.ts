@@ -87,18 +87,19 @@ export function mapHrefToLayout(href: string, target: LayoutChoice): string {
   }
 }
 
-export function setLayout(next: LayoutChoice, opts: { navigate?: boolean } = {}): boolean {
+/** Saves the choice and, unless navigate is false, moves to the same page in that design. Resolves false if it
+    couldn't be saved or the student backed out (a mock in progress asks first: the reload clears its self-marks). */
+export async function setLayout(next: LayoutChoice, opts: { navigate?: boolean } = {}): Promise<boolean> {
   const willNavigate =
     opts.navigate !== false && typeof window !== 'undefined' ? mapPathToLayout(location.pathname, next) : null;
-  if (
-    willNavigate &&
-    typeof document !== 'undefined' &&
-    document.querySelector('.mock-bar') &&
-    !window.confirm(
-      'Switching site design will reload this page and clear the marks you gave yourself on this mock (your timer and written answers stay saved). Switch anyway?',
-    )
-  ) {
-    return false;
+  if (willNavigate && typeof document !== 'undefined' && document.querySelector('.mock-bar')) {
+    const { ask } = await import('../components/ui/alert-dialog');
+    const go = await ask({
+      title: 'Switch design now?',
+      description: 'This page will reload, and the marks you gave yourself on this mock will be cleared. Your timer and written answers stay saved.',
+      confirm: 'Switch design', cancel: 'Stay here', tone: 'danger',
+    });
+    if (!go) return false;
   }
 
   store.set(KEY, next);
