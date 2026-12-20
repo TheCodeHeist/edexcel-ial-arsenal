@@ -73,6 +73,22 @@ start a drag. On Android a tiny vibration marks each change of snap point.
 - It hangs 48px (`--ui-sheet-under`) below the screen's edge, out of sight, so the spring and the rubber band never
   show a gap under it. The home bar's safe area is padded for.
 
+## Docked panels (not a dialog)
+
+A Drawer is modal: the page behind is dimmed and can't be used until it closes. The labs' phone panels can't work
+like that, because the student moves a slider and watches the stage change at the same time. So `SimWorkspace`
+keeps its panels docked: the stage stays live above them and shrinks to make room. It still moves like every other
+sheet, because it uses the same parts:
+
+- `<Drawer.Notch engine={() => engine} steps />` draws the same notch (tap and arrow keys included).
+- `new Drawer.SheetMotion(surface, config)` is the same engine. The `surface` says what a position means on
+  screen. A Drawer's sheet slides (a transform). SimWorkspace's panel resizes (`--app-sheet-h`, registered with
+  `@property` so it can be animated), so the stage above follows it. It rests at a third, half and 70% of the
+  screen.
+
+Anything else that has to stay docked over a live page should do the same: build a `SheetSurface`, and don't
+write drag code of its own.
+
 ## Props
 
 Everything a Dialog's `Content` takes (except `align`, and `kind`, which is always `drawer`), plus:

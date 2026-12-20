@@ -1,23 +1,28 @@
 <script lang="ts">
-  /* Native 100dvh Phone App Workspace controller.
-     Active ONLY on data-surface="phone" (never desktop or tablet) for standard simulation layouts.
-     Stage fills 100% of the workspace cleanly by default; tapping a bottom tab (Controls, Learn,
-     Parts, Inspector, Stock, Notebook, Equations) raises an elevated, rounded-top, draggable
-     native bottom sheet with a tactile grabber and dismiss button — zero arrow toggle, zero
-     fused panels, zero DOM reparenting. */
-  import { onMount } from 'svelte';
+  /* The labs' phone workspace. Only on data-surface="phone", for the standard lab layouts.
+     The stage fills the screen; a tab at the bottom (Controls, Learn, Parts, Inspector, Stock, Notebook, Equations)
+     raises that panel from the bottom, and the stage shrinks to stay in view above it, still live. The panels are
+     the lab's own: CSS shows the chosen one (data-app-deck), nothing is moved in the DOM.
+     It is not a Dialog: the stage must stay usable while a panel is up. But it moves like every other sheet on the
+     site: the same notch, the same engine (ui/drawer: snap points at a third, half and 70% of the screen, drag,
+     flick, rubber band, a spring on the way up). Here the engine resizes the panel instead of sliding it, through
+     --app-sheet-h (registered in app-shell.css so it can be animated). */
+  import { onMount, tick } from 'svelte';
+  import * as Drawer from './drawer';
 
   type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'stock' | 'notebook';
   type PaneIcon = 'stage' | 'sliders' | 'book' | 'grid' | 'flask';
   interface Pane { id: PaneId; label: string; icon: PaneIcon; defaultH: number }
+  const SNAPS = [0.34, 0.5, 0.7] as const;
 
   let active = $state(false);
   let stageLabel = $state('Stage');
   let stageIcon = $state<PaneIcon>('stage');
   let panes = $state<Pane[]>([]);
   let openPane = $state<PaneId | null>(null);
-  let sheetH = $state(48); // percentage of workspace height (28..80)
-  let dragging = $state(false);
+  let snap = $state(1);
+  let cap = $state<HTMLElement>();
+  let engine: Drawer.SheetMotion | null = null;
 
   const activePane = $derived(openPane ? panes.find((p) => p.id === openPane) ?? null : null);
 
@@ -33,7 +38,7 @@
     if (active && panes.length > 0) {
       r.setAttribute('data-app-workspace', '1');
       r.setAttribute('data-app-deck', openPane ?? 'stage');
-      r.style.setProperty('--app-sheet-h', openPane ? `${sheetH}dvh` : '0px');
+      if (!openPane) r.style.setProperty('--app-sheet-h', '0px');
     } else {
       r.removeAttribute('data-app-workspace');
       r.removeAttribute('data-app-deck');
@@ -41,60 +46,61 @@
     }
   }
 
-  function showStage() {
-    if (openPane === null) return;
+  /* The engine's view of the panel: y is how far below its tallest snap point it is, and the panel's height
+     (--app-sheet-h) is what changes. */
+  function surface(el: HTMLElement): Drawer.SheetSurface {
+    const r = document.documentElement;
+    let top = 0;
+    const h = (y: number) => `${Math.max(0, Math.round(top - y))}px`;
+    return {
+      root: el,
+      target: r,
+      measure(px) {
+        const pts = px ?? [0];
+        top = Math.max(...pts);
+        return { offsets: pts.map((p) => top - p), closed: top };
+      },
+      place: (y) => r.style.setProperty('--app-sheet-h', h(y)),
+      frame: (y) => ({ '--app-sheet-h': h(y) }),
+      held(on) { if (on) el.dataset.dragging = ''; else delete el.dataset.dragging; },
+      settled: () => fireResize(),
+    };
+  }
+
+  function stopEngine() {
+    engine?.destroy();
+    engine = null;
+  }
+
+  function closed() {
+    stopEngine();
     openPane = null;
     applyAttrs();
     fireResize();
   }
 
-  function togglePane(p: Pane) {
-    if (openPane === p.id) {
-      openPane = null;
-    } else {
-      openPane = p.id;
-      sheetH = p.defaultH;
-    }
+  function showStage() {
+    if (openPane === null) return;
+    if (engine) void engine.exit().then(closed);
+    else closed();
+  }
+
+  async function togglePane(p: Pane) {
+    if (openPane === p.id) { showStage(); return; }
+    const wasOpen = openPane !== null;
+    openPane = p.id;
     applyAttrs();
-    fireResize();
-  }
-
-  /* Tactile drag-to-resize on the sheet grabber cap */
-  let dragStartY = 0;
-  let dragStartH = 48;
-
-  function onCapDown(e: PointerEvent) {
-    if ((e.target as HTMLElement).closest('button')) return;
-    dragging = true;
-    dragStartY = e.clientY;
-    dragStartH = sheetH;
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-  }
-
-  function onCapMove(e: PointerEvent) {
-    if (!dragging) return;
-    const dy = dragStartY - e.clientY;
-    const vh = window.innerHeight || 844;
-    const next = Math.max(16, Math.min(76, dragStartH + (dy / vh) * 100));
-    sheetH = Math.round(next);
-    document.documentElement.style.setProperty('--app-sheet-h', `${sheetH}dvh`);
-  }
-
-  function onCapUp(e: PointerEvent) {
-    if (!dragging) return;
-    dragging = false;
-    try { (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId); } catch {}
-    if (sheetH < 24) {
-      openPane = null;
-    } else if (sheetH < 38) {
-      sheetH = 34;
-    } else if (sheetH < 60) {
-      sheetH = 48;
-    } else {
-      sheetH = 70;
-    }
-    applyAttrs();
-    fireResize();
+    if (wasOpen) { fireResize(); return; }   // switching panels keeps the height it was at
+    snap = p.defaultH >= 60 ? 2 : 1;
+    await tick();
+    if (!cap) return;
+    stopEngine();
+    engine = new Drawer.SheetMotion(surface(cap), () => ({
+      snapPoints: SNAPS, snap, dismissible: true, closeThreshold: 0.3,
+      onSnap: (i) => { snap = i; },
+      onDismiss: closed,
+    }));
+    engine.enter();
   }
 
   onMount(() => {
@@ -127,6 +133,7 @@
           active = false;
           panes = [];
           openPane = null;
+          stopEngine();
           applyAttrs();
         }
         return;
@@ -139,6 +146,7 @@
           active = false;
           panes = [];
           openPane = null;
+          stopEngine();
           applyAttrs();
         }
         return;
@@ -153,6 +161,7 @@
           active = false;
           panes = [];
           openPane = null;
+          stopEngine();
           applyAttrs();
         }
         return;
@@ -192,6 +201,7 @@
           active = false;
           panes = [];
           openPane = null;
+          stopEngine();
           applyAttrs();
         }
         return;
@@ -207,6 +217,7 @@
       active = true;
       if (openPane && !next.some((p) => p.id === openPane)) {
         openPane = null;
+        stopEngine();
       }
       applyAttrs();
       if (changed) fireResize();
@@ -240,24 +251,17 @@
       r.style.removeProperty('--app-top-h');
       r.style.removeProperty('--app-layout-top');
       r.style.removeProperty('--app-sheet-h');
+      stopEngine();
     };
   });
 </script>
 
 {#if active && panes.length > 0}
   {#if activePane}
-    <!-- Elevated, draggable top cap for the open native bottom sheet -->
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div
-      class="app-deck-cap"
-      class:dragging
-      onpointerdown={onCapDown}
-      onpointermove={onCapMove}
-      onpointerup={onCapUp}
-      onpointercancel={onCapUp}
-    >
-      <div class="app-deck-grab" aria-hidden="true"><i></i></div>
-      <div class="app-deck-cap-row">
+    <!-- the panel's top edge: drag it by the notch or the title row; tap the notch to step between heights -->
+    <div bind:this={cap} class="app-deck-cap">
+      <Drawer.Notch engine={() => engine} steps label={`Make ${activePane.label} taller or shorter (arrow keys)`} />
+      <div class="app-deck-cap-row" data-drag-handle>
         <b>{activePane.label}</b>
         <button type="button" class="app-deck-close" aria-label={`Close ${activePane.label}`} onclick={showStage}>✕</button>
       </div>

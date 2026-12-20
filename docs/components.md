@@ -108,7 +108,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 |---|---|---|
 | `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide ([page](../design-system/ui/dialog.md)) | still to move: `.modal-bg`/`.modal-box` in CommandPalette, LayoutPrompt, DataBooklet; ContributionDialog's and cropZoom's own `<dialog>` |
 | `alert-dialog` | planned | 7 `confirm()` calls (the browser's own box, which can't be styled) |
-| `drawer` | built: SimHeader's Modes and Tools sheets ([page](../design-system/ui/drawer.md)) | still to move: `BottomDrawer` (Carbon lab), `SimWorkspace` (every lab's phone panes, with its own drag code), PerfPicker's phone sheet, the phone form of every Dialog and Popover |
+| `drawer` | built: SimHeader's Modes and Tools sheets, Carbon's phone drawer (`sims/carbon/PhoneDrawer.svelte`), and the engine and notch behind `SimWorkspace`'s docked lab panels ([page](../design-system/ui/drawer.md)) | still to move: PerfPicker's phone sheet, and the phone form of every Popover |
 | `sheet` | planned | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
 | `sidebar` | planned | the docked windows beside the page: the booklet, Kernel docked and the question list. Today two separate systems run them (`sideWindow.svelte.ts` and `explorerDock.ts`) and switch on at different widths (1100px and 1024px) |
 | `popover` | planned | `.perf-pop`, OwnAI's and AskElsewhere's cards, PaperExplorer's `.px-panel`, InkPad's pen-size box |

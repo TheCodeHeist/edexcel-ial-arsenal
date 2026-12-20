@@ -7,7 +7,7 @@
 .fchip.t-addn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
 .fchip.t-elim[aria-pressed="true"]{background:var(--amph);border-color:var(--amph)}
 .fchip.t-acid[aria-pressed="true"]{background:var(--acidbase);border-color:var(--acidbase)}
-.sheet .inv-tools{padding:0 14px 8px}
+.cb-drawer .inv-tools{padding:0 14px 8px}
 /* content people may copy stays selectable (design book §8) */
 .r-cond,.r-name,.r-from,.pcard .pc-n,.pcard dd,.pc-routes,.rxc-top .e-r,.tcx h4,.tcx p,.tech h4,.tech p,.tech li,.steps li,.route .rt,.sol li,.verdict2,.vtoast,
 .cx-head p,.tcard .tn,.tcard .tc,.sample .clue,.entry .e-r,.tt figcaption{-webkit-user-select:text;user-select:text}
@@ -446,13 +446,13 @@
 .vcap .cap-m{display:none}
 .docked .vcap .cap-d{display:none} .docked .vcap .cap-m{display:inline}
 .docked body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-.sheet .inv-tools{padding:0 14px 8px}
-.sheet .inv-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-flow:row;grid-template-rows:none;max-height:none;overflow:visible;padding:2px 14px 12px}
-.sheet .inv-foot{padding:0 14px 8px}
-.sheet .rack2{padding:0 14px 6px}
-.sheet .syn-items{padding:0 14px}
-.sheet .mini-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
-.sheet .cc .mv{height:54px} .sheet .cc .mv .molsvg{max-height:52px}
+.cb-drawer .inv-tools{padding:0 14px 8px}
+.cb-drawer .inv-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-flow:row;grid-template-rows:none;max-height:none;overflow:visible;padding:2px 14px 12px}
+.cb-drawer .inv-foot{padding:0 14px 8px}
+.cb-drawer .rack2{padding:0 14px 6px}
+.cb-drawer .syn-items{padding:0 14px}
+.cb-drawer .mini-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.cb-drawer .cc .mv{height:54px} .cb-drawer .cc .mv .molsvg{max-height:52px}
 
 /* ---------- selection: chrome is inert, chemistry is copyable ---------- */
 ::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}

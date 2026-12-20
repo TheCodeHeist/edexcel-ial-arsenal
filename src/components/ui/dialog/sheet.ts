@@ -1,17 +1,18 @@
-/* How a bottom sheet moves: every Drawer, and every Dialog on a phone (design-system/ui/drawer.md). One engine,
-   so all of them feel the same.
+/* How a bottom sheet moves: every Drawer, every Dialog on a phone, and the labs' docked phone panels
+   (SimWorkspace). One engine, so all of them feel the same (design-system/ui/drawer.md).
 
    - Snap points: the heights the sheet rests at, as a share of the screen (0.4) or in pixels ('320px'), lowest
      first. With none, the sheet rests at its content's height.
-   - Drag it by the notch or the header. Let go and it goes where the drag was heading, not only where the finger
-     stopped: a flick moves it on a snap point, or closes it. Past 30% of the way down from the lowest point, it
-     closes.
+   - Drag it by the notch or the header (anything marked data-drag-handle). Let go and it goes where the drag was
+     heading, not only where the finger stopped: a flick moves it on a snap point, or closes it. Past 30% of the
+     way down from the lowest point, it closes.
    - Pulled above its highest point it gives a little and springs back (rubber band). It opens with a soft spring
-     and slides away fast when closed. The backdrop fades with it, and the notch lights up while it's held.
+     and slides away fast when closed. The notch lights up while it's held.
    - Under reduced motion it moves without animating.
 
-   The sheet hangs UNDER (48px, --ui-sheet-under in dialog.css) below the screen's edge, out of sight, so the
-   spring and the rubber band never show a gap under it. */
+   The engine only works in one number, y: how far below its highest point the sheet is (0 = fully up). A
+   SheetSurface turns y into something on screen. A Dialog's sheet slides (a transform, and the backdrop fades with
+   it); the lab workspace resizes (its panel's height, so the stage above stays in view). */
 
 export type SnapPoint = number | `${number}px`;
 
@@ -27,92 +28,134 @@ export interface SheetConfig {
   onDismiss: () => void;
 }
 
+export interface SheetSurface {
+  /** drags start on [data-drag-handle] inside this element */
+  root: HTMLElement;
+  /** the resting positions (y for each snap point, lowest first) and the y at which it is out of sight */
+  measure(snapPx: number[] | null): { offsets: number[]; closed: number };
+  /** puts the sheet at y now */
+  place(y: number): void;
+  /** the element to animate and the keyframe that puts it at y */
+  target: Element;
+  frame(y: number): Keyframe;
+  /** marks the drag (the notch lights up, transitions pause) */
+  held(on: boolean): void;
+  /** called when the sheet comes to rest somewhere new (after an animation, or straight away under reduced motion) */
+  settled?(y: number): void;
+  destroy?(): void;
+}
+
 const reduced = () =>
   document.documentElement.dataset.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const OPEN_EASE = 'cubic-bezier(.32,1.28,.5,1)';   // a small overshoot: the sheet lands, it doesn't stop dead
 const SETTLE_EASE = 'cubic-bezier(.2,.85,.25,1)';  // --sheet-ease
 const AWAY_EASE = 'cubic-bezier(.4,0,.8,.4)';
 const rubber = (over: number) => 36 * (1 - Math.exp(-over / 90));
+const screenH = () => window.visualViewport?.height ?? innerHeight;
+
+/** Snap points in pixels, or null when there are none. */
+export function snapPixels(points: readonly SnapPoint[] | undefined): number[] | null {
+  if (!points?.length) return null;
+  const vh = screenH();
+  return points.map((p) => (typeof p === 'number' ? p * vh : parseFloat(p)));
+}
+
+/** The surface of a Dialog's or Drawer's sheet: it slides, and the backdrop fades out below the lowest snap point. */
+export function dialogSurface(dlg: HTMLDialogElement, box: HTMLElement): SheetSurface {
+  let low = 0, closed = 0;
+  return {
+    root: box,
+    target: box,
+    measure(px) {
+      const under = parseFloat(getComputedStyle(box).getPropertyValue('--ui-sheet-under')) || 0;
+      let offsets = [0];
+      if (px) {
+        const top = Math.min(Math.max(...px), screenH() * 0.96);
+        box.style.setProperty('--ui-sheet-h', `${Math.round(top)}px`);
+        const visible = box.offsetHeight - under;
+        offsets = px.map((h) => Math.max(0, visible - Math.min(h, visible)));
+      } else {
+        box.style.removeProperty('--ui-sheet-h');
+      }
+      low = offsets[0];
+      closed = box.offsetHeight;
+      return { offsets, closed };
+    },
+    place(y) {
+      box.style.transform = `translateY(${y}px)`;
+      const o = y <= low ? 1 : Math.max(0, 1 - (y - low) / ((closed - low) || 1));
+      dlg.style.setProperty('--ui-scrim-o', o.toFixed(3));
+    },
+    frame: (y) => ({ transform: `translateY(${y}px)` }),
+    held(on) {
+      for (const n of [box, dlg]) { if (on) n.dataset.dragging = ''; else delete n.dataset.dragging; }
+    },
+    destroy() {
+      box.style.removeProperty('transform');
+      box.style.removeProperty('--ui-sheet-h');
+      dlg.style.removeProperty('--ui-scrim-o');
+    },
+  };
+}
 
 export class SheetMotion {
-  private y = 0;                 // the sheet's current translateY in px (0 = fully up)
+  private y = 0;
   private offsets: number[] = [0];
-  private under = 0;
+  private closedAt = 0;
   private drag: { id: number; startY: number; from: number; moving: boolean; samples: [number, number][] } | null = null;
   private dragged = false;
   private anim: Animation | null = null;
   private readonly off: (() => void)[] = [];
 
-  constructor(private dlg: HTMLDialogElement, private box: HTMLElement, private cfg: () => SheetConfig) {
-    const on = <K extends keyof WindowEventMap>(t: EventTarget, k: K | string, f: (e: never) => void, o?: AddEventListenerOptions) => {
+  constructor(private s: SheetSurface, private cfg: () => SheetConfig) {
+    const on = (t: EventTarget, k: string, f: (e: never) => void, o?: AddEventListenerOptions) => {
       t.addEventListener(k, f as EventListener, o);
       this.off.push(() => t.removeEventListener(k, f as EventListener, o));
     };
-    on(box, 'pointerdown', (e: PointerEvent) => this.down(e));
+    on(s.root, 'pointerdown', (e: PointerEvent) => this.down(e));
     on(window, 'pointermove', (e: PointerEvent) => this.move(e));
     on(window, 'pointerup', (e: PointerEvent) => this.up(e));
     on(window, 'pointercancel', (e: PointerEvent) => this.up(e));
-    on(window, 'resize', () => { this.measure(); this.set(this.offsets[this.index()] ?? 0); });
+    on(window, 'resize', () => { if (!this.drag) { this.measure(); this.set(this.offsets[this.index()] ?? 0); } });
     // a tap that ended a drag on the notch must not also count as a tap on it
-    on(box, 'click', (e: MouseEvent) => { if (this.dragged) { e.stopPropagation(); e.preventDefault(); this.dragged = false; } }, { capture: true });
+    on(s.root, 'click', (e: MouseEvent) => { if (this.dragged) { e.stopPropagation(); e.preventDefault(); this.dragged = false; } }, { capture: true });
   }
 
   private index() {
-    const n = this.offsets.length;
-    return Math.min(Math.max(this.cfg().snap, 0), n - 1);
+    return Math.min(Math.max(this.cfg().snap, 0), this.offsets.length - 1);
   }
 
-  /** Works out the resting positions from the snap points, the screen and the sheet's own height. */
+  /** Works out the resting positions again (the snap points, the screen or the content changed). */
   measure() {
-    const { snapPoints } = this.cfg();
-    this.under = parseFloat(getComputedStyle(this.box).getPropertyValue('--ui-sheet-under')) || 0;
-    const vh = window.visualViewport?.height ?? innerHeight;
-    if (snapPoints?.length) {
-      const px = snapPoints.map((p) => (typeof p === 'number' ? p * vh : parseFloat(p)));
-      const top = Math.min(Math.max(...px), vh * 0.96);
-      this.box.style.setProperty('--ui-sheet-h', `${Math.round(top)}px`);
-      const visible = this.box.offsetHeight - this.under;
-      this.offsets = px.map((h) => Math.max(0, visible - Math.min(h, visible)));
-    } else {
-      this.box.style.removeProperty('--ui-sheet-h');
-      this.offsets = [0];
-    }
+    const m = this.s.measure(snapPixels(this.cfg().snapPoints));
+    this.offsets = m.offsets;
+    this.closedAt = m.closed;
   }
-
-  private get closed() { return this.box.offsetHeight; }
 
   private set(y: number) {
     this.y = y;
-    this.box.style.transform = `translateY(${y}px)`;
-    // the backdrop is fully there at the lowest snap point or higher, and fades out below it
-    const low = this.offsets[0], range = this.closed - low;
-    const o = y <= low ? 1 : Math.max(0, 1 - (y - low) / (range || 1));
-    this.dlg.style.setProperty('--ui-scrim-o', o.toFixed(3));
+    this.s.place(y);
   }
 
   private animateTo(y: number, ms: number, easing: string): Promise<void> {
     this.anim?.cancel();
     const from = this.y;
     this.set(y);
-    if (reduced() || ms === 0 || Math.abs(from - y) < 1) return Promise.resolve();
-    this.anim = this.box.animate([{ transform: `translateY(${from}px)` }, { transform: `translateY(${y}px)` }], { duration: ms, easing });
-    return this.anim.finished.then(() => undefined, () => undefined);
+    if (reduced() || ms === 0 || Math.abs(from - y) < 1) { this.s.settled?.(y); return Promise.resolve(); }
+    this.anim = this.s.target.animate([this.s.frame(from), this.s.frame(y)], { duration: ms, easing });
+    return this.anim.finished.then(() => { this.s.settled?.(y); }, () => undefined);
   }
 
-  /** Slides the sheet up from below the screen to its snap point. */
+  /** Brings the sheet up from out of sight to its snap point. */
   enter() {
     this.measure();
-    this.set(this.closed);
-    this.dlg.style.setProperty('--ui-scrim-o', '0');
-    requestAnimationFrame(() => {
-      this.dlg.style.removeProperty('--ui-scrim-o');
-      void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE);
-    });
+    this.set(this.closedAt);
+    requestAnimationFrame(() => { void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE); });
   }
 
-  /** Slides the sheet away; the promise ends when it's out of sight. */
+  /** Sends the sheet out of sight; the promise ends when it's gone. */
   exit(): Promise<void> {
-    return this.animateTo(this.closed, 220, AWAY_EASE);
+    return this.animateTo(this.closedAt, 220, AWAY_EASE);
   }
 
   /** Moves to a snap point (the notch's tap and arrow keys use this). */
@@ -127,7 +170,14 @@ export class SheetMotion {
     if (this.offsets.length > 1) this.goTo((this.index() + 1) % this.offsets.length);
   }
 
-  get snapCount() { return this.offsets.length; }
+  /** Arrow Up/Down, Home and End on the notch move between snap points. */
+  keys(e: KeyboardEvent) {
+    const i = this.index(), n = this.offsets.length;
+    const to = e.key === 'ArrowUp' ? i + 1 : e.key === 'ArrowDown' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+    if (to === null) return;
+    e.preventDefault();
+    this.goTo(to);
+  }
 
   private down(e: PointerEvent) {
     if (e.button > 0) return;
@@ -142,7 +192,7 @@ export class SheetMotion {
     const d = this.drag;
     if (!d || e.pointerId !== d.id) return;
     const dy = e.clientY - d.startY;
-    if (!d.moving && Math.abs(dy) > 4) { d.moving = true; this.box.dataset.dragging = ''; this.dlg.dataset.dragging = ''; }
+    if (!d.moving && Math.abs(dy) > 4) { d.moving = true; this.s.held(true); }
     if (!d.moving) return;
     d.samples.push([e.timeStamp, e.clientY]);
     if (d.samples.length > 6) d.samples.shift();
@@ -150,15 +200,14 @@ export class SheetMotion {
     const top = this.offsets[this.offsets.length - 1];
     if (y < top) y = top - rubber(top - y);
     if (!this.cfg().dismissible && y > this.offsets[0]) y = this.offsets[0] + rubber(y - this.offsets[0]);
-    this.set(y);
+    this.set(Math.min(y, this.closedAt));
   }
 
   private up(e: PointerEvent) {
     const d = this.drag;
     if (!d || e.pointerId !== d.id) return;
     this.drag = null;
-    delete this.box.dataset.dragging;
-    delete this.dlg.dataset.dragging;
+    this.s.held(false);
     if (!d.moving) return;
     this.dragged = true;
     setTimeout(() => { this.dragged = false; }, 0);
@@ -170,7 +219,7 @@ export class SheetMotion {
     const { dismissible, closeThreshold } = this.cfg();
     const low = this.offsets[0];
 
-    if (dismissible && (aim > low + (this.closed - low) * closeThreshold || (v > 0.9 && this.y > low))) {
+    if (dismissible && (aim > low + (this.closedAt - low) * closeThreshold || (v > 0.9 && this.y > low))) {
       void this.exit().then(() => this.cfg().onDismiss());
       return;
     }
@@ -182,12 +231,13 @@ export class SheetMotion {
     this.goTo(best);
   }
 
+  get snapCount() { return this.offsets.length; }
+
   destroy() {
     this.anim?.cancel();
     this.off.forEach((f) => f());
-    this.box.style.removeProperty('transform');
-    this.box.style.removeProperty('--ui-sheet-h');
-    this.dlg.style.removeProperty('--ui-scrim-o');
+    this.s.held(false);
+    this.s.destroy?.();
   }
 }
 

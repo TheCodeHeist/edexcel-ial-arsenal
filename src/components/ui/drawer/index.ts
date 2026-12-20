@@ -3,3 +3,7 @@
    import * as Drawer from '../ui/drawer'; then <Drawer.Root>, <Drawer.Content>, <Drawer.Header> … */
 export { Root, Trigger, Header, Title, Description, Body, Footer, Close } from '../dialog';
 export { default as Content } from './Content.svelte';
+/* For a docked panel that is not a dialog (the labs' phone panels in SimWorkspace): the same notch and the same
+   engine, driving a surface of its own. */
+export { default as Notch } from '../dialog/Notch.svelte';
+export { SheetMotion, type SheetSurface, type SheetConfig, type SnapPoint } from '../dialog/sheet';

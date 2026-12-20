@@ -69,7 +69,7 @@ html.ui-locked{overflow:hidden}
   transition:width .3s var(--spring),height .3s var(--spring),background-color .2s}
 button.ui-notch:hover i{background:color-mix(in srgb,var(--ink) 40%,transparent)}
 button.ui-notch:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.ui-dialog-box[data-dragging] .ui-notch i{width:calc(var(--grab-w) * 1.35);height:calc(var(--grab-h) + 1px);background:var(--accent)}
+[data-dragging] .ui-notch i{width:calc(var(--grab-w) * 1.35);height:calc(var(--grab-h) + 1px);background:var(--accent)}
 .ui-dialog-box[data-dragging]{cursor:grabbing;user-select:none;-webkit-user-select:none}
 :root[data-surface="phone"] .ui-dialog [data-drag-handle],.ui-dialog[data-kind="drawer"] [data-drag-handle]{touch-action:none;cursor:grab}
 :root[data-surface="phone"] .ui-dialog-header,.ui-dialog[data-kind="drawer"] .ui-dialog-header{padding-top:6px}

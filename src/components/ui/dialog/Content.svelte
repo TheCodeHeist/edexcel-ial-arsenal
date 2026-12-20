@@ -10,7 +10,8 @@
      Size and alignment are props; the look comes from the overlay tokens in tokens.css (dialog.css). */
   import { tick, type Snippet } from 'svelte';
   import { useDialog, lockScroll, sheetForm } from './context.svelte';
-  import { SheetMotion, type SnapPoint } from './sheet';
+  import Notch from './Notch.svelte';
+  import { SheetMotion, dialogSurface, type SnapPoint } from './sheet';
   import type { HTMLDialogAttributes } from 'svelte/elements';
 
   let {
@@ -90,7 +91,7 @@
       dlg.style.removeProperty('--ui-scrim-o');
       dlg.showModal();
       unlock = lockScroll();
-      if (sheet) engine = new SheetMotion(dlg, b, config);
+      if (sheet) engine = new SheetMotion(dialogSurface(dlg, b), config);
       void tick().then(() => { focusFirst(b); engine?.enter(); });
     } else if (dlg.open && !closing) {
       closing = true;
@@ -116,14 +117,6 @@
     ctx.open = false;
   }
 
-  function notchKeys(e: KeyboardEvent) {
-    if (!engine) return;
-    const n = engine.snapCount;
-    const to = e.key === 'ArrowUp' ? snap + 1 : e.key === 'ArrowDown' ? snap - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
-    if (to === null) return;
-    e.preventDefault();
-    engine.goTo(to);
-  }
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
@@ -136,14 +129,7 @@
   onpointerdown={(e) => { downOnBackdrop = e.target === el; }}
   onclick={(e) => { if (downOnBackdrop && e.target === el && dismissible) ctx.open = false; downOnBackdrop = false; }}>
   <div bind:this={box} class="ui-dialog-box {cls}" tabindex="-1" data-snaps={snapPoints?.length ? '' : undefined}>
-    <div class="ui-grab" data-drag-handle>
-      {#if multi}
-        <button type="button" class="ui-notch" aria-label="Make this panel taller or shorter (arrow keys)"
-          onclick={() => engine?.cycle()} onkeydown={notchKeys}><i></i></button>
-      {:else}
-        <span class="ui-notch" aria-hidden="true"><i></i></span>
-      {/if}
-    </div>
+    <Notch engine={() => engine} steps={multi} />
     {#if shown}{@render children()}{/if}
   </div>
 </dialog>
