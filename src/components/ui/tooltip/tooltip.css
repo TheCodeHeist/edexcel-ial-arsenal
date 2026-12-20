@@ -1,0 +1,20 @@
+/* Tooltip (src/components/ui/tooltip; design-system/ui/tooltip.md). One small dark label in the top layer, placed by
+   tooltip.ts above (or below) the element it names. Ink on the page's background colour reads in every palette and
+   mode, and stands apart from cards and popovers, which use the overlay surface. */
+
+.ui-tooltip{position:fixed;inset:auto;margin:0;box-sizing:border-box;max-width:min(280px,calc(100vw - 16px));
+  padding:5px 9px;border:0;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);
+  font:550 12.5px/1.35 var(--f-body);text-align:center;overflow-wrap:anywhere;
+  box-shadow:0 6px 18px -8px var(--shadow);pointer-events:auto;opacity:0}
+.ui-tooltip[data-open]{animation:ui-tip-in .14s var(--ease-out) forwards}
+.ui-tooltip[data-side="bottom"][data-open]{animation-name:ui-tip-in-below}
+@keyframes ui-tip-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes ui-tip-in-below{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+:root[data-motion="reduced"] .ui-tooltip[data-open]{animation:none;opacity:1}
+@media (prefers-reduced-motion: reduce){ .ui-tooltip[data-open]{animation:none;opacity:1} }
+@media (forced-colors: active){ .ui-tooltip{border:1px solid CanvasText} }
+@media print{ .ui-tooltip{display:none!important} }
+
+/* A long press on a button shows its tooltip, so the phone's own long-press menu (copy, open in a new tab) stays away
+   from buttons that have one. Links keep theirs. */
+:is(button,[role="button"]):is([title],[data-tip]){-webkit-touch-callout:none}

@@ -54,6 +54,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <noscript><p style="text-align:center">This simulation needs JavaScript.</p></noscript>
   <script>
     import { initUpdates } from '../lib/update';
+    import { initTooltips } from '../components/ui/tooltip';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
     import { initWebMcp } from '../lib/webmcp';
@@ -62,6 +63,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     const { tool, resumeTitle } = document.body.dataset;
     if (tool) trackResume({ title: resumeTitle!, tool });
     initUpdates();
+    initTooltips();
     initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
