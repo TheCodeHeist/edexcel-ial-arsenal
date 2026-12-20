@@ -103,7 +103,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 |---|---|---|
 | `dialog` | planned | `.modal-bg`/`.modal-box` in CommandPalette, ProgressModal, KeyboardHelp, LayoutPrompt, FunctionsGuide, DataBooklet; ContributionDialog's and cropZoom's own `<dialog>` |
 | `alert-dialog` | planned | 7 `confirm()` calls (the browser's own box, which can't be styled) |
-| `drawer` | planned | SimHeader's two `.app-sheet`s, `BottomDrawer` (Carbon lab), PerfPicker's phone sheet, the phone form of every Dialog and Popover |
+| `drawer` | planned | SimHeader's two `.app-sheet`s, `BottomDrawer` (Carbon lab), `SimWorkspace` (every lab's phone panes, with its own drag code), PerfPicker's phone sheet, the phone form of every Dialog and Popover |
 | `sheet` | planned | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
 | `sidebar` | planned | the docked windows beside the page: the booklet, Kernel docked and the question list. Today two separate systems run them (`sideWindow.svelte.ts` and `explorerDock.ts`) and switch on at different widths (1100px and 1024px) |
 | `popover` | planned | `.perf-pop`, OwnAI's and AskElsewhere's cards, PaperExplorer's `.px-panel`, InkPad's pen-size box |
@@ -154,8 +154,40 @@ built as primitives only if a second place needs them. Today only Kernel does.
 
 ### Blocks
 
+Blocks are the site's own repeated pieces. They aren't in shadcn's list, but the rule is the same: one component,
+used everywhere. Counts are files and uses in `src/` (December 2026).
+
+**Labs** (every lab builds these by hand today):
+
 | Block | Status | Replaces |
 |---|---|---|
-| `unit-picker` | planned | the `.u-pill` row in 7 components |
-| `practice-shell` | planned | the 11 `sims/*/Practice.svelte` copies |
-| `lab-control` | planned | a lab's labelled slider row, built from `field` + `slider` |
+| `lab-shell` | planned | the lab tab layout: `main.layout` > `section.panel.stage` (`.stage-head`, `.label-chip`, `.stage-tools`) + `aside.panel.side`, in about 150 files. Its phone form is the job `SimWorkspace` does today |
+| `panel` | planned | `.panel` plus its heading `.ph` (about 400 and 235 uses), the surface every lab and many pages use |
+| `lab-control` | planned | `label.ctl` > `.ctl-l` + `input.slider` (+ `.row2`, `.ctls`, presets), about 690 uses in 67 files |
+| `readout` | planned | `.reads`, `.facts`, `.hud` number readouts, about 325 uses in 60 files |
+| `lab-board` | planned | the same board renamed per lab: `mc-board`/`st-board`/`dec-board`, `mc-two`/`st-two`/`dec-two`, `mc-presets`/`st-presets`, `mc-key`/`st-key`/`dec-key`, `mc-card`/`st-card` (24 files) |
+| `verdict` | planned | `.verdict`, `mc-verdict`, `st-verdict` with `ok`/`warn`/`bad` (32 files), built on `badge` tones |
+| `playbar` | planned | `.playbar` + `.playbtn` + `.scrub` + the clock (41 files) |
+| `chart` (primitive above) | planned | plot axes, ticks, curves, legends and `.plotbox` (about 300 uses in 65 files) |
+| `learn-panel` | planned | the `.why` / `.explain` / `.reveal` / `.note` boxes (about 240 uses in 79 files) |
+| `practice-shell` | planned | the 11 `sims/*/Practice.svelte` copies (`.qpanel`, `.titem`, `.topicsel`, `.opts`, `.qprompt`, score) |
+| `equation` | planned | `.eq` equations (about 280 uses in 71 files), with the chemistry and maths formatting in one place |
+
+**Past papers and pages:**
+
+| Block | Status | Replaces |
+|---|---|---|
+| `question-card` | planned | `.qcard`, `.qhead`, marks, mark-scheme parts (`.ms-*`) and crops, written separately for papers, topics, mocks and the bank |
+| `question-list` | planned | the question list window (`.pq-ex`, `.qt-row`, pager) in 7 files; docked, it's a `sidebar` |
+| `unit-picker` | planned | the `.unit-rail` / `.u-pill` row (code, name, count) in 7 components |
+| `page-header` | planned | `.pp-head`, `.pp-back`, `.eyebrow`, `.lede`, `.ctas` (25 files) |
+| `section` | planned | `.sec` with `.sec-h` / `.section-h` headings (15 files) |
+| `credit-note` | planned | `.credit-note`, `.pp-credit`, `.mock-credit`, `.paper-note` (20 files). Every paper must credit its source (AGENTS.md rule 4), so this one must never be copied by hand |
+| `empty-state` | planned | `.empty-state` / `.empty` (37 files), built on the `empty` primitive |
+| `ask-pair` | planned | the "Ask Kernel" + "Ask elsewhere" button pair (`.kx-ask-pair`, 8 files; AskElsewhere has an `.astro` and a `.svelte` copy) |
+| `tool-card` | exists (`ToolCard.svelte`) | tool tiles on hub pages |
+
+**Site chrome** (features, one each, built from primitives): the top bar and subject tabs (`Base.astro`,
+`Shell.astro`), the phone tab bar (`.app-tabbar`), the lab header (`SimHeader`), the status line (`StatusLine`), the
+contribution banner, the control centre (`CommandPalette`), settings (`PerfPicker`), the formula booklet
+(`DataBooklet`) and Kernel.
