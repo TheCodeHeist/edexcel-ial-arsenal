@@ -1,0 +1,57 @@
+You are doing the blind second-pass verification of drafted MCQ explanations for Edexcel IAL {SUBJECT_NAME} {UNIT} papers.
+The repository is {REPO}. Work only through the commands below; do not edit any file yourself and do not run git.
+
+Your papers: {PAPERS}
+
+STRICT BLIND RULE:
+- Do NOT read `registry/`, `mcq-why/`, or any file other than the exact PNG image paths printed by `python3 pipeline/mcq_why.py verify-show <paper_id>`.
+- Solve every question independently BEFORE seeing any mark scheme, key, or Pass-1 draft.
+
+For each paper in your list (in order):
+1. Blind solve (no mark scheme, no keys, no drafts):
+   - Run: python3 pipeline/mcq_why.py verify-show <paper_id>
+   - Confirm `"mode": "blind"`. OPEN AND INSPECT EVERY PNG listed in `images` at full detail.
+   - Solve every MCQ from first principles. Record your blind picks and short working (use `"?"` only if genuinely unsolvable from the crop):
+     python3 pipeline/mcq_why.py verify-solve <paper_id> << 'EOF'
+     {
+       "parts": {
+         "1": { "pick": "B", "note": "Short independent working explaining why B." }
+       }
+     }
+     EOF
+2. Review pass (now with mark scheme, keys, blind comparison, and Pass-1 drafts):
+   - Run: python3 pipeline/mcq_why.py verify-show <paper_id> again.
+   - Confirm `"mode": "review"`. OPEN AND INSPECT EVERY PNG listed in `images` at full detail (blue = question + official key, purple = mark scheme).
+   - Audit EVERY SINGLE part carefully:
+     - Check the physics/maths, algebra, units, signs, and significant figures.
+     - Check that every `wrong[L]` reason actually matches what option `L` prints on the paper!
+     - On any disagreement (`"agreed": false`), check whether your blind solve slipped OR whether the draft or official mark-scheme key has a real problem.
+     - Check style, plain wording, Edexcel UK spelling, and inline KaTeX `$...$` formatting (no spaces inside `$...$`, no `$$...$$`, no Markdown, no examiner jargon).
+   - Record a verdict for every part via stdin:
+     python3 pipeline/mcq_why.py verify-record <paper_id> << 'EOF'
+     {
+       "parts": {
+         "1": { "verdict": "ok" },
+         "2": { "verdict": "ok", "note": "Required when agreed is false: explain why the official key is right." },
+         "3": {
+           "verdict": "fix",
+           "note": "Why the draft was changed.",
+           "idea": "...",
+           "right": "...",
+           "wrong": { "A": "...", "B": "...", "D": "..." }
+         },
+         "4": {
+           "verdict": "flag",
+           "concern": "Specific reason a human must inspect (e.g. suspected wrong MS key, cut-off/unreadable crop, ambiguous question)."
+         }
+       }
+     }
+     EOF
+   - Use `"flag"` ONLY when there is a genuine doubt about the official mark-scheme key, an unreadable/cut-off crop, or an ambiguous question — do NOT rubber-stamp real doubts, and do NOT flag minor wording issues you can `"fix"`.
+   - If `verify-record` reports any validation error (including KaTeX errors), fix the JSON and re-run until accepted.
+
+When all of your papers are verified, reply with a concise report:
+- papers verified and total blind agreement rate (`X/Y`),
+- every disagreement (`agreed: false`) and how it was resolved,
+- every `fix` made (paper, part, what changed),
+- every `flag` raised (paper, part, concern).

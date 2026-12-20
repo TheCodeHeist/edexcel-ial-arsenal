@@ -7,10 +7,45 @@ import type { Credit } from '../contribute';
 const PAPER_FILES = import.meta.glob<Paper>('/registry/*/papers/*.json', { eager: true, import: 'default' });
 const TOPIC_FILES = import.meta.glob<TopicList>('/registry/*/topics.json', { eager: true, import: 'default' });
 /* Student-facing reasons for MCQ keys: registry/<subject>/mcq-why/<paper>.json, keyed by part label. */
-export type McqWhy = { idea?: string; right: string; wrong: Partial<Record<'A' | 'B' | 'C' | 'D', string>>; by?: Credit };
-const WHY_FILES = import.meta.glob<{ paper: string; parts: Record<string, McqWhy> }>('/registry/*/mcq-why/*.json', { eager: true, import: 'default' });
-export function mcqWhy(p: Paper, label: string): McqWhy | undefined {
-  return WHY_FILES[`/registry/${p.subject}/mcq-why/${p.id}.json`]?.parts[label];
+export type McqWhy = {
+  idea?: string;
+  right: string;
+  wrong: Partial<Record<'A' | 'B' | 'C' | 'D', string>>;
+  by?: Credit;
+  key?: 'A' | 'B' | 'C' | 'D';
+  checked?: 'machine' | 'human';
+  concern?: string;
+};
+const WHY_FILES = import.meta.glob<{ paper: string; status?: string; parts: Record<string, McqWhy> }>('/registry/*/mcq-why/*.json', { eager: true, import: 'default' });
+const PUBLISHED_WHY = new Set(['checked', 'pilot', 'community']);
+export function mcqWhy(p: Paper, label: string, answer?: string): McqWhy | undefined {
+  const file = WHY_FILES[`/registry/${p.subject}/mcq-why/${p.id}.json`];
+  if (!file || !PUBLISHED_WHY.has(file.status ?? '')) return undefined;
+  const entry = file.parts[label];
+  if (!entry || entry.concern) return undefined;
+  if (answer && entry.key && entry.key !== answer) return undefined;
+  return {
+    ...(entry.idea ? { idea: entry.idea } : {}),
+    right: entry.right,
+    wrong: entry.wrong,
+    ...(entry.by ? { by: entry.by } : {}),
+  };
+}
+/** Published MCQ explanations for a whole unit, keyed by `<paper>:<label>`, for mock papers. */
+export function mcqWhyForUnit(subject: Subject, unit: string): Record<string, McqWhy> {
+  const out: Record<string, McqWhy> = {};
+  for (const p of papersForUnit(subject, unit)) {
+    if (!hasMarkScheme(p)) continue;
+    for (const q of p.questions) {
+      if (!isPublished(q)) continue;
+      for (const part of q.parts) {
+        if (part.kind !== 'mcq' || !part.answer) continue;
+        const w = mcqWhy(p, part.label, part.answer);
+        if (w) out[`${p.id}:${part.label}`] = w;
+      }
+    }
+  }
+  return out;
 }
 /* Community resources (videos, notes…) for spec points: registry/<subject>/resources.json, added from approved
    suggestions by pipeline/contribute.py. `points` holds spec point ids, or a unit code (WPH14) for something that

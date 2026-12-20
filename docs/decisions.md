@@ -246,6 +246,8 @@ usually after the alternative was tried. Add a short entry when you make a new d
   papers reuse whole questions from 2020–22.
 - **MCQ explanations are for students, not examiners:** very short, plain sentences, a reason for every wrong
   letter, no "accept/allow/ECF". Drafted by AI, checked by a second blind pass, unresolved ones go to a person.
+  Inline KaTeX (`$...$`, including `\ce{...}`) is supported and lazy-loaded on demand in `PartAnswer.svelte`, and
+  mock papers load each unit's checked explanations lazily when Solve mode is on.
 - **MCQ explanations are a separate mission, not an intake step** (owner, 2026-12-14). Intake ends at the repeat
   audit, so the past papers themselves get finished first. When the owner starts MCQ explanations they are done
   fully in one go; only then might they join the intake routine for new series.

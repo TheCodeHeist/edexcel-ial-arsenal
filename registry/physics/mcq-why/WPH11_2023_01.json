@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2023_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "A scalar has only size and no direction. A vector has both size and direction.",
+      "right": "Power is the rate of energy transfer. It has a size only and no direction, so power is a scalar.",
+      "wrong": {
+        "A": "Displacement is distance in a given direction, so it is a vector.",
+        "B": "Moment of a force has both size and turning direction (clockwise or anticlockwise), so it is a vector.",
+        "D": "Weight is a force acting downwards towards the Earth, so it is a vector."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Gravitational field strength $g$ is the gravitational force (weight) acting per unit mass: $g = W / m$.",
+      "right": "Rearranging $W = m g$ gives $g = W / m$, which is weight per unit mass (in N kg⁻¹).",
+      "wrong": {
+        "B": "Acceleration per unit mass would be $a / m$, not $g$. Free-fall acceleration equals $g$ itself, not $g$ per kg.",
+        "C": "Gravitational potential energy per unit mass is gravitational potential (in J kg⁻¹), not gravitational field strength.",
+        "D": "Acceleration per unit weight is $a / W$, which is $1 / m$ in free fall rather than $g$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "By conservation of energy, elastic strain energy stored in the spring transfers into kinetic energy and gravitational potential energy.",
+      "right": "The extra elastic energy stored is $\\frac{1}{2} F \\Delta x$. As the object rises by $\\Delta x$, this becomes kinetic energy $\\frac{1}{2} m v^2$ plus gained gravitational potential energy $m g \\Delta x$.",
+      "wrong": {
+        "A": "This subtracts $m g \\Delta x$ instead of adding it. Rising by $\\Delta x$ increases gravitational potential energy alongside kinetic energy.",
+        "C": "Elastic strain energy is $\\frac{1}{2} F \\Delta x$ (missing the $\\frac{1}{2}$), and $m g \\Delta x$ should be added rather than subtracted.",
+        "D": "The right-hand side is right, but elastic strain energy is $\\frac{1}{2} F \\Delta x$, not $F \\Delta x$, because the force drops to zero as the spring returns to its original length."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "To measure $g$ accurately using $s = \\frac{1}{2} g t^2$, the only significant force acting on the falling ball must be its weight.",
+      "right": "If air resistance and upthrust are both negligible, the resultant force equals weight $m g$, so the ball accelerates at $g$ throughout the fall.",
+      "wrong": {
+        "A": "Laminar flow around the ball means drag from Stokes' law is present and slows the ball down. We need negligible drag.",
+        "B": "At terminal velocity the acceleration is zero, not $g$, so reaching terminal velocity quickly would ruin the measurement.",
+        "C": "If the ball is already moving when the timer starts, its initial speed is not zero, making $s = \\frac{1}{2} g t^2$ invalid."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "You know initial speed $u$, final speed $v$, and time $t$. Use $s = \\frac{1}{2}(u + v) t$.",
+      "right": "With $u = 35\\text{ m s}^{-1}$, $v = 50\\text{ m s}^{-1}$ and $t = 5.0\\text{ s}$, distance $s = 0.5 \\times (35 + 50) \\times 5$.",
+      "wrong": {
+        "A": "This uses $s = \\frac{v^2 - u^2}{2a}$ but puts time $5$ in place of acceleration $a$.",
+        "B": "This puts $a = 9.81\\text{ m s}^{-2}$ into $s = u t + \\frac{1}{2} a t^2$, but the car accelerates horizontally on a track, not under free-fall gravity.",
+        "D": "This computes $u + g t$, which gives a speed rather than a distance and wrongly uses $g = 9.81\\text{ m s}^{-2}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "To add two vectors $P$ and $(W - U)$, place them tip-to-tail. The resultant $F$ runs from the start of the first to the tip of the second.",
+      "right": "Since $W > U$, the net vertical force $W - U$ points down. Going down along $W - U$ and then up-left along $P$ gives a resultant $F$ pointing up-left from start to finish.",
+      "wrong": {
+        "A": "The arrows form a closed loop around the triangle, so $F$ points back to the start and represents the balancing force, not the resultant.",
+        "C": "Here $P$ and $(W - U)$ start from the same corner, so $F$ pointing to the tip of $(W - U)$ represents $(W - U) - P$, not $P + (W - U)$.",
+        "D": "Here $P$ and $(W - U)$ start from the same corner, so $F$ pointing to the tip of $P$ represents $P - (W - U)$, not $P + (W - U)$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Once thrown, only gravity acts on the ball (ignoring air resistance), so its acceleration is constant and downwards.",
+      "right": "Upward displacement is positive on the first graph, so downward acceleration is negative. Gravity stays constant throughout the flight, giving a flat horizontal line below zero.",
+      "wrong": {
+        "A": "This shows a constant positive acceleration, which would accelerate the ball upwards instead of pulling it down.",
+        "C": "This shows acceleration rising from negative to positive, whereas gravity stays constant throughout the flight.",
+        "D": "This shows acceleration falling linearly from positive to negative, which describes the ball's velocity, not its acceleration."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Gravitational potential energy gained is $m g \\Delta h$. Time taken = energy transferred ÷ power.",
+      "right": "Energy needed is $50\\,000 \\times 9.81 \\times 25\\text{ J}$. Convert 700 kW to $700\\,000\\text{ W}$. Divide energy by power: $\\frac{50\\,000 \\times 9.81 \\times 25}{700\\,000}$.",
+      "wrong": {
+        "A": "This forgets to multiply mass by $g = 9.81\\text{ N kg}^{-1}$ when calculating gravitational potential energy.",
+        "C": "This misses $g = 9.81$ on top and forgets to convert 700 kW into $700\\,000\\text{ W}$ on the bottom.",
+        "D": "This leaves the power as 700 kW instead of converting to $700\\,000\\text{ W}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Young modulus $E = \\frac{F L}{A \\Delta x}$, where $A = \\pi (d/2)^2$. Measure quantities directly with your instruments.",
+      "right": "To find area $A$, measure the wire's diameter directly with a micrometer. To find strain $\\Delta x / L$, measure its original length $L$ directly with a metre rule.",
+      "wrong": {
+        "A": "Mass is not used to find Young modulus; you need the wire's original length $L$ to calculate strain.",
+        "C": "You measure diameter directly with a micrometer (not radius), and the wire's mass is not needed.",
+        "D": "Original length is needed, but you measure the diameter directly with a micrometer and halve it to get the radius."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "A Newton's third law pair consists of two forces of the same type, equal in size, opposite in direction, acting on two different bodies.",
+      "right": "Both forces must be the same type (for example, both gravitational or both contact) and must act on two different interacting bodies.",
+      "wrong": {
+        "A": "A Newton's third law pair never acts on the same body; one force acts on each of the two interacting objects.",
+        "C": "The two forces in a third-law pair always have equal magnitudes, never different magnitudes.",
+        "D": "Being the same type of force is true, but the two forces must have equal magnitudes, not different magnitudes."
+      },
+      "checked": "machine"
+    }
+  }
+}

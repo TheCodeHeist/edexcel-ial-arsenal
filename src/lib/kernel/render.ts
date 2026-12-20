@@ -83,4 +83,30 @@ function putMathBack(root: Element, math: { html: string; tex: string }[]) {
   }
 }
 
+/** Renders inline/display TeX inside plain text (no Markdown parsing or `<p>` wrapper), for MCQ explanations. */
+export function renderMathText(src: string): string {
+  let out = '';
+  let last = 0;
+  for (const m of src.matchAll(MATH)) {
+    const idx = m.index ?? 0;
+    const [all, code, dd, sq, rp, d] = m;
+    out += escapeText(src.slice(last, idx));
+    if (code) {
+      out += escapeText(all);
+    } else {
+      const display = dd !== undefined || sq !== undefined;
+      const tex = (dd ?? sq ?? rp ?? d ?? '').trim();
+      try {
+        const html = katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: 'ignore', output: 'htmlAndMathml' });
+        out += display ? `<span class="kx-math">${html}</span>` : html;
+      } catch {
+        out += escapeText(all);
+      }
+    }
+    last = idx + all.length;
+  }
+  out += escapeText(src.slice(last));
+  return DOMPurify.sanitize(out, KATEX_TAGS);
+}
+
 const escapeText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

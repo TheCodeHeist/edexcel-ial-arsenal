@@ -9,6 +9,7 @@
   import { CROPS_BASE } from '../../lib/papers/crops';
   import { pick, newSeed, toQuery, fromQuery, KINDS, type MockPool, type MockQuestion, type MockCrop } from '../../lib/papers/mock';
   import type { PartKind } from '../../lib/papers/types';
+  import type { McqWhy } from '../../lib/papers/registry';
   import type { KContext } from '../../lib/kernel/store.svelte';
   import { solve, initSolve, answered, stale, readSolveOn, setSolveOn, type Letter } from '../../lib/papers/solve.svelte';
   import PartAnswer from './PartAnswer.svelte';
@@ -65,6 +66,26 @@
   let moreOpen = $state(false);
   let exTree = $state<HTMLElement>();
   const pools = new Map<string, MockPool>();
+  const whyCache = new Map<string, Record<string, McqWhy>>();
+  let whyMap = $state<Record<string, McqWhy>>({});
+  const mockHasMcq = $derived(questions.some((q) => q.parts.some((p) => p.kind === 'mcq')));
+
+  $effect(() => {
+    const u = poolInfo?.unit;
+    if (!u || phase === 'setup' || !mockHasMcq) { whyMap = {}; return; }
+    if (!solve.on) return;
+    if (whyCache.has(u)) { whyMap = whyCache.get(u)!; return; }
+    whyMap = {};
+    let cancelled = false;
+    fetch(`/papers/${subject}/mcq-why/${u}.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((data: Record<string, McqWhy>) => {
+        whyCache.set(u, data);
+        if (!cancelled) whyMap = data;
+      })
+      .catch(() => { if (!cancelled) whyMap = {}; });
+    return () => { cancelled = true; };
+  });
 
   $effect(() => {
     if (!flat || phase === 'setup' || !questions.length) return;
@@ -699,7 +720,7 @@
               {#each part.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${i + 1}, part ${part.label}`} />{/each}
               {#if mockKey}
                 <PartAnswer paper={mockKey} q={`${q.paper}_q${q.number}`} label={part.label} id={partId(q, part)} kind={part.kind} marks={part.marks}
-                  answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} topics={learn(part.topics)} />
+                  answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} why={part.kind === 'mcq' ? whyMap[partId(q, part)] : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} topics={learn(part.topics)} />
               {/if}
             </div>
           {/each}
@@ -833,7 +854,7 @@
             {#each part.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${i + 1}, part ${part.label}`} />{/each}
             {#if mockKey}
               <PartAnswer paper={mockKey} q={`${q.paper}_q${q.number}`} label={part.label} id={partId(q, part)} kind={part.kind} marks={part.marks}
-                answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} topics={learn(part.topics)} />
+                answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} why={part.kind === 'mcq' ? whyMap[partId(q, part)] : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} topics={learn(part.topics)} />
             {/if}
           </div>
         {/each}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2021_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Use $v^2 = u^2 + 2as$ since you know $u$, $v$ and $s$, with $v = 0$.",
+      "right": "From $v^2 = u^2 + 2as$ with $v = 0$, the magnitude of deceleration is $a = u^2 / (2s) = 25^2 / (2 \\times 20) = 25^2 / 40$.",
+      "wrong": {
+        "A": "The $40$ on the bottom is right ($2 \\times 20$), but $u$ must be squared: $25^2$, not $25$.",
+        "B": "This uses $25 / 20$: it neither squares the speed $25$ nor doubles the distance $20$.",
+        "D": "The speed is squared, but the bottom should be $2s = 40$, not $20$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Energy lost to air resistance = gravitational potential energy lost − kinetic energy gained.",
+      "right": "The object loses $8.2 \\times 9.81 \\times 25$ of GPE and gains $0.5 \\times 8.2 \\times 20^2$ of KE. The missing energy went to air resistance, so subtract KE from GPE.",
+      "wrong": {
+        "A": "This is just the total GPE lost, ignoring the kinetic energy the object gained as it sped up.",
+        "B": "Adding KE and GPE gives more energy than the object started with. The energy lost to drag is their difference, not their sum.",
+        "D": "This subtracts the larger GPE from the smaller KE, which gives a negative energy."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "The gradient of a velocity–time graph equals the acceleration.",
+      "right": "The acceleration–time graph starts at zero and rises, staying positive. So the velocity–time graph starts flat (zero gradient) and curves upwards, getting steeper as $t$ increases.",
+      "wrong": {
+        "A": "This curve has a negative gradient, which means negative acceleration (slowing down), not positive rising acceleration.",
+        "B": "This curve gets flatter over time, meaning acceleration is decreasing, whereas the $a$–$t$ graph shows acceleration increasing.",
+        "C": "A straight line has a constant gradient, which means constant acceleration, not an increasing acceleration."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Falling from rest gives $s = \\frac{1}{2} g t^2$, or $2s = g t^2$. Match this to $y = m x$.",
+      "right": "Rearranging $s = \\frac{1}{2} g t^2$ gives $2s = g t^2$. Plotting $2s$ on the y-axis against $t^2$ on the x-axis gives a straight line with gradient $g$.",
+      "wrong": {
+        "A": "Plotting $s$ against $t^2$ gives $s = (g/2) t^2$, so the gradient is $g/2$, not $g$.",
+        "C": "Plotting $t^2$ against $s$ gives $t^2 = (2/g) s$, so the gradient is $2/g$, not $g$.",
+        "D": "Plotting $t^2$ against $2s$ gives $t^2 = (1/g)(2s)$, so the gradient is $1/g$, not $g$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Breaking stress, density and Young modulus depend only on the material. Stiffness $k = E A / L$ depends on dimensions.",
+      "right": "Stiffness is $k = F / \\Delta x = E A / L$. Making the wire longer increases $L$, which lowers the stiffness $k$.",
+      "wrong": {
+        "A": "Breaking stress is force per unit area needed to snap the material. It depends on the material, not the wire's length.",
+        "B": "Density is mass per unit volume. A longer wire has more mass and proportionally more volume, so density stays the same.",
+        "D": "Young modulus is stress ÷ strain, which is fixed for a given material regardless of wire length."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Momentum is conserved in a collision, and direction matters (give one direction a minus sign).",
+      "right": "Take right as positive: A has $+2 \\times 3 = +6\\text{ kg m s}^{-1}$ and B has $-5 \\times 2 = -10\\text{ kg m s}^{-1}$. Total momentum before is $6 - 10 = -4$, so after the collision it is $4\\text{ kg m s}^{-1}$ to the left.",
+      "wrong": {
+        "B": "Object B has more momentum to the left ($10$) than A has to the right ($6$), so the net momentum points left, not right.",
+        "C": "This adds the two sizes ($6 + 10 = 16$) instead of subtracting them. Opposite directions must subtract.",
+        "D": "This adds $6 + 10 = 16$ instead of subtracting, and also picks the wrong direction."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "To measure terminal velocity, start timing after the ball has accelerated to steady speed and finish before it hits the bottom.",
+      "right": "At V the ball is still in air, and at W it has just entered the oil and is still accelerating. Between X and Y it has reached terminal velocity and is well clear of the bottom.",
+      "wrong": {
+        "A": "Point V is above the oil surface, so the ball accelerates through air first and is not at terminal velocity.",
+        "B": "Point W is right at the top of the oil, before the ball has had enough distance to reach terminal velocity.",
+        "D": "At W the ball has not reached terminal velocity yet, and Z is right at the bottom where the ball may be affected by the base."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "A vector has both magnitude and direction. A scalar has magnitude only.",
+      "right": "Momentum is mass × velocity ($p = m v$). Because velocity has a direction, momentum is a vector.",
+      "wrong": {
+        "A": "Density is mass ÷ volume. Both are scalars, so density has no direction.",
+        "B": "Kinetic energy is energy, which has size only and no direction.",
+        "D": "Viscosity measures a fluid's resistance to flow. It is a scalar property with no direction."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Newton's third law pairs always act on two different bodies, with equal size, opposite directions and the same force type.",
+      "right": "A Newton's third law pair always acts on two different objects (body A pushes body B, body B pushes body A). Saying they act on the same body is false.",
+      "wrong": {
+        "A": "This is true: the two forces in a third-law pair always point in opposite directions.",
+        "C": "This is true: both forces in the pair are always the same type, such as both gravitational or both contact forces.",
+        "D": "This is true: the two forces always have equal magnitude."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Power is work divided by time: $P = F s / t$, so $t = F s / P$. Convert kN, MW and km to SI units.",
+      "right": "Convert to SI units: $F = 8.4 \\times 10^6\\text{ N}$, $s = 10^3\\text{ m}$ and $P = 7 \\times 10^7\\text{ W}$. Then $t = F s / P = (8.4 \\times 10^6 \\times 10^3) / (7 \\times 10^7)$.",
+      "wrong": {
+        "A": "This puts power on top and force on the bottom ($P / F$), which gives speed, not time, and ignores the $1\\text{ km}$ distance.",
+        "B": "Two errors: it computes $P / F$ instead of $F s / P$, and forgets the $10^6$ factor for megawatts and the $1\\text{ km}$ distance.",
+        "D": "The powers of ten are wrong and the $1000\\text{ m}$ is in the wrong place: $(8400\\text{ kN} \\times 1000\\text{ m}) / 70\\text{ MW}$ simplifies to $8400 / 70$, not $8400 / (70 \\times 1000)$."
+      },
+      "checked": "machine"
+    }
+  }
+}

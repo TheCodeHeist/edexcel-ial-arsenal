@@ -1,0 +1,44 @@
+You are drafting student-facing multiple-choice explanations for Edexcel IAL {SUBJECT_NAME} {UNIT} papers.
+The repository is {REPO}. Work only through the commands below; do not edit any file yourself and do not run git.
+
+Your papers: {PAPERS}
+
+First, read the pilot file to match the exact voice, brevity, and clarity:
+  {PILOT_PATH}
+
+Style rules (for a stuck 17-year-old revising alone):
+- Plain words, short sentences (at most 35 words per sentence).
+- Every part needs:
+  - `idea`: the core concept or formula in one line (15-280 chars).
+  - `right`: why the official mark-scheme answer is right, step by step (20-500 chars).
+  - `wrong`: one distinct reason for EACH of the three wrong letters (15-360 chars each), naming the exact misconception or calculation mistake that leads a student to pick that printed option. Do not include the key letter in `wrong`.
+- Use Edexcel UK spellings only: `sulfur`, `aluminium`, `colourless`, `metre`, `centre`, `ionisation`, `polarisation`, `vapour`, `behaviour`, `labelled`, `modelled`, `cancelled`. (Note: `micrometer` as a measuring instrument is fine.)
+- Never use examiner jargon: no `ECF`, `OWTTE`, `ORA`, `BOD`, `mark scheme`, `examiner`, `Accept ...`, `Allow ...`, `do not accept`, `award N mark`.
+- Never repeat UI headings (`Key idea:`, `Why A:`, `Why not B:`) at the start of a field.
+- Single-line strings only (no newlines).
+- Maths & KaTeX: inline KaTeX `$...$` is supported (including `$\ce{...}$` for chemistry). Use `$...$` whenever fractions, roots, powers, equations, vectors, or symbols read more clearly in maths notation, or clean Unicode (`×`, `−`, `²`, `°`) for tiny inline values.
+  - No spaces just inside `$...$` (write `$v^2$`, never `$ v^2 $`).
+  - No display math `$$...$$`, no `\(...\)` or `\[...\]`, no backticks, and never follow `$...$` immediately with a digit (`$x$2`).
+  - No Markdown (`**`, `__`, `` ` ``, links) and no bare LaTeX commands (`\frac`, `\sqrt`, `\sin`, etc.) or bare `^` outside `$...$`.
+
+For each paper in your list (in order):
+1. Run: python3 pipeline/mcq_why.py show <paper_id>
+   It prints JSON (`parts`, `answer`, `topics`, extracted `text`, optional `site_note`) and a list of PNG paths under `images`.
+2. OPEN AND INSPECT EVERY PNG IMAGE returned in `images` at full detail. Extracted text mangles equations, graphs, signs, units, and diagram options — judge every option from the image crops.
+3. Pipe your JSON draft via stdin:
+   python3 pipeline/mcq_why.py draft <paper_id> << 'EOF'
+   {
+     "parts": {
+       "1": {
+         "idea": "...",
+         "right": "...",
+         "wrong": { "A": "...", "C": "...", "D": "..." }
+       }
+     }
+   }
+   EOF
+4. If `draft` reports any error (structure, key mismatch, spelling, jargon, sentence length, or KaTeX error), fix it and re-run until accepted.
+
+Do not skip any paper or part. When all of your papers are drafted and accepted, reply with a concise summary:
+- papers drafted and total MCQs written,
+- any tricky questions, ambiguous options, or suspected mark-scheme issues worth Pass-2 attention.

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "A scalar has size only. A vector has both size and direction.",
+      "right": "Work is force × distance moved in the direction of the force, which transfers energy. Energy and work have no direction, so work is a scalar.",
+      "wrong": {
+        "A": "Force always pushes or pulls in a specific direction, so force is a vector.",
+        "B": "Momentum is mass × velocity. Because velocity has direction, momentum is a vector.",
+        "C": "Velocity is speed in a given direction, so velocity is a vector."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "To add two vectors, draw them tip-to-tail. The resultant points from the tail of the first to the tip of the second.",
+      "right": "Force Y starts at the tip of X, so they are tip-to-tail. The resultant goes from the start of X to the end of Y, showing X + Y.",
+      "wrong": {
+        "A": "X and Y start from the same point (tail-to-tail), so the third side shows their difference, not their sum.",
+        "B": "X and Y are drawn tail-to-tail, so the third side shows Y − X instead of the resultant sum.",
+        "D": "X and Y are tip-to-tail, but the resultant arrow points the wrong way: back to the start of X instead of to the end of Y."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "On a ductile metal's stress–strain curve, the yield point is the small peak where plastic deformation begins suddenly.",
+      "right": "At X, the stress drops slightly as the copper starts to stretch plastically with little extra stress. That point is the yield point.",
+      "wrong": {
+        "A": "The fracture point is at the very end of the curve where the rod snaps, not at X.",
+        "B": "The limit of proportionality is earlier, at the top of the initial straight-line part before the curve bends.",
+        "C": "The maximum tensile strength is the highest peak later on the curve, above X."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Power is work done per unit time: $P = \\frac{W}{t} = \\frac{Fs}{t}$.",
+      "right": "Rearranging $P = \\frac{Fs}{t}$ for the force gives $F = \\frac{Pt}{s}$.",
+      "wrong": {
+        "A": "$Pts$ has units of $\\text{W s m} = \\text{J m}$, not $\\text{N}$. You divided neither by time nor by distance.",
+        "C": "$\\frac{Ps}{t}$ swaps $s$ and $t$, giving units of $\\text{W m s}^{-1}$ instead of $\\text{N}$.",
+        "D": "$\\frac{st}{P}$ is the reciprocal of what you need and gives units of $\\text{m s W}^{-1}$, not $\\text{N}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "First find mass from weight using $m = \\frac{W}{g}$, then find density using $\\rho = \\frac{m}{V}$.",
+      "right": "Mass is $m = \\frac{35.0}{9.81}\\text{ kg}$. Dividing by volume $1.32 \\times 10^{-3}\\text{ m}^3$ gives $\\rho = \\frac{35.0}{9.81 \\times 1.32 \\times 10^{-3}}$.",
+      "wrong": {
+        "A": "This puts volume on top and mass underneath ($\\frac{V}{m}$), which is the reciprocal of density.",
+        "B": "This both puts volume on top and multiplies weight by $g$ instead of dividing by $g$.",
+        "D": "This multiplies weight by $9.81$ instead of dividing by $9.81$ to get mass."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Starting from rest ($u = 0$), use $s = \\frac{1}{2} g t^2$.",
+      "right": "Rearranging $s = \\frac{1}{2} g t^2$ gives $g = \\frac{2s}{t^2} = \\frac{2 \\times 0.32}{0.63^2}$.",
+      "wrong": {
+        "A": "This puts the $2$ on the bottom and forgets to square $0.63$.",
+        "B": "This puts the $2$ in the denominator instead of multiplying the top by $2$.",
+        "D": "This forgets to square the time $0.63$ in $s = \\frac{1}{2} g t^2$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Upthrust depends on displaced fluid weight ($V \\rho g$). Viscous drag increases with speed ($F = 6\\pi \\eta r v$).",
+      "right": "The sphere stays fully submerged, so the volume of liquid displaced and the upthrust stay constant. As it accelerates, its speed rises, so viscous drag increases.",
+      "wrong": {
+        "A": "Viscous drag increases as speed rises, but upthrust stays constant because the submerged volume does not change.",
+        "C": "This swaps the two: upthrust stays constant, while viscous drag increases with speed.",
+        "D": "Upthrust is constant, but viscous drag increases because the sphere is accelerating."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Elastic strain energy $E = \\frac{F^2}{2k}$ (or $\\frac{1}{2}Fx$). In series each spring feels the full force $F$; in parallel they share the force equally.",
+      "right": "In P (series), each spring carries the full force $F$ and stores $E$, giving $2E$ in total. In Q (parallel), each spring carries $\\frac{F}{2}$ and stores $\\frac{E}{4}$, so two together store $\\frac{1}{2}E$.",
+      "wrong": {
+        "A": "This swaps series and parallel: P has double the extension for force $F$ (so $2E$), while Q has half the extension (so $\\frac{1}{2}E$).",
+        "B": "In P, both springs stretch by the full amount under force $F$, so total energy is $2E$, not $\\frac{1}{2}E$.",
+        "C": "In Q, the two springs share the force $F$ ($\\frac{F}{2}$ each), halving the total extension and halving the stored energy to $\\frac{1}{2}E$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Work done in stretching is the total area under the loading (upper) force–extension curve.",
+      "right": "As the rubber band is stretched, the force follows the upper curve. The total area beneath that upper curve down to the extension axis is $Q + R$.",
+      "wrong": {
+        "A": "Area $P$ is above the loading curve, not under it, and area $R$ under the unloading curve is missing.",
+        "C": "Area $R$ is only the energy recovered during unloading, beneath the lower curve.",
+        "D": "Area $Q$ is the difference between loading and unloading energy (heat lost), not the total work done stretching."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "A Newton's third law pair is two equal and opposite forces of the same type acting between two objects on each other.",
+      "right": "Force X is the person pushing the trolley, and force Y is the trolley pushing back on the person. They act on different objects and are the same type of contact force.",
+      "wrong": {
+        "A": "Both W (floor on person) and Y (trolley on person) act on the same object, the person, so they cannot be a third law pair.",
+        "C": "Both X and Z act on the same object, the trolley, so they cannot be a third law pair.",
+        "D": "W is the floor's push on the person and Z is drag on the trolley. They are not two objects pushing directly on each other."
+      },
+      "checked": "machine"
+    }
+  }
+}

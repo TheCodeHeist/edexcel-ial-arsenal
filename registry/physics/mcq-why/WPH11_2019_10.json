@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2019_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Metric prefixes: micro ($\\mu$) means $10^{-6}$ and centi (c) means $10^{-2}$.",
+      "right": "One micrometre is $10^{-6}\\text{ m}$ (one millionth) and one centimetre is $10^{-2}\\text{ m}$ (one hundredth).",
+      "wrong": {
+        "B": "Both columns are wrong: $10^{-9}$ is nano (not micro), and $10^2$ is hecto (not centi).",
+        "C": "$10^{-9}$ is the prefix nano; micro is $10^{-6}$.",
+        "D": "$10^2$ makes units $100$ times bigger; centi is $10^{-2}$ ($100$ times smaller)."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Moment = force × perpendicular distance, and force has base units $\\text{kg m s}^{-2}$.",
+      "right": "Multiply force ($\\text{kg m s}^{-2}$) by distance ($\\text{m}$) to get $\\text{kg m}^2\\text{ s}^{-2}$.",
+      "wrong": {
+        "A": "$\\text{kg m s}^{-2}$ is the base unit of force, before multiplying by distance.",
+        "C": "$\\text{kg m s}^{-1}$ is the base unit of momentum ($m v$), not moment of a force.",
+        "D": "$\\text{kg m}^2\\text{ s}^{-3}$ is the base unit of power (work ÷ time), not moment."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Discard any anomalous reading first, find the mean diameter, then halve it to get radius $r$ for $A = \\pi r^2$.",
+      "right": "Leave out the anomalous $1.36\\text{ mm}$ reading. The mean of the other four is $1.56\\text{ mm}$. Halving gives radius $r = 0.78\\text{ mm}$, so area is $\\pi (0.78)^2$.",
+      "wrong": {
+        "A": "This uses the mean diameter $1.56\\text{ mm}$ instead of the radius $0.78\\text{ mm}$ in $\\pi r^2$.",
+        "B": "Two errors: it includes the anomalous $1.36\\text{ mm}$ reading (giving mean $1.52$) and uses diameter instead of radius.",
+        "D": "This rightly halves the mean to get radius, but it forgets to leave out the anomalous $1.36\\text{ mm}$ reading first."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Multiply the y-axis quantity by the x-axis quantity to check what the area under a graph represents.",
+      "right": "The area under a stress–strain graph gives stress × strain (with a $\\frac{1}{2}$ factor for a line), which is work done per unit volume, not total work done.",
+      "wrong": {
+        "A": "Force × displacement equals work done ($W = F s$), so this area does equal work done.",
+        "B": "The area under a force–extension graph is $\\frac{1}{2} F x$, which is the elastic strain energy (work done stretching).",
+        "C": "Power × time equals energy transferred (work done), so this area does equal work done."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Horizontal and vertical components are at $90°$ and combine by Pythagoras: $v^2 = v_H^2 + v_V^2$.",
+      "right": "Use Pythagoras' theorem with $0.5\\text{ m s}^{-1}$ as the hypotenuse: $v_H = \\sqrt{0.5^2 - 0.3^2} = \\sqrt{0.25 - 0.09} = 0.4\\text{ m s}^{-1}$.",
+      "wrong": {
+        "A": "You cannot subtract components directly ($0.5 - 0.3 = 0.2$); perpendicular components combine using Pythagoras' theorem.",
+        "C": "$0.5\\text{ m s}^{-1}$ is the total speed along the slope, which must be bigger than either component.",
+        "D": "You cannot add the speed and vertical component ($0.5 + 0.3 = 0.8$); a component cannot be larger than the resultant speed."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Weight acts from an object's centre of gravity, while contact forces act at the touching surfaces.",
+      "right": "Because the cube is uniform, its weight $W_c$ must act from the geometric centre of the cube, not from an off-centre point to the right.",
+      "wrong": {
+        "A": "$R_c$ is the push of the cube on the table, so it rightly starts at the top surface of the table where they touch.",
+        "B": "$R_t$ is the push of the table on the cube, so it rightly starts at the bottom surface of the cube where they touch.",
+        "D": "$W_t$ is the weight of the table, and its dot is rightly placed at the table's centre of gravity."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Newton's third law equates the magnitudes of two forces that act between the same pair of objects.",
+      "right": "$R_c$ is the force of the cube on the table and $R_t$ is the force of the table on the cube. Because they are a Newton's third law pair, $R_c = R_t$.",
+      "wrong": {
+        "A": "This leaves out the table's weight $W_t$ and adds $R_t$ (which acts on the cube, not the table). It is also an equilibrium sum rather than a Newton's third law pair.",
+        "B": "$4 R_f = R_c + W_t$ is true from equilibrium of the table, not from Newton's third law.",
+        "D": "$R_t = W_c$ is true because the cube is in equilibrium, not because they are a third-law pair (both act on the cube)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Minimum power = GPE gained per second + KE gained per second.",
+      "right": "Every second, $4\\text{ kg}$ of water gains $(4 \\times 9.81 \\times 10)\\text{ J}$ of GPE and $\\frac{1}{2}(4 \\times 5^2)\\text{ J}$ of KE. Add both rates to get the minimum power output.",
+      "wrong": {
+        "A": "This is only the kinetic energy gained per second, leaving out the energy needed to lift the water $10\\text{ m}$.",
+        "B": "This is only the GPE gained per second, leaving out the kinetic energy given to the moving water.",
+        "D": "The pump must supply both GPE and KE to the water, so add the two terms rather than subtracting KE from GPE."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Starting from rest, distance fallen grows as $t^2$: $s = \\frac{1}{2} g t^2$.",
+      "right": "In $1$ time interval (Image 1 to 2), the sphere falls $1$ unit. After $2$ intervals (Image 3), time has doubled so total distance is $2^2 = 4$ units from Image 1, which is at R.",
+      "wrong": {
+        "A": "Position P is only $2$ units from Image 1, which would mean constant speed rather than acceleration.",
+        "B": "Position Q is $3$ units from Image 1; with constant acceleration from rest, distance goes as $1, 4, 9$, not $1, 3$.",
+        "D": "Position S is $5$ units from Image 1, which is too far: after $2$ intervals, $s = \\frac{1}{2} g (2T)^2 = 4$ units."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Hooke's law says $F = k x$, so force is directly proportional to stiffness $k$ for a fixed compression $x$.",
+      "right": "From $F = k x$, keeping compression $x$ the same and doubling the stiffness $k$ to $2k$ doubles the force to $2F$.",
+      "wrong": {
+        "A": "$4F$ would require doubling both the stiffness and the compression, not just the stiffness.",
+        "C": "With double the stiffness, the second spring is twice as hard to compress, so it needs more than force $F$.",
+        "D": "$F / 2$ would apply if the second spring had half the stiffness, not double."
+      },
+      "checked": "machine"
+    }
+  }
+}

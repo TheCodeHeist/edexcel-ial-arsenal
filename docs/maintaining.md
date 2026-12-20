@@ -73,18 +73,26 @@ Commit a person's review verdicts on their own, as theirs, before your fixes. A 
 ### MCQ explanations
 
 Pilot files: `registry/physics/mcq-why/WPH11_2023_06.json`, `registry/chemistry/mcq-why/WCH11_2023_06.json`.
-This is a mission of its own, not an intake step. When the owner starts it, it is done fully in one go;
-only after that might it join the intake routine for new series. Agreed plan for the scale-up (on hold, owner
-starts it):
+This is a mission of its own, not an intake step. It runs unit by unit through `pipeline/mcq_why.py`
+(order: **WPH11** done, next **WCH11**, rest of AS, then A2):
 
-1. A prep script writes per-paper briefs (text, key, options, QP and MS crops; options are often diagrams, so the
-   agent must look at the crops) and runs automatic checks: every part covered, a reason for every wrong letter and
-   none for the key, short sentences, no examiner words.
-2. An AI agent drafts one unit (~10 papers) per batch, newest series first, from the style of the pilot files.
-   Files are marked `status: "draft"`.
-3. A second agent re-solves blind and flags disagreements; flags are fixed or go to a person. Then `"checked"`.
-4. The site shows only `checked` files (needs a filter in `mcqWhy()`). Build and push per unit.
-5. Order: WPH11, WCH11, the rest of AS, then A2.
+1. Check progress: `python3 pipeline/mcq_why.py status [unit]`.
+2. Pass 1 (drafting, newest series first): `python3 pipeline/mcq_why.py briefs draft <unit> [--papers N]`.
+   Agents run `show <paper_id>`, inspect every full-resolution PNG crop (options are often diagrams), and pipe
+   JSON to `draft <paper_id>`, writing `status: "draft"`.
+3. Pass 2 (blind verification): `python3 pipeline/mcq_why.py briefs verify <unit> [--papers N]`.
+   A second agent runs `verify-show <paper_id>` (question crops only — no mark scheme, key, or draft), records
+   independent picks via `verify-solve <paper_id>`, then re-runs `verify-show` to audit the draft against the
+   mark scheme and record `ok`, `fix`, or `flag` via `verify-record <paper_id>`. Clean papers promote to
+   `status: "checked"`; papers with an open `concern` stay `status: "draft"` (kept off the live site).
+4. Validate everything: `python3 pipeline/mcq_why.py check [unit]` (checks keys, distractor completeness,
+   sentence length, Edexcel UK spelling, no examiner jargon, and inline KaTeX `$...$` via
+   `scripts/check-mcq-why-katex.mjs`).
+5. Human review: `pipeline/review.py` → `/mcq-why` tab shows flagged items (with live KaTeX preview, QP/MS crops,
+   and blind solve notes) to confirm, edit, or flag.
+6. Site behaviour: `mcqWhy()` shows only `checked`, `pilot`, or `community` files, hides any part with an open
+   `concern` or key mismatch, and mock papers lazily fetch `/papers/<subject>/mcq-why/<unit>.json` when Solve
+   mode is on.
 
 ### Security
 

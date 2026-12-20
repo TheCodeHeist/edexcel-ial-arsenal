@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCQ why review</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/katex/katex.min.css">
+<style>
+  /* Student-facing MCQ explanations, for a person to check (review.py /mcq-why). Matches repeat_review.html. */
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1c1a; --muted: #6b6862; --line: #e3e0da;
+    --accent: #3b5bdb; --ok: #2b8a3e; --ok-bg: #ebfbee; --flag: #c92a2a; --flag-bg: #fff5f5;
+    --ms-bg: #f3f0ff; --ms-line: #d0c4f7; --focus: #ffd43b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614; --panel: #1f1f1c; --ink: #ecebe7; --muted: #9c998f; --line: #34332e;
+      --accent: #748ffc; --ok: #69db7c; --ok-bg: #1b2e1f; --flag: #ff8787; --flag-bg: #2e1b1b;
+      --ms-bg: #24203a; --ms-line: #4c3f8a; --focus: #fab005;
+    }
+    img.crop { filter: invert(0.9) hue-rotate(180deg); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, sans-serif;
+         display: grid; grid-template-columns: 270px 1fr; height: 100vh; }
+  aside { border-right: 1px solid var(--line); overflow-y: auto; background: var(--panel); }
+  aside header { position: sticky; top: 0; background: var(--panel); padding: 12px; border-bottom: 1px solid var(--line); }
+  aside h1 { font-size: 15px; margin: 0 0 4px; }
+  aside header p { margin: 0; font-size: 12px; color: var(--muted); }
+  .unit-h { padding: 10px 12px 4px; font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+  .paper { display: block; padding: 6px 12px; cursor: pointer; border-left: 3px solid transparent; }
+  .paper:hover { background: var(--bg); }
+  .paper.active { border-left-color: var(--accent); background: var(--bg); }
+  .paper .row { display: flex; justify-content: space-between; gap: 6px; }
+  .tag { font-size: 11px; color: var(--muted); }
+  .need { color: var(--flag); font-weight: 600; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--ok); }
+  main { overflow-y: auto; padding: 0 24px 40vh; }
+  main > header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 14px 0 10px;
+                  border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  main h2 { margin: 0; font-size: 18px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .keys { color: var(--muted); font-size: 12px; margin-left: auto; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 11px; background: var(--panel); }
+  button { font: inherit; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  button.ok { border-color: var(--ok); color: var(--ok); }
+  button.flag { border-color: var(--flag); color: var(--flag); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 18px 0; max-width: 1040px; }
+  .card.focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .card.human { border-color: var(--ok); }
+  .card.needs { border-color: var(--flag); }
+  .chead { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .status { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--bg); color: var(--muted); }
+  .status.human { background: var(--ok-bg); color: var(--ok); }
+  .status.needs { background: var(--flag-bg); color: var(--flag); }
+  .concern { margin: 10px 14px 0; padding: 8px 10px; border-radius: 6px; background: var(--flag-bg); font-size: 13px; }
+  .concern b { color: var(--flag); }
+  .blind { margin: 8px 14px 0; font-size: 12px; color: var(--muted); }
+  .body { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(300px, 1fr); gap: 14px; padding: 12px 14px; }
+  @media (max-width: 980px) { .body { grid-template-columns: 1fr; } }
+  img.crop { display: block; max-width: 100%; height: auto; border-radius: 3px; background: #fff; margin: 2px 0; }
+  .ctx { border-left: 3px solid var(--line); padding-left: 6px; opacity: .85; margin-bottom: 6px; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; font-size: 12px; color: var(--accent); }
+  .ms { background: var(--ms-bg); border: 1px solid var(--ms-line); border-radius: 6px; padding: 6px; margin-top: 4px; }
+  .fields { display: grid; gap: 8px; }
+  .fld label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 3px; }
+  .fld textarea { width: 100%; min-height: 44px; resize: vertical; font: inherit; font-size: 13px; padding: 6px 8px;
+                  border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .preview { margin-top: 3px; font-size: 13px; line-height: 1.45; padding: 4px 8px; border-radius: 5px;
+             background: var(--bg); border: 1px dashed var(--line); }
+  .actions { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); align-items: center; flex-wrap: wrap; }
+  .err { color: var(--flag); font-size: 13px; }
+  .empty { color: var(--muted); padding: 40px 0; }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>MCQ why review</h1>
+    <p>Drafted and blind-checked explanations. Flagged items stay off the site until you confirm or fix them.</p>
+  </header>
+  <nav id="papers"></nav>
+</aside>
+<main>
+  <header>
+    <h2 id="title">Pick a paper</h2>
+    <div class="seg" id="filter">
+      <button data-f="needs" aria-pressed="true">Needs you</button>
+      <button data-f="machine">AI-checked</button>
+      <button data-f="human">Checked by you</button>
+      <button data-f="all">All</button>
+    </div>
+    <span class="tag" id="count"></span>
+    <span class="keys"><kbd>j</kbd>/<kbd>k</kbd> move · <kbd>c</kbd> confirm · <kbd>f</kbd> flag</span>
+  </header>
+  <div id="parts"><p class="empty">Pick a paper on the left.</p></div>
+</main>
+<script src="/katex/katex.min.js"></script>
+<script src="/katex/contrib/mhchem.min.js"></script>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MONTHS = { '01': 'Jan', '06': 'Jun', '10': 'Oct' };
+const LETTERS = ['A', 'B', 'C', 'D'];
+let papers = [], paperId = null, data = null, filter = 'needs', focus = 0;
+
+function seriesLabel(p) {
+  const [y, m] = p.series.split('-');
+  return `${MONTHS[m] || m} ${y}${p.variant ? ' (' + p.variant + ')' : ''}`;
+}
+function partState(pt) {
+  const e = pt.entry;
+  if (!e) return 'needs';
+  if (e.concern) return 'needs';
+  if (e.checked === 'human') return 'human';
+  if (e.checked === 'machine') return 'machine';
+  return 'needs';
+}
+const STATUS_TEXT = { human: 'checked by you', needs: 'needs you', machine: 'AI-checked' };
+
+function renderMath(src) {
+  if (!src) return '';
+  if (!window.katex) return esc(src);
+  const re = /\$(?=\S)([^$\n`]+?)(?<=\S)\$(?!\d)/g;
+  let out = '', last = 0;
+  for (const m of src.matchAll(re)) {
+    out += esc(src.slice(last, m.index));
+    try {
+      out += window.katex.renderToString(m[1].trim(), { displayMode: false, throwOnError: false, strict: 'ignore' });
+    } catch {
+      out += esc(m[0]);
+    }
+    last = m.index + m[0].length;
+  }
+  return out + esc(src.slice(last));
+}
+
+async function loadPapers() {
+  papers = await (await fetch('/api/mcq-why')).json();
+  let html = '', curUnit = '';
+  for (const p of papers) {
+    if (p.unit !== curUnit) { curUnit = p.unit; html += `<div class="unit-h">${esc(curUnit)}</div>`; }
+    const pct = p.total ? (100 * p.checked) / p.total : 0;
+    const badge = p.flagged ? `<span class="need">${p.flagged} flagged</span> · ` : '';
+    html += `<a class="paper${p.id === paperId ? ' active' : ''}" data-id="${esc(p.id)}">
+      <div class="row"><span>${esc(seriesLabel(p))}</span><span class="tag">${badge}${p.checked}/${p.total}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </a>`;
+  }
+  $('#papers').innerHTML = html || '<p class="empty" style="padding:12px">No mcq-why files yet.</p>';
+}
+
+async function openPaper(id) {
+  paperId = id; focus = 0; location.hash = id;
+  data = await (await fetch(`/api/mcq-why/${id}`)).json();
+  loadPapers();
+  render();
+}
+
+function visibleParts() {
+  if (!data) return [];
+  return data.parts.filter((pt) => filter === 'all' || partState(pt) === filter);
+}
+
+function crops(srcs) {
+  return (srcs || []).map((s) => `<img class="crop" src="/crops/${esc(s)}" loading="lazy" alt="">`).join('');
+}
+
+function fieldHtml(key, label, value) {
+  const showPrev = value && value.includes('$');
+  return `<div class="fld">
+    <label>${esc(label)}</label>
+    <textarea data-field="${esc(key)}">${esc(value || '')}</textarea>
+    <div class="preview" ${showPrev ? '' : 'hidden'}>${renderMath(value || '')}</div>
+  </div>`;
+}
+
+function render() {
+  const pts = visibleParts();
+  $('#title').textContent = data ? `${data.id} · ${data.status}` : 'Pick a paper';
+  $('#count').textContent = data ? `${pts.length} part${pts.length === 1 ? '' : 's'}` : '';
+  if (!pts.length) { $('#parts').innerHTML = `<p class="empty">${data ? 'Nothing in this filter.' : 'Pick a paper on the left.'}</p>`; return; }
+  focus = Math.min(focus, pts.length - 1);
+  $('#parts').innerHTML = pts.map((pt, n) => {
+    const st = partState(pt);
+    const e = pt.entry || { wrong: {} };
+    const others = LETTERS.filter((l) => l !== pt.answer);
+    const b = pt.blind;
+    return `<section class="card ${st}${n === focus ? ' focus' : ''}" data-n="${n}" data-label="${esc(pt.label)}">
+      <div class="chead">
+        <b>Part ${esc(pt.label)}</b>
+        <span class="tag">Official answer: <b>${esc(pt.answer)}</b></span>
+        <span class="status ${st}">${STATUS_TEXT[st]}</span>
+      </div>
+      ${e.concern ? `<p class="concern"><b>Flagged:</b> ${esc(e.concern)}</p>` : ''}
+      ${b ? `<p class="blind">Blind pass picked <b>${esc(b.pick)}</b> (${b.pick === pt.answer ? 'agreed' : 'disagreed'}): ${esc(b.note)}</p>` : ''}
+      <div class="body">
+        <div>
+          ${pt.stem.length ? `<div class="ctx">${crops(pt.stem)}</div>` : ''}
+          ${pt.intro.length ? `<div class="ctx">${crops(pt.intro)}</div>` : ''}
+          ${crops(pt.qp)}
+          <details ${e.concern ? 'open' : ''}><summary>Mark scheme (answer ${esc(pt.answer)})</summary><div class="ms">${crops(pt.ms)}</div></details>
+        </div>
+        <div class="fields">
+          ${fieldHtml('idea', 'Key idea', e.idea)}
+          ${fieldHtml('right', `Why ${pt.answer} is right`, e.right)}
+          ${others.map((l) => fieldHtml(`wrong.${l}`, `Why not ${l}`, (e.wrong || {})[l])).join('')}
+        </div>
+      </div>
+      <div class="actions">
+        <button class="ok" data-act="confirm">Confirm ✓</button>
+        <button data-act="edit">Save &amp; confirm</button>
+        <button class="flag" data-act="flag">Flag…</button>
+        ${e.checked ? `<button data-act="clear">Undo check</button>` : ''}
+        <span class="err"></span>
+      </div>
+    </section>`;
+  }).join('');
+}
+
+async function act(card, action) {
+  const label = card.dataset.label;
+  let body = { label, action };
+  if (action === 'edit') {
+    const pt = data.parts.find((p) => p.label === label);
+    const wrong = {};
+    for (const l of LETTERS) {
+      if (l === pt.answer) continue;
+      wrong[l] = card.querySelector(`[data-field="wrong.${l}"]`).value.trim();
+    }
+    body = {
+      label, action,
+      idea: card.querySelector('[data-field="idea"]').value.trim(),
+      right: card.querySelector('[data-field="right"]').value.trim(),
+      wrong,
+    };
+  } else if (action === 'flag') {
+    const concern = prompt('Why does this explanation need review?');
+    if (!concern || !concern.trim()) return;
+    body.concern = concern.trim();
+  }
+  const r = await fetch(`/api/mcq-why/${paperId}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const out = await r.json();
+  if (!r.ok) { $('.err', card).textContent = out.error || 'Failed'; return; }
+  data = out;
+  focus = Number(card.dataset.n);
+  render();
+  loadPapers();
+  document.querySelector('.card.focus')?.scrollIntoView({ block: 'nearest' });
+}
+
+$('#papers').addEventListener('click', (e) => { const a = e.target.closest('[data-id]'); if (a) openPaper(a.dataset.id); });
+$('#filter').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  filter = b.dataset.f; focus = 0;
+  for (const x of $('#filter').children) x.setAttribute('aria-pressed', String(x === b));
+  render();
+});
+$('#parts').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  act(b.closest('.card'), b.dataset.act);
+});
+$('#parts').addEventListener('input', (e) => {
+  if (!e.target.matches('textarea[data-field]')) return;
+  const val = e.target.value;
+  const prev = e.target.nextElementSibling;
+  prev.hidden = !val.includes('$');
+  prev.innerHTML = renderMath(val);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const all = [...document.querySelectorAll('.card')];
+  if (!all.length) return;
+  const move = (d) => {
+    focus = Math.max(0, Math.min(all.length - 1, focus + d));
+    all.forEach((c, n) => c.classList.toggle('focus', n === focus));
+    all[focus].scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+  if (e.key === 'j') move(1);
+  else if (e.key === 'k') move(-1);
+  else if (e.key === 'c') act(all[focus], 'confirm');
+  else if (e.key === 'f') act(all[focus], 'flag');
+});
+
+loadPapers().then(() => {
+  const h = location.hash.slice(1);
+  const id = papers.find((p) => p.id === h)?.id ?? papers.find((p) => p.flagged)?.id ?? papers[0]?.id;
+  if (id) openPaper(id);
+});
+</script>
+</body>
+</html>

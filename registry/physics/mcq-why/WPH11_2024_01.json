@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2024_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Stress = force ÷ area, so its SI unit is newtons per square metre.",
+      "right": "Force is in N and area is in m². Dividing force by area gives N ÷ m², written as N m⁻².",
+      "wrong": {
+        "A": "kg m⁻² is mass divided by area, not force divided by area. Force is in N, not kg.",
+        "B": "m² kg⁻² has area on top and mass squared underneath, which does not match force divided by area.",
+        "C": "m² N⁻¹ is area divided by force, which is upside down."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "A vector has both size and direction. A scalar has only size.",
+      "right": "Acceleration, momentum and weight all have a size and a direction. Weight is a force pulling downwards.",
+      "wrong": {
+        "B": "Density, time and work done have no direction. All three are scalar quantities.",
+        "C": "Displacement and velocity are vectors, but mass has no direction, so mass is a scalar.",
+        "D": "Force is a vector, but kinetic energy and temperature have no direction, so they are scalars."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Elastic strain energy stored in a spring is $E = \\frac{1}{2} F \\Delta x$.",
+      "right": "Rearrange $E = \\frac{1}{2} F \\Delta x$ for extension: $\\Delta x = \\frac{2E}{F}$. Put in $E = 0.04\\text{ J}$ and $F = 3.0\\text{ N}$ to get $\\frac{2 \\times 0.04}{3.0}$.",
+      "wrong": {
+        "B": "There is no square root when finding extension from $E = \\frac{1}{2} F \\Delta x$. A square root would only appear if using $k$ in $E = \\frac{1}{2} k (\\Delta x)^2$.",
+        "C": "This flips the fraction upside down and also adds a square root that does not belong in $E = \\frac{1}{2} F \\Delta x$.",
+        "D": "This fraction is upside down: it divides force by $2E$ instead of dividing $2E$ by force."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "At constant speed, power $P = F v$. Going uphill adds gravitational potential energy at a steady rate.",
+      "right": "On the flat at constant speed, the cyclist overcomes drag so $P$ is a positive constant. Uphill at the same constant speed, she also gains height at a steady rate, so $P$ steps up to a higher constant.",
+      "wrong": {
+        "A": "On the flat she still needs power to overcome drag, so $P$ is not zero. Also, constant speed uphill means constant extra power, not a rising slope.",
+        "B": "At constant speed on a constant slope, the rate of gaining gravitational potential energy is steady, so $P$ stays at a higher constant rather than rising.",
+        "C": "Climbing a hill at the same speed takes more power than riding on the flat, not less."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Air resistance opposes downward motion, so the ball accelerates less than $g$.",
+      "right": "Smaller acceleration means the ball speeds up more slowly, so it takes more time $t$ to fall and reaches a smaller final velocity $v$.",
+      "wrong": {
+        "A": "Final speed $v$ is smaller (correct), but lower acceleration means the ball takes longer to fall, so $t$ is greater.",
+        "B": "Air resistance slows the fall, not speeds it up: $t$ must be greater and $v$ must be less.",
+        "D": "Time $t$ is greater (correct), but air resistance reduces the downward acceleration, so the final speed $v$ is less than calculated."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "In vertical equilibrium, the total upward force from both sides of the string equals the weight $W$.",
+      "right": "Each side makes $80°$ with the vertical post, so its vertical upward component is $T \\cos 80°$. Together, $2 T \\cos 80° = W$, so $T = \\frac{W}{2 \\cos 80°}$.",
+      "wrong": {
+        "A": "Because $80°$ is measured from the vertical post, the vertical component uses $\\cos 80°$, not $\\sin 80°$.",
+        "B": "This uses $\\sin 80°$ instead of $\\cos 80°$, and multiplies by $2 \\sin 80°$ instead of dividing by it.",
+        "D": "Vertical component $T \\cos 80°$ is right, but rearranging $2 T \\cos 80° = W$ means dividing $W$ by $2 \\cos 80°$, not multiplying."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Hooke's law: $\\Delta F = k \\Delta x$. On a force against length graph, the gradient is $\\frac{\\Delta F}{\\Delta L}$.",
+      "right": "Since the extension change $\\Delta x$ equals the length change $\\Delta L$, the gradient $\\frac{\\Delta F}{\\Delta L}$ is equal to the stiffness $k$.",
+      "wrong": {
+        "A": "The area between the line and the length axis has units of force × length, which is energy (work done), not stiffness.",
+        "B": "The area between the graph and the force axis also has units of force × length (energy), not stiffness.",
+        "D": "$1 \\div \\text{gradient}$ gives $\\frac{\\Delta L}{\\Delta F}$, which is $\\frac{1}{k}$ rather than $k$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Mass $m = W / g$, volume $V = m / \\rho$, and for a cube of side $L$, $V = L^3$.",
+      "right": "Volume $V = \\frac{m}{\\rho} = \\frac{W}{\\rho g}$. Since $V = L^3$, take the cube root to find each side: $L = \\sqrt[3]{\\frac{W}{\\rho g}}$.",
+      "wrong": {
+        "A": "This flips $\\frac{W}{\\rho g}$ upside down and raises it to the power 3 instead of taking the cube root.",
+        "B": "This flips the fraction upside down, giving $\\frac{1}{L}$ instead of $L$.",
+        "C": "$\\frac{W}{\\rho g}$ is already the volume $L^3$. You need to take the cube root, not cube it."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "On a stress–strain graph, the initial gradient is Young modulus, the yield point is where plastic flow starts, and the end point gives breaking stress and strain.",
+      "right": "Wire P reaches a higher yield stress before the curve drops or bends over, compared with the lower yield stress of wire Q.",
+      "wrong": {
+        "A": "At the end of the curves where they snap, P is lower down the stress axis than Q, so P has a smaller breaking stress.",
+        "B": "At the end of the curves, P stops further to the left than Q, so P has a smaller breaking strain.",
+        "D": "Young modulus is the initial straight-line gradient. P's initial line is steeper than Q's, so P has a higher Young modulus."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Area under an acceleration–time graph = change in velocity. For uniform acceleration from rest, distance $s = \\frac{1}{2} v t$.",
+      "right": "Area $X = a t$, which equals the final velocity $v$ since the object starts from rest. Distance is average velocity × time = $\\frac{v}{2} t = \\frac{X t}{2}$.",
+      "wrong": {
+        "A": "$X$ is the area under the acceleration–time graph, which gives the change in velocity $v$, not the distance moved.",
+        "B": "$\\frac{X}{2}$ is the average velocity $\\frac{v}{2}$, which still needs to be multiplied by time $t$ to give distance.",
+        "C": "$X t$ equals $v t$, which misses the $\\frac{1}{2}$ because the object starts from rest and speeds up uniformly."
+      },
+      "checked": "machine"
+    }
+  }
+}

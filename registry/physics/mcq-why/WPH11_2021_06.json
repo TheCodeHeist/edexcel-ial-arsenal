@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2021_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "A scalar has only size (magnitude). A vector has both size and direction.",
+      "right": "Kinetic energy is energy ($E_k = \\frac{1}{2} m v^2$). Energy has size only and no direction, so it is a scalar.",
+      "wrong": {
+        "A": "Weight is a gravitational force pulling downwards. Every force has a direction, so weight is a vector.",
+        "B": "Momentum equals mass × velocity. Since velocity has a direction, momentum is a vector.",
+        "C": "Velocity (including terminal velocity) is speed in a given direction, so it is a vector."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Density is $\\rho = m / V$, and mass is $m = W / g$.",
+      "right": "First find the mass from weight: $m = 35.0 / 9.81$. Then divide by the volume $1.32 \\times 10^{-3}$ to get $\\rho = 35.0 / (9.81 \\times 1.32 \\times 10^{-3})$.",
+      "wrong": {
+        "A": "This is upside down: it computes volume ÷ mass instead of mass ÷ volume.",
+        "B": "This multiplies weight by $9.81$ instead of dividing, and puts volume on top instead of on the bottom.",
+        "D": "To turn weight into mass, divide by $9.81$, do not multiply by $9.81$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "A van's tyres push backwards on the road, so the frictional force from the road pushes forwards on the tyres.",
+      "right": "The friction of the road on the driving tyres is the forward driving force that pushes the van along, so it acts in the direction of motion and balances drag at constant velocity.",
+      "wrong": {
+        "A": "Without friction between the road and tyres, the van could not maintain its speed against air resistance. That friction is the driving force.",
+        "B": "At constant velocity, the resultant force on the van is zero. Friction is non-zero because it balances drag forces.",
+        "D": "Air resistance acts opposite to the motion, while the road's friction on the driving tyres pushes the van forwards."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Total input energy = useful output ÷ efficiency, and power = energy ÷ time in seconds.",
+      "right": "Total energy input is $1.2 \\times 10^{13} / 0.32$. One hour is $3600\\text{ s}$, so dividing by $3600$ gives total input power: $1.2 \\times 10^{13} / (0.32 \\times 3600)$.",
+      "wrong": {
+        "A": "This multiplies by $0.32$ (giving a value smaller than useful output) and forgets to divide by $3600\\text{ s}$ to turn joules into watts.",
+        "C": "This multiplies by $0.32$ instead of dividing by $0.32$. Input power must be larger than useful output power.",
+        "D": "This finds the total input energy in joules, but forgets to divide by $3600\\text{ s}$ to get power in watts."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Young modulus gives extension or compression $\\Delta x = F x / (A E)$. A compressive force shortens the object.",
+      "right": "From $E = (F/A) / (\\Delta x / x)$, the change in length is $\\Delta x = F x / (A E)$. Because the force is compressive, subtract $\\Delta x$ from $x$: $x - F x / (A E)$.",
+      "wrong": {
+        "A": "This puts $\\Delta x$ upside down as $A E / (F x)$, which does not even have units of length.",
+        "B": "Adding $F x / (A E)$ makes the object longer, which happens under tension, not compression.",
+        "C": "Two errors: it adds instead of subtracting for compression, and turns $F x / (A E)$ upside down."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Power is work done per second: $P = W / t = F s / t$.",
+      "right": "Work done is $W = F s$, and power is $P = W / t = F s / t$. Rearranging for force gives $F = P t / s$.",
+      "wrong": {
+        "A": "Multiplying $P$, $t$ and $s$ together gives $\\text{J m}$, not newtons. Power × time is work $F s$, so you still need to divide by $s$.",
+        "C": "This divides by $t$ instead of $s$. Since $P = F s / t$, solving for $F$ multiplies by $t$ and divides by $s$.",
+        "D": "This is upside down: $s t / P$ does not give units of force."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Velocity is a vector with direction, whereas speed, kinetic energy and scalar change in speed do not depend on direction.",
+      "right": "Velocity is a vector, so direction matters. The angled object keeps a horizontal velocity component while falling, so it hits the floor at an angle while the other lands vertically.",
+      "wrong": {
+        "A": "In a vacuum, only gravity acts, so both objects accelerate straight down at $g = 9.81\\text{ m s}^{-2}$.",
+        "C": "Both drop through the same height with the same starting speed and no air resistance, so both gain the same speed.",
+        "D": "Both start with the same speed and fall the same height in a vacuum, so their final speeds (and kinetic energies for equal masses) match."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "As the car speeds up, air resistance grows, so resultant force and acceleration drop smoothly to zero at constant speed.",
+      "right": "At the start, drag is zero so acceleration is at its maximum. As speed increases, drag increases and acceleration falls, reaching zero once the car moves at constant speed.",
+      "wrong": {
+        "A": "This shows a quantity starting at zero and levelling off above zero. That describes the car's velocity, not its acceleration.",
+        "B": "Here acceleration drops but stays above zero. A non-zero acceleration means the car would still be speeding up, not at constant speed.",
+        "D": "A flat line above zero means constant acceleration, which only happens if there is no increasing drag force."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "On a stress–strain graph for a ductile metal, the yield point is where plastic deformation begins with a small dip or flattening in stress.",
+      "right": "Point X marks the yield point, where the copper starts to deform plastically and stretches easily without needing extra stress.",
+      "wrong": {
+        "A": "The fracture point is at the very end of the curve on the right, where the rod actually snaps.",
+        "B": "The limit of proportionality is earlier on the graph, right where the initial straight line starts to curve.",
+        "C": "The maximum tensile stress (ultimate tensile strength) is the highest peak later along the curve, higher than point X."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "To add vectors head-to-tail, draw $F_1$ then $F_2$ starting from the tip of $F_1$. The resultant $R$ goes from start to finish.",
+      "right": "Follow $F_1$ to the right, then $F_2$ down and left from its tip. The resultant $R$ starts at the tail of $F_1$ and points down and right to the tip of $F_2$.",
+      "wrong": {
+        "A": "$F_1$ and $F_2$ are drawn head-to-tail, but $R$ points up and left instead of down and right. The resultant must point from the start to the finish.",
+        "B": "$R$ is drawn along the wrong diagonal of the parallelogram, giving the difference between the forces rather than their sum.",
+        "D": "$R$ is drawn along the wrong diagonal of the parallelogram (pointing up and right) instead of adding $F_1$ and $F_2$ head-to-tail."
+      },
+      "checked": "machine"
+    }
+  }
+}

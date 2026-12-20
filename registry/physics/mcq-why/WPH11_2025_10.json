@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2025_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Force is a vector (it has size and direction). Energy, mass and power are scalars.",
+      "right": "The newton ($\\text{N}$) is the unit of force. Because force always acts in a direction, $\\text{N}$ is a unit for a vector quantity.",
+      "wrong": {
+        "A": "The joule ($\\text{J}$) is the unit of energy or work, which are scalar quantities.",
+        "B": "The kilogram ($\\text{kg}$) is the unit of mass, which is a scalar quantity.",
+        "D": "The watt ($\\text{W}$) is the unit of power, which is a scalar quantity."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Useful power output = efficiency × input power. Energy output = power × time.",
+      "right": "Both input power and efficiency are constant, so useful power output stays constant. As time passes, total energy output keeps building up, so it increases.",
+      "wrong": {
+        "A": "Even with constant power, the lamp keeps transferring energy every second, so total energy output increases with time.",
+        "C": "This swaps the two: useful power output stays constant because input power and efficiency do not change, while total energy output increases.",
+        "D": "Total energy output increases with time, but useful power output stays constant because efficiency and input power are constant."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "A Newton's third law pair is always equal in size, opposite in direction, same type, and on different objects.",
+      "right": "The two forces in a Newton's third law pair always have the exact same magnitude, whether the objects are moving or still.",
+      "wrong": {
+        "A": "They always act on two different objects: if A pushes B, then B pushes A.",
+        "B": "They always act in opposite directions, never in the same direction.",
+        "C": "Forces in a third law pair can act on stationary objects (like a book on a table) with zero acceleration."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Cooler oil is thicker (higher viscosity). Higher viscosity gives more drag at a given speed, lowering terminal velocity.",
+      "right": "When the oil gets colder, its viscosity increases. The ball reaches the drag needed to balance its weight at a lower speed, so terminal velocity decreases.",
+      "wrong": {
+        "A": "Viscosity of a liquid increases when cooled; it only decreases when warmed.",
+        "B": "Cooling oil increases its viscosity, and thicker oil slows the ball down rather than speeding it up.",
+        "D": "Higher viscosity creates more viscous drag, which makes the terminal velocity decrease, not increase."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "At terminal velocity the forces balance. Drag opposes motion, so it acts downwards alongside weight.",
+      "right": "Upthrust $U$ acts up, while both weight $W$ and drag $D$ act down. Balancing forces gives $U = W + D$. Since $D$ is positive, $U > W$.",
+      "wrong": {
+        "A": "$U = W$ ignores the downward viscous drag $D$ acting on the rising balloon.",
+        "B": "$U = D$ ignores the downward weight $W$ of the balloon.",
+        "C": "Since $U = W + D$, upthrust must be larger than drag ($U > D$), not smaller ($U < D$)."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "In equilibrium, the vector sum of all forces acting on an object is zero.",
+      "right": "The vectors $\\vec{F}_A$, $\\vec{F}_B$ and $\\vec{W}$ already include their directions. Adding all three vectors gives $\\vec{F}_A + \\vec{F}_B + \\vec{W} = 0$.",
+      "wrong": {
+        "A": "Since $\\vec{W}$ already points down and $\\vec{F}_A$, $\\vec{F}_B$ point up, subtracting $\\vec{F}_B$ flips its direction and does not balance $\\vec{W}$.",
+        "B": "For the forces to balance, the vector sum must be zero, whereas $\\vec{F}_A = \\vec{F}_B - \\vec{W}$ puts $\\vec{F}_A$ and $\\vec{F}_B$ on opposite sides.",
+        "C": "Subtracting $\\vec{W}$ flips the downward weight vector upwards, so the three upward vectors cannot add to zero."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Treat both masses together using $F_{\\text{net}} = m_{\\text{total}} a$.",
+      "right": "The net pulling force is the difference in weights, $(0.5 - 0.4) \\times 9.81\\text{ N}$. Both masses move together, so divide by $0.5 + 0.4\\text{ kg}$.",
+      "wrong": {
+        "A": "Dividing by $0.5$ only forgets that the $0.4\\text{ kg}$ mass also accelerates and adds inertia.",
+        "C": "This uses only the $0.5\\text{ kg}$ weight on top and divides by the mass difference instead of the total mass.",
+        "D": "This uses the full weight $0.5 \\times 9.81$ on top, forgetting that the $0.4\\text{ kg}$ mass pulls back."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Extension $\\Delta x = \\frac{FL}{AE}$. Compare how changing $A$ and $E$ changes $\\Delta x$.",
+      "right": "Wire Q has half the area ($\\frac{A}{2}$), which doubles the extension, and double the Young modulus ($2E$), which halves it. Those two changes cancel, giving $\\Delta x$.",
+      "wrong": {
+        "A": "$\\frac{\\Delta x}{4}$ happens if you halve the extension for $\\frac{A}{2}$ instead of doubling it.",
+        "B": "$\\frac{\\Delta x}{2}$ accounts for doubling $E$ to $2E$, but forgets that halving $A$ doubles the extension back.",
+        "D": "$4\\Delta x$ happens if you multiply both factors in the wrong direction, treating $2E$ as doubling the extension too."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "On a displacement–time graph, gradient is velocity. Positive acceleration curves the line upwards; zero acceleration gives a straight sloped line.",
+      "right": "At first, constant positive acceleration increases velocity, so the displacement–time graph curves upwards with increasing gradient. Then with zero acceleration, velocity stays constant, giving a straight upward line.",
+      "wrong": {
+        "A": "A straight downward line shows constant negative velocity (zero acceleration) followed by stopping, not positive acceleration.",
+        "B": "A straight upward line followed by a flat line shows constant velocity then stopping, not constant acceleration.",
+        "C": "When acceleration drops to zero, the object keeps moving at constant velocity, so the graph keeps rising in a straight line instead of going flat."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Impulse = weight × time = change in momentum ($mg \\Delta t = \\Delta p$).",
+      "right": "Object R has mass $m$, weight $mg$, and gains $2p - p = p$ of momentum in time $t$. Object S has mass $2m$, weight $2mg$, so it gains twice as much momentum ($2p$), reaching $p + 2p = 3p$.",
+      "wrong": {
+        "A": "$2p$ assumes S gains only $p$ of momentum like R, forgetting S has double the mass and weight.",
+        "C": "$4p$ comes from doubling R's final momentum ($2 \\times 2p$), forgetting that S started with the same momentum $p$ as R and only its momentum gain doubles.",
+        "D": "$5p$ overcounts the momentum gain; starting at $p$ and adding $2p$ gives $3p$, not $5p$."
+      },
+      "checked": "machine"
+    }
+  }
+}

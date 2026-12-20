@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "A vector has both size and direction. A scalar has only size.",
+      "right": "Momentum is mass × velocity. Velocity has a direction, so momentum has a direction too. That makes momentum a vector.",
+      "wrong": {
+        "A": "Mass is just how much matter an object has. It has no direction, so it is a scalar.",
+        "C": "Temperature measures how hot something is. It has no direction, so it is a scalar.",
+        "D": "Time has size only and no direction in space, so it is a scalar."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "From Newton's second law, $F = ma$, so $a = F / m$.",
+      "right": "Force is measured in $\\text{N}$ and mass in $\\text{kg}$. Dividing force by mass gives units of $\\text{N kg}^{-1}$ for acceleration.",
+      "wrong": {
+        "A": "$\\text{kg m s}^{-1}$ is mass × velocity, which is the unit of momentum, not acceleration.",
+        "B": "$\\text{kg m s}^{-2}$ is mass × acceleration, which is the unit of force (one newton), not acceleration.",
+        "D": "$\\text{N m s}^{-1}$ is force × speed (or work ÷ time), which is the unit of power."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "With $u = 0$ and constant acceleration $g$, use $s = \\frac{1}{2} g t^2$.",
+      "right": "Rearranging $s = \\frac{1}{2} g t^2$ gives $g = \\frac{2s}{t^2}$. So you only need the distance fallen $s$ and the time taken $t$.",
+      "wrong": {
+        "A": "Air resistance is ignored, so diameter and air viscosity are not needed. Even with them, you still need a distance or time.",
+        "C": "Ignoring air resistance means air viscosity plays no part, and without time or distance you cannot find $g$ from final velocity alone.",
+        "D": "In free fall without air resistance, $g$ does not depend on mass. Final velocity alone cannot give $g$ without distance or time."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Resultant force = mass × acceleration ($F = ma$). Acceleration is the gradient of a velocity–time graph.",
+      "right": "Between 2 s and 7 s the graph is flat at $3\\text{ m s}^{-1}$. A flat velocity–time line means zero acceleration, so $F = 80 \\times 0 = 0\\text{ N}$.",
+      "wrong": {
+        "A": "$80g$ is the person's weight, not the horizontal resultant force needed to keep moving.",
+        "C": "This is the trapezium area under the whole graph, which gives the total distance travelled, not the force.",
+        "D": "$3$ is the constant velocity between 2 s and 7 s in $\\text{m s}^{-1}$. Moving at steady speed needs zero resultant force."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Stiffness $k$ is the gradient of a force–extension graph: $k = \\frac{F}{x}$.",
+      "right": "The line starts at the origin and reaches $F = 5\\text{ N}$ at extension $x = 4\\text{ m}$. Dividing force by extension gives $\\frac{5\\text{ N}}{4\\text{ m}}$.",
+      "wrong": {
+        "A": "Multiplying force by extension does not give stiffness. Stiffness is force divided by extension.",
+        "C": "This is upside down: extension ÷ force gives $\\frac{1}{k}$, not $k$.",
+        "D": "This is the triangle area under the graph, which gives the elastic strain energy stored, not the stiffness."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Elastic strain energy stored equals the area under the force–extension graph: $E = \\frac{1}{2} F x$.",
+      "right": "Up to $5\\text{ N}$ and $4\\text{ m}$, the area under the straight line is a triangle. Its area is $0.5 \\times 5\\text{ N} \\times 4\\text{ m}$.",
+      "wrong": {
+        "A": "This is a rectangle area, forgetting the $0.5$. The force rises steadily from $0$ to $5\\text{ N}$, so the area is a triangle.",
+        "B": "Force ÷ extension is the gradient of the line, which gives the stiffness $k$, not the energy stored.",
+        "C": "Extension ÷ force gives $\\frac{1}{k}$, not the energy stored."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Weight acts straight down and the wind acts horizontally. Combine two perpendicular forces using Pythagoras.",
+      "right": "The two forces are at $90^\\circ$, so $F = \\sqrt{8^2 + 15^2} = \\sqrt{64 + 225} = \\sqrt{289} = 17\\text{ N}$.",
+      "wrong": {
+        "A": "$7\\text{ N}$ comes from subtracting $15 - 8$. You only subtract forces when they point in opposite directions, not at $90^\\circ$.",
+        "B": "$13\\text{ N}$ comes from subtracting inside Pythagoras: $\\sqrt{15^2 - 8^2} \\approx 12.7\\text{ N}$. For perpendicular forces, add the squares.",
+        "D": "$23\\text{ N}$ comes from adding $15 + 8$. You only add magnitudes when forces point in the same direction, not at $90^\\circ$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Stokes' law ($F = 6\\pi \\eta r v$) holds only for a small sphere moving slowly in laminar flow through any fluid.",
+      "right": "Laminar flow is required so the fluid moves in smooth layers around the sphere without turbulence.",
+      "wrong": {
+        "A": "Stokes' law is derived for a sphere, so the object must be spherical, not non-spherical.",
+        "B": "Stokes' law works in any fluid (liquids or gases), not only liquids.",
+        "C": "Moving quickly causes turbulence, which breaks Stokes' law. The object must move slowly."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Springs in parallel share the load and extend by the same amount, so their stiffnesses add: $k_{\\text{total}} = k_1 + k_2$.",
+      "right": "To stretch both springs together by $x$, each spring needs force $kx$. The total force is $2kx$, so the combined stiffness is $2k$.",
+      "wrong": {
+        "B": "Two springs side by side are harder to stretch than one spring, so the stiffness cannot stay $k$.",
+        "C": "$\\frac{k}{2}$ is the stiffness for two identical springs in series, not side by side in parallel.",
+        "D": "Stiffness adds in parallel ($k + k = 2k$); multiplying ($k \\times k = k^2$) does not even match the units of stiffness."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Work done by braking stops the car: $F x = \\frac{1}{2} m v^2$, so braking distance $x \\propto v^2$ for constant $F$.",
+      "right": "Doubling the speed from $v$ to $2v$ multiplies $v^2$ by $2^2 = 4$. With the same braking force $F$, the car has 4 times the kinetic energy and travels $4x$.",
+      "wrong": {
+        "A": "$\\sqrt{2} x$ takes a square root instead of squaring. Kinetic energy rises with $v^2$, not $\\sqrt{v}$.",
+        "B": "$2x$ assumes braking distance is proportional to $v$. Because $E_k = \\frac{1}{2} m v^2$, doubling $v$ quadruples the energy and distance.",
+        "D": "A faster car takes a longer distance to stop, not a shorter one like $\\frac{x}{\\sqrt{2}}$."
+      },
+      "checked": "machine"
+    }
+  }
+}

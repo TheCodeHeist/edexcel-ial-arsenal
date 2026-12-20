@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2025_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Young modulus $E = \\frac{\\text{stress}}{\\text{strain}}$, which is the gradient of a stress–strain graph.",
+      "right": "In the straight-line region, $\\text{gradient} = \\frac{\\text{stress}}{\\text{strain}}$, which is the definition of the Young modulus.",
+      "wrong": {
+        "A": "The area between the line and the strain axis gives the energy stored per unit volume, not the Young modulus.",
+        "C": "Stress × strain has no physical meaning as a stiffness constant; you must divide stress by strain.",
+        "D": "Strain ÷ stress is upside down, giving $\\frac{1}{E}$ instead of $E$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "At release ($v = 0$), air resistance is zero so both accelerate at $g$. Later, drag slows the feather much more.",
+      "right": "At the start, speed and air resistance are zero, so both have the same acceleration $g$. As they speed up, air resistance slows the feather far more, so the coin reaches the ground in less time.",
+      "wrong": {
+        "A": "At the instant they are dropped ($v = 0$), there is no air resistance yet, so the coin does not have a greater initial acceleration.",
+        "B": "Initial acceleration is the same ($g$) for both, and the coin lands sooner because it reaches a higher terminal speed.",
+        "D": "Both start with acceleration $g$, but air resistance limits the feather's speed much sooner, so the coin takes less time."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "A vector has size and direction. A scalar has size only.",
+      "right": "Acceleration has both magnitude and direction, so it is a vector. Work done is energy transferred and has no direction, so it is a scalar.",
+      "wrong": {
+        "A": "Work done is a scalar, but acceleration has a direction and is a vector.",
+        "B": "This swaps them: acceleration is a vector, while work done is a scalar.",
+        "D": "Acceleration is a vector, but work done is energy transferred and has no direction, so it is a scalar."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Beyond the elastic limit, a spring deforms plastically and keeps a permanent extension when unloaded.",
+      "right": "Stretching past the elastic limit causes plastic deformation, so when the force is removed the spring does not return to its original length.",
+      "wrong": {
+        "A": "Force and extension are proportional only up to the limit of proportionality, not beyond the elastic limit.",
+        "B": "Elastic deformation occurs up to the elastic limit; plastic deformation happens after passing it.",
+        "C": "Beyond the elastic limit, the spring shows plastic deformation as well, not only elastic deformation."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "The area under an acceleration–time (or deceleration–time) graph equals the change in velocity.",
+      "right": "Multiplying deceleration by time gives the drop in speed. Because the plane was already moving when it landed at $t = 0$, the shaded area gives the change in velocity during time $t$.",
+      "wrong": {
+        "A": "Displacement is found from the area under a velocity–time graph, not a deceleration–time graph.",
+        "B": "Change in displacement comes from the area under a velocity–time graph, not a deceleration–time graph.",
+        "C": "The shaded area gives the change in velocity, not the actual velocity at time $t$, because the plane did not start from rest."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Hooke's law: $\\Delta x = \\frac{F}{k}$. Extension scales directly with $F$ and inversely with $k$.",
+      "right": "Doubling the force to $2F$ doubles the extension, and tripling the stiffness to $3k$ divides it by 3. So the new extension is $\\frac{2}{3}\\Delta x$.",
+      "wrong": {
+        "B": "$\\frac{3}{2}\\Delta x$ puts the changes upside down, as if stiffness were on top and force on the bottom.",
+        "C": "$\\frac{1}{6}\\Delta x$ divides by 2 instead of multiplying by 2 for the doubled force $2F$.",
+        "D": "$6\\Delta x$ multiplies by 3 instead of dividing by 3 for the stiffer spring $3k$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Dropping from rest ($u = 0$): $h = \\frac{1}{2} g t^2$. Compare with $y = m x$.",
+      "right": "With $h$ on the y-axis, plotting $t^2$ on the x-axis makes $h = \\left(\\frac{g}{2}\\right) t^2$ a straight line with gradient $\\frac{g}{2}$.",
+      "wrong": {
+        "A": "Plotting $t$ on the x-axis gives a curved parabola, not a straight line, and the gradient would not be $\\frac{1}{g}$.",
+        "B": "Plotting $t$ on the x-axis gives a curve rather than a straight line with constant gradient $g$.",
+        "D": "With $h$ on the y-axis and $t^2$ on the x-axis, the factor in front of $t^2$ is $\\frac{g}{2}$, not $2g$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Distance travelled equals the total area under the velocity–time graph.",
+      "right": "From $0$ to $t$ the area is a trapezium: $\\frac{2v + v}{2} \\times t = \\frac{3vt}{2}$. From $t$ to $2t$ it is a rectangle: $vt$. Adding them gives $\\frac{5vt}{2}$.",
+      "wrong": {
+        "A": "$4vt$ is the area of a full $2v \\times 2t$ rectangle, assuming the train stayed at speed $2v$ the whole time.",
+        "B": "$5vt$ forgets the $\\frac{1}{2}$ when summing the areas, giving double the actual distance.",
+        "C": "$\\frac{3vt}{2}$ is only the distance travelled in the first half ($0$ to $t$), missing the rectangle from $t$ to $2t$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Apply Newton's second law upwards: upthrust − weight − drag = $ma$.",
+      "right": "Since the object moves and accelerates upwards at $4\\text{ m s}^{-2}$, drag acts downwards. So $90 - 49 - \\text{drag} = 5 \\times 4$, giving $\\text{drag} = 90 - 49 - (5 \\times 4)$.",
+      "wrong": {
+        "A": "$5 \\times 4$ is the resultant upward force $ma$, not the drag force.",
+        "B": "$90 - 49$ assumes the resultant force is zero, ignoring the $4\\text{ m s}^{-2}$ upward acceleration.",
+        "D": "Adding $(5 \\times 4)$ assumes the object is accelerating downwards instead of upwards."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Resolve the two tensions vertically to balance the weight $W$: $2 T \\sin\\theta = W$.",
+      "right": "Each side of the wire pulls upwards with component $T\\sin\\theta$. Together they support the weight, so $2T\\sin\\theta = W$ and $T = \\frac{W}{2\\sin\\theta}$.",
+      "wrong": {
+        "A": "$2W\\sin\\theta$ multiplies $W$ by $2\\sin\\theta$ instead of dividing by $2\\sin\\theta$.",
+        "C": "$2W\\cos\\theta$ both uses the horizontal component ($\\cos\\theta$) and multiplies instead of dividing.",
+        "D": "$\\frac{W}{2\\cos\\theta}$ uses $\\cos\\theta$, which is the horizontal component of tension, instead of $\\sin\\theta$ for the vertical component."
+      },
+      "checked": "machine"
+    }
+  }
+}

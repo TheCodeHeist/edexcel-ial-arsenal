@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2026_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Young modulus $E = \\frac{\\text{stress}}{\\text{strain}}$. Strain has no units, so $E$ has the same units as stress.",
+      "right": "Stress is force ÷ area, which has units of $\\text{N m}^{-2}$. Strain is extension ÷ length, which is a ratio with no units. So the unit of the Young modulus is $\\text{N m}^{-2}$.",
+      "wrong": {
+        "A": "$\\text{kg m}^{-3}$ is mass ÷ volume, which is the unit of density, not the Young modulus.",
+        "B": "$\\text{N m}^{-1}$ is force ÷ extension, which is the unit of spring stiffness $k$, not the Young modulus.",
+        "D": "$\\text{Pa s}$ is the unit of dynamic viscosity, not the Young modulus."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Momentum ($p = mv$) is a vector so direction matters. Kinetic energy ($E_k = \\frac{1}{2}mv^2$) is a scalar.",
+      "right": "In a circle the car's direction keeps changing, so its velocity and momentum are changing. Its speed stays constant, so $\\frac{1}{2}mv^2$ stays constant.",
+      "wrong": {
+        "A": "Speed is constant, so kinetic energy is constant, but momentum depends on direction. Turning in a circle changes momentum.",
+        "B": "This swaps the two: momentum changes because direction changes, while kinetic energy stays constant because speed is constant.",
+        "D": "Momentum changes because direction changes, but kinetic energy depends only on speed, which is constant."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Beyond the elastic limit, deformation is plastic and the wire does not return to its original length.",
+      "right": "The curve bends well past the straight elastic region, so the wire has passed its elastic limit. Removing $F$ leaves a permanent extension.",
+      "wrong": {
+        "A": "An elastically deformed wire would return to its original length when $F$ is removed.",
+        "C": "Plastic deformation is permanent, so the wire will not return to its original length.",
+        "D": "Going beyond the yield point causes plastic flow, so the wire will not return to its original length."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "In free fall without air resistance, all objects accelerate at $g$ regardless of mass.",
+      "right": "Mass cancels out in free fall and does not appear in the SUVAT equations. Knowing only mass and time cannot give the acceleration.",
+      "wrong": {
+        "A": "With $u = 0$, knowing distance $s$ and final velocity $v$ lets you find $a$ from $v^2 = u^2 + 2as$.",
+        "B": "With $u = 0$, knowing distance $s$ and time $t$ lets you find $a$ from $s = ut + \\frac{1}{2}at^2$.",
+        "C": "With $u = 0$, knowing final velocity $v$ and time $t$ lets you find $a$ from $v = u + at$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "A Newton's third law pair must always be equal in size, opposite in direction, same type, and on different objects.",
+      "right": "Because the person accelerates downwards, weight is greater than tension. A Newton's third law pair must always have equal magnitudes, so these two forces cannot be one.",
+      "wrong": {
+        "A": "Equal magnitude is true for a Newton's third law pair, so this cannot explain why they are not one.",
+        "B": "Opposite directions are required for a Newton's third law pair, so this cannot explain why they are not one.",
+        "C": "Tension and weight both act on the same object (the person), not on different objects."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Starting from rest, velocity equals the area under the acceleration–time graph.",
+      "right": "The area up to $t_1$ is a triangle of area $t_1 \\times \\frac{a_{\\max}}{2}$. From $t_1$ to $t_2$ it is a rectangle of width $t_2 - t_1$ and height $a_{\\max}$. Add them together.",
+      "wrong": {
+        "A": "$(t_1 + t_2) \\times a_{\\max}$ is larger than the area under the graph and treats neither part as the right shape.",
+        "B": "The rectangle runs only from $t_1$ to $t_2$, so its width is $t_2 - t_1$, not $t_2$.",
+        "D": "This swaps the $\\frac{1}{2}$ onto the rectangle instead of the triangle."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Work done = force × distance moved in the direction of the force.",
+      "right": "The $260\\text{ N}$ force acts along the slide, which is the hypotenuse. Since $\\cos(35^\\circ) = \\frac{1.8}{d}$, the distance along the slide is $\\frac{1.8}{\\cos(35^\\circ)}$, giving $W = \\frac{260 \\times 1.8}{\\cos(35^\\circ)}$.",
+      "wrong": {
+        "A": "This uses $\\sin(35^\\circ)$ and multiplies. The $1.8\\text{ m}$ is adjacent to the $35^\\circ$ angle, so use $\\cos$ and divide to get the hypotenuse.",
+        "B": "Dividing by $\\sin(35^\\circ)$ uses the wrong trig ratio: $1.8\\text{ m}$ is adjacent to $35^\\circ$, not opposite it.",
+        "C": "Multiplying by $\\cos(35^\\circ)$ treats $1.8\\text{ m}$ as the hypotenuse instead of the adjacent side."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Find the net vertical force and net horizontal force first, then combine them with Pythagoras.",
+      "right": "The vertical resultant is $C - A$ and the horizontal resultant is $D - B$. Since these are at $90^\\circ$, the total resultant is $\\sqrt{(C - A)^2 + (D - B)^2}$.",
+      "wrong": {
+        "B": "This forgets the square root at the end of Pythagoras, giving the resultant squared.",
+        "C": "You must subtract opposite forces before squaring them: $(C - A)^2$, not $C^2 - A^2$.",
+        "D": "This both squares individual forces before subtracting and forgets to take the square root."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Mass = density × volume. For a cylinder, $V = \\pi r^2 l = \\frac{\\pi d^2 l}{4}$.",
+      "right": "Substitute $V = \\frac{\\pi d^2 l}{4}$ into $m = \\rho V$ to get $m = \\frac{\\rho \\pi d^2 l}{4}$. Rearranging for $d$ gives $d = \\sqrt{\\frac{4m}{\\pi l \\rho}}$.",
+      "wrong": {
+        "B": "Using $V = \\pi r^2 l$ gives the radius $r = \\sqrt{\\frac{m}{\\pi l \\rho}}$, not the diameter $d$.",
+        "C": "Since $d = 2r$, squaring gives $d^2 = 4r^2$, not $2r^2$. The factor inside the root should be $4$, not $2$.",
+        "D": "When rearranging $m = \\frac{\\pi d^2 l \\rho}{4}$, the $4$ moves to the top of the fraction, not the bottom."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Use Newton's second law vertically: upward force from ground − weight = $ma$.",
+      "right": "Taking upwards as positive, $F - mg = ma$, so $F = m(a + g) = 60 \\times (30 + 9.81)$.",
+      "wrong": {
+        "A": "$60 \\times 30$ is only the resultant upward force $ma$. The ground must also support the athlete's weight.",
+        "B": "$60 \\times 9.81$ is just the athlete's weight, which would give zero acceleration.",
+        "C": "Subtracting $9.81$ makes the ground push with less than $ma$, when it must push harder to overcome gravity too."
+      },
+      "checked": "machine"
+    }
+  }
+}

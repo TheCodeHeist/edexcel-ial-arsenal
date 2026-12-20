@@ -318,10 +318,16 @@
 
   /* Kernel's feedback is Markdown with LaTeX: the renderer (KaTeX, marked) loads only once there is some to show. */
   let render = $state<((s: string) => string) | null>(null);
+  let renderMath = $state<((s: string) => string) | null>(null);
+  const HAS_TEX = /\$|\\\(|\\\[/;
+  const whyShown = $derived(!!why && res?.by === 'auto' && !old && ((!!a?.pick && a.pick !== answer) || whyOpen));
+  const whyHasMath = $derived(whyShown && [why?.idea, why?.right, a?.pick ? why?.wrong[a.pick as Letter] : ''].some((s) => !!s && HAS_TEX.test(s)));
   /* a typed answer with maths in it is shown back, set properly, under the box */
   const preview = $derived(!isMcq && mode === 'type' && !!a?.text && hasMath(a.text));
   $effect(() => {
-    if (solve.on && (res?.feedback || preview || selfOpen) && !render) import('../../lib/kernel/render').then((m) => (render = m.renderKernel), () => {});
+    if (solve.on && (res?.feedback || preview || selfOpen || whyHasMath) && !render) {
+      import('../../lib/kernel/render').then((m) => { render = m.renderKernel; renderMath = m.renderMathText; }, () => {});
+    }
   });
 
   /* While the student writes on the question, the pad shows the question's crops: hide the printed copy above it. */
@@ -478,9 +484,12 @@
           {@const wrongPick = !!pick && pick !== answer}
           {#if wrongPick || whyOpen}
             <div class="pa-why">
-              {#if why.idea}<p class="pa-idea"><b>Key idea</b> {why.idea}</p>{/if}
-              {#if wrongPick && pick && why.wrong[pick]}<p class="pa-not"><b>Why not {pick}</b> {why.wrong[pick]}</p>{/if}
-              <p class="pa-yes"><b>Why {answer}</b> {why.right}</p>
+              {#if why.idea}<p class="pa-idea"><b>Key idea</b> {#if renderMath && HAS_TEX.test(why.idea)}{@html renderMath(why.idea)}{:else}{why.idea}{/if}</p>{/if}
+              {#if wrongPick && pick && why.wrong[pick]}
+                {@const wrongText = why.wrong[pick]}
+                <p class="pa-not"><b>Why not {pick}</b> {#if renderMath && HAS_TEX.test(wrongText)}{@html renderMath(wrongText)}{:else}{wrongText}{/if}</p>
+              {/if}
+              <p class="pa-yes"><b>Why {answer}</b> {#if renderMath && HAS_TEX.test(why.right)}{@html renderMath(why.right)}{:else}{why.right}{/if}</p>
               <div class="pa-whyrow">
                 <span class="kx-ask-pair"><button type="button" class="btn" onclick={askWhy}>Ask Kernel about this</button><AskElsewhere prompt={(as) => askPrompt({ ask: whyAsk(), context: ctx, as })} context={ctx} /></span>
                 {#if isPaperId(srcPaper)}<a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener" data-explanation={JSON.stringify({ idea: why.idea, right: why.right, wrong: why.wrong })}>Improve this explanation</a>{/if}

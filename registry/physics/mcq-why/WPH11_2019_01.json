@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2019_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "A vector has both size and direction. A scalar has only size.",
+      "right": "Displacement is distance in a stated direction (for example, $5\\text{ m}$ north), so it is a vector.",
+      "wrong": {
+        "A": "Work done is an energy transfer. Energy has no direction, so work done is a scalar.",
+        "B": "Time has size only and no spatial direction, so it is a scalar.",
+        "C": "Temperature is a value on a scale with no direction, so it is a scalar."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Energy = power × time ($E = P t$), with $1\\text{ kW} = 1000\\text{ W}$ and $1\\text{ hour} = 3600\\text{ s}$.",
+      "right": "Convert to SI units: $1\\text{ kW} = 1000\\text{ W}$ and $1\\text{ h} = 3600\\text{ s}$. Then $E = P t = 1000 \\times 3600 = 3.6 \\times 10^6\\text{ J}$.",
+      "wrong": {
+        "A": "This divides $1000\\text{ W}$ by $3600\\text{ s}$ instead of multiplying power by time.",
+        "B": "Two errors: it divides $1000$ by $3600$ instead of multiplying, and uses watts (power) instead of joules (energy).",
+        "D": "The number $3.6 \\times 10^6$ is right, but a kilowatt-hour is a unit of energy in joules (J), not power in watts (W)."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Stokes' law needs laminar (smooth) flow around a sphere, which holds for small spheres moving slowly.",
+      "right": "A small sphere moving slowly keeps the fluid flow smooth and laminar, without turbulent eddies, so Stokes' law applies.",
+      "wrong": {
+        "A": "A large sphere moving quickly causes turbulence, so Stokes' law breaks down.",
+        "B": "Even moving slowly, a large sphere is much more likely to cause turbulent flow than a small sphere.",
+        "C": "Moving quickly creates turbulence behind the sphere, where Stokes' law no longer applies."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Efficiency = useful energy output ÷ total energy input.",
+      "right": "The useful output is the GPE gained ($200 \\times 4$), and the total input is the work done pushing up the ramp ($90 \\times 10$). So efficiency $= (200 \\times 4) / (90 \\times 10)$.",
+      "wrong": {
+        "A": "This is upside down (total input ÷ useful output), which gives an efficiency greater than $1$.",
+        "B": "This adds the useful output and total input on the bottom instead of dividing by the total input ($90 \\times 10$) alone.",
+        "D": "This puts total input on top and adds output plus input on the bottom; efficiency is simply useful output ÷ total input."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "A Newton's third law pair has equal size, opposite directions, acts on two different objects and acts at the same time.",
+      "right": "Third-law forces always push or pull in opposite directions (object A pushes right on B, object B pushes left on A). Saying they act in the same direction is false.",
+      "wrong": {
+        "A": "This is true: both forces in a third-law pair exist together at the exact same time.",
+        "C": "This is true: one force acts on the first object and the partner force acts on the second object.",
+        "D": "This is true: the two forces always have the same magnitude."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "In free fall, gravity acts all the time, so acceleration stays $9.81\\text{ m s}^{-2}$ downwards even at the top.",
+      "right": "Gravity acts on the ball both just after release and at maximum height. Even though velocity is zero at the top, velocity is still changing, so acceleration is $9.81\\text{ m s}^{-2}$ at both points.",
+      "wrong": {
+        "A": "The initial velocity changes immediately due to gravity, so initial acceleration is $9.81\\text{ m s}^{-2}$, not $0$.",
+        "B": "At the top, the ball's velocity is momentarily zero, not its acceleration. If acceleration were zero there, the ball would stay suspended in mid-air.",
+        "D": "Gravity acts throughout the whole flight, so acceleration is never zero."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Tensile strain = extension ÷ original length, using the same unit for both.",
+      "right": "Convert $2\\text{ mm}$ to $0.2\\text{ cm}$ so both lengths are in centimetres (or convert both to metres). Then strain $= 0.2 / 50 = 0.004$.",
+      "wrong": {
+        "B": "This uses $2 / 50 = 0.04$, forgetting that $2\\text{ mm}$ and $50\\text{ cm}$ are in different units.",
+        "C": "This computes original length ÷ extension upside down and mixes up millimetres and centimetres ($50 / 2 = 25$).",
+        "D": "This puts the formula upside down ($50 / 0.2 = 250$), calculating original length ÷ extension instead of extension ÷ original length."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Since $E_{\\text{grav}} = m g h$, the $E_{\\text{grav}}$–$t$ graph has the exact same shape as height against time.",
+      "right": "The ball starts high at rest, so $E_{\\text{grav}}$ starts high and curves downwards getting steeper as the ball speeds up. After bouncing at $E_{\\text{grav}} = 0$, it slows as it rises, curving flatter towards the top.",
+      "wrong": {
+        "B": "This starts at zero and goes up then down, which matches throwing a ball up from the ground, not dropping it.",
+        "C": "Straight lines mean height changes at a constant rate (constant speed), ignoring acceleration due to gravity.",
+        "D": "This starts at zero and uses straight lines, which describes moving up then down at constant speed."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Stiffness $k = E A / L$ depends on size and shape (objects). Young modulus $E$ depends only on the substance (materials).",
+      "right": "A thick wire and a thin wire of the same metal have different stiffness constants $k$ (so $k$ applies to objects), but the same Young modulus $E$ (so $E$ applies to materials).",
+      "wrong": {
+        "A": "Stiffness depends on an object's length and cross-sectional area, not just the material.",
+        "B": "Young modulus is stress ÷ strain, which is fixed for a material regardless of the object's size.",
+        "C": "These are swapped: stiffness belongs to a particular object, while Young modulus belongs to a material."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Density is $\\rho = m / V$. Both cubes have the same $50.00\\text{ g}$ mass, and volume scales as $\\text{length}^3$.",
+      "right": "Both balances read $50.00\\text{ g}$, so the masses are equal. Multiplying side length by $1.5$ makes volume $1.5^3 = 3.375$ times bigger, so $\\rho_L = \\rho_S / 3.375 = 0.30 \\rho_S$.",
+      "wrong": {
+        "A": "This multiplies by $1.5^3 = 3.4$ instead of dividing; a larger volume with the same mass has a smaller density.",
+        "B": "Two errors: it uses side length $1.5$ instead of volume $1.5^3$, and multiplies instead of dividing.",
+        "C": "This uses $1 / 1.5 = 0.67$, forgetting that volume scales as the cube of side length ($1.5^3$), not the first power."
+      },
+      "checked": "machine"
+    }
+  }
+}
