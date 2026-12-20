@@ -12,7 +12,7 @@ Unzip anywhere and open the HTML files straight from the folder (no build step, 
 | `DESIGN.md` | The brand book: baseline rules first, then the later additions |
 | `PALETTES.md` | Every hex value for all 12 theme variants |
 | `tokens.json` | Tokens as data (Catppuccin Latte/Mocha, type styles, spacing, radii, shadows, sizes, breakpoints) |
-| `components/<Name>.html` / `.md` | One standalone preview + usage guidelines per component |
+| `components/<Name>.html` / `.md` | One standalone preview + usage guidelines per component (legacy: the live site's components are documented in `ui/`) |
 
 ## Minimal page
 

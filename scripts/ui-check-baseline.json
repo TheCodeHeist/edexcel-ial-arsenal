@@ -61,10 +61,6 @@
   "seg": 2,
   "focusTrap": 2
  },
- "src/components/ui/KeyboardHelp.svelte": {
-  "dialog": 1,
-  "focusTrap": 2
- },
  "src/components/ui/LayoutPrompt.svelte": {
   "dialog": 1,
   "focusTrap": 2
@@ -77,10 +73,6 @@
   "seg": 9,
   "focusTrap": 2
  },
- "src/components/ui/ProgressModal.svelte": {
-  "dialog": 1,
-  "focusTrap": 2
- },
  "src/components/ui/Seg.svelte": {
   "seg": 1
  },
@@ -88,9 +80,7 @@
   "seg": 1
  },
  "src/components/ui/SimHeader.svelte": {
-  "dialog": 2,
-  "tablist": 1,
-  "focusTrap": 3
+  "tablist": 1
  },
  "src/components/ui/SimWorkspace.svelte": {
   "tablist": 1
@@ -106,9 +96,6 @@
  },
  "src/lib/ui/cropZoom.ts": {
   "dialog": 2
- },
- "src/sims/graph/FunctionsGuide.svelte": {
-  "dialog": 1
  },
  "src/sims/stars/Life.svelte": {
   "seg": 1

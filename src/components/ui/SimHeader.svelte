@@ -9,7 +9,7 @@
   import CommandPalette from './CommandPalette.svelte';
   import DataBooklet from './DataBooklet.svelte';
   import { indicator } from '../../lib/motion';
-  import { focusTrap } from '../../lib/a11y';
+  import * as Drawer from './drawer';
   import { initLayout, getLayout, onLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
   import { kernel } from '../../lib/kernel/store.svelte';
   import AskElsewhere from '../kernel/AskElsewhere.svelte';
@@ -65,8 +65,6 @@
     });
   });
 </script>
-
-<svelte:window onkeydown={(e) => { if (e.key === 'Escape') { modeSheet = false; toolsSheet = false; } }} />
 
 <header class="top" class:many-tabs={manyTabs}>
   <div class="brand">
@@ -125,16 +123,10 @@
     {/each}
   </div>
 
-  {#if modeSheet}
-    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <div class="app-sheet-bg" onclick={() => (modeSheet = false)}></div>
-    <div class="app-sheet" role="dialog" aria-modal="true" aria-label={`Switch ${title} mode`} tabindex="-1" use:focusTrap={() => (modeSheet = false)}>
-      <div class="app-sheet-grab" aria-hidden="true"><i></i></div>
-      <div class="app-sheet-head">
-        <b>{title} · Modes</b>
-        <button type="button" class="modal-x" aria-label="Close" onclick={() => (modeSheet = false)}>✕</button>
-      </div>
-      <div class="app-mode-grid">
+  <Drawer.Root bind:open={modeSheet}>
+    <Drawer.Content label={`Switch ${title} mode`}>
+      <Drawer.Header title={`${title} · Modes`} />
+      <Drawer.Body class="app-mode-grid">
         {#each tabs as [v, long] (v)}
           <button type="button" class="app-mode-item" aria-pressed={value === v} onclick={() => pickMode(v)}>
             <span>{long}</span>
@@ -145,20 +137,14 @@
             {/if}
           </button>
         {/each}
-      </div>
-    </div>
-  {/if}
+      </Drawer.Body>
+    </Drawer.Content>
+  </Drawer.Root>
 
-  {#if toolsSheet}
-    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <div class="app-sheet-bg" onclick={() => (toolsSheet = false)}></div>
-    <div class="app-sheet" role="dialog" aria-modal="true" aria-label="Tools and settings" tabindex="-1" use:focusTrap={() => (toolsSheet = false)}>
-      <div class="app-sheet-grab" aria-hidden="true"><i></i></div>
-      <div class="app-sheet-head">
-        <b>Tools &amp; Settings</b>
-        <button type="button" class="modal-x" aria-label="Close" onclick={() => (toolsSheet = false)}>✕</button>
-      </div>
-      <div class="app-action-list">
+  <Drawer.Root bind:open={toolsSheet}>
+    <Drawer.Content label="Tools and settings">
+      <Drawer.Header title="Tools & Settings" />
+      <Drawer.Body class="app-action-list">
         <div class="app-action-pair">
           <button type="button" class="app-action-row" onclick={() => runTool('ai')}>
             <span class="app-action-i accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg></span>
@@ -178,7 +164,7 @@
           <span class="app-action-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" /></svg></span>
           <span class="app-action-txt"><b>Settings &amp; Themes</b><small>Palette, appearance, performance &amp; layout</small></span>
         </button>
-      </div>
-    </div>
-  {/if}
+      </Drawer.Body>
+    </Drawer.Content>
+  </Drawer.Root>
 </header>

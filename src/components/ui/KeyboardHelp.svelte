@@ -2,12 +2,13 @@
   /* Keyboard shortcuts help modal, opened with ? (outside text inputs) or from Settings / Ctrl+K.
      Lists site-wide navigation keys, lab 3D/canvas controls, and past-paper shortcuts. */
   import { onMount } from 'svelte';
-  import { focusTrap } from '../../lib/a11y';
+  import * as Dialog from './dialog';
 
   let open = $state(false);
   let onSim = $state(false);
 
   function close() { open = false; }
+
 
   onMount(() => {
     onSim = document.body.classList.contains('sim');
@@ -28,23 +29,10 @@
   });
 </script>
 
-{#if open}
-  <div class="modal-bg" role="presentation" onclick={close}>
-    <div
-      class="modal-box glass kb-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="kb-title"
-      tabindex="-1"
-      use:focusTrap={close}
-      onclick={(e) => e.stopPropagation()}
-      onkeydown={(e) => e.key === 'Escape' && close()}
-    >
-      <div class="kb-head">
-        <h2 id="kb-title">Keyboard shortcuts</h2>
-        <button type="button" class="modal-x" aria-label="Close keyboard shortcuts" onclick={close}>✕</button>
-      </div>
-
+<Dialog.Root bind:open>
+  <Dialog.Content size="sm">
+    <Dialog.Header title="Keyboard shortcuts" closeLabel="Close keyboard shortcuts" />
+    <Dialog.Body>
       <section class="kb-sec">
         <h3>Site-wide</h3>
         <ul class="kb-list">
@@ -73,6 +61,6 @@
         <a href="/accessibility/">Accessibility statement</a>
         <button type="button" class="btn" onclick={() => { close(); setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-a11y')), 0); }}>Accessibility settings</button>
       </div>
-    </div>
-  </div>
-{/if}
+    </Dialog.Body>
+  </Dialog.Content>
+</Dialog.Root>

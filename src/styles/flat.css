@@ -56,7 +56,7 @@
    a weak device can't keep up with. Whatever sits over content gets a solid fill instead. These are the parts shared
    with Classic that blur there (the rest are under "shared components, flattened"); add any new one here, not with a
    rule for every element, which costs more than it saves. */
-.flat :is(.app-sheet-bg,.mock-bar,.bank-bar,.q-jump,.ip-bar){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.flat :is(.mock-bar,.bank-bar,.q-jump,.ip-bar){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .flat :is(.mock-bar,.bank-bar,.q-jump,.ip-bar){background:var(--card)!important}
 /* Keep :has() off big containers (body, .canvas, main): the browser then re-checks the whole page on every change
    inside, which nearly doubled the styling work while Home loads. The shell, or the part itself, puts a class on
@@ -67,7 +67,7 @@
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
 :root[data-contrib-banner="off"] .flat,.flat.no-ribbon{padding-top:var(--gap)}
 /* A modal, settings popover, or mobile explorer dropdown opened from inside the canvas must sit above the tab bar and Kernel button. */
-.flat .canvas:has(.modal-bg,.perf-pop,.app-sheet),:root[data-ex-open] .flat .canvas{z-index:var(--z-lift)}
+.flat .canvas:has(.modal-bg,.perf-pop),:root[data-ex-open] .flat .canvas{z-index:var(--z-lift)}
 .flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
 /* With a side window open the canvas is narrow, and 4vw still goes by the whole window: the room goes to the content */
 :root:is([data-booklet-docked],[data-explorer]) .flat .sheet-in{padding-inline:14px}
@@ -103,7 +103,7 @@
 .flat .bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;
   background:var(--canvas);border-bottom:1px solid var(--hair)}
 .flat .bar.stuck::before{opacity:1}
-.flat .bar:has(.modal-bg,.perf-pop,.app-sheet){z-index:var(--z-lift)}
+.flat .bar:has(.modal-bg,.perf-pop){z-index:var(--z-lift)}
 /* this bar has no light/dark switch of its own, so Settings shows the Appearance row on every screen, not only phones (app-shell.css) */
 .flat .pp-mode-row{display:flex}
 .flat .bar-brand{display:none;align-items:center;gap:8px;flex:none;color:var(--ink);text-decoration:none;font:700 16px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}

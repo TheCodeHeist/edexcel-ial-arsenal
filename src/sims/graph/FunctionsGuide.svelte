@@ -1,8 +1,8 @@
 <script lang="ts">
   /* Beginner-friendly, searchable GeoGebra Functions & Commands Guide modal for Graph Lab.
      Offers quick-start tips, Edexcel syntax notes, and one-click Insert or Plot buttons. */
-  import { onMount } from 'svelte';
   import SearchInput from '../../components/ui/SearchInput.svelte';
+  import * as Dialog from '../../components/ui/dialog';
   import type { GraphMode } from './engine';
   import { GGB_CATEGORIES, GGB_FUNCTIONS, GGB_QUICKSTART, type GgbCategory, type GgbFunc } from './ggbGuide';
 
@@ -36,34 +36,11 @@
     close();
     onplot(f.plotCmds ?? [f.example], f.mode ?? '2d');
   }
-
-  onMount(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) close();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  });
 </script>
 
-{#if open}
-  <div class="modal-bg" role="presentation" onclick={close}>
-    <div
-      class="modal-box glass gl-guide-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="GeoGebra functions and commands guide"
-      tabindex="-1"
-      onclick={(e) => e.stopPropagation()}
-      onkeydown={(e) => e.key === 'Escape' && close()}
-    >
-      <div class="modal-head">
-        <div>
-          <span class="eyebrow">Beginner guide · Edexcel IAL syntax</span>
-          <h3>GeoGebra Functions &amp; Commands</h3>
-        </div>
-        <button type="button" class="modal-x" aria-label="Close" onclick={close}>✕</button>
-      </div>
+<Dialog.Root bind:open>
+  <Dialog.Content size="lg" class="gl-guide-modal" label="GeoGebra functions and commands guide" snapPoints={[0.55, 0.94]}>
+      <Dialog.Header eyebrow="Beginner guide · Edexcel IAL syntax" title="GeoGebra Functions & Commands" />
 
       <div class="gl-guide-bar">
         <SearchInput bind:value={q} size="sm" placeholder="Search integral, asymptote, polar, vector, normal…" label="Search GeoGebra functions" />
@@ -75,7 +52,7 @@
         </div>
       </div>
 
-      <div class="modal-body">
+      <Dialog.Body>
         {#if cat === 'all' && !q.trim()}
           <div class="gl-qs-grid">
             {#each GGB_QUICKSTART as tip (tip.title)}
@@ -115,7 +92,6 @@
         {:else}
           <p class="db-empty">No GeoGebra functions match “{q}”. Try words like derivative, integral, circle, polar or plane.</p>
         {/if}
-      </div>
-    </div>
-  </div>
-{/if}
+      </Dialog.Body>
+  </Dialog.Content>
+</Dialog.Root>
