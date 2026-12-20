@@ -1,0 +1,125 @@
+{
+ "src/components/PaperBrowser.svelte": {
+  "unitPills": 1
+ },
+ "src/components/TopicBrowser.svelte": {
+  "unitPills": 1
+ },
+ "src/components/UnitTools.svelte": {
+  "unitPills": 2
+ },
+ "src/components/contribute/ContributionDialog.astro": {
+  "dialog": 1
+ },
+ "src/components/kernel/AskElsewhere.astro": {
+  "dialog": 1,
+  "popover": 1
+ },
+ "src/components/kernel/AskElsewhere.svelte": {
+  "dialog": 1,
+  "popover": 1
+ },
+ "src/components/kernel/Kernel.svelte": {
+  "dialog": 1,
+  "menu": 1
+ },
+ "src/components/kernel/KernelSettings.svelte": {
+  "seg": 2
+ },
+ "src/components/kernel/OwnAI.svelte": {
+  "dialog": 1,
+  "popover": 1
+ },
+ "src/components/papers/InkPad.svelte": {
+  "dialog": 1,
+  "menu": 3,
+  "zIndex": 2
+ },
+ "src/components/papers/InsightsFlat.svelte": {
+  "unitPills": 1
+ },
+ "src/components/papers/MockPaper.svelte": {
+  "unitPills": 1,
+  "zIndex": 2
+ },
+ "src/components/papers/PaperExplorer.svelte": {
+  "dialog": 1
+ },
+ "src/components/papers/QuestionBank.svelte": {
+  "unitPills": 1,
+  "zIndex": 1
+ },
+ "src/components/papers/ResourceBrowser.svelte": {
+  "unitPills": 1
+ },
+ "src/components/ui/CommandPalette.svelte": {
+  "dialog": 1,
+  "focusTrap": 2
+ },
+ "src/components/ui/DataBooklet.svelte": {
+  "dialog": 1,
+  "seg": 2,
+  "focusTrap": 2
+ },
+ "src/components/ui/KeyboardHelp.svelte": {
+  "dialog": 1,
+  "focusTrap": 2
+ },
+ "src/components/ui/LayoutPrompt.svelte": {
+  "dialog": 1,
+  "focusTrap": 2
+ },
+ "src/components/ui/MathsTables.svelte": {
+  "seg": 3
+ },
+ "src/components/ui/PerfPicker.svelte": {
+  "dialog": 1,
+  "seg": 9,
+  "focusTrap": 2
+ },
+ "src/components/ui/ProgressModal.svelte": {
+  "dialog": 1,
+  "focusTrap": 2
+ },
+ "src/components/ui/Seg.svelte": {
+  "seg": 1
+ },
+ "src/components/ui/SideTabs.svelte": {
+  "seg": 1
+ },
+ "src/components/ui/SimHeader.svelte": {
+  "dialog": 2,
+  "tablist": 1,
+  "focusTrap": 3
+ },
+ "src/components/ui/SimWorkspace.svelte": {
+  "tablist": 1
+ },
+ "src/components/ui/SubTabs.svelte": {
+  "tablist": 1
+ },
+ "src/components/ui/ThemePicker.svelte": {
+  "seg": 1
+ },
+ "src/lib/contributionMotion.ts": {
+  "dialog": 1
+ },
+ "src/lib/ui/cropZoom.ts": {
+  "dialog": 2
+ },
+ "src/sims/graph/FunctionsGuide.svelte": {
+  "dialog": 1
+ },
+ "src/sims/stars/Life.svelte": {
+  "seg": 1
+ },
+ "src/styles/controls.css": {
+  "zIndex": 1
+ },
+ "src/styles/flat.css": {
+  "zIndex": 2
+ },
+ "src/styles/papers.css": {
+  "zIndex": 2
+ }
+}
