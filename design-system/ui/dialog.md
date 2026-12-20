@@ -38,7 +38,7 @@ until it closes. On a phone it comes up from the bottom as a sheet (the same she
 | `Title`, `Description` | Name and describe the dialog to screen readers (wired up with `aria-labelledby`/`aria-describedby`). |
 | `Body` | The part that scrolls. Header and Footer stay put. |
 | `Footer` | A row of actions under a line. Main action on the right. |
-| `Close` | A ✕ button, or wrap your own words in it: `<Dialog.Close>Done</Dialog.Close>`. |
+| `Close` | A ✕ button (hidden on a phone sheet, kept for screen readers), or wrap your own words in it for a desktop footer: `<Dialog.Close>Cancel</Dialog.Close>`. Don't put a Done button in a sheet. |
 
 ## Content props
 
@@ -49,7 +49,7 @@ until it closes. On a phone it comes up from the bottom as a sheet (the same she
 | `label` | | A name for screen readers when there is no `Title`. |
 | `dismissible` | `true` | `false`: Escape, the backdrop and swiping don't close it. Only its own buttons do. |
 | `onEscape` | | Called on Escape. Return `true` to keep it open (for example, to clear a search box first). |
-| `snapPoints`, `snap` | | Phone sheet only: see [Drawer](drawer.md#snap-points). |
+| `snapPoints`, `snap` | | Phone sheet only: see [Drawer](drawer.md#snap-points). Leave them out: every sheet opens half-way and drags up. |
 | `class` | | Added to the window, for layout tweaks only (a max height, a grid). |
 
 ## Look
@@ -64,7 +64,10 @@ until it closes. On a phone it comes up from the bottom as a sheet (the same she
 
 - Opens with `showModal()`, so it is in the top layer: no z-index, and the page behind is inert.
 - Focus goes to the first thing that asks for it (`autofocus`), else the first control (usually Close), and back to
-  whatever had it before when the dialog closes.
+  whatever had it before when the dialog closes. As a phone sheet it focuses the sheet itself, so no keyboard pops
+  up on its own.
+- On a phone it is a sheet with no visible close button: a tap outside, a drag down or Escape closes it (see
+  [Drawer](drawer.md#no-close-button)).
 - Escape, a click on the backdrop (a press that starts and ends there, so a text selection dragged out of the
   window doesn't close it) and Close all set `open` to `false`.
 - The page doesn't scroll behind it (`html.ui-locked`; several open at once are counted).

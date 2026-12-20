@@ -579,6 +579,10 @@
   line-height:1.25;
 }
 
+/* The open panel's height. Registered so the sheet engine (ui/dialog/sheet.ts) can animate it: the panel springs
+   up and the stage above shrinks with it. SimWorkspace.svelte sets it. */
+@property --app-sheet-h{syntax:'<length>';inherits:true;initial-value:0px}
+
 /* Primary Stage: 100% full-screen when no sheet is open; stays live & visible above the sheet when open */
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout:not([hidden])>.stage{
   order:0;
@@ -699,26 +703,22 @@
   bottom:calc(54px + env(safe-area-inset-bottom,0px) + var(--app-sheet-h,48dvh));
   height:44px;
   z-index:calc(var(--z-chrome) + 4);
-  padding:4px 12px 2px 16px;
+  padding:0 12px 2px 16px;
   background:var(--surf-solid,var(--surf));
   border-top:1px solid var(--rim);
   border-bottom:1px solid var(--line);
-  border-radius:20px 20px 0 0;
-  box-shadow:0 -14px 36px -8px rgba(0,0,0,.48),inset 0 1px 0 var(--hl);
+  border-radius:var(--sheet-r);
+  box-shadow:var(--sheet-shadow);
   touch-action:none;
   -webkit-user-select:none;user-select:none;
-  cursor:ns-resize;
+  cursor:grab;
 }
-:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap.dragging{
-  border-top-color:var(--accent);
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap[data-dragging]{
+  border-top-color:var(--accent);cursor:grabbing;
 }
-:root[data-surface="phone"][data-app-workspace="1"] .app-deck-grab{
-  display:flex;justify-content:center;padding:2px 0 4px;
-}
-:root[data-surface="phone"][data-app-workspace="1"] .app-deck-grab i{
-  display:block;width:36px;height:4px;border-radius:999px;
-  background:color-mix(in srgb,var(--ink) 28%,transparent);
-}
+/* the shared notch (ui/dialog/Notch.svelte), squeezed to fit the 44px cap */
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap .ui-grab{display:flex;justify-content:center;flex:none}
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap .ui-notch{height:14px}
 :root[data-surface="phone"][data-app-workspace="1"] .app-deck-cap-row{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }

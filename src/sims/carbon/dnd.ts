@@ -8,7 +8,7 @@ import type { Circle } from './circle.svelte';
 interface DragState { card: HTMLElement; x: number; y: number; id: number; type: string; started: boolean; moved?: boolean; item: string;
   lp?: ReturnType<typeof setTimeout>; ghost?: HTMLElement; gw?: number; gh?: number }
 
-export function installDnd(o: { active: () => Circle | null; closeDrawer: (fast?: boolean) => void }) {
+export function installDnd(o: { active: () => Circle | null; closeDrawer: () => void }) {
   let drag: DragState | null = null, suppressClick = false;
   const slots = () => (o.active()?.vessel?.querySelectorAll<HTMLElement>('.slot') ?? []) as Iterable<HTMLElement>;
   const slotAt = (x: number, y: number) => document.elementFromPoint(x, y)?.closest<HTMLElement>('.slot') ?? null;
@@ -17,7 +17,7 @@ export function installDnd(o: { active: () => Circle | null; closeDrawer: (fast?
     const C = o.active(); if (!C || C.busy) { drag = null; return; }
     st.started = true; st.card.classList.add('dragging');
     try { getSelection()?.removeAllRanges(); } catch { /* ignore */ }
-    if (st.card.closest('.sheet')) o.closeDrawer(true);
+    if (st.card.closest('.ui-dialog')) o.closeDrawer();
     document.body.classList.add('dragging-on');
     const g = st.card.cloneNode(true) as HTMLElement; g.classList.add('ghost'); g.classList.remove('dragging', 'fresh', 'in-slot');
     g.style.width = Math.min(170, st.card.offsetWidth) + 'px';
@@ -73,7 +73,7 @@ export function installDnd(o: { active: () => Circle | null; closeDrawer: (fast?
     if (!card || card.closest('.slot') || suppressClick) return;
     const C = o.active(); if (!C) return;
     C.add(card.dataset.item!);
-    if (card.closest('.sheet')) o.closeDrawer();
+    if (card.closest('.ui-dialog')) o.closeDrawer();
   };
 
   document.addEventListener('pointerdown', onDown);

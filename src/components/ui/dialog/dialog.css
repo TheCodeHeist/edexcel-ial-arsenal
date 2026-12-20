@@ -69,10 +69,14 @@ html.ui-locked{overflow:hidden}
   transition:width .3s var(--spring),height .3s var(--spring),background-color .2s}
 button.ui-notch:hover i{background:color-mix(in srgb,var(--ink) 40%,transparent)}
 button.ui-notch:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.ui-dialog-box[data-dragging] .ui-notch i{width:calc(var(--grab-w) * 1.35);height:calc(var(--grab-h) + 1px);background:var(--accent)}
+[data-dragging] .ui-notch i{width:calc(var(--grab-w) * 1.35);height:calc(var(--grab-h) + 1px);background:var(--accent)}
 .ui-dialog-box[data-dragging]{cursor:grabbing;user-select:none;-webkit-user-select:none}
 :root[data-surface="phone"] .ui-dialog [data-drag-handle],.ui-dialog[data-kind="drawer"] [data-drag-handle]{touch-action:none;cursor:grab}
 :root[data-surface="phone"] .ui-dialog-header,.ui-dialog[data-kind="drawer"] .ui-dialog-header{padding-top:6px}
+/* A sheet has no close button to see: a tap outside it, a drag down or Escape closes it. Close stays for screen
+   readers, and shows itself if a keyboard reaches it. */
+:root[data-surface="phone"] .ui-dialog-close:not(:focus-visible),.ui-dialog[data-kind="drawer"] .ui-dialog-close:not(:focus-visible){
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 :root[data-motion="reduced"] .ui-dialog-box{animation:none}
 :root[data-motion="reduced"] .ui-dialog::before{transition:none}

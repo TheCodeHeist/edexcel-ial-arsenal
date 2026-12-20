@@ -5,7 +5,7 @@
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
-  import BottomDrawer from '../../components/ui/BottomDrawer.svelte';
+  import PhoneDrawer from './PhoneDrawer.svelte';
   import { LABSET } from './data';
   import { Carbon, provide, type Tab } from './app.svelte';
   import { installDnd } from './dnd';
@@ -53,7 +53,6 @@
 
   /* phones: on Lab and Synthesis the compounds and reagents move into a bottom drawer */
   let phone = $state(false);
-  let drawer = $state<ReturnType<typeof BottomDrawer>>();
   let drawerOpen = $state(false), pane = $state<'c' | 'r'>('c');
   $effect(() => { app.docked = phone && (app.tab === 'lab' || app.tab === 'synthesis'); if (!app.docked) drawerOpen = false; });
   $effect(() => { document.documentElement.classList.toggle('docked', app.docked); });
@@ -66,7 +65,7 @@
     const set = () => (phone = mq.matches); set(); mq.addEventListener('change', set);
     addEventListener('hashchange', fromHash);
     glint('.cc,.rgc,.rxc,.tcx,.tech,.proc,.flow,.tp-row,.opt,.tbtn');
-    const off = installDnd({ active: () => app.active, closeDrawer: (fast) => drawer?.close(fast) });
+    const off = installDnd({ active: () => app.active, closeDrawer: () => { drawerOpen = false; } });
     const offKernel = provideCarbonTools(app, setTab);   // Kernel, the site's AI tutor, can drive the lab while it is open
     return () => { mq.removeEventListener('change', set); removeEventListener('hashchange', fromHash); off(); offKernel(); document.documentElement.classList.remove('docked'); };
   });
@@ -82,10 +81,10 @@
 <div bind:this={views.codex}><Codex hidden={app.tab !== 'codex'} /></div>
 
 {#if app.docked}
-  <BottomDrawer bind:this={drawer} bind:open={drawerOpen} bind:pane tip="Tap to add · hold to drag" nudge={app.active?.needs ?? null}
+  <PhoneDrawer bind:open={drawerOpen} bind:pane tip="Tap to add · hold to drag" nudge={app.active?.needs ?? null}
     panes={[['c', 'Compounds', ICON_C, count || undefined], ['r', 'Reagents', ICON_R]]}>
     {#snippet content(p)}
       {#if p === 'c'}{#if app.tab === 'lab'}<Inventory />{:else}<SynItems />{/if}{:else}<ReagentRack />{/if}
     {/snippet}
-  </BottomDrawer>
+  </PhoneDrawer>
 {/if}

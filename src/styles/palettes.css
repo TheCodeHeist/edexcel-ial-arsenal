@@ -19,7 +19,7 @@
 /* High Contrast: strong solid surfaces, no faint borders or drifting background blobs. */
 :root[data-palette="hc"]{--panel:var(--surf);--raised:var(--surf);--solid:var(--surf);--rim:var(--ink);--accent-soft:color-mix(in srgb,var(--accent) 18%,transparent)}
 :root[data-palette="hc"] .aurora{display:none}
-:root[data-palette="hc"] :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock,.sheet,.modal-box){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surf);border:2px solid var(--line);box-shadow:none}
+:root[data-palette="hc"] :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock,.modal-box){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surf);border:2px solid var(--line);box-shadow:none}
 :root[data-palette="hc"] a:not(.btn):not(.chip):not(.card):not(.subject):not(.q-jump-pill){text-decoration:underline;text-underline-offset:2px}
 /* Monochrome greys the colourful brand logo too (physical colours inside the sims stay: they are data). */
 :root[data-palette="mono"] img[src*="ial-arsenal-logo"],:root[data-palette="mono"] image[href*="ial-arsenal-logo"]{filter:grayscale(1)}
@@ -33,7 +33,7 @@
 @media (prefers-contrast: more){
   :root{--rim:var(--ink);--panel:var(--surf);--solid:var(--surf)}
   .aurora{display:none}
-  :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock,.sheet,.modal-box){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:var(--ink)}
+  :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock,.modal-box){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:var(--ink)}
 }
 
 /* Windows High Contrast / Forced Colors Mode: ensure borders, focus rings and active states stay clear under OS overrides. */
@@ -45,7 +45,7 @@
     --good:Highlight;--bad:LinkText;--hl:transparent;--sheen:transparent;--shadow:transparent;
   }
   .aurora,.bloom{display:none!important}
-  :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock,.sheet,.modal-box,.card,.subject,.btn,.chip,.fchip){
+  :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock,.modal-box,.card,.subject,.btn,.chip,.fchip){
     border:1px solid CanvasText!important;
     background:Canvas!important;
     box-shadow:none!important;
