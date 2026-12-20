@@ -12,12 +12,10 @@
   "dialog": 1
  },
  "src/components/kernel/AskElsewhere.astro": {
-  "dialog": 1,
-  "popover": 1
+  "dialog": 1
  },
  "src/components/kernel/AskElsewhere.svelte": {
-  "dialog": 1,
-  "popover": 1
+  "dialog": 1
  },
  "src/components/kernel/Kernel.svelte": {
   "dialog": 1,
@@ -26,14 +24,9 @@
  "src/components/kernel/KernelSettings.svelte": {
   "seg": 2
  },
- "src/components/kernel/OwnAI.svelte": {
-  "dialog": 1,
-  "popover": 1
- },
  "src/components/papers/InkPad.svelte": {
-  "dialog": 1,
   "menu": 3,
-  "zIndex": 2
+  "zIndex": 1
  },
  "src/components/papers/InsightsFlat.svelte": {
   "unitPills": 1
@@ -41,9 +34,6 @@
  "src/components/papers/MockPaper.svelte": {
   "unitPills": 1,
   "zIndex": 2
- },
- "src/components/papers/PaperExplorer.svelte": {
-  "dialog": 1
  },
  "src/components/papers/QuestionBank.svelte": {
   "unitPills": 1,
@@ -59,9 +49,7 @@
   "seg": 3
  },
  "src/components/ui/PerfPicker.svelte": {
-  "dialog": 1,
-  "seg": 9,
-  "focusTrap": 2
+  "seg": 9
  },
  "src/components/ui/Seg.svelte": {
   "seg": 1

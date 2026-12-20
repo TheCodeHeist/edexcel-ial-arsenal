@@ -70,7 +70,7 @@ export function snapPixels(points: readonly SnapPoint[] | undefined): number[] |
 }
 
 /** The surface of a Dialog's or Drawer's sheet: it slides, and the backdrop fades out below the lowest snap point. */
-export function dialogSurface(dlg: HTMLDialogElement, box: HTMLElement): SheetSurface {
+export function dialogSurface(dlg: HTMLElement, box: HTMLElement): SheetSurface {
   let low = 0, closed = 0;
   return {
     root: box,

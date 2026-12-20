@@ -36,7 +36,7 @@ p{text-wrap:pretty}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,-4vmax) scale(1.12)}100%{transform:translate(-5vmax,5vmax) scale(.94)}}
 
 /* Liquid Glass: translucent fill + blur + 1px rim + inset top highlight + soft shadow + 155° sheen */
-.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask{
+.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.search,.flow,.at,.rx,.ask{
   background:linear-gradient(155deg,var(--sheen),transparent 42%),var(--panel);
   -webkit-backdrop-filter:blur(22px) saturate(175%);backdrop-filter:blur(22px) saturate(175%);
   border:1px solid var(--rim);
@@ -45,8 +45,8 @@ p{text-wrap:pretty}
 }
 .at,.rx{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
 .panel,.glass,.flow{border-radius:var(--r-xl);position:relative;min-width:0}
-.at,.rx,.ask,.theme-pop,.perf-pop{border-radius:var(--r-lg)}
-@supports (corner-shape: squircle){ .panel,.glass,.flow,.at,.rx,.ask,.theme-pop,.perf-pop,.tp-row,.pp-row,.chip,.eq,.unit{corner-shape:squircle} }
+.at,.rx,.ask,.theme-pop{border-radius:var(--r-lg)}
+@supports (corner-shape: squircle){ .panel,.glass,.flow,.at,.rx,.ask,.theme-pop,.tp-row,.pp-row,.chip,.eq,.unit{corner-shape:squircle} }
 
 /* glint: a soft accent light follows a mouse pointer across glass cards */
 .glint::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
@@ -64,14 +64,14 @@ p{text-wrap:pretty}
   --sheen:transparent;
   --hl:transparent;
 }
-:root[data-glass="off"] :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.perf-pop,.search,.flow,.at,.rx,.ask,.dock){
+:root[data-glass="off"] :is(.glass,.panel,.tabs,.seg,.theme-btn,.theme-pop,.perf-btn,.search,.flow,.at,.rx,.ask,.dock){
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   background:var(--panel);
   border-color:var(--line);
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent);
 }
 :root[data-glass="off"] :is(.tabs,.seg,.theme-btn,.perf-btn,.search){background:var(--surf)}
-:root[data-glass="off"] :is(.theme-pop,.perf-pop,.dock,.modal-box){
+:root[data-glass="off"] :is(.theme-pop,.dock,.modal-box){
   background:var(--surf);
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   box-shadow:0 12px 28px -10px var(--shadow),0 1px 3px color-mix(in srgb,var(--ink) 8%,transparent);

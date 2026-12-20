@@ -337,11 +337,10 @@
 .kx-else .btn.sm{padding:4px 7px}
 .kx-else-go{display:inline-flex;align-items:center;gap:6px}
 .kx-else-go svg{width:14px;height:14px;flex:none}
-/* the card under the button: what was copied, and the other ways to take it */
-.kx-else-card{display:none;position:fixed;top:0;left:8px;right:auto;bottom:auto;margin:0;z-index:var(--z-float);width:min(320px,calc(100vw - 16px));box-sizing:border-box;
-  flex-direction:column;gap:8px;padding:10px 12px 12px;color:var(--ink);font-size:12.5px;line-height:1.4;text-align:left;
-  border:1px solid var(--rim);border-radius:12px;background:var(--solid);box-shadow:0 14px 34px -10px var(--shadow)}
-.kx-else-card.on{display:flex}
+/* the card under the button: what was copied, and the other ways to take it. A Popover (ui/popover) gives it its
+   place, surface and phone sheet; this is only its layout. */
+.kx-else-card{width:min(320px,calc(100vw - 16px));flex-direction:column;gap:8px;padding:10px 12px 12px;font-size:12.5px;line-height:1.4}
+.kx-else-card[data-open]{display:flex}
 .kx-cc-head{display:flex;align-items:center;gap:8px;font-size:12.5px}
 .kx-cc-head b{flex:1}
 .kx-cc-logos{display:inline-flex;gap:5px;color:var(--muted)}
@@ -357,7 +356,7 @@
 .kx-cc-text{width:100%;box-sizing:border-box;border:1px solid var(--rim);border-radius:10px;background:var(--raised);color:var(--ink);font:12px/1.4 var(--f-mono);padding:8px;resize:vertical}
 /* "Use in your own AI" on a paper page (OwnAI.svelte): the same card, with more in it */
 .own-ai{display:inline-flex}
-.own-card{width:min(380px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow-y:auto;gap:12px;font-size:13px}
+.own-card{width:min(380px,calc(100vw - 16px));gap:12px;font-size:13px}
 .own-card section{display:flex;flex-direction:column;gap:7px}
 .own-card section+section,.own-card>details{border-top:1px solid var(--line);padding-top:11px}
 .own-card h3{margin:0;font:700 13.5px/1.3 var(--f-body)}

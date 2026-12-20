@@ -21,6 +21,7 @@
 
      The drawing lives in `doc`, a plain object in pad units (see ink.ts); every finished change is handed to
      `onchange` as a fresh copy to be saved. The parent remounts the pad to load different ink. */
+  import * as Popover from '../ui/popover';
   import { onMount, tick } from 'svelte';
   import {
     W, INKS, HIGHLIGHTS, SHAPES, blank, bounds, cropHeights, drawPaper, drawStroke, eraseArea, inkBottom, lassoed, strokeBox, touches,
@@ -82,20 +83,11 @@
   let sizeOpen = $state(false);
   let sizeBtn = $state<HTMLButtonElement>();
   let thickCv = $state<HTMLCanvasElement>();
-  let thickEl = $state<HTMLDivElement>();
-  let sizePos = $state<[number, number]>([0, 0]);
-  const THICK_W = 280;
-  /** Opens the slider next to the thickness button, on the side away from the toolbar's edge. */
+  /** The slider opens beside the thickness button, on the side away from the toolbar's edge (a Popover; a bottom
+      sheet on a phone). */
+  const thickSide = $derived(({ top: 'bottom', bottom: 'top', left: 'right', right: 'left' } as const)[inkPrefs.bar as 'top' | 'bottom' | 'left' | 'right'] ?? 'bottom');
   function openSize() {
-    if (!sizeBtn || !wrap) return;
     shapesOpen = eraserOpen = barOpen = false;
-    const b = sizeBtn.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-    const side = inkPrefs.bar, H = 250;
-    let x = b.left - w.left + b.width / 2 - THICK_W / 2, y = b.bottom - w.top + 8;
-    if (side === 'bottom') y = b.top - w.top - H - 8;
-    if (side === 'left') { x = b.right - w.left + 8; y = b.top - w.top - 40; }
-    if (side === 'right') { x = b.left - w.left - THICK_W - 8; y = b.top - w.top - 40; }
-    sizePos = [Math.max(4, Math.min(x, w.width - THICK_W - 4)), Math.max(4, y)];
     sizeOpen = true;
   }
   // the live preview: a squiggle in the pen (or highlighter) as it will come out, at the pad's own scale
@@ -114,19 +106,6 @@
       p.push(Math.round((18 / k + t * (U - 36 / k)) * 10) / 10, Math.round((V / 2 + Math.sin(t * Math.PI * 2) * V * 0.22) * 10) / 10, Math.round(40 + 25 * Math.sin(t * Math.PI)));
     }
     drawStroke(g, hi ? { t: 'hi', c, s: wd, p } : { t: 'pen', c, s: wd, p }, which(), true);
-  });
-  $effect(() => {
-    if (!sizeOpen) return;
-    // a tap away closes it; on the sheet, that tap only closes it (it doesn't leave a dot)
-    const away = (e: PointerEvent) => {
-      const t = e.target as Node;
-      if (thickEl?.contains(t) || sizeBtn?.contains(t)) return;
-      sizeOpen = false;
-      if (t === live) { e.stopPropagation(); e.preventDefault(); }
-    };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { sizeOpen = false; sizeBtn?.focus(); } };
-    addEventListener('pointerdown', away, true); addEventListener('keydown', esc);
-    return () => { removeEventListener('pointerdown', away, true); removeEventListener('keydown', esc); };
   });
   const which = (): 1 | 2 => (dark() ? 2 : 1);
 
@@ -990,8 +969,10 @@
     </div>
     <button type="button" class="ip-grow" onclick={moreSpace} disabled={docH >= MAX_H}>+ More space</button>
   </div>
-  {#if sizeOpen}
-    <div class="ip-thick" role="dialog" aria-label="Pen thickness" bind:this={thickEl} style:left={`${sizePos[0]}px`} style:top={`${sizePos[1]}px`} style:width={`${THICK_W}px`}>
+  <!-- a tap away closes it; on the pad, that tap only closes it (it doesn't leave a dot) -->
+  <Popover.Root bind:open={sizeOpen}>
+    <Popover.Content class="ip-thick" label="Pen thickness" anchor={sizeBtn} side={thickSide} align="center" gap={8}
+      onOutside={(e) => { if (e.target === live) { e.stopPropagation(); e.preventDefault(); } }}>
       <canvas bind:this={thickCv} aria-hidden="true"></canvas>
       <div class="ip-thick-row">
         <span class="ip-thick-lbl">{inkPrefs.tool === 'hi' ? 'Highlighter' : 'Pen'}</span>
@@ -1008,8 +989,8 @@
           oninput={(e) => setInkPrefs({ eraserW: +e.currentTarget.value })} />
         <output>{Math.round(eraserR())}</output>
       </div>
-    </div>
-  {/if}
+    </Popover.Content>
+  </Popover.Root>
   {#if toast}<p class="ip-toast" role="status">{toast}</p>{/if}
 </div>
 
@@ -1066,17 +1047,16 @@
   .ip-pentip span { flex: 1; }
   .ip-pentip b { color: var(--ink); font-weight: 600; }
   .ip-pentip .ip-btn { min-width: 28px; height: 28px; font-size: 18px; line-height: 1; }
-  .ip-thick { position: absolute; z-index: 20; padding: 10px 12px 8px; border-radius: 16px; border: 1px solid var(--rim);
-    background: var(--surf); box-shadow: 0 14px 34px -14px rgba(0,0,0,.5); }
-  .ip-thick canvas { display: block; width: 100%; height: 64px; border-radius: 10px; background: var(--raised); }
-  :global(:root[data-mode="dark"]) .ip-thick canvas { background: color-mix(in srgb, var(--surf) 70%, #000); }
+  :global(.ip-thick) { width: 280px; padding: 10px 12px 8px; }
+  :global(.ip-thick) canvas { display: block; width: 100%; height: 64px; border-radius: 10px; background: var(--raised); }
+  :global(:root[data-mode="dark"]) :global(.ip-thick) canvas { background: color-mix(in srgb, var(--surf) 70%, #000); }
   .ip-thick-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .ip-thick-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
   .ip-thick-lbl { flex: none; width: 74px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
   .ip-thick-erase { display: grid; place-items: center; height: 92px; margin-top: 10px; border-radius: 10px; background: var(--raised); overflow: hidden; }
   :global(:root[data-mode="dark"]) .ip-thick-erase { background: color-mix(in srgb, var(--surf) 70%, #000); }
   .ip-ring { width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; border: 1.5px solid var(--ink); opacity: .7; }
-  .ip-thick output { min-width: 30px; text-align: right; font: 600 12px/1 var(--f-mono); color: var(--ink); }
+  :global(.ip-thick) output { min-width: 30px; text-align: right; font: 600 12px/1 var(--f-mono); color: var(--ink); }
   .ip-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 7px 12px; border-radius: 16px;
     background: var(--ink); color: var(--bg); font-size: 12.5px; width: max-content; max-width: calc(100vw - 32px); text-align: center; line-height: 1.35; pointer-events: none; z-index: 6; }
 

@@ -25,5 +25,5 @@
   <button type="button" class="btn kx-else-go" class:sm title="Copy this for Claude, ChatGPT or Gemini" aria-label={label ? undefined : 'Copy this for Claude, ChatGPT or Gemini'} onclick={() => root && showCopyCard(root, { prompt, context, cover })}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>{#if label}<span>{label}</span>{/if}
   </button>
-  <span class="kx-else-card" role="dialog" aria-label="Ask Claude, ChatGPT or Gemini" popover="manual"></span>
+  <span class="ui-popover kx-else-card" role="dialog" aria-label="Ask Claude, ChatGPT or Gemini"></span>
 </span>

@@ -21,7 +21,7 @@
 :root[data-lab-ui="flat"][data-lab-ui][data-mode] :is(.dock,.app-deck-bar,.app-tabbar),:root[data-lab-ui="flat"]:is([data-surface="phone"],[data-surface="tablet"]) .top::before{background:var(--panel)}
 :root[data-lab-ui="flat"] :is(.glass,.panel,.tabs,.seg,.theme-btn,.perf-btn,.search,.flow,.at,.rx,.ask){
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel);border-color:var(--rim);box-shadow:none}
-:root[data-lab-ui="flat"] :is(.theme-pop,.perf-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel);
+:root[data-lab-ui="flat"] :is(.theme-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel);
   box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
 :root[data-lab-ui="flat"] :is(.seg>.ind,.tabs>.ind,.tabs>a>.ind){box-shadow:none}
 :root[data-lab-ui="flat"] .btn{box-shadow:none}
