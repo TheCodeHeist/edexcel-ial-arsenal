@@ -92,8 +92,8 @@ move a copy onto a primitive, run `node scripts/ui-check.mjs --update` to lower 
 
 Primitives are named after [shadcn/ui's list](https://ui.shadcn.com/docs/components) (the same names as
 shadcn-svelte), so anyone who knows it can find their way around, and its split between kinds of overlay holds:
-a **Dialog** sits in the middle of the screen, a **Drawer** slides up from the bottom and can be swiped down, and a
-**Sheet** is a panel at the side. On a phone a Dialog and a Popover turn into a Drawer by themselves.
+a **Dialog** sits in the middle of the screen, a **Drawer** slides up from the bottom and can be swiped down, a
+**Sheet** is a panel that slides over the page from the side, and a **Sidebar** is docked beside the page and pushes it aside. On a phone a Dialog and a Popover turn into a Drawer by themselves.
 
 Status: **planned** → **built** → **adopted** (every copy moved over). Counts are from the December 2026 audit (#136).
 
@@ -104,11 +104,12 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `dialog` | planned | `.modal-bg`/`.modal-box` in CommandPalette, ProgressModal, KeyboardHelp, LayoutPrompt, FunctionsGuide, DataBooklet; ContributionDialog's and cropZoom's own `<dialog>` |
 | `alert-dialog` | planned | 7 `confirm()` calls (the browser's own box, which can't be styled) |
 | `drawer` | planned | SimHeader's two `.app-sheet`s, `BottomDrawer` (Carbon lab), PerfPicker's phone sheet, the phone form of every Dialog and Popover |
-| `sheet` | planned | the side windows: the docked booklet, Kernel docked, the question list (`sideWindow.svelte.ts`, `explorerDock.ts`) |
+| `sheet` | planned | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
+| `sidebar` | planned | the docked windows beside the page: the booklet, Kernel docked and the question list. Today two separate systems run them (`sideWindow.svelte.ts` and `explorerDock.ts`) and switch on at different widths (1100px and 1024px) |
 | `popover` | planned | `.perf-pop`, OwnAI's and AskElsewhere's cards, PaperExplorer's `.px-panel`, InkPad's pen-size box |
 | `dropdown-menu` | planned | Kernel's `.kx-menu`, InkPad's `.ip-menu` |
 | `command` | planned | the search list inside CommandPalette (which becomes Command inside a Dialog) |
-| `sonner` (toasts) | planned | InkPad's and Carbon Alchemy's own toasts, the update notice `.upd` |
+| `sonner` (shadcn/ui calls it `toast`) | planned | InkPad's and Carbon Alchemy's own toasts, the update notice `.upd` |
 | `tooltip` | planned | 275 `title=` tooltips, which never show on a touch screen |
 
 ### Tier 2: the controls copied most
@@ -120,7 +121,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `toggle-group` | planned (`Seg.svelte`, `FilterRow.svelte` today) | hand-built `.seg` in PerfPicker, KernelSettings, ThemePicker, MathsTables; `.fchip` rows |
 | `tabs` | planned (`SubTabs`, `SideTabs` today) | `db-tabs`, `if-tabs`, `gl-side-tabs`, `ktab`, `ctab`, `app-tab` |
 | `slider` + `field`, `label` | planned | the lab control row (`label.ctl` > `.ctl-l` + `input.slider`), about 190 copies in 61 files |
-| `native-select` | planned | 56 `<select>`s in 27 files |
+| `native-select` | planned | 56 `<select>`s in 27 files. This is our only select: a styled `<select>` opens the phone's own picker, which a custom `select` list can't beat on a phone |
 | `input`, `textarea`, `input-group` | planned (`SearchInput.svelte` today) | the contribution form's fields, Kernel's box, search boxes |
 | `badge` | planned | `mc-pill`, `st-pill`, `label-chip` and other status pills |
 | `card` | planned | `.card` plus 11 renamed copies (`res-card`, `mc-card`, `st-card`, `lt-card` …) |
@@ -142,11 +143,13 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `separator`, `breadcrumb`, `pagination`, `combobox` | planned | small one-offs (`combobox` for the contribution form's paper picker) |
 | `chart` | planned | lab plots and Insights bars (shared axes, gridlines, labels) |
 | `icon` | planned (not in shadcn, which uses an icon package) | inline SVG copied into 112 files |
+| `copy-button` | planned (`CopyButton.svelte` today; not in shadcn) | copy buttons built by hand |
+| `typography` | planned (styles in `base.css` today) | headings, eyebrows (`.eyebrow`), long-form pages (`.prose-page`): one set of text styles, so a feature never sets its own heading sizes |
 
 **Kernel's chat** (`message`, `bubble`, `message-scroller`, `attachment`, `trace`, `questionnaire` in shadcn's list):
 built as primitives only if a second place needs them. Today only Kernel does.
 
-**Not needed:** `aspect-ratio`, `avatar`, `calendar`, `date-picker`, `range-calendar`, `input-otp`, `context-menu`,
+**Not needed:** `select` (we use `native-select`), `aspect-ratio`, `avatar`, `calendar`, `date-picker`, `range-calendar`, `input-otp`, `context-menu`,
 `menubar`, `navigation-menu`, `hover-card`, `direction`, `code-block`, `marker`. Add one when a real use turns up.
 
 ### Blocks
