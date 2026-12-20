@@ -325,7 +325,7 @@
 :root[data-surface="phone"] .cmd-in kbd{display:none}
 :root[data-surface="phone"] .cmd-in{padding:12px 14px;gap:10px}
 :root[data-surface="phone"] .cmd-in input{font-size:16px;min-height:36px}
-:root[data-surface="phone"] .cmd-list{max-height:62dvh;padding:6px 8px calc(12px + env(safe-area-inset-bottom,0px))}
+:root[data-surface="phone"] .cmd-list{padding:6px 8px calc(12px + env(safe-area-inset-bottom,0px))}
 :root[data-surface="phone"] .cmd-row{min-height:54px;padding:10px 12px;border-radius:var(--r-md)}
 :root[data-surface="phone"] .cmd-row b{font-size:14.5px}
 

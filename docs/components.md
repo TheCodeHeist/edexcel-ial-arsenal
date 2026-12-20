@@ -106,7 +106,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 
 | Primitive | Status | Replaces |
 |---|---|---|
-| `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide ([page](../design-system/ui/dialog.md)) | still to move: `.modal-bg`/`.modal-box` in CommandPalette, LayoutPrompt, DataBooklet; ContributionDialog's and cropZoom's own `<dialog>` |
+| `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide, the search palette (CommandPalette), the booklet as a pop-up (DataBooklet; docked it waits for `sidebar`) ([page](../design-system/ui/dialog.md)) | still to move: LayoutPrompt's `.modal-bg`/`.modal-box`; ContributionDialog's and cropZoom's own `<dialog>` |
 | `alert-dialog` | planned | 7 `confirm()` calls (the browser's own box, which can't be styled) |
 | `drawer` | built: SimHeader's Modes and Tools sheets, Carbon's phone drawer (`sims/carbon/PhoneDrawer.svelte`), and the engine and notch behind `SimWorkspace`'s docked lab panels ([page](../design-system/ui/drawer.md)) | still to move: PerfPicker's phone sheet, and the phone form of every Popover |
 | `sheet` | planned | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |

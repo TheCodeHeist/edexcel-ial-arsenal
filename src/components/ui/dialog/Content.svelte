@@ -108,19 +108,30 @@
   $effect(() => () => { engine?.destroy(); unlock?.(); });
 
   /* showModal() picks its focus before the content has rendered, so it lands on the notch or on nothing. Once the
-     content is there, focus what asked for it ([autofocus]), else the first control (usually Close), else the box.
-     A sheet focuses itself instead of its first control, so a search box in it doesn't bring up the keyboard (and
-     raise the sheet) before the student has asked for it. */
+     content is there, focus what asked for it (data-autofocus: the attribute, not autofocus, so the browser doesn't act
+     on it by itself), else the first control (usually Close), else the box. A sheet always focuses itself, so a search
+     box in it doesn't bring up the keyboard (and raise the sheet) before the student has tapped it. */
   const FOCUSABLE = 'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
   function focusFirst(b: HTMLElement, sheet: boolean) {
-    const pick = b.querySelector<HTMLElement>('[autofocus]') ?? (sheet ? null : [...b.querySelectorAll<HTMLElement>(FOCUSABLE)].find((n) => !n.classList.contains('ui-notch')));
+    const pick = sheet ? null : b.querySelector<HTMLElement>('[data-autofocus]')
+      ?? [...b.querySelectorAll<HTMLElement>(FOCUSABLE)].find((n) => !n.classList.contains('ui-notch'));
     (pick ?? b).focus({ preventScroll: true });
+  }
+
+  /* Escape is handled on keydown, not through the dialog's cancel event: Chrome stops sending cancel after one has
+     been prevented until the page sees another click or key, so a dialog whose Escape goes back a step first (the
+     search palette clears its box, then closes) would stop working. Preventing the keydown keeps the browser out of
+     it. cancel still comes for what isn't a key, like Android's back gesture: that just closes it. */
+  function escapeKey(e: KeyboardEvent) {
+    if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing) return;
+    e.preventDefault();
+    if (onEscape?.() === true || !dismissible) return;
+    ctx.open = false;
   }
 
   function cancel(e: Event) {
     e.preventDefault();
-    if (onEscape?.() === true || !dismissible) return;
-    ctx.open = false;
+    if (dismissible) ctx.open = false;
   }
 
 </script>
@@ -131,6 +142,7 @@
   aria-labelledby={label || !ctx.hasTitle ? undefined : ctx.titleId}
   aria-describedby={ctx.hasDescription ? ctx.descriptionId : undefined}
   oncancel={cancel}
+  onkeydown={escapeKey}
   onclose={() => { ctx.open = false; if (shown) finish(); }}
   onpointerdown={(e) => { downOnBackdrop = e.target === el; }}
   onclick={(e) => { if (downOnBackdrop && e.target === el && dismissible) ctx.open = false; downOnBackdrop = false; }}>
