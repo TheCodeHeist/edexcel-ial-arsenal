@@ -7,6 +7,7 @@
    soft shadow on things that float (popovers, modals). Every colour is still a palette token or a color-mix of one. */
 
 :root[data-ui="flat"]{
+  --scrim:color-mix(in srgb,var(--bg) 66%,transparent);   /* the redesign veils the page in its own colour instead of darkening it */
   --canvas:color-mix(in srgb,var(--surf) 45%,var(--bg));
   --card:var(--surf);
   --card-hover:color-mix(in srgb,var(--hue,var(--accent)) 4%,var(--card));
@@ -66,7 +67,7 @@
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
 :root[data-contrib-banner="off"] .flat,.flat.no-ribbon{padding-top:var(--gap)}
 /* A modal, settings popover, or mobile explorer dropdown opened from inside the canvas must sit above the tab bar and Kernel button. */
-.flat .canvas:has(.modal-bg,.perf-pop,.app-sheet),:root[data-ex-open] .flat .canvas{z-index:120}
+.flat .canvas:has(.modal-bg,.perf-pop,.app-sheet),:root[data-ex-open] .flat .canvas{z-index:var(--z-lift)}
 .flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
 /* With a side window open the canvas is narrow, and 4vw still goes by the whole window: the room goes to the content */
 :root:is([data-booklet-docked],[data-explorer]) .flat .sheet-in{padding-inline:14px}
@@ -97,12 +98,12 @@
 .flat .contrib-banner .cb-close:hover{background:var(--wash)}
 
 /* ---------- the bar (brand, subject pills or the page's chip, tools), sticky at the top of the canvas ---------- */
-.flat .bar{--ctl:34px;position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;min-height:58px;padding:10px clamp(14px,2vw,22px);isolation:isolate}
+.flat .bar{--ctl:34px;position:sticky;top:0;z-index:var(--z-bar);display:flex;align-items:center;gap:14px;min-height:58px;padding:10px clamp(14px,2vw,22px);isolation:isolate}
 /* the fill sits on ::before, so it can fade in once the page has scrolled under the bar */
 .flat .bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;
   background:var(--canvas);border-bottom:1px solid var(--hair)}
 .flat .bar.stuck::before{opacity:1}
-.flat .bar:has(.modal-bg,.perf-pop,.app-sheet){z-index:120}
+.flat .bar:has(.modal-bg,.perf-pop,.app-sheet){z-index:var(--z-lift)}
 /* this bar has no light/dark switch of its own, so Settings shows the Appearance row on every screen, not only phones (app-shell.css) */
 .flat .pp-mode-row{display:flex}
 .flat .bar-brand{display:none;align-items:center;gap:8px;flex:none;color:var(--ink);text-decoration:none;font:700 16px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
@@ -234,7 +235,7 @@
 :root[data-palette="hc"] .flat .bar-kx{border-color:var(--ink);background:var(--bg);box-shadow:none}
 @media (forced-colors: active){ .flat .bar-kx{border-color:ButtonText;background:ButtonFace;box-shadow:none} }
 /* told once to students who knew the floating button */
-.kx-moved{position:fixed;z-index:80;display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 20px));padding:10px 10px 10px 14px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--hair));
+.kx-moved{position:fixed;z-index:calc(var(--z-float) - 10);display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 20px));padding:10px 10px 10px 14px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--hair));
   border-radius:var(--r-md);background:var(--card);color:var(--ink);box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent);font-size:13px;line-height:1.45}
 .kx-moved .btn{flex:none}
 
@@ -252,7 +253,7 @@
 .flat .kx-inputrow{background:var(--canvas)}
 /* answers read as text on the page, the full width of the panel: a bubble takes room that working and equations need */
 .flat .kx-answer{max-width:none;width:auto;padding:0;border:0;border-radius:0;background:none}
-.flat .kx-panel.docked{z-index:90;width:var(--db-dock-w);height:auto;overflow:visible;transform:none;transition:none}
+.flat .kx-panel.docked{z-index:var(--z-float);width:var(--db-dock-w);height:auto;overflow:visible;transform:none;transition:none}
 .flat .kx-panel.docked .kx-maxbtn{display:none}
 /* Kernel and the booklet share this place, so their two headers match to the pixel: switching tabs must not move anything.
    (The booklet's is inside the top bar's markup, whose smaller switches would otherwise apply to it.) */
@@ -276,7 +277,6 @@
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border-color:var(--hair);box-shadow:none}
 .flat :is(.perf-pop,.theme-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border:1px solid var(--hair);
   box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
-.flat .modal-bg{background:color-mix(in srgb,var(--bg) 66%,transparent)}
 .flat .seg>.ind{box-shadow:none}
 .flat .tabs>a>.ind,.flat .tabs>.ind{box-shadow:none}
 .flat .btn{background:var(--card);border-color:var(--hair);box-shadow:none;transition:border-color .2s,background-color .2s,transform .2s var(--spring)}
@@ -551,7 +551,7 @@
 :root[data-booklet-docked]{--ex-w:min(var(--ex-want,clamp(232px,17vw,280px)),max(232px,100vw - 990px),40vw)}
 .flat .pq-ex,.flat .pq-ex-bg{display:none}
 .flat .pq-ex{flex-direction:column;background:var(--canvas);border:1px solid var(--hair);overflow:hidden}
-:root[data-explorer] .flat .pq-ex{display:flex;position:fixed;z-index:60;left:var(--gap);top:var(--ex-top,var(--gap));bottom:var(--gap);
+:root[data-explorer] .flat .pq-ex{display:flex;position:fixed;z-index:var(--z-chrome);left:var(--gap);top:var(--ex-top,var(--gap));bottom:var(--gap);
   width:var(--ex-w);border-radius:var(--r-canvas);overflow:visible;animation:flat-fade .3s var(--ease-out)}
 /* docked, it can't clip (the resize handle sits outside it, in the gutter), so its last part rounds its own corners */
 :root[data-explorer] .flat .pq-ex>:last-child{border-radius:0 0 calc(var(--r-canvas) - 1px) calc(var(--r-canvas) - 1px)}
@@ -563,10 +563,10 @@
 .flat .pq-ex-resize:is(:hover,:focus-visible,.on)::after{opacity:1;background:var(--accent);height:64px}
 :root[data-ex-drag]{user-select:none;-webkit-user-select:none;cursor:ew-resize}
 @supports (corner-shape: squircle){ :root[data-explorer] .flat .pq-ex{corner-shape:squircle} }
-:root[data-ex-open]:not([data-explorer]) .flat .pq-ex{display:flex;position:fixed;z-index:140;left:50%;transform:translateX(-50%);
+:root[data-ex-open]:not([data-explorer]) .flat .pq-ex{display:flex;position:fixed;z-index:var(--z-drop);left:50%;transform:translateX(-50%);
   top:var(--ex-drop,120px);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - var(--ex-drop,120px) - 24px);
   border-radius:var(--r-lg);box-shadow:var(--shadow);animation:flat-fade .18s var(--ease-out)}
-:root[data-ex-open]:not([data-explorer]) .flat .pq-ex-bg{display:block;position:fixed;inset:0;z-index:139;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+:root[data-ex-open]:not([data-explorer]) .flat .pq-ex-bg{display:block;position:fixed;inset:0;z-index:calc(var(--z-drop) - 1);background:var(--scrim-soft)}
 .flat .pq-ex-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px 10px 16px;border-bottom:1px solid var(--hair)}
 .flat .pq-ex-cap{display:block;font:600 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .flat .pq-ex-head b{display:block;margin-top:3px;font-size:14px}
@@ -887,7 +887,7 @@
 :root[data-ui="flat"]:not(.theming)::view-transition-new(root){animation:vt-fade .28s ease both;mix-blend-mode:plus-lighter}
 /* loading feedback (Shell.astro adds .navigating on a click to another page): a thin accent bar along the top of
    the frame that runs towards the end but never reaches it, since we can't know how long the next page will take */
-.flat .nav-progress{position:fixed;inset:0 0 auto;z-index:200;height:2px;pointer-events:none;background:var(--accent);
+.flat .nav-progress{position:fixed;inset:0 0 auto;z-index:var(--z-top);height:2px;pointer-events:none;background:var(--accent);
   transform:scaleX(0);transform-origin:left;opacity:0}
 :root.navigating .flat .nav-progress{opacity:1;transition:opacity .15s .12s;animation:nav-run 8s cubic-bezier(.1,.75,.3,1) .12s both}
 @keyframes nav-run{from{transform:scaleX(0)}10%{transform:scaleX(.3)}to{transform:scaleX(.92)}}

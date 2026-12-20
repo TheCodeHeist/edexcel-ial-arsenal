@@ -2,7 +2,7 @@
    redesign's look, its bar button and the window beside the page are in flat.css. */
 
 /* ===== Launcher: a round bubble, bottom-right, that turns into a "minimise" chevron while the chat is open ===== */
-.kx-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:96;width:58px;height:58px;padding:0;
+.kx-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:calc(var(--z-float) + 6);width:58px;height:58px;padding:0;
   border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:var(--accent-ink);
   background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--accent) 70%,var(--accent-ink)),var(--accent) 60%);
   box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent-ink) 40%,transparent),0 12px 30px -8px color-mix(in srgb,var(--accent) 80%,transparent),0 3px 10px var(--shadow);
@@ -19,7 +19,7 @@
 
 /* ===== The chat window: floats above the launcher ===== */
 .kx-scrim{display:none}
-.kx-panel{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 72px);z-index:95;
+.kx-panel{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 72px);z-index:calc(var(--z-float) + 5);
   width:min(var(--kx-w,390px),calc(100vw - 40px));height:min(var(--kx-h,640px),calc(100dvh - 112px));display:flex;flex-direction:column;overflow:hidden;
   border-radius:20px;border:1px solid var(--rim);background:var(--solid);
   box-shadow:0 30px 70px -20px var(--shadow),0 8px 24px -8px var(--shadow);
@@ -28,7 +28,7 @@
 .kx-panel.open{transform:none;opacity:1;visibility:visible;transition:transform .38s var(--spring),opacity .18s,visibility 0s}
 .kx-panel.resizing{transition:none;user-select:none;-webkit-user-select:none}
 /* once the student has moved or resized it (Kernel.svelte) it has a place of its own, above the bubble */
-.kx-panel.placed.placed{left:var(--kx-x);top:var(--kx-y);right:auto;bottom:auto;width:var(--kx-pw);height:var(--kx-ph);z-index:97;transform-origin:50% 0}
+.kx-panel.placed.placed{left:var(--kx-x);top:var(--kx-y);right:auto;bottom:auto;width:var(--kx-pw);height:var(--kx-ph);z-index:calc(var(--z-float) + 7);transform-origin:50% 0}
 /* resize grips: every edge and corner. The header moves the window. */
 .kx-grip{position:absolute;z-index:3;touch-action:none}
 .kx-grip:is(.n,.s){left:14px;right:14px;height:6px;cursor:ns-resize}
@@ -175,7 +175,7 @@
 .kx-q button:hover:not(:disabled){color:var(--accent)}
 .kx-q.on{border-color:var(--accent);background:var(--accent-soft)}
 /* words selected on the page */
-.kx-asksel{position:fixed;z-index:98;background:var(--solid);box-shadow:0 8px 22px -8px var(--shadow)}
+.kx-asksel{position:fixed;z-index:calc(var(--z-float) + 8);background:var(--solid);box-shadow:0 8px 22px -8px var(--shadow)}
 .kx-asksel svg{width:14px;height:14px;color:var(--accent)}
 .kx-quote{display:flex;align-items:flex-start;gap:8px;margin:0 2px 8px;padding:7px 8px 7px 11px;border-left:3px solid var(--accent);border-radius:8px;background:var(--accent-soft);font-size:12.5px;line-height:1.45}
 .kx-quote span{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere}
@@ -338,7 +338,7 @@
 .kx-else-go{display:inline-flex;align-items:center;gap:6px}
 .kx-else-go svg{width:14px;height:14px;flex:none}
 /* the card under the button: what was copied, and the other ways to take it */
-.kx-else-card{display:none;position:fixed;top:0;left:8px;right:auto;bottom:auto;margin:0;z-index:90;width:min(320px,calc(100vw - 16px));box-sizing:border-box;
+.kx-else-card{display:none;position:fixed;top:0;left:8px;right:auto;bottom:auto;margin:0;z-index:var(--z-float);width:min(320px,calc(100vw - 16px));box-sizing:border-box;
   flex-direction:column;gap:8px;padding:10px 12px 12px;color:var(--ink);font-size:12.5px;line-height:1.4;text-align:left;
   border:1px solid var(--rim);border-radius:12px;background:var(--solid);box-shadow:0 14px 34px -10px var(--shadow)}
 .kx-else-card.on{display:flex}

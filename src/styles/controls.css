@@ -150,7 +150,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .perf-btn svg{width:18px;height:18px}
 .perf-btn.active{border-color:color-mix(in srgb,var(--accent) 55%,var(--rim));color:var(--accent)}
 .perf-dot{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--solid)}
-.perf-pop{position:absolute;right:0;top:calc(100% + 10px);width:min(372px,calc(100vw - 32px));max-height:min(80dvh,620px,100dvh - 120px);overflow-y:auto;padding:12px;z-index:60;
+.perf-pop{position:absolute;right:0;top:calc(100% + 10px);width:min(372px,calc(100vw - 32px));max-height:min(80dvh,620px,100dvh - 120px);overflow-y:auto;padding:12px;z-index:var(--z-chrome);
   background:linear-gradient(155deg,var(--sheen),transparent 38%),color-mix(in srgb,var(--surf) 96%,var(--bg));
   -webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
 .tp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 4px 10px}
@@ -194,7 +194,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .pp-upd .btn{flex:1;justify-content:center;white-space:nowrap}
 /* "The site has been updated" (lib/update.ts). At the bottom on a desktop, clear of the menu; at the top on
    phones and in labs, which have bars and buttons at the bottom. */
-.upd{position:fixed;z-index:120;bottom:20px;left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 20px));
+.upd{position:fixed;z-index:var(--z-lift);bottom:20px;left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 20px));
   display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--rim));border-radius:18px;background:var(--solid);color:var(--ink);
   font:500 13.5px/1.45 var(--f-body);box-shadow:0 18px 44px -16px var(--shadow)}
 :root:is([data-surface="phone"],:has(body.sim)) .upd{bottom:auto;top:max(14px,env(safe-area-inset-top))}
@@ -208,7 +208,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .pp-reset.danger{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
 
 /* ===== Shared Modals (CommandPalette, DataBooklet, ProgressModal) ===== */
-.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(10,12,20,.45);display:grid;place-items:start center;padding:min(9vh,72px) 14px 20px;overflow-y:auto}
+.modal-bg{position:fixed;inset:0;z-index:var(--z-modal);background:var(--scrim);display:grid;place-items:start center;padding:min(9vh,72px) 14px 20px;overflow-y:auto}
 .modal-box{width:min(680px,100%);max-height:min(82dvh,720px);display:flex;flex-direction:column;overflow:hidden;
   background:linear-gradient(155deg,var(--sheen),transparent 42%),color-mix(in srgb,var(--surf) 88%,var(--bg));
   -webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%);
@@ -268,7 +268,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .cmd-foot button{border:0;background:none;padding:4px 6px;margin:-4px -6px;border-radius:var(--r-sm);font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
 .cmd-foot button:hover{color:var(--accent)}
 /* a timer started from the control centre (lib/control/timer.ts), on every page until it's closed */
-.ctl-timer{position:fixed;z-index:110;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;padding:5px 6px 5px 16px;border:1px solid var(--rim);border-radius:999px;background:var(--solid);color:var(--ink);
+.ctl-timer{position:fixed;z-index:calc(var(--z-lift) - 10);left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;padding:5px 6px 5px 16px;border:1px solid var(--rim);border-radius:999px;background:var(--solid);color:var(--ink);
   box-shadow:0 12px 32px -14px var(--shadow)}
 .ctl-timer b{min-width:3.4em;font:700 16px/1 var(--f-body);font-variant-numeric:tabular-nums}
 .ctl-timer.done{border-color:var(--accent)}
@@ -312,7 +312,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 /* docked (desktop, redesigned pages only): a side window on the right; flat.css moves the page over for it */
 :root{--db-dock-w:clamp(380px,32vw,480px)}
 .db-dock.db-tucked{display:none}
-.db-dock{position:fixed;top:0;right:0;bottom:0;z-index:90;width:var(--db-dock-w);max-height:none;border-radius:0;border-width:0 0 0 1px;animation:none}
+.db-dock{position:fixed;top:0;right:0;bottom:0;z-index:var(--z-float);width:var(--db-dock-w);max-height:none;border-radius:0;border-width:0 0 0 1px;animation:none}
 /* the slide-in plays only as the side window opens (sideWindow.svelte.ts), never on a tab switch, a resize or a page load */
 :root[data-side-in] :is(.db-dock,.kx-panel.docked){animation:db-in .32s var(--ease-out)}
 @keyframes db-in{from{opacity:0;transform:translateX(24px)}}
