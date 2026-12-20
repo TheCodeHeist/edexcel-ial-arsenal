@@ -73,6 +73,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
   - Page actions press the page's own buttons, so the two can't drift apart.
 - **A mock's clock doesn't count time away.** It's saved in the browser and carries on from where it stood after a
   reload, Back or a visit to another page (`MockPaper.svelte`, `mock-timer`). Only the last mock's clock is kept.
+- **A WPH16 mock keeps the real paper's layout** (2026-12-20, after a tester found mocks with no graph question or
+  two). Every WPH16 paper has four questions in the same places, Q3 always the graph, so the mock takes each question
+  from the same place on some past paper (`LAYOUTS` in `mock.ts`). A shorter mock uses fewer places but always keeps
+  Q3. This only applies with no topic or type filter. Add another unit to `LAYOUTS` only if all its papers follow it.
 - **Past papers are their own section** (`/papers/<subject>/…`), not per subject. Old `/<subject>/papers` URLs
   redirect via `astro.config.mjs`.
 - **One tool per topic area, gated by switches**, rather than many tiny tools. Circuit Builder holds every circuit

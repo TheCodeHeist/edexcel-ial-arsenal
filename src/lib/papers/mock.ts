@@ -174,7 +174,70 @@ function fill(cands: MockQuestion[], target: number, r: () => number, chosen: Mo
   return picked;
 }
 
-/** The mock's questions: multiple choice first (as on Pearson's papers), then the rest from fewest marks up. */
+/* Some units set the same questions in the same places on every paper. WPH16 (Physics Unit 6) always has four:
+   1 a short practical question, 2 planning an experiment, 3 a table of results to plot as a graph, 4 uncertainties
+   and a calculation. A mock that picked freely could hold no graph question or two of them, so for these units it
+   takes each question from the same place on some past paper: its Q3 is always some paper's Q3. Only for the
+   paper-like mix: once a student limits topics or types, they get what they asked for. */
+interface Layout { places: number[]; keep: number }
+const LAYOUTS: Record<string, Layout> = {
+  WPH16: { places: [1, 2, 3, 4], keep: 3 },
+};
+
+/** The series a paper belongs to: a paper and its alternative (WPH16_2025_10_A) count as one. */
+const series = (q: MockQuestion) => q.paper.replace(/_A$/, '');
+
+/** One question from each place, in the paper's order, adding up to exactly `target` marks, each from a different
+    series. A full paper's length uses every place, as the real paper does; a shorter mock uses some of them, always
+    keeping `keep` (WPH16's graph question). Undefined when no set adds up, and pick() then fills the marks as for any other unit. */
+function pickByLayout(cands: MockQuestion[], { places, keep: kept }: Layout, target: number, full: boolean, r: () => number): MockQuestion[] | undefined {
+  const at = places.map((n) => shuffle(cands.filter((q) => q.number === n), r));
+  if (at.some((xs) => !xs.length)) return;
+  const keep = places.indexOf(kept);
+  // Every set of places holding `keep`, with how many ways its questions add up to `target`. A set is drawn at
+  // random, weighted by those ways, so a short mock isn't stuck with the one set (and so the few questions) that
+  // happens to use the most places.
+  const ways = (set: number[]) => {
+    let w = new Map([[0, 1]]);
+    for (const i of set) {
+      const next = new Map<number, number>();
+      for (const [sum, n] of w) for (const q of at[i]) {
+        if (sum + q.marks <= target) next.set(sum + q.marks, (next.get(sum + q.marks) ?? 0) + n);
+      }
+      w = next;
+    }
+    return w.get(target) ?? 0;
+  };
+  const sets: { set: number[]; n: number }[] = [];
+  for (let m = 0; m < 1 << places.length; m++) {
+    const set = places.map((_, i) => i).filter((i) => m & (1 << i));
+    if (m & (1 << keep) && (!full || set.length === places.length)) sets.push({ set, n: ways(set) });
+  }
+  let open = sets.filter((s) => s.n > 0);
+  while (open.length) {
+    let x = r() * open.reduce((t, s) => t + s.n, 0);
+    const { set } = open.find((s) => (x -= s.n) < 0) ?? open[open.length - 1];
+    open = open.filter((s) => s.set !== set);
+    const got: MockQuestion[] = [];
+    const used = new Set<string>();
+    let tries = 0;
+    const walk = (i: number, left: number): boolean => {
+      if (i === set.length) return left === 0;
+      if (++tries > 20000) return false;
+      for (const q of at[set[i]]) {
+        if (q.marks > left || used.has(series(q))) continue;
+        got.push(q); used.add(series(q));
+        if (walk(i + 1, left - q.marks)) return true;
+        got.pop(); used.delete(series(q));
+      }
+      return false;
+    };
+    if (walk(0, target)) return got;
+  }
+}
+
+/** The mock's questions: multiple choice first (as on Pearson's papers), then the rest from fewest marks up; for a unit
+    with a fixed layout (LAYOUTS), the paper's own order. */
 export function pick(pool: MockPool, o: MockOptions): MockQuestion[] {
   const kinds = o.kinds ?? [];
   const r = rng(`${o.seed}|${o.unit}|${o.marks}|${o.topics.join(',')}|${o.mcq ? 1 : 0}${kinds.length ? `|${kinds.join(',')}` : ''}`);
@@ -182,6 +245,10 @@ export function pick(pool: MockPool, o: MockOptions): MockQuestion[] {
   let cands = pool.questions.filter((q) => !q.noMs);
   if (wanted) cands = cands.filter((q) => q.parts.some((p) => p.topics.some((t) => wanted.has(t))));
   if (!o.mcq) cands = cands.filter((q) => !isMcq(q));
+  if (!kinds.length && !wanted && LAYOUTS[o.unit]) {
+    const got = pickByLayout(cands, LAYOUTS[o.unit], o.marks, o.marks >= pool.paperMarks, r);
+    if (got) return got;
+  }
   if (kinds.length) {
     // Only the chosen types: no paper-like mix to keep, just fill the marks (multiple choice still first).
     const got = fill(shuffle(cands.filter((q) => hasKind(q, kinds)), r), o.marks, r, [], wanted);
