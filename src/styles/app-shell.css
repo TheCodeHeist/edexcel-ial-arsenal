@@ -4,7 +4,6 @@
 
 /* Hidden on desktop and tablet */
 .app-tabbar{display:none}
-.perf-scrim{display:none}
 .pp-mode-row{display:none}
 .sim-ai-btn{display:none}
 .desktop-tools{display:contents}
@@ -282,30 +281,6 @@
   bottom:calc(72px + env(safe-area-inset-bottom,0px));
   right:14px;
   width:52px;height:52px;
-}
-
-/* Settings popover → slide-up bottom sheet on phone */
-:root[data-surface="phone"] .perf-scrim{
-  display:block;
-  position:fixed;inset:0;z-index:calc(var(--z-sheet) - 1);
-  background:var(--scrim);
-}
-:root[data-surface="phone"] .perf-pop{
-  position:fixed;
-  left:0;right:0;bottom:0;top:auto;
-  width:100%;
-  max-height:var(--sheet-max-h);
-  border-radius:var(--sheet-r);
-  border-bottom:0;
-  z-index:var(--z-sheet);
-  padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));
-  box-shadow:var(--sheet-shadow);
-  animation:var(--sheet-in);
-}
-:root[data-surface="phone"] .perf-pop::before{
-  content:"";display:block;width:var(--grab-w);height:var(--grab-h);border-radius:999px;
-  background:var(--grab-bg);
-  margin:0 auto 12px;
 }
 
 /* Shared modals (CommandPalette, DataBooklet, ProgressModal) → bottom sheets on phone */
@@ -837,5 +812,5 @@
 
 /* Print: never show app chrome */
 @media print{
-  .app-tabbar,.app-deck-bar,.perf-scrim,.sim-ai-fab{display:none !important}
+  .app-tabbar,.app-deck-bar,.sim-ai-fab{display:none !important}
 }

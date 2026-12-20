@@ -9,7 +9,9 @@ import ContributionIcon from './ContributionIcon.astro';
 import PaperPicker from './PaperPicker.astro';
 ---
 <dialog id="contribution-dialog" class="correction-dialog" aria-labelledby="contribution-title">
-  <header class="correction-head">
+  <!-- the notch: only shown on a phone, where the form is a bottom sheet (ui/dialog/native.ts) -->
+  <div class="ui-grab" data-drag-handle><button type="button" class="ui-notch" aria-label="Make the form taller or shorter (arrow keys)"><i></i></button></div>
+  <header class="correction-head" data-drag-handle>
     <h2 id="contribution-title"><span data-dialog-icon hidden aria-hidden="true"></span><span data-dialog-title>Contribute</span></h2>
     <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
   </header>

@@ -2,9 +2,12 @@
   /* One-time welcome dialog announcing the flat redesign (Beta) and letting students pick between Classic and
      New (Beta). Shown only when no layout choice has been saved yet (localStorage 'arsenal-layout' is null).
      Either choice is saved locally and can be switched back and forth any time from Settings (PerfPicker.svelte)
-     or Quick Search (Ctrl+K / ⌘K). */
+     or Quick Search (Ctrl+K / ⌘K).
+     It is a Dialog (ui/dialog), centred on a wide screen and the usual sheet on a phone. Closing it any way other than
+     a choice (Escape, outside, ✕, swiping it down) keeps the layout the student is on. */
   import { onMount } from 'svelte';
-  import { focusTrap, announce } from '../../lib/a11y';
+  import { announce } from '../../lib/a11y';
+  import * as Dialog from './dialog';
   import { getSavedLayout, getLayout, setLayout, type LayoutChoice } from '../../lib/layoutChoice';
 
   let open = $state(false);
@@ -53,35 +56,23 @@
   }
 </script>
 
-{#if open}
-  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-  <div class="modal-bg lp-bg" role="presentation" onclick={dismiss}>
-    <div
-      class="modal-box glass lp-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="lp-title"
-      aria-describedby="lp-desc"
-      tabindex="-1"
-      use:focusTrap={dismiss}
-      onclick={(e) => e.stopPropagation()}
-      onkeydown={(e) => e.key === 'Escape' && dismiss()}
-    >
-      <div class="modal-head lp-head">
+<!-- the setter only runs when the Dialog closes itself (Escape, outside, ✕, swipe); choose() sets open directly -->
+<Dialog.Root bind:open={() => open, (v) => { if (!v) dismiss(); }}>
+  <Dialog.Content size="sm" align="center" class="lp-modal">
+      <Dialog.Header class="lp-head" closeLabel="Close and keep current layout">
         <div class="lp-title-wrap">
           <div class="lp-eyebrow-row">
             <span class="lp-pill">Redesign · Beta</span>
           </div>
-          <h2 id="lp-title">A calmer, faster Arsenal is here</h2>
+          <Dialog.Title class="lp-title">A calmer, faster Arsenal is here</Dialog.Title>
         </div>
-        <button type="button" class="modal-x" aria-label="Close and keep current layout" onclick={dismiss}>✕</button>
-      </div>
+      </Dialog.Header>
 
-      <div class="modal-body lp-body">
-        <p id="lp-desc" class="lp-lede">
+      <Dialog.Body class="lp-body">
+        <Dialog.Description class="lp-lede">
           Every study view now has a redesigned layout — one unit and one question at a time, with a docked explorer
           and instant search. Pick which version you want to revise in:
-        </p>
+        </Dialog.Description>
 
         <div class="lp-grid" role="group" aria-label="Choose a site layout">
           <button type="button" class="lp-card recommended" onclick={() => choose('next')}>
@@ -144,15 +135,13 @@
             Try New Layout (Beta) <span aria-hidden="true">→</span>
           </button>
         </div>
-      </div>
-    </div>
-  </div>
-{/if}
+      </Dialog.Body>
+  </Dialog.Content>
+</Dialog.Root>
 
 <style>
-  .lp-bg { z-index: var(--z-prompt); align-items: center; padding-block: 20px; }
-  .lp-modal { width: min(600px, 100%); border-radius: var(--r-lg); }
-  .lp-head { align-items: flex-start; padding: 18px 20px 14px; }
+  :global(.ui-dialog-box.lp-modal) { --ui-dialog-w: 600px; }
+  :global(.ui-dialog-header.lp-head) { align-items: flex-start; padding: 18px 20px 14px; }
   .lp-title-wrap { min-width: 0; }
   .lp-eyebrow-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
   .lp-pill, .lp-badge {
@@ -160,9 +149,9 @@
     background: var(--accent-soft); color: var(--ink); border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
     font: 700 10.5px/1.1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
   }
-  #lp-title { margin: 0; font-size: clamp(21px, 3vw, 25px); line-height: 1.15; letter-spacing: -.015em; }
-  .lp-body { padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
-  .lp-lede { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .lp-title-wrap :global(.ui-dialog-title) { margin: 0; font-size: clamp(21px, 3vw, 25px); line-height: 1.15; letter-spacing: -.015em; }
+  :global(.ui-dialog-body.lp-body) { padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+  :global(.ui-dialog-desc.lp-lede) { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
   .lp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .lp-card {
     display: flex; flex-direction: column; align-items: stretch; gap: 9px; padding: 12px;
@@ -198,9 +187,8 @@
   .lp-note b { color: var(--ink); }
   .lp-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 2px; }
   /* phones, either way up: each choice is one row with a small picture, so both, and the buttons, fit on the screen */
-  :global(:root[data-surface="phone"]) .lp-modal { max-height: 96dvh; }
-  :global(:root[data-surface="phone"]) .lp-lede { font-size: 13.5px; line-height: 1.45; }
-  :global(:root[data-surface="phone"]) .lp-body { gap: 10px; }
+  :global(:root[data-surface="phone"] .ui-dialog-desc.lp-lede) { font-size: 13.5px; line-height: 1.45; }
+  :global(:root[data-surface="phone"] .ui-dialog-body.lp-body) { gap: 10px; }
   :global(:root[data-surface="phone"]) .lp-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 3px 12px; align-items: center; padding: 10px; }
   :global(:root[data-surface="phone"]) .lp-thumb { grid-row: 1 / span 2; }
   :global(:root[data-surface="phone"]) .lp-actions { position: sticky; bottom: -16px; margin: 0 -16px -16px; padding: 10px 16px 16px; background: var(--solid, var(--surf)); }
@@ -211,8 +199,8 @@
   }
   @media (max-width: 560px) {
     .lp-grid { grid-template-columns: minmax(0, 1fr); }
-    .lp-head { padding: 16px 16px 12px; }
-    .lp-body { padding: 12px 16px 16px; }
+    :global(.ui-dialog-header.lp-head) { padding: 16px 16px 12px; }
+    :global(.ui-dialog-body.lp-body) { padding: 12px 16px 16px; }
     .lp-actions { flex-direction: column-reverse; }
     .lp-actions .btn { width: 100%; justify-content: center; }
   }
