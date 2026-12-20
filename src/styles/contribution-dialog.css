@@ -6,17 +6,16 @@
 }
 .correction-dialog:not([open]), .correction-dialog [hidden] { display: none !important; }
 .correction-dialog[open] { display: flex; flex-direction: column; }
-.correction-dialog::backdrop { background: color-mix(in srgb, var(--shadow) 75%, var(--ink) 25%); }
+.correction-dialog::backdrop { background: var(--scrim); }
 /* Browsers without the transparency media feature still honour the site's glass switch. */
 @media (min-width: 761px) {
   :root:not([data-ui="flat"])[data-surface="desktop"]:not([data-glass="off"]) .correction-dialog::backdrop {
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    background: color-mix(in srgb, var(--shadow) 88%, var(--ink) 12%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
   :root:not([data-ui="flat"])[data-surface="desktop"]:not([data-glass="off"]) .correction-dialog::backdrop {
-    -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--shadow) 75%, var(--ink) 25%);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
   }
 }
 .correction-dialog[data-contrib-motion="opening"]::backdrop { animation: contrib-backdrop-in .42s cubic-bezier(.22,.75,.25,1) both; }
@@ -55,7 +54,7 @@
 #contribution-dialog .btn { min-height: 44px; }   /* an id, because the phone and tablet rules set every .btn lower */
 .correction-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 760px), (pointer: coarse) and (orientation: portrait) {
-  .correction-dialog { width: 100%; height: 90dvh; max-width: none; max-height: 90dvh; margin: auto auto 0; border-radius: 20px 20px 0 0; }
+  .correction-dialog { width: 100%; height: 90dvh; max-width: none; max-height: 90dvh; margin: auto auto 0; border-radius: var(--sheet-r); }
   .correction-head { padding: 14px 18px 10px; }
   .correction-body { padding: 0 18px max(18px, env(safe-area-inset-bottom)); }
   .correction-dialog :is(input,select,textarea) { font-size: max(16px, 1em); }

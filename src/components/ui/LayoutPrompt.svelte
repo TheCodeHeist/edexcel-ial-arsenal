@@ -150,7 +150,7 @@
 {/if}
 
 <style>
-  .lp-bg { z-index: 160; align-items: center; padding-block: 20px; }
+  .lp-bg { z-index: var(--z-prompt); align-items: center; padding-block: 20px; }
   .lp-modal { width: min(600px, 100%); border-radius: var(--r-lg); }
   .lp-head { align-items: flex-start; padding: 18px 20px 14px; }
   .lp-title-wrap { min-width: 0; }

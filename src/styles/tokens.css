@@ -17,6 +17,30 @@
   --r-xl:20px; --r-lg:15px; --r-md:11px; --r-sm:8px;
   --spring:cubic-bezier(.34,1.45,.55,1); --ease-out:cubic-bezier(.2,.75,.2,1);
   --ctl:44px;
+
+  /* Overlays (issue #136): every modal, sheet, popover and drawer takes its backdrop, its place in the stacking order
+     and its phone bottom-sheet look from here, so they all look and behave the same on every device. */
+  --scrim:rgba(10,12,20,.45);
+  /* the stacking order, lowest first. Use these (or a small calc() offset inside a layer), never a bare number. */
+  --z-bar:40;        /* the redesign's sticky bar on the canvas */
+  --z-skip:50;       /* the "skip to content" link */
+  --z-chrome:60;     /* top bars, tab bars, the lab dock, popovers and side windows that open from them */
+  --z-drawer:70;     /* the lab bottom drawer (BottomDrawer.svelte) */
+  --z-float:90;      /* floating windows: Kernel, the docked booklet, the reading guide */
+  --z-modal:100;     /* centred modals */
+  --z-sheet:105;     /* phone bottom sheets */
+  --z-lift:120;      /* notices, and a bar or canvas lifted above everything while it holds an open overlay */
+  --z-drop:140;      /* the question list as a dropdown */
+  --z-prompt:160;    /* the one-time layout prompt, above everything else that could be open */
+  --z-top:200;       /* drag ghosts and the page-load bar */
+  --z-focus:1000;    /* the writing pad's full-screen focus mode */
+  /* phone bottom sheets */
+  --sheet-r:var(--r-xl) var(--r-xl) 0 0;
+  --sheet-max-h:88dvh;
+  --sheet-ease:cubic-bezier(.2,.85,.25,1);
+  --sheet-in:sheetUp .26s var(--sheet-ease);
+  --sheet-shadow:0 -18px 50px -14px rgba(0,0,0,.42),inset 0 1px 0 var(--hl);
+  --grab-w:40px; --grab-h:4px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-palette]){
@@ -38,6 +62,9 @@
   --rim:color-mix(in srgb, var(--ink) 13%, transparent);
   --accent-soft:color-mix(in srgb, var(--accent) 16%, transparent);
   --good:var(--acidbase); --bad:var(--redox);
+  /* a lighter backdrop for dropdowns, and the bottom sheets' grab handle */
+  --scrim-soft:color-mix(in srgb, var(--ink) 16%, transparent);
+  --grab-bg:color-mix(in srgb, var(--ink) 24%, transparent);
   /* eight trace colours (oscilloscope channels, graph series), built from the palette's own hues so they follow the theme */
   --ch1:var(--accent); --ch2:var(--redox); --ch3:var(--acidbase); --ch4:var(--amph);
   --ch5:var(--ligand); --ch6:var(--cond); --ch7:color-mix(in srgb, var(--redox) 50%, var(--amph)); --ch8:color-mix(in srgb, var(--accent) 45%, var(--acidbase));

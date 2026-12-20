@@ -157,7 +157,7 @@
 .chip.u{color:var(--muted)}
 
 /* drag ghost */
-.ghost{position:fixed;left:0;top:0;z-index:200;pointer-events:none;transform-origin:50% 50%;width:150px;
+.ghost{position:fixed;left:0;top:0;z-index:var(--z-top);pointer-events:none;transform-origin:50% 50%;width:150px;
   box-shadow:0 22px 50px -14px rgba(0,0,0,.35),inset 0 1px 0 var(--hl)!important;opacity:.96;transition:none!important;rotate:-4deg;scale:1.05}
 .dragging-on,.dragging-on *{cursor:grabbing!important}
 

@@ -1109,7 +1109,7 @@
   .ip.upright .ip-zoom { min-width: 34px; font-size: 10.5px; }
 
   /* focus mode: the whole screen */
-  .ip.focus { position: fixed; inset: 0; z-index: 1000; gap: 0; background: var(--bg); }
+  .ip.focus { position: fixed; inset: 0; z-index: var(--z-focus); gap: 0; background: var(--bg); }
   .ip.focus .ip-bar { padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
     border-bottom: 1px solid var(--line); background: var(--surf); }
   .ip.focus .ip-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;

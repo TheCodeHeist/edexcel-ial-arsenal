@@ -74,6 +74,11 @@ Every colour is a CSS variable (`var(--accent)`, `var(--panel)` …). Never hard
 - **Background glow:** three large blurred blobs in `--b1`–`--b3` drift slowly behind everything (`<div class="aurora"><i></i><i></i><i></i></div>`). They stop under reduced motion.
 - **Squircles:** inside `@supports (corner-shape: squircle)` the radii are 30 / 22 / 16 / 12px (`--r-xl` → `--r-sm`); the fallback is ordinary rounding at 20 / 15 / 11 / 8px. **Pills stay fully round.**
 - **Diagram boxes and labels use a solid fill** (`--solid`) so arrows passing behind them stay legible.
+- **Overlays** (modals, sheets, popovers, drawers) take everything shared from `src/styles/tokens.css` (issue #136):
+  the backdrop is `--scrim` (`--scrim-soft` for dropdowns; the redesign makes `--scrim` a veil of the page's own colour),
+  the stacking order is the `--z-*` scale (`--z-chrome` < `--z-drawer` < `--z-float` < `--z-modal` < `--z-sheet` < `--z-lift` …),
+  and phone bottom sheets use `--sheet-r`, `--sheet-max-h`, `--sheet-shadow`, `--sheet-in` and the `--grab-*` handle.
+  Never write a bare z-index number or a backdrop colour; a small `calc()` offset inside a layer is fine.
 
 ## 5 · Type
 

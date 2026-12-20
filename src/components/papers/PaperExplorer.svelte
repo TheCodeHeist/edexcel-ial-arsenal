@@ -139,7 +139,7 @@
   .px-trigger { gap: 8px; }
   .px-trigger svg { width: 16px; height: 16px; flex: none; }
   .px-now { font: 600 11.5px/1 var(--f-mono); color: var(--muted); }
-  .px-panel { position: absolute; z-index: 60; top: calc(100% + 6px); right: 0; width: min(720px, calc(100vw - 32px));
+  .px-panel { position: absolute; z-index: var(--z-chrome); top: calc(100% + 6px); right: 0; width: min(720px, calc(100vw - 32px));
     padding: 10px; border-radius: var(--r-lg); box-shadow: var(--shadow-lg, 0 18px 50px rgba(0,0,0,.25)); }
   .px-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 8px; }
   .px-title { font-size: 14px; }

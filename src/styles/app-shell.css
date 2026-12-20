@@ -47,7 +47,7 @@
 
 /* Compact sticky top app bar (hub pages) — glass backdrop sits on ::before so position:fixed modals inside .top stay viewport-anchored */
 :root[data-surface="phone"] body:not(.sim) .top{
-  position:sticky;top:0;z-index:60;isolation:isolate;
+  position:sticky;top:0;z-index:var(--z-chrome);isolation:isolate;
   margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
   padding:calc(8px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));
   grid-template-columns:minmax(0,1fr) auto;
@@ -61,7 +61,7 @@
 :root[data-surface="phone"] .wrap:has(.modal-bg,.perf-pop,.app-sheet),
 :root[data-surface="tablet"] .wrap:has(.modal-bg,.perf-pop,.app-sheet),
 :root[data-surface="phone"] .top:has(.modal-bg,.perf-pop,.app-sheet),
-:root[data-surface="tablet"] .top:has(.modal-bg,.perf-pop,.app-sheet){z-index:110}
+:root[data-surface="tablet"] .top:has(.modal-bg,.perf-pop,.app-sheet){z-index:calc(var(--z-lift) - 10)}
 :root[data-surface="phone"] .top::before,
 :root[data-surface="tablet"] .top::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -79,7 +79,7 @@
 
 /* Compact sticky simulation header: native 48px app bar [← Title | Mode ▾ | ⋯] */
 :root[data-surface="phone"] body.sim .top{
-  position:sticky;top:0;z-index:60;isolation:isolate;
+  position:sticky;top:0;z-index:var(--z-chrome);isolation:isolate;
   margin-inline:calc(-1 * max(10px,env(safe-area-inset-left,0px)));
   padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));
   grid-template-columns:minmax(0,1fr) auto;
@@ -140,25 +140,25 @@
 
 /* Native Bottom Sheets (Mode Picker + Tools Action Sheet) */
 :root[data-surface="phone"] .app-sheet-bg{
-  display:block;position:fixed;inset:0;z-index:106;
-  background:rgba(10,12,20,.46);
+  display:block;position:fixed;inset:0;z-index:calc(var(--z-sheet) + 1);
+  background:var(--scrim);
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
 }
 :root[data-surface="phone"] .app-sheet{
   display:flex;flex-direction:column;
-  position:fixed;left:0;right:0;bottom:0;z-index:107;
-  max-height:82dvh;
+  position:fixed;left:0;right:0;bottom:0;z-index:calc(var(--z-sheet) + 2);
+  max-height:var(--sheet-max-h);
   background:var(--surf-solid,var(--surf));
   border-top:1px solid var(--rim);
-  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  border-radius:var(--sheet-r);
   padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));
-  box-shadow:0 -18px 50px -14px rgba(0,0,0,.45),inset 0 1px 0 var(--hl);
-  animation:sheetUp .24s cubic-bezier(.2,.85,.25,1);
+  box-shadow:var(--sheet-shadow);
+  animation:var(--sheet-in);
 }
 :root[data-surface="phone"] .app-sheet-grab{display:flex;justify-content:center;padding:2px 0 10px}
 :root[data-surface="phone"] .app-sheet-grab i{
-  display:block;width:38px;height:4px;border-radius:999px;
-  background:color-mix(in srgb,var(--ink) 22%,transparent);
+  display:block;width:var(--grab-w);height:var(--grab-h);border-radius:999px;
+  background:var(--grab-bg);
 }
 :root[data-surface="phone"] .app-sheet-head{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -262,7 +262,7 @@
   align-items:center;
   position:fixed;
   left:0;right:0;bottom:0;
-  z-index:55;
+  z-index:calc(var(--z-chrome) - 5);
   padding:5px max(6px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));
   background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 82%,transparent),color-mix(in srgb,var(--surf) 94%,var(--bg)));
   -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
@@ -313,24 +313,24 @@
 /* Settings popover → slide-up bottom sheet on phone */
 :root[data-surface="phone"] .perf-scrim{
   display:block;
-  position:fixed;inset:0;z-index:104;
-  background:rgba(10,12,20,.42);
+  position:fixed;inset:0;z-index:calc(var(--z-sheet) - 1);
+  background:var(--scrim);
 }
 :root[data-surface="phone"] .perf-pop{
   position:fixed;
   left:0;right:0;bottom:0;top:auto;
   width:100%;
-  max-height:84dvh;
-  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  max-height:var(--sheet-max-h);
+  border-radius:var(--sheet-r);
   border-bottom:0;
-  z-index:105;
+  z-index:var(--z-sheet);
   padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));
-  box-shadow:0 -18px 50px -16px rgba(0,0,0,.4),inset 0 1px 0 var(--hl);
-  animation:sheetUp .26s cubic-bezier(.2,.85,.25,1);
+  box-shadow:var(--sheet-shadow);
+  animation:var(--sheet-in);
 }
 :root[data-surface="phone"] .perf-pop::before{
-  content:"";display:block;width:40px;height:4px;border-radius:999px;
-  background:color-mix(in srgb,var(--ink) 24%,transparent);
+  content:"";display:block;width:var(--grab-w);height:var(--grab-h);border-radius:999px;
+  background:var(--grab-bg);
   margin:0 auto 12px;
 }
 
@@ -341,11 +341,11 @@
 }
 :root[data-surface="phone"] .modal-box{
   width:100%;
-  max-height:88dvh;
-  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  max-height:var(--sheet-max-h);
+  border-radius:var(--sheet-r);
   border-bottom:0;
   padding-bottom:env(safe-area-inset-bottom,0px);
-  animation:sheetUp .26s cubic-bezier(.2,.85,.25,1);
+  animation:var(--sheet-in);
 }
 :root[data-surface="phone"] .cmd-foot{display:none}
 :root[data-surface="phone"] .cmd-in kbd{display:none}
@@ -413,10 +413,6 @@
 :root[data-surface="phone"] .frow::-webkit-scrollbar{display:none}
 :root[data-surface="phone"] .frow>*{flex:none}
 
-@keyframes sheetUp{
-  from{transform:translateY(28px);opacity:.7}
-  to{transform:none;opacity:1}
-}
 :root[data-motion="reduced"] .perf-pop,
 :root[data-motion="reduced"] .modal-box{animation:none}
 
@@ -662,7 +658,7 @@
   left:0;right:0;
   bottom:calc(54px + env(safe-area-inset-bottom,0px));
   height:var(--app-sheet-h,48dvh);
-  z-index:63;
+  z-index:calc(var(--z-chrome) + 3);
   min-height:0;
   overflow-y:auto;
   overscroll-behavior:contain;
@@ -728,7 +724,7 @@
   left:0;right:0;
   bottom:calc(54px + env(safe-area-inset-bottom,0px) + var(--app-sheet-h,48dvh));
   height:44px;
-  z-index:64;
+  z-index:calc(var(--z-chrome) + 4);
   padding:4px 12px 2px 16px;
   background:var(--surf-solid,var(--surf));
   border-top:1px solid var(--rim);
@@ -770,7 +766,7 @@
   align-items:center;
   position:fixed;
   left:0;right:0;bottom:0;
-  z-index:65;
+  z-index:calc(var(--z-chrome) + 5);
   height:calc(54px + env(safe-area-inset-bottom,0px));
   padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
   background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 88%,transparent),color-mix(in srgb,var(--surf) 97%,var(--bg)));
@@ -805,7 +801,7 @@
    TABLET iPAD STUDIO SPLIT-VIEW (data-surface="tablet")
    ========================================================================== */
 :root[data-surface="tablet"] .top{
-  position:sticky;top:0;z-index:60;isolation:isolate;
+  position:sticky;top:0;z-index:var(--z-chrome);isolation:isolate;
   margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
   padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 8px max(18px,env(safe-area-inset-left,0px));
   border-bottom:1px solid var(--rim);

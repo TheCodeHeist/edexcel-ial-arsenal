@@ -67,7 +67,7 @@
   border-radius:var(--r-md);cursor:pointer;font-weight:650;font-size:12px;line-height:1.15;text-align:center;position:relative;touch-action:manipulation}
 .pbtn svg{width:58px;height:32px;overflow:visible}
 .pbtn:hover{border-color:var(--accent)}
-.pghost{position:fixed;left:0;top:0;z-index:80;pointer-events:none;padding:0;border-radius:var(--r-md);background:var(--raised);border:1px solid var(--accent);
+.pghost{position:fixed;left:0;top:0;z-index:calc(var(--z-float) - 10);pointer-events:none;padding:0;border-radius:var(--r-md);background:var(--raised);border:1px solid var(--accent);
   box-shadow:0 16px 34px -10px var(--shadow);opacity:.92}
 .pghost svg{display:block;overflow:visible}
 .exlist{display:flex;flex-direction:column;gap:3px;padding:0 8px 12px}
