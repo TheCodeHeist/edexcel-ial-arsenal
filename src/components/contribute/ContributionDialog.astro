@@ -155,6 +155,7 @@ import PaperPicker from './PaperPicker.astro';
   import { makeCorrectionDraft } from '../../lib/correctionDraft';
   import { makeSuggestionDraft, type RecallQuestion } from '../../lib/suggestionDraft';
   import { createContributionMotion } from '../../lib/contributionMotion';
+  import { nativeSheet } from '../ui/dialog/native';
   import { createPaperPicker } from '../../lib/paperPicker';
   import { loadSubject, loadResources, subjectNow, resourcesNow, pointsExample, pointsProblem, linkProblem } from '../../lib/suggestionData';
   import { savedSuggestion, saveSuggestion, forgetSuggestion } from '../../lib/savedSuggestion';
@@ -163,7 +164,7 @@ import PaperPicker from './PaperPicker.astro';
   onPage(import.meta.url, (signal) => {
     const dialog = document.querySelector<HTMLDialogElement>('#contribution-dialog');
     if (!dialog || typeof dialog.showModal !== 'function') return;
-    const motion = createContributionMotion(dialog);
+    const motion = createContributionMotion(dialog, { sheet: nativeSheet });
     signal.addEventListener('abort', () => motion.dispose(), { once: true });
     const get = <T extends HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
     const form = get<HTMLFormElement>('[data-form]');
