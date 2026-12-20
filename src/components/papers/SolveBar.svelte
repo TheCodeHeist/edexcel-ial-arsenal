@@ -4,6 +4,8 @@
      one request per question), the score, clearing the paper's answers, and saving or loading a copy of them (to
      carry to another device: answers live only in this browser). */
   import { onMount } from 'svelte';
+  import { toast } from '../ui/toast';
+  import { ask } from '../ui/alert-dialog';
   import { solve, parts, initSolve, setSolveOn, totals, answered, stale, clearAnswers, exportAnswers, importAnswers, CopyError } from '../../lib/papers/solve.svelte';
   import { store } from '../../lib/util';
   import { checkOrQueue } from '../../lib/papers/marker';
@@ -36,9 +38,9 @@
     }
   }
 
+  // done straight away, with Undo on a toast: no "are you sure?" for the student who meant it
   function clear() {
-    if (!confirm('Clear all your answers and marks for this paper? This cannot be undone.')) return;
-    clearAnswers();
+    toast('Cleared your answers and marks for this paper.', { action: { label: 'Undo', run: clearAnswers() } });
   }
 
   /* ---------- a copy of the answers ---------- */
@@ -69,7 +71,11 @@
     if (!file) return;
     note = ''; noteHref = '';
     try {
-      const n = await importAnswers(file, (k) => confirm(`The copy has answers for ${k} part${k === 1 ? '' : 's'} you've already answered here. Replace yours with the copy's?`));
+      const n = await importAnswers(file, (k) => ask({
+        title: 'Replace your answers?',
+        description: `The copy has answers for ${k} part${k === 1 ? '' : 's'} you've already answered here. Loading it replaces yours with the copy's.`,
+        confirm: 'Use the copy', cancel: 'Keep mine', tone: 'danger',
+      }));
       if (n) note = `Loaded ${n} answer${n === 1 ? '' : 's'} from the copy.`;
     } catch (err) { note = (err as Error).message; noteHref = err instanceof CopyError ? err.href ?? '' : ''; }
   }

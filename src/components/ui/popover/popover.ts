@@ -124,6 +124,9 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
   const onPress = (e: PointerEvent) => {
     const t = e.target as Node;
     if (box.contains(t) || anchor.contains(t)) return;
+    // a dialog opened from inside it (an Alert Dialog asking about a choice made here) or a toast is above it, not
+    // outside it: presses there are theirs, and the popover waits underneath
+    if ((t as Element).closest?.('dialog[open], .ui-toaster')) return;
     opts.onOutside?.(e);
     // A sheet's dimmed backdrop doesn't catch taps the way a dialog's does (a popover's ::backdrop lets them
     // through), so the tap that closes a sheet is stopped here: it only closes, and never opens a link under it.

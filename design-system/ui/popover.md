@@ -40,7 +40,8 @@ blocking it. On a phone it becomes the same bottom sheet as a [Drawer](drawer.md
 
 - It sits in the browser's top layer (the popover API), so no toolbar, card or panel can cut it off and it needs no
   z-index. It follows its button when the page scrolls.
-- Escape or a press anywhere outside it closes it. Focus goes into it when it opens (to `[data-autofocus]` inside,
+- Escape or a press anywhere outside it closes it. A press in a dialog opened from it (an [Alert Dialog](alert-dialog.md)
+  asking about a choice made in it) or on a toast doesn't count as outside: the popover waits underneath. Focus goes into it when it opens (to `[data-autofocus]` inside,
   or the window itself) and back to its button when it closes from inside.
 - `onOutside(e)` runs just before a press outside closes it. Call `e.preventDefault()` there to keep that press
   from reaching the page as well: InkPad does, so the tap that closes the thickness box doesn't draw a dot.

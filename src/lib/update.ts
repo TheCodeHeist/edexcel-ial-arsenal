@@ -46,25 +46,20 @@ async function look(force = false) {
   if (state === 'new' && version && version.id !== hushed && !document.querySelector('.mock-bar')) offer(version);
 }
 
+/* A toast that stays until it's answered, and stays across page swaps: news about the whole site. */
+let offered = false;
 function offer(v: Version) {
-  if (document.querySelector('.upd')) return;
-  const box = document.createElement('div');
-  box.className = 'upd';
-  box.setAttribute('role', 'status');
-  const words = document.createElement('span');
-  const b = document.createElement('b');
-  b.textContent = 'The site has been updated.';
-  words.append(b, ' Refresh to get the newest version. Your saved answers, chats and scores stay.');
-  const btn = (text: string, cls: string, run: () => void) => {
-    const el = document.createElement('button');
-    el.type = 'button'; el.className = cls; el.textContent = text;
-    el.addEventListener('click', run);
-    return el;
-  };
-  const row = document.createElement('div');
-  row.append(btn('Later', 'btn sm', () => { hushed = v.id; box.remove(); }), btn('Refresh', 'btn sm primary', () => void refresh()));
-  box.append(words, row);
-  document.documentElement.append(box);   // outside <body>, which the soft navigation swaps
+  if (offered) return;
+  offered = true;
+  void import('../components/ui/toast').then(({ toast }) => toast(
+    'The site has been updated. Refresh to get the newest version: your saved answers, chats and scores stay.',
+    {
+      id: 'site-update', duration: Infinity, keep: true,
+      action: { label: 'Refresh', run: () => void refresh() },
+      cancel: { label: 'Later', run: () => { hushed = v.id; } },
+      onClose: () => { offered = false; },
+    },
+  ));
 }
 
 let started = false;

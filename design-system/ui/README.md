@@ -12,6 +12,8 @@ The brand book, [DESIGN.md](../DESIGN.md), still comes first. Everything here is
 | Dialog | A window in the middle of the screen that the student has to deal with before going back to the page. A bottom sheet on a phone. | [dialog.md](dialog.md) |
 | Drawer | A panel that comes up from the bottom on every screen size, with a notch to drag, snap points and swipe to close. | [drawer.md](drawer.md) |
 | Popover | A small window beside the button that opened it, closed by clicking away. A bottom sheet on a phone. | [popover.md](popover.md) |
+| Alert Dialog | One question before something that can't be undone. Replaces `confirm()`. | [alert-dialog.md](alert-dialog.md) |
+| Toast | A short note that something happened, with Undo when it can be taken back. | [toast.md](toast.md) |
 
 More pages are added here as each primitive is built (issue #136).
 

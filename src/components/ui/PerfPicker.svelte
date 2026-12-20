@@ -128,14 +128,14 @@
     a11yHeading?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
-  function pickLayout(next: LayoutChoice) {
+  async function pickLayout(next: LayoutChoice) {
     if (ly === next && document.documentElement.hasAttribute('data-ui') === (next === 'next')) {
-      if (!setLayout(next, { navigate: false })) {
+      if (!(await setLayout(next, { navigate: false }))) {
         announce('Could not save layout preference in browser storage');
       }
       return;
     }
-    const ok = setLayout(next);
+    const ok = await setLayout(next);
     if (!ok) {
       if (getLayout() !== next) announce('Layout switch cancelled or browser storage unavailable');
       return;

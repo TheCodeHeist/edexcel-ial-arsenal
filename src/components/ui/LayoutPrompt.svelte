@@ -37,10 +37,10 @@
     }
   });
 
-  function choose(choice: LayoutChoice) {
+  async function choose(choice: LayoutChoice) {
     const alreadyThere = (choice === 'next') === onFlatPage;
-    const saved = setLayout(choice, { navigate: !alreadyThere });
     open = false;
+    const saved = await setLayout(choice, { navigate: !alreadyThere });
     if (saved) {
       announce(choice === 'next' ? 'Selected new redesign (Beta)' : 'Selected classic layout');
     } else if (!alreadyThere) {
@@ -52,7 +52,7 @@
     // Closing with ✕, Escape or backdrop keeps whichever layout the student is currently viewing so we never nag twice.
     const current = getLayout();
     open = false;
-    setLayout(current, { navigate: false });
+    void setLayout(current, { navigate: false });
   }
 </script>
 

@@ -109,14 +109,14 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | Primitive | Status | Replaces |
 |---|---|---|
 | `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide, the search palette (CommandPalette), the booklet as a pop-up (DataBooklet; docked it waits for `sidebar`), LayoutPrompt; ContributionDialog stays an Astro `<dialog>` but is the same sheet on a phone (`dialog/native.ts`) ([page](../design-system/ui/dialog.md)) | none. cropZoom's full-screen picture viewer is left on purpose: dragging it pans the picture |
-| `alert-dialog` | planned | 7 `confirm()` calls (the browser's own box, which can't be styled) |
+| `alert-dialog` | built: `ask()` for loading a saved copy over your answers (SolveBar), a big question-bank PDF, switching design during a mock (`layoutChoice.ts`). The other four `confirm()`s became Undo toasts. The build fails on a new `confirm()` or `alert()` ([page](../design-system/ui/alert-dialog.md)) | none |
 | `drawer` | built: SimHeader's Modes and Tools sheets, Carbon's phone drawer (`sims/carbon/PhoneDrawer.svelte`), and the engine and notch behind `SimWorkspace`'s docked lab panels and every Popover on a phone ([page](../design-system/ui/drawer.md)) | none |
 | `sheet` | planned | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
 | `sidebar` | planned | the docked windows beside the page: the booklet, Kernel docked and the question list. Today two separate systems run them (`sideWindow.svelte.ts` and `explorerDock.ts`) and switch on at different widths (1100px and 1024px) |
 | `popover` | built: settings (PerfPicker), OwnAI's and AskElsewhere's cards (the plain-HTML one through `openPopover`), PaperExplorer's panel, InkPad's thickness box; a bottom sheet on a phone ([page](../design-system/ui/popover.md)) | none |
 | `dropdown-menu` | planned | Kernel's `.kx-menu`, InkPad's `.ip-menu` |
 | `command` | planned | the search list inside CommandPalette (which becomes Command inside a Dialog) |
-| `sonner` (shadcn/ui calls it `toast`) | planned | InkPad's and Carbon Alchemy's own toasts, the update notice `.upd` |
+| `toast` (shadcn/ui's `sonner`) | built: Undo after clearing a paper's answers, clearing the pen pad, removing what was drawn on the question and removing a photo; InkPad's hints; the update notice ([page](../design-system/ui/toast.md)) | none. Carbon Alchemy's note in the flask stays: it explains a reaction where it happened, not a toast |
 | `tooltip` | planned | 275 `title=` tooltips, which never show on a touch screen |
 
 ### Tier 2: the controls copied most

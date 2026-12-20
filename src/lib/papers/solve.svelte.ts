@@ -195,10 +195,19 @@ export function setResult(key: string, r: Omit<Result, 'rev' | 'at'>, rev?: numb
   save();
 }
 
-export function clearAnswers() {
+/** Clears every answer and mark on the paper. Returns the function that puts them all back (the Undo on the toast). */
+export function clearAnswers(): () => void {
+  const answers = plain(solve.answers), errors = { ...solve.errors }, paper = solve.paper;
   solve.answers = {};
   solve.errors = {};
   save(true);
+  return () => {
+    if (solve.paper !== paper) return;
+    // a new object, so every pad remounts with the ink it held
+    solve.answers = rawAll(answers);
+    solve.errors = errors;
+    save(true);
+  };
 }
 
 /** Has the student written anything for this part? */
@@ -237,7 +246,7 @@ export function exportAnswers(title: string): File {
 
 /** Reads a saved copy. Answers in it replace this browser's answers to the same parts; other parts are kept.
     Returns how many parts it brought, or throws a message for the student. */
-export async function importAnswers(file: File, confirmReplace: (n: number) => boolean): Promise<number> {
+export async function importAnswers(file: File, confirmReplace: (n: number) => boolean | Promise<boolean>): Promise<number> {
   let copy: Partial<Copy>;
   const bad = "That file isn't a saved copy of answers.";
   try { copy = JSON.parse(await file.text()); } catch { throw new CopyError(bad); }
@@ -249,7 +258,7 @@ export async function importAnswers(file: File, confirmReplace: (n: number) => b
   }
   const incoming = Object.entries(copy.answers).filter(([, a]) => a && typeof a === 'object' && typeof a.rev === 'number');
   const clash = incoming.filter(([k]) => answered(solve.answers[k], parts.get(k)?.kind ?? 'short')).length;
-  if (clash && !confirmReplace(clash)) return 0;
+  if (clash && !(await confirmReplace(clash))) return 0;
   // a new object, so every pad remounts with the ink it now holds
   solve.answers = rawAll({ ...plain(solve.answers), ...Object.fromEntries(incoming) });
   save(true);
