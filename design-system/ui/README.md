@@ -1,0 +1,43 @@
+# The UI set: how each component looks, moves and behaves
+
+This folder is the design reference for the components in `src/components/ui/<name>/`, one page per component.
+[docs/components.md](../../docs/components.md) says how the code is organised (primitives, blocks, features) and
+which components exist or are still planned. These pages say what each one should look like and do, so a developer or
+an agent building a screen can pick the right one and use it the way the rest of the site does.
+
+The brand book, [DESIGN.md](../DESIGN.md), still comes first. Everything here is built from its tokens.
+
+| Component | Use it for | Page |
+|---|---|---|
+| Dialog | A window in the middle of the screen that the student has to deal with before going back to the page. A bottom sheet on a phone. | [dialog.md](dialog.md) |
+| Drawer | A panel that comes up from the bottom on every screen size, with a notch to drag, snap points and swipe to close. | [drawer.md](drawer.md) |
+
+More pages are added here as each primitive is built (issue #136).
+
+> `design-system/components/` is the older export from before the site moved to Astro. It describes the look of
+> the first playground, not these components. Don't copy markup from it.
+
+## Foundations every component follows
+
+**Colour and surface.** Colours come only from the CSS variables in `src/styles/tokens.css`. Overlays use the
+`--overlay-*` surface tokens (`--overlay-bg`, `--overlay-blur`, `--overlay-border`, `--overlay-border-w`,
+`--overlay-shadow`). Those tokens already change for the redesign (`data-ui="flat"`), flat labs, glass off, the
+high-contrast palette, `prefers-contrast` and forced colours. A component that uses them works in all of those
+without its own rules.
+
+**Backdrop and stacking.** The dimmed page behind an overlay is `--scrim`. Dialogs and Drawers sit in the browser's
+top layer (native `<dialog>` with `showModal()`), so they need no z-index at all. Anything that is not in the top
+layer takes its place from the `--z-*` scale, never a bare number.
+
+**Phone.** "Phone" means `data-surface="phone"` on `<html>`, set by `src/lib/surface.ts`. A component that changes
+form on a phone does it itself, from that attribute. Features never write phone rules for a component.
+
+**Motion.** Things that arrive ease in with a little life (a small spring or overshoot). Things that leave go
+quickly and without fuss. Nothing that moves for longer than about 420ms. Under reduced motion
+(`data-motion="reduced"` or the system setting), it still works but nothing animates.
+
+**Words.** Titles say what the window is, in plain words ("Revision Progress", "Keyboard shortcuts"). Close
+buttons that sit next to several others get a label that says what they close.
+
+**Accessibility.** Every overlay has a name (its title, or a `label`), traps focus while open, closes with Escape,
+and gives focus back to whatever opened it. Touch targets are at least 40px on a phone.

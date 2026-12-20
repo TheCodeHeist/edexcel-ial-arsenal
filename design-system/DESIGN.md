@@ -79,6 +79,8 @@ Every colour is a CSS variable (`var(--accent)`, `var(--panel)` …). Never hard
   the stacking order is the `--z-*` scale (`--z-chrome` < `--z-drawer` < `--z-float` < `--z-modal` < `--z-sheet` < `--z-lift` …),
   and phone bottom sheets use `--sheet-r`, `--sheet-max-h`, `--sheet-shadow`, `--sheet-in` and the `--grab-*` handle.
   Never write a bare z-index number or a backdrop colour; a small `calc()` offset inside a layer is fine.
+- **Components:** each piece of UI is one component in `src/components/ui/<name>/`, with a design page in
+  [ui/](ui/README.md) (look, motion, behaviour, when to use it). Use those before writing anything new.
 
 ## 5 · Type
 

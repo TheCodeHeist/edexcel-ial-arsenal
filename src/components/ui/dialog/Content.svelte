@@ -1,0 +1,149 @@
+<script lang="ts">
+  /* The dialog itself: a native <dialog> opened with showModal(), so it sits in the browser's top layer above every
+     bar and window (no z-index to manage, no stacking trap), the page behind is inert, and Escape works everywhere.
+     On top of that this part handles what every dialog on the site needs, once:
+     - the page behind stops scrolling, and focus goes back to what opened the dialog when it closes;
+     - a tap on the dimmed backdrop closes it, and it fades (or slides) away before it goes;
+     - on a phone it becomes a bottom sheet, and kind="drawer" (Drawer.Content) always is one: it moves with
+       sheet.ts (snap points, a notch to drag, tap or arrow-key, flick to close);
+     - the content only exists while it's open, so it is built fresh each time.
+     Size and alignment are props; the look comes from the overlay tokens in tokens.css (dialog.css). */
+  import { tick, type Snippet } from 'svelte';
+  import { useDialog, lockScroll, sheetForm } from './context.svelte';
+  import { SheetMotion, type SnapPoint } from './sheet';
+  import type { HTMLDialogAttributes } from 'svelte/elements';
+
+  let {
+    label, size = 'md', align = 'top', kind = 'dialog', snapPoints, snap = $bindable(0), dismissible = true,
+    closeThreshold = 0.3, onEscape, class: cls = '', children, ...rest
+  }: Omit<HTMLDialogAttributes, 'class' | 'children' | 'open'> & {
+    /** what a screen reader announces, when the dialog has no <Dialog.Title> */
+    label?: string;
+    /** width on a wide screen: sm 540px, md 680px, lg 860px */
+    size?: 'sm' | 'md' | 'lg';
+    /** where a Dialog sits on a wide screen: near the top (lists that grow, like search) or in the middle */
+    align?: 'top' | 'center';
+    /** 'drawer' is always a bottom sheet; Drawer.Content sets it */
+    kind?: 'dialog' | 'drawer';
+    /** sheet form only: the heights it rests at, lowest first, as a share of the screen (0.5) or pixels ('320px') */
+    snapPoints?: readonly SnapPoint[];
+    /** sheet form only: which snap point it is at (an index into snapPoints); bind it to follow or set it */
+    snap?: number;
+    /** false: no closing by backdrop, Escape or swipe; only its own buttons close it */
+    dismissible?: boolean;
+    /** sheet form only: how far below the lowest snap point (0 to 1) a drag must go to close it */
+    closeThreshold?: number;
+    /** return true if Escape was used for something inside (clearing a search), so the dialog stays open */
+    onEscape?: () => boolean | void;
+    class?: string;
+    children: Snippet;
+  } = $props();
+
+  const ctx = useDialog('Content');
+  let el = $state<HTMLDialogElement>();
+  let box = $state<HTMLDivElement>();
+  let shown = $state(false);
+  let engine: SheetMotion | null = null;
+  let unlock: (() => void) | null = null;
+  let back: HTMLElement | null = null;
+  let closing = false;
+  let downOnBackdrop = false;
+  const multi = $derived((snapPoints?.length ?? 0) > 1);
+
+  const config = () => ({
+    snapPoints, snap, dismissible, closeThreshold,
+    onSnap: (i: number) => { snap = i; },
+    onDismiss: () => { ctx.open = false; },
+  });
+
+  const reduced = () =>
+    document.documentElement.dataset.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function finish() {
+    engine?.destroy();
+    engine = null;
+    shown = false;
+    closing = false;
+    unlock?.();
+    unlock = null;
+    if (el?.open) el.close();
+    if (back?.isConnected) back.focus({ preventScroll: true });
+    back = null;
+  }
+
+  function fadeOut(b: HTMLElement): Promise<void> {
+    el?.style.setProperty('--ui-scrim-o', '0');
+    if (reduced()) return Promise.resolve();
+    return b.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 140, easing: 'ease-in' })
+      .finished.then(() => undefined, () => undefined);
+  }
+
+  $effect(() => {
+    const dlg = el, b = box;
+    if (!dlg || !b) return;
+    if (ctx.open) {
+      if (dlg.open) return;
+      back = document.activeElement as HTMLElement | null;
+      shown = true;
+      const sheet = sheetForm(kind);
+      if (sheet) b.style.transform = 'translateY(110%)';
+      dlg.style.removeProperty('--ui-scrim-o');
+      dlg.showModal();
+      unlock = lockScroll();
+      if (sheet) engine = new SheetMotion(dlg, b, config);
+      void tick().then(() => { focusFirst(b); engine?.enter(); });
+    } else if (dlg.open && !closing) {
+      closing = true;
+      void (engine ? engine.exit() : fadeOut(b)).then(finish);
+    }
+  });
+
+  // if the page swaps (soft navigation) while it's open, let the page scroll again
+  $effect(() => () => { engine?.destroy(); unlock?.(); });
+
+  /* showModal() picks its focus before the content has rendered, so it lands on the notch or on nothing. Once the
+     content is there, focus what asked for it ([autofocus]), else the first control (usually Close), else the box. */
+  const FOCUSABLE = 'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  function focusFirst(b: HTMLElement) {
+    const pick = b.querySelector<HTMLElement>('[autofocus]')
+      ?? [...b.querySelectorAll<HTMLElement>(FOCUSABLE)].find((n) => !n.classList.contains('ui-notch'));
+    (pick ?? b).focus({ preventScroll: true });
+  }
+
+  function cancel(e: Event) {
+    e.preventDefault();
+    if (onEscape?.() === true || !dismissible) return;
+    ctx.open = false;
+  }
+
+  function notchKeys(e: KeyboardEvent) {
+    if (!engine) return;
+    const n = engine.snapCount;
+    const to = e.key === 'ArrowUp' ? snap + 1 : e.key === 'ArrowDown' ? snap - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+    if (to === null) return;
+    e.preventDefault();
+    engine.goTo(to);
+  }
+</script>
+
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+<dialog bind:this={el} class="ui-dialog" data-kind={kind} data-size={size} data-align={align} {...rest}
+  aria-label={label}
+  aria-labelledby={label || !ctx.hasTitle ? undefined : ctx.titleId}
+  aria-describedby={ctx.hasDescription ? ctx.descriptionId : undefined}
+  oncancel={cancel}
+  onclose={() => { ctx.open = false; if (shown) finish(); }}
+  onpointerdown={(e) => { downOnBackdrop = e.target === el; }}
+  onclick={(e) => { if (downOnBackdrop && e.target === el && dismissible) ctx.open = false; downOnBackdrop = false; }}>
+  <div bind:this={box} class="ui-dialog-box {cls}" tabindex="-1" data-snaps={snapPoints?.length ? '' : undefined}>
+    <div class="ui-grab" data-drag-handle>
+      {#if multi}
+        <button type="button" class="ui-notch" aria-label="Make this panel taller or shorter (arrow keys)"
+          onclick={() => engine?.cycle()} onkeydown={notchKeys}><i></i></button>
+      {:else}
+        <span class="ui-notch" aria-hidden="true"><i></i></span>
+      {/if}
+    </div>
+    {#if shown}{@render children()}{/if}
+  </div>
+</dialog>

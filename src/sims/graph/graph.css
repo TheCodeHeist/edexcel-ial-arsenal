@@ -127,7 +127,7 @@
 }
 
 /* ---------- GeoGebra Functions Guide modal ---------- */
-.gl-guide-modal{width:min(860px,100%);max-height:min(86dvh,780px)}
+.ui-dialog:not([data-kind="drawer"]) .gl-guide-modal{max-height:min(86dvh,780px)}
 .gl-guide-bar{display:flex;flex-direction:column;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
 .gl-guide-cats{display:flex;flex-wrap:wrap;gap:5px}
 .gl-qs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}

@@ -24,12 +24,17 @@ The flat `.svelte` files sitting directly in `src/components/ui/` today (`Comman
 
 ```
 src/components/ui/dialog/
-  Root.svelte  Trigger.svelte  Content.svelte  Header.svelte  Title.svelte  Description.svelte  Footer.svelte  Close.svelte
-  dialog.css        all of the primitive's styles, built only from tokens (src/styles/tokens.css)
-  dialog.ts         plain TypeScript behaviour, shared by the Svelte parts and by plain-HTML pages
-  Dialog.astro      only if Astro pages need it without an island: the same markup and classes
-  index.ts          exports the parts
+  Root.svelte  Trigger.svelte  Content.svelte  Header.svelte  Title.svelte  Description.svelte
+  Body.svelte  Footer.svelte  Close.svelte
+  dialog.css          all of the primitive's styles, built only from tokens (src/styles/tokens.css)
+  context.svelte.ts   the state the parts share (open, ids), scroll locking
+  sheet.ts            plain TypeScript behaviour: here, how a bottom sheet drags, snaps and springs
+  Dialog.astro        only if Astro pages need it without an island: the same markup and classes
+  index.ts            exports the parts
 ```
+
+Each primitive also has a design page in [design-system/ui/](../design-system/ui/README.md): what it is for, how it
+looks and moves, and what not to do with it.
 
 Use it like shadcn-svelte, with a namespace import:
 
@@ -42,7 +47,7 @@ Use it like shadcn-svelte, with a namespace import:
 <Dialog.Root bind:open>
   <Dialog.Trigger class="btn">Show progress</Dialog.Trigger>
   <Dialog.Content label="Revision progress">
-    <Dialog.Header><Dialog.Title>Your progress</Dialog.Title><Dialog.Close /></Dialog.Header>
+    <Dialog.Header title="Your progress" />
     …
   </Dialog.Content>
 </Dialog.Root>
@@ -101,9 +106,9 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 
 | Primitive | Status | Replaces |
 |---|---|---|
-| `dialog` | planned | `.modal-bg`/`.modal-box` in CommandPalette, ProgressModal, KeyboardHelp, LayoutPrompt, FunctionsGuide, DataBooklet; ContributionDialog's and cropZoom's own `<dialog>` |
+| `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide ([page](../design-system/ui/dialog.md)) | still to move: `.modal-bg`/`.modal-box` in CommandPalette, LayoutPrompt, DataBooklet; ContributionDialog's and cropZoom's own `<dialog>` |
 | `alert-dialog` | planned | 7 `confirm()` calls (the browser's own box, which can't be styled) |
-| `drawer` | planned | SimHeader's two `.app-sheet`s, `BottomDrawer` (Carbon lab), `SimWorkspace` (every lab's phone panes, with its own drag code), PerfPicker's phone sheet, the phone form of every Dialog and Popover |
+| `drawer` | built: SimHeader's Modes and Tools sheets ([page](../design-system/ui/drawer.md)) | still to move: `BottomDrawer` (Carbon lab), `SimWorkspace` (every lab's phone panes, with its own drag code), PerfPicker's phone sheet, the phone form of every Dialog and Popover |
 | `sheet` | planned | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
 | `sidebar` | planned | the docked windows beside the page: the booklet, Kernel docked and the question list. Today two separate systems run them (`sideWindow.svelte.ts` and `explorerDock.ts`) and switch on at different widths (1100px and 1024px) |
 | `popover` | planned | `.perf-pop`, OwnAI's and AskElsewhere's cards, PaperExplorer's `.px-panel`, InkPad's pen-size box |

@@ -8,7 +8,7 @@
 .pp-mode-row{display:none}
 .sim-ai-btn{display:none}
 .desktop-tools{display:contents}
-.app-mode-pill,.app-more-btn,.app-sheet-bg,.app-sheet,.app-deck-bar,.app-deck-cap,.tray-scope,.board-selbar{display:none}
+.app-mode-pill,.app-more-btn,.app-deck-bar,.app-deck-cap,.tray-scope,.board-selbar{display:none}
 
 /* ===== Shared touch-app ergonomics (phone & tablet) ===== */
 :root[data-surface="phone"],
@@ -58,17 +58,17 @@
   border-bottom:1px solid var(--rim);
 }
 /* Elevate .wrap and .top stacking contexts whenever a modal or settings sheet inside them is open, so they sit above .app-tabbar, .app-deck-bar, and .kx-fab */
-:root[data-surface="phone"] .wrap:has(.modal-bg,.perf-pop,.app-sheet),
-:root[data-surface="tablet"] .wrap:has(.modal-bg,.perf-pop,.app-sheet),
-:root[data-surface="phone"] .top:has(.modal-bg,.perf-pop,.app-sheet),
-:root[data-surface="tablet"] .top:has(.modal-bg,.perf-pop,.app-sheet){z-index:calc(var(--z-lift) - 10)}
+:root[data-surface="phone"] .wrap:has(.modal-bg,.perf-pop),
+:root[data-surface="tablet"] .wrap:has(.modal-bg,.perf-pop),
+:root[data-surface="phone"] .top:has(.modal-bg,.perf-pop),
+:root[data-surface="tablet"] .top:has(.modal-bg,.perf-pop){z-index:calc(var(--z-lift) - 10)}
 :root[data-surface="phone"] .top::before,
 :root[data-surface="tablet"] .top::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 88%,var(--bg)),color-mix(in srgb,var(--surf) 76%,transparent));
   -webkit-backdrop-filter:blur(24px) saturate(185%);backdrop-filter:blur(24px) saturate(185%);
 }
-:root[data-surface="phone"] body:not(.sim) .top .eyebrow{display:none}
+:root[data-surface="phone"] body:not(.sim) .top .eyebrow:not(.ui-dialog *){display:none}
 :root[data-surface="phone"] body:not(.sim) .top .tabs{display:none}
 :root[data-surface="phone"] body:not(.sim) .top h1{font-size:19px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root[data-surface="phone"] body:not(.sim) .top h1 .logo{width:26px;height:26px}
@@ -138,72 +138,46 @@
   font-size:12.5px;
 }
 
-/* Native Bottom Sheets (Mode Picker + Tools Action Sheet) */
-:root[data-surface="phone"] .app-sheet-bg{
-  display:block;position:fixed;inset:0;z-index:calc(var(--z-sheet) + 1);
-  background:var(--scrim);
-  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-}
-:root[data-surface="phone"] .app-sheet{
-  display:flex;flex-direction:column;
-  position:fixed;left:0;right:0;bottom:0;z-index:calc(var(--z-sheet) + 2);
-  max-height:var(--sheet-max-h);
-  background:var(--surf-solid,var(--surf));
-  border-top:1px solid var(--rim);
-  border-radius:var(--sheet-r);
-  padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));
-  box-shadow:var(--sheet-shadow);
-  animation:var(--sheet-in);
-}
-:root[data-surface="phone"] .app-sheet-grab{display:flex;justify-content:center;padding:2px 0 10px}
-:root[data-surface="phone"] .app-sheet-grab i{
-  display:block;width:var(--grab-w);height:var(--grab-h);border-radius:999px;
-  background:var(--grab-bg);
-}
-:root[data-surface="phone"] .app-sheet-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:0 2px 12px;border-bottom:1px solid var(--line);margin-bottom:12px;
-}
-:root[data-surface="phone"] .app-sheet-head b{font:700 15.5px/1.2 var(--f-body);color:var(--ink)}
-:root[data-surface="phone"] .app-mode-grid{
+/* Mode picker and Tools list: the content of SimHeader's two Drawers (ui/drawer), which only phones open */
+.app-mode-grid{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
   overflow-y:auto;padding-bottom:4px;
 }
-:root[data-surface="phone"] .app-mode-item{
+.app-mode-item{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   min-height:48px;padding:10px 12px;text-align:left;
   border-radius:var(--r-md);border:1px solid var(--line);
   background:var(--surf-2);color:var(--ink);
   font:600 13.5px/1.2 var(--f-body);cursor:pointer;
 }
-:root[data-surface="phone"] .app-mode-item[aria-pressed="true"]{
+.app-mode-item[aria-pressed="true"]{
   border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
   background:var(--accent-soft);color:var(--accent);font-weight:700;
 }
-:root[data-surface="phone"] .app-mode-item svg{width:16px;height:16px;flex:none}
-:root[data-surface="phone"] .app-action-list{
+.app-mode-item svg{width:16px;height:16px;flex:none}
+.app-action-list{
   display:flex;flex-direction:column;gap:8px;overflow-y:auto;
 }
-:root[data-surface="phone"] .app-action-row{
+.app-action-row{
   display:flex;align-items:center;gap:12px;width:100%;
   min-height:54px;padding:10px 12px;text-align:left;
   border-radius:var(--r-md);border:1px solid var(--line);
   background:var(--surf-2);color:var(--ink);cursor:pointer;
 }
-:root[data-surface="phone"] .app-action-row:active{transform:scale(.985)}
-:root[data-surface="phone"] .app-action-pair{display:flex;align-items:center;gap:8px}
-:root[data-surface="phone"] .app-action-pair .app-action-row{flex:1;min-width:0}
-:root[data-surface="phone"] .app-action-pair .kx-else .btn{min-height:40px}
-:root[data-surface="phone"] .app-action-i{
+.app-action-row:active{transform:scale(.985)}
+.app-action-pair{display:flex;align-items:center;gap:8px}
+.app-action-pair .app-action-row{flex:1;min-width:0}
+.app-action-pair .kx-else .btn{min-height:40px}
+.app-action-i{
   width:36px;height:36px;flex:none;border-radius:var(--r-sm);
   display:grid;place-items:center;
   background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink-2);
 }
-:root[data-surface="phone"] .app-action-i.accent{background:var(--accent-soft);color:var(--accent)}
-:root[data-surface="phone"] .app-action-i svg{width:18px;height:18px}
-:root[data-surface="phone"] .app-action-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-:root[data-surface="phone"] .app-action-txt b{font:700 14px/1.2 var(--f-body);color:var(--ink)}
-:root[data-surface="phone"] .app-action-txt small{font:500 12px/1.25 var(--f-body);color:var(--muted)}
+.app-action-i.accent{background:var(--accent-soft);color:var(--accent)}
+.app-action-i svg{width:18px;height:18px}
+.app-action-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.app-action-txt b{font:700 14px/1.2 var(--f-body);color:var(--ink)}
+.app-action-txt small{font:500 12px/1.25 var(--f-body);color:var(--muted)}
 :root[data-surface="phone"] .sel,
 :root[data-surface="tablet"] .sel{min-height:42px;height:auto;padding:8px 14px}
 :root[data-surface="phone"] .layout.practice .titem,

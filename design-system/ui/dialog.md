@@ -1,0 +1,77 @@
+# Dialog
+
+`src/components/ui/dialog/`. A window in the middle of the screen. The page behind it is dimmed and can't be used
+until it closes. On a phone it comes up from the bottom as a sheet (the same sheet as a [Drawer](drawer.md)).
+
+## When to use it
+
+- A task or a piece of information that interrupts the page: progress and backup, keyboard shortcuts, a guide.
+- Not for a question that needs a yes or no answer before something is lost: that is `alert-dialog` (planned).
+- Not for something that should stay open while the student keeps working on the page: that is a `sheet`
+  (over the page, from the side) or a `sidebar` (docked beside it).
+- Not for a short list of choices hanging off a button: that is `popover` or `dropdown-menu`.
+
+## Anatomy
+
+```svelte
+<script lang="ts">
+  import * as Dialog from '../ui/dialog';
+  let open = $state(false);
+</script>
+
+<Dialog.Root bind:open>
+  <Dialog.Trigger class="btn">Show progress</Dialog.Trigger>
+  <Dialog.Content size="md">
+    <Dialog.Header eyebrow="Stored locally" title="Revision Progress" />
+    <Dialog.Body>…what scrolls…</Dialog.Body>
+    <Dialog.Footer>…buttons…</Dialog.Footer>
+  </Dialog.Content>
+</Dialog.Root>
+```
+
+| Part | What it is |
+|---|---|
+| `Root` | Holds `open` (bindable) and calls `onOpenChange`. Renders nothing itself. |
+| `Trigger` | A button that opens it. Optional: you can set `open` from anywhere instead. |
+| `Content` | The `<dialog>` and its window. Owns opening, closing, focus, Escape, scroll locking and the phone sheet. |
+| `Header` | The top row: title on the left, Close on the right. `title`/`eyebrow` for the short form, or children. `actions` adds buttons before Close. `close={false}` leaves Close out. |
+| `Title`, `Description` | Name and describe the dialog to screen readers (wired up with `aria-labelledby`/`aria-describedby`). |
+| `Body` | The part that scrolls. Header and Footer stay put. |
+| `Footer` | A row of actions under a line. Main action on the right. |
+| `Close` | A ✕ button, or wrap your own words in it: `<Dialog.Close>Done</Dialog.Close>`. |
+
+## Content props
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `size` | `md` | Width: `sm` 540px, `md` 680px, `lg` 860px (never wider than the screen). |
+| `align` | `top` | `top` sits it near the top of the screen, like the site's other windows. `center` centres it. |
+| `label` | | A name for screen readers when there is no `Title`. |
+| `dismissible` | `true` | `false`: Escape, the backdrop and swiping don't close it. Only its own buttons do. |
+| `onEscape` | | Called on Escape. Return `true` to keep it open (for example, to clear a search box first). |
+| `snapPoints`, `snap` | | Phone sheet only: see [Drawer](drawer.md#snap-points). |
+| `class` | | Added to the window, for layout tweaks only (a max height, a grid). |
+
+## Look
+
+- Window: the `--overlay-*` surface, `--r-xl` corners (squircle where supported), and the `popin` arrival.
+- Header: 14px/16px padding, a hairline (`--line`) under it, title in the display face at 20px, eyebrow above it.
+- Body: 12px/16px padding, scrolls on its own, and doesn't hand its scroll to the page.
+- Footer: 12px/16px padding, a hairline above it, space-between.
+- Backdrop: `--scrim`. In the redesign that is a veil of the page's own colour.
+
+## Behaviour
+
+- Opens with `showModal()`, so it is in the top layer: no z-index, and the page behind is inert.
+- Focus goes to the first thing that asks for it (`autofocus`), else the first control (usually Close), and back to
+  whatever had it before when the dialog closes.
+- Escape, a click on the backdrop (a press that starts and ends there, so a text selection dragged out of the
+  window doesn't close it) and Close all set `open` to `false`.
+- The page doesn't scroll behind it (`html.ui-locked`; several open at once are counted).
+- Closing fades and shrinks it slightly (140ms) before it goes.
+
+## Don't
+
+- Don't write `role="dialog"`, a backdrop, an Escape listener or `focusTrap` in a feature. `pnpm run build`
+  (`scripts/ui-check.mjs`) fails if you do.
+- Don't restyle `.ui-dialog-*` from a feature. Add a prop to the component instead.

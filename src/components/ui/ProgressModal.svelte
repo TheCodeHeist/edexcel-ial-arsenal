@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
   import { SUBJECTS } from '../../data/subjects';
   import { readProgress, exportArsenalData, importArsenalData, clearAllProgress, type ProgressSummary } from '../../lib/progress';
-  import { focusTrap } from '../../lib/a11y';
+  import * as Dialog from './dialog';
 
   let open = $state(false);
   let summary = $state<ProgressSummary | null>(null);
@@ -20,7 +20,6 @@
     open = true;
   }
 
-  function close() { open = false; }
 
   function downloadBackup() {
     const json = exportArsenalData();
@@ -59,28 +58,17 @@
 
   onMount(() => {
     const onOpen = () => show();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open) close(); };
     window.addEventListener('arsenal-progress', onOpen);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('arsenal-progress', onOpen);
-      document.removeEventListener('keydown', onKey);
-    };
+    return () => window.removeEventListener('arsenal-progress', onOpen);
   });
 </script>
 
-{#if open && summary}
+<Dialog.Root bind:open>
+  <Dialog.Content size="md" label="Revision progress and backup">
+    {#if summary}
   {@const acc = summary.totalAttempted > 0 ? Math.round((summary.totalRight / summary.totalAttempted) * 100) : 0}
   {@const labs = summary.labs}
-  <div class="modal-bg" role="presentation" onclick={close}>
-    <div class="modal-box glass pr-modal" role="dialog" aria-modal="true" aria-label="Revision progress and backup" tabindex="-1" use:focusTrap={close} onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && close()}>
-      <div class="modal-head">
-        <div>
-          <span class="eyebrow">Stored locally · Zero accounts</span>
-          <h3>Revision Progress</h3>
-        </div>
-        <button type="button" class="modal-x" aria-label="Close" onclick={close}>✕</button>
-      </div>
+      <Dialog.Header eyebrow="Stored locally · Zero accounts" title="Revision Progress" />
 
       <div class="pr-stats">
         <div class="pr-stat"><small>Answered</small><b>{summary.totalAttempted}</b></div>
@@ -89,7 +77,7 @@
         <div class="pr-stat"><small>Best streak</small><b>{summary.bestStreak}</b></div>
       </div>
 
-      <div class="modal-body pr-body">
+      <Dialog.Body>
         {#each SUBJECTS.filter((s) => labs.some((l) => l.subject === s.id)) as subj}
           <div class="pr-sec">
             <span class="pp-lbl">{subj.name}</span>
@@ -115,11 +103,11 @@
             </div>
           </div>
         {/each}
-      </div>
+      </Dialog.Body>
 
       {#if notice}<p class="pr-notice">{notice}</p>{/if}
 
-      <div class="pr-actions">
+      <Dialog.Footer>
         <div class="pr-io">
           <button type="button" class="btn" onclick={downloadBackup}>Export JSON</button>
           <button type="button" class="btn" onclick={() => fileInput?.click()}>Import JSON</button>
@@ -128,7 +116,7 @@
         <button type="button" class="pp-reset" class:danger={confirmClear} onclick={doClear}>
           {confirmClear ? 'Click again to clear' : 'Clear progress'}
         </button>
-      </div>
-    </div>
-  </div>
-{/if}
+      </Dialog.Footer>
+    {/if}
+  </Dialog.Content>
+</Dialog.Root>
