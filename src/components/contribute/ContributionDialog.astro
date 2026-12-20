@@ -9,7 +9,9 @@ import ContributionIcon from './ContributionIcon.astro';
 import PaperPicker from './PaperPicker.astro';
 ---
 <dialog id="contribution-dialog" class="correction-dialog" aria-labelledby="contribution-title">
-  <header class="correction-head">
+  <!-- the notch: only shown on a phone, where the form is a bottom sheet (ui/dialog/native.ts) -->
+  <div class="ui-grab" data-drag-handle><button type="button" class="ui-notch" aria-label="Make the form taller or shorter (arrow keys)"><i></i></button></div>
+  <header class="correction-head" data-drag-handle>
     <h2 id="contribution-title"><span data-dialog-icon hidden aria-hidden="true"></span><span data-dialog-title>Contribute</span></h2>
     <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
   </header>
@@ -153,6 +155,7 @@ import PaperPicker from './PaperPicker.astro';
   import { makeCorrectionDraft } from '../../lib/correctionDraft';
   import { makeSuggestionDraft, type RecallQuestion } from '../../lib/suggestionDraft';
   import { createContributionMotion } from '../../lib/contributionMotion';
+  import { nativeSheet } from '../ui/dialog/native';
   import { createPaperPicker } from '../../lib/paperPicker';
   import { loadSubject, loadResources, subjectNow, resourcesNow, pointsExample, pointsProblem, linkProblem } from '../../lib/suggestionData';
   import { savedSuggestion, saveSuggestion, forgetSuggestion } from '../../lib/savedSuggestion';
@@ -161,7 +164,7 @@ import PaperPicker from './PaperPicker.astro';
   onPage(import.meta.url, (signal) => {
     const dialog = document.querySelector<HTMLDialogElement>('#contribution-dialog');
     if (!dialog || typeof dialog.showModal !== 'function') return;
-    const motion = createContributionMotion(dialog);
+    const motion = createContributionMotion(dialog, { sheet: nativeSheet });
     signal.addEventListener('abort', () => motion.dispose(), { once: true });
     const get = <T extends HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
     const form = get<HTMLFormElement>('[data-form]');

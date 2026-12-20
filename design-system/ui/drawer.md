@@ -103,6 +103,25 @@ sheet, because it uses the same parts:
 Anything else that has to stay docked over a live page should do the same: build a `SheetSurface`, and don't
 write drag code of its own.
 
+## Dialogs built in Astro
+
+The contribution form is a plain `<dialog>` written in Astro, with its own TypeScript and no Svelte. On a phone it
+still becomes the same sheet: `nativeSheet(dialog, box, onDismiss)` from `ui/dialog/native.ts` puts the engine on
+it, sets `data-sheet` on the `<dialog>` for its CSS, opens it half-way with focus on the sheet, wires the notch and
+raises it while a field has focus. The markup needs the notch that `Notch.svelte` draws:
+
+```html
+<div class="ui-grab" data-drag-handle><button type="button" class="ui-notch" aria-label="…"><i></i></button></div>
+```
+
+Call `enter()` after `showModal()`, wait for `exit()` before `close()`, and `destroy()` when it closes. A new
+overlay should still be a Svelte `<Dialog>`. This is only for forms that are already Astro.
+
+## Not a sheet
+
+The full-screen picture viewer (`lib/ui/cropZoom.ts`) stays as it is. Dragging it pans the picture, so a drag
+can't also move a sheet, and a picture needs the whole screen.
+
 ## Props
 
 Everything a Dialog's `Content` takes (except `align`, and `kind`, which is always `drawer`), plus:

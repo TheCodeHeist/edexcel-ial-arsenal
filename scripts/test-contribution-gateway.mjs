@@ -37,7 +37,9 @@ async function page({ open = true, replies = [], load, tick, kind = 'feedback' }
     personCheck: (_box, onAsk) => { if (tick) return tick(onAsk); checks++; return { token: async () => 'token' + ++n, remove: () => { checks--; } }; },
     sendSuggestion: async (what, token) => { sent.push({ ...structuredClone(what), token }); return replies.shift() ?? { ok: true }; },
   };
-  const deps = { ...contribute, ...data, ...saved, createPaperPicker, makeCorrectionDraft, makeSuggestionDraft, createContributionMotion, GATEWAY: { url: 'https://gateway.test', siteKey: 'k' },
+  const deps = { ...contribute, ...data, ...saved, createPaperPicker, makeCorrectionDraft, makeSuggestionDraft, createContributionMotion,
+  // the phone sheet engine: these tests run the desktop form, which never uses it
+  nativeSheet: undefined, GATEWAY: { url: 'https://gateway.test', siteKey: 'k' },
     loadGateway: load ?? (async () => gateway), onPage: (_u, init) => init(ctrl.signal) };
   new w.Function(...Object.keys(deps), outputText)(...Object.values(deps));
   const dialog = doc.querySelector('#contribution-dialog'), $ = (s) => dialog.querySelector(s);

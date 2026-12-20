@@ -59,6 +59,23 @@
   .correction-body { padding: 0 18px max(18px, env(safe-area-inset-bottom)); }
   .correction-dialog :is(input,select,textarea) { font-size: max(16px, 1em); }
 }
+/* On a phone the form is the site's bottom sheet (ui/dialog/native.ts sets data-sheet; design-system/ui/drawer.md):
+   it opens half-way and is as tall as its highest snap point (--ui-sheet-h), hanging --ui-sheet-under below the
+   screen so the spring never shows a gap. No close button to see: a tap outside or a drag down closes it. */
+.correction-dialog[data-sheet] {
+  --ui-sheet-under: 48px;
+  width: 100%; max-width: none; height: calc(var(--ui-sheet-h, 90dvh) + var(--ui-sheet-under)); max-height: none;
+  margin: auto auto calc(-1 * var(--ui-sheet-under)); padding-bottom: var(--ui-sheet-under);
+  border-radius: var(--sheet-r); border-bottom: 0; box-shadow: var(--sheet-shadow); will-change: transform;
+}
+.correction-dialog[data-sheet]::backdrop { opacity: var(--ui-scrim-o, 1); transition: opacity .25s; }
+.correction-dialog[data-sheet][data-dragging]::backdrop { transition: none; }
+.correction-dialog[data-sheet] .ui-grab { display: flex; justify-content: center; flex: none; padding: 6px 0 0; }
+.correction-dialog[data-sheet] .correction-head { padding-top: 4px; touch-action: none; }
+.correction-dialog[data-sheet]:focus { outline: none; }
+.correction-dialog[data-sheet] [data-close]:not(:focus-visible) {
+  position: absolute; width: 1px; height: 1px; min-width: 0; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0;
+}
 @media print { .correction-dialog { display: none !important; } }
 .correction-dialog fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; }
 .correction-dialog .suggestion-check { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; }
