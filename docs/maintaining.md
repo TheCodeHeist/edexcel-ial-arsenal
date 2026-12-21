@@ -74,7 +74,7 @@ Commit a person's review verdicts on their own, as theirs, before your fixes. A 
 
 Pilot files: `registry/physics/mcq-why/WPH11_2023_06.json`, `registry/chemistry/mcq-why/WCH11_2023_06.json`.
 This is a mission of its own, not an intake step. It runs unit by unit through `pipeline/mcq_why.py`
-(order: **WPH11** done, next **WCH11**, rest of AS, then A2):
+(order: **Physics** `WPH11`, `WPH12`, `WPH14`, `WPH15` done; next **Chemistry** `WCH11`–`WCH15`, then **Biology** `WBI11`–`WBI15`):
 
 1. Check progress: `python3 pipeline/mcq_why.py status [unit]`.
 2. Pass 1 (drafting, newest series first): `python3 pipeline/mcq_why.py briefs draft <unit> [--papers N]`.
