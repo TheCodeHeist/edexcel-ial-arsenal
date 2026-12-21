@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2022_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "In simple harmonic motion, acceleration is always directed towards the equilibrium position O and is proportional to displacement.",
+      "right": "By definition of SHM, $a = -\\omega^2 x$. The minus sign means acceleration always points opposite to displacement, so it is always towards the fixed equilibrium point O.",
+      "wrong": {
+        "A": "The mass moves away from O for half of each oscillation, so its velocity points away from O during those times.",
+        "C": "Acceleration is proportional to displacement $x$, not velocity $v$. At O, velocity is maximum while acceleration is zero.",
+        "D": "When the mass moves back towards O, both velocity and acceleration point towards O, so they are in the same direction."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Specific latent heat is calculated from $L_{\\text{V}} = Pt/\\Delta m$. Underestimating the numerator $P$ makes the calculated $L_{\\text{V}}$ too small.",
+      "right": "Using $L_{\\text{V}} = Pt/\\Delta m$, if the heater power $P$ used in the calculation is smaller than the true power heating the water, the calculated $L_{\\text{V}}$ comes out lower than $2.26\\text{ MJ kg}^{-1}$.",
+      "wrong": {
+        "A": "Energy lost to the surroundings means more electrical energy $Pt$ is needed to boil mass $\\Delta m$, making the calculated $L_{\\text{V}}$ higher, not lower.",
+        "C": "Boiling water stays at a constant temperature and mixes by convection and bubbling, so not stirring does not reduce $L_{\\text{V}}$.",
+        "D": "An inefficient heater wastes energy before it reaches the water, so more input energy $Pt$ is measured per kg boiled, raising $L_{\\text{V}}$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "One full oscillation takes two half-swings (there and back), and $T = 2\\pi\\sqrt{L/g}$ rearranges to $L = T^2 g / (4\\pi^2)$.",
+      "right": "Swinging from one extreme to the other is only half a period, so $T = 2 \\times 8.25 = 16.5\\text{ s}$. Squaring $T = 2\\pi\\sqrt{L/g}$ gives $L = T^2 g / (4\\pi^2) = (16.5)^2 \\times 9.81 / (4\\pi^2)$.",
+      "wrong": {
+        "A": "This turns the rearranged formula upside down ($1/L$) and also uses the half-period $8.25\\text{ s}$ instead of $16.5\\text{ s}$.",
+        "B": "This uses the correct full period $16.5\\text{ s}$, but the fraction is upside down ($4\\pi^2$ should be on the bottom, not the top).",
+        "C": "The formula is arranged correctly, but $8.25\\text{ s}$ is only half a full oscillation; a full period is $16.5\\text{ s}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Activity halves in every half-life, so going backwards in time by $n$ half-lives multiplies activity by $2^n$.",
+      "right": "The wine is $25\\text{ years}$ old and the half-life is $12.5\\text{ years}$, which is $25 / 12.5 = 2$ half-lives. Going back $2$ half-lives doubles the activity twice: $22 \\times 2 \\times 2 = 88\\text{ Bq}$.",
+      "wrong": {
+        "A": "This only doubles $22\\text{ Bq}$ once ($1$ half-life), forgetting that $25\\text{ years}$ is $2$ half-lives of $12.5\\text{ years}$.",
+        "B": "This multiplies $22\\text{ Bq}$ by $3$ instead of $2^2 = 4$, treating radioactive decay as linear rather than exponential.",
+        "D": "This multiplies $22\\text{ Bq}$ by $5$ instead of $2^2 = 4$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "For a fixed mass of ideal gas, $pV/T$ stays constant, so $p \\propto T/V$.",
+      "right": "Since $p \\propto T/V$, halving the volume ($V/2$) doubles the pressure, and doubling the kelvin temperature ($2T$) doubles it again: $2 \\times 2 = 4$, giving $4p$.",
+      "wrong": {
+        "B": "Halving the volume doubles $p$ and multiplying $T$ by $4$ quadruples $p$, which gives a new pressure of $8p$, not $4p$.",
+        "C": "Doubling both volume and temperature cancels out, leaving the pressure unchanged at $p$.",
+        "D": "Doubling the volume halves $p$ and multiplying $T$ by $4$ quadruples $p$, giving a new pressure of $2p$, not $4p$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Hubble's law shows that recession speed increases with distance, which is direct evidence that space is expanding.",
+      "right": "Redshift measurements show that galaxies are moving away from us, and the further a galaxy is, the faster it recedes ($v = H_0 d$). This matches an expanding universe.",
+      "wrong": {
+        "A": "Galaxy rotation tells us about the mass and dark matter inside galaxies, not whether the universe is expanding.",
+        "B": "Dark matter affects gravitational attraction inside and between galaxies, but is not evidence that the universe is expanding.",
+        "C": "Individual stars do not grow in size as space expands; it is the distances between galaxies that increase."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Background radiation comes from rocks, radon gas, cosmic rays and human sources, and nuclear decay is unaffected by temperature.",
+      "right": "Radioactive decay is purely a nuclear process and does not depend on temperature, so the temperature of the room has no effect on the background count rate.",
+      "wrong": {
+        "A": "Local geology, building materials and altitude vary from place to place, changing the background count rate.",
+        "C": "Because decay is random, counting over a short time interval gives larger random fluctuations in the measured background rate.",
+        "D": "Different detectors have different window thicknesses, sizes and sensitivities, so they record different count rates."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Intensity is $I = L / (4\\pi d^2)$, so $I \\propto L / d^2$.",
+      "right": "Using $I \\propto L/d^2$, the ratio $I_{\\text{S}}/I_{\\alpha} = (L_{\\text{S}}/L_{\\alpha}) \\times (d_{\\alpha}/d_{\\text{S}})^2 = 16 \\times (1/2)^2 = 16 / 4 = 4$.",
+      "wrong": {
+        "A": "This inverts the ratio, giving $I_{\\alpha}/I_{\\text{S}}$ instead of $I_{\\text{S}}/I_{\\alpha}$.",
+        "C": "This forgets to square the distance ratio ($16 / 2 = 8$ instead of $16 / 2^2 = 4$).",
+        "D": "This uses the luminosity ratio $16$ alone, ignoring that Sirius is twice as far away so its light spreads over $4$ times the area."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Redshift means light is stretched as space expands, so all spectral lines are observed at longer wavelengths than emitted.",
+      "right": "As a galaxy moves away, all wavelengths in its spectrum are stretched towards longer wavelengths, so every spectral line is observed at a longer wavelength than its laboratory value.",
+      "wrong": {
+        "A": "Redshift shifts lines towards longer wavelengths, not into the red part of the spectrum specifically; ultraviolet lines can still stay in the ultraviolet.",
+        "C": "Redshift changes the wavelengths of spectral lines, not which end of the spectrum has the brightest intensity.",
+        "D": "The atoms in the galaxy emitted the light at their normal wavelengths; the wavelengths became longer while travelling through expanding space."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Processes that move nuclei up the binding-energy-per-nucleon curve towards $^{56}\\text{Fe}$ release energy.",
+      "right": "On the left of $^{56}\\text{Fe}$, fusing low-mass nuclei produces a nucleus higher up the curve with greater binding energy per nucleon, so energy is released.",
+      "wrong": {
+        "A": "$^{56}\\text{Fe}$ is at the peak of the curve, making it the most stable nuclide, so it does not readily undergo fission.",
+        "B": "The graph only shows binding energy per nucleon, not how many nucleons take part in a reaction, so total energy released cannot be deduced from it alone.",
+        "C": "High-mass nuclei can fuse if enough energy is supplied, though the reaction absorbs energy rather than releasing it."
+      },
+      "checked": "machine"
+    }
+  }
+}

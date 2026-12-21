@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2022_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Both fission and fusion release energy because the products are more tightly bound than the starting nuclei.",
+      "right": "Energy is released when nuclear binding energy increases. Both fission of heavy nuclei and fusion of light nuclei move towards iron-56, so total binding energy increases in both.",
+      "wrong": {
+        "A": "Fission makes radioactive daughter nuclei that emit harmful radiation, and fusion produces high-energy neutrons or gamma rays.",
+        "C": "Very high temperatures are needed for fusion to overcome electrostatic repulsion, not for fission.",
+        "D": "Heavy nuclei can undergo spontaneous fission, but fusion needs extreme temperature and pressure to force nuclei close enough together."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "The pressure law states $p \\propto T$ for a fixed number of molecules of an ideal gas at constant volume, with $T$ in kelvin.",
+      "right": "From $pV = NkT$, pressure is proportional to kelvin temperature when $N$ and $V$ are constant. The molecules do not need to be identical, as an ideal gas mixture still obeys this law.",
+      "wrong": {
+        "A": "This is required. Using °C instead of kelvin shifts the zero point, so pressure is not directly proportional to temperature.",
+        "C": "This is required. If gas leaks in or out, the number of molecules $N$ changes and pressure changes too.",
+        "D": "This is required. If the container expands or shrinks, changing the volume $V$ also changes the pressure."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Alpha is stopped by paper, beta penetrates paper but is stopped by a few millimetres of metal, and gamma needs thick lead to reduce significantly.",
+      "right": "Paper caused no drop in count rate, so no alpha is emitted. A $0.5\\text{ cm}$ lead sheet cut the count rate right down to background, which stops beta completely but would let much of any gamma pass through.",
+      "wrong": {
+        "A": "Alpha would be stopped by the paper sheet, and gamma would still pass through $0.5\\text{ cm}$ of lead.",
+        "B": "If gamma were emitted, some of it would penetrate $0.5\\text{ cm}$ of lead and keep the count rate above background.",
+        "D": "Gamma is very penetrating, so $0.5\\text{ cm}$ of lead would not reduce the count rate all the way to background."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "On a Hertzsprung–Russell diagram, temperature decreases to the right on a logarithmic scale.",
+      "right": "The temperature axis runs backwards, from hottest on the left to coolest on the right, and uses a logarithmic scale. Since the ticks are evenly spaced, each step halves the temperature: $12\\,000\\text{ K}$, $6000\\text{ K}$, $3000\\text{ K}$.",
+      "wrong": {
+        "A": "This puts temperature increasing to the right on a linear scale, whereas HR diagrams have hot stars on the left and a logarithmic scale.",
+        "B": "This puts temperature increasing to the right instead of decreasing from left to right.",
+        "C": "This reverses the direction correctly, but uses a linear scale ($-3000\\text{ K}$ per step) instead of a logarithmic scale."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Radioactive decay is random because we cannot predict when a given nucleus will decay, only its fixed decay probability per unit time.",
+      "right": "Every undecayed nucleus has the same constant probability of decaying in the next second. Because it is governed by probability, you can never predict when a particular nucleus will decay.",
+      "wrong": {
+        "A": "A nucleus has a fixed decay mode rather than choosing between random paths, and that is not what makes decay random in time.",
+        "B": "After one half-life, a single nucleus has a $50\\%$ chance of having decayed, not a certainty or near-certainty.",
+        "C": "Decaying without any external trigger means the process is spontaneous, not random."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Redshift $z = \\Delta\\lambda/\\lambda \\approx v/c$, and Hubble's law gives $v = H_0 d$, so $z = (H_0/c)d$.",
+      "right": "Combining $z = v/c$ and $v = H_0 d$ gives $z = (H_0/c)d$. Comparing with $y = mx$, the gradient of a $z$ against $d$ graph is $H_0/c$. So $H_0 = \\text{gradient} \\times c = 3 \\times 10^8 \\times 5.4 \\times 10^{-27}\\text{ s}^{-1}$.",
+      "wrong": {
+        "A": "The gradient is $H_0/c$ in $\\text{m}^{-1}$, not $H_0$ in $\\text{s}^{-1}$. You must multiply by $c$.",
+        "B": "This divides $c$ by the gradient, giving $c^2/H_0$ instead of multiplying by $c$.",
+        "C": "This takes the reciprocal of $\\text{gradient} \\times c$, which gives $1/H_0$ (the age of the universe in seconds), not $H_0$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Gravitational potential energy is $E_{\\text{grav}} = -\\frac{GMm}{r}$, where $r$ is measured from the centre of the Earth.",
+      "right": "At height $R$ above the surface, the distance from Earth's centre is $2R$, and at the surface it is $R$. The change is $\\Delta E_{\\text{grav}} = E_{\\text{final}} - E_{\\text{initial}} = -\\frac{GMm}{R} - \\left(-\\frac{GMm}{2R}\\right) = GMm\\left(\\frac{1}{2R} - \\frac{1}{R}\\right)$, which is negative as the shuttle loses potential energy.",
+      "wrong": {
+        "B": "This subtracts final from initial, giving a positive change $+\\frac{GMm}{2R}$ even though the shuttle falls and loses gravitational potential energy.",
+        "C": "This drops the minus sign and uses only the surface value, as if the shuttle fell from infinity instead of from $r = 2R$.",
+        "D": "This gives the magnitude $\\frac{GMm}{2R}$ with a positive sign, but falling towards Earth decreases gravitational potential energy, so $\\Delta E_{\\text{grav}}$ must be negative."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "A simple pendulum has period $T = 2\\pi\\sqrt{l/g}$, so $l = \\frac{T^2 g}{4\\pi^2}$.",
+      "right": "Squaring $T = 2\\pi\\sqrt{l/g}$ gives $T^2 = \\frac{4\\pi^2 l}{g}$, so $l = \\frac{T^2 g}{4\\pi^2}$. With $T = 2\\text{ s}$, $T^2 = 4$ cancels the $4$ in the denominator, leaving $l = \\frac{9.81}{\\pi^2}$.",
+      "wrong": {
+        "A": "This inverts the expression for $l$ (giving units of $\\text{m}^{-1}$) and puts an extra factor of $4$ in the denominator.",
+        "B": "This keeps $T^2 = 4$ in the numerator without cancelling the $4$ from $(2\\pi)^2 = 4\\pi^2$ in the denominator.",
+        "D": "This leaves the $4$ in the denominator as if $T = 1\\text{ s}$ instead of substituting $T = 2\\text{ s}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Intensity $I = L / (4\\pi d^2)$, so luminosity $L = 4\\pi d^2 I$.",
+      "right": "Since $L \\propto I d^2$, the ratio $L_{\\text{C}}/L_{\\text{S}} = (I_{\\text{C}}/I_{\\text{S}}) \\times (d_{\\text{C}}/d_{\\text{S}})^2$. Sirius is $3$ times more intense, so $I_{\\text{C}}/I_{\\text{S}} = 1/3$. Canopus is $36$ times further, so $d_{\\text{C}}/d_{\\text{S}} = 36$, giving $(1/3) \\times 36^2$.",
+      "wrong": {
+        "A": "This inverts the distance ratio to $1/36$, as if Canopus were $36$ times closer instead of $36$ times further away.",
+        "B": "This inverts both the intensity ratio (using $3$ instead of $1/3$) and the distance ratio ($1/36$ instead of $36$).",
+        "D": "This uses $I_{\\text{C}}/I_{\\text{S}} = 3$ instead of $1/3$. Sirius has $3$ times the intensity of Canopus, not the other way around."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Reducing damping gives a sharper, taller resonance peak whose resonant frequency moves up slightly towards the undamped natural frequency.",
+      "right": "Less damping means less energy is dissipated each cycle, so the maximum amplitude $A_0$ increases. With lighter damping, the resonance peak shifts slightly higher in frequency towards the undamped natural frequency, so $f_0$ increases.",
+      "wrong": {
+        "A": "Reducing damping wastes less energy per cycle, so $A_0$ must increase, and $f_0$ shifts slightly up, not down.",
+        "B": "Lower damping lets the oscillation build up to a larger amplitude $A_0$, not a smaller one.",
+        "C": "Damping shifts the resonance peak slightly below the undamped natural frequency, so reducing damping raises $f_0$ rather than lowering it."
+      },
+      "checked": "machine"
+    }
+  }
+}

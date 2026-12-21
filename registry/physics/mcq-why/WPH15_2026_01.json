@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2026_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Corrected count rate equals measured count rate minus background count rate.",
+      "right": "Background radiation adds to every reading, so to isolate the gamma source's count rate you must subtract the background count rate.",
+      "wrong": {
+        "A": "Adding background makes the total bigger rather than removing background, and you cannot add a raw count directly to a count rate unless measured over the same time.",
+        "B": "You must subtract a count rate (counts per second or per minute), not a raw count, unless the background count was measured over the exact same time interval.",
+        "C": "Background radiation already adds extra counts to your measurement, so you need to subtract the background count rate, not add it."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "A ductile material can undergo large plastic (permanent) deformation under tension without snapping, absorbing vibrational energy.",
+      "right": "Ductile materials stretch and deform plastically by a large amount before breaking, which dissipates oscillation energy as heat.",
+      "wrong": {
+        "A": "Returning to its original shape after compression describes elastic behaviour, not ductility.",
+        "C": "Withstanding a large stress before breaking describes a strong material, whereas a ductile material is defined by large plastic deformation.",
+        "D": "Having a large Young modulus means a material is stiff (hard to stretch elastically), not ductile."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Intensity (radiation flux) is power per unit area: $I = P / A$, measured in $\\text{W m}^{-2}$.",
+      "right": "Power is measured in watts ($\\text{W}$) and area in $\\text{m}^2$, so power divided by area gives the unit $\\text{W m}^{-2}$.",
+      "wrong": {
+        "B": "$\\text{N m}$ is force times distance, which is a unit of energy (or moment), equal to joules ($\\text{J}$).",
+        "C": "$\\text{J s}^{-1}$ is energy per second, which is power (watts, $\\text{W}$), or luminosity, not intensity.",
+        "D": "$\\text{J m}^{-1}$ is energy per metre, which equals force (newtons, $\\text{N}$), not intensity."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "For trigonometric parallax, distance $d$ is inversely proportional to parallax angle $\\theta$: $d \\propto 1 / \\theta$.",
+      "right": "Since $d \\propto 1 / \\theta$, a star with twice the parallax angle ($2\\theta$) is at half the distance ($0.5$ times the distance to Star Y).",
+      "wrong": {
+        "A": "$4$ times the distance would give one quarter of the parallax angle, because a larger distance makes the parallax shift smaller.",
+        "B": "$2$ times the distance would give half the parallax angle, not twice the angle; distance and parallax angle are inversely proportional.",
+        "D": "$0.25$ times the distance would give $4$ times the parallax angle, not $2$ times."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "An open universe expands forever because its average density is less than the critical density.",
+      "right": "When the average density of the Universe is less than the critical density, gravity is too weak to halt the expansion, so the Universe is open.",
+      "wrong": {
+        "A": "An average density equal to the critical density gives a flat universe that slows toward zero expansion rate, not an open universe.",
+        "C": "The fate of the Universe depends on average density (mass per unit volume), not total mass alone, and equal to critical describes a flat universe.",
+        "D": "Density, not mass, determines the fate of the Universe, and being above the critical value gives a closed universe that eventually contracts."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Spontaneous means decay happens on its own and cannot be triggered, sped up, or slowed down by external conditions.",
+      "right": "Saying decay is spontaneous means we cannot influence when the next decay happens using temperature, pressure, or chemical changes.",
+      "wrong": {
+        "A": "Calling something a natural process does not explain what spontaneous means, and artificial isotopes decay spontaneously too.",
+        "B": "Randomness and spontaneity are two separate properties: random means unpredictable, while spontaneous means uninfluenced from outside.",
+        "D": "Not being able to predict when the next decay occurs describes the random nature of decay, not its spontaneous nature."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Standard candles have the same luminosity $L$, so intensity follows the inverse-square law $I = L / (4\\pi d^2) \\propto 1 / d^2$.",
+      "right": "Cluster P is twice as far away as Q ($d_P = 2d_Q$). Since $I \\propto 1 / d^2$, $I_P / I_Q = (d_Q / d_P)^2 = (1/2)^2 = 1/4$.",
+      "wrong": {
+        "B": "$1/2$ uses $I \\propto 1/d$ instead of the inverse-square law $I \\propto 1/d^2$.",
+        "C": "$2$ both forgets to square the distance and flips the ratio upside down ($I_Q / I_P$ instead of $I_P / I_Q$).",
+        "D": "$4$ calculates $I_Q / I_P$ instead of $I_P / I_Q$. Because P is further away, $I_P$ must be smaller than $I_Q$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Each half-thickness of $2.5\\text{ mm}$ halves the gamma count rate, so $4.0\\text{ mm}$ must reduce it to between one and two halvings.",
+      "right": "Without lead the rate is $240\\text{ counts/min}$. At $2.5\\text{ mm}$ it halves to $120$, and at $5.0\\text{ mm}$ it halves again to $60$. Since $4.0\\text{ mm}$ is between $2.5\\text{ mm}$ and $5.0\\text{ mm}$, the rate is between $120$ and $60$, so $80$ is the only match.",
+      "wrong": {
+        "A": "$60\\text{ counts/min}$ is a quarter of $240$, which requires two half-thicknesses ($5.0\\text{ mm}$), not $4.0\\text{ mm}$.",
+        "C": "$120\\text{ counts/min}$ is half of $240$, which occurs at one half-thickness ($2.5\\text{ mm}$), not $4.0\\text{ mm}$.",
+        "D": "$150\\text{ counts/min}$ is more than half of $240$, so it corresponds to lead thinner than $2.5\\text{ mm}$, not $4.0\\text{ mm}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Spectral classes run from hottest on the left to coolest on the right: O (hottest), A, G, M (coolest).",
+      "right": "In spectral order O, A, G, M, temperature decreases from left to right. Comparing giant classes gives cool G and hot O; comparing dwarf classes gives cool M and hot A.",
+      "wrong": {
+        "A": "This reverses both pairs: it labels O as cooler than G for giants and A as cooler than M for dwarfs.",
+        "B": "The dwarf columns are right, but the giant columns are swapped: O stars are much hotter than G stars, not cooler.",
+        "C": "The giant columns are right, but the dwarf columns are swapped: M stars are cooler than A stars, not hotter."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "The student finds $L = Pt / m$. Extra heat entering from the surroundings melts extra ice, raising $m$ and lowering calculated $L$.",
+      "right": "Warm air in the room transfers extra thermal energy to the ice, melting more water into the beaker than the heater alone would. A larger $m$ in $L = Pt / m$ gives a smaller calculated $L$.",
+      "wrong": {
+        "A": "If the ice started below $0\\text{ }^\\circ\\text{C}$, some heater energy goes into warming it to $0\\text{ }^\\circ\\text{C}$ instead of melting it. Less water melts, so smaller $m$ makes calculated $L$ larger.",
+        "B": "If the recorded time is greater than $t$, the calculated energy $Pt$ is too large, which makes calculated $L = Pt / m$ larger than the accepted value.",
+        "C": "If some melted water stays trapped in the funnel, measured $m$ is too small. Dividing $Pt$ by a smaller $m$ makes calculated $L$ larger."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2025_10_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Resonance happens when an external periodic driving force pushes an oscillator at its natural frequency, building up amplitude.",
+      "right": "Pushing a swing once every cycle when it reaches maximum height drives it at its natural frequency. That repeated in-phase driving force produces resonance.",
+      "wrong": {
+        "A": "Plucking a guitar string once and letting go gives a free oscillation at its natural frequency, not a continuously driven resonance.",
+        "B": "Striking a tuning fork once gives a free oscillation; there is no ongoing periodic driving force.",
+        "C": "Pulling a pendulum aside and releasing it produces a free oscillation, not resonance."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Alpha particles are heavy and doubly charged (+2), so they ionise strongly and stop quickly; gamma rays are uncharged photons with weak ionisation and high penetration.",
+      "right": "Alpha radiation loses energy rapidly through many collisions, giving high ionisation and low penetration. Gamma radiation rarely interacts with atoms, giving low ionisation and high penetration.",
+      "wrong": {
+        "A": "Alpha radiation has high ionisation, not low, and gamma radiation has high penetration, not low.",
+        "B": "This swaps the properties of alpha and gamma radiation.",
+        "D": "Gamma radiation has low ionisation because it has no electric charge and interacts weakly with atoms."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "A damping force always opposes the motion of the oscillator, acting opposite to its velocity so it removes kinetic energy.",
+      "right": "Damping forces such as air resistance or viscous drag always push opposite to the direction of velocity, continuously taking energy out of the oscillation.",
+      "wrong": {
+        "A": "When the object moves away from equilibrium, acceleration points opposite to velocity. A force opposite to acceleration would then push in the same direction as velocity, speeding the object up instead of damping it.",
+        "C": "Acting in the same direction as acceleration would boost the restoring force and speed the object up as it returns towards equilibrium.",
+        "D": "A force in the same direction as velocity would do positive work on the oscillator, increasing its energy and amplitude instead of damping it."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Hubble's constant $H_0$ is approximately $1 / t_0$, where $t_0$ is the age of the Universe in seconds.",
+      "right": "First convert the age to seconds: $t_0 = 1.37 \\times 10^{10} \\times 3.15 \\times 10^7\\text{ s}$. Then $H_0 = 1 / t_0$, giving C in $\\text{s}^{-1}$.",
+      "wrong": {
+        "A": "This divides seconds per year by years and takes $1 / t_0$ wrongly, so it does not convert the age to seconds or give units of $\\text{s}^{-1}$.",
+        "B": "This divides years by seconds per year instead of multiplying them, and forgets to take the reciprocal $1 / t_0$.",
+        "D": "Multiplying $1.37 \\times 10^{10}$ by $3.15 \\times 10^7$ gives the age $t_0$ in seconds, not $H_0 = 1 / t_0$ in $\\text{s}^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "A damped oscillation loses mechanical energy over time due to resistive drag forces, with no external driving force.",
+      "right": "Once released, no driving force keeps pushing the mass, and drag from the water continuously removes energy from the motion. That makes it a damped oscillation.",
+      "wrong": {
+        "B": "A forced oscillation requires a continuous external periodic driving force, whereas here the mass is simply displaced and released.",
+        "C": "A free oscillation has no resistive energy loss; because the mass moves in water, water resistance damps the motion.",
+        "D": "Resonance only occurs when a periodic driving force matches the system's natural frequency."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "For stars of the same luminosity $L$, intensity follows the inverse-square law: $I = L / (4\\pi d^2) \\propto 1 / d^2$.",
+      "right": "Star X has $4$ times the intensity of star Y at the same luminosity. Since $I \\propto 1 / d^2$, $4$ times the intensity requires half the distance: $d / 2$.",
+      "wrong": {
+        "A": "$d / 4$ assumes $I \\propto 1 / d$ instead of $1 / d^2$. At $d / 4$, star X would appear $16$ times as intense, not $4$ times.",
+        "C": "$2d$ puts star X further away than Y, which makes its intensity $4$ times smaller ($I_Y / 4$) rather than $4$ times bigger.",
+        "D": "$4d$ puts star X four times further away, making its intensity $16$ times smaller rather than $4$ times bigger."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "By Wien's law ($\\lambda_{\\max} T = \\text{const}$) and $L = 4\\pi r^2 \\sigma T^4$, a hotter main-sequence star has a shorter peak wavelength and higher intensity.",
+      "right": "Graphs C and D plot intensity against wavelength. Since P is hotter than Q and both are main-sequence stars at the same distance, P has a much higher peak and a shorter peak wavelength (further left), matching C.",
+      "wrong": {
+        "A": "Graph A plots intensity against frequency. Because $f = c / \\lambda$, a hotter star peaks at a higher frequency (to the right), not a lower frequency.",
+        "B": "Graph B plots intensity against frequency and also shows the cooler star Q as brighter than the hotter main-sequence star P.",
+        "D": "Graph D uses wavelength on the horizontal axis, but it shows the cooler star Q with a higher intensity peak than the hotter star P."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Gravitational force $F = GMm / r^2$ and the magnitude of gravitational potential energy $|E_{\\text{p}}| = GMm / r$ both increase as distance $r$ decreases.",
+      "right": "When the distance $r$ between the Earth and Sun is least, dividing by $r^2$ gives the greatest gravitational force, and dividing by $r$ gives the greatest magnitude of gravitational potential energy.",
+      "wrong": {
+        "B": "When distance is least, both $GMm / r^2$ and $GMm / r$ are at their maximum, not their minimum.",
+        "C": "When distance is greatest, $r$ is largest, so the magnitude of gravitational potential energy $GMm / r$ is least, not greatest.",
+        "D": "When distance is greatest, $1 / r^2$ is smallest, so the gravitational force is least, not greatest."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "For a mass-spring system, $T = 2\\pi \\sqrt{m / k}$, so period is proportional to $\\sqrt{m}$.",
+      "right": "Since $k$ stays the same, $T_1 / T_2 = \\sqrt{m_1 / m_2} = \\sqrt{500 / 250} = \\sqrt{2}$.",
+      "wrong": {
+        "A": "$1 / \\sqrt{2}$ is $T_2 / T_1$, flipping the ratio upside down. A larger mass oscillates more slowly, so $T_1 > T_2$.",
+        "B": "$1 / 2$ both flips the ratio upside down ($m_2 / m_1$) and forgets the square root in $T \\propto \\sqrt{m}$.",
+        "D": "$2$ uses $T \\propto m$ instead of $T \\propto \\sqrt{m}$, forgetting the square root."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "At constant temperature $T$, all molecules share the same mean kinetic energy $\\frac{1}{2}m\\langle c^2 \\rangle = \\frac{3}{2}kT$, so $c_{\\text{rms}} = \\sqrt{\\langle c^2 \\rangle} \\propto 1 / \\sqrt{m}$.",
+      "right": "Because xenon molecules have $3$ times the mass of argon molecules at the same temperature, $\\langle c^2 \\rangle_{\\text{Xe}} / \\langle c^2 \\rangle_{\\text{Ar}} = 1 / 3$. Taking the square root gives $1 / \\sqrt{3}$.",
+      "wrong": {
+        "B": "$1 / 3$ is the ratio of mean squared speeds $\\langle c^2 \\rangle$, forgetting to take the square root for $\\sqrt{\\langle c^2 \\rangle}$.",
+        "C": "$\\sqrt{3}$ flips the ratio upside down, putting argon over xenon instead of xenon over argon; heavier molecules move slower.",
+        "D": "$3$ both flips the ratio upside down and forgets the square root."
+      },
+      "checked": "machine"
+    }
+  }
+}

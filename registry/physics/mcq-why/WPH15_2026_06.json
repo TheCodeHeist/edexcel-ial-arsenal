@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2026_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "In nuclear fission, a heavy nucleus splits into more stable fragments, so binding energy increases and total mass decreases ($\\Delta E = c^2\\Delta m$).",
+      "right": "Fission releases energy because the product nuclei are more tightly bound than the original heavy nucleus. By $\\Delta E = c^2\\Delta m$, releasing energy means the total mass decreases.",
+      "wrong": {
+        "A": "High density is needed for nuclear fusion in stars so nuclei collide often, not for fission.",
+        "B": "Very high temperature is needed for fusion to overcome electrostatic repulsion, not for fission.",
+        "C": "If binding energy stayed constant, no energy would be released. In fission, total binding energy increases."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Radioactive decay is spontaneous and random: you know the decay type and possible products, but never when a single nucleus will decay.",
+      "right": "Because decay is random, it is impossible to predict which individual nucleus will decay next or when it will happen. So statement D is not correct.",
+      "wrong": {
+        "A": "This is true. Decay happens at random times with no way to predict individual decays. The question asks which statement is not correct.",
+        "B": "This is true. Decay happens on its own without any external trigger. The question asks which statement is not correct.",
+        "C": "This is true. An isotope decays in a known way (such as alpha or beta decay), so the possible daughter nuclei are known."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Energy released in nuclear decay comes from the drop in total mass: $\\Delta E = \\Delta m c^2$, where $\\Delta m = \\text{mass before} - \\text{mass after}$.",
+      "right": "Before decay there is nucleus X. After decay there are nucleus Y and the alpha particle. So mass lost is $\\text{mass of X} - \\text{mass of Y} - \\text{mass of }\\alpha$, giving C.",
+      "wrong": {
+        "A": "The alpha particle is not created from zero mass; most of X's mass stays in Y. Only the mass difference turns into energy.",
+        "B": "This subtracts the wrong masses and leaves out the parent nucleus X altogether.",
+        "D": "Adding the mass of $\\alpha$ instead of subtracting it fails to find the total mass after decay: total mass after is $\\text{mass of Y} + \\text{mass of }\\alpha$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "By Hubble's law, more distant galaxies move away faster and have a larger redshift (lines shifted further right towards longer wavelength).",
+      "right": "Compared with the nearby galaxy, the absorption lines are shifted right by the smallest amount for Y, then Z, and most for X. So increasing distance order is Y, Z, X.",
+      "wrong": {
+        "A": "Galaxy X has the largest shift to longer wavelengths, so X is the furthest away, not the closest.",
+        "B": "Galaxy X is shifted further right than Z, so X is further away than Z and should come last.",
+        "D": "This swaps Y and Z. Galaxy Z has a larger redshift than Y, so Z is further away than Y and must come after Y."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "In simple harmonic motion, kinetic energy $E_{\\text{k}} = \\frac{1}{2}m\\omega^2(A^2 - x^2)$ is maximum at $x = 0$ and zero at the extremes $x = \\pm A$.",
+      "right": "Speed and kinetic energy peak as the mass passes through equilibrium ($x = 0$) and fall smoothly to zero at both extremes. Graph B shows this inverted parabola.",
+      "wrong": {
+        "A": "Graph A is zero at $x = 0$ and peaks at the ends, which describes potential energy rather than kinetic energy.",
+        "C": "Graph C peaks at $x = 0$, dips to zero on either side, and rises to a maximum again at the extremes. In SHM, kinetic energy falls smoothly to zero at maximum displacement and does not rise again.",
+        "D": "Graph D is flat across all displacements, which shows total energy rather than kinetic energy."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Newton's law of gravitation gives weight as $F = GMm / r^2$.",
+      "right": "Substitute $G = 6.67 \\times 10^{-11}$, planet mass $M = 1.3 \\times 10^{25}\\text{ kg}$, spacecraft mass $m = 750\\text{ kg}$, and radius $r = 7.9 \\times 10^6\\text{ m}$ squared in the denominator.",
+      "wrong": {
+        "A": "This uses $G M / r$: it forgets both the spacecraft mass $750\\text{ kg}$ and the square on $r$.",
+        "B": "This uses $G M m / r$: it forgets to square the radius $7.9 \\times 10^6\\text{ m}$ in the denominator.",
+        "C": "This calculates gravitational field strength $g = GM/r^2$, not weight $F = mg$. You must also multiply by the spacecraft mass $750\\text{ kg}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "For a point charge or point mass, potential varies as $1/r$, while field strength follows an inverse-square law, $1/r^2$.",
+      "right": "Both electric and gravitational field strengths depend on $1/r^2$, not $1/r$. So claiming field strength is proportional to $1/\\text{distance}$ is not correct.",
+      "wrong": {
+        "A": "This is true: a single proton acts like a point source, so both its electric and gravitational field lines point radially.",
+        "B": "This is true: points at the same distance $r$ from the proton have the same potential, forming spherical equipotential surfaces.",
+        "C": "This is true: both $V = kQ/r$ and $V_{\\text{grav}} = -Gm/r$ are proportional to $1/r$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Change in gravitational potential energy is $\\Delta E = E_{\\text{final}} - E_{\\text{initial}} = -GM_{\\text{E}}m \\left(\\frac{1}{r_{\\text{final}}} - \\frac{1}{r_{\\text{initial}}}\\right)$.",
+      "right": "The distance from the Earth's centre changes from $r_{\\text{initial}} = R_{\\text{E}}$ to $r_{\\text{final}} = R_{\\text{E}} + 2000$. Subtracting initial from final with $m = 1200\\text{ kg}$ gives D.",
+      "wrong": {
+        "A": "This puts $2000$ alone as $r_{\\text{final}}$ instead of $R_{\\text{E}} + 2000$, and swaps the initial and final positions.",
+        "B": "This uses $2000$ instead of $R_{\\text{E}}$ for the initial distance from the Earth's centre.",
+        "C": "This uses $2000$ instead of $R_{\\text{E}}$ for the starting distance and also puts the initial term before the final term."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "The student calculates $L = Pt / m$. A value smaller than accepted means either the recorded $Pt$ was too small or the melted mass $m$ was too large.",
+      "right": "If the heater stayed on longer than the stopwatch time $t$, extra energy melted more ice, making $m$ bigger than expected for time $t$. Dividing $Pt$ by a larger $m$ gives a smaller $L$.",
+      "wrong": {
+        "A": "Losing energy to the surroundings melts less ice for the same $Pt$, making $m$ smaller and calculated $L$ larger.",
+        "B": "Ice below $0\\text{ }^\\circ\\text{C}$ uses some heater energy just to warm up to $0\\text{ }^\\circ\\text{C}$, leaving less energy to melt ice. Smaller $m$ makes calculated $L$ larger.",
+        "D": "If the real power is less than stated $P$, less ice melts so $m$ is smaller, while $P$ in the calculation stays big. That makes calculated $L$ larger."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Stefan-Boltzmann law for a spherical star: $L = \\sigma A T^4 = 4\\pi r^2 \\sigma T^4$, so $L \\propto r^2 T^4$.",
+      "right": "Multiplying radius by $200$ multiplies $r^2$ by $200^2 = 40\\,000$. Dividing $T$ by $2$ divides $T^4$ by $2^4 = 16$. So $L_{\\text{new}} = (40\\,000 / 16) L_{\\odot} = 2.5 \\times 10^3 L_{\\odot}$.",
+      "wrong": {
+        "A": "$1.0 \\times 10^2 L_{\\odot}$ comes from $200 / 2$, forgetting both to square the radius factor and to raise temperature to the fourth power.",
+        "C": "$4.0 \\times 10^4 L_{\\odot}$ is $200^2 L_{\\odot}$, which includes the radius increase but forgets to divide by $2^4 = 16$ for the lower temperature.",
+        "D": "$4.0 \\times 10^8 L_{\\odot}$ swaps the powers on radius and temperature ($200^4 / 2^2 = 4.0 \\times 10^8$) instead of using $r^2 T^4$."
+      },
+      "checked": "machine"
+    }
+  }
+}

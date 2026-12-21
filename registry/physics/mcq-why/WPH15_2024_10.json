@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2024_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Alpha particles are slow, heavy, and $+2e$ charged, so they ionise strongly and penetrate least; gamma does the opposite.",
+      "right": "Alpha radiation has the largest mass and charge ($+2e$), so it knocks electrons off atoms easily and is the most ionising.",
+      "wrong": {
+        "B": "Alpha radiation is the least penetrating, stopped by paper or skin. Beta is moderately penetrating.",
+        "C": "Beta is only moderately ionising; alpha is far more ionising because of its greater mass and charge.",
+        "D": "Gamma radiation is the most penetrating, not the least; alpha is the least penetrating."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Ductile materials deform plastically past their elastic limit, turning oscillation energy into heat.",
+      "right": "Being ductile means steel can undergo large plastic deformation without snapping, absorbing vibrational energy from the building and reducing its oscillation amplitude.",
+      "wrong": {
+        "B": "An elastic material stores energy and returns it on rebound, so it cannot remove energy from the oscillation.",
+        "C": "Stiffness resists bending, which does not dissipate vibrational energy as heat.",
+        "D": "Strength means withstanding large stress before breaking, which does not by itself damp oscillations."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "By Wien's displacement law, $\\lambda_{\\text{max}} T = \\text{constant}$, so a shorter peak wavelength means a hotter star.",
+      "right": "The peak of curve P is at a shorter wavelength than the peak of curve Q. By Wien's law, a smaller $\\lambda_{\\text{max}}$ means a higher surface temperature, so P is hotter than Q.",
+      "wrong": {
+        "A": "The graph shows intensity at Earth, not luminosity. P could look brighter simply because it is much closer to us.",
+        "B": "A black-body spectrum only depends on surface temperature and apparent brightness, so it cannot tell us a star's mass.",
+        "C": "Without knowing the distances to P and Q, we cannot find their luminosities or use $L = 4\\pi r^2 \\sigma T^4$ to compare their radii."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "In simple harmonic motion, $a = -\\omega^2 x$, so $a$ is proportional to $x$ in the opposite direction.",
+      "right": "Since $a = -\\omega^2 x$ with constant $\\omega^2$, the graph of $a$ against $x$ is a straight line through the origin with a negative gradient.",
+      "wrong": {
+        "A": "A horizontal line means constant acceleration, which is not true in SHM because acceleration changes with displacement.",
+        "B": "A positive gradient gives $a \\propto +x$, meaning acceleration pushes the mass further away instead of restoring it toward the centre.",
+        "C": "A horizontal line means constant positive acceleration; in SHM acceleration is zero at the centre and reverses sign."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Change in gravitational potential energy is $\\Delta E_{\\text{grav}} = m \\Delta V = m(V_{\\text{final}} - V_{\\text{initial}})$.",
+      "right": "The meteor falls from Y to X, so $\\Delta V = -5.5 - (-3.7) = -1.8\\text{ MJ kg}^{-1}$. Multiplying by $250\\text{ kg}$ gives $\\Delta E_{\\text{grav}} = 250 \\times (-1.8) = -450\\text{ MJ}$.",
+      "wrong": {
+        "A": "This has the right size, $450\\text{ MJ}$, but the wrong sign. Falling closer to Mars reduces potential energy, so $\\Delta V = V_X - V_Y = -1.8\\text{ MJ kg}^{-1}$ is negative.",
+        "B": "Both the sign and size are wrong: falling loses potential energy so the answer must be negative, and $250 \\times (-1.8) = -450\\text{ MJ}$.",
+        "D": "The negative sign is right, but the size is wrong. Multiply the mass by the change in potential, $\\Delta V = -5.5 - (-3.7) = -1.8\\text{ MJ kg}^{-1}$, which gives $-450\\text{ MJ}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "For a mass-spring system, $T = 2\\pi\\sqrt{m/k}$, so $f = \\frac{1}{2\\pi}\\sqrt{k/m} \\propto 1/\\sqrt{m}$.",
+      "right": "Frequency is proportional to $1/\\sqrt{m}$. Doubling the mass multiplies $\\sqrt{m}$ by $\\sqrt{2}$, so the frequency becomes $f/\\sqrt{2}$.",
+      "wrong": {
+        "A": "This treats $f$ as proportional to $1/m$. Because $m$ sits inside a square root, doubling $m$ divides $f$ by $\\sqrt{2}$, not 2.",
+        "C": "This multiplies by $\\sqrt{2}$ instead of dividing. A heavier mass oscillates more slowly, so frequency decreases.",
+        "D": "A larger mass has more inertia and oscillates slower, not faster, and $f$ varies with $1/\\sqrt{m}$ rather than $m$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "The fate of the universe depends on its average density compared with the critical density.",
+      "right": "If the universe's density is greater than the critical density, gravity is strong enough to halt expansion, so the universe eventually contracts.",
+      "wrong": {
+        "A": "If the density equals the critical density, the expansion slows down and approaches zero, so the universe does not contract.",
+        "C": "It is average density, not total mass, that compares with a critical value to decide the fate of the universe.",
+        "D": "Density rather than mass determines the fate of the universe, and exceeding the critical density leads to contraction, not endless expansion."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "On the H-R diagram, main sequence stars run from hot and bright to cool and dim; the Sun is near $5800\\text{ K}$ and $1\\,L_{\\text{Sun}}$.",
+      "right": "A star at $4700\\text{ K}$ is cooler than the Sun (about $5800\\text{ K}$), so on the main sequence it must also be dimmer than $1\\,L_{\\text{Sun}}$, matching $0.14\\,L_{\\text{Sun}}$.",
+      "wrong": {
+        "A": "$3000\\text{ K}$ is cool, yet $140\\,L_{\\text{Sun}}$ is far brighter than the Sun. Cool and very luminous stars sit at the top right as red giants.",
+        "C": "At $5900\\text{ K}$, a main sequence star has a luminosity near $1\\,L_{\\text{Sun}}$. A luminosity of $1400\\,L_{\\text{Sun}}$ means a much larger radius, making it a giant.",
+        "D": "$10\\,000\\text{ K}$ is much hotter than the Sun, yet $0.014\\,L_{\\text{Sun}}$ is very dim. Hot and faint stars sit at the bottom left as white dwarfs."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "In simple harmonic motion, restoring force is opposite to displacement: $F = -kx$.",
+      "right": "The force graph starts at zero and rises first, like $+\\sin(\\omega t)$. Since $x = -F/k$, displacement has the opposite sign, starting at zero and going negative first, which is graph D.",
+      "wrong": {
+        "A": "Graph A has the same sign as the force graph. In SHM, force and displacement are $180^\\circ$ out of phase, so $x$ goes negative when $F$ goes positive.",
+        "B": "Graph B starts at a negative extreme when $F = 0$. When force is zero, displacement must also be zero.",
+        "C": "Graph C starts at a positive extreme when $F = 0$. Because $F = -kx$, zero force means zero displacement."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Force equals $m\\,dv/dt$, so $F$ is proportional to the gradient of the velocity–time graph.",
+      "right": "At $t = 0$, $F = 0$, so the velocity gradient is zero. Just after $t = 0$, $F$ is positive, so velocity must increase (positive gradient) from a negative minimum, which is graph B.",
+      "wrong": {
+        "A": "Graph A is in phase with $F$, which would mean $v$ peaks when $F$ peaks. Actually, maximum force occurs when velocity is zero and its gradient is steepest.",
+        "C": "At $t = 0$ the gradient is zero, but then graph C goes downward (negative gradient), which would mean a negative force right after $t = 0$.",
+        "D": "Graph D is the displacement–time graph ($x \\propto -F$). Velocity is $90^\\circ$ out of phase with displacement, so it cannot be zero at $t = 0$."
+      },
+      "checked": "machine"
+    }
+  }
+}

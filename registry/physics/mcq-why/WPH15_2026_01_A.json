@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Observed brightness (radiation flux / intensity) follows the inverse-square law $I = L / (4\\pi d^2)$, so it depends on luminosity $L$ and distance $d$.",
+      "right": "From $I = L / (4\\pi d^2)$, the intensity reaching an observer depends only on the star's luminosity $L$ and its distance $d$ from the observer.",
+      "wrong": {
+        "A": "Core temperature affects nuclear fusion inside the star, which helps set its luminosity, rather than being a separate factor alongside luminosity.",
+        "C": "Initial mass determines how the star evolves and its luminosity, rather than being an extra variable once luminosity is already known.",
+        "D": "Surface temperature affects luminosity via $L = \\sigma A T^4$, so once luminosity is given, brightness depends on distance, not surface temperature."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "At the same temperature $T$, all ideal gas molecules have the same mean kinetic energy: $\\frac{1}{2}m\\langle c^2 \\rangle = \\frac{3}{2}kT$.",
+      "right": "Since $T$ is the same, $m_A \\langle c^2 \\rangle_A = m_B \\langle c^2 \\rangle_B$. With $\\langle c^2 \\rangle_B = 2 \\langle c^2 \\rangle_A$, we get $m_B / m_A = 1 / 2 = 0.5$.",
+      "wrong": {
+        "A": "$0.25$ squares the factor of $2$ ($1/2^2$), as if speed $c$ were doubled rather than mean squared speed $\\langle c^2 \\rangle$.",
+        "C": "$2$ flips the ratio upside down to $m_A / m_B$, or assumes heavier molecules have a higher mean squared speed at the same temperature.",
+        "D": "$4$ both flips the ratio upside down and squares the factor of $2$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "If mean density exceeds critical density, gravity is strong enough to halt the expansion and pull the Universe back together.",
+      "right": "With density above the critical value, gravitational attraction slows the expansion down to zero at a maximum size and then causes the Universe to contract.",
+      "wrong": {
+        "A": "Reaching a maximum size (or slowing toward a limit) without contracting describes a Universe at the exact critical density, not above it.",
+        "B": "Expanding forever happens when the Universe's density is less than the critical density, so gravity is too weak to stop the expansion.",
+        "C": "Redshift observations show the Universe is currently expanding, not staying fixed at its present size."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Random fluctuations matter less over a longer counting time, so a larger total count gives a more accurate count rate.",
+      "right": "Increasing the counting time from 5 minutes to 10 minutes doubles the total counts recorded, reducing the relative effect of random variation and making the count rate more accurate.",
+      "wrong": {
+        "A": "Cutting the time to 1 minute records one-fifth as many counts, so random fluctuations have a bigger effect and accuracy gets worse.",
+        "C": "Different detectors can have different efficiencies or tube sizes, so averaging across detectors mixes different measurements instead of improving accuracy.",
+        "D": "Background radiation varies from place to place, so measuring in a different location does not make the reading at this spot more accurate."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Half-life gives the decay constant $\\lambda = \\ln 2 / t_{1/2}$, which predicts the fraction of nuclei decaying per second, even though individual decays are random.",
+      "right": "While you cannot predict any single nucleus, the law $A = \\lambda N$ lets you calculate $\\lambda$, which is the fraction of remaining nuclei that decay each second.",
+      "wrong": {
+        "A": "Because decay is random, it is impossible to predict when any particular nucleus will decay.",
+        "B": "Decay is exponential, so the remaining fraction gets smaller and smaller without a fixed time when the very last nucleus decays.",
+        "C": "Every undecayed nucleus has the same chance of decaying next, so you cannot predict which one will go next."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "During melting (X to Y), supplied heat breaks intermolecular bonds: kinetic energy stays constant (flat temperature) while potential energy and internal energy increase.",
+      "right": "The heater supplies energy steadily, and between X and Y the temperature stays flat at $36\\text{ }^\\circ\\text{C}$ as the chocolate melts. The added energy increases molecular potential energy, so internal energy increases.",
+      "wrong": {
+        "B": "Internal energy is total kinetic plus potential energy. Since the heater keeps supplying energy to melt the chocolate, internal energy cannot stay constant.",
+        "C": "Average molecular kinetic energy depends on temperature. Because the temperature stays constant between X and Y, molecular kinetic energy does not increase.",
+        "D": "Energy supplied during a change of state increases the potential energy between molecules as bonds break, so potential energy increases rather than staying constant."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Stars start on the main sequence, evolve into red giants, and end up as white dwarfs once the red giant phase finishes.",
+      "right": "In the final stage shown, the stars that evolved off the main sequence have already passed through the red giant phase and become white dwarfs. Diagram Y has white dwarfs (bottom left) and no red giants (top right).",
+      "wrong": {
+        "A": "Diagram W still shows red giants at the top right alongside white dwarfs, so some stars are still mid-evolution rather than in the final stage.",
+        "B": "Diagram X has red giants at the top right and no white dwarfs yet, so it shows an earlier stage after stars just leave the main sequence.",
+        "D": "Diagram Z has only main-sequence stars, which represents a young star cluster at the very start of its life."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Each half-value thickness of lead halves the gamma intensity: $I_0 \\to 0.5\\,I_0 \\to 0.25\\,I_0$.",
+      "right": "A thickness of $3.2\\text{ cm}$ cuts the intensity to $0.25\\,I_0 = (1/2)^2\\,I_0$, which is two half-value thicknesses. So one half-value thickness for $0.5\\,I_0$ is $3.2 / 2 = 1.6\\text{ cm}$.",
+      "wrong": {
+        "A": "$0.2\\text{ cm}$ divides $3.2\\text{ cm}$ by $16$ instead of by $2$. Two halvings take $3.2\\text{ cm}$, so one halving takes half of $3.2\\text{ cm}$.",
+        "B": "$0.4\\text{ cm}$ divides $3.2\\text{ cm}$ by $8$ instead of by $2$. Dropping from $I_0$ to $0.25\\,I_0$ is only two halvings, so $0.5\\,I_0$ takes half the thickness.",
+        "D": "$3.2\\text{ cm}$ is the thickness already shown to give $0.25\\,I_0$, which is two halvings rather than one."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "In SHM, acceleration is always opposite in sign to displacement: $a = -\\omega^2 x$, so $x$ is $180^\\circ$ out of phase with $a$.",
+      "right": "The acceleration graph starts at $0$ and goes positive first. Because $x$ is proportional to $-a$, the displacement graph must start at $0$ and go negative first, which is graph B.",
+      "wrong": {
+        "A": "Graph A starts at a positive peak ($90^\\circ$ shifted from $a$), whereas displacement must be $180^\\circ$ out of phase with acceleration.",
+        "C": "Graph C starts at a negative peak ($90^\\circ$ shifted from $a$), which matches velocity rather than displacement.",
+        "D": "Graph D starts at $0$ and goes positive first, so it is in phase with the acceleration graph and misses the minus sign in $a = -\\omega^2 x$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Acceleration is the rate of change (gradient) of velocity: $a = \\Delta v / \\Delta t$.",
+      "right": "Because $a$ is positive from $t = 0$ to $T/2$ and $a = 0$ at $t = 0$, the velocity graph must start flat at $t = 0$ and increase until $T/2$, peaking at $T/2$. Only graph C does this.",
+      "wrong": {
+        "A": "Graph A starts at a positive peak and decreases from $t = 0$ to $T/2$, giving a negative gradient (negative acceleration) in the first half-cycle instead of positive.",
+        "B": "Graph B has a negative gradient at $t = 0$ and slopes downwards from $t = 0$ to $T/4$, which would give negative acceleration instead of positive.",
+        "D": "Graph D has a steep positive gradient at $t = 0$, which would require a maximum positive acceleration at $t = 0$ instead of $a = 0$."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2025_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Both electric field strength ($E = kQ/r^2$) and gravitational field strength ($g = GM/r^2$) follow an inverse-square law with distance from a point source.",
+      "right": "For a point source, doubling the distance cuts both electric and gravitational field strength to a quarter, so both are inversely proportional to distance squared.",
+      "wrong": {
+        "A": "Gravitational fields pull on all particles with mass, whereas electric fields only push or pull on charged particles, not neutral ones like neutrons.",
+        "B": "Electric fields can attract or repel depending on sign, whereas gravity is always attractive.",
+        "C": "Field strength gets weaker with distance ($\\propto 1/r^2$), not stronger as $r^2$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "At resonance, a system is driven at its natural frequency, giving maximum energy transfer and maximum amplitude — not maximum frequency.",
+      "right": "Resonance happens at one specific frequency (the natural frequency), not the highest possible driving frequency. You can still drive the mass faster above resonance, so statement B is not correct.",
+      "wrong": {
+        "A": "This is true: amplitude peaks at resonance. The question asks which statement is not correct.",
+        "C": "This is true: resonance occurs when the driving frequency matches the system's natural frequency.",
+        "D": "This is true: energy transfer from the driver to the oscillating mass is greatest at resonance."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Energy is released whenever products are more tightly bound than reactants, meaning binding energy per nucleon increases.",
+      "right": "Light nuclei sit to the left of the iron peak on the binding energy curve, and heavy nuclei sit to the right. Both fusion of light nuclei and fission of heavy nuclei move toward the peak, so binding energy per nucleon increases in both.",
+      "wrong": {
+        "A": "If binding energy per nucleon decreased in both processes, both would absorb energy instead of releasing it.",
+        "B": "Fusion of light nuclei also moves up the curve toward iron, so binding energy per nucleon increases in fusion as well.",
+        "C": "Fission of heavy nuclei moves up toward the iron peak too, so binding energy per nucleon increases in fission as well."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Convert $H_0$ from $\\text{km s}^{-1}\\text{ Mpc}^{-1}$ into $\\text{s}^{-1}$, then take $t_0 = 1 / H_0$ for the age of the Universe in seconds.",
+      "right": "In SI units, $H_0 = (74 \\times 10^3\\text{ m s}^{-1}) / (3.1 \\times 10^{22}\\text{ m})$. Inverting gives $t_0 = 1 / H_0 = (3.1 \\times 10^{22}) / (74 \\times 10^3)\\text{ s}$, which is D.",
+      "wrong": {
+        "A": "This fails to convert $74\\text{ km}$ to metres and calculates $H_0$ rather than inverting it to get the age $t_0 = 1 / H_0$.",
+        "B": "This gives $H_0$ in $\\text{s}^{-1}$ rather than the age $t_0 = 1 / H_0$ in seconds.",
+        "C": "This correctly inverts $H_0$, but leaves $74$ in $\\text{km}$ instead of converting it to $74 \\times 10^3\\text{ m}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "For a receding galaxy ($v \\ll c$), redshift stretches wavelength by $\\Delta \\lambda / \\lambda = v / c$.",
+      "right": "The shift is $\\Delta \\lambda = (v / c) \\lambda = 0.1 \\times 410 = 41\\text{ nm}$. Because the galaxy is moving away, the wavelength increases to $410 + 41 = 451\\text{ nm}$.",
+      "wrong": {
+        "B": "$430\\text{ nm}$ adds about $20\\text{ nm}$, which corresponds to a recession speed near $0.05c$ rather than $0.1c$.",
+        "C": "$410\\text{ nm}$ is the unshifted wavelength emitted by stationary hydrogen on Earth.",
+        "D": "$369\\text{ nm}$ subtracts $41\\text{ nm}$ ($410 - 41$), which would be a blueshift for an approaching galaxy rather than a receding one."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Subtract background first, apply the inverse-square law ($1/d^2$) to the source count rate only, then add background back.",
+      "right": "The source alone gives $54 - 22$ counts per minute at $25\\text{ cm}$. Doubling the distance to $50\\text{ cm}$ cuts the source rate to a quarter, $(54 - 22) / 4$. Adding back the $22$ background counts per minute gives B.",
+      "wrong": {
+        "A": "Dividing by $2$ instead of $4$ uses $1 / d$ instead of the inverse-square law $1 / d^2$ when the distance doubles.",
+        "C": "This adds background instead of subtracting it before scaling, divides by $2$ instead of $4$, and then subtracts $22$ at the end.",
+        "D": "This adds $22$ instead of subtracting background before applying the inverse-square law, then subtracts $22$ instead of adding it back."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Every half-value thickness of $2.5\\text{ cm}$ halves the gamma intensity: $I = I_0 (1/2)^n$.",
+      "right": "Since $2.5\\text{ cm}$ reduces intensity to $0.50\\,I_0$, the half-thickness is $2.5\\text{ cm}$. A thickness of $7.5\\text{ cm}$ is $3$ half-thicknesses, giving $(1/2)^3 I_0 = 0.125\\,I_0 \\approx 0.13\\,I_0$.",
+      "wrong": {
+        "A": "$0.33\\,I_0$ treats absorption as linear ($1/3$ of the intensity for $3$ times the thickness) instead of exponential halving.",
+        "B": "$0.25\\,I_0$ is $(1/2)^2 I_0$, which is the intensity after $2$ half-thicknesses ($5.0\\text{ cm}$), not $3$ ($7.5\\text{ cm}$).",
+        "D": "$0.06\\,I_0$ is $(1/2)^4 I_0$, which is the intensity after $4$ half-thicknesses ($10.0\\text{ cm}$), not $3$ ($7.5\\text{ cm}$)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "By Wien's law ($\\lambda_{\\max} T = \\text{const}$), a shorter peak wavelength means a higher temperature; by $I = L / (4\\pi d^2)$, higher intensity at equal luminosity means closer.",
+      "right": "Star X peaks at a shorter wavelength (further left) than Y, so X has a higher surface temperature. Star X also has a higher intensity at Earth despite having the same luminosity, so X must be closer.",
+      "wrong": {
+        "B": "Because X's peak is further left at a shorter wavelength than Y's, Wien's law means X is hotter than Y, not cooler.",
+        "C": "Star X produces a higher intensity at Earth than Y for the same luminosity, so X must be closer than Y, not further away.",
+        "D": "Star X has both a shorter peak wavelength (higher temperature) and a higher intensity at Earth (closer distance) than Y."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Velocity is the gradient of the displacement–time graph ($v = \\Delta x / \\Delta t$), so velocity is $0$ at displacement peaks and troughs and reaches its maximum as displacement crosses $0$.",
+      "right": "At $t = 0$ the displacement graph starts at a negative trough, where the gradient is $0$, so velocity starts at $0$. Displacement then increases (positive gradient), so velocity goes positive first, peaking as displacement crosses $0$. Only graph D does this.",
+      "wrong": {
+        "A": "Graph A starts at a positive peak at $t = 0$ ($180^\\circ$ out of phase with displacement), which shows acceleration rather than velocity.",
+        "B": "Graph B starts at a negative trough just like the displacement graph, showing zero phase difference instead of the $90^\\circ$ shift for velocity.",
+        "C": "Graph C starts at $0$ and goes negative first, which would require displacement to decrease from $t = 0$ instead of increasing from the negative trough."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "In SHM, acceleration is always opposite in sign to displacement: $a = -\\omega^2 x$, so the acceleration graph is $180^\\circ$ out of phase with displacement.",
+      "right": "The displacement graph starts at a negative trough at $t = 0$. Because $a \\propto -x$, acceleration must start at a positive peak at $t = 0$ and mirror the displacement graph vertically, which is graph A.",
+      "wrong": {
+        "B": "Graph B starts at a negative trough and is in phase with displacement, missing the minus sign in $a = -\\omega^2 x$.",
+        "C": "Graph C starts at $0$ and goes negative first ($90^\\circ$ shifted from displacement), whereas acceleration must be $180^\\circ$ out of phase with displacement.",
+        "D": "Graph D starts at $0$ and goes positive first ($90^\\circ$ shifted from displacement), which matches velocity rather than acceleration."
+      },
+      "checked": "machine"
+    }
+  }
+}

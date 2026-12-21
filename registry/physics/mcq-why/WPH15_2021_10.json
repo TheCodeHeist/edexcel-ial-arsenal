@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2021_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "A standard candle is an astronomical object whose luminosity (total power output) is known.",
+      "right": "Because a standard candle's luminosity $L$ is known, measuring its intensity $I$ on Earth lets astronomers find its distance $d$ from $I = L / (4\\pi d^2)$.",
+      "wrong": {
+        "A": "Distance is what we calculate using a standard candle; it is not already known beforehand.",
+        "B": "Intensity can be measured for any star with a telescope, so knowing intensity does not make a star a standard candle.",
+        "D": "Knowing a star's mass does not directly give its distance via the inverse-square law; we need its luminosity."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Between charged nuclei, the repulsive electrostatic force is vastly stronger than the attractive gravitational force.",
+      "right": "Both nuclei are positively charged, so the electric force is repulsive and far larger than the tiny gravitational attraction between them. Saying the electric force is always smaller is false.",
+      "wrong": {
+        "A": "This is true. Both helium and gold nuclei have positive charge, so like charges repel.",
+        "C": "This is true. Both electric and gravitational forces follow inverse-square laws ($\\propto 1/r^2$), so both grow stronger as separation $r$ shrinks.",
+        "D": "This is true. Gravity between any two masses is always attractive."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "A simple pendulum has period $T = 2\\pi\\sqrt{l/g}$, so $T \\propto 1/\\sqrt{g}$.",
+      "right": "On the Moon, $g$ is $6$ times smaller ($g/6$). Since $T \\propto 1/\\sqrt{g}$, dividing $g$ by $6$ multiplies the period by $\\sqrt{6}$, giving $T\\sqrt{6}$.",
+      "wrong": {
+        "A": "This multiplies by $1/6$ as if $T$ were directly proportional to $g$, getting both the direction and the square root wrong.",
+        "B": "This divides by $\\sqrt{6}$ instead of multiplying, as if $T$ were proportional to $\\sqrt{g}$ rather than $1/\\sqrt{g}$.",
+        "C": "A mass–spring system has a period independent of $g$, whereas a pendulum's period depends on $g$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "External-beam radiotherapy needs radiation that can pass right through tissue from outside the body to reach the tumour.",
+      "right": "Gamma radiation is very penetrating, so beams from outside the body can reach deep cancer cells. Aiming narrow beams from different angles concentrates the dose on the tumour while sparing healthy tissue.",
+      "wrong": {
+        "A": "Alpha is strongly ionising, which would destroy healthy skin and tissue at the surface and never reach cells deep inside the body.",
+        "B": "Alpha radiation is the least penetrating type of nuclear radiation; it is stopped by a few centimetres of air or the outer layer of skin.",
+        "C": "Gamma radiation is the right choice, but it is chosen because it penetrates deeply, not because it is strongly ionising (it is weakly ionising)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "In SHM, maximum velocity is $v_{\\text{max}} = \\omega A = 2\\pi f A$.",
+      "right": "Using $v_{\\text{max}} = 2\\pi f A$ with frequency $f = 0.5\\text{ Hz}$ and amplitude $A = 0.3\\text{ m}$ gives $v_{\\text{max}} = 2\\pi \\times 0.5 \\times 0.3$.",
+      "wrong": {
+        "A": "This uses $2\\pi / f$ instead of $2\\pi f$, confusing frequency $f$ with period $T$ in $\\omega = 2\\pi / T$.",
+        "B": "This makes two errors: dividing $2\\pi$ by $f$ instead of multiplying, and halving the amplitude from $0.3\\text{ m}$ to $0.15\\text{ m}$.",
+        "D": "This uses half the amplitude ($0.15\\text{ m}$) instead of the given amplitude $0.3\\text{ m}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Activity is $A = \\lambda N$, where the decay constant is $\\lambda = \\ln 2 / t_{1/2}$.",
+      "right": "With half-life $t_{1/2} = 185\\text{ s}$, the decay constant is $\\lambda = \\ln 2 / 185\\text{ s}^{-1}$. Multiplying by $N = 2.75 \\times 10^{15}$ gives $A = (\\ln 2 / 185) \\times 2.75 \\times 10^{15}\\text{ Bq}$.",
+      "wrong": {
+        "A": "This puts $185 / \\ln 2$ instead of $\\ln 2 / 185$, inverting the formula $\\lambda = \\ln 2 / t_{1/2}$.",
+        "B": "This puts $\\ln 2$ in the denominator alongside $185$, instead of in the numerator.",
+        "D": "This swaps $N$ and $t_{1/2}$, dividing by the number of nuclei instead of dividing by the half-life."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Total binding energy = (binding energy per nucleon) $\\times$ nucleon number $A$, and equals the energy needed to separate all nucleons.",
+      "right": "From the graph, $^4\\text{He}$ has a binding energy per nucleon of $7.1\\text{ MeV}$. Since it has $4$ nucleons, the total energy needed to separate them is $4 \\times 7.1 = 28.4\\text{ MeV}$.",
+      "wrong": {
+        "A": "$2.6\\text{ MeV}$ is the binding energy per nucleon of $^3\\text{He}$, not the total binding energy of $^4\\text{He}$.",
+        "B": "$7.1\\text{ MeV}$ is the binding energy per nucleon of $^4\\text{He}$; you must multiply by all $4$ nucleons.",
+        "C": "$14.2\\text{ MeV}$ multiplies $7.1\\text{ MeV}$ by $2$ instead of $4$, counting only half the nucleons in $^4\\text{He}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "A Sun-like main-sequence star evolves off the main sequence into a red giant when its core hydrogen runs out.",
+      "right": "Star Y is on the main sequence and Z is in the red giant region. When a main-sequence star exhausts hydrogen in its core, its outer layers expand and cool, moving it from Y to Z.",
+      "wrong": {
+        "A": "W and Y are both on the main sequence. Stars stay in roughly the same spot on the main sequence and do not slide down it to Y.",
+        "B": "X is a white dwarf, the final cooling remnant of a low-mass star. White dwarfs do not turn back into main-sequence stars.",
+        "C": "Stars do not move up along the main sequence from Y to W as they evolve."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "On an HR diagram, temperature decreases to the right, and mass increases up along the main sequence.",
+      "right": "On an HR diagram, hotter stars lie further left. Since Y is to the right of the white dwarf X, Y has a lower surface temperature than X.",
+      "wrong": {
+        "A": "W and Y are at opposite ends of the main sequence. Higher-luminosity main-sequence stars like W are much more massive than Y.",
+        "B": "Temperature increases to the left on an HR diagram, so W on the far left is much hotter than the red giant Z on the right.",
+        "C": "Along the main sequence, mass increases with luminosity, so W is much more massive than Y, not the other way around."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "In SHM, $a = -\\omega^2 x$, so the magnitude of the graph's gradient is $\\omega^2$, and $T = 2\\pi / \\omega$.",
+      "right": "From $a = -\\omega^2 x$, $\\omega^2 = |a/x| = 3.2 / 0.20$. Taking the square root gives $\\omega = \\sqrt{3.2 / 0.20}$, so $T = 2\\pi / \\omega = 2\\pi \\sqrt{0.20 / 3.2}$.",
+      "wrong": {
+        "A": "This sets $T = 2\\pi \\omega^2$ instead of $2\\pi / \\omega$, forgetting both to take the square root and to invert.",
+        "B": "This forgets the square root in $\\omega = \\sqrt{3.2 / 0.20}$, giving $2\\pi / \\omega^2$ instead of $2\\pi / \\omega$.",
+        "C": "This finds $\\omega = \\sqrt{3.2 / 0.20}$ correctly, then multiplies $2\\pi$ by $\\omega$ instead of dividing by $\\omega$."
+      },
+      "checked": "machine"
+    }
+  }
+}
