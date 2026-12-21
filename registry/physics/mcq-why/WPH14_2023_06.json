@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2023_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Heating a metal filament gives electrons enough thermal energy to escape the surface: this is thermionic emission.",
+      "right": "Heating the filament supplies thermal energy so electrons can escape from the metal surface. That process is called thermionic emission.",
+      "wrong": {
+        "A": "Annihilation happens when a particle meets its antiparticle and turns mass into photons, not when a filament is heated.",
+        "B": "Ionisation removes electrons from individual atoms or molecules, rather than releasing electrons from a heated solid filament.",
+        "C": "The photoelectric effect releases electrons when light above a threshold frequency hits a metal, not by heating a filament."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Charge stored on a capacitor is $Q = C V$. Convert microfarads ($\\mu\\text{F}$) to farads ($\\times 10^{-6}$).",
+      "right": "Converting capacitance gives $C = 220\\text{ }\\mu\\text{F} = 2.2 \\times 10^{-4}\\text{ F}$. Using $Q = CV$ gives $Q = 2.2 \\times 10^{-4} \\times 6$.",
+      "wrong": {
+        "A": "Includes an extra $0.5$, calculating $\\frac{1}{2}CV$ instead of $CV$ (mixing up charge $Q = CV$ with energy stored $E = \\frac{1}{2}QV$).",
+        "C": "Divides $C$ by $V$ instead of multiplying, and also includes an extra factor of $0.5$.",
+        "D": "Divides $C$ by $V$ ($\\frac{C}{V}$), instead of multiplying $C \\times V$ using $Q = CV$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "In $\\beta^+$ decay, a proton turns into a neutron and emits a positron ($^0_{+1}\\beta$) and a neutrino. Proton number drops by 1; nucleon number stays the same.",
+      "right": "Emitting a $\\beta^+$ particle takes away $+1$ charge without changing the total number of nucleons. So proton number falls from $19$ to $18$, while nucleon number remains $38$.",
+      "wrong": {
+        "A": "Gets the proton number $18$ right, but increases the nucleon number to $39$ instead of keeping it at $38$.",
+        "C": "Increases the proton number to $20$ instead of reducing it to $18$. That would happen in $\\beta^-$ decay, not $\\beta^+$ decay.",
+        "D": "Increases the proton number to $20$ (wrong sign for $\\beta^+$) and reduces the nucleon number to $37$ instead of keeping it at $38$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Impulse equals change in momentum ($F\\Delta t = m\\Delta v$), so its SI base units are mass $\\times$ velocity: $\\text{kg m s}^{-1}$.",
+      "right": "Impulse equals change in momentum, $m\\Delta v$. Mass is in $\\text{kg}$ and velocity is in $\\text{m s}^{-1}$, giving SI base units of $\\text{kg m s}^{-1}$.",
+      "wrong": {
+        "B": "$\\text{kg m s}^{-2}$ is mass $\\times$ acceleration, which is the base unit of force ($\\text{N}$), not impulse ($\\text{N s}$).",
+        "C": "$\\text{N m}$ is force $\\times$ distance (work or torque), and the newton ($\\text{N}$) is a derived unit, not a base unit.",
+        "D": "$\\text{N s}$ is a valid unit for impulse, but the newton ($\\text{N}$) is a derived unit, not an SI base unit."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Probing nucleon structure uses high-energy particles for short de Broglie wavelengths ($\\lambda = \\frac{h}{p}$), not to create new particles.",
+      "right": "Investigating nucleon structure is about resolving tiny details using short wavelengths, not creating new particles (which is done in colliders to produce new massive particles).",
+      "wrong": {
+        "A": "This is a genuine reason: high energy is needed when using positively charged probes (like protons or alpha particles) to overcome electrostatic repulsion.",
+        "B": "This is a genuine reason: high kinetic energy gives particles high momentum $p$, which is needed for a small de Broglie wavelength.",
+        "C": "This is a genuine reason: high momentum gives a tiny de Broglie wavelength $\\lambda = \\frac{h}{p}$, comparable to nucleon size, for high resolution."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Fundamental particles (quarks and leptons, including neutrinos) have no smaller parts. Hadrons (baryons and mesons) are made of quarks.",
+      "right": "A neutrino is a lepton, so it is a fundamental particle with no internal structure.",
+      "wrong": {
+        "B": "A neutron is a baryon made of three quarks, so it is not fundamental.",
+        "C": "A pion is a meson made of a quark and an antiquark, so it is not fundamental.",
+        "D": "A proton is a baryon made of three quarks, so it is not fundamental."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Convert $\\text{MeV}$ to joules ($1\\text{ MeV} = 10^6 \\times 1.6 \\times 10^{-19}\\text{ J} = 1.6 \\times 10^{-13}\\text{ J}$), then divide by $c^2$ using $m = \\frac{E}{c^2}$.",
+      "right": "The energy equivalent is $6.5\\text{ MeV} = 6.5 \\times 1.6 \\times 10^{-13}\\text{ J}$. Dividing by $c^2 = (3 \\times 10^8)^2$ gives $m = \\frac{6.5 \\times 1.6 \\times 10^{-13}}{(3 \\times 10^8)^2}\\text{ kg}$.",
+      "wrong": {
+        "A": "Uses $1.6 \\times 10^{-19}$ ($\\text{eV}$ to $\\text{J}$) instead of $1.6 \\times 10^{-13}$ ($\\text{MeV}$ to $\\text{J}$), forgetting the mega ($\\times 10^6$) prefix.",
+        "C": "Multiplies by $c^2$ and divides by $1.6 \\times 10^{-19}$ (upside down, and misses the $10^6$ for mega).",
+        "D": "Multiplies by $c^2$ and divides by $1.6 \\times 10^{-13}$, putting $E$ and $c^2$ the wrong way up instead of $m = \\frac{E}{c^2}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Alpha-particle scattering showed a tiny, dense, positively charged nucleus in mostly empty space; it gave no evidence of protons and neutrons.",
+      "right": "Alpha scattering showed a small, dense, positive nucleus, but gave no evidence about individual protons and neutrons (the neutron was discovered later in 1932).",
+      "wrong": {
+        "A": "Most alpha particles passed straight through undeflected, so concluding that most of the atom is empty space was valid.",
+        "B": "A small fraction bounced almost straight back, so concluding the nucleus contains most of the atom's mass was valid.",
+        "D": "Alpha particles deflected through large angles by electrostatic repulsion, so concluding there is a concentration of charge was valid."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "In $\\beta^-$ decay, a neutron turns into a proton, an electron ($\\beta^-$) and an electron antineutrino ($\\bar{\\nu}_e$), conserving charge and lepton number.",
+      "right": "Charge goes from $0$ to $+1 + (-1) + 0 = 0$. Lepton number goes from $0$ to $0 + (+1) + (-1) = 0$ because $\\beta^-$ has $L = +1$ and $\\bar{\\nu}_e$ has $L = -1$.",
+      "wrong": {
+        "A": "Uses a neutrino $\\nu_e$ ($L = +1$) instead of an antineutrino $\\bar{\\nu}_e$ ($L = -1$), so lepton number is not conserved ($0 \\to +2$).",
+        "C": "Starts with a proton ($+1$) and ends with a neutron ($0$) and $\\beta^-$ ($-1$), so charge is not conserved ($+1 \\to -1$), and lepton number is not conserved either.",
+        "D": "Starts with a proton ($+1$) and ends with $n + \\beta^-$ (total charge $-1$), so electric charge is not conserved."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "In $F = BIl\\sin\\theta$, $l\\sin\\theta$ is the component of wire length perpendicular to the magnetic field. Use Fleming's left-hand rule for direction.",
+      "right": "The magnet width $0.052\\text{ m}$ is already the length perpendicular to the vertical field, so no $\\sin 35^\\circ$ factor is needed. Field points down (N to S) and current goes right, so Fleming's left-hand rule gives force into the page. (Printed options write $0.085$ for $0.85$.)",
+      "wrong": {
+        "B": "Multiplies by $\\sin 35^\\circ$ unnecessarily; $0.052\\text{ m}$ is already the horizontal width perpendicular to the field, not the slanted wire length ($\\frac{0.052}{\\cos 35^\\circ}$).",
+        "C": "Magnitude expression matches the right form, but with field downwards (N to S) and current to the right, Fleming's left-hand rule gives a force into the page, not out.",
+        "D": "Wrong on both counts: multiplies by an unnecessary $\\sin 35^\\circ$ and gives the direction out of the page instead of into the page."
+      },
+      "checked": "machine"
+    }
+  }
+}

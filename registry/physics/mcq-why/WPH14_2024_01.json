@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2024_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Neutron number $N = A - Z$ (nucleon number minus proton number).",
+      "right": "In $^{121}_{51}\\text{Sb}$, the nucleon number is $A = 121$ and the proton number is $Z = 51$. Subtracting gives $N = 121 - 51 = 70$ neutrons.",
+      "wrong": {
+        "A": "$51$ is the proton number $Z$ (atomic number), not the number of neutrons.",
+        "C": "$121$ is the nucleon number $A$ (protons plus neutrons), not the neutrons alone.",
+        "D": "$172$ comes from adding $121 + 51$ instead of subtracting $51$ from $121$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Heating a metal filament gives electrons enough thermal energy to escape the surface: this is thermionic emission.",
+      "right": "A heated filament gives electrons thermal energy so they can leave the metal surface. This process is thermionic emission.",
+      "wrong": {
+        "A": "Excitation moves an electron to a higher energy level inside an atom without releasing it from the filament.",
+        "B": "Ionisation removes an electron from an individual atom or molecule, rather than releasing electrons from a heated metal filament.",
+        "C": "Photoelectric emission releases electrons when light above a threshold frequency hits a metal, not by heating a filament."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Magnetic force on a moving charge is $F = Bqv\\sin\\theta$. Convert $\\text{mT}$ to $\\text{T}$ ($\\times 10^{-3}$) and use proton charge $1.6 \\times 10^{-19}\\text{ C}$.",
+      "right": "The proton enters at $90^\\circ$ to the field, so $\\sin 90^\\circ = 1$ and $v = \\frac{F}{Bq}$. Putting in $B = 45 \\times 10^{-3}\\text{ T}$ and $q = 1.6 \\times 10^{-19}\\text{ C}$ gives $v = \\frac{1.35 \\times 10^{-13}}{45 \\times 10^{-3} \\times 1.6 \\times 10^{-19}}$.",
+      "wrong": {
+        "A": "Forgets to convert $45\\text{ mT}$ into tesla by multiplying by $10^{-3}$.",
+        "B": "Uses $1.66 \\times 10^{-27}$ (the atomic mass unit in $\\text{kg}$) instead of the proton charge $1.6 \\times 10^{-19}\\text{ C}$, and also forgets the $10^{-3}$ for $\\text{mT}$.",
+        "D": "Uses $1.66 \\times 10^{-19}$ (mixing up the digits of the atomic mass unit $1.66 \\times 10^{-27}$ with the power $-19$) instead of the proton charge $1.6 \\times 10^{-19}\\text{ C}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "To probe nucleon structure, the electron's de Broglie wavelength $\\lambda = \\frac{h}{p}$ must be tiny (around nucleon size), which needs high momentum and energy.",
+      "right": "Higher energy electrons have higher momentum $p$, giving a shorter de Broglie wavelength $\\lambda = \\frac{h}{p}$. A wavelength comparable to nucleon size is needed to resolve internal structure.",
+      "wrong": {
+        "A": "Electrons do not annihilate with nucleons; annihilation only occurs between a particle and its own antiparticle (such as an electron and a positron).",
+        "B": "Individual free quarks cannot be produced on their own due to quark confinement; high-energy electrons probe the quarks inside nucleons instead.",
+        "D": "Electrons are negatively charged and protons are positively charged, so the electrostatic force between them is attractive, not repulsive."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "The electric field between two parallel metal plates is uniform: its strength $E = \\frac{V}{d_{\\text{plates}}}$ is constant everywhere between the plates.",
+      "right": "Between two parallel plates, the electric field is uniform, so the field strength $E$ stays constant with distance $d$ from the positive plate. That gives a horizontal straight line.",
+      "wrong": {
+        "B": "Shows $E$ dropping linearly with distance $d$. That confuses electric field strength with electric potential, which decreases linearly between parallel plates.",
+        "C": "Shows $E$ increasing with distance $d$, whereas a parallel-plate field is uniform and does not get stronger towards the negative plate.",
+        "D": "Shows $E$ falling away in a curve, which describes the radial field around a point charge rather than the uniform field between parallel plates."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Both electric charge and lepton number must be conserved in a particle decay. Pions have lepton number $0$; $e^-$ and $\\nu_e$ have $+1$; $e^+$ and $\\bar{\\nu}_e$ have $-1$.",
+      "right": "Charge goes from $+1$ to $+1 + 0 = +1$ (conserved). Lepton number goes from $0$ (for the meson $\\pi^+$) to $-1$ (for $e^+$) $+ (+1)$ (for $\\nu_e$) $= 0$ (conserved).",
+      "wrong": {
+        "A": "Charge is conserved ($-1 \\to -1 + 0$), but lepton number is not: it goes from $0$ to $+1 + (+1) = +2$. You would need an antineutrino $\\bar{\\nu}_e$ instead.",
+        "B": "Lepton number is conserved ($0 \\to +1 + (-1) = 0$), but electric charge is not: it goes from $0$ to $-1 + 0 = -1$.",
+        "C": "Neither charge ($0 \\to +1 + 0 = +1$) nor lepton number ($0 \\to -1 + (-1) = -2$) is conserved."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Capacitors in parallel share the same potential difference $V$, and total capacitance adds: $C_{\\text{total}} = C_1 + C_2$.",
+      "right": "Each capacitor in parallel has the full potential difference $V$ across it, so each stores charge $Q = CV$. Together they store $Q + Q = 2Q$.",
+      "wrong": {
+        "A": "Gives $\\frac{Q}{4}$, mixing up parallel capacitance with series or squaring the factor of $2$.",
+        "B": "Gives $\\frac{Q}{2}$, which is the total charge for two capacitors $C$ connected in series (where total capacitance halves), not in parallel.",
+        "C": "Gives $Q$, forgetting that both capacitors in parallel have the full potential difference $V$ across them, so each stores charge $Q$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "By Lenz's law, an induced current creates a magnetic field that opposes the change causing it. Pulling a pole away induces an opposite, attracting pole.",
+      "right": "As the magnet's S pole moves away to the left, the coil opposes this by attracting it back, so end X becomes a north pole. The far end Y of the coil must then be a south pole.",
+      "wrong": {
+        "A": "A current-carrying coil behaves like a bar magnet with opposite poles at its two ends; X and Y cannot both be north poles.",
+        "C": "Making X a south pole would repel the retreating south pole, helping the magnet move away instead of opposing the change as Lenz's law requires.",
+        "D": "A solenoid's two ends always have opposite magnetic poles; X and Y cannot both be south poles."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Mean force equals rate of change of momentum: $F = \\frac{\\Delta p}{\\Delta t}$. Reversing direction from $+v$ to $-v$ gives $\\Delta p = -2mv$.",
+      "right": "Taking the initial velocity direction as positive, initial momentum is $+mv$ and final momentum after rebounding at speed $v$ is $-mv$. So $\\Delta p = -mv - mv = -2mv$, giving $F = \\frac{-2mv}{\\Delta t}$.",
+      "wrong": {
+        "A": "Uses $\\Delta p = mv$ (as if the atom stopped instead of bouncing back) and omits the minus sign showing the force opposes the initial motion.",
+        "B": "Gets the magnitude $2mv$ right, but drops the minus sign. Because the force acts opposite to the initial velocity $v$, the value is negative.",
+        "C": "Includes the minus sign for reversal, but uses $mv$ instead of $2mv$ (calculating $0 - mv$ as if the atom stopped rather than bouncing back at speed $v$)."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Positive alpha particles are repelled by the positive gold nucleus. Passing closer to the nucleus produces a stronger force and a larger deflection away from it.",
+      "right": "Path C passes closer to the gold nucleus than the solid path while staying above it, so the repulsive force is stronger and it deflects upwards through a larger angle.",
+      "wrong": {
+        "A": "Path A curves downwards towards the gold nucleus, which would mean attraction instead of electrostatic repulsion.",
+        "B": "Path B passes closer to the gold nucleus than the solid path, yet deflects upwards by a smaller angle. A closer approach must give a larger deflection.",
+        "D": "Path D passes below the gold nucleus, so repulsion should push it downwards away from the nucleus, not upwards towards it."
+      },
+      "checked": "machine"
+    }
+  }
+}

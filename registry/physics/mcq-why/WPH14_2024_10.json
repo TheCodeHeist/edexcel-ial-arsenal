@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2024_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Heating a metal filament gives electrons enough thermal energy to escape the surface: this is thermionic emission.",
+      "right": "A current heats the metal filament, giving electrons enough thermal energy to overcome the surface attraction and leave the metal. That process is thermionic emission.",
+      "wrong": {
+        "A": "Beta decay is a nuclear process where a neutron turns into a proton and emits a fast electron. Passing a current through a filament does not cause nuclear decay.",
+        "B": "Excitation moves an electron to a higher energy level inside an atom, rather than releasing free electrons from a hot metal filament.",
+        "C": "The photoelectric effect releases electrons when light above a threshold frequency hits a metal, not when a current heats a filament."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "A vector has both size and direction; a scalar has only size. Match each unit to its physical quantity.",
+      "right": "$\\text{kg m}^{-3}$ is the unit of density (mass divided by volume). Density has size only and no direction, so it is a scalar quantity.",
+      "wrong": {
+        "B": "$\\text{m s}^{-2}$ is the unit of acceleration. Acceleration has both size and direction, so it is a vector.",
+        "C": "$\\text{N C}^{-1}$ is the unit of electric field strength (force per unit charge). It acts in a direction, so it is a vector.",
+        "D": "$\\text{N s}$ is the unit of impulse or momentum. Both have a direction, so it is a vector."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Fundamental particles (quarks and leptons) have no smaller parts. Hadrons (baryons and mesons) are made of quarks.",
+      "right": "Leptons are fundamental particles with no internal structure. Mesons are made of a quark and an antiquark, so they are non-fundamental.",
+      "wrong": {
+        "A": "An alpha particle is made of two protons and two neutrons, which are each made of quarks, so it is not fundamental.",
+        "C": "A proton is made of three quarks (non-fundamental), whereas an electron is a lepton (fundamental). Both columns are wrong.",
+        "D": "Quarks are fundamental, which fits the first column, but muons are leptons, so muons are also fundamental, not non-fundamental."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Alpha decay emits a $^4_2\\text{He}$ nucleus, so nucleon number drops by 4 and proton number drops by 2. Neutrons = nucleon number minus proton number.",
+      "right": "Proton number falls from $86$ to $86 - 2 = 84$. Nucleon number falls from $222$ to $222 - 4 = 218$. The neutron number is $218 - 84 = 134$.",
+      "wrong": {
+        "B": "$82$ protons comes from subtracting $4$ instead of $2$ from $86$, and $136$ neutrons is $218 - 82$, forgetting that $2$ neutrons leave in the alpha particle.",
+        "C": "$218$ is the new nucleon number (protons plus neutrons), not the neutron number. Subtract $84$ protons to get $134$ neutrons.",
+        "D": "$220$ neutrons subtracts $2$ from $222$ instead of taking $A - Z$, and $82$ protons subtracts $4$ instead of $2$ from $86$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Magnetic force is $F = Bqv\\sin\\theta$, where $\\theta$ is the angle between $B$ and $v$. Use Fleming's left-hand rule for direction.",
+      "right": "Because $v$ is horizontal and $B$ is $24^\\circ$ from vertical, the angle between $B$ and $v$ is $90^\\circ - 24^\\circ = 66^\\circ$, giving $v = \\frac{F}{B \\times e \\times \\sin 66^\\circ}$. Fleming's left-hand rule (first finger down-right along $B$, thumb into page for $F$) gives conventional current from X to Y, so the negative electron moves from Y to X.",
+      "wrong": {
+        "A": "Uses $24^\\circ$ (the angle to the vertical, not to $v$) and assumes the electron moves in the same direction as conventional current.",
+        "B": "Direction is right, but it uses $24^\\circ$ (angle to the vertical) instead of $90^\\circ - 24^\\circ = 66^\\circ$ (angle between $B$ and horizontal $v$).",
+        "C": "Magnitude is right, but conventional current goes from X to Y. Because an electron is negatively charged, it travels the opposite way, from Y to X."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Kinetic energy and momentum are linked by $E_k = \\frac{p^2}{2m}$, so $p = \\sqrt{2mE_k}$.",
+      "right": "Rearranging $E_k = \\frac{p^2}{2m}$ gives $p = \\sqrt{2mE_k}$. With electron mass $m = 9.11 \\times 10^{-31}\\text{ kg}$ and $E_k = 3.5 \\times 10^{-28}\\text{ J}$, this is $\\sqrt{2 \\times 9.11 \\times 10^{-31} \\times 3.5 \\times 10^{-28}}$.",
+      "wrong": {
+        "A": "This works out $\\frac{E_k^2}{2m}$ instead of $\\sqrt{2mE_k}$, swapping $p$ and $E_k$ in the formula $E_k = \\frac{p^2}{2m}$.",
+        "B": "This puts $m$ in place of $p$ and $E_k$ in place of $m$ inside $\\frac{p^2}{2m}$, instead of rearranging for $p = \\sqrt{2mE_k}$.",
+        "C": "This uses $1.6 \\times 10^{-19}$ (the magnitude of the electron charge in $\\text{C}$) instead of the electron mass $9.11 \\times 10^{-31}\\text{ kg}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Linear momentum is conserved when no external resultant force acts. In an inelastic collision, kinetic energy is not conserved.",
+      "right": "Frictional forces are negligible, so there is no external horizontal force and total momentum is conserved. The collision is stated to be inelastic, which means total kinetic energy is not conserved.",
+      "wrong": {
+        "A": "Total kinetic energy is only conserved in an elastic collision. Here the collision is inelastic and the trolleys stick together.",
+        "C": "This swaps the two answers: with no friction, total momentum is conserved, whereas an inelastic collision loses kinetic energy.",
+        "D": "Kinetic energy is not conserved in an inelastic collision, but momentum is still conserved because frictional forces are negligible."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "In a cyclotron, an alternating electric field accelerates particles in the gap between the dees; inside the dees, a magnetic field bends them in circles.",
+      "right": "The hollow metal dees shield their inside from electric fields, so there is no electric field inside the dees. Acceleration only happens across the gap between them, so this statement is not correct.",
+      "wrong": {
+        "A": "This statement is true: the magnetic field acts perpendicular to the plane of the dees, so it is always at right angles to the particle velocity.",
+        "B": "This statement is true: inside each dee, the perpendicular magnetic field provides a centripetal force that keeps particles on circular paths.",
+        "C": "This statement is true: an alternating potential difference across the gap creates an electric field that accelerates the particles between the dees."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Alpha-particle scattering showed most of the atom is empty space, with most mass and positive charge in a tiny nucleus.",
+      "right": "A tiny fraction of alpha particles deflected through large angles, even straight back, showing they hit a very small region containing most of the atom's mass.",
+      "wrong": {
+        "A": "Only the positive charge is in the nucleus. If both positive and negative charges were in the same tiny spot, it would be neutral and could not repel alpha particles.",
+        "C": "Alpha scattering gave no evidence about quantised electron energy levels; that came later from atomic line spectra.",
+        "D": "Alpha scattering revealed the nucleus, before protons and neutrons had been identified as the particles inside it."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Total energy available equals rest mass-energy of the created pair: $2E = 2mc^2$, so $m = \\frac{E}{c^2}$. Convert $\\text{GeV}$ to $\\text{J}$.",
+      "right": "Total energy is $2 \\times 450\\text{ GeV}$, shared equally between the particle and antiparticle, so each has maximum energy $450\\text{ GeV}$. Converting to joules gives $450 \\times 10^9 \\times 1.6 \\times 10^{-19}\\text{ J}$, and dividing by $c^2 = (3.00 \\times 10^8)^2$ gives $m$.",
+      "wrong": {
+        "A": "Uses $10^6$ ($\\text{MeV}$) instead of $10^9$ ($\\text{GeV}$) and divides by $2$ as if only one colliding particle's energy is shared between both new particles.",
+        "B": "Uses $10^6$ ($\\text{MeV}$) instead of $10^9$ ($\\text{GeV}$). Giga ($\\text{G}$) means $10^9$.",
+        "D": "Uses the total energy $2 \\times 450\\text{ GeV}$ to find the mass of just one particle, forgetting that the energy creates two particles (a pair)."
+      },
+      "checked": "machine"
+    }
+  }
+}

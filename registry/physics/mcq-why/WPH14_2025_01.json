@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2025_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "A full circle is $360^\\circ$ or $2\\pi$ radians, so multiply degrees by $2\\pi / 360$ to get radians.",
+      "right": "Divide $40^\\circ$ by $360^\\circ$ to find the fraction of a full circle, then multiply by $2\\pi$ radians: $\\frac{40 \\times 2\\pi}{360}$.",
+      "wrong": {
+        "B": "This is the reciprocal of the correct conversion, giving $1 / \\theta$ instead of $\\theta$ in radians.",
+        "C": "This mixes $\\pi\\text{ rad} = 180^\\circ$ with $360^\\circ$, giving half of $40^\\circ$ in radians.",
+        "D": "This both inverts the fraction and mixes $\\pi$ with $360^\\circ$ instead of $2\\pi$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "A meson is a hadron made of one quark and one antiquark.",
+      "right": "A pion is made of a quark and an antiquark, so it is a meson.",
+      "wrong": {
+        "A": "A photon is a quantum of electromagnetic radiation (an exchange boson), not a meson made of quarks.",
+        "C": "A positron is an antilepton (the antiparticle of the electron), not a meson.",
+        "D": "A proton is a baryon made of three quarks, not a quark–antiquark meson."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Coulomb's law gives the electrostatic force between two point charges: $F = k Q_1 Q_2 / r^2$.",
+      "right": "Both particles have charge $Q = 8.0 \\times 10^{-6}\\text{ C}$ and separation $r = 0.020\\text{ m}$. Putting these into $F = \\frac{kQ^2}{r^2}$ gives $\\frac{8.99 \\times 10^9 \\times (8.0 \\times 10^{-6})^2}{0.020^2}$.",
+      "wrong": {
+        "A": "This forgets to square both the charge $Q$ and the distance $r$.",
+        "C": "This forgets to square the distance $r = 0.020\\text{ m}$ in the denominator.",
+        "D": "This forgets to square the charge $8.0 \\times 10^{-6}\\text{ C}$, giving electric field strength instead of force."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "A particle and its antiparticle have the same mass, but opposite electric charge and opposite lepton (or baryon) number.",
+      "right": "An electron and a positron have the exact same mass ($9.11 \\times 10^{-31}\\text{ kg}$), while their electron lepton numbers are opposite ($+1$ for the electron, $-1$ for the positron).",
+      "wrong": {
+        "A": "They have opposite lepton numbers ($+1$ and $-1$), not the same, and both have baryon number 0.",
+        "B": "They do have different charges, but their lepton numbers are also opposite ($+1$ vs $-1$), not the same.",
+        "C": "They have the same mass, but neither is a baryon, so both have baryon number 0."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Large-angle deflections ($\\text{up to } 180^\\circ$) happen when positive alpha particles experience strong electrostatic repulsion from a tiny, concentrated positive nucleus.",
+      "right": "When a positively charged alpha particle approaches very close to the concentrated positive charge of a gold nucleus, a strong electrostatic repulsive force deflects it through a large angle, up to $180^\\circ$.",
+      "wrong": {
+        "B": "The atom being mostly empty space explains why most alpha particles go straight through, not why some bounce back at $180^\\circ$.",
+        "C": "If charge were spread evenly across the atom, the electric field would be far too weak to turn an alpha particle back by $180^\\circ$.",
+        "D": "Using a very thin foil makes single collisions much more likely, rather than causing $180^\\circ$ reflections."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Induced e.m.f. in coil Q increases when its flux linkage $N\\Phi$ is larger: $\\mathcal{E} = \\Delta(N\\Phi) / \\Delta t$.",
+      "right": "Having more turns in coil Q increases $N$, and moving coils P and Q closer together increases the magnetic flux $\\Phi$ passing through coil Q. Both changes increase the induced e.m.f.",
+      "wrong": {
+        "A": "Fewer turns in coil Q reduces flux linkage $N\\Phi$ and lowers the induced e.m.f.",
+        "B": "Fewer turns in coil Q and a larger separation both reduce flux linkage and make the induced e.m.f. smaller.",
+        "D": "Moving the coils further apart reduces the magnetic flux $\\Phi$ reaching coil Q, reducing the induced e.m.f."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "In pair production, a photon creates two particles (particle + antiparticle), so minimum photon energy is $E = 2mc^2$.",
+      "right": "An electron and a positron each have mass $9.11 \\times 10^{-31}\\text{ kg}$. Creating both requires mass-energy $2mc^2 = 2 \\times 9.11 \\times 10^{-31} \\times (3 \\times 10^8)^2$ J.",
+      "wrong": {
+        "A": "This gives the rest energy of a single electron only, forgetting the positron created alongside it.",
+        "B": "This uses the mass of a single proton ($1.67 \\times 10^{-27}\\text{ kg}$) instead of an electron–positron pair.",
+        "C": "This uses the mass of a proton–antiproton pair ($2 \\times 1.67 \\times 10^{-27}\\text{ kg}$) rather than an electron–positron pair."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Any object moving along a curved path must have a centripetal force acting towards the centre of curvature.",
+      "right": "The bubble-chamber track curves into a circular arc, which means a centripetal force (provided by the magnetic field) is acting on the particle.",
+      "wrong": {
+        "A": "We are not given the magnetic field direction or which way the particle travels along the curve, so we cannot tell its charge sign.",
+        "B": "With no arrows and no visible change in curvature radius, we cannot tell if the particle moved from X to Y or from Y to X.",
+        "C": "The curve shows constant radius (not a widening spiral), and particles in a bubble chamber lose energy rather than gaining speed."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Electric potential $V$ at distance $r$ is the work done per unit positive charge moving from infinity to $r$, which equals the area under the $E$–$r$ graph from $r$ to $\\infty$.",
+      "right": "Because $E = -\\text{d}V / \\text{d}r$ and $V = 0$ at infinity, integrating from $0.5\\text{ m}$ to infinity gives the electric potential at $0.5\\text{ m}$ as the area under the $E$–$r$ graph from $0.5\\text{ m}$ to infinity.",
+      "wrong": {
+        "A": "Potential is measured relative to zero at infinity, not at $r = 0$, so you integrate from $0.5\\text{ m}$ to infinity rather than $0$ to $0.5\\text{ m}$.",
+        "C": "The gradient of the $E$–$r$ graph is $\\text{d}E / \\text{d}r$, not electric potential.",
+        "D": "Dividing $E$ by $0.5\\text{ m}$ gives units of $\\text{V m}^{-2}$, whereas potential ($\\text{J C}^{-1} = \\text{V}$) comes from multiplying $E$ by distance (area)."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Energy stored on a capacitor is $W = \\frac{1}{2}CV^2$.",
+      "right": "Because $C_1 = \\frac{1}{2}C_2$ and $V_1 = \\frac{1}{2}V_2$, we get $\\frac{W_1}{W_2} = \\frac{C_1}{C_2}\\left(\\frac{V_1}{V_2}\\right)^2 = \\frac{1}{2} \\times \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{8}$.",
+      "wrong": {
+        "B": "$1 / 4$ forgets to square the potential difference ratio in $W = \\frac{1}{2}CV^2$.",
+        "C": "4 both inverts the ratio ($W_2 / W_1$) and forgets to square $V$.",
+        "D": "8 gives $W_2 / W_1$ instead of $W_1 / W_2$, which is the ratio upside down."
+      },
+      "checked": "machine"
+    }
+  }
+}

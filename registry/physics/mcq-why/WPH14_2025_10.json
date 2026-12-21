@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2025_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Electric field lines show the direction of the force on a positive test charge: radially outwards from a positive charge like a proton.",
+      "right": "A proton has a positive charge, so its electric field lines are straight radial lines with arrows pointing outwards in all directions.",
+      "wrong": {
+        "B": "Radial arrows pointing inwards represent the electric field around a negative charge, not a positive proton.",
+        "C": "Concentric circles show equipotential surfaces around a point charge, not electric field lines.",
+        "D": "Concentric circles represent equipotential surfaces rather than electric field lines."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Conserve both electric charge and baryon number in $p + p \\rightarrow p + n + X$.",
+      "right": "Charge goes from $+1 + 1 = +2$ to $+1 + 0 + Q_X$, so $X$ has charge $+1$. Baryon number goes from $1 + 1 = 2$ to $1 + 1 + B_X$, so $B_X = 0$, meaning $X$ is a positively charged meson (such as $\\pi^+$).",
+      "wrong": {
+        "A": "$X$ needs charge $+1$ and baryon number $0$, so it cannot be negatively charged or a baryon.",
+        "B": "A meson has baryon number $0$ (correct), but charge conservation requires $X$ to be positively charged ($+1$), not negative.",
+        "C": "Total baryon number is already $2$ from $p + n$, so $X$ must have baryon number $0$ and cannot be a baryon."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Kinetic energy is proportional to momentum squared: $E_k = p^2 / (2m)$.",
+      "right": "Halving the momentum multiplies $p^2$ by $(1/2)^2 = 1/4$. Since mass is unchanged, the kinetic energy becomes $E / 4$.",
+      "wrong": {
+        "A": "$E / 2$ forgets to square the factor of $1/2$ in $E_k = p^2 / (2m)$.",
+        "C": "$E / 8$ divides by 8 instead of $2^2 = 4$.",
+        "D": "$E / 16$ divides by $4^2 = 16$ instead of $2^2 = 4$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "A scalar has magnitude only, whereas a vector has both magnitude and direction.",
+      "right": "Capacitance is charge stored per unit potential difference ($C = Q / V$). Neither charge nor potential difference has a direction, so capacitance is a scalar.",
+      "wrong": {
+        "B": "Centripetal acceleration always points towards the centre of the circle, so it is a vector.",
+        "C": "Impulse equals force × time (or change in momentum) and has a direction, so it is a vector.",
+        "D": "Momentum is mass × velocity and points in the direction of motion, so it is a vector."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "At relativistic speeds, time dilation increases a muon's observed lifetime and lowers its rate of decay.",
+      "right": "Because time runs slower for a fast-moving muon as seen from the lab, its average lifetime increases. Surviving longer means fewer decays happen each second, so the rate of decay decreases.",
+      "wrong": {
+        "A": "Time dilation stretches the observed lifetime of fast muons, so lifetime increases rather than decreases.",
+        "B": "Both columns are reversed: lifetime increases due to time dilation, which makes the decay rate decrease.",
+        "D": "If lifetime increases, muons take longer to decay, so the rate of decay must decrease, not increase."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Induced e.m.f. depends on the rate of change of flux linkage: $\\mathcal{E} = \\Delta(N\\Phi) / \\Delta t$.",
+      "right": "Increasing the frequency of the a.c. supply makes the magnetic flux in coil K change faster (smaller $\\Delta t$ per cycle), which increases the induced e.m.f.",
+      "wrong": {
+        "A": "Increasing the distance between the coils reduces the magnetic flux passing through coil K, making the induced e.m.f. smaller.",
+        "C": "Decreasing the number of turns $N$ in coil K reduces its flux linkage $N\\Phi$, making the induced e.m.f. smaller.",
+        "D": "Decreasing the supply p.d. lowers the current in circuit J and weakens the changing magnetic field, reducing the induced e.m.f."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "In positron ($\\beta^+$) decay, a proton turns into a neutron: proton number drops by 1 and nucleon number stays the same.",
+      "right": "Emitting a positron ($^0_{+1}e$) removes $+1$ charge without changing total nucleons. So proton number goes from 6 to 5 and nucleon number stays at 11.",
+      "wrong": {
+        "B": "Nucleon number stays at 11 (not 12), because a proton turns into a neutron.",
+        "C": "Emitting a positive positron lowers the proton number by 1 (to 5), rather than raising it to 7 (which happens in $\\beta^-$ decay).",
+        "D": "Neither number increases here: proton number drops to 5 and nucleon number remains 11."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Cyclotron frequency is $f = BQ / (2\\pi m)$, which is independent of particle speed.",
+      "right": "From $r = mv / (BQ)$ and $v = 2\\pi r f$, the speed $v$ cancels out to give $f = BQ / (2\\pi m)$. So the required frequency does not depend on the particle's velocity.",
+      "wrong": {
+        "A": "This statement is true: $f = BQ / (2\\pi m)$ does depend on charge $Q$. The question asks for the incorrect statement.",
+        "B": "This statement is true: $f = BQ / (2\\pi m)$ does depend on mass $m$.",
+        "C": "This statement is true: $f = BQ / (2\\pi m)$ does depend on magnetic flux density $B$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Force equals rate of change of momentum ($F = \\Delta p / \\Delta t$). By Newton's third law, the force on the ground is opposite to the force on the ball.",
+      "right": "Taking upwards as positive, the ball's velocity changes from $-v$ to $+v/2$, so $\\Delta p = m(v/2 - (-v)) = 3mv/2$ upwards. The ground pushes up on the ball, so the ball pushes down on the ground with $F = \\frac{3mv}{2\\Delta t}$ downwards.",
+      "wrong": {
+        "A": "Using $v - v/2 = v/2$ subtracts the speeds instead of accounting for the reversal of direction.",
+        "B": "This uses the wrong speed change ($v/2$ instead of $3v/2$) and gives the upward direction of the force on the ball rather than on the ground.",
+        "D": "The magnitude $\\frac{3mv}{2\\Delta t}$ is right, but upwards is the force on the ball; by Newton's third law the force on the ground is downwards."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Change in velocity is $\\Delta v = v_Q - v_P = v_Q + (-v_P)$, drawn head-to-tail.",
+      "right": "Reversing $v_P$ gives $-v_P$ pointing left. Placing $-v_P$ head-to-tail after $v_Q$ gives the resultant $\\Delta v = v_Q + (-v_P)$ pointing down and left (towards the centre of the circle).",
+      "wrong": {
+        "A": "Here $v_Q$ and $\\Delta v$ add head-to-tail to give $v_P$, which means $\\Delta v = v_P - v_Q$ (the wrong direction).",
+        "B": "This negates $v_Q$ instead of $v_P$, placing $-v_Q$ head-to-tail with $v_P$ rather than showing $\\Delta v = v_Q + (-v_P)$ directly.",
+        "C": "Here $\\Delta v$ and $v_Q$ add head-to-tail to give $v_P$, giving $\\Delta v = v_P - v_Q$ pointing away from the circle's centre."
+      },
+      "checked": "machine"
+    }
+  }
+}

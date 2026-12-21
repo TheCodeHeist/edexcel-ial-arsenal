@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2025_10_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Neutron number = nucleon number (top) − proton number (bottom).",
+      "right": "For $^{197}_{79}\\text{Au}$, the nucleon number is 197 and the proton number is 79. Subtracting gives $197 - 79 = 118$ neutrons.",
+      "wrong": {
+        "B": "197 is the nucleon number (total protons plus neutrons), not the number of neutrons alone.",
+        "C": "79 is the proton number (atomic number), not the number of neutrons.",
+        "D": "276 adds $197 + 79$ instead of subtracting the proton number from the nucleon number."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Angular velocity is angle turned per second in radians: $\\omega = \\theta / t$, where 1 revolution $= 2\\pi$ rad.",
+      "right": "7.5 revolutions is an angle of $7.5 \\times 2\\pi$ radians. Dividing by 9.0 s gives $\\omega = \\frac{7.5 \\times 2\\pi}{9.0} = 5.2\\text{ rad s}^{-1}$.",
+      "wrong": {
+        "A": "$7.5 / 9.0 = 0.83$ is the frequency in revolutions per second, forgetting to multiply by $2\\pi$ to convert to radians.",
+        "C": "68 multiplies $7.5 \\times 9.0$ instead of dividing by time, and leaves out $2\\pi$.",
+        "D": "420 multiplies $7.5 \\times 2\\pi \\times 9.0$ instead of dividing by 9.0 s."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Only charged particles leave tracks in a detector; neutral particles leave no track.",
+      "right": "There is no track leading into the decay point X, so the incoming pion must be neutral (uncharged). Y and Z curve in opposite directions because they have opposite charges.",
+      "wrong": {
+        "A": "Momentum is conserved; the unseen neutral pion carried upward momentum into X, which continues in the forward-curving tracks Y and Z.",
+        "C": "Track curvature depends on $p / (BQ)$. Without knowing the particles' momenta or charge magnitudes, we cannot tell if their masses differ.",
+        "D": "We are not told which way the magnetic field points (into or out of the page), so we cannot tell which curve is positive or negative."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "At speeds close to the speed of light $c$, a particle's relativistic mass rises well above its rest mass.",
+      "right": "A positron has rest mass $9.11 \\times 10^{-31}\\text{ kg}$, so a measured mass of $3.8 \\times 10^{-29}\\text{ kg}$ is over 40 times larger. This means it is travelling close to the speed of light.",
+      "wrong": {
+        "A": "At non-relativistic speeds, the positron's mass would stay very close to its rest mass of $9.11 \\times 10^{-31}\\text{ kg}$.",
+        "B": "Circular motion changes direction, not mass; relativistic mass increase depends on speed approaching $c$, not path shape.",
+        "C": "A positron gaining kinetic energy in an accelerator remains a positron; only its speed and relativistic mass increase."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "From $F = BIl$ for a perpendicular wire, $B = F / (Il)$, so $1\\text{ T} = 1\\text{ N A}^{-1}\\text{ m}^{-1}$.",
+      "right": "Rearranging $F = BIl$ gives $B = \\frac{F}{Il}$. With force in N, current in A and length in m, the unit of $B$ is N A⁻¹ m⁻¹.",
+      "wrong": {
+        "A": "N A m multiplies $F$, $I$ and $l$ together instead of dividing $F$ by $Il$.",
+        "B": "N A m⁻¹ puts current A in the numerator instead of the denominator.",
+        "C": "N A⁻¹ m puts length m in the numerator instead of the denominator."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Energy stored on a capacitor is $W = \\frac{1}{2}CV^2$. With equal energy, $C_1 V_1^2 = C_2 V_2^2$.",
+      "right": "Setting $\\frac{1}{2}C_1 V_1^2 = \\frac{1}{2}C_2 V_2^2$ gives $\\left(\\frac{V_1}{V_2}\\right)^2 = \\frac{C_2}{C_1} = \\frac{10}{1000} = 1 \\times 10^{-2}$.",
+      "wrong": {
+        "A": "$1 \\times 10^{-4}$ squares $C_2 / C_1$, forgetting that $(V_1 / V_2)^2$ is already equal to $C_2 / C_1$.",
+        "C": "$1 \\times 10^{2}$ inverts the ratio to $C_1 / C_2 = 1000 / 10$, giving $(V_2 / V_1)^2$ instead of $(V_1 / V_2)^2$.",
+        "D": "$1 \\times 10^{4}$ both inverts the capacitance ratio and squares it."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "To create new particles of greater total rest mass, the colliding particles must supply kinetic energy via $\\Delta E = c^2 \\Delta m$.",
+      "right": "Charge ($+2$) and baryon number ($+2$) are both conserved, and lepton number stays 0. Because a new pion is created, the colliding protons need very high kinetic energy to supply the extra mass-energy.",
+      "wrong": {
+        "A": "The incoming kinetic energy is converted into the rest mass of the new pion, so the products do not need very high kinetic energy.",
+        "B": "Total charge is $+1 + 1 = +2$ before and $+1 + 0 + 1 = +2$ after, so charge is conserved.",
+        "D": "Total number of particles does not have to be conserved in particle interactions; charge, baryon number and lepton number do."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Kinetic energy and momentum are linked by $E_k = p^2 / (2m)$, so starting from rest gives $\\Delta p = \\sqrt{2mE_k}$.",
+      "right": "Both particles gain the same $E_k$, so $\\Delta p \\propto \\sqrt{m}$. Since an alpha particle has 4 times the mass of a proton, its change in momentum is $\\sqrt{4}\\,\\Delta p = 2\\Delta p$.",
+      "wrong": {
+        "A": "$\\sqrt{2}\\,\\Delta p$ uses a mass factor of 2 instead of 4 for an alpha particle compared with a proton.",
+        "C": "$\\sqrt{8}\\,\\Delta p$ uses a mass factor of 8 instead of 4 (for instance, mistakenly multiplying mass 4 by charge 2).",
+        "D": "$4\\Delta p$ uses the mass ratio 4 directly, forgetting the square root in $\\Delta p = \\sqrt{2mE_k}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "By Faraday's law, the magnitude of induced e.m.f. in a coil is proportional to the gradient of the magnetic flux–time graph ($|\\mathcal{E}| = N\\,\\Delta\\Phi / \\Delta t$).",
+      "right": "The magnetic flux curve already has a positive slope at $t = 0$, and its gradient increases steadily with time. Therefore the induced e.m.f. starts above zero and increases linearly with time.",
+      "wrong": {
+        "A": "This starts at zero e.m.f. at $t = 0$, which would require the flux–time curve to be completely flat at $t = 0$.",
+        "C": "This shows e.m.f. decreasing to zero, whereas the flux–time curve gets steeper so its gradient (and the e.m.f.) increases.",
+        "D": "A constant e.m.f. would come from a straight-line flux–time graph with constant gradient, not an upward-curving one."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Rutherford's alpha-scattering experiment established a tiny, dense, charged nucleus, but not the specific particles inside it.",
+      "right": "Alpha scattering showed that most of the atom's mass and all its positive charge sit in a tiny central nucleus. Identifying protons inside the nucleus came from later experiments, not alpha scattering.",
+      "wrong": {
+        "A": "Alpha particles bouncing backwards showed that most of the atom's mass is concentrated in the nucleus.",
+        "C": "Deflection of positively charged alpha particles showed that the nucleus must be charged.",
+        "D": "Very few alpha particles were deflected, showing that the nucleus is tiny compared with the whole atom."
+      },
+      "checked": "machine"
+    }
+  }
+}

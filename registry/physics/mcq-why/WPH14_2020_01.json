@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2020_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Beta-minus decay of a neutron must conserve charge, baryon number, and lepton number.",
+      "right": "Charge goes from $0$ to $+1 + (-1) + 0 = 0$. Lepton number goes from $0$ to $0 + (+1) + (-1) = 0$ because $\\text{e}^-$ is a lepton and $\\bar{\\nu}_e$ is an antilepton.",
+      "wrong": {
+        "A": "Neither charge nor lepton number is conserved: $\\text{p} + \\text{e}^+$ has charge $+2$ instead of $0$, and $\\text{e}^+ + \\bar{\\nu}_e$ has lepton number $-2$ instead of $0$.",
+        "B": "Lepton number is conserved ($-1 + 1 = 0$), but charge is not: left side has $0$, while $\\text{p} + \\text{e}^+$ has charge $+2$.",
+        "D": "Charge is conserved ($0$), but lepton number is $+2$ ($\\text{e}^-$ and $\\nu_e$ are both leptons) instead of $0$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Electric potential around a point charge is $V = \\frac{Q}{4\\pi\\varepsilon_0 r}$, so $V \\propto \\frac{Q}{r}$.",
+      "right": "Doubling the charge ($2q$) doubles $V$, and making the distance $4$ times larger ($4d$) divides $V$ by $4$. Overall, $V$ changes by $\\frac{2}{4} = \\frac{1}{2}$, giving $\\frac{V}{2}$.",
+      "wrong": {
+        "A": "You get $\\frac{V}{4}$ if you divide by $4$ for $4d$ and forget that the charge doubled to $2q$.",
+        "C": "Potential would stay $V$ only if both charge and distance doubled, not when distance becomes $4d$.",
+        "D": "You get $2V$ if you double for $2q$ and ignore the distance increasing to $4d$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Impulse on the wall is equal and opposite to the change in momentum of the ball: $\\text{impulse} = -\\Delta p_{\\text{ball}}$.",
+      "right": "Taking the ball's initial velocity $+v$ as positive, its final velocity is $-v$. Its momentum changes by $m(-v) - mv = -2mv$. By Newton's third law, the impulse on the wall is opposite: $+2mv$.",
+      "wrong": {
+        "A": "$mv$ is only half the impulse: it misses the factor of $2$ from the ball bouncing back instead of stopping.",
+        "C": "$-mv$ misses the factor of $2$ from bouncing back, and has the sign of the ball's momentum change rather than the wall's.",
+        "D": "$-2mv$ is the impulse acting on the ball (opposite to $+v$). The question asks for the impulse on the wall, which is $+2mv$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Potential is positive and increases towards a positive charge, and electric field lines point from high potential to low potential (away from $+$).",
+      "right": "Since potential rises from $2\\text{ V}$ to $6\\text{ V}$ towards the centre, the point charge must be positive ($+$). Field lines point away from a $+$ charge (and towards lower potential), so arrows point outwards, matching A.",
+      "wrong": {
+        "B": "The central charge is positive, but field lines point outwards from a $+$ charge (down the potential gradient), not inwards.",
+        "C": "The outward arrows are right, but a negative charge would have negative potential becoming more negative near the centre, not $+6\\text{ V}$.",
+        "D": "A negative charge with inward arrows would produce negative potentials getting lower towards the centre, not $+2\\text{ V}$, $+4\\text{ V}$, $+6\\text{ V}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Between parallel plates the electric field is uniform: $E = \\frac{V}{d}$ everywhere, pointing from higher to lower potential.",
+      "right": "The uniform field uses the full plate spacing $d = 0.20\\text{ m}$: $E = \\frac{10\\text{ V}}{0.20\\text{ m}} = 50\\text{ V m}^{-1}$. Field lines go from $+10\\text{ V}$ (top) to $0\\text{ V}$ (bottom), so it points downwards.",
+      "wrong": {
+        "A": "The size $50\\text{ V m}^{-1}$ is right, but electric field points from $+10\\text{ V}$ to $0\\text{ V}$ (downwards), not upwards.",
+        "C": "Two errors: it uses half the spacing ($0.10\\text{ m}$) because X is midway, giving $100\\text{ V m}^{-1}$, and points the wrong way.",
+        "D": "The downward direction is right, but dividing $10\\text{ V}$ by $0.10\\text{ m}$ (half the gap) gives $100\\text{ V m}^{-1}$ instead of using the full $0.20\\text{ m}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Pair production splits the photon energy equally between the particle and antiparticle, and mass is $m = \\frac{E}{c^2}$.",
+      "right": "Half of $18\\text{ MeV}$ goes to each particle: $9\\text{ MeV} = 9 \\times 10^6 \\times 1.6 \\times 10^{-19}\\text{ J}$. Dividing by $c^2 = (3 \\times 10^8)^2$ gives the mass in $\\text{kg}$.",
+      "wrong": {
+        "A": "Two errors: it misses the $10^6$ factor for mega ($\\text{MeV}$), and divides by $c$ instead of $c^2$.",
+        "B": "The energy in joules on top is right, but it divides by $c$ instead of $c^2$ from $E = mc^2$.",
+        "C": "It divides by $c^2$ correctly, but forgets the $10^6$ needed to convert $\\text{MeV}$ to $\\text{eV}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "In $F = BIl\\sin\\theta$, $l\\sin\\theta$ is the length of wire perpendicular to the magnetic field (here the $5.0\\text{ cm}$ width of the poles).",
+      "right": "The field points down from N to S, and the wire's perpendicular component spans the $5.0\\text{ cm}$ ($0.050\\text{ m}$) pole width, so $F = 0.070 \\times 1.5 \\times 0.050$. With $B$ down and current component left, Fleming's left-hand rule gives force out of the page.",
+      "wrong": {
+        "A": "The size $0.070 \\times 1.5 \\times 0.050$ is right, but with $B$ down and current heading left, Fleming's left-hand rule gives out of the page, not into the page.",
+        "B": "Two errors: $0.065\\text{ m}$ is the slanted length rather than the perpendicular width $0.050\\text{ m}$, and the force is out of the page.",
+        "D": "The direction out of the page is right, but it uses the full slanted wire length $0.065\\text{ m}$ without multiplying by $\\sin\\theta$, missing that only $0.050\\text{ m}$ is perpendicular to $B$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "For forces on X to balance, the force from Z (at twice the distance, $2d$) must equal the force from Y (at distance $d$), using $F = \\frac{kQ_1Q_2}{r^2}$.",
+      "right": "Since Z is twice as far from X as Y is ($2d$ vs $d$), its $r^2$ is $2^2 = 4$ times larger. To match the pull of $-q$ at Y, the charge at Z must be $4$ times larger (and positive to repel): $4q$.",
+      "wrong": {
+        "A": "$\\frac{q}{4}$ divides by $4$ instead of multiplying by $4$, making the force at distance $2d$ even weaker instead of matching Y.",
+        "B": "$\\frac{q}{2}$ divides by $2$ instead of multiplying by $4$.",
+        "C": "$2q$ forgets to square the factor of $2$ in distance ($r^2$ becomes $4d^2$, not $2d^2$)."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "To add vectors $P + Q$, place them tip-to-tail; the resultant runs from the start of the first to the tip of the second.",
+      "right": "Following $P$ down-right and then $Q$ up-right tip-to-tail takes you from the left corner to the right corner. The resultant arrow must point from the start of $P$ to the end of $Q$ (to the right), matching C.",
+      "wrong": {
+        "A": "Here $P$ and $Q$ meet tip-to-tip instead of tip-to-tail, giving the difference between the two vectors ($Q - P$) rather than $P + Q$.",
+        "B": "Here $P$ and $Q$ meet tip-to-tip instead of tip-to-tail, giving $P - Q$ downwards rather than the sum $P + Q$.",
+        "D": "$P$ and $Q$ are placed tip-to-tail properly, but the resultant arrow points backwards (to the left) instead of from start to finish."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Heating a metal filament gives electrons enough thermal energy to escape its surface; this is thermionic emission.",
+      "right": "Current heats the metal filament, giving electrons enough energy to leave the metal surface. That process is thermionic emission.",
+      "wrong": {
+        "A": "Electron diffraction is the wave-like spreading of electrons passing through a crystal, not how they are released.",
+        "B": "Ionisation knocks electrons off gas atoms by collision or radiation, not out of a heated filament.",
+        "C": "The photoelectric effect releases electrons using light photons, not by heating with a current."
+      },
+      "checked": "machine"
+    }
+  }
+}

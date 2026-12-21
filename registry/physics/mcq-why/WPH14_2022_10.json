@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2022_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "An antiparticle has the exact same mass as its particle, and the opposite electric charge.",
+      "right": "A proton has mass $1.67 \\times 10^{-27}\\text{ kg}$ and charge $+1.6 \\times 10^{-19}\\text{ C}$. So an anti-proton has the same mass $1.67 \\times 10^{-27}\\text{ kg}$ and opposite charge $-1.6 \\times 10^{-19}\\text{ C}$.",
+      "wrong": {
+        "A": "Keeps the positive charge $+1.6 \\times 10^{-19}\\text{ C}$ of a proton instead of reversing the charge sign for an anti-proton.",
+        "C": "Makes mass negative and keeps charge positive. Mass is always positive; antiparticles reverse charge, not mass.",
+        "D": "Makes mass negative as well as charge. Mass is always positive for both particles and antiparticles."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Alpha-particle scattering showed most of the atom is empty space, with most mass and positive charge in a tiny nucleus.",
+      "right": "Almost all alpha particles passed straight through undeflected, showing that the nucleus is very small compared with the overall size of the atom.",
+      "wrong": {
+        "A": "Evenly spread positive and negative charge was the plum pudding model, which alpha-particle scattering disproved.",
+        "B": "Protons and neutrons inside the nucleus were not identified from alpha scattering; the neutron was discovered later in 1932.",
+        "D": "The experiment showed the opposite: atoms are mostly empty space because nearly all alpha particles passed straight through."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Thermionic emission happens when an electric current heats a metal filament so electrons gain enough thermal energy to escape.",
+      "right": "Passing an electric current through the filament heats it, giving electrons enough thermal energy to overcome surface attraction and escape the metal.",
+      "wrong": {
+        "B": "The vacuum lets electrons travel freely once released without hitting air molecules; it is not what causes them to leave the filament.",
+        "C": "Electrons are not knocked out of the filament by bombarding it with high-energy electrons; they escape because the filament is hot.",
+        "D": "A high potential difference accelerates electrons after they leave, rather than releasing them from the filament."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Field lines that bend apart in the middle show like charges (same sign). More lines and a null point shifted away mean a larger charge.",
+      "right": "The field lines diverge between X and Y, so both have the same sign (negative like X, $-Q$). The null point is closer to X and Y has more field lines, so Y has a larger magnitude: $-2Q$.",
+      "wrong": {
+        "A": "Two equal charges ($-Q$ and $-Q$) would give a symmetrical pattern with the null point midway between them, whereas here it is closer to X and Y has denser lines.",
+        "C": "Opposite charges ($-Q$ and $+Q$) would have field lines connecting across from Y to X instead of bending apart in the middle.",
+        "D": "Opposite charges ($-Q$ and $+2Q$) would have field lines curving across from Y to X instead of diverging away from each other."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Energy stored in a capacitor is the area under the $Q\\text{–}V$ graph: $W = \\frac{1}{2}QV$. Convert nanocoulombs ($\\text{nC}$) to coulombs ($\\times 10^{-9}$).",
+      "right": "At $V = 12\\text{ V}$, $Q = 550\\text{ nC} = 550 \\times 10^{-9}\\text{ C}$. The area of the triangle under the $Q\\text{–}V$ line is $W = \\frac{1}{2}QV = \\frac{550 \\times 10^{-9} \\times 12}{2}\\text{ J}$.",
+      "wrong": {
+        "A": "Calculates $\\frac{Q}{V}$, which gives the capacitance in $\\text{nF}$, not the energy stored in joules.",
+        "B": "Calculates $\\frac{V}{Q}$ (in $\\text{F}^{-1}$), which is the reciprocal of capacitance rather than energy stored.",
+        "C": "Uses $\\frac{1}{2}QV$ properly, but forgets to convert $550\\text{ nC}$ to coulombs by multiplying by $10^{-9}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "From $F = BIl$, $B = \\frac{F}{Il}$, so $1\\text{ T} = \\text{N A}^{-1}\\text{ m}^{-1}$. Replace the newton ($\\text{N}$) with its base units $\\text{kg m s}^{-2}$.",
+      "right": "Using $B = \\frac{F}{Il}$ gives units $\\frac{\\text{N}}{\\text{A m}} = \\frac{\\text{kg m s}^{-2}}{\\text{A m}} = \\text{kg A}^{-1}\\text{ s}^{-2}$, using only SI base units.",
+      "wrong": {
+        "A": "$\\text{N A}^{-1}\\text{ m}^{-1}$ equals the tesla, but the newton ($\\text{N}$) is a derived unit, not an SI base unit.",
+        "B": "Neither newton ($\\text{N}$) nor coulomb ($\\text{C}$) is an SI base unit, and the expression does not match $B = \\frac{F}{Il}$.",
+        "D": "$\\text{kg C}^{-1}\\text{ s}^{-1}$ equals $\\text{kg A}^{-1}\\text{ s}^{-2}$, but the coulomb ($\\text{C}$) is a derived unit ($\\text{A s}$), not an SI base unit."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "A baryon consists of three quarks (not two). Add quark charges ($u = +\\frac{2}{3}e$, $d = -\\frac{1}{3}e$) to get $+2e$.",
+      "right": "$uuu$ contains three quarks (so it is a baryon) and has total charge $\\frac{2}{3}e + \\frac{2}{3}e + \\frac{2}{3}e = +2e$.",
+      "wrong": {
+        "A": "$ddd$ is a baryon (three quarks), but its total charge is $-\\frac{1}{3}e - \\frac{1}{3}e - \\frac{1}{3}e = -1e$, not $+2e$.",
+        "B": "$u\\bar{d}$ is a quark–antiquark pair, which is a meson (charge $+1e$), not a baryon.",
+        "C": "$u\\bar{u}$ is a quark–antiquark pair, which is a neutral meson (charge $0$), not a baryon."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "In a linac, the alternating p.d. has a constant frequency, so drift tubes lengthen as particles speed up to keep transit time in each tube the same.",
+      "right": "Because particles speed up across each gap, making each drift tube longer keeps the time spent in every tube constant, allowing the alternating p.d. to stay at a constant frequency.",
+      "wrong": {
+        "B": "Particles are shielded inside the tubes and gain no energy there; they gain energy only across the gaps between tubes.",
+        "C": "The potential difference between successive tubes stays at the same amplitude; it does not increase from gap to gap.",
+        "D": "The drift tubes get longer specifically so that the time spent in each tube stays the same, not so that it increases."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Kinetic energy is $E = \\frac{p^2}{2m}$, so mass is $m = \\frac{p^2}{2E} \\propto \\frac{p^2}{E}$.",
+      "right": "Doubling $p$ multiplies $p^2$ by $4$, and kinetic energy $E$ is also multiplied by $4$. So the new mass is $\\frac{(2p)^2}{2(4E)} = \\frac{4p^2}{8E} = m$.",
+      "wrong": {
+        "A": "Gives $\\frac{1}{2}m$, forgetting to square the factor of $2$ in momentum ($\\frac{2}{4}m = \\frac{1}{2}m$).",
+        "C": "Gives $2m$, mishandling the squaring of $2p$ or the factor of $4$ in $4E$.",
+        "D": "Gives $4m$, squaring $2p$ to get $4$ while forgetting to divide by $4$ for the kinetic energy $4E$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "By Faraday's law, induced e.m.f. depends on the rate of change of magnetic flux linkage. An alternating e.m.f. requires a reversing magnetic field.",
+      "right": "An alternating current in coil L produces an alternating magnetic field that continually changes and reverses direction through coil M, inducing an alternating e.m.f. across M.",
+      "wrong": {
+        "B": "A constant current creates a steady magnetic field with zero rate of change of flux linkage, so no e.m.f. is induced in coil M.",
+        "C": "A steadily decreasing current changes flux in one direction only, inducing an e.m.f. of constant polarity rather than an alternating e.m.f.",
+        "D": "A steadily increasing current changes flux in one direction only, inducing an e.m.f. of constant polarity rather than an alternating e.m.f."
+      },
+      "checked": "machine"
+    }
+  }
+}

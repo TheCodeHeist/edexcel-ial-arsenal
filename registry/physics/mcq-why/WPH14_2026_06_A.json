@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Thermionic emission is the release of electrons from a metal surface when it is heated.",
+      "right": "Heating gives electrons in the hot electrode enough energy to escape from the surface. This process is called thermionic emission.",
+      "wrong": {
+        "A": "Boiling happens throughout a liquid when it turns into a gas at its boiling point, not when electrons leave a hot metal.",
+        "B": "Evaporation is when molecules escape from the surface of a liquid into a gas, not when electrons escape from a metal.",
+        "C": "Ionisation is when an atom or molecule gains or loses an electron to form an ion, not thermal release from a metal surface."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Fundamental particles have no smaller parts inside them. Leptons and quarks are fundamental, whereas hadrons are made of quarks.",
+      "right": "A pion is a meson, made of a quark and an antiquark. Because it is made of smaller particles, it is not fundamental.",
+      "wrong": {
+        "A": "An electron is a lepton, so it is a fundamental particle with no known internal structure.",
+        "B": "A neutrino is a lepton, so it is a fundamental particle.",
+        "D": "Quarks are fundamental particles that combine to make hadrons like protons and pions."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "An antiparticle is made of the antiquarks of the original particle.",
+      "right": "A proton has quark combination $uud$. Replacing each quark with its antiquark gives $\\bar{u}\\bar{u}\\bar{d}$ for an antiproton.",
+      "wrong": {
+        "A": "$uud$ is the quark combination of a proton, not an antiproton.",
+        "B": "$udd$ is the quark combination of a neutron.",
+        "D": "$\\bar{u}\\bar{d}\\bar{d}$ is the quark combination of an antineutron, not an antiproton."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Capacitance is charge per unit potential difference: $C = Q / V$.",
+      "right": "Charge is in coulombs (C) and potential difference is in volts (V). From $C = Q / V$, one farad equals 1 C V⁻¹.",
+      "wrong": {
+        "A": "J C⁻¹ is joules per coulomb, which is equivalent to the volt (the unit of potential difference), not the farad.",
+        "B": "J V⁻¹ is joules divided by volts. Since energy $W = QV$, dividing by $V$ gives charge in coulombs, not capacitance.",
+        "D": "V C⁻¹ is $V / Q$, which is $1 / C$. That is the inverse of the farad."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "In a magnetic field, $r = p / (BQ)$ and the cyclotron period $T = 2\\pi m / (BQ)$ does not depend on speed.",
+      "right": "Radius $r = mv / (BQ)$ increases as speed $v$ increases. The extra distance around a larger circle cancels the higher speed, so $T = 2\\pi m / (BQ)$ does not change.",
+      "wrong": {
+        "A": "Radius increases: right. But the longer path around a wider circle cancels the higher speed, so the time period stays constant.",
+        "C": "Both are wrong: faster particles move in a wider circle ($r = mv / BQ$), and this extra distance keeps the time period unchanged.",
+        "D": "Time period stays the same: right. However, $r = mv / (BQ)$ shows that higher speed gives a larger radius, not a smaller one."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Every point on a rigid rotating disc has the same angular velocity $\\omega$, while linear speed $v = \\omega r$ increases with radius $r$.",
+      "right": "Y is further from the centre than X, so $r$ is larger at Y. Since $v = \\omega r$, velocity is greater at Y, while angular velocity $\\omega$ is the same everywhere on the disc.",
+      "wrong": {
+        "A": "Velocity is greater at Y, but X and Y turn through the same angle in the same time, so angular velocity is the same at both points.",
+        "C": "This reverses the two quantities. Angular velocity $\\omega$ is the same at X and Y, whereas linear speed $v = \\omega r$ is greater at Y.",
+        "D": "Angular velocity is the same at X and Y, but Y travels a larger circle in the same time, so its linear velocity is greater."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Energy stored on a capacitor equals the area under the $Q$–$V$ graph: $W = \\frac{1}{2}QV$.",
+      "right": "The $Q$–$V$ graph is a straight line from the origin to (1.6 V, $8.0 \\times 10^{-6}$ C). The triangular area underneath is $\\frac{1}{2}QV = \\frac{8 \\times 10^{-6} \\times 1.6}{2}$ J.",
+      "wrong": {
+        "A": "This is $\\frac{1}{2}(Q / V)$, which is half the gradient (half the capacitance), not the area under the graph.",
+        "B": "This is $Q / V$, which is the gradient of the graph (the capacitance $C$), not the energy stored.",
+        "D": "This calculates the rectangle $QV$ instead of the triangle under the line, missing the factor of $\\frac{1}{2}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Electric potential around a point charge varies inversely with distance: $V \\propto 1 / r$.",
+      "right": "S is the midpoint, so its distance from the alpha particle is half the distance to P. Because $V \\propto 1 / r$, halving $r$ doubles $V$ to $2 \\times 4.2 \\times 10^{-4}$ J C⁻¹.",
+      "wrong": {
+        "B": "This uses $1 / r^2$ instead of $1 / r$. Electric field strength follows an inverse-square law, whereas electric potential goes as $1 / r$.",
+        "C": "Multiplying by the distance $6.8 \\times 10^{-6}$ m gives incorrect units (J m C⁻¹) and is not how potential scales with distance.",
+        "D": "This both multiplies by distance and squares the factor of 2, neither of which matches $V \\propto 1 / r$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Electric field strength around a point charge obeys an inverse-square law: $E \\propto 1 / r^2$.",
+      "right": "On the grid, Y is 1 square left and 1 square up from O ($r_Y^2 = 1^2 + 1^2 = 2$). Z is 2 squares right and 2 squares down ($r_Z^2 = 2^2 + 2^2 = 8$). Since $E \\propto 1 / r^2$, $E_Y / E_Z = r_Z^2 / r_Y^2 = 8 / 2 = 4.0$.",
+      "wrong": {
+        "A": "This gives $E_Z / E_Y = 1 / 4 = 0.25$, which is the ratio upside down.",
+        "B": "This equals $r_Y / r_Z = 1 / 2 = 0.50$, which compares distance instead of $1 / r^2$ and also inverts the ratio.",
+        "C": "This equals $r_Z / r_Y = 2.0$, which treats field strength as proportional to $1 / r$ (like potential) instead of $1 / r^2$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "In a magnetic field, circular radius $r = mv / (BQ)$, so diameter $D = 2mv / (BQ) \\propto v / B$.",
+      "right": "Since $D \\propto v / B$, doubling $v$ multiplies $D$ by 2 and reducing $B$ to $B / 4$ multiplies $D$ by 4. So $D_2 = 8D_1$, giving $D_1 / D_2 = 1 / 8$.",
+      "wrong": {
+        "B": "This ignores the change in $B$ (giving $D_2 = 2D_1$ and $D_1 / D_2 = 1 / 2$), or treats $D$ as proportional to $vB$ and then inverts the ratio.",
+        "C": "This treats $D$ as proportional to $vB$ instead of $v / B$, which gives $D_2 = (2 \\times \\frac{1}{4})D_1 = \\frac{1}{2}D_1$ and so $D_1 / D_2 = 2$.",
+        "D": "This gives $D_2 / D_1 = 8$ instead of $D_1 / D_2 = 1 / 8$; the ratio is upside down."
+      },
+      "checked": "machine"
+    }
+  }
+}

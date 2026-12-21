@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2024_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "The seven SI base units include metre, kilogram, second, ampere, kelvin, mole and candela. Derived units are built from these.",
+      "right": "The ampere ($\\text{A}$) is the SI base unit of electric current.",
+      "wrong": {
+        "B": "The coulomb ($\\text{C}$) is a derived unit equal to $\\text{A s}$ (current times time), not a base unit.",
+        "C": "The joule ($\\text{J}$) is a derived unit equal to $\\text{kg m}^2\\text{ s}^{-2}$, not a base unit.",
+        "D": "The tesla ($\\text{T}$) is a derived unit equal to $\\text{kg s}^{-2}\\text{ A}^{-1}$, not a base unit."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Momentum is conserved: $\\vec{p}_P = \\vec{p}_Q + \\vec{p}_R$. Add vectors head-to-tail, then draw the resultant from the first tail to the last head.",
+      "right": "Drawing $\\vec{Q}$ (down-left) followed head-to-tail by $\\vec{R}$ (down-right) gives a resultant $\\vec{P}$ from the tail of $\\vec{Q}$ to the head of $\\vec{R}$, pointing down-right.",
+      "wrong": {
+        "A": "Here $\\vec{Q}$ and $\\vec{R}$ are drawn tail-to-tail and $\\vec{P}$ goes from the tip of $\\vec{Q}$ to the tip of $\\vec{R}$, which shows $\\vec{R} - \\vec{Q}$ instead of $\\vec{Q} + \\vec{R}$.",
+        "B": "Here $\\vec{R}$ and $\\vec{Q}$ are added head-to-tail, but $\\vec{P}$ points back to the start instead of from start to end, giving $-(\\vec{Q} + \\vec{R})$.",
+        "C": "Here $\\vec{Q}$ and $\\vec{R}$ meet head-to-head and $\\vec{P}$ goes from the tail of $\\vec{Q}$ to the tail of $\\vec{R}$, so $\\vec{P} + \\vec{R} = \\vec{Q}$, which shows $\\vec{Q} - \\vec{R}$ instead of $\\vec{Q} + \\vec{R}$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Magnetic field lines go from N to S. Use Fleming's left-hand rule (first finger: field, second finger: current, thumb: force).",
+      "right": "Between the N pole on the left and the S pole on the right, the magnetic field points right. With current into the page, Fleming's left-hand rule gives a force straight down.",
+      "wrong": {
+        "B": "This shows a force to the left, towards the N pole. The magnetic force is always at right angles to both the field and the current.",
+        "C": "An upward force happens if you reverse the field direction (pointing S to N) or the current direction. Field lines always go from N to S.",
+        "D": "This shows a force to the right, towards the S pole, along the magnetic field lines instead of perpendicular to them."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Force on a wire perpendicular to a magnetic field is $F = BIl$, so $I = \\frac{F}{Bl}$.",
+      "right": "The wire is at right angles to the magnetic field, so $F = BIl$. Rearranging gives $I = \\frac{F}{Bl} = \\frac{4.8 \\times 10^{-4}}{0.010 \\times 0.024}$.",
+      "wrong": {
+        "A": "This multiplies $F$, $l$ and $B$ together instead of dividing $F$ by $Bl$.",
+        "B": "This calculates $\\frac{B}{lF}$ instead of $\\frac{F}{Bl}$, putting $B$ on top and $F$ on the bottom.",
+        "D": "This calculates $\\frac{Bl}{F}$, which is $\\frac{1}{I}$ (upside down) instead of $I$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Acceleration means any change in velocity (speed or direction). Electric fields change speed; magnetic fields change direction.",
+      "right": "Electric fields across the gap increase the particles' speed, while magnetic fields inside the dees bend them into circular paths. Both change velocity, so both accelerate the particles.",
+      "wrong": {
+        "B": "Each crossing of the gap increases the particle's speed, so the radius $r = \\frac{p}{BQ}$ grows and the particle spirals outwards rather than keeping a constant radius.",
+        "C": "The alternating electric field reverses while the particles are shielded inside the dees, not when they are crossing the gap.",
+        "D": "The magnetic field in a cyclotron stays constant in strength and direction; only the electric field alternates."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Capacitor discharge follows $V = V_0 e^{-t/(RC)}$, where the time constant is $\\tau = RC$. Take natural logs to solve for $\\tau$.",
+      "right": "Dividing by $V_0$ gives $\\frac{V}{V_0} = e^{-t/\\tau}$. Taking $\\ln$ of both sides gives $\\ln\\left(\\frac{V}{V_0}\\right) = -\\frac{t}{\\tau}$, so $\\tau = \\frac{-t}{\\ln(V/V_0)}$.",
+      "wrong": {
+        "A": "Uses $\\ln(V - V_0)$ instead of $\\ln(V/V_0)$. You must divide both sides by $V_0$ before taking logs, not subtract $V_0$.",
+        "B": "Writes $\\ln V + \\ln V_0$ in the denominator, which equals $\\ln(VV_0)$ rather than $\\ln(V/V_0) = \\ln V - \\ln V_0$.",
+        "C": "Divides $\\ln V$ by $\\ln V_0$ instead of taking $\\ln(V/V_0)$. Remember that $\\ln(V/V_0) = \\ln V - \\ln V_0$, not $\\frac{\\ln V}{\\ln V_0}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Alpha-particle scattering revealed a tiny, massive, positively charged nucleus in mostly empty space, before protons and neutrons were identified.",
+      "right": "Alpha scattering showed a small, dense, positive nucleus, but neutrons were not discovered until Chadwick's experiments in 1932. So this was not a valid conclusion at the time.",
+      "wrong": {
+        "A": "Most alpha particles passed straight through undeflected, so concluding that most of the atom is empty space was valid.",
+        "C": "Some alpha particles were deflected through large angles by electrostatic repulsion, so concluding there is a concentration of charge was valid.",
+        "D": "Head-on alpha particles bounced straight back off the atom, so concluding there is a concentration of mass was valid."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Area under a force–time graph equals impulse ($F\\Delta t$), which equals change in momentum ($\\Delta p$).",
+      "right": "The area under a force–time graph gives impulse ($\\text{force} \\times \\text{time}$), and by Newton's second law impulse equals the change in momentum of the ball.",
+      "wrong": {
+        "A": "Acceleration is force divided by mass, not force multiplied by time.",
+        "B": "Average force is the area under the graph divided by the total collision time, not the area itself.",
+        "D": "Distance travelled is given by the area under a speed–time graph, not a force–time graph."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Radius of a charged particle's path in a magnetic field is $r = \\frac{p}{BQ}$. Smaller momentum $p$ gives a smaller radius $r$.",
+      "right": "If the proton's kinetic energy decreases (e.g. from ionisation or radiation), its momentum $p = \\sqrt{2mE_k}$ decreases. Since $r = \\frac{p}{BQ}$, a smaller $p$ makes the radius $r$ decrease.",
+      "wrong": {
+        "B": "In $r = \\frac{p}{BQ}$, $B$ is in the denominator, so decreasing $B$ would increase the radius, not decrease it.",
+        "C": "Increasing the mass $m$ at the same speed increases momentum $p = mv$, which would increase $r = \\frac{mv}{BQ}$, not decrease it.",
+        "D": "Since $r = \\frac{p}{BQ}$, increasing the momentum $p$ would increase the radius of the path, not decrease it."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Path radius is $r = \\frac{mv}{BQ}$. Compare the mass-to-charge ratio $\\frac{m}{Q}$ of an alpha particle and a proton at the same $v$ and $B$.",
+      "right": "An alpha particle ($^4_2\\text{He}$) has $4$ times the mass of a proton and $2$ times its charge. At the same $v$ and $B$, $r_\\alpha = \\frac{4m v}{B(2Q)} = 2\\frac{mv}{BQ} = 2r$.",
+      "wrong": {
+        "A": "Uses the mass ratio ($4$) without dividing by the charge ratio ($2$). Because an alpha particle has charge $+2e$, the radius is $\\frac{4}{2}r = 2r$.",
+        "C": "Inverts the $\\frac{m}{Q}$ factor to $\\frac{2}{4} = \\frac{1}{2}$, putting charge on top and mass on the bottom instead of $r = \\frac{mv}{BQ}$.",
+        "D": "Divides by $4$ instead of multiplying by $\\frac{4}{2}$, reversing the effect of the alpha particle's larger mass."
+      },
+      "checked": "machine"
+    }
+  }
+}
