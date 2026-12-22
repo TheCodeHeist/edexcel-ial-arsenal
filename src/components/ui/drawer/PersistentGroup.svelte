@@ -311,8 +311,11 @@
     --group-gap: 8px;
     --group-safe: max(var(--group-gap),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
     --group-width: min(34rem,calc(100dvw - 2 * var(--group-safe)));
-    position: fixed; z-index: var(--z-sheet); left:50dvw; translate:-50%;
-    width: var(--group-width); bottom:var(--group-keyboard,0px);
+    position: fixed; z-index: var(--z-sheet); left:50dvw;
+    /* The layout viewport can grow beyond the visible phone after a
+       landscape page overflows. Anchor to the dynamic viewport on both axes. */
+    top:calc(100dvh - var(--group-keyboard,0px)); translate:-50% -100%;
+    width: var(--group-width);
     padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 4px));
     padding-bottom:calc(var(--group-gap) + env(safe-area-inset-bottom,0px));
     pointer-events: none;

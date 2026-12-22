@@ -26,9 +26,12 @@ try {
       if (response.status() >= 400 && response.request().resourceType() === 'script')
         errors.push(`HTTP ${response.status()}: ${response.url()}`);
     });
+    // A landscape lab can overflow the layout viewport without changing the
+    // visible viewport, e.g. a negatively outset header with asymmetric insets.
+    const wideStage = width > height ? '<div aria-hidden="true" style="width:calc(100dvw + 26px)"></div>' : '';
     await page.route(base + '/__persistent-group-test', route => route.fulfill({
       contentType:'text/html',
-      body:'<!doctype html><html lang="en"><title>Persistent groups</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script type="module" src="/scripts/fixtures/persistent-group.ts"></script>',
+      body:`<!doctype html><html lang="en"><title>Persistent groups</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script type="module" src="/scripts/fixtures/persistent-group.ts"></script><body style="margin:0;overflow-x:clip">${wideStage}</body>`,
     }));
     page.setDefaultTimeout(8000);
     const client = await page.context().newCDPSession(page);

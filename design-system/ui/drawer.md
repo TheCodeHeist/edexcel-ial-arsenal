@@ -189,7 +189,7 @@ is resized only at a stop so its final rows remain reachable.
 Tapping the active launcher closes the sheet; another launcher shows its own
 reading position and saved height. The launcher does not move as the single
 rounded surface opens or closes. The group matches the single launcher's 8px
-safe-area gap, and the open corners use the theme's `--r-xl`. The open
+safe-area gap against the visible phone viewport, and the open corners use the theme's `--r-xl`. The open
 surface extends 4px below the launcher without moving the snap top. Reserve
 canvas and bottom scroll clearance in the workspace.
 
