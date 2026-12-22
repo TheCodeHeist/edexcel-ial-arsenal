@@ -14,6 +14,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsPanels from './KineticsPanels.svelte';
   import { Carousel } from '../../components/ui/carousel';
   /* Kc and Kp: write the expression for a homogeneous or heterogeneous equilibrium (spec 13.1, 13.2), work out its
      units, calculate it from experimental data with an initial / change / equilibrium table (13.3), and say what its
@@ -25,7 +26,7 @@
   import { sci, plain } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: KPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: { prefs: KPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -131,7 +132,7 @@
   }
 </script>
 
-<main class="layout kn-k" hidden={off}>
+<main class="layout kn-k" hidden={off} data-app-workspace-manual={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The mixture">
     <div class="stage-head">
       <div class="label-chip"><small>{rx.name} · {rx.T} K</small><span>{eqn}</span></div>
@@ -162,6 +163,13 @@
     </div>
   </section>
 
+  {#if !phoneBeta || off}
+    {@render panelControls()}
+    {@render panelLearn()}
+  {/if}
+</main>
+
+{#snippet panelControls()}
   <aside class="side">
     <section class="panel" aria-label="The expression">
       <div class="ph"><h2>The expression</h2></div>
@@ -195,7 +203,9 @@
       <p class="why pad2">{extent(lit)}{d !== 0 ? ' (With units, compare like with like: the size also depends on the units used.)' : ''}</p>
     </section>
   </aside>
+{/snippet}
 
+{#snippet panelLearn()}
   <section class="panel full" aria-label="Initial, change, equilibrium">
     <div class="ph"><h2>Calculate {prefs.mode} from experimental data</h2>
       <button class="btn" type="button" onclick={() => preset(rx, prefs.mode)}>Reset the data</button></div>
@@ -284,4 +294,8 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+{#if phoneBeta && !off}
+  <KineticsPanels variant="kn-k" controls={panelControls} learn={panelLearn} />
+{/if}
