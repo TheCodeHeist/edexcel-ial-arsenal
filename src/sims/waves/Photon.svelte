@@ -14,6 +14,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Photons: spec 57–63. The photoelectric effect in a vacuum photocell or on a zinc plate on a gold-leaf
      electroscope, the wave and photon models side by side with how they developed, atomic energy levels and line
      spectra from a discharge tube through a grating, and a photon-energy calculator across the EM spectrum. */
@@ -204,11 +205,11 @@
         <div class="ctls">
           <div class="ctl">
             <span class="ctl-l">Metal surface</span>
-            <div class="picker flat" role="group" aria-label="Metal">
+            <Carousel newDesignPhoneLab noun="metals" listClass="picker flat" role="group" aria-label="Metal">
               {#each METALS as m (m.id)}
                 <button type="button" class="fchip" aria-pressed={prefs.metal === m.id} onclick={() => (prefs.metal = m.id)}>{m.name} <span class="phi">{plain(m.phi)} eV</span></button>
               {/each}
-            </div>
+            </Carousel>
           </div>
           <label class="ctl"><span class="ctl-l">Wavelength <b style:color={visible(prefs.nm) ? lambdaCss(prefs.nm) : undefined}>{prefs.nm} nm ({region})</b></span>
             <input class="slider spectrum-slider" type="range" min="150" max="900" step="1" bind:value={prefs.nm} /></label>
@@ -236,11 +237,11 @@
     {:else}
       <section class="panel" aria-label="Energy levels">
         <div class="ph"><h2>Energy levels</h2></div>
-        <div class="picker" role="group" aria-label="Atom">
+        <Carousel newDesignPhoneLab noun="atoms" listClass="picker" role="group" aria-label="Atom">
           {#each ATOMS as a (a.id)}
             <button type="button" class="fchip" aria-pressed={prefs.atom === a.id} onclick={() => (prefs.atom = a.id)}>{a.name}</button>
           {/each}
-        </div>
+        </Carousel>
         <svg class="levels" viewBox="0 0 {LW} {LH}" role="group" aria-label="Energy-level diagram for {at.name}. Click a level to move the electron there.">
           <line class="lv ion" x1="70" x2={LW - 70} y1={LT - 8} y2={LT - 8} />
           <text class="lt" x={LW - 66} y={LT - 8}>0 eV (ionised)</text>

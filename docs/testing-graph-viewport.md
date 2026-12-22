@@ -20,9 +20,10 @@ already installed Chromium instead of the downloaded executable. For an
 existing Playwright installation not on Node's module path, set
 `PLAYWRIGHT_MODULE` to its module directory.
 
-The test opens a fresh 667×375 New Beta Graph 3D stage, enters a point in
-Controls, returns to the Stage, and rotates to 320×680 and back. It checks the
+In both Classic and New Beta, the test opens a fresh 390×844 portrait and
+a 667×375 landscape Graph 3D stage. It enters a point in Controls, returns
+to the Stage, and rotates to 320×680 and back. It checks the
 actual canvas height, stage scrolling, live GeoGebra objects, displayed
 equations, and stored expressions/window. It also checks New Beta phone 2D
-equation entry, the Classic view, and desktop 3D equation entry. This is
+equation entry and desktop 3D equation entry. This is
 Chromium emulation, not an iPhone Safari test.

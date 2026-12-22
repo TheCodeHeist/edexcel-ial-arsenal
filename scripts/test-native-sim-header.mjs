@@ -49,7 +49,14 @@ try {
   await modeButton.press('Enter');
   await modes.waitFor();
   assert.equal(await modes.getAttribute('data-sync-sheet-scrim'),'');
-  assert.equal(await modes.locator('.ui-dialog-box').evaluate(el=>getComputedStyle(el).boxShadow),'none');
+  assert.ok(await modes.locator('.ui-dialog-box').evaluate(el => {
+    const reference = document.createElement('span');
+    reference.style.boxShadow = 'var(--sheet-shadow)';
+    el.append(reference);
+    const expected = getComputedStyle(reference).boxShadow;
+    reference.remove();
+    return getComputedStyle(el).boxShadow === expected;
+  }), 'Modes uses the standard shared sheet shadow');
   assert.equal(await modes.evaluate(el => el.matches(':modal')),true);
   await swipe(next,modes,true);
   assert.ok(await modeButton.evaluate(el => document.activeElement===el));

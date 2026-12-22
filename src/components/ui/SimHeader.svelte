@@ -170,7 +170,7 @@
   </div>
 
   <Drawer.Root bind:open={modeSheet}>
-    <Drawer.Content label={`Switch ${title} mode`} class={betaPhone ? 'sim-beta-native-mode' : undefined}
+    <Drawer.Content label={`Switch ${title} mode`}
       syncSheetScrim={betaPhone} onClosed={() => overlayClosed('modes')}>
       <Drawer.Header title={`${title} · Modes`} />
       <Drawer.Body class="app-mode-grid">
@@ -215,7 +215,3 @@
     </Drawer.Content>
   </Drawer.Root>
 </header>
-
-<style>
-  :global(.ui-dialog[data-kind="drawer"][data-sync-sheet-scrim] .ui-dialog-box.sim-beta-native-mode) { box-shadow:none; }
-</style>

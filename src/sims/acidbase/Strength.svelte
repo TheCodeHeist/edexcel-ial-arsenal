@@ -8,6 +8,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Strong vs Weak Acids/Bases, Ka & Kw(T): 3D dissociation box + live pH calculation (Spec 14.1–14.8). */
   import View3D from './View3D.svelte';
   import type { StrengthLook } from './strength3d';
@@ -56,11 +57,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose an acid, base or water">
+    <Carousel newDesignPhoneLab noun="an acid, base or water" listClass="picker" role="group" aria-label="Choose an acid, base or water">
       {#each SPECIES as s (s.id)}
-        <button type="button" class="chip" class:on={prefs.id === s.id} onclick={() => (prefs.id = s.id)}>{s.name}</button>
+        <button type="button" class="chip" class:on={prefs.id === s.id} aria-pressed={prefs.id === s.id} onclick={() => (prefs.id = s.id)}>{s.name}</button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="spacebox">
       {#if seen}

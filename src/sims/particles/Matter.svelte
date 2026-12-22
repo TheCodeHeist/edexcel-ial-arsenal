@@ -13,6 +13,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Annihilation and pair production (spec: ΔE = c²Δm for the creation and annihilation of matter and antimatter;
      antiparticles; MeV and MeV/c²). Annihilation: a particle meets its antiparticle and both become two photons, back
      to back. Pair production: a γ-ray near a nucleus becomes a particle and its antiparticle, if it has at least 2mc².
@@ -97,11 +98,11 @@
         <Seg label="Process" options={[['annih', 'Annihilation', 'Annihilate'], ['pair', 'Pair production', 'Pair']]} bind:value={prefs.mode} onchange={() => (seq += 1)} />
       </div>
     </div>
-    <div class="picker" role="group" aria-label="Particle and antiparticle">
+    <Carousel newDesignPhoneLab noun="particle pairs" listClass="picker" role="group" aria-label="Particle and antiparticle">
       {#each annih ? ANN : PAIRS as w (w)}
         <button type="button" class="fchip" aria-pressed={who === w} onclick={() => { if (annih) prefs.who = w; else prefs.pwho = w as Exclude<Who, 'n'>; seq += 1; }}>{WHO_SYM[w][0]} {WHO_SYM[w][1]}<small class="mz">{short(2 * REST[w], 4)} MeV</small></button>
       {/each}
-    </div>
+    </Carousel>
     <div class="spacebox">
       {#if seen}
         <View3D load={() => import('./matter3d').then((mod) => mod.MatterScene)} {look} {onscene}

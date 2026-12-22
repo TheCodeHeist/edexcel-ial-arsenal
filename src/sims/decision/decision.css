@@ -210,3 +210,17 @@
 :root[data-surface="phone"] .dec-two .btn{min-height:40px}
 :root[data-surface="phone"] .dec-two input,
 :root[data-surface="phone"] .dec-two textarea{font-size:16px}
+
+/* Centre existing transport and process controls on the working stage. */
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two :is(.stage-head,.sb-btns){justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two .sb-btns{flex-wrap:wrap}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two .sb-btns .sb-quiz{margin-left:0}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two > .stage .seg{display:flex;justify-content:center;flex-wrap:wrap;max-width:100%}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two .sb-quiz input{accent-color:var(--accent)}
+
+/* Keep the Linear stage independent of the mobile Beta sheet and preserve the
+   result/form spacing that was applied under the inline .dec-two layout. */
+.dec-two[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.decision-linear-controls .side{margin:0;padding-bottom:8px;box-shadow:none;border:0;background:transparent}
+/* Avoid iOS Safari zooming the sheet when a coefficient receives focus. */
+.decision-linear-controls .inp.xs[type="number"]{font-size:16px}

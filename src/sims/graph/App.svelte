@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Graph Lab: Edexcel IAL Mathematics 2D & 3D graphing calculator powered by GeoGebra through GraphEngine,
      with inline sliders, P1–FP3 presets, lazy exact feature inspection, exact equation testing, live KaTeX preview,
      and Kernel AI tools. Hash routes: #2d, #3d. */
@@ -227,7 +228,7 @@
         // mount despite the requested perspective. Reapply the user's existing
         // native-tools setting once the real engine and expressions are ready.
         if (seq === mountSeq && target === '3d'
-          && document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) {
+          && document.documentElement.matches('[data-surface="phone"]')) {
           engine.setNativeTools(showNativeTools);
           checkMobilePerspective(seq);
         }
@@ -249,11 +250,11 @@
     if (perspectiveTimer !== null) window.clearTimeout(perspectiveTimer);
     perspectiveTimer = null;
     if (mode !== '3d' || showNativeTools || !engine.ready
-      || !document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) return;
+      || !document.documentElement.matches('[data-surface="phone"]')) return;
     perspectiveTimer = window.setTimeout(() => {
       perspectiveTimer = null;
       if (seq !== mountSeq || mode !== '3d' || showNativeTools || !engine.ready || !stageEl
-        || !document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) return;
+        || !document.documentElement.matches('[data-surface="phone"]')) return;
       const height = stageEl.clientHeight;
       const plotHeight = Math.max(0, ...Array.from(stageEl.querySelectorAll<HTMLCanvasElement>('.EuclidianPanel canvas'),
         (canvas) => canvas.getBoundingClientRect().height));
@@ -886,7 +887,7 @@
         {activePresetTitle}
         <small>{mode === '3d' ? '3D space' : 'Cartesian 2D'}</small>
       </div>
-      <div class="stage-tools">
+      <Carousel newDesignPhoneLab noun="canvas tools" listClass="stage-tools" role="group" aria-label="Graph canvas tools">
         <button type="button" class="btn sm primary" title="Plot a graph from a photo using Kernel AI" onclick={() => photoInputEl?.click()}>{@render twinkle()}Plot from photo</button>
         <input bind:this={photoInputEl} type="file" accept="image/*" hidden onchange={onPickPhoto} />
         <span class="gl-askpair"><button type="button" class="btn sm" title="Explain this graph using Kernel AI" onclick={askKernelExplain}>{@render twinkle()}Explain</button><AskElsewhere sm prompt={async () => askPrompt({ ask: 'Explain the curves, roots, turning points, asymptotes or intersections plotted here, for Edexcel IAL Maths.', page: { name: 'Graph Lab', state: await graphText() } })} /></span>
@@ -895,7 +896,7 @@
         <button type="button" class="btn sm" onclick={resetView}>Reset view</button>
         <button type="button" class="btn sm" onclick={exportPng}>PNG</button>
         <button type="button" class="btn sm" onclick={clearCanvas}>Clear</button>
-      </div>
+      </Carousel>
     </div>
 
     <div class="gl-stage-wrap" class:gl-stage-3d={mode === '3d'}>
@@ -972,12 +973,12 @@
           </div>
         {/if}
 
-        <div class="gl-syms" aria-label="Quick math symbols">
+        <Carousel newDesignPhoneLab noun="math symbols" listClass="gl-syms" role="group" aria-label="Quick math symbols">
           {#each SYMBOLS as sym (sym)}
             <button type="button" class="gl-sym" onclick={() => insertSymbol(sym)}>{sym}</button>
           {/each}
           <button type="button" class="gl-sym more" onclick={() => (guideOpen = true)}>All functions…</button>
-        </div>
+        </Carousel>
 
         {#if activeStore().items.length}
           <ul class="gl-exprs">
@@ -1069,12 +1070,12 @@
 
     {:else if sideTab === 'presets'}
       <div class="gl-body">
-        <div class="gl-ufilter" role="group" aria-label="Filter presets by unit">
+        <Carousel newDesignPhoneLab noun="preset units" listClass="gl-ufilter" role="group" aria-label="Filter presets by unit">
           <button type="button" class="fchip" aria-pressed={unitFilter === 'all'} onclick={() => (unitFilter = 'all')}>All</button>
           {#each GRAPH_UNITS as u (u)}
             <button type="button" class="fchip" aria-pressed={unitFilter === u} onclick={() => (unitFilter = u)}>{u}</button>
           {/each}
-        </div>
+        </Carousel>
 
         <div class="gl-presets">
           {#each filteredPresets as p (p.id)}

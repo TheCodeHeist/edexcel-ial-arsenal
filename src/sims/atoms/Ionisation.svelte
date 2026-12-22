@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Ionisation Energy: 1st IE trends across Periods 1–3 (Be→B & N→O dips) and successive IE log plots (2.6–2.8, 2.15–2.18). */
   import Seg from '../../components/ui/Seg.svelte';
   import { FIRST_IE, SUCCESSIVE_IE, firstJump } from './ie';
@@ -144,18 +145,18 @@
         <button type="button" class="chip" class:on={prefs.selectedZ === 16} onclick={() => (prefs.selectedZ = 16)}>P → S dip</button>
       </div>
     {:else}
-      <div class="picker" role="group" aria-label="Choose an element for successive IEs">
-        <button type="button" class="chip" class:on={prefs.mystery} onclick={() => { prefs.mystery = !prefs.mystery; guess = null; }}>
+      <Carousel newDesignPhoneLab noun="elements" listClass="picker" role="group" aria-label="Choose an element for successive IEs">
+        <button type="button" class="chip" class:on={prefs.mystery} aria-pressed={prefs.mystery} onclick={() => { prefs.mystery = !prefs.mystery; guess = null; }}>
           {prefs.mystery ? 'Mystery mode: ON' : 'Mystery challenge'}
         </button>
         {#if !prefs.mystery}
           {#each SUCCESSIVE_IE as s (s.sym)}
-            <button type="button" class="chip" class:on={prefs.succSym === s.sym} onclick={() => (prefs.succSym = s.sym)}>{s.sym}</button>
+            <button type="button" class="chip" class:on={prefs.succSym === s.sym} aria-pressed={prefs.succSym === s.sym} onclick={() => (prefs.succSym = s.sym)}>{s.sym}</button>
           {/each}
         {:else}
           <button type="button" class="btn" onclick={newMystery}>New mystery element</button>
         {/if}
-      </div>
+      </Carousel>
 
       <div class="plotbox">
         <svg viewBox="0 0 640 310" class="ab-svg" role="img" aria-label="Log10 successive ionisation energies">

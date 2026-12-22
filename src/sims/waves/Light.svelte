@@ -14,6 +14,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Light: refraction, total internal reflection and the critical angle on a 3D optics bench (spec 45–47, 55), how to
      measure the refractive index of a block (48), plane polarisation (49) and intensity I = P/A (44). The ray tracer
      is in light.ts, the 3D in light3d.ts; everything shown here is worked out from the same trace. */
@@ -211,15 +212,15 @@
         <div class="ph"><h2>Set-up</h2></div>
         <div class="ctls">
           <div class="ctl"><span class="ctl-l">Block</span>
-            <div class="picker flat" role="group" aria-label="Block">
+            <Carousel newDesignPhoneLab noun="blocks" listClass="picker flat" role="group" aria-label="Block">
               {#each SHAPES as [id, name] (id)}<button type="button" class="fchip" aria-pressed={prefs.shape === id} onclick={() => (prefs.shape = id)}>{name}</button>{/each}
-            </div>
+            </Carousel>
           </div>
           {#if prefs.shape !== 'tank'}
             <div class="ctl"><span class="ctl-l">{prefs.shape === 'fibre' ? 'Core' : 'Material'}</span>
-              <div class="picker flat" role="group" aria-label="Material">
+              <Carousel newDesignPhoneLab noun="materials" listClass="picker flat" role="group" aria-label="Material">
                 {#each MATERIALS.filter((m) => m.id !== 'water' || prefs.shape !== 'fibre') as m (m.id)}<button type="button" class="fchip" aria-pressed={prefs.mat === m.id} onclick={() => (prefs.mat = m.id)}>{m.name}{m.id !== 'custom' ? ` ${m.n.toFixed(2)}` : ''}</button>{/each}
-              </div>
+              </Carousel>
             </div>
             {#if prefs.mat === 'custom'}
               <label class="ctl"><span class="ctl-l">Refractive index <b>{plain(prefs.nCustom, 3)}</b></span>

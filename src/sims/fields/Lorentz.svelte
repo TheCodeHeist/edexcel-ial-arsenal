@@ -14,6 +14,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Charged Particles: interactive 2D click-to-fire Bubble Chamber & Mass Spectrometer + 3D r = mv/BQ & v = E/B (WPH14). */
   import View3D from './View3D.svelte';
   import BubbleChamber from './BubbleChamber.svelte';
@@ -73,11 +74,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a particle">
+    <Carousel newDesignPhoneLab noun="particles" listClass="picker" role="group" aria-label="Choose a particle">
       {#each Object.values(PARTICLES) as pt (pt.id)}
-        <button type="button" class="chip" class:on={prefs.particle === pt.id} onclick={() => { prefs.particle = pt.id; if (view2d && prefs.mode === 'orbit') chamberCmp?.fire(pt.id); }}>{pt.name} ({pt.sym})</button>
+        <button type="button" class="chip" class:on={prefs.particle === pt.id} aria-pressed={prefs.particle === pt.id} onclick={() => { prefs.particle = pt.id; if (view2d && prefs.mode === 'orbit') chamberCmp?.fire(pt.id); }}>{pt.name} ({pt.sym})</button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="spacebox">
       {#if view2d}

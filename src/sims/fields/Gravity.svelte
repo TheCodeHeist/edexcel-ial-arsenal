@@ -7,6 +7,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Gravitational Fields: 3D potential well & orbital mechanics (WPH15) + Gravity vs Electric synoptic comparison. */
   import View3D from './View3D.svelte';
   import type { GravityLook } from './gravity3d';
@@ -59,11 +60,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a body">
+    <Carousel newDesignPhoneLab noun="bodies" listClass="picker" role="group" aria-label="Choose a body">
       {#each BODIES as b (b.id)}
-        <button type="button" class="chip" class:on={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>
+        <button type="button" class="chip" class:on={prefs.body === b.id} aria-pressed={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="spacebox">
       {#if seen}
