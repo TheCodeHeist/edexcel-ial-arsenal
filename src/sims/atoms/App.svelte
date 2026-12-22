@@ -2,8 +2,9 @@
   /* Atoms & Bonding Lab: Edexcel IAL Chemistry Unit 1 (WCH11) + Intermolecular Forces (Topic 8).
      Tabs with hash routes: #shapes, #orbitals, #ie, #lattices, #imf, #massspec, #practice. */
   import { onMount, tick } from 'svelte';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
-  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import { getLayout } from '../../lib/layoutChoice';
+  import { getSurface } from '../../lib/surface';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -80,7 +81,11 @@
   function setMode(m: Mode) {
     const prev = mode;
     mode = m;
-    if (prev !== m) tick().then(() => fadeIn(views[m]?.firstElementChild as HTMLElement));
+    if (prev !== m) void tick().then(() => {
+      const view = views[m]?.firstElementChild as HTMLElement | undefined;
+      // The fixed Controls drawer has to stay outside the transformed stage.
+      fadeIn(phoneBeta && m !== 'practice' ? view?.querySelector<HTMLElement>('.stage') : view);
+    });
   }
 
   const MODES = TABS.map((t) => t[0]) as readonly Mode[];
@@ -326,14 +331,11 @@
   ]);
 
   onMount(() => {
-    initLayout(); initSurface();
-    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
-    update();
-    const stopLayout = onLayout(update), stopSurface = onSurface(update);
+    const stopPhone = watchNextPhone((active) => { phoneBeta = active; });
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = kernelTools();
-    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopPhone(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
@@ -343,8 +345,8 @@
 
 <div bind:this={views.shapes}><Shapes prefs={shapes} {phoneBeta} hidden={mode !== 'shapes'} bind:stats={stats.shapes} /></div>
 <div bind:this={views.orbitals}><Orbitals prefs={orbitals} {phoneBeta} hidden={mode !== 'orbitals'} bind:stats={stats.orbitals} /></div>
-<div bind:this={views.ie}><Ionisation bind:this={ieRef} prefs={ie} hidden={mode !== 'ie'} bind:stats={stats.ie} /></div>
-<div bind:this={views.lattices}><Lattices prefs={lattices} hidden={mode !== 'lattices'} bind:stats={stats.lattices} /></div>
-<div bind:this={views.imf}><Imf prefs={imf} hidden={mode !== 'imf'} bind:stats={stats.imf} /></div>
-<div bind:this={views.massspec}><MassSpec bind:this={massRef} prefs={mass} hidden={mode !== 'massspec'} bind:stats={stats.massspec} /></div>
+<div bind:this={views.ie}><Ionisation phoneControls={phoneBeta} bind:this={ieRef} prefs={ie} hidden={mode !== 'ie'} bind:stats={stats.ie} /></div>
+<div bind:this={views.lattices}><Lattices phoneControls={phoneBeta} prefs={lattices} hidden={mode !== 'lattices'} bind:stats={stats.lattices} /></div>
+<div bind:this={views.imf}><Imf phoneControls={phoneBeta} prefs={imf} hidden={mode !== 'imf'} bind:stats={stats.imf} /></div>
+<div bind:this={views.massspec}><MassSpec phoneControls={phoneBeta} bind:this={massRef} prefs={mass} hidden={mode !== 'massspec'} bind:stats={stats.massspec} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

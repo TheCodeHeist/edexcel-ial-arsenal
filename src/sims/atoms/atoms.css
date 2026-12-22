@@ -2,6 +2,15 @@
    All tab-specific rules below are scoped under their root classes (.ab-*). */
 /* Atoms & Bonding Lab. Shared 3D frame, HUD chips, readings, layout and practice come from src/styles/sim.css. */
 
+/* The phone's minimum scene height must not widen the lab past its viewport. */
+:root[data-surface="phone"][data-lab-ui="flat"] body[data-tool="atoms-bonding-lab"] .stage .spacebox .space{
+  max-inline-size:100%;
+}
+/* Offset each side of the sticky header by its own safe-area padding. */
+:root[data-surface="phone"][data-lab-ui="flat"] body[data-tool="atoms-bonding-lab"] .top{
+  margin-inline:calc(-1 * max(10px,env(safe-area-inset-left,0px))) calc(-1 * max(10px,env(safe-area-inset-right,0px)));
+}
+
 /* ===== shared SVG graph styling (IE, IMF, Mass Spec) ===== */
 .ab-svg{width:100%;height:auto;display:block;font-family:var(--f-mono);overflow:visible}
 .ab-svg .ax{stroke:var(--ink);stroke-width:1.4}
@@ -99,4 +108,9 @@
 }
 :root[data-surface="phone"][data-lab-ui="flat"] body.sim .ab-imf .ab-trend>.ph>.seg{
   justify-self:center;max-width:100%;width:fit-content;flex-wrap:wrap;justify-content:center;
+}
+
+/* On a phone the fixed Controls launcher does not occupy the stage's grid. */
+:where(.ab-shapes,.ab-orbitals,.ab-ie,.ab-lattices,.ab-imf,.ab-mass).layout[data-app-workspace-manual]{
+  grid-template-columns:minmax(0,1fr);
 }

@@ -3,10 +3,12 @@
   import Persistent from './Persistent.svelte';
   import { drawerSnapMemory } from '../../../lib/drawerSnapMemory';
 
-  let { scope, title = 'Controls', labClass, children }: {
+  let { scope, title = 'Controls', launcherLabel, labClass, children }: {
     /** Stable simulation and mode key, e.g. fields:lorentz. */
     scope: string;
     title?: string;
+    /** Optional short launcher text when the panel needs a fuller accessible title. */
+    launcherLabel?: string;
     /** Preserve the existing lab-specific control selectors inside the sheet. */
     labClass?: string;
     children: Snippet;
@@ -17,6 +19,7 @@
 <Persistent {title}
   initialSnap={() => memory.readSnap('controls') === 'expanded' ? 1 : 0}
   onSnap={(index) => memory.saveSnap('controls', index === 1 ? 'expanded' : 'compact')}>
+  {#snippet launcher(open)}{open ? 'Done' : launcherLabel ?? title}{/snippet}
   <div class={['sim-controls-content', labClass]}>{@render children()}</div>
 </Persistent>
 

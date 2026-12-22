@@ -12,14 +12,15 @@
 </script>
 
 <script lang="ts">
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Ionisation Energy: 1st IE trends across Periods 1–3 (Be→B & N→O dips) and successive IE log plots (2.6–2.8, 2.15–2.18). */
   import Seg from '../../components/ui/Seg.svelte';
   import { FIRST_IE, SUCCESSIVE_IE, firstJump } from './ie';
   import { sup } from './orbitals';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: IePrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneControls = false, stats = $bindable([]) }: {
+    prefs: IePrefs; hidden?: boolean; phoneControls?: boolean; stats?: [string, string | number][];
   } = $props();
 
   const cur = $derived(FIRST_IE.find((e) => e.z === prefs.selectedZ) ?? FIRST_IE[7]);
@@ -89,7 +90,7 @@
   const jx2 = $derived(xN(activeJump.after, activeSucc.values.length));
 </script>
 
-<main class="layout ab-ie" hidden={off}>
+<main class="layout ab-ie" hidden={off} data-app-workspace-manual={phoneControls && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Ionisation energy graph">
     <div class="stage-head">
       <div class="label-chip">
@@ -205,7 +206,7 @@
     {/if}
   </section>
 
-  <aside class="side">
+  {#snippet controls()}
     <section class="panel" aria-label="Explanation">
       <div class="ph"><h2>{prefs.mode === 'first' ? `${cur.name} (${cur.sym})` : 'Reading successive IEs'}</h2></div>
       {#if prefs.mode === 'first'}
@@ -242,5 +243,14 @@
         </div>
       {/if}
     </section>
-  </aside>
+  {/snippet}
+  {#if phoneControls}
+    {#if !off}
+      <SimControls scope="atoms:ie" title="Ionisation energy controls" launcherLabel="Controls">
+        <div class="side">{@render controls()}</div>
+      </SimControls>
+    {/if}
+  {:else}
+    <aside class="side">{@render controls()}</aside>
+  {/if}
 </main>
