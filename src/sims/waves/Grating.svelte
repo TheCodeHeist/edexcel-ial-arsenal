@@ -9,6 +9,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Diffraction: the diffraction grating and Core Practical 6 (spec 50–52), why a grating beats a double slit, and
      electron diffraction as evidence for the wave nature of electrons, with λ = h/p (53, 54). */
   import View3D from './View3D.svelte';
@@ -142,18 +143,18 @@
         <div class="ph"><h2>Set-up</h2></div>
         <div class="ctls">
           <div class="ctl"><span class="ctl-l">Light</span>
-            <div class="picker flat" role="group" aria-label="Light source">
+            <Carousel newDesignPhoneLab noun="light sources" listClass="picker flat" role="group" aria-label="Light source">
               {#each LASERS as [id, name, n] (id)}<button type="button" class="fchip lz" aria-pressed={prefs.laser === id} onclick={() => (prefs.laser = id)}>{#if n}<i style:background={lambdaCss(n)}></i>{/if}{name}</button>{/each}
-            </div>
+            </Carousel>
           </div>
           {#if prefs.laser === 'custom'}
             <label class="ctl"><span class="ctl-l">Wavelength <b style:color={lambdaCss(prefs.nm)}>{prefs.nm} nm</b></span>
               <input class="slider" type="range" min="380" max="750" step="1" bind:value={prefs.nm} /></label>
           {/if}
           <div class="ctl"><span class="ctl-l">Lines per mm <b>{prefs.lpm}</b></span>
-            <div class="picker flat" role="group" aria-label="Grating">
+            <Carousel newDesignPhoneLab noun="gratings" listClass="picker flat" role="group" aria-label="Grating">
               {#each LPMS as l (l)}<button type="button" class="fchip" aria-pressed={prefs.lpm === l} onclick={() => (prefs.lpm = l)}>{l}</button>{/each}
-            </div>
+            </Carousel>
             <input class="slider" type="range" min="50" max="1000" step="10" bind:value={prefs.lpm} aria-label="Lines per mm" />
           </div>
         </div>
@@ -204,9 +205,9 @@
       <section class="panel" aria-label="de Broglie wavelength of anything">
         <div class="ph"><h2>λ = h/p for anything</h2></div>
         <div class="ctls">
-          <div class="picker flat" role="group" aria-label="Particle">
+          <Carousel newDesignPhoneLab noun="particles" listClass="picker flat" role="group" aria-label="Particle">
             {#each BODIES as b (b.id)}<button type="button" class="fchip" aria-pressed={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>{/each}
-          </div>
+          </Carousel>
           <label class="ctl"><span class="ctl-l">Speed <b>{sci(speed)} m s⁻¹</b></span>
             <input class="slider" type="range" min={sRange[0]} max={sRange[1]} step="0.01" bind:value={prefs.speed} /></label>
         </div>
@@ -236,9 +237,9 @@
           {:else}
             <div class="ctls row">
               <div class="ctl"><span class="ctl-l">Order n</span>
-                <div class="picker flat" role="group" aria-label="Order">
+                <Carousel newDesignPhoneLab noun="orders" listClass="picker flat" role="group" aria-label="Order">
                   {#each onScreen as o (o.n)}<button type="button" class="fchip" aria-pressed={nPick === o.n} onclick={() => (nPick = o.n)}>{o.n}</button>{:else}<span class="why">No orders on the screen: move it closer.</span>{/each}
-                </div>
+                </Carousel>
               </div>
               <button class="btn primary" type="button" onclick={measure} disabled={!onScreen.length}>Measure −n to +n</button>
               <button class="btn" type="button" onclick={() => (readings = [])} disabled={!readings.length}>Clear</button>
@@ -274,9 +275,9 @@
         </div>
         <div>
           <div class="ctl"><span class="ctl-l">Number of slits lit</span>
-            <div class="picker flat" role="group" aria-label="Number of slits">
+            <Carousel newDesignPhoneLab noun="slit counts" listClass="picker flat" role="group" aria-label="Number of slits">
               {#each NS as n (n)}<button type="button" class="fchip" aria-pressed={prefs.N === n} onclick={() => (prefs.N = n)}>{n}</button>{/each}
-            </div>
+            </Carousel>
           </div>
           <p class="why">Bright fringes appear where the path difference between neighbouring slits is a whole number of wavelengths, nλ: then every wave arrives in phase. With two slits the fringes are broad: just off a maximum the two waves are still nearly in phase. With many slits, a little off the maximum the waves from the many slits are spread through every phase and cancel, so the maxima are <b>sharp</b>, and N slits send N² times the intensity of one into each maximum, so they are <b>bright</b>. That is why a grating measures λ far more precisely than a double slit; a real grating has hundreds of lines in the beam.</p>
           <p class="why">Huygens: every point on a wavefront acts as a source of secondary wavelets. Each slit spreads light out (diffraction), and where the spread-out waves overlap they interfere.</p>
