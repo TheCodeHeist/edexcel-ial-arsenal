@@ -12,3 +12,9 @@
 }
 .kinetics-pane-content>.side{min-width:0}
 .kinetics-pane-content>.panel{min-width:0}
+
+/* Keep the stage inside its column when its minimum phone height exceeds the aspect ratio. */
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim[data-tool="kinetics-lab"] .layout[data-app-workspace-manual]>.stage .space{
+  width:100%;
+  min-width:0;
+}
