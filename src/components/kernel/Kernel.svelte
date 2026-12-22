@@ -38,6 +38,7 @@
   import { copyText } from '../ui/copy-button';
   import { emptyClass } from '../ui/empty';
   import { alertClass } from '../ui/alert';
+  import { Icon } from '../ui/icon';
 
   let render = $state<((s: string) => string) | null>(null);
   let provider = $state<Provider>('puter');
@@ -542,7 +543,7 @@
   aria-label={kernel.open ? 'Close Kernel' : 'Ask Kernel, the AI helper'} title={kernel.open ? 'Close' : 'Ask Kernel (beta)'}
   onclick={() => (kernel.open ? closeKernel() : openKernel())}>
   <span class="kx-fab-i chat">{@render sparkle()}</span>
-  <span class="kx-fab-i x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
+  <span class="kx-fab-i x"><Icon name="chevron-down" stroke-width="2.4" /></span>
   {#if kernel.busy && !kernel.open}<i class="kx-fab-dot" aria-hidden="true"></i>{/if}
 </button>
 
@@ -574,7 +575,7 @@
     </div>
     <div class="kx-actions">
       <button type="button" class="kx-icon-btn" title="New chat" aria-label="New chat" onclick={() => newChat()}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <Icon name="plus" />
       </button>
       <button type="button" class="kx-icon-btn" class:on={kernel.view === 'history'} title="Chat history" aria-label="Chat history" aria-pressed={kernel.view === 'history'}
         onclick={() => (kernel.view = kernel.view === 'history' ? 'chat' : 'history')}>
@@ -771,7 +772,7 @@
                   {@const last = m === chat.messages.at(-1) && !m.error && !kernel.busy && !m.quiz}
                   <div class="kx-acts" aria-live="off">
                     <button type="button" class="kx-icon-btn sm" aria-label="Copy this answer" title="Copy" onclick={() => copy(m)}>
-                      {#if copied === m.id}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{:else}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>{/if}
+                      {#if copied === m.id}<Icon name="check" />{:else}<Icon name="copy" />{/if}
                     </button>
                     <span class="kx-fine" role="status">{copied === m.id ? 'Copied' : copied === '!' + m.id ? 'Couldn’t copy' : ''}</span>
                     {#if last}
@@ -857,7 +858,7 @@
               {#if transcribing}
                 <Spinner />
               {:else}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <Icon name="check" stroke-width="2.4" />
               {/if}
             </button>
           {:else}

@@ -1,15 +1,16 @@
 ---
+import Icon from '../icon/Icon.astro';
 /* Carousel for Astro pages (design-system/ui/carousel.md): the same markup as Carousel.svelte, started by the
    script below. Other attributes (role, aria-label) go on the row. */
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'div'> & { class?: string; listClass?: string; noun?: string; newDesignPhoneLab?: boolean; edgeBackground?: string };
-const { class: cls, listClass, noun = 'items', newDesignPhoneLab = false, edgeBackground, ...rest } = Astro.props;
+type Props = HTMLAttributes<'div'> & { class?: string; listClass?: string; noun?: string; newDesignPhoneLab?: boolean };
+const { class: cls, listClass, noun = 'items', newDesignPhoneLab = false, ...rest } = Astro.props;
 ---
-<div class:list={['car-track', cls]} data-carousel data-carousel-lab={newDesignPhoneLab ? '' : undefined} style={edgeBackground ? { '--carousel-edge-bg': edgeBackground } : undefined}>
-  <button type="button" class="car-arrow" data-dir="-1" aria-label={`Earlier ${noun}`} tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+<div class:list={['car-track', cls]} data-carousel data-carousel-lab={newDesignPhoneLab ? '' : undefined}>
+  <button type="button" class="car-arrow" data-dir="-1" aria-label={`Earlier ${noun}`} tabindex="-1"><Icon name="chevron-left" bare /></button>
   <div class:list={['car-list', listClass]} {...rest}><slot /></div>
-  <button type="button" class="car-arrow" data-dir="1" aria-label={`Later ${noun}`} tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+  <button type="button" class="car-arrow" data-dir="1" aria-label={`Later ${noun}`} tabindex="-1"><Icon name="chevron-right" bare /></button>
 </div>
 
 <script>

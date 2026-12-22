@@ -76,6 +76,10 @@ const KINDS = {
   askPair: { re: /class=["']kx-ask-pair["']/g, use: 'blocks/ask-pair (AskPair.astro or AskPair from blocks/ask-pair)', home: 'src/components/blocks/ask-pair/' },
   // the question list's window or one of its rows
   questionList: { re: /class=["'](?:qt-row|pq-ex)[\s"']/g, use: 'blocks/question-list (QuestionList.Root, .Row; Root.astro)', home: 'src/components/blocks/question-list/' },
+  // a shared icon drawn inline again (the sparkle, the chevrons, plus, the tick)
+  icon: { re: /d=["'](?:M12 3l1\.9 5\.1L19 10l-5\.1 1\.9L12 17l-1\.9-5\.1L5 10l5\.1-1\.9Z|M15 6l-6 6 6 6|M9 6l6 6-6 6|M6 9l6 6 6-6|M12 5v14M5 12h14|M5 12\.5l4\.5 4\.5L19 7\.5)["']/g, use: '<Icon> from ui/icon', home: 'src/components/ui/icon/' },
+  // a list row (code, text, count) written by hand
+  item: { re: /class=["']tp-row/g, use: '<Item> from ui/item' },
   phoneCheck: { re: /matchMedia\(\s*['"`]\s*\(\s*(?:max|min)-width/g, use: 'isPhone() or watchSurface() from src/lib/surface.ts' },
 };
 

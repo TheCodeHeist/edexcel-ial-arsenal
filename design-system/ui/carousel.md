@@ -38,12 +38,12 @@ With `bare`, give the child row the `car-list` class as usual.
 </Carousel>
 ```
 
-`edgeBackground` sets the painted edge of this opt-in lab variant. It defaults to `var(--bg)`; pass an opaque
-surface token such as `var(--panel)` when placing the row on that surface. Existing carousel variants retain
-their round arrows. Arrow behavior uses logical earlier/later edges in both LTR and RTL.
+The new-design phone lab opt-in uses the same round arrows and edge fade as every Carousel. Earlier lab previews
+used flat chevrons with a surface-matched fill; that variant is not part of this implementation. Earlier/later
+follow the reading direction in LTR and RTL.
 
 For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in a phone
 viewport with the new design, then switch to Classic and desktop. Verify the inactive arrow never blocks the
-first or last option, the edge fill matches the panel in light/dark mode, and earlier/later reverse in RTL.
+first or last option, the standard edge fade works in light and dark, and earlier/later reverse in RTL.
 For optional automation, install Playwright in a scratch project with `pnpm add -D playwright` and
 `pnpm exec playwright install chromium`. Playwright is not needed for the app build.

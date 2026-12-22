@@ -4,6 +4,7 @@
   import { Button } from '../ui/button';
   import { onMount } from 'svelte';
   import { kernel, openKernel } from '../../lib/kernel/store.svelte';
+  import { Icon } from '../ui/icon';
 
   const MAX = 1500;
   let at = $state<{ x: number; y: number } | null>(null);
@@ -63,6 +64,6 @@
 
 {#if at}
   <Button size="sm" class="kx-asksel" style={`left:${at.x}px;top:${at.y}px`} onpointerdown={(e: PointerEvent) => e.preventDefault()} onclick={ask}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel
+    <Icon name="sparkle" />Ask Kernel
   </Button>
 {/if}

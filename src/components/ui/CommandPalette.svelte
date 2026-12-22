@@ -13,6 +13,7 @@
   import { Badge, type BadgeTone } from './badge';
   import { SwitchTrack } from './switch';
   import { Kbd } from './kbd';
+  import { Icon } from './icon';
 
   /* Each result's kind as a badge: chemistry in its own colour, physics, AI and answers in the accent, actions in green. */
   function tagLook(tag: string): { tone: BadgeTone; style?: string } {
@@ -149,10 +150,7 @@
   onpointerenter={() => void load().catch(() => {})}
   onclick={show}
 >
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="8" />
-    <path d="m21 21-4.3-4.3" />
-  </svg>
+  <Icon name="search" />
 </button>
 
 <Dialog.Root bind:open>
@@ -177,7 +175,7 @@
 
         {#if more}
           <div class="cmd-of">
-            <button type="button" class="cmd-back" aria-label="Back to the list" onclick={() => { back(); inputEl?.focus(); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+            <button type="button" class="cmd-back" aria-label="Back to the list" onclick={() => { back(); inputEl?.focus(); }}><Icon name="chevron-left" bare /></button>
             <span class="cmd-txt"><b>{more.title}</b></span>
           </div>
         {/if}

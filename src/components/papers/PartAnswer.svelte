@@ -30,6 +30,7 @@
   import { Badge } from '../ui/badge';
   import * as RadioGroup from '../ui/radio-group';
   import { alertClass } from '../ui/alert';
+  import { Icon } from '../ui/icon';
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
      it belongs to, for marking a question's parts together. `topics` are the part's spec points with their pages,
@@ -437,7 +438,7 @@
         {:else}
           <Button variant="primary" disabled={!has && !busy && !queued} onclick={check} aria-busy={busy}>
             {#if queued}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0120 0M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0M12 19h.01M3 3l18 18" /></svg>Waiting for a connection · Cancel
-            {:else if busy}<Spinner />{STAGE[stage!]}… {secs}s · Stop{:else}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>{res?.by === 'kernel' ? 'Mark again' : 'Check with Kernel'}{/if}
+            {:else if busy}<Spinner />{STAGE[stage!]}… {secs}s · Stop{:else}<Icon name="sparkle" />{res?.by === 'kernel' ? 'Mark again' : 'Check with Kernel'}{/if}
           </Button>
           {#if ctx.ms.length && !isMcq}
             <Button aria-expanded={selfOpen} onclick={openSelf}>Mark it myself</Button>

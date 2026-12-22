@@ -5,7 +5,7 @@
    Markup: .q-jump-track > button.q-jump-arrow[data-dir="-1"], .q-jump-list, button.q-jump-arrow[data-dir="1"]
    Any other row of sideways pills uses it too, with its own class names passed in (the owner's rule: a pill row that
    overflows gets arrows at both ends, never a scrollbar). The generic version is .car-track / .car-list / .car-arrow,
-   styled in src/styles/controls.css (the unit pills and the Formula & Data Booklet's tabs use it). */
+   styled in src/components/ui/carousel/carousel.css (the unit pills and the Formula & Data Booklet's tabs use it). */
 
 const reduced = () => document.documentElement.dataset.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -29,12 +29,18 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
   const arrows = [...track.querySelectorAll<HTMLButtonElement>(sel.arrow)];
   if (!list) return { destroy() {} };
 
-  const sign = () => sel.rtl && getComputedStyle(list).direction === 'rtl' ? -1 : 1;
+  let sign = 1, max = 0, measured = false;
   const update = () => {
-    const max = list.scrollWidth - list.clientWidth;
-    const logical = list.scrollLeft * sign();
+    if (!measured) return;
+    const logical = list.scrollLeft * sign;
     track.toggleAttribute('data-prev', logical > 2);
     track.toggleAttribute('data-next', logical < max - 2);
+  };
+  const measure = () => {
+    measured = true;
+    sign = sel.rtl && getComputedStyle(list).direction === 'rtl' ? -1 : 1;
+    max = list.scrollWidth - list.clientWidth;
+    update();
   };
 
   // hover: glide, starting slow (0.25 px/ms) and building to 1.1 px/ms over about a second
@@ -42,9 +48,8 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
   const step = (t: number) => {
     const dt = Math.min(48, t - last); last = t;
     const speed = Math.min(1.1, 0.25 + (t - since) / 1200);
-    list.scrollLeft += sign() * dir * speed * dt;
-    const max = list.scrollWidth - list.clientWidth;
-    const logical = list.scrollLeft * sign();
+    list.scrollLeft += sign * dir * speed * dt;
+    const logical = list.scrollLeft * sign;
     if ((dir < 0 && logical <= 0) || (dir > 0 && logical >= max)) return stop();
     raf = requestAnimationFrame(step);
   };
@@ -73,7 +78,7 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
     on(a, 'pointerleave', stop);
     on(a, 'click', () => {
       stop();
-      list.scrollBy({ left: sign() * d * Math.max(120, list.clientWidth * 0.8), behavior: reduced() ? 'auto' : 'smooth' });
+      list.scrollBy({ left: sign * d * Math.max(120, list.clientWidth * 0.8), behavior: reduced() ? 'auto' : 'smooth' });
     });
   }
   on(list, 'scroll', update, { passive: true });
@@ -85,12 +90,15 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
       if (!current.has(element)) { unobserveResize(element); observed.delete(element); }
     }
     for (const element of current) {
-      if (!observed.has(element)) { observed.add(element); observeResize(element, update); }
+      if (!observed.has(element)) { observed.add(element); observeResize(element, measure); }
     }
-    update();
   };
-  const mo = new MutationObserver(syncChoices);
-  mo.observe(list, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+  const mo = new MutationObserver(() => {
+    syncChoices();
+    if (measured) measure();
+  });
+  mo.observe(list, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class', 'dir'] });
+  if (sel.rtl) mo.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
   syncChoices();
 
   return { destroy() {
