@@ -1,3 +1,4 @@
+@import "../components/blocks/ask-pair/ask-pair.css";
 /* Kernel, the AI helper (src/components/kernel/): the floating bubble and window, and a full-screen sheet on phones. The
    redesign's look, its bar button and the window beside the page are in flat.css. */
 
@@ -305,9 +306,7 @@
 /* "Ask Kernel" on past-paper questions */
 .kx-ask{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12.5px}
 .kx-ask svg{width:14px;height:14px;color:var(--accent)}
-/* "Ask Kernel" with the student's own Claude / ChatGPT / Gemini beside it: a split button (default app | menu) */
-.kx-ask-pair{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
-.kx-ask-pair .kx-ask{margin-left:0}
+/* the copy-for-your-own-AI button (the pair itself is blocks/ask-pair) */
 .kx-else{position:relative;display:inline-flex;align-items:stretch}
 .kx-else .btn{padding:5px 8px;font-size:12.5px}
 .kx-else .btn.sm{padding:4px 7px}

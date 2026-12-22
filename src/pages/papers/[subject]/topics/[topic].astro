@@ -1,10 +1,10 @@
 ---
+import AskPair from '../../../../components/blocks/ask-pair/AskPair.astro';
 /* One spec statement: every published past-paper part tagged with it, newest series first. Each part is shown
    with what it needs to make sense on its own (its question's opening and its lead-in), then its mark scheme
    behind a toggle, and a link to the whole paper. */
 import Button from '../../../../components/ui/button/Button.astro';
 import OwnAI from '../../../../components/kernel/OwnAI.svelte';
-import AskElsewhere from '../../../../components/kernel/AskElsewhere.astro';
 import Base from '../../../../layouts/Base.astro';
 import '../../../../styles/papers.css';
 import { PAPER_SUBJECTS } from '../../../../data/paperSubjects';
@@ -110,7 +110,7 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
     {items.map((x) => (
       <QuestionCard data-kinds={x.part.kind}>
         <QuestionHead title={`${x.paper.unit} ${seriesName(x.paper, true)} · ${x.part.label}`} href={`/papers/${s.id}/${paperSlug(x.paper)}/#q${x.question.number}`} marks={x.part.marks}>
-          <span class="kx-ask-pair"><Button class="kx-ask" data-kernel={partContext(x.paper, x.question, x.part, s.id, unitTitle)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</Button><AskElsewhere /></span>
+          <AskPair kernel={partContext(x.paper, x.question, x.part, s.id, unitTitle)} />
         </QuestionHead>
         {questionNote(x.paper, x.question) && <Alert class="paper-note" title="Note">{questionNote(x.paper, x.question)}</Alert>}
         {x.question.article && <ArticlePanel pages={x.question.article} number={x.question.number} />}

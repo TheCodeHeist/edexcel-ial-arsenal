@@ -69,10 +69,10 @@
   import { onMount, tick } from 'svelte';
   import { SearchField } from '../ui/input-group';
   import ResourceCard from './ResourceCard.svelte';
-  import { carousel } from '../../lib/ui/jumpCarousel';
   import { cardClass } from '../ui/card';
   import { collapsibleClass } from '../ui/collapsible';
   import { emptyClass } from '../ui/empty';
+  import { UnitPicker } from '../blocks/unit-picker';
 
   let {
     subject,
@@ -115,10 +115,6 @@
     new Set(resources.filter((r) => kindFilter === 'all' || r.type === kindFilter).map((r) => r.id)),
   );
 
-  const arrows = (track: HTMLElement) => {
-    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
-    return () => c.destroy();
-  };
 
   function centerPill() {
     const on = rail?.querySelector<HTMLElement>('[aria-pressed="true"]');
@@ -458,12 +454,6 @@
   }
 </script>
 
-{#snippet arrow(dir: number)}
-  <button type="button" class="car-arrow" data-dir={dir} aria-label={dir < 0 ? 'Earlier units' : 'Later units'} tabindex="-1">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={dir < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'} /></svg>
-  </button>
-{/snippet}
-
 {#snippet practiceRow(p: ResourcePoint)}
   {#if p.parts > 0}
     <a class="tp-row" href={topicHref(p.id)} title={p.text}>
@@ -520,27 +510,8 @@
   </Button>
 </div>
 
-<div class="car-track unit-track" {@attach arrows}>
-  {@render arrow(-1)}
-  <div class="unit-rail car-list" role="group" aria-label="Pick a unit" bind:this={rail}>
-    {#each units as u (u.code)}
-      {@const named = u.badge.length > 1}
-      <button
-        type="button"
-        class="u-pill"
-        class:named
-        class:empty={u.count === 0}
-        aria-pressed={!query && picked?.code === u.code}
-        title={`${u.code}: ${u.title}`}
-        onclick={() => pick(u.code)}
-      >
-        {#if named}{u.badge}<span class="sr-only"> ({u.code})</span>{:else}<span class="u-b">{u.badge}</span>{u.code}{/if}
-        <span class="u-n">{u.count}<span class="sr-only"> {u.count === 1 ? 'resource' : 'resources'}</span></span>
-      </button>
-    {/each}
-  </div>
-  {@render arrow(1)}
-</div>
+<UnitPicker {units} pressed={(u) => !query && picked?.code === u.code} onpick={(u) => pick(u.code)}
+  count={(u) => u.count} noun={(n) => (n === 1 ? 'resource' : 'resources')} empty={(u) => u.count === 0} bind:rail />
 
 {#if query && searchResults}
   <div class="tp-match-bar" role="status" aria-live="polite">

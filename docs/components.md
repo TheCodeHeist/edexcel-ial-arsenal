@@ -143,7 +143,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 |---|---|---|
 | `checkbox`, `radio-group`, `switch` | built (`ui/checkbox/`, `ui/radio-group/`, `ui/switch/`): the bank's, Insights' and the tutor set-up's ticks and the contribution form's promises; the MCQ answer picker; the settings switches and Ctrl+K's tracks. A new hand-written checkbox, radio or `role="switch"` fails the build ([checkbox](../design-system/ui/checkbox.md), [radio group](../design-system/ui/radio-group.md), [switch](../design-system/ui/switch.md)) | the contribution form's kind picker (hidden native radios read by its script); the labs |
 | `accordion`, `collapsible` | built and adopted (`ui/collapsible/`: `<Collapsible>`, `collapsibleClass()`; an accordion is Collapsibles sharing a `name`): every `<details>` outside the mark scheme and the labs ([page](../design-system/ui/collapsible.md)) | 21 hand-styled `<details>` in 13 files |
-| `carousel`, `scroll-area` | planned (`jumpCarousel.ts` today) | sideways pill rows with arrows |
+| `carousel`, `scroll-area` | `carousel` built (`ui/carousel/`: `Carousel.svelte`, `Carousel.astro`, on `jumpCarousel.ts`); the unit pills, the type filter, the maths symbols and the booklet tabs use it, and a hand-written `car-track`/`car-arrow` fails the build ([page](../design-system/ui/carousel.md)). `scroll-area` planned | sideways pill rows with arrows |
 | `resizable` | built: the sidebar's handle, also exported as `ui/resizable` `Handle` ([page](../design-system/ui/resizable.md)) | three drag handles: the booklet, the question list, Kernel |
 | `progress` | built and adopted (`ui/progress/`): Kernel's allowance, both Insights pages ([page](../design-system/ui/progress.md)) | mastery and progress bars |
 | `kbd` | built and adopted (`ui/kbd/`): every `<kbd>` outside the labs ([page](../design-system/ui/kbd.md)) | 43 `<kbd>`s |
@@ -190,13 +190,13 @@ used everywhere. Counts are files and uses in `src/` (December 2026).
 | Block | Status | Replaces |
 |---|---|---|
 | `question-card` | built and adopted (`blocks/question-card/`: Root, Head, Crops, Part, Topics, MarkScheme, Sizer, in Svelte and Astro): the paper page, both topic pages, the bank and the mock's three copies; carries the question-size buttons to topics, the bank and mocks; a new hand-written `qhead`, `ms-part` or `<img class="crop">` fails the build ([page](../design-system/ui/question-card.md)) | `.qcard`, `.qhead`, marks, mark-scheme parts (`.ms-*`) and crops, written separately for papers, topics, mocks and the bank |
-| `question-list` | planned | the question list window (`.pq-ex`, `.qt-row`, pager) in 7 files; docked, it's a `sidebar` |
-| `unit-picker` | planned | the `.unit-rail` / `.u-pill` row (code, name, count) in 7 components |
-| `page-header` | planned | `.pp-head`, `.pp-back`, `.eyebrow`, `.lede`, `.ctas` (25 files) |
-| `section` | planned | `.sec` with `.sec-h` / `.section-h` headings (15 files) |
-| `credit-note` | planned | `.credit-note`, `.pp-credit`, `.mock-credit`, `.paper-note` (20 files). Every paper must credit its source (AGENTS.md rule 4), so this one must never be copied by hand |
+| `question-list` | built (`blocks/question-list/`: Root, Head, Row; `Root.astro`); paper, topic, bank and mock lists use it ([page](../design-system/ui/question-list.md)) | the question list window (`.pq-ex`, `.qt-row`); docked, it's a `sidebar` |
+| `unit-picker` | built (`blocks/unit-picker/`); all 7 unit rails use it ([page](../design-system/ui/unit-picker.md)) | the `.unit-rail` / `.u-pill` row (code, name, count) |
+| `page-header` | built (`blocks/page-header/PageHeader.astro`); every redesign page head uses it ([page](../design-system/ui/page-header.md)). `typography` (eyebrows, ledes elsewhere) is still planned | `.pp-head`, `.pp-back`, `.lede` |
+| `section` | built as `section-header` (`blocks/section-header/`, Astro and Svelte); Classic's `.section-h` and the redesign's `.sec-h` are one markup now ([page](../design-system/ui/section-header.md)). `.sec` stays a class | `.sec` with `.sec-h` / `.section-h` headings |
+| `credit-note` | built (`blocks/credit-note/`: `CreditNote.astro`, `Sources.astro`, `PAPER_SOURCES`); every credit on Classic and the redesign uses it, and one written by hand fails the build ([page](../design-system/ui/credit-note.md)). `.paper-note` is the Alert primitive | `.credit-note`, `.pp-credit`, `.pq-credit` |
 | `empty-state` | built: it is `ui/empty`'s card form, used by every "nothing here yet" view | `.empty-state` / `.empty` (37 files), built on the `empty` primitive |
-| `ask-pair` | planned | the "Ask Kernel" + "Ask elsewhere" button pair (`.kx-ask-pair`, 8 files; AskElsewhere has an `.astro` and a `.svelte` copy) |
+| `ask-pair` | built (`blocks/ask-pair/`: `AskPair.astro`, `AskPair.svelte`); paper, topic and answer rows use it ([page](../design-system/ui/ask-pair.md)). The labs' two copies wait while the labs are on hold | the "Ask Kernel" + "Ask elsewhere" button pair (`.kx-ask-pair`) |
 | `tool-card` | exists (`ToolCard.svelte`) | tool tiles on hub pages |
 
 **Site chrome** (features, one each, built from primitives): the top bar and subject tabs (`Base.astro`,

@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/blocks/page-header/PageHeader.astro';
 /* What the service worker shows for a page that isn't saved on this device while there is no connection. Built with the
    same layout as every page (the worker also stores the styles it needs when it installs), so it looks like part of the
    site: it lists the pages this device has saved, which open offline, and reloads itself when the connection is back. */
@@ -7,17 +8,14 @@ import Shell from '../layouts/Shell.astro';
 import { cardClass } from '../components/ui/card/variants';
 ---
 <Shell hardNav title="Offline" description="You're offline, and this page isn't saved on this device yet.">
-  <section class="pp-head" aria-labelledby="off-h">
-    <p class="s-eyebrow">Offline</p>
-    <h1 id="off-h">This page isn't saved yet</h1>
-    <p class="lede">You're not connected. Pages you've opened before still work, and so does anything already loaded: answers
-      you write on a past paper save here, and Kernel marks them once you're back online.</p>
-    <p class="off-acts">
-      <Button variant="primary" size="lg" id="off-retry">Try again</Button>
-      <Button size="lg" href="/next/">Home</Button>
-    </p>
+  <PageHeader id="off-h" title="This page isn't saved yet" eyebrow="Offline">You're not connected. Pages you've opened before still work, and so does anything already loaded: answers
+      you write on a past paper save here, and Kernel marks them once you're back online.
+    <Fragment slot="actions"><Button variant="primary" size="lg" id="off-retry">Try again</Button>
+      <Button size="lg" href="/next/">Home</Button></Fragment>
+    <Fragment slot="after">
     <p class="off-wait" id="off-wait" hidden>Back online: loading the page…</p>
-  </section>
+    </Fragment>
+  </PageHeader>
 
   <section class={cardClass({ class: 'off-saved' })} id="off-saved" hidden>
     <h2 class="eyebrow">Saved on this device</h2>
@@ -70,7 +68,6 @@ import { cardClass } from '../components/ui/card/variants';
 </Shell>
 
 <style>
-  .off-acts { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 0; }
   .off-wait { margin-top: 10px; font-size: 13px; color: var(--muted); }
   .off-saved { margin-top: 32px; padding: 16px clamp(14px, 2.4vw, 22px); border-radius: var(--r-lg); }
   .off-saved ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }

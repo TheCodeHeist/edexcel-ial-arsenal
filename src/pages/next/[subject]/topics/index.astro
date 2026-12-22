@@ -1,4 +1,7 @@
 ---
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../components/blocks/credit-note/Sources.astro';
 /* The redesigned Practice by topic browser (flat shell), at the hidden /next/<subject>/topics/ until it replaces
    /papers/<subject>/topics/. Keeps the page calm: one unit at a time behind the same unit pills as the paper
    browser, plus instant search across every unit so a student who only knows a keyword finds it straight away.
@@ -48,11 +51,7 @@ const units: TopicBrowserUnit[] = (list?.units ?? []).map((u) => {
   tab={s.id}
   hue={s.hue}
 >
-  <section class="pp-head" aria-labelledby="tp-h">
-    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
-    <h1 id="tp-h">Practice by topic</h1>
-    <p class="lede">Every past-paper question part sorted by specification point, with its mark scheme.</p>
-  </section>
+  <PageHeader id="tp-h" title="Practice by topic" back={{ href: `/next/${s.id}/`, label: s.name }}>Every past-paper question part sorted by specification point, with its mark scheme.</PageHeader>
 
   <section class="sec" aria-label="Topics by unit">
     {units.length === 0 ? (
@@ -63,14 +62,13 @@ const units: TopicBrowserUnit[] = (list?.units ?? []).map((u) => {
     ) : (
       <TopicBrowser client:load subject={s.id} units={units} />
     )}
-    <p class="pp-credit">
+    <CreditNote variant="line">
       Topics were suggested by an AI reader from each question and its mark scheme.{' '}
       {uniq.size > 0 && checked === uniq.size ? 'All of them have since been checked a second time, spec point by spec point,'
         : share > 0 ? `${share}% of them have since been checked a second time, spec point by spec point; the rest are being checked,`
         : 'They are being checked,'}{' '}
       but a question can still sit under a neighbouring point. Questions and mark schemes © Pearson Education Ltd,
-      shared for free by{' '}<a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
-      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>.
-    </p>
+      shared for free by{' '}<Sources />.
+    </CreditNote>
   </section>
 </Shell>

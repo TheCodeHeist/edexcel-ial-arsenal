@@ -1,0 +1,18 @@
+---
+/* Page header (design-system/ui/page-header.md): the top of a redesign page. back is the pill above the title
+   ("← Physics"); eyebrow is the small coloured label used instead of one (Error 404). The slot is the lede, one
+   line saying what the page is for; the actions slot holds buttons under it. id names the heading, so the
+   section is labelled by it. */
+interface Props { id: string; title: string; back?: { href: string; label: string }; eyebrow?: string; class?: string }
+const { id, title, back, eyebrow, class: cls } = Astro.props;
+const lede = Astro.slots.has('default');
+const actions = Astro.slots.has('actions');
+---
+<section class:list={['pp-head', cls]} aria-labelledby={id}>
+  {back && <a class="pp-back" href={back.href}><span aria-hidden="true">←</span> {back.label}</a>}
+  {eyebrow && <p class="s-eyebrow">{eyebrow}</p>}
+  <h1 id={id}>{title}</h1>
+  {lede && <p class="lede"><slot /></p>}
+  {actions && <p class="pp-acts"><slot name="actions" /></p>}
+  <slot name="after" />
+</section>

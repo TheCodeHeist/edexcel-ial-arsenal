@@ -35,9 +35,9 @@
   import { thousands } from '../lib/fmt';
   import { onMount, tick } from 'svelte';
   import { SearchField } from './ui/input-group';
-  import { carousel } from '../lib/ui/jumpCarousel';
   import { cardClass } from './ui/card';
   import { emptyClass } from './ui/empty';
+  import { UnitPicker } from './blocks/unit-picker';
 
   let { subject, units }: { subject: string; units: TopicBrowserUnit[] } = $props();
 
@@ -67,10 +67,6 @@
 
   let rail = $state<HTMLDivElement>();
   let searchEl = $state<HTMLInputElement>();
-  const arrows = (track: HTMLElement) => {
-    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
-    return () => c.destroy();
-  };
 
   onMount(() => {
     const fromHash = () => {
@@ -103,12 +99,6 @@
   }
 </script>
 
-{#snippet arrow(dir: number)}
-  <button type="button" class="car-arrow" data-dir={dir} aria-label={dir < 0 ? 'Earlier units' : 'Later units'} tabindex="-1">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={dir < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'} /></svg>
-  </button>
-{/snippet}
-
 {#snippet pointRow(p: TopicBrowserPoint)}
   {#if p.n > 0}
     <a class="tp-row" href={`/next/${subject}/topics/${encodeURIComponent(p.id)}/`} title={p.text}>
@@ -132,19 +122,8 @@
   </a>
 </div>
 
-<div class="car-track unit-track" {@attach arrows}>
-{@render arrow(-1)}
-<div class="unit-rail car-list" role="group" aria-label="Pick a unit" bind:this={rail}>
-  {#each units as u (u.code)}
-    {@const named = u.badge.length > 1}
-    <button type="button" class="u-pill" class:named aria-pressed={!query && picked?.code === u.code} title={`${u.code}: ${u.title}`} onclick={() => pick(u.code)}>
-      {#if named}{u.badge}<span class="sr-only"> ({u.code})</span>{:else}<span class="u-b">{u.badge}</span>{u.code}{/if}
-      <span class="u-n">{u.tagged}<span class="sr-only"> topics</span></span>
-    </button>
-  {/each}
-</div>
-{@render arrow(1)}
-</div>
+<UnitPicker {units} pressed={(u) => !query && picked?.code === u.code} onpick={(u) => pick(u.code)}
+  count={(u) => u.tagged} noun={() => 'topics'} bind:rail />
 
 {#if query}
   <div class="tp-match-bar" role="status" aria-live="polite">

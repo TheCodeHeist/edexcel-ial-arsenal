@@ -1,4 +1,6 @@
 ---
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
 /* The redesigned Resources page (flat shell), at the hidden /next/<subject>/resources/ until it replaces
    /papers/<subject>/resources/. Replaces the stacked wall of every unit (and twelve repeated copies of multi-point
    revision notes) with one unit at a time behind the shared unit-pill carousel, instant cross-unit search over both
@@ -126,11 +128,7 @@ const noscriptOtherUnits = units
   tab={s.id}
   hue={s.hue}
 >
-  <section class="pp-head" aria-labelledby="res-h">
-    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
-    <h1 id="res-h">Resources</h1>
-    <p class="lede">Videos, lectures and notes picked by students and checked against the specification — learn a topic, then practise its questions.</p>
-  </section>
+  <PageHeader id="res-h" title="Resources" back={{ href: `/next/${s.id}/`, label: s.name }}>Videos, lectures and notes picked by students and checked against the specification — learn a topic, then practise its questions.</PageHeader>
 
   <section class="sec" aria-label="Resources by unit">
     {units.length === 0 ? (
@@ -189,11 +187,11 @@ const noscriptOtherUnits = units
         )}
       </>
     )}
-    <p class="pp-credit">
+    <CreditNote variant="line">
       Every link opens the original on its creator’s own site or channel — nothing is hosted or copied here, and each
       suggestion is checked for accuracy and spec point before it goes up.{' '}
       <a href="/next/contribute/">How suggesting works</a> · Spotted a dead or wrong link?{' '}
       <a href={suggestUrl('feedback', { page: `${SITE}/next/${s.id}/resources/` })} target="_blank" rel="noopener">Tell us</a>.
-    </p>
+    </CreditNote>
   </section>
 </Shell>

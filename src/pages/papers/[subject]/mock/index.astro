@@ -1,4 +1,7 @@
 ---
+import SectionHeader from '../../../../components/blocks/section-header/SectionHeader.astro';
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../components/blocks/credit-note/Sources.astro';
 /* Mock paper: pick a unit, a length and (optionally) topics; get whole past-paper questions in Pearson's order,
    a timer, and the mark schemes at the end. The picking happens in the browser (MockPaper.svelte) from the
    unit's pool, /papers/<subject>/mock/<unit>.json. */
@@ -9,7 +12,6 @@ import MockPaper from '../../../../components/papers/MockPaper.svelte';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList } from '../../../../lib/papers/registry';
 import { pool } from '../../../../lib/papers/mockPool';
-import { cardClass } from '../../../../components/ui/card/variants';
 import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
@@ -42,13 +44,10 @@ const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x
   stats={[{ label: 'Units', value: units.length }, { label: 'Questions', value: units.reduce((n, u) => n + u.questions, 0) }]}
 >
   <section style={`--hue:var(${s.hue})`}>
-    <div class="section-h">
-      <div>
-        <h2><span class="d">M</span>ock paper</h2>
-        <p>Real past-paper questions, picked to the length you want, in the order Pearson prints them.</p>
-      </div>
-      <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
-    </div>
+    <SectionHeader>Real past-paper questions, picked to the length you want, in the order Pearson prints them.
+      <Fragment slot="title"><span class="d">M</span>ock paper</Fragment>
+      <div slot="actions" class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
+    </SectionHeader>
     {units.length === 0 ? (
       <div class={emptyClass({ class: 'rise' })}>
         <h3>No {s.name} mocks yet</h3>
@@ -57,11 +56,10 @@ const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x
     ) : (
       <MockPaper client:load subject={s.id} subjectName={s.name} units={units} />
     )}
-    <p class={cardClass({ class: 'credit-note mock-credit' })}>
+    <CreditNote>
       The questions and mark schemes are © Pearson Education Ltd, shared for free by{' '}
-      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
-      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Each question's paper is named
+      <Sources />. Each question's paper is named
       with its mark scheme.
-    </p>
+    </CreditNote>
   </section>
 </Base>

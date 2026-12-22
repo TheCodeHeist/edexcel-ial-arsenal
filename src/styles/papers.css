@@ -1,9 +1,9 @@
 @import "../components/blocks/question-card/question-card.css";
+@import "../components/blocks/credit-note/credit-note.css";
 /* Past-paper pages (/papers/…): the subject hub, the unit grids, the question cards, and practice by topic. */
 
-.credit-note{padding:14px 18px;margin:0 0 18px;font-size:13.5px;color:var(--muted);border-radius:var(--r-lg)}
-.credit-note a,.paper-head .credit a{color:var(--accent);font-weight:600;text-decoration:none}
-.credit-note a:hover,.paper-head .credit a:hover{text-decoration:underline}
+.paper-head .credit a{color:var(--accent);font-weight:600;text-decoration:none}
+.paper-head .credit a:hover{text-decoration:underline}
 
 /* unit index */
 .paper-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px}
@@ -148,7 +148,7 @@
 
 /* printing a paper or a mock: just the questions */
 @media print {
-  .top, .statusbar, .foot, .aurora, .skip, .paper-nav, .ctas, .section-h .btn, .credit-note, .q-jump { display: none !important; }
+  .top, .statusbar, .foot, .aurora, .skip, .paper-nav, .ctas, .section-h .btn, .q-jump { display: none !important; }
   body { background: #fff !important; }
   .qcard { break-inside: avoid-page; box-shadow: none !important; border: 1px solid #ccc; }
   img.crop { filter: none !important; }
@@ -197,7 +197,6 @@
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;
 }
 :root[data-surface="phone"] .section-h .ctas .btn{justify-content:center;min-height:42px;font-size:13px;padding:8px 10px}
-:root[data-surface="phone"] .credit-note{padding:11px 13px;font-size:12.5px;margin-bottom:14px}
 :root[data-surface="phone"] .paper-unit{padding:12px 12px}
 :root[data-surface="phone"] .series-grid td{padding:4px 3px}
 :root[data-surface="phone"] .series-grid .paper-link,

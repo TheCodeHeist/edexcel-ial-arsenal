@@ -1,0 +1,8 @@
+/* Credit note (design-system/ui/credit-note.md). Loaded from papers.css (Classic) and flat.css (the redesign). */
+.credit-note{padding:14px 18px;margin:0 0 18px;font-size:13.5px;color:var(--muted);border-radius:var(--r-lg)}
+.credit-note a{color:var(--accent);font-weight:600;text-decoration:none}
+.credit-note a:hover{text-decoration:underline}
+.credit-note.line{margin:22px 0 0;padding:14px 0 0;border-radius:0;border-top:1px solid var(--hair);font-size:12.5px;line-height:1.55}
+:root[data-surface="phone"] .credit-note:not(.line){padding:11px 13px;font-size:12.5px;margin-bottom:14px}
+@media (pointer:coarse){.credit-note.line a{padding-block:4px}}
+@media print{.credit-note:not(.line){display:none !important}}
