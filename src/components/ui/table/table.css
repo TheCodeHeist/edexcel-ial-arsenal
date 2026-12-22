@@ -1,0 +1,27 @@
+/* Table (src/components/ui/table; design-system/ui/table.md). A plain <table class="ui-table">: hairline rows, small
+   mono uppercase headings, numbers right-aligned in tabular figures, a row heading in the first column. Put it in
+   .ui-table-wrap so a wide table scrolls sideways on a phone instead of pushing the page wider. */
+.ui-table-wrap{overflow-x:auto;max-width:100%;border-radius:var(--r-lg)}
+.ui-table{width:100%;border-collapse:collapse;font-size:13.5px;color:var(--ink)}
+.ui-table caption{text-align:left;font-weight:700;padding:12px 12px 6px;font-size:14.5px}
+.ui-table :is(th,td){padding:8px 11px;text-align:left;vertical-align:middle;border-top:1px solid var(--line)}
+.ui-table thead th{border-top:0;font:600 11px/1.2 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ui-table tbody th{font-weight:600}
+.ui-table td small{color:var(--muted)}
+.ui-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.ui-table .num .ui-sort{flex-direction:row-reverse}
+.ui-table .ui-table-empty{text-align:center;color:var(--muted);padding:18px}
+.ui-table.compact :is(th,td){padding:4px 6px;vertical-align:top}
+
+/* a sortable heading: the whole label is the button; the arrows show the order, and only the chosen column's are
+   strong */
+.ui-sort{display:inline-flex;align-items:center;gap:4px;margin:-4px -6px;padding:4px 6px;border:0;border-radius:6px;
+  background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+@media (hover:hover){.ui-sort:hover{color:var(--ink);background:var(--accent-soft)}}
+.ui-sort:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ui-sort svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.35}
+th[aria-sort="ascending"] .ui-sort,th[aria-sort="descending"] .ui-sort{color:var(--ink)}
+th[aria-sort="ascending"] .ui-sort svg,th[aria-sort="descending"] .ui-sort svg{opacity:1;color:var(--accent)}
+/* only the arrow that points the way the column runs */
+.ui-sort svg[data-dir="ascending"] .down,.ui-sort svg[data-dir="descending"] .up{display:none}
+:root[data-surface="phone"] .ui-table :is(th,td){padding:7px 9px}

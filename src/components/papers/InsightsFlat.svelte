@@ -10,6 +10,7 @@
   import { onMount } from 'svelte';
   import Seg from '../ui/Seg.svelte';
   import SubTabs from '../ui/SubTabs.svelte';
+  import { SortHead } from '../ui/table';
   import SearchInput from '../ui/SearchInput.svelte';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { topicStats, seriesOf, seriesLabel, type TopicStats, type UnitInsights, type InsightCluster } from '../../lib/papers/insights';
@@ -138,6 +139,7 @@
   type Sort = 'spec' | 'share' | 'marks' | 'since';
   let filter = $state<Filter>('all');
   let sort = $state<Sort>('spec');
+  let flip = $state(false);   // the chosen column the other way round
   let topicQ = $state('');
   const counts = $derived({ staple: stats.filter((s) => s.staple).length, due: stats.filter((s) => s.due).length,
     never: stats.filter((s) => s.seen === 0).length });
@@ -159,7 +161,7 @@
     if (sort === 'share') xs = [...xs].sort((a, b) => b.share - a.share || b.perPaper - a.perPaper);
     else if (sort === 'marks') xs = [...xs].sort((a, b) => b.perPaper - a.perPaper);
     else if (sort === 'since') xs = [...xs].sort((a, b) => (b.seen ? b.since : -1) - (a.seen ? a.since : -1) || b.share - a.share);
-    return xs;
+    return flip ? [...xs].reverse() : xs;
   });
 
   /* matrix (heatmap) */
@@ -432,13 +434,13 @@
 
       {#if topicMode === 'list'}
         <div class="if-scroll panel">
-          <table class="if-table">
+          <table class="ui-table if-table">
             <thead>
               <tr>
-                <th scope="col"><button type="button" aria-pressed={sort === 'spec'} onclick={() => (sort = 'spec')}>Spec point</button></th>
-                <th scope="col"><button type="button" aria-pressed={sort === 'share'} onclick={() => (sort = 'share')}>Series</button></th>
-                <th scope="col" class="num"><button type="button" aria-pressed={sort === 'marks'} onclick={() => (sort = 'marks')}>Marks/paper</button></th>
-                <th scope="col"><button type="button" aria-pressed={sort === 'since'} onclick={() => (sort = 'since')}>Last set</button></th>
+                <SortHead key="spec" order="ascending" bind:sort bind:flip>Spec point</SortHead>
+                <SortHead key="share" bind:sort bind:flip>Series</SortHead>
+                <SortHead key="marks" class="num" bind:sort bind:flip>Marks/paper</SortHead>
+                <SortHead key="since" bind:sort bind:flip>Last set</SortHead>
               </tr>
             </thead>
             <tbody>
@@ -456,7 +458,7 @@
                   <td>{s.last ? seriesLabel(s.last) : 'Never'} <small>({sinceText(s)})</small></td>
                 </tr>
               {:else}
-                <tr><td colspan="4" class="if-none">No spec point matches.</td></tr>
+                <tr><td colspan="4" class="ui-table-empty">No spec point matches.</td></tr>
               {/each}
             </tbody>
           </table>
@@ -584,18 +586,14 @@
   .if-rcount { margin-left: auto; font: 600 12px/1 var(--f-mono); color: var(--muted); }
 
   .if-scroll { overflow-x: auto; border-radius: var(--r-lg); }
-  .if-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  .if-table th, .if-table td { padding: 9px 12px; text-align: left; vertical-align: middle; border-top: 1px solid var(--hair); }
-  .if-table thead th { border-top: 0; font: 600 11px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-  .if-table thead button { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; color: inherit; border-radius: 4px; }
-  .if-table thead button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  /* the look is ui/table's .ui-table; the redesign's lighter hairline and the unit's hue on links stay here */
+  .if-table :is(th, td) { border-top-color: var(--hair); }
+  .if-table thead th { border-top: 0; }
   .if-table tbody th { font-weight: 550; min-width: 220px; }
   .if-table tbody th a { color: inherit; text-decoration: none; }
   .if-table tbody th a:hover { color: var(--h); }
   .if-table .tp-id, .if-heat .tp-id { margin-right: 7px; }
   .if-table td { white-space: nowrap; }
-  .if-table td small { color: var(--muted); }
-  .if-table .num { text-align: right; font-variant-numeric: tabular-nums; }
   .if-none { text-align: center; color: var(--muted); padding: 22px; }
   .if-flag { display: inline-block; margin-left: 7px; padding: 2px 6px; border-radius: 6px; font: 600 10px/1.2 var(--f-mono); background: var(--wash); color: var(--muted); }
   .if-flag.staple { background: color-mix(in srgb, var(--h) 16%, transparent); color: var(--ink); }
