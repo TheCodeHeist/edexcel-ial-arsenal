@@ -75,14 +75,13 @@
     <div class="stage-head">
       <div class="label-chip"><small>Tube</small><span>{#if H}Unknown sample{:else}{@html chem(S.f)}{/if}</span></div>
       <div class="stage-tools">
-        <button class="btn tube-action" type="button" disabled={!bench.canUndo} onclick={() => bench.undo()} aria-label="Undo">
+        <button class="btn tube-action" type="button" disabled={!bench.canUndo} onclick={() => bench.undo()}>
           <Icon name="undo" class="tube-action-icon" width="20" height="20" focusable="false" />
           <span>Undo</span>
         </button>
-        <button class="btn tube-action" type="button" disabled={bench.busy} aria-label="Fresh tube"
+        <button class="btn tube-action" type="button" disabled={bench.busy}
           onclick={() => bench.fresh(bench.mode === 'unknown' && bench.unknown ? bench.unknown : bench.start)}>
-          <svg class="tube-action-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h9M5.5 3v14a3 3 0 0 0 6 0V3M5.5 12h6M17.5 6v8m-4-4h8"/></svg>
+          <Icon name="fresh-tube" class="tube-action-icon" width="20" height="20" focusable="false" />
           <span>Fresh tube</span>
         </button>
       </div>

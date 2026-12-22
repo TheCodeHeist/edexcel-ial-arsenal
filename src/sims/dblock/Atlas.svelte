@@ -5,6 +5,7 @@
   import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { chem, ox } from '../../lib/chem';
   import { enter, fadeIn } from '../../lib/motion';
+  import { Collapsible } from '../../components/ui/collapsible';
   import SubTabs from '../../components/ui/SubTabs.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import FilterRow from '../../components/ui/FilterRow.svelte';
@@ -87,23 +88,23 @@
   {#key epoch}
     <div hidden={sub !== 'species'} bind:this={speciesEl}>
       {#each bySpecies as [m, ids] (m)}
-        <section class="metal">
-          <h3>
-            {#if collapsible}
-              <button type="button" class="atlas-metal-toggle" aria-expanded={!collapsed[m]} aria-controls={`dblock-atlas-${m}-species`}
-                onclick={() => (collapsed[m] = !collapsed[m])}>
-                {METAL[m]} <span>{m}</span>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-            {:else}
-              {METAL[m]} <span>{m}</span>
-            {/if}
-          </h3>
-          <div class="agrid" id={`dblock-atlas-${m}-species`} hidden={collapsible && !!collapsed[m]}>
+        {#snippet metalHeading()}<h3>{METAL[m]} <span>{m}</span></h3>{/snippet}
+        {#snippet metalCards()}
+          <div class="agrid">
             {#each ids as id (id)}<SpeciesCard {id} {quiz} onscore={score1} />{/each}
           </div>
-        </section>
+        {/snippet}
+        {#if collapsible}
+          <Collapsible class="metal" bind:open={() => !collapsed[m], (open) => (collapsed[m] = !open)}>
+            {#snippet trigger()}{@render metalHeading()}{/snippet}
+            {@render metalCards()}
+          </Collapsible>
+        {:else}
+          <section class="metal">
+            {@render metalHeading()}
+            {@render metalCards()}
+          </section>
+        {/if}
       {/each}
     </div>
 
