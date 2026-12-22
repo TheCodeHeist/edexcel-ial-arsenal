@@ -298,6 +298,3 @@
 :root[data-surface="phone"][data-lab-ui="flat"] :is(.layout:not(.practice),.dgrid) :is(.stage-tools,.playbar,.shows,.systems,.gals){
   flex-wrap:wrap
 }
-:root[data-surface="phone"][data-lab-ui="flat"] :is(.layout:not(.practice),.dgrid) :is(.stage-tools,.playbar,.shows) .fchip[aria-pressed="true"]{
-  background:var(--accent);border-color:var(--accent);color:var(--accent-ink)
-}

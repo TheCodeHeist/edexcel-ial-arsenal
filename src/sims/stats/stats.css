@@ -146,6 +146,3 @@
 :root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .stage-tools .seg button{flex:0 1 auto}
 :root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .st-presets{justify-content:center}
 :root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage :is(.stage-tools,.st-presets) :is(.btn,.chip){min-height:44px}
-:root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage :is(.stage-tools,.st-presets) :is(.btn,.chip,.fchip)[aria-pressed="true"]{
-  background:var(--accent);border-color:var(--accent);color:var(--accent-ink)
-}

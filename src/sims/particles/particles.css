@@ -22,7 +22,3 @@
 }
 :root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.accel,.det,.matter,.particle-scatter) > .stage .stage-tools,
 :root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.zoo,.rules) :is(.ztable,.rbench) .stage-tools{flex:1 0 100%;margin-inline:0}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.accel,.det,.matter,.particle-scatter) > .stage :is(.stage-tools,.playbar) :is(.chip.on,.fchip[aria-pressed="true"]),
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.rules .fchip[aria-pressed="true"]{
-  background:var(--accent);border-color:var(--accent);color:var(--accent-ink)
-}

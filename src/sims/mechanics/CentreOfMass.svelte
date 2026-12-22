@@ -199,7 +199,7 @@
         {#each Object.entries(PRESETS_2D) as [id, p] (id)}
           <button type="button" class="chip" aria-pressed={prefs.preset2d === id} onclick={() => apply2dPreset(id)}>{p.label}</button>
         {/each}
-        <button type="button" class="btn sm primary mc-hang" aria-pressed={prefs.hangView} onclick={() => (prefs.hangView = !prefs.hangView)}>
+        <button type="button" class="btn sm mc-hang" aria-pressed={prefs.hangView} onclick={() => (prefs.hangView = !prefs.hangView)}>
           {prefs.hangView ? 'Back to grid' : 'Hang from pivot'}
         </button>
       {:else}
