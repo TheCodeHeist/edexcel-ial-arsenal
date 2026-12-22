@@ -7,6 +7,7 @@
   import { isPhone } from '../../lib/surface';
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
+  import { Spinner } from '../ui/spinner';
   import {
     kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, pinChat, renameChat, rememberHere, dockKernel, send, stop, retry, swapAnswer, askFromSearch, lookAt, putAway, setHelp, HELP,
     listenForAsks, allowanceSummary, refreshAccount, MAX_PHOTOS, type KChat, type KMsg,
@@ -26,6 +27,7 @@
   import SideTabs from '../ui/SideTabs.svelte';
   import KernelSettings from './KernelSettings.svelte';
   import QuizCard from './QuizCard.svelte';
+  import { Trace } from '../ui/trace';
   import QuizSetup from './QuizSetup.svelte';
   import AskSelection from './AskSelection.svelte';
 
@@ -746,9 +748,8 @@
                 <div class="kx-answer">
                   {#if m.follow}<p class="kx-follow">Carried on in {m.follow}</p>{/if}
                   {#if m.tools?.length}
-                    <ul class="kx-tools" aria-label="What Kernel did">
-                      {#each m.tools as t, i (i)}<li>{t}</li>{/each}
-                    </ul>
+                    <!-- once the words start coming, the tool calls are over -->
+                    <Trace steps={m.tools} live={!!m.live && !m.text} label="What Kernel did" />
                   {/if}
                   {#if m.text}
                     {#if render}<div class="kx-md">{@html render(m.text)}</div>{:else}<p class="kx-plain">{m.text}</p>{/if}
@@ -859,7 +860,7 @@
             <button type="button" class="kx-icon-btn kx-mic kx-rec-done" class:busy={transcribing} disabled={transcribing} onclick={talk}
               aria-label="Done: transcribe the recording" title="Done: transcribe it">
               {#if transcribing}
-                <span class="kx-spin" aria-hidden="true"></span>
+                <Spinner />
               {:else}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               {/if}

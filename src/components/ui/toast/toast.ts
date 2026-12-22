@@ -1,21 +1,20 @@
-/* Toast: a short note at the bottom of the screen that something happened (design-system/ui/toast.md). It never
-   blocks the page. With an action ("Undo") it is how the site lets a student take back what they just did, instead
-   of asking "Are you sure?" first.
-
-   One region holds every toast. It is made the first time a toast is shown and lives in the browser's top layer
-   (the popover API), so no bar, card or panel can cover it and it needs no z-index. Plain TS, so Svelte islands,
-   Astro scripts and lib code all call the same function:
+/* Toast: a short note that something happened (design-system/ui/toast.md). It never blocks the page. With an
+   action ("Undo") it is how the site lets a student take back what they just did, instead of asking "Are you sure?"
+   first. Plain TS, so Svelte islands, Astro scripts and lib code all call the same function:
 
      import { toast } from '../ui/toast';
      toast('Pad cleared.', { action: { label: 'Undo', run: undo } });
 
-   What it does, once, for everyone:
-   - it sits above whatever is fixed to the bottom of the screen (the phone's tab bar, a pen toolbar): anything
-     marked data-toast-avoid that is there when the toast appears;
-   - its timer stops while the pointer is over it, while focus is in it, and while the tab is hidden;
-   - screen readers hear it (the region is a polite live region), and its buttons are real buttons;
-   - a swipe sideways or Escape (focus inside) dismisses it; with reduced motion it just appears and goes;
-   - a soft page swap (src/lib/softnav.ts) takes away toasts about the page that was left, unless they are kept. */
+   Underneath is svelte-sonner (stacking, swipe to dismiss, timers that stop while the pointer or focus is on a toast
+   and while the tab is hidden, a polite live region). This file is the site's own front to it, so features never
+   import sonner themselves and the look stays ours (toast.css). What it adds:
+   - the region is mounted once, the first time a toast is shown, into a top-layer element outside <body>: a soft
+     page swap (src/lib/softnav.ts) leaves it alone, and it shows above any dialog or popover opened before it;
+   - toasts sit above whatever is fixed to the bottom of the screen (the phone's tab bar, or anything marked
+     data-toast-avoid), and come from the top in the labs;
+   - a page swap takes away toasts about the page that was left, unless they were made with `keep`. */
+import { toast as sonner } from 'svelte-sonner';
+import { place } from './place.svelte';
 
 export interface ToastAction {
   /** the button's words: "Undo", "Refresh" */
@@ -25,6 +24,8 @@ export interface ToastAction {
 }
 
 export interface ToastOptions {
+  /** a second, quieter line under the message */
+  description?: string;
   /** the main button. A toast with an action stays up longer (8 s), so there's time to press it. */
   action?: ToastAction;
   /** a quieter second button that only closes it ("Later"), with something to run if needed */
@@ -32,7 +33,8 @@ export interface ToastOptions {
   /** how long it stays, in ms; Infinity stays until a button or a swipe closes it. Defaults: 4 s, or 8 s with an
       action, longer for long text. */
   duration?: number;
-  /** 'bad' for something that went wrong (the text turns --bad); 'good' for a success worth marking */
+  /** 'good' for a success worth marking, 'bad' for something that went wrong, 'info' for a hint. Its icon follows;
+      a toast with Undo and no tone gets the undo arrow. */
   tone?: 'info' | 'good' | 'bad';
   /** a toast with the same id replaces the one already showing, instead of stacking (repeated hints) */
   id?: string;
@@ -46,178 +48,71 @@ export interface ToastHandle {
   dismiss(): void;
 }
 
-interface Live {
-  el: HTMLLIElement;
-  id?: string;
-  keep: boolean;
-  left: number;
-  started: number;
-  timer?: ReturnType<typeof setTimeout>;
-  done: boolean;
-  onClose?: () => void;
-}
+let layer: HTMLElement | null = null;
+let n = 0;
+/** ids of the toasts showing now, and whether each stays across a page swap */
+const showing = new Map<string, boolean>();
 
-/** At most this many show at once; the oldest goes first. */
-const MAX = 3;
-let region: HTMLOListElement | null = null;
-const live: Live[] = [];
-let paused = false;
-
-const reduced = () =>
-  document.documentElement.dataset.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function ensureRegion(): HTMLOListElement {
-  if (region?.isConnected) return region;
-  const r = document.createElement('ol');
-  r.className = 'ui-toaster';
-  r.setAttribute('aria-label', 'Notifications');
-  r.setAttribute('aria-live', 'polite');
-  r.setAttribute('aria-relevant', 'additions');
-  r.popover = 'manual';
-  const hold = () => { paused = true; stopAll(); };
-  const go = () => { if (!r.matches(':hover') && !r.contains(document.activeElement)) { paused = false; startAll(); } };
-  r.addEventListener('pointerenter', hold);
-  r.addEventListener('pointerleave', go);
-  r.addEventListener('focusin', hold);
-  r.addEventListener('focusout', () => setTimeout(go));
-  r.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const t = live.find((x) => x.el.contains(e.target as Node));
-    if (t) { e.preventDefault(); remove(t); }
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopAll(); else if (!paused) startAll();
-  });
+function ensureLayer(): HTMLElement {
+  if (layer?.isConnected) return layer;
+  const el = document.createElement('div');
+  el.className = 'ui-toaster';
+  el.popover = 'manual';
+  // outside <body>, which the soft navigation swaps
+  document.documentElement.append(el);
+  layer = el;
+  void Promise.all([import('svelte'), import('./Toaster.svelte')]).then(([{ mount }, { default: Toaster }]) => mount(Toaster, { target: el }));
   // a soft page swap: what was said about the old page goes (its Undo would act on a page that's gone)
   document.addEventListener('astro:after-swap', () => {
-    for (const t of live.filter((x) => !x.keep)) remove(t);
-    paused = false;
+    for (const [id, keep] of showing) if (!keep) sonner.dismiss(id);
   });
-  // outside <body>, which the soft navigation swaps
-  document.documentElement.append(r);
-  region = r;
-  return r;
+  return el;
 }
 
-function show(r: HTMLOListElement) {
-  lift(r);
-  // shown again each time, so it's the newest thing in the top layer: above a dialog or popover opened since
-  try { if (r.matches(':popover-open')) r.hidePopover(); r.showPopover(); } catch { /* no popover API: fixed CSS still places it */ }
-}
-
-/** Keeps the toasts clear of whatever is fixed to the bottom of the screen right now. */
-function lift(r: HTMLElement) {
+/** Raises the region to the top of the top layer (above a dialog opened since) and measures where it should sit. */
+function raise(el: HTMLElement) {
+  try { if (el.matches(':popover-open')) el.hidePopover(); el.showPopover(); } catch { /* no popover API: it still shows, under a modal */ }
+  place.top = !!document.body?.classList.contains('sim');
   let px = 0;
-  for (const n of document.querySelectorAll<HTMLElement>('.app-tabbar, [data-toast-avoid]')) {
-    const b = n.getBoundingClientRect();
-    if (!b.height || b.bottom < innerHeight - 4 || getComputedStyle(n).visibility === 'hidden') continue;
+  for (const node of document.querySelectorAll<HTMLElement>('.app-tabbar, [data-toast-avoid]')) {
+    const b = node.getBoundingClientRect();
+    if (!b.height || b.bottom < innerHeight - 4 || getComputedStyle(node).visibility === 'hidden') continue;
     px = Math.max(px, innerHeight - b.top);
   }
-  r.style.setProperty('--ui-toast-lift', `${Math.round(px)}px`);
-}
-
-function startAll() { for (const t of live) start(t); }
-function stopAll() { for (const t of live) stop(t); }
-function start(t: Live) {
-  if (t.done || t.timer || paused || document.hidden || !Number.isFinite(t.left)) return;
-  t.started = Date.now();
-  t.timer = setTimeout(() => remove(t), t.left);
-}
-function stop(t: Live) {
-  if (!t.timer) return;
-  clearTimeout(t.timer);
-  t.timer = undefined;
-  t.left = Math.max(1200, t.left - (Date.now() - t.started));
-}
-
-/** Takes a toast away: it fades, or goes at once when another is taking its place (no two of the same hint). */
-function remove(t: Live, now = false) {
-  if (t.done) return;
-  t.done = true;
-  clearTimeout(t.timer);
-  const i = live.indexOf(t);
-  if (i >= 0) live.splice(i, 1);
-  t.onClose?.();
-  const gone = () => {
-    t.el.remove();
-    if (!live.length && region?.matches(':popover-open')) {
-      try { region.hidePopover(); } catch { /* already gone */ }
-    }
-  };
-  if (now || reduced() || !t.el.isConnected) return gone();
-  t.el.animate([{ opacity: 1, transform: getComputedStyle(t.el).transform }, { opacity: 0, transform: 'translateY(8px) scale(.97)' }],
-    { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished.then(gone, gone);
-}
-
-/* Drag sideways to throw it away. A short drag springs back; a press on a button is left alone. */
-function swipe(t: Live) {
-  let x0 = 0, dx = 0, id = -1;
-  t.el.addEventListener('pointerdown', (e) => {
-    if ((e.target as Element).closest('button') || e.button !== 0) return;
-    id = e.pointerId; x0 = e.clientX; dx = 0;
-    t.el.setPointerCapture(id);
-  });
-  t.el.addEventListener('pointermove', (e) => {
-    if (e.pointerId !== id) return;
-    dx = e.clientX - x0;
-    t.el.style.transform = `translateX(${dx}px)`;
-    t.el.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 240));
-  });
-  const end = (e: PointerEvent) => {
-    if (e.pointerId !== id) return;
-    id = -1;
-    if (Math.abs(dx) > 70) { remove(t); return; }
-    t.el.style.transform = ''; t.el.style.opacity = '';
-  };
-  t.el.addEventListener('pointerup', end);
-  t.el.addEventListener('pointercancel', end);
-}
-
-function button(t: Live, a: ToastAction, cls: string) {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = cls;
-  b.textContent = a.label;
-  b.addEventListener('click', () => { remove(t); a.run?.(); });
-  return b;
+  place.lift = Math.round(px);
 }
 
 /** Shows a toast. Returns a handle to take it away early. */
 export function toast(message: string, opts: ToastOptions = {}): ToastHandle {
   if (typeof document === 'undefined') return { dismiss() {} };
-  const r = ensureRegion();
-  if (opts.id) for (const old of live.filter((x) => x.id === opts.id)) remove(old, true);
-  while (live.length >= MAX) remove(live[0]);
-
-  const el = document.createElement('li');
-  el.className = 'ui-toast';
-  if (opts.tone && opts.tone !== 'info') el.dataset.tone = opts.tone;
-  const text = document.createElement('p');
-  text.className = 'ui-toast-text';
-  text.textContent = message;
-  el.append(text);
-
-  const base = opts.action ? 8000 : 4000;
-  const t: Live = {
-    el, id: opts.id, keep: !!opts.keep, onClose: opts.onClose, started: 0, done: false,
-    left: opts.duration ?? Math.max(base, 1500 + message.length * 55),
+  raise(ensureLayer());
+  const id = opts.id ?? `t${++n}`;
+  const words = message.length + (opts.description?.length ?? 0);
+  const duration = opts.duration ?? Math.max(opts.action ? 8000 : 4000, 1500 + words * 55);
+  let closed = false;
+  const gone = () => {
+    showing.delete(id);
+    // the region leaves the top layer once the last toast has finished leaving (sonner's exit takes 400ms)
+    setTimeout(() => { if (!showing.size) { try { layer?.hidePopover(); } catch { /* already hidden */ } } }, 450);
+    if (!closed) { closed = true; opts.onClose?.(); }
   };
-  if (opts.action || opts.cancel) {
-    const row = document.createElement('div');
-    row.className = 'ui-toast-actions';
-    if (opts.cancel) row.append(button(t, opts.cancel, 'ui-toast-cancel'));
-    if (opts.action) row.append(button(t, opts.action, 'ui-toast-action'));
-    el.append(row);
-  }
-  swipe(t);
-  live.push(t);
-  show(r);
-  // added a frame after the region exists, so a screen reader that only just met the live region still reads it
-  requestAnimationFrame(() => { if (!t.done) { r.append(el); start(t); } });
-  return { dismiss: () => remove(t) };
+  // sonner closes the toast after a button runs but doesn't count that as a dismissal, so say it's gone here
+  const button = (a?: ToastAction) => a && { label: a.label, onClick: () => { a.run?.(); gone(); } };
+  const data = {
+    id, duration, description: opts.description,
+    action: button(opts.action), cancel: button(opts.cancel),
+    onDismiss: gone, onAutoClose: gone,
+  };
+  showing.set(id, !!opts.keep);
+  const undo = !opts.tone && opts.action && /^undo$/i.test(opts.action.label);
+  if (opts.tone === 'good') sonner.success(message, data);
+  else if (opts.tone === 'bad') sonner.error(message, data);
+  else if (undo) sonner.warning(message, data);       // the undo arrow; see Toaster.svelte
+  else sonner.info(message, data);
+  return { dismiss: () => sonner.dismiss(id) };
 }
 
 /** Takes every toast away. */
 export function dismissAll() {
-  for (const t of [...live]) remove(t);
+  sonner.dismiss();
 }

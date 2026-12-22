@@ -174,8 +174,6 @@
 .app-action-txt small{font:500 12px/1.25 var(--f-body);color:var(--muted)}
 :root[data-surface="phone"] .sel,
 :root[data-surface="tablet"] .sel{min-height:42px;height:auto;padding:8px 14px}
-:root[data-surface="phone"] .layout.practice .titem,
-:root[data-surface="tablet"] .layout.practice .titem{min-height:44px;padding:10px 12px}
 :root[data-surface="phone"] .statusbar{
   min-height:0;padding-block:8px 6px;margin-bottom:10px;gap:6px 10px;
 }
@@ -217,11 +215,6 @@
 :root[data-surface="phone"] body.sim .why.pad2,
 :root[data-surface="phone"] body.sim .work.pad2{margin-inline:12px}
 :root[data-surface="phone"] body.sim .ex-body{padding:10px 12px}
-:root[data-surface="phone"] body.sim .layout.practice .qbody{padding:12px;gap:10px}
-:root[data-surface="phone"] body.sim .layout.practice .qprompt{font-size:15.5px}
-:root[data-surface="phone"] body.sim .layout.practice .opts button{min-height:48px;padding:11px 13px;font-size:14px}
-:root[data-surface="phone"] body.sim .layout.practice .figure{min-height:150px;padding:12px}
-:root[data-surface="phone"] body.sim .layout.practice .topicsel{padding:0 12px 10px}
 
 /* Fixed Bottom Tab Bar (hub pages) */
 :root[data-surface="phone"] .app-tabbar{

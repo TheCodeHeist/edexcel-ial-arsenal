@@ -6,6 +6,8 @@
      a key checks itself. Answers and marks are kept in this browser (solve.svelte.ts). */
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { toast } from '../ui/toast';
+  import { Spinner } from '../ui/spinner';
+  import { Skeleton } from '../ui/skeleton';
   import { onMount } from 'svelte';
   import type { PartKind } from '../../lib/papers/types';
   import type { McqWhy } from '../../lib/papers/registry';
@@ -355,7 +357,7 @@
 
 <div class="pa" bind:this={root}>
   {#if solve.on && !solve.loaded}
-    <div class="pa-box pa-wait" aria-busy="true">Loading your answer…</div>
+    <div class="pa-box pa-wait"><Skeleton h="96px" label="Loading your answer" /></div>
   {:else if solve.on}
     <div class="pa-box" class:done={res && !old} class:dropping role="group" aria-label={`Your answer to ${label}`}
       ondragover={onDrag} ondragenter={onDrag} ondragleave={onDrag} ondrop={onDrop}>
@@ -442,7 +444,7 @@
         {:else}
           <button type="button" class="btn primary" disabled={!has && !busy && !queued} onclick={check} aria-busy={busy}>
             {#if queued}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0120 0M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0M12 19h.01M3 3l18 18" /></svg>Waiting for a connection · Cancel
-            {:else if busy}<span class="pa-spin" aria-hidden="true"></span>{STAGE[stage!]}… {secs}s · Stop{:else}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>{res?.by === 'kernel' ? 'Mark again' : 'Check with Kernel'}{/if}
+            {:else if busy}<Spinner />{STAGE[stage!]}… {secs}s · Stop{:else}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>{res?.by === 'kernel' ? 'Mark again' : 'Check with Kernel'}{/if}
           </button>
           {#if ctx.ms.length && !isMcq}
             <button type="button" class="btn" aria-expanded={selfOpen} onclick={openSelf}>Mark it myself</button>
@@ -540,7 +542,6 @@
     background: color-mix(in srgb, var(--accent) 4%, transparent); display: flex; flex-direction: column; gap: 8px; }
   .pa-box.done { border-color: var(--rim); }
   .pa-box.dropping { outline: 2px dashed var(--accent); outline-offset: 2px; }
-  .pa-wait { color: var(--muted); font-size: 13px; }
   .pa-photos { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
   .pa-ph { position: relative; margin: 0; }
   .pa-ph-img { display: block; padding: 0; border: 1px solid var(--rim); border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; }
@@ -598,9 +599,7 @@
 
   .pa-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .pa-discuss { margin-left: auto; }
-  .pa-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: pa-spin .8s linear infinite; }
-  @keyframes pa-spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .pa-spin { animation-duration: 2.4s; } .pa-mcq button { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .pa-mcq button { transition: none; } }
   .btn svg { width: 16px; height: 16px; }
   .pa-err { margin: 0; font-size: 13px; color: var(--bad); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
 
