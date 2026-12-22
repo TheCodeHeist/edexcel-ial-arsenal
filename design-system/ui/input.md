@@ -41,8 +41,8 @@ Where a component can't be used (an element that needs a `use:` action, HTML bui
 `fieldClass({ size, mono, class })` in `ui/input`.
 
 Never write a bare `<input>`, `<textarea>` or `<select>` without it: the build fails on a new one. Left as they are on
-purpose: the search pills (`SearchInput`, the booklet's filter, the bank's main search), which become `input-group`;
-Kernel's message box and the box for editing a sent message; the mock's mark steppers; the labs.
+purpose: Kernel's message box and the box for editing a sent message (the composer), and the labs. A field with an
+icon, text or buttons inside it (a search box, the mock's mark stepper) is an Input Group: [input-group.md](input-group.md).
 
 ## Labels and errors
 

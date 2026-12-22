@@ -67,7 +67,7 @@
   import { Button } from '../ui/button';
   import { Toggle } from '../ui/toggle';
   import { onMount, tick } from 'svelte';
-  import SearchInput from '../ui/SearchInput.svelte';
+  import { SearchField } from '../ui/input-group';
   import ResourceCard from './ResourceCard.svelte';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { cardClass } from '../ui/card';
@@ -496,9 +496,9 @@
 {/snippet}
 
 <div class="tp-bar res-bar">
-  <SearchInput
+  <SearchField
     bind:value={q}
-    bind:input={searchEl}
+    bind:ref={searchEl}
     placeholder="Find a resource, topic, creator or code…"
     label="Find a resource or spec point across all units"
   />

@@ -25,6 +25,7 @@
   import type { PartKind } from '../../lib/papers/types';
   import { Badge } from '../ui/badge';
   import { cardClass } from '../ui/card';
+  import { SearchField } from '../ui/input-group';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface TopicUnit { code: string; title: string; groups: { id: string; title: string; points: Point[] }[] }
@@ -511,11 +512,7 @@
 <form class={cardClass({ class: 'bank-form' })} class:rise={!flat} class:bk-flat={flat} onsubmit={(e) => { e.preventDefault(); search(); }}>
   {#if flat}
     <div class="bk-top">
-      <label class="search md bk-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <span class="sr-only">Words in the question</span>
-        <input type="search" placeholder="Search, e.g. terminal velocity" autocomplete="off" bind:value={fText} />
-      </label>
+      <SearchField class="bk-search" label="Words in the question" placeholder="Search, e.g. terminal velocity" bind:value={fText} />
       <Button variant="primary" size="lg" type="submit" disabled={busy}>{busy ? 'Searching…' : 'Search'}</Button>
     </div>
 

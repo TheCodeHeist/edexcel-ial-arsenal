@@ -36,6 +36,8 @@ const KINDS = {
   badge: { re: /class=["'`](?:[^"'`]*\s)?(?:chip|mk-badge|cmd-tag|pa-pill|lp-badge|lp-pill|res-ubadge|if-rtag)(?=[\s"'`])/g, use: '<Badge> from ui/badge, or badgeClass() in plain TS' },
   // A hand-written card surface (`panel`, `glass`); the labs still write them.
   card: { re: /class=["'`](?:[^"'`]*\s)?(?:panel|glass)(?=[\s"'`])/g, use: '<Card> from ui/card, or cardClass() where the element keeps its own scoped styles' },
+  // A hand-built search pill, or the old SearchInput (kept for the labs).
+  search: { re: /class=["'](?:[^"']*\s)?search(?=[\s"'])|from ['"][^'"]*ui\/SearchInput\.svelte['"]/g, use: '<SearchField> or <InputGroup.Root> from ui/input-group' },
   focusTrap: { re: /\bfocusTrap\b/g, use: 'the primitive, which traps focus itself' },
   unitPills: { re: /class=["'][^"']*\bu-pill\b/g, use: 'blocks/unit-picker' },
   zIndex: { re: /z-index\s*:\s*-?\d{2,}/g, use: 'a --z-* token from src/styles/tokens.css' },

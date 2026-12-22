@@ -291,8 +291,7 @@
 :root[data-surface="phone"] .finder{
   display:flex;flex-direction:column;gap:8px;width:100%;
 }
-:root[data-surface="phone"] .finder .search{flex:none;width:100%;height:auto}
-:root[data-surface="phone"] .finder .search input{min-height:44px;font-size:16px}
+:root[data-surface="phone"] .finder .ui-search{flex:none;width:100%}
 :root[data-surface="phone"] .finder .seg{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 :root[data-surface="phone"] .finder .seg>button{min-height:40px;padding:0 6px;justify-content:center}
 :root[data-surface="phone"] .tools{grid-template-columns:1fr;gap:10px}

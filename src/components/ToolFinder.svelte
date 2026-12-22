@@ -5,7 +5,7 @@
   import { SUBJECTS } from '../data/subjects';
   import ToolCard from './ToolCard.svelte';
   import * as ToggleGroup from './ui/toggle-group';
-  import SearchInput from './ui/SearchInput.svelte';
+  import { SearchField } from './ui/input-group';
   import { enter } from '../lib/motion';
   import { cardClass } from './ui/card';
 
@@ -37,7 +37,7 @@
     <p hidden={quietCount && !q && subject === 'all'}>{shown.length} of {tools.length} {tools.length === 1 ? 'tool' : 'tools'}{q ? ` matching “${q}”` : ''}</p>
   </div>
   <div class="finder">
-    <SearchInput bind:value={q} placeholder="Search tools, topics, units…" label="Search tools" oninput={redraw} />
+    <SearchField bind:value={q} placeholder="Search tools, topics, units…" label="Search tools" oninput={redraw} />
     <ToggleGroup.Root label="Subject" {options} bind:value={subject} onValueChange={redraw} />
   </div>
 </div>

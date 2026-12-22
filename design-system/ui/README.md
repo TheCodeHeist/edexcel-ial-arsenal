@@ -16,6 +16,7 @@ The brand book, [DESIGN.md](../DESIGN.md), still comes first. Everything here is
 | Sidebar | A window docked beside the page (the question list; Kernel or the booklet): room rule, docking, resizing. | [sidebar.md](sidebar.md) |
 | Command | A box to type in over a list of rows, worked from the keyboard (the Ctrl+K search). | [command.md](command.md) |
 | Input, Textarea, Native Select | The fields: one line, several lines, a list to pick from. One look for all three. | [input.md](input.md) |
+| Input Group | A field with an icon, text or buttons inside it: the search box (`SearchField`), the mock's mark stepper. | [input-group.md](input-group.md) |
 | Badge | A small label that says what something is: a topic, a unit, a kind, a mark, a count. Never something to press. | [badge.md](badge.md) |
 | Card | A box that holds one thing. The page's surface card, or an inset card inside a panel, dialog or popover. | [card.md](card.md) |
 | Dialog | A window in the middle of the screen that the student has to deal with before going back to the page. A bottom sheet on a phone. | [dialog.md](dialog.md) |
