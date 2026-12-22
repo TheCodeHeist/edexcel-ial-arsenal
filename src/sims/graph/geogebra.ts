@@ -264,6 +264,11 @@ export class GeoGebraEngine implements GraphEngine {
 
   async mount(container: HTMLElement, opts: MountOptions): Promise<void> {
     this.destroy();
+    // GeoGebra object handles belong to the old applet. The app rehydrates
+    // the persisted expression store after mounting; retaining these caches
+    // would incorrectly take setExpressions' same-command fast path.
+    this.items = [];
+    this.objects = [];
     this._mode = opts.mode;
     this.showAxes = opts.showAxes ?? true;
     this.showGrid = opts.showGrid ?? true;

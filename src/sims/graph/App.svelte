@@ -116,6 +116,8 @@
   let activeMount: Promise<void> | null = null;
   let analysisTimer: number | null = null;
   let resizeTimer: number | null = null;
+  let perspectiveTimer: number | null = null;
+  let lastPhoneOrientation: boolean | null = null;
   let sliderRaf: number | null = null;
   let pendingSlider: { lbl: string; val: number } | null = null;
 
@@ -197,6 +199,8 @@
   async function mountMode(target: GraphMode): Promise<void> {
     if (!stageEl) return;
     const seq = ++mountSeq;
+    lastPhoneOrientation = target === '3d' ? window.innerWidth > window.innerHeight : null;
+    if (perspectiveTimer !== null) { window.clearTimeout(perspectiveTimer); perspectiveTimer = null; }
     mode = target;
     currentWindow = { ...(target === '3d' ? store3d : store2d).window };
     engineStatus = 'loading';
@@ -219,6 +223,14 @@
         if (seq !== mountSeq) return;
         engineStatus = 'ready';
         await syncExpressions();
+        // GeoGebra's mobile 3D app can reserve its algebra panel on initial
+        // mount despite the requested perspective. Reapply the user's existing
+        // native-tools setting once the real engine and expressions are ready.
+        if (seq === mountSeq && target === '3d'
+          && document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) {
+          engine.setNativeTools(showNativeTools);
+          checkMobilePerspective(seq);
+        }
       } catch (e) {
         if (seq !== mountSeq) return;
         engineStatus = 'error';
@@ -228,6 +240,37 @@
 
     activeMount = run;
     await run;
+  }
+
+  // GeoGebra may asynchronously restore its algebra panel after a viewport
+  // change. Inspect the real plot once the engine has settled, and reapply
+  // the hidden-tools perspective only if the plot is actually compressed.
+  function checkMobilePerspective(seq: number) {
+    if (perspectiveTimer !== null) window.clearTimeout(perspectiveTimer);
+    perspectiveTimer = null;
+    if (mode !== '3d' || showNativeTools || !engine.ready
+      || !document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) return;
+    perspectiveTimer = window.setTimeout(() => {
+      perspectiveTimer = null;
+      if (seq !== mountSeq || mode !== '3d' || showNativeTools || !engine.ready || !stageEl
+        || !document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) return;
+      const height = stageEl.clientHeight;
+      const plotHeight = Math.max(0, ...Array.from(stageEl.querySelectorAll<HTMLCanvasElement>('.EuclidianPanel canvas'),
+        (canvas) => canvas.getBoundingClientRect().height));
+      if (height < 300 || plotHeight <= 0) return;
+      const landscape = window.innerWidth > window.innerHeight;
+      const rotated = lastPhoneOrientation !== null && lastPhoneOrientation !== landscape;
+      lastPhoneOrientation = landscape;
+      if (plotHeight < height * .9) {
+        // A live GeoGebra applet can ignore its own perspective API after a
+        // rotation. Restore the existing model via the normal mount path once
+        // per orientation transition rather than letting the graph stay cropped.
+        if (rotated) {
+          store3d.window = { ...engine.getWindow() };
+          void mountMode('3d');
+        } else engine.setNativeTools(false);
+      }
+    }, 500);
   }
 
   async function ensureReady(): Promise<void> {
@@ -796,6 +839,7 @@
         resizeTimer = window.setTimeout(() => {
           resizeTimer = null;
           engine.resize(r.width, r.height);
+          checkMobilePerspective(mountSeq);
         }, 160);
       });
       ro.observe(stageEl);
@@ -808,6 +852,7 @@
       removeEventListener('hashchange', fromHash);
       if (analysisTimer !== null) window.clearTimeout(analysisTimer);
       if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      if (perspectiveTimer !== null) window.clearTimeout(perspectiveTimer);
       if (sliderRaf !== null) cancelAnimationFrame(sliderRaf);
       ro?.disconnect();
       offEngine();
@@ -853,7 +898,7 @@
       </div>
     </div>
 
-    <div class="gl-stage-wrap">
+    <div class="gl-stage-wrap" class:gl-stage-3d={mode === '3d'}>
       <div class="gl-ggb" bind:this={stageEl}></div>
       {#if engineStatus === 'loading'}
         <div class="gl-overlay" role="status" aria-live="polite">

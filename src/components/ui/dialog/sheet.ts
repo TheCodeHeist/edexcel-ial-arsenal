@@ -26,7 +26,7 @@ export interface SheetConfig {
   snapPoints?: readonly SnapPoint[];
   /** which snap point it rests at, as an index into snapPoints */
   snap: number;
-  onSnap: (index: number) => void;
+  onSnap: (index: number, reason: 'user' | 'keyboard') => void;
   /** false: it can't be swiped or tapped away, only closed by its own buttons */
   dismissible: boolean;
   /** how far down from the lowest snap point (0 to 1) a drag has to go to close it */
@@ -37,13 +37,21 @@ export interface SheetConfig {
 export interface SheetSurface {
   /** drags start on [data-drag-handle] inside this element */
   root: HTMLElement;
+  /** Optional for surfaces that remain mounted in their closed pose. */
+  presented?(): boolean;
   /** the resting positions (y for each snap point, lowest first) and the y at which it is out of sight */
   measure(snapPx: number[] | null): { offsets: number[]; closed: number };
   /** puts the sheet at y now */
   place(y: number): void;
+  /** Prepare the moving geometry once rather than laying it out at every drag position. */
+  prepare?(): void;
+  /** Read a surface's visible position only when an animation is about to be interrupted. */
+  readY?(): number;
   /** the element to animate and the keyframe that puts it at y */
   target: Element;
   frame(y: number): Keyframe;
+  /** Optional second visual track driven by the same engine and easing. */
+  animateCompanion?(from: number, to: number, options: KeyframeAnimationOptions): Animation;
   /** marks the drag (the notch lights up, transitions pause) */
   held(on: boolean): void;
   /** called when the sheet comes to rest somewhere new (after an animation, or straight away under reduced motion) */
@@ -114,6 +122,7 @@ export class SheetMotion {
   private drag: { id: number; startY: number; from: number; moving: boolean; samples: [number, number][] } | null = null;
   private dragged = false;
   private anim: Animation | null = null;
+  private companion: Animation | null = null;
   private readonly off: (() => void)[] = [];
   private typing: { back: number } | null = null;   // raised for a text field; where to go back to
   private auto = false;                             // the engine, not the student, is moving it
@@ -130,7 +139,13 @@ export class SheetMotion {
     on(window, 'pointermove', (e: PointerEvent) => this.move(e));
     on(window, 'pointerup', (e: PointerEvent) => this.up(e));
     on(window, 'pointercancel', (e: PointerEvent) => this.up(e));
-    on(window, 'resize', () => { if (!this.drag) { this.measure(); this.set(this.offsets[this.index()] ?? 0); } });
+    on(window, 'resize', () => {
+      if (this.drag) return;
+      if (this.s.prepare) this.cancelAnimation();
+      this.measure();
+      this.set(this.s.presented?.() === false ? this.closedAt : (this.offsets[this.index()] ?? 0));
+      if (this.s.prepare) this.s.settled?.(this.y);
+    });
     // a tap that ended a drag on the notch must not also count as a tap on it
     on(s.root, 'click', (e: MouseEvent) => { if (this.dragged) { e.stopPropagation(); e.preventDefault(); this.dragged = false; } }, { capture: true });
   }
@@ -152,20 +167,41 @@ export class SheetMotion {
   }
 
   private animateTo(y: number, ms: number, easing: string): Promise<void> {
-    this.anim?.cancel();
-    const from = this.y;
+    const from = this.currentY();
+    this.cancelAnimation();
+    if (reduced() || ms === 0 || Math.abs(from - y) < 1) {
+      this.set(y);
+      this.s.settled?.(y);
+      return Promise.resolve();
+    }
+    this.s.prepare?.();
     this.set(y);
-    if (reduced() || ms === 0 || Math.abs(from - y) < 1) { this.s.settled?.(y); return Promise.resolve(); }
-    this.anim = this.s.target.animate([this.s.frame(from), this.s.frame(y)], { duration: ms, easing });
+    const options = { duration: ms, easing };
+    this.anim = this.s.target.animate([this.s.frame(from), this.s.frame(y)], options);
+    this.companion = this.s.animateCompanion?.(from, y, options) ?? null;
     return this.anim.finished.then(() => { this.s.settled?.(y); }, () => undefined);
+  }
+
+  private cancelAnimation() {
+    this.anim?.cancel();
+    this.companion?.cancel();
+    this.anim = this.companion = null;
+  }
+
+  private currentY() {
+    return this.anim?.playState === 'running' ? (this.s.readY?.() ?? this.y) : this.y;
   }
 
   /** Brings the sheet up from out of sight to its snap point. */
   enter() {
     this.measure();
     this.set(this.closedAt);
-    requestAnimationFrame(() => { void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE); });
+    if (this.s.prepare) this.s.settled?.(this.y);
+    requestAnimationFrame(() => { if (!this.gone && this.s.presented?.() !== false) void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE); });
   }
+
+  /** Measure and place a persistent surface closed without starting an animation. */
+  park() { this.measure(); this.set(this.closedAt); if (this.s.prepare) this.s.settled?.(this.y); }
 
   /** Sends the sheet out of sight; the promise ends when it's gone. */
   exit(): Promise<void> {
@@ -177,7 +213,7 @@ export class SheetMotion {
     if (this.gone) return;
     if (!this.auto) this.typing = null;   // the student chose a height: keep it after typing too
     const n = this.offsets.length, to = Math.min(Math.max(i, 0), n - 1);
-    if (to !== this.index()) { this.cfg().onSnap(to); buzz(); }
+    if (to !== this.index()) { this.cfg().onSnap(to, this.auto ? 'keyboard' : 'user'); if (!this.auto) buzz(); }
     void this.animateTo(this.offsets[to], 320, SETTLE_EASE);
   }
 
@@ -229,8 +265,9 @@ export class SheetMotion {
     if (e.button > 0) return;
     const t = e.target as Element;
     if (!t.closest('[data-drag-handle]') || t.closest('button:not(.ui-notch),a,input,select,textarea,[contenteditable],[data-no-drag]')) return;
-    this.anim?.cancel();
-    this.set(this.y);
+    const position = this.currentY();
+    this.cancelAnimation();
+    this.set(position);
     this.drag = { id: e.pointerId, startY: e.clientY, from: this.y, moving: false, samples: [[e.timeStamp, e.clientY]] };
   }
 
@@ -238,7 +275,7 @@ export class SheetMotion {
     const d = this.drag;
     if (!d || e.pointerId !== d.id) return;
     const dy = e.clientY - d.startY;
-    if (!d.moving && Math.abs(dy) > 4) { d.moving = true; this.s.held(true); }
+    if (!d.moving && Math.abs(dy) > 4) { d.moving = true; this.s.prepare?.(); this.s.held(true); }
     if (!d.moving) return;
     d.samples.push([e.timeStamp, e.clientY]);
     if (d.samples.length > 6) d.samples.shift();
@@ -254,7 +291,7 @@ export class SheetMotion {
     if (!d || e.pointerId !== d.id) return;
     this.drag = null;
     this.s.held(false);
-    if (!d.moving) return;
+    if (!d.moving) { if (this.s.prepare) this.s.settled?.(this.y); return; }
     this.dragged = true;
     setTimeout(() => { this.dragged = false; }, 0);
 
@@ -281,7 +318,7 @@ export class SheetMotion {
 
   destroy() {
     this.gone = true;
-    this.anim?.cancel();
+    this.cancelAnimation();
     this.off.forEach((f) => f());
     this.s.held(false);
     this.s.destroy?.();
