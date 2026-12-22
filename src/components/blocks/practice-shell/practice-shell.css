@@ -1,0 +1,59 @@
+/* Practice shell (blocks/practice-shell): the Practice tab of every lab. Imported once, from src/styles/sim.css, since
+   only labs have one. A lab may tweak its own figure, prompt size or option grid under its own class
+   (.mc-practice .figure …) but never rebuilds the layout or the topic list.
+
+   The grid rules use .practice:where(.layout) on purpose: one class beats the generic :where(.layout) grid in sim.css
+   whatever the order, while a lab's own .layout.practice rule (stars.css) still beats this one. */
+
+/* Layout: question + figure, with the topic list as a first column when the lab has one. */
+.practice:where(.layout){grid-template-columns:minmax(0,1fr) minmax(260px,340px)}
+.practice:where(.layout:has(> .topics)){grid-template-columns:minmax(220px,260px) minmax(0,1fr) minmax(260px,340px)}
+
+/* Topic list */
+.layout.practice .topics{padding-bottom:8px;position:sticky;top:12px}
+.layout.practice .tlist{list-style:none;margin:0;padding:2px 8px 4px;display:flex;flex-direction:column;gap:2px}
+.layout.practice .titem{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;background:none;
+  color:var(--ink);padding:9px 10px;border-radius:var(--r-sm);cursor:pointer;font:600 14px/1.25 var(--f-body)}
+.layout.practice .titem:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.layout.practice .titem[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.layout.practice .titem:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.layout.practice .tm{display:flex;justify-content:space-between;width:100%;gap:8px;font:600 10.5px/1.2 var(--f-mono);color:var(--muted);letter-spacing:.03em}
+.layout.practice .tm b{color:var(--accent);font-weight:700}
+.layout.practice .topicsel{display:none;padding:0 14px 12px}
+.layout.practice .topicsel .sel{width:100%}
+.layout.practice .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Question (the option buttons, verdict and working share their look with the labs' Predict tabs, in sim.css) */
+.layout.practice .qprompt{font-size:16px;line-height:1.55;white-space:pre-line}
+
+/* Figure (one class only, so a lab can set its own padding) */
+:where(.layout.practice) .figure{padding:16px;display:flex;align-items:center;justify-content:center;min-height:220px}
+.layout.practice .fig-q{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.layout.practice .fig-q small{color:var(--muted);font-size:12px}
+.layout.practice .big-glyph{font:700 52px var(--f-display);color:var(--accent)}
+
+/* Narrower: the topic list sits beside the question and the figure goes under it; then everything stacks and the list
+   becomes a select, so the question isn't pushed a whole screen down. These reflow to the space, so they are width
+   queries, not phone rules. They carry full specificity on purpose: until the shell existed they were wrapped in
+   :where() and lost to the base rules above, so phones got the whole list. */
+@media (max-width:1180px){
+  .practice:where(.layout:has(> .topics)){grid-template-columns:minmax(200px,230px) minmax(0,1fr)}
+  .layout.practice > .topics{grid-row:span 2}
+  .layout.practice:has(> .topics) > .figure{grid-column:2}
+}
+@media (max-width:900px){
+  .practice:where(.layout),.practice:where(.layout:has(> .topics)){grid-template-columns:minmax(0,1fr)}
+  .layout.practice:has(> .topics) > .figure{grid-column:auto}
+  .layout.practice > .topics{position:static;grid-row:auto;padding-bottom:0}
+  .layout.practice .tlist{display:none}
+  .layout.practice .topicsel{display:block}
+}
+
+/* Phone and tablet: bigger targets */
+:root[data-surface="phone"] .layout.practice .titem,
+:root[data-surface="tablet"] .layout.practice .titem{min-height:44px;padding:10px 12px}
+:root[data-surface="phone"] body.sim .layout.practice .qbody{padding:12px;gap:10px}
+:root[data-surface="phone"] body.sim .layout.practice .qprompt{font-size:15.5px}
+:root[data-surface="phone"] body.sim .layout.practice .opts button{min-height:48px;padding:11px 13px;font-size:14px}
+:root[data-surface="phone"] body.sim .layout.practice .figure{min-height:150px;padding:12px}
+:root[data-surface="phone"] body.sim .layout.practice .topicsel{padding:0 12px 10px}

@@ -103,34 +103,14 @@
 .mc-ai-btn{display:inline-flex;align-items:center;gap:6px}
 .mc-twinkle{flex:none;color:var(--accent)}
 
-/* practice tab */
-.layout.mc-practice{grid-template-columns:minmax(210px,245px) minmax(0,1fr) minmax(280px,380px)}
-.mc-practice .topics{padding-bottom:8px;position:sticky;top:12px}
-.mc-practice .tlist{list-style:none;margin:0;padding:2px 8px 4px;display:flex;flex-direction:column;gap:2px}
-.mc-practice .titem{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;background:none;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;color:var(--ink);font-weight:650;font-size:13.5px}
-.mc-practice .titem:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.mc-practice .titem[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 3px 0 0 var(--accent)}
-.mc-practice .tm{display:flex;justify-content:space-between;width:100%;gap:8px;font:600 10.5px/1.2 var(--f-mono);color:var(--muted)}
-.mc-practice .tm b{color:var(--accent)}
-.mc-practice .topicsel{display:none;padding:0 14px 12px}
-.mc-practice .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* practice tab (layout and topic list come from blocks/practice-shell) */
 .mc-practice .figure{padding:12px;min-width:0}
 .mc-practice .qprompt{font-size:17px}
 .mc-practice .opts{grid-template-columns:1fr}
 .mc-practice .opts button{font-size:13.5px}
 .mc-practice .reveal .eq{white-space:normal}
 
-@media (max-width:1100px){
-  .layout.mc-practice{grid-template-columns:minmax(190px,220px) minmax(0,1fr)}
-  .mc-practice .topics{grid-row:span 2}
-  .mc-practice .figure{grid-column:2}
-}
 @media (max-width:760px){
-  .layout.mc-practice{grid-template-columns:minmax(0,1fr)}
-  .mc-practice .topics{position:static;grid-row:auto}
-  .mc-practice .figure{grid-column:auto}
-  .mc-practice .tlist{display:none}
-  .mc-practice .topicsel{display:block}
   .mc-two .row3{grid-template-columns:1fr 1fr}
 }
 @media (max-width:700px){
