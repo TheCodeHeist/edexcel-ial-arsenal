@@ -6,7 +6,56 @@ const { source: axeSource } = require('axe-core');
 const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.ARSENAL_URL || 'http://localhost:4328';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, args: ['--no-sandbox'] });
+async function verifyVisibleViewport(width, height, insets = undefined) {
+  const page = await browser.newPage({ ...devices['iPhone 13'], screen:{width,height}, viewport:{width,height},
+    reducedMotion:process.env.DRAWER_MOTION === 'normal' ? 'no-preference' : 'reduce' });
+  try {
+    const client = await page.context().newCDPSession(page);
+    if (insets) await client.send('Emulation.setSafeAreaInsetsOverride', { insets });
+    await page.route(base + '/__persistent-overflow-test', route => route.fulfill({
+      contentType:'text/html',
+      body:'<!doctype html><html lang="en"><title>Persistent drawer viewport fixture</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script type="module" src="/scripts/fixtures/persistent-drawer.ts"></script><body style="margin:0;overflow-x:clip"><div aria-hidden="true" style="width:calc(100dvw + 26px);height:1px"></div></body>',
+    }));
+    await page.goto(base + '/__persistent-overflow-test');
+    const launcher = page.getByRole('button', {name:'Controls',exact:true});
+    const shell = page.locator('.ui-persistent');
+    await launcher.waitFor();
+    const dimensions = await page.evaluate(() => [visualViewport.width,visualViewport.height,innerWidth,innerHeight]);
+    assert.deepEqual(dimensions.slice(0,2),[width,height]);
+    const safeBelow = 8 + (insets?.bottom ?? 0);
+    async function checkAnchor(visualBottom) {
+      await page.waitForFunction(([x,y]) => {
+        const el = document.querySelector('.ui-persistent');
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return Math.abs(r.left+r.width/2-x)<1 && Math.abs(r.bottom-y)<1;
+      },[width/2,visualBottom-safeBelow],{timeout:6000});
+    }
+    await checkAnchor(height);
+    await launcher.tap();
+    const notch = page.getByRole('button', {name:/make this panel taller/i});
+    await notch.waitFor();
+    await checkAnchor(height);
+    const field = page.getByRole('spinbutton', {name:'Number'});
+    await field.focus();
+    await page.evaluate(keyboardHeight => {
+      Object.defineProperty(visualViewport,'height',{configurable:true,value:keyboardHeight});
+      visualViewport.dispatchEvent(new Event('resize'));
+    },height-108);
+    await checkAnchor(height-108);
+    assert.equal(await shell.evaluate(el=>el.parentElement.style.getPropertyValue('--persistent-keyboard')),'108px');
+    assert.equal(await field.evaluate(el=>document.activeElement===el),true);
+    await notch.focus();
+    await page.evaluate(() => { delete visualViewport.height; visualViewport.dispatchEvent(new Event('resize')); });
+    await checkAnchor(height);
+    assert.equal(await shell.evaluate(el=>el.parentElement.style.getPropertyValue('--persistent-keyboard')),'0px');
+    console.log(`persistent viewport PASS ${width}×${height} (fixed layout ${dimensions[2]}×${dimensions[3]}): centered and safe closed/open, including keyboard shrink`);
+  }finally{await page.close();}
+}
+
 try {
+  await verifyVisibleViewport(320,568);
+  await verifyVisibleViewport(667,375,{top:24,bottom:16,left:39,right:13});
   const page = await browser.newPage({ ...devices['iPhone 13'], reducedMotion: process.env.DRAWER_MOTION === 'normal' ? 'no-preference' : 'reduce' });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
