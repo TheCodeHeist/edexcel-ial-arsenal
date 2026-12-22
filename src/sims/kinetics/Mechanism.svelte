@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsPanels from './KineticsPanels.svelte';
   /* Mechanisms: how a rate equation is evidence for a mechanism (spec 11.6–11.9). SN2 and SN1 in 3D with curly
      arrows, an energy profile and the rate equations; the acid-catalysed iodination of propanone from its
      initial-rates data to a step-by-step mechanism; and an exercise linking rate equations and slow steps both ways. */
@@ -21,7 +22,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: MechPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: { prefs: MechPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -118,7 +119,7 @@
   export function getState() { return { p, playing, stage: [...stage], ex: ex.name, exOverall: ex.overall, exRate: ex.rate, iodTitle: iod.title, iodSpeed: iod.speed, iodSay: iod.say }; }
 </script>
 
-<main class="layout kn-mech" hidden={off}>
+<main class="layout kn-mech" hidden={off} data-app-workspace-manual={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="SN1 and SN2">
     <div class="stage-head">
       <div class="label-chip"><small>Spec 11.9</small><span>{prefs.sn === 'sn2' ? 'SN2: a primary halogenoalkane' : 'SN1: a tertiary halogenoalkane'}</span></div>
@@ -147,6 +148,13 @@
     </div>
   </section>
 
+  {#if !phoneBeta || off}
+    {@render panelControls()}
+    {@render panelLearn()}
+  {/if}
+</main>
+
+{#snippet panelControls()}
   <aside class="side">
     <section class="panel" aria-label="Energy profile">
       <div class="ph"><h2>Energy profile</h2></div>
@@ -184,7 +192,9 @@
       </div>
     </section>
   </aside>
+{/snippet}
 
+{#snippet panelLearn()}
   <!-- ===== iodination of propanone ===== -->
   <section class="panel full" aria-label="Iodination of propanone">
     <div class="ph"><h2>The acid-catalysed iodination of propanone</h2></div>
@@ -317,4 +327,8 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+{#if phoneBeta && !off}
+  <KineticsPanels variant="kn-mech" controls={panelControls} learn={panelLearn} />
+{/if}

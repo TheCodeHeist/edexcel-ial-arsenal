@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsPanels from './KineticsPanels.svelte';
   /* Catalysts: an alternative route with a lower activation energy (spec 9.5), reaction profiles with the
      intermediate (9.6), catalysts and sustainable industry (9.7), the catalyst on the Maxwell–Boltzmann curve (9.8),
      homogeneous and heterogeneous catalysts (11.1ix), and a solid catalyst for gas reactions providing a surface
@@ -93,7 +94,7 @@
   <Seg label="Reaction" options={[['ethene', 'Ethene + hydrogen on Ni', 'Ni'], ['haber', 'Haber process on Fe', 'Fe']]} bind:value={prefs.surf} onchange={() => (stage = 0)} />
 {/snippet}
 
-<main class="layout kn-catalyst" hidden={off}>
+<main class="layout kn-catalyst" hidden={off} data-app-workspace-manual={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Catalysis on a metal surface">
     <div class="stage-head">
       <div class="label-chip"><small>Heterogeneous catalysis</small><span>{S.equation} on {S.metalName}</span></div>
@@ -125,6 +126,13 @@
     <p class="caption">{S.stages[si].text}</p>
   </section>
 
+  {#if !phoneBeta || off}
+    {@render panelControls()}
+    {@render panelLearn()}
+  {/if}
+</main>
+
+{#snippet panelControls()}
   <aside class="side">
     <section class="panel" aria-label="Kinds of catalyst">
       <div class="ph"><h2>Two kinds of catalyst</h2></div>
@@ -143,7 +151,9 @@
       <p class="why pad2">{S.note}</p>
     </section>
   </aside>
+{/snippet}
 
+{#snippet panelLearn()}
   <section class="panel full" aria-label="Reaction profiles">
     <div class="ph phrow"><h2>Reaction profiles</h2>
       <div class="phctl">
@@ -293,4 +303,8 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+{#if phoneBeta && !off}
+  <KineticsPanels variant="kn-catalyst" controls={panelControls} learn={panelLearn} />
+{/if}

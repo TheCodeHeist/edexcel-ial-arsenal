@@ -13,6 +13,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsPanels from './KineticsPanels.svelte';
   /* Collisions: collision theory (spec 9.1, 9.2), the Maxwell–Boltzmann distribution and temperature (9.4), and a
      catalyst on the same curve (9.8). A real box of colliding particles: change the temperature, the concentration,
      the pressure or the surface area, or add a catalyst, and count the collisions and the successful ones. */
@@ -70,7 +71,7 @@
   <Seg label="Experiment" options={phoneBeta ? [['gas', 'Gases'], ['solid', 'Solid']] : [['gas', 'Gases: T, concentration, pressure', 'Gases'], ['solid', 'Solid: surface area', 'Solid']]} bind:value={prefs.mode} />
 {/snippet}
 
-<main class="layout kn-collide" hidden={off}>
+<main class="layout kn-collide" hidden={off} data-app-workspace-manual={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The particle box">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.mode === 'gas' ? 'Two gases' : 'A solid in acid'}</small>
@@ -105,6 +106,13 @@
     </div>
   </section>
 
+  {#if !phoneBeta || off}
+    {@render panelControls()}
+    {@render panelLearn()}
+  {/if}
+</main>
+
+{#snippet panelControls()}
   <aside class="side">
     <section class="panel" aria-label="Conditions">
       <div class="ph"><h2>Conditions</h2></div>
@@ -143,7 +151,9 @@
       <p class="why pad2">Faster pairs meet more often, so the share of collisions that succeed is a little higher than the share of molecules beyond Ea.</p>
     </section>
   </aside>
+{/snippet}
 
+{#snippet panelLearn()}
   <section class="panel full" aria-label="Maxwell–Boltzmann distribution">
     <div class="ph"><h2>The Maxwell–Boltzmann distribution</h2></div>
     <div class="cols2">
@@ -221,4 +231,8 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+{#if phoneBeta && !off}
+  <KineticsPanels variant="kn-collide" controls={panelControls} learn={panelLearn} />
+{/if}
