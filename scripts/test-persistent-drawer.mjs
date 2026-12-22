@@ -174,6 +174,40 @@ try {
   await notch.focus();
   await page.waitForFunction(() => document.querySelector('[aria-label="Snap state"]').textContent === '0:0:0');
   await resizeKeyboard(false);
+
+  // Escape and Done both blur the field; its queued focusout must not reopen
+  // the modal geometry or overwrite the user's manually remembered stop.
+  for (const method of ['Escape', 'Done']) {
+    await input.tap();
+    assert.equal(await input.evaluate(el => document.activeElement === el), true);
+    // Exercise Escape while the keyboard is up, and a trusted Done tap with
+    // native input focus (no independent synthetic keyboard geometry during the tap).
+    if (method === 'Escape') await resizeKeyboard(true);
+    await page.waitForFunction(inset => {
+      const el = document.querySelector('.ui-persistent');
+      return document.querySelector('[aria-label="Snap state"]').textContent === '1:0:0'
+        && !el.hasAttribute('data-moving') && el.parentElement.style.getPropertyValue('--persistent-keyboard') === inset;
+    }, method === 'Escape' ? '285px' : '0px');
+    if (method === 'Escape') await page.keyboard.press('Escape');
+    else await done.tap();
+    await launcher.waitFor();
+    if (method === 'Escape') await resizeKeyboard(false);
+    // Wait through the close and any stale focusout snap transition.
+    await page.waitForTimeout(380);
+    assert.equal(await launcher.getAttribute('aria-expanded'), 'false');
+    assert.equal(await launcher.evaluate(el => document.activeElement === el), true);
+    assert.deepEqual(await shell.evaluate(el => [el.offsetWidth, el.offsetHeight]), [112, 52], method);
+    assert.equal(await shell.evaluate(el => el.parentElement.style.getPropertyValue('--persistent-keyboard')), '0px');
+    assert.equal((await record()).split(':').slice(1).join(':'), '0:0', 'typing did not save a stop');
+    await launcher.tap();
+    await page.waitForFunction(h => {
+      const el = document.querySelector('.ui-persistent');
+      return el.offsetHeight === h && !el.hasAttribute('data-moving');
+    }, compact);
+    assert.equal(await record(), '0:0:0', 'reopens at the remembered compact stop');
+    console.log('PASS focused ' + method + ' closes to the pill and preserves snap memory');
+  }
+
   await notch.press('End');
   assert.equal(await record(), '1:1:1');
   await notch.press('Escape');

@@ -105,6 +105,8 @@
         snap = initialSnap?.() ?? snap;
         engine?.enter();
       } else {
+        // A queued focusout must not restore the typing stop over the closed pill.
+        engine?.forgetTypingRestore();
         if (panel?.contains(document.activeElement)) button?.focus({ preventScroll: true });
         engine?.measure();
         void engine?.exit();
