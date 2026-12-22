@@ -25,6 +25,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { deg2rad, fmt, fmtTrim, G, solveInclined } from './physics';
@@ -34,6 +37,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   const sol = $derived.by(() => solveInclined(prefs));
 
@@ -173,7 +180,7 @@
   const fricPct = $derived(Math.min(100, (sol.wdFriction / maxEnergy) * 100));
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Inclined plane simulation">
     <div class="stage-head">
       <div class="label-chip">
@@ -301,6 +308,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope="mechanics:inclined" labClass="mc-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Inclined plane controls">
     <div class="ph"><h2>Controls</h2></div>
     <div class="ctls">
@@ -356,4 +371,4 @@
       { id: 'M2.3.1', label: 'Work & energy' },
     ]} />
   </aside>
-</main>
+{/snippet}
