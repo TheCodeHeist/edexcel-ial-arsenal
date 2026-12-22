@@ -190,3 +190,16 @@
 
 /* Match the existing full-width phone toolbar after adding the Carousel track. */
 :root[data-surface="phone"][data-lab-ui="flat"] .gl-two .stage-head>.car-track[data-carousel-lab]{width:100%}
+
+/* New Beta phones: the fixed launcher overlays a scrollable stage without
+   changing the chart's dimensions as the equations panel opens or snaps. */
+body[data-tool="graph-lab"]:has(.gl-two[data-graph-drawer]) .statusbar{display:none}
+.layout.gl-two[data-graph-drawer]{
+  grid-template-columns:minmax(0,1fr);
+  padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));
+}
+.layout.gl-two[data-graph-drawer]>.stage{
+  height:calc(100dvh - var(--app-top-h,52px) - 68px - env(safe-area-inset-bottom,0px));
+  min-height:164px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+}
+.gl-drawer-controls{min-width:0;padding-bottom:8px}
