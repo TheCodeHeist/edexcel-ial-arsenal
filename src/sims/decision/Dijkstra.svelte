@@ -4,6 +4,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   /* D1.2 Dijkstra, filled in on the exam's boxes: vertex | order of labelling | final value, working values below. */
   import Seg from '../../components/ui/Seg.svelte';
   import StepBar from './StepBar.svelte';
@@ -13,6 +16,11 @@
   let { prefs, hidden = false, stats = $bindable([]), onscore, customGraph = null }: {
     prefs: DijPrefs; hidden?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void; customGraph?: Graph | null;
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !hidden);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
+
 
   let i = $state(0);
   const g = $derived(prefs.net === 'custom' && customGraph ? customGraph : graphFor(prefs.net, prefs.seed));
@@ -32,7 +40,7 @@
   export function getGraph() { return { g, from, to }; }
 </script>
 
-<main class="layout dec-two" {hidden}>
+<main class="layout dec-two" {hidden} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage">
     <div class="stage-head">
       <span class="label-chip"><small>Shortest path</small>{from} → {to}</span>
@@ -45,15 +53,7 @@
   </section>
 
   <aside class="panel side">
-    <div class="ph"><h2>Network</h2></div>
-    <div class="ctls">
-      <Seg label="Network" options={netOpts} bind:value={prefs.net} />
-      <button class="btn" type="button" onclick={newNet}>New random network</button>
-      <div class="row2">
-        <label class="ctl"><span class="ctl-l">From</span><select class="inp" bind:value={prefs.from}>{#each ids as v (v)}<option value={v}>{v}</option>{/each}</select></label>
-        <label class="ctl"><span class="ctl-l">To</span><select class="inp" bind:value={prefs.to}>{#each ids as v (v)}<option value={v} disabled={v === from}>{v}</option>{/each}</select></label>
-      </div>
-    </div>
+    {#if !manual}{@render setup()}{/if}
     <div class="ph"><h2>The rule</h2></div>
     <ol class="rule pad">
       <li>Give the start order 1 and final value 0.</li>
@@ -64,3 +64,23 @@
     <p class="why pad">Show every working value, even ones later beaten (they're struck through here). Examiners look for them.</p>
   </aside>
 </main>
+
+{#snippet setup()}
+  <div class="ph"><h2>Network</h2></div>
+  <div class="ctls">
+    <Seg label="Network" options={netOpts} bind:value={prefs.net} />
+    <button class="btn" type="button" onclick={newNet}>New random network</button>
+    <div class="row2">
+      <label class="ctl"><span class="ctl-l">From</span><select class="inp" bind:value={prefs.from}>{#each ids as v (v)}<option value={v}>{v}</option>{/each}</select></label>
+      <label class="ctl"><span class="ctl-l">To</span><select class="inp" bind:value={prefs.to}>{#each ids as v (v)}<option value={v} disabled={v === from}>{v}</option>{/each}</select></label>
+    </div>
+  </div>
+{/snippet}
+
+{#if manual}
+  <SimControls scope="decision:dijkstra" labClass="dec-two">
+    <aside class="side" aria-label="Shortest route setup">
+      {@render setup()}
+    </aside>
+  </SimControls>
+{/if}
