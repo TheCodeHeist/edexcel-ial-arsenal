@@ -20,10 +20,12 @@
 
 <script lang="ts">
   import { Carousel } from '../../components/ui/carousel';
+  import * as Drawer from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   /* Accelerators: an electron gun with a fine-beam tube, a linac, a cyclotron and the LHC, each in 3D with live
      readings, the working an exam answer needs (Newtonian, as the course does it) and the key facts. Where Newtonian
      mechanics gives the wrong speed (more than 1% out) the tab says so and shows the true value. */
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import View3D from './View3D.svelte';
   import Plot from '../circuit/Plot.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -122,9 +124,13 @@
   const frac = (v: number) => (v / C < 0.001 ? sci(v / C) : plain(v / C));
   const nucleonE = (H * C) / NUCLEON;      // J: the energy whose wavelength is a nucleon's size
   const qName = $derived(cb.q === 2 * E ? '2e = 3.20 × 10⁻¹⁹ C' : '1.60 × 10⁻¹⁹ C');
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone(active => { phoneNext = active; }));
 </script>
 
-<main class="layout accel" hidden={off}>
+<main class="layout accel" hidden={off} data-app-workspace-manual={manual ? '' : undefined}
+  style:padding-bottom={manual ? 'calc(68px + env(safe-area-inset-bottom, 0px))' : undefined}>
   <section class="panel stage" aria-label="The accelerator">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.kind === 'sync' ? 'Circular collider' : prefs.kind === 'cyclo' ? 'Circular accelerator' : prefs.kind === 'linac' ? 'Straight-line accelerator' : 'Electron source'}</small><span>{NAME[prefs.kind]}</span></div>
@@ -176,84 +182,9 @@
     </div>
   </section>
 
-  <aside class="side">
-    <section class="panel" aria-label="Settings">
-      <div class="ph"><h2>Settings</h2></div>
-      <div class="ctls">
-        {#if prefs.kind === 'gun'}
-          <label class="ctl"><span class="ctl-l"><span>Accelerating p.d., V</span><b>{prefs.gunV} V</b></span>
-            <input class="slider" type="range" min="100" max="400" step="10" bind:value={prefs.gunV} /></label>
-          <label class="ctl"><span class="ctl-l"><span>Magnetic flux density, B</span><b>{plain(prefs.gunB)} mT</b></span>
-            <input class="slider" type="range" min="0.5" max="3" step="0.05" bind:value={prefs.gunB} /></label>
-        {:else if prefs.kind === 'linac'}
-          <Seg label="Particle" options={[['p', 'Protons'], ['e', 'Electrons']]} value={prefs.linBeam} onchange={setBeam} />
-          <label class="ctl"><span class="ctl-l"><span>Peak p.d. across each gap</span><b>{short(prefs.linV)} kV</b></span>
-            <input class="slider" type="range" min="50" max="1000" step="10" bind:value={prefs.linV} /></label>
-          {#if prefs.linBeam === 'e'}
-            <label class="ctl"><span class="ctl-l"><span>Frequency of the p.d., f</span><b>{prefs.linFe} MHz</b></span>
-              <input class="slider" type="range" min="500" max="3000" step="50" bind:value={prefs.linFe} /></label>
-          {:else}
-            <label class="ctl"><span class="ctl-l"><span>Frequency of the p.d., f</span><b>{prefs.linFp} MHz</b></span>
-              <input class="slider" type="range" min="10" max="400" step="5" bind:value={prefs.linFp} /></label>
-          {/if}
-          <label class="ctl"><span class="ctl-l"><span>Number of gaps</span><b>{prefs.linN}</b></span>
-            <input class="slider" type="range" min="4" max="20" step="1" bind:value={prefs.linN} /></label>
-        {:else if prefs.kind === 'cyclo'}
-          <Seg label="Particle" options={[['p', 'Protons', 'p'], ['d', 'Deuterons', 'd'], ['a', 'α particles', 'α']]} bind:value={prefs.cycBeam} />
-          <label class="ctl"><span class="ctl-l"><span>Magnetic flux density, B</span><b>{plain(prefs.cycB)} T</b></span>
-            <input class="slider" type="range" min="0.5" max="2" step="0.05" bind:value={prefs.cycB} /></label>
-          <label class="ctl"><span class="ctl-l"><span>Peak p.d. across the gap</span><b>{prefs.cycV} kV</b></span>
-            <input class="slider" type="range" min="10" max="100" step="1" bind:value={prefs.cycV} /></label>
-          <label class="ctl"><span class="ctl-l"><span>Radius of the dees, R</span><b>{plain(prefs.cycR)} m</b></span>
-            <input class="slider" type="range" min="0.2" max="1" step="0.01" bind:value={prefs.cycR} /></label>
-        {:else}
-          <label class="ctl"><span class="ctl-l"><span>Energy of each proton</span><b>{eV(prefs.syncE * 1e9)}</b></span>
-            <input class="slider" type="range" min="450" max="6800" step="10" bind:value={prefs.syncE} oninput={() => { ramping = false; }} /></label>
-          <p class="why">Bending radius fixed at {plain(LHC_R / 1000)} km, so the field must rise with the momentum. 450 GeV is the injection energy from the SPS.</p>
-        {/if}
-      </div>
-    </section>
-
-    <section class="panel" aria-label="Readings">
-      <div class="ph"><h2>Readings</h2></div>
-      <dl class="reads pad">
-        {#if prefs.kind === 'gun'}
-          <div><dt>Kinetic energy</dt><dd>{prefs.gunV} eV</dd></div>
-          <div><dt>in joules</dt><dd>{sci(G.KE)} J</dd></div>
-          <div><dt>Speed v</dt><dd>{fmtV(G.v)}</dd></div>
-          <div><dt>v / c</dt><dd>{frac(G.v)}</dd></div>
-          <div><dt>Momentum p</dt><dd>{sci(G.p)} kg m s⁻¹</dd></div>
-          <div><dt>Radius r</dt><dd>{plain(G.r * 100)} cm</dd></div>
-          <div class="wide"><dt>Time for one circle</dt><dd>{sci(G.T)} s</dd></div>
-        {:else if prefs.kind === 'linac'}
-          <div><dt>Energy gained per gap</dt><dd>{eV(prefs.linV * 1e3)}</dd></div>
-          <div><dt>Energy out</dt><dd>{eV(Lc.last.KE / E)}</dd></div>
-          <div><dt>in joules</dt><dd>{sci(Lc.last.KE)} J</dd></div>
-          <div><dt>Speed out (true)</dt><dd>{frac(Lc.last.vT)} c</dd></div>
-          <div><dt>First tube</dt><dd>{plain(Lc.tubes[0].LT * linK)} {linUnit}</dd></div>
-          <div><dt>Last tube</dt><dd>{plain(Lc.last.LT * linK)} {linUnit}</dd></div>
-          <div class="wide"><dt>Time in each tube (½ period)</dt><dd>{sci(Lc.half)} s</dd></div>
-        {:else if prefs.kind === 'cyclo'}
-          <div><dt>Frequency f</dt><dd>{plain(Cy.f / 1e6)} MHz</dd></div>
-          <div><dt>Period T</dt><dd>{sci(Cy.T)} s</dd></div>
-          <div><dt>Energy out</dt><dd>{eV(Cy.KE / E)}</dd></div>
-          <div><dt>in joules</dt><dd>{sci(Cy.KE)} J</dd></div>
-          <div><dt>Speed out</dt><dd>{fmtV(Cy.vmax)}</dd></div>
-          <div><dt>v / c</dt><dd>{plain(Cy.vmax / C)}</dd></div>
-          <div><dt>Turns</dt><dd>{Math.round(Cy.turns).toLocaleString('en-GB')}</dd></div>
-          <div><dt>Momentum out</dt><dd>{sci(Cy.pmax)} kg m s⁻¹</dd></div>
-        {:else}
-          <div><dt>Energy per proton</dt><dd>{eV(prefs.syncE * 1e9)}</dd></div>
-          <div><dt>Collision energy</dt><dd>{eV(Sy.coll * 1e9)}</dd></div>
-          <div><dt>Momentum p</dt><dd>{sci(Sy.p)} kg m s⁻¹</dd></div>
-          <div><dt>Dipole field B</dt><dd>{plain(Sy.B)} T</dd></div>
-          <div><dt>Speed</dt><dd>c × (1 − {sci(Sy.lag, 2)})</dd></div>
-          <div><dt>Laps per second</dt><dd>{Math.round(Sy.frev).toLocaleString('en-GB')}</dd></div>
-        {/if}
-        <div class="wide"><dt>de Broglie wavelength λ = h/p</dt><dd>{sci(H / pNow)} m {H / pNow < NUCLEON ? '(smaller than a nucleon)' : '(bigger than a nucleon, 10⁻¹⁵ m)'}</dd></div>
-      </dl>
-    </section>
-  </aside>
+  {#if !manual}
+    {@render controls()}
+  {/if}
 
   <section class="panel explain full" aria-label="How it works">
     {#key prefs.kind}
@@ -399,3 +330,88 @@
     </section>
   {/if}
 </main>
+
+{#if manual}
+  <Drawer.SimControls scope="particles:accelerators" labClass="accel">{@render controls()}</Drawer.SimControls>
+{/if}
+
+{#snippet controls()}
+  <aside class="side">
+    <section class="panel" aria-label="Settings">
+      <div class="ph"><h2>Settings</h2></div>
+      <div class="ctls">
+        {#if prefs.kind === 'gun'}
+          <label class="ctl"><span class="ctl-l"><span>Accelerating p.d., V</span><b>{prefs.gunV} V</b></span>
+            <input class="slider" type="range" min="100" max="400" step="10" bind:value={prefs.gunV} /></label>
+          <label class="ctl"><span class="ctl-l"><span>Magnetic flux density, B</span><b>{plain(prefs.gunB)} mT</b></span>
+            <input class="slider" type="range" min="0.5" max="3" step="0.05" bind:value={prefs.gunB} /></label>
+        {:else if prefs.kind === 'linac'}
+          <Seg label="Particle" options={[['p', 'Protons'], ['e', 'Electrons']]} value={prefs.linBeam} onchange={setBeam} />
+          <label class="ctl"><span class="ctl-l"><span>Peak p.d. across each gap</span><b>{short(prefs.linV)} kV</b></span>
+            <input class="slider" type="range" min="50" max="1000" step="10" bind:value={prefs.linV} /></label>
+          {#if prefs.linBeam === 'e'}
+            <label class="ctl"><span class="ctl-l"><span>Frequency of the p.d., f</span><b>{prefs.linFe} MHz</b></span>
+              <input class="slider" type="range" min="500" max="3000" step="50" bind:value={prefs.linFe} /></label>
+          {:else}
+            <label class="ctl"><span class="ctl-l"><span>Frequency of the p.d., f</span><b>{prefs.linFp} MHz</b></span>
+              <input class="slider" type="range" min="10" max="400" step="5" bind:value={prefs.linFp} /></label>
+          {/if}
+          <label class="ctl"><span class="ctl-l"><span>Number of gaps</span><b>{prefs.linN}</b></span>
+            <input class="slider" type="range" min="4" max="20" step="1" bind:value={prefs.linN} /></label>
+        {:else if prefs.kind === 'cyclo'}
+          <Seg label="Particle" options={[['p', 'Protons', 'p'], ['d', 'Deuterons', 'd'], ['a', 'α particles', 'α']]} bind:value={prefs.cycBeam} />
+          <label class="ctl"><span class="ctl-l"><span>Magnetic flux density, B</span><b>{plain(prefs.cycB)} T</b></span>
+            <input class="slider" type="range" min="0.5" max="2" step="0.05" bind:value={prefs.cycB} /></label>
+          <label class="ctl"><span class="ctl-l"><span>Peak p.d. across the gap</span><b>{prefs.cycV} kV</b></span>
+            <input class="slider" type="range" min="10" max="100" step="1" bind:value={prefs.cycV} /></label>
+          <label class="ctl"><span class="ctl-l"><span>Radius of the dees, R</span><b>{plain(prefs.cycR)} m</b></span>
+            <input class="slider" type="range" min="0.2" max="1" step="0.01" bind:value={prefs.cycR} /></label>
+        {:else}
+          <label class="ctl"><span class="ctl-l"><span>Energy of each proton</span><b>{eV(prefs.syncE * 1e9)}</b></span>
+            <input class="slider" type="range" min="450" max="6800" step="10" bind:value={prefs.syncE} oninput={() => { ramping = false; }} /></label>
+          <p class="why">Bending radius fixed at {plain(LHC_R / 1000)} km, so the field must rise with the momentum. 450 GeV is the injection energy from the SPS.</p>
+        {/if}
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Readings">
+      <div class="ph"><h2>Readings</h2></div>
+      <dl class="reads pad">
+        {#if prefs.kind === 'gun'}
+          <div><dt>Kinetic energy</dt><dd>{prefs.gunV} eV</dd></div>
+          <div><dt>in joules</dt><dd>{sci(G.KE)} J</dd></div>
+          <div><dt>Speed v</dt><dd>{fmtV(G.v)}</dd></div>
+          <div><dt>v / c</dt><dd>{frac(G.v)}</dd></div>
+          <div><dt>Momentum p</dt><dd>{sci(G.p)} kg m s⁻¹</dd></div>
+          <div><dt>Radius r</dt><dd>{plain(G.r * 100)} cm</dd></div>
+          <div class="wide"><dt>Time for one circle</dt><dd>{sci(G.T)} s</dd></div>
+        {:else if prefs.kind === 'linac'}
+          <div><dt>Energy gained per gap</dt><dd>{eV(prefs.linV * 1e3)}</dd></div>
+          <div><dt>Energy out</dt><dd>{eV(Lc.last.KE / E)}</dd></div>
+          <div><dt>in joules</dt><dd>{sci(Lc.last.KE)} J</dd></div>
+          <div><dt>Speed out (true)</dt><dd>{frac(Lc.last.vT)} c</dd></div>
+          <div><dt>First tube</dt><dd>{plain(Lc.tubes[0].LT * linK)} {linUnit}</dd></div>
+          <div><dt>Last tube</dt><dd>{plain(Lc.last.LT * linK)} {linUnit}</dd></div>
+          <div class="wide"><dt>Time in each tube (½ period)</dt><dd>{sci(Lc.half)} s</dd></div>
+        {:else if prefs.kind === 'cyclo'}
+          <div><dt>Frequency f</dt><dd>{plain(Cy.f / 1e6)} MHz</dd></div>
+          <div><dt>Period T</dt><dd>{sci(Cy.T)} s</dd></div>
+          <div><dt>Energy out</dt><dd>{eV(Cy.KE / E)}</dd></div>
+          <div><dt>in joules</dt><dd>{sci(Cy.KE)} J</dd></div>
+          <div><dt>Speed out</dt><dd>{fmtV(Cy.vmax)}</dd></div>
+          <div><dt>v / c</dt><dd>{plain(Cy.vmax / C)}</dd></div>
+          <div><dt>Turns</dt><dd>{Math.round(Cy.turns).toLocaleString('en-GB')}</dd></div>
+          <div><dt>Momentum out</dt><dd>{sci(Cy.pmax)} kg m s⁻¹</dd></div>
+        {:else}
+          <div><dt>Energy per proton</dt><dd>{eV(prefs.syncE * 1e9)}</dd></div>
+          <div><dt>Collision energy</dt><dd>{eV(Sy.coll * 1e9)}</dd></div>
+          <div><dt>Momentum p</dt><dd>{sci(Sy.p)} kg m s⁻¹</dd></div>
+          <div><dt>Dipole field B</dt><dd>{plain(Sy.B)} T</dd></div>
+          <div><dt>Speed</dt><dd>c × (1 − {sci(Sy.lag, 2)})</dd></div>
+          <div><dt>Laps per second</dt><dd>{Math.round(Sy.frev).toLocaleString('en-GB')}</dd></div>
+        {/if}
+        <div class="wide"><dt>de Broglie wavelength λ = h/p</dt><dd>{sci(H / pNow)} m {H / pNow < NUCLEON ? '(smaller than a nucleon)' : '(bigger than a nucleon, 10⁻¹⁵ m)'}</dd></div>
+      </dl>
+    </section>
+  </aside>
+{/snippet}
