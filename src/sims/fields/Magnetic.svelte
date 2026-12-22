@@ -32,6 +32,10 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { Card } from '../../components/ui/card';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Magnetic Fields & Motor Effect: interactive 2D bar-magnet field sandbox + 3D F = BIL sin θ, straight wire & solenoid (WPH14). */
   import View3D from './View3D.svelte';
@@ -47,6 +51,10 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: MagPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off && (prefs.mode === 'sandbox' || prefs.mode === 'motor'));
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -147,7 +155,7 @@
   export function kReadouts() { return { F, fDirLabel, magnets: magnets.length, probeB: probeField.bMag, isNeutral }; }
 </script>
 
-<main class="layout fl-mag" hidden={off}>
+<main class="layout fl-mag" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Magnetic field apparatus">
     <div class="stage-head">
       <div class="label-chip">
@@ -307,21 +315,7 @@
     {#if prefs.mode === 'sandbox'}
       <section class="panel" aria-label="Selected magnet controls">
         <div class="ph"><h2>Selected magnet &amp; compass</h2></div>
-        <div class="ctls">
-          {#if selectedMag}
-            <label class="ctl">
-              <span class="ctl-l">Magnet strength <b>{selectedMag.strength.toFixed(1)}×</b></span>
-              <input class="slider" type="range" min="0.5" max="2.0" step="0.1" bind:value={selectedMag.strength} />
-            </label>
-            <div class="fl-btnrow">
-              <button type="button" class="btn" onclick={() => rotateSelected(-90)}>−90°</button>
-              <button type="button" class="btn" onclick={() => rotateSelected(90)}>+90°</button>
-              <button type="button" class="btn" onclick={flipSelected}>Flip N ↔ S</button>
-            </div>
-          {:else}
-            <p class="note">Click any bar magnet on the bench to adjust its strength or rotation.</p>
-          {/if}
-        </div>
+        {#if !manual}{@render setup1()}{/if}
         <dl class="reads pad">
           <div><dt>Compass |B|</dt><dd class:fl-neutral={isNeutral}>{probeField.inside ? 'Inside magnet' : `${probeField.bMag.toFixed(2)} mT`}</dd></div>
           <div><dt>Field angle</dt><dd>{probeField.inside || isNeutral ? '—' : `${probeDeg.toFixed(0)}°`}</dd></div>
@@ -331,24 +325,7 @@
     {:else if prefs.mode === 'motor'}
       <section class="panel" aria-label="Motor controls">
         <div class="ph"><h2>Variables</h2></div>
-        <div class="ctls">
-          <label class="ctl">
-            <span class="ctl-l">Flux density B <b>{prefs.B.toFixed(2)} T</b></span>
-            <input class="slider" type="range" min="0.1" max="1.5" step="0.05" bind:value={prefs.B} />
-          </label>
-          <label class="ctl">
-            <span class="ctl-l">Current I <b>{prefs.I.toFixed(1)} A</b></span>
-            <input class="slider" type="range" min="0.5" max="10" step="0.5" bind:value={prefs.I} />
-          </label>
-          <label class="ctl">
-            <span class="ctl-l">Wire length in field L <b>{prefs.L.toFixed(2)} m</b></span>
-            <input class="slider" type="range" min="0.1" max="1.0" step="0.05" bind:value={prefs.L} />
-          </label>
-          <label class="ctl">
-            <span class="ctl-l">Angle θ between I and B <b>{prefs.angle}°</b></span>
-            <input class="slider" type="range" min="0" max="90" step="5" bind:value={prefs.angle} />
-          </label>
-        </div>
+        {#if !manual}{@render setup2()}{/if}
         <div class="work">
           <div class="eq">F = B I L sin θ = {prefs.B.toFixed(2)} × {prefs.I.toFixed(1)} × {prefs.L.toFixed(2)} × sin({prefs.angle}°) = {F.toFixed(2)} N</div>
         </div>
@@ -366,3 +343,60 @@
     </section>
   </aside>
 </main>
+
+{#if manual}
+  <SimControls scope="fields:magnetic" labClass="fl-mag">
+    <aside class="side">
+      {#if prefs.mode === 'sandbox'}
+        <Card as="section" variant="inset" aria-label="Selected magnet controls">
+          <div class="ph"><h2>Selected magnet controls</h2></div>
+          {@render setup1()}
+        </Card>
+      {:else}
+        <Card as="section" variant="inset" aria-label="Motor controls">
+          <div class="ph"><h2>Motor controls</h2></div>
+          {@render setup2()}
+        </Card>
+      {/if}
+    </aside>
+  </SimControls>
+{/if}
+
+{#snippet setup1()}
+  <div class="ctls">
+    {#if selectedMag}
+      <label class="ctl">
+        <span class="ctl-l">Magnet strength <b>{selectedMag.strength.toFixed(1)}×</b></span>
+        <input class="slider" type="range" min="0.5" max="2.0" step="0.1" bind:value={selectedMag.strength} />
+      </label>
+      <div class="fl-btnrow">
+        <button type="button" class="btn" onclick={() => rotateSelected(-90)}>−90°</button>
+        <button type="button" class="btn" onclick={() => rotateSelected(90)}>+90°</button>
+        <button type="button" class="btn" onclick={flipSelected}>Flip N ↔ S</button>
+      </div>
+    {:else}
+      <p class="note">Click any bar magnet on the bench to adjust its strength or rotation.</p>
+    {/if}
+  </div>
+{/snippet}
+
+{#snippet setup2()}
+  <div class="ctls">
+    <label class="ctl">
+      <span class="ctl-l">Flux density B <b>{prefs.B.toFixed(2)} T</b></span>
+      <input class="slider" type="range" min="0.1" max="1.5" step="0.05" bind:value={prefs.B} />
+    </label>
+    <label class="ctl">
+      <span class="ctl-l">Current I <b>{prefs.I.toFixed(1)} A</b></span>
+      <input class="slider" type="range" min="0.5" max="10" step="0.5" bind:value={prefs.I} />
+    </label>
+    <label class="ctl">
+      <span class="ctl-l">Wire length in field L <b>{prefs.L.toFixed(2)} m</b></span>
+      <input class="slider" type="range" min="0.1" max="1.0" step="0.05" bind:value={prefs.L} />
+    </label>
+    <label class="ctl">
+      <span class="ctl-l">Angle θ between I and B <b>{prefs.angle}°</b></span>
+      <input class="slider" type="range" min="0" max="90" step="5" bind:value={prefs.angle} />
+    </label>
+  </div>
+{/snippet}

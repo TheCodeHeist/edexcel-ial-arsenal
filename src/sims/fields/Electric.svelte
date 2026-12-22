@@ -14,6 +14,10 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { Card } from '../../components/ui/card';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Electric Fields: interactive 2D drag-and-drop charge sandbox + 3D radial/dipole/like-charge & uniform parallel plates (WPH14). */
   import View3D from './View3D.svelte';
@@ -26,6 +30,10 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: ElectricPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -139,7 +147,7 @@
   }
 </script>
 
-<main class="layout fl-elec" hidden={off}>
+<main class="layout fl-elec" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Electric field">
     <div class="stage-head">
       <div class="label-chip">
@@ -230,39 +238,10 @@
   </section>
 
   <aside class="side">
-    <section class="panel" aria-label="Field controls">
+    {#if !manual}<section class="panel" aria-label="Field controls">
       <div class="ph"><h2>{activeMode === 'radial' ? 'Charges & test probe (+q)' : 'Parallel plates'}</h2></div>
-      <div class="ctls">
-        {#if activeMode === 'radial'}
-          {#if view2d && selectedCharge}
-            <label class="ctl">
-              <span class="ctl-l">Selected charge Q <b>{selectedCharge.qMicro > 0 ? '+' : '−'}{Math.abs(selectedCharge.qMicro)} μC</b></span>
-              <input class="slider" type="range" min="-6" max="6" step="1" value={selectedCharge.qMicro} oninput={(e) => setSelectedQ(Number((e.currentTarget as HTMLInputElement).value))} />
-            </label>
-          {/if}
-          <label class="ctl">
-            <span class="ctl-l">Probe x <b>{signed(prefs.probeX * 10, 0)} cm</b></span>
-            <input class="slider" type="range" min="-2.8" max="2.8" step="0.1" bind:value={prefs.probeX} />
-          </label>
-          <label class="ctl">
-            <span class="ctl-l">Probe y <b>{signed(prefs.probeY * 10, 0)} cm</b></span>
-            <input class="slider" type="range" min="-1.8" max="1.8" step="0.1" bind:value={prefs.probeY} />
-          </label>
-          {#if activeCharges.length >= 2}
-            <button type="button" class="btn" onclick={() => { prefs.probeX = 0; prefs.probeY = 0; }}>Place probe at midpoint (0, 0)</button>
-          {/if}
-        {:else}
-          <label class="ctl">
-            <span class="ctl-l">Potential difference V <b>{prefs.plateV.toFixed(1)} kV</b></span>
-            <input class="slider" type="range" min="0.5" max="5.0" step="0.5" bind:value={prefs.plateV} />
-          </label>
-          <label class="ctl">
-            <span class="ctl-l">Plate separation d <b>{prefs.plateD.toFixed(1)} cm</b></span>
-            <input class="slider" type="range" min="2.0" max="10.0" step="0.5" bind:value={prefs.plateD} />
-          </label>
-        {/if}
-      </div>
-    </section>
+      {@render setup1()}
+    </section>{/if}
 
     <section class="panel" aria-label="Readings and facts">
       <div class="ph"><h2>Readings &amp; key facts</h2></div>
@@ -287,3 +266,47 @@
     </section>
   </aside>
 </main>
+
+{#if manual}
+  <SimControls scope="fields:electric" labClass="fl-elec">
+    <aside class="side">
+      <Card as="section" variant="inset" aria-label="Field controls">
+        <div class="ph"><h2>{activeMode === 'radial' ? 'Charges & test probe (+q)' : 'Parallel plates'}</h2></div>
+        {@render setup1()}
+      </Card>
+    </aside>
+  </SimControls>
+{/if}
+
+{#snippet setup1()}
+  <div class="ctls">
+  {#if activeMode === 'radial'}
+    {#if view2d && selectedCharge}
+      <label class="ctl">
+        <span class="ctl-l">Selected charge Q <b>{selectedCharge.qMicro > 0 ? '+' : '−'}{Math.abs(selectedCharge.qMicro)} μC</b></span>
+        <input class="slider" type="range" min="-6" max="6" step="1" value={selectedCharge.qMicro} oninput={(e) => setSelectedQ(Number((e.currentTarget as HTMLInputElement).value))} />
+      </label>
+    {/if}
+    <label class="ctl">
+      <span class="ctl-l">Probe x <b>{signed(prefs.probeX * 10, 0)} cm</b></span>
+      <input class="slider" type="range" min="-2.8" max="2.8" step="0.1" bind:value={prefs.probeX} />
+    </label>
+    <label class="ctl">
+      <span class="ctl-l">Probe y <b>{signed(prefs.probeY * 10, 0)} cm</b></span>
+      <input class="slider" type="range" min="-1.8" max="1.8" step="0.1" bind:value={prefs.probeY} />
+    </label>
+    {#if activeCharges.length >= 2}
+      <button type="button" class="btn" onclick={() => { prefs.probeX = 0; prefs.probeY = 0; }}>Place probe at midpoint (0, 0)</button>
+    {/if}
+  {:else}
+    <label class="ctl">
+      <span class="ctl-l">Potential difference V <b>{prefs.plateV.toFixed(1)} kV</b></span>
+      <input class="slider" type="range" min="0.5" max="5.0" step="0.5" bind:value={prefs.plateV} />
+    </label>
+    <label class="ctl">
+      <span class="ctl-l">Plate separation d <b>{prefs.plateD.toFixed(1)} cm</b></span>
+      <input class="slider" type="range" min="2.0" max="10.0" step="0.5" bind:value={prefs.plateD} />
+    </label>
+  {/if}
+</div>
+{/snippet}

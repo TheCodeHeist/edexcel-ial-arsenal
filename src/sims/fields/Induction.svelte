@@ -10,6 +10,10 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { Card } from '../../components/ui/card';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   /* Electromagnetic Induction:
      - 'magnet': Hands-on grab-and-plunge magnet & coil + live centre-zero galvanometer + scrolling NΦ/ε trace
      - 'eddy': Plastic vs Aluminium vs Copper eddy-current braking tubes
@@ -25,6 +29,10 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: IndPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off && (prefs.mode !== 'eddy'));
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -132,7 +140,7 @@
   export function kReadouts() { return { playing, phase, gen, mag, fluxNow, emfNow }; }
 </script>
 
-<main class="layout fl-ind" hidden={off}>
+<main class="layout fl-ind" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Electromagnetic induction workbench">
     <div class="stage-head">
       <div class="label-chip">
@@ -265,18 +273,7 @@
     {#if prefs.mode !== 'eddy'}
       <section class="panel" aria-label="Coil controls">
         <div class="ph"><h2>Coil &amp; field</h2></div>
-        <div class="ctls">
-          <label class="ctl">
-            <span class="ctl-l">Number of turns N <b>{prefs.N}</b></span>
-            <input class="slider" type="range" min="50" max="500" step="25" bind:value={prefs.N} />
-          </label>
-          {#if prefs.mode === 'generator'}
-            <label class="ctl">
-              <span class="ctl-l">Magnetic flux density B <b>{prefs.B.toFixed(2)} T</b></span>
-              <input class="slider" type="range" min="0.1" max="1.2" step="0.05" bind:value={prefs.B} />
-            </label>
-          {/if}
-        </div>
+        {#if !manual}{@render setup1()}{/if}
         <div class="work">
           <div class="eq">ε = −d(NΦ) / dt</div>
           {#if prefs.mode === 'generator'}
@@ -299,3 +296,29 @@
     </section>
   </aside>
 </main>
+
+{#if manual}
+  <SimControls scope="fields:induction" labClass="fl-ind">
+    <aside class="side">
+      <Card as="section" variant="inset" aria-label="Coil controls">
+        <div class="ph"><h2>Coil controls</h2></div>
+        {@render setup1()}
+      </Card>
+    </aside>
+  </SimControls>
+{/if}
+
+{#snippet setup1()}
+  <div class="ctls">
+    <label class="ctl">
+      <span class="ctl-l">Number of turns N <b>{prefs.N}</b></span>
+      <input class="slider" type="range" min="50" max="500" step="25" bind:value={prefs.N} />
+    </label>
+    {#if prefs.mode === 'generator'}
+      <label class="ctl">
+        <span class="ctl-l">Magnetic flux density B <b>{prefs.B.toFixed(2)} T</b></span>
+        <input class="slider" type="range" min="0.1" max="1.2" step="0.05" bind:value={prefs.B} />
+      </label>
+    {/if}
+  </div>
+{/snippet}
