@@ -5,6 +5,11 @@
 .layout.st-two{grid-template-columns:minmax(0,1fr) minmax(300px,370px)}
 @media (max-width:960px){ .layout.st-two{grid-template-columns:minmax(0,1fr)} }
 
+/* Reserve the fixed Controls pill's safe-area space below inline results, not inside the plot. */
+.layout.st-two[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+/* Match the drawer's 16px number fields for Stats' text editors. */
+.st-two.sim-controls-content :is(input.inp[type="text"],textarea.inp,select.inp){font-size:16px}
+
 .st-two .stage,.st-two .side{min-width:0}
 .st-two .stage{padding-bottom:14px}
 .st-two .side{padding-bottom:12px}

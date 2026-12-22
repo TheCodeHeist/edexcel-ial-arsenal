@@ -17,6 +17,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import {
@@ -28,6 +31,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
 
   interface CltCI {
     mean: number;
@@ -203,7 +210,7 @@
   $effect(() => { confStr = String(prefs.conf); });
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Central limit theorem sampler">
     <div class="stage-head">
       <div class="label-chip">
@@ -312,6 +319,14 @@
     </div>
   </section>
 
+  {#if !manual}{@render controls()}{/if}
+</main>
+
+{#if manual}
+  <SimControls scope="stats:clt" labClass="st-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="CLT & CI controls">
     <div class="ph"><h2>Sampling Controls</h2></div>
     <div class="ctls">
@@ -354,4 +369,4 @@
       { id: 'S3.3.6', label: 'CLT' },
     ]} />
   </aside>
-</main>
+{/snippet}
