@@ -77,13 +77,10 @@
 :root[data-surface="phone"][data-lab-ui="flat"] body.sim .ab-shapes>.stage>.picker{
   flex-wrap:wrap;overflow-x:visible;scroll-snap-type:none;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .ab-shapes :is(.picker,.playbar) button[aria-pressed="true"]{
-  background:var(--accent);color:var(--accent-ink);
-}
 :root[data-surface="phone"][data-lab-ui="flat"] .ab-shapes .playbar{justify-content:center}
 .atoms-shapes-model-row{display:flex;justify-content:center;margin:8px 8px 0}
 
-/* Shared mobile-beta centering and active controls. Keep the approved Shapes
+/* Mobile Beta alignment only. Keep the approved Shapes
    wrap and existing Classic/desktop structure unchanged. */
 :root[data-surface="phone"][data-lab-ui="flat"] body.sim .layout:is(.ab-ie,.ab-imf,.ab-orbitals,.ab-lattices,.ab-mass)>.stage>.stage-head{
   display:grid;grid-template-columns:minmax(0,1fr);
@@ -96,9 +93,6 @@
 }
 :root[data-surface="phone"][data-lab-ui="flat"] body.sim .layout:is(.ab-ie,.ab-imf,.ab-orbitals,.ab-lattices,.ab-mass) .playbar>.scrub{
   min-width:0;flex:0 0 100%;
-}
-:root[data-surface="phone"][data-lab-ui="flat"] body.sim .layout:is(.ab-ie,.ab-imf,.ab-orbitals,.ab-lattices,.ab-mass) .chip[aria-pressed="true"]{
-  background:var(--accent);color:var(--accent-ink);
 }
 :root[data-surface="phone"][data-lab-ui="flat"] body.sim .ab-imf .ab-trend>.ph{
   display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;

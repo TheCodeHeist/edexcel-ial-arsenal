@@ -58,7 +58,7 @@
 </script>
 
 {#snippet axesToggle()}
-  <button type="button" class="chip" class:on={prefs.showAxes} aria-pressed={prefs.showAxes}
+  <button type="button" class={phoneBeta ? "fchip" : "chip"} class:on={prefs.showAxes} aria-pressed={prefs.showAxes}
     onclick={() => (prefs.showAxes = !prefs.showAxes)}>Axes</button>
 {/snippet}
 

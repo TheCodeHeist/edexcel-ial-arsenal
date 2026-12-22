@@ -82,7 +82,7 @@
 
     <div class="en-steps">
       {#each cycle.steps as st, i (st.id)}
-        <button type="button" class="en-step" class:on={safeStep === i} onclick={() => (prefs.step = i)}>
+        <button type="button" class="en-step" class:on={safeStep === i} aria-pressed={safeStep === i} onclick={() => (prefs.step = i)}>
           <span class="st-sym">{st.symbol}</span>
           <span class="st-val" class:endo={st.dh > 0} class:exo={st.dh < 0}>{signed(st.dh, 0)}</span>
         </button>

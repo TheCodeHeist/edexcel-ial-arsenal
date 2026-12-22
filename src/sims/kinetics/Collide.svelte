@@ -67,7 +67,7 @@
 </script>
 
 {#snippet experiment()}
-  <Seg label="Experiment" options={[['gas', 'Gases: T, concentration, pressure', 'Gases'], ['solid', 'Solid: surface area', 'Solid']]} bind:value={prefs.mode} />
+  <Seg label="Experiment" options={phoneBeta ? [['gas', 'Gases'], ['solid', 'Solid']] : [['gas', 'Gases: T, concentration, pressure', 'Gases'], ['solid', 'Solid: surface area', 'Solid']]} bind:value={prefs.mode} />
 {/snippet}
 
 <main class="layout kn-collide" hidden={off}>

@@ -65,6 +65,3 @@
 :root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-k>.stage>.stage-head>.label-chip{
   flex-direction:column;align-items:flex-start;gap:5px;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] :is(.kn-cp .playbar,.kn-measure .playbar,.kn-k>.stage) .picker button[aria-pressed="true"]{
-  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
-}
