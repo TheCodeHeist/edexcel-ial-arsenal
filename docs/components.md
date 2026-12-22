@@ -55,6 +55,9 @@ Use it like shadcn-svelte, with a namespace import:
 
 A primitive with one part (a `Button`, a `Badge`) exports it by name: `import { Badge } from '../ui/badge'`.
 
+A block's folder is the same, in `src/components/blocks/<name>/`. Its CSS is imported once from the stylesheet of
+the pages that use it (`practice-shell.css` from `sim.css`, since only labs have a Practice tab).
+
 ## Rules for primitives
 
 1. **The primitive owns the behaviour.** Opening, closing, Escape, focus trapping and its return, scroll locking,
@@ -177,7 +180,7 @@ used everywhere. Counts are files and uses in `src/` (December 2026).
 | `playbar` | planned | `.playbar` + `.playbtn` + `.scrub` + the clock (41 files) |
 | `chart` (primitive above) | planned | plot axes, ticks, curves, legends and `.plotbox` (about 300 uses in 65 files) |
 | `learn-panel` | planned | the `.why` / `.explain` / `.reveal` / `.note` boxes (about 240 uses in 79 files) |
-| `practice-shell` | planned | the 11 `sims/*/Practice.svelte` copies (`.qpanel`, `.titem`, `.topicsel`, `.opts`, `.qprompt`, score) |
+| `practice-shell` | adopted: all 11 labs' Practice tabs; each lab keeps only its question generator and figure ([page](../design-system/ui/practice-shell.md)) | the 11 `sims/*/Practice.svelte` copies (`.qpanel`, `.titem`, `.topicsel`, `.opts`, `.qprompt`, score) |
 | `equation` | planned | `.eq` equations (about 280 uses in 71 files), with the chemistry and maths formatting in one place |
 
 **Past papers and pages:**
