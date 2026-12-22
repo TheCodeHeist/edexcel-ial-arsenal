@@ -24,3 +24,26 @@ glides; click it and it moves a page. The behaviour is `src/lib/ui/jumpCarousel.
 
 The question jumper on paper pages uses the same script with its own class names (`q-jump-*`). A `car-track` or
 `car-arrow` written by hand fails the build.
+
+## Option rows in simulation labs
+
+Use `newDesignPhoneLab` for actual sideways option rows in simulations. It activates only on phones using the new
+design. Elsewhere the track is a pass-through, the arrows don't render visually, and the row keeps the layout
+supplied by the caller. Pass existing classes on `listClass`; Carousel never adds a global `.picker` class.
+With `bare`, give the child row the `car-list` class as usual.
+
+```svelte
+<Carousel newDesignPhoneLab listClass="picker" noun="reactions" role="group" aria-label="Choose a reaction">
+  <!-- existing choices -->
+</Carousel>
+```
+
+The new-design phone lab opt-in uses the same round arrows and edge fade as every Carousel. Earlier lab previews
+used flat chevrons with a surface-matched fill; that variant is not part of this implementation. Earlier/later
+follow the reading direction in LTR and RTL.
+
+For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in a phone
+viewport with the new design, then switch to Classic and desktop. Verify the inactive arrow never blocks the
+first or last option, the standard edge fade works in light and dark, and earlier/later reverse in RTL.
+For optional automation, install Playwright in a scratch project with `pnpm add -D playwright` and
+`pnpm exec playwright install chromium`. Playwright is not needed for the app build.
