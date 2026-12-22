@@ -27,9 +27,6 @@
   background:color-mix(in srgb,var(--surf) 88%,var(--bg));z-index:4}
 .gl-overlay p{margin:0;max-width:44ch;font-size:14px;color:var(--muted)}
 .gl-overlay b{color:var(--ink)}
-.gl-spin{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--accent);animation:glSpin .85s linear infinite}
-@keyframes glSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){ .gl-spin{animation:none;border-color:var(--accent)} }
 
 .gl-notice{margin:10px 14px 0;padding:8px 12px;border-radius:var(--r-sm);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--rim));
   background:var(--accent-soft);font-size:12.5px;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px}

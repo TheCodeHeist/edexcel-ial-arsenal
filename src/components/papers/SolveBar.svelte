@@ -6,6 +6,7 @@
   import { onMount } from 'svelte';
   import { toast } from '../ui/toast';
   import { ask } from '../ui/alert-dialog';
+  import { Spinner } from '../ui/spinner';
   import { solve, parts, initSolve, setSolveOn, totals, answered, stale, clearAnswers, exportAnswers, importAnswers, CopyError } from '../../lib/papers/solve.svelte';
   import { store } from '../../lib/util';
   import { checkOrQueue } from '../../lib/papers/marker';
@@ -116,7 +117,7 @@
       </div>
       <div class="sb-acts">
         <button type="button" class="btn primary big" disabled={!todo.length && !solve.marking} onclick={markAll}>
-          {#if solve.marking}<span class="sb-spin" aria-hidden="true"></span>Marking {solve.marking.done}/{solve.marking.total} · Stop
+          {#if solve.marking}<Spinner />Marking {solve.marking.done}/{solve.marking.total} · Stop
           {:else}Mark whole paper{/if}
         </button>
         <button type="button" class="btn" onclick={clear}>Clear my answers</button>
@@ -175,9 +176,6 @@
   .sb-copy .linkish:disabled { opacity: .45; cursor: default; }
   .sb-why { flex-basis: 100%; font-size: 12px; }
   .sb-tip { margin: 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; background: color-mix(in srgb, var(--amph) 12%, transparent); }
-  .sb-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: sb-spin .8s linear infinite; }
-  @keyframes sb-spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .sb-spin { animation-duration: 2.4s; } }
   :global(:root[data-surface="phone"]) .sb-top { flex: 1 1 100%; }
   :global(:root[data-surface="phone"]) .sb-top .sb-toggle { flex: 1; }
   :global(:root[data-surface="phone"]) .sb-acts { margin-left: 0; width: 100%; }

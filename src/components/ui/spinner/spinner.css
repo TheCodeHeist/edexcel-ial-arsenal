@@ -1,0 +1,13 @@
+/* Spinner (src/components/ui/spinner; design-system/ui/spinner.md). A ring in currentColor with one side open, so
+   it takes the colour of the button or text it sits in; the large one on a panel is a faint ring with an accent arc. */
+.ui-spinner{--ui-spin-s:14px;--ui-spin-w:2px;display:inline-block;flex:none;box-sizing:border-box;width:var(--ui-spin-s);height:var(--ui-spin-s);
+  border-radius:50%;border:var(--ui-spin-w) solid currentColor;border-right-color:transparent;vertical-align:-.15em;
+  animation:ui-spin .8s linear infinite}
+.ui-spinner[data-size="md"]{--ui-spin-s:20px}
+.ui-spinner[data-size="lg"]{--ui-spin-s:28px;--ui-spin-w:2.5px;border-color:var(--line);border-top-color:var(--accent)}
+.ui-spinner-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes ui-spin{to{transform:rotate(360deg)}}
+/* reduced motion: it still turns, slowly, since a still ring would look like nothing is happening */
+:root[data-motion="reduced"] .ui-spinner{animation-duration:2.4s}
+@media (prefers-reduced-motion: reduce){ .ui-spinner{animation-duration:2.4s} }
+@media (forced-colors: active){ .ui-spinner{border-color:CanvasText;border-right-color:transparent} }

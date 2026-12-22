@@ -283,8 +283,6 @@
 .kx-rec-done{color:var(--accent-ink);background:var(--accent)}
 .kx-rec-done:hover:not(:disabled){color:var(--accent-ink);background:var(--accent);filter:brightness(1.08)}
 .kx-rec-done:disabled{opacity:1;background:var(--accent-soft);color:var(--accent)}
-.kx-spin{width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:kx-spin .8s linear infinite}
-@keyframes kx-spin{to{transform:rotate(360deg)}}
 :root[data-motion="reduced"] :is(.kx-rec,.kx-rec-dot,.kx-rec.done .kx-wave i){animation:none}
 :root[data-motion="reduced"] .kx-wave i{transition:none}
 @media (prefers-reduced-motion:reduce){:is(.kx-rec,.kx-rec-dot,.kx-rec.done .kx-wave i){animation:none}.kx-wave i{transition:none}}

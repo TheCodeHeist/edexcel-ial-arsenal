@@ -3,7 +3,8 @@
 import { PAPER_SUBJECTS } from '../../data/paperSubjects';
 import { papersForUnit, isPublished, seriesName, paperSlug, topicList } from './registry';
 import { vectors, cosine, clean, SAME, SIMILAR, type InsightAsked, type InsightCluster, type InsightTopic, type UnitInsights } from './insights';
-import type { Paper, PartKind, Subject } from './types';
+import type { Crop, Paper, PartKind, Subject } from './types';
+import { ownCrops } from './crops';
 
 const KIND_LIST: PartKind[] = ['mcq', 'short', 'calc', 'draw', 'extended'];
 const SHORT_MONTHS: Record<string, string> = { '01': 'Jan', '06': 'Jun', '10': 'Oct' };
@@ -273,7 +274,23 @@ export function insightUnits(subject: Subject) {
 }
 
 /** For the paper page: by question number, the other papers of its unit with the same or a similar question. */
-export interface SeenElsewhere { slug: string; name: string; series: string; n: number; same: boolean; here?: true }
+export interface SeenElsewhere { slug: string; name: string; series: string; n: number; same: boolean; here?: true; peek?: Peek }
+
+/** What a repeat chip's hover card shows of the other paper's question: where it starts, and its marks. Only for
+    questions that are published (checked), since the card shows the crop itself. */
+export interface Peek { crop: Crop; marks: number }
+
+function peekQuestion(p: Paper, n: number): Peek | undefined {
+  const q = p.questions.find((x) => x.number === n);
+  const crop = q && isPublished(q) ? q.stem[0] ?? q.parts[0]?.qp[0] : undefined;
+  return q && crop ? { crop, marks: q.marks } : undefined;
+}
+function peekPart(p: Paper, n: number, label: string): Peek | undefined {
+  const q = p.questions.find((x) => x.number === n);
+  const part = q && isPublished(q) ? q.parts.find((x) => x.label === label) : undefined;
+  const crop = part && (ownCrops(part)[0] ?? part.qp[0]);
+  return part && crop ? { crop, marks: part.marks } : undefined;
+}
 
 /* Counts are of exam series, not papers: a series' main and A papers are sat by different students (and a few A
    papers are near copies of the main one), so a question on both is one sitting, not two. */
@@ -311,7 +328,7 @@ export function seenElsewhere(p: Paper): PaperRepeats {
     for (const q of c.qs.filter((x) => x.p === me)) {
       const all = c.qs.map((x) => ({
         slug: paperSlug(papers[x.p]), name: `${papers[x.p].unit} ${seriesName(papers[x.p], true)}`, series: papers[x.p].series,
-        n: x.n, same: c.level === 'same' || x.g === q.g, ...(x.p === me ? { here: true as const } : {}),
+        n: x.n, same: c.level === 'same' || x.g === q.g, ...(x.p === me ? { here: true as const } : { peek: peekQuestion(papers[x.p], x.n) }),
       }));
       out.questions.set(q.n, { same: seriesCount(all.filter((x) => x.same)), alike: seriesCount(all),
         from: year(papers[c.qs[0].p]), to: year(papers[c.qs[c.qs.length - 1].p]), all });
@@ -329,7 +346,8 @@ export function seenElsewhere(p: Paper): PaperRepeats {
     out.parts.set(mine.label, {
       label: g.label, times, checked: g.checked, from: year(papers[g.parts[0].p]), to: year(papers[g.parts[g.parts.length - 1].p]),
       all: g.parts.map((x) => ({ slug: paperSlug(papers[x.p]), name: `${papers[x.p].unit} ${seriesName(papers[x.p], true)}`,
-        series: papers[x.p].series, n: x.q, part: x.label, same: true, ...(x.p === me ? { here: true as const } : {}) })),
+        series: papers[x.p].series, n: x.q, part: x.label, same: true,
+        ...(x.p === me ? { here: true as const } : { peek: peekPart(papers[x.p], x.q, x.label) }) })),
     });
   }
   return out;
