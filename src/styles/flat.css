@@ -935,9 +935,15 @@
 :root[data-surface="phone"] .flat .subjects::-webkit-scrollbar{display:none}
 :root[data-surface="phone"] .flat .subject{flex:0 0 min(78%,300px);scroll-snap-align:start;padding:18px}
 :root[data-surface="phone"] .flat #all-tools .section-h{flex-direction:column;align-items:stretch}
+/* Keep the optional results count on the heading row so filtering cannot shift the tools. */
+:root[data-surface="phone"] .flat #all-tools .section-h>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0}
+:root[data-surface="phone"] .flat #all-tools .section-h h2{flex:none}
+:root[data-surface="phone"] .flat #all-tools .section-h p{margin:0;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 :root[data-surface="phone"] .flat #all-tools .finder{flex-direction:column;align-items:stretch}
 :root[data-surface="phone"] .flat #all-tools .finder .ui-search{max-width:none;flex:none}
-:root[data-surface="phone"] .flat #all-tools .seg{align-self:flex-start}
+/* Match the first row's 40px touch targets with the track's 4px inset on both sides. */
+:root[data-surface="phone"] .flat #all-tools .seg{align-self:flex-start;height:48px;grid-auto-rows:40px}
+:root[data-surface="phone"] .flat #all-tools .seg>button{display:flex;min-height:40px;height:40px;align-items:center;justify-content:center;padding:0 6px;line-height:1}
 :root[data-surface="phone"] .flat .tools{gap:10px}
 :root[data-surface="phone"] .flat .card{padding:16px}
 :root[data-surface="phone"] .flat .pp-head{padding-top:18px}
