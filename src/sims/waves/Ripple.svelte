@@ -23,6 +23,8 @@
 </script>
 
 <script lang="ts">
+  import { Card } from '../../components/ui/card';
+  import { SimControls } from '../../components/ui/drawer';
   /* Ripple tank: superposition, interference, coherence, path and phase difference (two dippers), and diffraction
      with Huygens' construction (a gap, an obstacle), in a 3D tank. Spec 2.3, statements 39, 40 and 50. Click the
      water to move the probe X. */
@@ -36,7 +38,9 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: RipplePrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: RipplePrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
+
+  const manual = $derived(phoneDrawer && !off);
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -173,7 +177,7 @@
   }
 </script>
 
-<main class="layout ripple" hidden={off}>
+<main class="layout ripple" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="The ripple tank">
     <div class="stage-head">
       <div class="label-chip"><small>Ripple tank</small><span>{prefs.mode === 'two' ? 'Two coherent sources' : prefs.mode === 'gap' ? 'Diffraction through a gap' : 'Diffraction round an obstacle'}</span></div>
@@ -211,26 +215,7 @@
   <aside class="side">
     <section class="panel" aria-label="Set-up">
       <div class="ph"><h2>Set-up</h2></div>
-      <div class="ctls">
-        <label class="ctl"><span class="ctl-l">Dipper frequency f <b>{plain(prefs.f, 3)} Hz</b></span>
-          <input class="slider" type="range" min="6" max="20" step="0.5" bind:value={prefs.f} /></label>
-        {#if prefs.mode === 'two'}
-          <label class="ctl"><span class="ctl-l">Source separation d <b>{plain(prefs.d, 3)} cm</b></span>
-            <input class="slider" type="range" min="2" max="14" step="0.5" bind:value={prefs.d} /></label>
-          <label class="ctl"><span class="ctl-l">S₂ leads S₁ by <b>{prefs.phiDeg}°</b></span>
-            <input class="slider" type="range" min="0" max="360" step="15" bind:value={prefs.phiDeg} /></label>
-          <div class="ctl">
-            <span class="ctl-l">Sources</span>
-            <Seg label="Coherence" options={[['c', 'Coherent', 'Coherent'], ['i', 'Not coherent', 'Incoherent']]} value={prefs.coherent ? 'c' : 'i'} onchange={(v) => (prefs.coherent = v === 'c')} />
-          </div>
-        {:else if prefs.mode === 'gap'}
-          <label class="ctl"><span class="ctl-l">Gap width b <b>{plain(prefs.gap, 3)} cm = {plain(prefs.gap / lambda, 2)}λ</b></span>
-            <input class="slider" type="range" min="1" max="18" step="0.5" bind:value={prefs.gap} /></label>
-        {:else}
-          <label class="ctl"><span class="ctl-l">Obstacle width <b>{plain(prefs.obs, 3)} cm = {plain(prefs.obs / lambda, 2)}λ</b></span>
-            <input class="slider" type="range" min="1" max="16" step="0.5" bind:value={prefs.obs} /></label>
-        {/if}
-      </div>
+      {#if !manual}{@render settings1()}{/if}
       <dl class="reads pad">
         <div><dt>Wave speed v</dt><dd>{plain(V, 2)} m s⁻¹</dd></div>
         <div><dt>λ = v/f</dt><dd>{plain(lambda, 3)} cm</dd></div>
@@ -337,3 +322,37 @@
     </div>
   </section>
 </main>
+
+{#if manual}
+  <SimControls scope="waves:ripple" labClass="ripple">
+    <aside class="side">
+      <Card as="section" variant="inset" aria-label="Set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        {@render settings1()}
+      </Card>
+    </aside>
+  </SimControls>
+{/if}
+
+{#snippet settings1()}
+  <div class="ctls">
+    <label class="ctl"><span class="ctl-l">Dipper frequency f <b>{plain(prefs.f, 3)} Hz</b></span>
+      <input class="slider" type="range" min="6" max="20" step="0.5" bind:value={prefs.f} /></label>
+    {#if prefs.mode === 'two'}
+      <label class="ctl"><span class="ctl-l">Source separation d <b>{plain(prefs.d, 3)} cm</b></span>
+        <input class="slider" type="range" min="2" max="14" step="0.5" bind:value={prefs.d} /></label>
+      <label class="ctl"><span class="ctl-l">S₂ leads S₁ by <b>{prefs.phiDeg}°</b></span>
+        <input class="slider" type="range" min="0" max="360" step="15" bind:value={prefs.phiDeg} /></label>
+      <div class="ctl">
+        <span class="ctl-l">Sources</span>
+        <Seg label="Coherence" options={[['c', 'Coherent', 'Coherent'], ['i', 'Not coherent', 'Incoherent']]} value={prefs.coherent ? 'c' : 'i'} onchange={(v) => (prefs.coherent = v === 'c')} />
+      </div>
+    {:else if prefs.mode === 'gap'}
+      <label class="ctl"><span class="ctl-l">Gap width b <b>{plain(prefs.gap, 3)} cm = {plain(prefs.gap / lambda, 2)}λ</b></span>
+        <input class="slider" type="range" min="1" max="18" step="0.5" bind:value={prefs.gap} /></label>
+    {:else}
+      <label class="ctl"><span class="ctl-l">Obstacle width <b>{plain(prefs.obs, 3)} cm = {plain(prefs.obs / lambda, 2)}λ</b></span>
+        <input class="slider" type="range" min="1" max="16" step="0.5" bind:value={prefs.obs} /></label>
+    {/if}
+  </div>
+{/snippet}

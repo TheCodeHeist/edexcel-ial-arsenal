@@ -12,6 +12,8 @@
 </script>
 
 <script lang="ts">
+  import { Card } from '../../components/ui/card';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Waves: one progressive wave on a rope (transverse), a slinky or in air (longitudinal), in 3D, with two tagged
      particles P and Q, the phase difference between them, and the two graphs every exam asks about: displacement
@@ -27,7 +29,9 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: BenchPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: BenchPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
+
+  const manual = $derived(phoneDrawer && !off);
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -159,7 +163,7 @@
   }
 </script>
 
-<main class="layout bench" hidden={off}>
+<main class="layout bench" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="The wave in 3D">
     <div class="stage-head">
       <div class="label-chip"><small>{M.kind} wave</small><span>{M.name}</span></div>
@@ -196,16 +200,7 @@
   <aside class="side">
     <section class="panel" aria-label="The wave">
       <div class="ph"><h2>The wave</h2></div>
-      <div class="ctls">
-        <label class="ctl"><span class="ctl-l">Amplitude A <b>{aText(A, M.aUnit)}</b></span>
-          <input class="slider" type="range" min={M.A[0]} max={aMax} step={M.A[2]} bind:value={S.A} /></label>
-        <label class="ctl"><span class="ctl-l">Frequency f <b>{plain(S.f, 3)} Hz</b></span>
-          <input class="slider" type="range" min={M.f[0]} max={M.f[1]} step={M.f[2]} bind:value={S.f} /></label>
-        <label class="ctl"><span class="ctl-l">Wave speed v <b>{plain(S.v, 3)} m s⁻¹</b></span>
-          <input class="slider" type="range" min={M.v[0]} max={M.v[1]} step={M.v[2]} bind:value={S.v} /></label>
-        {#if prefs.medium === 'slinky' && aMax < M.A[1]}<p class="why sm">Amplitude capped at {aText(aMax, 'cm')} here: any more and neighbouring coils would pass through each other.</p>{/if}
-        {#if prefs.medium === 'air'}<p class="why sm">Sound’s speed is set by the air (about 340 m s⁻¹ at room temperature), not by the loudspeaker: change f and λ changes instead.</p>{/if}
-      </div>
+      {#if !manual}{@render settings1()}{/if}
       <dl class="reads pad">
         <div><dt>Wavelength λ = v/f</dt><dd>{lenText(lam)}</dd></div>
         <div><dt>Period T = 1/f</dt><dd>{timeText(T)}</dd></div>
@@ -221,17 +216,7 @@
 
     <section class="panel" aria-label="Phase between P and Q">
       <div class="ph"><h2>Phase: P and Q</h2></div>
-      <div class="ctls">
-        <label class="ctl"><span class="ctl-l"><span><span class="mk cp">P</span> at</span> <b>{lenText(P)}</b></span>
-          <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.P} /></label>
-        <label class="ctl"><span class="ctl-l"><span><span class="mk cq">Q</span> at</span> <b>{lenText(Q)}</b></span>
-          <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.Q} /></label>
-        <Carousel newDesignPhoneLab noun="Q positions" listClass="picker flat" role="group" aria-label="Place Q">
-          <button type="button" class="fchip" onclick={() => setQ(0.25)}>Q = P + λ/4</button>
-          <button type="button" class="fchip" onclick={() => setQ(0.5)}>Q = P + λ/2</button>
-          <button type="button" class="fchip" onclick={() => setQ(1)}>Q = P + λ</button>
-        </Carousel>
-      </div>
+      {#if !manual}{@render settings2()}{/if}
       <dl class="reads pad">
         <div><dt>Separation Δx</dt><dd>{lenText(Math.abs(dx))}</dd></div>
         <div><dt>Δx / λ</dt><dd>{plain(Math.abs(dx) / lam, 3)}</dd></div>
@@ -359,3 +344,45 @@
     </div>
   </section>
 </main>
+
+{#if manual}
+  <SimControls scope="waves:wave" labClass="bench">
+    <aside class="side">
+      <Card as="section" variant="inset" aria-label="The wave">
+        <div class="ph"><h2>The wave</h2></div>
+        {@render settings1()}
+      </Card>
+      <Card as="section" variant="inset" aria-label="Phase between P and Q">
+        <div class="ph"><h2>Phase between P and Q</h2></div>
+        {@render settings2()}
+      </Card>
+    </aside>
+  </SimControls>
+{/if}
+
+{#snippet settings1()}
+  <div class="ctls">
+    <label class="ctl"><span class="ctl-l">Amplitude A <b>{aText(A, M.aUnit)}</b></span>
+      <input class="slider" type="range" min={M.A[0]} max={aMax} step={M.A[2]} bind:value={S.A} /></label>
+    <label class="ctl"><span class="ctl-l">Frequency f <b>{plain(S.f, 3)} Hz</b></span>
+      <input class="slider" type="range" min={M.f[0]} max={M.f[1]} step={M.f[2]} bind:value={S.f} /></label>
+    <label class="ctl"><span class="ctl-l">Wave speed v <b>{plain(S.v, 3)} m s⁻¹</b></span>
+      <input class="slider" type="range" min={M.v[0]} max={M.v[1]} step={M.v[2]} bind:value={S.v} /></label>
+    {#if prefs.medium === 'slinky' && aMax < M.A[1]}<p class="why sm">Amplitude capped at {aText(aMax, 'cm')} here: any more and neighbouring coils would pass through each other.</p>{/if}
+    {#if prefs.medium === 'air'}<p class="why sm">Sound’s speed is set by the air (about 340 m s⁻¹ at room temperature), not by the loudspeaker: change f and λ changes instead.</p>{/if}
+  </div>
+{/snippet}
+
+{#snippet settings2()}
+  <div class="ctls">
+    <label class="ctl"><span class="ctl-l"><span><span class="mk cp">P</span> at</span> <b>{lenText(P)}</b></span>
+      <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.P} /></label>
+    <label class="ctl"><span class="ctl-l"><span><span class="mk cq">Q</span> at</span> <b>{lenText(Q)}</b></span>
+      <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.Q} /></label>
+    <Carousel newDesignPhoneLab noun="Q positions" listClass="picker flat" role="group" aria-label="Place Q">
+      <button type="button" class="fchip" onclick={() => setQ(0.25)}>Q = P + λ/4</button>
+      <button type="button" class="fchip" onclick={() => setQ(0.5)}>Q = P + λ/2</button>
+      <button type="button" class="fchip" onclick={() => setQ(1)}>Q = P + λ</button>
+    </Carousel>
+  </div>
+{/snippet}

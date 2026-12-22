@@ -2,6 +2,10 @@
   /* Star Lab. Five modes with hash routes: #life (a star's life in 3D), #hr (the HR diagram of named stars), #binary,
      the distance views #parallax, #candles, #hubble and #fate (sub-tabs of Distance), and #practice. */
   import { onMount, tick } from 'svelte';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
+
+  let phoneDrawer = $state(false);
+  onMount(() => watchNextPhone((active) => (phoneDrawer = active)));
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -408,7 +412,7 @@
   <div class="scope"><Seg label="Topic" options={TOPICS} bind:value={topic.t} /></div>
 {/if}
 
-<div bind:this={views.life}><Life bind:this={lifeRef} prefs={life} hidden={mode !== 'life'} /></div>
+<div bind:this={views.life}><Life {phoneDrawer} bind:this={lifeRef} prefs={life} hidden={mode !== 'life'} /></div>
 <div bind:this={views.hr}><HRView bind:this={hrRef} prefs={hr} hidden={mode !== 'hr'} /></div>
 <div bind:this={views.binary}><Binary bind:this={binRef} prefs={bin} hidden={mode !== 'binary'} /></div>
 <div bind:this={views.distance}>

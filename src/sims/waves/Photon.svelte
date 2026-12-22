@@ -14,6 +14,8 @@
 </script>
 
 <script lang="ts">
+  import { Card } from '../../components/ui/card';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Photons: spec 57–63. The photoelectric effect in a vacuum photocell or on a zinc plate on a gold-leaf
      electroscope, the wave and photon models side by side with how they developed, atomic energy levels and line
@@ -28,7 +30,9 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: PhotonPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: PhotonPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
+
+  const manual = $derived(phoneDrawer && !off);
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -155,7 +159,7 @@
   }
 </script>
 
-<main class="layout photon" hidden={off}>
+<main class="layout photon" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Apparatus">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.mode === 'pe' ? 'Photoelectric effect' : 'Line spectra'}</small><span>{prefs.mode === 'lines' ? `${at.name} discharge tube and grating` : prefs.app === 'cell' ? `Vacuum photocell, ${mt.name.toLowerCase()} cathode` : `${mt.name} plate on an electroscope`}</span></div>
@@ -202,24 +206,7 @@
     {#if prefs.mode === 'pe'}
       <section class="panel" aria-label="Light and metal">
         <div class="ph"><h2>Light and metal</h2></div>
-        <div class="ctls">
-          <div class="ctl">
-            <span class="ctl-l">Metal surface</span>
-            <Carousel newDesignPhoneLab noun="metals" listClass="picker flat" role="group" aria-label="Metal">
-              {#each METALS as m (m.id)}
-                <button type="button" class="fchip" aria-pressed={prefs.metal === m.id} onclick={() => (prefs.metal = m.id)}>{m.name} <span class="phi">{plain(m.phi)} eV</span></button>
-              {/each}
-            </Carousel>
-          </div>
-          <label class="ctl"><span class="ctl-l">Wavelength <b style:color={visible(prefs.nm) ? lambdaCss(prefs.nm) : undefined}>{prefs.nm} nm ({region})</b></span>
-            <input class="slider spectrum-slider" type="range" min="150" max="900" step="1" bind:value={prefs.nm} /></label>
-          <label class="ctl"><span class="ctl-l">Intensity <b>{Math.round(prefs.I * 100)}%</b></span>
-            <input class="slider" type="range" min="0" max="1" step="0.01" bind:value={prefs.I} /></label>
-          {#if prefs.app === 'cell'}
-            <label class="ctl"><span class="ctl-l">Stopping p.d. (anode negative) <b>{plain(prefs.V, 3)} V</b></span>
-              <input class="slider" type="range" min="0" max="5" step="0.01" bind:value={prefs.V} /></label>
-          {/if}
-        </div>
+        {#if !manual}{@render setup1()}{/if}
         <dl class="reads pad">
           <div><dt>Frequency f</dt><dd>{sci(f)} Hz</dd></div>
           <div><dt>Photon energy hf</dt><dd>{plain(Eph)} eV<small class="j">{sci(Eph * E)} J</small></dd></div>
@@ -237,11 +224,7 @@
     {:else}
       <section class="panel" aria-label="Energy levels">
         <div class="ph"><h2>Energy levels</h2></div>
-        <Carousel newDesignPhoneLab noun="atoms" listClass="picker" role="group" aria-label="Atom">
-          {#each ATOMS as a (a.id)}
-            <button type="button" class="fchip" aria-pressed={prefs.atom === a.id} onclick={() => (prefs.atom = a.id)}>{a.name}</button>
-          {/each}
-        </Carousel>
+        {#if !manual}{@render setup2()}{/if}
         <svg class="levels" viewBox="0 0 {LW} {LH}" role="group" aria-label="Energy-level diagram for {at.name}. Click a level to move the electron there.">
           <line class="lv ion" x1="70" x2={LW - 70} y1={LT - 8} y2={LT - 8} />
           <text class="lt" x={LW - 66} y={LT - 8}>0 eV (ionised)</text>
@@ -430,3 +413,50 @@
     </div>
   </section>
 </main>
+
+{#if manual}
+  <SimControls scope="waves:photon" labClass="photon">
+    <aside class="side">
+      {#if prefs.mode === 'pe'}
+        <Card as="section" variant="inset" aria-label="Light and metal">
+          <div class="ph"><h2>Light and metal</h2></div>
+          {@render setup1()}
+        </Card>
+      {:else}
+        <Card as="section" variant="inset" aria-label="Atom">
+          <div class="ph"><h2>Atom</h2></div>
+          {@render setup2()}
+        </Card>
+      {/if}
+    </aside>
+  </SimControls>
+{/if}
+
+{#snippet setup1()}
+  <div class="ctls">
+    <div class="ctl">
+      <span class="ctl-l">Metal surface</span>
+      <Carousel newDesignPhoneLab noun="metals" listClass="picker flat" role="group" aria-label="Metal">
+        {#each METALS as m (m.id)}
+          <button type="button" class="fchip" aria-pressed={prefs.metal === m.id} onclick={() => (prefs.metal = m.id)}>{m.name} <span class="phi">{plain(m.phi)} eV</span></button>
+        {/each}
+      </Carousel>
+    </div>
+    <label class="ctl"><span class="ctl-l">Wavelength <b style:color={visible(prefs.nm) ? lambdaCss(prefs.nm) : undefined}>{prefs.nm} nm ({region})</b></span>
+      <input class="slider spectrum-slider" type="range" min="150" max="900" step="1" bind:value={prefs.nm} /></label>
+    <label class="ctl"><span class="ctl-l">Intensity <b>{Math.round(prefs.I * 100)}%</b></span>
+      <input class="slider" type="range" min="0" max="1" step="0.01" bind:value={prefs.I} /></label>
+    {#if prefs.app === 'cell'}
+      <label class="ctl"><span class="ctl-l">Stopping p.d. (anode negative) <b>{plain(prefs.V, 3)} V</b></span>
+        <input class="slider" type="range" min="0" max="5" step="0.01" bind:value={prefs.V} /></label>
+    {/if}
+  </div>
+{/snippet}
+
+{#snippet setup2()}
+  <Carousel newDesignPhoneLab noun="atoms" listClass="picker" role="group" aria-label="Atom">
+    {#each ATOMS as a (a.id)}
+      <button type="button" class="fchip" aria-pressed={prefs.atom === a.id} onclick={() => (prefs.atom = a.id)}>{a.name}</button>
+    {/each}
+  </Carousel>
+{/snippet}
