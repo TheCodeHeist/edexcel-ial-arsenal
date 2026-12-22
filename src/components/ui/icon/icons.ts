@@ -9,6 +9,8 @@ export const ICONS = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
   copy: 'M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
   search: 'm21 21-4.3-4.3',
+  undo: 'm8 5-5 5 5 5M3 10h11a5 5 0 0 1 0 10h-2',
+  redo: 'm16 5 5 5-5 5M21 10H10a5 5 0 0 0 0 10h2',
 } as const;
 
 export type IconName = keyof typeof ICONS;

@@ -137,3 +137,12 @@
 :root[data-surface="phone"] .st-two .stage-head .seg{width:100%}
 :root[data-surface="phone"] .st-two .stage-head .seg button{flex:1;min-height:36px}
 :root[data-surface="phone"] .reads.three{margin:0 10px}
+
+/* Center the stage actions on New Beta phones; presets remain naturally wrapped. */
+:root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .stage-head{flex-direction:column;align-items:center;text-align:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .label-chip{justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .stage-tools{width:100%;justify-content:center;flex-wrap:wrap}
+:root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .stage-tools .seg{width:auto;max-width:100%;justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .stage-tools .seg button{flex:0 1 auto}
+:root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .st-presets{justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage :is(.stage-tools,.st-presets) :is(.btn,.chip){min-height:44px}

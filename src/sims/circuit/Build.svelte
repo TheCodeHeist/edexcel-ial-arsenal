@@ -6,6 +6,7 @@
   import Tray from './Tray.svelte';
   import Inspector from './Inspector.svelte';
   import Seg from '../../components/ui/Seg.svelte';
+  import { Icon } from '../../components/ui/icon';
   import type { Editor } from './editor.svelte';
   import type { Solution } from './solve';
   import type { Example } from './examples';
@@ -89,8 +90,8 @@
             {:else}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>Play{/if}
           </button>
         {/if}
-        <button class="btn" type="button" disabled={!ed.canUndo} onclick={() => ed.undo()} title="Undo (Ctrl+Z)">Undo</button>
-        <button class="btn" type="button" disabled={!ed.canRedo} onclick={() => ed.redo()} title="Redo (Ctrl+Shift+Z)">Redo</button>
+        <button class="btn circuit-history" type="button" disabled={!ed.canUndo} onclick={() => ed.undo()} title="Undo (Ctrl+Z)" aria-label="Undo"><span>Undo</span><Icon name="undo" width="20" height="20" stroke-width="1.8" /></button>
+        <button class="btn circuit-history" type="button" disabled={!ed.canRedo} onclick={() => ed.redo()} title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><span>Redo</span><Icon name="redo" width="20" height="20" stroke-width="1.8" /></button>
         <button class="btn" type="button" disabled={!ed.c.parts.length && !ed.c.wires.length} onclick={() => { ed.clear(); example = ''; }}>Clear</button>
       </div>
     </div>
