@@ -3,10 +3,10 @@
    script below. Other attributes (role, aria-label) go on the row. */
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'div'> & { class?: string; listClass?: string; noun?: string };
-const { class: cls, listClass, noun = 'items', ...rest } = Astro.props;
+type Props = HTMLAttributes<'div'> & { class?: string; listClass?: string; noun?: string; newDesignPhoneLab?: boolean; edgeBackground?: string };
+const { class: cls, listClass, noun = 'items', newDesignPhoneLab = false, edgeBackground, ...rest } = Astro.props;
 ---
-<div class:list={['car-track', cls]} data-carousel>
+<div class:list={['car-track', cls]} data-carousel data-carousel-lab={newDesignPhoneLab ? '' : undefined} style={edgeBackground ? { '--carousel-edge-bg': edgeBackground } : undefined}>
   <button type="button" class="car-arrow" data-dir="-1" aria-label={`Earlier ${noun}`} tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
   <div class:list={['car-list', listClass]} {...rest}><slot /></div>
   <button type="button" class="car-arrow" data-dir="1" aria-label={`Later ${noun}`} tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
@@ -17,6 +17,6 @@ const { class: cls, listClass, noun = 'items', ...rest } = Astro.props;
   import { onPage } from '../../../lib/softnav';
   // onPage, so a carousel on a soft-navigated page starts again on each visit
   onPage(import.meta.url, () => {
-    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((t) => carousel(t, { list: '.car-list', arrow: '.car-arrow' }));
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((t) => carousel(t, { list: '.car-list', arrow: '.car-arrow', rtl: true }));
   });
 </script>

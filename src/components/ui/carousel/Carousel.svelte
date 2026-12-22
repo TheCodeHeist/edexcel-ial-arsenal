@@ -8,7 +8,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { carousel } from '../../../lib/ui/jumpCarousel';
 
-  let { children, class: cls = '', listClass = '', noun = 'items', bare = false, keepFocus = false, list = $bindable(), ...rest }: HTMLAttributes<HTMLDivElement> & {
+  let { children, class: cls = '', listClass = '', noun = 'items', bare = false, keepFocus = false, newDesignPhoneLab = false, edgeBackground, list = $bindable(), ...rest }: HTMLAttributes<HTMLDivElement> & {
     children: Snippet;
     class?: string;
     listClass?: string;
@@ -16,17 +16,19 @@
     noun?: string;
     bare?: boolean;
     keepFocus?: boolean;
+    newDesignPhoneLab?: boolean;
+    edgeBackground?: string;
     list?: HTMLDivElement;
   } = $props();
 
   const arrows = (track: HTMLElement) => {
-    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
+    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow', rtl: true });
     return () => c.destroy();
   };
   const hold = (e: MouseEvent) => { if (keepFocus) e.preventDefault(); };
 </script>
 
-<div class={['car-track', cls]} {@attach arrows}>
+<div class={['car-track', cls]} data-carousel-lab={newDesignPhoneLab ? '' : undefined} style:--carousel-edge-bg={edgeBackground} {@attach arrows}>
   <button type="button" class="car-arrow" data-dir="-1" aria-label={`Earlier ${noun}`} tabindex="-1" onmousedown={hold}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
   {#if bare}{@render children()}{:else}<div class={['car-list', listClass]} bind:this={list} {...rest}>{@render children()}</div>{/if}
   <button type="button" class="car-arrow" data-dir="1" aria-label={`Later ${noun}`} tabindex="-1" onmousedown={hold}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
