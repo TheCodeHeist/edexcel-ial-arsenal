@@ -14,3 +14,15 @@
 .psym sub{top:.3em}
 .psym .ss{display:inline-flex;flex-direction:column;line-height:1;margin-left:.04em;vertical-align:-.18em}
 .psym .ss sup,.psym .ss sub{top:0;line-height:1}
+
+/* Centre short stage controls, without recolouring the particle families or foil strip. */
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.accel,.det,.matter,.particle-scatter) > .stage :is(.stage-tools,.playbar),
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.zoo,.rules) :is(.ztable,.rbench) .stage-tools{
+  justify-content:center;flex-wrap:wrap
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.accel,.det,.matter,.particle-scatter) > .stage .stage-tools,
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.zoo,.rules) :is(.ztable,.rbench) .stage-tools{flex:1 0 100%;margin-inline:0}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.accel,.det,.matter,.particle-scatter) > .stage :is(.stage-tools,.playbar) :is(.chip.on,.fchip[aria-pressed="true"]),
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.rules .fchip[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink)
+}

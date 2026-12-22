@@ -113,3 +113,11 @@
 :root[data-surface="phone"] .exbtn{flex:none;width:210px;padding:9px 11px;border-color:var(--rim);background:var(--raised);border-radius:var(--r-md)}
 :root[data-surface="phone"] .num{height:40px;font-size:16px}
 :root[data-surface="phone"] .nudge .btn{min-width:40px;min-height:40px;justify-content:center}
+
+/* Keep short playback and overlay controls centered without changing the plot. */
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.launch > .stage :is(.stage-tools,.playbar,.shows),
+:root[data-surface="phone"][data-lab-ui="flat"] body[data-tool="projectile-lab"] .scope{justify-content:center;flex-wrap:wrap}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.launch > .stage .stage-tools{flex:1 0 100%}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.launch > .stage .shows button[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink)
+}

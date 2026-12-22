@@ -290,3 +290,14 @@
 :root[data-surface="phone"] .lchips::-webkit-scrollbar{display:none}
 :root[data-surface="phone"] .lchip{flex:none;min-height:36px;padding:6px 12px}
 :root[data-surface="phone"] .ex-body{padding:10px 12px;gap:12px}
+
+/* Short stage controls and the compact shows/system selector stay inline. */
+:root[data-surface="phone"][data-lab-ui="flat"] :is(.layout:not(.practice),.dgrid) :is(.stage-head,.stage-tools,.playbar,.shows,.systems,.gals){
+  justify-content:center
+}
+:root[data-surface="phone"][data-lab-ui="flat"] :is(.layout:not(.practice),.dgrid) :is(.stage-tools,.playbar,.shows,.systems,.gals){
+  flex-wrap:wrap
+}
+:root[data-surface="phone"][data-lab-ui="flat"] :is(.layout:not(.practice),.dgrid) :is(.stage-tools,.playbar,.shows) .fchip[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink)
+}
