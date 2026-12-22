@@ -11,6 +11,8 @@
 <script lang="ts">
   /* Diffraction: the diffraction grating and Core Practical 6 (spec 50–52), why a grating beats a double slit, and
      electron diffraction as evidence for the wave nature of electrons, with λ = h/p (53, 54). */
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import Plot from '../circuit/Plot.svelte';
@@ -19,7 +21,7 @@
   import { H, C, sci, plain, lambdaCss } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: GratePrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: { prefs: GratePrefs; phoneBeta?: boolean; hidden?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -99,7 +101,7 @@
   }
 </script>
 
-<main class="layout wv-grating" hidden={off}>
+<main class="layout wv-grating" hidden={off} data-inline-sim-drawer={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Diffraction">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.mode === 'grating' ? 'Core Practical 6' : 'Fine-beam tube'}</small>
@@ -136,88 +138,7 @@
     </div>
   </section>
 
-  <aside class="side">
-    {#if prefs.mode === 'grating'}
-      <section class="panel" aria-label="Set-up">
-        <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <div class="ctl"><span class="ctl-l">Light</span>
-            <div class="picker flat" role="group" aria-label="Light source">
-              {#each LASERS as [id, name, n] (id)}<button type="button" class="fchip lz" aria-pressed={prefs.laser === id} onclick={() => (prefs.laser = id)}>{#if n}<i style:background={lambdaCss(n)}></i>{/if}{name}</button>{/each}
-            </div>
-          </div>
-          {#if prefs.laser === 'custom'}
-            <label class="ctl"><span class="ctl-l">Wavelength <b style:color={lambdaCss(prefs.nm)}>{prefs.nm} nm</b></span>
-              <input class="slider" type="range" min="380" max="750" step="1" bind:value={prefs.nm} /></label>
-          {/if}
-          <div class="ctl"><span class="ctl-l">Lines per mm <b>{prefs.lpm}</b></span>
-            <div class="picker flat" role="group" aria-label="Grating">
-              {#each LPMS as l (l)}<button type="button" class="fchip" aria-pressed={prefs.lpm === l} onclick={() => (prefs.lpm = l)}>{l}</button>{/each}
-            </div>
-            <input class="slider" type="range" min="50" max="1000" step="10" bind:value={prefs.lpm} aria-label="Lines per mm" />
-          </div>
-        </div>
-        <dl class="reads pad nocase">
-          <div><dt>Slit spacing d = 1/N</dt><dd>{sci(d)} m</dd></div>
-          <div><dt>Highest order d/λ</dt><dd>{white ? `${nmx} (all colours: ${nMax(700, prefs.lpm)})` : `${plain(d / (nm * 1e-9), 3)} → n = ${nmx}`}</dd></div>
-          {#if !white}
-            {#each ords.filter((o) => o.n > 0).slice(0, 4) as o (o.n)}
-              <div><dt>Angle of order {o.n}</dt><dd>{plain(deg(o.theta), 3)}°</dd></div>
-            {/each}
-          {:else if overlap !== null}
-            <div class="wide"><dt>Orders overlap</dt><dd class="txt">order {overlap}’s red lands beyond order {overlap + 1}’s violet</dd></div>
-          {/if}
-        </dl>
-      </section>
-      <section class="panel" aria-label="Working">
-        <div class="ph"><h2>Working</h2></div>
-        <div class="work">
-          <div class="eq">d = 1 ÷ ({prefs.lpm} × 10³ m⁻¹) = {sci(d)} m</div>
-          {#if !white && ords.length > 1}
-            <div class="eq">nλ = d sin θ → sin θ₁ = {nm} × 10⁻⁹ ÷ {sci(d)} = {plain((nm * 1e-9) / d, 3)}</div>
-            <div class="eq">θ₁ = {plain(deg(ords.find((o) => o.n === 1)!.theta), 3)}°; on the screen x₁ = D tan θ₁ = {plain(prefs.D * Math.tan(ords.find((o) => o.n === 1)!.theta) * 100, 3)} cm from the centre</div>
-            <div class="eq">Max order: sin θ ≤ 1 → n ≤ d/λ = {plain(d / (nm * 1e-9), 3)} → {nmx}</div>
-          {:else if white}
-            <div class="eq">Every order but the zeroth is a spectrum: violet (short λ) is diffracted least, red most. The centre stays white.</div>
-          {/if}
-        </div>
-      </section>
-    {:else}
-      <section class="panel" aria-label="Readings">
-        <div class="ph"><h2>Readings</h2></div>
-        <dl class="reads pad nocase">
-          <div><dt>Eₖ = eV</dt><dd>{sci(el.V)} eV</dd></div>
-          <div><dt>Eₖ in joules</dt><dd>{sci(el.Ek)} J</dd></div>
-          <div><dt>Speed v</dt><dd>{sci(el.v)} m s⁻¹</dd></div>
-          <div><dt>Momentum p</dt><dd>{sci(el.p)} kg m s⁻¹</dd></div>
-          <div><dt>λ = h/p</dt><dd>{sci(el.lam)} m</dd></div>
-          <div><dt>Graphite spacing</dt><dd>{sci(GRAPHITE[0], 3)} m</dd></div>
-        </dl>
-        <div class="work">
-          <div class="eq">Eₖ = eV = 1.60 × 10⁻¹⁹ × {sci(el.V)} = {sci(el.Ek)} J</div>
-          <div class="eq">p = √(2mEₖ) = √(2 × 9.11 × 10⁻³¹ × {sci(el.Ek)}) = {sci(el.p)} kg m s⁻¹</div>
-          <div class="eq">λ = h/p = 6.63 × 10⁻³⁴ ÷ {sci(el.p)} = {sci(el.lam)} m</div>
-          <div class="eq">λ is comparable to the gaps between carbon atoms ({sci(GRAPHITE[1], 3)}–{sci(GRAPHITE[0], 3)} m), so the electrons diffract.</div>
-          {#if el.v > 0.1 * C}<div class="eq">v is {plain((el.v / C) * 100, 2)}% of c: the Newtonian p is a little low <span class="beyond">relativity, beyond the spec</span></div>{/if}
-        </div>
-      </section>
-      <section class="panel" aria-label="de Broglie wavelength of anything">
-        <div class="ph"><h2>λ = h/p for anything</h2></div>
-        <div class="ctls">
-          <div class="picker flat" role="group" aria-label="Particle">
-            {#each BODIES as b (b.id)}<button type="button" class="fchip" aria-pressed={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>{/each}
-          </div>
-          <label class="ctl"><span class="ctl-l">Speed <b>{sci(speed)} m s⁻¹</b></span>
-            <input class="slider" type="range" min={sRange[0]} max={sRange[1]} step="0.01" bind:value={prefs.speed} /></label>
-        </div>
-        <dl class="reads pad nocase">
-          <div><dt>p = mv</dt><dd>{sci(dbP)} kg m s⁻¹</dd></div>
-          <div><dt>λ = h/p</dt><dd>{sci(dbL)} m</dd></div>
-          <div class="wide"><dt>That is</dt><dd class="txt">{scaleWord}</dd></div>
-        </dl>
-      </section>
-    {/if}
-  </aside>
+  {#if !phoneBeta}{@render controls()}{/if}
 
   {#if prefs.mode === 'grating'}
     <section class="panel full" aria-label="Core Practical 6">
@@ -236,9 +157,9 @@
           {:else}
             <div class="ctls row">
               <div class="ctl"><span class="ctl-l">Order n</span>
-                <div class="picker flat" role="group" aria-label="Order">
+                <OptionStrip label="Order" pickerClass="flat" edgeBackground="var(--panel)">
                   {#each onScreen as o (o.n)}<button type="button" class="fchip" aria-pressed={nPick === o.n} onclick={() => (nPick = o.n)}>{o.n}</button>{:else}<span class="why">No orders on the screen: move it closer.</span>{/each}
-                </div>
+                </OptionStrip>
               </div>
               <button class="btn primary" type="button" onclick={measure} disabled={!onScreen.length}>Measure −n to +n</button>
               <button class="btn" type="button" onclick={() => (readings = [])} disabled={!readings.length}>Clear</button>
@@ -274,9 +195,9 @@
         </div>
         <div>
           <div class="ctl"><span class="ctl-l">Number of slits lit</span>
-            <div class="picker flat" role="group" aria-label="Number of slits">
+            <OptionStrip label="Number of slits" pickerClass="flat" edgeBackground="var(--panel)">
               {#each NS as n (n)}<button type="button" class="fchip" aria-pressed={prefs.N === n} onclick={() => (prefs.N = n)}>{n}</button>{/each}
-            </div>
+            </OptionStrip>
           </div>
           <p class="why">Bright fringes appear where the path difference between neighbouring slits is a whole number of wavelengths, nλ: then every wave arrives in phase. With two slits the fringes are broad: just off a maximum the two waves are still nearly in phase. With many slits, a little off the maximum the waves from the many slits are spread through every phase and cancel, so the maxima are <b>sharp</b>, and N slits send N² times the intensity of one into each maximum, so they are <b>bright</b>. That is why a grating measures λ far more precisely than a double slit; a real grating has hundreds of lines in the beam.</p>
           <p class="why">Huygens: every point on a wavefront acts as a source of secondary wavelets. Each slit spreads light out (diffraction), and where the spread-out waves overlap they interfere.</p>
@@ -334,3 +255,89 @@
     </div>
   </section>
 </main>
+<SimControlsDrawer scope="waves-grating" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="side">
+    {#if prefs.mode === 'grating'}
+      <section class="panel" aria-label="Set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        <div class="ctls">
+          <div class="ctl"><span class="ctl-l">Light</span>
+            <OptionStrip label="Light source" pickerClass="flat" edgeBackground="var(--panel)">
+              {#each LASERS as [id, name, n] (id)}<button type="button" class="fchip lz" aria-pressed={prefs.laser === id} onclick={() => (prefs.laser = id)}>{#if n}<i style:background={lambdaCss(n)}></i>{/if}{name}</button>{/each}
+            </OptionStrip>
+          </div>
+          {#if prefs.laser === 'custom'}
+            <label class="ctl"><span class="ctl-l">Wavelength <b style:color={lambdaCss(prefs.nm)}>{prefs.nm} nm</b></span>
+              <input class="slider" type="range" min="380" max="750" step="1" bind:value={prefs.nm} /></label>
+          {/if}
+          <div class="ctl"><span class="ctl-l">Lines per mm <b>{prefs.lpm}</b></span>
+            <OptionStrip label="Grating" pickerClass="flat" edgeBackground="var(--panel)">
+              {#each LPMS as l (l)}<button type="button" class="fchip" aria-pressed={prefs.lpm === l} onclick={() => (prefs.lpm = l)}>{l}</button>{/each}
+            </OptionStrip>
+            <input class="slider" type="range" min="50" max="1000" step="10" bind:value={prefs.lpm} aria-label="Lines per mm" />
+          </div>
+        </div>
+        <dl class="reads pad nocase">
+          <div><dt>Slit spacing d = 1/N</dt><dd>{sci(d)} m</dd></div>
+          <div><dt>Highest order d/λ</dt><dd>{white ? `${nmx} (all colours: ${nMax(700, prefs.lpm)})` : `${plain(d / (nm * 1e-9), 3)} → n = ${nmx}`}</dd></div>
+          {#if !white}
+            {#each ords.filter((o) => o.n > 0).slice(0, 4) as o (o.n)}
+              <div><dt>Angle of order {o.n}</dt><dd>{plain(deg(o.theta), 3)}°</dd></div>
+            {/each}
+          {:else if overlap !== null}
+            <div class="wide"><dt>Orders overlap</dt><dd class="txt">order {overlap}’s red lands beyond order {overlap + 1}’s violet</dd></div>
+          {/if}
+        </dl>
+      </section>
+      <section class="panel" aria-label="Working">
+        <div class="ph"><h2>Working</h2></div>
+        <div class="work">
+          <div class="eq">d = 1 ÷ ({prefs.lpm} × 10³ m⁻¹) = {sci(d)} m</div>
+          {#if !white && ords.length > 1}
+            <div class="eq">nλ = d sin θ → sin θ₁ = {nm} × 10⁻⁹ ÷ {sci(d)} = {plain((nm * 1e-9) / d, 3)}</div>
+            <div class="eq">θ₁ = {plain(deg(ords.find((o) => o.n === 1)!.theta), 3)}°; on the screen x₁ = D tan θ₁ = {plain(prefs.D * Math.tan(ords.find((o) => o.n === 1)!.theta) * 100, 3)} cm from the centre</div>
+            <div class="eq">Max order: sin θ ≤ 1 → n ≤ d/λ = {plain(d / (nm * 1e-9), 3)} → {nmx}</div>
+          {:else if white}
+            <div class="eq">Every order but the zeroth is a spectrum: violet (short λ) is diffracted least, red most. The centre stays white.</div>
+          {/if}
+        </div>
+      </section>
+    {:else}
+      <section class="panel" aria-label="Readings">
+        <div class="ph"><h2>Readings</h2></div>
+        <dl class="reads pad nocase">
+          <div><dt>Eₖ = eV</dt><dd>{sci(el.V)} eV</dd></div>
+          <div><dt>Eₖ in joules</dt><dd>{sci(el.Ek)} J</dd></div>
+          <div><dt>Speed v</dt><dd>{sci(el.v)} m s⁻¹</dd></div>
+          <div><dt>Momentum p</dt><dd>{sci(el.p)} kg m s⁻¹</dd></div>
+          <div><dt>λ = h/p</dt><dd>{sci(el.lam)} m</dd></div>
+          <div><dt>Graphite spacing</dt><dd>{sci(GRAPHITE[0], 3)} m</dd></div>
+        </dl>
+        <div class="work">
+          <div class="eq">Eₖ = eV = 1.60 × 10⁻¹⁹ × {sci(el.V)} = {sci(el.Ek)} J</div>
+          <div class="eq">p = √(2mEₖ) = √(2 × 9.11 × 10⁻³¹ × {sci(el.Ek)}) = {sci(el.p)} kg m s⁻¹</div>
+          <div class="eq">λ = h/p = 6.63 × 10⁻³⁴ ÷ {sci(el.p)} = {sci(el.lam)} m</div>
+          <div class="eq">λ is comparable to the gaps between carbon atoms ({sci(GRAPHITE[1], 3)}–{sci(GRAPHITE[0], 3)} m), so the electrons diffract.</div>
+          {#if el.v > 0.1 * C}<div class="eq">v is {plain((el.v / C) * 100, 2)}% of c: the Newtonian p is a little low <span class="beyond">relativity, beyond the spec</span></div>{/if}
+        </div>
+      </section>
+      <section class="panel" aria-label="de Broglie wavelength of anything">
+        <div class="ph"><h2>λ = h/p for anything</h2></div>
+        <div class="ctls">
+          <OptionStrip label="Particle" pickerClass="flat" edgeBackground="var(--panel)">
+            {#each BODIES as b (b.id)}<button type="button" class="fchip" aria-pressed={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>{/each}
+          </OptionStrip>
+          <label class="ctl"><span class="ctl-l">Speed <b>{sci(speed)} m s⁻¹</b></span>
+            <input class="slider" type="range" min={sRange[0]} max={sRange[1]} step="0.01" bind:value={prefs.speed} /></label>
+        </div>
+        <dl class="reads pad nocase">
+          <div><dt>p = mv</dt><dd>{sci(dbP)} kg m s⁻¹</dd></div>
+          <div><dt>λ = h/p</dt><dd>{sci(dbL)} m</dd></div>
+          <div class="wide"><dt>That is</dt><dd class="txt">{scaleWord}</dd></div>
+        </dl>
+      </section>
+    {/if}
+  </aside>
+{/snippet}

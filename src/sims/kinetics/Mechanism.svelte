@@ -10,6 +10,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Mechanisms: how a rate equation is evidence for a mechanism (spec 11.6–11.9). SN2 and SN1 in 3D with curly
      arrows, an energy profile and the rate equations; the acid-catalysed iodination of propanone from its
      initial-rates data to a step-by-step mechanism; and an exercise linking rate equations and slow steps both ways. */
@@ -21,7 +23,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: MechPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: MechPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -118,13 +120,15 @@
   export function getState() { return { p, playing, stage: [...stage], ex: ex.name, exOverall: ex.overall, exRate: ex.rate, iodTitle: iod.title, iodSpeed: iod.speed, iodSay: iod.say }; }
 </script>
 
-<main class="layout kn-mech" hidden={off}>
+{#snippet mechanismSelector()}
+  <Seg label="Mechanism" options={[['sn2', 'SN2 · bromoethane', 'SN2'], ['sn1', 'SN1 · 2-bromo-2-methylpropane', 'SN1']]} bind:value={prefs.sn} />
+{/snippet}
+
+<main class="layout kn-mech" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="SN1 and SN2">
     <div class="stage-head">
       <div class="label-chip"><small>Spec 11.9</small><span>{prefs.sn === 'sn2' ? 'SN2: a primary halogenoalkane' : 'SN1: a tertiary halogenoalkane'}</span></div>
-      <div class="stage-tools">
-        <Seg label="Mechanism" options={[['sn2', 'SN2 · bromoethane', 'SN2'], ['sn1', 'SN1 · 2-bromo-2-methylpropane', 'SN1']]} bind:value={prefs.sn} />
-      </div>
+      <div class="stage-tools">{@render mechanismSelector()}</div>
     </div>
     <div class="spacebox">
       {#if seen}
@@ -145,8 +149,16 @@
         <Seg label="OH⁻ attacks" options={[['back', 'From the back'], ['front', 'From the front']]} bind:value={prefs.side} />
       {/if}
     </div>
+
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Energy profile">
       <div class="ph"><h2>Energy profile</h2></div>
@@ -184,7 +196,9 @@
       </div>
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   <!-- ===== iodination of propanone ===== -->
   <section class="panel full" aria-label="Iodination of propanone">
     <div class="ph"><h2>The acid-catalysed iodination of propanone</h2></div>
@@ -207,9 +221,9 @@
       </div>
     </div>
     <div class="steps">
-      <div class="picker flat" role="group" aria-label="Mechanism step">
+      <OptionStrip label="Mechanism step" pickerClass="flat">
         {#each IOD_STEPS as s, i (i)}<button type="button" class="fchip" aria-pressed={prefs.step === i} onclick={() => (prefs.step = i)}>{i + 1}. {s.speed === 'slow' ? 'slow' : s.speed === 'fast ⇌' ? 'fast ⇌' : 'fast'}</button>{/each}
-      </div>
+      </OptionStrip>
       <div class="mechfig">
         <svg viewBox="0 0 600 200" role="img" aria-label="{iod.title}, drawn with curly arrows">
           <defs><marker id="kn-curl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahd" /></marker></defs>
@@ -242,9 +256,9 @@
   <section class="panel full" aria-label="Rate equations and slow steps">
     <div class="ph"><h2>Rate equation ⇄ slow step</h2></div>
     <div class="exhead">
-      <div class="picker flat" role="group" aria-label="Reaction">
+      <OptionStrip label="Reaction" pickerClass="flat">
         {#each EXAMPLES as e (e.id)}<button type="button" class="fchip" aria-pressed={prefs.ex === e.id} onclick={() => (prefs.ex = e.id)}>{e.name}</button>{/each}
-      </div>
+      </OptionStrip>
       <Seg label="Direction" options={[['pick', 'Rate equation → mechanism', 'Pick'], ['write', 'Mechanism → rate equation', 'Write']]} bind:value={prefs.exMode} />
     </div>
     <div class="cols2">
@@ -317,4 +331,6 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-mech" {controls} {learn} />

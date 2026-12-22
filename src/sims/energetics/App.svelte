@@ -4,6 +4,8 @@
   import { onMount, tick } from 'svelte';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
   import Calorimetry, { CAL_PREFS, type CalPrefs } from './Calorimetry.svelte';
@@ -279,21 +281,27 @@
     },
   ]);
 
+  let phoneDrawer = $state(false);
   onMount(() => {
+    initLayout(); initSurface();
+    const sync = () => { phoneDrawer = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    sync();
+    const offLayout = onLayout(sync), offSurface = onSurface(sync);
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { offLayout(); offSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
 <SimHeader title="Energetics Lab" eyebrow="Edexcel IAL Chemistry · Units 2 & 4 · Energetics, Born–Haber & entropy"
-  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode}
+  smoothMobileModes beforeMobileModeOpen={() => { calRef?.closeMobileControls(); window.dispatchEvent(new Event('arsenal-sim-dismiss-drawer')); }} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
 <div bind:this={views.calorimetry}><Calorimetry bind:this={calRef} prefs={cal} hidden={mode !== 'calorimetry'} bind:stats={stats.calorimetry} /></div>
-<div bind:this={views.hess}><Hess prefs={hess} hidden={mode !== 'hess'} bind:stats={stats.hess} /></div>
-<div bind:this={views.bonds}><Bonds prefs={bonds} hidden={mode !== 'bonds'} bind:stats={stats.bonds} /></div>
-<div bind:this={views.bornhaber}><BornHaber prefs={bh} hidden={mode !== 'bornhaber'} bind:stats={stats.bornhaber} /></div>
+<div bind:this={views.hess}><Hess {phoneDrawer} prefs={hess} hidden={mode !== 'hess'} bind:stats={stats.hess} /></div>
+<div bind:this={views.bonds}><Bonds {phoneDrawer} prefs={bonds} hidden={mode !== 'bonds'} bind:stats={stats.bonds} /></div>
+<div bind:this={views.bornhaber}><BornHaber {phoneDrawer} prefs={bh} hidden={mode !== 'bornhaber'} bind:stats={stats.bornhaber} /></div>
 <div bind:this={views.entropy}><Entropy prefs={ent} hidden={mode !== 'entropy'} bind:stats={stats.entropy} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

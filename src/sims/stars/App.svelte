@@ -3,11 +3,14 @@
      the distance views #parallax, #candles, #hubble and #fate (sub-tabs of Distance), and #practice. */
   import { onMount, tick } from 'svelte';
   import { persisted } from '../../lib/persist.svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
   import SubTabs from '../../components/ui/SubTabs.svelte';
   import Seg from '../../components/ui/Seg.svelte';
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   import Life, { type LifePrefs } from './Life.svelte';
   import HRView, { type HRPrefs } from './HRView.svelte';
   import Parallax, { type PxPrefs } from './Parallax.svelte';
@@ -40,6 +43,9 @@
   const topic = persisted<{ t: Topic | 'all' }>('stars-topic', { t: 'all' });
   score.streak = 0;
 
+  const isMobileBetaPhone = () => getLayout() === 'next' && getSurface().surface === 'phone';
+  let mobileBetaPhone = $state(isMobileBetaPhone());
+  const dismissDrawer = () => window.dispatchEvent(new Event('arsenal-sim-dismiss-drawer'));
   let mode = $state<Mode>('life');
   let sub = $state<Sub>('parallax');
   const views: Record<Mode, HTMLElement | undefined> = $state({ life: undefined, hr: undefined, binary: undefined, distance: undefined, practice: undefined });
@@ -392,28 +398,41 @@
   ]);
 
   onMount(() => {
+    initLayout();
+    initSurface();
+    const updateSurface = () => { mobileBetaPhone = isMobileBetaPhone(); };
+    updateSurface();
+    const offLayout = onLayout(updateSurface), offSurface = onSurface(updateSurface);
     addEventListener('hashchange', fromHash);
     glint('.exbtn,.qpanel,.card');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { offLayout(); offSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
 <SimHeader title="Star Lab" eyebrow="Edexcel IAL Physics · Unit 5 · Astrophysics and cosmology"
-  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} smoothMobileModes beforeMobileModeOpen={dismissDrawer} />
 <StatusLine label={INFO[key][0]} hint={INFO[key][1]} {stats} />
 {#if mode === 'distance'}
-  <div class="subbar"><SubTabs label="Distance method" options={SUBS} bind:value={sub} /></div>
+  <div class="subbar" class:mobile-distance-menu={mobileBetaPhone}>
+    {#if mobileBetaPhone}
+      <OptionStrip label="Distance methods" pickerClass="distance-method-options">
+        <SubTabs label="Distance method" options={SUBS} bind:value={sub} onchange={dismissDrawer} />
+      </OptionStrip>
+    {:else}
+      <SubTabs label="Distance method" options={SUBS} bind:value={sub} />
+    {/if}
+  </div>
 {:else if mode === 'practice'}
   <div class="scope"><Seg label="Topic" options={TOPICS} bind:value={topic.t} /></div>
 {/if}
 
-<div bind:this={views.life}><Life bind:this={lifeRef} prefs={life} hidden={mode !== 'life'} /></div>
-<div bind:this={views.hr}><HRView bind:this={hrRef} prefs={hr} hidden={mode !== 'hr'} /></div>
-<div bind:this={views.binary}><Binary bind:this={binRef} prefs={bin} hidden={mode !== 'binary'} /></div>
+<div bind:this={views.life}><Life bind:this={lifeRef} prefs={life} {mobileBetaPhone} hidden={mode !== 'life'} /></div>
+<div bind:this={views.hr}><HRView bind:this={hrRef} prefs={hr} {mobileBetaPhone} hidden={mode !== 'hr'} /></div>
+<div bind:this={views.binary}><Binary bind:this={binRef} prefs={bin} {mobileBetaPhone} hidden={mode !== 'binary'} /></div>
 <div bind:this={views.distance}>
   <div>
-    <Parallax bind:this={pxRef} prefs={px} hidden={mode !== 'distance' || sub !== 'parallax'} />
+    <Parallax bind:this={pxRef} prefs={px} {mobileBetaPhone} hidden={mode !== 'distance' || sub !== 'parallax'} />
     <Candles bind:this={candRef} prefs={cand} hidden={mode !== 'distance' || sub !== 'candles'} />
     <Hubble bind:this={hubRef} prefs={hub} hidden={mode !== 'distance' || sub !== 'hubble'} />
     <Fate bind:this={fateRef} prefs={fate} hidden={mode !== 'distance' || sub !== 'fate'} />

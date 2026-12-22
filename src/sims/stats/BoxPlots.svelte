@@ -25,12 +25,14 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, parseNumList, boxPlotStats } from './math';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: BoxPrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -135,7 +137,7 @@
     val < st.lowFence - 1e-12 || val > st.highFence + 1e-12;
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" class:st-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Box plots and outliers">
     <div class="stage-head">
       <div class="label-chip">
@@ -272,7 +274,12 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="Dataset & coding controls">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="stats-data" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:st-drawer-controls={phoneBeta} aria-label="Dataset & coding controls">
     <div class="ph"><h2>Datasets &amp; Coding</h2></div>
     <div class="ctls">
       <div class="ctl">
@@ -330,4 +337,4 @@
       { id: 'S1.2.4', label: 'Skewness & outliers' },
     ]} />
   </aside>
-</main>
+{/snippet}

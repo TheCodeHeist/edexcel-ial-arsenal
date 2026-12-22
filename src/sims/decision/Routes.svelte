@@ -6,13 +6,14 @@
 <script lang="ts">
   /* D1.3: route inspection (up to four odd vertices, optionally ending elsewhere) and travelling-salesman bounds:
      nearest neighbour for an upper bound, residual minimum spanning tree for a lower bound. */
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import StepBar from './StepBar.svelte';
   import GraphView from './GraphView.svelte';
   import { NETS, graphFor, routeInspection, inspectionSteps, pathArcs, distanceTable, nearestNeighbour, lowerBoundTSP, degree, type Graph } from './graph';
 
-  let { prefs, hidden = false, stats = $bindable([]), onscore, customGraph = null }: {
-    prefs: RoutePrefs; hidden?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void; customGraph?: Graph | null;
+  let { prefs, hidden = false, mobileBetaPhone = false, stats = $bindable([]), onscore, customGraph = null }: {
+    prefs: RoutePrefs; hidden?: boolean; mobileBetaPhone?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void; customGraph?: Graph | null;
   } = $props();
 
   let i = $state(0);
@@ -50,7 +51,15 @@
   export function getGraph() { return { g, nnFrom, delV }; }
 </script>
 
-<main class="layout dec-two" {hidden}>
+{#snippet controls()}
+  <div class="ph"><h2>Network</h2></div>
+  <div class="ctls">
+    <Seg label="Network" options={netOpts} bind:value={prefs.net} />
+    <button class="btn" type="button" onclick={newNet}>New random network</button>
+  </div>
+{/snippet}
+
+<main class="layout dec-two" {hidden} data-inline-sim-workspace={mobileBetaPhone ? "" : undefined}>
   <section class="panel stage">
     <div class="stage-head">
       <Seg label="Problem" options={[['inspect', 'Route inspection', 'Inspection'], ['tsp', 'Travelling salesman', 'TSP']]} bind:value={prefs.mode} />
@@ -90,11 +99,7 @@
   </section>
 
   <aside class="panel side">
-    <div class="ph"><h2>Network</h2></div>
-    <div class="ctls">
-      <Seg label="Network" options={netOpts} bind:value={prefs.net} />
-      <button class="btn" type="button" onclick={newNet}>New random network</button>
-    </div>
+    {#if !mobileBetaPhone}{@render controls()}{/if}
     {#if prefs.mode === 'inspect'}
       <div class="ph"><h2>Degrees</h2></div>
       <div class="arcs pad">{#each ids as v (v)}<span class="chip" class:odd={degree(g, v) % 2 === 1}>{v}: {degree(g, v)}</span>{/each}</div>
@@ -115,3 +120,9 @@
     {/if}
   </aside>
 </main>
+
+{#snippet drawerControls()}
+  <div class="decision-drawer-content">{@render controls()}</div>
+{/snippet}
+
+<SimControlsDrawer scope="decision-routes" controls={drawerControls} active={mobileBetaPhone && !hidden} />

@@ -49,3 +49,8 @@
   .kn-measure .techs{grid-template-columns:minmax(0,1fr)}
   .kn-measure .rtab th,.kn-measure .rtab td{padding:5px 4px;font-size:11.5px}
 }
+
+/* In the mobile drawer, the pill should hug Method and Chip size options, not stretch with the controls column. */
+.kinetics-drawer.kn-measure .seg:is([aria-label="Method"],[aria-label="Chip size"]){
+  width:fit-content;max-width:100%;align-self:center;justify-content:center;flex:0 0 auto;
+}

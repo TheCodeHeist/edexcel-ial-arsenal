@@ -8,6 +8,11 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
   /* Strong vs Weak Acids/Bases, Ka & Kw(T): 3D dissociation box + live pH calculation (Spec 14.1–14.8). */
   import View3D from './View3D.svelte';
   import type { StrengthLook } from './strength3d';
@@ -20,12 +25,24 @@
     prefs: StrengthPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
 
+  let workspace = $state<ReturnType<typeof SimDrawerWorkspace>>();
+  export function closeMobileControls() { workspace?.dismissControls(); }
+
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
   let playing = $state(!isReducedMotion());
 
   const sp = $derived(SPECIES.find((s) => s.id === prefs.id) ?? SPECIES[2]);
   const res = $derived(calcStrength(sp, prefs.conc, prefs.tempC));
+  let betaPhone = $state(false);
+  onMount(() => {
+    initLayout(); initSurface();
+    const sync = () => { betaPhone = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    sync(); const a = onLayout(sync), b = onSurface(sync);
+    return () => { a(); b(); };
+  });
+  const pauseAtTemperature = $derived(betaPhone && sp.kind === 'water');
+  const temperatureId = $props.id();
 
   const look = $derived<StrengthLook>({
     key: `${sp.id}:${prefs.conc.toFixed(2)}`,
@@ -44,7 +61,11 @@
   });
 </script>
 
-<main class="layout ac-str" hidden={off}>
+{#snippet pauseControl()}
+  <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+{/snippet}
+
+{#snippet stageContent()}
   <section class="panel stage" aria-label="3D aqueous dissociation box">
     <div class="stage-head">
       <div class="label-chip">
@@ -52,15 +73,15 @@
         <span>{sp.name} ({@html chem(sp.formula)})</span>
       </div>
       <div class="stage-tools">
-        <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+        {#if !pauseAtTemperature}{@render pauseControl()}{/if}
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose an acid, base or water">
+    <OptionStrip edgeBackground="var(--bg)" label="Choose an acid, base or water">
       {#each SPECIES as s (s.id)}
-        <button type="button" class="chip" class:on={prefs.id === s.id} onclick={() => (prefs.id = s.id)}>{s.name}</button>
+        <button type="button" class="chip" class:on={prefs.id === s.id} aria-pressed={prefs.id === s.id} onclick={() => (prefs.id = s.id)}>{s.name}</button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}
@@ -81,7 +102,15 @@
     </div>
 
     <div class="playbar">
-      {#if sp.kind === 'water'}
+      {#if pauseAtTemperature}
+        <div class="ctl scrub acid-temperature-control">
+          <div class="acid-temperature-head">
+            <label class="ctl-l" for={temperatureId}>Temperature <b>{prefs.tempC} °C ({prefs.tempC + 273} K)</b></label>
+            {@render pauseControl()}
+          </div>
+          <input id={temperatureId} class="slider" type="range" min="0" max="100" step="5" bind:value={prefs.tempC} />
+        </div>
+      {:else if sp.kind === 'water'}
         <label class="ctl scrub">
           <span class="ctl-l">Temperature <b>{prefs.tempC} °C ({prefs.tempC + 273} K)</b></span>
           <input class="slider" type="range" min="0" max="100" step="5" bind:value={prefs.tempC} />
@@ -95,7 +124,9 @@
       {/if}
     </div>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="side">
     <section class="panel" aria-label="pH working and key facts">
       <div class="ph"><h2>pH calculation</h2></div>
@@ -136,4 +167,8 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+<SimDrawerWorkspace bind:this={workspace} layout="layout ac-str" hidden={off} controls={workspaceControls} acidBaseLauncher memoryScope="acidbase:strength">
+  {@render stageContent()}
+</SimDrawerWorkspace>

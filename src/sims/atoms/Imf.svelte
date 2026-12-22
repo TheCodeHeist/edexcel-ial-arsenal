@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import ShapesMobileDrawer from "./ShapesMobileDrawer.svelte";
   /* Intermolecular Forces: 3D London dispersion, permanent dipole–dipole & hydrogen bonding + boiling-point trend graphs (3.25–3.29). */
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -17,8 +18,8 @@
   import { IMF_INFO, HYDRIDES, ALKANE_ISOMERS, type ImfKind } from './imf';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: ImfPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: ImfPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -62,7 +63,7 @@
   }
 </script>
 
-<main class="layout ab-imf" hidden={off}>
+<main class="layout ab-imf" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="3D intermolecular force">
     <div class="stage-head">
       <div class="label-chip">
@@ -157,6 +158,20 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sidePanels()}
+  {/if}
+</main>
+
+{#if phoneDrawer && !off}
+  <ShapesMobileDrawer scope="imf" title="Intermolecular forces controls">
+    {#snippet controls()}
+      <div class="atoms-shapes-controls ab-imf">{@render sidePanels()}</div>
+    {/snippet}
+  </ShapesMobileDrawer>
+{/if}
+
+{#snippet sidePanels()}
   <aside class="side">
     <section class="panel" aria-label="Explanation">
       <div class="ph"><h2>{info.name}</h2></div>
@@ -173,4 +188,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

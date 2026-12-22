@@ -26,6 +26,7 @@
   /* Ripple tank: superposition, interference, coherence, path and phase difference (two dippers), and diffraction
      with Huygens' construction (a gap, an obstacle), in a 3D tank. Spec 2.3, statements 39, 40 and 50. Click the
      water to move the probe X. */
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import { onDestroy } from 'svelte';
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -36,7 +37,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: RipplePrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: { prefs: RipplePrefs; phoneBeta?: boolean; hidden?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -173,7 +174,7 @@
   }
 </script>
 
-<main class="layout ripple" hidden={off}>
+<main class="layout ripple" hidden={off} data-inline-sim-drawer={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The ripple tank">
     <div class="stage-head">
       <div class="label-chip"><small>Ripple tank</small><span>{prefs.mode === 'two' ? 'Two coherent sources' : prefs.mode === 'gap' ? 'Diffraction through a gap' : 'Diffraction round an obstacle'}</span></div>
@@ -197,17 +198,70 @@
     <div class="playbar">
       <button class="btn primary big playbtn" type="button" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
       <Seg label="Show" options={[['wave', 'Waves', 'Waves'], ['amp', 'Time-averaged', 'Average']]} bind:value={prefs.shade} />
-      <button type="button" class="fchip" aria-pressed={prefs.strobe} onclick={() => (prefs.strobe = !prefs.strobe)}>Stroboscope</button>
+      <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.strobe} onclick={() => (prefs.strobe = !prefs.strobe)}>Stroboscope</button>
       {#if prefs.mode === 'two'}
-        <button type="button" class="fchip" aria-pressed={prefs.lines} onclick={() => (prefs.lines = !prefs.lines)}>Lines</button>
+        <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.lines} onclick={() => (prefs.lines = !prefs.lines)}>Lines</button>
       {:else if prefs.mode === 'gap'}
-        <button type="button" class="fchip" aria-pressed={prefs.huygens} onclick={() => (prefs.huygens = !prefs.huygens)}>Huygens</button>
+        <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.huygens} onclick={() => (prefs.huygens = !prefs.huygens)}>Huygens</button>
       {/if}
       <label class="ctl scrub"><span class="ctl-l">Time <b>{prefs.strobe ? 'frozen' : `× ${plain(scale, 2)}`}</b></span>
         <input class="slider" type="range" min="-2" max="0" step="0.05" bind:value={prefs.slow} aria-label="Time scale" disabled={prefs.strobe} /></label>
     </div>
   </section>
 
+  {#if !phoneBeta}{@render controls()}{/if}
+
+  <section class="panel full explain" aria-label="Superposition, Huygens and key facts">
+    <div class="cols2 rcols">
+      <div>
+        <h3 class="gh">Superposition on a string</h3>
+        <div class="rp-sup">
+          <Seg label="Pulses" options={[['same', 'Same side', 'Same'], ['opp', 'Opposite sides', 'Opposite']]} bind:value={prefs.sup} />
+        </div>
+        <svg class="logplot sup" viewBox="0 0 {SW} {SH}" role="img" aria-label="Two pulses passing through each other on a string, and their sum">
+          <line class="ax" x1="0" x2={SW} y1={SH / 2} y2={SH / 2} />
+          <path class="p1" d={sp0} />
+          <path class="p2" d={sp1} />
+          <path class="ps" d={sp2} />
+        </svg>
+        <p class="why lg">Where two waves meet, the displacement is the sum of their displacements: the principle of superposition. {prefs.sup === 'same' ? 'Two crests add to a crest twice as tall: constructive.' : 'A crest and a trough cancel for an instant: destructive.'} Then each pulse carries on as if the other had never been there.</p>
+
+        <h3 class="gh">Huygens’ construction</h3>
+        <div class="huy">
+          {#each HUY as h, i (i)}
+            <figure>
+              <svg viewBox="0 0 220 140" class="hfig" role="img" aria-label={i ? 'Narrow gap: wavelets spread into semicircles' : 'Wide gap: a flat wavefront with curved ends'}>
+                {#each h.fronts as y (y)}<path class="front" d="M14 {y} H206" />{/each}
+                <path class="bar" d="M4 {h.by} H{h.cx - h.gap / 2} M{h.cx + h.gap / 2} {h.by} H216" />
+                {#each h.arcs as a, j (j)}<path class="wl" d={a} />{/each}
+                {#each h.env as a, j (j)}<path class="env" d={a} />{/each}
+                {#each h.src as x (x)}<circle class="hs" cx={x} cy={h.by} r="2.2" />{/each}
+              </svg>
+              <figcaption>{i ? 'Gap ≈ λ: the wavelets’ envelope is almost a semicircle' : 'Gap ≫ λ: a flat front, curved only at its ends'}</figcaption>
+            </figure>
+          {/each}
+        </div>
+        <p class="why lg">Every point on a wavefront acts as a source of secondary wavelets, spreading out at the wave’s speed. A short time later the new wavefront is the surface that touches them all (their envelope). In open water the wavelets’ edges cancel each other out; at a gap, the wavelets from the edge points have no neighbours beyond them to cancel against, so the wave bends into the shadow. The wavelength is unchanged.</p>
+      </div>
+      <div class="facts">
+        <b>Key facts</b>
+        <ul>
+          <li><b>Superposition:</b> where waves meet, the resultant displacement is the vector sum of the individual displacements.</li>
+          <li><b>Interference</b> is the steady pattern of maxima and minima produced by the superposition of waves from coherent sources.</li>
+          <li><b>Coherent</b> sources have the same frequency and a constant phase difference. Two dippers on one bar, two loudspeakers on one signal generator, or one laser through two slits are coherent; two separate lamps are not.</li>
+          <li><b>Path difference:</b> for sources in phase, a maximum (constructive) where the path difference is nλ, a minimum (destructive) where it is (n + ½)λ.</li>
+          <li><b>Phase difference</b> = 2π × path difference / λ, in radians (or × 360° / λ in degrees): a path difference of λ/2 is a phase difference of π.</li>
+          <li>For a clear minimum the two waves must also have similar amplitudes; otherwise they never cancel completely.</li>
+          <li><b>Diffraction</b> is the spreading of a wave as it passes through a gap or round an obstacle. It is most obvious when the gap is about the same size as the wavelength. Wavelength, frequency and speed are all unchanged.</li>
+          <li>The amplitude of circular ripples falls as they spread (as 1/√r: their energy is shared round a growing circle). <span class="beyond">beyond the spec</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<SimControlsDrawer scope="waves-ripple" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Set-up">
       <div class="ph"><h2>Set-up</h2></div>
@@ -288,52 +342,4 @@
       {/if}
     </section>
   </aside>
-
-  <section class="panel full explain" aria-label="Superposition, Huygens and key facts">
-    <div class="cols2 rcols">
-      <div>
-        <h3 class="gh">Superposition on a string</h3>
-        <div class="rp-sup">
-          <Seg label="Pulses" options={[['same', 'Same side', 'Same'], ['opp', 'Opposite sides', 'Opposite']]} bind:value={prefs.sup} />
-        </div>
-        <svg class="logplot sup" viewBox="0 0 {SW} {SH}" role="img" aria-label="Two pulses passing through each other on a string, and their sum">
-          <line class="ax" x1="0" x2={SW} y1={SH / 2} y2={SH / 2} />
-          <path class="p1" d={sp0} />
-          <path class="p2" d={sp1} />
-          <path class="ps" d={sp2} />
-        </svg>
-        <p class="why lg">Where two waves meet, the displacement is the sum of their displacements: the principle of superposition. {prefs.sup === 'same' ? 'Two crests add to a crest twice as tall: constructive.' : 'A crest and a trough cancel for an instant: destructive.'} Then each pulse carries on as if the other had never been there.</p>
-
-        <h3 class="gh">Huygens’ construction</h3>
-        <div class="huy">
-          {#each HUY as h, i (i)}
-            <figure>
-              <svg viewBox="0 0 220 140" class="hfig" role="img" aria-label={i ? 'Narrow gap: wavelets spread into semicircles' : 'Wide gap: a flat wavefront with curved ends'}>
-                {#each h.fronts as y (y)}<path class="front" d="M14 {y} H206" />{/each}
-                <path class="bar" d="M4 {h.by} H{h.cx - h.gap / 2} M{h.cx + h.gap / 2} {h.by} H216" />
-                {#each h.arcs as a, j (j)}<path class="wl" d={a} />{/each}
-                {#each h.env as a, j (j)}<path class="env" d={a} />{/each}
-                {#each h.src as x (x)}<circle class="hs" cx={x} cy={h.by} r="2.2" />{/each}
-              </svg>
-              <figcaption>{i ? 'Gap ≈ λ: the wavelets’ envelope is almost a semicircle' : 'Gap ≫ λ: a flat front, curved only at its ends'}</figcaption>
-            </figure>
-          {/each}
-        </div>
-        <p class="why lg">Every point on a wavefront acts as a source of secondary wavelets, spreading out at the wave’s speed. A short time later the new wavefront is the surface that touches them all (their envelope). In open water the wavelets’ edges cancel each other out; at a gap, the wavelets from the edge points have no neighbours beyond them to cancel against, so the wave bends into the shadow. The wavelength is unchanged.</p>
-      </div>
-      <div class="facts">
-        <b>Key facts</b>
-        <ul>
-          <li><b>Superposition:</b> where waves meet, the resultant displacement is the vector sum of the individual displacements.</li>
-          <li><b>Interference</b> is the steady pattern of maxima and minima produced by the superposition of waves from coherent sources.</li>
-          <li><b>Coherent</b> sources have the same frequency and a constant phase difference. Two dippers on one bar, two loudspeakers on one signal generator, or one laser through two slits are coherent; two separate lamps are not.</li>
-          <li><b>Path difference:</b> for sources in phase, a maximum (constructive) where the path difference is nλ, a minimum (destructive) where it is (n + ½)λ.</li>
-          <li><b>Phase difference</b> = 2π × path difference / λ, in radians (or × 360° / λ in degrees): a path difference of λ/2 is a phase difference of π.</li>
-          <li>For a clear minimum the two waves must also have similar amplitudes; otherwise they never cancel completely.</li>
-          <li><b>Diffraction</b> is the spreading of a wave as it passes through a gap or round an obstacle. It is most obvious when the gap is about the same size as the wavelength. Wavelength, frequency and speed are all unchanged.</li>
-          <li>The amplitude of circular ripples falls as they spread (as 1/√r: their energy is shared round a growing circle). <span class="beyond">beyond the spec</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</main>
+{/snippet}

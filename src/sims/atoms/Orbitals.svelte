@@ -12,14 +12,16 @@
 </script>
 
 <script lang="ts">
+  import ShapesMobileDrawer from "./ShapesMobileDrawer.svelte";
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
   /* Orbitals & Electron Configuration: 3D probability density clouds, Hund's rule boxes, Cr/Cu exceptions & ions (2.9–2.14). */
   import View3D from './View3D.svelte';
   import CopyButton from '../../components/ui/CopyButton.svelte';
   import type { OrbitalLook } from './orbitals3d';
   import { ELEMENTS, SUBSHELLS, ORBITAL_DEFS, fillConfig, formatConfig, boxStates, sup, type OrbitalKind } from './orbitals';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: OrbitalsPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: OrbitalsPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -57,25 +59,25 @@
   });
 </script>
 
-<main class="layout ab-orbitals" hidden={off}>
+<main class="layout ab-orbitals" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="3D orbital shape">
     <div class="stage-head">
       <div class="label-chip">
         <small>Quantum orbital</small>
         <span>{orbDef.name} · {orbDef.shape} {#if orbDef.beyond}<span class="beyond">beyond</span>{/if}</span>
       </div>
-      <div class="stage-tools">
-        <button type="button" class="chip" class:on={prefs.showAxes} onclick={() => (prefs.showAxes = !prefs.showAxes)}>Axes</button>
-      </div>
+      {#if !phoneDrawer || off}
+        <div class="stage-tools">{@render axesToggle()}</div>
+      {/if}
     </div>
 
-    <div class="picker" role="group" aria-label="Choose an orbital">
+    <OptionStrip label="Choose an orbital">
       {#each ORBITAL_DEFS as o (o.id)}
-        <button type="button" class="chip" class:on={prefs.orbital === o.id} onclick={() => (prefs.orbital = o.id)}>
+        <button type="button" class="chip" class:on={prefs.orbital === o.id} aria-pressed={prefs.orbital === o.id} onclick={() => (prefs.orbital = o.id)}>
           {o.id.replace('x2y2', 'x²-y²').replace('z2', 'z²')}
         </button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}
@@ -94,9 +96,26 @@
       {/if}
     </div>
 
+    {#if phoneDrawer && !off}
+      <div class="playbar">{@render axesToggle()}</div>
+    {/if}
     <p class="note pad">{orbDef.note}</p>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sidePanels()}
+  {/if}
+</main>
+
+{#if phoneDrawer && !off}
+  <ShapesMobileDrawer scope="orbitals" title="Orbital controls">
+    {#snippet controls()}
+      <div class="atoms-shapes-controls ab-orbitals">{@render sidePanels()}</div>
+    {/snippet}
+  </ShapesMobileDrawer>
+{/if}
+
+{#snippet sidePanels()}
   <aside class="side">
     <section class="panel" aria-label="Element and ion selector">
       <div class="ph"><h2>Element &amp; ion (Z = 1–36)</h2></div>
@@ -110,7 +129,7 @@
           <span class="ab-lbl">Quick picks:</span>
           {#each [6, 7, 8, 24, 26, 29, 30] as qz (qz)}
             {@const qe = ELEMENTS[qz - 1]}
-            <button type="button" class="chip" class:on={prefs.z === qz} onclick={() => (prefs.z = qz)}>
+            <button type="button" class="chip" class:on={prefs.z === qz} aria-pressed={prefs.z === qz} onclick={() => (prefs.z = qz)}>
               {qe.sym}{qz === 24 || qz === 29 ? ' ★' : ''}
             </button>
           {/each}
@@ -119,7 +138,7 @@
         <div class="ab-quick">
           <span class="ab-lbl">Charge:</span>
           {#each [-2, -1, 0, 1, 2, 3] as q (q)}
-            <button type="button" class="chip" class:on={prefs.charge === q}
+            <button type="button" class="chip" class:on={prefs.charge === q} aria-pressed={prefs.charge === q}
               disabled={q > el.z || (el.z === 1 && q < -1) || (el.group === 18 && q !== 0)}
               onclick={() => (prefs.charge = q)}>
               {q === 0 ? 'Atom (0)' : q > 0 ? `+${q}` : `${q}`}
@@ -133,7 +152,7 @@
       <div class="ph">
         <h2>{ionLabel} configuration</h2>
         <div class="ab-headtools">
-          <button type="button" class="chip" class:on={prefs.shorthand} onclick={() => (prefs.shorthand = !prefs.shorthand)}>Noble gas</button>
+          <button type="button" class="chip" class:on={prefs.shorthand} aria-pressed={prefs.shorthand} onclick={() => (prefs.shorthand = !prefs.shorthand)}>Noble gas</button>
           <CopyButton text={`${ionLabel}: ${shownStr}`} />
         </div>
       </div>
@@ -175,4 +194,8 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+{#snippet axesToggle()}
+  <button type="button" class="chip" class:on={prefs.showAxes} aria-pressed={prefs.showAxes} onclick={() => (prefs.showAxes = !prefs.showAxes)}>Axes</button>
+{/snippet}

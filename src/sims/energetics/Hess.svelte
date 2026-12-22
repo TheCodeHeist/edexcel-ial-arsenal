@@ -12,14 +12,16 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   /* Hess's Law: Formation, combustion & Core Practical 2 indirect cycles with route highlighter (Spec 6.8–6.9). */
   import Seg from '../../components/ui/Seg.svelte';
   import { HESS_CYCLES, calcHess } from './hess';
   import { signed } from './consts';
   import { chem } from '../../lib/chem';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: HessPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: HessPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   const cyc = $derived(HESS_CYCLES.find((c) => c.id === prefs.cycle) ?? HESS_CYCLES[0]);
@@ -43,23 +45,27 @@
   });
 </script>
 
-<main class="layout en-hess" hidden={off}>
+{#snippet routeSelector()}
+  <Seg label="Route highlight" options={[['direct', 'Direct route', 'Direct'], ['indirect', 'Indirect route', 'Indirect']]} bind:value={prefs.route} />
+{/snippet}
+
+<main class="layout en-hess" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Hess cycle diagram">
     <div class="stage-head">
       <div class="label-chip">
         <small>Hess’s law triangle</small>
         <span>{cyc.name}</span>
       </div>
-      <div class="stage-tools">
-        <Seg label="Route highlight" options={[['direct', 'Direct route', 'Direct'], ['indirect', 'Indirect route', 'Indirect']]} bind:value={prefs.route} />
+      <div class="stage-tools en-hess-route-header">
+        {@render routeSelector()}
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a Hess cycle">
+    <OptionStrip edgeBackground="var(--panel)" label="Choose a Hess cycle">
       {#each HESS_CYCLES as c (c.id)}
-        <button type="button" class="chip" class:on={prefs.cycle === c.id} onclick={() => pickCycle(c.id)}>{c.name}</button>
+        <button type="button" class="chip" class:on={prefs.cycle === c.id} aria-pressed={prefs.cycle === c.id} onclick={() => pickCycle(c.id)}>{c.name}</button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="plotbox">
       <svg viewBox="0 0 620 330" class="en-svg en-hsvg" role="img" aria-label="Hess cycle triangle">
@@ -139,13 +145,18 @@
       </svg>
     </div>
 
-    <div class="playbar">
-      <button type="button" class="chip" class:on={prefs.custom} onclick={() => (prefs.custom = !prefs.custom)}>
+    <div class="en-hess-route-row">{@render routeSelector()}</div>
+    <div class="playbar en-hess-custom-row">
+      <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} onclick={() => (prefs.custom = !prefs.custom)}>
         {prefs.custom ? 'Custom values: ON' : 'Edit ΔH₁ / ΔH₂'}
       </button>
     </div>
   </section>
 
+  {#if !(phoneDrawer && !off)}{@render drawerControls()}{/if}
+</main>
+
+{#snippet drawerControls()}
   <aside class="side">
     {#if prefs.custom}
       <section class="panel" aria-label="Custom leg values">
@@ -189,4 +200,10 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+{#snippet mobileControls()}
+  <div class="en-hess">{@render drawerControls()}</div>
+{/snippet}
+
+<SimControlsDrawer scope="energetics:hess" active={phoneDrawer && !off} controls={mobileControls} />

@@ -5,14 +5,15 @@
 
 <script lang="ts">
   /* D1.2 minimum spanning trees: Kruskal (arcs in order, reject cycles), Prim on the network, Prim on the matrix. */
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import StepBar from './StepBar.svelte';
   import GraphView from './GraphView.svelte';
   import { NETS, graphFor, kruskalSteps, primSteps, primMatrixSteps, arcName, totalWeight, type Graph, type TreeState, type MatrixState } from './graph';
   import type { Step } from './util';
 
-  let { prefs, hidden = false, stats = $bindable([]), onscore, customGraph = null }: {
-    prefs: TreePrefs; hidden?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void; customGraph?: Graph | null;
+  let { prefs, hidden = false, mobileBetaPhone = false, stats = $bindable([]), onscore, customGraph = null }: {
+    prefs: TreePrefs; hidden?: boolean; mobileBetaPhone?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void; customGraph?: Graph | null;
   } = $props();
 
   let i = $state(0);
@@ -33,7 +34,19 @@
   export function getGraph() { return { g, start }; }
 </script>
 
-<main class="layout dec-two" {hidden}>
+{#snippet controls()}
+  <div class="ph"><h2>Network</h2></div>
+  <div class="ctls">
+    <Seg label="Network" options={netOpts} bind:value={prefs.net} />
+    <button class="btn" type="button" onclick={newNet}>New random network</button>
+    {#if prefs.algo !== 'kruskal'}
+      <label class="ctl"><span class="ctl-l">Start vertex</span>
+        <select class="inp" bind:value={prefs.start}>{#each g.v as v (v.id)}<option value={v.id}>{v.id}</option>{/each}</select></label>
+    {/if}
+  </div>
+{/snippet}
+
+<main class="layout dec-two" {hidden} data-inline-sim-workspace={mobileBetaPhone ? "" : undefined}>
   <section class="panel stage">
     <div class="stage-head">
       <Seg label="Algorithm" options={[['kruskal', 'Kruskal'], ['prim', 'Prim (network)', 'Prim'], ['matrix', 'Prim (matrix)', 'Matrix']]} bind:value={prefs.algo} />
@@ -66,15 +79,7 @@
   </section>
 
   <aside class="panel side">
-    <div class="ph"><h2>Network</h2></div>
-    <div class="ctls">
-      <Seg label="Network" options={netOpts} bind:value={prefs.net} />
-      <button class="btn" type="button" onclick={newNet}>New random network</button>
-      {#if prefs.algo !== 'kruskal'}
-        <label class="ctl"><span class="ctl-l">Start vertex</span>
-          <select class="inp" bind:value={prefs.start}>{#each g.v as v (v.id)}<option value={v.id}>{v.id}</option>{/each}</select></label>
-      {/if}
-    </div>
+    {#if !mobileBetaPhone}{@render controls()}{/if}
     {#if ts?.order && prefs.algo === 'kruskal'}
       <div class="ph"><h2>Arcs in order</h2></div>
       <div class="arcs pad">
@@ -93,3 +98,9 @@
     </p>
   </aside>
 </main>
+
+{#snippet drawerControls()}
+  <div class="decision-drawer-content">{@render controls()}</div>
+{/snippet}
+
+<SimControlsDrawer scope="decision-trees" controls={drawerControls} active={mobileBetaPhone && !hidden} />

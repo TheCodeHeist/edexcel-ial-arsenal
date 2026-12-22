@@ -137,3 +137,28 @@
 :root[data-surface="phone"] .st-two .stage-head .seg{width:100%}
 :root[data-surface="phone"] .st-two .stage-head .seg button{flex:1;min-height:36px}
 :root[data-surface="phone"] .reads.three{margin:0 10px}
+
+/* New Beta phones only: leave the working stage in place and prevent its last control
+   from landing behind the persistent Controls pill. */
+.layout.st-mobile-beta{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.st-mobile-beta .stage-head{flex-direction:column;align-items:center;text-align:center}
+.st-mobile-beta .label-chip{justify-content:center}
+.st-mobile-beta .stage-tools{width:100%;justify-content:center;flex-wrap:wrap}
+.st-two.st-mobile-beta .stage-head .stage-tools .seg{width:auto;max-width:100%;justify-content:center}
+.st-two.st-mobile-beta .stage-head .stage-tools .seg button{flex:0 1 auto;min-height:0}
+.st-mobile-beta .st-presets{justify-content:center}
+.st-mobile-beta :is(.stage-tools,.st-presets) :is(.btn,.chip){min-height:44px}
+:is(.st-mobile-beta,.st-drawer-controls) :is(.btn,.chip,.fchip)[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink)
+}
+.st-drawer-controls.side{padding-bottom:12px}
+.st-drawer-controls .why{margin:0}
+.st-drawer-controls :is(.why,.eq){white-space:normal}
+.st-drawer-controls .ctls{min-width:0}
+.st-drawer-controls .ctls .seg{align-self:center;width:fit-content;flex-wrap:wrap;justify-content:center;max-width:100%}
+.st-drawer-controls .row2,.st-drawer-controls .row3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.st-drawer-controls .inp,.st-drawer-controls .inp.xs{
+  width:100%;min-width:0;min-height:40px;padding:8px 10px;border-radius:var(--r-sm);border:1px solid var(--line);
+  background:var(--surf);color:var(--ink);font:600 16px/1.25 var(--f-mono)
+}
+.st-drawer-controls textarea.inp{resize:vertical;min-height:60px;line-height:1.4}

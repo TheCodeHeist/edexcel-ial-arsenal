@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   /* Electromagnetic Induction:
      - 'magnet': Hands-on grab-and-plunge magnet & coil + live centre-zero galvanometer + scrolling NΦ/ε trace
      - 'eddy': Plastic vs Aluminium vs Copper eddy-current braking tubes
@@ -22,8 +23,8 @@
   import { signed } from './consts';
   import { frameReady, isReducedMotion } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: IndPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: IndPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -132,7 +133,7 @@
   export function kReadouts() { return { playing, phase, gen, mag, fluxNow, emfNow }; }
 </script>
 
-<main class="layout fl-ind" hidden={off}>
+<main class="layout fl-ind fields-mobile-stage" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="Electromagnetic induction workbench">
     <div class="stage-head">
       <div class="label-chip">
@@ -207,7 +208,7 @@
       <div class="playbar">
         <button type="button" class="btn primary" onclick={() => workbench?.plunge(3.2)}>Plunge fast →</button>
         <button type="button" class="btn" onclick={() => workbench?.plunge(1.1)}>Plunge slow →</button>
-        <button type="button" class="chip" class:on={prefs.polarity === -1} onclick={() => (prefs.polarity = prefs.polarity === 1 ? -1 : 1)}>Flip N ↔ S</button>
+        <button type="button" class="chip" class:on={prefs.polarity === -1} aria-pressed={phoneDrawer && !off ? (prefs.polarity === -1) : undefined} onclick={() => (prefs.polarity = prefs.polarity === 1 ? -1 : 1)}>Flip N ↔ S</button>
         <button type="button" class="btn" onclick={() => workbench?.resetMagnet()}>Reset</button>
       </div>
     {:else if prefs.mode === 'eddy'}
@@ -261,6 +262,20 @@
     {/if}
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sideControls()}
+  {/if}
+</main>
+
+<SimControlsDrawer scope="fields-induction" active={phoneDrawer && !off} controls={drawerContent} />
+
+{#snippet drawerContent()}
+  <div class="fields-drawer-content fl-ind">
+    {@render sideControls()}
+  </div>
+{/snippet}
+
+{#snippet sideControls()}
   <aside class="side">
     {#if prefs.mode !== 'eddy'}
       <section class="panel" aria-label="Coil controls">
@@ -298,4 +313,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

@@ -290,3 +290,34 @@
 :root[data-surface="phone"] .lchips::-webkit-scrollbar{display:none}
 :root[data-surface="phone"] .lchip{flex:none;min-height:36px;padding:6px 12px}
 :root[data-surface="phone"] .ex-body{padding:10px 12px;gap:12px}
+
+
+/* Keep playback and data nearby, even while the phone's occasional inputs are in the floating drawer. */
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .wrap:has(.sim-standard-drawer){
+  padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
+}
+:root[data-surface="phone"][data-lab-ui="flat"] :is(.layout:not(.practice),.dgrid) :is(.stage-head,.stage-tools,.playbar,.shows,.systems,.gals){
+  justify-content:center;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .scope{justify-content:center;overflow:visible}
+:root[data-surface="phone"][data-lab-ui="flat"] .scope .seg{flex-wrap:wrap;justify-content:center;max-width:100%}
+:root[data-surface="phone"][data-lab-ui="flat"] :is(.layout:not(.practice),.dgrid,.sim-standard-controls) .fchip[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .subbar.mobile-distance-menu{overflow:visible}
+:root[data-surface="phone"][data-lab-ui="flat"] .distance-method-options .subtabs{
+  /* The shared outer strip scrolls; the tablist keeps its own indicator, not its own scrollport. */
+  max-width:none;overflow:visible;justify-content:center;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .option-strip>.picker:is(.presets,.lchips){
+  justify-content:safe center;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .distance-method-options button[aria-selected="true"]{color:var(--accent)}
+:root[data-surface="phone"][data-lab-ui="flat"] :is(.lane,.ctlpanel)>.option-strip,
+:root[data-surface="phone"][data-lab-ui="flat"] .ctlpanel .ctls>.option-strip{margin:0;min-width:0}
+
+/* The edge cover should paint the same opaque colour as its active path row. */
+:root[data-surface="phone"][data-lab-ui="flat"] .lane.on{
+  --stars-path-surface:color-mix(in srgb,var(--accent) 16%,var(--panel));
+  background:var(--stars-path-surface);
+}

@@ -1,0 +1,122 @@
+/* The existing phone Beta deck keeps its real launchers and simulation-owned panels.
+   The stage stays fixed in its closed geometry and is not remounted. */
+:root[data-legacy-drawer-open]{
+  --legacy-dock-height:calc(54px + env(safe-area-inset-bottom,0px));
+  --legacy-cap-height:44px;
+  --legacy-panel-height:max(0px,calc(var(--legacy-drawer-height,0px) - var(--legacy-cap-height)));
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open] .app-deck-cap{
+  bottom:calc(var(--legacy-dock-height) + var(--legacy-drawer-height,0px) - var(--legacy-cap-height));
+  padding:2px 12px 4px;
+  border:1px solid var(--rim);border-bottom:1px solid var(--line);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  background:var(--panel);
+  box-shadow:0 -18px 50px -24px var(--shadow);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open] .app-deck-cap-row b{
+  font-size:14px;letter-spacing:0;color:var(--ink);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open] .app-deck-grab i{
+  width:42px;height:5px;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open] .app-deck-close{
+  width:auto;min-width:54px;height:26px;padding:0 10px;
+  border-radius:var(--r-md);border-color:var(--rim);background:var(--surf-2);color:var(--ink);
+  font:650 12px/1 var(--f-body);
+}
+:root[data-legacy-drawer-open] .app-deck-handle{
+  border:0;background:transparent;color:inherit;touch-action:none;min-height:14px;cursor:grab;
+}
+:root[data-legacy-drawer-open] .app-deck-handle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open]:not([data-app-deck="learn"]) body.sim .layout[data-legacy-workspace]:not([hidden])>.stage{
+  height:auto;flex:1 1 0;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open]:not([data-app-deck="learn"]) body.sim .layout[data-legacy-workspace]:not([hidden])>:not(.stage){
+  height:var(--legacy-panel-height);
+  scrollbar-width:none;background:var(--panel);
+}
+:root[data-legacy-drawer-open] :is(.layout,.layout>:not(.stage))::-webkit-scrollbar{display:none}
+
+/* Learn already uses the original layout as its single unified scrollport. Keep all its
+   live result siblings and render them in the same order; fix the stage independently. */
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden]){
+  position:fixed;
+  inset:calc(100dvh - var(--legacy-dock-height) - var(--legacy-panel-height)) 0 var(--legacy-dock-height);
+  height:auto !important;
+  scrollbar-width:none;overflow-anchor:none;z-index:calc(var(--z-chrome) + 3);background:var(--panel);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden])>.stage{
+  position:fixed;inset:var(--app-layout-top,var(--app-top-h,52px)) 0 var(--legacy-dock-height);
+  height:auto;z-index:-1;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden])>.stage+*:not(.side),
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden])>.side+*:not(.stage){
+  margin-top:0;
+}
+
+:root[data-legacy-drawer-open] .layout[data-legacy-workspace]::after{
+  content:"";position:fixed;inset:0;z-index:calc(var(--z-chrome) + 2);background:rgba(10,12,20,.26);pointer-events:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden])>:not(.stage):not(.side){
+  position:relative;z-index:calc(var(--z-chrome) + 3);background:var(--panel);
+}
+
+/* Kinetics pilot: the same physical launchers stay pinned while the live panels change. */
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock]{
+  --kinetics-footer-h:calc(68px + env(safe-area-inset-bottom,0px));
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-bar[data-kinetics-dock]{
+  display:grid;grid-template-columns:minmax(0,max-content) 44px;align-content:end;justify-content:center;
+  align-items:center;gap:8px;height:var(--kinetics-footer-h);
+  padding:0 max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-bar[data-drawer-presented]{
+  background:var(--panel);box-shadow:inset 0 1px 0 var(--line);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-tabs{
+  flex:initial;gap:3px;padding:3px;
+  background:var(--panel);border:1px solid var(--rim);border-radius:999px;
+  box-shadow:0 8px 28px -16px var(--shadow);pointer-events:auto;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-tab{
+  height:44px;flex:0 1 auto;gap:8px;padding:0 16px;border:0;border-radius:999px;
+  background:none;color:var(--ink);font:700 14.5px var(--f-body);transform:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-tab[aria-pressed="true"]{
+  background:var(--accent);color:var(--accent-ink);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .kinetics-done{
+  display:inline-grid;place-items:center;height:44px;width:44px;min-width:44px;padding:0;
+  border:1px solid var(--rim);border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:0 8px 28px -16px var(--shadow);
+  font:700 12.5px/1 var(--f-body);pointer-events:auto;
+}
+:root[data-kinetics-dock] .kinetics-done svg{width:20px;height:20px}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .kinetics-done[hidden]{
+  visibility:hidden;pointer-events:none; /* reserve the close button's width before the drawer opens */
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open] .app-deck-cap{
+  bottom:calc(var(--kinetics-footer-h) + var(--legacy-drawer-height,0px) - var(--legacy-cap-height));
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open] .app-deck-cap-row{
+  justify-content:flex-start;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open]:not([data-app-deck="learn"]) body.sim .layout[data-legacy-workspace]:not([hidden])>.side{
+  bottom:var(--kinetics-footer-h);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden]){
+  inset:calc(100dvh - var(--kinetics-footer-h) - var(--legacy-panel-height)) 0 var(--kinetics-footer-h);
+}
+/* This extra internal scroll clearance is the same in every state: the dock never
+   covers the last stage control and it never changes the stage's viewport size. */
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] body.sim .layout:not([hidden])>.stage,
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open] body.sim .layout[data-legacy-workspace]:not([hidden])>.stage{
+  flex:none;
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 54px - env(safe-area-inset-bottom,0px));
+  padding-bottom:24px;
+}
+:root[data-kinetics-dock][data-legacy-drawer-open] .layout[data-legacy-workspace]::after{background:transparent}
+
+@media(prefers-reduced-motion:reduce){
+  :root[data-kinetics-dock] .app-deck-tab{transition:none}
+}

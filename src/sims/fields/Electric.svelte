@@ -14,6 +14,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   /* Electric Fields: interactive 2D drag-and-drop charge sandbox + 3D radial/dipole/like-charge & uniform parallel plates (WPH14). */
   import View3D from './View3D.svelte';
   import ElectricSandbox from './ElectricSandbox.svelte';
@@ -22,8 +24,8 @@
   import { sci, signed } from './consts';
   import { isReducedMotion } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: ElectricPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: ElectricPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -138,7 +140,7 @@
   }
 </script>
 
-<main class="layout fl-elec" hidden={off}>
+<main class="layout fl-elec fields-mobile-stage" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="Electric field">
     <div class="stage-head">
       <div class="label-chip">
@@ -147,20 +149,25 @@
       </div>
       <div class="stage-tools">
         {#if activeMode === 'radial'}
-          <button type="button" class="chip" class:on={view2d} onclick={() => (prefs.view2d = !view2d)}>{view2d ? '2D Sandbox' : '3D View'}</button>
+          <button type="button" class="chip" class:on={view2d} aria-pressed={phoneDrawer && !off ? (view2d) : undefined} onclick={() => (prefs.view2d = !view2d)}>{view2d ? '2D Sandbox' : '3D View'}</button>
         {/if}
-        <button type="button" class="chip" class:on={prefs.showEquipot} onclick={() => (prefs.showEquipot = !prefs.showEquipot)}>Equipotentials</button>
+        <button type="button" class="chip" class:on={prefs.showEquipot} aria-pressed={phoneDrawer && !off ? (prefs.showEquipot) : undefined} onclick={() => (prefs.showEquipot = !prefs.showEquipot)}>Equipotentials</button>
         {#if activeMode === 'plates'}
           <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
         {/if}
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose charge arrangement">
+    {#snippet pickerOptions1()}
       {#each ELECTRIC_PRESETS as p (p.id)}
-        <button type="button" class="chip" class:on={!custom && prefs.preset === p.id} onclick={() => { custom = null; prefs.preset = p.id; syncedKey = ''; }}>{p.name}</button>
+        <button type="button" class="chip" class:on={!custom && prefs.preset === p.id} aria-pressed={phoneDrawer && !off ? (!custom && prefs.preset === p.id) : undefined} onclick={() => { custom = null; prefs.preset = p.id; syncedKey = ''; }}>{p.name}</button>
       {/each}
-    </div>
+    {/snippet}
+    {#if phoneDrawer && !off}
+      <OptionStrip label="Choose charge arrangement">{@render pickerOptions1()}</OptionStrip>
+    {:else}
+      <div class="picker" role="group" aria-label="Choose charge arrangement">{@render pickerOptions1()}</div>
+    {/if}
 
     <div class="spacebox">
       {#if activeMode === 'radial' && view2d}
@@ -228,6 +235,20 @@
     {/if}
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sideControls()}
+  {/if}
+</main>
+
+<SimControlsDrawer scope="fields-electric" active={phoneDrawer && !off} controls={drawerContent} />
+
+{#snippet drawerContent()}
+  <div class="fields-drawer-content fl-elec">
+    {@render sideControls()}
+  </div>
+{/snippet}
+
+{#snippet sideControls()}
   <aside class="side">
     <section class="panel" aria-label="Field controls">
       <div class="ph"><h2>{activeMode === 'radial' ? 'Charges & test probe (+q)' : 'Parallel plates'}</h2></div>
@@ -285,4 +306,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

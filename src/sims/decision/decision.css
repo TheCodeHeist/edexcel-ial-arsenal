@@ -9,16 +9,16 @@
 .dec-two .stage{padding-bottom:14px;min-width:0}
 .dec-two .side{min-width:0;padding-bottom:10px}
 .dec-two .pad,.dec-practice .pad{margin:0 16px 12px}
-.dec-two .ctls{display:flex;flex-direction:column;gap:12px;padding:4px 16px 14px}
-.dec-two .ctls .seg{align-self:flex-start;flex-wrap:wrap}
-.dec-two .why{margin:0}
+:is(.dec-two,.decision-drawer-content) .ctls{display:flex;flex-direction:column;gap:12px;padding:4px 16px 14px}
+:is(.dec-two,.decision-drawer-content) .ctls .seg{align-self:flex-start;flex-wrap:wrap}
+:is(.dec-two,.decision-drawer-content) .why{margin:0}
 .dec-two .why.pad,.dec-two .eq.pad{margin:0 16px 12px}
-.dec-two .muted,.dec-practice .muted{color:var(--muted);font-size:12.5px}
-.dec-two .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dec-two .inp,.dec-practice .inp{width:100%;padding:7px 10px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surf);color:var(--ink);font:600 13.5px/1.2 var(--f-mono)}
-.dec-two .inp.xs{width:54px;padding:5px 6px;font-size:13px}
-.dec-two select.inp.xs{width:auto}
-.dec-two .btn.sm,.stepbar .btn.sm{padding:5px 10px;font-size:12.5px}
+:is(.dec-two,.decision-drawer-content) .muted,.dec-practice .muted{color:var(--muted);font-size:12.5px}
+:is(.dec-two,.decision-drawer-content) .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:is(.dec-two,.decision-drawer-content) .inp,.dec-practice .inp{width:100%;padding:7px 10px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surf);color:var(--ink);font:600 13.5px/1.2 var(--f-mono)}
+:is(.dec-two,.decision-drawer-content) .inp.xs{width:54px;padding:5px 6px;font-size:13px}
+:is(.dec-two,.decision-drawer-content) select.inp.xs{width:auto}
+:is(.dec-two,.decision-drawer-content) .btn.sm,.stepbar .btn.sm{padding:5px 10px;font-size:12.5px}
 .dec-two .stage-head .seg{flex-wrap:wrap}
 
 /* the board: whatever the algorithm draws */
@@ -203,10 +203,27 @@
 :root[data-surface="phone"] .dec-two .pad,
 :root[data-surface="phone"] .dec-two .why.pad,
 :root[data-surface="phone"] .dec-two .eq.pad{margin:0 10px 10px}
-:root[data-surface="phone"] .dec-two .ctls{padding:4px 10px 12px;gap:10px}
-:root[data-surface="phone"] .dec-two .ctls .seg{width:100%}
-:root[data-surface="phone"] .dec-two .ctls .seg button{flex:1;min-height:38px}
+:root[data-surface="phone"] :is(.dec-two,.decision-drawer-content) .ctls{padding:4px 10px 12px;gap:10px}
+:root[data-surface="phone"] :is(.dec-two,.decision-drawer-content) .ctls .seg{width:100%}
+:root[data-surface="phone"] :is(.dec-two,.decision-drawer-content) .ctls .seg button{flex:1;min-height:38px}
 :root[data-surface="phone"] .dec-board{margin-inline:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-:root[data-surface="phone"] .dec-two .btn{min-height:40px}
-:root[data-surface="phone"] .dec-two input,
-:root[data-surface="phone"] .dec-two textarea{font-size:16px}
+:root[data-surface="phone"] :is(.dec-two,.decision-drawer-content) .btn{min-height:40px}
+:root[data-surface="phone"] :is(.dec-two,.decision-drawer-content) input,
+:root[data-surface="phone"] :is(.dec-two,.decision-drawer-content) textarea{font-size:16px}
+
+/* Only the experiment inputs move into the phone drawer. Working, rules and the algorithm board stay in the page. */
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .wrap:has(.sim-standard-drawer){
+  padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two :is(.stage-head,.sb-btns){
+  justify-content:center;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two .sb-btns .sb-quiz{margin-left:0}
+:root[data-surface="phone"][data-lab-ui="flat"] :is(.dec-two,.decision-drawer-content) .seg{
+  display:flex;justify-content:center;flex-wrap:wrap;max-width:100%;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .decision-drawer-content .ctls .seg{align-self:center;width:fit-content;max-width:100%}
+:root[data-surface="phone"][data-lab-ui="flat"] .decision-drawer-content .ctls .seg button{flex:0 1 auto;min-height:0}
+:root[data-surface="phone"][data-lab-ui="flat"] :is(.dec-two,.decision-drawer-content) .sb-quiz input{
+  accent-color:var(--accent);
+}

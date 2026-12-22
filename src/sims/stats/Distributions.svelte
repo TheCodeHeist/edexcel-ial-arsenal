@@ -49,6 +49,7 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import {
@@ -57,8 +58,9 @@
     type ApproxReport,
   } from './math';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: DistPrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -572,7 +574,7 @@
   }
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" class:st-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Distribution visualiser">
     <div class="stage-head">
       <div class="label-chip">
@@ -749,7 +751,12 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="Distribution controls">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="stats-dist" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:st-drawer-controls={phoneBeta} aria-label="Distribution controls">
     <div class="ph"><h2>Parameters &amp; Query</h2></div>
     <div class="ctls">
       <div class="ctl">
@@ -892,4 +899,4 @@
       { id: 'S2.3.2', label: 'Normal approx' },
     ]} />
   </aside>
-</main>
+{/snippet}

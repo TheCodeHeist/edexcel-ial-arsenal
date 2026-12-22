@@ -42,6 +42,7 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import SubTabs from '../../components/ui/SubTabs.svelte';
   import TopicLinks from './TopicLinks.svelte';
@@ -49,8 +50,9 @@
     dp4, fmt, fmtTrim, regressionStats, corrCritical, codedRegressionStats,
   } from './math';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: CorrPrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -227,7 +229,7 @@
   }
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" class:st-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Scatter and regression plot">
     <div class="stage-head">
       <div class="label-chip">
@@ -348,7 +350,12 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="Correlation analysis">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="stats-corr" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:st-drawer-controls={phoneBeta} aria-label="Correlation analysis">
     <div class="ph"><h2>Analysis</h2></div>
     <SubTabs label="Analysis tabs" options={[['summary', 'Predict'], ['ranks', 'Spearman'], ['test', 'S3 Test'], ['coding', 'Coding']] as const} bind:value={sideView} />
 
@@ -456,4 +463,4 @@
       { id: 'S3.5.2', label: 'Correlation test' },
     ]} />
   </aside>
-</main>
+{/snippet}

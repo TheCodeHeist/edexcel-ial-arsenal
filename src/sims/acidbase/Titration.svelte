@@ -8,6 +8,10 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
+  let workspace = $state<ReturnType<typeof SimDrawerWorkspace>>();
+  export function closeMobileControls() { workspace?.dismissControls(); }
   /* Titration Curves & Indicators: all 4 Edexcel combinations, half-neutralisation pKa & indicator bands (Spec 14.9–14.11). */
   import { TITRATIONS, INDICATORS, titrationPH, indicatorSuitable, type TitrationKind } from './titration';
 
@@ -48,7 +52,7 @@
   })());
 </script>
 
-<main class="layout ac-tit" hidden={off}>
+{#snippet stageContent()}
   <section class="panel stage" aria-label="Titration curve">
     <div class="stage-head">
       <div class="label-chip">
@@ -57,11 +61,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose titration type">
+    <OptionStrip edgeBackground="var(--bg)" label="Choose titration type">
       {#each Object.values(TITRATIONS) as t (t.id)}
-        <button type="button" class="chip" class:on={prefs.kind === t.id} onclick={() => (prefs.kind = t.id)}>{t.name}</button>
+        <button type="button" class="chip" class:on={prefs.kind === t.id} aria-pressed={prefs.kind === t.id} onclick={() => (prefs.kind = t.id)}>{t.name}</button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="plotbox">
       <svg viewBox="0 0 600 320" class="ac-svg" role="img" aria-label="pH against volume of alkali added">
@@ -118,15 +122,17 @@
       <button type="button" class="chip" onclick={() => (prefs.vol = 25.0)}>Equivalence (25.0)</button>
     </div>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="side">
     <section class="panel" aria-label="Indicator choice">
       <div class="ph"><h2>Indicator choice</h2></div>
-      <div class="picker" role="group" aria-label="Choose an indicator">
+      <OptionStrip edgeBackground="var(--panel)" label="Choose an indicator">
         {#each INDICATORS as i (i.id)}
-          <button type="button" class="chip" class:on={prefs.ind === i.id} onclick={() => (prefs.ind = i.id)}>{i.name}</button>
+          <button type="button" class="chip" class:on={prefs.ind === i.id} aria-pressed={prefs.ind === i.id} onclick={() => (prefs.ind = i.id)}>{i.name}</button>
         {/each}
-      </div>
+      </OptionStrip>
       <dl class="reads pad">
         <div><dt>pH range</dt><dd>{ind.low} – {ind.high}</dd></div>
         <div><dt>Colour change</dt><dd class="txt">{ind.acidCol} → {ind.baseCol}</dd></div>
@@ -148,4 +154,8 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+<SimDrawerWorkspace bind:this={workspace} layout="layout ac-tit" hidden={off} controls={workspaceControls} acidBaseLauncher memoryScope="acidbase:titration">
+  {@render stageContent()}
+</SimDrawerWorkspace>

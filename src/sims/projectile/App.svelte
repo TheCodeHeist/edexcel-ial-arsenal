@@ -4,6 +4,15 @@
   import { onMount, tick } from 'svelte';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
+  import { getLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, onSurface } from '../../lib/surface';
+  let phoneBeta = $state(false);
+  onMount(() => {
+    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
+    update();
+    return () => { stopLayout(); stopSurface(); };
+  });
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
   import LaunchView, { type LPrefs } from './Launch.svelte';
@@ -66,7 +75,7 @@
 </script>
 
 <SimHeader title="Projectile Lab" eyebrow="Edexcel IAL Physics · Unit 1 · Mechanics"
-  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} smoothMobileModes beforeMobileModeOpen={() => window.dispatchEvent(new Event('arsenal-sim-dismiss-drawer'))} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
 {#if mode === 'target'}
   <div class="scope">
@@ -75,6 +84,6 @@
   </div>
 {/if}
 
-<div bind:this={views.launch}><LaunchView bind:this={launchCmp} {prefs} bind:shots={saved.shots} hidden={mode !== 'launch'} /></div>
+<div bind:this={views.launch}><LaunchView {phoneBeta} bind:this={launchCmp} {prefs} bind:shots={saved.shots} hidden={mode !== 'launch'} /></div>
 <div bind:this={views.predict}><Predict bind:this={predictCmp} {score} hidden={mode !== 'predict'} /></div>
 <div bind:this={views.target}><TargetView bind:this={targetCmp} score={tscore} prefs={tprefs} hidden={mode !== 'target'} /></div>

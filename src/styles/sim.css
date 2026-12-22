@@ -163,7 +163,8 @@ button.elab{font:600 11px/1.25 var(--f-mono);cursor:pointer;pointer-events:auto}
 @media (max-width:420px){ .qz .qo{grid-template-columns:1fr} }
 
 /* ===== Carbon's phone dock and drawer (sims/carbon/PhoneDrawer.svelte; the drawer itself is ui/drawer) ===== */
-.dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:var(--z-chrome);display:flex;gap:4px;padding:4px;border-radius:999px;
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim{--sim-dock-gap:8px}
+.dock{position:fixed;left:50%;bottom:calc(var(--sim-dock-gap,12px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:var(--z-chrome);display:flex;gap:4px;padding:4px;border-radius:999px;
   background:linear-gradient(155deg,var(--sheen),transparent 42%),color-mix(in srgb,var(--surf) 78%,transparent);-webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);
   border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--hl),0 18px 40px -12px var(--shadow),0 2px 8px rgba(0,0,0,.08);transition:transform .45s var(--spring),opacity .3s}
 .dock button{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;border:0;border-radius:999px;background:none;font:700 14.5px var(--f-body);color:var(--ink);cursor:pointer;white-space:nowrap;
@@ -174,6 +175,39 @@ button.elab{font:600 11px/1.25 var(--f-mono);cursor:pointer;pointer-events:auto}
 .dock button.nudge b{background:color-mix(in srgb,var(--accent-ink) 22%,transparent);color:var(--accent-ink)}
 @keyframes nudge{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}60%{box-shadow:0 0 0 9px transparent}}
 .sheet-open .dock{transform:translateX(-50%) translateY(140%);opacity:0}
+.sheet-bg{position:fixed;inset:0;z-index:calc(var(--z-chrome) + 10);background:rgba(10,12,20,.32);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:calc(var(--z-chrome) + 11);height:min(76svh,740px);display:flex;flex-direction:column;border-radius:var(--r-xl) var(--r-xl) 0 0;
+  background:linear-gradient(170deg,var(--sheen),transparent 30%),color-mix(in srgb,var(--surf) 90%,var(--bg));-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid var(--rim);border-bottom:0;box-shadow:0 -18px 50px -16px rgba(0,0,0,.35),inset 0 1px 0 var(--hl);
+  transform:translateY(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.85,.25,1),visibility 0s .45s;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.open{transform:translateY(var(--dy,0px));visibility:visible;transition:transform .45s cubic-bezier(.2,.85,.25,1),visibility 0s}
+.sheet.dragging{transition:none}
+.sheet.away{transition:transform .28s cubic-bezier(.4,0,.8,.4)}
+.sheet-grab{display:grid;place-items:center;height:24px;flex:none;touch-action:none;cursor:grab}
+.sheet-grab i{width:42px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 24%,transparent)}
+.sheet-head{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:0 12px 10px;flex:none;touch-action:none;border-bottom:1px solid var(--line)}
+.sheet-head .seg button{padding:7px 14px}
+.sheet-tip{font:600 10px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;flex:1;min-width:0}
+.sheet-body{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 0 18px}
+/* Beta's compact stop still shows scrollable inventory. Trim its scrollport to the visible panel. */
+.sheet.snap-sheet{--sheet-height:97dvh;--sheet-cut:0px;height:var(--sheet-height);box-sizing:border-box;
+  padding-bottom:calc(var(--sheet-cut) + env(safe-area-inset-bottom,0px))}
+.sheet.snap-sheet.open{transform:translateY(var(--sheet-cut))}
+.sheet.snap-sheet[data-snap="compact"]{--sheet-cut:calc(var(--sheet-height) - var(--sheet-compact-height,min(496px,62.08dvh)))}
+.sheet.snap-sheet.dragging{--sheet-cut:var(--dy)}
+/* Hide the mobile Beta drawer's scroll indicator without disabling touch scrolling. */
+.sheet.snap-sheet .sheet-body{scrollbar-width:none}
+.sheet.snap-sheet .sheet-body::-webkit-scrollbar{display:none}
+.sheet.snap-sheet button.sheet-grab{width:100%;height:36px;border:0;padding:0;background:transparent;color:var(--ink)}
+.sheet.snap-sheet .sheet-grab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.sheet.snap-sheet .sheet-grab:active{cursor:grabbing}
+/* Explicitly pointer-entered focus only; keyboard focus keeps every existing ring. */
+:is(.sheet.snap-sheet .sheet-grab,.app-deck-cap .app-deck-handle)[data-pointer-drawer-focus]:focus-visible{outline:none;box-shadow:none}
+:root[data-motion="reduced"] .sheet.snap-sheet{transition:none}
+@media (prefers-reduced-motion:reduce){.sheet.snap-sheet{transition:none}}
+html.sheet-open{overflow:hidden;scrollbar-gutter:auto}
+@media (max-width:380px){ .dock button{padding:0 12px;font-size:13.5px} .sheet-tip{display:none} }
 .cb-drawer-head{gap:8px}
 .cb-drawer-head .seg button{padding:7px 14px}
 .cb-drawer-tip{font:600 10px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;flex:1;min-width:0}

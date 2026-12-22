@@ -1,8 +1,12 @@
 <script lang="ts">
   /* Build: parts bin | the board with its tools | the inspector. Keyboard: Delete removes the selection, R rotates,
      Ctrl+Z / Ctrl+Shift+Z (or Ctrl+Y) undo and redo, Escape clears the selection. */
-  import { watchSurface } from '../../lib/surface';
+  import { onMount } from 'svelte';
   import Board, { type Flow } from './Board.svelte';
+  import BottomDrawer from '../../components/ui/drawer/SimulationDock.svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface, watchSurface } from '../../lib/surface';
+  import { drawerSnapMemory } from '../../lib/drawerSnapMemory';
   import Tray from './Tray.svelte';
   import Inspector from './Inspector.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -30,10 +34,55 @@
   const step = (d: number) => { const i = ZOOMS.findIndex((z) => z >= zoom - 1e-9); setZoom(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, (i < 0 ? 0 : i) + d))]); };
 
   let board = $state<ReturnType<typeof Board>>();
+  let workspace: HTMLElement;
+  let partsSheet = $state<ReturnType<typeof BottomDrawer>>();
+  let panelsOpen = $state(false), pane = $state<'parts' | 'inspector'>('parts');
+  let beta = $state(false), phone = $state(false), peekHeight = $state(360), inspectorHeight = $state(480);
+  const partsDrawer = $derived(beta && phone && !off);
+  const snapMemory = drawerSnapMemory<'parts' | 'inspector'>('circuit-build', () => 'compact');
+  const partsPanes = [
+    ['parts', 'Parts', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'],
+    ['inspector', 'Inspector', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5m-9.5-12v2.5m0 3h.01"/></svg>'],
+  ] as const;
+
+  function measureParts() {
+    // Portrait fits several cards with a useful view above. Keep a full row and
+    // a board peek in short landscape, with the entire board exposed for a hold.
+    const height = window.visualViewport?.height ?? window.innerHeight;
+    peekHeight = Math.round(height < 510 ? Math.min(202, height * .47) : Math.min(392, height * .47));
+    inspectorHeight = Math.round(height < 510 ? height * .60 : Math.min(504, height * .59));
+  }
+  $effect(() => { if (!partsDrawer) panelsOpen = false; });
+  $effect(() => {
+    if (partsDrawer && panelsOpen && pane === 'parts') workspace.querySelector('.stage')?.scrollTo(0, 0);
+  });
+  onMount(() => {
+    initLayout(); initSurface();
+    beta = getLayout() === 'next'; phone = getSurface().surface === 'phone';
+    const offLayout = onLayout((choice) => (beta = choice === 'next'));
+    const offSurface = onSurface(({ surface }) => (phone = surface === 'phone'));
+    measureParts();
+    window.addEventListener('resize', measureParts);
+    window.visualViewport?.addEventListener('resize', measureParts);
+    return () => {
+      offLayout(); offSurface();
+      window.removeEventListener('resize', measureParts);
+      window.visualViewport?.removeEventListener('resize', measureParts);
+    };
+  });
+
+  function addFromTray(k: Kind) {
+    ed.add(k); example = '';
+    if (partsDrawer) partsSheet?.close(true);
+  }
+
   const shortNames = $derived(sol.shorts.map((id) => ed.c.parts.find((p) => p.id === id)?.name).filter(Boolean));
   const selPart = $derived(ed.sel?.t === 'part' ? ed.c.parts.find((p) => p.id === ed.sel?.id) ?? null : null);
 
   function drop(k: Kind, x: number, y: number) {
+    // The svg can extend outside its clipped viewport when zoomed. Only a visible
+    // board hit is valid for a part from this drawer, not a toolbar or offboard tap.
+    if (partsDrawer && !document.elementFromPoint(x, y)?.closest('.board-box .board')) return false;
     const at = board?.gridAt(x, y);
     if (!at) return false;
     ed.add(k, at); example = '';
@@ -53,7 +102,7 @@
   }
 
   function key(e: KeyboardEvent) {
-    if (off) return;
+    if (off || (panelsOpen && pane === 'parts')) return;
     const t = e.target as HTMLElement;
     if (t.closest('input,select,textarea,[contenteditable]')) return;
     const mod = e.ctrlKey || e.metaKey;
@@ -62,21 +111,34 @@
     else if (mod || e.altKey) return;
     else if ((e.key === 'Delete' || e.key === 'Backspace') && ed.sel) { e.preventDefault(); ed.remove(); }
     else if (e.key.toLowerCase() === 'r' && ed.sel?.t === 'part') { e.preventDefault(); ed.rotate(); }
-    else if (e.key === 'Escape') ed.select(null);
-    else if (e.key === ' ' && clock) { e.preventDefault(); clock.playing = !clock.playing; }
+    else if (e.key === 'Escape' && !panelsOpen) ed.select(null);
+    else if (e.key === ' ' && clock && !(panelsOpen && t.closest('button'))) { e.preventDefault(); clock.playing = !clock.playing; }
   }
 </script>
 
 <!-- pressing anywhere on the board or inspector holds the clock until the press ends -->
 <svelte:window onkeydown={key} onpointerup={() => (holding = false)} onpointercancel={() => (holding = false)} onblur={() => (holding = false)} />
 
-<main class="layout build" class:timed={!!clock} hidden={off}>
+{#snippet trayContent(inDrawer: boolean)}
+  <div class="tray-scope">
+    <Seg label="Syllabus" options={[['core', 'Units 2 & 3'], ['adv', '+ Unit 4: capacitors', '+ Capacitors']]} value={prefs.adv ? 'adv' : 'core'} onchange={(v) => (prefs.adv = v === 'adv')} />
+  </div>
+  <Tray adv={prefs.adv} onadd={addFromTray} ondrop={drop} onexample={(ex) => {
+    loadExample(ex);
+    if (inDrawer) partsSheet?.close(true);
+  }} current={example}
+    onhold={inDrawer ? () => partsSheet?.hideForItemDrag() : undefined}
+    onfinish={inDrawer ? (placed) => partsSheet?.finishItemDrag(placed) : undefined} />
+{/snippet}
+
+<main class="layout build" class:timed={!!clock} hidden={off} bind:this={workspace}
+  data-circuit-drawer={partsDrawer ? '' : undefined}
+  data-circuit-parts-open={partsDrawer && panelsOpen && pane === 'parts' ? '' : undefined}>
   <section class="panel tray" aria-label="Parts bin">
-    <div class="ph"><h2>Parts</h2></div>
-    <div class="tray-scope">
-      <Seg label="Syllabus" options={[['core', 'Units 2 & 3'], ['adv', '+ Unit 4: capacitors', '+ Capacitors']]} value={prefs.adv ? 'adv' : 'core'} onchange={(v) => (prefs.adv = v === 'adv')} />
-    </div>
-    <Tray adv={prefs.adv} onadd={(k) => { ed.add(k); example = ''; }} ondrop={drop} onexample={loadExample} current={example} />
+    {#if !partsDrawer}
+      <div class="ph"><h2>Parts</h2></div>
+      {@render trayContent(false)}
+    {/if}
   </section>
 
   <section class="panel stage" aria-label="Circuit board">
@@ -89,8 +151,8 @@
             {:else}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>Play{/if}
           </button>
         {/if}
-        <button class="btn" type="button" disabled={!ed.canUndo} onclick={() => ed.undo()} title="Undo (Ctrl+Z)">Undo</button>
-        <button class="btn" type="button" disabled={!ed.canRedo} onclick={() => ed.redo()} title="Redo (Ctrl+Shift+Z)">Redo</button>
+        <button class="btn" type="button" disabled={!ed.canUndo} onclick={() => ed.undo()} title="Undo (Ctrl+Z)" aria-label="Undo" class:circuit-history-icon={partsDrawer}>{#if partsDrawer}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5-5 5 5 5M3 10h11a5 5 0 0 1 0 10h-2"/></svg>{:else}Undo{/if}</button>
+        <button class="btn" type="button" disabled={!ed.canRedo} onclick={() => ed.redo()} title="Redo (Ctrl+Shift+Z)" aria-label="Redo" class:circuit-history-icon={partsDrawer}>{#if partsDrawer}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 5 5-5 5M21 10H10a5 5 0 0 0 0 10h2"/></svg>{:else}Redo{/if}</button>
         <button class="btn" type="button" disabled={!ed.c.parts.length && !ed.c.wires.length} onclick={() => { ed.clear(); example = ''; }}>Clear</button>
       </div>
     </div>
@@ -147,12 +209,34 @@
     {/if}
   </section>
 
-  <section class="panel inspector" aria-label="Inspector">
-    <div class="ph"><h2>Inspector</h2></div>
-    {#if error}<p class="warn insp-err">{error}</p>{/if}
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div onpointerdown={(e) => { if (clock && (e.target as Element).closest('input,.seg,.fchip')) holding = true; }}>
-    <Inspector {ed} {sol} {clock} bind:pins={prefs.scopePins} onpin={() => (prefs.scope = true)} />
-    </div>
-  </section>
+  {#if !partsDrawer}
+    <section class="panel inspector" aria-label="Inspector">
+      <div class="ph"><h2>Inspector</h2></div>
+      {@render inspectorContent()}
+    </section>
+  {/if}
 </main>
+
+{#snippet inspectorContent()}
+  {#if error}<p class="warn insp-err">{error}</p>{/if}
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div onpointerdown={(e) => { if (clock && (e.target as Element).closest('input,.seg,.fchip')) holding = true; }}>
+    <Inspector {ed} {sol} {clock} bind:pins={prefs.scopePins} onpin={() => (prefs.scope = true)} />
+  </div>
+{/snippet}
+
+{#if partsDrawer}
+  <BottomDrawer bind:this={partsSheet} bind:open={panelsOpen} bind:pane snapPoints panes={partsPanes}
+    external={{ id: 'circuit-parts-sheet', title: pane === 'parts' ? 'Parts' : 'Inspector',
+      switcherLabel: 'Circuit panels', compactHeight: pane === 'parts' ? peekHeight : inspectorHeight,
+      keepMountedForPartDrag: true, showDock: true, persistentDock: true, preservePanes: true,
+      beforeOpen: measureParts, ...snapMemory }}>
+    {#snippet content(activePane)}
+      {#if activePane === 'parts'}
+        <div class="circuit-drawer-parts">{@render trayContent(true)}</div>
+      {:else}
+        <div class="circuit-drawer-inspector">{@render inspectorContent()}</div>
+      {/if}
+    {/snippet}
+  </BottomDrawer>
+{/if}

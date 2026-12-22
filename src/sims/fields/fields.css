@@ -31,3 +31,23 @@
 .flfig .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}
 .flfig .ft{font-size:10px;fill:var(--muted)}
 .flfig .ft.mid{text-anchor:middle}
+
+/* Keep the live stage fixed while the phone Beta sheet reveals existing controls. */
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .fields-mobile-stage[data-shared-sim-drawer] > .stage{
+  padding-bottom:24px;
+}
+.fields-mobile-stage[data-shared-sim-drawer] .playbar,
+.fields-mobile-stage[data-shared-sim-drawer] .stage-tools{
+  justify-content:center;
+}
+.fields-mobile-stage[data-shared-sim-drawer] .stage-tools{
+  flex:1 0 100%;margin-inline:0;
+}
+.fields-drawer-content,.fields-drawer-content>.side{
+  display:grid;gap:8px;min-width:0;
+}
+.fields-drawer-content>:is(.panel,.side){min-width:0}
+:root[data-lab-ui="flat"] body.sim :is(.fields-drawer-content,
+  .fields-mobile-stage[data-shared-sim-drawer]) :is(.chip.on,.fchip[aria-pressed="true"]) {
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+}

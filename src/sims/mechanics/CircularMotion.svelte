@@ -31,12 +31,14 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { deg2rad, fmt, fmtTrim, G, solveConicalPendulum, solveBankedTrack, solveVerticalCircle } from './physics';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: CirclePrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -146,7 +148,7 @@
   });
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" class:mc-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Circular motion visualiser">
     <div class="stage-head">
       <div class="label-chip">
@@ -282,7 +284,12 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="Circular motion controls">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="mechanics-circle" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:mc-drawer-controls={phoneBeta} aria-label="Circular motion controls">
     <div class="ph"><h2>Controls</h2></div>
     <div class="ctls">
       {#if prefs.mode === 'vertical'}
@@ -334,4 +341,4 @@
       { id: 'M3.4.4', label: 'Vertical circle' },
     ]} />
   </aside>
-</main>
+{/snippet}

@@ -1,6 +1,8 @@
 <script lang="ts">
   /* Beginner-friendly, searchable GeoGebra Functions & Commands Guide modal for Graph Lab.
      Offers quick-start tips, Edexcel syntax notes, and one-click Insert or Plot buttons. */
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import './guide-sheet.css';
   import SearchInput from '../../components/ui/SearchInput.svelte';
   import * as Dialog from '../../components/ui/dialog';
   import type { GraphMode } from './engine';
@@ -39,17 +41,17 @@
 </script>
 
 <Dialog.Root bind:open>
-  <Dialog.Content size="lg" class="gl-guide-modal" label="GeoGebra functions and commands guide">
+  <Dialog.Content size="lg" snapPoints={[0.92]} class="gl-guide-modal" label="GeoGebra functions and commands guide">
       <Dialog.Header eyebrow="Beginner guide · Edexcel IAL syntax" title="GeoGebra Functions & Commands" />
 
       <div class="gl-guide-bar">
         <SearchInput bind:value={q} size="sm" placeholder="Search integral, asymptote, polar, vector, normal…" label="Search GeoGebra functions" />
-        <div class="gl-guide-cats" role="group" aria-label="Filter functions by category">
+        <OptionStrip label="Filter functions by category" pickerClass="gl-guide-cats" edgeBackground="var(--panel)">
           <button type="button" class="fchip" aria-pressed={cat === 'all'} onclick={() => (cat = 'all')}>All ({GGB_FUNCTIONS.length})</button>
           {#each GGB_CATEGORIES as [id, label] (id)}
             <button type="button" class="fchip" aria-pressed={cat === id} onclick={() => (cat = id)}>{label}</button>
           {/each}
-        </div>
+        </OptionStrip>
       </div>
 
       <Dialog.Body>

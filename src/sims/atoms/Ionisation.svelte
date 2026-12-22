@@ -12,13 +12,15 @@
 </script>
 
 <script lang="ts">
+  import ShapesMobileDrawer from "./ShapesMobileDrawer.svelte";
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
   /* Ionisation Energy: 1st IE trends across Periods 1–3 (Be→B & N→O dips) and successive IE log plots (2.6–2.8, 2.15–2.18). */
   import Seg from '../../components/ui/Seg.svelte';
   import { FIRST_IE, SUCCESSIVE_IE, firstJump } from './ie';
   import { sup } from './orbitals';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: IePrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: IePrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   const cur = $derived(FIRST_IE.find((e) => e.z === prefs.selectedZ) ?? FIRST_IE[7]);
@@ -88,7 +90,7 @@
   const jx2 = $derived(xN(activeJump.after, activeSucc.values.length));
 </script>
 
-<main class="layout ab-ie" hidden={off}>
+<main class="layout ab-ie" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="Ionisation energy graph">
     <div class="stage-head">
       <div class="label-chip">
@@ -137,25 +139,25 @@
       </div>
 
       <div class="playbar">
-        <button type="button" class="chip" class:on={prefs.showRadius} onclick={() => (prefs.showRadius = !prefs.showRadius)}>Overlay covalent radius</button>
-        <button type="button" class="chip" class:on={prefs.selectedZ === 5} onclick={() => (prefs.selectedZ = 5)}>Be → B dip</button>
-        <button type="button" class="chip" class:on={prefs.selectedZ === 8} onclick={() => (prefs.selectedZ = 8)}>N → O dip</button>
-        <button type="button" class="chip" class:on={prefs.selectedZ === 13} onclick={() => (prefs.selectedZ = 13)}>Mg → Al dip</button>
-        <button type="button" class="chip" class:on={prefs.selectedZ === 16} onclick={() => (prefs.selectedZ = 16)}>P → S dip</button>
+        <button type="button" class="chip" class:on={prefs.showRadius} aria-pressed={prefs.showRadius} onclick={() => (prefs.showRadius = !prefs.showRadius)}>Overlay covalent radius</button>
+        <button type="button" class="chip" class:on={prefs.selectedZ === 5} aria-pressed={prefs.selectedZ === 5} onclick={() => (prefs.selectedZ = 5)}>Be → B dip</button>
+        <button type="button" class="chip" class:on={prefs.selectedZ === 8} aria-pressed={prefs.selectedZ === 8} onclick={() => (prefs.selectedZ = 8)}>N → O dip</button>
+        <button type="button" class="chip" class:on={prefs.selectedZ === 13} aria-pressed={prefs.selectedZ === 13} onclick={() => (prefs.selectedZ = 13)}>Mg → Al dip</button>
+        <button type="button" class="chip" class:on={prefs.selectedZ === 16} aria-pressed={prefs.selectedZ === 16} onclick={() => (prefs.selectedZ = 16)}>P → S dip</button>
       </div>
     {:else}
-      <div class="picker" role="group" aria-label="Choose an element for successive IEs">
-        <button type="button" class="chip" class:on={prefs.mystery} onclick={() => { prefs.mystery = !prefs.mystery; guess = null; }}>
+      <OptionStrip label="Choose an element for successive IEs">
+        <button type="button" class="chip" class:on={prefs.mystery} aria-pressed={prefs.mystery} onclick={() => { prefs.mystery = !prefs.mystery; guess = null; }}>
           {prefs.mystery ? 'Mystery mode: ON' : 'Mystery challenge'}
         </button>
         {#if !prefs.mystery}
           {#each SUCCESSIVE_IE as s (s.sym)}
-            <button type="button" class="chip" class:on={prefs.succSym === s.sym} onclick={() => (prefs.succSym = s.sym)}>{s.sym}</button>
+            <button type="button" class="chip" class:on={prefs.succSym === s.sym} aria-pressed={prefs.succSym === s.sym} onclick={() => (prefs.succSym = s.sym)}>{s.sym}</button>
           {/each}
         {:else}
           <button type="button" class="btn" onclick={newMystery}>New mystery element</button>
         {/if}
-      </div>
+      </OptionStrip>
 
       <div class="plotbox">
         <svg viewBox="0 0 640 310" class="ab-svg" role="img" aria-label="Log10 successive ionisation energies">
@@ -187,12 +189,12 @@
       {#if prefs.mystery}
         <div class="ab-mystery">
           <p class="note">Which group does this mystery element belong to?</p>
-          <div class="picker">
+          <OptionStrip label="Guess the group">
             {#each [1, 2, 3, 4, 5, 6, 7] as g (g)}
               <button type="button" class="chip" class:right={guess !== null && g === activeSucc.group}
                 class:wrong={guess === g && g !== activeSucc.group} onclick={() => (guess = g)}>Group {g}</button>
             {/each}
-          </div>
+          </OptionStrip>
           {#if guess !== null}
             <p class="note">
               <b>{guess === activeSucc.group ? 'Correct!' : `Not quite — it is Group ${activeSucc.group}.`}</b>
@@ -204,6 +206,20 @@
     {/if}
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sidePanels()}
+  {/if}
+</main>
+
+{#if phoneDrawer && !off}
+  <ShapesMobileDrawer scope="ie" title="Ionisation energy controls">
+    {#snippet controls()}
+      <div class="atoms-shapes-controls ab-ie">{@render sidePanels()}</div>
+    {/snippet}
+  </ShapesMobileDrawer>
+{/if}
+
+{#snippet sidePanels()}
   <aside class="side">
     <section class="panel" aria-label="Explanation">
       <div class="ph"><h2>{prefs.mode === 'first' ? `${cur.name} (${cur.sym})` : 'Reading successive IEs'}</h2></div>
@@ -242,4 +258,4 @@
       {/if}
     </section>
   </aside>
-</main>
+{/snippet}

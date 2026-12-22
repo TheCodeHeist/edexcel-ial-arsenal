@@ -13,6 +13,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   /* Annihilation and pair production (spec: ΔE = c²Δm for the creation and annihilation of matter and antimatter;
      antiparticles; MeV and MeV/c²). Annihilation: a particle meets its antiparticle and both become two photons, back
      to back. Pair production: a γ-ray near a nucleus becomes a particle and its antiparticle, if it has at least 2mc².
@@ -26,7 +28,7 @@
   import { MEV, MEVC2, C, sci, plain, short } from './data';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: MatterPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: MatterPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -89,7 +91,7 @@
   const ANN: Who[] = ['e', 'mu', 'p', 'n'], PAIRS: Who[] = ['e', 'mu', 'p'];
 </script>
 
-<main class="layout matter" hidden={off}>
+<main class="layout matter particles-mobile-stage" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="Annihilation and pair production">
     <div class="stage-head">
       <div class="label-chip"><small>{annih ? 'Matter + antimatter → energy' : 'Energy → matter + antimatter'}</small><span>{annih ? `${nA[0].toUpperCase() + nA.slice(1)}–${nB} annihilation` : `Pair production: ${sA} ${sB}`}</span></div>
@@ -97,11 +99,16 @@
         <Seg label="Process" options={[['annih', 'Annihilation', 'Annihilate'], ['pair', 'Pair production', 'Pair']]} bind:value={prefs.mode} onchange={() => (seq += 1)} />
       </div>
     </div>
-    <div class="picker" role="group" aria-label="Particle and antiparticle">
+    {#snippet pickerOptions1()}
       {#each annih ? ANN : PAIRS as w (w)}
         <button type="button" class="fchip" aria-pressed={who === w} onclick={() => { if (annih) prefs.who = w; else prefs.pwho = w as Exclude<Who, 'n'>; seq += 1; }}>{WHO_SYM[w][0]} {WHO_SYM[w][1]}<small class="mz">{short(2 * REST[w], 4)} MeV</small></button>
       {/each}
-    </div>
+    {/snippet}
+    {#if phoneDrawer && !off}
+      <OptionStrip label="Particle and antiparticle">{@render pickerOptions1()}</OptionStrip>
+    {:else}
+      <div class="picker" role="group" aria-label="Particle and antiparticle">{@render pickerOptions1()}</div>
+    {/if}
     <div class="spacebox">
       {#if seen}
         <View3D load={() => import('./matter3d').then((mod) => mod.MatterScene)} {look} {onscene}
@@ -133,6 +140,22 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sideControls()}
+    {@render results()}
+  {/if}
+</main>
+
+<SimControlsDrawer scope="particles-matter" active={phoneDrawer && !off} controls={drawerContent} />
+
+{#snippet drawerContent()}
+  <div class="particles-drawer-content matter">
+    {@render sideControls()}
+    {@render results()}
+  </div>
+{/snippet}
+
+{#snippet sideControls()}
   <aside class="side">
     <section class="panel" aria-label="Settings">
       <div class="ph"><h2>Settings</h2></div>
@@ -193,7 +216,9 @@
       </div>
     </section>
   </aside>
+{/snippet}
 
+{#snippet results()}
   <section class="panel full" aria-label="Energy before and after">
     <div class="ph"><h2>Energy before and after</h2></div>
     <div class="plotbox">
@@ -238,4 +263,4 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}

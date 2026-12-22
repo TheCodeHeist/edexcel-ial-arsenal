@@ -5,6 +5,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Rate equations (spec 11.1, 11.2, 11.4, 11.5). Choose the orders in A and B and the rate constant; the rate surface
      rate = k[A]^m[B]^n is drawn in 3D, a run slides down it, and the two graphs the spec asks you to read come from the
      same run: [A] against time with its successive half-lives marked, and rate against [A]. Below: the fingerprints of
@@ -17,7 +19,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: OrdersPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: OrdersPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -152,7 +154,7 @@
   }
 </script>
 
-<main class="layout kn-orders" hidden={off}>
+<main class="layout kn-orders" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Rate surface">
     <div class="stage-head">
       <div class="label-chip"><small>The rate surface</small><span>{eqn('A', 'B', prefs.m, prefs.n)}</span></div>
@@ -175,6 +177,13 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Rate equation">
       <div class="ph"><h2>Rate equation</h2></div>
@@ -200,7 +209,9 @@
       </dl>
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   <section class="panel full" aria-label="Graphs">
     <div class="ph"><h2>Reading the order from graphs (11.2, 11.5)</h2></div>
     <div class="cols2">
@@ -283,7 +294,7 @@
           <label class="ctl"><span class="ctl-l">k (a number) {#if checked}<b class:good={okK} class:bad={!okK}>{okK ? '✓' : '✗'}</b>{/if}</span>
             <input class="field" type="text" inputmode="decimal" placeholder="e.g. 2.5e-3" bind:value={gk} /></label>
           <div class="ctl"><span class="ctl-l">Units of k</span>
-            <div class="picker flat" role="group" aria-label="Units of k">{#each UNIT_CHOICES as u (u)}<button type="button" class="fchip" class:right={checked && u === kUnits(prob.sys.m + prob.sys.n)} class:wrong={checked && gu === u && !okU} aria-pressed={gu === u} onclick={() => (gu = u)}>{u}</button>{/each}</div></div>
+            <OptionStrip label="Units of k" pickerClass="flat">{#each UNIT_CHOICES as u (u)}<button type="button" class="fchip" class:right={checked && u === kUnits(prob.sys.m + prob.sys.n)} class:wrong={checked && gu === u && !okU} aria-pressed={gu === u} onclick={() => (gu = u)}>{u}</button>{/each}</OptionStrip></div>
           <label class="ctl"><span class="ctl-l">Initial rate in experiment 4 {#if checked}<b class:good={ok4} class:bad={!ok4}>{ok4 ? '✓' : '✗'}</b>{/if}</span>
             <input class="field" type="text" inputmode="decimal" placeholder="mol dm⁻³ s⁻¹" bind:value={g4} /></label>
           <div class="btns">
@@ -353,4 +364,6 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-orders" {controls} {learn} />

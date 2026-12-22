@@ -19,6 +19,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   /* Accelerators: an electron gun with a fine-beam tube, a linac, a cyclotron and the LHC, each in 3D with live
      readings, the working an exam answer needs (Newtonian, as the course does it) and the key facts. Where Newtonian
      mechanics gives the wrong speed (more than 1% out) the tab says so and shows the true value. */
@@ -33,7 +35,7 @@
   import { E, C, H, sci, plain, eV, short } from './data';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: AccelPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: AccelPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -123,16 +125,21 @@
   const qName = $derived(cb.q === 2 * E ? '2e = 3.20 × 10⁻¹⁹ C' : '1.60 × 10⁻¹⁹ C');
 </script>
 
-<main class="layout accel" hidden={off}>
+<main class="layout accel particles-mobile-stage" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="The accelerator">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.kind === 'sync' ? 'Circular collider' : prefs.kind === 'cyclo' ? 'Circular accelerator' : prefs.kind === 'linac' ? 'Straight-line accelerator' : 'Electron source'}</small><span>{NAME[prefs.kind]}</span></div>
     </div>
-    <div class="picker" role="group" aria-label="Machine">
+    {#snippet pickerOptions1()}
       {#each MACHINES as [k, long, sh] (k)}
         <button type="button" class="fchip" aria-pressed={prefs.kind === k} onclick={() => (prefs.kind = k)} title={long}>{sh === 'LHC' ? 'Synchrotron (LHC)' : long}</button>
       {/each}
-    </div>
+    {/snippet}
+    {#if phoneDrawer && !off}
+      <OptionStrip label="Machine">{@render pickerOptions1()}</OptionStrip>
+    {:else}
+      <div class="picker" role="group" aria-label="Machine">{@render pickerOptions1()}</div>
+    {/if}
     <div class="spacebox">
       {#if seen}
         <View3D load={() => import('./accel3d').then((m) => m.AccelScene)} {look} {onscene} label="3D view of the accelerator. Drag to turn it.">
@@ -175,6 +182,22 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sideControls()}
+    {@render results()}
+  {/if}
+</main>
+
+<SimControlsDrawer scope="particles-accel" active={phoneDrawer && !off} controls={drawerContent} />
+
+{#snippet drawerContent()}
+  <div class="particles-drawer-content accel">
+    {@render sideControls()}
+    {@render results()}
+  </div>
+{/snippet}
+
+{#snippet sideControls()}
   <aside class="side">
     <section class="panel" aria-label="Settings">
       <div class="ph"><h2>Settings</h2></div>
@@ -253,7 +276,9 @@
       </dl>
     </section>
   </aside>
+{/snippet}
 
+{#snippet results()}
   <section class="panel explain full" aria-label="How it works">
     {#key prefs.kind}
       <div class="ex-body swap">
@@ -397,4 +422,4 @@
       </div>
     </section>
   {/if}
-</main>
+{/snippet}

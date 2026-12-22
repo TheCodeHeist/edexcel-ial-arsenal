@@ -46,7 +46,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
   (`explorerDock.ts`), with the same rule before first paint in `explorerBoot.ts`.
 - **The labs have one version, with two looks.** `boot-sim.js` sets `data-lab-ui="flat"` for students on the new
   design and `flat-lab.css` swaps glass for flat cards; layout and behaviour are the same in both. It isn't
-  `data-ui="flat"`, which also turns on docking and other things made for the redesigned pages' bar.
+  `data-ui="flat"`, which also turns on docking and other things made for the redesigned pages' bar. Carbon Alchemy's
+  Beta phone drawer is an opt-in interaction pilot on that same shared route, not a separate version of the lab.
+  Kinetics also opts in for its nine interactive modes: Controls and Learn use d-Block’s shared persistent drawer on
+  New Beta phones. The stage stays mounted and undimmed; the Collision experiment selector stays with its centered stage controls below the viewer. Practice, Classic and larger-screen layouts keep their existing content and controls.
 - **The redesign must never be heavier than Classic** (owner, 2026-12-16), judged on a computer with no graphics card and
   a slow processor. So on its pages and in the labs' flat look: nothing moves on its own in the background, nothing
   blurs what's behind it, `:has()` stays off big containers, and scripts don't measure the page while it loads (use an

@@ -13,6 +13,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Collisions: collision theory (spec 9.1, 9.2), the Maxwell–Boltzmann distribution and temperature (9.4), and a
      catalyst on the same curve (9.8). A real box of colliding particles: change the temperature, the concentration,
      the pressure or the surface area, or add a catalyst, and count the collisions and the successful ones. */
@@ -25,7 +27,7 @@
   import { plain } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: CollidePrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: CollidePrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -66,14 +68,14 @@
   export function getLive() { return { ...live, playing }; }
 </script>
 
-<main class="layout kn-collide" hidden={off}>
+<main class="layout kn-collide" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The particle box">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.mode === 'gas' ? 'Two gases' : 'A solid in acid'}</small>
         <span>{prefs.mode === 'gas' ? 'A + B → products' : prefs.lump ? 'One lump of the solid' : 'The same solid as a powder'}</span></div>
-      <div class="stage-tools">
-        <Seg label="Experiment" options={[['gas', 'Gases: T, concentration, pressure', 'Gases'], ['solid', 'Solid: surface area', 'Solid']]} bind:value={prefs.mode} />
-      </div>
+      {#if !phoneDrawer || off}
+        <div class="stage-tools">{@render experiment()}</div>
+      {/if}
     </div>
     <div class="spacebox">
       {#if seen}
@@ -90,14 +92,24 @@
         <div class="space"></div>
       {/if}
     </div>
-    <div class="playbar">
+    <div class="playbar" class:kn-experiment-row={phoneDrawer && !off}>
       <button class="btn primary big playbtn" type="button" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
       <button class="btn" type="button" onclick={() => seq++}>Start again</button>
+      {#if phoneDrawer && !off}
+        <div class="kn-experiment-switch">{@render experiment()}</div>
+      {/if}
       <label class="ctl scrub"><span class="ctl-l">Temperature <b>{prefs.T} K ({prefs.T - 273} °C)</b></span>
         <input class="slider" type="range" min="200" max="700" step="10" bind:value={prefs.T} /></label>
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Conditions">
       <div class="ph"><h2>Conditions</h2></div>
@@ -114,10 +126,10 @@
             <input class="slider" type="range" min="40" max="240" step="20" bind:value={prefs.n} /></label>
         {/if}
         <div class="ctl"><span class="ctl-l">Catalyst</span>
-          <div class="picker flat" role="group" aria-label="Catalyst">
+          <OptionStrip label="Catalyst" pickerClass="flat">
             <button type="button" class="fchip" aria-pressed={!prefs.cat} onclick={() => (prefs.cat = false)}>None · Ea {EA}</button>
             <button type="button" class="fchip t-acidbase" aria-pressed={prefs.cat} onclick={() => (prefs.cat = true)}>Added · Ea {EA_CAT}</button>
-          </div>
+          </OptionStrip>
         </div>
       </div>
       <dl class="reads pad nocase">
@@ -136,24 +148,26 @@
       <p class="why pad2">Faster pairs meet more often, so the share of collisions that succeed is a little higher than the share of molecules beyond Ea.</p>
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   <section class="panel full" aria-label="Maxwell–Boltzmann distribution">
     <div class="ph"><h2>The Maxwell–Boltzmann distribution</h2></div>
-    <div class="cols2">
+    <div class="cols2 collision-learn-stack collision-mb-layout">
       <div class="plotbox">
         <CollideMB T={prefs.T} {T2} {eas} hist={prefs.hist ? energies : null} mag={prefs.mag}
           label="Maxwell–Boltzmann distribution of molecular energies at {prefs.T} K with the activation energy marked" />
         <div class="picker flat mbctl" role="group" aria-label="What to show">
-          <button type="button" class="fchip" aria-pressed={prefs.T2 !== 0} onclick={() => (prefs.T2 = prefs.T2 ? 0 : Math.min(700, prefs.T + 100) === prefs.T ? prefs.T - 100 : Math.min(700, prefs.T + 100))}>Compare a 2nd temperature</button>
-          <button type="button" class="fchip" aria-pressed={prefs.hist} onclick={() => (prefs.hist = !prefs.hist)}>Particles in the box</button>
-          <button type="button" class="fchip" aria-pressed={prefs.mag} onclick={() => (prefs.mag = !prefs.mag)}>Tail × 10</button>
+          <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.T2 !== 0} onclick={() => (prefs.T2 = prefs.T2 ? 0 : Math.min(700, prefs.T + 100) === prefs.T ? prefs.T - 100 : Math.min(700, prefs.T + 100))}>Compare a 2nd temperature</button>
+          <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.hist} onclick={() => (prefs.hist = !prefs.hist)}>Particles in the box</button>
+          <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.mag} onclick={() => (prefs.mag = !prefs.mag)}>Tail × 10</button>
         </div>
         {#if prefs.T2}
           <label class="ctl t2ctl"><span class="ctl-l">Second temperature <b>{prefs.T2} K</b></span>
             <input class="slider" type="range" min="200" max="700" step="10" bind:value={prefs.T2} /></label>
         {/if}
       </div>
-      <div>
+      <div class="collision-mb-summary">
         <dl class="reads pad0 nocase">
           <div><dt>Most probable energy, ½RT</dt><dd>{plain(peakE(prefs.T), 3)} kJ mol⁻¹</dd></div>
           <div><dt>Fraction with E ≥ Ea</dt><dd>{plain(above * 100, 3)}%</dd></div>
@@ -203,7 +217,7 @@
   <section class="panel full explain" aria-label="Key facts">
     <div class="ex-body">
       <h3>Collision theory <small>spec 9.1, 9.2, 9.4, 9.8</small></h3>
-      <div class="cols2 bare">
+      <div class="cols2 bare collision-learn-stack">
         <p>For particles to react they must collide, in the right orientation, with at least a minimum energy: the activation energy, Ea, the energy needed to start breaking bonds. Most collisions don’t have enough energy, so the particles just bounce apart. The rate depends on how often successful collisions happen: either more collisions per second, or a larger share of them with E ≥ Ea.</p>
         <div class="facts"><b>Exam phrases</b><ul>
           <li>Concentration, pressure, surface area: “more frequent collisions” (not “more collisions”).</li>
@@ -214,4 +228,11 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-collide" {controls} {learn} />
+
+
+{#snippet experiment()}
+  <Seg label="Experiment" options={[['gas', 'Gases: T, concentration, pressure', 'Gases'], ['solid', 'Solid: surface area', 'Solid']]} bind:value={prefs.mode} />
+{/snippet}

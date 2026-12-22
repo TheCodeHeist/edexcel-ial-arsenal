@@ -1,4 +1,6 @@
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
   /* Graph Lab: Edexcel IAL Mathematics 2D & 3D graphing calculator powered by GeoGebra through GraphEngine,
      with inline sliders, P1–FP3 presets, lazy exact feature inspection, exact equation testing, live KaTeX preview,
      and Kernel AI tools. Hash routes: #2d, #3d. */
@@ -116,6 +118,8 @@
   let activeMount: Promise<void> | null = null;
   let analysisTimer: number | null = null;
   let resizeTimer: number | null = null;
+  let perspectiveTimer: number | null = null;
+  let lastPhoneOrientation: boolean | null = null;
   let sliderRaf: number | null = null;
   let pendingSlider: { lbl: string; val: number } | null = null;
 
@@ -197,6 +201,8 @@
   async function mountMode(target: GraphMode): Promise<void> {
     if (!stageEl) return;
     const seq = ++mountSeq;
+    lastPhoneOrientation = target === '3d' ? window.innerWidth > window.innerHeight : null;
+    if (perspectiveTimer !== null) { window.clearTimeout(perspectiveTimer); perspectiveTimer = null; }
     mode = target;
     currentWindow = { ...(target === '3d' ? store3d : store2d).window };
     engineStatus = 'loading';
@@ -219,6 +225,14 @@
         if (seq !== mountSeq) return;
         engineStatus = 'ready';
         await syncExpressions();
+        // GeoGebra's mobile 3D app can reserve its algebra panel on initial
+        // mount despite the requested perspective. Reapply the user's existing
+        // native-tools setting once the real engine and expressions are ready.
+        if (seq === mountSeq && target === '3d'
+          && document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) {
+          engine.setNativeTools(showNativeTools);
+          checkMobilePerspective(seq);
+        }
       } catch (e) {
         if (seq !== mountSeq) return;
         engineStatus = 'error';
@@ -228,6 +242,37 @@
 
     activeMount = run;
     await run;
+  }
+
+  // GeoGebra may asynchronously restore its algebra panel after a viewport
+  // change. Inspect the real plot once the engine has settled, and reapply
+  // the hidden-tools perspective only if the plot is actually compressed.
+  function checkMobilePerspective(seq: number) {
+    if (perspectiveTimer !== null) window.clearTimeout(perspectiveTimer);
+    perspectiveTimer = null;
+    if (mode !== '3d' || showNativeTools || !engine.ready
+      || !document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) return;
+    perspectiveTimer = window.setTimeout(() => {
+      perspectiveTimer = null;
+      if (seq !== mountSeq || mode !== '3d' || showNativeTools || !engine.ready || !stageEl
+        || !document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) return;
+      const height = stageEl.clientHeight;
+      const plotHeight = Math.max(0, ...Array.from(stageEl.querySelectorAll<HTMLCanvasElement>('.EuclidianPanel canvas'),
+        (canvas) => canvas.getBoundingClientRect().height));
+      if (height < 300 || plotHeight <= 0) return;
+      const landscape = window.innerWidth > window.innerHeight;
+      const rotated = lastPhoneOrientation !== null && lastPhoneOrientation !== landscape;
+      lastPhoneOrientation = landscape;
+      if (plotHeight < height * .9) {
+        // A live GeoGebra applet can ignore its own perspective API after a
+        // rotation. Restore the existing model via the normal mount path once
+        // per orientation transition rather than letting the graph stay cropped.
+        if (rotated) {
+          store3d.window = { ...engine.getWindow() };
+          void mountMode('3d');
+        } else engine.setNativeTools(false);
+      }
+    }, 500);
   }
 
   async function ensureReady(): Promise<void> {
@@ -509,9 +554,16 @@
     await syncExpressions();
   }
 
+  let graphWorkspace: ReturnType<typeof SimDrawerWorkspace>;
+  function openFunctionsGuide() {
+    graphWorkspace?.dismissControls();
+    guideOpen = true;
+  }
+
   function insertFromGuide(cmd: string) {
     sideTab = 'equations';
     newCmd = cmd;
+    graphWorkspace?.showControls();
     tick().then(() => {
       if (!addInputEl) return;
       addInputEl.focus();
@@ -796,6 +848,7 @@
         resizeTimer = window.setTimeout(() => {
           resizeTimer = null;
           engine.resize(r.width, r.height);
+          checkMobilePerspective(mountSeq);
         }, 160);
       });
       ro.observe(stageEl);
@@ -808,6 +861,7 @@
       removeEventListener('hashchange', fromHash);
       if (analysisTimer !== null) window.clearTimeout(analysisTimer);
       if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      if (perspectiveTimer !== null) window.clearTimeout(perspectiveTimer);
       if (sliderRaf !== null) cancelAnimationFrame(sliderRaf);
       ro?.disconnect();
       offEngine();
@@ -829,19 +883,20 @@
   eyebrow="Edexcel IAL Mathematics · P1–P4 & FP1–FP3 · 2D & 3D graphing with Kernel AI"
   back={{ href: '/maths/', label: 'Arsenal' }}
   tabs={TABS}
+  smoothMobileModes
   value={mode}
   onselect={(m) => setMode(m)}
 />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
 
-<div class="layout gl-two">
+{#snippet workspaceStage()}
   <section class="panel stage" aria-label="Graph canvas">
     <div class="stage-head">
       <div class="label-chip">
         {activePresetTitle}
         <small>{mode === '3d' ? '3D space' : 'Cartesian 2D'}</small>
       </div>
-      <div class="stage-tools">
+      <OptionStrip label="Graph canvas tools" pickerClass="stage-tools">
         <button type="button" class="btn sm primary" title="Plot a graph from a photo using Kernel AI" onclick={() => photoInputEl?.click()}>{@render twinkle()}Plot from photo</button>
         <input bind:this={photoInputEl} type="file" accept="image/*" hidden onchange={onPickPhoto} />
         <span class="gl-askpair"><button type="button" class="btn sm" title="Explain this graph using Kernel AI" onclick={askKernelExplain}>{@render twinkle()}Explain</button><AskElsewhere sm prompt={async () => askPrompt({ ask: 'Explain the curves, roots, turning points, asymptotes or intersections plotted here, for Edexcel IAL Maths.', page: { name: 'Graph Lab', state: await graphText() } })} /></span>
@@ -850,7 +905,7 @@
         <button type="button" class="btn sm" onclick={resetView}>Reset view</button>
         <button type="button" class="btn sm" onclick={exportPng}>PNG</button>
         <button type="button" class="btn sm" onclick={clearCanvas}>Clear</button>
-      </div>
+      </OptionStrip>
     </div>
 
     <div class="gl-stage-wrap">
@@ -892,13 +947,15 @@
       <span class="gl-attrib">Powered by <a href="https://www.geogebra.org" target="_blank" rel="noopener noreferrer">GeoGebra</a></span>
     </div>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="panel side" aria-label="Graph controls">
     <div class="ph">
       <h2>Graph Controls</h2>
       <div class="gl-ph-right">
         <span class="score">{mode.toUpperCase()} · {visibleCount} item{visibleCount === 1 ? '' : 's'}</span>
-        <button type="button" class="btn sm" onclick={() => (guideOpen = true)}>Functions</button>
+        <button type="button" class="btn sm" onclick={openFunctionsGuide}>Functions</button>
       </div>
     </div>
 
@@ -927,12 +984,12 @@
           </div>
         {/if}
 
-        <div class="gl-syms" aria-label="Quick math symbols">
+        <OptionStrip label="Quick math symbols" pickerClass="gl-syms" edgeBackground="var(--panel)">
           {#each SYMBOLS as sym (sym)}
             <button type="button" class="gl-sym" onclick={() => insertSymbol(sym)}>{sym}</button>
           {/each}
-          <button type="button" class="gl-sym more" onclick={() => (guideOpen = true)}>All functions…</button>
-        </div>
+          <button type="button" class="gl-sym more" onclick={openFunctionsGuide}>All functions…</button>
+        </OptionStrip>
 
         {#if activeStore().items.length}
           <ul class="gl-exprs">
@@ -1024,12 +1081,12 @@
 
     {:else if sideTab === 'presets'}
       <div class="gl-body">
-        <div class="gl-ufilter" role="group" aria-label="Filter presets by unit">
+        <OptionStrip label="Filter presets by unit" pickerClass="gl-ufilter" edgeBackground="var(--panel)">
           <button type="button" class="fchip" aria-pressed={unitFilter === 'all'} onclick={() => (unitFilter = 'all')}>All</button>
           {#each GRAPH_UNITS as u (u)}
             <button type="button" class="fchip" aria-pressed={unitFilter === u} onclick={() => (unitFilter = u)}>{u}</button>
           {/each}
-        </div>
+        </OptionStrip>
 
         <div class="gl-presets">
           {#each filteredPresets as p (p.id)}
@@ -1205,6 +1262,10 @@
       </div>
     {/if}
   </aside>
-</div>
+{/snippet}
+
+<SimDrawerWorkspace tag="div" layout="layout gl-two" controls={workspaceControls} controlsLabel="Equations" keyboardAware memoryScope="graph-equations" bind:this={graphWorkspace}>
+  {@render workspaceStage()}
+</SimDrawerWorkspace>
 
 <FunctionsGuide bind:open={guideOpen} oninsert={insertFromGuide} onplot={plotFromGuide} />

@@ -11,3 +11,18 @@
 @import './practice.css';
 
 /* Eight tabs: header layout is shared in controls.css and tab-sizing rules are in particles.css. */
+
+/* Leave result panels in flow above the floating Controls launcher. */
+:root[data-surface="phone"][data-lab-ui="flat"] .layout[data-inline-sim-drawer]{
+  grid-template-columns:minmax(0,1fr);
+  padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout[data-inline-sim-drawer] > .stage :is(.stage-tools,.playbar){
+  justify-content:center;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout[data-inline-sim-drawer] > .stage .stage-head{
+  flex-wrap:wrap;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout[data-inline-sim-drawer] > .stage .stage-tools{
+  width:100%;
+}

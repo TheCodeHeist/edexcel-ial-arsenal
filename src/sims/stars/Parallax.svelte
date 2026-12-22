@@ -7,12 +7,13 @@
      the view from above (angles hugely exaggerated); right, what the telescope sees in January and July. The
      parallax angle p is the angle the radius of the Earth's orbit (1 AU) makes at the star, so d = 1 AU / tan p,
      or, in parsecs, d = 1/p with p in arcseconds. */
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import { onDestroy } from 'svelte';
   import { STARS, starById, short, sci, plain, AU, PC, LY, bbCss } from './data';
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false }: { prefs: PxPrefs; hidden?: boolean } = $props();
+  let { prefs, hidden: off = false, mobileBetaPhone = false }: { prefs: PxPrefs; hidden?: boolean; mobileBetaPhone?: boolean } = $props();
 
   const near = STARS.filter((s) => s.d > 0).sort((a, b) => a.d - b.d);
   const custom = $derived(prefs.star === 'custom');
@@ -66,6 +67,23 @@
   const limit = $derived(p < 1e-5 ? 'too small even for Gaia' : p < 0.01 ? 'needs a space telescope such as Gaia' : 'measurable from the ground');
 </script>
 
+{#snippet controls()}
+  <section class="panel ctlpanel" aria-label="The star">
+    <div class="ph"><h2>The star</h2></div>
+    <div class="ctls">
+      <label class="ctl"><span class="ctl-l">Star</span>
+        <select class="sel" bind:value={prefs.star}>
+          {#each near as s (s.id)}<option value={s.id}>{s.name} · {short(s.d)} pc</option>{/each}
+          <option value="custom">Choose a distance…</option>
+        </select></label>
+      {#if custom}
+        <label class="ctl"><span class="ctl-l">Distance <b>{short(prefs.d)} pc</b></span>
+          <input class="slider" type="range" min="0" max="4" step="0.01" value={Math.log10(prefs.d)} oninput={(e) => (prefs.d = Number((10 ** +e.currentTarget.value).toPrecision(2)))} /></label>
+      {/if}
+    </div>
+  </section>
+{/snippet}
+
 <div class="dgrid px" hidden={off}>
   <section class="panel stage" aria-label="Parallax">
     <div class="stage-head">
@@ -111,20 +129,7 @@
   </section>
 
   <aside class="side">
-    <section class="panel ctlpanel" aria-label="The star">
-      <div class="ph"><h2>The star</h2></div>
-      <div class="ctls">
-        <label class="ctl"><span class="ctl-l">Star</span>
-          <select class="sel" bind:value={prefs.star}>
-            {#each near as s (s.id)}<option value={s.id}>{s.name} · {short(s.d)} pc</option>{/each}
-            <option value="custom">Choose a distance…</option>
-          </select></label>
-        {#if custom}
-          <label class="ctl"><span class="ctl-l">Distance <b>{short(prefs.d)} pc</b></span>
-            <input class="slider" type="range" min="0" max="4" step="0.01" value={Math.log10(prefs.d)} oninput={(e) => (prefs.d = Number((10 ** +e.currentTarget.value).toPrecision(2)))} /></label>
-        {/if}
-      </div>
-    </section>
+    {#if !mobileBetaPhone}{@render controls()}{/if}
 
     <section class="panel tele" aria-label="Telescope view">
       <div class="ph"><h2>Through the telescope</h2></div>
@@ -157,3 +162,5 @@
     </section>
   </aside>
 </div>
+
+<SimControlsDrawer scope="stars-parallax" {controls} active={mobileBetaPhone && !off} />

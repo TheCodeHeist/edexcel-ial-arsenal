@@ -12,6 +12,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Measuring rates (spec 9.3, 11.3, 11.4ii and the Topic 9A practicals). Five reactions on a 3D bench, each followed
      by a method that suits it: a gas syringe, mass loss on a balance, the disappearing cross or a colorimeter. The
      graph grows as the reaction runs; a ruler laid along the curve gives the rate at any moment as a gradient (the
@@ -26,7 +28,7 @@
   import { frameReady } from '../../lib/perf';
   import { untrack } from 'svelte';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: MeasurePrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: MeasurePrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -213,7 +215,7 @@
   }
 </script>
 
-<main class="layout kn-measure" hidden={off}>
+<main class="layout kn-measure" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The bench">
     <div class="stage-head">
       <div class="label-chip"><small>{METHOD_NAME[setup.method]}</small><span>{rxi.name}</span></div>
@@ -237,13 +239,20 @@
       <button class="btn" type="button" onclick={reset} disabled={t === 0}>Reset</button>
       <button class="btn" type="button" onclick={finish} disabled={t >= run.tEnd}>Skip to end</button>
       <div class="ctl spd"><span class="ctl-l">Clock</span>
-        <div class="picker flat" role="group" aria-label="Clock speed">
+        <OptionStrip label="Clock speed" pickerClass="flat">
           {#each SPEEDS as s (s)}<button type="button" class="fchip" aria-pressed={prefs.speed === s} onclick={() => (prefs.speed = s)}>×{s}</button>{/each}
-        </div>
+        </OptionStrip>
       </div>
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Reaction">
       <div class="ph"><h2>Reaction</h2></div>
@@ -303,7 +312,9 @@
       </dl>
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   {#if !isCross}
     <section class="panel full" aria-label="Graph and tangent">
       <div class="ph"><h2>{run.yLabel} against time: the rate is the gradient</h2></div>
@@ -399,11 +410,11 @@
       <div class="tq">
         <p class="gh">Which technique for this reaction?</p>
         <p class="eqn big">{tq.rx}</p>
-        <div class="picker flat" role="group" aria-label="Technique">
+        <OptionStrip label="Technique" pickerClass="flat">
           {#each TECHS as tc (tc.id)}
             <button type="button" class="fchip" class:right={chose !== null && tq.best.includes(tc.id)} class:wrong={chose === tc.id && !tq.best.includes(tc.id)} aria-pressed={chose === tc.id} onclick={() => (chose = tc.id)}>{tc.name.split(' (')[0]}</button>
           {/each}
-        </div>
+        </OptionStrip>
         {#if chose}
           <p class="verdict" class:ok={tq.best.includes(chose)}>{tq.best.includes(chose) ? 'Good choice.' : 'Not the best here.'}</p>
           <p class="why">{tq.why}</p>
@@ -432,4 +443,6 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-measure" {controls} {learn} />

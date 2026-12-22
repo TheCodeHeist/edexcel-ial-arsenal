@@ -6,13 +6,14 @@
 <script lang="ts">
   /* D1.4 critical path analysis: forward and backward passes on an activity-on-arc network, floats, the critical
      path, the precedence table, a cascade (Gantt) chart with "must be happening at time t", and a workers bound. */
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import StepBar from './StepBar.svelte';
   import { PROJECTS, times, activityTable, criticalPaths, precedence, workersLowerBound, mustHappen, passSteps, type Project } from './cpa';
   import { sum } from './util';
 
-  let { prefs, hidden = false, stats = $bindable([]), onscore, customProject = null }: {
-    prefs: CpaPrefs; hidden?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void; customProject?: Project | null;
+  let { prefs, hidden = false, mobileBetaPhone = false, stats = $bindable([]), onscore, customProject = null }: {
+    prefs: CpaPrefs; hidden?: boolean; mobileBetaPhone?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void; customProject?: Project | null;
   } = $props();
 
   let i = $state(0);
@@ -49,7 +50,18 @@
   export function getProject() { return { p, T: t.T }; }
 </script>
 
-<main class="layout dec-two" {hidden}>
+{#snippet controls()}
+  <div class="ph"><h2>Project</h2></div>
+  <div class="ctls">
+    <select class="inp" bind:value={prefs.project}>
+      {#each PROJECTS as pr, k (k)}<option value={k}>{pr.name}</option>{/each}
+      {#if customProject}<option value={-1}>{customProject.name}</option>{/if}
+    </select>
+    <p class="why">{p.story}</p>
+  </div>
+{/snippet}
+
+<main class="layout dec-two" {hidden} data-inline-sim-workspace={mobileBetaPhone ? "" : undefined}>
   <section class="panel stage">
     <div class="stage-head">
       <Seg label="View" options={[['network', 'Network'], ['gantt', 'Cascade chart', 'Gantt'], ['table', 'Tables']]} bind:value={prefs.view} />
@@ -113,14 +125,7 @@
   </section>
 
   <aside class="panel side">
-    <div class="ph"><h2>Project</h2></div>
-    <div class="ctls">
-      <select class="inp" bind:value={prefs.project}>
-        {#each PROJECTS as pr, k (k)}<option value={k}>{pr.name}</option>{/each}
-        {#if customProject}<option value={-1}>{customProject.name}</option>{/if}
-      </select>
-      <p class="why">{p.story}</p>
-    </div>
+    {#if !mobileBetaPhone}{@render controls()}{/if}
     <div class="ph"><h2>Results</h2></div>
     <dl class="reads pad">
       <div><dt>Minimum completion</dt><dd>{done || prefs.view !== 'network' ? t.T : '?'}</dd></div>
@@ -132,3 +137,9 @@
     <p class="why pad">Forward pass: early time = the <b>largest</b> of (early time + duration) over arcs coming in. Backward pass: late time = the <b>smallest</b> of (late time − duration) over arcs going out. Total float = latest finish − duration − earliest start; critical activities have zero float.</p>
   </aside>
 </main>
+
+{#snippet drawerControls()}
+  <div class="decision-drawer-content">{@render controls()}</div>
+{/snippet}
+
+<SimControlsDrawer scope="decision-critical" controls={drawerControls} active={mobileBetaPhone && !hidden} />

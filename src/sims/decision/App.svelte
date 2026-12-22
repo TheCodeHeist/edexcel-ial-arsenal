@@ -4,6 +4,8 @@
      #sort #bins #trees #dijkstra #routes #cpa #lp #practice. */
   import { onMount, tick } from 'svelte';
   import { persisted } from '../../lib/persist.svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { glint, fadeIn } from '../../lib/motion';
   import { RM } from '../../lib/util';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -47,6 +49,9 @@
     if (ok) { score.right++; score.streak++; score.best = Math.max(score.best, score.streak); } else score.streak = 0;
   }
 
+  const isMobileBetaPhone = () => getLayout() === 'next' && getSurface().surface === 'phone';
+  let mobileBetaPhone = $state(isMobileBetaPhone());
+  const dismissDrawer = () => window.dispatchEvent(new Event('arsenal-sim-dismiss-drawer'));
   let mode = $state<Mode>('sort');
   const views: Record<Mode, HTMLElement | undefined> = $state({ sort: undefined, bins: undefined, trees: undefined, dijkstra: undefined, routes: undefined, cpa: undefined, lp: undefined, practice: undefined });
   let sortRef = $state<Sorting>(), binRef = $state<Bins>(), treeRef = $state<Trees>();
@@ -535,22 +540,27 @@
   ]);
 
   onMount(() => {
+    initLayout();
+    initSurface();
+    const updateSurface = () => { mobileBetaPhone = isMobileBetaPhone(); };
+    updateSurface();
+    const offLayout = onLayout(updateSurface), offSurface = onSurface(updateSurface);
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { offLayout(); offSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
 <SimHeader title="Decision Lab" eyebrow="Edexcel IAL Mathematics · D1 (WDM11) · Algorithms, networks, critical paths and LP"
-  back={{ href: '/maths/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/maths/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} smoothMobileModes beforeMobileModeOpen={dismissDrawer} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.sort}><Sorting bind:this={sortRef} prefs={sortP} hidden={mode !== 'sort'} bind:stats={stats.sort} {onscore} /></div>
-<div bind:this={views.bins}><Bins bind:this={binRef} prefs={binP} hidden={mode !== 'bins'} bind:stats={stats.bins} {onscore} /></div>
-<div bind:this={views.trees}><Trees bind:this={treeRef} prefs={treeP} hidden={mode !== 'trees'} bind:stats={stats.trees} {onscore} {customGraph} /></div>
-<div bind:this={views.dijkstra}><Dijkstra bind:this={dijRef} prefs={dijP} hidden={mode !== 'dijkstra'} bind:stats={stats.dijkstra} {onscore} {customGraph} /></div>
-<div bind:this={views.routes}><Routes bind:this={routeRef} prefs={routeP} hidden={mode !== 'routes'} bind:stats={stats.routes} {onscore} {customGraph} /></div>
-<div bind:this={views.cpa}><Critical bind:this={cpaRef} prefs={cpaP} hidden={mode !== 'cpa'} bind:stats={stats.cpa} {onscore} {customProject} /></div>
-<div bind:this={views.lp}><Linear prefs={lpP} hidden={mode !== 'lp'} bind:stats={stats.lp} /></div>
+<div bind:this={views.sort}><Sorting bind:this={sortRef} prefs={sortP} {mobileBetaPhone} hidden={mode !== 'sort'} bind:stats={stats.sort} {onscore} /></div>
+<div bind:this={views.bins}><Bins bind:this={binRef} prefs={binP} {mobileBetaPhone} hidden={mode !== 'bins'} bind:stats={stats.bins} {onscore} /></div>
+<div bind:this={views.trees}><Trees bind:this={treeRef} prefs={treeP} {mobileBetaPhone} hidden={mode !== 'trees'} bind:stats={stats.trees} {onscore} {customGraph} /></div>
+<div bind:this={views.dijkstra}><Dijkstra bind:this={dijRef} prefs={dijP} {mobileBetaPhone} hidden={mode !== 'dijkstra'} bind:stats={stats.dijkstra} {onscore} {customGraph} /></div>
+<div bind:this={views.routes}><Routes bind:this={routeRef} prefs={routeP} {mobileBetaPhone} hidden={mode !== 'routes'} bind:stats={stats.routes} {onscore} {customGraph} /></div>
+<div bind:this={views.cpa}><Critical bind:this={cpaRef} prefs={cpaP} {mobileBetaPhone} hidden={mode !== 'cpa'} bind:stats={stats.cpa} {onscore} {customProject} /></div>
+<div bind:this={views.lp}><Linear prefs={lpP} {mobileBetaPhone} hidden={mode !== 'lp'} bind:stats={stats.lp} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

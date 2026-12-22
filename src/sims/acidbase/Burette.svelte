@@ -6,6 +6,9 @@
 </script>
 
 <script lang="ts">
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
+  let workspace = $state<ReturnType<typeof SimDrawerWorkspace>>();
+  export function closeMobileControls() { workspace?.dismissControls(); }
   /* 3D Burette Titration Bench: dropwise delivery, white tile colour spotting & concordant titres table (WCH13 / WCH14). */
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -90,7 +93,7 @@
   });
 </script>
 
-<main class="layout ac-bur" hidden={off}>
+{#snippet stageContent()}
   <section class="panel stage" aria-label="3D burette titration bench">
     <div class="stage-head">
       <div class="label-chip">
@@ -128,7 +131,9 @@
       <button type="button" class="btn" onclick={() => (vol = 0)}>Refill</button>
     </div>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="side">
     <section class="panel" aria-label="Titration results table">
       <div class="ph">
@@ -170,4 +175,8 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+<SimDrawerWorkspace bind:this={workspace} layout="layout ac-bur" hidden={off} controls={workspaceControls} acidBaseLauncher memoryScope="acidbase:burette">
+  {@render stageContent()}
+</SimDrawerWorkspace>

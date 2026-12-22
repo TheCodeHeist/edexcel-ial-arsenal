@@ -35,3 +35,37 @@
 @media (max-width:560px){
   .ac-salts .ac-pairs{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Acid Base keeps the same centered, single persistent Controls dock in every interactive mode. */
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.ac-str[data-shared-sim-drawer]{
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 54px - env(safe-area-inset-bottom,0px));
+}
+.acid-controls-dock .persistent-drawer-scope > .sheet-bg{pointer-events:none}
+.acid-controls-dock #acid-base-controls-sheet .sheet-body{contain:layout paint;overflow-anchor:none}
+.acid-temperature-control{display:grid;gap:6px;min-width:0;width:100%;max-width:none}
+.acid-temperature-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.acid-temperature-head .btn{min-height:44px;min-width:54px;flex:none}
+.acid-temperature-control>.slider{display:block;width:100%}
+
+/* Mobile Beta lab controls follow the active palette without changing other surfaces. */
+:root[data-surface="phone"][data-lab-ui="flat"] body[data-tool="acid-base-lab"] :is(
+  .stage .picker .chip.on, #acid-base-controls-sheet .picker .chip.on
+){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:root[data-surface="phone"][data-lab-ui="flat"] body[data-tool="acid-base-lab"] :is(
+  .stage .option-strip>.picker, #acid-base-controls-sheet .option-strip>.picker
+){justify-content:flex-start}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.ac-bur>.stage .seg[aria-label="Indicator"]{margin-inline:auto}
+
+/* Live stage actions stay in centered groups; the buffer range has its own row. */
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.ac-bur,.ac-buf)[data-shared-sim-drawer]>.stage>.playbar{
+  justify-content:center;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.ac-buf[data-shared-sim-drawer]>.stage>.playbar>.scrub{
+  flex:1 0 100%;min-width:0;
+}
+
+@media(max-height:700px){
+  :root[data-surface="phone"][data-lab-ui="flat"][data-app-workspace="1"] body.sim .layout.ac-str[data-shared-sim-drawer]{
+    height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 68px - env(safe-area-inset-bottom,0px));
+  }
+}

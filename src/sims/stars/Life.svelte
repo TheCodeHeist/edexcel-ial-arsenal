@@ -6,6 +6,8 @@
   /* Life: pick a starting mass, then play or scrub its life from nebula to remnant. The 3D view shows the stage; the
      timeline is split into stages (not to scale, or the main sequence would swallow everything; the strip under it
      IS to scale); the side shows the numbers, the path on the HR diagram and what is going on. */
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import { onDestroy } from 'svelte';
   import Space from './Space.svelte';
   import HRPlot from './HRPlot.svelte';
@@ -16,7 +18,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false }: { prefs: LifePrefs; hidden?: boolean } = $props();
+  let { prefs, hidden: off = false, mobileBetaPhone = false }: { prefs: LifePrefs; hidden?: boolean; mobileBetaPhone?: boolean } = $props();
 
   const tr = $derived(track(prefs.M));
   const now = $derived(at(tr, prefs.x));
@@ -125,12 +127,35 @@
   const ageLabel = $derived(now.stage.future ? `${years(now.age)} (in the far future)` : years(now.age));
 </script>
 
-<main class="layout life" hidden={off}>
+{#snippet massPresets()}
+    {#each PRESETS as p (p.M)}
+      <button type="button" class="fchip" aria-pressed={prefs.M === p.M} title={p.like} onclick={() => setMass(p.M)}>{p.label} M☉</button>
+    {/each}
+{/snippet}
+
+{#snippet controls()}
+  <section class="panel ctlpanel" aria-label="Starting mass">
+    <div class="ph"><h2>Starting mass</h2></div>
+    <div class="ctls">
+      <label class="ctl"><span class="ctl-l">Mass <b>{short(prefs.M, 2)} M☉</b></span>
+        <input class="slider" type="range" min="0" max="1" step="0.002" value={posOf(prefs.M)} oninput={(e) => setMass(massAt(+e.currentTarget.value))} /></label>
+      {#if mobileBetaPhone}
+        <OptionStrip label="Mass presets" pickerClass="presets" edgeBackground="var(--panel)">{@render massPresets()}</OptionStrip>
+      {:else}
+        <div class="presets" role="group" aria-label="Presets">{@render massPresets()}</div>
+      {/if}
+      <p class="fate"><span class="fdot" style:background={segColor(tr.stages[tr.stages.length - 1].visual === 'blackdwarf' ? 'whitedwarf' : tr.stages[tr.stages.length - 1].visual)}></span>
+        <span>Ends as a <b>{FATE_END[tr.fate]}</b></span><small>{tr.msLife ? `Main sequence lasts ${years(tr.msLife)}` : 'Too light ever to start hydrogen fusion'}</small></p>
+    </div>
+  </section>
+{/snippet}
+
+<main class="layout life" hidden={off} data-inline-sim-workspace={mobileBetaPhone ? "" : undefined}>
   <section class="panel stage" aria-label="The star">
     <div class="stage-head">
       <div class="label-chip"><small>{FATE_NAME[tr.fate]} · {short(prefs.M, 2)} M☉</small><span>{now.stage.name}</span></div>
       <div class="stage-tools">
-        <button type="button" class="fchip" aria-pressed={prefs.spin} onclick={() => (prefs.spin = !prefs.spin)}>Turn slowly</button>
+        <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.spin} onclick={() => (prefs.spin = !prefs.spin)}>Turn slowly</button>
       </div>
     </div>
     <div class="spacebox">
@@ -176,20 +201,7 @@
   </section>
 
   <aside class="side">
-    <section class="panel ctlpanel" aria-label="Starting mass">
-      <div class="ph"><h2>Starting mass</h2></div>
-      <div class="ctls">
-        <label class="ctl"><span class="ctl-l">Mass <b>{short(prefs.M, 2)} M☉</b></span>
-          <input class="slider" type="range" min="0" max="1" step="0.002" value={posOf(prefs.M)} oninput={(e) => setMass(massAt(+e.currentTarget.value))} /></label>
-        <div class="presets" role="group" aria-label="Presets">
-          {#each PRESETS as p (p.M)}
-            <button type="button" class="fchip" aria-pressed={prefs.M === p.M} title={p.like} onclick={() => setMass(p.M)}>{p.label} M☉</button>
-          {/each}
-        </div>
-        <p class="fate"><span class="fdot" style:background={segColor(tr.stages[tr.stages.length - 1].visual === 'blackdwarf' ? 'whitedwarf' : tr.stages[tr.stages.length - 1].visual)}></span>
-          <span>Ends as a <b>{FATE_END[tr.fate]}</b></span><small>{tr.msLife ? `Main sequence lasts ${years(tr.msLife)}` : 'Too light ever to start hydrogen fusion'}</small></p>
-      </div>
-    </section>
+    {#if !mobileBetaPhone}{@render controls()}{/if}
 
     <section class="panel" aria-label="Readings">
       <div class="ph"><h2>Right now</h2></div>
@@ -234,12 +246,21 @@
       {#each LANES as ln, li (ln.range)}
         <div class="lane" class:on={laneOf(prefs.M) === li}>
           <button type="button" class="lrange" onclick={() => setMass(ln.M)}>{ln.range}</button>
-          <div class="lchips">
+          {#snippet stages()}
             {#each ln.chips as [id, name], ci (ci)}
+              {@const current = laneOf(prefs.M) === li && now.stage.id === id}
               {#if ci}<span class="arr" aria-hidden="true">→</span>{/if}
-              <button type="button" class="lchip" class:now={laneOf(prefs.M) === li && now.stage.id === id} onclick={() => goTo(li, id)}>{name}</button>
+              <button type="button" class="lchip" class:fchip={mobileBetaPhone} class:now={current}
+                aria-pressed={mobileBetaPhone ? current : undefined} onclick={() => goTo(li, id)}>{name}</button>
             {/each}
-          </div>
+          {/snippet}
+          {#if mobileBetaPhone}
+            <OptionStrip label={`Stages for ${ln.range}`} pickerClass="lchips" edgeBackground="var(--stars-path-surface, var(--panel))">
+              {@render stages()}
+            </OptionStrip>
+          {:else}
+            <div class="lchips">{@render stages()}</div>
+          {/if}
         </div>
       {/each}
     </div>
@@ -290,3 +311,5 @@
     {/key}
   </section>
 </main>
+
+<SimControlsDrawer scope="stars-life" {controls} active={mobileBetaPhone && !off} />

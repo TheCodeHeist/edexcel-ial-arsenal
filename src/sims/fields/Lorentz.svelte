@@ -14,6 +14,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   /* Charged Particles: interactive 2D click-to-fire Bubble Chamber & Mass Spectrometer + 3D r = mv/BQ & v = E/B (WPH14). */
   import View3D from './View3D.svelte';
   import BubbleChamber from './BubbleChamber.svelte';
@@ -23,8 +25,8 @@
   import { sci } from './consts';
   import { isReducedMotion } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: LorentzPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: LorentzPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -60,7 +62,7 @@
   export function kReadouts() { return { playing, p, vPhys, bPhys, ePhys, cyc, vSel, matched }; }
 </script>
 
-<main class="layout fl-lor" hidden={off}>
+<main class="layout fl-lor fields-mobile-stage" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="Charged particle chamber">
     <div class="stage-head">
       <div class="label-chip">
@@ -68,16 +70,21 @@
         <span>{prefs.mode === 'orbit' ? `${p.name} (${p.sym}) · click chamber to fire` : matched ? 'Balanced (v = E/B) → isotopes separate!' : 'Tune E and B so v = E/B passes the slit'}</span>
       </div>
       <div class="stage-tools">
-        <button type="button" class="chip" class:on={view2d} onclick={() => (prefs.view2d = !view2d)}>{view2d ? '2D Chamber' : '3D View'}</button>
+        <button type="button" class="chip" class:on={view2d} aria-pressed={phoneDrawer && !off ? (view2d) : undefined} onclick={() => (prefs.view2d = !view2d)}>{view2d ? '2D Chamber' : '3D View'}</button>
         <Seg label="Mode" options={[['orbit', 'Bubble chamber', 'Chamber'], ['selector', 'Mass spec (v = E/B)', 'Mass spec']]} bind:value={prefs.mode} />
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a particle">
+    {#snippet pickerOptions1()}
       {#each Object.values(PARTICLES) as pt (pt.id)}
-        <button type="button" class="chip" class:on={prefs.particle === pt.id} onclick={() => { prefs.particle = pt.id; if (view2d && prefs.mode === 'orbit') chamberCmp?.fire(pt.id); }}>{pt.name} ({pt.sym})</button>
+        <button type="button" class="chip" class:on={prefs.particle === pt.id} aria-pressed={phoneDrawer && !off ? (prefs.particle === pt.id) : undefined} onclick={() => { prefs.particle = pt.id; if (view2d && prefs.mode === 'orbit') chamberCmp?.fire(pt.id); }}>{pt.name} ({pt.sym})</button>
       {/each}
-    </div>
+    {/snippet}
+    {#if phoneDrawer && !off}
+      <OptionStrip label="Choose a particle">{@render pickerOptions1()}</OptionStrip>
+    {:else}
+      <div class="picker" role="group" aria-label="Choose a particle">{@render pickerOptions1()}</div>
+    {/if}
 
     <div class="spacebox">
       {#if view2d}
@@ -122,7 +129,7 @@
       {#if view2d && prefs.mode === 'orbit'}
         <button type="button" class="btn" onclick={() => chamberCmp?.fire(prefs.particle)}>Fire {p.sym}</button>
         <button type="button" class="btn" onclick={() => chamberCmp?.fireAll()}>Fire all 3 (e⁻, p⁺, α)</button>
-        <button type="button" class="chip" class:on={revB} onclick={() => (prefs.revB = !revB)}>Flip B ({revB ? '⊙' : '⊗'})</button>
+        <button type="button" class="chip" class:on={revB} aria-pressed={phoneDrawer && !off ? (revB) : undefined} onclick={() => (prefs.revB = !revB)}>Flip B ({revB ? '⊙' : '⊗'})</button>
         <button type="button" class="btn" onclick={() => chamberCmp?.clearTracks()}>Clear</button>
       {:else if prefs.mode === 'selector'}
         <button type="button" class="btn" onclick={() => (prefs.eScale = Math.min(4.0, Math.max(0.15, Number((prefs.vScale * prefs.bScale).toFixed(2)))))}>Balance (v = E/B)</button>
@@ -134,6 +141,20 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sideControls()}
+  {/if}
+</main>
+
+<SimControlsDrawer scope="fields-lorentz" active={phoneDrawer && !off} controls={drawerContent} />
+
+{#snippet drawerContent()}
+  <div class="fields-drawer-content fl-lor">
+    {@render sideControls()}
+  </div>
+{/snippet}
+
+{#snippet sideControls()}
   <aside class="side">
     <section class="panel" aria-label="Field parameters">
       <div class="ph"><h2>Controls</h2></div>
@@ -178,4 +199,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

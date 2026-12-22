@@ -7,6 +7,15 @@
   import { onMount, tick } from 'svelte';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
+  import { getLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, onSurface } from '../../lib/surface';
+  let phoneBeta = $state(false);
+  onMount(() => {
+    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
+    update();
+    return () => { stopLayout(); stopSurface(); };
+  });
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
   import Bench, { BENCH, type BenchPrefs } from './Bench.svelte';
@@ -83,14 +92,14 @@
 </script>
 
 <SimHeader title="Waves Lab" eyebrow="Edexcel IAL Physics · Unit 2 · Waves and the particle nature of light"
-  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} smoothMobileModes beforeMobileModeOpen={() => window.dispatchEvent(new Event('arsenal-sim-dismiss-drawer'))} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.wave}><Bench bind:this={benchCmp} prefs={bench} hidden={mode !== 'wave'} bind:stats={stats.wave} /></div>
-<div bind:this={views.ripple}><Ripple bind:this={rippleCmp} prefs={ripple} hidden={mode !== 'ripple'} bind:stats={stats.ripple} /></div>
-<div bind:this={views.standing}><Standing bind:this={standCmp} prefs={stand} hidden={mode !== 'standing'} bind:stats={stats.standing} /></div>
-<div bind:this={views.light}><Light bind:this={lightCmp} prefs={light} hidden={mode !== 'light'} bind:stats={stats.light} /></div>
-<div bind:this={views.grating}><Grating bind:this={grateCmp} prefs={grate} hidden={mode !== 'grating'} bind:stats={stats.grating} /></div>
-<div bind:this={views.echo}><Echo bind:this={echoCmp} prefs={echo} hidden={mode !== 'echo'} bind:stats={stats.echo} /></div>
-<div bind:this={views.photon}><Photon bind:this={photonCmp} prefs={photon} hidden={mode !== 'photon'} bind:stats={stats.photon} /></div>
+<div bind:this={views.wave}><Bench {phoneBeta} bind:this={benchCmp} prefs={bench} hidden={mode !== 'wave'} bind:stats={stats.wave} /></div>
+<div bind:this={views.ripple}><Ripple {phoneBeta} bind:this={rippleCmp} prefs={ripple} hidden={mode !== 'ripple'} bind:stats={stats.ripple} /></div>
+<div bind:this={views.standing}><Standing {phoneBeta} bind:this={standCmp} prefs={stand} hidden={mode !== 'standing'} bind:stats={stats.standing} /></div>
+<div bind:this={views.light}><Light {phoneBeta} bind:this={lightCmp} prefs={light} hidden={mode !== 'light'} bind:stats={stats.light} /></div>
+<div bind:this={views.grating}><Grating {phoneBeta} bind:this={grateCmp} prefs={grate} hidden={mode !== 'grating'} bind:stats={stats.grating} /></div>
+<div bind:this={views.echo}><Echo {phoneBeta} bind:this={echoCmp} prefs={echo} hidden={mode !== 'echo'} bind:stats={stats.echo} /></div>
+<div bind:this={views.photon}><Photon {phoneBeta} bind:this={photonCmp} prefs={photon} hidden={mode !== 'photon'} bind:stats={stats.photon} /></div>
 <div bind:this={views.practice}><Practice bind:this={practiceCmp} {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

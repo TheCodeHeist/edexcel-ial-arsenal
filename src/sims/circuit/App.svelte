@@ -117,7 +117,7 @@
 </script>
 
 <SimHeader title="Circuit Builder" eyebrow="Edexcel IAL Physics · {prefs.adv ? 'Units 2, 3, 4 & 6 · Circuits and capacitors' : 'Units 2 & 3 · Electric circuits'}"
-  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} smoothMobileModes value={mode} onselect={setMode} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
 <div class="scope">
   <span>Syllabus</span>

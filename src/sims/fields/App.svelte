@@ -2,6 +2,8 @@
   /* Fields Lab: Edexcel IAL Physics Unit 4 (Electric & Magnetic Fields, EM Induction) + Unit 5 (Gravitational Fields).
      Tabs with hash routes: #electric, #magnetic, #lorentz, #induction, #gravity, #practice. */
   import { onMount, tick } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -76,7 +78,12 @@
   fromHash();
   $effect(() => { const h = '#' + mode; if (location.hash !== h) history.replaceState(null, '', h); });
 
+  let phoneDrawer = $state(false);
   onMount(() => {
+    initLayout(); initSurface();
+    const update = () => { phoneDrawer = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    update();
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = provideFieldsTools({
@@ -86,17 +93,19 @@
         ind: () => indCmp, grav: () => gravCmp, practice: () => practiceCmp,
       },
     });
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
 <SimHeader title="Fields Lab" eyebrow="Edexcel IAL Physics · Units 4 & 5 · Electric, magnetic & gravitational fields"
-  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode}
+  smoothMobileModes
+  beforeMobileModeOpen={() => window.dispatchEvent(new Event('arsenal-sim-dismiss-drawer'))} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.electric}><Electric bind:this={elecCmp} prefs={elec} hidden={mode !== 'electric'} bind:stats={stats.electric} /></div>
-<div bind:this={views.magnetic}><Magnetic bind:this={magCmp} prefs={mag} hidden={mode !== 'magnetic'} bind:stats={stats.magnetic} /></div>
-<div bind:this={views.lorentz}><Lorentz bind:this={lorCmp} prefs={lor} hidden={mode !== 'lorentz'} bind:stats={stats.lorentz} /></div>
-<div bind:this={views.induction}><Induction bind:this={indCmp} prefs={ind} hidden={mode !== 'induction'} bind:stats={stats.induction} /></div>
-<div bind:this={views.gravity}><Gravity bind:this={gravCmp} prefs={grav} hidden={mode !== 'gravity'} bind:stats={stats.gravity} /></div>
+<div bind:this={views.electric}><Electric {phoneDrawer} bind:this={elecCmp} prefs={elec} hidden={mode !== 'electric'} bind:stats={stats.electric} /></div>
+<div bind:this={views.magnetic}><Magnetic {phoneDrawer} bind:this={magCmp} prefs={mag} hidden={mode !== 'magnetic'} bind:stats={stats.magnetic} /></div>
+<div bind:this={views.lorentz}><Lorentz {phoneDrawer} bind:this={lorCmp} prefs={lor} hidden={mode !== 'lorentz'} bind:stats={stats.lorentz} /></div>
+<div bind:this={views.induction}><Induction {phoneDrawer} bind:this={indCmp} prefs={ind} hidden={mode !== 'induction'} bind:stats={stats.induction} /></div>
+<div bind:this={views.gravity}><Gravity {phoneDrawer} bind:this={gravCmp} prefs={grav} hidden={mode !== 'gravity'} bind:stats={stats.gravity} /></div>
 <div bind:this={views.practice}><Practice bind:this={practiceCmp} {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

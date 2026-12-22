@@ -2,6 +2,8 @@
   /* Mechanics Lab: Edexcel IAL Mathematics Mechanics 1–3 (WME01, WME02, WME03).
      Hash-routed tabs: #inclined #pulleys #moments #collisions #com #circle #elastic #practice. */
   import { onMount, tick } from 'svelte';
+  import { getLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, onSurface } from '../../lib/surface';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import { keyReady } from '../../lib/ai';
@@ -39,6 +41,7 @@
 
   let mode = $state<MechanicsMode>('inclined');
   let aiNotice = $state('');
+  let phoneBeta = $state(false);
   const views: Record<MechanicsMode, HTMLElement | undefined> = $state({
     inclined: undefined, pulleys: undefined, moments: undefined, collisions: undefined,
     com: undefined, circle: undefined, elastic: undefined, practice: undefined,
@@ -140,11 +143,16 @@
   });
 
   onMount(() => {
+    function updateSurface() { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; }
+    const stopLayout = onLayout(updateSurface), stopSurface = onSurface(updateSurface);
+    updateSurface();
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = registerTools();
     return () => {
       removeEventListener('hashchange', fromHash);
+      stopLayout();
+      stopSurface();
       unprovide();
     };
   });
@@ -157,6 +165,8 @@
   tabs={TABS}
   value={mode}
   onselect={setMode}
+  smoothMobileModes
+  beforeMobileModeOpen={() => window.dispatchEvent(new Event('arsenal-sim-dismiss-drawer'))}
 />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
@@ -174,11 +184,11 @@
   </span>
 </div>
 
-<div bind:this={views.inclined}><InclinedPlane prefs={inclinedP} hidden={mode !== 'inclined'} bind:stats={stats.inclined} /></div>
-<div bind:this={views.pulleys}><Pulleys prefs={pulleyP} hidden={mode !== 'pulleys'} bind:stats={stats.pulleys} /></div>
-<div bind:this={views.moments}><Moments prefs={momentP} hidden={mode !== 'moments'} bind:stats={stats.moments} /></div>
-<div bind:this={views.collisions}><Collisions prefs={collisionP} hidden={mode !== 'collisions'} bind:stats={stats.collisions} /></div>
-<div bind:this={views.com}><CentreOfMass prefs={comP} hidden={mode !== 'com'} bind:stats={stats.com} /></div>
-<div bind:this={views.circle}><CircularMotion prefs={circleP} hidden={mode !== 'circle'} bind:stats={stats.circle} /></div>
-<div bind:this={views.elastic}><ElasticShm prefs={elasticP} hidden={mode !== 'elastic'} bind:stats={stats.elastic} /></div>
+<div bind:this={views.inclined}><InclinedPlane {phoneBeta} prefs={inclinedP} hidden={mode !== 'inclined'} bind:stats={stats.inclined} /></div>
+<div bind:this={views.pulleys}><Pulleys {phoneBeta} prefs={pulleyP} hidden={mode !== 'pulleys'} bind:stats={stats.pulleys} /></div>
+<div bind:this={views.moments}><Moments {phoneBeta} prefs={momentP} hidden={mode !== 'moments'} bind:stats={stats.moments} /></div>
+<div bind:this={views.collisions}><Collisions {phoneBeta} prefs={collisionP} hidden={mode !== 'collisions'} bind:stats={stats.collisions} /></div>
+<div bind:this={views.com}><CentreOfMass {phoneBeta} prefs={comP} hidden={mode !== 'com'} bind:stats={stats.com} /></div>
+<div bind:this={views.circle}><CircularMotion {phoneBeta} prefs={circleP} hidden={mode !== 'circle'} bind:stats={stats.circle} /></div>
+<div bind:this={views.elastic}><ElasticShm {phoneBeta} prefs={elasticP} hidden={mode !== 'elastic'} bind:stats={stats.elastic} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

@@ -17,14 +17,16 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import {
     fmt, fmtTrim, normalPdf, invPhi, CLT_POPS, drawCltSample,
   } from './math';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: CltPrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -203,7 +205,7 @@
   $effect(() => { confStr = String(prefs.conf); });
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" class:st-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Central limit theorem sampler">
     <div class="stage-head">
       <div class="label-chip">
@@ -312,7 +314,12 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="CLT & CI controls">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="stats-clt" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:st-drawer-controls={phoneBeta} aria-label="CLT & CI controls">
     <div class="ph"><h2>Sampling Controls</h2></div>
     <div class="ctls">
       <div class="ctl">
@@ -354,4 +361,4 @@
       { id: 'S3.3.6', label: 'CLT' },
     ]} />
   </aside>
-</main>
+{/snippet}

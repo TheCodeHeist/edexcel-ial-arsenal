@@ -10,14 +10,16 @@
 </script>
 
 <script lang="ts">
+  import ShapesMobileDrawer from "./ShapesMobileDrawer.svelte";
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
   /* Crystal Lattices: 3D giant ionic, giant covalent, giant metallic & simple molecular structures (3.1–3.12, 3.19–3.21). */
   import View3D from './View3D.svelte';
   import type { LatticeLook } from './lattices3d';
   import { LATTICES, type LatticeId } from './lattices';
   import { chem } from '../../lib/chem';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: LatticesPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: LatticesPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -42,7 +44,7 @@
   });
 </script>
 
-<main class="layout ab-lattices" hidden={off}>
+<main class="layout ab-lattices" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="3D crystal lattice">
     <div class="stage-head">
       <div class="label-chip">
@@ -51,20 +53,20 @@
       </div>
       <div class="stage-tools">
         {#if hasElectrons}
-          <button type="button" class="chip" class:on={prefs.showElectrons} onclick={() => (prefs.showElectrons = !prefs.showElectrons)}>
+          <button type="button" class="chip" class:on={prefs.showElectrons} aria-pressed={prefs.showElectrons} onclick={() => (prefs.showElectrons = !prefs.showElectrons)}>
             Delocalised e⁻
           </button>
         {/if}
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a crystal structure">
+    <OptionStrip label="Choose a crystal structure">
       {#each LATTICES as l (l.id)}
-        <button type="button" class="chip" class:on={prefs.id === l.id} onclick={() => { prefs.id = l.id; prefs.shear = 0; }}>
+        <button type="button" class="chip" class:on={prefs.id === l.id} aria-pressed={prefs.id === l.id} onclick={() => { prefs.id = l.id; prefs.shear = 0; }}>
           {l.name}
         </button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}
@@ -108,6 +110,20 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sidePanels()}
+  {/if}
+</main>
+
+{#if phoneDrawer && !off}
+  <ShapesMobileDrawer scope="lattices" title="Crystal lattice controls">
+    {#snippet controls()}
+      <div class="atoms-shapes-controls ab-lattices">{@render sidePanels()}</div>
+    {/snippet}
+  </ShapesMobileDrawer>
+{/if}
+
+{#snippet sidePanels()}
   <aside class="side">
     <section class="panel" aria-label="Structure properties">
       <div class="ph"><h2>Properties &amp; bonding</h2></div>
@@ -127,4 +143,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

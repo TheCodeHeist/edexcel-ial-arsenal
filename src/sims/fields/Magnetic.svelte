@@ -32,6 +32,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   /* Magnetic Fields & Motor Effect: interactive 2D bar-magnet field sandbox + 3D F = BIL sin θ, straight wire & solenoid (WPH14). */
   import View3D from './View3D.svelte';
   import MagSandbox from './MagSandbox.svelte';
@@ -43,8 +45,8 @@
     type MagMode, type MagPresetId, type BarMagnet,
   } from './magnetic';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: MagPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: MagPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -146,7 +148,7 @@
   export function kReadouts() { return { F, fDirLabel, magnets: magnets.length, probeB: probeField.bMag, isNeutral }; }
 </script>
 
-<main class="layout fl-mag" hidden={off}>
+<main class="layout fl-mag fields-mobile-stage" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="Magnetic field apparatus">
     <div class="stage-head">
       <div class="label-chip">
@@ -176,11 +178,16 @@
     </div>
 
     {#if prefs.mode === 'sandbox'}
-      <div class="picker" role="group" aria-label="Choose magnet arrangement">
+      {#snippet pickerOptions1()}
         {#each MAG_PRESETS as p (p.id)}
-          <button type="button" class="chip" class:on={prefs.preset === p.id} onclick={() => selectPreset(p.id)}>{p.name}</button>
+          <button type="button" class="chip" class:on={prefs.preset === p.id} aria-pressed={phoneDrawer && !off ? (prefs.preset === p.id) : undefined} onclick={() => selectPreset(p.id)}>{p.name}</button>
         {/each}
-      </div>
+      {/snippet}
+      {#if phoneDrawer && !off}
+        <OptionStrip label="Choose magnet arrangement">{@render pickerOptions1()}</OptionStrip>
+      {:else}
+        <div class="picker" role="group" aria-label="Choose magnet arrangement">{@render pickerOptions1()}</div>
+      {/if}
 
       <div class="spacebox">
         <MagSandbox
@@ -214,7 +221,7 @@
         <button type="button" class="btn" disabled={!selectedMag} onclick={flipSelected}>Flip N ↔ S</button>
         <button type="button" class="btn" disabled={!selectedMag} onclick={() => rotateSelected(45)}>Rotate 45°</button>
         <button type="button" class="btn" disabled={!selectedMag || magnets.length <= 1} onclick={removeSelected}>Remove</button>
-        <button type="button" class="chip" class:on={prefs.showLines} onclick={() => (prefs.showLines = !prefs.showLines)}>Field lines</button>
+        <button type="button" class="chip" class:on={prefs.showLines} aria-pressed={phoneDrawer && !off ? (prefs.showLines) : undefined} onclick={() => (prefs.showLines = !prefs.showLines)}>Field lines</button>
         <button
           type="button"
           class="chip"
@@ -223,14 +230,19 @@
         >
           Grid: {prefs.gridMode === 'compass' ? 'Compasses' : prefs.gridMode === 'filings' ? 'Iron filings' : 'Off'}
         </button>
-        <button type="button" class="chip" class:on={prefs.showProbe} onclick={() => (prefs.showProbe = !prefs.showProbe)}>Test compass</button>
+        <button type="button" class="chip" class:on={prefs.showProbe} aria-pressed={phoneDrawer && !off ? (prefs.showProbe) : undefined} onclick={() => (prefs.showProbe = !prefs.showProbe)}>Test compass</button>
       </div>
     {:else if prefs.mode === 'motor'}
-      <div class="picker" role="group" aria-label="Motor effect view">
-        <button type="button" class="chip" class:on={motorSub === 'catapult'} onclick={() => (prefs.motorSub = 'catapult')}>Catapult field</button>
-        <button type="button" class="chip" class:on={motorSub === 'dcmotor'} onclick={() => (prefs.motorSub = 'dcmotor')}>DC motor &amp; commutator</button>
-        <button type="button" class="chip" class:on={motorSub === '3d'} onclick={() => (prefs.motorSub = '3d')}>3D F = BIL sin θ</button>
-      </div>
+      {#snippet pickerOptions2()}
+        <button type="button" class="chip" class:on={motorSub === 'catapult'} aria-pressed={phoneDrawer && !off ? (motorSub === 'catapult') : undefined} onclick={() => (prefs.motorSub = 'catapult')}>Catapult field</button>
+        <button type="button" class="chip" class:on={motorSub === 'dcmotor'} aria-pressed={phoneDrawer && !off ? (motorSub === 'dcmotor') : undefined} onclick={() => (prefs.motorSub = 'dcmotor')}>DC motor &amp; commutator</button>
+        <button type="button" class="chip" class:on={motorSub === '3d'} aria-pressed={phoneDrawer && !off ? (motorSub === '3d') : undefined} onclick={() => (prefs.motorSub = '3d')}>3D F = BIL sin θ</button>
+      {/snippet}
+      {#if phoneDrawer && !off}
+        <OptionStrip label="Motor effect view">{@render pickerOptions2()}</OptionStrip>
+      {:else}
+        <div class="picker" role="group" aria-label="Motor effect view">{@render pickerOptions2()}</div>
+      {/if}
 
       <div class="spacebox">
         {#if motorSub !== '3d'}
@@ -271,11 +283,11 @@
           <button type="button" class="btn" onclick={() => catapultCmp?.resetWire()}>Reset wire</button>
         {:else if motorSub === 'dcmotor'}
           <button type="button" class="btn primary" onclick={() => (motorPlaying = catapultCmp?.toggleMotorPlay() ?? !motorPlaying)}>{motorPlaying ? 'Pause' : 'Play'}</button>
-          <button type="button" class="chip" class:on={commutatorOn} onclick={() => (prefs.commutator = !commutatorOn)}>Split-ring commutator: {commutatorOn ? 'ON' : 'OFF'}</button>
+          <button type="button" class="chip" class:on={commutatorOn} aria-pressed={phoneDrawer && !off ? (commutatorOn) : undefined} onclick={() => (prefs.commutator = !commutatorOn)}>Split-ring commutator: {commutatorOn ? 'ON' : 'OFF'}</button>
           <button type="button" class="btn" onclick={() => catapultCmp?.kickMotor()}>Kick coil</button>
         {/if}
-        <button type="button" class="chip" class:on={prefs.revI} onclick={() => (prefs.revI = !prefs.revI)}>Reverse current I</button>
-        <button type="button" class="chip" class:on={prefs.revB} onclick={() => (prefs.revB = !prefs.revB)}>Swap N / S poles</button>
+        <button type="button" class="chip" class:on={prefs.revI} aria-pressed={phoneDrawer && !off ? (prefs.revI) : undefined} onclick={() => (prefs.revI = !prefs.revI)}>Reverse current I</button>
+        <button type="button" class="chip" class:on={prefs.revB} aria-pressed={phoneDrawer && !off ? (prefs.revB) : undefined} onclick={() => (prefs.revB = !prefs.revB)}>Swap N / S poles</button>
       </div>
     {:else}
       <div class="spacebox">
@@ -297,11 +309,25 @@
       </div>
 
       <div class="playbar">
-        <button type="button" class="chip" class:on={prefs.revI} onclick={() => (prefs.revI = !prefs.revI)}>Reverse current I</button>
+        <button type="button" class="chip" class:on={prefs.revI} aria-pressed={phoneDrawer && !off ? (prefs.revI) : undefined} onclick={() => (prefs.revI = !prefs.revI)}>Reverse current I</button>
       </div>
     {/if}
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sideControls()}
+  {/if}
+</main>
+
+<SimControlsDrawer scope="fields-magnetic" active={phoneDrawer && !off} controls={drawerContent} />
+
+{#snippet drawerContent()}
+  <div class="fields-drawer-content fl-mag">
+    {@render sideControls()}
+  </div>
+{/snippet}
+
+{#snippet sideControls()}
   <aside class="side">
     {#if prefs.mode === 'sandbox'}
       <section class="panel" aria-label="Selected magnet controls">
@@ -364,4 +390,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

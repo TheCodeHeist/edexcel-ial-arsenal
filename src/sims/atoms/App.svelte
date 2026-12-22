@@ -3,6 +3,8 @@
      Tabs with hash routes: #shapes, #orbitals, #ie, #lattices, #imf, #massspec, #practice. */
   import { onMount, tick } from 'svelte';
   import { persisted } from '../../lib/persist.svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
@@ -25,7 +27,12 @@
   type Mode = 'shapes' | 'orbitals' | 'ie' | 'lattices' | 'imf' | 'massspec' | 'practice';
   type Stats = [string, string | number][];
 
-  const shapes = persisted<ShapesPrefs>('atoms-shapes', SHAPES);
+  // Initialize the Shapes-only fields even if a fresh mobile visit starts on
+  // another Atoms tab. Persisted choices take precedence over these defaults.
+  const mobileShapesDefaults = getLayout() === 'next' && getSurface().surface === 'phone';
+  const shapes = persisted<ShapesPrefs>('atoms-shapes',
+    mobileShapesDefaults ? { ...SHAPES, showLP: true, showAngles: true, showDipoles: true } : SHAPES);
+  let shapesRef = $state<ReturnType<typeof Shapes>>();
   const orbitals = persisted<OrbitalsPrefs>('atoms-orbitals', ORBITALS);
   const ie = persisted<IePrefs>('atoms-ie', IE_PREFS);
   const lattices = persisted<LatticesPrefs>('atoms-lattices', LATTICES_PREFS);
@@ -36,6 +43,8 @@
   score.streak = 0;
 
   let mode = $state<Mode>('shapes');
+  let beta = $state(false), phone = $state(false);
+  const phoneDrawer = $derived(beta && phone);
   let ieRef = $state<ReturnType<typeof Ionisation>>();
   let massRef = $state<ReturnType<typeof MassSpec>>();
   const views: Record<Mode, HTMLElement | undefined> = $state({
@@ -321,21 +330,26 @@
   ]);
 
   onMount(() => {
+    initLayout(); initSurface(); beta = getLayout() === 'next'; phone = getSurface().surface === 'phone';
+    const stopLayout = onLayout(next => (beta = next === 'next'));
+    const stopSurface = onSurface(next => (phone = next.surface === 'phone'));
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
 <SimHeader title="Atoms & Bonding Lab" eyebrow="Edexcel IAL Chemistry · Unit 1 (WCH11) · Structure, bonding & periodicity"
-  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode}
+  smoothMobileModes
+  beforeMobileModeOpen={() => { if (mode === 'shapes') shapesRef?.closeMobileControls(); window.dispatchEvent(new Event('arsenal-atoms-dismiss-drawer')); }} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.shapes}><Shapes prefs={shapes} hidden={mode !== 'shapes'} bind:stats={stats.shapes} /></div>
-<div bind:this={views.orbitals}><Orbitals prefs={orbitals} hidden={mode !== 'orbitals'} bind:stats={stats.orbitals} /></div>
-<div bind:this={views.ie}><Ionisation bind:this={ieRef} prefs={ie} hidden={mode !== 'ie'} bind:stats={stats.ie} /></div>
-<div bind:this={views.lattices}><Lattices prefs={lattices} hidden={mode !== 'lattices'} bind:stats={stats.lattices} /></div>
-<div bind:this={views.imf}><Imf prefs={imf} hidden={mode !== 'imf'} bind:stats={stats.imf} /></div>
-<div bind:this={views.massspec}><MassSpec bind:this={massRef} prefs={mass} hidden={mode !== 'massspec'} bind:stats={stats.massspec} /></div>
+<div bind:this={views.shapes}><Shapes bind:this={shapesRef} prefs={shapes} hidden={mode !== 'shapes'} bind:stats={stats.shapes} /></div>
+<div bind:this={views.orbitals}><Orbitals {phoneDrawer} prefs={orbitals} hidden={mode !== 'orbitals'} bind:stats={stats.orbitals} /></div>
+<div bind:this={views.ie}><Ionisation {phoneDrawer} bind:this={ieRef} prefs={ie} hidden={mode !== 'ie'} bind:stats={stats.ie} /></div>
+<div bind:this={views.lattices}><Lattices {phoneDrawer} prefs={lattices} hidden={mode !== 'lattices'} bind:stats={stats.lattices} /></div>
+<div bind:this={views.imf}><Imf {phoneDrawer} prefs={imf} hidden={mode !== 'imf'} bind:stats={stats.imf} /></div>
+<div bind:this={views.massspec}><MassSpec {phoneDrawer} bind:this={massRef} prefs={mass} hidden={mode !== 'massspec'} bind:stats={stats.massspec} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

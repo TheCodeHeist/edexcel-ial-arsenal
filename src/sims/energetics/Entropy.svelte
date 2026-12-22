@@ -13,7 +13,12 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   /* Entropy & Gibbs Free Energy: 3D disorder box + ΔStotal and ΔG = ΔH − TΔS feasibility graph (Spec 12.8–12.14). */
+  import { onMount } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import type { EntropyLook } from './entropy3d';
@@ -25,6 +30,15 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: EntropyPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let phoneBeta = $state(false);
+  onMount(() => {
+    initLayout(); initSurface();
+    const sync = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    sync();
+    const stopLayout = onLayout(sync), stopSurface = onSurface(sync);
+    return () => { stopLayout(); stopSurface(); };
+  });
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -64,16 +78,18 @@
   const yZero = $derived(yG(0));
 </script>
 
-<main class="layout en-ent" hidden={off}>
+{#snippet phaseOptions()}
+  <Seg label="Phase" options={[['solid', 'Solid', 'Solid'], ['liquid', 'Liquid', 'Liquid'], ['gas', 'Gas', 'Gas'], ['decomp', 'Solid → Gas', 'Decomp']]} bind:value={prefs.phase} />
+{/snippet}
+
+<main class="layout en-ent" hidden={off} data-shared-sim-drawer={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="3D entropy box and ΔG graph">
     <div class="stage-head">
       <div class="label-chip">
         <small>Entropy &amp; disorder</small>
         <span>S(solid) &lt; S(liquid) &lt;&lt; S(gas)</span>
       </div>
-      <div class="stage-tools">
-        <Seg label="Phase" options={[['solid', 'Solid', 'Solid'], ['liquid', 'Liquid', 'Liquid'], ['gas', 'Gas', 'Gas'], ['decomp', 'Solid → Gas', 'Decomp']]} bind:value={prefs.phase} />
-      </div>
+      {#if !phoneBeta}<div class="stage-tools">{@render phaseOptions()}</div>{/if}
     </div>
 
     <div class="spacebox">
@@ -95,6 +111,8 @@
         <div class="space"></div>
       {/if}
     </div>
+
+    {#if phoneBeta}<div class="en-phase-row">{@render phaseOptions()}</div>{/if}
 
     <div class="playbar">
       <button type="button" class="btn primary playbtn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
@@ -139,15 +157,19 @@
     </div>
   </section>
 
+  {#if !(phoneBeta && !off)}{@render drawerControls()}{/if}
+</main>
+
+{#snippet drawerControls()}
   <aside class="side">
     <section class="panel" aria-label="Reaction presets and custom sliders">
       <div class="ph"><h2>Four sign quadrants</h2></div>
-      <div class="picker" role="group" aria-label="Choose a reaction">
+      <OptionStrip edgeBackground="var(--panel)" label="Choose a reaction">
         {#each FEAS_PRESETS as p (p.id)}
-          <button type="button" class="chip" class:on={!prefs.custom && prefs.preset === p.id} onclick={() => pickPreset(p.id)}>{p.name}</button>
+          <button type="button" class="chip" class:on={!prefs.custom && prefs.preset === p.id} aria-pressed={!prefs.custom && prefs.preset === p.id} onclick={() => pickPreset(p.id)}>{p.name}</button>
         {/each}
-        <button type="button" class="chip" class:on={prefs.custom} onclick={() => (prefs.custom = !prefs.custom)}>Custom ΔH / ΔS</button>
-      </div>
+        <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} onclick={() => (prefs.custom = !prefs.custom)}>Custom ΔH / ΔS</button>
+      </OptionStrip>
 
       {#if prefs.custom}
         <div class="ctls">
@@ -188,4 +210,10 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+{#snippet mobileControls()}
+  <div class="en-ent">{@render drawerControls()}</div>
+{/snippet}
+
+<SimControlsDrawer scope="energetics:entropy" active={phoneBeta && !off} controls={mobileControls} />

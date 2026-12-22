@@ -7,6 +7,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   /* Gravitational Fields: 3D potential well & orbital mechanics (WPH15) + Gravity vs Electric synoptic comparison. */
   import View3D from './View3D.svelte';
   import type { GravityLook } from './gravity3d';
@@ -14,8 +16,8 @@
   import { sci } from './consts';
   import { isReducedMotion } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: GravityPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: GravityPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -44,7 +46,7 @@
   export function kReadouts() { return { playing, body, orb, tHours, isGeo }; }
 </script>
 
-<main class="layout fl-grav" hidden={off}>
+<main class="layout fl-grav fields-mobile-stage" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="3D gravitational potential well">
     <div class="stage-head">
       <div class="label-chip">
@@ -54,16 +56,21 @@
       <div class="stage-tools">
         <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
         {#if body.id === 'earth'}
-          <button type="button" class="chip" class:on={isGeo} onclick={() => (prefs.rRatio = 6.62)}>Geostationary (24 h)</button>
+          <button type="button" class="chip" class:on={isGeo} aria-pressed={phoneDrawer && !off ? (isGeo) : undefined} onclick={() => (prefs.rRatio = 6.62)}>Geostationary (24 h)</button>
         {/if}
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a body">
+    {#snippet pickerOptions1()}
       {#each BODIES as b (b.id)}
-        <button type="button" class="chip" class:on={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>
+        <button type="button" class="chip" class:on={prefs.body === b.id} aria-pressed={phoneDrawer && !off ? (prefs.body === b.id) : undefined} onclick={() => (prefs.body = b.id)}>{b.name}</button>
       {/each}
-    </div>
+    {/snippet}
+    {#if phoneDrawer && !off}
+      <OptionStrip label="Choose a body">{@render pickerOptions1()}</OptionStrip>
+    {:else}
+      <div class="picker" role="group" aria-label="Choose a body">{@render pickerOptions1()}</div>
+    {/if}
 
     <div class="spacebox">
       {#if seen}
@@ -104,6 +111,20 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sideControls()}
+  {/if}
+</main>
+
+<SimControlsDrawer scope="fields-gravity" active={phoneDrawer && !off} controls={drawerContent} />
+
+{#snippet drawerContent()}
+  <div class="fields-drawer-content fl-grav">
+    {@render sideControls()}
+  </div>
+{/snippet}
+
+{#snippet sideControls()}
   <aside class="side">
     <section class="panel" aria-label="Orbital readings">
       <div class="ph"><h2>Orbital mechanics</h2></div>
@@ -128,4 +149,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

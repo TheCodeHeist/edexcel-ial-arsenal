@@ -13,6 +13,7 @@
   /* Pulse–echo (spec 55, 56). A pulse goes down into layered material; every boundary sends part of it back. The
      A-scan (echo strength against time) draws itself as the echoes reach the transducer, in step with the 3D view.
      Two small reflectors close together show the limits: a long pulse (or a long wavelength) blurs them into one. */
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import { onDestroy } from 'svelte';
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -23,7 +24,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: EchoPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: { prefs: EchoPrefs; phoneBeta?: boolean; hidden?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -159,7 +160,7 @@
   }
 </script>
 
-<main class="layout wv-echo" hidden={off}>
+<main class="layout wv-echo" hidden={off} data-inline-sim-drawer={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Pulse–echo">
     <div class="stage-head">
       <div class="label-chip"><small>Pulse–echo</small><span>{sc.name}</span></div>
@@ -185,52 +186,7 @@
     </div>
   </section>
 
-  <aside class="side">
-    <section class="panel" aria-label="The pulse">
-      <div class="ph"><h2>The pulse</h2></div>
-      <div class="ctls">
-        {#if body}
-          <label class="ctl"><span class="ctl-l">Frequency <b>{prefs.fBody} MHz</b></span>
-            <input class="slider" type="range" min={sc.fMin} max={sc.fMax} step={sc.fStep} bind:value={prefs.fBody} /></label>
-        {:else}
-          <label class="ctl"><span class="ctl-l">Frequency <b>{prefs.fSea} kHz</b></span>
-            <input class="slider" type="range" min={sc.fMin} max={sc.fMax} step={sc.fStep} bind:value={prefs.fSea} /></label>
-        {/if}
-        <label class="ctl"><span class="ctl-l">Pulse duration <b>{prefs.cyc} cycle{prefs.cyc > 1 ? 's' : ''} = {fmtT(tau)}</b></span>
-          <input class="slider" type="range" min="1" max="20" step="1" bind:value={prefs.cyc} /></label>
-        {#if body}
-          <label class="ctl"><span class="ctl-l">Gap between the {sc.pair.name} <b>{plain(prefs.gBody, 2)} mm</b></span>
-            <input class="slider" type="range" min={sc.gMin} max={sc.gMax} step={sc.gStep} bind:value={prefs.gBody} /></label>
-        {:else}
-          <label class="ctl"><span class="ctl-l">Gap between the {sc.pair.name} <b>{plain(prefs.gSea * 100, 3)} cm</b></span>
-            <input class="slider" type="range" min={sc.gMin} max={sc.gMax} step={sc.gStep} bind:value={prefs.gSea} /></label>
-        {/if}
-      </div>
-      <dl class="reads pad">
-        <div><dt>Wavelength ({pairLayer.name})</dt><dd>{fmtL(lam)}</dd></div>
-        <div><dt>Pulse length in space</dt><dd>{fmtL(plen)}</dd></div>
-        <div><dt>Echoes of the pair arrive</dt><dd>{fmtT(pairDt)} apart</dd></div>
-        <div><dt>The pair</dt><dd class:okc={res.ok} class:badc={!res.ok}>{res.ok ? 'two echoes' : 'one blurred echo'}</dd></div>
-        <div class="wide"><dt>Deepest echo is back after</dt><dd>{fmtT(Math.max(...list.map((e) => e.t)))} <span class="beyond">so at most {short(maxPRF, 3)} pulses per second</span></dd></div>
-      </dl>
-    </section>
-    <section class="panel" aria-label="Working">
-      <div class="ph"><h2>Depth from an echo</h2></div>
-      <div class="work">
-        {#if Number.isFinite(c1)}
-          <div class="eq">Cursor 1: t = {fmtT(c1)}</div>
-          <div class="eq">d = vt/2 = {sc.vAssumed} × {short(c1, 3)} ÷ 2 = <b>{fmtD((sc.vAssumed * c1) / 2)}</b></div>
-          {#if Number.isFinite(c2)}
-            <div class="eq">Cursor 2: t = {fmtT(c2)} → d = {fmtD((sc.vAssumed * c2) / 2)}</div>
-            <div class="eq">Between them: Δt = {fmtT(Math.abs(c2 - c1))}, Δd = vΔt/2 = {fmtD((sc.vAssumed * Math.abs(c2 - c1)) / 2)}</div>
-          {/if}
-        {:else}
-          <div class="eq">Click the A-scan to put a cursor on an echo.</div>
-        {/if}
-        <p class="why">Halve it: the time is for the trip there and back. The machine assumes v = {sc.vAssumed} m s⁻¹ everywhere{body ? ' (an average for soft tissue), so depths beyond bone come out wrong.' : ' (sea water).'}</p>
-      </div>
-    </section>
-  </aside>
+  {#if !phoneBeta}{@render controls()}{/if}
 
   <section class="panel full" aria-label="A-scan">
     <div class="ph phwrap"><h2>A-scan: echo strength against time</h2>
@@ -317,3 +273,53 @@
     </div>
   </section>
 </main>
+<SimControlsDrawer scope="waves-echo" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="side">
+    <section class="panel" aria-label="The pulse">
+      <div class="ph"><h2>The pulse</h2></div>
+      <div class="ctls">
+        {#if body}
+          <label class="ctl"><span class="ctl-l">Frequency <b>{prefs.fBody} MHz</b></span>
+            <input class="slider" type="range" min={sc.fMin} max={sc.fMax} step={sc.fStep} bind:value={prefs.fBody} /></label>
+        {:else}
+          <label class="ctl"><span class="ctl-l">Frequency <b>{prefs.fSea} kHz</b></span>
+            <input class="slider" type="range" min={sc.fMin} max={sc.fMax} step={sc.fStep} bind:value={prefs.fSea} /></label>
+        {/if}
+        <label class="ctl"><span class="ctl-l">Pulse duration <b>{prefs.cyc} cycle{prefs.cyc > 1 ? 's' : ''} = {fmtT(tau)}</b></span>
+          <input class="slider" type="range" min="1" max="20" step="1" bind:value={prefs.cyc} /></label>
+        {#if body}
+          <label class="ctl"><span class="ctl-l">Gap between the {sc.pair.name} <b>{plain(prefs.gBody, 2)} mm</b></span>
+            <input class="slider" type="range" min={sc.gMin} max={sc.gMax} step={sc.gStep} bind:value={prefs.gBody} /></label>
+        {:else}
+          <label class="ctl"><span class="ctl-l">Gap between the {sc.pair.name} <b>{plain(prefs.gSea * 100, 3)} cm</b></span>
+            <input class="slider" type="range" min={sc.gMin} max={sc.gMax} step={sc.gStep} bind:value={prefs.gSea} /></label>
+        {/if}
+      </div>
+      <dl class="reads pad">
+        <div><dt>Wavelength ({pairLayer.name})</dt><dd>{fmtL(lam)}</dd></div>
+        <div><dt>Pulse length in space</dt><dd>{fmtL(plen)}</dd></div>
+        <div><dt>Echoes of the pair arrive</dt><dd>{fmtT(pairDt)} apart</dd></div>
+        <div><dt>The pair</dt><dd class:okc={res.ok} class:badc={!res.ok}>{res.ok ? 'two echoes' : 'one blurred echo'}</dd></div>
+        <div class="wide"><dt>Deepest echo is back after</dt><dd>{fmtT(Math.max(...list.map((e) => e.t)))} <span class="beyond">so at most {short(maxPRF, 3)} pulses per second</span></dd></div>
+      </dl>
+    </section>
+    <section class="panel" aria-label="Working">
+      <div class="ph"><h2>Depth from an echo</h2></div>
+      <div class="work">
+        {#if Number.isFinite(c1)}
+          <div class="eq">Cursor 1: t = {fmtT(c1)}</div>
+          <div class="eq">d = vt/2 = {sc.vAssumed} × {short(c1, 3)} ÷ 2 = <b>{fmtD((sc.vAssumed * c1) / 2)}</b></div>
+          {#if Number.isFinite(c2)}
+            <div class="eq">Cursor 2: t = {fmtT(c2)} → d = {fmtD((sc.vAssumed * c2) / 2)}</div>
+            <div class="eq">Between them: Δt = {fmtT(Math.abs(c2 - c1))}, Δd = vΔt/2 = {fmtD((sc.vAssumed * Math.abs(c2 - c1)) / 2)}</div>
+          {/if}
+        {:else}
+          <div class="eq">Click the A-scan to put a cursor on an echo.</div>
+        {/if}
+        <p class="why">Halve it: the time is for the trip there and back. The machine assumes v = {sc.vAssumed} m s⁻¹ everywhere{body ? ' (an average for soft tissue), so depths beyond bone come out wrong.' : ' (sea water).'}</p>
+      </div>
+    </section>
+  </aside>
+{/snippet}

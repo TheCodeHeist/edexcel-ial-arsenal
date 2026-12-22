@@ -14,6 +14,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   /* Detectors: a cloud chamber (any mix of real sources), a bubble chamber (classic events, and a collision lab where
      any particle can be fired at a proton, a deuteron or a second beam) and, beyond the spec, a collider detector.
      Every track is computed from r = p/BQ and the energy the particle loses by ionising the medium (detect.ts), so
@@ -28,7 +30,7 @@
   import { get, sci, thirds, signed, E, C, MEV } from './data';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: DetPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: DetPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   const EVENTS = bubbleEvents();
   const ev = $derived(EVENTS[Math.max(0, Math.min(EVENTS.length - 1, prefs.ev))]);
@@ -187,7 +189,7 @@
   <button type="button" class="fchip pchip" aria-pressed={on} onclick={click} title={get(id).name}><Sym s={get(id).sym} size="17px" /></button>
 {/snippet}
 
-<main class="layout det" hidden={off}>
+<main class="layout det particles-mobile-stage" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="Detector">
     <div class="stage-head">
       <div class="label-chip"><small>Detector</small><span>{NAME[prefs.det][0]}</span></div>
@@ -197,11 +199,16 @@
         </div>
       {/if}
     </div>
-    <div class="picker" role="group" aria-label="Detector">
+    {#snippet pickerOptions1()}
       <button type="button" class="fchip" aria-pressed={prefs.det === 'cloud'} onclick={() => choose('cloud')}>Cloud chamber</button>
       <button type="button" class="fchip" aria-pressed={prefs.det === 'bubble'} onclick={() => choose('bubble')}>Bubble chamber</button>
       <button type="button" class="fchip" aria-pressed={prefs.det === 'collider'} onclick={() => choose('collider')}>Collider detector <span class="beyond">beyond the spec</span></button>
-    </div>
+    {/snippet}
+    {#if phoneDrawer && !off}
+      <OptionStrip label="Detector">{@render pickerOptions1()}</OptionStrip>
+    {:else}
+      <div class="picker" role="group" aria-label="Detector">{@render pickerOptions1()}</div>
+    {/if}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div class="spacebox" onpointerdown={pdown} onpointerup={pup}>
       {#if seen}
@@ -241,6 +248,22 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sideControls()}
+    {@render results()}
+  {/if}
+</main>
+
+<SimControlsDrawer scope="particles-detect" active={phoneDrawer && !off} controls={drawerContent} />
+
+{#snippet drawerContent()}
+  <div class="particles-drawer-content det">
+    {@render sideControls()}
+    {@render results()}
+  </div>
+{/snippet}
+
+{#snippet sideControls()}
   <aside class="side">
     <section class="panel" aria-label="Controls">
       {#if prefs.det === 'cloud'}
@@ -352,7 +375,7 @@
             <p class="why pad2"><b>Safety:</b> {info.safety}</p>
           </div>
         {/key}
-        <div class="srcs small" role="group" aria-label="Read about a source">{#each CSOURCES as s (s.id)}<button type="button" class="linkish" class:on={prefs.info === s.id} onclick={() => (prefs.info = s.id)}>{s.label}</button>{/each}</div>
+        <div class="srcs small" role="group" aria-label="Read about a source">{#each CSOURCES as s (s.id)}<button type="button" class="linkish" class:on={prefs.info === s.id} aria-pressed={phoneDrawer && !off ? (prefs.info === s.id) : undefined} onclick={() => (prefs.info = s.id)}>{s.label}</button>{/each}</div>
       </section>
     {/if}
 
@@ -390,7 +413,9 @@
       </div>
     </section>
   </aside>
+{/snippet}
 
+{#snippet results()}
   <section class="panel explain full" aria-label="What happened">
     {#if prefs.det === 'bubble' && prefs.bmode === 'collide'}
       {#if result}
@@ -492,4 +517,4 @@
       </div>
     {/if}
   </section>
-</main>
+{/snippet}

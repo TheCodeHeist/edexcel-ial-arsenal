@@ -1,5 +1,6 @@
 /* Particle Lab: Nucleus tab (α scattering). Log-scale counts graph, the three conclusions, nuclide notation. */
 .picker.flat{margin:0}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .foil-option-strip>.option-strip{margin:0}
 .logplot{display:block;width:100%;height:auto;font-family:var(--f-mono);overflow:visible}
 .logplot .gl{stroke:color-mix(in srgb,var(--ink) 8%,transparent);stroke-width:1}
 .logplot .ax{stroke:var(--ink);stroke-width:1.6}

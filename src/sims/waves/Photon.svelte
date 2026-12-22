@@ -17,6 +17,8 @@
   /* Photons: spec 57–63. The photoelectric effect in a vacuum photocell or on a zinc plate on a gold-leaf
      electroscope, the wave and photon models side by side with how they developed, atomic energy levels and line
      spectra from a discharge tube through a grating, and a photon-energy calculator across the EM spectrum. */
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import { onDestroy } from 'svelte';
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -27,7 +29,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: PhotonPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: { prefs: PhotonPrefs; phoneBeta?: boolean; hidden?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -154,7 +156,7 @@
   }
 </script>
 
-<main class="layout photon" hidden={off}>
+<main class="layout photon" hidden={off} data-inline-sim-drawer={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Apparatus">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.mode === 'pe' ? 'Photoelectric effect' : 'Line spectra'}</small><span>{prefs.mode === 'lines' ? `${at.name} discharge tube and grating` : prefs.app === 'cell' ? `Vacuum photocell, ${mt.name.toLowerCase()} cathode` : `${mt.name} plate on an electroscope`}</span></div>
@@ -197,87 +199,7 @@
     </div>
   </section>
 
-  <aside class="side">
-    {#if prefs.mode === 'pe'}
-      <section class="panel" aria-label="Light and metal">
-        <div class="ph"><h2>Light and metal</h2></div>
-        <div class="ctls">
-          <div class="ctl">
-            <span class="ctl-l">Metal surface</span>
-            <div class="picker flat" role="group" aria-label="Metal">
-              {#each METALS as m (m.id)}
-                <button type="button" class="fchip" aria-pressed={prefs.metal === m.id} onclick={() => (prefs.metal = m.id)}>{m.name} <span class="phi">{plain(m.phi)} eV</span></button>
-              {/each}
-            </div>
-          </div>
-          <label class="ctl"><span class="ctl-l">Wavelength <b style:color={visible(prefs.nm) ? lambdaCss(prefs.nm) : undefined}>{prefs.nm} nm ({region})</b></span>
-            <input class="slider spectrum-slider" type="range" min="150" max="900" step="1" bind:value={prefs.nm} /></label>
-          <label class="ctl"><span class="ctl-l">Intensity <b>{Math.round(prefs.I * 100)}%</b></span>
-            <input class="slider" type="range" min="0" max="1" step="0.01" bind:value={prefs.I} /></label>
-          {#if prefs.app === 'cell'}
-            <label class="ctl"><span class="ctl-l">Stopping p.d. (anode negative) <b>{plain(prefs.V, 3)} V</b></span>
-              <input class="slider" type="range" min="0" max="5" step="0.01" bind:value={prefs.V} /></label>
-          {/if}
-        </div>
-        <dl class="reads pad">
-          <div><dt>Frequency f</dt><dd>{sci(f)} Hz</dd></div>
-          <div><dt>Photon energy hf</dt><dd>{plain(Eph)} eV<small class="j">{sci(Eph * E)} J</small></dd></div>
-          <div><dt>Work function φ</dt><dd>{plain(mt.phi)} eV<small class="j">{sci(mt.phi * E)} J</small></dd></div>
-          <div><dt>Threshold f₀ = φ/h</dt><dd>{sci(f0(mt.phi))} Hz<small class="j">λ₀ = {short(nm0(mt.phi))} nm</small></dd></div>
-          <div><dt>Eₖ(max) = hf − φ</dt><dd>{emits ? `${plain(ek)} eV` : 'none'}{#if emits}<small class="j">{sci(ek * E)} J</small>{/if}</dd></div>
-          <div><dt>v(max)</dt><dd>{emits ? `${sci(vMax(ek))} m s⁻¹` : '–'}</dd></div>
-          {#if prefs.app === 'cell'}
-            <div><dt>Photons per second</dt><dd>{sci(nPh, 2)}</dd></div>
-            <div><dt>Electrons reaching anode</dt><dd>{nE ? sci(nE, 2) : '0'} s⁻¹</dd></div>
-            <div class="wide"><dt>Stopping potential V<sub>s</sub> = Eₖ(max)/e</dt><dd>{emits ? `${plain(vs)} V` : 'no emission'}{#if emits}<button class="btn sm rec" type="button" onclick={record}>Find V<sub>s</sub> and plot it</button>{/if}</dd></div>
-          {/if}
-        </dl>
-      </section>
-    {:else}
-      <section class="panel" aria-label="Energy levels">
-        <div class="ph"><h2>Energy levels</h2></div>
-        <div class="picker" role="group" aria-label="Atom">
-          {#each ATOMS as a (a.id)}
-            <button type="button" class="fchip" aria-pressed={prefs.atom === a.id} onclick={() => (prefs.atom = a.id)}>{a.name}</button>
-          {/each}
-        </div>
-        <svg class="levels" viewBox="0 0 {LW} {LH}" role="group" aria-label="Energy-level diagram for {at.name}. Click a level to move the electron there.">
-          <line class="lv ion" x1="70" x2={LW - 70} y1={LT - 8} y2={LT - 8} />
-          <text class="lt" x={LW - 66} y={LT - 8}>0 eV (ionised)</text>
-          <!-- the ionisation level is clickable too -->
-          <rect class="hit" x="70" y={LT - 18} width={LW - 140} height="16" role="button" tabindex="0" aria-label="Ionise the atom" onclick={() => go(-1)} onkeydown={(e) => e.key === 'Enter' && go(-1)} />
-          {#each at.levels as l, i (i)}
-            <g class="lvg" class:on={lvl === i}>
-              <line class="lv" x1="70" x2={LW - 70} y1={ly(l.e)} y2={ly(l.e)} />
-              <text class="lt" x={LW - 66} y={ly(l.e)}>{plain(l.e, 3)} eV</text>
-              <text class="ln" x="64" y={ly(l.e)} text-anchor="end">{l.name}</text>
-              <rect class="hit" x="70" y={ly(l.e) - 7} width={LW - 140} height="14" role="button" tabindex="0" aria-label="Move the electron to {l.name}, {plain(l.e, 3)} eV" onclick={() => go(i)} onkeydown={(e) => e.key === 'Enter' && go(i)} />
-            </g>
-          {/each}
-          {#if last2 && trans}
-            {@const y1 = last2.from < 0 ? LT - 8 : ly(at.levels[last2.from].e)}
-            {@const y2 = last2.to < 0 ? LT - 8 : ly(at.levels[last2.to].e)}
-            <line class="tarrow" x1={LW / 2} x2={LW / 2} y1={y1} y2={y2 + (trans.up ? 6 : -6)} style:stroke={visible(trans.nm) ? lambdaCss(trans.nm) : undefined} marker-end="url(#ah)" />
-            <path class="squig" d={Array.from({ length: 9 }, (_, k) => `${k ? 'L' : 'M'}${LW / 2 + 12 + k * 6} ${(y1 + y2) / 2 + (k % 2 ? -5 : 5)}`).join(' ')} style:stroke={visible(trans.nm) ? lambdaCss(trans.nm) : undefined} />
-          {/if}
-          {#if lvl >= 0}<circle class="eball" cx={LW / 2} cy={ly(at.levels[lvl].e)} r="6" />{:else}<circle class="eball" cx={LW / 2 + 60} cy={LT - 8} r="6" />{/if}
-          <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahd" /></marker></defs>
-        </svg>
-        <p class="why pad2">Click a level to move the electron. Down: the atom emits a photon of exactly ΔE. Up: it must absorb exactly ΔE from a photon (or at least ΔE from a colliding electron). Not to scale near 0 eV.</p>
-        <dl class="reads pad">
-          {#if trans}
-            <div><dt>{trans.up ? (trans.ion ? 'Ionisation' : 'Absorbed') : 'Emitted'} ΔE</dt><dd>{plain(trans.dE)} eV<small class="j">{sci(trans.J)} J</small></dd></div>
-            <div><dt>{trans.ion ? 'Least photon f' : 'f = ΔE/h'}</dt><dd>{sci(trans.f)} Hz</dd></div>
-            <div class="wide"><dt>λ = c/f</dt><dd class="lam"><span class="sw" style:background={visible(trans.nm) ? lambdaCss(trans.nm) : 'transparent'} class:inv={!visible(trans.nm)}></span>{short(trans.nm)} nm · {bandOf(trans.nm * 1e-9).name.toLowerCase()}</dd></div>
-            {#if !trans.ion && at.lines && !trans.obs}<div class="wide"><dt>In a real {at.name.toLowerCase()} lamp</dt><dd class="txt">This line is missing or very faint: quantum rules (selection rules) make some jumps unlikely. <span class="beyond">beyond the spec</span></dd></div>{/if}
-            {#if at.id === 'h' && !trans.ion && last2 && last2.from >= 0 && last2.to >= 0}<div class="wide"><dt>Series</dt><dd class="txt">{seriesOf(Math.min(last2.from, last2.to))} <span class="beyond">beyond the spec</span></dd></div>{/if}
-          {:else}
-            <div class="wide"><dt>Ground state</dt><dd class="txt">The electron is in the lowest level. Click a higher one to excite it.</dd></div>
-          {/if}
-        </dl>
-      </section>
-    {/if}
-  </aside>
+  {#if !phoneBeta}{@render controls()}{/if}
 
   {#if prefs.mode === 'pe'}
     <section class="panel full" aria-label="Graph and working">
@@ -429,3 +351,88 @@
     </div>
   </section>
 </main>
+<SimControlsDrawer scope="waves-photon" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="side">
+    {#if prefs.mode === 'pe'}
+      <section class="panel" aria-label="Light and metal">
+        <div class="ph"><h2>Light and metal</h2></div>
+        <div class="ctls">
+          <div class="ctl">
+            <span class="ctl-l">Metal surface</span>
+            <OptionStrip label="Metal" pickerClass="flat" edgeBackground="var(--panel)">
+              {#each METALS as m (m.id)}
+                <button type="button" class="fchip" aria-pressed={prefs.metal === m.id} onclick={() => (prefs.metal = m.id)}>{m.name} <span class="phi">{plain(m.phi)} eV</span></button>
+              {/each}
+            </OptionStrip>
+          </div>
+          <label class="ctl"><span class="ctl-l">Wavelength <b style:color={visible(prefs.nm) ? lambdaCss(prefs.nm) : undefined}>{prefs.nm} nm ({region})</b></span>
+            <input class="slider spectrum-slider" type="range" min="150" max="900" step="1" bind:value={prefs.nm} /></label>
+          <label class="ctl"><span class="ctl-l">Intensity <b>{Math.round(prefs.I * 100)}%</b></span>
+            <input class="slider" type="range" min="0" max="1" step="0.01" bind:value={prefs.I} /></label>
+          {#if prefs.app === 'cell'}
+            <label class="ctl"><span class="ctl-l">Stopping p.d. (anode negative) <b>{plain(prefs.V, 3)} V</b></span>
+              <input class="slider" type="range" min="0" max="5" step="0.01" bind:value={prefs.V} /></label>
+          {/if}
+        </div>
+        <dl class="reads pad">
+          <div><dt>Frequency f</dt><dd>{sci(f)} Hz</dd></div>
+          <div><dt>Photon energy hf</dt><dd>{plain(Eph)} eV<small class="j">{sci(Eph * E)} J</small></dd></div>
+          <div><dt>Work function φ</dt><dd>{plain(mt.phi)} eV<small class="j">{sci(mt.phi * E)} J</small></dd></div>
+          <div><dt>Threshold f₀ = φ/h</dt><dd>{sci(f0(mt.phi))} Hz<small class="j">λ₀ = {short(nm0(mt.phi))} nm</small></dd></div>
+          <div><dt>Eₖ(max) = hf − φ</dt><dd>{emits ? `${plain(ek)} eV` : 'none'}{#if emits}<small class="j">{sci(ek * E)} J</small>{/if}</dd></div>
+          <div><dt>v(max)</dt><dd>{emits ? `${sci(vMax(ek))} m s⁻¹` : '–'}</dd></div>
+          {#if prefs.app === 'cell'}
+            <div><dt>Photons per second</dt><dd>{sci(nPh, 2)}</dd></div>
+            <div><dt>Electrons reaching anode</dt><dd>{nE ? sci(nE, 2) : '0'} s⁻¹</dd></div>
+            <div class="wide"><dt>Stopping potential V<sub>s</sub> = Eₖ(max)/e</dt><dd>{emits ? `${plain(vs)} V` : 'no emission'}{#if emits}<button class="btn sm rec" type="button" onclick={record}>Find V<sub>s</sub> and plot it</button>{/if}</dd></div>
+          {/if}
+        </dl>
+      </section>
+    {:else}
+      <section class="panel" aria-label="Energy levels">
+        <div class="ph"><h2>Energy levels</h2></div>
+        <OptionStrip label="Atom" edgeBackground="var(--panel)">
+          {#each ATOMS as a (a.id)}
+            <button type="button" class="fchip" aria-pressed={prefs.atom === a.id} onclick={() => (prefs.atom = a.id)}>{a.name}</button>
+          {/each}
+        </OptionStrip>
+        <svg class="levels" viewBox="0 0 {LW} {LH}" role="group" aria-label="Energy-level diagram for {at.name}. Click a level to move the electron there.">
+          <line class="lv ion" x1="70" x2={LW - 70} y1={LT - 8} y2={LT - 8} />
+          <text class="lt" x={LW - 66} y={LT - 8}>0 eV (ionised)</text>
+          <!-- the ionisation level is clickable too -->
+          <rect class="hit" x="70" y={LT - 18} width={LW - 140} height="16" role="button" tabindex="0" aria-label="Ionise the atom" onclick={() => go(-1)} onkeydown={(e) => e.key === 'Enter' && go(-1)} />
+          {#each at.levels as l, i (i)}
+            <g class="lvg" class:on={lvl === i}>
+              <line class="lv" x1="70" x2={LW - 70} y1={ly(l.e)} y2={ly(l.e)} />
+              <text class="lt" x={LW - 66} y={ly(l.e)}>{plain(l.e, 3)} eV</text>
+              <text class="ln" x="64" y={ly(l.e)} text-anchor="end">{l.name}</text>
+              <rect class="hit" x="70" y={ly(l.e) - 7} width={LW - 140} height="14" role="button" tabindex="0" aria-label="Move the electron to {l.name}, {plain(l.e, 3)} eV" onclick={() => go(i)} onkeydown={(e) => e.key === 'Enter' && go(i)} />
+            </g>
+          {/each}
+          {#if last2 && trans}
+            {@const y1 = last2.from < 0 ? LT - 8 : ly(at.levels[last2.from].e)}
+            {@const y2 = last2.to < 0 ? LT - 8 : ly(at.levels[last2.to].e)}
+            <line class="tarrow" x1={LW / 2} x2={LW / 2} y1={y1} y2={y2 + (trans.up ? 6 : -6)} style:stroke={visible(trans.nm) ? lambdaCss(trans.nm) : undefined} marker-end="url(#ah)" />
+            <path class="squig" d={Array.from({ length: 9 }, (_, k) => `${k ? 'L' : 'M'}${LW / 2 + 12 + k * 6} ${(y1 + y2) / 2 + (k % 2 ? -5 : 5)}`).join(' ')} style:stroke={visible(trans.nm) ? lambdaCss(trans.nm) : undefined} />
+          {/if}
+          {#if lvl >= 0}<circle class="eball" cx={LW / 2} cy={ly(at.levels[lvl].e)} r="6" />{:else}<circle class="eball" cx={LW / 2 + 60} cy={LT - 8} r="6" />{/if}
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahd" /></marker></defs>
+        </svg>
+        <p class="why pad2">Click a level to move the electron. Down: the atom emits a photon of exactly ΔE. Up: it must absorb exactly ΔE from a photon (or at least ΔE from a colliding electron). Not to scale near 0 eV.</p>
+        <dl class="reads pad">
+          {#if trans}
+            <div><dt>{trans.up ? (trans.ion ? 'Ionisation' : 'Absorbed') : 'Emitted'} ΔE</dt><dd>{plain(trans.dE)} eV<small class="j">{sci(trans.J)} J</small></dd></div>
+            <div><dt>{trans.ion ? 'Least photon f' : 'f = ΔE/h'}</dt><dd>{sci(trans.f)} Hz</dd></div>
+            <div class="wide"><dt>λ = c/f</dt><dd class="lam"><span class="sw" style:background={visible(trans.nm) ? lambdaCss(trans.nm) : 'transparent'} class:inv={!visible(trans.nm)}></span>{short(trans.nm)} nm · {bandOf(trans.nm * 1e-9).name.toLowerCase()}</dd></div>
+            {#if !trans.ion && at.lines && !trans.obs}<div class="wide"><dt>In a real {at.name.toLowerCase()} lamp</dt><dd class="txt">This line is missing or very faint: quantum rules (selection rules) make some jumps unlikely. <span class="beyond">beyond the spec</span></dd></div>{/if}
+            {#if at.id === 'h' && !trans.ion && last2 && last2.from >= 0 && last2.to >= 0}<div class="wide"><dt>Series</dt><dd class="txt">{seriesOf(Math.min(last2.from, last2.to))} <span class="beyond">beyond the spec</span></dd></div>{/if}
+          {:else}
+            <div class="wide"><dt>Ground state</dt><dd class="txt">The electron is in the lowest level. Click a higher one to excite it.</dd></div>
+          {/if}
+        </dl>
+      </section>
+    {/if}
+  </aside>
+{/snippet}

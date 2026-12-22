@@ -12,6 +12,8 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   /* Nucleus: Geiger and Marsden's α-scattering experiment and Rutherford's explanation. Every α fired is sampled from
      Rutherford's law for the chosen foil (scatter.ts), counted in 5° bins and compared with the 1/sin⁴(θ/2)
      prediction; a sample of them (and every strongly deflected one) is flown in the 3D view. */
@@ -25,7 +27,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: ScatPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: ScatPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -122,7 +124,7 @@
   const ek = $derived(prefs.mev * MEV);
 </script>
 
-<main class="layout" hidden={off}>
+<main class="layout particles-mobile-stage" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="The α-scattering experiment">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.view === 'exp' ? 'Geiger–Marsden experiment' : 'Close-up'}</small><span>{prefs.view === 'exp' ? `α particles on ${tg.name} foil` : nuclear ? `One ${tg.name} nucleus` : 'One plum-pudding atom'}</span></div>
@@ -157,6 +159,22 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sideControls()}
+    {@render results()}
+  {/if}
+</main>
+
+<SimControlsDrawer scope="particles-nucleus" active={phoneDrawer && !off} controls={drawerContent} />
+
+{#snippet drawerContent()}
+  <div class="particles-drawer-content">
+    {@render sideControls()}
+    {@render results()}
+  </div>
+{/snippet}
+
+{#snippet sideControls()}
   <aside class="side">
     <section class="panel" aria-label="Set-up">
       <div class="ph"><h2>Set-up</h2></div>
@@ -167,11 +185,18 @@
         </div>
         <div class="ctl">
           <span class="ctl-l">Foil</span>
-          <div class="picker flat" role="group" aria-label="Foil">
+          {#snippet foilOptions()}
             {#each TARGETS as x (x.id)}
               <button type="button" class="fchip" aria-pressed={prefs.target === x.id} onclick={() => (prefs.target = x.id)}>{x.name} ({x.sym}, Z = {x.Z})</button>
             {/each}
-          </div>
+          {/snippet}
+          {#if phoneDrawer && !off}
+            <div class="foil-option-strip">
+              <OptionStrip label="Foil" pickerClass="flat" edgeBackground="var(--panel)">{@render foilOptions()}</OptionStrip>
+            </div>
+          {:else}
+            <div class="picker flat" role="group" aria-label="Foil">{@render foilOptions()}</div>
+          {/if}
         </div>
         <label class="ctl"><span class="ctl-l">α kinetic energy <b>{plain(prefs.mev, 2)} MeV</b></span>
           <input class="slider" type="range" min="4" max="8" step="0.1" bind:value={prefs.mev} /></label>
@@ -200,7 +225,9 @@
       </div>
     </section>
   </aside>
+{/snippet}
 
+{#snippet results()}
   <section class="panel full" aria-label="Results">
     <div class="ph"><h2>Counts against angle</h2></div>
     <div class="cols2">
@@ -271,4 +298,4 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}

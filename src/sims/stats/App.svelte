@@ -2,6 +2,8 @@
   /* Stats Lab: Edexcel IAL Mathematics Statistics 1–3 (WST01, WST02, WST03).
      Hash-routed tabs: #dist #tests #corr #data #prob #clt #practice. */
   import { onMount, tick } from 'svelte';
+  import { getLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, onSurface } from '../../lib/surface';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import { keyReady } from '../../lib/ai';
@@ -37,6 +39,7 @@
 
   let mode = $state<StatsMode>('dist');
   let aiNotice = $state('');
+  let phoneBeta = $state(false);
   let cltRef = $state<CltSampler>();
   const views: Record<StatsMode, HTMLElement | undefined> = $state({
     dist: undefined, tests: undefined, corr: undefined, data: undefined, prob: undefined, clt: undefined, practice: undefined,
@@ -147,11 +150,16 @@
   });
 
   onMount(() => {
+    function updateSurface() { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; }
+    const stopLayout = onLayout(updateSurface), stopSurface = onSurface(updateSurface);
+    updateSurface();
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = registerTools();
     return () => {
       removeEventListener('hashchange', fromHash);
+      stopLayout();
+      stopSurface();
       unprovide();
     };
   });
@@ -164,6 +172,8 @@
   tabs={TABS}
   value={mode}
   onselect={setMode}
+  smoothMobileModes
+  beforeMobileModeOpen={() => window.dispatchEvent(new Event('arsenal-sim-dismiss-drawer'))}
 />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
@@ -181,10 +191,10 @@
   </span>
 </div>
 
-<div bind:this={views.dist}><Distributions prefs={distP} hidden={mode !== 'dist'} bind:stats={stats.dist} /></div>
-<div bind:this={views.tests}><HypothesisTests prefs={testP} hidden={mode !== 'tests'} bind:stats={stats.tests} /></div>
-<div bind:this={views.corr}><Correlation prefs={corrP} hidden={mode !== 'corr'} bind:stats={stats.corr} /></div>
-<div bind:this={views.data}><BoxPlots prefs={boxP} hidden={mode !== 'data'} bind:stats={stats.data} /></div>
-<div bind:this={views.prob}><Probability prefs={probP} hidden={mode !== 'prob'} bind:stats={stats.prob} /></div>
-<div bind:this={views.clt}><CltSampler bind:this={cltRef} prefs={cltP} hidden={mode !== 'clt'} bind:stats={stats.clt} /></div>
+<div bind:this={views.dist}><Distributions {phoneBeta} prefs={distP} hidden={mode !== 'dist'} bind:stats={stats.dist} /></div>
+<div bind:this={views.tests}><HypothesisTests {phoneBeta} prefs={testP} hidden={mode !== 'tests'} bind:stats={stats.tests} /></div>
+<div bind:this={views.corr}><Correlation {phoneBeta} prefs={corrP} hidden={mode !== 'corr'} bind:stats={stats.corr} /></div>
+<div bind:this={views.data}><BoxPlots {phoneBeta} prefs={boxP} hidden={mode !== 'data'} bind:stats={stats.data} /></div>
+<div bind:this={views.prob}><Probability {phoneBeta} prefs={probP} hidden={mode !== 'prob'} bind:stats={stats.prob} /></div>
+<div bind:this={views.clt}><CltSampler {phoneBeta} bind:this={cltRef} prefs={cltP} hidden={mode !== 'clt'} bind:stats={stats.clt} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

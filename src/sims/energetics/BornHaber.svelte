@@ -7,6 +7,8 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   /* Born–Haber Cycles: 3D energy-level staircase, lattice energy, polarisation (exp vs theo) & enthalpy of solution (Spec 12.1–12.7). */
   import View3D from './View3D.svelte';
   import type { BHLook } from './bornhaber3d';
@@ -14,8 +16,8 @@
   import { signed } from './consts';
   import { chem } from '../../lib/chem';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: BHPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: BHPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -44,7 +46,7 @@
   });
 </script>
 
-<main class="layout en-bh" hidden={off}>
+<main class="layout en-bh" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="3D Born-Haber staircase">
     <div class="stage-head">
       <div class="label-chip">
@@ -53,14 +55,14 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose an ionic compound">
+    <OptionStrip edgeBackground="var(--panel)" label="Choose an ionic compound">
       {#each BH_CYCLES as c (c.id)}
-        <button type="button" class="chip" class:on={prefs.id === c.id}
+        <button type="button" class="chip" class:on={prefs.id === c.id} aria-pressed={prefs.id === c.id}
           onclick={() => { prefs.id = c.id; prefs.step = c.steps.length - 1; }}>
           <span>{@html chem(c.formula)}</span>
         </button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}
@@ -82,7 +84,7 @@
 
     <div class="en-steps">
       {#each cycle.steps as st, i (st.id)}
-        <button type="button" class="en-step" class:on={safeStep === i} onclick={() => (prefs.step = i)}>
+        <button type="button" class="en-step" class:on={safeStep === i} aria-pressed={safeStep === i} onclick={() => (prefs.step = i)}>
           <span class="st-sym">{st.symbol}</span>
           <span class="st-val" class:endo={st.dh > 0} class:exo={st.dh < 0}>{signed(st.dh, 0)}</span>
         </button>
@@ -91,6 +93,10 @@
     <p class="note pad"><b>{curStep.name} → {curStep.stateAfter}:</b> {curStep.note}</p>
   </section>
 
+  {#if !(phoneDrawer && !off)}{@render drawerControls()}{/if}
+</main>
+
+{#snippet drawerControls()}
   <aside class="side">
     <section class="panel" aria-label="Lattice energy and polarisation">
       <div class="ph"><h2>Lattice energy &amp; covalent character</h2></div>
@@ -121,4 +127,10 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+{#snippet mobileControls()}
+  <div class="en-bh">{@render drawerControls()}</div>
+{/snippet}
+
+<SimControlsDrawer scope="energetics:bornhaber" active={phoneDrawer && !off} controls={mobileControls} />

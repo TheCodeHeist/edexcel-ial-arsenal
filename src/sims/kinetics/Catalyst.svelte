@@ -10,6 +10,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Catalysts: an alternative route with a lower activation energy (spec 9.5), reaction profiles with the
      intermediate (9.6), catalysts and sustainable industry (9.7), the catalyst on the Maxwell–Boltzmann curve (9.8),
      homogeneous and heterogeneous catalysts (11.1ix), and a solid catalyst for gas reactions providing a surface
@@ -24,7 +26,7 @@
   import { plain } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: CatalystPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: CatalystPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -89,13 +91,17 @@
   export function getState() { return { stage: si, playing, co }; }
 </script>
 
-<main class="layout kn-catalyst" hidden={off}>
+{#snippet surfaceSelector()}
+  <Seg label="Reaction" options={[['ethene', 'Ethene + hydrogen on Ni', 'Ni'], ['haber', 'Haber process on Fe', 'Fe']]} bind:value={prefs.surf} onchange={() => (stage = 0)} />
+{/snippet}
+
+<main class="layout kn-catalyst" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Catalysis on a metal surface">
     <div class="stage-head">
       <div class="label-chip"><small>Heterogeneous catalysis</small><span>{S.equation} on {S.metalName}</span></div>
-      <div class="stage-tools">
-        <Seg label="Reaction" options={[['ethene', 'Ethene + hydrogen on Ni', 'Ni'], ['haber', 'Haber process on Fe', 'Fe']]} bind:value={prefs.surf} onchange={() => (stage = 0)} />
-      </div>
+      {#if !phoneDrawer || off}
+        <div class="stage-tools">{@render surfaceSelector()}</div>
+      {/if}
     </div>
     <div class="spacebox">
       {#if seen}
@@ -108,7 +114,10 @@
       {/if}
     </div>
     <div class="playbar">
-      <button class="btn primary big playbtn" type="button" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+      <div class="catalyst-action-row">
+        <button class="btn primary big playbtn" type="button" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+        {#if phoneDrawer && !off}{@render surfaceSelector()}{/if}
+      </div>
       <button class="btn step" type="button" onclick={() => go(stage - 1)} aria-label="Previous stage">‹</button>
       <div class="picker flat stages" role="group" aria-label="Stage">
         {#each S.stages as s, i (s.title)}<button type="button" class="fchip" aria-pressed={si === i} onclick={() => go(i)} title={s.title}>{i + 1}</button>{/each}
@@ -118,6 +127,13 @@
     <p class="caption">{S.stages[si].text}</p>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Kinds of catalyst">
       <div class="ph"><h2>Two kinds of catalyst</h2></div>
@@ -136,7 +152,9 @@
       <p class="why pad2">{S.note}</p>
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   <section class="panel full" aria-label="Reaction profiles">
     <div class="ph phrow"><h2>Reaction profiles</h2>
       <div class="phctl">
@@ -227,9 +245,9 @@
           <text class="tt" x="100" y="22" text-anchor="middle">{step.temp}</text>
         </svg>
         <div class="costeps">
-          <div class="picker flat" role="group" aria-label="Demonstration step">
+          <OptionStrip label="Demonstration step" pickerClass="flat">
             {#each CO_STEPS as s, i (s.id)}<button type="button" class="fchip" aria-pressed={co === i} onclick={() => { clearTimeout(coRun); co = i; }}>{i + 1}. {s.title}</button>{/each}
-          </div>
+          </OptionStrip>
           <button class="btn primary" type="button" onclick={runCo}>Run the demonstration</button>
         </div>
       </div>
@@ -286,4 +304,6 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-catalyst" {controls} {learn} />

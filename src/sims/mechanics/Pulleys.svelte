@@ -19,12 +19,14 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, G, solvePulley } from './physics';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: PulleyPrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -173,7 +175,7 @@
   });
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" class:mc-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Pulleys and connected particles">
     <div class="stage-head">
       <div class="label-chip">
@@ -191,7 +193,7 @@
         {playing ? 'Pause' : simT > 0 && simT < totalAnimT - 1e-6 ? 'Resume' : 'Release'}
       </button>
       <button type="button" class="btn sm" onclick={() => { playing = false; simT = 0; }}>Reset</button>
-      <span class="muted" style="margin-left:6px">
+      <span class="muted mc-motion-readout" style:margin-left={phoneBeta ? undefined : "6px"}>
         {anim.slack ? 'String slack (m₂ hit floor)!' : `t = ${fmt(simT, 2)} s · v = ${fmt(anim.v, 2)} m s⁻¹`}
       </span>
     </div>
@@ -278,7 +280,12 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="Pulley controls">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="mechanics-pulleys" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:mc-drawer-controls={phoneBeta} aria-label="Pulley controls">
     <div class="ph"><h2>System Parameters</h2></div>
     <div class="ctls">
       <div class="row2">
@@ -318,4 +325,4 @@
       { id: 'M1.4.4', label: 'Friction' },
     ]} />
   </aside>
-</main>
+{/snippet}

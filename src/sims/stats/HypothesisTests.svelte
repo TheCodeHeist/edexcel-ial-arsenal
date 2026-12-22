@@ -55,6 +55,7 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import {
@@ -63,8 +64,9 @@
     chi2Pdf, buildGofModelCells, chi2GoodnessOfFit, chi2Contingency,
   } from './math';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: TestPrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -413,7 +415,7 @@
   });
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" class:st-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Hypothesis test visualiser">
     <div class="stage-head">
       <div class="label-chip">
@@ -614,7 +616,12 @@
   </section>
 
   <!-- Right controls panel -->
-  <aside class="panel side" aria-label="Test parameters">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="stats-tests" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:st-drawer-controls={phoneBeta} aria-label="Test parameters">
     <div class="ph"><h2>Test Setup</h2></div>
     <div class="ctls">
       {#if prefs.mode !== 'chi2'}
@@ -741,4 +748,4 @@
       { id: 'S3.4.2', label: 'Degrees of freedom' },
     ]} />
   </aside>
-</main>
+{/snippet}

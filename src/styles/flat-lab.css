@@ -16,12 +16,48 @@
 :root[data-lab-ui="flat"][data-mode="dark"] body{background-color:var(--bg)}
 :root[data-lab-ui="flat"] .aurora{display:none}
 /* no blur anywhere, as on the redesign's pages (flat.css says why); what sits over content gets a solid fill */
-:root[data-lab-ui="flat"] :is(.hud,.zb,.dock,.board-selbar,.app-deck-bar,.app-tabbar),
+:root[data-lab-ui="flat"] :is(.hud,.zb,.dock,.sheet,.app-sheet-bg,.board-selbar,.app-deck-bar,.app-tabbar),
 :root[data-lab-ui="flat"] .top::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-:root[data-lab-ui="flat"][data-lab-ui][data-mode] :is(.dock,.app-deck-bar,.app-tabbar),:root[data-lab-ui="flat"]:is([data-surface="phone"],[data-surface="tablet"]) .top::before{background:var(--panel)}
+:root[data-lab-ui="flat"][data-lab-ui][data-mode] :is(.dock,.sheet,.app-sheet,.app-deck-bar,.app-tabbar),:root[data-lab-ui="flat"]:is([data-surface="phone"],[data-surface="tablet"]) .top::before{background:var(--panel)}
 :root[data-lab-ui="flat"] :is(.glass,.panel,.tabs,.seg,.theme-btn,.perf-btn,.search,.flow,.at,.rx,.ask){
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel);border-color:var(--rim);box-shadow:none}
 :root[data-lab-ui="flat"] :is(.theme-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel);
   box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
 :root[data-lab-ui="flat"] :is(.seg>.ind,.tabs>.ind,.tabs>a>.ind){box-shadow:none}
 :root[data-lab-ui="flat"] .btn{box-shadow:none}
+
+/* Phone New Beta simulation controls: a real pressed toggle is accented.
+   Neutral Seg indicators and ordinary action buttons remain independent. */
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim:not([data-tool="carbon-alchemy"],[data-tool="d-block-colour-bench"])
+  :is(.layout:not(.practice),.drawer-persistent-sheet,.sim-workspace-layer .sheet) button.btn[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim:not([data-tool="carbon-alchemy"],[data-tool="d-block-colour-bench"])
+  :is(.layout:not(.practice),.drawer-persistent-sheet,.sim-workspace-layer .sheet) button.btn.primary[aria-pressed="false"]{
+  background:var(--raised);border-color:var(--rim);color:var(--ink);box-shadow:none;
+}
+
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim button[data-sim-toggle][aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none;
+}
+
+/* On phones a wrapped segmented control centers each actual row. The normal
+   Seg padding/height is unchanged, and narrower layouts may still wrap. */
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim:not([data-tool="carbon-alchemy"])
+  :is(.layout:not(.practice),.drawer-persistent-sheet,.sim-workspace-layer .sheet,.scope) .seg{
+  justify-content:center;max-width:100%;
+}
+/* The original .cols2 phone rule was under-specific; two narrow learning
+   columns leave a 120px-wide diagram. Stack them in reviewed mobile tools. */
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim:not([data-tool="carbon-alchemy"],[data-tool="d-block-colour-bench"])
+  :is(.layout:not(.practice),.drawer-persistent-sheet,.sim-workspace-layer .sheet) .cols2{
+  grid-template-columns:minmax(0,1fr);
+}
+
+/* Short phone viewports reserve the real 52px pill plus its 8px inset and
+   a small gap, so a scrolled stage never visibly runs behind the dock. */
+@media (max-height:700px){
+  :root[data-surface="phone"][data-lab-ui="flat"][data-app-workspace="1"] body.sim .layout[data-shared-sim-drawer]{
+    height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 68px - env(safe-area-inset-bottom,0px));
+  }
+}

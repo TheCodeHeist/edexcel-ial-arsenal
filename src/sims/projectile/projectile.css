@@ -113,3 +113,26 @@
 :root[data-surface="phone"] .exbtn{flex:none;width:210px;padding:9px 11px;border-color:var(--rim);background:var(--raised);border-radius:var(--r-md)}
 :root[data-surface="phone"] .num{height:40px;font-size:16px}
 :root[data-surface="phone"] .nudge .btn{min-width:40px;min-height:40px;justify-content:center}
+
+/* Leave result panels in flow above the floating Controls launcher. */
+:root[data-surface="phone"][data-lab-ui="flat"] .layout[data-inline-sim-drawer]{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"stage" "graph";
+  padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout[data-inline-sim-drawer] > .stage :is(.stage-tools,.playbar,.shows){
+  justify-content:center;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout[data-inline-sim-drawer] > .stage .stage-head{
+  flex-wrap:wrap;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout[data-inline-sim-drawer] > .stage .stage-tools{
+  width:100%;
+}
+
+/* Match the universal strip edges without adding inset space around the example cards. */
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .exlist-beta{padding:0}
+
+:root[data-surface="phone"][data-lab-ui="flat"] body[data-tool="projectile-lab"] .scope{justify-content:center}
+
+:root[data-surface="phone"][data-lab-ui="flat"] body[data-tool="projectile-lab"] .sim-standard-controls .ctls .seg{align-self:center;width:fit-content;max-width:100%;justify-content:center}

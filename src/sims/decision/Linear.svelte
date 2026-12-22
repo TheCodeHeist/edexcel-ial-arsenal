@@ -7,10 +7,11 @@
 <script lang="ts">
   /* D1.5 linear programming: draw the constraints, find R, then the ruler method (slide the objective line) and the
      vertex method (test every vertex), and integer solutions when only whole numbers make sense. */
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import { vertices, optimum, integerOptimum, range, regionPolygon, objective, feasible, fmt, conText, type Con, type Pt } from './lp';
 
-  let { prefs, hidden = false, stats = $bindable([]) }: { prefs: LpPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden = false, mobileBetaPhone = false, stats = $bindable([]) }: { prefs: LpPrefs; hidden?: boolean; mobileBetaPhone?: boolean; stats?: [string, string | number][] } = $props();
 
   const lp = $derived(prefs.lp);
   const rg = $derived(range(lp));
@@ -54,7 +55,38 @@
   const presetIx = $derived(LPS.findIndex((x) => x.name === lp.name));
 </script>
 
-<main class="layout dec-two" {hidden}>
+{#snippet controls()}
+  <div class="ph"><h2>Problem</h2></div>
+  <div class="ctls">
+    <select class="inp" value={presetIx} onchange={(e) => load(+(e.currentTarget as HTMLSelectElement).value)}>
+      {#each LPS as x, k (k)}<option value={k}>{x.name}</option>{/each}
+      {#if presetIx < 0}<option value={-1} disabled>Edited</option>{/if}
+    </select>
+    <p class="why">{lp.story}</p>
+  </div>
+  <div class="ph"><h2>Formulation</h2></div>
+  <div class="ctls form">
+    <div class="lprow">
+      <select class="inp xs" bind:value={lp.obj.sense} onchange={() => (lp.name = 'Edited')}><option value="max">Maximise</option><option value="min">Minimise</option></select>
+      <input class="inp xs" type="number" bind:value={lp.obj.p} onchange={() => (lp.name = 'Edited')} />x +
+      <input class="inp xs" type="number" bind:value={lp.obj.q} onchange={() => (lp.name = 'Edited')} />y
+    </div>
+    <small class="muted">subject to</small>
+    {#each lp.cons as k, j (j)}
+      <div class="lprow">
+        <input class="inp xs" type="number" bind:value={k.a} onchange={() => (lp.name = 'Edited')} />x +
+        <input class="inp xs" type="number" bind:value={k.b} onchange={() => (lp.name = 'Edited')} />y
+        <select class="inp xs" bind:value={k.op} onchange={() => (lp.name = 'Edited')}><option value="<=">≤</option><option value=">=">≥</option></select>
+        <input class="inp xs" type="number" bind:value={k.c} onchange={() => (lp.name = 'Edited')} />
+        <button class="btn sm" type="button" aria-label="Remove constraint" onclick={() => { lp.cons.splice(j, 1); lp.name = 'Edited'; }} disabled={lp.cons.length <= 1}>✕</button>
+      </div>
+    {/each}
+    <div class="lprow"><button class="btn sm" type="button" onclick={addCon} disabled={lp.cons.length >= 5}>+ constraint</button><span class="muted">x, y ≥ 0</span>
+      <label class="sb-quiz"><input type="checkbox" bind:checked={lp.integer} /> whole numbers only</label></div>
+  </div>
+{/snippet}
+
+<main class="layout dec-two" {hidden} data-inline-sim-workspace={mobileBetaPhone ? "" : undefined}>
   <section class="panel stage">
     <div class="stage-head">
       <Seg label="Shading" options={[['unwanted', 'Shade unwanted'], ['feasible', 'Shade R']]} bind:value={prefs.shade} />
@@ -104,34 +136,7 @@
   </section>
 
   <aside class="panel side">
-    <div class="ph"><h2>Problem</h2></div>
-    <div class="ctls">
-      <select class="inp" value={presetIx} onchange={(e) => load(+(e.currentTarget as HTMLSelectElement).value)}>
-        {#each LPS as x, k (k)}<option value={k}>{x.name}</option>{/each}
-        {#if presetIx < 0}<option value={-1} disabled>Edited</option>{/if}
-      </select>
-      <p class="why">{lp.story}</p>
-    </div>
-    <div class="ph"><h2>Formulation</h2></div>
-    <div class="ctls form">
-      <div class="lprow">
-        <select class="inp xs" bind:value={lp.obj.sense} onchange={() => (lp.name = 'Edited')}><option value="max">Maximise</option><option value="min">Minimise</option></select>
-        <input class="inp xs" type="number" bind:value={lp.obj.p} onchange={() => (lp.name = 'Edited')} />x +
-        <input class="inp xs" type="number" bind:value={lp.obj.q} onchange={() => (lp.name = 'Edited')} />y
-      </div>
-      <small class="muted">subject to</small>
-      {#each lp.cons as k, j (j)}
-        <div class="lprow">
-          <input class="inp xs" type="number" bind:value={k.a} onchange={() => (lp.name = 'Edited')} />x +
-          <input class="inp xs" type="number" bind:value={k.b} onchange={() => (lp.name = 'Edited')} />y
-          <select class="inp xs" bind:value={k.op} onchange={() => (lp.name = 'Edited')}><option value="<=">≤</option><option value=">=">≥</option></select>
-          <input class="inp xs" type="number" bind:value={k.c} onchange={() => (lp.name = 'Edited')} />
-          <button class="btn sm" type="button" aria-label="Remove constraint" onclick={() => { lp.cons.splice(j, 1); lp.name = 'Edited'; }} disabled={lp.cons.length <= 1}>✕</button>
-        </div>
-      {/each}
-      <div class="lprow"><button class="btn sm" type="button" onclick={addCon} disabled={lp.cons.length >= 5}>+ constraint</button><span class="muted">x, y ≥ 0</span>
-        <label class="sb-quiz"><input type="checkbox" bind:checked={lp.integer} /> whole numbers only</label></div>
-    </div>
+    {#if !mobileBetaPhone}{@render controls()}{/if}
     <div class="ph"><h2>Vertex method</h2></div>
     <div class="mx-wrap pad">
       <table class="mx">
@@ -149,3 +154,9 @@
     {/if}
   </aside>
 </main>
+
+{#snippet drawerControls()}
+  <div class="decision-drawer-content">{@render controls()}</div>
+{/snippet}
+
+<SimControlsDrawer scope="decision-linear" controls={drawerControls} active={mobileBetaPhone && !hidden} />

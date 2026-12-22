@@ -13,6 +13,8 @@
 </script>
 
 <script lang="ts">
+  import ShapesMobileDrawer from "./ShapesMobileDrawer.svelte";
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
   /* Mass Spectrometer: 3D TOF drift tube & magnetic deflection, isotope peaks, Cl2/Br2 molecular ion peaks & Ar calculation (2.3–2.5). */
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -21,8 +23,8 @@
   import { supN } from '../../lib/chem';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: MassPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: MassPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -80,7 +82,7 @@
   }));
 </script>
 
-<main class="layout ab-mass" hidden={off}>
+<main class="layout ab-mass" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? "" : undefined}>
   <section class="panel stage" aria-label="3D mass spectrometer">
     <div class="stage-head">
       <div class="label-chip">
@@ -95,15 +97,15 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a sample">
+    <OptionStrip label="Choose a sample">
       {#each SAMPLES as s (s.id)}
-        <button type="button" class="chip" class:on={!prefs.custom && prefs.sample === s.id}
+        <button type="button" class="chip" class:on={!prefs.custom && prefs.sample === s.id} aria-pressed={!prefs.custom && prefs.sample === s.id}
           onclick={() => { prefs.custom = false; prefs.sample = s.id; }}>
           {s.name}
         </button>
       {/each}
-      <button type="button" class="chip" class:on={prefs.custom} onclick={() => (prefs.custom = true)}>Custom</button>
-    </div>
+      <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} onclick={() => (prefs.custom = true)}>Custom</button>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}
@@ -153,6 +155,20 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render sidePanels()}
+  {/if}
+</main>
+
+{#if phoneDrawer && !off}
+  <ShapesMobileDrawer scope="massspec" title="Mass spectrometer controls">
+    {#snippet controls()}
+      <div class="atoms-shapes-controls ab-mass">{@render sidePanels()}</div>
+    {/snippet}
+  </ShapesMobileDrawer>
+{/if}
+
+{#snippet sidePanels()}
   <aside class="side">
     {#if prefs.custom}
       <section class="panel" aria-label="Custom isotopes">
@@ -197,4 +213,4 @@
       {/if}
     </section>
   </aside>
-</main>
+{/snippet}

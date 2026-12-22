@@ -16,6 +16,8 @@
      particles P and Q, the phase difference between them, and the two graphs every exam asks about: displacement
      against distance (a snapshot of the whole wave) and displacement against time (one particle, over time). Spec
      2.3, statements 33–37, 39 and 40. */
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import { onDestroy } from 'svelte';
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -26,7 +28,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: BenchPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: { prefs: BenchPrefs; phoneBeta?: boolean; hidden?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -158,7 +160,7 @@
   }
 </script>
 
-<main class="layout bench" hidden={off}>
+<main class="layout bench" hidden={off} data-inline-sim-drawer={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The wave in 3D">
     <div class="stage-head">
       <div class="label-chip"><small>{M.kind} wave</small><span>{M.name}</span></div>
@@ -192,65 +194,14 @@
     </div>
   </section>
 
-  <aside class="side">
-    <section class="panel" aria-label="The wave">
-      <div class="ph"><h2>The wave</h2></div>
-      <div class="ctls">
-        <label class="ctl"><span class="ctl-l">Amplitude A <b>{aText(A, M.aUnit)}</b></span>
-          <input class="slider" type="range" min={M.A[0]} max={aMax} step={M.A[2]} bind:value={S.A} /></label>
-        <label class="ctl"><span class="ctl-l">Frequency f <b>{plain(S.f, 3)} Hz</b></span>
-          <input class="slider" type="range" min={M.f[0]} max={M.f[1]} step={M.f[2]} bind:value={S.f} /></label>
-        <label class="ctl"><span class="ctl-l">Wave speed v <b>{plain(S.v, 3)} m s⁻¹</b></span>
-          <input class="slider" type="range" min={M.v[0]} max={M.v[1]} step={M.v[2]} bind:value={S.v} /></label>
-        {#if prefs.medium === 'slinky' && aMax < M.A[1]}<p class="why sm">Amplitude capped at {aText(aMax, 'cm')} here: any more and neighbouring coils would pass through each other.</p>{/if}
-        {#if prefs.medium === 'air'}<p class="why sm">Sound’s speed is set by the air (about 340 m s⁻¹ at room temperature), not by the loudspeaker: change f and λ changes instead.</p>{/if}
-      </div>
-      <dl class="reads pad">
-        <div><dt>Wavelength λ = v/f</dt><dd>{lenText(lam)}</dd></div>
-        <div><dt>Period T = 1/f</dt><dd>{timeText(T)}</dd></div>
-        <div><dt>Amplitude A</dt><dd>{aText(A, M.aUnit)}</dd></div>
-        <div><dt>Wavelengths shown</dt><dd>{plain(M.L / lam, 2)}</dd></div>
-        {#if prefs.medium === 'air'}<div class="wide"><dt>Pressure amplitude ≈ ρvωA <span class="beyond">beyond the spec</span></dt><dd>{plain(pAmp, 2)} Pa</dd></div>{/if}
-      </dl>
-      <div class="work">
-        <div class="eq">v = fλ ⇒ λ = v/f = {plain(S.v, 3)} ÷ {plain(S.f, 3)} = {lenText(lam)}</div>
-        <div class="eq">T = 1/f = 1 ÷ {plain(S.f, 3)} = {timeText(T)}</div>
-      </div>
-    </section>
-
-    <section class="panel" aria-label="Phase between P and Q">
-      <div class="ph"><h2>Phase: P and Q</h2></div>
-      <div class="ctls">
-        <label class="ctl"><span class="ctl-l"><span><span class="mk cp">P</span> at</span> <b>{lenText(P)}</b></span>
-          <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.P} /></label>
-        <label class="ctl"><span class="ctl-l"><span><span class="mk cq">Q</span> at</span> <b>{lenText(Q)}</b></span>
-          <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.Q} /></label>
-        <div class="picker flat" role="group" aria-label="Place Q">
-          <button type="button" class="fchip" onclick={() => setQ(0.25)}>Q = P + λ/4</button>
-          <button type="button" class="fchip" onclick={() => setQ(0.5)}>Q = P + λ/2</button>
-          <button type="button" class="fchip" onclick={() => setQ(1)}>Q = P + λ</button>
-        </div>
-      </div>
-      <dl class="reads pad">
-        <div><dt>Separation Δx</dt><dd>{lenText(Math.abs(dx))}</dd></div>
-        <div><dt>Δx / λ</dt><dd>{plain(Math.abs(dx) / lam, 3)}</dd></div>
-        <div><dt>Phase difference</dt><dd>{piText(phi)} rad</dd></div>
-        <div><dt>In degrees</dt><dd>{Math.round((phi * 180) / Math.PI)}°</dd></div>
-        <div class="wide"><dt>So P and Q are</dt><dd class="txt">{words ?? (prefs.pulse ? 'not on a continuous wave: a pulse has no phase' : 'neither in phase nor in antiphase')}</dd></div>
-      </dl>
-      <div class="work">
-        <div class="eq">φ = 2πΔx/λ = 2π × {plain(Math.abs(dx), 3)} ÷ {plain(lam, 3)} = {plain((2 * Math.PI * Math.abs(dx)) / lam, 3)} rad{(2 * Math.PI * Math.abs(dx)) / lam >= 2 * Math.PI ? ` → ${piText(phi)} after whole cycles` : ''}</div>
-        <div class="eq">A crest takes Δx/v = {timeText(Math.abs(dx) / S.v)} to go from {dx >= 0 ? 'P to Q' : 'Q to P'}{dx !== 0 ? `, so ${dx >= 0 ? 'Q' : 'P'} lags by that much` : ''}</div>
-      </div>
-    </section>
-  </aside>
+  {#if !phoneBeta}{@render controls()}{/if}
 
   <section class="panel full" aria-label="Graphs">
     <div class="ph"><h2>Two graphs of the same wave</h2>
       {#if long}
         <div class="stage-tools">
-          <button type="button" class="fchip" aria-pressed={prefs.pressure} onclick={() => (prefs.pressure = !prefs.pressure)}>Pressure</button>
-          <button type="button" class="fchip" aria-pressed={prefs.ghost} onclick={() => (prefs.ghost = !prefs.ghost)}>Drawn sideways</button>
+          <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.pressure} onclick={() => (prefs.pressure = !prefs.pressure)}>Pressure</button>
+          <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.ghost} onclick={() => (prefs.ghost = !prefs.ghost)}>Drawn sideways</button>
         </div>
       {/if}
     </div>
@@ -358,3 +309,59 @@
     </div>
   </section>
 </main>
+<SimControlsDrawer scope="waves-bench" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="side">
+    <section class="panel" aria-label="The wave">
+      <div class="ph"><h2>The wave</h2></div>
+      <div class="ctls">
+        <label class="ctl"><span class="ctl-l">Amplitude A <b>{aText(A, M.aUnit)}</b></span>
+          <input class="slider" type="range" min={M.A[0]} max={aMax} step={M.A[2]} bind:value={S.A} /></label>
+        <label class="ctl"><span class="ctl-l">Frequency f <b>{plain(S.f, 3)} Hz</b></span>
+          <input class="slider" type="range" min={M.f[0]} max={M.f[1]} step={M.f[2]} bind:value={S.f} /></label>
+        <label class="ctl"><span class="ctl-l">Wave speed v <b>{plain(S.v, 3)} m s⁻¹</b></span>
+          <input class="slider" type="range" min={M.v[0]} max={M.v[1]} step={M.v[2]} bind:value={S.v} /></label>
+        {#if prefs.medium === 'slinky' && aMax < M.A[1]}<p class="why sm">Amplitude capped at {aText(aMax, 'cm')} here: any more and neighbouring coils would pass through each other.</p>{/if}
+        {#if prefs.medium === 'air'}<p class="why sm">Sound’s speed is set by the air (about 340 m s⁻¹ at room temperature), not by the loudspeaker: change f and λ changes instead.</p>{/if}
+      </div>
+      <dl class="reads pad">
+        <div><dt>Wavelength λ = v/f</dt><dd>{lenText(lam)}</dd></div>
+        <div><dt>Period T = 1/f</dt><dd>{timeText(T)}</dd></div>
+        <div><dt>Amplitude A</dt><dd>{aText(A, M.aUnit)}</dd></div>
+        <div><dt>Wavelengths shown</dt><dd>{plain(M.L / lam, 2)}</dd></div>
+        {#if prefs.medium === 'air'}<div class="wide"><dt>Pressure amplitude ≈ ρvωA <span class="beyond">beyond the spec</span></dt><dd>{plain(pAmp, 2)} Pa</dd></div>{/if}
+      </dl>
+      <div class="work">
+        <div class="eq">v = fλ ⇒ λ = v/f = {plain(S.v, 3)} ÷ {plain(S.f, 3)} = {lenText(lam)}</div>
+        <div class="eq">T = 1/f = 1 ÷ {plain(S.f, 3)} = {timeText(T)}</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Phase between P and Q">
+      <div class="ph"><h2>Phase: P and Q</h2></div>
+      <div class="ctls">
+        <label class="ctl"><span class="ctl-l"><span><span class="mk cp">P</span> at</span> <b>{lenText(P)}</b></span>
+          <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.P} /></label>
+        <label class="ctl"><span class="ctl-l"><span><span class="mk cq">Q</span> at</span> <b>{lenText(Q)}</b></span>
+          <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.Q} /></label>
+        <OptionStrip label="Place Q" pickerClass="flat" edgeBackground="var(--panel)">
+          <button type="button" class="fchip" onclick={() => setQ(0.25)}>Q = P + λ/4</button>
+          <button type="button" class="fchip" onclick={() => setQ(0.5)}>Q = P + λ/2</button>
+          <button type="button" class="fchip" onclick={() => setQ(1)}>Q = P + λ</button>
+        </OptionStrip>
+      </div>
+      <dl class="reads pad">
+        <div><dt>Separation Δx</dt><dd>{lenText(Math.abs(dx))}</dd></div>
+        <div><dt>Δx / λ</dt><dd>{plain(Math.abs(dx) / lam, 3)}</dd></div>
+        <div><dt>Phase difference</dt><dd>{piText(phi)} rad</dd></div>
+        <div><dt>In degrees</dt><dd>{Math.round((phi * 180) / Math.PI)}°</dd></div>
+        <div class="wide"><dt>So P and Q are</dt><dd class="txt">{words ?? (prefs.pulse ? 'not on a continuous wave: a pulse has no phase' : 'neither in phase nor in antiphase')}</dd></div>
+      </dl>
+      <div class="work">
+        <div class="eq">φ = 2πΔx/λ = 2π × {plain(Math.abs(dx), 3)} ÷ {plain(lam, 3)} = {plain((2 * Math.PI * Math.abs(dx)) / lam, 3)} rad{(2 * Math.PI * Math.abs(dx)) / lam >= 2 * Math.PI ? ` → ${piText(phi)} after whole cycles` : ''}</div>
+        <div class="eq">A crest takes Δx/v = {timeText(Math.abs(dx) / S.v)} to go from {dx >= 0 ? 'P to Q' : 'Q to P'}{dx !== 0 ? `, so ${dx >= 0 ? 'Q' : 'P'} lags by that much` : ''}</div>
+      </div>
+    </section>
+  </aside>
+{/snippet}

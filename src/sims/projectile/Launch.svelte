@@ -12,6 +12,8 @@
   /* Launch: set the speed, angle, height, gravity and air resistance, fire, and compare shots. The ball leaves its
      strobe images, shadows on both axes and velocity components; the graph below plots any component against time
      for every shot, with a cursor at the moment shown. */
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Scene from './Scene.svelte';
   import type { Shot, Ball } from './scene';
   import Plot from '../circuit/Plot.svelte';
@@ -21,8 +23,8 @@
   import { sig } from '../circuit/format';
   import { EXAMPLES } from './examples';
 
-  let { prefs, shots = $bindable(), hidden: off = false }: {
-    prefs: LPrefs; shots: Launch[]; hidden?: boolean;
+  let { prefs, shots = $bindable(), phoneBeta = false, hidden: off = false }: {
+    prefs: LPrefs; shots: Launch[]; phoneBeta?: boolean; hidden?: boolean;
   } = $props();
 
   const COLORS = ['var(--ch1)', 'var(--ch2)', 'var(--ch3)', 'var(--ch4)', 'var(--ch5)', 'var(--ch6)'];
@@ -142,7 +144,7 @@
   }
 </script>
 
-<main class="layout launch" hidden={off}>
+<main class="layout launch" hidden={off} data-inline-sim-drawer={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Flight">
     <div class="stage-head">
       <div class="label-chip"><small>Flight</small><span>{f ? `Shot ${sel + 1} · ${fmtShot(f.L)}` : 'Set it up and fire'}</span></div>
@@ -179,13 +181,38 @@
     {/if}
     <div class="shows" role="group" aria-label="Show">
       <b>Show</b>
-      <button type="button" class="fchip" aria-pressed={prefs.aim} onclick={() => (prefs.aim = !prefs.aim)}>Aim line</button>
-      <button type="button" class="fchip" aria-pressed={prefs.strobe} onclick={() => (prefs.strobe = !prefs.strobe)}>Strobe images</button>
-      <button type="button" class="fchip" aria-pressed={prefs.shadows} onclick={() => (prefs.shadows = !prefs.shadows)}>Shadows</button>
-      <button type="button" class="fchip" aria-pressed={prefs.vectors} onclick={() => (prefs.vectors = !prefs.vectors)}>Velocity components</button>
+      <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.aim} onclick={() => (prefs.aim = !prefs.aim)}>Aim line</button>
+      <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.strobe} onclick={() => (prefs.strobe = !prefs.strobe)}>Strobe images</button>
+      <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.shadows} onclick={() => (prefs.shadows = !prefs.shadows)}>Shadows</button>
+      <button type="button" class="fchip" data-sim-toggle aria-pressed={prefs.vectors} onclick={() => (prefs.vectors = !prefs.vectors)}>Velocity components</button>
     </div>
   </section>
 
+  {#if !phoneBeta}{@render controls()}{/if}
+
+  <section class="panel graph" aria-label="Graph">
+    <div class="ph"><h2>Against time</h2>
+      <Seg label="Quantity" options={GRAPHS.map(([v, l, s]) => [v, l, s] as const)} bind:value={prefs.graph} />
+    </div>
+    {#if flights.length}
+      <div class="graph-body">
+        <div class="plot-box">
+          <Plot xr={range.xr} yr={range.yr} xLabel="t / s" yLabel={AXIS[prefs.graph]} {series} probe h={300}
+            now={p ? { x: tNow, y: val(prefs.graph, p) } : null} label="Graph of {AXIS[prefs.graph]} against time" />
+        </div>
+        <div class="graph-side">
+          <p class="why">{WHY[prefs.graph][0]}{anyDrag ? ' ' + WHY[prefs.graph][1] : ''}</p>
+          <p class="why">Hover or drag across the graph to read every shot at one moment. The ring is shot {sel + 1} at the time shown above.</p>
+        </div>
+      </div>
+    {:else}
+      <p class="why pad2">Each shot you fire is plotted here in its own colour.</p>
+    {/if}
+  </section>
+</main>
+<SimControlsDrawer scope="projectile-launch" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel ctlpanel" aria-label="Launch settings">
       <div class="ph"><h2>Launch</h2></div>
@@ -232,31 +259,18 @@
 
     <section class="panel" aria-label="Examples">
       <div class="ph"><h2>Try these</h2></div>
-      <div class="exlist">
+      {#snippet examples()}
         {#each EXAMPLES as ex (ex.id)}
           <button class="exbtn" type="button" onclick={() => example(ex.id)}><b>{ex.name}</b><small>{ex.note}</small></button>
         {/each}
-      </div>
+      {/snippet}
+      {#if phoneBeta}
+        <OptionStrip label="Launch examples" pickerClass="exlist exlist-beta" edgeBackground="var(--panel)">
+          {@render examples()}
+        </OptionStrip>
+      {:else}
+        <div class="exlist">{@render examples()}</div>
+      {/if}
     </section>
   </aside>
-
-  <section class="panel graph" aria-label="Graph">
-    <div class="ph"><h2>Against time</h2>
-      <Seg label="Quantity" options={GRAPHS.map(([v, l, s]) => [v, l, s] as const)} bind:value={prefs.graph} />
-    </div>
-    {#if flights.length}
-      <div class="graph-body">
-        <div class="plot-box">
-          <Plot xr={range.xr} yr={range.yr} xLabel="t / s" yLabel={AXIS[prefs.graph]} {series} probe h={300}
-            now={p ? { x: tNow, y: val(prefs.graph, p) } : null} label="Graph of {AXIS[prefs.graph]} against time" />
-        </div>
-        <div class="graph-side">
-          <p class="why">{WHY[prefs.graph][0]}{anyDrag ? ' ' + WHY[prefs.graph][1] : ''}</p>
-          <p class="why">Hover or drag across the graph to read every shot at one moment. The ring is shot {sel + 1} at the time shown above.</p>
-        </div>
-      </div>
-    {:else}
-      <p class="why pad2">Each shot you fire is plotted here in its own colour.</p>
-    {/if}
-  </section>
-</main>
+{/snippet}

@@ -25,12 +25,14 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { deg2rad, fmt, fmtTrim, G, solveInclined } from './physics';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: InclinedPrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -173,7 +175,7 @@
   const fricPct = $derived(Math.min(100, (sol.wdFriction / maxEnergy) * 100));
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" class:mc-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Inclined plane simulation">
     <div class="stage-head">
       <div class="label-chip">
@@ -301,7 +303,12 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="Inclined plane controls">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="mechanics-inclined" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:mc-drawer-controls={phoneBeta} aria-label="Inclined plane controls">
     <div class="ph"><h2>Controls</h2></div>
     <div class="ctls">
       <label class="ctl">
@@ -356,4 +363,4 @@
       { id: 'M2.3.1', label: 'Work & energy' },
     ]} />
   </aside>
-</main>
+{/snippet}

@@ -14,3 +14,32 @@
 .psym sub{top:.3em}
 .psym .ss{display:inline-flex;flex-direction:column;line-height:1;margin-left:.04em;vertical-align:-.18em}
 .psym .ss sup,.psym .ss sub{top:0;line-height:1}
+
+/* Keep the live stage fixed while the phone Beta sheet reveals existing controls. */
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .particles-mobile-stage[data-shared-sim-drawer] > .stage{
+  padding-bottom:24px;
+}
+.particles-mobile-stage[data-shared-sim-drawer] .playbar,
+.particles-mobile-stage[data-shared-sim-drawer] .stage-tools{
+  justify-content:center;
+}
+.particles-mobile-stage[data-shared-sim-drawer] .stage-tools{
+  flex:1 0 100%;margin-inline:0;
+}
+.particles-drawer-content,.particles-drawer-content>.side{
+  display:grid;gap:8px;min-width:0;
+}
+.particles-drawer-content>:is(.panel,.side){min-width:0}
+:root[data-lab-ui="flat"] body.sim :is(.particles-drawer-content,
+  .particles-mobile-stage[data-shared-sim-drawer]) :is(.chip.on,.fchip[aria-pressed="true"]) {
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+}
+
+/* These workbenches are intentionally inline. Their existing button palettes
+   remain wrapping and the particle table retains its family-coded selection. */
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .layout:is(.zoo,.rules) :is(.ztable,.rbench) .stage-tools{
+  flex:1 0 100%;justify-content:center;margin-inline:0;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .layout.rules .fchip[aria-pressed="true"]{
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+}

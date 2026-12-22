@@ -7,6 +7,8 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   /* Bond Enthalpies: 3D bond breaking (endothermic) & bond making (exothermic) + enthalpy-level diagram (Spec 6.10–6.12). */
   import View3D from './View3D.svelte';
   import type { BondsLook } from './bonds3d';
@@ -14,8 +16,8 @@
   import { signed } from './consts';
   import { chem } from '../../lib/chem';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: BondsPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: {
+    prefs: BondsPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -43,7 +45,7 @@
   });
 </script>
 
-<main class="layout en-bonds" hidden={off}>
+<main class="layout en-bonds" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="3D bond breaking and making">
     <div class="stage-head">
       <div class="label-chip">
@@ -52,11 +54,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a reaction">
+    <OptionStrip edgeBackground="var(--panel)" label="Choose a reaction">
       {#each BOND_REACTIONS as r (r.id)}
-        <button type="button" class="chip" class:on={prefs.rxn === r.id} onclick={() => (prefs.rxn = r.id)}>{r.name}</button>
+        <button type="button" class="chip" class:on={prefs.rxn === r.id} aria-pressed={prefs.rxn === r.id} onclick={() => (prefs.rxn = r.id)}>{r.name}</button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}
@@ -76,17 +78,23 @@
       {/if}
     </div>
 
-    <div class="playbar">
+    <div class="playbar en-bonds-progress">
       <label class="ctl scrub">
         <span class="ctl-l">Reaction progress <b>{Math.round(prefs.progress * 100)}%</b></span>
         <input class="slider" type="range" min="0" max="1" step="0.02" bind:value={prefs.progress} />
       </label>
-      <button type="button" class="chip" onclick={() => (prefs.progress = 0)}>Reactants</button>
-      <button type="button" class="chip" onclick={() => (prefs.progress = 0.5)}>Atoms</button>
-      <button type="button" class="chip" onclick={() => (prefs.progress = 1)}>Products</button>
+      <div class="en-bonds-stops" role="group" aria-label="Jump to reaction stage">
+        <button type="button" class="chip" onclick={() => (prefs.progress = 0)}>Reactants</button>
+        <button type="button" class="chip" onclick={() => (prefs.progress = 0.5)}>Atoms</button>
+        <button type="button" class="chip" onclick={() => (prefs.progress = 1)}>Products</button>
+      </div>
     </div>
   </section>
 
+  {#if !(phoneDrawer && !off)}{@render drawerControls()}{/if}
+</main>
+
+{#snippet drawerControls()}
   <aside class="side">
     <section class="panel" aria-label="Bond tally">
       <div class="ph"><h2>Bond tally</h2></div>
@@ -121,4 +129,10 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+{#snippet mobileControls()}
+  <div class="en-bonds">{@render drawerControls()}</div>
+{/snippet}
+
+<SimControlsDrawer scope="energetics:bonds" active={phoneDrawer && !off} controls={mobileControls} />

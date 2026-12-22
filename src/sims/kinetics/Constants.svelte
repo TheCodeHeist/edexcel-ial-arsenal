@@ -14,17 +14,19 @@
 </script>
 
 <script lang="ts">
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Kc and Kp: write the expression for a homogeneous or heterogeneous equilibrium (spec 13.1, 13.2), work out its
      units, calculate it from experimental data with an initial / change / equilibrium table (13.3), and say what its
      size means (13.9). Plus the suggested esterification practical: find Kc by titration. */
   import View3D from './View3D.svelte';
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import type { KLook } from './constants3d';
   import { RXNS, inKc, inKp, dnK, unitsKc, unitsKp, litK, quotient, solve, sf3, extent, sup, type KRx } from './constants';
   import { sci, plain } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: KPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: KPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -130,7 +132,7 @@
   }
 </script>
 
-<main class="layout kn-k" hidden={off}>
+<main class="layout kn-k" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The mixture">
     <div class="stage-head">
       <div class="label-chip"><small>{rx.name} · {rx.T} K</small><span>{eqn}</span></div>
@@ -140,9 +142,9 @@
         {/if}
       </div>
     </div>
-    <div class="picker flat" role="group" aria-label="Reaction">
-      {#each RXNS as r (r.id)}<button type="button" class="fchip" aria-pressed={prefs.rx === r.id} onclick={() => pick(r.id)}>{r.name}</button>{/each}
-    </div>
+    <OptionStrip label="Reaction" pickerClass={phoneDrawer && !off ? '' : 'flat'}>
+      {#each RXNS as r (r.id)}<button type="button" class={phoneDrawer && !off ? 'chip' : 'fchip'} class:on={phoneDrawer && !off && prefs.rx === r.id} aria-pressed={prefs.rx === r.id} onclick={() => pick(r.id)}>{r.name}</button>{/each}
+    </OptionStrip>
     <div class="spacebox">
       {#if seen}
         <View3D load={() => import('./constants3d').then((m) => m.KScene)} {look} label="3D view of the reaction mixture. Drag to turn it.">
@@ -161,6 +163,13 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="The expression">
       <div class="ph"><h2>The expression</h2></div>
@@ -194,7 +203,9 @@
       <p class="why pad2">{extent(lit)}{d !== 0 ? ' (With units, compare like with like: the size also depends on the units used.)' : ''}</p>
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   <section class="panel full" aria-label="Initial, change, equilibrium">
     <div class="ph"><h2>Calculate {prefs.mode} from experimental data</h2>
       <button class="btn" type="button" onclick={() => preset(rx, prefs.mode)}>Reset the data</button></div>
@@ -207,9 +218,9 @@
           <input class="num" type="number" min="0.001" step="any" bind:value={prefs.P} /></label>
       {/if}
       <div class="ctl"><span class="ctl-l">Amount measured at equilibrium</span>
-        <div class="picker flat" role="group" aria-label="Measured species">
+        <OptionStrip label="Measured species" pickerClass="flat">
           {#each rx.sp as s, i (s.f)}<button type="button" class="fchip" aria-pressed={prefs.meas === i} onclick={() => { prefs.meas = i; prefs.neq = sf3(neqAll[i]); }}>{s.f}</button>{/each}
-        </div>
+        </OptionStrip>
       </div>
     </div>
     <div class="tscroll">
@@ -283,4 +294,6 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-k" {controls} {learn} />

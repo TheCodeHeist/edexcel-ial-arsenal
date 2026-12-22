@@ -4,6 +4,8 @@
      #reactions (conservation laws, E = mc²), #matter (annihilation and pair production) and #practice. Each tab owns its prefs type and defaults and reports its
      own status-line numbers through `stats`. */
   import { onMount, tick } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -450,25 +452,32 @@
     },
   ]);
 
+  let phoneDrawer = $state(false);
   onMount(() => {
+    initLayout(); initSurface();
+    const update = () => { phoneDrawer = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    update();
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
     addEventListener('hashchange', fromHash);
     glint('.exbtn,.qpanel,.pcell');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
 <SimHeader title="Particle Lab" eyebrow="Edexcel IAL Physics · Unit 4 · Nuclear and particle physics"
-  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode}
+  smoothMobileModes
+  beforeMobileModeOpen={() => window.dispatchEvent(new Event('arsenal-sim-dismiss-drawer'))} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 {#if mode === 'practice'}
   <div class="scope"><Seg label="Topic" options={TOPICS} bind:value={topic.t} /></div>
 {/if}
 
-<div bind:this={views.accel}><Accelerators bind:this={accelRef} prefs={accel} hidden={mode !== 'accel'} bind:stats={stats.accel} /></div>
-<div bind:this={views.detect}><Detectors bind:this={detRef} prefs={det} hidden={mode !== 'detect'} bind:stats={stats.detect} /></div>
-<div bind:this={views.nucleus}><Scatter bind:this={scatRef} prefs={scat} hidden={mode !== 'nucleus'} bind:stats={stats.nucleus} /></div>
+<div bind:this={views.accel}><Accelerators {phoneDrawer} bind:this={accelRef} prefs={accel} hidden={mode !== 'accel'} bind:stats={stats.accel} /></div>
+<div bind:this={views.detect}><Detectors {phoneDrawer} bind:this={detRef} prefs={det} hidden={mode !== 'detect'} bind:stats={stats.detect} /></div>
+<div bind:this={views.nucleus}><Scatter {phoneDrawer} bind:this={scatRef} prefs={scat} hidden={mode !== 'nucleus'} bind:stats={stats.nucleus} /></div>
 <div bind:this={views.table}><Zoo bind:this={zooRef} prefs={zoo} hidden={mode !== 'table'} bind:stats={stats.table} /></div>
 <div bind:this={views.reactions}><Rules bind:this={rulesRef} prefs={rules} hidden={mode !== 'reactions'} bind:stats={stats.reactions} /></div>
-<div bind:this={views.matter}><Matter bind:this={matterRef} prefs={matter} hidden={mode !== 'matter'} bind:stats={stats.matter} /></div>
+<div bind:this={views.matter}><Matter {phoneDrawer} bind:this={matterRef} prefs={matter} hidden={mode !== 'matter'} bind:stats={stats.matter} /></div>
 <div bind:this={views.practice}><Practice {score} topic={topic.t} hidden={mode !== 'practice'} /></div>

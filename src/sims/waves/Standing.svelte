@@ -24,6 +24,7 @@
      generator (the exact damped steady state, so it only comes alive near f = nv/2l), the speed of sound with a
      loudspeaker, a microphone and a two-beam oscilloscope, and an air column. Readings go into tables and straight-line
      graphs the way the practical write-up wants them. */
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import { onDestroy } from 'svelte';
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -34,7 +35,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: StandPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: { prefs: StandPrefs; phoneBeta?: boolean; hidden?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -199,7 +200,7 @@
   }
 </script>
 
-<main class="layout wv-standing" hidden={off}>
+<main class="layout wv-standing" hidden={off} data-inline-sim-drawer={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Standing waves bench">
     <div class="stage-head">
       <div class="label-chip">
@@ -242,108 +243,7 @@
     </div>
   </section>
 
-  <aside class="side">
-    {#if prefs.mode === 'string'}
-      <section class="panel" aria-label="String set-up">
-        <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <label class="ctl"><span class="ctl-l">String or wire</span>
-            <select class="sel" bind:value={prefs.wire}>{#each WIRES as w (w.id)}<option value={w.id}>{w.name}{w.id === 'custom' ? '' : ` (μ = ${plain(w.mu * 1000, 3)} g m⁻¹)`}</option>{/each}</select>
-            <small class="hint">{wire.note}</small>
-          </label>
-          {#if wire.id === 'custom'}
-            <label class="ctl"><span class="ctl-l">Mass per unit length μ <b>{plain(prefs.mu * 1000, 3)} g m⁻¹</b></span>
-              <input class="slider" type="range" min="0.0001" max="0.005" step="0.0001" bind:value={prefs.mu} /></label>
-          {/if}
-          <label class="ctl"><span class="ctl-l">Hanging mass <b>{Math.round(prefs.mass * 1000)} g → T = {plain(T, 3)} N</b></span>
-            <input class="slider" type="range" min="0.05" max="1" step="0.05" bind:value={prefs.mass} /></label>
-          <label class="ctl"><span class="ctl-l">Length l <b>{prefs.l.toFixed(2)} m</b></span>
-            <input class="slider" type="range" min="0.3" max="1.5" step="0.01" bind:value={prefs.l} /></label>
-          <label class="ctl"><span class="ctl-l">Signal generator f <b>{plain(prefs.f, 4)} Hz</b></span>
-            <input class="slider" type="range" min="1" max={FMAX} step="0.1" bind:value={prefs.f} /></label>
-          <div class="fine" role="group" aria-label="Fine tune">
-            <button class="btn sm" type="button" onclick={() => nudge(-1)}>−1</button>
-            <button class="btn sm" type="button" onclick={() => nudge(-0.1)}>−0.1</button>
-            <button class="btn sm" type="button" onclick={() => nudge(0.1)}>+0.1</button>
-            <button class="btn sm" type="button" onclick={() => nudge(1)}>+1</button>
-            <button class="btn sm primary" type="button" onclick={sweep}>{sweeping ? 'Stop' : 'Sweep up ↗'}</button>
-          </div>
-        </div>
-        <dl class="reads pad">
-          <div><dt>Tension T = mg</dt><dd>{plain(T, 3)} N</dd></div>
-          <div><dt>Wave speed v</dt><dd>{plain(v, 3)} m s⁻¹</dd></div>
-          <div><dt>Fundamental f₁</dt><dd>{plain(f1, 3)} Hz</dd></div>
-          <div><dt>Nearest harmonic</dt><dd>{near.n} ({plain(near.n * f1, 4)} Hz)</dd></div>
-          <div><dt>Wavelength on the string</dt><dd>{plain(v / prefs.f, 3)} m</dd></div>
-          <div><dt>Resonating?</dt><dd class:okc={near.on}>{near.on ? `yes, ${near.n} loop${near.n > 1 ? 's' : ''}` : 'no'}</dd></div>
-        </dl>
-      </section>
-      <section class="panel" aria-label="Working">
-        <div class="ph"><h2>Working</h2></div>
-        <div class="work">
-          <div class="eq">T = mg = {plain(prefs.mass, 3)} × 9.81 = {plain(T, 3)} N</div>
-          <div class="eq">v = √(T/μ) = √({plain(T, 3)} ÷ {sci(mu, 3)}) = {plain(v, 3)} m s⁻¹</div>
-          <div class="eq">Resonance when l = nλ/2, so fₙ = nv/2l</div>
-          <div class="eq">f₁ = v/2l = {plain(v, 3)} ÷ (2 × {prefs.l.toFixed(2)}) = {plain(f1, 3)} Hz</div>
-          {#if near.n > 1}<div class="eq">f{near.n === 2 ? '₂' : near.n === 3 ? '₃' : `(${near.n})`} = {near.n} × {plain(f1, 3)} = {plain(near.n * f1, 4)} Hz</div>{/if}
-        </div>
-      </section>
-    {:else if prefs.mode === 'sound'}
-      <section class="panel" aria-label="Sound set-up">
-        <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <label class="ctl"><span class="ctl-l">Signal generator f <b>{prefs.fs} Hz</b></span>
-            <input class="slider" type="range" min="500" max="5000" step="10" bind:value={prefs.fs} /></label>
-          <label class="ctl"><span class="ctl-l">Microphone at d <b>{plain(prefs.mic * 100, 3)} cm</b></span>
-            <input class="slider" type="range" min="0" max="1" step="0.001" bind:value={prefs.mic} /></label>
-          <div class="fine" role="group" aria-label="Move the microphone">
-            <button class="btn sm" type="button" onclick={() => nudgeMic(-0.01)}>−1 cm</button>
-            <button class="btn sm" type="button" onclick={() => nudgeMic(-0.001)}>−1 mm</button>
-            <button class="btn sm" type="button" onclick={() => nudgeMic(0.001)}>+1 mm</button>
-            <button class="btn sm" type="button" onclick={() => nudgeMic(0.01)}>+1 cm</button>
-          </div>
-          <label class="ctl"><span class="ctl-l"><span>Air temperature <span class="beyond">beyond the spec</span></span><b>{prefs.temp} °C</b></span>
-            <input class="slider" type="range" min="0" max="40" step="1" bind:value={prefs.temp} /></label>
-          <label class="tog"><input type="checkbox" bind:checked={prefs.phase} /> Show the phase difference (a hint)</label>
-        </div>
-        <dl class="reads pad">
-          <div><dt>Traces</dt><dd class:okc={inPhase}>{inPhase ? 'in phase' : prefs.phase ? `${Math.round(lag)}° apart` : 'not in phase'}</dd></div>
-          <div><dt>Marked positions</dt><dd>{marks.length}</dd></div>
-        </dl>
-      </section>
-      <section class="panel" aria-label="Method">
-        <div class="ph"><h2>Method</h2></div>
-        <ol class="steps">
-          <li>Start with the microphone close to the speaker and move it away until the two traces are <b>in phase</b>. Mark the position.</li>
-          <li>Keep moving it: every time the traces come back into phase it has moved one more wavelength. Mark each one.</li>
-          <li>Measure across several wavelengths (it halves the % uncertainty in each λ), then λ = distance ÷ number of wavelengths, and v = fλ.</li>
-        </ol>
-        <div class="fine pad2"><button class="btn primary" type="button" onclick={mark}>Mark this position</button><button class="btn" type="button" onclick={() => (prefs.marks = [])} disabled={!marks.length}>Clear</button></div>
-      </section>
-    {:else}
-      <section class="panel" aria-label="Air column set-up">
-        <div class="ph"><h2>Set-up <span class="beyond">not named in the spec</span></h2></div>
-        <div class="ctls">
-          <Seg label="Far end" options={[['closed', 'Closed at the far end', 'Closed'], ['open', 'Open at both ends', 'Open']]} bind:value={prefs.tube} />
-          <label class="ctl"><span class="ctl-l">Tube length L <b>{prefs.L.toFixed(2)} m</b></span>
-            <input class="slider" type="range" min="0.2" max="1" step="0.01" bind:value={prefs.L} /></label>
-          <label class="ctl"><span class="ctl-l">Frequency f <b>{prefs.ft} Hz</b></span>
-            <input class="slider" type="range" min="80" max="2000" step="1" bind:value={prefs.ft} /></label>
-        </div>
-        <dl class="reads pad">
-          {#each tubeRes.slice(0, 4) as f, i (i)}
-            <div><dt>{ORD[prefs.tube === 'closed' ? 2 * i : i]} harmonic{i ? '' : ' (fundamental)'}</dt>
-              <dd class:okc={tNear.on && tNear.i === i}>{plain(f, 3)} Hz</dd></div>
-          {/each}
-        </dl>
-        <div class="work">
-          <div class="eq">{prefs.tube === 'closed' ? 'Closed end: node; open end: antinode → L = λ/4, 3λ/4, 5λ/4…' : 'Open ends: antinodes → L = λ/2, λ, 3λ/2…'}</div>
-          <div class="eq">f = {prefs.tube === 'closed' ? '(2n − 1)v/4L' : 'nv/2L'}, v = {plain(vs, 3)} m s⁻¹</div>
-          <div class="eq">A closed tube has only odd harmonics.</div>
-        </div>
-      </section>
-    {/if}
-  </aside>
+  {#if !phoneBeta}{@render controls()}{/if}
 
   {#if prefs.mode === 'string'}
     <section class="panel full" aria-label="Response and shape">
@@ -537,3 +437,109 @@
     </div>
   </section>
 </main>
+<SimControlsDrawer scope="waves-standing" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="side">
+    {#if prefs.mode === 'string'}
+      <section class="panel" aria-label="String set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        <div class="ctls">
+          <label class="ctl"><span class="ctl-l">String or wire</span>
+            <select class="sel" bind:value={prefs.wire}>{#each WIRES as w (w.id)}<option value={w.id}>{w.name}{w.id === 'custom' ? '' : ` (μ = ${plain(w.mu * 1000, 3)} g m⁻¹)`}</option>{/each}</select>
+            <small class="hint">{wire.note}</small>
+          </label>
+          {#if wire.id === 'custom'}
+            <label class="ctl"><span class="ctl-l">Mass per unit length μ <b>{plain(prefs.mu * 1000, 3)} g m⁻¹</b></span>
+              <input class="slider" type="range" min="0.0001" max="0.005" step="0.0001" bind:value={prefs.mu} /></label>
+          {/if}
+          <label class="ctl"><span class="ctl-l">Hanging mass <b>{Math.round(prefs.mass * 1000)} g → T = {plain(T, 3)} N</b></span>
+            <input class="slider" type="range" min="0.05" max="1" step="0.05" bind:value={prefs.mass} /></label>
+          <label class="ctl"><span class="ctl-l">Length l <b>{prefs.l.toFixed(2)} m</b></span>
+            <input class="slider" type="range" min="0.3" max="1.5" step="0.01" bind:value={prefs.l} /></label>
+          <label class="ctl"><span class="ctl-l">Signal generator f <b>{plain(prefs.f, 4)} Hz</b></span>
+            <input class="slider" type="range" min="1" max={FMAX} step="0.1" bind:value={prefs.f} /></label>
+          <div class="fine" role="group" aria-label="Fine tune">
+            <button class="btn sm" type="button" onclick={() => nudge(-1)}>−1</button>
+            <button class="btn sm" type="button" onclick={() => nudge(-0.1)}>−0.1</button>
+            <button class="btn sm" type="button" onclick={() => nudge(0.1)}>+0.1</button>
+            <button class="btn sm" type="button" onclick={() => nudge(1)}>+1</button>
+            <button class="btn sm primary" type="button" onclick={sweep}>{sweeping ? 'Stop' : 'Sweep up ↗'}</button>
+          </div>
+        </div>
+        <dl class="reads pad">
+          <div><dt>Tension T = mg</dt><dd>{plain(T, 3)} N</dd></div>
+          <div><dt>Wave speed v</dt><dd>{plain(v, 3)} m s⁻¹</dd></div>
+          <div><dt>Fundamental f₁</dt><dd>{plain(f1, 3)} Hz</dd></div>
+          <div><dt>Nearest harmonic</dt><dd>{near.n} ({plain(near.n * f1, 4)} Hz)</dd></div>
+          <div><dt>Wavelength on the string</dt><dd>{plain(v / prefs.f, 3)} m</dd></div>
+          <div><dt>Resonating?</dt><dd class:okc={near.on}>{near.on ? `yes, ${near.n} loop${near.n > 1 ? 's' : ''}` : 'no'}</dd></div>
+        </dl>
+      </section>
+      <section class="panel" aria-label="Working">
+        <div class="ph"><h2>Working</h2></div>
+        <div class="work">
+          <div class="eq">T = mg = {plain(prefs.mass, 3)} × 9.81 = {plain(T, 3)} N</div>
+          <div class="eq">v = √(T/μ) = √({plain(T, 3)} ÷ {sci(mu, 3)}) = {plain(v, 3)} m s⁻¹</div>
+          <div class="eq">Resonance when l = nλ/2, so fₙ = nv/2l</div>
+          <div class="eq">f₁ = v/2l = {plain(v, 3)} ÷ (2 × {prefs.l.toFixed(2)}) = {plain(f1, 3)} Hz</div>
+          {#if near.n > 1}<div class="eq">f{near.n === 2 ? '₂' : near.n === 3 ? '₃' : `(${near.n})`} = {near.n} × {plain(f1, 3)} = {plain(near.n * f1, 4)} Hz</div>{/if}
+        </div>
+      </section>
+    {:else if prefs.mode === 'sound'}
+      <section class="panel" aria-label="Sound set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        <div class="ctls">
+          <label class="ctl"><span class="ctl-l">Signal generator f <b>{prefs.fs} Hz</b></span>
+            <input class="slider" type="range" min="500" max="5000" step="10" bind:value={prefs.fs} /></label>
+          <label class="ctl"><span class="ctl-l">Microphone at d <b>{plain(prefs.mic * 100, 3)} cm</b></span>
+            <input class="slider" type="range" min="0" max="1" step="0.001" bind:value={prefs.mic} /></label>
+          <div class="fine" role="group" aria-label="Move the microphone">
+            <button class="btn sm" type="button" onclick={() => nudgeMic(-0.01)}>−1 cm</button>
+            <button class="btn sm" type="button" onclick={() => nudgeMic(-0.001)}>−1 mm</button>
+            <button class="btn sm" type="button" onclick={() => nudgeMic(0.001)}>+1 mm</button>
+            <button class="btn sm" type="button" onclick={() => nudgeMic(0.01)}>+1 cm</button>
+          </div>
+          <label class="ctl"><span class="ctl-l"><span>Air temperature <span class="beyond">beyond the spec</span></span><b>{prefs.temp} °C</b></span>
+            <input class="slider" type="range" min="0" max="40" step="1" bind:value={prefs.temp} /></label>
+          <label class="tog"><input type="checkbox" bind:checked={prefs.phase} /> Show the phase difference (a hint)</label>
+        </div>
+        <dl class="reads pad">
+          <div><dt>Traces</dt><dd class:okc={inPhase}>{inPhase ? 'in phase' : prefs.phase ? `${Math.round(lag)}° apart` : 'not in phase'}</dd></div>
+          <div><dt>Marked positions</dt><dd>{marks.length}</dd></div>
+        </dl>
+      </section>
+      <section class="panel" aria-label="Method">
+        <div class="ph"><h2>Method</h2></div>
+        <ol class="steps">
+          <li>Start with the microphone close to the speaker and move it away until the two traces are <b>in phase</b>. Mark the position.</li>
+          <li>Keep moving it: every time the traces come back into phase it has moved one more wavelength. Mark each one.</li>
+          <li>Measure across several wavelengths (it halves the % uncertainty in each λ), then λ = distance ÷ number of wavelengths, and v = fλ.</li>
+        </ol>
+        <div class="fine pad2"><button class="btn primary" type="button" onclick={mark}>Mark this position</button><button class="btn" type="button" onclick={() => (prefs.marks = [])} disabled={!marks.length}>Clear</button></div>
+      </section>
+    {:else}
+      <section class="panel" aria-label="Air column set-up">
+        <div class="ph"><h2>Set-up <span class="beyond">not named in the spec</span></h2></div>
+        <div class="ctls">
+          <Seg label="Far end" options={[['closed', 'Closed at the far end', 'Closed'], ['open', 'Open at both ends', 'Open']]} bind:value={prefs.tube} />
+          <label class="ctl"><span class="ctl-l">Tube length L <b>{prefs.L.toFixed(2)} m</b></span>
+            <input class="slider" type="range" min="0.2" max="1" step="0.01" bind:value={prefs.L} /></label>
+          <label class="ctl"><span class="ctl-l">Frequency f <b>{prefs.ft} Hz</b></span>
+            <input class="slider" type="range" min="80" max="2000" step="1" bind:value={prefs.ft} /></label>
+        </div>
+        <dl class="reads pad">
+          {#each tubeRes.slice(0, 4) as f, i (i)}
+            <div><dt>{ORD[prefs.tube === 'closed' ? 2 * i : i]} harmonic{i ? '' : ' (fundamental)'}</dt>
+              <dd class:okc={tNear.on && tNear.i === i}>{plain(f, 3)} Hz</dd></div>
+          {/each}
+        </dl>
+        <div class="work">
+          <div class="eq">{prefs.tube === 'closed' ? 'Closed end: node; open end: antinode → L = λ/4, 3λ/4, 5λ/4…' : 'Open ends: antinodes → L = λ/2, λ, 3λ/2…'}</div>
+          <div class="eq">f = {prefs.tube === 'closed' ? '(2n − 1)v/4L' : 'nv/2L'}, v = {plain(vs, 3)} m s⁻¹</div>
+          <div class="eq">A closed tube has only odd harmonics.</div>
+        </div>
+      </section>
+    {/if}
+  </aside>
+{/snippet}

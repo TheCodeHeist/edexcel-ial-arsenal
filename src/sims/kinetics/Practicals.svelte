@@ -11,6 +11,8 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from "../../components/ui/OptionStrip.svelte";
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Core practicals for Unit 4 kinetics: CP9a (the iodine–propanone reaction followed by titration, or by colorimetry),
      CP9b (an iodine clock, initial-rate method) and CP10 (the activation energy from the clock at several
      temperatures). Spec 11.3, 11.4, 11.5, 11.6i, 11.10, 11.12, 11.13. Every result is the student’s own: generated
@@ -24,7 +26,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: CPPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: CPPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -233,7 +235,7 @@
   }
 </script>
 
-<main class="layout kn-cp" hidden={off}>
+<main class="layout kn-cp" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Core practical">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.view === 'cp9a' ? 'Core Practical 9a' : prefs.view === 'cp9b' ? 'Core Practical 9b' : 'Core Practical 10'}</small>
@@ -271,23 +273,30 @@
         <button class="btn primary big playbtn" type="button" onclick={startClock} disabled={clk.phase === 'mix' || clk.phase === 'time'}>{clk.phase === 'done' ? 'Run again' : 'Mix and time'}</button>
         {#if prefs.view === 'cp9b'}
           <div class="ctl"><span class="ctl-l">Vary</span>
-            <div class="picker flat" role="group" aria-label="Reagent to vary">
+            <OptionStrip label="Reagent to vary" pickerClass="flat">
               {#each VARY as v (v)}<button type="button" class="fchip" aria-pressed={prefs.vary === v} onclick={() => (prefs.vary = v)}>{name(v)}</button>{/each}
-            </div></div>
+            </OptionStrip></div>
           <div class="ctl"><span class="ctl-l">Volume of {name(prefs.vary)} (+ water to 10 cm³)</span>
-            <div class="picker flat" role="group" aria-label="Volume">
+            <OptionStrip label="Volume" pickerClass="flat">
               {#each VOLS as v (v)}<button type="button" class="fchip" aria-pressed={prefs.vol === v} onclick={() => (prefs.vol = v)}>{v} cm³</button>{/each}
-            </div></div>
+            </OptionStrip></div>
         {:else}
           <div class="ctl"><span class="ctl-l">Water bath</span>
-            <div class="picker flat" role="group" aria-label="Bath temperature">
+            <OptionStrip label="Bath temperature" pickerClass="flat">
               {#each TEMPS as T (T)}<button type="button" class="fchip" aria-pressed={prefs.T === T} onclick={() => (prefs.T = T)}>{T} °C</button>{/each}
-            </div></div>
+            </OptionStrip></div>
         {/if}
       {/if}
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     {#if prefs.view === 'cp9a'}
       <section class="panel" aria-label="The mixture">
@@ -376,7 +385,9 @@
       </section>
     {/if}
   </aside>
+{/snippet}
 
+{#snippet learn()}
   <!-- ===== results ===== -->
   <section class="panel full" aria-label="Results">
     <div class="ph"><h2>{prefs.view === 'cp9a' ? (prefs.follow === 'titrate' ? 'Results: titre against time' : 'Results: absorbance against time') : prefs.view === 'cp9b' ? `Results: 1/t against [${prefs.vary === 'KI' ? 'I⁻' : 'H₂O₂'}]` : 'Results: ln(1/t) against 1/T'}</h2></div>
@@ -557,4 +568,6 @@
       {/if}
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-cp" {controls} {learn} />

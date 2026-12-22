@@ -38,12 +38,14 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, venn2Stats, tree2Stats } from './math';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: ProbPrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -180,7 +182,7 @@
   });
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" class:st-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Venn and tree probability diagrams">
     <div class="stage-head">
       <div class="label-chip">
@@ -430,7 +432,12 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="Probability controls">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="stats-prob" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:st-drawer-controls={phoneBeta} aria-label="Probability controls">
     <div class="ph"><h2>Probability Setup</h2></div>
     <div class="ctls">
       {#if prefs.view === 'venn2'}
@@ -524,4 +531,4 @@
       { id: 'S1.3.4', label: 'Sum & product' },
     ]} />
   </aside>
-</main>
+{/snippet}

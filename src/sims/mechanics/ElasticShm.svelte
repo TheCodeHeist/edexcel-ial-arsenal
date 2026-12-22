@@ -17,12 +17,14 @@
 </script>
 
 <script lang="ts">
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, G, solveElasticShm, elasticStateAt } from './physics';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: {
     prefs: ElasticPrefs;
+    phoneBeta?: boolean;
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
@@ -111,7 +113,7 @@
   const totE = $derived(Math.max(1e-6, cur.ke + cur.epe + cur.gpe));
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" class:mc-mobile-beta={phoneBeta} hidden={off}>
   <section class="panel stage" aria-label="Elastic strings, springs and SHM">
     <div class="stage-head">
       <div class="label-chip">
@@ -127,7 +129,7 @@
       <small>Motion</small>
       <button type="button" class="btn sm primary" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
       <button type="button" class="btn sm" onclick={() => { simT = 0; }}>Restart</button>
-      <span class="muted" style="margin-left:6px">
+      <span class="muted mc-motion-readout" style:margin-left={phoneBeta ? undefined : "6px"}>
         {cur.isSlack ? 'SLACK PHASE (free fall, T = 0)' : `x = ${fmt(cur.ext, 3)} m · T = ${fmt(cur.tension, 2)} N`}
       </span>
     </div>
@@ -182,7 +184,12 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="Elastic SHM controls">
+  {#if !phoneBeta}{@render controls()}{/if}
+</main>
+<SimControlsDrawer scope="mechanics-elastic" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="panel side" class:mc-drawer-controls={phoneBeta} aria-label="Elastic SHM controls">
     <div class="ph"><h2>Elastic Parameters</h2></div>
     <div class="ctls">
       <div class="row2">
@@ -210,4 +217,4 @@
       { id: 'M3.3.3', label: 'Elastic SHM' },
     ]} />
   </aside>
-</main>
+{/snippet}

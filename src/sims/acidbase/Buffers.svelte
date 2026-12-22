@@ -11,6 +11,10 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
+  let workspace = $state<ReturnType<typeof SimDrawerWorkspace>>();
+  export function closeMobileControls() { workspace?.dismissControls(); }
   /* Buffers & Blood: 3D HA/A⁻ reservoir, live acid/alkali spike resistance & pure-water comparison (Spec 14.12–14.14). */
   import View3D from './View3D.svelte';
   import type { BufferLook } from './buffers3d';
@@ -50,7 +54,7 @@
   });
 </script>
 
-<main class="layout ac-buf" hidden={off}>
+{#snippet stageContent()}
   <section class="panel stage" aria-label="3D buffer reservoir">
     <div class="stage-head">
       <div class="label-chip">
@@ -62,11 +66,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a buffer">
+    <OptionStrip edgeBackground="var(--bg)" label="Choose a buffer">
       {#each BUFFER_PRESETS as b (b.id)}
-        <button type="button" class="chip" class:on={prefs.preset === b.id} onclick={() => pickPreset(b.id)}>{b.name}</button>
+        <button type="button" class="chip" class:on={prefs.preset === b.id} aria-pressed={prefs.preset === b.id} onclick={() => pickPreset(b.id)}>{b.name}</button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}
@@ -96,7 +100,9 @@
       </label>
     </div>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="side">
     <section class="panel" aria-label="Buffer composition">
       <div class="ph"><h2>Reservoir composition</h2></div>
@@ -134,4 +140,8 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+<SimDrawerWorkspace bind:this={workspace} layout="layout ac-buf" hidden={off} controls={workspaceControls} acidBaseLauncher memoryScope="acidbase:buffers">
+  {@render stageContent()}
+</SimDrawerWorkspace>

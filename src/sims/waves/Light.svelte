@@ -17,6 +17,8 @@
   /* Light: refraction, total internal reflection and the critical angle on a 3D optics bench (spec 45–47, 55), how to
      measure the refractive index of a block (48), plane polarisation (49) and intensity I = P/A (44). The ray tracer
      is in light.ts, the 3D in light3d.ts; everything shown here is worked out from the same trace. */
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
+  import SimControlsDrawer from '../../components/ui/SimControlsDrawer.svelte';
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import Plot from '../circuit/Plot.svelte';
@@ -25,7 +27,7 @@
   import { C, sci, plain, short } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: LightPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, phoneBeta = false, hidden: off = false, stats = $bindable([]) }: { prefs: LightPrefs; phoneBeta?: boolean; hidden?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -168,7 +170,7 @@
   }
 </script>
 
-<main class="layout wv-light" hidden={off}>
+<main class="layout wv-light" hidden={off} data-inline-sim-drawer={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Light">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.mode === 'refract' ? 'Ray box' : prefs.mode === 'polar' ? 'Polaroid filters' : 'I = P/A'}</small>
@@ -205,140 +207,7 @@
     </div>
   </section>
 
-  <aside class="side">
-    {#if prefs.mode === 'refract'}
-      <section class="panel" aria-label="Set-up">
-        <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <div class="ctl"><span class="ctl-l">Block</span>
-            <div class="picker flat" role="group" aria-label="Block">
-              {#each SHAPES as [id, name] (id)}<button type="button" class="fchip" aria-pressed={prefs.shape === id} onclick={() => (prefs.shape = id)}>{name}</button>{/each}
-            </div>
-          </div>
-          {#if prefs.shape !== 'tank'}
-            <div class="ctl"><span class="ctl-l">{prefs.shape === 'fibre' ? 'Core' : 'Material'}</span>
-              <div class="picker flat" role="group" aria-label="Material">
-                {#each MATERIALS.filter((m) => m.id !== 'water' || prefs.shape !== 'fibre') as m (m.id)}<button type="button" class="fchip" aria-pressed={prefs.mat === m.id} onclick={() => (prefs.mat = m.id)}>{m.name}{m.id !== 'custom' ? ` ${m.n.toFixed(2)}` : ''}</button>{/each}
-              </div>
-            </div>
-            {#if prefs.mat === 'custom'}
-              <label class="ctl"><span class="ctl-l">Refractive index <b>{plain(prefs.nCustom, 3)}</b></span>
-                <input class="slider" type="range" min="1.05" max="2.6" step="0.01" bind:value={prefs.nCustom} /></label>
-            {/if}
-            <div class="ctl"><span class="ctl-l">Surrounding medium</span>
-              <Seg label="Surrounding medium" options={[['air', 'Air, n = 1.00'], ['water', 'Water, n = 1.33']]} bind:value={prefs.outer} /></div>
-          {/if}
-          {#if prefs.shape === 'fibre'}
-            <label class="ctl"><span class="ctl-l">Cladding index <b>{plain(setup.nClad, 3)}</b></span>
-              <input class="slider" type="range" min="1.0" max="2.0" step="0.01" bind:value={prefs.nClad} /></label>
-          {/if}
-          <label class="tick"><input type="checkbox" bind:checked={prefs.white} /> White light (dispersion) <span class="beyond">beyond the spec</span></label>
-        </div>
-        <dl class="reads pad nocase">
-          <div><dt>n of {matName}</dt><dd>{plain(nBlock, 3)}</dd></div>
-          <div><dt>v = c/n</dt><dd>{sci(vIn)} m s⁻¹</dd></div>
-          <div><dt>λ inside (589 nm in vacuum)</dt><dd>{plain(589 / nBlock, 3)} nm</dd></div>
-          <div><dt>Critical angle ({key.fromName} → {key.toName})</dt><dd>{Ck === null ? 'none' : `${plain(Ck, 3)}°`}</dd></div>
-          {#if fibreAccept !== null}<div class="wide"><dt>Acceptance angle <span class="beyond">beyond the spec</span></dt><dd>{plain(fibreAccept, 3)}°{fibreAccept >= 89.9 ? ' (any ray)' : ''}</dd></div>{/if}
-        </dl>
-      </section>
-
-      <section class="panel" aria-label="Will total internal reflection occur?">
-        <div class="ph"><h2>Will TIR occur at {FACE[prefs.shape]}?</h2></div>
-        <ol class="tirq">
-          <li class:ok={key.from > key.to} class:no={key.from <= key.to}>
-            <b>Is the light going into a medium with a lower n?</b>
-            <span>{key.fromName} n = {plain(key.from, 3)} → {key.toName} n = {plain(key.to, 3)}: {key.from > key.to ? 'yes' : 'no, so TIR is impossible here'}</span>
-          </li>
-          {#if Ck !== null}
-            <li class:ok={willTir} class:no={!willTir}>
-              <b>Is the angle of incidence bigger than C?</b>
-              <span>sin C = {plain(key.to, 3)}/{plain(key.from, 3)} → C = {plain(Ck, 3)}°; the ray meets it at {plain(key.theta ?? 0, 3)}°: {willTir ? 'yes' : 'no'}</span>
-            </li>
-          {/if}
-        </ol>
-        <p class="verdict {willTir ? 'tir' : 'ref'}">{willTir ? 'Yes: all the light is reflected back inside.' : 'No: the ray refracts out (and a little is reflected).'}</p>
-      </section>
-    {:else if prefs.mode === 'polar'}
-      <section class="panel" aria-label="Set-up">
-        <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <div class="ctl"><span class="ctl-l">Source</span>
-            <Seg label="Source" options={[['light', 'Lamp (light)', 'Light'], ['radio', 'Aerial (radio)', 'Radio'], ['sound', 'Speaker (sound)', 'Sound']]} bind:value={prefs.src} /></div>
-          <label class="tick"><input type="checkbox" bind:checked={prefs.pol} /> Polariser in place</label>
-          <label class="ctl"><span class="ctl-l">Polariser axis, from vertical <b>{prefs.polA}°</b></span>
-            <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.polA} disabled={!prefs.pol} /></label>
-          <label class="tick"><input type="checkbox" bind:checked={prefs.ana} /> Analyser in place</label>
-          <label class="ctl"><span class="ctl-l">Analyser axis, from vertical <b>{prefs.anaA}°</b></span>
-            <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.anaA} disabled={!prefs.ana} /></label>
-          <div class="picker flat">
-            <button class="fchip" type="button" onclick={() => { prefs.pol = true; prefs.ana = true; prefs.anaA = (prefs.polA + 90) % 180; }}>Cross them</button>
-            <button class="fchip" type="button" onclick={() => { prefs.pol = true; prefs.ana = true; prefs.anaA = prefs.polA; }}>Line them up</button>
-          </div>
-        </div>
-        <dl class="reads pad nocase">
-          <div><dt>Reaching the screen</dt><dd>{plain(share * 100, 3)}%</dd></div>
-          <div><dt>Plane of vibration</dt><dd class="txt">{planeNow}</dd></div>
-          {#if prefs.pol && prefs.ana && prefs.src !== 'sound'}<div class="wide"><dt>Angle between the axes</dt><dd>{delta}°{delta === 90 ? ': crossed, no light' : delta === 0 ? ': aligned' : ''}</dd></div>{/if}
-        </dl>
-      </section>
-      <section class="panel" aria-label="What is happening">
-        <div class="ph"><h2>What is happening</h2></div>
-        <div class="work">
-          {#if prefs.src === 'sound'}
-            <div class="eq">Sound is longitudinal: the air vibrates along the direction the wave travels, so there is no plane across the wave to pick out. Sound cannot be polarised; the filters change nothing.</div>
-          {:else if prefs.src === 'radio'}
-            <div class="eq">A vertical aerial radiates radio waves that are already plane-polarised (vertically). A receiving aerial must be lined up with the plane, or the signal drops.</div>
-          {:else}
-            <div class="eq">The lamp’s light is unpolarised: its oscillations happen in every plane at right angles to its direction of travel.</div>
-            {#if prefs.pol}<div class="eq">The polariser lets through only the oscillations along its axis: the light is now plane-polarised, at {prefs.polA}°, with half the intensity.</div>{/if}
-          {/if}
-          {#if prefs.pol && prefs.ana && prefs.src !== 'sound'}
-            <div class="eq">Analyser at {delta}° to the plane: I = I₀cos²θ = {plain(Math.cos((delta * Math.PI) / 180) ** 2 * 100, 3)}% of what reaches it <span class="beyond">Malus’s law, beyond the spec</span></div>
-          {/if}
-        </div>
-        <div class="plotbox">
-          <Plot xr={[0, 180]} yr={[0, 55]} xLabel="angle between axes / °" yLabel="I through / %" curve={malusCurve} trace h={220}
-            now={prefs.src === 'light' && prefs.pol && prefs.ana ? { x: delta, y: share * 100 } : null} label="Intensity through two polarisers against the angle between their axes" />
-        </div>
-      </section>
-    {:else}
-      <section class="panel" aria-label="Set-up">
-        <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <div class="ctl"><span class="ctl-l">Source</span>
-            <Seg label="Source" options={[['bulb', 'Lamp (all directions)', 'Lamp'], ['laser', 'Laser beam', 'Laser']]} bind:value={prefs.lamp} onchange={(v) => (prefs.P = v === 'laser' ? 1 : 60)} /></div>
-          <label class="ctl"><span class="ctl-l">Power P <b>{prefs.P} {laser ? 'mW' : 'W'}</b></span>
-            <input class="slider" type="range" min={laser ? 0.5 : 5} max={laser ? 5 : 200} step={laser ? 0.5 : 5} bind:value={prefs.P} /></label>
-          <label class="ctl"><span class="ctl-l">Distance r <b>{plain(prefs.r, 2)} m</b></span>
-            <input class="slider" type="range" min="0.5" max="5" step="0.1" bind:value={prefs.r} /></label>
-          <label class="ctl"><span class="ctl-l">Detector area <b>{prefs.A} cm²</b></span>
-            <input class="slider" type="range" min="1" max="100" step="1" bind:value={prefs.A} /></label>
-        </div>
-        <dl class="reads pad nocase">
-          <div><dt>{laser ? 'Beam area (1.5 mm across)' : 'Sphere area 4πr²'}</dt><dd>{sci(laser ? beamA : sphere)} m²</dd></div>
-          <div><dt>Intensity I = P/A</dt><dd>{sci(Iat)} W m⁻²</dd></div>
-          <div class="wide"><dt>Power on the detector</dt><dd>{laser ? `${sci(Pdet)} W (the whole beam fits on it)` : `I × A = ${sci(Pdet)} W`}</dd></div>
-        </dl>
-      </section>
-      <section class="panel" aria-label="Working">
-        <div class="ph"><h2>Working</h2></div>
-        <div class="work">
-          {#if laser}
-            <div class="eq">I = P/A = {sci(Pw)} W ÷ {sci(beamA)} m² = {sci(Iat)} W m⁻²</div>
-            <div class="eq">The beam’s area stays the same, so I does not fall with distance (until the beam spreads).</div>
-          {:else}
-            <div class="eq">The power spreads over a sphere: A = 4πr² = 4π × {plain(prefs.r, 2)}² = {sci(sphere)} m²</div>
-            <div class="eq">I = P/4πr² = {prefs.P} ÷ {sci(sphere)} = {sci(Iat)} W m⁻²</div>
-            <div class="eq">Double r → 4× the area → ¼ of the intensity (inverse square law).</div>
-          {/if}
-        </div>
-        <div class="plotbox">
-          <Plot xr={[0.5, 5]} yr={[0, iCurve[0][1] * 1.08]} xLabel="r / m" yLabel="I / W m⁻²" curve={iCurve} trace h={220} now={{ x: prefs.r, y: Iat }} label="Intensity against distance" />
-        </div>
-      </section>
-    {/if}
-  </aside>
+  {#if !phoneBeta}{@render controls()}{/if}
 
   {#if prefs.mode === 'refract'}
     <section class="panel full" aria-label="Ray diagram and interfaces">
@@ -465,3 +334,141 @@
     </div>
   </section>
 </main>
+<SimControlsDrawer scope="waves-light" {controls} active={phoneBeta && !off} />
+
+{#snippet controls()}
+  <aside class="side">
+    {#if prefs.mode === 'refract'}
+      <section class="panel" aria-label="Set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        <div class="ctls">
+          <div class="ctl"><span class="ctl-l">Block</span>
+            <OptionStrip label="Block" pickerClass="flat" edgeBackground="var(--panel)">
+              {#each SHAPES as [id, name] (id)}<button type="button" class="fchip" aria-pressed={prefs.shape === id} onclick={() => (prefs.shape = id)}>{name}</button>{/each}
+            </OptionStrip>
+          </div>
+          {#if prefs.shape !== 'tank'}
+            <div class="ctl"><span class="ctl-l">{prefs.shape === 'fibre' ? 'Core' : 'Material'}</span>
+              <OptionStrip label="Material" pickerClass="flat" edgeBackground="var(--panel)">
+                {#each MATERIALS.filter((m) => m.id !== 'water' || prefs.shape !== 'fibre') as m (m.id)}<button type="button" class="fchip" aria-pressed={prefs.mat === m.id} onclick={() => (prefs.mat = m.id)}>{m.name}{m.id !== 'custom' ? ` ${m.n.toFixed(2)}` : ''}</button>{/each}
+              </OptionStrip>
+            </div>
+            {#if prefs.mat === 'custom'}
+              <label class="ctl"><span class="ctl-l">Refractive index <b>{plain(prefs.nCustom, 3)}</b></span>
+                <input class="slider" type="range" min="1.05" max="2.6" step="0.01" bind:value={prefs.nCustom} /></label>
+            {/if}
+            <div class="ctl"><span class="ctl-l">Surrounding medium</span>
+              <Seg label="Surrounding medium" options={[['air', 'Air, n = 1.00'], ['water', 'Water, n = 1.33']]} bind:value={prefs.outer} /></div>
+          {/if}
+          {#if prefs.shape === 'fibre'}
+            <label class="ctl"><span class="ctl-l">Cladding index <b>{plain(setup.nClad, 3)}</b></span>
+              <input class="slider" type="range" min="1.0" max="2.0" step="0.01" bind:value={prefs.nClad} /></label>
+          {/if}
+          <label class="tick"><input type="checkbox" bind:checked={prefs.white} /> White light (dispersion) <span class="beyond">beyond the spec</span></label>
+        </div>
+        <dl class="reads pad nocase">
+          <div><dt>n of {matName}</dt><dd>{plain(nBlock, 3)}</dd></div>
+          <div><dt>v = c/n</dt><dd>{sci(vIn)} m s⁻¹</dd></div>
+          <div><dt>λ inside (589 nm in vacuum)</dt><dd>{plain(589 / nBlock, 3)} nm</dd></div>
+          <div><dt>Critical angle ({key.fromName} → {key.toName})</dt><dd>{Ck === null ? 'none' : `${plain(Ck, 3)}°`}</dd></div>
+          {#if fibreAccept !== null}<div class="wide"><dt>Acceptance angle <span class="beyond">beyond the spec</span></dt><dd>{plain(fibreAccept, 3)}°{fibreAccept >= 89.9 ? ' (any ray)' : ''}</dd></div>{/if}
+        </dl>
+      </section>
+
+      <section class="panel" aria-label="Will total internal reflection occur?">
+        <div class="ph"><h2>Will TIR occur at {FACE[prefs.shape]}?</h2></div>
+        <ol class="tirq">
+          <li class:ok={key.from > key.to} class:no={key.from <= key.to}>
+            <b>Is the light going into a medium with a lower n?</b>
+            <span>{key.fromName} n = {plain(key.from, 3)} → {key.toName} n = {plain(key.to, 3)}: {key.from > key.to ? 'yes' : 'no, so TIR is impossible here'}</span>
+          </li>
+          {#if Ck !== null}
+            <li class:ok={willTir} class:no={!willTir}>
+              <b>Is the angle of incidence bigger than C?</b>
+              <span>sin C = {plain(key.to, 3)}/{plain(key.from, 3)} → C = {plain(Ck, 3)}°; the ray meets it at {plain(key.theta ?? 0, 3)}°: {willTir ? 'yes' : 'no'}</span>
+            </li>
+          {/if}
+        </ol>
+        <p class="verdict {willTir ? 'tir' : 'ref'}">{willTir ? 'Yes: all the light is reflected back inside.' : 'No: the ray refracts out (and a little is reflected).'}</p>
+      </section>
+    {:else if prefs.mode === 'polar'}
+      <section class="panel" aria-label="Set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        <div class="ctls">
+          <div class="ctl"><span class="ctl-l">Source</span>
+            <Seg label="Source" options={[['light', 'Lamp (light)', 'Light'], ['radio', 'Aerial (radio)', 'Radio'], ['sound', 'Speaker (sound)', 'Sound']]} bind:value={prefs.src} /></div>
+          <label class="tick"><input type="checkbox" bind:checked={prefs.pol} /> Polariser in place</label>
+          <label class="ctl"><span class="ctl-l">Polariser axis, from vertical <b>{prefs.polA}°</b></span>
+            <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.polA} disabled={!prefs.pol} /></label>
+          <label class="tick"><input type="checkbox" bind:checked={prefs.ana} /> Analyser in place</label>
+          <label class="ctl"><span class="ctl-l">Analyser axis, from vertical <b>{prefs.anaA}°</b></span>
+            <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.anaA} disabled={!prefs.ana} /></label>
+          <div class="picker flat">
+            <button class="fchip" type="button" onclick={() => { prefs.pol = true; prefs.ana = true; prefs.anaA = (prefs.polA + 90) % 180; }}>Cross them</button>
+            <button class="fchip" type="button" onclick={() => { prefs.pol = true; prefs.ana = true; prefs.anaA = prefs.polA; }}>Line them up</button>
+          </div>
+        </div>
+        <dl class="reads pad nocase">
+          <div><dt>Reaching the screen</dt><dd>{plain(share * 100, 3)}%</dd></div>
+          <div><dt>Plane of vibration</dt><dd class="txt">{planeNow}</dd></div>
+          {#if prefs.pol && prefs.ana && prefs.src !== 'sound'}<div class="wide"><dt>Angle between the axes</dt><dd>{delta}°{delta === 90 ? ': crossed, no light' : delta === 0 ? ': aligned' : ''}</dd></div>{/if}
+        </dl>
+      </section>
+      <section class="panel" aria-label="What is happening">
+        <div class="ph"><h2>What is happening</h2></div>
+        <div class="work">
+          {#if prefs.src === 'sound'}
+            <div class="eq">Sound is longitudinal: the air vibrates along the direction the wave travels, so there is no plane across the wave to pick out. Sound cannot be polarised; the filters change nothing.</div>
+          {:else if prefs.src === 'radio'}
+            <div class="eq">A vertical aerial radiates radio waves that are already plane-polarised (vertically). A receiving aerial must be lined up with the plane, or the signal drops.</div>
+          {:else}
+            <div class="eq">The lamp’s light is unpolarised: its oscillations happen in every plane at right angles to its direction of travel.</div>
+            {#if prefs.pol}<div class="eq">The polariser lets through only the oscillations along its axis: the light is now plane-polarised, at {prefs.polA}°, with half the intensity.</div>{/if}
+          {/if}
+          {#if prefs.pol && prefs.ana && prefs.src !== 'sound'}
+            <div class="eq">Analyser at {delta}° to the plane: I = I₀cos²θ = {plain(Math.cos((delta * Math.PI) / 180) ** 2 * 100, 3)}% of what reaches it <span class="beyond">Malus’s law, beyond the spec</span></div>
+          {/if}
+        </div>
+        <div class="plotbox">
+          <Plot xr={[0, 180]} yr={[0, 55]} xLabel="angle between axes / °" yLabel="I through / %" curve={malusCurve} trace h={220}
+            now={prefs.src === 'light' && prefs.pol && prefs.ana ? { x: delta, y: share * 100 } : null} label="Intensity through two polarisers against the angle between their axes" />
+        </div>
+      </section>
+    {:else}
+      <section class="panel" aria-label="Set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        <div class="ctls">
+          <div class="ctl"><span class="ctl-l">Source</span>
+            <Seg label="Source" options={[['bulb', 'Lamp (all directions)', 'Lamp'], ['laser', 'Laser beam', 'Laser']]} bind:value={prefs.lamp} onchange={(v) => (prefs.P = v === 'laser' ? 1 : 60)} /></div>
+          <label class="ctl"><span class="ctl-l">Power P <b>{prefs.P} {laser ? 'mW' : 'W'}</b></span>
+            <input class="slider" type="range" min={laser ? 0.5 : 5} max={laser ? 5 : 200} step={laser ? 0.5 : 5} bind:value={prefs.P} /></label>
+          <label class="ctl"><span class="ctl-l">Distance r <b>{plain(prefs.r, 2)} m</b></span>
+            <input class="slider" type="range" min="0.5" max="5" step="0.1" bind:value={prefs.r} /></label>
+          <label class="ctl"><span class="ctl-l">Detector area <b>{prefs.A} cm²</b></span>
+            <input class="slider" type="range" min="1" max="100" step="1" bind:value={prefs.A} /></label>
+        </div>
+        <dl class="reads pad nocase">
+          <div><dt>{laser ? 'Beam area (1.5 mm across)' : 'Sphere area 4πr²'}</dt><dd>{sci(laser ? beamA : sphere)} m²</dd></div>
+          <div><dt>Intensity I = P/A</dt><dd>{sci(Iat)} W m⁻²</dd></div>
+          <div class="wide"><dt>Power on the detector</dt><dd>{laser ? `${sci(Pdet)} W (the whole beam fits on it)` : `I × A = ${sci(Pdet)} W`}</dd></div>
+        </dl>
+      </section>
+      <section class="panel" aria-label="Working">
+        <div class="ph"><h2>Working</h2></div>
+        <div class="work">
+          {#if laser}
+            <div class="eq">I = P/A = {sci(Pw)} W ÷ {sci(beamA)} m² = {sci(Iat)} W m⁻²</div>
+            <div class="eq">The beam’s area stays the same, so I does not fall with distance (until the beam spreads).</div>
+          {:else}
+            <div class="eq">The power spreads over a sphere: A = 4πr² = 4π × {plain(prefs.r, 2)}² = {sci(sphere)} m²</div>
+            <div class="eq">I = P/4πr² = {prefs.P} ÷ {sci(sphere)} = {sci(Iat)} W m⁻²</div>
+            <div class="eq">Double r → 4× the area → ¼ of the intensity (inverse square law).</div>
+          {/if}
+        </div>
+        <div class="plotbox">
+          <Plot xr={[0.5, 5]} yr={[0, iCurve[0][1] * 1.08]} xLabel="r / m" yLabel="I / W m⁻²" curve={iCurve} trace h={220} now={{ x: prefs.r, y: Iat }} label="Intensity against distance" />
+        </div>
+      </section>
+    {/if}
+  </aside>
+{/snippet}
