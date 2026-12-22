@@ -120,8 +120,6 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `dropdown-menu` | planned | Kernel's `.kx-menu`, InkPad's `.ip-menu` |
 | `command` | planned | the search list inside CommandPalette (which becomes Command inside a Dialog) |
 | `toast` (shadcn/ui's `sonner`) | built on svelte-sonner, styled only from our tokens: Undo after clearing a paper's answers, clearing the pen pad, removing what was drawn on the question and removing a photo; InkPad's hints; the update notice ([page](../design-system/ui/toast.md)) | none. Carbon Alchemy's note in the flask stays: it explains a reaction where it happened, not a toast |
-| `tooltip` | planned | 275 `title=` tooltips, which never show on a touch screen |
-| `toast` (shadcn/ui's `sonner`) | built: Undo after clearing a paper's answers, clearing the pen pad, removing what was drawn on the question and removing a photo; InkPad's hints; the update notice ([page](../design-system/ui/toast.md)) | none. Carbon Alchemy's note in the flask stays: it explains a reaction where it happened, not a toast |
 | `tooltip` | built: takes over every `title` on the site (hover, keyboard focus, long press on touch); features keep writing `title` ([page](../design-system/ui/tooltip.md)) | none |
 
 ### Tier 2: the controls copied most
@@ -151,6 +149,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `kbd` | planned | 43 `<kbd>`s |
 | `alert`, `empty` | planned | notes, warnings and "nothing here yet" states |
 | `item` | planned | list rows (search results, practice topics, resource rows) |
+| `hover-card` | built: the repeat chips on a paper page preview the other question ([page](../design-system/ui/hover-card.md)) | nothing hand-built; new previews of a link use it |
 | `skeleton`, `spinner` | adopted: the answer box and equation editor while they load (skeleton); Kernel's mic, the Mark and Check buttons, the Graph Lab's engine (spinner) ([skeleton](../design-system/ui/skeleton.md), [spinner](../design-system/ui/spinner.md)) | loading states: four hand-drawn spinners and the "Loading…" text |
 | `separator`, `breadcrumb`, `pagination`, `combobox` | planned | small one-offs (`combobox` for the contribution form's paper picker) |
 | `chart` | planned | lab plots and Insights bars (shared axes, gridlines, labels) |
@@ -162,7 +161,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 built as primitives only if a second place needs them. Today only Kernel does.
 
 **Not needed:** `select` (we use `native-select`), `aspect-ratio`, `avatar`, `calendar`, `date-picker`, `range-calendar`, `input-otp`, `context-menu`,
-`menubar`, `navigation-menu`, `hover-card`, `direction`, `code-block`, `marker`. Add one when a real use turns up.
+`menubar`, `navigation-menu`, `direction`, `code-block`, `marker`. Add one when a real use turns up.
 
 ### Blocks
 

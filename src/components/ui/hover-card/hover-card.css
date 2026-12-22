@@ -1,0 +1,15 @@
+/* Hover Card (src/components/ui/hover-card; design-system/ui/hover-card.md). A small card from the overlay tokens,
+   placed by hover-card.ts below its trigger (or above, data-side="top"). It fades and lifts a few pixels in from the
+   trigger's side. Only the card frame is styled here; what goes inside is the feature's. */
+.ui-hover-card{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(400px,calc(100vw - 16px));max-height:min(420px,70vh);
+  overflow:hidden;padding:0;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.4;
+  border-radius:var(--r-lg);background:var(--overlay-bg);-webkit-backdrop-filter:var(--overlay-blur);backdrop-filter:var(--overlay-blur);
+  border:var(--overlay-border-w) solid var(--overlay-border);box-shadow:var(--overlay-shadow);pointer-events:auto}
+@supports (corner-shape: squircle){ .ui-hover-card{corner-shape:squircle} }
+.ui-hover-card:popover-open{animation:ui-hover-card-in .18s var(--ease-out)}
+.ui-hover-card[data-side="top"]:popover-open{animation-name:ui-hover-card-up}
+@keyframes ui-hover-card-in{from{opacity:0;transform:translateY(-4px)}}
+@keyframes ui-hover-card-up{from{opacity:0;transform:translateY(4px)}}
+:root[data-motion="reduced"] .ui-hover-card:popover-open{animation:none}
+@media (prefers-reduced-motion: reduce){ .ui-hover-card:popover-open{animation:none} }
+@media print{ .ui-hover-card{display:none!important} }

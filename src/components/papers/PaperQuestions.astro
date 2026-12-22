@@ -9,7 +9,7 @@ import type { PaperSubject, PaperUnit } from '../../data/paperSubjects';
 import { cropUrl, ownCrops } from '../../lib/papers/crops';
 import { questionContext, partKContext } from '../../lib/kernel/context';
 import { isPublished, topicIndex, safeUrl, questionNote, mcqWhy } from '../../lib/papers/registry';
-import { seenElsewhere } from '../../lib/papers/insightsData';
+import { seenElsewhere, type Peek } from '../../lib/papers/insightsData';
 import { fixUrl } from '../../lib/contribute';
 import { kindsOf } from '../../lib/papers/paperView';
 import PartAnswer from './PartAnswer.svelte';
@@ -57,6 +57,9 @@ const sameIntro = (a: Crop[] | undefined, b: Crop[] | undefined) => JSON.stringi
 const writable = (q: Question, i: number) => [...(q.parts[i].intro && !sameIntro(q.parts[i].intro, q.parts[i - 1]?.intro) ? q.parts[i].intro! : []), ...ownCrops(q.parts[i])]
   .map((c) => ({ src: cropUrl(c), w: c.w, h: c.h }));
 let order = 0;
+/* A repeat chip's hover card, packed small (it's on dozens of chips per page): the crop's path and size, the marks,
+   and how it repeats. repeatPeek.ts unpacks it when the card opens. */
+const peekData = (pk: Peek | undefined, how: 'same' | 'alike' | 'part') => pk && [pk.crop.src, pk.crop.w, pk.crop.h, pk.marks, how].join(' ');
 ---
   {jump && <nav class="q-jump" aria-label="Jump to question">
     <span class="q-jump-lbl">Jump</span>
@@ -106,7 +109,7 @@ let order = 0;
             <p class="seen-list">
               {x.all.map((o) => o.here
                 ? <span class="here" title="This question">{o.name} · Q{o.n}</span>
-                : <a href={`${papersBase}/${o.slug}/#q${o.n}`} title={o.same ? 'The same question' : 'A question built the same way'}>{o.name} · Q{o.n}{!o.same && <small> similar</small>}</a>)}
+                : <a href={`${papersBase}/${o.slug}/#q${o.n}`} data-hover-card={o.peek ? 'repeat' : undefined} data-peek={peekData(o.peek, o.same ? 'same' : 'alike')} title={o.peek ? undefined : o.same ? 'The same question' : 'A question built the same way'}>{o.name} · Q{o.n}{!o.same && <small> similar</small>}</a>)}
               <a class="more" href={`${insightsBase}/#${p.unit}/repeats`}>All repeats</a>
             </p>
           </div>
@@ -142,7 +145,7 @@ let order = 0;
                                           <p class="seen-list">
                         {a.all.map((o) => o.here
                           ? <span class="here" title="This part">{o.name} · Q{o.part}</span>
-                          : <a href={`${papersBase}/${o.slug}/#q${o.n}`}>{o.name} · Q{o.part}</a>)}
+                          : <a href={`${papersBase}/${o.slug}/#q${o.n}`} data-hover-card={o.peek ? 'repeat' : undefined} data-peek={peekData(o.peek, 'part')}>{o.name} · Q{o.part}</a>)}
                       </p>
                     </details>
                   </div>
@@ -178,5 +181,9 @@ let order = 0;
 
 <script>
   import { carousel } from '../../lib/ui/jumpCarousel';
+  import { initHoverCards, registerHoverCard } from '../ui/hover-card';
+  import { repeatPeek } from '../../lib/papers/repeatPeek';
+  registerHoverCard('repeat', repeatPeek);
+  initHoverCards();
   document.querySelectorAll<HTMLElement>('.q-jump-track').forEach((t) => carousel(t));
 </script>

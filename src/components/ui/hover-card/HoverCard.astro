@@ -1,0 +1,10 @@
+---
+/* Hover Card content (design-system/ui/hover-card.md). Put it inside the link or button it previews, and give that
+   element data-hover-card:
+
+     <a href="…" data-hover-card>WPH11 Jan 2021 · Q8<HoverCard>…a picture of the question…</HoverCard></a>
+
+   It renders a <template>, so nothing inside it shows, loads (its pictures wait) or is read out until the card
+   opens; the link's own words stay its name. hover-card.ts does the rest once initHoverCards() has run. */
+---
+<template data-hover-card-content><slot /></template>
