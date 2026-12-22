@@ -5,6 +5,9 @@
 
 <script lang="ts">
   /* D1.1: bubble sort pass by pass, quick sort with middle-item pivots, binary search with ⌈(first + last)/2⌉. */
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import StepBar from './StepBar.svelte';
   import { bubbleSteps, quickSteps, binarySteps, randomList, type BubbleState, type QuickState, type BinState } from './sorting';
@@ -13,6 +16,11 @@
   let { prefs, hidden = false, stats = $bindable([]), onscore }: {
     prefs: SortPrefs; hidden?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void;
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !hidden);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
+
 
   let text = $state(SORT_PREFS.list.join(', '));
   let i = $state(0);
@@ -45,7 +53,7 @@
   export function setStep(idx: number) { i = Math.max(0, Math.min(steps.length - 1, idx)); }
 </script>
 
-<main class="layout dec-two" {hidden}>
+<main class="layout dec-two" {hidden} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage">
     <div class="stage-head">
       <Seg label="Algorithm" options={[['bubble', 'Bubble sort'], ['quick', 'Quick sort'], ['binary', 'Binary search']]} bind:value={prefs.algo} />
@@ -88,16 +96,7 @@
   </section>
 
   <aside class="panel side">
-    <div class="ph"><h2>The list</h2></div>
-    <div class="ctls">
-      <label class="ctl"><span class="ctl-l">Items (comma-separated, up to 14)</span>
-        <input class="inp" type="text" bind:value={text} onchange={apply} /></label>
-      {#if prefs.algo === 'binary'}
-        <label class="ctl"><span class="ctl-l">Search for</span><input class="inp" type="number" bind:value={prefs.target} /></label>
-        <p class="why">Binary search needs an ordered list, so the items are shown sorted.</p>
-      {/if}
-      <button class="btn" type="button" onclick={fresh}>New random list</button>
-    </div>
+    {#if !manual}{@render setup()}{/if}
     {#if history.length}
       <div class="ph"><h2>Your working</h2></div>
       <ol class="work">
@@ -113,3 +112,22 @@
     </p>
   </aside>
 </main>
+
+{#snippet setup()}
+  <div class="ph"><h2>The list</h2></div>
+  <div class="ctls">
+    <label class="ctl"><span class="ctl-l">Items (comma-separated, up to 14)</span>
+      <input class="inp" type="text" bind:value={text} onchange={apply} /></label>
+    {#if prefs.algo === 'binary'}
+      <label class="ctl"><span class="ctl-l">Search for</span><input class="inp" type="number" bind:value={prefs.target} /></label>
+      <p class="why">Binary search needs an ordered list, so the items are shown sorted.</p>
+    {/if}
+    <button class="btn" type="button" onclick={fresh}>New random list</button>
+  </div>
+{/snippet}
+
+{#if manual}
+  <SimControls scope="decision:sort" labClass="dec-two">
+    <aside class="side" aria-label="Sort and search setup">{@render setup()}</aside>
+  </SimControls>
+{/if}
