@@ -3,6 +3,7 @@
      Setup → the paper (timer, questions as printed, no sources or topics to give hints) → marking (each
      question's source and mark scheme, a box for the marks you gave yourself, the total). The link holds the
      options and seed, so it reopens or shares the same mock. */
+  import { Button } from '../ui/button';
   import { onMount, tick as svelteTick, untrack } from 'svelte';
   import Seg from '../ui/Seg.svelte';
   import ArticlePanel from './ArticlePanel.svelte';
@@ -395,7 +396,7 @@
       {@const togo = s.minutes * 60000 - s.elapsed}
       <div class="panel mk-resume">
         <span>You have a <b>{s.unit}</b> mock on the go: <b>{clock(togo)}</b> {togo < 0 ? 'over time' : 'left'}.</span>
-        <button type="button" class="btn" disabled={loading} onclick={() => openFrom(`?${s.query}`)}>Carry on</button>
+        <Button disabled={loading} onclick={() => openFrom(`?${s.query}`)}>Carry on</Button>
       </div>
     {/if}
     <div class="car-track unit-track" {@attach unitCarousel}>
@@ -450,12 +451,12 @@
 
       <div class="mk-narrow">
         <div class="mk-narrow-bar">
-          <button type="button" class="btn" aria-expanded={showFilters} onclick={() => (showFilters = !showFilters)}>
+          <Button aria-expanded={showFilters} onclick={() => (showFilters = !showFilters)}>
             {showFilters ? 'Hide filters' : 'Filter by type or topic'}
             {#if filterCount > 0}<span class="mk-badge">{filterCount}</span>{/if}
-          </button>
+          </Button>
           {#if filterCount > 0}
-            <button type="button" class="btn" onclick={() => { types = []; chosen = []; }}>Clear filters</button>
+            <Button onclick={() => { types = []; chosen = []; }}>Clear filters</Button>
           {/if}
         </div>
         {#if showFilters}
@@ -492,7 +493,7 @@
       </div>
 
       <div class="go">
-        <button type="button" class="btn primary big" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</button>
+        <Button variant="primary" size="lg" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</Button>
         {#if error}<p class="err" role="alert">{error}</p>{/if}
       </div>
     </div>
@@ -539,9 +540,9 @@
       <p class="hint">Leave them all off for a paper across the whole unit, or pick the ones you're revising: every
         question then tests at least one of them.</p>
       <div class="topic-tools">
-        <button type="button" class="btn" onclick={() => (showTopics = !showTopics)} aria-expanded={showTopics}>
-          {showTopics ? 'Hide topics' : 'Choose topics'}</button>
-        {#if chosen.length}<button type="button" class="btn" onclick={() => (chosen = [])}>Clear</button>{/if}
+        <Button onclick={() => (showTopics = !showTopics)} aria-expanded={showTopics}>
+          {showTopics ? 'Hide topics' : 'Choose topics'}</Button>
+        {#if chosen.length}<Button onclick={() => (chosen = [])}>Clear</Button>{/if}
       </div>
       {#if showTopics}
         <div class="topic-pick">
@@ -572,7 +573,7 @@
     </fieldset>
 
     <div class="go">
-      <button type="button" class="btn primary big" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</button>
+      <Button variant="primary" size="lg" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</Button>
       {#if error}<p class="err" role="alert">{error}</p>{/if}
     </div>
   </div>
@@ -631,30 +632,30 @@
       <div class="timer" class:over={left < 0} aria-live="off">
         <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
         {#if phase === 'paper'}
-          {#if running}<button type="button" class="btn" onclick={stopTimer}>Pause</button>
-          {:else}<button type="button" class="btn primary" onclick={startTimer}>{elapsed ? 'Resume' : 'Start'}</button>{/if}
+          {#if running}<Button onclick={stopTimer}>Pause</Button>
+          {:else}<Button variant="primary" onclick={startTimer}>{elapsed ? 'Resume' : 'Start'}</Button>{/if}
         {/if}
       </div>
       <div class="mk-bar-r">
         {#if mockKey}<SolveBar paper={mockKey} place="top" />{/if}
         {#if phase === 'paper'}
-          <button type="button" class="btn" onclick={startMarking}>Mark answers</button>
+          <Button onclick={startMarking}>Mark answers</Button>
         {:else}
-          <button type="button" class="btn" onclick={() => (phase = 'paper')}>Back to paper</button>
+          <Button onclick={() => (phase = 'paper')}>Back to paper</Button>
         {/if}
-        <button type="button" class="btn" aria-expanded={moreOpen} onclick={() => (moreOpen = !moreOpen)}>
+        <Button aria-expanded={moreOpen} onclick={() => (moreOpen = !moreOpen)}>
           {moreOpen ? 'Hide tools' : 'PDF & tools'}
-        </button>
+        </Button>
       </div>
     </div>
     {#if moreOpen}
       <div class="mk-bar-more">
-        <button type="button" class="btn primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Question paper (PDF)</button>
-        <button type="button" class="btn" disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</button>
-        <button type="button" class="btn" onclick={() => print()}>Print</button>
-        <button type="button" class="btn" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
-        <button type="button" class="btn" disabled={loading} onclick={() => make()}>New questions</button>
-        <button type="button" class="btn" onclick={backToSetup}>Change options</button>
+        <Button variant="primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Question paper (PDF)</Button>
+        <Button disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</Button>
+        <Button onclick={() => print()}>Print</Button>
+        <Button onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</Button>
+        <Button disabled={loading} onclick={() => make()}>New questions</Button>
+        <Button onclick={backToSetup}>Change options</Button>
       </div>
     {/if}
     {#if pdfBusy || error}
@@ -705,7 +706,7 @@
           {#if q.article}
             <div class="pq-article">
               <span>Question {i + 1} is based on the pre-released scientific article ({q.article.length} pages).</span>
-              <button type="button" class="btn" onclick={() => openArticle(q, i + 1)}>Open article</button>
+              <Button onclick={() => openArticle(q, i + 1)}>Open article</Button>
             </div>
             <div class="mock-article-print">
               {#each q.article as c, pi}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Scientific article page ${pi + 1}`} />{/each}
@@ -759,7 +760,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
       </button>
     {:else if phase === 'paper'}
-      <button type="button" class="btn primary big" onclick={startMarking}>Mark my answers</button>
+      <Button variant="primary" size="lg" onclick={startMarking}>Mark my answers</Button>
     {/if}
   </nav>
 
@@ -770,7 +771,7 @@
       <b>{scored} / {total}</b>
       <span>{total ? Math.round((100 * scored) / total) : 0}%{marked < questions.length ? ` · ${questions.length - marked} question${questions.length - marked === 1 ? '' : 's'} not marked yet` : ''}</span>
       <span class="spacer"></span>
-      <button type="button" class="btn" disabled={loading} onclick={() => make()}>Another mock like this</button>
+      <Button disabled={loading} onclick={() => make()}>Another mock like this</Button>
     </div>
   {/if}
 {:else}
@@ -780,25 +781,25 @@
       <div class="timer" class:over={left < 0} aria-live="off">
         <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
         {#if phase === 'paper'}
-          {#if running}<button type="button" class="btn" onclick={stopTimer}>Pause</button>
-          {:else}<button type="button" class="btn primary" onclick={startTimer}>{elapsed ? 'Resume' : 'Start'}</button>{/if}
+          {#if running}<Button onclick={stopTimer}>Pause</Button>
+          {:else}<Button variant="primary" onclick={startTimer}>{elapsed ? 'Resume' : 'Start'}</Button>{/if}
         {/if}
-        <button type="button" class="btn mock-tools-btn" aria-expanded={toolsOpen} onclick={() => (toolsOpen = !toolsOpen)}>
+        <Button class="mock-tools-btn" aria-expanded={toolsOpen} onclick={() => (toolsOpen = !toolsOpen)}>
           {toolsOpen ? 'Hide' : 'Tools'}
-        </button>
+        </Button>
       </div>
     </div>
     <div class="acts">
       {#if mockKey}<SolveBar paper={mockKey} place="top" />{/if}
-      <button type="button" class="btn" onclick={backToSetup}>Change options</button>
-      <button type="button" class="btn" disabled={loading} onclick={() => make()}>New questions</button>
-      <button type="button" class="btn" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
-      <button type="button" class="btn" onclick={() => print()}>Print</button>
+      <Button onclick={backToSetup}>Change options</Button>
+      <Button disabled={loading} onclick={() => make()}>New questions</Button>
+      <Button onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</Button>
+      <Button onclick={() => print()}>Print</Button>
     </div>
     <div class="pdfs">
       <span>For printing:</span>
-      <button type="button" class="btn primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Question paper (PDF)</button>
-      <button type="button" class="btn" disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</button>
+      <Button variant="primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Question paper (PDF)</Button>
+      <Button disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</Button>
       {#if pdfBusy}<span class="busy" aria-live="polite">{pdfBusy}</span>{/if}
       {#if error}<span class="err" role="alert">{error}</span>{/if}
     </div>
@@ -836,7 +837,7 @@
           {#if flat}
             <div class="pq-article">
               <span>Question {i + 1} is based on the pre-released scientific article ({q.article.length} pages).</span>
-              <button type="button" class="btn" onclick={() => openArticle(q, i + 1)}>Open article</button>
+              <Button onclick={() => openArticle(q, i + 1)}>Open article</Button>
             </div>
             <div class="mock-article-print">
               {#each q.article as c, pi}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Scientific article page ${pi + 1}`} />{/each}
@@ -867,7 +868,7 @@
   {#if phase === 'paper'}
     <div class="mock-end panel">
       <p>Finished, or out of time? Mark it against Pearson's mark schemes.</p>
-      <button type="button" class="btn primary big" onclick={startMarking}>Mark my answers</button>
+      <Button variant="primary" size="lg" onclick={startMarking}>Mark my answers</Button>
     </div>
   {:else}
     <section id="marking" class="marking">
@@ -909,7 +910,7 @@
         <b>{scored} / {total}</b>
         <span>{total ? Math.round((100 * scored) / total) : 0}%{marked < questions.length ? ` · ${questions.length - marked} question${questions.length - marked === 1 ? '' : 's'} not marked yet` : ''}</span>
         <span class="spacer"></span>
-        <button type="button" class="btn" disabled={loading} onclick={() => make()}>Another mock like this</button>
+        <Button disabled={loading} onclick={() => make()}>Another mock like this</Button>
       </div>
     </section>
   {/if}
@@ -946,7 +947,7 @@
     padding: 10px 14px; margin-bottom: 14px; border-radius: var(--r-lg);
     background: color-mix(in srgb, var(--solid) 94%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
   .mock-bar-top { display: contents; }
-  .mock-tools-btn { display: none; }
+  :global(.btn.mock-tools-btn) { display: none; }
   .pdfs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 13px; color: var(--muted);
     border-top: 1px dashed var(--line); padding-top: 8px; }
   .pdfs .busy { font: 600 12px/1 var(--f-mono); color: var(--accent); }
@@ -976,8 +977,8 @@
 
   /* Purpose-built Phone & Tablet Mock Generator UI */
   :global(:root[data-surface="phone"]) .mock-setup { padding: 14px; gap: 16px; }
-  :global(:root[data-surface="phone"]) .go .btn.big,
-  :global(:root[data-surface="phone"]) .mock-end .btn.big { width: 100%; justify-content: center; min-height: 48px; }
+  :global(:root[data-surface="phone"]) .go :global(.btn.big),
+  :global(:root[data-surface="phone"]) .mock-end :global(.btn.big) { width: 100%; justify-content: center; min-height: 48px; }
   :global(:root[data-surface="phone"]) .mock-bar {
     position: sticky; top: calc(54px + env(safe-area-inset-top, 0px)); z-index: 38;
     margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
@@ -989,13 +990,13 @@
   :global(:root[data-surface="phone"]) .mock-bar .what .meta { display: none; }
   :global(:root[data-surface="phone"]) .timer { gap: 6px; }
   :global(:root[data-surface="phone"]) .timer .t { font-size: 17px; min-width: 4ch; }
-  :global(:root[data-surface="phone"]) .timer .btn { min-height: 34px; padding: 4px 11px; font-size: 12.5px; }
-  :global(:root[data-surface="phone"]) .mock-tools-btn { display: inline-flex; }
+  :global(:root[data-surface="phone"]) .timer :global(.btn) { min-height: 34px; padding: 4px 11px; font-size: 12.5px; }
+  :global(:root[data-surface="phone"]) :global(.btn.mock-tools-btn) { display: inline-flex; }
   :global(:root[data-surface="phone"]) .mock-bar:not(.tools-open) .acts,
   :global(:root[data-surface="phone"]) .mock-bar:not(.tools-open) .pdfs { display: none; }
   :global(:root[data-surface="phone"]) .acts { margin-left: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  :global(:root[data-surface="phone"]) .acts .btn,
-  :global(:root[data-surface="phone"]) .pdfs .btn { justify-content: center; min-height: 38px; font-size: 12.5px; }
+  :global(:root[data-surface="phone"]) .acts :global(.btn),
+  :global(:root[data-surface="phone"]) .pdfs :global(.btn) { justify-content: center; min-height: 38px; font-size: 12.5px; }
   :global(:root[data-surface="phone"]) .mock-jump { position: static; margin-inline: 0; border-radius: var(--r-lg); border-inline: 1px solid var(--rim); }
   :global(:root[data-surface="phone"]) .step-btn,
   :global(:root[data-surface="tablet"]) .step-btn { display: grid; }
@@ -1007,7 +1008,7 @@
   .mock-article-print { display: none; }
 
   @media print {
-    .mock-bar, .mock-end, .mock-total .btn, .mock-jump, .step-btn, .pq-article, .pq-ex, .pq-ex-bg, .pq-top, .pq-pager { display: none !important; }
+    .mock-bar, .mock-end, .mock-total :global(.btn), .mock-jump, .step-btn, .pq-article, .pq-ex, .pq-ex-bg, .pq-top, .pq-pager { display: none !important; }
     .mock-article-print { display: block; }
     .pq-one .qcard { display: block !important; }
   }

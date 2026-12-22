@@ -4,6 +4,7 @@
    the hero, the subjects, then every tool with search and a subject filter.
    Each fact appears once: the subject cards are the only subject list and carry the counts, search lives in the
    bar (the tool box only filters the grid), and the bar itself stays empty here until the wordmark scrolls away. */
+import Button from '../../components/ui/button/Button.astro';
 import Shell from '../../layouts/Shell.astro';
 import ToolFinder from '../../components/ToolFinder.svelte';
 import NowChip from '../../components/ui/NowChip.svelte';
@@ -26,10 +27,10 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
     <h2 id="hero-h">Revise by <span class="nw"><span class="doing">doing<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C42 4 98 2.5 197 6.5" /></svg></span>,</span> not rereading.</h2>
     <p class="lede">Past papers question by question, with simulations, drills and references built around your exam specification.</p>
     <div class="ctas">
-      <a class="btn big primary" href="#subjects-h">Pick your subject
+      <Button variant="primary" size="lg" href="#subjects-h">Pick your subject
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      </a>
-      <a class="btn big" href="#all-tools">See every tool</a>
+      </Button>
+      <Button size="lg" href="#all-tools">See every tool</Button>
     </div>
   </section>
 

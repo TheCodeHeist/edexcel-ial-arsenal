@@ -1,0 +1,31 @@
+/* Button (src/components/ui/button; design-system/ui/button.md). The site's one button: a pill with a hairline rim on
+   a raised surface, bold 13px text. Looks: primary (the accent, for the one main action in a place) and danger (in
+   --bad, for deleting or clearing). Sizes: sm, md (no class) and lg (`big`, the control height --ctl).
+
+   The redesign (.flat) draws it flatter: a card surface, a hairline, no inner highlight, and a press that sinks.
+
+   Imported straight after controls.css (global.css, sim.css), where these rules always were, so every rule that
+   adjusts a button in one place still wins the same way. Places that change a button's size or width (a phone
+   toolbar, a card's footer) keep those rules beside their own layout. */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rim);background:var(--raised);box-shadow:inset 0 1px 0 var(--hl);border-radius:999px;padding:6px 12px;
+  cursor:pointer;font-weight:700;font-size:13px;color:var(--ink);text-decoration:none}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{height:var(--ctl);padding:0 18px;font-size:14px}
+.btn svg{width:16px;height:16px}
+.btn.sm{padding:4px 10px;font-size:12.5px;gap:6px}
+.btn.sm svg{width:14px;height:14px}
+.btn.danger-btn{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--rim))}
+.btn.danger-btn:hover:not(:disabled){border-color:var(--bad)}
+
+/* the redesign */
+.flat .btn{background:var(--card);border-color:var(--hair);box-shadow:none;transition:border-color .2s,background-color .2s,transform .2s var(--spring)}
+.flat .btn:hover:not(:disabled){border-color:var(--hair-2);background:var(--card-hover)}
+.flat .btn.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.flat .btn.primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink));border-color:transparent}
+.flat .btn:active{transform:scale(.97)}
+.flat .btn.primary svg{transition:transform .25s var(--spring)}
+.flat .btn.primary:hover svg{transform:translateX(3px)}
+.flat .btn.danger-btn{border-color:color-mix(in srgb,var(--bad) 45%,var(--hair))}
+.flat .btn.danger-btn:hover:not(:disabled){border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}

@@ -302,7 +302,6 @@
 .kx-row input:focus,.kx-field select:focus{border-color:var(--accent)}
 .kx-field{display:flex;align-items:center;gap:10px;width:100%;font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .kx-field select{font-family:var(--f-body);text-transform:none;letter-spacing:0}
-.danger-btn{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--rim))}
 
 /* about me */
 .kx-units{width:100%}

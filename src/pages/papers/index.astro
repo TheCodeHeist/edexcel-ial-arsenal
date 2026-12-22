@@ -1,5 +1,6 @@
 ---
 /* Past papers, across subjects: one card per subject, with its papers by year and its practice by topic. */
+import Button from '../../components/ui/button/Button.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/papers.css';
 import { PAPER_SUBJECTS } from '../../data/paperSubjects';
@@ -47,11 +48,11 @@ const totalQuestions = subjects.reduce((n, x) => n + x.questions, 0);
             <>
               <p class="count"><b>{papers}</b> papers · <b>{questions}</b> questions{topics > 0 && <> · <b>{topics}</b> topics</>}</p>
               <div class="ctas">
-                <a class="btn primary" href={`/papers/${s.id}/`}>Papers by year</a>
-                {topics > 0 && <a class="btn" href={`/papers/${s.id}/topics/`}>Practice by topic</a>}
-                <a class="btn" href={`/papers/${s.id}/mock/`}>Mock paper</a>
-                <a class="btn" href={`/papers/${s.id}/bank/`}>Question bank</a>
-                <a class="btn" href={`/papers/${s.id}/insights/`}>Insights</a>
+                <Button variant="primary" href={`/papers/${s.id}/`}>Papers by year</Button>
+                {topics > 0 && <Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button>}
+                <Button href={`/papers/${s.id}/mock/`}>Mock paper</Button>
+                <Button href={`/papers/${s.id}/bank/`}>Question bank</Button>
+                <Button href={`/papers/${s.id}/insights/`}>Insights</Button>
               </div>
             </>
           ) : (

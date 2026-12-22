@@ -4,6 +4,7 @@
    Each spec point links to its practice page and back, so a student can learn a topic and then try its questions.
    The spec points with nothing yet are listed under each unit, each with its own "suggest" link, so the gaps are
    easy to fill. We only ever link to the original; nothing here is hosted by the site. */
+import Button from '../../../../components/ui/button/Button.astro';
 import Base from '../../../../layouts/Base.astro';
 import '../../../../styles/papers.css';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
@@ -51,7 +52,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
         <h2><span class="d">R</span>esources</h2>
         <p>Videos, lectures and notes for each spec point, suggested by students and checked before they go up. Learn a point, then practise its questions.</p>
       </div>
-      <div class="ctas"><a class="btn primary" href={resourceUrl(s.id, '')} target="_blank" rel="noopener" set:html={`${plus}Share a video or notes`} /><a class="btn" href={`/papers/${s.id}/topics/`}>Practice by topic</a><a class="btn" href={`/papers/${s.id}/`}>Papers by year</a><a class="btn" href="/contribute/">How suggesting works</a></div>
+      <div class="ctas"><Button variant="primary" href={resourceUrl(s.id, '')} target="_blank" rel="noopener"><Fragment set:html={`${plus}Share a video or notes`} /></Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href="/contribute/">How suggesting works</Button></div>
     </div>
 
     <p class="credit-note panel">

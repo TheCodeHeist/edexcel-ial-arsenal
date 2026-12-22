@@ -1,0 +1,21 @@
+---
+/* Button for Astro pages (design-system/ui/button.md): the same button as Button.svelte, from the same classes
+   (variants.ts). With `href` it is a link that looks like a button; without, a <button type="button">. Other
+   attributes pass straight through. */
+import type { HTMLAttributes } from 'astro/types';
+import { buttonClass, type ButtonSize, type ButtonVariant } from './variants';
+
+type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'class' | 'type'> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  class?: string;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+};
+
+const { variant = 'default', size = 'md', class: cls, href, type, ...rest } = Astro.props;
+const classes = buttonClass({ variant, size, class: cls });
+---
+{href !== undefined
+  ? <a href={href} class={classes} {...rest}><slot /></a>
+  : <button type={type ?? 'button'} class={classes} {...rest}><slot /></button>}

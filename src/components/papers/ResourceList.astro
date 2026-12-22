@@ -14,6 +14,7 @@
 
    Under a resource, students can test themselves with recall questions other students wrote for it (RecallQuiz),
    or add some. */
+import Button from '../ui/button/Button.astro';
 import { resourceHref, resourceStart, youtubeId, previewOf, siteOf, recallFor, RESOURCE_TYPES, type Resource } from '../../lib/papers/registry';
 import type { Subject } from '../../lib/papers/types';
 import { recallUrl } from '../../lib/contribute';
@@ -40,7 +41,7 @@ const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r),
       )}
       {pdf && (
         <div class:list={['res-pdf', { drive: pdf.drive }]}>
-          <button type="button" class="btn res-pdf-btn" data-pdf={pdf.src} data-title={r.title} aria-expanded="false">Preview here</button>
+          <Button class="res-pdf-btn" data-pdf={pdf.src} data-title={r.title} aria-expanded="false">Preview here</Button>
         </div>
       )}
       {recall.length > 0 && <RecallQuiz client:visible items={recall} addUrl={recallUrl(r.id)} />}

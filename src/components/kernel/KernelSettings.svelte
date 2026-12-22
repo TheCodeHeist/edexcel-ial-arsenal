@@ -3,6 +3,7 @@
      own key for another service with a free plan), signing in / pasting the key, which of the student's own AI
      apps the button next to "Ask Kernel" opens, and clearing history. The site itself never pays and never holds a
      key. */
+  import { Button } from '../ui/button';
   import { onMount } from 'svelte';
   import { indicator } from '../../lib/motion';
   import {
@@ -150,10 +151,10 @@
     <section class="kx-card">
       {#if signedIn}
         <p>Signed in to Puter{kernel.user ? ` as ${kernel.user}` : ''}. Your questions use your own free monthly Puter allowance.</p>
-        <button type="button" class="btn" disabled={puterBusy} onclick={signOut}>Sign out</button>
+        <Button disabled={puterBusy} onclick={signOut}>Sign out</Button>
       {:else}
         <p>Sign in once with a free Puter account (Google or email). No keys, nothing to copy.</p>
-        <button type="button" class="btn primary" disabled={puterBusy} onclick={signIn}>{puterBusy ? 'Opening…' : 'Sign in with Puter'}</button>
+        <Button variant="primary" disabled={puterBusy} onclick={signIn}>{puterBusy ? 'Opening…' : 'Sign in with Puter'}</Button>
       {/if}
       {#if puterMsg}<p class="kx-msg bad" role="alert">{puterMsg}</p>{/if}
     </section>
@@ -176,7 +177,7 @@
           </select>
         </label>
         <p class="kx-fine">If a model gives weak answers or can't use Kernel's tools (building circuits, finding papers), pick another one here.</p>
-        <button type="button" class="btn" onclick={removeOther}>{svc.id === 'custom' ? 'Remove address' : 'Remove key'}</button>
+        <Button onclick={removeOther}>{svc.id === 'custom' ? 'Remove address' : 'Remove key'}</Button>
       {:else}
         {#if svc.id === 'custom'}
           <p class="kx-fine">Paste the address that ends in <code>/v1</code>, for example <code>http://localhost:11434/v1</code> for Ollama. Add a key only if the service needs one.</p>
@@ -194,7 +195,7 @@
           <div class="kx-row">
             <input type={showKey ? 'text' : 'password'} bind:value={keyDraft} placeholder={svc.id === 'custom' ? 'Key (if it needs one)' : 'Paste your key'} autocomplete="off" spellcheck="false" aria-label="{svc.name} API key" />
             <button type="button" class="kx-icon-btn" aria-label={showKey ? 'Hide key' : 'Show key'} onclick={() => (showKey = !showKey)}>{showKey ? 'Hide' : 'Show'}</button>
-            <button type="submit" class="btn primary" disabled={keyBusy || (svc.id === 'custom' ? !urlDraft.trim() : !keyDraft.trim())}>{keyBusy ? 'Checking…' : 'Save'}</button>
+            <Button variant="primary" type="submit" disabled={keyBusy || (svc.id === 'custom' ? !urlDraft.trim() : !keyDraft.trim())}>{keyBusy ? 'Checking…' : 'Save'}</Button>
           </div>
         </form>
       {/if}
@@ -213,7 +214,7 @@
           </select>
         </label>
         <p class="kx-fine">If Kernel keeps saying the model is <b>experiencing high demand</b>, pick <b>Gemini Flash-Lite Latest</b> here. It runs on separate capacity, so it's usually free when the default Flash is busy.</p>
-        <button type="button" class="btn" onclick={removeKey}>Remove key</button>
+        <Button onclick={removeKey}>Remove key</Button>
       {:else}
         <ol class="kx-steps">
           <li>Open <a href={GEMINI_KEY_URL} target="_blank" rel="noopener">Google AI Studio</a> and sign in with Google.</li>
@@ -223,7 +224,7 @@
         <form class="kx-row" onsubmit={(e) => { e.preventDefault(); saveKey(); }}>
           <input type={showKey ? 'text' : 'password'} bind:value={keyDraft} placeholder="Paste your key" autocomplete="off" spellcheck="false" aria-label="Gemini API key" />
           <button type="button" class="kx-icon-btn" aria-label={showKey ? 'Hide key' : 'Show key'} onclick={() => (showKey = !showKey)}>{showKey ? 'Hide' : 'Show'}</button>
-          <button type="submit" class="btn primary" disabled={keyBusy || !keyDraft.trim()}>{keyBusy ? 'Checking…' : 'Save'}</button>
+          <Button variant="primary" type="submit" disabled={keyBusy || !keyDraft.trim()}>{keyBusy ? 'Checking…' : 'Save'}</Button>
         </form>
       {/if}
       {#if keyMsg}<p class="kx-msg" class:bad={!keyMsg.ok} role={keyMsg.ok ? 'status' : 'alert'}>{keyMsg.text}</p>{/if}
@@ -246,7 +247,7 @@
       {#if modelReady}
         <p class="kx-fine">Voice model downloaded.</p>
       {:else}
-        <button type="button" class="btn" disabled={dl >= 0} onclick={download}>{dl >= 0 ? `Downloading… ${Math.round(dl * 100)}%` : `Download now (about ${WHISPER_MB} MB)`}</button>
+        <Button disabled={dl >= 0} onclick={download}>{dl >= 0 ? `Downloading… ${Math.round(dl * 100)}%` : `Download now (about ${WHISPER_MB} MB)`}</Button>
       {/if}
       {#if dlMsg}<p class="kx-msg bad" role="alert">{dlMsg}</p>{/if}
     {/if}
@@ -270,11 +271,11 @@
     <p class="kx-fine">{kernel.chats.length} chat{kernel.chats.length === 1 ? '' : 's'}, saved in this browser only.</p>
     {#if confirmClear}
       <div class="kx-row">
-        <button type="button" class="btn danger-btn" onclick={() => { clearChats(); confirmClear = false; }}>Delete all chats</button>
-        <button type="button" class="btn" onclick={() => (confirmClear = false)}>Cancel</button>
+        <Button variant="danger" onclick={() => { clearChats(); confirmClear = false; }}>Delete all chats</Button>
+        <Button onclick={() => (confirmClear = false)}>Cancel</Button>
       </div>
     {:else}
-      <button type="button" class="btn" disabled={!kernel.chats.length} onclick={() => (confirmClear = true)}>Clear history</button>
+      <Button disabled={!kernel.chats.length} onclick={() => (confirmClear = true)}>Clear history</Button>
     {/if}
   </section>
 </div>

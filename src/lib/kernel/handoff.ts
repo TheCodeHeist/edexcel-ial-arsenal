@@ -25,6 +25,7 @@ import { openPopover, type PopoverHandle } from '../../components/ui/popover/pop
 import { NOTCH_HTML } from '../../components/ui/dialog/native';
 import { quizWords } from './quiz';
 import type { KChat, KContext, KMsg } from './store.svelte';
+import { buttonClass } from '../../components/ui/button/variants';
 
 /* The marks, shown in the card only to name the apps the copy is for: Claude and Gemini from Simple Icons (CC0);
    OpenAI's from Bootstrap Icons (MIT), on its 16-unit box. They are the companies' trademarks. */
@@ -313,7 +314,7 @@ export function showCopyCard(group: HTMLElement, job: CopyJob) {
   const why = card.querySelector<HTMLElement>('.kx-cc-why')!;
   const say = (t: string) => { msg.textContent = t; placeBelow(group); };
   const offer = (list: [string, string][]) => {
-    row.innerHTML = list.map(([k, label]) => `<button type="button" class="btn sm" data-cc="${k}">${label}</button>`).join('');
+    row.innerHTML = list.map(([k, label]) => `<button type="button" class="${buttonClass({ size: 'sm' })}" data-cc="${k}">${label}</button>`).join('');
     placeBelow(group);
   };
   const explain = (t: string) => { why.textContent = t; placeBelow(group); };

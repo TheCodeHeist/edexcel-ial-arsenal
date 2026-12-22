@@ -2,6 +2,7 @@
 /* One past paper, question by question: the question as printed, its mark scheme behind a toggle, and the
    credit for where the paper came from. Questions not yet checked are listed with a link to the original.
    The questions themselves are PaperQuestions.astro, shared with the redesigned page. */
+import Button from '../../../components/ui/button/Button.astro';
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/papers.css';
 import { PAPER_SUBJECTS } from '../../../data/paperSubjects';
@@ -55,7 +56,7 @@ const kindCounts = countKinds(p.questions);
   stats={[{ label: 'Marks', value: p.totalMarks }, { label: 'Time', value: `${p.durationMin} min` }, { label: 'Questions', value: p.questions.length || '–' }]}
 >
   <nav class="paper-nav" aria-label="Papers">
-    <a class="btn" href={`/papers/${s.id}/`}>All {s.name} papers</a>
+    <Button href={`/papers/${s.id}/`}>All {s.name} papers</Button>
     <SolveBar client:idle paper={p.id} place="top" />
     <span class="spacer"></span>
     <PaperExplorer client:idle subject={s.id} subjectName={s.name} units={browse} currentUnit={p.unit}
@@ -76,8 +77,8 @@ const kindCounts = countKinds(p.questions);
     )}
     {notes.paper && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {notes.paper}</span></p>}
     <div class="originals">
-      <a class="btn" href={safeUrl(p.source.qp.url)}>Original question paper (PDF)</a>
-      {ms && <a class="btn" href={safeUrl(ms.url)}>Original mark scheme (PDF)</a>}
+      <Button href={safeUrl(p.source.qp.url)}>Original question paper (PDF)</Button>
+      {ms && <Button href={safeUrl(ms.url)}>Original mark scheme (PDF)</Button>}
       {shown > 0 && <OwnAI client:idle paper={ownPaper} />}
     </div>
     {p.questions.length === 0 && (
@@ -95,9 +96,9 @@ const kindCounts = countKinds(p.questions);
   <SolveBar client:idle paper={p.id} place="bottom" />
 
   <nav class="paper-nav bottom" aria-label="Papers">
-    <a class="btn" href={`/papers/${s.id}/`}>All {s.name} papers</a>
+    <Button href={`/papers/${s.id}/`}>All {s.name} papers</Button>
     <span class="spacer"></span>
-    <button type="button" class="btn" onclick="window.dispatchEvent(new Event('papers:browse'))">Browse papers</button>
+    <Button onclick="window.dispatchEvent(new Event('papers:browse'))">Browse papers</Button>
   </nav>
 
 </Base>

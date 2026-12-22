@@ -5,6 +5,7 @@
    Each fact shows once: the paper count sits on the past-papers row, the tool counts on the unit pills.
    Biology has past papers but no tools yet (no labs without a maintainer who took it, docs/decisions.md), so its page
    lists its units with their papers instead, and asks for help building its tools. */
+import Button from '../../../components/ui/button/Button.astro';
 import Shell from '../../../layouts/Shell.astro';
 import UnitTools from '../../../components/UnitTools.svelte';
 import { subjectById } from '../../../data/subjects';
@@ -93,7 +94,7 @@ const study = [
       <div class="panel empty-state s-wanted">
         <h3>No {s.name} tools yet</h3>
         <p>Tools need someone who took {s.name} to check them. If that's you, help build them in the open-source project.</p>
-        <a class="btn" href={`${REPO}/issues/18`}>Help build them <span aria-hidden="true">↗</span></a>
+        <Button href={`${REPO}/issues/18`}>Help build them <span aria-hidden="true">↗</span></Button>
       </div>
     </section>
   )}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* The button that opens the dialog. Give it the look with a class (a Button primitive will take over that job). */
+  /* The button that opens the dialog. Give it the look with a class (buttonClass() from ui/button). */
   import type { Snippet } from 'svelte';
   import type { HTMLButtonAttributes } from 'svelte/elements';
   import { useDialog } from './context.svelte';

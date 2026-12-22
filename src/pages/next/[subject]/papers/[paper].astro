@@ -11,6 +11,7 @@
    desktop it's a window of its own on the left, beside the canvas, as the docked booklet is on the right (the page
    gets <html data-explorer> and flat.css makes room); on phones and tablets it opens as a dropdown from a bar that
    sticks under the top bar. Biology Unit 5's scientific article opens in the booklet's side panel. */
+import Button from '../../../../components/ui/button/Button.astro';
 import Shell from '../../../../layouts/Shell.astro';
 import '../../../../styles/papers.css';
 import { NEXT_SUBJECTS } from '../../../../data/paperSubjects';
@@ -100,8 +101,8 @@ const browse = s.units.map((u) => {
 
     <div class="pq-acts">
       <SolveBar client:idle paper={p.id} place="top" />
-      <a class="btn" href={safeUrl(p.source.qp.url)}>Question paper <span class="pq-ext">PDF</span></a>
-      {ms && <a class="btn" href={safeUrl(ms.url)}>Mark scheme <span class="pq-ext">PDF</span></a>}
+      <Button href={safeUrl(p.source.qp.url)}>Question paper <span class="pq-ext">PDF</span></Button>
+      {ms && <Button href={safeUrl(ms.url)}>Mark scheme <span class="pq-ext">PDF</span></Button>}
       {shown > 0 && <OwnAI client:idle paper={ownPaper} />}
       <PaperExplorer client:idle subject={s.id} subjectName={s.name} units={browse} currentUnit={p.unit}
         currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} base={base} />

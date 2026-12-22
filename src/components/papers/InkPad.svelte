@@ -1027,7 +1027,7 @@
   @media (hover: hover) {
     .ip-btn:hover:not(:disabled):not(.primary):not([aria-pressed="true"]):not([aria-checked="true"]) { color: var(--accent); }
   }
-  .ip-btn[aria-pressed="true"], .ip-btn[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .ip-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
   .ip-btn.wide[aria-pressed="true"] { border-color: transparent; }
   .ip-btn:disabled { opacity: .35; cursor: default; }
   .ip-btn:focus-visible, .ip-dot:focus-visible, .ip-size:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

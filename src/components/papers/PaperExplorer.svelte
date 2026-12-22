@@ -4,6 +4,7 @@
      column, and a series opens that paper. On a phone the columns become steps with a back button.
      Opened by its own button, or by anything that dispatches 'papers:browse' on window (the bottom bar).
      The panel is a Popover (ui/popover): it hangs from the button, and is a bottom sheet on a phone. */
+  import { Button, buttonClass } from '../ui/button';
   import { onMount, tick } from 'svelte';
   import * as Popover from '../ui/popover';
 
@@ -77,7 +78,7 @@
 
 <div class="px" bind:this={wrap}>
   <Popover.Root bind:open>
-  <Popover.Trigger class="btn px-trigger" onclick={() => { if (!open) reset(); }}>
+  <Popover.Trigger class={buttonClass({ class: 'px-trigger' })} onclick={() => { if (!open) reset(); }}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6v14H3zM10 5h5v14h-5zM16 5h5v14h-5z" /></svg>
     <span>Browse papers</span><span class="px-now">{currentUnit} · {currentLabel}</span>
   </Popover.Trigger>
@@ -85,12 +86,12 @@
     <div class="px-in" bind:this={panel}>
       <div class="px-head">
         {#if step !== 'unit'}
-          <button type="button" class="btn px-back" onclick={() => (step = step === 'paper' ? 'year' : 'unit')}>
-            ← {step === 'paper' ? unit?.code : 'Units'}</button>
+          <Button class="px-back" onclick={() => (step = step === 'paper' ? 'year' : 'unit')}>
+            ← {step === 'paper' ? unit?.code : 'Units'}</Button>
         {/if}
         <b class="px-title">{subjectName} papers</b>
         <a class="px-all" href={`${base}/`}>All by year</a>
-        <Popover.Close class="btn px-close" />
+        <Popover.Close class={buttonClass({ class: 'px-close' })} />
       </div>
       <div class="px-cols">
         <div class="px-col px-units" role="group" aria-label="Unit">
@@ -137,7 +138,7 @@
   .px-all { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
   .px-all:hover { text-decoration: underline; }
   .px-head :global(.px-close) { padding: 4px 9px; min-height: 0; }
-  .px-back { display: none; padding: 4px 10px; min-height: 0; font-size: 12.5px; }
+  :global(.btn.px-back) { display: none; padding: 4px 10px; min-height: 0; font-size: 12.5px; }
   .px-cols { display: grid; grid-template-columns: 1.5fr .8fr 1fr; gap: 6px; height: min(400px, 60vh); }
   .px-col { overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 4px;
     border-radius: var(--r-md, 12px); background: color-mix(in srgb, var(--ink) 3%, transparent); overscroll-behavior: contain; }
@@ -163,7 +164,7 @@
     .px { flex: 1 1 100%; }
     .px :global(.px-trigger) { width: 100%; justify-content: center; }
     .px-cols { grid-template-columns: 1fr; height: min(420px, 62vh); }
-    .px-back { display: inline-flex; }
+    :global(.btn.px-back) { display: inline-flex; }
     :global([data-step="unit"]) .px-years, :global([data-step="unit"]) .px-papers,
     :global([data-step="year"]) .px-units, :global([data-step="year"]) .px-papers,
     :global([data-step="paper"]) .px-units, :global([data-step="paper"]) .px-years { display: none; }
@@ -172,7 +173,7 @@
   :global(:root[data-surface="phone"]) .px { flex: 1 1 100%; }
   :global(:root[data-surface="phone"]) .px :global(.px-trigger) { width: 100%; justify-content: center; min-height: 42px; }
   :global(:root[data-surface="phone"]) .px-cols { grid-template-columns: 1fr; height: min(420px, 62vh); }
-  :global(:root[data-surface="phone"]) .px-back { display: inline-flex; }
+  :global(:root[data-surface="phone"]) :global(.btn.px-back) { display: inline-flex; }
   :global(:root[data-surface="phone"]) :global([data-step="unit"]) .px-years,
   :global(:root[data-surface="phone"]) :global([data-step="unit"]) .px-papers,
   :global(:root[data-surface="phone"]) :global([data-step="year"]) .px-units,

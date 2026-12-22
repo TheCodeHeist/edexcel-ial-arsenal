@@ -8,6 +8,7 @@
      out `topics` for a lab with no topic list: its topic then comes from the lab's own picker.
 
      kAnswer, kNext and kSnapshot let a lab's Kernel tools answer and move on, the same way a student would. */
+  import { Button } from '../../ui/button';
   import type { Snippet } from 'svelte';
   import { record, type PScore, type PracticeQuestion } from './score';
 
@@ -100,10 +101,10 @@
             <p class="verdict {ok ? 'ok' : 'no'}">{ok ? 'Correct.' : `Not quite: it’s ${q.answer}.`}</p>
             {#each q.working as w, i (i)}<div class="eq">{w}</div>{/each}
             <p class="why">{q.why}</p>
-            <button class="btn primary big" type="button" onclick={next}>Next question</button>
+            <Button variant="primary" size="lg" onclick={next}>Next question</Button>
           </div>
         {:else}
-          <button class="btn" type="button" onclick={next}>Skip</button>
+          <Button onclick={next}>Skip</Button>
         {/if}
       </div>
     {/key}

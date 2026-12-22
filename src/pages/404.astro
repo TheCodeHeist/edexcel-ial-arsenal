@@ -1,6 +1,7 @@
 ---
 /* Not found. On the redesign's shell for everyone: one file serves both designs, and its links take a student who
    chose Classic back to the Classic pages (boot-site.js, which needs the full page load hardNav gives). */
+import Button from '../components/ui/button/Button.astro';
 import Shell from '../layouts/Shell.astro';
 ---
 <Shell hardNav title="Not found" description="This page doesn't exist.">
@@ -8,7 +9,7 @@ import Shell from '../layouts/Shell.astro';
     <p class="s-eyebrow">Error 404</p>
     <h1 id="nf-h">No such page</h1>
     <p class="lede">It may have moved, or the link has a typo. Search for it at the top, or pick your subject there.</p>
-    <p class="nf-acts"><a class="btn big primary" href="/next/">Home</a></p>
+    <p class="nf-acts"><Button variant="primary" size="lg" href="/next/">Home</Button></p>
   </section>
 </Shell>
 

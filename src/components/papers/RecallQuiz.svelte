@@ -4,6 +4,7 @@
      multiple-choice question marks the pick right or wrong, highlights the right option and shows the reason if
      there is one. Nothing is saved: it's a quick self-check, not a score. The questions are labelled as written by
      students and checked by a maintainer, and the "Add a question" link opens the recall form for this resource. */
+  import { Button } from '../ui/button';
   import type { RecallItem } from '../../lib/papers/registry';
 
   let { items, addUrl }: { items: RecallItem[]; addUrl: string } = $props();
@@ -30,7 +31,7 @@
             <p class="rq-a">{x.a}</p>
             {#if x.why}<p class="rq-why">{x.why}</p>{/if}
           {:else}
-            <button type="button" class="btn rq-show" onclick={() => (shown[x.id] = true)}>Show answer</button>
+            <Button class="rq-show" onclick={() => (shown[x.id] = true)}>Show answer</Button>
           {/if}
         {:else}
           {@const pick = picks[x.id]}
@@ -52,7 +53,7 @@
   <div class="rq-foot">
     {#if done === items.length && items.length > 0}
       <span class="rq-score">{mcqs ? `${right} of ${mcqs} multiple choice right.` : 'All done.'}</span>
-      <button type="button" class="btn" onclick={reset}>Try again</button>
+      <Button onclick={reset}>Try again</Button>
     {/if}
     <span class="rq-credit">Written by {authors.length ? authors.map((a) => a.name).join(', ') : 'students'}, checked by a maintainer.</span>
     <a class="rq-add" href={addUrl} target="_blank" rel="noopener">Add a question</a>
@@ -70,7 +71,7 @@
   .rq-q { font-weight: 600; margin-bottom: 6px !important; }
   .rq-a { padding: 6px 10px; border-left: 3px solid var(--good); background: color-mix(in srgb, var(--good) 8%, transparent); border-radius: var(--r-sm); }
   .rq-why { margin-top: 4px !important; font-size: 13px; color: var(--muted); }
-  .rq-show { font-size: 12.5px; }
+  :global(.btn.rq-show) { font-size: 12.5px; }
   .rq-opts { display: flex; flex-direction: column; gap: 5px; }
   .rq-opts button { display: flex; align-items: baseline; gap: 8px; text-align: left; font: inherit; color: inherit; padding: 7px 10px;
     border: 1px solid var(--rim); background: var(--raised); box-shadow: inset 0 1px 0 var(--hl); border-radius: var(--r-md); cursor: pointer; }

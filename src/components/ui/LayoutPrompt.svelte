@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from './button';
   /* One-time welcome dialog announcing the flat redesign (Beta) and letting students pick between Classic and
      New (Beta). Shown only when no layout choice has been saved yet (localStorage 'arsenal-layout' is null).
      Either choice is saved locally and can be switched back and forth any time from Settings (PerfPicker.svelte)
@@ -130,10 +131,10 @@
         </p>
 
         <div class="lp-actions">
-          <button type="button" class="btn" onclick={() => choose('classic')}>Keep Classic</button>
-          <button type="button" class="btn primary" onclick={() => choose('next')}>
+          <Button onclick={() => choose('classic')}>Keep Classic</Button>
+          <Button variant="primary" onclick={() => choose('next')}>
             Try New Layout (Beta) <span aria-hidden="true">→</span>
-          </button>
+          </Button>
         </div>
       </Dialog.Body>
   </Dialog.Content>
@@ -195,14 +196,14 @@
   @media (max-height: 500px) {
     :global(:root[data-surface="phone"]) .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     :global(:root[data-surface="phone"]) .lp-actions { flex-direction: row; }
-    :global(:root[data-surface="phone"]) .lp-actions .btn { width: auto; flex: 1; justify-content: center; }
+    :global(:root[data-surface="phone"]) .lp-actions :global(.btn) { width: auto; flex: 1; justify-content: center; }
   }
   @media (max-width: 560px) {
     .lp-grid { grid-template-columns: minmax(0, 1fr); }
     :global(.ui-dialog-header.lp-head) { padding: 16px 16px 12px; }
     :global(.ui-dialog-body.lp-body) { padding: 12px 16px 16px; }
     .lp-actions { flex-direction: column-reverse; }
-    .lp-actions .btn { width: 100%; justify-content: center; }
+    .lp-actions :global(.btn) { width: 100%; justify-content: center; }
   }
   :global(:root[data-motion="reduced"]) .lp-card { transition: none; }
   :global(:root[data-motion="reduced"]) .lp-card:hover { transform: none; }

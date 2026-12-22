@@ -73,8 +73,243 @@
  "src/lib/ui/cropZoom.ts": {
   "dialog": 2
  },
+ "src/sims/acidbase/Buffers.svelte": {
+  "btn": 4
+ },
+ "src/sims/acidbase/Burette.svelte": {
+  "btn": 6
+ },
+ "src/sims/acidbase/Strength.svelte": {
+  "btn": 1
+ },
+ "src/sims/atoms/Imf.svelte": {
+  "btn": 1
+ },
+ "src/sims/atoms/Ionisation.svelte": {
+  "btn": 1
+ },
+ "src/sims/atoms/Lattices.svelte": {
+  "btn": 1
+ },
+ "src/sims/atoms/MassSpec.svelte": {
+  "btn": 2
+ },
+ "src/sims/carbon/CircleView.svelte": {
+  "btn": 6
+ },
+ "src/sims/carbon/Codex.svelte": {
+  "btn": 2
+ },
+ "src/sims/carbon/Identify.svelte": {
+  "btn": 2
+ },
+ "src/sims/carbon/Inventory.svelte": {
+  "btn": 2
+ },
+ "src/sims/carbon/Synthesis.svelte": {
+  "btn": 3
+ },
+ "src/sims/circuit/Build.svelte": {
+  "btn": 11
+ },
+ "src/sims/circuit/CapLab.svelte": {
+  "btn": 4
+ },
+ "src/sims/circuit/Inspector.svelte": {
+  "btn": 5
+ },
+ "src/sims/circuit/Lab.svelte": {
+  "btn": 8
+ },
+ "src/sims/circuit/Predict.svelte": {
+  "btn": 2
+ },
+ "src/sims/dblock/Atlas.svelte": {
+  "btn": 2
+ },
+ "src/sims/dblock/Bench.svelte": {
+  "btn": 5
+ },
+ "src/sims/dblock/ReactionCard.svelte": {
+  "btn": 1
+ },
+ "src/sims/decision/Bins.svelte": {
+  "btn": 1
+ },
+ "src/sims/decision/Dijkstra.svelte": {
+  "btn": 1
+ },
+ "src/sims/decision/Linear.svelte": {
+  "btn": 2
+ },
+ "src/sims/decision/Routes.svelte": {
+  "btn": 1
+ },
+ "src/sims/decision/Sorting.svelte": {
+  "btn": 1
+ },
+ "src/sims/decision/StepBar.svelte": {
+  "btn": 6
+ },
+ "src/sims/decision/Trees.svelte": {
+  "btn": 1
+ },
+ "src/sims/energetics/Calorimetry.svelte": {
+  "btn": 2
+ },
+ "src/sims/energetics/Entropy.svelte": {
+  "btn": 1
+ },
+ "src/sims/fields/Electric.svelte": {
+  "btn": 7
+ },
+ "src/sims/fields/Gravity.svelte": {
+  "btn": 1
+ },
+ "src/sims/fields/Induction.svelte": {
+  "btn": 8
+ },
+ "src/sims/fields/Lorentz.svelte": {
+  "btn": 7
+ },
+ "src/sims/fields/Magnetic.svelte": {
+  "btn": 11
+ },
+ "src/sims/graph/App.svelte": {
+  "btn": 19
+ },
+ "src/sims/graph/FunctionsGuide.svelte": {
+  "btn": 2
+ },
+ "src/sims/kinetics/Catalyst.svelte": {
+  "btn": 4
+ },
+ "src/sims/kinetics/Collide.svelte": {
+  "btn": 2
+ },
+ "src/sims/kinetics/Constants.svelte": {
+  "btn": 2
+ },
+ "src/sims/kinetics/Equil.svelte": {
+  "btn": 13
+ },
+ "src/sims/kinetics/Industry.svelte": {
+  "btn": 1
+ },
+ "src/sims/kinetics/Measure.svelte": {
+  "btn": 8
+ },
+ "src/sims/kinetics/Mechanism.svelte": {
+  "btn": 5
+ },
+ "src/sims/kinetics/Orders.svelte": {
+  "btn": 3
+ },
+ "src/sims/kinetics/Practicals.svelte": {
+  "btn": 4
+ },
+ "src/sims/mechanics/App.svelte": {
+  "btn": 1
+ },
+ "src/sims/mechanics/CentreOfMass.svelte": {
+  "btn": 1
+ },
+ "src/sims/mechanics/CircularMotion.svelte": {
+  "btn": 1
+ },
+ "src/sims/mechanics/Collisions.svelte": {
+  "btn": 2
+ },
+ "src/sims/mechanics/ElasticShm.svelte": {
+  "btn": 2
+ },
+ "src/sims/mechanics/InclinedPlane.svelte": {
+  "btn": 2
+ },
+ "src/sims/mechanics/Pulleys.svelte": {
+  "btn": 2
+ },
+ "src/sims/particles/Accelerators.svelte": {
+  "btn": 3
+ },
+ "src/sims/particles/Detectors.svelte": {
+  "btn": 8
+ },
+ "src/sims/particles/Matter.svelte": {
+  "btn": 2
+ },
+ "src/sims/particles/Rules.svelte": {
+  "btn": 2
+ },
+ "src/sims/particles/Scatter.svelte": {
+  "btn": 2
+ },
+ "src/sims/particles/Zoo.svelte": {
+  "btn": 3
+ },
+ "src/sims/projectile/Launch.svelte": {
+  "btn": 4
+ },
+ "src/sims/projectile/Predict.svelte": {
+  "btn": 3
+ },
+ "src/sims/projectile/Target.svelte": {
+  "btn": 7
+ },
+ "src/sims/stars/Binary.svelte": {
+  "btn": 2
+ },
+ "src/sims/stars/Candles.svelte": {
+  "btn": 3
+ },
+ "src/sims/stars/Hubble.svelte": {
+  "btn": 3
+ },
  "src/sims/stars/Life.svelte": {
-  "seg": 1
+  "seg": 1,
+  "btn": 1
+ },
+ "src/sims/stars/Parallax.svelte": {
+  "btn": 1
+ },
+ "src/sims/stats/App.svelte": {
+  "btn": 1
+ },
+ "src/sims/stats/BoxPlots.svelte": {
+  "btn": 3
+ },
+ "src/sims/stats/CltSampler.svelte": {
+  "btn": 4
+ },
+ "src/sims/stats/Correlation.svelte": {
+  "btn": 5
+ },
+ "src/sims/stats/HypothesisTests.svelte": {
+  "btn": 2
+ },
+ "src/sims/stats/Probability.svelte": {
+  "btn": 2
+ },
+ "src/sims/waves/Bench.svelte": {
+  "btn": 4
+ },
+ "src/sims/waves/Echo.svelte": {
+  "btn": 4
+ },
+ "src/sims/waves/Grating.svelte": {
+  "btn": 3
+ },
+ "src/sims/waves/Light.svelte": {
+  "btn": 3
+ },
+ "src/sims/waves/Photon.svelte": {
+  "btn": 5
+ },
+ "src/sims/waves/Ripple.svelte": {
+  "btn": 1
+ },
+ "src/sims/waves/Standing.svelte": {
+  "btn": 13
  },
  "src/styles/controls.css": {
   "zIndex": 1

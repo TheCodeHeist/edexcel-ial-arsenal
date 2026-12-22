@@ -4,6 +4,7 @@
      labs have the floating bubble and window. On phones it's a full-screen sheet everywhere.
      Every AI interaction on the site lands here: "Ask Kernel" on a question opens that question's chat.
      Mounted once per page (Base.astro, Sim.astro); state lives in src/lib/kernel/store.svelte.ts. */
+  import { Button } from '../ui/button';
   import { isPhone } from '../../lib/surface';
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
@@ -526,7 +527,7 @@
 {#if moved}
   <div class="kx-moved" role="status" style:top={`${moved.top}px`} style:right={`${moved.right}px`}>
     <span><b>Kernel moved up here.</b> Press <b>Ask</b> to open your chats.</span>
-    <button type="button" class="btn sm" onclick={gotIt}>Got it</button>
+    <Button size="sm" onclick={gotIt}>Got it</Button>
   </div>
 {/if}
 
@@ -614,7 +615,7 @@
       <div role="status">
         {#if gone}
           <div class="kx-undo"><span>Deleted “{gone.title}”</span>
-            <button type="button" class="btn sm" onclick={() => { if (gone) undeleteChat(gone); gone = null; }}>Undo</button></div>
+            <Button size="sm" onclick={() => { if (gone) undeleteChat(gone); gone = null; }}>Undo</Button></div>
         {/if}
       </div>
       {#if past.length}
@@ -686,14 +687,14 @@
       {#if provider === 'puter' && kernel.user === null}
         <div class="kx-gate">
           <p><b>Sign in to use Kernel.</b> It's free: Kernel runs on your own free Puter account, so the site never pays and never sees a key.</p>
-          <button type="button" class="btn primary" disabled={signingIn} onclick={signIn}>{signingIn ? 'Opening…' : 'Sign in with Puter'}</button>
+          <Button variant="primary" disabled={signingIn} onclick={signIn}>{signingIn ? 'Opening…' : 'Sign in with Puter'}</Button>
           {#if signInMsg}<p class="kx-msg bad" role="alert">{signInMsg}</p>{/if}
           <button type="button" class="kx-link" onclick={() => (kernel.view = 'settings')}>Or use your own free Gemini, OpenRouter or Groq key</button>
         </div>
       {:else if provider !== 'puter' && !ready}
         <div class="kx-gate">
           <p><b>{provider === 'gemini' ? 'Add your Gemini key' : keyName === 'Another address' ? 'Add your AI service’s address' : `Add your ${keyName} key`}</b> in settings to use Kernel.</p>
-          <button type="button" class="btn primary" onclick={() => (kernel.view = 'settings')}>Open settings</button>
+          <Button variant="primary" onclick={() => (kernel.view = 'settings')}>Open settings</Button>
         </div>
       {/if}
 
@@ -718,7 +719,7 @@
                   <form class="kx-edit" onsubmit={(e) => { e.preventDefault(); saveEdit(); }}>
                     <textarea use:typeHere bind:value={editText} rows="1" aria-label="Edit your message"
                       onkeydown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); saveEdit(); } }}></textarea>
-                    <div><button type="button" class="btn sm" onclick={stopEdit}>Cancel</button><button type="submit" class="btn sm primary" disabled={!editText.trim()}>Ask again</button></div>
+                    <div><Button size="sm" onclick={stopEdit}>Cancel</Button><Button variant="primary" size="sm" type="submit" disabled={!editText.trim()}>Ask again</Button></div>
                   </form>
                 {:else}
                   {#if m === lastAsked && !kernel.busy && ready}
@@ -751,8 +752,8 @@
                   {#if m.error}
                     <p class="kx-msg bad" role="alert">{m.error}</p>
                     {#if m === chat.messages.at(-1)}
-                      <button type="button" class="btn" onclick={() => { stick = true; retry(); }}>Try again</button>
-                      {#if m.before}<button type="button" class="btn" onclick={() => swapAnswer(m)}>Back to the earlier answer</button>{/if}
+                      <Button onclick={() => { stick = true; retry(); }}>Try again</Button>
+                      {#if m.before}<Button onclick={() => swapAnswer(m)}>Back to the earlier answer</Button>{/if}
                       <div class="kx-handoff">
                         <p class="kx-fine">Have Claude, ChatGPT or Gemini? Carry on there with your own account:</p>
                         {@render elsewhere(chat)}

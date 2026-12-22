@@ -1,7 +1,7 @@
 /* Keeps UI pieces in their own components (docs/components.md, issue #136). Run by `pnpm run build`.
 
    Counts the things only a primitive in src/components/ui/<name>/ should write: hand-built dialogs, popovers, menus,
-   tab rows and segmented controls, the browser's confirm() and alert(), svelte-sonner imported directly, its own focus trapping, the unit-picker pill
+   tab rows and segmented controls, the browser's confirm() and alert(), svelte-sonner imported directly, a button's classes written by hand, its own focus trapping, the unit-picker pill
    row, and bare z-index numbers. It also counts code that asks the window's width whether this is a phone: src/scripts/surface-rule.js decides that. The
    copies that exist today are listed in scripts/ui-check-baseline.json. The check fails when a file has more of any
    kind than its baseline, so no new copies appear while #136 moves the old ones onto primitives.
@@ -30,6 +30,8 @@ const KINDS = {
   nativeAsk: { re: /(?<![\w.])(?:window\.)?(?:confirm|alert)\(/g, use: 'ask() from ui/alert-dialog, or do it and offer Undo with ui/toast' },
   // toasts go through ui/toast, which keeps sonner's look ours
   sonner: { re: /from ['"]svelte-sonner['"]/g, use: 'toast() from ui/toast (sonner sits behind it, styled from our tokens)' },
+  // a button's look written by hand: <Button> (or buttonClass() where a component can't be used) from ui/button
+  btn: { re: /class(?:Name)?\s*=\s*\{?\s*["'`](?:[^"'`]*\s)?btn(?=[\s"'`])/g, use: '<Button> from ui/button, or buttonClass() in plain TS' },
   // "is this a phone?" asked of the window's width: the answer is data-surface (src/scripts/surface-rule.js)
   phoneCheck: { re: /matchMedia\(\s*['"`]\s*\(\s*(?:max|min)-width/g, use: 'isPhone() or watchSurface() from src/lib/surface.ts' },
 };

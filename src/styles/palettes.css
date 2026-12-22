@@ -52,7 +52,7 @@
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
   a{color:LinkText}
-  :is([aria-pressed="true"],[aria-selected="true"],[aria-current="page"],.btn.pri){
+  :is([aria-pressed="true"],[aria-selected="true"],[aria-current="page"],.btn.primary){
     background:Highlight!important;color:HighlightText!important;border-color:Highlight!important;
     forced-color-adjust:none;
   }
