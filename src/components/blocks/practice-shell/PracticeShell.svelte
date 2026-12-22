@@ -9,6 +9,7 @@
 
      kAnswer, kNext and kSnapshot let a lab's Kernel tools answer and move on, the same way a student would. */
   import { Button } from '../../ui/button';
+  import { NativeSelect } from '../../ui/native-select';
   import type { Snippet } from 'svelte';
   import { record, type PScore, type PracticeQuestion } from './score';
 
@@ -68,9 +69,9 @@
     <nav class="panel topics" aria-label="Practice topics">
       <div class="ph"><h2>Topics</h2></div>
       <label class="topicsel"><span class="sr">Topic</span>
-        <select class="sel" bind:value={topic}>
+        <NativeSelect bind:value={topic}>
           {#each topics as [t, name] (t)}<option value={t}>{name}</option>{/each}
-        </select>
+        </NativeSelect>
       </label>
       <ul class="tlist">
         {#each topics as [t, name] (t)}

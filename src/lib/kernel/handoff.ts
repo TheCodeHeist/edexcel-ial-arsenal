@@ -20,6 +20,7 @@
 
    Two places use this: "Continue in another AI" under the last answer of a Kernel chat (worded differently when the
    answer failed), and the button next to every "Ask Kernel" button. */
+import { fieldClass } from '../../components/ui/input/variants';
 import { textPageOf } from '../papers/textUnits';
 import { openPopover, type PopoverHandle } from '../../components/ui/popover/popover';
 import { NOTCH_HTML } from '../../components/ui/dialog/native';
@@ -307,7 +308,7 @@ export function showCopyCard(group: HTMLElement, job: CopyJob) {
   card.innerHTML = NOTCH_HTML + `<div class="kx-cc-head"><span class="kx-cc-logos">${LOGOS}</span><b>${job.cover !== undefined ? 'Continue in' : 'Ask'} Claude, ChatGPT or Gemini</b>`
     + '<button type="button" class="kx-cc-x" data-cc="close" data-popover-close aria-label="Close">×</button></div>'
     + `<p class="kx-cc-msg" role="status">${mode === 'picture' ? 'Making the picture…' : 'Copying…'}</p><div class="kx-cc-row"></div>`
-    + '<textarea class="kx-cc-text" readonly rows="5" hidden aria-label="The text, to copy by hand"></textarea><p class="kx-cc-why"></p>';
+    + `<textarea class="${fieldClass({ size: 'sm', mono: true, class: 'ui-textarea kx-cc-text' })}" readonly rows="5" hidden aria-label="The text, to copy by hand"></textarea><p class="kx-cc-why"></p>`;
   const msg = card.querySelector<HTMLElement>('.kx-cc-msg')!;
   const row = card.querySelector<HTMLElement>('.kx-cc-row')!;
   const area = card.querySelector<HTMLTextAreaElement>('.kx-cc-text')!;

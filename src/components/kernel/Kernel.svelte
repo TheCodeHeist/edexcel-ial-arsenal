@@ -5,6 +5,7 @@
      Every AI interaction on the site lands here: "Ask Kernel" on a question opens that question's chat.
      Mounted once per page (Base.astro, Sim.astro); state lives in src/lib/kernel/store.svelte.ts. */
   import { Button } from '../ui/button';
+  import { Input, fieldClass } from '../ui/input';
   import { isPhone } from '../../lib/surface';
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
@@ -621,7 +622,7 @@
       </div>
       {#if past.length}
         {#if past.length > 4 || find}
-          <input class="kx-find" type="search" placeholder="Search your chats" aria-label="Search your chats" bind:value={find} />
+          <Input class="kx-find" type="search" placeholder="Search your chats" aria-label="Search your chats" bind:value={find} />
         {/if}
         {#each groups as g (g.name)}
           <h3 class="kx-h kx-day">{g.name}</h3>
@@ -630,7 +631,7 @@
               <li class:current={c.id === kernel.current}>
                 {#if naming === c.id}
                   <form class="kx-name" onsubmit={(e) => { e.preventDefault(); saveName(c); }}>
-                    <input use:typeHere bind:value={newName} maxlength="80" aria-label="Chat name" onblur={() => saveName(c)} />
+                    <input use:typeHere class={fieldClass()} bind:value={newName} maxlength="80" aria-label="Chat name" onblur={() => saveName(c)} />
                   </form>
                 {:else}
                   <button type="button" class="kx-hrow" onclick={() => selectChat(c.id)}>

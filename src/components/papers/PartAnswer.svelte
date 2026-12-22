@@ -5,6 +5,7 @@
      scheme with the student's own AI; "Mark it myself" shows the mark scheme and takes their own score; an MCQ with
      a key checks itself. Answers and marks are kept in this browser (solve.svelte.ts). */
   import { Button } from '../ui/button';
+  import { Textarea } from '../ui/textarea';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { toast } from '../ui/toast';
   import { Spinner } from '../ui/spinner';
@@ -382,9 +383,9 @@
           {/each}
         </div>
       {:else if mode === 'type'}
-        <textarea bind:this={box} class="pa-text" rows={Math.min(8, 2 + marks)} value={a?.text ?? ''} oninput={onText}
+        <Textarea bind:ref={box} size="lg" class="pa-text" rows={Math.min(8, 2 + marks)} value={a?.text ?? ''} oninput={onText}
           placeholder={kind === 'calc' ? 'Show your working, one step per line, then your answer with its unit… (x^2, sqrt(2), 3x10^8 all work)' : 'Write your answer…'}
-          aria-label={`Answer to ${label}`} spellcheck="true" onpaste={onPaste} {@attach (t) => { fit(t); }}></textarea>
+          aria-label={`Answer to ${label}`} spellcheck="true" onpaste={onPaste} {@attach (t: HTMLTextAreaElement) => { fit(t); }} />
         {#if eqOpen}
           {#key eqSeq}
             <EquationEditor latex={eqLatex} editing={eqEditing} label={`Equation for ${label}`} ondone={putEquation} oncancel={closeEquation} />
@@ -573,9 +574,6 @@
   .pa-mcq button.wrong { background: color-mix(in srgb, var(--bad) 12%, var(--raised)); border-color: var(--bad); color: color-mix(in srgb, var(--bad) 40%, var(--pk)); }
   .pa-mcq button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .pa-text { width: 100%; min-height: 72px; resize: vertical; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--rim);
-    background: var(--raised); color: var(--ink); font: 500 15px/1.5 var(--f-body); }
-  .pa-text:focus { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 0; border-color: transparent; }
   .pa-syms { display: flex; flex-wrap: wrap; gap: 4px; }
   .pa-syms .pa-eqbtn { display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; font-weight: 600; font-size: 13px; }
   :global(:root[data-surface="phone"]) .pa-syms { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }

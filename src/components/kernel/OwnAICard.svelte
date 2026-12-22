@@ -2,6 +2,7 @@
   /* What's in the "Use in your own AI" card: the study pack (of a paper, a topic or a selection), the paper's link (where it has a text page), and setting
      the app up as a tutor. Every step says what to do next in the other app, because the site can't do it for them. */
   import { Button } from '../ui/button';
+  import { Textarea } from '../ui/textarea';
   import { LOGOS, canSharePdf, copyText, download } from '../../lib/kernel/handoff';
   import { countShown, linkPrompt, packPrompt, studyPack, type OwnPaper, type Pack } from '../../lib/kernel/ownAi';
   import TutorSetup from './TutorSetup.svelte';
@@ -78,7 +79,7 @@
     <p class="own-msg" role="status">{linkMsg}</p>
   </section>
 {/if}
-{#if hand}<textarea class="kx-cc-text" readonly rows="5" aria-label="The message, to copy by hand" onfocus={(e) => e.currentTarget.select()}>{hand}</textarea>{/if}
+{#if hand}<Textarea size="sm" mono class="kx-cc-text" readonly rows={5} aria-label="The message, to copy by hand" onfocus={(e) => e.currentTarget.select()} value={hand} />{/if}
 
 <details>
   <summary>Set up your AI as a tutor</summary>

@@ -2,6 +2,8 @@
   /* "About me" in Kernel's settings: what the student is studying and for when, so Kernel can pitch its answers. Kept on
      this device, and sent to the student's own AI with each message. */
   import { Button } from '../ui/button';
+  import { Textarea } from '../ui/textarea';
+  import { NativeSelect } from '../ui/native-select';
   import { PAPER_SUBJECTS } from '../../data/paperSubjects';
   import { kernel, setMe } from '../../lib/kernel/store.svelte';
 
@@ -24,10 +26,10 @@
     </details>
   {/each}
   <label class="kx-field"><span>Next exams</span>
-    <select value={kernel.me.exam} onchange={(e) => setMe({ exam: e.currentTarget.value })}><option value="">Not set</option>{#each exams as x (x)}<option value={x}>{x}</option>{/each}</select></label>
+    <NativeSelect value={kernel.me.exam} onchange={(e) => setMe({ exam: e.currentTarget.value })}><option value="">Not set</option>{#each exams as x (x)}<option value={x}>{x}</option>{/each}</NativeSelect></label>
   <label class="kx-field"><span>Aiming for</span>
-    <select value={kernel.me.target} onchange={(e) => setMe({ target: e.currentTarget.value })}><option value="">Not set</option>{#each ['A*', 'A', 'B', 'C', 'D', 'E'] as g (g)}<option value={g}>{g}</option>{/each}</select></label>
+    <NativeSelect value={kernel.me.target} onchange={(e) => setMe({ target: e.currentTarget.value })}><option value="">Not set</option>{#each ['A*', 'A', 'B', 'C', 'D', 'E'] as g (g)}<option value={g}>{g}</option>{/each}</NativeSelect></label>
   <label class="kx-note"><span class="kx-fine">Anything else, like what you find hard</span>
-    <textarea rows="2" maxlength="300" value={kernel.me.note} onchange={(e) => setMe({ note: e.currentTarget.value })}></textarea></label>
+    <Textarea rows={2} maxlength={300} value={kernel.me.note} onchange={(e) => setMe({ note: e.currentTarget.value })} /></label>
   {#if any}<Button onclick={() => setMe({ units: [], exam: '', target: '', note: '' })}>Clear</Button>{/if}
 </section>

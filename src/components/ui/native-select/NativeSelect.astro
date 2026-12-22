@@ -1,0 +1,8 @@
+---
+/* Native Select for an Astro page (design-system/ui/input.md). The <option>s go in the slot. */
+import type { HTMLAttributes } from 'astro/types';
+import { fieldClass, type FieldSize } from '../input/variants';
+type Props = HTMLAttributes<'select'> & { size?: FieldSize };
+const { size = 'md', class: cls, ...rest } = Astro.props;
+---
+<span class={`ui-select ${cls ?? ''}`}><select class={fieldClass({ size })} {...rest}><slot /></select></span>

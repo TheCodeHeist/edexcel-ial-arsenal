@@ -18,7 +18,8 @@
   "dialog": 1
  },
  "src/components/kernel/Kernel.svelte": {
-  "dialog": 1
+  "dialog": 1,
+  "field": 2
  },
  "src/components/papers/InkPad.svelte": {
   "zIndex": 1
@@ -27,10 +28,12 @@
   "unitPills": 1
  },
  "src/components/papers/MockPaper.svelte": {
+  "field": 2,
   "unitPills": 1,
   "zIndex": 2
  },
  "src/components/papers/QuestionBank.svelte": {
+  "field": 1,
   "unitPills": 1,
   "zIndex": 1
  },
@@ -39,6 +42,12 @@
  },
  "src/components/papers/TypeFilter.astro": {
   "chip": 1
+ },
+ "src/components/ui/DataBooklet.svelte": {
+  "field": 1
+ },
+ "src/components/ui/SearchInput.svelte": {
+  "field": 1
  },
  "src/components/ui/SideTabs.svelte": {
   "seg": 1
@@ -145,25 +154,31 @@
  },
  "src/sims/decision/Bins.svelte": {
   "oldSeg": 1,
+  "field": 1,
   "btn": 1
  },
  "src/sims/decision/Critical.svelte": {
-  "oldSeg": 1
+  "oldSeg": 1,
+  "field": 1
  },
  "src/sims/decision/Dijkstra.svelte": {
   "oldSeg": 1,
+  "field": 2,
   "btn": 1
  },
  "src/sims/decision/Linear.svelte": {
   "oldSeg": 1,
+  "field": 8,
   "btn": 2
  },
  "src/sims/decision/Routes.svelte": {
   "oldSeg": 1,
+  "field": 2,
   "btn": 1
  },
  "src/sims/decision/Sorting.svelte": {
   "oldSeg": 1,
+  "field": 2,
   "btn": 1
  },
  "src/sims/decision/StepBar.svelte": {
@@ -171,6 +186,7 @@
  },
  "src/sims/decision/Trees.svelte": {
   "oldSeg": 1,
+  "field": 1,
   "btn": 1
  },
  "src/sims/energetics/Calorimetry.svelte": {
@@ -204,6 +220,7 @@
  "src/sims/graph/App.svelte": {
   "chip": 2,
   "oldSeg": 1,
+  "field": 6,
   "btn": 19
  },
  "src/sims/graph/FunctionsGuide.svelte": {
@@ -223,6 +240,7 @@
  "src/sims/kinetics/Constants.svelte": {
   "chip": 2,
   "oldSeg": 1,
+  "field": 4,
   "btn": 2
  },
  "src/sims/kinetics/Equil.svelte": {
@@ -245,6 +263,7 @@
  },
  "src/sims/kinetics/Orders.svelte": {
   "chip": 5,
+  "field": 2,
   "btn": 3
  },
  "src/sims/kinetics/Practicals.svelte": {
@@ -261,25 +280,31 @@
  },
  "src/sims/mechanics/CircularMotion.svelte": {
   "oldSeg": 1,
+  "field": 6,
   "btn": 1
  },
  "src/sims/mechanics/Collisions.svelte": {
   "oldSeg": 1,
+  "field": 11,
   "btn": 2
  },
  "src/sims/mechanics/ElasticShm.svelte": {
   "oldSeg": 1,
+  "field": 2,
   "btn": 2
  },
  "src/sims/mechanics/InclinedPlane.svelte": {
   "oldSeg": 1,
+  "field": 3,
   "btn": 2
  },
  "src/sims/mechanics/Moments.svelte": {
-  "oldSeg": 1
+  "oldSeg": 1,
+  "field": 8
  },
  "src/sims/mechanics/Pulleys.svelte": {
   "oldSeg": 1,
+  "field": 2,
   "btn": 2
  },
  "src/sims/mechanics/TopicLinks.svelte": {
@@ -296,6 +321,7 @@
  "src/sims/particles/Detectors.svelte": {
   "chip": 7,
   "oldSeg": 1,
+  "field": 1,
   "btn": 8
  },
  "src/sims/particles/Matter.svelte": {
@@ -305,6 +331,7 @@
  },
  "src/sims/particles/Rules.svelte": {
   "chip": 2,
+  "field": 2,
   "btn": 2
  },
  "src/sims/particles/Scatter.svelte": {
@@ -330,6 +357,7 @@
  },
  "src/sims/projectile/Target.svelte": {
   "oldSeg": 1,
+  "field": 2,
   "btn": 7
  },
  "src/sims/stars/App.svelte": {
@@ -342,6 +370,7 @@
  },
  "src/sims/stars/Candles.svelte": {
   "oldSeg": 1,
+  "field": 2,
   "btn": 3
  },
  "src/sims/stars/Fate.svelte": {
@@ -349,10 +378,12 @@
  },
  "src/sims/stars/HRView.svelte": {
   "chip": 4,
-  "oldSeg": 1
+  "oldSeg": 1,
+  "field": 1
  },
  "src/sims/stars/Hubble.svelte": {
   "chip": 1,
+  "field": 1,
   "btn": 3
  },
  "src/sims/stars/Life.svelte": {
@@ -361,6 +392,7 @@
   "btn": 1
  },
  "src/sims/stars/Parallax.svelte": {
+  "field": 1,
   "btn": 1
  },
  "src/sims/stats/App.svelte": {
@@ -368,6 +400,7 @@
  },
  "src/sims/stats/BoxPlots.svelte": {
   "oldSeg": 1,
+  "field": 4,
   "btn": 3
  },
  "src/sims/stats/CltSampler.svelte": {
@@ -376,17 +409,21 @@
  },
  "src/sims/stats/Correlation.svelte": {
   "oldSeg": 2,
+  "field": 6,
   "btn": 5
  },
  "src/sims/stats/Distributions.svelte": {
-  "oldSeg": 1
+  "oldSeg": 1,
+  "field": 20
  },
  "src/sims/stats/HypothesisTests.svelte": {
   "oldSeg": 1,
+  "field": 13,
   "btn": 2
  },
  "src/sims/stats/Probability.svelte": {
   "oldSeg": 1,
+  "field": 9,
   "btn": 2
  },
  "src/sims/stats/TopicLinks.svelte": {
@@ -423,6 +460,7 @@
  },
  "src/sims/waves/Standing.svelte": {
   "oldSeg": 1,
+  "field": 4,
   "btn": 13
  },
  "src/styles/controls.css": {

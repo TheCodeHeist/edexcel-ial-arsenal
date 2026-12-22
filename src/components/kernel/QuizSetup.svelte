@@ -2,6 +2,7 @@
   /* Choosing what to be quizzed on: subject, unit, topic, how many. Starts on the paper or subject that's open, or else
      on a unit from "About me". */
   import { Button } from '../ui/button';
+  import { NativeSelect } from '../ui/native-select';
   import { onMount } from 'svelte';
   import { PAPER_SUBJECTS } from '../../data/paperSubjects';
   import { kernel, startQuiz } from '../../lib/kernel/store.svelte';
@@ -49,13 +50,13 @@
   </section>
   <section>
     <label class="kx-field"><span>Subject</span>
-      <select value={subject} onchange={(e) => choose(SUBJECTS.find((s) => s.id === e.currentTarget.value)!.units[0].code)}>{#each SUBJECTS as s (s.id)}<option value={s.id}>{s.name}</option>{/each}</select></label>
+      <NativeSelect value={subject} onchange={(e) => choose(SUBJECTS.find((s) => s.id === e.currentTarget.value)!.units[0].code)}>{#each SUBJECTS as s (s.id)}<option value={s.id}>{s.name}</option>{/each}</NativeSelect></label>
     <label class="kx-field"><span>Unit</span>
-      <select value={unit} onchange={(e) => choose(e.currentTarget.value)}>{#each units as u (u.code)}<option value={u.code}>{u.code} · {u.title}</option>{/each}</select></label>
+      <NativeSelect value={unit} onchange={(e) => choose(e.currentTarget.value)}>{#each units as u (u.code)}<option value={u.code}>{u.code} · {u.title}</option>{/each}</NativeSelect></label>
     <label class="kx-field"><span>Topic</span>
-      <select bind:value={topic} disabled={!topics.length}><option value="">Any topic</option>{#each topics as t (t.id)}<option value={t.id}>{t.short} ({t.n})</option>{/each}</select></label>
+      <NativeSelect bind:value={topic} disabled={!topics.length}><option value="">Any topic</option>{#each topics as t (t.id)}<option value={t.id}>{t.short} ({t.n})</option>{/each}</NativeSelect></label>
     <label class="kx-field"><span>Questions</span>
-      <select bind:value={n}>{#each QUIZ_SIZES as k (k)}<option value={k}>{k}</option>{/each}</select></label>
+      <NativeSelect bind:value={n}>{#each QUIZ_SIZES as k (k)}<option value={k}>{k}</option>{/each}</NativeSelect></label>
   </section>
   {#if msg}<p class="kx-msg bad" role="alert">{msg}</p>{/if}
   <div class="kx-row">

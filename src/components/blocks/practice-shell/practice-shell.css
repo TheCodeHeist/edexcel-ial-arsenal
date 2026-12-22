@@ -20,7 +20,7 @@
 .layout.practice .tm{display:flex;justify-content:space-between;width:100%;gap:8px;font:600 10.5px/1.2 var(--f-mono);color:var(--muted);letter-spacing:.03em}
 .layout.practice .tm b{color:var(--accent);font-weight:700}
 .layout.practice .topicsel{display:none;padding:0 14px 12px}
-.layout.practice .topicsel .sel{width:100%}
+.layout.practice .topicsel .ui-select{width:100%}
 .layout.practice .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Question (the option buttons, verdict and working share their look with the labs' Predict tabs, in sim.css) */

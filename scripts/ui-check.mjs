@@ -1,7 +1,7 @@
 /* Keeps UI pieces in their own components (docs/components.md, issue #136). Run by `pnpm run build`.
 
    Counts the things only a primitive in src/components/ui/<name>/ should write: hand-built dialogs, popovers, menus,
-   tab rows, segmented controls and filter chips (or the old Seg, FilterRow and SubTabs), resize handles, search boxes over lists, the browser's confirm() and alert(), svelte-sonner imported directly, a button's classes written by hand, its own focus trapping, the unit-picker pill
+   tab rows, segmented controls and filter chips (or the old Seg, FilterRow and SubTabs), resize handles, search boxes over lists, text fields and selects, the browser's confirm() and alert(), svelte-sonner imported directly, a button's classes written by hand, its own focus trapping, the unit-picker pill
    row, and bare z-index numbers. It also counts code that asks the window's width whether this is a phone: src/scripts/surface-rule.js decides that. The
    copies that exist today are listed in scripts/ui-check-baseline.json. The check fails when a file has more of any
    kind than its baseline, so no new copies appear while #136 moves the old ones onto primitives.
@@ -30,6 +30,8 @@ const KINDS = {
   // a resize handle beside a docked window, or a box-over-a-list, written by hand
   resizeHandle: { re: /role=["']separator["']/g, use: '<Sidebar.Resize> from ui/sidebar' },
   combobox: { re: /role=["'](?:combobox|listbox)["']/g, use: 'ui/command' },
+  // a text field or a list written by hand: <Input>, <Textarea>, <NativeSelect> (or fieldClass() where a directive needs the element)
+  field: { re: /<(?:select|textarea)\b(?![^>]*fieldClass)|<input\b(?![^>]*(?:type=["'](?:checkbox|radio|range|file|hidden|color|submit|button)["']|fieldClass))/g, use: '<Input>, <Textarea> or <NativeSelect> from ui/input, ui/textarea, ui/native-select' },
   focusTrap: { re: /\bfocusTrap\b/g, use: 'the primitive, which traps focus itself' },
   unitPills: { re: /class=["'][^"']*\bu-pill\b/g, use: 'blocks/unit-picker' },
   zIndex: { re: /z-index\s*:\s*-?\d{2,}/g, use: 'a --z-* token from src/styles/tokens.css' },
