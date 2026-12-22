@@ -7,7 +7,7 @@ const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || 'playwrig
 const base = process.env.ARSENAL_URL || 'http://localhost:4328';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, args: ['--no-sandbox'] });
 try {
-  const page = await browser.newPage({ ...devices['iPhone 13'], reducedMotion: 'reduce' });
+  const page = await browser.newPage({ ...devices['iPhone 13'], reducedMotion: process.env.DRAWER_MOTION === 'normal' ? 'no-preference' : 'reduce' });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.route(base + '/__persistent-drawer-test', route => route.fulfill({
@@ -23,8 +23,28 @@ try {
   const input = page.getByRole('spinbutton', {name:'Number'});
   const shell = page.locator('.ui-persistent');
   const record = () => page.getByLabel('Snap state').textContent();
+  const compact = await page.evaluate(() => Math.round(document.documentElement.clientHeight * .50));
+  const expanded = await page.evaluate(() => Math.round(document.documentElement.clientHeight * .94));
+  const motionHeight = () => shell.evaluate(el => el.offsetHeight);
+  const resizeKeyboard = (shown) => page.evaluate(shown => {
+    if (shown) Object.defineProperty(window.visualViewport, 'height', { configurable:true, value: window.innerHeight - 285 });
+    else delete window.visualViewport.height;
+    window.visualViewport.dispatchEvent(new Event('resize'));
+  }, shown);
+  const outside = page.getByRole('textbox', {name:'Outside note'});
+  async function verifyOutsideText(height) {
+    await outside.focus();
+    await resizeKeyboard(true);
+    await outside.fill('stage text still works');
+    assert.equal(await outside.evaluate(el => document.activeElement === el),true);
+    assert.equal(await motionHeight(),height);
+    assert.equal(await record(),'0:0:0');
+    assert.equal(await shell.evaluate(el => getComputedStyle(el.parentElement).getPropertyValue('--persistent-keyboard').trim()), '0px');
+    await resizeKeyboard(false);
+  }
   await launcher.waitFor();
   assert.equal(Math.round((await shell.boundingBox()).height), 52);
+  await verifyOutsideText(52);
   await launcher.tap();
   await notch.waitFor();
   const region = page.getByRole('region', {name:'Controls'});
@@ -32,7 +52,8 @@ try {
   assert.equal(await launcher.count(), 0);
   assert.equal(await done.getAttribute('aria-expanded'), 'true');
   assert.equal(await done.getAttribute('aria-controls'), await region.getAttribute('id'));
-  await page.waitForFunction(() => document.querySelector('.ui-persistent').offsetHeight === 260);
+  await page.waitForFunction(h => document.querySelector('.ui-persistent').offsetHeight === h, compact);
+  await verifyOutsideText(compact);
   await page.evaluate(axeSource);
   const violations = await page.evaluate(async () => (await window.axe.run('.ui-persistent-area')).violations);
   assert.deepEqual(violations.map(v => v.id), []);
@@ -59,22 +80,14 @@ try {
   assert.equal(await page.getByLabel('Stage count').textContent(), '2');
   assert.equal(await done.getAttribute('aria-expanded'), 'true');
   await input.focus();
-  const actualInset = await page.evaluate(() => {
-    Object.defineProperty(window.visualViewport, 'height', { configurable:true, value: window.innerHeight - 285 });
-    window.visualViewport.dispatchEvent(new Event('resize'));
-    return true;
-  });
-  assert.ok(actualInset);
+  await resizeKeyboard(true);
   await input.pressSequentially('123');
   assert.equal(await input.inputValue(), '123');
   assert.equal(await input.evaluate(el => document.activeElement === el), true);
   assert.equal(await record(), '1:0:0');
   await notch.focus();
   await page.waitForFunction(() => document.querySelector('[aria-label="Snap state"]').textContent === '0:0:0');
-  await page.evaluate(() => {
-    delete window.visualViewport.height;
-    window.visualViewport.dispatchEvent(new Event('resize'));
-  });
+  await resizeKeyboard(false);
   await notch.press('End');
   assert.equal(await record(), '1:1:1');
   await notch.press('Escape');
@@ -83,18 +96,36 @@ try {
   await launcher.tap();
   await done.waitFor();
   assert.equal(await record(), '1:1:1');
-  await page.waitForFunction(() => document.querySelector('.ui-persistent').offsetHeight === 640);
+  await page.waitForFunction(h => {
+    const el = document.querySelector('.ui-persistent');
+    return el.offsetHeight === h && !el.hasAttribute('data-moving');
+  }, expanded);
   const handle = await notch.boundingBox();
   const client = await page.context().newCDPSession(page);
   const x = Math.round(handle.x + handle.width / 2), y = Math.round(handle.y + handle.height / 2);
   await client.send('Input.dispatchTouchEvent',{ type:'touchStart',touchPoints:[{x,y}] });
   const expandedHeight = (await shell.boundingBox()).height;
   await client.send('Input.dispatchTouchEvent',{ type:'touchMove',touchPoints:[{x,y:y+120}] });
-  await page.waitForFunction(h => document.querySelector('.ui-persistent').offsetHeight < h, expandedHeight);
+  await page.waitForFunction(y => document.querySelector('.ui-persistent .ui-notch').getBoundingClientRect().y > y + 90, handle.y);
+  assert.equal(await motionHeight(), expandedHeight, 'physical height stays fixed during drag');
+  assert.equal(await shell.evaluate(el => el.hasAttribute('data-moving')), true);
+  assert.ok(await shell.evaluate(el => parseFloat(getComputedStyle(el).clipPath.match(/inset\(([^ ]+)/)?.[1])) > 100);
+  const stageBounds = await stage.boundingBox();
+  const movingBox = await shell.evaluate(el => [el.style.width, el.style.height]);
+  await shell.evaluate(el => {
+    window.drawerSizeWrites = [];
+    const sample = () => window.drawerSizeWrites.push([el.style.width, el.style.height]);
+    new MutationObserver(sample).observe(el, { attributes:true, attributeFilter:['style'] });
+  });
   for(let d=180; d<=480; d+=60)
     await client.send('Input.dispatchTouchEvent',{ type:'touchMove',touchPoints:[{x,y:y+d}] });
+  const sizeWrites = await page.evaluate(() => window.drawerSizeWrites);
+  assert.ok(sizeWrites.length > 0, 'multiple physical finger moves reached the surface');
+  assert.ok(sizeWrites.every(s => s.join() === movingBox.join()), 'pointer frames do not write physical width/height');
+  assert.deepEqual(await stage.boundingBox(), stageBounds, 'drawer motion never moves the stage');
   await client.send('Input.dispatchTouchEvent',{ type:'touchEnd',touchPoints:[] });
   await launcher.waitFor();
+  await page.waitForFunction(() => document.querySelector('.ui-persistent').offsetHeight === 52);
   await page.setViewportSize({width: 667, height: 375});
   assert.equal(Math.round((await shell.boundingBox()).height),52);
   const requireDone = page.getByRole('button',{name:'Require Done'});
@@ -106,7 +137,7 @@ try {
   await done.tap();
   await launcher.waitFor();
   assert.deepEqual(errors,[]);
-  console.log('PASS persistent drawer: reduced motion, keyboard and visualViewport focus, independent snap callback, stage and Kernel hit tests, native dialog first tap and focus restoration, Escape, touch dismiss, closed resize.');
+  console.log('PASS persistent drawer: shared snaps, fixed drag-plane geometry, outside/inside keyboard and visualViewport focus, independent snap callback, stage and Kernel hit tests, native dialog first tap and focus restoration, Escape, touch dismiss, closed resize.');
 } finally {
   await browser.close();
 }

@@ -151,8 +151,11 @@ and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root
 - Mount it only on surfaces that opt into this pattern. Keep the existing layout and dialog paths elsewhere.
 - `title` labels the region and is the default launcher label; the default open label is Done.
   `launcher(open)` can supply custom label content; do not put a button inside it.
-- `snapPoints` uses the shared layout-viewport units, lowest first. Use `initialSnap` and `onSnap` for saved
-  heights; `onSnap` fires for user changes, not temporary expansion while typing.
+- The standard `SHEET_SNAPS` apply: half the layout viewport and nearly all of it. Callers choose an index
+  with `initialSnap` or save it with `onSnap`; they cannot tune the heights. `onSnap` fires for user changes,
+  not temporary expansion while typing.
+- Moving uses a rounded clip and translation, so text is never stretched and hit testing follows the visible
+  panel. The real width and height change only once setup finishes and once the panel reaches its stop.
 - The surrounding stage remains in the normal tab and pointer order. Escape from within the panel and drag-down
   dismiss it (unless `dismissible={false}`, which leaves the launcher’s Done action available); clicking the stage is not intercepted. Use the modal Drawer if an outside tap must close instead.
 - Reserve room below important stage content for the launcher in the calling workspace, not in the primitive.
@@ -160,4 +163,5 @@ and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root
 Local smoke test: start the dev server, install Playwright and Chromium in a throwaway workspace, then set
 `ARSENAL_URL` to the local server origin and `PLAYWRIGHT_MODULE` to the installed Playwright package before running
 `node scripts/test-persistent-drawer.mjs`. If using a system Chromium, set `CHROMIUM_EXECUTABLE` as well.
-The viewport-shrink check is an emulation, not a replacement for typing on an actual iPhone.
+Set `DRAWER_MOTION=normal` to exercise the animated variant as well. The viewport-shrink check is an emulation,
+not a replacement for typing on an actual iPhone.

@@ -1,14 +1,14 @@
 <script lang="ts">
   import { onMount, untrack, type Snippet } from 'svelte';
   import Notch from '../dialog/Notch.svelte';
-  import { SheetMotion, type SnapPoint, type SheetSurface } from '../dialog/sheet';
+  import { SHEET_SNAPS, SheetMotion, type SheetSurface } from '../dialog/sheet';
   import '../dialog/dialog.css';
 
   let {
-    open = $bindable(false), snap = $bindable(0), snapPoints = [0.56, 0.92],
+    open = $bindable(false), snap = $bindable(0),
     title, children, launcher, initialSnap, onSnap, dismissible = true,
   }: {
-    open?: boolean; snap?: number; snapPoints?: readonly SnapPoint[]; title: string;
+    open?: boolean; snap?: number; title: string;
     children: Snippet; launcher?: Snippet<[open: boolean]>; initialSnap?: () => number;
     onSnap?: (index: number) => void; dismissible?: boolean;
   } = $props();
@@ -20,31 +20,61 @@
   let engine: SheetMotion | null = null;
 
   const minHeight = 52;
-  function makeSurface(node: HTMLElement): SheetSurface {
-    let high = minHeight, low = minHeight, fullWidth = 0, pillWidth = 0, closed = 0;
-    const pose = (y: number) => {
-      const height = Math.max(minHeight, high - y);
-      const span = Math.max(1, low - minHeight);
-      const progress = Math.min(1, (height - minHeight) / span);
-      return { height: `${height}px`, width: `${pillWidth + (fullWidth - pillWidth) * progress}px` };
+  function makeSurface(node: HTMLElement, body: HTMLElement): SheetSurface {
+    let high = minHeight, low = minHeight, fullWidth = 0, pillWidth = 0;
+    const heightAt = (y: number) => Math.max(minHeight, high - Math.max(0, y));
+    const widthAt = (y: number) => {
+      const progress = Math.min(1, (heightAt(y) - minHeight) / Math.max(1, low - minHeight));
+      return pillWidth + (fullWidth - pillWidth) * progress;
+    };
+    const cut = (y: number) => `max(${high - heightAt(y)}px, calc(${high}px - var(--persistent-limit)))`;
+    const clip = (y: number) => `inset(${cut(y)} ${(fullWidth - widthAt(y)) / 2}px 0 round var(--r-xl))`;
+    const translated = (y: number) => `translateY(${cut(y)})`;
+    const size = (height: number, width: number) => {
+      node.style.height = `${height}px`;
+      node.style.width = `${width}px`;
     };
     return {
       root: node, target: node, presented: () => open,
       measure(pixels) {
-        const root = node.parentElement!;
-        const gap = root.getBoundingClientRect().width;
-        const inset = parseFloat(getComputedStyle(root).paddingBottom) || 0;
-        const maximum = Math.max(minHeight + 2, document.documentElement.clientHeight - inset - 16);
-        const heights = (pixels?.length ? pixels : [maximum]).map((h) => Math.min(maximum, Math.max(minHeight + 1, h)));
+        const area = node.parentElement!;
+        const inset = parseFloat(getComputedStyle(area).paddingBottom) || 0;
+        const viewport = document.documentElement.clientHeight;
+        const maximum = Math.max(minHeight + 2, viewport - inset - 16);
+        const heights = (pixels ?? [maximum]).map((h) => Math.min(maximum, Math.max(minHeight + 1, Math.round(h))));
         high = Math.max(...heights); low = heights[0];
-        fullWidth = gap;
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        fullWidth = Math.min(area.clientWidth, (rem || 16) * 34);
         pillWidth = Math.min(fullWidth, Math.max(112, (caption?.offsetWidth ?? 64) + 44));
-        closed = high - minHeight;
-        return { offsets: heights.map((h) => high - h), closed };
+        return { offsets: heights.map((h) => high - h), closed: high - minHeight };
       },
-      place(y) { Object.assign(node.style, pose(y)); },
-      frame: pose,
+      prepare() {
+        if (node.hasAttribute('data-moving')) return;
+        // Layout is real at the stops only. A moving sheet is a fixed plane
+        // whose clip reveals untouched text, with the panel/Notch translated
+        // to its visible edge. Hit testing follows the clip, not that plane.
+        size(high, fullWidth);
+        node.setAttribute('data-moving', '');
+      },
+      place(y) {
+        if (!node.hasAttribute('data-moving')) return;
+        node.style.clipPath = clip(y);
+        body.style.transform = translated(y);
+      },
+      frame: (y) => ({ clipPath: clip(y) }),
+      animateCompanion: (from, to, options) =>
+        body.animate([{ transform: translated(from) }, { transform: translated(to) }], options),
+      readY() {
+        const transform = getComputedStyle(body).transform;
+        return transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42;
+      },
       held(on) { node.toggleAttribute('data-dragging', on); },
+      settled(y) {
+        size(heightAt(y), widthAt(y));
+        node.removeAttribute('data-moving');
+        node.style.removeProperty('clip-path');
+        body.style.removeProperty('transform');
+      },
     };
   }
 
@@ -53,8 +83,8 @@
   $effect(() => {
     if (!shell || !panel || !button || !caption) return;
     const box = shell, body = panel;
-    const motion = new SheetMotion(makeSurface(box), () => ({
-      snapPoints, snap, dismissible, closeThreshold: 0.3,
+    const motion = new SheetMotion(makeSurface(box, body), () => ({
+      snapPoints: SHEET_SNAPS, snap, dismissible, closeThreshold: 0.3,
       onSnap(index, reason) {
         snap = index;
         if (reason === 'user') onSnap?.(index);
@@ -85,7 +115,7 @@
   onMount(() => {
     const viewport = window.visualViewport;
     function updateViewport() {
-      keyboardInset = viewport && panel?.contains(document.activeElement)
+      keyboardInset = viewport && open && panel?.contains(document.activeElement)
         ? Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop)
         : 0;
     }
@@ -115,12 +145,15 @@
 
 <div class="ui-persistent-area" style:--persistent-keyboard={`${keyboardInset}px`}>
   <div class="ui-persistent" class:open bind:this={shell}>
+    <span class="ui-persistent-caption" aria-hidden="true" inert bind:this={caption}>
+      {#if launcher}{@render launcher(false)}{:else}{title}{/if}
+    </span>
     <button type="button" class="ui-persistent-launcher" bind:this={button} aria-controls={id}
       aria-expanded={open} onclick={() => { open = !open; }}>
-      <span bind:this={caption}>{#if launcher}{@render launcher(open)}{:else}{open ? 'Done' : title}{/if}</span>
+      <span>{#if launcher}{@render launcher(open)}{:else}{open ? 'Done' : title}{/if}</span>
     </button>
     <section class="ui-persistent-panel" {id} aria-label={title} inert={!open} bind:this={panel}>
-      <Notch engine={() => engine} steps={snapPoints.length > 1} />
+      <Notch engine={() => engine} steps />
       <div class="ui-persistent-body">{@render children()}</div>
     </section>
   </div>
@@ -138,11 +171,18 @@
     pointer-events:none;
   }
   .ui-persistent {
-    box-sizing:border-box; height:52px; min-height:52px; max-height:calc(100dvh - var(--persistent-keyboard, 0px) - 24px);
+    --persistent-limit:max(52px, calc(100dvh - var(--persistent-keyboard, 0px) - env(safe-area-inset-bottom, 0px) - 24px));
+    position:relative; box-sizing:border-box; height:52px; min-height:52px; max-height:var(--persistent-limit);
     width:max-content; max-width:min(100%, 34rem); display:grid; grid-template-rows:minmax(0, 1fr) 52px;
-    overflow:hidden; border:1px solid var(--rim); border-radius:var(--r-xl, 24px);
+    overflow:hidden; border:1px solid var(--rim); border-radius:var(--r-xl);
     background:var(--panel); box-shadow:var(--overlay-shadow); pointer-events:auto;
   }
+  .ui-persistent:global([data-moving]) {
+    max-height:none; overflow:clip; contain:layout paint;
+    will-change:clip-path;
+  }
+  .ui-persistent:global([data-moving]) .ui-persistent-panel { will-change:transform; }
+  .ui-persistent-caption { position:absolute; visibility:hidden; white-space:nowrap; }
   .ui-persistent-launcher {
     grid-row:2; min-width:0; padding-inline:12px; border:0; background:none;
     color:var(--ink); font:inherit; font-weight:650; cursor:pointer;
