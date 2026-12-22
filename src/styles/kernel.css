@@ -180,15 +180,9 @@
 .kx-quoted{margin:0 0 6px;padding-left:9px;border-left:2px solid currentColor;font-size:13px;line-height:1.45;opacity:.9;max-height:8.7em;overflow:auto;overflow-wrap:anywhere}
 /* how to help, and quiz me */
 .kx-tools-row{display:flex;gap:6px;margin:0 2px 8px}
-.kx-help{position:relative}
-.kx-help>.kx-re{display:inline-flex;align-items:center;gap:5px}
-.kx-help>.kx-re svg{width:12px;height:12px;color:var(--muted)}
-.kx-menu{position:absolute;left:0;bottom:calc(100% + 6px);z-index:6;width:min(290px,80vw);padding:5px;border:1px solid var(--rim);border-radius:14px;background:var(--solid);box-shadow:0 14px 34px -10px var(--shadow)}
-.kx-menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:10px;color:var(--ink);cursor:pointer}
-.kx-menu b{display:block;font-size:13.5px}
-.kx-menu small{display:block;margin-top:1px;font:500 12px/1.4 var(--f-body);color:var(--muted)}
-.kx-menu button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.kx-menu [aria-checked="true"]{background:var(--accent-soft)}
+.kx-re.kx-help{display:inline-flex;align-items:center;gap:5px}
+.kx-help-menu{width:min(290px,80vw)}
+.kx-re.kx-help svg{width:12px;height:12px;color:var(--muted)}
 /* a quiz */
 .kx-quiz{width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--rim);border-radius:var(--r-md);background:var(--raised)}
 .kx-answer:has(.kx-quiz){width:100%;box-sizing:border-box}

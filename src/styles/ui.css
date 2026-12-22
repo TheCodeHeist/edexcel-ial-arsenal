@@ -2,6 +2,7 @@
    Add a line here when a new primitive is built; features never import a primitive's CSS themselves. */
 @import "../components/ui/dialog/dialog.css";
 @import "../components/ui/popover/popover.css";
+@import "../components/ui/dropdown-menu/dropdown-menu.css";
 @import "../components/ui/alert-dialog/alert-dialog.css";
 @import "../components/ui/toast/toast.css";
 @import "../components/ui/table/table.css";

@@ -28,6 +28,9 @@ export interface PopoverOptions {
   /** a press outside is about to close it. Call e.preventDefault() to keep that press from reaching the page too
       (InkPad: so the tap that closes it doesn't also draw a dot). */
   onOutside?: (e: PointerEvent) => void;
+  /** false: stay a small box beside the button on a phone too, instead of the bottom sheet (Dropdown Menu: a short
+      list of choices is quicker to tap where it is than in a half-screen sheet) */
+  sheet?: boolean;
 }
 
 export interface PopoverHandle {
@@ -96,7 +99,7 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
 
   if (!box.hasAttribute('popover')) box.popover = 'manual';
   if (!box.hasAttribute('tabindex')) box.tabIndex = -1;
-  const asSheet = phone();
+  const asSheet = opts.sheet !== false && phone();
   if (asSheet) box.dataset.sheet = '';   // before it shows, so it never starts in the desktop form
   box.dataset.open = '';
   if (typeof box.showPopover === 'function' && !box.matches(':popover-open')) box.showPopover();

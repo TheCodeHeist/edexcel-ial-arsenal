@@ -22,6 +22,7 @@
      The drawing lives in `doc`, a plain object in pad units (see ink.ts); every finished change is handed to
      `onchange` as a fresh copy to be saved. The parent remounts the pad to load different ink. */
   import * as Popover from '../ui/popover';
+  import * as DropdownMenu from '../ui/dropdown-menu';
   import { toast } from '../ui/toast';
   import { onMount, tick } from 'svelte';
   import {
@@ -50,6 +51,8 @@
   let shapesOpen = $state(false);
   let eraserOpen = $state(false);
   let barOpen = $state(false);
+  // the toolbar's own buttons, which the menus open beside (ui/dropdown-menu, anchor=)
+  let shapesBtn = $state<HTMLButtonElement>(), eraserBtn = $state<HTMLButtonElement>(), barBtn = $state<HTMLButtonElement>();
   let selection = $state<number[]>([]);
 
   let wrap: HTMLDivElement | undefined = $state();
@@ -86,6 +89,8 @@
   /** The slider opens beside the thickness button, on the side away from the toolbar's edge (a Popover; a bottom
       sheet on a phone). */
   const thickSide = $derived(({ top: 'bottom', bottom: 'top', left: 'right', right: 'left' } as const)[inkPrefs.bar as 'top' | 'bottom' | 'left' | 'right'] ?? 'bottom');
+  /** A press on the writing surface that closes a menu or the thickness box only closes it: it doesn't draw a dot. */
+  function keepInk(e: PointerEvent) { if (e.target === live) { e.stopPropagation(); e.preventDefault(); } }
   function openSize() {
     shapesOpen = eraserOpen = barOpen = false;
     sizeOpen = true;
@@ -865,35 +870,31 @@
       {#each ['pen', 'hi'] as t (t)}
         <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === t} title={tip(t)} aria-label={NAMES[t]} aria-keyshortcuts={KEYS[t]} onclick={() => pick(t as PadTool)}>{@render icon(ICON[t])}</button>
       {/each}
-      <span class="ip-shapes">
-        <button type="button" class="ip-btn" aria-pressed={SHAPES.includes(inkPrefs.tool as InkTool)} title={`${NAMES[shapeTool]} (S; press again for more shapes)`} aria-keyshortcuts="S"
-          aria-label={NAMES[shapeTool]} aria-haspopup="true" aria-expanded={shapesOpen}
+      <!-- the first press picks the tool; pressed again while it's the tool, it opens the menu of the others -->
+      <DropdownMenu.Root bind:open={shapesOpen}>
+        <button type="button" class="ip-btn" bind:this={shapesBtn} aria-pressed={SHAPES.includes(inkPrefs.tool as InkTool)} title={`${NAMES[shapeTool]} (S; press again for more shapes)`} aria-keyshortcuts="S"
+          aria-label={NAMES[shapeTool]} aria-haspopup="menu" aria-expanded={shapesOpen}
           onclick={() => { if (SHAPES.includes(inkPrefs.tool as InkTool)) shapesOpen = !shapesOpen; else pick(shapeTool); }}>
           {@render icon(ICON[shapeTool])}<span class="ip-more" aria-hidden="true">▾</span></button>
-        {#if shapesOpen}
-          <span class="ip-menu" role="menu">
-            {#each SHAPES as t (t)}
-              <button type="button" role="menuitemradio" aria-checked={inkPrefs.tool === t} class="ip-btn" title={NAMES[t]} aria-label={NAMES[t]}
-                onclick={() => { pick(t as PadTool); shapesOpen = false; }}>{@render icon(ICON[t])}</button>
-            {/each}
-          </span>
-        {/if}
-      </span>
-      <span class="ip-shapes">
-        <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === 'erase'} title={`${ERASERS[inkPrefs.eraser]} (E; press again to switch eraser)`} aria-keyshortcuts="E"
-          aria-label={ERASERS[inkPrefs.eraser]} aria-haspopup="true" aria-expanded={eraserOpen}
+        <DropdownMenu.Content label="Shapes" anchor={shapesBtn} side={thickSide} align="center" gap={8} onOutside={keepInk}>
+          {#each SHAPES as t (t)}
+            <DropdownMenu.RadioItem checked={inkPrefs.tool === t} onSelect={() => pick(t as PadTool)}>{@render icon(ICON[t])}<span>{NAMES[t]}</span></DropdownMenu.RadioItem>
+          {/each}
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
+      <DropdownMenu.Root bind:open={eraserOpen}>
+        <button type="button" class="ip-btn" bind:this={eraserBtn} aria-pressed={inkPrefs.tool === 'erase'} title={`${ERASERS[inkPrefs.eraser]} (E; press again to switch eraser)`} aria-keyshortcuts="E"
+          aria-label={ERASERS[inkPrefs.eraser]} aria-haspopup="menu" aria-expanded={eraserOpen}
           onclick={() => { if (inkPrefs.tool === 'erase') eraserOpen = !eraserOpen; else pick('erase'); }}>
           {@render icon(inkPrefs.eraser === 'area' ? ICON.erase : ICON.eraseStroke)}<span class="ip-more" aria-hidden="true">▾</span></button>
-        {#if eraserOpen}
-          <span class="ip-menu" role="menu">
-            {#each ['area', 'stroke'] as const as m (m)}
-              <button type="button" role="menuitemradio" aria-checked={inkPrefs.eraser === m} class="ip-btn" title={ERASERS[m]} aria-label={ERASERS[m]}
-                onclick={() => { setInkPrefs({ eraser: m }); eraserOpen = false; say(m === 'area' ? 'Area eraser: rubs out only what it touches.' : 'Stroke eraser: removes whole strokes.'); }}>
-                {@render icon(m === 'area' ? ICON.erase : ICON.eraseStroke)}</button>
-            {/each}
-          </span>
-        {/if}
-      </span>
+        <DropdownMenu.Content label="Eraser" anchor={eraserBtn} side={thickSide} align="center" gap={8} onOutside={keepInk}>
+          {#each ['area', 'stroke'] as const as m (m)}
+            <DropdownMenu.RadioItem checked={inkPrefs.eraser === m}
+              onSelect={() => { setInkPrefs({ eraser: m }); say(m === 'area' ? 'Area eraser: rubs out only what it touches.' : 'Stroke eraser: removes whole strokes.'); }}>
+              {@render icon(m === 'area' ? ICON.erase : ICON.eraseStroke)}<span>{ERASERS[m]}</span></DropdownMenu.RadioItem>
+          {/each}
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
       <button type="button" class="ip-btn" aria-pressed={inkPrefs.tool === 'lasso'} title={tip('lasso')} aria-label={NAMES.lasso} aria-keyshortcuts="L" onclick={() => pick('lasso')}>{@render icon(ICON.lasso)}</button>
     </div>
 
@@ -935,18 +936,16 @@
       <button type="button" class="ip-btn" aria-pressed={inkPrefs.penOnly} title={inkPrefs.penOnly ? 'Pen only: fingers scroll (palm rejection). Tap to let fingers draw.' : 'Fingers draw. Tap for pen only (palm rejection).'}
         aria-label="Pen only (palm rejection)" onclick={() => { setInkPrefs({ penOnly: !inkPrefs.penOnly }); say(inkPrefs.penOnly ? 'Pen only: fingers scroll.' : 'Fingers draw again.'); }}>{@render icon(ICON.hand)}</button>
       <button type="button" class="ip-btn" disabled={!count} title="Clear the pad" aria-label="Clear the pad" onclick={clearAll}>{@render icon(ICON.trash)}</button>
-      <span class="ip-shapes">
-        <button type="button" class="ip-btn" title="Toolbar: top, bottom, left or right" aria-label={`Toolbar position: ${inkPrefs.bar}`}
-          aria-haspopup="true" aria-expanded={barOpen} onclick={() => (barOpen = !barOpen)}>{@render icon(ICON['bar_' + inkPrefs.bar])}</button>
-        {#if barOpen}
-          <span class="ip-menu" role="menu">
-            {#each ['top', 'bottom', 'left', 'right'] as const as b (b)}
-              <button type="button" role="menuitemradio" aria-checked={inkPrefs.bar === b} class="ip-btn" title={`Toolbar ${b === 'top' || b === 'bottom' ? `at the ${b}` : `on the ${b}`}`}
-                aria-label={`Toolbar ${b}`} onclick={() => { setInkPrefs({ bar: b }); barOpen = false; }}>{@render icon(ICON['bar_' + b])}</button>
-            {/each}
-          </span>
-        {/if}
-      </span>
+      <DropdownMenu.Root bind:open={barOpen}>
+        <button type="button" class="ip-btn" bind:this={barBtn} title="Toolbar: top, bottom, left or right" aria-label={`Toolbar position: ${inkPrefs.bar}`}
+          aria-haspopup="menu" aria-expanded={barOpen} onclick={() => (barOpen = !barOpen)}>{@render icon(ICON['bar_' + inkPrefs.bar])}</button>
+        <DropdownMenu.Content label="Toolbar position" anchor={barBtn} side={thickSide} align="end" gap={8} onOutside={keepInk}>
+          {#each ['top', 'bottom', 'left', 'right'] as const as b (b)}
+            <DropdownMenu.RadioItem checked={inkPrefs.bar === b} onSelect={() => setInkPrefs({ bar: b })}>
+              {@render icon(ICON['bar_' + b])}<span>{`Toolbar ${b === 'top' || b === 'bottom' ? `at the ${b}` : `on the ${b}`}`}</span></DropdownMenu.RadioItem>
+          {/each}
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
       <button type="button" class="ip-btn wide" class:primary={focus} onclick={() => setFocus(!focus)} title={focus ? 'Back to the paper (Esc)' : 'Full screen, for long working (F)'}>
         {@render icon(focus ? ICON.done : ICON.focus)}<span class:ip-lbl={!focus}>{focus ? 'Done' : 'Focus'}</span></button>
     </div>
@@ -993,7 +992,7 @@
   <!-- a tap away closes it; on the pad, that tap only closes it (it doesn't leave a dot) -->
   <Popover.Root bind:open={sizeOpen}>
     <Popover.Content class="ip-thick" label="Pen thickness" anchor={sizeBtn} side={thickSide} align="center" gap={8}
-      onOutside={(e) => { if (e.target === live) { e.stopPropagation(); e.preventDefault(); } }}>
+      onOutside={keepInk}>
       <canvas bind:this={thickCv} aria-hidden="true"></canvas>
       <div class="ip-thick-row">
         <span class="ip-thick-lbl">{inkPrefs.tool === 'hi' ? 'Highlighter' : 'Pen'}</span>
@@ -1033,8 +1032,6 @@
   .ip-btn:disabled { opacity: .35; cursor: default; }
   .ip-btn:focus-visible, .ip-dot:focus-visible, .ip-size:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .ip-more { font-size: 9px; margin-left: -3px; opacity: .7; }
-  .ip-shapes { display: inline-flex; align-items: center; gap: 2px; }
-  .ip-menu { display: inline-flex; gap: 2px; padding-left: 4px; margin-left: 2px; border-left: 1px solid var(--line); }
   .ip-dot { width: 26px; height: 26px; margin: 0 2px; border-radius: 50%; border: 2px solid transparent; background: var(--c); cursor: pointer;
     box-shadow: inset 0 0 0 2px var(--surf); }
   :global(:root[data-mode="dark"]) .ip-dot { background: var(--cd, var(--c)); }
@@ -1099,8 +1096,6 @@
   .ip.upright .ip-bar::-webkit-scrollbar { display: none; }
   .ip.upright .ip-group { flex-direction: column; flex-wrap: nowrap; border-radius: 20px; }
   .ip.upright .ip-end { margin: 0; }
-  .ip.upright .ip-shapes { flex-direction: column; }
-  .ip.upright .ip-menu { flex-direction: column; padding: 4px 0 0; margin: 2px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .ip.upright .ip-sep { width: 20px; height: 1px; margin: 4px 0; }
   .ip.upright .ip-lbl, .ip.upright .ip-btn.wide span { display: none; }
   .ip.upright .ip-btn.wide { padding: 0; min-width: 34px; }
