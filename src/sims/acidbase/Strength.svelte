@@ -9,6 +9,9 @@
 
 <script lang="ts">
   /* Strong vs Weak Acids/Bases, Ka & Kw(T): 3D dissociation box + live pH calculation (Spec 14.1–14.8). */
+  import { onMount } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import View3D from './View3D.svelte';
   import type { StrengthLook } from './strength3d';
   import { SPECIES, calcStrength } from './strength';
@@ -26,6 +29,16 @@
 
   const sp = $derived(SPECIES.find((s) => s.id === prefs.id) ?? SPECIES[2]);
   const res = $derived(calcStrength(sp, prefs.conc, prefs.tempC));
+  let phoneBeta = $state(getLayout() === 'next' && getSurface().surface === 'phone');
+  onMount(() => {
+    initLayout(); initSurface();
+    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    update();
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
+    return () => { stopLayout(); stopSurface(); };
+  });
+  const pauseAtTemperature = $derived(phoneBeta && sp.kind === 'water');
+  const temperatureId = $props.id();
 
   const look = $derived<StrengthLook>({
     key: `${sp.id}:${prefs.conc.toFixed(2)}`,
@@ -44,6 +57,10 @@
   });
 </script>
 
+{#snippet pauseControl()}
+  <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+{/snippet}
+
 <main class="layout ac-str" hidden={off}>
   <section class="panel stage" aria-label="3D aqueous dissociation box">
     <div class="stage-head">
@@ -51,9 +68,9 @@
         <small>{sp.kind === 'strong_acid' ? 'Strong acid' : sp.kind === 'weak_acid' ? 'Weak acid' : sp.kind === 'strong_base' ? 'Strong base' : 'Pure water (Kw)'}</small>
         <span>{sp.name} ({@html chem(sp.formula)})</span>
       </div>
-      <div class="stage-tools">
-        <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
-      </div>
+      {#if !pauseAtTemperature}
+        <div class="stage-tools">{@render pauseControl()}</div>
+      {/if}
     </div>
 
     <div class="picker" role="group" aria-label="Choose an acid, base or water">
@@ -81,7 +98,15 @@
     </div>
 
     <div class="playbar">
-      {#if sp.kind === 'water'}
+      {#if pauseAtTemperature}
+        <div class="ctl scrub acid-temperature-control">
+          <div class="acid-temperature-head">
+            <label class="ctl-l" for={temperatureId}>Temperature <b>{prefs.tempC} °C ({prefs.tempC + 273} K)</b></label>
+            {@render pauseControl()}
+          </div>
+          <input id={temperatureId} class="slider" type="range" min="0" max="100" step="5" bind:value={prefs.tempC} />
+        </div>
+      {:else if sp.kind === 'water'}
         <label class="ctl scrub">
           <span class="ctl-l">Temperature <b>{prefs.tempC} °C ({prefs.tempC + 273} K)</b></span>
           <input class="slider" type="range" min="0" max="100" step="5" bind:value={prefs.tempC} />

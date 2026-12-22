@@ -35,3 +35,15 @@
 @media (max-width:560px){
   .ac-salts .ac-pairs{grid-template-columns:minmax(0,1fr)}
 }
+
+/* The original experiment controls remain in the stage; no drawer is needed for these actions. */
+.ac-str .acid-temperature-control{display:grid;gap:6px;min-width:0;width:100%;max-width:none}
+.ac-str .acid-temperature-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ac-str .acid-temperature-head .btn{min-height:44px;min-width:54px;flex:none}
+.ac-str .acid-temperature-control>.slider{display:block;width:100%}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.ac-str,.ac-bur,.ac-buf,.ac-tit,.ac-salts)>.stage .picker .chip.on{
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.ac-bur>.stage .seg[aria-label="Indicator"]{margin-inline:auto}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.ac-bur,.ac-buf)>.stage>.playbar{justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.ac-buf>.stage>.playbar>.scrub{flex:1 0 100%;min-width:0}
