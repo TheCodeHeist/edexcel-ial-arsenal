@@ -38,6 +38,26 @@ try {
   assert.deepEqual(violations.map(v => v.id), []);
   await stage.tap();
   assert.equal(await page.getByLabel('Stage count').textContent(), '1');
+  const kernel = page.locator('#kernel-panel').getByRole('button', {name:'Kernel action'});
+  await kernel.tap();
+  assert.equal(await page.getByLabel('Kernel count').textContent(), '1');
+  assert.equal(await done.getAttribute('aria-expanded'), 'true');
+
+  const dialogTrigger = page.getByRole('button', {name:'Open native dialog'});
+  await dialogTrigger.focus();
+  await dialogTrigger.press('Enter');
+  const dialog = page.getByRole('dialog', {name:'Native dialog test'});
+  await dialog.waitFor();
+  assert.equal(await dialog.evaluate(el => el.matches('dialog:modal')), true);
+  const dialogAction = dialog.getByRole('button', {name:'Dialog action'});
+  await dialogAction.tap();
+  assert.equal(await dialog.getByLabel('Dialog count').textContent(), '1');
+  await dialog.getByRole('button', {name:'Close native dialog'}).tap();
+  await dialog.waitFor({state:'hidden'});
+  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Open native dialog');
+  await stage.tap();
+  assert.equal(await page.getByLabel('Stage count').textContent(), '2');
+  assert.equal(await done.getAttribute('aria-expanded'), 'true');
   await input.focus();
   const actualInset = await page.evaluate(() => {
     Object.defineProperty(window.visualViewport, 'height', { configurable:true, value: window.innerHeight - 285 });
@@ -51,6 +71,10 @@ try {
   assert.equal(await record(), '1:0:0');
   await notch.focus();
   await page.waitForFunction(() => document.querySelector('[aria-label="Snap state"]').textContent === '0:0:0');
+  await page.evaluate(() => {
+    delete window.visualViewport.height;
+    window.visualViewport.dispatchEvent(new Event('resize'));
+  });
   await notch.press('End');
   assert.equal(await record(), '1:1:1');
   await notch.press('Escape');
@@ -59,6 +83,7 @@ try {
   await launcher.tap();
   await done.waitFor();
   assert.equal(await record(), '1:1:1');
+  await page.waitForFunction(() => document.querySelector('.ui-persistent').offsetHeight === 640);
   const handle = await notch.boundingBox();
   const client = await page.context().newCDPSession(page);
   const x = Math.round(handle.x + handle.width / 2), y = Math.round(handle.y + handle.height / 2);
@@ -81,7 +106,7 @@ try {
   await done.tap();
   await launcher.waitFor();
   assert.deepEqual(errors,[]);
-  console.log('PASS persistent drawer: reduced motion, keyboard and visualViewport focus, independent snap callback, stage hit test, Escape, touch dismiss, closed resize.');
+  console.log('PASS persistent drawer: reduced motion, keyboard and visualViewport focus, independent snap callback, stage and Kernel hit tests, native dialog first tap and focus restoration, Escape, touch dismiss, closed resize.');
 } finally {
   await browser.close();
 }
