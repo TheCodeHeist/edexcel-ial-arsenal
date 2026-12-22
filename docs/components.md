@@ -114,7 +114,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide, the search palette (CommandPalette), the booklet as a pop-up (DataBooklet; docked it waits for `sidebar`), LayoutPrompt; ContributionDialog stays an Astro `<dialog>` but is the same sheet on a phone (`dialog/native.ts`) ([page](../design-system/ui/dialog.md)) | none. cropZoom's full-screen picture viewer is left on purpose: dragging it pans the picture |
 | `alert-dialog` | built: `ask()` for loading a saved copy over your answers (SolveBar), a big question-bank PDF, switching design during a mock (`layoutChoice.ts`). The other four `confirm()`s became Undo toasts. The build fails on a new `confirm()` or `alert()` ([page](../design-system/ui/alert-dialog.md)) | none |
 | `drawer` | built: SimHeader's Modes and Tools sheets, Carbon's phone drawer (`sims/carbon/PhoneDrawer.svelte`), and the engine and notch behind `SimWorkspace`'s docked lab panels and every Popover on a phone ([page](../design-system/ui/drawer.md)) | none |
-| `sheet` | planned | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
+| `sheet` | built (`ui/sheet/`, a Dialog from the side; a bottom sheet on a phone); nothing uses it yet ([page](../design-system/ui/sheet.md)) | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
 | `sidebar` | built (`ui/sidebar/`: `roomFor`, `dock`, `lineUp`, `resizer`, `<Sidebar.Resize>`); the question list (`explorerDock.ts`) and Kernel and the booklet (`sideWindow.svelte.ts`) run on it, and the boot scripts use the same widths; a new hand-written `role="separator"` fails the build ([page](../design-system/ui/sidebar.md)) | `SideTabs` (the right-hand window's Kernel/Booklet switch: its own slide between the two windows' copies). The two windows still dock at different widths on purpose (1024px left, 1100px right), now in one place |
 | `popover` | built: settings (PerfPicker), OwnAI's and AskElsewhere's cards (the plain-HTML one through `openPopover`), PaperExplorer's panel, InkPad's thickness box; a bottom sheet on a phone ([page](../design-system/ui/popover.md)) | none |
 | `dropdown-menu` | adopted: Kernel's "How should Kernel help?", InkPad's shapes, eraser and toolbar-position menus; stays a small menu on a phone ([page](../design-system/ui/dropdown-menu.md)) | none |
@@ -142,19 +142,19 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | Primitive | Status | Replaces |
 |---|---|---|
 | `checkbox`, `radio-group`, `switch` | built (`ui/checkbox/`, `ui/radio-group/`, `ui/switch/`): the bank's, Insights' and the tutor set-up's ticks and the contribution form's promises; the MCQ answer picker; the settings switches and Ctrl+K's tracks. A new hand-written checkbox, radio or `role="switch"` fails the build ([checkbox](../design-system/ui/checkbox.md), [radio group](../design-system/ui/radio-group.md), [switch](../design-system/ui/switch.md)) | the contribution form's kind picker (hidden native radios read by its script); the labs |
-| `accordion`, `collapsible` | planned | 21 hand-styled `<details>` in 13 files |
+| `accordion`, `collapsible` | built and adopted (`ui/collapsible/`: `<Collapsible>`, `collapsibleClass()`; an accordion is Collapsibles sharing a `name`): every `<details>` outside the mark scheme and the labs ([page](../design-system/ui/collapsible.md)) | 21 hand-styled `<details>` in 13 files |
 | `carousel`, `scroll-area` | planned (`jumpCarousel.ts` today) | sideways pill rows with arrows |
-| `resizable` | planned | three drag handles: the booklet, the question list, Kernel |
-| `progress` | planned | mastery and progress bars |
-| `kbd` | planned | 43 `<kbd>`s |
-| `alert`, `empty` | planned | notes, warnings and "nothing here yet" states |
+| `resizable` | built: the sidebar's handle, also exported as `ui/resizable` `Handle` ([page](../design-system/ui/resizable.md)) | three drag handles: the booklet, the question list, Kernel |
+| `progress` | built and adopted (`ui/progress/`): Kernel's allowance, both Insights pages ([page](../design-system/ui/progress.md)) | mastery and progress bars |
+| `kbd` | built and adopted (`ui/kbd/`): every `<kbd>` outside the labs ([page](../design-system/ui/kbd.md)) | 43 `<kbd>`s |
+| `alert`, `empty` | built and adopted (`ui/alert/`, `ui/empty/`): the question notes, the inline errors, every "nothing here yet" card and line ([alert](../design-system/ui/alert.md), [empty](../design-system/ui/empty.md)) | notes, warnings and "nothing here yet" states |
 | `item` | planned | list rows (search results, practice topics, resource rows) |
 | `hover-card` | built: the repeat chips on a paper page preview the other question ([page](../design-system/ui/hover-card.md)) | nothing hand-built; new previews of a link use it |
 | `skeleton`, `spinner` | adopted: the answer box and equation editor while they load (skeleton); Kernel's mic, the Mark and Check buttons, the Graph Lab's engine (spinner) ([skeleton](../design-system/ui/skeleton.md), [spinner](../design-system/ui/spinner.md)) | loading states: four hand-drawn spinners and the "Loading…" text |
-| `separator`, `breadcrumb`, `pagination`, `combobox` | planned | small one-offs (`combobox` for the contribution form's paper picker) |
+| `separator`, `breadcrumb`, `pagination`, `combobox` | `separator` and `pagination` built (pagination adopted by the bank, the question pager and mocks: [separator](../design-system/ui/separator.md), [pagination](../design-system/ui/pagination.md)); `breadcrumb` and `combobox` planned | small one-offs (`combobox` for the contribution form's paper picker) |
 | `chart` | planned | lab plots and Insights bars (shared axes, gridlines, labels) |
 | `icon` | planned (not in shadcn, which uses an icon package) | inline SVG copied into 112 files |
-| `copy-button` | planned (`CopyButton.svelte` today; not in shadcn) | copy buttons built by hand |
+| `copy-button` | built and adopted (`ui/copy-button/`: `<CopyButton>`, `copyText()`; the old `ui/CopyButton.svelte` passes through for the labs) ([page](../design-system/ui/copy-button.md)) | copy buttons built by hand |
 | `typography` | planned (styles in `base.css` today) | headings, eyebrows (`.eyebrow`), long-form pages (`.prose-page`): one set of text styles, so a feature never sets its own heading sizes |
 
 **Kernel's chat** (`message`, `bubble`, `message-scroller`, `attachment`, `questionnaire` in shadcn's list):
@@ -195,7 +195,7 @@ used everywhere. Counts are files and uses in `src/` (December 2026).
 | `page-header` | planned | `.pp-head`, `.pp-back`, `.eyebrow`, `.lede`, `.ctas` (25 files) |
 | `section` | planned | `.sec` with `.sec-h` / `.section-h` headings (15 files) |
 | `credit-note` | planned | `.credit-note`, `.pp-credit`, `.mock-credit`, `.paper-note` (20 files). Every paper must credit its source (AGENTS.md rule 4), so this one must never be copied by hand |
-| `empty-state` | planned | `.empty-state` / `.empty` (37 files), built on the `empty` primitive |
+| `empty-state` | built: it is `ui/empty`'s card form, used by every "nothing here yet" view | `.empty-state` / `.empty` (37 files), built on the `empty` primitive |
 | `ask-pair` | planned | the "Ask Kernel" + "Ask elsewhere" button pair (`.kx-ask-pair`, 8 files; AskElsewhere has an `.astro` and a `.svelte` copy) |
 | `tool-card` | exists (`ToolCard.svelte`) | tool tiles on hub pages |
 

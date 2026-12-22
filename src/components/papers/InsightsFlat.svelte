@@ -18,6 +18,8 @@
   import type { PartKind } from '../../lib/papers/types';
   import { Badge } from '../ui/badge';
   import { cardClass } from '../ui/card';
+  import { Progress } from '../ui/progress';
+  import { emptyClass } from '../ui/empty';
 
   interface Unit { code: string; badge: string; title: string; papers: number }
   let { subject, units }: { subject: string; units: Unit[] } = $props();
@@ -304,9 +306,9 @@
   </div>
 
   {#if loading}
-    <div class={cardClass({ class: 'empty-state' })}><p>Reading {unit}'s papers…</p></div>
+    <div class={emptyClass()}><p>Reading {unit}'s papers…</p></div>
   {:else if failed}
-    <div class={cardClass({ class: 'empty-state' })}><h3>Couldn't load {unit}</h3><p>Check your connection and pick the unit again.</p></div>
+    <div class={emptyClass()}><h3>Couldn't load {unit}</h3><p>Check your connection and pick the unit again.</p></div>
   {:else if data}
     <div class="u-detail">
       <div>
@@ -348,7 +350,7 @@
               <button type="button" class="if-more" onclick={() => jumpToTopics('staple')}>See all {counts.staple} staples →</button>
             {/if}
           {:else}
-            <p class="if-empty">No point has been set in 3 of every 4 series yet.</p>
+            <p class={emptyClass({ variant: 'line' })}>No point has been set in 3 of every 4 series yet.</p>
           {/if}
         </section>
 
@@ -372,7 +374,7 @@
               <button type="button" class="if-more" onclick={() => jumpToTopics('due')}>See all {counts.due} →</button>
             {/if}
           {:else}
-            <p class="if-empty">Every regular point has appeared recently.</p>
+            <p class={emptyClass({ variant: 'line' })}>Every regular point has appeared recently.</p>
           {/if}
         </section>
 
@@ -396,7 +398,7 @@
               <button type="button" class="if-more" onclick={jumpToRepeats}>Browse all {repeatTotal} repeats →</button>
             {/if}
           {:else}
-            <p class="if-empty">No repeated questions recorded for {data.unit} yet.</p>
+            <p class={emptyClass({ variant: 'line' })}>No repeated questions recorded for {data.unit} yet.</p>
           {/if}
         </section>
       </div>
@@ -411,9 +413,7 @@
                   <span class="if-bn">{r.name}</span>
                   <span class="if-bv"><b>{pct(r.share)}</b> · {fmt(r.avg)}m <small>({fmt(r.lo)}–{fmt(r.hi)})</small></span>
                 </div>
-                <div class="if-btrack">
-                  <div class="if-bfill" style={`width:${Math.max(2, Math.round(r.share * 100))}%`}></div>
-                </div>
+                <Progress value={Math.max(0.02, r.share)} color="var(--h)" class="if-btrack" />
                 <span class="if-spark" aria-hidden="true">
                   {#each r.per as m, i}<i style={`--sh:${m / sparkMax(r.per)}`} title={`${data!.papers[i].label}: ${fmt(m)} marks`}></i>{/each}
                 </span>
@@ -458,7 +458,7 @@
                     {#if s.due}<span class="if-flag due">Lately</span>{/if}
                     {#if s.topic.group < 0}<span class="if-flag">Other unit</span>{/if}
                   </th>
-                  <td><span class="if-meter" style={`--v:${s.share}`}></span><span class="if-mv">{s.seen}/{series.length}</span></td>
+                  <td><Progress value={s.share} color="var(--h)" class="if-meter" /><span class="if-mv">{s.seen}/{series.length}</span></td>
                   <td class="num">{s.seen ? fmt(s.perPaper) : '—'}</td>
                   <td>{s.last ? seriesLabel(s.last) : 'Never'} <small>({sinceText(s)})</small></td>
                 </tr>
@@ -520,7 +520,7 @@
       </div>
 
       {#if !shownRepeats.length}
-        <div class={cardClass({ class: 'empty-state' })}><p>No repeated questions match.</p></div>
+        <div class={emptyClass()}><p>No repeated questions match.</p></div>
       {:else}
         <ul class="if-reps">
           {#each shownRepeats.slice(0, repLimit) as r (r.key)}
@@ -571,7 +571,6 @@
   .if-mv { flex: none; font: 600 11.5px/1 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
   .if-more { align-self: flex-start; margin-top: auto; padding: 4px 0; border: 0; background: none; color: var(--hue-ink, var(--h)); font: 600 13px/1 var(--f-body); cursor: pointer; }
   .if-more:hover { text-decoration: underline; }
-  .if-empty { margin: 0; font-size: 13px; color: var(--muted); }
 
   .if-makeup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .if-mk { padding: 16px; border-radius: var(--r-lg); display: grid; gap: 14px; align-content: start; }
@@ -581,8 +580,7 @@
   .if-bn { font-weight: 600; min-width: 0; }
   .if-bv { flex: none; font: 500 12px/1 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
   .if-bv b { color: var(--ink); }
-  .if-btrack { height: 7px; border-radius: 999px; background: var(--wash); overflow: hidden; }
-  .if-bfill { height: 100%; border-radius: 999px; background: var(--h); }
+  :global(.if-btrack) { display: block; width: 100%; }
   .if-spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
   .if-spark i { width: 4px; height: max(2px, calc(var(--sh) * 14px)); background: color-mix(in srgb, var(--h) 65%, transparent); border-radius: 2px 2px 0 0; }
 
@@ -603,8 +601,7 @@
   .if-flag { display: inline-block; margin-left: 7px; padding: 2px 6px; border-radius: 6px; font: 600 10px/1.2 var(--f-mono); background: var(--wash); color: var(--muted); }
   .if-flag.staple { background: color-mix(in srgb, var(--h) 16%, transparent); color: var(--ink); }
   .if-flag.due { background: color-mix(in srgb, var(--amph) 20%, transparent); color: var(--ink); }
-  .if-meter { display: inline-block; width: 64px; height: 7px; border-radius: 999px; vertical-align: middle; margin-right: 8px;
-    background: linear-gradient(90deg, var(--h) calc(var(--v) * 100%), var(--wash) 0); }
+  :global(.if-meter) { width: 64px; margin-right: 8px; }
 
   .if-mhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
   .if-read { margin: 0; font-size: 13.5px; color: var(--muted); min-height: 1.4em; }

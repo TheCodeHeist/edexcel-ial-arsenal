@@ -29,6 +29,8 @@
   import MathsTables from './MathsTables.svelte';
   import { Badge } from './badge';
   import { SearchField } from './input-group';
+  import { copyText } from './copy-button';
+  import { emptyClass } from './empty';
 
   type Tab = 'article' | 'const' | 'phys' | 'chem' | 'pt' | 'maths' | 'stats';
   // a page's article for this panel (see the note above), read once on mount
@@ -171,7 +173,7 @@
   const resize = sideResize(() => boxEl);
 
   function copyVal(sym: string, val: string, unit: string) {
-    navigator.clipboard?.writeText(`${val} ${unit}`).catch(() => {});
+    void copyText(`${val} ${unit}`);
     copied = sym;
     setTimeout(() => { if (copied === sym) copied = ''; }, 1100);
   }
@@ -283,7 +285,7 @@
                 </span>
               </button>
             {:else}
-              <p class="db-empty">No matching constants.</p>
+              <p class={emptyClass({ variant: 'line' })}>No matching constants.</p>
             {/each}
           </div>
         {:else if tab === 'phys'}
@@ -298,7 +300,7 @@
               {/each}
             </div>
           {:else}
-            <p class="db-empty">No matching physics equations.</p>
+            <p class={emptyClass({ variant: 'line' })}>No matching physics equations.</p>
           {/each}
         {:else if tab === 'chem'}
           <p class="db-note">
@@ -315,7 +317,7 @@
               {/each}
             </div>
           {:else}
-            <p class="db-empty">No matching chemistry data.</p>
+            <p class={emptyClass({ variant: 'line' })}>No matching chemistry data.</p>
           {/each}
         {:else if tab === 'maths'}
           <p class="db-note">
@@ -344,7 +346,7 @@
               {/each}
             </div>
           {:else}
-            <p class="db-empty">No matching formulae.</p>
+            <p class={emptyClass({ variant: 'line' })}>No matching formulae.</p>
           {/each}
         {:else if tab === 'stats'}
           <MathsTables />
@@ -358,7 +360,7 @@
                 <span class="pt-ar">{el.ar}</span>
               </div>
             {:else}
-              <p class="db-empty">No matching elements.</p>
+              <p class={emptyClass({ variant: 'line' })}>No matching elements.</p>
             {/each}
           </div>
         {/if}

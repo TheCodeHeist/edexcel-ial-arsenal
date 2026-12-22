@@ -7,6 +7,7 @@ import Insights from '../../../../components/papers/Insights.svelte';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { insightUnits } from '../../../../lib/papers/insightsData';
 import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -32,7 +33,7 @@ const papers = units.reduce((n, u) => n + u.papers, 0);
       <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
     </div>
     {units.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state rise' })}>
+      <div class={emptyClass({ class: 'rise' })}>
         <h3>No {s.name} papers yet</h3>
         <p>Insights come once {s.name} papers are split into questions and checked.</p>
       </div>

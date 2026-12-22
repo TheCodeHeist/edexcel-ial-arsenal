@@ -11,6 +11,7 @@ import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubject
 import { bank } from '../../../../lib/papers/bankData';
 import { KINDS } from '../../../../lib/papers/mock';
 import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -61,7 +62,7 @@ const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: ki
       <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button></div>
     </div>
     {b.questions.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state rise' })}>
+      <div class={emptyClass({ class: 'rise' })}>
         <h3>No {s.name} questions yet</h3>
         <p>The bank fills as {s.name} papers are split into questions and checked.</p>
       </div>

@@ -17,6 +17,8 @@
   import TutorSetup from './TutorSetup.svelte';
   import { getVoiceMode, setVoiceMode, onDevice, deviceModelCached, WHISPER_MB, type VoiceMode } from '../../lib/kernel/voice';
   import { Card } from '../ui/card';
+  import { collapsibleClass } from '../ui/collapsible';
+  import { alertClass } from '../ui/alert';
 
   let s = $state<AISettings>(getAI());
   let puterBusy = $state(false);
@@ -159,7 +161,7 @@
         <p>Sign in once with a free Puter account (Google or email). No keys, nothing to copy.</p>
         <Button variant="primary" disabled={puterBusy} onclick={signIn}>{puterBusy ? 'Opening…' : 'Sign in with Puter'}</Button>
       {/if}
-      {#if puterMsg}<p class="kx-msg bad" role="alert">{puterMsg}</p>{/if}
+      {#if puterMsg}<p class={alertClass({ tone: 'bad', variant: 'inline' })} role="alert">{puterMsg}</p>{/if}
     </Card>
   {:else if s.provider === 'other'}
     <Card as="section" variant="inset" class="kx-card">
@@ -250,7 +252,7 @@
       {:else}
         <Button disabled={dl >= 0} onclick={download}>{dl >= 0 ? `Downloading… ${Math.round(dl * 100)}%` : `Download now (about ${WHISPER_MB} MB)`}</Button>
       {/if}
-      {#if dlMsg}<p class="kx-msg bad" role="alert">{dlMsg}</p>{/if}
+      {#if dlMsg}<p class={alertClass({ tone: 'bad', variant: 'inline' })} role="alert">{dlMsg}</p>{/if}
     {/if}
   </section>
 
@@ -264,7 +266,7 @@
       <li><b>Labs</b> copy what the lab shows right now, as text.</li>
       <li><b>A whole paper, a topic or a question bank search</b> goes as a study pack: press <b>Use in your own AI</b> on its page.</li>
     </ul>
-    <details class="own-set"><summary>Set up your AI as a tutor</summary><TutorSetup /></details>
+    <details class={collapsibleClass({ class: 'own-set' })}><summary>Set up your AI as a tutor</summary><TutorSetup /></details>
   </section>
 
   <section>

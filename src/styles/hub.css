@@ -47,9 +47,6 @@ body{line-height:1.55}
 /* finder */
 .finder{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .finder .ui-search{flex:1 1 220px;max-width:340px}
-.empty-state{padding:28px;text-align:center;color:var(--muted)}
-.empty-state h3{color:var(--ink);margin-bottom:6px}
-.empty-state p{margin:0 auto;max-width:48ch}
 
 /* unit map */
 .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:12px}

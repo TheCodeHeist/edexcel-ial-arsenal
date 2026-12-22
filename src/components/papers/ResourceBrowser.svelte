@@ -71,6 +71,8 @@
   import ResourceCard from './ResourceCard.svelte';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { cardClass } from '../ui/card';
+  import { collapsibleClass } from '../ui/collapsible';
+  import { emptyClass } from '../ui/empty';
 
   let {
     subject,
@@ -588,7 +590,7 @@
   {/if}
 
   {#if searchResults.matchedResources.length === 0 && searchResults.gapUnits.length === 0}
-    <div class={cardClass({ class: 'empty-state' })}>
+    <div class={emptyClass()}>
       <h2>Nothing matches “{query}”</h2>
       <p>Try another keyword, spec code or creator name, or clear the search to browse by unit.</p>
     </div>
@@ -609,7 +611,7 @@
     </div>
 
     {#if picked.count === 0}
-      <div class={cardClass({ class: 'empty-state res-empty-unit' })}>
+      <div class={emptyClass({ class: 'res-empty-unit' })}>
         <h3>No resources for {picked.code} yet</h3>
         <p>
           Videos, lectures and notes come from students and are checked against the specification before they appear.
@@ -642,7 +644,7 @@
         </div>
       {/if}
     {:else if unitView.activeCount === 0}
-      <div class={cardClass({ class: 'empty-state res-empty-unit' })}>
+      <div class={emptyClass({ class: 'res-empty-unit' })}>
         <h3>No {typeCounts.find((t) => t.type === kindFilter)?.label.toLowerCase() ?? 'matching'} resources in {picked.code}</h3>
         <p>{picked.code} has resources of other types.</p>
         <div class="res-empty-acts">
@@ -749,7 +751,7 @@
                         {/each}
                       </div>
                     {:else}
-                      <details class="res-pts-drawer">
+                      <details class={collapsibleClass({ variant: 'box', class: 'res-pts-drawer' })}>
                         <summary>
                           <span>Practise any of these {b.points.length} spec points</span>
                           {#if b.totalParts > 0}<span class="tp-n">{b.totalParts} {b.totalParts === 1 ? 'part' : 'parts'}</span>{/if}
@@ -770,7 +772,7 @@
       </div>
 
       {#if unitView.gapCount > 0}
-        <details class="res-gaps-box" bind:open={gapsOpen}>
+        <details class={collapsibleClass({ variant: 'box', class: 'res-gaps-box' })} bind:open={gapsOpen}>
           <summary>
             <span class="res-gaps-title">Spec points without a resource yet</span>
             <span class="tp-n">{unitView.gapCount}</span>

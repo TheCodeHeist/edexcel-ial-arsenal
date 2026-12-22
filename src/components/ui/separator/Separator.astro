@@ -1,0 +1,7 @@
+---
+/* Separator for Astro pages (design-system/ui/separator.md). */
+interface Props { orientation?: 'horizontal' | 'vertical'; decorative?: boolean; class?: string }
+const { orientation = 'horizontal', decorative = true, class: cls } = Astro.props;
+---
+<div class={['ui-separator', orientation, cls].filter(Boolean).join(' ')} role={decorative ? 'none' : 'separator'}
+  aria-orientation={decorative ? undefined : orientation}></div>

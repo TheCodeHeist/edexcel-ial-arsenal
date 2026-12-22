@@ -33,6 +33,7 @@ import Topics from '../../../../components/blocks/question-card/Topics.astro';
 import MarkScheme from '../../../../components/blocks/question-card/MarkScheme.astro';
 import { partAlt } from '../../../../components/blocks/question-card/crop';
 import { cardClass } from '../../../../components/ui/card/variants';
+import Alert from '../../../../components/ui/alert/Alert.astro';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.flatMap((s) => {
@@ -166,7 +167,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
               <QuestionHead title={`${x.paper.unit} ${seriesName(x.paper, true)} · ${x.part.label}`} href={`/next/${s.id}/papers/${paperSlug(x.paper)}/#q${x.question.number}`} marks={x.part.marks} sizer>
                 <span class="kx-ask-pair"><Button class="kx-ask" data-kernel={partContext(x.paper, x.question, x.part, s.id, unitTitle)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</Button><AskElsewhere /></span>
               </QuestionHead>
-              {questionNote(x.paper, x.question) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(x.paper, x.question)}</span></p>}
+              {questionNote(x.paper, x.question) && <Alert class="paper-note" title="Note">{questionNote(x.paper, x.question)}</Alert>}
               {articleData && (
                 <>
                   <div class="pq-article">

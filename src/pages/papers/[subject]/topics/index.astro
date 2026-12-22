@@ -6,6 +6,7 @@ import '../../../../styles/papers.css';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList, partsByTopic } from '../../../../lib/papers/registry';
 import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -52,7 +53,7 @@ const share = uniq.size ? Math.min(99, Math.round((100 * checked) / uniq.size)) 
     </p>
 
     {!list ? (
-      <div class={cardClass({ class: 'empty-state rise' })}>
+      <div class={emptyClass({ class: 'rise' })}>
         <h3>No {s.name} topics yet</h3>
         <p>{s.name} questions will be sorted by topic once its papers are in.</p>
       </div>

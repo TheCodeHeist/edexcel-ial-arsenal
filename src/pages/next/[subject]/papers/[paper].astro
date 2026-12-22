@@ -30,6 +30,7 @@ import PaperQuestions from '../../../../components/papers/PaperQuestions.astro';
 import OwnAI from '../../../../components/kernel/OwnAI.svelte';
 import { textPageOf } from '../../../../lib/papers/textUnits';
 import { scriptHash } from '../../../../lib/cspInline';
+import Alert from '../../../../components/ui/alert/Alert.astro';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
@@ -109,10 +110,10 @@ const browse = s.units.map((u) => {
     </div>
 
     {!ms && (
-      <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>No mark scheme yet</b> {NO_MS_YET} Until
-        then these questions stay out of mock papers; Kernel can still help you work through them.</span></p>
+      <Alert class="paper-note" title="No mark scheme yet">{NO_MS_YET} Until
+        then these questions stay out of mock papers; Kernel can still help you work through them.</Alert>
     )}
-    {notes.paper && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {notes.paper}</span></p>}
+    {notes.paper && <Alert class="paper-note" title="Note">{notes.paper}</Alert>}
     {p.questions.length === 0 && (
       <p class="pending-note">This paper hasn't been cut into questions yet; the original question paper above has all of it.</p>
     )}

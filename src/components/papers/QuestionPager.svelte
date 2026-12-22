@@ -5,6 +5,7 @@
      top bar, naming the open question and opening the tree where it was last used (explorerDock.ts). */
   import { qnav, step, shown } from '../../lib/papers/paperNav.svelte';
   import { toggleExplorer } from '../../lib/papers/explorerDock';
+  import { PaginationSteps } from '../ui/pagination';
 
   let { place, marks, labels }: { place: 'top' | 'bottom'; marks: Record<number, number>; labels?: Record<number, string> } = $props();
 
@@ -31,12 +32,6 @@
     <button type="button" class="pq-nb" disabled={next === undefined} aria-label="Next question" onclick={() => step(1)}>{@render arrow(1)}</button>
   </div>
 {:else}
-  <nav class="pq-pager" aria-label="Questions">
-    {#if prev !== undefined}
-      <button type="button" class="pq-pg prev" onclick={() => step(-1)}>{@render arrow(-1)}<span><small>Previous</small>{name(prev)}</span></button>
-    {:else}<span></span>{/if}
-    {#if next !== undefined}
-      <button type="button" class="pq-pg next" onclick={() => step(1)}><span><small>Next</small>{name(next)}</span>{@render arrow(1)}</button>
-    {/if}
-  </nav>
+  <PaginationSteps label="Questions" prev={prev !== undefined ? name(prev) : undefined} next={next !== undefined ? name(next) : undefined}
+    onprev={() => step(-1)} onnext={() => step(1)} />
 {/if}

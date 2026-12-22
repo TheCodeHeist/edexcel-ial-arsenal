@@ -13,6 +13,8 @@ import { SITE, resourceUrl, suggestUrl } from '../../../../lib/contribute';
 import ResourceList from '../../../../components/papers/ResourceList.astro';
 import Badge from '../../../../components/ui/badge/Badge.astro';
 import { cardClass } from '../../../../components/ui/card/variants';
+import { collapsibleClass } from '../../../../components/ui/collapsible/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -65,7 +67,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
     </p>
 
     {!list ? (
-      <div class={cardClass({ class: 'empty-state rise' })}>
+      <div class={emptyClass({ class: 'rise' })}>
         <h3>No {s.name} topics yet</h3>
         <p>Resources are sorted by spec point, so they come once {s.name}'s topic list is in.</p>
       </div>
@@ -107,7 +109,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
                 </div>
               ))}
               {u.gaps.length > 0 && (
-                <details class="res-gaps">
+                <details class={collapsibleClass({ class: 'res-gaps' })}>
                   <summary>{u.count ? `Spec points with nothing yet (${u.gaps.length})` : `All ${u.gaps.length} spec points`}</summary>
                   <ul>
                     {u.gaps.map((p) => (

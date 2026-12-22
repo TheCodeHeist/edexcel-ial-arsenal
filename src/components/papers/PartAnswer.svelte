@@ -29,6 +29,7 @@
   import { explainUrl, isPaperId } from '../../lib/contribute';
   import { Badge } from '../ui/badge';
   import * as RadioGroup from '../ui/radio-group';
+  import { alertClass } from '../ui/alert';
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
      it belongs to, for marking a question's parts together. `topics` are the part's spec points with their pages,
@@ -429,7 +430,7 @@
           {/if}
           <input bind:this={picker} type="file" accept="image/*" multiple hidden onchange={(e) => addPhotos(e.currentTarget.files ?? [])} />
         </div>
-        {#if photoErr}<p class="pa-err" role="alert">{photoErr}</p>{/if}
+        {#if photoErr}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'pa-err' })} role="alert">{photoErr}</p>{/if}
       {/if}
       {#if otherToo}
         <p class="pa-hint">You also have {mode === 'type' ? 'handwritten working' : 'a typed answer'} for this part; Kernel marks both.</p>
@@ -457,7 +458,7 @@
       {/if}
       <p class="sr-only" aria-live="polite">{announce}</p>
       {#if err}
-        <p class="pa-err" role="alert">{err}
+        <p class={alertClass({ tone: 'bad', variant: 'inline', class: 'pa-err' })} role="alert">{err}
           {#if /sign in|key|allowance|Puter|Gemini/i.test(err)}<button type="button" class="linkish" onclick={settings}>Kernel settings</button>{/if}</p>
       {/if}
 
@@ -585,7 +586,7 @@
   .pa-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   :global(.btn.pa-discuss) { margin-left: auto; }
   :global(.btn) svg { width: 16px; height: 16px; }
-  .pa-err { margin: 0; font-size: 13px; color: var(--bad); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+  .pa-err { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
 
   .pa-self { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
   .pa-cap { margin: 0; font: 600 12px/1.3 var(--f-mono); color: var(--muted); }
