@@ -9,6 +9,7 @@ import MockPaper from '../../../../components/papers/MockPaper.svelte';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList } from '../../../../lib/papers/registry';
 import { pool } from '../../../../lib/papers/mockPool';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -48,14 +49,14 @@ const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x
       <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
     </div>
     {units.length === 0 ? (
-      <div class="panel empty-state rise">
+      <div class={cardClass({ class: 'empty-state rise' })}>
         <h3>No {s.name} mocks yet</h3>
         <p>Mocks can be made once {s.name} papers have been split into questions and checked.</p>
       </div>
     ) : (
       <MockPaper client:load subject={s.id} subjectName={s.name} units={units} />
     )}
-    <p class="credit-note panel mock-credit">
+    <p class={cardClass({ class: 'credit-note mock-credit' })}>
       The questions and mark schemes are © Pearson Education Ltd, shared for free by{' '}
       <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
       <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Each question's paper is named

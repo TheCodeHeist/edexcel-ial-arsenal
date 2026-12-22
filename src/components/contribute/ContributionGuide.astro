@@ -4,6 +4,7 @@ import ContributionIcon from './ContributionIcon.astro';
 import { REPO, CONTRIBUTIONS, suggestUrl, type ContributionKind } from '../../lib/contribute';
 import { GATEWAY } from '../../lib/gatewayConfig.mjs';
 import type { contributionGuideData } from '../../lib/contributionGuide';
+import { cardClass } from '../ui/card/variants';
 
 interface Props {
   people: ReturnType<typeof contributionGuideData>['people'];
@@ -35,14 +36,14 @@ const WHERE: Record<ContributionKind, [string, string?]> = {
     <SectionHeading class="contrib-section-title">What would you like to do?</SectionHeading>
     <div class="contrib-grid">
       {CONTRIBUTIONS.map(({ kind, label, hint }) => (
-        <a class="contrib-card" href={suggestUrl(kind)} target="_blank" rel="noopener">
+        <a class={cardClass({ variant: 'inset', link: true, class: 'contrib-card' })} href={suggestUrl(kind)} target="_blank" rel="noopener">
           <ContributionIcon kind={kind} />
           <b>{label}</b>
           <span>{hint}{MORE[kind] && ` ${MORE[kind]}`}</span>
           <small>{WHERE[kind][0]}{WHERE[kind][1] && <em>{WHERE[kind][1]}</em>}</small>
         </a>
       ))}
-      <a class="contrib-card contrib-track" href={REPO + '/issues?q=is%3Aissue+label%3Acontribution%2Cfeedback'} target="_blank" rel="noopener noreferrer">
+      <a class={cardClass({ variant: 'inset', link: true, class: 'contrib-card contrib-track' })} href={REPO + '/issues?q=is%3Aissue+label%3Acontribution%2Cfeedback'} target="_blank" rel="noopener noreferrer">
         <ContributionIcon kind="track" />
         <b>Track contributions</b>
         <span>See public suggestions, follow their review status and find out what's been accepted.</span>
@@ -146,21 +147,13 @@ const WHERE: Record<ContributionKind, [string, string?]> = {
   .contrib-flat > .pp-back { margin-bottom: 18px; }
   .contrib-flat > p:not(.eyebrow) { max-width: 76ch; }
   .contrib-flat .contrib-section-title { font-size: clamp(20px, 2.3vw, 28px); margin: 28px 0 12px; }
-  .contrib-flat .contrib-card { background: var(--card); border-color: var(--hair); }
-  .contrib-flat .contrib-card:hover { background: var(--card-hover); border-color: var(--accent); }
   .contrib-flat .contrib-track { background: color-mix(in srgb, var(--accent) 4%, var(--card)); }
   .contrib-flat .contrib-detail { background: var(--card); }
   @media (max-width: 640px) { .contrib-flat { padding-top: 20px; } }
   :global(:root:not([data-spacing="relaxed"])) .contrib:not(.contrib-flat) { max-width: none; }
   .contrib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(230px, calc((100% - 20px) / 3))), 1fr)); gap: 10px; margin: 10px 0; }
-  .contrib-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--rim); border-radius: 12px;
-    color: inherit; text-decoration: none; transition: border-color .15s, background-color .15s; }
-  .contrib-card:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 5%, transparent); }
-  .contrib-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .contrib-card :global(.contrib-card-icon) { color: var(--accent); flex: none; margin-bottom: 3px; }
   .contrib-track { background-color: color-mix(in srgb, var(--accent) 4%, transparent); }
-  :global(:root[data-motion="reduced"]) .contrib-card { transition: none; }
-  @media (prefers-reduced-motion: reduce) { .contrib-card { transition: none; } }
   .contrib-card b { font-size: 15px; overflow-wrap: anywhere; }
   .contrib-card span { font-size: 14px; }
   .contrib-card small { margin-top: auto; font-size: 12px; color: var(--muted); }

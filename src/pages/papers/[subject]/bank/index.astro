@@ -10,6 +10,7 @@ import QuestionBank from '../../../../components/papers/QuestionBank.svelte';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { bank } from '../../../../lib/papers/bankData';
 import { KINDS } from '../../../../lib/papers/mock';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -60,7 +61,7 @@ const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: ki
       <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button></div>
     </div>
     {b.questions.length === 0 ? (
-      <div class="panel empty-state rise">
+      <div class={cardClass({ class: 'empty-state rise' })}>
         <h3>No {s.name} questions yet</h3>
         <p>The bank fills as {s.name} papers are split into questions and checked.</p>
       </div>
@@ -68,7 +69,7 @@ const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: ki
       <QuestionBank client:load subject={s.id} subjectName={s.name} units={units} years={years}
         kinds={kindChoices} topicUnits={topicUnits} total={b.questions.length} />
     )}
-    <p class="credit-note panel mock-credit">
+    <p class={cardClass({ class: 'credit-note mock-credit' })}>
       The questions and mark schemes are © Pearson Education Ltd, shared for free by{' '}
       <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
       <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Every question is shown with the

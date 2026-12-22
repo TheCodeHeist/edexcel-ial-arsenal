@@ -12,6 +12,7 @@ import { subjectById } from '../../../data/subjects';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
 import { toolsFor } from '../../../data/tools';
 import { papersFor, papersForUnit } from '../../../lib/papers/registry';
+import { cardClass } from '../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -91,7 +92,7 @@ const study = [
           </Tag>
         ); })}
       </div>
-      <div class="panel empty-state s-wanted">
+      <div class={cardClass({ class: 'empty-state s-wanted' })}>
         <h3>No {s.name} tools yet</h3>
         <p>Tools need someone who took {s.name} to check them. If that's you, help build them in the open-source project.</p>
         <Button href={`${REPO}/issues/18`}>Help build them <span aria-hidden="true">↗</span></Button>

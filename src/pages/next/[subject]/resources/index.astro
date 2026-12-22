@@ -25,6 +25,8 @@ import {
 } from '../../../../lib/papers/registry';
 import { SITE, resourceUrl, recallUrl, suggestUrl } from '../../../../lib/contribute';
 import Badge from '../../../../components/ui/badge/Badge.astro';
+import Card from '../../../../components/ui/card/Card.astro';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -132,7 +134,7 @@ const noscriptOtherUnits = units
 
   <section class="sec" aria-label="Resources by unit">
     {units.length === 0 ? (
-      <div class="panel empty-state">
+      <div class={cardClass({ class: 'empty-state' })}>
         <h2>No {s.name} topics yet</h2>
         <p>Resources are sorted by specification point, so they appear once {s.name}’s topic list is in.</p>
       </div>
@@ -160,7 +162,7 @@ const noscriptOtherUnits = units
                   {items.length > 0 ? (
                     <ul class="res-cards">
                       {items.map((r) => (
-                        <li class="res-card">
+                        <Card as="li" variant="inset" class="res-card">
                           <div class="res-card-meta">
                             <span class="res-kind">{r.typeLabel}</span>
                             {r.time && <Badge>from {r.time}</Badge>}
@@ -171,7 +173,7 @@ const noscriptOtherUnits = units
                           </a>
                           <p class="res-why">{r.why}</p>
                           <p class="res-by"><a class="res-recall-add" href={r.recallAddUrl} target="_blank" rel="noopener">Add questions to check yourself</a></p>
-                        </li>
+                        </Card>
                       ))}
                     </ul>
                   ) : (

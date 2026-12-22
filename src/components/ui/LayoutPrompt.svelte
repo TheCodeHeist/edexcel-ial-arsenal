@@ -11,6 +11,7 @@
   import * as Dialog from './dialog';
   import { getSavedLayout, getLayout, setLayout, type LayoutChoice } from '../../lib/layoutChoice';
   import { Badge } from './badge';
+  import { cardClass } from './card';
 
   let open = $state(false);
   let onFlatPage = $state(false);
@@ -77,7 +78,7 @@
         </Dialog.Description>
 
         <div class="lp-grid" role="group" aria-label="Choose a site layout">
-          <button type="button" class="lp-card recommended" onclick={() => choose('next')}>
+          <button type="button" class={cardClass({ variant: 'inset', link: true, class: 'lp-card recommended' })} onclick={() => choose('next')}>
             <div class="lp-thumb flat-thumb" aria-hidden="true">
               <svg viewBox="0 0 220 120" fill="none">
                 <rect x="4" y="4" width="212" height="112" rx="12" class="lt-frame" />
@@ -105,7 +106,7 @@
             <span class="lp-card-desc">Flat, distraction-free canvas · side question explorer · instant topic &amp; resource search.</span>
           </button>
 
-          <button type="button" class="lp-card" onclick={() => choose('classic')}>
+          <button type="button" class={cardClass({ variant: 'inset', link: true, class: 'lp-card' })} onclick={() => choose('classic')}>
             <div class="lp-thumb classic-thumb" aria-hidden="true">
               <svg viewBox="0 0 220 120" fill="none">
                 <rect x="4" y="4" width="212" height="112" rx="12" class="lt-classic-bg" />
@@ -150,15 +151,8 @@
   :global(.ui-dialog-body.lp-body) { padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
   :global(.ui-dialog-desc.lp-lede) { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
   .lp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .lp-card {
-    display: flex; flex-direction: column; align-items: stretch; gap: 9px; padding: 12px;
-    border-radius: var(--r-md); border: 1.5px solid var(--rim); background: var(--raised);
-    color: var(--ink); text-align: left; font: inherit; cursor: pointer;
-    transition: border-color .2s, background-color .2s, transform .22s var(--spring);
-  }
+  .lp-card { gap: 9px; }
   .lp-card.recommended { border-color: color-mix(in srgb, var(--accent) 55%, var(--rim)); }
-  .lp-card:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--raised)); transform: translateY(-2px); }
-  .lp-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .lp-thumb {
     width: 100%; aspect-ratio: 220 / 120; border-radius: calc(var(--r-md) - 2px); overflow: hidden;
     border: 1px solid var(--rim); background: var(--bg);
@@ -201,6 +195,4 @@
     .lp-actions { flex-direction: column-reverse; }
     .lp-actions :global(.btn) { width: 100%; justify-content: center; }
   }
-  :global(:root[data-motion="reduced"]) .lp-card { transition: none; }
-  :global(:root[data-motion="reduced"]) .lp-card:hover { transform: none; }
 </style>

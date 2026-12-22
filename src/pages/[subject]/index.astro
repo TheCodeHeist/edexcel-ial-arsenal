@@ -7,6 +7,7 @@ import { SUBJECTS, type Subject } from '../../data/subjects';
 import { toolsFor, toolsForUnit } from '../../data/tools';
 import { papersFor } from '../../lib/papers/registry';
 import Badge from '../../components/ui/badge/Badge.astro';
+import { cardClass } from '../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -37,7 +38,7 @@ const papers = papersFor(s.id).length;
         {tools.map((tool, i) => <div class="rise" style={`--i:${i}`}><ToolCard tool={tool} i={i} /></div>)}
       </div>
     ) : (
-      <div class="panel empty-state rise">
+      <div class={cardClass({ class: 'empty-state rise' })}>
         <h3>Nothing here yet</h3>
         <p>{s.name} tools are being built. The unit map below shows what the site will cover.</p>
       </div>
@@ -50,7 +51,7 @@ const papers = papersFor(s.id).length;
     </div>
     <div class="units">
       {s.units.map((u, i) => { const ts = toolsForUnit(u.code); return (
-        <article class="unit glass rise" style={`--i:${i + 2}`}>
+        <article class={cardClass({ class: 'unit rise' })} style={`--i:${i + 2}`}>
           <span class={`n${u.badge.length > 1 ? ' wide' : ''}`}>{u.badge}</span>
           <span class="code">{u.code}{u.practical && <em>Practical</em>}</span>
           <h3>{u.title}</h3>

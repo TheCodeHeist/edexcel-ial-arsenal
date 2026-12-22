@@ -1,0 +1,19 @@
+---
+/* Card for Astro pages (design-system/ui/card.md): the same card as Card.svelte, from the same classes
+   (variants.ts). With `href` the card is a link; otherwise `as` picks the element. Other attributes pass through. */
+import type { HTMLAttributes } from 'astro/types';
+import { cardClass, type CardVariant } from './variants';
+
+type Props = Omit<HTMLAttributes<'a'>, 'class'> & {
+  variant?: CardVariant;
+  as?: 'div' | 'li' | 'section' | 'article' | 'aside' | 'header';
+  class?: string;
+  href?: string;
+};
+
+const { variant = 'surface', as: Tag = 'div', class: cls, href, ...rest } = Astro.props;
+const classes = cardClass({ variant, link: href !== undefined, class: cls });
+---
+{href !== undefined
+  ? <a href={href} class={classes} {...rest}><slot /></a>
+  : <Tag class={classes} {...rest}><slot /></Tag>}

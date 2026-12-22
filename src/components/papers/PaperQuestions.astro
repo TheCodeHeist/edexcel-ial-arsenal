@@ -16,6 +16,7 @@ import { kindsOf } from '../../lib/papers/paperView';
 import PartAnswer from './PartAnswer.svelte';
 import ArticlePanel from './ArticlePanel.svelte';
 import Badge from '../ui/badge/Badge.astro';
+import { cardClass } from '../ui/card/variants';
 
 interface Props {
   p: Paper; s: PaperSubject; unit?: PaperUnit; papersBase: string;
@@ -80,7 +81,7 @@ const peekData = (pk: Peek | undefined, how: 'same' | 'alike' | 'part') => pk &&
 
   <ol class="questions">
     {p.questions.map((q) => (
-      <li class="qcard panel" id={`q${q.number}`} data-resume-anchor={q.number} data-kinds={kindsOf(q).join(' ')}>
+      <li class={cardClass({ class: 'qcard' })} id={`q${q.number}`} data-resume-anchor={q.number} data-kinds={kindsOf(q).join(' ')}>
         <div class="qhead">
           <h3><a href={`#q${q.number}`}>Question {q.number}</a></h3>
           <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>

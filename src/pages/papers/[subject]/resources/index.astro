@@ -12,6 +12,7 @@ import { topicList, partsByTopic, resourcesFor } from '../../../../lib/papers/re
 import { SITE, resourceUrl, suggestUrl } from '../../../../lib/contribute';
 import ResourceList from '../../../../components/papers/ResourceList.astro';
 import Badge from '../../../../components/ui/badge/Badge.astro';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -56,7 +57,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
       <div class="ctas"><Button variant="primary" href={resourceUrl(s.id, '')} target="_blank" rel="noopener"><Fragment set:html={`${plus}Share a video or notes`} /></Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href="/contribute/">How suggesting works</Button></div>
     </div>
 
-    <p class="credit-note panel">
+    <p class={cardClass({ class: 'credit-note' })}>
       Every link goes to the original, on its maker's own site or channel. The site doesn't host or copy any of it, and
       each one is credited to the person who made it. Suggestions are checked for accuracy and for the right spec
       point before they appear. A link gone dead or pointing at the wrong thing?{' '}
@@ -64,7 +65,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
     </p>
 
     {!list ? (
-      <div class="panel empty-state rise">
+      <div class={cardClass({ class: 'empty-state rise' })}>
         <h3>No {s.name} topics yet</h3>
         <p>Resources are sorted by spec point, so they come once {s.name}'s topic list is in.</p>
       </div>
@@ -77,7 +78,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
         )}
         <div class="topic-units res-units">
           {units.map((u, i) => (
-            <article class={`glass topic-unit res-unit rise${u.count ? ' full' : ''}`} id={u.code} style={`--i:${i}`}>
+            <article class={cardClass({ class: `topic-unit res-unit rise${u.count ? ' full' : ''}` })} id={u.code} style={`--i:${i}`}>
               <header>
                 <span class="code">{u.code}</span>
                 <h3>{u.title}</h3>

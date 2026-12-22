@@ -17,6 +17,7 @@
   import { topicStats, seriesOf, seriesLabel, type TopicStats, type UnitInsights, type InsightCluster } from '../../lib/papers/insights';
   import type { PartKind } from '../../lib/papers/types';
   import { Badge } from '../ui/badge';
+  import { cardClass } from '../ui/card';
 
   interface Unit { code: string; badge: string; title: string; papers: number }
   let { subject, units }: { subject: string; units: Unit[] } = $props();
@@ -303,9 +304,9 @@
   </div>
 
   {#if loading}
-    <div class="panel empty-state"><p>Reading {unit}'s papers…</p></div>
+    <div class={cardClass({ class: 'empty-state' })}><p>Reading {unit}'s papers…</p></div>
   {:else if failed}
-    <div class="panel empty-state"><h3>Couldn't load {unit}</h3><p>Check your connection and pick the unit again.</p></div>
+    <div class={cardClass({ class: 'empty-state' })}><h3>Couldn't load {unit}</h3><p>Check your connection and pick the unit again.</p></div>
   {:else if data}
     <div class="u-detail">
       <div>
@@ -327,7 +328,7 @@
 
     {#if lens === 'overview'}
       <div class="if-cards">
-        <section class="panel if-card" aria-labelledby="if-staples">
+        <section class={cardClass({ class: 'if-card' })} aria-labelledby="if-staples">
           <header class="if-ch">
             <div><h3 id="if-staples">Expect these</h3><p>Set in at least 3 of every 4 series</p></div>
             <span class="if-n">{counts.staple}</span>
@@ -351,7 +352,7 @@
           {/if}
         </section>
 
-        <section class="panel if-card" aria-labelledby="if-due">
+        <section class={cardClass({ class: 'if-card' })} aria-labelledby="if-due">
           <header class="if-ch">
             <div><h3 id="if-due">Not seen lately</h3><p>Overdue relative to usual gap</p></div>
             <span class="if-n">{counts.due}</span>
@@ -375,7 +376,7 @@
           {/if}
         </section>
 
-        <section class="panel if-card" aria-labelledby="if-rep">
+        <section class={cardClass({ class: 'if-card' })} aria-labelledby="if-rep">
           <header class="if-ch">
             <div><h3 id="if-rep">Most repeated</h3><p>Same idea asked across series</p></div>
             <span class="if-n">{repeatTotal}</span>
@@ -401,7 +402,7 @@
       </div>
 
       {#snippet makeupCard(title: string, rows: MakeupRow[])}
-        <section class="panel if-mk">
+        <section class={cardClass({ class: 'if-mk' })}>
           <header class="if-ch"><h3>{title}</h3><span>avg share · marks/paper</span></header>
           <ul class="if-bars">
             {#each rows as r (r.name)}
@@ -437,7 +438,7 @@
       </div>
 
       {#if topicMode === 'list'}
-        <div class="if-scroll panel">
+        <div class={cardClass({ class: 'if-scroll' })}>
           <table class="ui-table if-table">
             <thead>
               <tr>
@@ -478,7 +479,7 @@
             {#each STEPS as [a, b], i}<span class="key"><i class="s{i + 1}"></i>{b === Infinity ? `${a}+` : `${a}–${b}`}</span>{/each}
           </div>
         </div>
-        <div class="if-scroll panel" role="presentation" onmouseleave={() => (hoverCell = null)}>
+        <div class={cardClass({ class: 'if-scroll' })} role="presentation" onmouseleave={() => (hoverCell = null)}>
           <table class="if-heat">
             <thead>
               <tr><th></th>{#each years as y}<th colspan={y.n} class="yr">{y.y}</th>{/each}</tr>
@@ -519,11 +520,11 @@
       </div>
 
       {#if !shownRepeats.length}
-        <div class="panel empty-state"><p>No repeated questions match.</p></div>
+        <div class={cardClass({ class: 'empty-state' })}><p>No repeated questions match.</p></div>
       {:else}
         <ul class="if-reps">
           {#each shownRepeats.slice(0, repLimit) as r (r.key)}
-            <li class="panel if-rep">
+            <li class={cardClass({ class: 'if-rep' })}>
               <div class="if-rh">
                 <Badge>{r.tag}</Badge>
                 {#if r.checked}<span class="if-ok" title="Checked by a person">✓ checked</span>{/if}
@@ -555,7 +556,7 @@
   .ins-flat { --h: var(--hue, var(--accent)); }
   .if-tabs { margin-bottom: 16px; }
   .if-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
-  .if-card { padding: 16px; border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 12px; }
+  .if-card { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
   .if-ch { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .if-ch h3 { margin: 0; font-size: 16px; line-height: 1.25; }
   .if-ch p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }

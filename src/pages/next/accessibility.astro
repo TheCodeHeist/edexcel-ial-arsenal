@@ -3,6 +3,7 @@
 import Button from '../../components/ui/button/Button.astro';
 import Shell from '../../layouts/Shell.astro';
 import { suggestUrl } from '../../lib/contribute';
+import { cardClass } from '../../components/ui/card/variants';
 ---
 <Shell
   prose
@@ -16,7 +17,7 @@ import { suggestUrl } from '../../lib/contribute';
   </section>
 
   <section class="sec">
-    <article class="panel prose flat-prose">
+    <article class={cardClass({ class: 'prose flat-prose' })}>
       <p>Edexcel IAL Arsenal is free study software built by students, for students. Everyone revising for International A Levels should be able to read the papers, run the labs and use the tools comfortably, whether you rely on high contrast, larger text, a dyslexia-friendly font, reduced motion, a keyboard or a screen reader.</p>
       <p><Button variant="primary" id="open-a11y-btn">Open Accessibility settings</Button></p>
 

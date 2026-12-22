@@ -16,6 +16,7 @@
   import AboutMe from './AboutMe.svelte';
   import TutorSetup from './TutorSetup.svelte';
   import { getVoiceMode, setVoiceMode, onDevice, deviceModelCached, WHISPER_MB, type VoiceMode } from '../../lib/kernel/voice';
+  import { Card } from '../ui/card';
 
   let s = $state<AISettings>(getAI());
   let puterBusy = $state(false);
@@ -150,7 +151,7 @@
   </section>
 
   {#if s.provider === 'puter'}
-    <section class="kx-card">
+    <Card as="section" variant="inset" class="kx-card">
       {#if signedIn}
         <p>Signed in to Puter{kernel.user ? ` as ${kernel.user}` : ''}. Your questions use your own free monthly Puter allowance.</p>
         <Button disabled={puterBusy} onclick={signOut}>Sign out</Button>
@@ -159,9 +160,9 @@
         <Button variant="primary" disabled={puterBusy} onclick={signIn}>{puterBusy ? 'Opening…' : 'Sign in with Puter'}</Button>
       {/if}
       {#if puterMsg}<p class="kx-msg bad" role="alert">{puterMsg}</p>{/if}
-    </section>
+    </Card>
   {:else if s.provider === 'other'}
-    <section class="kx-card">
+    <Card as="section" variant="inset" class="kx-card">
       <label class="kx-field">
         <span>Service</span>
         <NativeSelect value={svc.id} onchange={(e) => chooseService((e.target as HTMLSelectElement).value)}>
@@ -203,9 +204,9 @@
       {/if}
       {#if keyMsg}<p class="kx-msg" class:bad={!keyMsg.ok} role={keyMsg.ok ? 'status' : 'alert'}>{keyMsg.text}</p>{/if}
       <p class="kx-fine">{svc.id === 'custom' ? 'Kernel talks to that address straight from this browser.' : `Your key stays in this browser and is only ever sent to ${svc.name}.`} Free plans may use what you send to improve their models, so don't send anything private. How well Kernel works depends on the model: some free ones are weaker at exam maths and at using Kernel's tools.</p>
-    </section>
+    </Card>
   {:else}
-    <section class="kx-card">
+    <Card as="section" variant="inset" class="kx-card">
       {#if s.geminiKey}
         <p>Using your Gemini key <code>…{s.geminiKey.slice(-4)}</code>.</p>
         <label class="kx-field">
@@ -231,7 +232,7 @@
       {/if}
       {#if keyMsg}<p class="kx-msg" class:bad={!keyMsg.ok} role={keyMsg.ok ? 'status' : 'alert'}>{keyMsg.text}</p>{/if}
       <p class="kx-fine">Your key stays in this browser and is only ever sent to Google. On the free tier Google may use what you send to improve its products, and keeps a chat for a day when Kernel uses its tools, so don't send anything private.</p>
-    </section>
+    </Card>
   {/if}
 
   <AboutMe />

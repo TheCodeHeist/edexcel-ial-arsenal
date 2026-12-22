@@ -8,6 +8,7 @@ import '../../../../styles/papers.css';
 import InsightsFlat from '../../../../components/papers/InsightsFlat.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { insightUnits } from '../../../../lib/papers/insightsData';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -29,7 +30,7 @@ const units = insightUnits(s.id);
 
   <section class="sec" aria-label="Past-paper insights by unit">
     {units.length === 0 ? (
-      <div class="panel empty-state">
+      <div class={cardClass({ class: 'empty-state' })}>
         <h3>No {s.name} papers yet</h3>
         <p>Insights appear once {s.name} papers are split into questions and checked.</p>
       </div>

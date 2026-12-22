@@ -21,6 +21,7 @@
   import ExplorerHead from './ExplorerHead.svelte';
   import { store } from '../../lib/util';
   import { Badge } from '../ui/badge';
+  import { cardClass } from '../ui/card';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
@@ -396,7 +397,7 @@
     {#if saved}
       {@const s = saved}
       {@const togo = s.minutes * 60000 - s.elapsed}
-      <div class="panel mk-resume">
+      <div class={cardClass({ class: 'mk-resume' })}>
         <span>You have a <b>{s.unit}</b> mock on the go: <b>{clock(togo)}</b> {togo < 0 ? 'over time' : 'left'}.</span>
         <Button disabled={loading} onclick={() => openFrom(`?${s.query}`)}>Carry on</Button>
       </div>
@@ -429,7 +430,7 @@
       </div>
     </div>
 
-    <div class="panel mock-setup mk-flat">
+    <div class={cardClass({ class: 'mock-setup mk-flat' })}>
       <div class="mk-row">
         <fieldset>
           <legend>Length <small>in marks</small></legend>
@@ -500,7 +501,7 @@
       </div>
     </div>
   {:else}
-  <div class="panel mock-setup rise">
+  <div class={cardClass({ class: 'mock-setup rise' })}>
     <fieldset>
       <legend>Unit</legend>
       <div class="unit-picks">
@@ -628,7 +629,7 @@
   </aside>
   <div class="pq-ex-bg" data-ex-close aria-hidden="true"></div>
 
-  <div class="mock-bar panel mk-bar-flat" use:inMock>
+  <div class={cardClass({ class: 'mock-bar mk-bar-flat' })} use:inMock>
     <div class="mk-bar-main">
       <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta">{" · "}{total} marks</span></div>
       <div class="timer" class:over={left < 0} aria-live="off">
@@ -686,7 +687,7 @@
   <div class="pq-one ready">
     <ol class="questions mock-qs">
       {#each questions as q, i (q.paper + q.number)}
-        <li class="qcard panel" class:on={i === cur} id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
+        <li class={cardClass({ class: 'qcard' })} class:on={i === cur} id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
           <div class="qhead">
             <h3>Question {i + 1}</h3>
             <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
@@ -769,7 +770,7 @@
   {#if mockKey}<SolveBar paper={mockKey} place="bottom" />{/if}
 
   {#if phase === 'marking'}
-    <div class="mock-total panel" aria-live="polite">
+    <div class={cardClass({ class: 'mock-total' })} aria-live="polite">
       <b>{scored} / {total}</b>
       <span>{total ? Math.round((100 * scored) / total) : 0}%{marked < questions.length ? ` · ${questions.length - marked} question${questions.length - marked === 1 ? '' : 's'} not marked yet` : ''}</span>
       <span class="spacer"></span>
@@ -777,7 +778,7 @@
     </div>
   {/if}
 {:else}
-  <div class="mock-bar panel" class:tools-open={toolsOpen}>
+  <div class={cardClass({ class: 'mock-bar' })} class:tools-open={toolsOpen}>
     <div class="mock-bar-top">
       <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta">{" · "}{total} marks · {minutes} min</span></div>
       <div class="timer" class:over={left < 0} aria-live="off">
@@ -832,7 +833,7 @@
   {/if}
   <ol class="questions mock-qs">
     {#each questions as q, i (q.paper + q.number)}
-      <li class="qcard panel" id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
+      <li class={cardClass({ class: 'qcard' })} id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
         <div class="qhead"><h3>Question {i + 1}</h3><span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span></div>
         {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
         {#if q.article}
@@ -868,7 +869,7 @@
   {#if mockKey}<SolveBar paper={mockKey} place="bottom" />{/if}
 
   {#if phase === 'paper'}
-    <div class="mock-end panel">
+    <div class={cardClass({ class: 'mock-end' })}>
       <p>Finished, or out of time? Mark it against Pearson's mark schemes.</p>
       <Button variant="primary" size="lg" onclick={startMarking}>Mark my answers</Button>
     </div>
@@ -878,7 +879,7 @@
         <p>Each question's own mark scheme, and the paper it came from. Give yourself the marks you'd get{solve.on ? '; questions you answered above and had marked fill in by themselves' : ''}.</p></div></div>
       <ol class="questions">
         {#each questions as q, i (q.paper + q.number)}
-          <li class="qcard panel" id={`mm${i + 1}`}>
+          <li class={cardClass({ class: 'qcard' })} id={`mm${i + 1}`}>
             <div class="qhead">
               <h3>Question {i + 1}</h3>
               <a class="src" href={`${papersBase}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
@@ -908,7 +909,7 @@
           </li>
         {/each}
       </ol>
-      <div class="mock-total panel" aria-live="polite">
+      <div class={cardClass({ class: 'mock-total' })} aria-live="polite">
         <b>{scored} / {total}</b>
         <span>{total ? Math.round((100 * scored) / total) : 0}%{marked < questions.length ? ` · ${questions.length - marked} question${questions.length - marked === 1 ? '' : 's'} not marked yet` : ''}</span>
         <span class="spacer"></span>
