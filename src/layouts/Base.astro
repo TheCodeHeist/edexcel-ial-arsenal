@@ -125,6 +125,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <LayoutPrompt client:load />
   <script>
     import { initUpdates } from '../lib/update';
+    import { initTooltips } from '../components/ui/tooltip';
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
@@ -145,6 +146,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     });
     glint('.card,.subject,.panel');
     initUpdates();
+    initTooltips();
     initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
