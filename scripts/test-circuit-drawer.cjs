@@ -36,6 +36,8 @@ async function actionOn(l) { await l.tap({ timeout: 10000 }); }
             const content = group.locator('.group-pane:not([hidden])'), board = main.locator('svg.board'), label = main.locator('.stage-head .label-chip span');
             await rail.waitFor();
             assert.equal(await rail.locator('button').count(), 2);
+            const status = p.locator('.statusbar');
+            assert.equal(await status.count(), 0, 'New Beta phone Build does not render a duplicate status line');
             assert.equal(await p.locator('.app-deck-bar').count(), 0);
             assert.equal(await main.locator(':scope > .tray,:scope > .inspector').count(), 0);
             const boardNode = await board.elementHandle(), boardBox = await metric(board), dockBox = await metric(rail);
@@ -165,6 +167,20 @@ async function actionOn(l) { await l.tap({ timeout: 10000 }); }
             assert.deepEqual(await metric(board), boardBox, 'trusted notch swipe leaves stage geometry unchanged');
             console.log('PASS separate trusted notch swipe');
             await client.detach();
+            await notch.focus();
+            await p.keyboard.press('Escape');
+            await p.waitForFunction(() => !document.querySelector('.group-rail button[aria-expanded="true"]'));
+            for (const [name, hash] of [['Predict', 'predict'], ['I–V Lab', 'iv']]) {
+                await actionOn(p.getByRole('tab', { name, exact: true }));
+                await p.waitForURL('**/#' + hash);
+                assert.equal(await status.count(), 1, name + ' keeps the original status line');
+                assert.equal(await status.locator('.sb-l b').textContent(), name);
+                assert.equal(await group.count(), 0);
+            }
+            await actionOn(p.getByRole('tab', { name: 'Build', exact: true }));
+            await p.waitForURL('**/#build');
+            await rail.waitFor();
+            assert.equal(await status.count(), 0);
             console.log('PASS Escape cancels mouse drag and delayed release');
             console.log('PASS tap + inspect/scroll + snap memory + cancellation/invalid + native valid drop', w, h, { partsSmall, tall });
             await c.close();
@@ -172,6 +188,7 @@ async function actionOn(l) { await l.tap({ timeout: 10000 }); }
         for (const [layout, w, h, mobile] of [['classic', 390, 844, true], ['next', 1280, 900, false]]) {
             const { p, c } = await scope(b, layout, w, h, mobile);
             assert.equal(await p.locator('.ui-persistent-group').count(), 0);
+            assert.equal(await p.locator('.statusbar').count(), 1, 'legacy Build still renders the status line');
             assert.equal(await p.locator('main.build:visible > .tray').count(), 1);
             assert.equal(await p.locator('main.build:visible > .inspector').count(), 1);
             assert.equal(await p.locator('.app-deck-bar').count(), mobile ? 1 : 0);

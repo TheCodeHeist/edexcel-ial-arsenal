@@ -189,7 +189,6 @@
 
 /* The fixed New Beta rail overlays a live, unchanged Board viewport. The ordinary
    Classic tray/inspector and the other two modes retain their existing layout. */
-body[data-tool="circuit-builder"]:has(.layout.build[data-circuit-persistent]) .statusbar{display:none}
 .layout.build[data-circuit-persistent]{
   grid-template-columns:minmax(0,1fr);
   padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));

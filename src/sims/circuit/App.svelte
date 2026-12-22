@@ -3,8 +3,7 @@
      One switch (+ Unit 4) adds capacitors everywhere: the part, the clock, capacitor questions and the capacitor
      practical. Off, the tool sticks to Units 2 and 3. */
   import { onMount, tick } from 'svelte';
-  import { getLayout, onLayout } from '../../lib/layoutChoice';
-  import { watchSurface } from '../../lib/surface';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import { getMinFrameMs } from '../../lib/perf';
@@ -43,8 +42,8 @@
   const sol = $derived(timed ? (still ?? clock.sol ?? clock.still(board)) : solve(board));
 
   let mode = $state<Mode>('build');
-  let phone = $state(false), beta = $state(false);
-  const persistentBuild = $derived(phone && beta && mode === 'build');
+  let phoneNext = $state(false);
+  const persistentBuild = $derived(phoneNext && mode === 'build');
   let sub = $state<'iv' | 'emf' | 'cap'>('iv');
 
   // while time runs: one solve per animation frame (plus substeps) while Build is open and nothing holds it
@@ -105,9 +104,7 @@
   $effect(() => { const h = '#' + (mode === 'lab' ? (sub === 'cap' ? 'capacitor' : sub) : mode); if (location.hash !== h) history.replaceState(null, '', h); });
 
   onMount(() => {
-    beta = getLayout() === 'next';
-    const stopLayout = onLayout((layout) => { beta = layout === 'next'; });
-    const stopSurface = watchSurface(({ surface }) => { phone = surface === 'phone'; });
+    const stopPhone = watchNextPhone((active) => { phoneNext = active; });
     addEventListener('hashchange', fromHash);
     glint('.pbtn,.exbtn,.tp-row,.qpanel');
     // Kernel, the site's AI tutor, can build and change circuits on the Build board while this page is open
@@ -119,18 +116,18 @@
         view: () => ({ mode, sub }),
         go: (m, s) => { if (s) sub = s; setMode(m); },
       }));
-    return () => { stopLayout(); stopSurface(); unprovide(); removeEventListener('hashchange', fromHash); };
+    return () => { stopPhone(); unprovide(); removeEventListener('hashchange', fromHash); };
   });
 </script>
 
 <SimHeader title="Circuit Builder" eyebrow="Edexcel IAL Physics · {prefs.adv ? 'Units 2, 3, 4 & 6 · Circuits and capacitors' : 'Units 2 & 3 · Electric circuits'}"
   back={{ href: '/physics/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
-<StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
 {#if !persistentBuild}
-<div class="scope">
-  <span>Syllabus</span>
-  <Seg label="Syllabus" options={[['core', 'Units 2 & 3'], ['adv', '+ Unit 4: capacitors', '+ Capacitors']]} value={prefs.adv ? 'adv' : 'core'} onchange={(v) => (prefs.adv = v === 'adv')} />
-</div>
+  <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
+  <div class="scope">
+    <span>Syllabus</span>
+    <Seg label="Syllabus" options={[['core', 'Units 2 & 3'], ['adv', '+ Unit 4: capacitors', '+ Capacitors']]} value={prefs.adv ? 'adv' : 'core'} onchange={(v) => (prefs.adv = v === 'adv')} />
+  </div>
 {/if}
 
 <div bind:this={views.build}><Build persistentPanels={persistentBuild} {ed} {sol} {prefs} clock={timed ? clock : null} bind:holding error={tickError} bind:example={board.example} hidden={mode !== 'build'} /></div>
