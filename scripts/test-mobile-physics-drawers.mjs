@@ -44,6 +44,10 @@ try {
       assert.equal(await main.getAttribute('data-app-workspace-manual'), '');
       assert.equal(await page.locator('.app-deck-bar').count(), 0);
       await page.locator(lab.extra).waitFor();
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      // The accelerator's first live sample adds a time reading to the inline clock.
+      // Measure the drawer only after that independent stage layout update.
+      if (lab.mode === 'accel') await stage.locator('.clock .why').filter({ hasText: 'Real time since the start:' }).waitFor();
       await scene.evaluate(node => { window.__testedScene = node; });
       const before = await stage.boundingBox();
       const beforeScroll = await page.evaluate(() => scrollY);
