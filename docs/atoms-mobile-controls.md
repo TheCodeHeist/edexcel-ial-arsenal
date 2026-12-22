@@ -1,5 +1,7 @@
 # Atoms and Bonding mobile Controls regression
 
+All six modes use the shared `Drawer.SimControls` adapter; Atoms supplies a full accessible panel title and the short visible “Controls” label. Classic continues to render its original inline side panel.
+
 Run the checks with Chromium and Playwright against the real Atoms and Bonding Lab at `/chemistry/atoms-bonding-lab/` on `pnpm dev` or a built `dist/` served over HTTP:
 
 ```sh

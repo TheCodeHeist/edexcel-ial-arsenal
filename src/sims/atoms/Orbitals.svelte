@@ -12,7 +12,7 @@
 </script>
 
 <script lang="ts">
-  import ControlsDock from './ControlsDock.svelte';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Orbitals & Electron Configuration: 3D probability density clouds, Hund's rule boxes, Cr/Cu exceptions & ions (2.9–2.14). */
   import View3D from './View3D.svelte';
@@ -108,7 +108,7 @@
     <p class="note pad">{orbDef.note}</p>
   </section>
 
-  <ControlsDock scope="orbitals" title="Orbitals" phoneControls={phoneBeta} hidden={off}>
+  {#snippet controls()}
     <section class="panel" aria-label="Element and ion selector">
       <div class="ph"><h2>Element &amp; ion (Z = 1–36)</h2></div>
       <div class="ctls">
@@ -185,5 +185,14 @@
         </ul>
       </div>
     </section>
-  </ControlsDock>
+  {/snippet}
+  {#if phoneBeta}
+    {#if !off}
+      <SimControls scope="atoms:orbitals" title="Orbitals controls" launcherLabel="Controls">
+        <div class="side">{@render controls()}</div>
+      </SimControls>
+    {/if}
+  {:else}
+    <aside class="side">{@render controls()}</aside>
+  {/if}
 </main>

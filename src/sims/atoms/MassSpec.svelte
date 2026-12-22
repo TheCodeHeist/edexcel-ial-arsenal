@@ -13,7 +13,7 @@
 </script>
 
 <script lang="ts">
-  import ControlsDock from './ControlsDock.svelte';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Mass Spectrometer: 3D TOF drift tube & magnetic deflection, isotope peaks, Cl2/Br2 molecular ion peaks & Ar calculation (2.3–2.5). */
   import View3D from './View3D.svelte';
@@ -155,7 +155,7 @@
     </div>
   </section>
 
-  <ControlsDock scope="massspec" title="Mass spectrometer" phoneControls={phoneControls} hidden={off}>
+  {#snippet controls()}
     {#if prefs.custom}
       <section class="panel" aria-label="Custom isotopes">
         <div class="ph"><h2>Custom two-isotope mix</h2></div>
@@ -198,5 +198,14 @@
         </div>
       {/if}
     </section>
-  </ControlsDock>
+  {/snippet}
+  {#if phoneControls}
+    {#if !off}
+      <SimControls scope="atoms:massspec" title="Mass spectrometer controls" launcherLabel="Controls">
+        <div class="side">{@render controls()}</div>
+      </SimControls>
+    {/if}
+  {:else}
+    <aside class="side">{@render controls()}</aside>
+  {/if}
 </main>

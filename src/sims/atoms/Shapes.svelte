@@ -15,7 +15,7 @@
 </script>
 
 <script lang="ts">
-  import ControlsDock from './ControlsDock.svelte';
+  import { SimControls } from '../../components/ui/drawer';
   /* Shapes & Polarity: 3D VSEPR shapes, lone-pair repulsion, bond angles and electronegativity/polarity (3.13–3.18, 3.22–3.24). */
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -180,7 +180,7 @@
     {/if}
   </section>
 
-  <ControlsDock scope="shapes" title="Shapes and polarity" phoneControls={phoneBeta} hidden={off}>
+  {#snippet controls()}
     {#if prefs.mode === 'build'}
       <section class="panel" aria-label="Electron pair builder">
         <div class="ph"><h2>Electron pairs</h2></div>
@@ -220,5 +220,14 @@
         </ul>
       </div>
     </section>
-  </ControlsDock>
+  {/snippet}
+  {#if phoneBeta}
+    {#if !off}
+      <SimControls scope="atoms:shapes" title="Shapes and polarity controls" launcherLabel="Controls">
+        <div class="side">{@render controls()}</div>
+      </SimControls>
+    {/if}
+  {:else}
+    <aside class="side">{@render controls()}</aside>
+  {/if}
 </main>

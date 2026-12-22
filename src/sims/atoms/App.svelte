@@ -2,8 +2,9 @@
   /* Atoms & Bonding Lab: Edexcel IAL Chemistry Unit 1 (WCH11) + Intermolecular Forces (Topic 8).
      Tabs with hash routes: #shapes, #orbitals, #ie, #lattices, #imf, #massspec, #practice. */
   import { onMount, tick } from 'svelte';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
-  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import { getLayout } from '../../lib/layoutChoice';
+  import { getSurface } from '../../lib/surface';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -330,14 +331,11 @@
   ]);
 
   onMount(() => {
-    initLayout(); initSurface();
-    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
-    update();
-    const stopLayout = onLayout(update), stopSurface = onSurface(update);
+    const stopPhone = watchNextPhone((active) => { phoneBeta = active; });
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = kernelTools();
-    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopPhone(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 

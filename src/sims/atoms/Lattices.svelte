@@ -10,7 +10,7 @@
 </script>
 
 <script lang="ts">
-  import ControlsDock from './ControlsDock.svelte';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Crystal Lattices: 3D giant ionic, giant covalent, giant metallic & simple molecular structures (3.1–3.12, 3.19–3.21). */
   import View3D from './View3D.svelte';
@@ -110,7 +110,7 @@
     </div>
   </section>
 
-  <ControlsDock scope="lattices" title="Crystal lattices" phoneControls={phoneControls} hidden={off}>
+  {#snippet controls()}
     <section class="panel" aria-label="Structure properties">
       <div class="ph"><h2>Properties &amp; bonding</h2></div>
       <dl class="reads pad">
@@ -128,5 +128,14 @@
         </ul>
       </div>
     </section>
-  </ControlsDock>
+  {/snippet}
+  {#if phoneControls}
+    {#if !off}
+      <SimControls scope="atoms:lattices" title="Crystal lattices controls" launcherLabel="Controls">
+        <div class="side">{@render controls()}</div>
+      </SimControls>
+    {/if}
+  {:else}
+    <aside class="side">{@render controls()}</aside>
+  {/if}
 </main>

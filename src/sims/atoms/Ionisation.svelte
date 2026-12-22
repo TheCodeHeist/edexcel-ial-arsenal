@@ -12,7 +12,7 @@
 </script>
 
 <script lang="ts">
-  import ControlsDock from './ControlsDock.svelte';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Ionisation Energy: 1st IE trends across Periods 1–3 (Be→B & N→O dips) and successive IE log plots (2.6–2.8, 2.15–2.18). */
   import Seg from '../../components/ui/Seg.svelte';
@@ -206,7 +206,7 @@
     {/if}
   </section>
 
-  <ControlsDock scope="ie" title="Ionisation energy" phoneControls={phoneControls} hidden={off}>
+  {#snippet controls()}
     <section class="panel" aria-label="Explanation">
       <div class="ph"><h2>{prefs.mode === 'first' ? `${cur.name} (${cur.sym})` : 'Reading successive IEs'}</h2></div>
       {#if prefs.mode === 'first'}
@@ -243,5 +243,14 @@
         </div>
       {/if}
     </section>
-  </ControlsDock>
+  {/snippet}
+  {#if phoneControls}
+    {#if !off}
+      <SimControls scope="atoms:ie" title="Ionisation energy controls" launcherLabel="Controls">
+        <div class="side">{@render controls()}</div>
+      </SimControls>
+    {/if}
+  {:else}
+    <aside class="side">{@render controls()}</aside>
+  {/if}
 </main>

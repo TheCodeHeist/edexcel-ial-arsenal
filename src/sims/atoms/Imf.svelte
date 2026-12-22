@@ -10,7 +10,7 @@
 </script>
 
 <script lang="ts">
-  import ControlsDock from './ControlsDock.svelte';
+  import { SimControls } from '../../components/ui/drawer';
   /* Intermolecular Forces: 3D London dispersion, permanent dipole–dipole & hydrogen bonding + boiling-point trend graphs (3.25–3.29). */
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -158,7 +158,7 @@
     </div>
   </section>
 
-  <ControlsDock scope="imf" title="Intermolecular forces" phoneControls={phoneControls} hidden={off}>
+  {#snippet controls()}
     <section class="panel" aria-label="Explanation">
       <div class="ph"><h2>{info.name}</h2></div>
       <dl class="reads pad">
@@ -173,5 +173,14 @@
         </ul>
       </div>
     </section>
-  </ControlsDock>
+  {/snippet}
+  {#if phoneControls}
+    {#if !off}
+      <SimControls scope="atoms:imf" title="Intermolecular forces controls" launcherLabel="Controls">
+        <div class="side">{@render controls()}</div>
+      </SimControls>
+    {/if}
+  {:else}
+    <aside class="side">{@render controls()}</aside>
+  {/if}
 </main>
