@@ -160,7 +160,7 @@
 :root[data-surface="phone"] .gl-stage-wrap{margin:0 8px;height:clamp(280px,46dvh,420px)}
 /* GeoGebra needs a 320px plot. The existing stage scrolls vertically,
    so keep the host from shrinking under the phone header and controls. */
-:root[data-surface="phone"][data-lab-ui="flat"] body.sim .gl-two .gl-stage-3d{
+:root[data-surface="phone"] body.sim .gl-two .gl-stage-3d{
   flex:0 0 auto;
   min-height:322px;
   height:clamp(322px,46dvh,420px);

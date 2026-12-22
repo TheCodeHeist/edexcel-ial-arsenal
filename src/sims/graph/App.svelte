@@ -227,7 +227,7 @@
         // mount despite the requested perspective. Reapply the user's existing
         // native-tools setting once the real engine and expressions are ready.
         if (seq === mountSeq && target === '3d'
-          && document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) {
+          && document.documentElement.matches('[data-surface="phone"]')) {
           engine.setNativeTools(showNativeTools);
           checkMobilePerspective(seq);
         }
@@ -249,11 +249,11 @@
     if (perspectiveTimer !== null) window.clearTimeout(perspectiveTimer);
     perspectiveTimer = null;
     if (mode !== '3d' || showNativeTools || !engine.ready
-      || !document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) return;
+      || !document.documentElement.matches('[data-surface="phone"]')) return;
     perspectiveTimer = window.setTimeout(() => {
       perspectiveTimer = null;
       if (seq !== mountSeq || mode !== '3d' || showNativeTools || !engine.ready || !stageEl
-        || !document.documentElement.matches('[data-surface="phone"][data-lab-ui="flat"]')) return;
+        || !document.documentElement.matches('[data-surface="phone"]')) return;
       const height = stageEl.clientHeight;
       const plotHeight = Math.max(0, ...Array.from(stageEl.querySelectorAll<HTMLCanvasElement>('.EuclidianPanel canvas'),
         (canvas) => canvas.getBoundingClientRect().height));

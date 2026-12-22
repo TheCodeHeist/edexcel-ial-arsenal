@@ -64,11 +64,13 @@ async function enterExpression(page, command, renderedText, label) {
   }, label);
 }
 
-async function testRotation(browser) {
-  const page = await openGraph(browser, { layout: 'next', mode: '3d', width: 667, height: 375, phone: true });
+async function testRotation(browser, layout) {
+  const page = await openGraph(browser, { layout, mode: '3d', width: 667, height: 375, phone: true });
   try {
     const cold = await snapshot(page);
     expectFullPlot(cold);
+    assert.equal(await page.locator(stageTab).first().getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('html').getAttribute('data-lab-ui') === 'flat', layout === 'next');
     assert(cold.stageScrollHeight > cold.stageHeight, 'short landscape stage needs vertical scroll');
     await enterExpression(page, 'A=(1,2,3)', '(1, 2, 3)', 'A');
     await page.waitForFunction(() =>
@@ -99,7 +101,7 @@ async function testRotation(browser) {
       assert.deepEqual(after.labels, plotted.labels, 'live GeoGebra objects changed');
       assert.deepEqual(after.equations, plotted.equations, 'visible equations changed');
       assert.deepEqual(after.saved, plotted.saved, 'persisted expressions or window changed');
-      console.log(`PASS 3D rotation ${width}×${height}: ${Math.round(after.plotHeight)}/${after.hostHeight}px, plotted objects retained`);
+      console.log(`PASS ${layout} phone 3D rotation ${width}×${height}: ${Math.round(after.plotHeight)}/${after.hostHeight}px, plotted objects retained`);
     }
   } finally {
     await page.close();
@@ -112,7 +114,16 @@ async function main() {
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
   try {
-    await testRotation(browser);
+    for (const layout of ['next', 'classic']) {
+      const portrait = await openGraph(browser, { layout, mode: '3d', width: 390, height: 844, phone: true });
+      try {
+        expectFullPlot(await snapshot(portrait));
+        console.log(`PASS ${layout} phone 3D cold portrait`);
+      } finally {
+        await portrait.close();
+      }
+      await testRotation(browser, layout);
+    }
     const phone2d = await openGraph(browser, { layout: 'next', mode: '2d', width: 390, height: 844, phone: true });
     try {
       expectFullPlot(await snapshot(phone2d));
@@ -120,18 +131,6 @@ async function main() {
       console.log('PASS phone New Beta 2D plot and equation entry');
     } finally {
       await phone2d.close();
-    }
-    const classic = await openGraph(browser, { layout: 'classic', mode: '3d', width: 390, height: 844, phone: true });
-    try {
-      assert.notEqual(await classic.locator('html').getAttribute('data-lab-ui'), 'flat');
-      // Classic keeps the shared Stage/Controls workspace without the Beta sizing rule.
-      assert.equal(await classic.locator(stageTab).first().getAttribute('aria-selected'), 'true');
-      assert.equal(await classic.locator('.gl-stage-wrap').evaluate((host) =>
-        getComputedStyle(host).minHeight), 'auto');
-      assert((await snapshot(classic)).labels.length > 0, 'Classic Graph did not load');
-      console.log('PASS Classic keeps its existing Graph view');
-    } finally {
-      await classic.close();
     }
     const desktop = await openGraph(browser, { layout: 'next', mode: '3d', width: 1280, height: 900, phone: false });
     try {
