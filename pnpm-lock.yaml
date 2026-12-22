@@ -44,6 +44,9 @@ importers:
       svelte:
         specifier: ^5.60.2
         version: 5.60.2
+      svelte-sonner:
+        specifier: 1.2.3
+        version: 1.2.3(svelte@5.60.2)
       three:
         specifier: 0.187.0
         version: 0.187.0
@@ -1687,6 +1690,11 @@ packages:
     peerDependencies:
       svelte: ^4.0.0 || ^5.0.0
       typescript: ^5.0.0 || ^6.0.0
+
+  svelte-sonner@1.2.3:
+    resolution: {integrity: sha512-SjQaDI/k6L/ordD2w84XOkGv3kaZwyGRsJzR+lHW097/aJCaydvp63VblMTFsrakm58BxRjUSySK/BWH9jdY1Q==}
+    peerDependencies:
+      svelte: ^5.0.0
 
   svelte2tsx@0.7.63:
     resolution: {integrity: sha512-gRgz/V6wOx0NDZhm6OMD2VIh+/HrgZc3k6ibX93rkNPEkWNn/P3Uhb1fYCqOrimEUpQd8r65dhiHZIJXSQBeow==}
@@ -3751,6 +3759,10 @@ snapshots:
       typescript: 6.0.3
     transitivePeerDependencies:
       - picomatch
+
+  svelte-sonner@1.2.3(svelte@5.60.2):
+    dependencies:
+      svelte: 5.60.2
 
   svelte2tsx@0.7.63(svelte@5.60.2)(typescript@6.0.3):
     dependencies:

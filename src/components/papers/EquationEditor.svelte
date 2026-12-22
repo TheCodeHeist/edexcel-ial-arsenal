@@ -5,6 +5,7 @@
      loads only when this panel first opens; see lib/papers/mathfield.ts. */
   import { onMount } from 'svelte';
   import type { MathfieldElement } from 'mathlive';
+  import { Skeleton } from '../ui/skeleton';
 
   let { latex = '', editing = false, label, ondone, oncancel }: {
     latex?: string; editing?: boolean; label: string; ondone: (latex: string) => void; oncancel: () => void;
@@ -53,7 +54,7 @@
 <div class="eq" bind:this={panel} role="group" aria-label={editing ? 'Edit the equation' : 'Write an equation'} {@attach escapes}>
   <div class="eq-field" bind:this={host}>
     {#if failed}<p class="eq-msg" role="alert">The equation editor didn't load. Check your connection, or type the maths in the box instead.</p>
-    {:else if !ready}<p class="eq-msg" aria-busy="true">Loading the equation editor…</p>{/if}
+    {:else if !ready}<Skeleton h="44px" label="Loading the equation editor" />{/if}
   </div>
   <p class="eq-hint">Type <kbd>/</kbd> for a fraction, <kbd>^</kbd> for a power, <kbd>sqrt</kbd> for a root, <kbd>pi</kbd> or <kbd>theta</kbd> for Greek letters.</p>
   <div class="eq-actions">

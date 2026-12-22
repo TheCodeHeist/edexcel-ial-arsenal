@@ -1,40 +1,48 @@
-/* Toast (src/components/ui/toast; design-system/ui/toast.md). The region is a list fixed to the bottom middle of the
-   screen, in the top layer; each toast is a small card from the overlay tokens, so palettes, glass and the flat
-   redesign are handled in tokens.css. --ui-toast-lift (toast.ts) keeps it above the tab bar or a pen toolbar. */
+/* Toast (src/components/ui/toast; design-system/ui/toast.md). svelte-sonner places, stacks and swipes the toasts;
+   every toast is "unstyled" there, so all of the look is here, built from tokens: the overlay surface (palettes,
+   glass, the flat redesign and high contrast are handled in tokens.css), an icon chip in the toast's tone, the
+   message with an optional quieter line, and the action as a small accent pill. */
 
-.ui-toaster{position:fixed;inset:auto 0 calc(14px + var(--ui-toast-lift,0px) + env(safe-area-inset-bottom,0px));
-  width:auto;height:auto;margin:0 auto;padding:0 12px;border:0;background:none;overflow:visible;color:var(--ink);font-family:var(--f-body);
-  display:none;flex-direction:column;align-items:center;gap:8px;list-style:none;pointer-events:none}
-.ui-toaster:popover-open{display:flex}
-/* the labs keep their controls along the bottom (play bars, docked panels): there, toasts come from the top */
-:root:has(body.sim) .ui-toaster{inset:max(14px,env(safe-area-inset-top,0px)) 0 auto;flex-direction:column-reverse}
+/* The top-layer element the region lives in (toast.ts). It covers nothing: only the toasts take presses. */
+.ui-toaster{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;background:none;overflow:visible;
+  pointer-events:none;color:var(--ink);font-family:var(--f-body)}
+.ui-toaster [data-sonner-toaster]{--width:400px;font-family:var(--f-body)}
+.ui-toaster [data-sonner-toast]{pointer-events:auto}
 
-.ui-toast{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:max-content;max-width:min(440px,100%);
-  min-height:44px;padding:8px 8px 8px 16px;border-radius:var(--r-lg);pointer-events:auto;touch-action:pan-y;
+.ui-toast{box-sizing:border-box;width:var(--width);display:flex;align-items:center;gap:12px;min-height:56px;
+  padding:10px 10px 10px 12px;border-radius:var(--r-lg);color:var(--ink);font-size:14px;line-height:1.4;
   background:var(--overlay-bg);-webkit-backdrop-filter:var(--overlay-blur);backdrop-filter:var(--overlay-blur);
-  border:var(--overlay-border-w) solid var(--overlay-border);box-shadow:var(--overlay-shadow);
-  animation:ui-toast-in .32s var(--spring)}
+  border:var(--overlay-border-w) solid var(--overlay-border);box-shadow:var(--overlay-shadow)}
 @supports (corner-shape: squircle){ .ui-toast{corner-shape:squircle} }
-/* no buttons: even padding all round */
-.ui-toast:not(:has(.ui-toast-actions)){padding-right:16px}
-.ui-toast-actions{flex:none;display:flex;gap:6px}
-.ui-toast-text{margin:0;font-size:13.5px;line-height:1.4;font-weight:550}
-.ui-toast[data-tone="bad"] .ui-toast-text{color:var(--bad)}
-.ui-toast[data-tone="good"] .ui-toast-text{color:var(--good)}
-.ui-toast-action{flex:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--rim);
-  background:var(--raised);color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .2s}
-.ui-toast-cancel{flex:none;min-height:32px;padding:0 10px;border-radius:999px;border:0;background:none;color:var(--muted);
-  font:inherit;font-size:13px;font-weight:650;cursor:pointer}
-.ui-toast-action:hover{border-color:var(--accent)}
-.ui-toast-cancel:hover{color:var(--ink)}
-.ui-toast :is(.ui-toast-action,.ui-toast-cancel):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-:root:is([data-surface="phone"],[data-surface="tablet"]) .ui-toast :is(.ui-toast-action,.ui-toast-cancel){min-height:38px}
-/* a long note on a phone: the words take the full width, the buttons go under them on the right */
-:root[data-surface="phone"] .ui-toast{flex-wrap:wrap;width:100%;padding:10px 10px 10px 14px}
-:root[data-surface="phone"] .ui-toast-text{flex:1 1 180px}
-:root[data-surface="phone"] .ui-toast-actions{margin-left:auto}
+.ui-toast:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* collapsed, the toasts behind the front one show only their edge, like a deck; hover or focus fans them out */
+.ui-toast > *{transition:opacity .3s}
+.ui-toast[data-expanded="false"][data-front="false"] > *{opacity:0}
 
-@keyframes ui-toast-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-:root[data-motion="reduced"] .ui-toast{animation:none}
-@media (prefers-reduced-motion: reduce){ .ui-toast{animation:none} }
+/* the icon chip: accent for news and hints, the undo arrow for something that can be taken back, --good, --bad */
+.ui-toast-icon{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-sm);
+  background:var(--accent-soft);color:var(--accent)}
+@supports (corner-shape: squircle){ .ui-toast-icon{corner-shape:squircle} }
+.ui-toast-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ui-toast[data-type="success"] .ui-toast-icon{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.ui-toast[data-type="error"] .ui-toast-icon{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+
+.ui-toast-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ui-toast-title{font-weight:600;color:var(--ink)}
+.ui-toast-desc{font-size:13px;line-height:1.4;color:var(--muted)}
+
+.ui-toast-action,.ui-toast-cancel{flex:none;min-height:34px;padding:0 14px;border:0;border-radius:999px;cursor:pointer;
+  font:650 13px/1 var(--f-body);transition:background-color .2s,color .2s,transform .15s var(--spring)}
+.ui-toast-action{background:var(--accent);color:var(--accent-ink)}
+.ui-toast-action:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}
+.ui-toast-cancel{padding:0 10px;background:none;color:var(--muted)}
+.ui-toast-cancel:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ui-toast :is(.ui-toast-action,.ui-toast-cancel):active{transform:scale(.96)}
+.ui-toast :is(.ui-toast-action,.ui-toast-cancel):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* phone and tablet: thumb-sized buttons; sonner makes the toast as wide as the screen allows */
+:root:is([data-surface="phone"],[data-surface="tablet"]) .ui-toast :is(.ui-toast-action,.ui-toast-cancel){min-height:38px}
+:root[data-surface="phone"] .ui-toast{padding:10px 10px 10px 12px;gap:10px}
+
+:root[data-motion="reduced"] .ui-toaster [data-sonner-toast]{transition:none}
 @media print{ .ui-toaster{display:none!important} }

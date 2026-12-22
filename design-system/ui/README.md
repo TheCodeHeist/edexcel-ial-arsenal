@@ -15,6 +15,10 @@ The brand book, [DESIGN.md](../DESIGN.md), still comes first. Everything here is
 | Alert Dialog | One question before something that can't be undone. Replaces `confirm()`. | [alert-dialog.md](alert-dialog.md) |
 | Toast | A short note that something happened, with Undo when it can be taken back. | [toast.md](toast.md) |
 | Hover Card | A preview of what a link points to, for mouse and keyboard (the repeat chips on a paper). | [hover-card.md](hover-card.md) |
+| Skeleton | A placeholder in the shape of what's loading, so the page doesn't jump. | [skeleton.md](skeleton.md) |
+| Spinner | Working on it, for an unknown time: in a button, or on a panel that's loading. | [spinner.md](spinner.md) |
+| Practice shell (block) | The Practice tab of a lab: topics, a generated question, the working, the score. | [practice-shell.md](practice-shell.md) |
+| Tooltip | The name of a control or a short hint, from its `title`, on hover, focus and long press. | [tooltip.md](tooltip.md) |
 
 More pages are added here as each primitive is built (issue #136).
 
