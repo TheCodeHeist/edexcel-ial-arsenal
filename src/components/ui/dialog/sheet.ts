@@ -247,6 +247,9 @@ export class SheetMotion {
     });
   }
 
+  /** Persistent owners can dismiss or replace a pane without destroying its engine. */
+  forgetTypingRestore() { this.typing = null; }
+
   /** The snap point after this one, wrapping round to the first: what a tap on the notch does. */
   cycle() {
     if (this.offsets.length > 1) this.goTo((this.index() + 1) % this.offsets.length);

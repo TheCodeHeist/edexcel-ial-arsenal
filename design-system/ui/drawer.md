@@ -146,8 +146,8 @@ and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root
 </Drawer.Persistent>
 ```
 
-- This first API owns one pane and one launcher. Keep multi-pane inventory labs on their existing implementation until
-  a separate switcher and drag-suspension contract can preserve their behavior.
+- This API owns one pane and one launcher. See [Persistent group](#persistent-group-nonmodal) for multiple panes
+  or inventory drag suspension.
 - Mount it only on surfaces that opt into this pattern. Keep the existing layout and dialog paths elsewhere.
 - `title` labels the region and is the default launcher label; the default open label is Done.
   `launcher(open)` can supply custom label content; do not put a button inside it.
@@ -165,3 +165,41 @@ Local smoke test: start the dev server, install Playwright and Chromium in a thr
 `node scripts/test-persistent-drawer.mjs`. If using a system Chromium, set `CHROMIUM_EXECUTABLE` as well.
 Set `DRAWER_MOTION=normal` to exercise the animated variant as well. The viewport-shrink check is an emulation,
 not a replacement for typing on an actual iPhone.
+
+### Persistent group (nonmodal)
+
+Use `Drawer.PersistentGroup` only for a workspace with several persistent launchers
+for one sheet. It uses the same Notch and SheetMotion as the single-pane drawer. The
+stage remains in the document's normal focus order and does not resize.
+
+```svelte
+<Drawer.PersistentGroup {panes} bind:pane bind:open bind:snap
+  readSnap={(pane) => readHeight(pane)} onSnap={(pane, index) => saveHeight(pane, index)}>
+  {#snippet content(pane)}
+    <!-- one mounted pane per id -->
+  {/snippet}
+</Drawer.PersistentGroup>
+```
+
+`panes` is a nonempty list of `{ id, label, icon? }`. The group uses the shared
+`SHEET_SNAPS` with no height override; `readSnap` and `onSnap` use zero-based
+indices. A fixed-size plane is clipped while moving; the actual reading viewport
+is resized only at a stop so its final rows remain reachable.
+`onSnap` does not write when switching panes or when the keyboard raises the sheet.
+Tapping the active launcher closes the sheet; another launcher shows its own
+reading position and saved height. The launcher does not move as the single
+rounded surface opens or closes. The group matches the single launcher's 8px
+safe-area gap, and the open corners use the theme's `--r-xl`. The open
+surface extends 4px below the launcher without moving the snap top. Reserve
+canvas and bottom scroll clearance in the workspace.
+
+For an inventory drag, call the instance's `suspendForItemDrag()` after
+capture begins. On every terminal outcome call `finishItemDrag(placed)`.
+A valid placement closes the sheet; an invalid or cancelled gesture restores
+the same pane, snap, and scroll. Suspension never removes, reparents, or inerts
+the captured content. The workspace still owns pointer capture and drop validation.
+`close(false)` allows an independent mode picker to close the group without
+taking focus back from its new trigger. Use native Dialog/Drawer for modal UI.
+
+The browser fixture is `scripts/test-persistent-group.mjs` and uses the same
+Playwright and local server settings as the single-pane smoke test.
