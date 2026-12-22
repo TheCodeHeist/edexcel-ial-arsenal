@@ -11,6 +11,7 @@
   import type { CmdAction, CmdItem } from '../../lib/searchIndex';
   import type { Session } from '../../lib/control';
   import { Badge, type BadgeTone } from './badge';
+  import { SwitchTrack } from './switch';
 
   /* Each result's kind as a badge: chemistry in its own colour, physics, AI and answers in the accent, actions in green. */
   function tagLook(tag: string): { tone: BadgeTone; style?: string } {
@@ -197,7 +198,7 @@
                     <b>{sure === it.id ? it.danger : it.title}</b>
                     <small>{it.sub}</small>
                   </span>
-                  {#if it.on}<span class="cmd-sw" class:on><i aria-hidden="true"></i><span class="sr-only">{on ? 'on' : 'off'}</span></span>
+                  {#if it.on}<SwitchTrack on={!!on} /><span class="sr-only">{on ? 'on' : 'off'}</span>
                   {:else}<Badge {...tagLook(it.tag)}>{it.tag}</Badge>{/if}
                 </Command.Item>
                 {#if i === sel && !it.fill && ctl?.actionsFor(it, q).length}

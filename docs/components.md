@@ -141,7 +141,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 
 | Primitive | Status | Replaces |
 |---|---|---|
-| `checkbox`, `radio-group`, `switch` | planned | 28 checkboxes, the MCQ answer picker, the settings switches |
+| `checkbox`, `radio-group`, `switch` | built (`ui/checkbox/`, `ui/radio-group/`, `ui/switch/`): the bank's, Insights' and the tutor set-up's ticks and the contribution form's promises; the MCQ answer picker; the settings switches and Ctrl+K's tracks. A new hand-written checkbox, radio or `role="switch"` fails the build ([checkbox](../design-system/ui/checkbox.md), [radio group](../design-system/ui/radio-group.md), [switch](../design-system/ui/switch.md)) | the contribution form's kind picker (hidden native radios read by its script); the labs |
 | `accordion`, `collapsible` | planned | 21 hand-styled `<details>` in 13 files |
 | `carousel`, `scroll-area` | planned (`jumpCarousel.ts` today) | sideways pill rows with arrows |
 | `resizable` | planned | three drag handles: the booklet, the question list, Kernel |

@@ -26,6 +26,7 @@
   import { Badge } from '../ui/badge';
   import { cardClass } from '../ui/card';
   import { SearchField } from '../ui/input-group';
+  import { Checkbox } from '../ui/checkbox';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface TopicUnit { code: string; title: string; groups: { id: string; title: string; points: Point[] }[] }
@@ -645,9 +646,9 @@
               <span>to</span>
               <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fQMax} aria-label="Most marks for the whole question" />
             </div>
-            <label class="check"><input type="checkbox" bind:checked={fSynoptic} /> Synoptic: tests another unit's spec</label>
-            <label class="check"><input type="checkbox" bind:checked={fSkill} /> Practical skills</label>
-            <label class="check"><input type="checkbox" bind:checked={fHuman} /> Checked by a person</label>
+            <Checkbox bind:checked={fSynoptic}>Synoptic: tests another unit's spec</Checkbox>
+            <Checkbox bind:checked={fSkill}>Practical skills</Checkbox>
+            <Checkbox bind:checked={fHuman}>Checked by a person</Checkbox>
           </fieldset>
 
           <fieldset>
@@ -776,9 +777,9 @@
     <fieldset>
       <legend>Words and more</legend>
       <Input class="textin" type="search" placeholder="Words in the question, e.g. terminal velocity" bind:value={fText} aria-label="Words in the question" />
-      <label class="check"><input type="checkbox" bind:checked={fSynoptic} /> Synoptic: tests another unit's spec</label>
-      <label class="check"><input type="checkbox" bind:checked={fSkill} /> Practical skills</label>
-      <label class="check"><input type="checkbox" bind:checked={fHuman} /> Checked by a person</label>
+      <Checkbox bind:checked={fSynoptic}>Synoptic: tests another unit's spec</Checkbox>
+      <Checkbox bind:checked={fSkill}>Practical skills</Checkbox>
+      <Checkbox bind:checked={fHuman}>Checked by a person</Checkbox>
     </fieldset>
   </div>
 
@@ -1104,7 +1105,6 @@
   .inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
   .lbl { font: 600 11.5px/1 var(--f-mono); color: var(--muted); min-width: 4.5em; }
   .inline :global(.numin) { width: 4.5em; }
-  .check { display: flex; gap: 8px; align-items: center; font-size: 13.5px; }
   .hint { margin: 0; font-size: 12.5px; color: var(--muted); }
   .picked { font-size: 12.5px; color: var(--muted); }
   .topic-pick { display: grid; gap: 8px; max-height: 60vh; overflow: auto; padding-right: 4px; }

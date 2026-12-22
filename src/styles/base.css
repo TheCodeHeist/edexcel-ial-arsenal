@@ -132,8 +132,8 @@ p{text-wrap:pretty}
 :root[data-read-text="on"] .q-text-alt{display:block}
 
 /* Colour-blind & non-colour cues: pair right/wrong buttons with ✓ / ✕ markers so colour is never the sole indicator */
-:root[data-colorblind="on"] :is(.opts button.right,.qz button.right,.idgrid button.right,.pa-mcq button.right,.rq-opts button.right,.opt.right)::after{content:" ✓";font-weight:800}
-:root[data-colorblind="on"] :is(.opts button.wrong,.qz button.wrong,.idgrid button.wrong,.pa-mcq button.wrong,.rq-opts button.wrong,.opt.wrong)::after{content:" ✕";font-weight:800}
+:root[data-colorblind="on"] :is(.opts button.right,.qz button.right,.idgrid button.right,.ui-radio.tone-good,.rq-opts button.right,.opt.right)::after{content:" ✓";font-weight:800}
+:root[data-colorblind="on"] :is(.opts button.wrong,.qz button.wrong,.idgrid button.wrong,.ui-radio.tone-bad,.rq-opts button.wrong,.opt.wrong)::after{content:" ✕";font-weight:800}
 
 /* Reflow safety at 200% zoom / narrow viewports (WCAG 1.4.4, 1.4.10) */
 @media (max-width:480px){

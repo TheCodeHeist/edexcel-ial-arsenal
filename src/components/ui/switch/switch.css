@@ -1,0 +1,11 @@
+/* Switch (design-system/ui/switch.md): a 36×21 track, an ink wash when off and --accent when on, with a round thumb
+   on the solid surface that springs across. Imported before controls.css, so a row's own layout (.pp-row) wins. */
+.ui-switch{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ui-switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ui-switch-track{flex:none;display:flex;align-items:center;width:36px;height:21px;padding:2px;box-sizing:border-box;border-radius:999px;
+  background:color-mix(in srgb,var(--ink) 16%,transparent);transition:background-color .22s}
+.ui-switch-track i{display:block;width:17px;height:17px;border-radius:50%;background:var(--solid);box-shadow:0 1px 3px var(--shadow);transition:transform .28s var(--spring)}
+.ui-switch-track.on{background:var(--accent)}
+.ui-switch-track.on i{transform:translateX(15px)}
+:root[data-motion="reduced"] .ui-switch-track,:root[data-motion="reduced"] .ui-switch-track i{transition:none}
+@media (forced-colors:active){.ui-switch-track{border:1px solid CanvasText}.ui-switch-track.on{background:Highlight}.ui-switch-track i{background:CanvasText}}
