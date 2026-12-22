@@ -8,6 +8,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Titration Curves & Indicators: all 4 Edexcel combinations, half-neutralisation pKa & indicator bands (Spec 14.9–14.11). */
   import { TITRATIONS, INDICATORS, titrationPH, indicatorSuitable, type TitrationKind } from './titration';
 
@@ -57,11 +58,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose titration type">
+    <Carousel newDesignPhoneLab noun="titration type" listClass="picker" role="group" aria-label="Choose titration type">
       {#each Object.values(TITRATIONS) as t (t.id)}
-        <button type="button" class="chip" class:on={prefs.kind === t.id} onclick={() => (prefs.kind = t.id)}>{t.name}</button>
+        <button type="button" class="chip" class:on={prefs.kind === t.id} aria-pressed={prefs.kind === t.id} onclick={() => (prefs.kind = t.id)}>{t.name}</button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="plotbox">
       <svg viewBox="0 0 600 320" class="ac-svg" role="img" aria-label="pH against volume of alkali added">

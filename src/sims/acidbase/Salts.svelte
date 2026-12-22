@@ -7,6 +7,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Conjugate Pairs & Salt Hydrolysis: Brønsted–Lowry proton transfer & why salts aren't always pH 7 (Spec 14.1–14.2). */
   import { CONJUGATES, SALTS } from './salts';
   import { chem } from '../../lib/chem';
@@ -30,11 +31,11 @@
 <main class="layout ac-salts" hidden={off}>
   <section class="panel stage" aria-label="Brønsted-Lowry conjugate pairs">
     <div class="ph"><h2>Brønsted–Lowry conjugate acid–base pairs</h2></div>
-    <div class="picker" role="group" aria-label="Choose a proton-transfer reaction">
+    <Carousel newDesignPhoneLab noun="a proton-transfer reaction" listClass="picker" role="group" aria-label="Choose a proton-transfer reaction">
       {#each CONJUGATES as c (c.id)}
-        <button type="button" class="chip" class:on={prefs.conjId === c.id} onclick={() => (prefs.conjId = c.id)}>{c.title}</button>
+        <button type="button" class="chip" class:on={prefs.conjId === c.id} aria-pressed={prefs.conjId === c.id} onclick={() => (prefs.conjId = c.id)}>{c.title}</button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="ac-eq">{@html chem(conj.eq)}</div>
 
@@ -52,11 +53,11 @@
 
     <div class="ac-div"></div>
     <div class="ph"><h2>pH of salt solutions (hydrolysis)</h2></div>
-    <div class="picker" role="group" aria-label="Choose a salt">
+    <Carousel newDesignPhoneLab noun="a salt" listClass="picker" role="group" aria-label="Choose a salt">
       {#each SALTS as s (s.id)}
-        <button type="button" class="chip" class:on={prefs.saltId === s.id} onclick={() => (prefs.saltId = s.id)}>{s.name}</button>
+        <button type="button" class="chip" class:on={prefs.saltId === s.id} aria-pressed={prefs.saltId === s.id} onclick={() => (prefs.saltId = s.id)}>{s.name}</button>
       {/each}
-    </div>
+    </Carousel>
     <div class="ac-eq">{@html chem(salt.eq)}</div>
     <dl class="reads pad">
       <div><dt>Parent acid</dt><dd class="txt">{salt.parentAcid}</dd></div>
