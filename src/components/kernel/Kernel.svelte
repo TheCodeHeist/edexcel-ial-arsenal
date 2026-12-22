@@ -27,6 +27,7 @@
   import SideTabs from '../ui/SideTabs.svelte';
   import KernelSettings from './KernelSettings.svelte';
   import QuizCard from './QuizCard.svelte';
+  import { Trace } from '../ui/trace';
   import QuizSetup from './QuizSetup.svelte';
   import AskSelection from './AskSelection.svelte';
 
@@ -747,9 +748,8 @@
                 <div class="kx-answer">
                   {#if m.follow}<p class="kx-follow">Carried on in {m.follow}</p>{/if}
                   {#if m.tools?.length}
-                    <ul class="kx-tools" aria-label="What Kernel did">
-                      {#each m.tools as t, i (i)}<li>{t}</li>{/each}
-                    </ul>
+                    <!-- once the words start coming, the tool calls are over -->
+                    <Trace steps={m.tools} live={!!m.live && !m.text} label="What Kernel did" />
                   {/if}
                   {#if m.text}
                     {#if render}<div class="kx-md">{@html render(m.text)}</div>{:else}<p class="kx-plain">{m.text}</p>{/if}
