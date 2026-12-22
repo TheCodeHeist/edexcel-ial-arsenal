@@ -53,8 +53,10 @@ def test_form_options_known():
     scripts/test-contribution-post.mjs, which sends the site's real posts through `check`."""
     page = DIALOG.read_text()
     for name, known in (("what", contribute.WHAT), ("type", contribute.TYPES)):
-        select = re.search(rf'<select name="{name}".*?</select>', page, re.S).group(0)
-        assert re.findall(r"<option>(.+?)</option>", select) == list(known), f"{name}: options differ from contribute.py"
+        # The form draws its dropdowns with the NativeSelect component; a plain <select> still counts.
+        select = re.search(rf'<(select|NativeSelect)\b[^>]*\bname="{name}".*?</\1>', page, re.S)
+        assert select, f"{name}: no dropdown named {name!r} in the form"
+        assert re.findall(r"<option>(.+?)</option>", select.group(0)) == list(known), f"{name}: options differ from contribute.py"
 
 
 def test_labels():
