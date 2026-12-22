@@ -11,6 +11,8 @@ const rows = [
   ['waves-lab','light','.wv-light','Will total internal reflection occur','White light','checkbox'],
   ['waves-lab','standing','.wv-standing','Working','Signal generator'],
   ['waves-lab','grating','.wv-grating','Working','Lines per mm'],
+  ['waves-lab','echo','.wv-echo','Working','Pulse duration'],
+  ['waves-lab','photon','.photon','Light and metal','Intensity'],
   ['star-lab','life','.life','Readings','Mass'],
 ];
 try {

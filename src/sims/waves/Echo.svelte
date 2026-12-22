@@ -10,6 +10,8 @@
 </script>
 
 <script lang="ts">
+  import { Card } from '../../components/ui/card';
+  import { SimControls } from '../../components/ui/drawer';
   /* Pulse–echo (spec 55, 56). A pulse goes down into layered material; every boundary sends part of it back. The
      A-scan (echo strength against time) draws itself as the echoes reach the transducer, in step with the 3D view.
      Two small reflectors close together show the limits: a long pulse (or a long wavelength) blurs them into one. */
@@ -23,7 +25,9 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: EchoPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: EchoPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
+
+  const manual = $derived(phoneDrawer && !off);
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -159,7 +163,7 @@
   }
 </script>
 
-<main class="layout wv-echo" hidden={off}>
+<main class="layout wv-echo" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Pulse–echo">
     <div class="stage-head">
       <div class="label-chip"><small>Pulse–echo</small><span>{sc.name}</span></div>
@@ -188,24 +192,7 @@
   <aside class="side">
     <section class="panel" aria-label="The pulse">
       <div class="ph"><h2>The pulse</h2></div>
-      <div class="ctls">
-        {#if body}
-          <label class="ctl"><span class="ctl-l">Frequency <b>{prefs.fBody} MHz</b></span>
-            <input class="slider" type="range" min={sc.fMin} max={sc.fMax} step={sc.fStep} bind:value={prefs.fBody} /></label>
-        {:else}
-          <label class="ctl"><span class="ctl-l">Frequency <b>{prefs.fSea} kHz</b></span>
-            <input class="slider" type="range" min={sc.fMin} max={sc.fMax} step={sc.fStep} bind:value={prefs.fSea} /></label>
-        {/if}
-        <label class="ctl"><span class="ctl-l">Pulse duration <b>{prefs.cyc} cycle{prefs.cyc > 1 ? 's' : ''} = {fmtT(tau)}</b></span>
-          <input class="slider" type="range" min="1" max="20" step="1" bind:value={prefs.cyc} /></label>
-        {#if body}
-          <label class="ctl"><span class="ctl-l">Gap between the {sc.pair.name} <b>{plain(prefs.gBody, 2)} mm</b></span>
-            <input class="slider" type="range" min={sc.gMin} max={sc.gMax} step={sc.gStep} bind:value={prefs.gBody} /></label>
-        {:else}
-          <label class="ctl"><span class="ctl-l">Gap between the {sc.pair.name} <b>{plain(prefs.gSea * 100, 3)} cm</b></span>
-            <input class="slider" type="range" min={sc.gMin} max={sc.gMax} step={sc.gStep} bind:value={prefs.gSea} /></label>
-        {/if}
-      </div>
+      {#if !manual}{@render setup1()}{/if}
       <dl class="reads pad">
         <div><dt>Wavelength ({pairLayer.name})</dt><dd>{fmtL(lam)}</dd></div>
         <div><dt>Pulse length in space</dt><dd>{fmtL(plen)}</dd></div>
@@ -317,3 +304,35 @@
     </div>
   </section>
 </main>
+
+{#if manual}
+  <SimControls scope="waves:echo" labClass="wv-echo">
+    <aside class="side">
+      <Card as="section" variant="inset" aria-label="The pulse">
+        <div class="ph"><h2>The pulse</h2></div>
+        {@render setup1()}
+      </Card>
+    </aside>
+  </SimControls>
+{/if}
+
+{#snippet setup1()}
+  <div class="ctls">
+  {#if body}
+    <label class="ctl"><span class="ctl-l">Frequency <b>{prefs.fBody} MHz</b></span>
+      <input class="slider" type="range" min={sc.fMin} max={sc.fMax} step={sc.fStep} bind:value={prefs.fBody} /></label>
+  {:else}
+    <label class="ctl"><span class="ctl-l">Frequency <b>{prefs.fSea} kHz</b></span>
+      <input class="slider" type="range" min={sc.fMin} max={sc.fMax} step={sc.fStep} bind:value={prefs.fSea} /></label>
+  {/if}
+  <label class="ctl"><span class="ctl-l">Pulse duration <b>{prefs.cyc} cycle{prefs.cyc > 1 ? 's' : ''} = {fmtT(tau)}</b></span>
+    <input class="slider" type="range" min="1" max="20" step="1" bind:value={prefs.cyc} /></label>
+  {#if body}
+    <label class="ctl"><span class="ctl-l">Gap between the {sc.pair.name} <b>{plain(prefs.gBody, 2)} mm</b></span>
+      <input class="slider" type="range" min={sc.gMin} max={sc.gMax} step={sc.gStep} bind:value={prefs.gBody} /></label>
+  {:else}
+    <label class="ctl"><span class="ctl-l">Gap between the {sc.pair.name} <b>{plain(prefs.gSea * 100, 3)} cm</b></span>
+      <input class="slider" type="range" min={sc.gMin} max={sc.gMax} step={sc.gStep} bind:value={prefs.gSea} /></label>
+  {/if}
+</div>
+{/snippet}
