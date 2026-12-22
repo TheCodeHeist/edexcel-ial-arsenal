@@ -9,6 +9,7 @@
   import { quizTopics, QUIZ_SIZES } from '../../lib/kernel/quiz';
   import { onScreen, openPaper, classicPath } from '../../lib/kernel/view';
   import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
+  import { alertClass } from '../ui/alert';
 
   // maths papers and the practical units (3 and 6) have no multiple-choice questions
   const SUBJECTS = PAPER_SUBJECTS.filter((s) => s.id !== 'maths').map((s) => ({ id: s.id, name: s.name, units: s.units.filter((u) => /^W(PH|CH|BI)1[1245]$/.test(u.code)) }));
@@ -58,7 +59,7 @@
     <label class="kx-field"><span>Questions</span>
       <NativeSelect bind:value={n}>{#each QUIZ_SIZES as k (k)}<option value={k}>{k}</option>{/each}</NativeSelect></label>
   </section>
-  {#if msg}<p class="kx-msg bad" role="alert">{msg}</p>{/if}
+  {#if msg}<p class={alertClass({ tone: 'bad', variant: 'inline' })} role="alert">{msg}</p>{/if}
   <div class="kx-row">
     <Button variant="primary" type="submit" disabled={busy}>{busy ? 'Getting questions…' : 'Start'}</Button>
     <Button onclick={() => (kernel.view = 'chat')}>Cancel</Button>

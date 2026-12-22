@@ -1,4 +1,7 @@
 ---
+import SectionHeader from '../../../../components/blocks/section-header/SectionHeader.astro';
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../components/blocks/credit-note/Sources.astro';
 /* Insights (issue #3): patterns in a unit's past papers, worked out when a unit is picked. See lib/papers/insights.ts. */
 import Button from '../../../../components/ui/button/Button.astro';
 import Base from '../../../../layouts/Base.astro';
@@ -6,7 +9,7 @@ import '../../../../styles/papers.css';
 import Insights from '../../../../components/papers/Insights.svelte';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { insightUnits } from '../../../../lib/papers/insightsData';
-import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -23,28 +26,24 @@ const papers = units.reduce((n, u) => n + u.papers, 0);
   stats={[{ label: 'Units', value: units.length }, { label: 'Papers', value: papers }]}
 >
   <section style={`--hue:var(${s.hue})`}>
-    <div class="section-h">
-      <div>
-        <h2><span class="d">I</span>nsights</h2>
-        <p>What the past papers of a unit have in common: how often each spec point is set, what hasn't come up for a
-          while, the questions Pearson has set more than once, and how the marks are shared out.</p>
-      </div>
-      <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
-    </div>
+    <SectionHeader>What the past papers of a unit have in common: how often each spec point is set, what hasn't come up for a
+          while, the questions Pearson has set more than once, and how the marks are shared out.
+      <Fragment slot="title"><span class="d">I</span>nsights</Fragment>
+      <div slot="actions" class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
+    </SectionHeader>
     {units.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state rise' })}>
+      <div class={emptyClass({ class: 'rise' })}>
         <h3>No {s.name} papers yet</h3>
         <p>Insights come once {s.name} papers are split into questions and checked.</p>
       </div>
     ) : (
       <Insights client:load subject={s.id} units={units} />
     )}
-    <p class={cardClass({ class: 'credit-note mock-credit' })}>
+    <CreditNote>
       Patterns, not predictions: these figures describe what has been set, and Pearson can set any point on the spec in
       any series. They come from the topic tags (suggested by an AI reader and checked a second time) and the text of
       each checked question. The questions are © Pearson Education Ltd, shared for free by{' '}
-      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
-      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>.
-    </p>
+      <Sources />.
+    </CreditNote>
   </section>
 </Base>

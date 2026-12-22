@@ -34,6 +34,10 @@
   import * as DropdownMenu from '../ui/dropdown-menu';
   import QuizSetup from './QuizSetup.svelte';
   import AskSelection from './AskSelection.svelte';
+  import { Progress } from '../ui/progress';
+  import { copyText } from '../ui/copy-button';
+  import { emptyClass } from '../ui/empty';
+  import { alertClass } from '../ui/alert';
 
   let render = $state<((s: string) => string) | null>(null);
   let provider = $state<Provider>('puter');
@@ -410,7 +414,7 @@
   let copied = $state('');
   let copiedT: ReturnType<typeof setTimeout> | undefined;
   async function copy(m: KMsg) {
-    try { await navigator.clipboard.writeText(m.text); copied = m.id; } catch { copied = '!' + m.id; }
+    copied = (await copyText(m.text)) ? m.id : '!' + m.id;
     clearTimeout(copiedT);
     copiedT = setTimeout(() => (copied = ''), 2000);
   }
@@ -600,7 +604,7 @@
 
   {#if allowance}
     <div class="kx-meter" title="Puter's free allowance is monthly and doesn't roll over">
-      <div class="kx-bar" class:low={allowance.share < 0.15}><i style:width="{Math.round(allowance.share * 100)}%"></i></div>
+      <Progress value={allowance.share} tone={allowance.share < 0.15 ? 'bad' : undefined} label="Puter allowance left this month" />
       <span>
         <b>{Math.round(allowance.share * 100)}%</b> left this month
         {#if allowance.questions !== null} · ≈ {allowance.questions} question{allowance.questions === 1 ? '' : 's'} (≈ {allowance.perDay}/day){/if}
@@ -652,10 +656,10 @@
             {/each}
           </ul>
         {:else}
-          <p class="kx-empty">No chats with “{find}”.</p>
+          <p class={emptyClass({ variant: 'line' })}>No chats with “{find}”.</p>
         {/each}
       {:else}
-        <p class="kx-empty">No chats yet. Ask Kernel something, or press <b>Ask Kernel</b> on any past-paper question.</p>
+        <p class={emptyClass({ variant: 'line' })}>No chats yet. Ask Kernel something, or press <b>Ask Kernel</b> on any past-paper question.</p>
       {/if}
     </div>
   {:else}
@@ -690,7 +694,7 @@
         <div class="kx-gate">
           <p><b>Sign in to use Kernel.</b> It's free: Kernel runs on your own free Puter account, so the site never pays and never sees a key.</p>
           <Button variant="primary" disabled={signingIn} onclick={signIn}>{signingIn ? 'Opening…' : 'Sign in with Puter'}</Button>
-          {#if signInMsg}<p class="kx-msg bad" role="alert">{signInMsg}</p>{/if}
+          {#if signInMsg}<p class={alertClass({ tone: 'bad', variant: 'inline' })} role="alert">{signInMsg}</p>{/if}
           <button type="button" class="kx-link" onclick={() => (kernel.view = 'settings')}>Or use your own free Gemini, OpenRouter or Groq key</button>
         </div>
       {:else if provider !== 'puter' && !ready}
@@ -752,7 +756,7 @@
                   {/if}
                   {#if m.quiz}<QuizCard quiz={m.quiz} {ready} again={() => (kernel.view = 'quiz')} />{/if}
                   {#if m.error}
-                    <p class="kx-msg bad" role="alert">{m.error}</p>
+                    <p class={alertClass({ tone: 'bad', variant: 'inline' })} role="alert">{m.error}</p>
                     {#if m === chat.messages.at(-1)}
                       <Button onclick={() => { stick = true; retry(); }}>Try again</Button>
                       {#if m.before}<Button onclick={() => swapAnswer(m)}>Back to the earlier answer</Button>{/if}

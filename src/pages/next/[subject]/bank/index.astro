@@ -1,4 +1,7 @@
 ---
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../components/blocks/credit-note/Sources.astro';
 /* The redesigned Question bank (flat shell), at the hidden /next/<subject>/bank/ until it replaces
    /papers/<subject>/bank/. Cuts the status bar, three redundant nav buttons, and the wall of filter controls:
    search input + Search button lead at the top, Units and Question types sit cleanly below, and Spec points,
@@ -10,7 +13,7 @@ import QuestionBank from '../../../../components/papers/QuestionBank.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { bank } from '../../../../lib/papers/bankData';
 import { KINDS } from '../../../../lib/papers/mock';
-import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -48,15 +51,11 @@ const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: ki
   tab={s.id}
   hue={s.hue}
 >
-  <section class="pp-head" aria-labelledby="bk-h">
-    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
-    <h1 id="bk-h">Question bank</h1>
-    <p class="lede">Search every checked {s.name} question, filter by unit, topic or type, and export as printable PDFs.</p>
-  </section>
+  <PageHeader id="bk-h" title="Question bank" back={{ href: `/next/${s.id}/`, label: s.name }}>Search every checked {s.name} question, filter by unit, topic or type, and export as printable PDFs.</PageHeader>
 
   <section class="sec" aria-label="Search the question bank">
     {b.questions.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state' })}>
+      <div class={emptyClass()}>
         <h3>No {s.name} questions yet</h3>
         <p>The bank fills as {s.name} papers are split into questions and checked.</p>
       </div>
@@ -64,11 +63,10 @@ const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: ki
       <QuestionBank client:load subject={s.id} subjectName={s.name} units={units} years={years}
         kinds={kindChoices} topicUnits={topicUnits} total={b.questions.length} flat />
     )}
-    <p class="pp-credit">
+    <CreditNote variant="line">
       Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}
-      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
-      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Every question is shown with the
+      <Sources />. Every question is shown with the
       paper it came from.
-    </p>
+    </CreditNote>
   </section>
 </Shell>

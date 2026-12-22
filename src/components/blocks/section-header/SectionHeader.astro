@@ -1,0 +1,17 @@
+---
+/* Section header (design-system/ui/section-header.md): the heading at the top of a section, a line under it saying
+   what's in it, and buttons or a search box on the right. The slot is that line; give the heading as title, or as
+   the title slot when it needs markup (Classic's coloured first letter). actions sits on the right and wraps
+   under on a narrow page. */
+interface Props { id?: string; title?: string; class?: string }
+const { id, title, class: cls } = Astro.props;
+const line = Astro.slots.has('default');
+const actions = Astro.slots.has('actions');
+---
+<div class:list={['section-h', cls]}>
+  <div>
+    <h2 id={id}>{Astro.slots.has('title') ? <slot name="title" /> : title}</h2>
+    {line && <p><slot /></p>}
+  </div>
+  {actions && <slot name="actions" />}
+</div>

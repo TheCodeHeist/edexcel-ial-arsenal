@@ -12,6 +12,7 @@
   import { store } from '../../lib/util';
   import { checkOrQueue } from '../../lib/papers/marker';
   import { cardClass } from '../ui/card';
+  import { alertClass } from '../ui/alert';
 
   let { paper, place }: { paper: string; place: 'top' | 'bottom' } = $props();
 
@@ -154,8 +155,8 @@
       <p class="sb-off" role="status">You're offline. Your answers still save here{queuedN ? `, and ${queuedN} part${queuedN === 1 ? '' : 's'} will be marked when you're back online` : '; marking with Kernel waits until you are back online'}.</p>
     {/if}
     {#if solve.marking}<p class="sr-only" aria-live="polite">Marking question {solve.marking.done} of {solve.marking.total}.</p>{/if}
-    {#if error}<p class="sb-err" role="alert">{error}{#if solve.online} <button type="button" class="linkish" onclick={settings}>Kernel settings</button>{/if}</p>{/if}
-    {#if solve.saveError}<p class="sb-err" role="alert">This browser is out of space for saved answers: your latest changes may not be kept. Clearing answers on papers you've finished frees space.</p>{/if}
+    {#if error}<p class={alertClass({ tone: 'bad', variant: 'inline' })} role="alert">{error}{#if solve.online} <button type="button" class="linkish" onclick={settings}>Kernel settings</button>{/if}</p>{/if}
+    {#if solve.saveError}<p class={alertClass({ tone: 'bad', variant: 'inline' })} role="alert">This browser is out of space for saved answers: your latest changes may not be kept. Clearing answers on papers you've finished frees space.</p>{/if}
   </section>
 {/if}
 
@@ -172,7 +173,6 @@
   .sb-sub { font-size: 13px; color: var(--muted); }
   .sb-acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
   .sb-note { margin: 0; font-size: 13px; color: var(--muted); }
-  .sb-err { margin: 0; font-size: 13px; color: var(--bad); }
   .sb-off { margin: 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; background: color-mix(in srgb, var(--muted) 12%, transparent); }
   .sb-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 13px; color: var(--muted); }
   .sb-copy .linkish:disabled { opacity: .45; cursor: default; }

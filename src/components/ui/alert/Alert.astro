@@ -1,0 +1,12 @@
+---
+/* Alert for Astro pages (design-system/ui/alert.md): the same as Alert.svelte. */
+import type { HTMLAttributes } from 'astro/types';
+import { alertClass, type AlertTone, type AlertVariant } from './variants';
+
+type Props = Omit<HTMLAttributes<'p'>, 'class' | 'title'> & { tone?: AlertTone; variant?: AlertVariant; title?: string; class?: string };
+const { tone = 'warn', variant = 'box', title, class: cls, ...rest } = Astro.props;
+const icon = tone === 'info' ? 'i' : tone === 'good' ? '✓' : '!';
+---
+{variant === 'inline'
+  ? <p class={alertClass({ tone, variant, class: cls })} {...rest}>{title && <><b>{title}</b> </>}<slot /></p>
+  : <p class={alertClass({ tone, variant, class: cls })} {...rest}><span class="bang" aria-hidden="true">{icon}</span><span>{title && <><b>{title}</b> </>}<slot /></span></p>}

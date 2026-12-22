@@ -1,4 +1,7 @@
 ---
+import AskPair from '../../../../components/blocks/ask-pair/AskPair.astro';
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../components/blocks/credit-note/Sources.astro';
 /* The redesigned single-topic page (flat shell), at the hidden /next/<subject>/topics/<topic>/ until it replaces
    /papers/<subject>/topics/<topic>/. Mirrors the redesigned past-paper page:
    - one calm header: back link to the unit's topics, unit/group eyebrow, short title, full spec statement, one
@@ -9,7 +12,6 @@
    - Biology Unit 5 scientific articles open in the right-hand booklet panel (DataBooklet.svelte), per part. */
 import Button from '../../../../components/ui/button/Button.astro';
 import OwnAI from '../../../../components/kernel/OwnAI.svelte';
-import AskElsewhere from '../../../../components/kernel/AskElsewhere.astro';
 import Shell from '../../../../layouts/Shell.astro';
 import '../../../../styles/papers.css';
 import { NEXT_SUBJECTS } from '../../../../data/paperSubjects';
@@ -19,7 +21,7 @@ import { topicList, partsByTopic, seriesName, paperSlug, topicIndex, questionNot
 import { resourceUrl } from '../../../../lib/contribute';
 import { quote } from '../../../../lib/papers/query';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
-import ExplorerHead from '../../../../components/papers/ExplorerHead.svelte';
+import QuestionList from '../../../../components/blocks/question-list/Root.astro';
 import { EX_BOOT } from '../../../../lib/papers/explorerBoot';
 import ResourceList from '../../../../components/papers/ResourceList.astro';
 import TopicPartTree, { type TreeTopicPart } from '../../../../components/papers/TopicPartTree.svelte';
@@ -33,6 +35,7 @@ import Topics from '../../../../components/blocks/question-card/Topics.astro';
 import MarkScheme from '../../../../components/blocks/question-card/MarkScheme.astro';
 import { partAlt } from '../../../../components/blocks/question-card/crop';
 import { cardClass } from '../../../../components/ui/card/variants';
+import Alert from '../../../../components/ui/alert/Alert.astro';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.flatMap((s) => {
@@ -93,13 +96,11 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
   resume={`${unit} ${point.id} · ${point.short}`}
 >
   {treeParts.length > 0 && (
-    <aside class="pq-ex" id="pq-ex" slot="side" aria-label="Question parts">
-      <ExplorerHead cap={`Parts · ${items.length}`} title={`${unit} · ${point.id}`} noun="parts list" />
-      <TypeFilter counts={kindCounts} noun={['part', 'parts']} />
-      <div class="pq-ex-body"><TopicPartTree client:load parts={treeParts} /></div>
-    </aside>
+    <QuestionList slot="side" label="Question parts" cap={`Parts · ${items.length}`} title={`${unit} · ${point.id}`} noun="parts list">
+      <Fragment slot="top"><TypeFilter counts={kindCounts} noun={['part', 'parts']} /></Fragment>
+      <TopicPartTree client:load parts={treeParts} />
+    </QuestionList>
   )}
-  {treeParts.length > 0 && <div class="pq-ex-bg" data-ex-close aria-hidden="true" slot="side"></div>}
   {treeParts.length > 0 && <script is:inline set:html={EX_BOOT}></script>}
 
   <header class="pq-head">
@@ -126,12 +127,11 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
       )}
     </div>
 
-    <p class="pq-credit">
+    <CreditNote variant="line">
       Topics were suggested by an AI reader{allChecked ? ' and checked a second time, spec point by spec point' : ' and are being checked'}.
       Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}
-      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
-      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>.
-    </p>
+      <Sources />.
+    </CreditNote>
   </header>
 
   {hasResources && (
@@ -164,9 +164,9 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
           return (
             <QuestionCard id={`q${idx + 1}`} data-kinds={x.part.kind}>
               <QuestionHead title={`${x.paper.unit} ${seriesName(x.paper, true)} · ${x.part.label}`} href={`/next/${s.id}/papers/${paperSlug(x.paper)}/#q${x.question.number}`} marks={x.part.marks} sizer>
-                <span class="kx-ask-pair"><Button class="kx-ask" data-kernel={partContext(x.paper, x.question, x.part, s.id, unitTitle)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</Button><AskElsewhere /></span>
+                <AskPair kernel={partContext(x.paper, x.question, x.part, s.id, unitTitle)} />
               </QuestionHead>
-              {questionNote(x.paper, x.question) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(x.paper, x.question)}</span></p>}
+              {questionNote(x.paper, x.question) && <Alert class="paper-note" title="Note">{questionNote(x.paper, x.question)}</Alert>}
               {articleData && (
                 <>
                   <div class="pq-article">

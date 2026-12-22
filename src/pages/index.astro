@@ -1,4 +1,5 @@
 ---
+import SectionHeader from '../components/blocks/section-header/SectionHeader.astro';
 import Button from '../components/ui/button/Button.astro';
 import Base from '../layouts/Base.astro';
 import Art from '../components/Art.svelte';
@@ -63,7 +64,7 @@ const ring = (i: number, r: number) => { const a = (i * 2 * Math.PI) / SUBJECTS.
   </section>
 
   <section class="section" aria-labelledby="subjects-h">
-    <div class="section-h"><div><h2 id="subjects-h">Subjects</h2><p>Every unit, from the 2018 specifications.</p></div></div>
+    <SectionHeader id="subjects-h" title="Subjects">Every unit, from the 2018 specifications.</SectionHeader>
     <div class="subjects">
       {SUBJECTS.map((s, i) => { const n = toolsFor(s.id).length; return (
         <a class={cardClass({ class: 'subject rise' })} href={`/${s.id}/`} style={`--hue:var(${s.hue});--i:${i + 1}`}>

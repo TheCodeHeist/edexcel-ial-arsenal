@@ -6,7 +6,7 @@
      a key checks itself. Answers and marks are kept in this browser (solve.svelte.ts). */
   import { Button } from '../ui/button';
   import { Textarea } from '../ui/textarea';
-  import { carousel } from '../../lib/ui/jumpCarousel';
+  import { Carousel } from '../ui/carousel';
   import { toast } from '../ui/toast';
   import { Spinner } from '../ui/spinner';
   import { Skeleton } from '../ui/skeleton';
@@ -21,7 +21,7 @@
   } from '../../lib/papers/solve.svelte';
   import { checkOrQueue, unqueue } from '../../lib/papers/marker';
   import InkPad from './InkPad.svelte';
-  import AskElsewhere from '../kernel/AskElsewhere.svelte';
+  import { AskPair } from '../blocks/ask-pair';
   import { askPrompt } from '../../lib/kernel/handoff';
   import { PHOTOS_MAX, photoToJpeg, turnPhoto } from '../../lib/papers/photo';
   import { hasMath, mathify, toTex } from '../../lib/papers/typedMath';
@@ -29,6 +29,7 @@
   import { explainUrl, isPaperId } from '../../lib/contribute';
   import { Badge } from '../ui/badge';
   import * as RadioGroup from '../ui/radio-group';
+  import { alertClass } from '../ui/alert';
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
      it belongs to, for marking a question's parts together. `topics` are the part's spec points with their pages,
@@ -156,7 +157,6 @@
     { label: '⇌', title: 'Equilibrium arrow', ins: '⇌' },
   ];
   // on a phone the symbols are one row that scrolls sideways with arrows, like every pill row; wider screens wrap them
-  const symCarousel = (track: HTMLElement) => { const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' }); return () => c.destroy(); };
   const SYMBOLS = ['²', '³', '⁻¹', '×', '÷', '±', 'π', '°', 'Ω', 'μ', 'λ', 'θ', 'Δ', '→', '≈', '≤', '≥', '≠', '∝', '½']
     .map((s): Tool => ({ label: s, title: s, ins: s }));
   // a mock's q starts with the paper it came from
@@ -390,16 +390,12 @@
             <div class="kx-md" {@attach editableMath}>{@html render(mathify(a?.text ?? ''))}</div>
           </div>
         {/if}
-        <div class="car-track pa-track" {@attach symCarousel}>
-        <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier symbols" tabindex="-1" onmousedown={(e) => e.preventDefault()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
-        <div class="pa-syms car-list" role="toolbar" aria-label="Insert maths">
+        <Carousel class="pa-track" listClass="pa-syms" role="toolbar" aria-label="Insert maths" noun="symbols" keepFocus>
           <button type="button" class="pa-eqbtn" class:lead={subject === 'maths'} aria-expanded={eqOpen} onmousedown={(e) => e.preventDefault()} onclick={openEquation}
             title="Write an equation that looks like it does on paper (with the cursor in an equation, edit that one)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12" /></svg>Equation</button>
           {#each tools as t (t.label)}<button type="button" title={t.title} aria-label={t.title} onmousedown={(e) => e.preventDefault()} onclick={() => insert(t.ins)}>{t.label}</button>{/each}
-        </div>
-        <button type="button" class="car-arrow" data-dir="1" aria-label="More symbols" tabindex="-1" onmousedown={(e) => e.preventDefault()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
-        </div>
+        </Carousel>
       {:else}
         {#key solve.answers}
           <InkPad ink={a?.ink} {over} refs={ctx.qp} {label} {startOver}
@@ -429,7 +425,7 @@
           {/if}
           <input bind:this={picker} type="file" accept="image/*" multiple hidden onchange={(e) => addPhotos(e.currentTarget.files ?? [])} />
         </div>
-        {#if photoErr}<p class="pa-err" role="alert">{photoErr}</p>{/if}
+        {#if photoErr}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'pa-err' })} role="alert">{photoErr}</p>{/if}
       {/if}
       {#if otherToo}
         <p class="pa-hint">You also have {mode === 'type' ? 'handwritten working' : 'a typed answer'} for this part; Kernel marks both.</p>
@@ -457,7 +453,7 @@
       {/if}
       <p class="sr-only" aria-live="polite">{announce}</p>
       {#if err}
-        <p class="pa-err" role="alert">{err}
+        <p class={alertClass({ tone: 'bad', variant: 'inline', class: 'pa-err' })} role="alert">{err}
           {#if /sign in|key|allowance|Puter|Gemini/i.test(err)}<button type="button" class="linkish" onclick={settings}>Kernel settings</button>{/if}</p>
       {/if}
 
@@ -497,7 +493,7 @@
               {/if}
               <p class="pa-yes"><b>Why {answer}</b> {#if renderMath && HAS_TEX.test(why.right)}{@html renderMath(why.right)}{:else}{why.right}{/if}</p>
               <div class="pa-whyrow">
-                <span class="kx-ask-pair"><Button onclick={askWhy}>Ask Kernel about this</Button><AskElsewhere prompt={(as) => askPrompt({ ask: whyAsk(), context: ctx, as })} context={ctx} /></span>
+                <AskPair onask={askWhy} label="Ask Kernel about this" prompt={(as) => askPrompt({ ask: whyAsk(), context: ctx, as })} context={ctx} />
                 {#if isPaperId(srcPaper)}<a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener" data-explanation={JSON.stringify({ idea: why.idea, right: why.right, wrong: why.wrong })}>Improve this explanation</a>{/if}
               </div>
               {#if why.by}<p class="pa-by-credit">Explained by {#if why.by.github}<a href={`https://github.com/${why.by.github}`} rel="noopener">{why.by.name}</a>{:else}{why.by.name}{/if}</p>{/if}
@@ -531,7 +527,7 @@
   .pa-why .pa-yes b { color: var(--good); }
   .pa-why :global(.btn), :global(.btn.pa-whybtn) { align-self: flex-start; }
   .pa-whyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-  .pa-whyrow .kx-ask-pair { margin-left: 0; }
+  .pa-whyrow :global(.kx-ask-pair) { margin-left: 0; }
   .pa-contrib { font-size: 12.5px; color: var(--muted); }
   .pa-contrib:hover { color: var(--accent); }
   .pa-why .pa-by-credit { font-size: 12px; color: var(--muted); }
@@ -558,19 +554,19 @@
   .pa-mode button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 
 
-  .pa-syms { display: flex; flex-wrap: wrap; gap: 4px; }
-  .pa-syms .pa-eqbtn { display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; font-weight: 600; font-size: 13px; }
-  :global(:root[data-surface="phone"]) .pa-syms { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
-  :global(:root[data-surface="phone"]) .pa-syms button { flex: none; min-width: 36px; height: 34px; }
+  :global(.pa-syms) { display: flex; flex-wrap: wrap; gap: 4px; }
+  :global(.pa-syms) .pa-eqbtn { display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; font-weight: 600; font-size: 13px; }
+  :global(:root[data-surface="phone"] .pa-syms) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+  :global(:root[data-surface="phone"] .pa-syms) button { flex: none; min-width: 36px; height: 34px; }
   .pa-eqbtn svg { width: 14px; height: 14px; }
-  .pa-syms .pa-eqbtn.lead, .pa-syms .pa-eqbtn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent);
+  :global(.pa-syms) .pa-eqbtn.lead, :global(.pa-syms) .pa-eqbtn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent);
     background: color-mix(in srgb, var(--accent) 8%, var(--raised)); }
   .pa-preview :global(.katex.pa-eq) { cursor: pointer; border-radius: 4px; }
   .pa-preview :global(.katex.pa-eq:hover) { background: color-mix(in srgb, var(--accent) 10%, transparent); }
   .pa-preview :global(.katex.pa-eq:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .pa-syms button { min-width: 30px; height: 28px; padding: 0 6px; border-radius: 7px; border: 1px solid var(--rim); background: var(--raised);
+  :global(.pa-syms) button { min-width: 30px; height: 28px; padding: 0 6px; border-radius: 7px; border: 1px solid var(--rim); background: var(--raised);
     color: var(--ink); font: 500 14px/1 var(--f-body); cursor: pointer; }
-  .pa-syms button:hover { border-color: var(--accent); color: var(--accent); }
+  :global(.pa-syms) button:hover { border-color: var(--accent); color: var(--accent); }
   .pa-hint { margin: 0; font-size: 12.5px; color: var(--muted); }
   .pa-preview { padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--rim); font-size: 15px; overflow-x: auto; }
   .pa-preview .pa-cap { display: block; margin-bottom: 2px; }
@@ -585,7 +581,7 @@
   .pa-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   :global(.btn.pa-discuss) { margin-left: auto; }
   :global(.btn) svg { width: 16px; height: 16px; }
-  .pa-err { margin: 0; font-size: 13px; color: var(--bad); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+  .pa-err { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
 
   .pa-self { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
   .pa-cap { margin: 0; font: 600 12px/1.3 var(--f-mono); color: var(--muted); }

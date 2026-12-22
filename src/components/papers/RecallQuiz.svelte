@@ -6,6 +6,7 @@
      students and checked by a maintainer, and the "Add a question" link opens the recall form for this resource. */
   import { Button } from '../ui/button';
   import type { RecallItem } from '../../lib/papers/registry';
+  import { collapsibleClass } from '../ui/collapsible';
 
   let { items, addUrl }: { items: RecallItem[]; addUrl: string } = $props();
 
@@ -20,7 +21,7 @@
   function reset() { picks = {}; shown = {}; }
 </script>
 
-<details class="rq">
+<details class={collapsibleClass({ class: 'rq' })}>
   <summary>Check yourself <span class="rq-n">{items.length} question{items.length === 1 ? '' : 's'}</span></summary>
   <ol class="rq-list">
     {#each items as x (x.id)}
@@ -63,7 +64,6 @@
 <style>
   .rq { margin-top: 6px; border: 1px solid var(--rim); border-radius: var(--r-md); padding: 0 12px; }
   .rq[open] { padding-bottom: 10px; }
-  .rq summary { cursor: pointer; padding: 8px 0; font-size: 13.5px; font-weight: 700; }
   .rq-n { margin-left: 6px; font: 600 11px/1 var(--f-mono); color: var(--muted); }
   .rq-list { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; }
   .rq-item { font-size: 14px; }

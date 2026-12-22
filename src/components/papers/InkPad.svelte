@@ -30,6 +30,7 @@
     type BgCrop, type Ink, type InkTool, type Paper, type Stroke,
   } from '../../lib/papers/ink';
   import { inkPrefs, loadInkPrefs, setInkPrefs, type PadTool } from '../../lib/papers/solve.svelte';
+  import { collapsibleClass } from '../ui/collapsible';
 
   let { ink, over = [], refs = [], label, height = 420, startOver = false, onchange }: {
     ink?: Ink; over?: BgCrop[]; refs?: string[]; label: string; height?: number; startOver?: boolean;
@@ -961,7 +962,7 @@
       </p>
     {/if}
     {#if focus && !docOver && refs.length}
-      <details class="ip-ref" bind:open={showRef}>
+      <details class={collapsibleClass({ class: 'ip-ref' })} bind:open={showRef}>
         <summary>Question</summary>
         {#each refs as src (src)}<img class="crop" {src} alt="" loading="lazy" />{/each}
       </details>
@@ -1118,7 +1119,6 @@
   .ip.focus.side-left .ip-bar { border-right: 1px solid var(--line); padding-left: max(8px, env(safe-area-inset-left)); }
   .ip.focus.side-right .ip-bar { border-left: 1px solid var(--line); padding-right: max(8px, env(safe-area-inset-right)); }
   .ip.focus.upright .ip-scroll { height: 100%; }
-  .ip-ref summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
   .ip-ref img { margin: 4px auto 0; }
   :global(html.ip-locked), :global(html.ip-locked body) { overflow: hidden; }
 

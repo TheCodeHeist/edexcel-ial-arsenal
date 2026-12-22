@@ -1,4 +1,5 @@
 ---
+import SectionHeader from '../../components/blocks/section-header/SectionHeader.astro';
 /* The redesigned home page, the first view on the flat shell (Shell.astro). It lives at the hidden /next/ route
    until the redesign replaces the live / page. Order, top to bottom: the masthead (in the shell),
    the hero, the subjects, then every tool with search and a subject filter.
@@ -35,10 +36,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
   </section>
 
   <section class="sec" aria-labelledby="subjects-h">
-    <div class="sec-h">
-      <h2 id="subjects-h">Subjects</h2>
-      <p>Every unit, from the 2018 specifications.</p>
-    </div>
+    <SectionHeader id="subjects-h" title="Subjects">Every unit, from the 2018 specifications.</SectionHeader>
     <div class="subjects">
       {NEXT_SUBJECTS.map((s, i) => { const n = s.tools ? toolsFor(s.id as SubjectId).length : 0; return (
         <a class="subject" href={`/next/${s.id}/`} style={`--hue:var(${s.hue});--i:${i + 1}`}>

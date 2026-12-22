@@ -1,0 +1,10 @@
+---
+/* Empty for Astro pages (design-system/ui/empty.md): the same as Empty.svelte. */
+import { emptyClass, type EmptyVariant } from './variants';
+
+interface Props { title?: string; variant?: EmptyVariant; class?: string }
+const { title, variant = 'card', class: cls } = Astro.props;
+---
+{variant === 'line'
+  ? <p class={emptyClass({ variant, class: cls })}><slot /></p>
+  : <div class={emptyClass({ variant, class: cls })}>{title && <h3>{title}</h3>}<slot /></div>}

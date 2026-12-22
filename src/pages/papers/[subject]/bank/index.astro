@@ -1,4 +1,7 @@
 ---
+import SectionHeader from '../../../../components/blocks/section-header/SectionHeader.astro';
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../components/blocks/credit-note/Sources.astro';
 /* Question bank: every checked question of a subject, across all its units, filtered and sorted with a form or a
    small query language (lib/papers/query.ts), shown a page at a time, and exported as a question-paper PDF and
    a mark-scheme PDF. Nothing is searched until the Search button is pressed: the bank (/papers/<subject>/bank/
@@ -10,7 +13,7 @@ import QuestionBank from '../../../../components/papers/QuestionBank.svelte';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { bank } from '../../../../lib/papers/bankData';
 import { KINDS } from '../../../../lib/papers/mock';
-import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -52,16 +55,13 @@ const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: ki
   stats={[{ label: 'Questions', value: b.questions.length }, { label: 'Parts', value: parts }, { label: 'Papers', value: b.papers.length }]}
 >
   <section style={`--hue:var(${s.hue})`}>
-    <div class="section-h">
-      <div>
-        <h2><span class="d">Q</span>uestion bank</h2>
-        <p>Every checked {s.name} question from every unit, filtered and sorted the way you want, a page at a time,
-          and printable as a question paper and a mark scheme.</p>
-      </div>
-      <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button></div>
-    </div>
+    <SectionHeader>Every checked {s.name} question from every unit, filtered and sorted the way you want, a page at a time,
+          and printable as a question paper and a mark scheme.
+      <Fragment slot="title"><span class="d">Q</span>uestion bank</Fragment>
+      <div slot="actions" class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button></div>
+    </SectionHeader>
     {b.questions.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state rise' })}>
+      <div class={emptyClass({ class: 'rise' })}>
         <h3>No {s.name} questions yet</h3>
         <p>The bank fills as {s.name} papers are split into questions and checked.</p>
       </div>
@@ -69,11 +69,10 @@ const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: ki
       <QuestionBank client:load subject={s.id} subjectName={s.name} units={units} years={years}
         kinds={kindChoices} topicUnits={topicUnits} total={b.questions.length} />
     )}
-    <p class={cardClass({ class: 'credit-note mock-credit' })}>
+    <CreditNote>
       The questions and mark schemes are © Pearson Education Ltd, shared for free by{' '}
-      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
-      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Every question is shown with the
+      <Sources />. Every question is shown with the
       paper it came from.
-    </p>
+    </CreditNote>
   </section>
 </Base>

@@ -1,0 +1,3 @@
+/* Ask pair (design-system/ui/ask-pair.md): sits at the end of a row (a question's head, an answer's buttons). */
+.kx-ask-pair{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.kx-ask-pair .kx-ask{margin-left:0}

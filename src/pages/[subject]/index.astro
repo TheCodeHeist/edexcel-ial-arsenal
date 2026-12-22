@@ -1,4 +1,5 @@
 ---
+import SectionHeader from '../../components/blocks/section-header/SectionHeader.astro';
 /* One page per subject: its tools, then the unit map showing which units have tools so far. */
 import Button from '../../components/ui/button/Button.astro';
 import Base from '../../layouts/Base.astro';
@@ -8,6 +9,7 @@ import { toolsFor, toolsForUnit } from '../../data/tools';
 import { papersFor } from '../../lib/papers/registry';
 import Badge from '../../components/ui/badge/Badge.astro';
 import { cardClass } from '../../components/ui/card/variants';
+import { emptyClass } from '../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -26,19 +28,16 @@ const papers = papersFor(s.id).length;
   stats={[{ label: 'Tools', value: tools.length }, { label: 'Units covered', value: `${covered}/${s.units.length}` }]}
 >
   <section aria-labelledby="tools-h" style={`--hue:var(${s.hue})`}>
-    <div class="section-h">
-      <div>
-        <h2 id="tools-h"><span class="d">{s.name[0]}</span>{s.name.slice(1)} tools</h2>
-        <p>{s.blurb}</p>
-      </div>
-      {papers > 0 && <div class="ctas"><Button variant="primary" href={`/papers/${s.id}/`}>Past papers ({papers})</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/resources/`}>Resources</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button></div>}
-    </div>
+    <SectionHeader id="tools-h">{s.blurb}
+      <Fragment slot="title"><span class="d">{s.name[0]}</span>{s.name.slice(1)} tools</Fragment>
+      {papers > 0 && <div slot="actions" class="ctas"><Button variant="primary" href={`/papers/${s.id}/`}>Past papers ({papers})</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/resources/`}>Resources</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button></div>}
+    </SectionHeader>
     {tools.length ? (
       <div class="tools">
         {tools.map((tool, i) => <div class="rise" style={`--i:${i}`}><ToolCard tool={tool} i={i} /></div>)}
       </div>
     ) : (
-      <div class={cardClass({ class: 'empty-state rise' })}>
+      <div class={emptyClass({ class: 'rise' })}>
         <h3>Nothing here yet</h3>
         <p>{s.name} tools are being built. The unit map below shows what the site will cover.</p>
       </div>
@@ -46,9 +45,7 @@ const papers = papersFor(s.id).length;
   </section>
 
   <section class="section" aria-labelledby="units-h" style={`--hue:var(${s.hue})`}>
-    <div class="section-h">
-      <div><h2 id="units-h">Unit map</h2><p>Every {s.name} unit, and the tools that cover it.</p></div>
-    </div>
+    <SectionHeader id="units-h" title="Unit map">Every {s.name} unit, and the tools that cover it.</SectionHeader>
     <div class="units">
       {s.units.map((u, i) => { const ts = toolsForUnit(u.code); return (
         <article class={cardClass({ class: 'unit rise' })} style={`--i:${i + 2}`}>

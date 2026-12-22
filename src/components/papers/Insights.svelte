@@ -12,6 +12,8 @@
   import type { PartKind } from '../../lib/papers/types';
   import { cardClass } from '../ui/card';
   import { Checkbox } from '../ui/checkbox';
+  import { Progress } from '../ui/progress';
+  import { emptyClass } from '../ui/empty';
 
   interface Unit { code: string; badge: string; title: string; papers: number }
   let { subject, units }: { subject: string; units: Unit[] } = $props();
@@ -149,14 +151,14 @@
   </nav>
 
   {#if !unit}
-    <div class={cardClass({ class: 'empty-state rise' })}>
+    <div class={emptyClass({ class: 'rise' })}>
       <h3>Pick a unit</h3>
       <p>Its past papers are read when you ask: which spec points come up, which haven't lately, and which questions have been set before.</p>
     </div>
   {:else if loading}
-    <div class={cardClass({ class: 'empty-state' })}><p>Reading {unit}'s papers…</p></div>
+    <div class={emptyClass()}><p>Reading {unit}'s papers…</p></div>
   {:else if failed}
-    <div class={cardClass({ class: 'empty-state' })}><h3>Couldn't load {unit}</h3><p>Check your connection and pick the unit again.</p></div>
+    <div class={emptyClass()}><h3>Couldn't load {unit}</h3><p>Check your connection and pick the unit again.</p></div>
   {:else if data}
     <header class={cardClass({ class: 'ins-head rise' })}>
       <p class="eyebrow">{data.unit} · {data.title}</p>
@@ -208,7 +210,7 @@
                   {#if s.due}<span class="flag due">◷ Not seen lately</span>{/if}
                   {#if s.topic.group < 0}<span class="flag other">Other unit</span>{/if}
                 </th>
-                <td><span class="meter" style={`--v:${s.share}`}></span><span class="mv">{s.seen}/{series.length}</span></td>
+                <td><Progress value={s.share} color="var(--h)" class="meter" /><span class="mv">{s.seen}/{series.length}</span></td>
                 <td class="num">{s.seen ? fmt(s.perPaper) : '—'}</td>
                 <td>{s.last ? seriesLabel(s.last) : 'Never'}</td>
                 <td>{sinceText(s)}{#if s.seen >= 2}<small> · usually every {fmt(s.every)}</small>{/if}</td>
@@ -265,7 +267,7 @@
         <p class="ins-note">{data.asked.length ? 'Questions asked again in other words are still being found for' : 'Questions asked again in other words haven\'t been looked for in'} {data.unit} yet; the word-for-word matches below are complete.</p>
       {/if}
       {#if !data.clusters.length && !data.asked.length}
-        <div class={cardClass({ class: 'empty-state' })}><p>No question in {data.unit} has been found asked again.</p></div>
+        <div class={emptyClass()}><p>No question in {data.unit} has been found asked again.</p></div>
       {/if}
       {#if data.asked.length}
         <h3 class="ins-h">Asked again <span>{data.asked.length}</span></h3>
@@ -321,7 +323,7 @@
               {#each rows as r}
                 <tr>
                   <th scope="row">{r.name}</th>
-                  <td><span class="meter" style={`--v:${r.share}`}></span><span class="mv">{pct(r.share)}</span></td>
+                  <td><Progress value={r.share} color="var(--h)" class="meter" /><span class="mv">{pct(r.share)}</span></td>
                   <td class="num">{fmt(r.avg)}</td>
                   <td class="num">{fmt(r.lo)}–{fmt(r.hi)}</td>
                   <td><span class="spark" aria-hidden="true">{#each r.per as m, i}<i style={`--sh:${m / spark(r.per)}`} title={`${data!.papers[i].label}: ${fmt(m)} marks`}></i>{/each}</span></td>
@@ -380,8 +382,7 @@
   .flag.staple{color:var(--ink);background:color-mix(in srgb,var(--h) 18%,transparent)}
   .flag.due{color:var(--ink);background:color-mix(in srgb,var(--amph) 22%,transparent)}
   .flag.other{color:var(--muted);background:color-mix(in srgb,var(--ink) 7%,transparent)}
-  .meter{display:inline-block;width:72px;height:8px;border-radius:4px;vertical-align:middle;margin-right:8px;
-    background:linear-gradient(90deg,var(--h) calc(var(--v) * 100%),color-mix(in srgb,var(--ink) 9%,transparent) 0)}
+  :global(.meter){margin-right:8px}
   .mv{font-variant-numeric:tabular-nums}
   .spark{display:inline-flex;align-items:flex-end;gap:2px;height:22px}
   .spark i{width:5px;height:max(2px,calc(var(--sh) * 22px));background:color-mix(in srgb,var(--h) 80%,transparent);border-radius:2px 2px 0 0}

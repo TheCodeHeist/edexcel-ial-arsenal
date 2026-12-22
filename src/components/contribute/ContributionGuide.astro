@@ -5,6 +5,7 @@ import { REPO, CONTRIBUTIONS, suggestUrl, type ContributionKind } from '../../li
 import { GATEWAY } from '../../lib/gatewayConfig.mjs';
 import type { contributionGuideData } from '../../lib/contributionGuide';
 import { cardClass } from '../ui/card/variants';
+import { collapsibleClass } from '../ui/collapsible/variants';
 
 interface Props {
   people: ReturnType<typeof contributionGuideData>['people'];
@@ -58,7 +59,7 @@ const WHERE: Record<ContributionKind, [string, string?]> = {
     <noscript><p class="contrib-note"><b>The form needs JavaScript.</b> Turn it on in your browser, then press one of the choices above.</p></noscript>
 
     <div class="contrib-guide" aria-label="More about contributing">
-      <details class="contrib-detail">
+      <details class={collapsibleClass({ variant: 'box', class: 'contrib-detail' })} name="contrib-guide">
         <summary>How it works</summary>
         <div class="contrib-detail-body">
           <ol class="contrib-steps">
@@ -78,7 +79,7 @@ const WHERE: Record<ContributionKind, [string, string?]> = {
           </ul>
         </div>
       </details>
-      <details class="contrib-detail">
+      <details class={collapsibleClass({ variant: 'box', class: 'contrib-detail' })} name="contrib-guide">
         <summary>A few ground rules</summary>
         <div class="contrib-detail-body">
           <ul>
@@ -90,7 +91,7 @@ const WHERE: Record<ContributionKind, [string, string?]> = {
           </ul>
         </div>
       </details>
-      <details class="contrib-detail">
+      <details class={collapsibleClass({ variant: 'box', class: 'contrib-detail' })} name="contrib-guide">
         <summary>Credit and contributors</summary>
         <div class="contrib-detail-body">
           <p>When you suggest something you choose how you're thanked: by your GitHub username, by a name you type (a first
@@ -106,7 +107,7 @@ const WHERE: Record<ContributionKind, [string, string?]> = {
           )}
         </div>
       </details>
-      <details class="contrib-detail">
+      <details class={collapsibleClass({ variant: 'box', class: 'contrib-detail' })} name="contrib-guide">
         <summary>For coders</summary>
         <div class="contrib-detail-body">
           <p>Want to change the code, or help with the paper pipeline? Start with <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> on GitHub.</p>
@@ -159,11 +160,7 @@ const WHERE: Record<ContributionKind, [string, string?]> = {
   .contrib-card small { margin-top: auto; font-size: 12px; color: var(--muted); }
   .contrib-note { font-size: .9em; }
   .contrib-guide { display: grid; gap: 8px; margin-top: 18px; }
-  .contrib-detail { min-width: 0; border: 1px solid var(--rim); border-radius: var(--r-md); }
-  .contrib-detail > summary { box-sizing: border-box; min-height: 44px; padding: 11px 14px; cursor: pointer; font-weight: 650; }
-  .contrib-detail > summary::marker { color: var(--accent); }
-  .contrib-detail > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-md); }
-  .contrib-detail[open] > summary { border-bottom: 1px solid var(--rim); }
+  .contrib-detail { min-width: 0; }
   .contrib-detail-body { padding: 12px 14px 2px; overflow-wrap: anywhere; }
   .contrib-detail-body h3 { margin: 16px 0 8px; }
   .contrib-steps li { margin-bottom: 6px; }

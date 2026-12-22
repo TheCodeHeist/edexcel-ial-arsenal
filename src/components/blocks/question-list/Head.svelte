@@ -2,7 +2,7 @@
   /* The header of the question list's window (<aside id="pq-ex">): what it lists, its buttons, and the resize handle
      in the gutter beside it. Plain markup, so the paper and topic pages can render it without hydrating it; the
      clicks and drags are handled by explorerDock.ts, through the data-ex-* attributes. */
-  import * as Sidebar from '../ui/sidebar';
+  import * as Sidebar from '../../ui/sidebar';
   let { cap, title, noun }: { cap: string; title: string; noun: string } = $props();
 </script>
 

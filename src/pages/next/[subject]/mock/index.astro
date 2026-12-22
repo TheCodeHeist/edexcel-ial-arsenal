@@ -1,4 +1,7 @@
 ---
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../components/blocks/credit-note/Sources.astro';
 /* The redesigned Mock paper page (flat shell), at the hidden /next/<subject>/mock/ until it replaces
    /papers/<subject>/mock/. Cuts the status bar, three redundant nav buttons, and heavy setup card grid:
    units use the same pill carousel as the paper and topic browsers, length and answer mode sit side by side,
@@ -10,7 +13,7 @@ import MockPaper from '../../../../components/papers/MockPaper.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList } from '../../../../lib/papers/registry';
 import { pool } from '../../../../lib/papers/mockPool';
-import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -38,26 +41,21 @@ const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x
   tab={s.id}
   hue={s.hue}
 >
-  <section class="pp-head" aria-labelledby="mk-h">
-    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
-    <h1 id="mk-h">Mock paper</h1>
-    <p class="lede">Real past-paper questions, picked to the length you want, with a timer and mark schemes.</p>
-  </section>
+  <PageHeader id="mk-h" title="Mock paper" back={{ href: `/next/${s.id}/`, label: s.name }}>Real past-paper questions, picked to the length you want, with a timer and mark schemes.</PageHeader>
 
   <section class="sec" aria-label="Mock paper setup and exam">
     {units.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state' })}>
+      <div class={emptyClass()}>
         <h3>No {s.name} mocks yet</h3>
         <p>Mocks can be made once {s.name} papers have been split into questions and checked.</p>
       </div>
     ) : (
       <MockPaper client:load subject={s.id} subjectName={s.name} units={units} flat />
     )}
-    <p class="pp-credit">
+    <CreditNote variant="line">
       Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}
-      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
-      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>. Each question's paper is named
+      <Sources />. Each question's paper is named
       with its mark scheme.
-    </p>
+    </CreditNote>
   </section>
 </Shell>

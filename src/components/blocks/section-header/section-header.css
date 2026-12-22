@@ -1,0 +1,7 @@
+/* Section header (design-system/ui/section-header.md). Classic and the redesign share the markup; the redesign
+   sets a bigger heading. Loaded from global.css. */
+.section-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
+.section-h p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.flat .section-h{margin-bottom:20px}
+.flat .section-h h2{font-size:calc(clamp(26px,2.8vw,36px)*var(--th));letter-spacing:-.015em}
+.flat .section-h p{margin:6px 0 0}

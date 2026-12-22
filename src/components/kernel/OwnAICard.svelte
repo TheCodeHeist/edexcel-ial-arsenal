@@ -7,6 +7,7 @@
   import { countShown, linkPrompt, packPrompt, studyPack, type OwnPaper, type Pack } from '../../lib/kernel/ownAi';
   import TutorSetup from './TutorSetup.svelte';
   import { onMount } from 'svelte';
+  import { collapsibleClass } from '../ui/collapsible';
 
   let { paper, close }: { paper: OwnPaper; close: () => void } = $props();
   let share = $state(-1);            // how much of the PDF is made, 0 to 1; -1 when it isn't being made
@@ -81,7 +82,7 @@
 {/if}
 {#if hand}<Textarea size="sm" mono class="kx-cc-text" readonly rows={5} aria-label="The message, to copy by hand" onfocus={(e) => e.currentTarget.select()} value={hand} />{/if}
 
-<details>
+<details class={collapsibleClass()}>
   <summary>Set up your AI as a tutor</summary>
   <TutorSetup />
 </details>

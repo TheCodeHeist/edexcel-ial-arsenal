@@ -2,6 +2,7 @@
    question, work the mock's clock. It presses the page's own buttons wherever there is one, so an action here can never
    do something different from the button, and one that isn't on the page isn't offered. */
 import { onScreen, openPaper } from '../kernel/view';
+import { copyText } from '../../components/ui/copy-button/copy';
 import { setSolveOn, solve } from '../papers/solve.svelte';
 import type { CmdItem } from '../searchIndex';
 
@@ -70,7 +71,7 @@ export function pageActions(): CmdItem[] {
 
   const common = { boost: 0, group: undefined, changes: false };
   add('print', 'Print this page', 'Or save it as a PDF', 'print pdf paper', () => setTimeout(() => print(), 50), common);
-  add('copy', 'Copy a link to this page', location.pathname, 'copy link share url address', async () => { await navigator.clipboard.writeText(location.href); return 'Link copied'; }, { ...common, keep: true });
+  add('copy', 'Copy a link to this page', location.pathname, 'copy link share url address', async () => ((await copyText(location.href)) ? 'Link copied' : 'Couldn’t copy: the address bar has it'), { ...common, keep: true });
   if (document.fullscreenEnabled) add('full', document.fullscreenElement ? 'Leave full screen' : 'Full screen', 'Hides the browser around the page', 'fullscreen full screen focus', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()), { ...common, changes: true });
   add('back', 'Go back', 'The page before this one', 'back previous page', () => history.back(), common);
   return out;

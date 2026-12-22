@@ -1,0 +1,9 @@
+---
+/* Credit note (design-system/ui/credit-note.md): the note on a page that says where its papers, questions or links
+   came from. The wording is the page's own (slot); <Sources /> inside it names and links the paper sites. */
+import { creditClass, type CreditVariant } from './variants';
+
+interface Props { variant?: CreditVariant; class?: string }
+const { variant = 'card', class: cls } = Astro.props;
+---
+<p class={creditClass({ variant, class: cls })}><slot /></p>
