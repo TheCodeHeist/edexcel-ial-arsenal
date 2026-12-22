@@ -180,6 +180,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
   <LayoutPrompt client:load />
   <script>
     import { initUpdates } from '../lib/update';
+    import { initTooltips } from '../components/ui/tooltip';
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
@@ -208,6 +209,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     /* coming back through the back/forward cache, the old page must not still show the bar */
     addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('navigating'); });
     initUpdates();
+    initTooltips();
     initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
     glint('.card,.subject');

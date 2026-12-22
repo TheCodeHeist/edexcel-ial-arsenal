@@ -128,8 +128,8 @@ const browse = s.units.map((u) => {
   <div class="pq-body">
     <h2 class="sr-only">Questions</h2>
     {tree.length > 0 && <QuestionPager client:load place="top" marks={marks} />}
-    <div class="pq-one">
-      <PaperQuestions p={p} s={s} unit={unit} papersBase={base} topicsBase={`/next/${s.id}/topics`} jump={false} articleInPanel />
+    <div class="pq-one pq-sized">
+      <PaperQuestions p={p} s={s} unit={unit} papersBase={base} topicsBase={`/next/${s.id}/topics`} jump={false} articleInPanel sizer />
     </div>
     <noscript><style>.pq-one .qcard{display:block !important}</style></noscript>
     {tree.length > 0 && <QuestionPager client:load place="bottom" marks={marks} />}
@@ -142,11 +142,13 @@ const browse = s.units.map((u) => {
      Its docking, hiding and resizing, all remembered, are in explorerDock.ts. */
   import { qnav } from '../../../../lib/papers/paperNav.svelte';
   import { mountExplorerDock } from '../../../../lib/papers/explorerDock';
+  import { mountCropSize } from '../../../../lib/papers/cropSize';
 
   const root = document.documentElement;
   // on a phone the list of papers that asked a part before starts folded: it could be taller than the question itself
   if (root.dataset.surface === 'phone') for (const d of document.querySelectorAll<HTMLDetailsElement>('.seen-more')) d.open = false;
   if (document.getElementById('pq-ex')) mountExplorerDock((open) => { qnav.exOpen = open; });
+  mountCropSize();
   /* Biology Unit 5: the article opens in the booklet's side panel (DataBooklet.svelte) */
   document.addEventListener('click', (e) => {
     if ((e.target as Element).closest?.('[data-open-article]')) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'article' }));

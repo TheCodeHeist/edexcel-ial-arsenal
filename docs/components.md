@@ -120,7 +120,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `dropdown-menu` | planned | Kernel's `.kx-menu`, InkPad's `.ip-menu` |
 | `command` | planned | the search list inside CommandPalette (which becomes Command inside a Dialog) |
 | `toast` (shadcn/ui's `sonner`) | built: Undo after clearing a paper's answers, clearing the pen pad, removing what was drawn on the question and removing a photo; InkPad's hints; the update notice ([page](../design-system/ui/toast.md)) | none. Carbon Alchemy's note in the flask stays: it explains a reaction where it happened, not a toast |
-| `tooltip` | planned | 275 `title=` tooltips, which never show on a touch screen |
+| `tooltip` | built: takes over every `title` on the site (hover, keyboard focus, long press on touch); features keep writing `title` ([page](../design-system/ui/tooltip.md)) | none |
 
 ### Tier 2: the controls copied most
 
