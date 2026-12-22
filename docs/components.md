@@ -116,7 +116,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `popover` | built: settings (PerfPicker), OwnAI's and AskElsewhere's cards (the plain-HTML one through `openPopover`), PaperExplorer's panel, InkPad's thickness box; a bottom sheet on a phone ([page](../design-system/ui/popover.md)) | none |
 | `dropdown-menu` | planned | Kernel's `.kx-menu`, InkPad's `.ip-menu` |
 | `command` | planned | the search list inside CommandPalette (which becomes Command inside a Dialog) |
-| `toast` (shadcn/ui's `sonner`) | built: Undo after clearing a paper's answers, clearing the pen pad, removing what was drawn on the question and removing a photo; InkPad's hints; the update notice ([page](../design-system/ui/toast.md)) | none. Carbon Alchemy's note in the flask stays: it explains a reaction where it happened, not a toast |
+| `toast` (shadcn/ui's `sonner`) | built on svelte-sonner, styled only from our tokens: Undo after clearing a paper's answers, clearing the pen pad, removing what was drawn on the question and removing a photo; InkPad's hints; the update notice ([page](../design-system/ui/toast.md)) | none. Carbon Alchemy's note in the flask stays: it explains a reaction where it happened, not a toast |
 | `tooltip` | planned | 275 `title=` tooltips, which never show on a touch screen |
 
 ### Tier 2: the controls copied most

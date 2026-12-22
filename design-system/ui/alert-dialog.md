@@ -48,9 +48,23 @@ When the question belongs in a Svelte view's markup, use the component:
 ## How it behaves
 
 - Everything a Dialog does: top layer, page behind is inert and doesn't scroll, focus goes back to what opened it.
-- Centred, small (540px), with no ✕. Cancel, Escape, a tap on the backdrop or swiping the sheet away all mean no.
+- Centred, narrow (440px), with no ✕. Cancel, Escape, a tap on the backdrop or swiping the sheet away all mean no.
 - Focus starts on the go-ahead button, or on the back-out button when `tone="danger"`, so Enter never destroys
   anything by accident.
-- **On a phone** it is the same bottom sheet as every Dialog ([drawer rules](drawer.md)), with the two buttons side
-  by side across the bottom, where a thumb reaches them.
+- **On a phone** it is the same bottom sheet as every Dialog ([drawer rules](drawer.md)). The question and both
+  buttons sit together at the top of the sheet, so all of it is in view while the sheet rests half-way.
 - Screen readers hear it as an alert dialog (`role="alertdialog"`), with the title as its name.
+
+## How it looks
+
+Everything is centred, read top to bottom like a question you have to answer:
+
+1. An icon chip (48px, squircle): a question mark on `--accent-soft`, or a warning triangle in `--bad` on a 14%
+   `--bad` tint for `tone="danger"`.
+2. The title in the display serif (PT Serif, 21px), balanced over two lines if it wraps.
+3. The description in `--muted`, 14.5px, at most two or three lines.
+4. The two buttons side by side at equal width, back-out on the left, go-ahead on the right. The go-ahead is the
+   accent button, or `--bad` for danger.
+
+No header rule, no footer rule: it's one small card. The surface is the overlay tokens, like every Dialog, so the
+palettes, glass, the flat redesign and high contrast all work without rules of its own.

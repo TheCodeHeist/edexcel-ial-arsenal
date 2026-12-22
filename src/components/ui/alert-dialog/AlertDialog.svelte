@@ -40,8 +40,17 @@
 
 <!-- the setter runs when the Dialog closes itself (Escape, outside, swipe): that's a no -->
 <Dialog.Root bind:open={() => open, (v) => { if (!v) settle(false); }}>
-  <Dialog.Content role="alertdialog" size="sm" align="center" class="ui-alert">
-    <Dialog.Header {title} close={false} />
+  <Dialog.Content role="alertdialog" size="sm" align="center" class="ui-alert" data-tone={tone}>
+    <Dialog.Header close={false} class="ui-alert-head">
+      <span class="ui-alert-icon" aria-hidden="true">
+        {#if tone === 'danger'}
+          <svg viewBox="0 0 24 24"><path d="M12 4.5L21 19.5H3z" /><path d="M12 10v4.2M12 16.9v.1" /></svg>
+        {:else}
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.3M12 16.9v.1" /></svg>
+        {/if}
+      </span>
+      <Dialog.Title class="ui-alert-heading">{title}</Dialog.Title>
+    </Dialog.Header>
     {#if description || children}
       <Dialog.Body class="ui-alert-body">
         {#if description}<Dialog.Description class="ui-alert-desc">{description}</Dialog.Description>{/if}
@@ -49,7 +58,7 @@
       </Dialog.Body>
     {/if}
     <Dialog.Footer class="ui-alert-footer">
-      <button type="button" class="btn big" data-autofocus={tone === 'danger' ? '' : undefined} onclick={() => settle(false)}>{cancel}</button>
+      <button type="button" class="btn big ui-alert-no" data-autofocus={tone === 'danger' ? '' : undefined} onclick={() => settle(false)}>{cancel}</button>
       <button type="button" class="btn big primary ui-alert-go" data-tone={tone} data-autofocus={tone === 'danger' ? undefined : ''}
         onclick={() => settle(true)}>{confirm}</button>
     </Dialog.Footer>
