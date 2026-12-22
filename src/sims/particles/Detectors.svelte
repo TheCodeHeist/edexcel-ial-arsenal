@@ -14,6 +14,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import * as Drawer from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Detectors: a cloud chamber (any mix of real sources), a bubble chamber (classic events, and a collision lab where
      any particle can be fired at a proton, a deuteron or a second beam) and, beyond the spec, a collider detector.
@@ -30,6 +33,12 @@
   import { RM } from '../../lib/util';
 
   let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: DetPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  const hasSetup = $derived(manual && prefs.det !== 'collider');
+  const setupMode = $derived(prefs.det === 'cloud' ? 'cloud' : prefs.bmode);
+  onMount(() => watchNextPhone(active => { phoneNext = active; }));
 
   const EVENTS = bubbleEvents();
   const ev = $derived(EVENTS[Math.max(0, Math.min(EVENTS.length - 1, prefs.ev))]);
@@ -188,7 +197,7 @@
   <button type="button" class="fchip pchip" aria-pressed={on} onclick={click} title={get(id).name}><Sym s={get(id).sym} size="17px" /></button>
 {/snippet}
 
-<main class="layout det" hidden={off}>
+<main class="layout det" hidden={off} class:has-setup={hasSetup} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Detector">
     <div class="stage-head">
       <div class="label-chip"><small>Detector</small><span>{NAME[prefs.det][0]}</span></div>
@@ -231,7 +240,7 @@
     <div class="playbar">
       <button class="btn primary big playbtn" type="button" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
       {#if prefs.det === 'bubble' && prefs.bmode === 'collide'}
-        <button class="btn primary" type="button" onclick={() => fireCollision()}>Fire again</button>
+        <button class="btn primary" type="button" onclick={() => fireCollision()}>{manual && history.length === 0 ? 'Fire' : 'Fire again'}</button>
         <button class="btn" type="button" onclick={replay}>Replay</button>
       {:else if prefs.det === 'bubble'}
         <button class="btn" type="button" onclick={replay}>Replay the event</button>
@@ -243,100 +252,16 @@
   </section>
 
   <aside class="side">
-    <section class="panel" aria-label="Controls">
-      {#if prefs.det === 'cloud'}
-        <div class="ph"><h2>Sources <small class="ph-s">pick any mix</small></h2></div>
-        <div class="srcs" role="group" aria-label="Sources">
-          {#each CSOURCES as s (s.id)}
-            <button type="button" class="fchip" aria-pressed={prefs.srcs.includes(s.id)} onclick={() => toggleSrc(s.id)}>{s.label}</button>
-          {/each}
-        </div>
-        <div class="mixes"><small>Quick mixes:</small>{#each MIXES as [n, ids] (n)}<button type="button" class="linkish" onclick={() => { prefs.srcs = [...ids]; if (ids[0]) prefs.info = ids[0]; }}>{n}</button>{/each}</div>
-        <div class="ctls">
-          <div class="ctl">
-            <span class="ctl-l">Placing the sources</span>
-            <Seg label="Placing" options={[['apart', 'Each on its own holder', 'Apart'], ['one', 'All on one holder', 'Together']]} value={prefs.together ? 'one' : 'apart'} onchange={(x) => (prefs.together = x === 'one')} />
-          </div>
-          <div class="ctl">
-            <span class="ctl-l">Background</span>
-            <div class="toggles">
-              <label class="tog"><input type="checkbox" bind:checked={prefs.cosmic} /> Cosmic rays (muons, showers)</label>
-              <label class="tog"><input type="checkbox" bind:checked={prefs.radon} /> Radon in the air</label>
-            </div>
-          </div>
-          <div class="ctl">
-            <span class="ctl-l">Magnet</span>
-            <Seg label="Magnetic field" options={[['off', 'Off'], ['on', `${CLOUD_B} T`]]} value={prefs.field ? 'on' : 'off'} onchange={(x) => (prefs.field = x === 'on')} />
-          </div>
-        </div>
-      {:else if prefs.det === 'bubble' && prefs.bmode === 'classic'}
-        <div class="ph"><h2>Classic events</h2></div>
-        <div class="evlist" role="group" aria-label="Events">
-          {#each EVENTS as e, i (e.id)}
-            <button type="button" class="fchip" aria-pressed={prefs.ev === i} onclick={() => chooseEv(i)}><b>{i + 1}</b> {e.name}</button>
-          {/each}
-        </div>
-        <div class="ctls">
-          <div class="ctl">
-            <span class="ctl-l">Neutral particles</span>
-            <Seg label="Neutral particles" options={[['off', 'Invisible (as photographed)', 'Invisible'], ['on', 'Show as dashes', 'Dashed']]} value={prefs.neutral ? 'on' : 'off'} onchange={(x) => (prefs.neutral = x === 'on')} />
-          </div>
-        </div>
-      {:else if prefs.det === 'bubble'}
-        <div class="ph"><h2>Collision lab</h2></div>
+    {#if !hasSetup}
+      {@render setup()}
+    {:else if prefs.det === 'bubble' && prefs.bmode === 'collide'}
+      <section class="panel" aria-label="Collision readings">
         <div class="ctls coll">
-          <div class="ctl">
-            <span class="ctl-l">Beam</span>
-            <div class="bchips">{#each BEAMS as id (id)}{@render bchip(id, prefs.beam === id, () => { prefs.beam = id; prefs.chan = 'auto'; })}{/each}</div>
-          </div>
-          <label class="ctl"><span class="ctl-l">{prefs.beam === 'gamma' ? 'Photon energy' : 'Beam momentum'} <b>{pText(prefs.pb, prefs.beam)}</b></span>
-            <input class="slider" type="range" min={PMIN} max={PMAX} step="0.005" value={Math.log10(prefs.pb)} oninput={(e) => { prefs.pb = Math.round(10 ** +e.currentTarget.value); prefs.chan = 'auto'; }} aria-label="Beam momentum" /></label>
-          <div class="ctl">
-            <span class="ctl-l">Target</span>
-            <Seg label="Target" options={[['p', 'Proton (liquid H₂)', 'H₂'], ['d', 'Deuteron (liquid D₂)', 'D₂'], ['beam', 'Head-on beam', 'Beam']]} value={prefs.target} onchange={(x) => { prefs.target = x as DetPrefs['target']; prefs.chan = 'auto'; }} />
-          </div>
-          {#if headOn}
-            <div class="ctl">
-              <span class="ctl-l">Second beam (from the right)</span>
-              <div class="bchips">{#each BEAMS as id (id)}{@render bchip(id, prefs.beam2 === id, () => { prefs.beam2 = id; prefs.chan = 'auto'; })}{/each}</div>
-            </div>
-            <label class="ctl"><span class="ctl-l">Its momentum <b>{pText(prefs.pb2, prefs.beam2)}</b></span>
-              <input class="slider" type="range" min={PMIN} max={PMAX} step="0.005" value={Math.log10(prefs.pb2)} oninput={(e) => { prefs.pb2 = Math.round(10 ** +e.currentTarget.value); prefs.chan = 'auto'; }} aria-label="Second beam momentum" /></label>
-          {/if}
-          <dl class="reads">
-            <div><dt>√s available</dt><dd>{gev(W)}</dd></div>
-            <div><dt>Reactions open</dt><dd>{chans.open.length}</dd></div>
-          </dl>
-          <label class="ctl"><span class="ctl-l">Outcome</span>
-            <select class="sel" bind:value={prefs.chan} aria-label="Which reaction">
-              <option value="auto">Random, weighted by how likely each is</option>
-              {#each chans.open.slice(0, 40) as c (c.key)}<option value={c.key}>{c.label} ({c.w >= 0.001 ? (c.w * 100).toPrecision(2) : '<0.1'}%)</option>{/each}
-            </select>
-          </label>
-          <div class="ctl">
-            <span class="ctl-l">Liquid</span>
-            <Seg label="Liquid" options={[['h', 'Hydrogen'], ['f', 'Heavy (freon)']]} value={prefs.heavy ? 'f' : 'h'} onchange={(x) => (prefs.heavy = x === 'f')} />
-            {#if prefs.heavy}<small class="why">Freon is dense: particles lose energy faster ({HEAVY.loss} MeV/cm) and photons convert within about {((9 / 7) * HEAVY.X0).toFixed(0)} cm, against {((9 / 7) * HYDROGEN.X0 / 100).toFixed(1)} m in hydrogen. <span class="beyond">beyond the spec</span></small>{/if}
-          </div>
-          <div class="ctl">
-            <span class="ctl-l">Neutral particles</span>
-            <Seg label="Neutral particles" options={[['off', 'Invisible (as photographed)', 'Invisible'], ['on', 'Show as dashes', 'Dashed']]} value={prefs.neutral ? 'on' : 'off'} onchange={(x) => (prefs.neutral = x === 'on')} />
-          </div>
-          <button class="btn primary big" type="button" onclick={() => fireCollision()}>Fire</button>
-          {#if history.length > 1}
-            <div class="hist"><small>Recent:</small>{#each history.slice(1) as h (h.seed)}<button type="button" class="fchip" onclick={() => replayHistory(h)}>{h.label}</button>{/each}</div>
-          {/if}
+          {@render collisionReadings()}
+          {@render collisionHistory()}
         </div>
-      {:else}
-        <div class="ph"><h2>Fire a particle out from the collision</h2></div>
-        <div class="fires">
-          {#each SHOTS as s (s.id)}
-            <button type="button" class="btn" onclick={() => shoot(s.id)}>{s.label}</button>
-          {/each}
-          <button type="button" class="btn primary" onclick={shootAll}>One of each</button>
-        </div>
-      {/if}
-    </section>
+      </section>
+    {/if}
 
     {#if prefs.det === 'cloud'}
       <section class="panel" aria-label="About the source">
@@ -494,3 +419,119 @@
     {/if}
   </section>
 </main>
+
+
+{#snippet setup()}
+  <section class="panel" aria-label={hasSetup ? 'Detector setup' : 'Controls'}>
+    {#if prefs.det === 'cloud'}
+      <div class="ph"><h2>Sources <small class="ph-s">pick any mix</small></h2></div>
+      <div class="srcs" role="group" aria-label="Sources">
+        {#each CSOURCES as s (s.id)}
+          <button type="button" class="fchip" aria-pressed={prefs.srcs.includes(s.id)} onclick={() => toggleSrc(s.id)}>{s.label}</button>
+        {/each}
+      </div>
+      <div class="mixes"><small>Quick mixes:</small>{#each MIXES as [n, ids] (n)}<button type="button" class="linkish" onclick={() => { prefs.srcs = [...ids]; if (ids[0]) prefs.info = ids[0]; }}>{n}</button>{/each}</div>
+      <div class="ctls">
+        <div class="ctl">
+          <span class="ctl-l">Placing the sources</span>
+          <Seg label="Placing" options={[['apart', 'Each on its own holder', 'Apart'], ['one', 'All on one holder', 'Together']]} value={prefs.together ? 'one' : 'apart'} onchange={(x) => (prefs.together = x === 'one')} />
+        </div>
+        <div class="ctl">
+          <span class="ctl-l">Background</span>
+          <div class="toggles">
+            <label class="tog"><input type="checkbox" bind:checked={prefs.cosmic} /> Cosmic rays (muons, showers)</label>
+            <label class="tog"><input type="checkbox" bind:checked={prefs.radon} /> Radon in the air</label>
+          </div>
+        </div>
+        <div class="ctl">
+          <span class="ctl-l">Magnet</span>
+          <Seg label="Magnetic field" options={[['off', 'Off'], ['on', `${CLOUD_B} T`]]} value={prefs.field ? 'on' : 'off'} onchange={(x) => (prefs.field = x === 'on')} />
+        </div>
+      </div>
+    {:else if prefs.det === 'bubble' && prefs.bmode === 'classic'}
+      <div class="ph"><h2>Classic events</h2></div>
+      <div class="evlist" role="group" aria-label="Events">
+        {#each EVENTS as e, i (e.id)}
+          <button type="button" class="fchip" aria-pressed={prefs.ev === i} onclick={() => chooseEv(i)}><b>{i + 1}</b> {e.name}</button>
+        {/each}
+      </div>
+      <div class="ctls">
+        <div class="ctl">
+          <span class="ctl-l">Neutral particles</span>
+          <Seg label="Neutral particles" options={[['off', 'Invisible (as photographed)', 'Invisible'], ['on', 'Show as dashes', 'Dashed']]} value={prefs.neutral ? 'on' : 'off'} onchange={(x) => (prefs.neutral = x === 'on')} />
+        </div>
+      </div>
+    {:else if prefs.det === 'bubble'}
+      <div class="ph"><h2>Collision lab</h2></div>
+      <div class="ctls coll">
+        <div class="ctl">
+          <span class="ctl-l">Beam</span>
+          <div class="bchips">{#each BEAMS as id (id)}{@render bchip(id, prefs.beam === id, () => { prefs.beam = id; prefs.chan = 'auto'; })}{/each}</div>
+        </div>
+        <label class="ctl"><span class="ctl-l">{prefs.beam === 'gamma' ? 'Photon energy' : 'Beam momentum'} <b>{pText(prefs.pb, prefs.beam)}</b></span>
+          <input class="slider" type="range" min={PMIN} max={PMAX} step="0.005" value={Math.log10(prefs.pb)} oninput={(e) => { prefs.pb = Math.round(10 ** +e.currentTarget.value); prefs.chan = 'auto'; }} aria-label="Beam momentum" /></label>
+        <div class="ctl">
+          <span class="ctl-l">Target</span>
+          <Seg label="Target" options={[['p', 'Proton (liquid H₂)', 'H₂'], ['d', 'Deuteron (liquid D₂)', 'D₂'], ['beam', 'Head-on beam', 'Beam']]} value={prefs.target} onchange={(x) => { prefs.target = x as DetPrefs['target']; prefs.chan = 'auto'; }} />
+        </div>
+        {#if headOn}
+          <div class="ctl">
+            <span class="ctl-l">Second beam (from the right)</span>
+            <div class="bchips">{#each BEAMS as id (id)}{@render bchip(id, prefs.beam2 === id, () => { prefs.beam2 = id; prefs.chan = 'auto'; })}{/each}</div>
+          </div>
+          <label class="ctl"><span class="ctl-l">Its momentum <b>{pText(prefs.pb2, prefs.beam2)}</b></span>
+            <input class="slider" type="range" min={PMIN} max={PMAX} step="0.005" value={Math.log10(prefs.pb2)} oninput={(e) => { prefs.pb2 = Math.round(10 ** +e.currentTarget.value); prefs.chan = 'auto'; }} aria-label="Second beam momentum" /></label>
+        {/if}
+        {#if !manual}{@render collisionReadings()}{/if}
+        <label class="ctl"><span class="ctl-l">Outcome</span>
+          <select class="sel" bind:value={prefs.chan} aria-label="Which reaction">
+            <option value="auto">Random, weighted by how likely each is</option>
+            {#each chans.open.slice(0, 40) as c (c.key)}<option value={c.key}>{c.label} ({c.w >= 0.001 ? (c.w * 100).toPrecision(2) : '<0.1'}%)</option>{/each}
+          </select>
+        </label>
+        <div class="ctl">
+          <span class="ctl-l">Liquid</span>
+          <Seg label="Liquid" options={[['h', 'Hydrogen'], ['f', 'Heavy (freon)']]} value={prefs.heavy ? 'f' : 'h'} onchange={(x) => (prefs.heavy = x === 'f')} />
+          {#if prefs.heavy}<small class="why">Freon is dense: particles lose energy faster ({HEAVY.loss} MeV/cm) and photons convert within about {((9 / 7) * HEAVY.X0).toFixed(0)} cm, against {((9 / 7) * HYDROGEN.X0 / 100).toFixed(1)} m in hydrogen. <span class="beyond">beyond the spec</span></small>{/if}
+        </div>
+        <div class="ctl">
+          <span class="ctl-l">Neutral particles</span>
+          <Seg label="Neutral particles" options={[['off', 'Invisible (as photographed)', 'Invisible'], ['on', 'Show as dashes', 'Dashed']]} value={prefs.neutral ? 'on' : 'off'} onchange={(x) => (prefs.neutral = x === 'on')} />
+        </div>
+        {#if !manual}
+          <button class="btn primary big" type="button" onclick={() => fireCollision()}>Fire</button>
+          {@render collisionHistory()}
+        {/if}
+      </div>
+    {:else}
+      <div class="ph"><h2>Fire a particle out from the collision</h2></div>
+      <div class="fires">
+        {#each SHOTS as s (s.id)}
+          <button type="button" class="btn" onclick={() => shoot(s.id)}>{s.label}</button>
+        {/each}
+        <button type="button" class="btn primary" onclick={shootAll}>One of each</button>
+      </div>
+    {/if}
+  </section>
+{/snippet}
+
+{#snippet collisionReadings()}
+  <dl class="reads">
+    <div><dt>√s available</dt><dd>{gev(W)}</dd></div>
+    <div><dt>Reactions open</dt><dd>{chans.open.length}</dd></div>
+  </dl>
+{/snippet}
+
+{#snippet collisionHistory()}
+  {#if history.length > 1}
+    <div class="hist"><small>Recent:</small>{#each history.slice(1) as h (h.seed)}<button type="button" class="fchip" onclick={() => replayHistory(h)}>{h.label}</button>{/each}</div>
+  {/if}
+{/snippet}
+
+{#if hasSetup}
+  {#key setupMode}
+    <Drawer.SimControls scope={'particles:detectors:' + setupMode} labClass="det">
+      <aside class="side">{@render setup()}</aside>
+    </Drawer.SimControls>
+  {/key}
+{/if}

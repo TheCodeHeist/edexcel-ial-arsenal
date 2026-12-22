@@ -54,3 +54,11 @@
 .chlist b{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .ctab td .beyond{margin-left:6px;font-size:8px;padding:2px 5px}
 @media (max-width:760px){ .srcs,.mixes{padding-inline:10px} }
+
+/* Keep the stage and evidence inline, with room for the fixed setup launcher. */
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.det.has-setup[data-app-workspace-manual]{
+  padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px));
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.det[data-app-workspace-manual]>.stage .space{
+  width:100%;min-width:0;
+}
