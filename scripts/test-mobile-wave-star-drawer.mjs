@@ -9,6 +9,8 @@ const rows = [
   ['waves-lab','wave','.bench','Graphs','Amplitude'],
   ['waves-lab','ripple','.ripple','The probe','Dipper frequency'],
   ['waves-lab','light','.wv-light','Will total internal reflection occur','White light','checkbox'],
+  ['waves-lab','standing','.wv-standing','Working','Signal generator'],
+  ['waves-lab','grating','.wv-grating','Working','Lines per mm'],
   ['star-lab','life','.life','Readings','Mass'],
 ];
 try {

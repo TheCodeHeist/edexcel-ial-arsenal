@@ -9,6 +9,8 @@
 </script>
 
 <script lang="ts">
+  import { Card } from '../../components/ui/card';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Diffraction: the diffraction grating and Core Practical 6 (spec 50–52), why a grating beats a double slit, and
      electron diffraction as evidence for the wave nature of electrons, with λ = h/p (53, 54). */
@@ -20,7 +22,9 @@
   import { H, C, sci, plain, lambdaCss } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: GratePrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: GratePrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
+
+  const manual = $derived(phoneDrawer && !off);
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -100,7 +104,7 @@
   }
 </script>
 
-<main class="layout wv-grating" hidden={off}>
+<main class="layout wv-grating" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Diffraction">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.mode === 'grating' ? 'Core Practical 6' : 'Fine-beam tube'}</small>
@@ -141,23 +145,7 @@
     {#if prefs.mode === 'grating'}
       <section class="panel" aria-label="Set-up">
         <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <div class="ctl"><span class="ctl-l">Light</span>
-            <Carousel newDesignPhoneLab noun="light sources" listClass="picker flat" role="group" aria-label="Light source">
-              {#each LASERS as [id, name, n] (id)}<button type="button" class="fchip lz" aria-pressed={prefs.laser === id} onclick={() => (prefs.laser = id)}>{#if n}<i style:background={lambdaCss(n)}></i>{/if}{name}</button>{/each}
-            </Carousel>
-          </div>
-          {#if prefs.laser === 'custom'}
-            <label class="ctl"><span class="ctl-l">Wavelength <b style:color={lambdaCss(prefs.nm)}>{prefs.nm} nm</b></span>
-              <input class="slider" type="range" min="380" max="750" step="1" bind:value={prefs.nm} /></label>
-          {/if}
-          <div class="ctl"><span class="ctl-l">Lines per mm <b>{prefs.lpm}</b></span>
-            <Carousel newDesignPhoneLab noun="gratings" listClass="picker flat" role="group" aria-label="Grating">
-              {#each LPMS as l (l)}<button type="button" class="fchip" aria-pressed={prefs.lpm === l} onclick={() => (prefs.lpm = l)}>{l}</button>{/each}
-            </Carousel>
-            <input class="slider" type="range" min="50" max="1000" step="10" bind:value={prefs.lpm} aria-label="Lines per mm" />
-          </div>
-        </div>
+        {#if !manual}{@render setup1()}{/if}
         <dl class="reads pad nocase">
           <div><dt>Slit spacing d = 1/N</dt><dd>{sci(d)} m</dd></div>
           <div><dt>Highest order d/λ</dt><dd>{white ? `${nmx} (all colours: ${nMax(700, prefs.lpm)})` : `${plain(d / (nm * 1e-9), 3)} → n = ${nmx}`}</dd></div>
@@ -204,13 +192,7 @@
       </section>
       <section class="panel" aria-label="de Broglie wavelength of anything">
         <div class="ph"><h2>λ = h/p for anything</h2></div>
-        <div class="ctls">
-          <Carousel newDesignPhoneLab noun="particles" listClass="picker flat" role="group" aria-label="Particle">
-            {#each BODIES as b (b.id)}<button type="button" class="fchip" aria-pressed={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>{/each}
-          </Carousel>
-          <label class="ctl"><span class="ctl-l">Speed <b>{sci(speed)} m s⁻¹</b></span>
-            <input class="slider" type="range" min={sRange[0]} max={sRange[1]} step="0.01" bind:value={prefs.speed} /></label>
-        </div>
+        {#if !manual}{@render setup2()}{/if}
         <dl class="reads pad nocase">
           <div><dt>p = mv</dt><dd>{sci(dbP)} kg m s⁻¹</dd></div>
           <div><dt>λ = h/p</dt><dd>{sci(dbL)} m</dd></div>
@@ -335,3 +317,51 @@
     </div>
   </section>
 </main>
+
+{#if manual}
+  <SimControls scope="waves:grating" labClass="wv-grating">
+    <aside class="side">
+      {#if prefs.mode === 'grating'}
+        <Card as="section" variant="inset" aria-label="Set-up">
+          <div class="ph"><h2>Set-up</h2></div>
+          {@render setup1()}
+        </Card>
+      {:else}
+        <Card as="section" variant="inset" aria-label="de Broglie wavelength of anything">
+          <div class="ph"><h2>de Broglie wavelength of anything</h2></div>
+          {@render setup2()}
+        </Card>
+      {/if}
+    </aside>
+  </SimControls>
+{/if}
+
+{#snippet setup1()}
+  <div class="ctls">
+    <div class="ctl"><span class="ctl-l">Light</span>
+      <Carousel newDesignPhoneLab noun="light sources" listClass="picker flat" role="group" aria-label="Light source">
+        {#each LASERS as [id, name, n] (id)}<button type="button" class="fchip lz" aria-pressed={prefs.laser === id} onclick={() => (prefs.laser = id)}>{#if n}<i style:background={lambdaCss(n)}></i>{/if}{name}</button>{/each}
+      </Carousel>
+    </div>
+    {#if prefs.laser === 'custom'}
+      <label class="ctl"><span class="ctl-l">Wavelength <b style:color={lambdaCss(prefs.nm)}>{prefs.nm} nm</b></span>
+        <input class="slider" type="range" min="380" max="750" step="1" bind:value={prefs.nm} /></label>
+    {/if}
+    <div class="ctl"><span class="ctl-l">Lines per mm <b>{prefs.lpm}</b></span>
+      <Carousel newDesignPhoneLab noun="gratings" listClass="picker flat" role="group" aria-label="Grating">
+        {#each LPMS as l (l)}<button type="button" class="fchip" aria-pressed={prefs.lpm === l} onclick={() => (prefs.lpm = l)}>{l}</button>{/each}
+      </Carousel>
+      <input class="slider" type="range" min="50" max="1000" step="10" bind:value={prefs.lpm} aria-label="Lines per mm" />
+    </div>
+  </div>
+{/snippet}
+
+{#snippet setup2()}
+  <div class="ctls">
+    <Carousel newDesignPhoneLab noun="particles" listClass="picker flat" role="group" aria-label="Particle">
+      {#each BODIES as b (b.id)}<button type="button" class="fchip" aria-pressed={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>{/each}
+    </Carousel>
+    <label class="ctl"><span class="ctl-l">Speed <b>{sci(speed)} m s⁻¹</b></span>
+      <input class="slider" type="range" min={sRange[0]} max={sRange[1]} step="0.01" bind:value={prefs.speed} /></label>
+  </div>
+{/snippet}
