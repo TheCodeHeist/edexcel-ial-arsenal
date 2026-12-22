@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2026_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Only a vector quantity has a direction as well as a size. Force is a vector; energy, mass and power are scalars.",
+      "right": "The newton ($\\text{N}$) is the unit of force. Force always acts in a specific direction, so $\\text{N}$ is used for a vector quantity.",
+      "wrong": {
+        "A": "The joule ($\\text{J}$) is the unit of energy or work done, which are scalars.",
+        "B": "The kilogram ($\\text{kg}$) is the unit of mass, which is a scalar.",
+        "D": "The watt ($\\text{W}$) is the unit of power, which is a scalar."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "For free fall from rest ($u = 0$), $s = \\frac{1}{2} g t^2$, with constant $g$.",
+      "right": "Since $\\frac{1}{2} g$ is constant, the distance fallen is directly proportional to the square of the time: $s \\propto t^2$.",
+      "wrong": {
+        "A": "$s \\propto t^{-1}$ means distance decreases as time passes, which is false for a falling apple.",
+        "B": "$s \\propto \\sqrt{t}$ puts the power on the wrong variable; in fact $t \\propto \\sqrt{s}$, not $s \\propto \\sqrt{t}$.",
+        "C": "$s \\propto t$ applies to constant velocity, not constant acceleration from rest."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Total momentum is always conserved in a collision with no external forces. Compare $\\frac{1}{2}mv^2$ before and after for kinetic energy.",
+      "right": "Both balls have mass $m$. Before and after, one ball has speed $v$ and the other is at rest, so both total kinetic energy ($\\frac{1}{2}mv^2$) and total momentum ($mv$) stay the same.",
+      "wrong": {
+        "A": "The moving ball after the collision has the same mass and speed as the incoming ball, so neither kinetic energy nor momentum decreases.",
+        "B": "Because the red ball leaves with the same speed $v$ and equal mass $m$, total kinetic energy stays $\\frac{1}{2}mv^2$ and does not decrease.",
+        "C": "Total momentum before is $mv$ and total momentum after is $mv$, so momentum stays the same."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Work done = force × distance moved along the ramp in the direction of $F$.",
+      "right": "Horizontal distance $x$ is the adjacent side to angle $\\theta$, so the distance along the ramp is $\\frac{x}{\\cos\\theta}$. Multiplying by $F$ gives $\\frac{Fx}{\\cos\\theta}$.",
+      "wrong": {
+        "A": "$Fx$ uses the horizontal distance $x$, not the longer distance moved down the slope along $F$.",
+        "C": "$Fy$ uses the vertical drop $y$, which is not in the direction of the force $F$.",
+        "D": "The distance along the slope is $\\frac{y}{\\sin\\theta}$, not $y\\sin\\theta$, so $Fy\\sin\\theta$ divides and multiplies the wrong way."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Use Pythagoras to combine two perpendicular forces: $R = \\sqrt{F_1^2 + F_2^2}$.",
+      "right": "The 20 N and 35 N forces are at $90^\\circ$, so the resultant magnitude is $\\sqrt{20^2 + 35^2}$.",
+      "wrong": {
+        "A": "$20 + 35$ simply adds the magnitudes, which only works when two forces point in the exact same direction.",
+        "B": "You must square each force before taking the square root, not take $\\sqrt{20 + 35}$.",
+        "C": "$20^2 + 35^2$ forgets the square root at the end of Pythagoras, giving the resultant squared."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "On a velocity–time graph, acceleration is the gradient. Constant deceleration means a constant negative gradient.",
+      "right": "Graph B is a straight line sloping downwards to zero velocity. A straight line means constant gradient, so the deceleration is constant.",
+      "wrong": {
+        "A": "Graph A is horizontal, which shows constant velocity (zero deceleration) followed by an instant stop.",
+        "C": "Graph C curves and gets flatter, showing deceleration that decreases over time, not constant deceleration.",
+        "D": "Graph D curves and gets steeper, showing deceleration that increases over time, not constant deceleration."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "A Newton's third law pair acts between the same two objects: if A pulls B, then B pulls A.",
+      "right": "To find the pair to the force of the cords on the parachute, swap the two objects: it is the force of the parachute on the cords.",
+      "wrong": {
+        "A": "Air resistance acts between the air and the parachute, not between the cords and the parachute.",
+        "B": "The force of the cords on the person acts on the person, not between the cords and the parachute.",
+        "D": "The weight of the person is Earth's gravitational pull on the person, involving completely different objects and force type."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "For the same material and force, extension $\\Delta x = \\frac{FL}{AE}$, so $\\Delta x \\propto \\frac{L}{A}$.",
+      "right": "Keeping length at $x$ and doubling the area to $2A$ halves $\\frac{L}{A}$, so the extension halves to $\\frac{\\Delta x}{2}$.",
+      "wrong": {
+        "A": "Halving the area to $0.5A$ makes the wire thinner, which doubles the extension to $2\\Delta x$.",
+        "C": "Doubling the length to $2x$ and halving the area to $0.5A$ makes the extension 4 times bigger ($4\\Delta x$).",
+        "D": "Doubling both length ($2x$) and area ($2A$) cancels out, leaving the extension unchanged at $\\Delta x$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "The extra elastic strain energy equals the trapezium area under the force–extension graph between the two forces.",
+      "right": "At 50 N the extension is 1 mm. Adding 300 N brings the force to $300 + 50 = 350\\text{ N}$ at 7 mm, so $\\Delta x = 6 \\times 10^{-3}\\text{ m}$. Trapezium area = $\\frac{(50 + 300 + 50) \\times 6 \\times 10^{-3}}{2}$.",
+      "wrong": {
+        "A": "This uses a triangle of height 300 N, as if the spring started from 0 N instead of already having 50 N applied.",
+        "B": "This uses $\\frac{350}{2}$ as the average force, forgetting to add the starting force of 50 N in the trapezium formula.",
+        "D": "Using $7 \\times 10^{-3}\\text{ m}$ and height 350 N gives the total energy stored from zero extension, not the extra energy added after 50 N."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "At the instant the string breaks, the spring tension has not changed yet. Use $F_{\\text{net}} = ma$ on the 3 kg mass.",
+      "right": "Before breaking, the spring supports both masses with upward tension $5g$. Right after the string breaks, the 3 kg mass has $5g$ up and $3g$ down, so net force is $2g$ and $a = \\frac{2g}{3}$.",
+      "wrong": {
+        "B": "$\\frac{5g}{3}$ uses the upward spring force $5g$ as the resultant force, forgetting to subtract the $3g$ weight of the 3 kg mass.",
+        "C": "$2g$ is the net upward force in newtons, forgetting to divide by the $3\\text{ kg}$ mass to find acceleration.",
+        "D": "$5g$ is the upward force from the spring in newtons, not the acceleration of the 3 kg mass."
+      },
+      "checked": "machine"
+    }
+  }
+}

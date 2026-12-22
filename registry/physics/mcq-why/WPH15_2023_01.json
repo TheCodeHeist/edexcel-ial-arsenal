@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2023_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Radioactive decay is random, so counting for longer reduces the effect of random fluctuations on the count rate.",
+      "right": "Increasing the counting time from 5 to 10 minutes collects roughly twice as many counts, reducing the percentage random error and giving a more accurate background count rate.",
+      "wrong": {
+        "A": "Counting for only 1 minute collects fewer counts, so random fluctuations have a bigger effect and accuracy gets worse.",
+        "C": "Different detectors have different sensitivities and window sizes, so averaging across detectors distorts the background rate for your detector.",
+        "D": "Background radiation varies from place to place, so measuring in a different location does not reflect the background where the experiment takes place."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Mean molecular kinetic energy depends only on absolute temperature: $\\frac{1}{2} m \\langle c^2 \\rangle = \\frac{3}{2} k T$.",
+      "right": "Since both gases are mixed in the same cylinder, they are at the same temperature. Mean kinetic energy depends only on temperature, so $E_X = E_Y$.",
+      "wrong": {
+        "A": "Gas X molecules are twice as massive, which makes their mean square speed half as big, not their mean kinetic energy.",
+        "C": "Doubling molecular mass does not double mean kinetic energy; heavier molecules simply move slower so $\\frac{1}{2} m \\langle c^2 \\rangle$ stays equal.",
+        "D": "Mean kinetic energy depends only on temperature, not on mass or mass squared."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Energy is released only when nuclear reactions move to a higher binding energy per nucleon; $^{56}\\text{Fe}$ sits at the peak.",
+      "right": "$^{56}\\text{Fe}$ has the greatest binding energy per nucleon. Fusing two $^{56}\\text{Fe}$ nuclei produces a heavier nucleus with lower binding energy per nucleon, so it absorbs energy instead of releasing it.",
+      "wrong": {
+        "A": "Both total binding energy and binding energy per nucleon are much higher for $^{56}\\text{Fe}$ than for light nuclei, not the least.",
+        "B": "Total nuclear binding energy increases with nucleon number, so heavier nuclei like uranium have greater total binding energy than $^{56}\\text{Fe}$; it is binding energy per nucleon that peaks at $^{56}\\text{Fe}$.",
+        "C": "If $^{56}\\text{Fe}$ had the least binding energy per nucleon, fusing it would raise binding energy per nucleon and release energy; in fact it has the greatest."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "During a change of state at constant temperature, $Q = P t = m L$, so specific latent heat $L = P t / m$.",
+      "right": "From the flat section of the graph, freezing lasts from $50\\text{ s}$ to $150\\text{ s}$, so $t = 100\\text{ s}$. With $P = 25\\text{ W}$ and $m = 0.015\\text{ kg}$, $L = \\frac{Pt}{m} = \\frac{25 \\times 100}{0.015}$.",
+      "wrong": {
+        "B": "This divides by time $100\\text{ s}$ instead of multiplying. Total energy transferred is $P \\times t$, not $P / t$.",
+        "C": "This divides by the freezing temperature $72\\text{ °C}$. Temperature does not enter the latent heat formula $L = Q/m$.",
+        "D": "This mixes up the power, time, and temperature values; latent heat uses $Q = P \\times t$ divided by $m$, with no temperature factor."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Doppler shift to higher frequency (blueshift) means the source is moving towards the observer.",
+      "right": "When a star moves towards Earth, wave crests arrive bunched closer together, raising the observed frequency. So higher-frequency lines mean the star is moving towards Earth.",
+      "wrong": {
+        "A": "Moving away lowers the frequency (redshift), and a single frequency shift shows velocity, not acceleration.",
+        "B": "A constant Doppler shift measures relative velocity, not acceleration (which would require the shift to change over time).",
+        "C": "A star moving away from Earth produces redshift (longer wavelength, lower frequency), not higher frequency."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Convert $\\text{MeV}$ to joules ($1\\text{ MeV} = 1.60 \\times 10^{-13}\\text{ J}$), then use $\\Delta m = \\Delta E / c^2$.",
+      "right": "In joules, $\\Delta E = 5.64 \\times 1.60 \\times 10^{-13}\\text{ J}$. Dividing by $c^2 = (3.0 \\times 10^8)^2$ gives $\\Delta m$ directly in kilograms, matching A.",
+      "wrong": {
+        "B": "This divides by $1.60 \\times 10^{-13}$ instead of multiplying. Multiply by $1.60 \\times 10^{-13}$ to convert MeV into joules.",
+        "C": "Dividing by $1.66 \\times 10^{-27}$ converts the mass from kilograms into atomic mass units ($\\text{u}$), whereas the question asks for $\\text{kg}$.",
+        "D": "This mixes up the MeV-to-J conversion ($1.60 \\times 10^{-13}$) with the $\\text{u}$-to-$\\text{kg}$ factor ($1.66 \\times 10^{-27}$), which is not needed when finding mass in kg from joules."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Gamma intensity falls exponentially with thickness: each half-thickness halves the intensity.",
+      "right": "Dropping from $I_0$ to $0.25 I_0$ means halving twice ($I_0 \\to 0.5 I_0 \\to 0.25 I_0$). Two half-thicknesses take $0.8\\text{ cm}$, so one half-thickness for $0.5 I_0$ is $0.8 / 2 = 0.4\\text{ cm}$.",
+      "wrong": {
+        "A": "$0.2\\text{ cm}$ divides $0.8\\text{ cm}$ by 4 (treating $0.25 I_0$ as four steps), but exponential halving reaches $0.25 I_0$ in two steps.",
+        "C": "$1.6\\text{ cm}$ doubles $0.8\\text{ cm}$ instead of halving it; thicker lead lowers the intensity further to $0.0625 I_0$, not $0.5 I_0$.",
+        "D": "$3.2\\text{ cm}$ multiplies $0.8\\text{ cm}$ by 4; a thicker absorber reduces intensity rather than increasing it from $0.25 I_0$ to $0.5 I_0$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "In an ageing star cluster, stars evolve off the main sequence into short-lived red giants and then end as long-lived white dwarfs.",
+      "right": "In diagram Y, the stars that left the main sequence have already passed through the red giant phase and ended up as white dwarfs at bottom left, with no red giants remaining.",
+      "wrong": {
+        "A": "Diagram W still has red giants at top right, meaning many stars have not yet finished evolving into white dwarfs.",
+        "B": "Diagram X has red giants and no white dwarfs yet, so the cluster is still in an earlier stage before any stars have become white dwarfs.",
+        "D": "Diagram Z shows all stars still on the main sequence, which represents a very young star cluster just after formation."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "In SHM, maximum velocity is $v_{\\max} = \\omega A$, where angular frequency $\\omega = 2\\pi / T$.",
+      "right": "Putting $T = 0.65\\text{ s}$ into $\\omega = 2\\pi / T$ gives $\\omega = 2\\pi / 0.65$. Multiplying by $A = 0.12\\text{ m}$ gives $v_{\\max} = \\frac{2\\pi}{0.65} \\times 0.12$.",
+      "wrong": {
+        "A": "This uses $2\\pi T$ instead of $2\\pi / T$ for $\\omega$. Since $f = 1/T$, angular frequency is $2\\pi / T$.",
+        "C": "This uses $(2\\pi T)^2 A$, which both inverts $T$ and squares $\\omega$.",
+        "D": "$\\omega^2 A = (2\\pi / T)^2 A$ gives the maximum acceleration $a_{\\max}$, whereas maximum velocity is $\\omega A$ without squaring."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Acceleration is the gradient of the velocity–time graph: $a = dv/dt$.",
+      "right": "At $t = 0$, $a = 0$ so the velocity graph has zero gradient (a peak or trough). Just after $t = 0$, $a$ is positive, so velocity must increase from a negative trough, which is graph B.",
+      "wrong": {
+        "A": "Graph A is identical to the acceleration graph, which would mean velocity has its steepest slope when acceleration is zero.",
+        "C": "Graph C has a steep negative gradient at $t = 0$, meaning a large negative acceleration at $t = 0$ instead of $a = 0$.",
+        "D": "Graph D starts at a peak with zero gradient, but then curves downward (negative gradient), which would give negative acceleration right after $t = 0$."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2019_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Check what each unit measures: a scalar-only unit cannot belong to any vector quantity.",
+      "right": "$\\text{kg m}^{-3}$ is the unit of density (mass ÷ volume). Density has size only and no direction, so it is always a scalar.",
+      "wrong": {
+        "A": "$\\text{m s}^{-1}$ is used for velocity, which is a vector (as well as speed, which is a scalar).",
+        "B": "$\\text{m s}^{-2}$ is the unit of acceleration, which is a vector quantity.",
+        "C": "$\\text{kg m s}^{-2}$ is equivalent to newtons (N), the unit of force, which is a vector."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "An orbiting rocket still has Earth's gravity acting on it, so Newton's second law gives a changing velocity.",
+      "right": "Even with the engines off, Earth's gravity pulls the rocket towards the Earth, changing its direction of travel. Because direction changes, velocity changes, explained by Newton's second law.",
+      "wrong": {
+        "A": "Gravity still pulls the rocket into orbit, so its direction and velocity are changing, not uniform.",
+        "B": "The rocket's direction keeps turning in orbit, so velocity changes, and Newton's second law (not third) links resultant force to acceleration.",
+        "D": "Velocity does change, but Newton's third law is about action–reaction force pairs; Newton's second law links resultant force to changing velocity."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "When floating, upthrust equals weight. Submerging twice the volume doubles the upthrust.",
+      "right": "Floating half-submerged gives an upthrust equal to the weight, $2.5\\text{ N}$. Pushing the whole sphere under water doubles the displaced volume, so upthrust becomes $5.0\\text{ N}$. To balance this, $F = 5.0 - 2.5 = 1 \\times 2.5\\text{ N}$.",
+      "wrong": {
+        "A": "$2 \\times 2.5\\text{ N}$ is the total upthrust when fully submerged, forgetting that the sphere's own $2.5\\text{ N}$ weight already provides half of the downward force.",
+        "C": "This halves the weight instead of balancing the extra upthrust from the second half of the sphere.",
+        "D": "Doubling the submerged volume adds another $2.5\\text{ N}$ of upthrust, not a quarter of $2.5\\text{ N}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Horizontal and vertical motions are independent. Horizontally, speed is constant so $s = v t$.",
+      "right": "With no horizontal acceleration, the horizontal speed stays at $1.2\\text{ m s}^{-1}$ for the whole $0.9\\text{ s}$ fall. So $s = 1.2 \\times 0.9$.",
+      "wrong": {
+        "A": "This uses $v^2 / (2g)$, which finds a vertical stopping height, not a horizontal distance.",
+        "C": "$\\frac{1}{2} \\times 9.81 \\times 0.9^2$ calculates the vertical height of the table, not the horizontal distance $s$.",
+        "D": "This adds the horizontal distance and the vertical height of the table together; they are perpendicular and cannot be added."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Particles settle faster when they reach a higher terminal velocity, which happens in a less viscous liquid.",
+      "right": "Lower viscosity reduces the viscous drag ($F = 6 \\pi \\eta r v$), so the sand particles reach a higher terminal velocity and take less time to settle.",
+      "wrong": {
+        "A": "Smaller sand particles have a smaller weight-to-drag ratio and reach a lower terminal velocity, so they take longer to settle.",
+        "B": "Colder sea water has a higher viscosity, which increases drag and makes the sand settle more slowly.",
+        "C": "A smaller terminal velocity means the sand falls more slowly, which increases the settling time."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Elastic limit is the stress where the straight line begins to curve; plastic deformation is the stretched region after it.",
+      "right": "Curve C leaves its straight line at a low stress (low elastic limit) and then extends far to the right before snapping (large plastic region).",
+      "wrong": {
+        "A": "Sample A stays straight up to a very high stress, so it has a high elastic limit, not a low one.",
+        "B": "Sample B has a high elastic limit and breaks after only a short curved plastic region.",
+        "D": "Sample D has a low elastic limit, but it snaps quickly after yielding, giving only a small plastic region."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Power is kinetic energy given to the water per second: $P = \\frac{1}{2} (m / t) v^2$, with mass in kg.",
+      "right": "Convert $200\\text{ g}$ to $0.2\\text{ kg}$. Each second, the kinetic energy given to the water is $\\frac{1}{2} \\times 0.2 \\times 3^2 = (0.2 \\times 3^2) / 2$.",
+      "wrong": {
+        "A": "This forgets to convert $200\\text{ g}$ into $0.2\\text{ kg}$, making the power $1000$ times too big.",
+        "C": "Two errors: it leaves mass in grams ($200$) instead of kilograms, and forgets to square the speed $3$.",
+        "D": "This forgets to square the speed $v$ in $\\frac{1}{2} m v^2$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Constant thrust gives constant positive acceleration. Once fuel runs out, acceleration turns negative before max height $T$.",
+      "right": "While fuel burns, constant thrust minus constant weight gives a constant positive acceleration. The fuel runs out before maximum height $T$, so acceleration switches to negative while the rocket is still coasting up to $T$.",
+      "wrong": {
+        "A": "This correctly turns negative before $T$, but shows acceleration rising steadily from zero instead of staying constant while the thrust is constant.",
+        "B": "Acceleration cannot increase steadily when both thrust and mass are constant, and it must turn negative before $T$ so the rocket can slow to rest at $T$.",
+        "D": "Here acceleration turns negative at $T$, which would mean the fuel lasted all the way to maximum height instead of running out earlier."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Draw the $12\\text{ km}$ arrow ($135°$, down-right) then the $20\\text{ km}$ arrow ($340°$, up and slightly left) head-to-tail.",
+      "right": "Going $12\\text{ km}$ south-east ($135°$) moves right and down. Then $20\\text{ km}$ at $340°$ ($20°$ west of north) moves strongly up and slightly left, ending just east of due north and shorter than $12\\text{ km}$.",
+      "wrong": {
+        "A": "This points slightly west of north instead of slightly east of north; the $12\\text{ km}$ walk goes further east than the $20\\text{ km}$ walk goes west.",
+        "C": "This arrow is far too long and points strongly north-west, as if the two walks added together instead of partly cancelling.",
+        "D": "This arrow is far too long and points strongly north-east instead of nearly due north."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Apply $\\sum F = m a$ upwards to the student: upward floor reaction − weight = $m a$.",
+      "right": "By Newton's third law, the floor pushes up on the student with $800\\text{ N}$ while weight $70g$ pulls down. Since acceleration $a$ is upwards, $800 - 70g = 70a$.",
+      "wrong": {
+        "A": "This omits the $800\\text{ N}$ upward force from the floor and treats weight as causing upward acceleration.",
+        "B": "This uses only the $800\\text{ N}$ floor force as the resultant force, forgetting to subtract the student's weight $70g$.",
+        "D": "The lift accelerates upwards, so the upward $800\\text{ N}$ force must be bigger than $70g$; subtracting $800$ from $70g$ gives the wrong sign."
+      },
+      "checked": "machine"
+    }
+  }
+}

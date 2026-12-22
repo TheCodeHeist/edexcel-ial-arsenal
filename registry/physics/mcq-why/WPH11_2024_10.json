@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2024_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Power is energy transferred per second: $P = E / t$. One watt is one joule per second.",
+      "right": "Power = energy ÷ time. Energy is in joules (J) and time is in seconds (s). So the unit is J ÷ s, which is written J s⁻¹.",
+      "wrong": {
+        "A": "N m is force × distance. That is work done or energy, which is the joule (J), not the watt.",
+        "B": "N m⁻¹ is force ÷ distance. That is spring stiffness k, not power.",
+        "C": "J s is energy × time. You multiplied by time instead of dividing by time."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "A vector has both size and direction. A scalar has only size.",
+      "right": "Acceleration has a direction (which way velocity changes). Weight is a force, so it always points down. Both are vectors.",
+      "wrong": {
+        "B": "Displacement is a vector, because it has direction. But kinetic energy is energy, which has no direction, so it is a scalar.",
+        "C": "Velocity is a vector, because it includes direction. But strain is a ratio of lengths, so it has no direction and is a scalar.",
+        "D": "Mass has no direction, and Young modulus is a property of a material with no direction. Both are scalars."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Average velocity = total displacement ÷ total time taken.",
+      "right": "From 0 to 4 hours, the total displacement is the reading at 4 hours, and the total time is 4 hours. Divide them to get the average velocity.",
+      "wrong": {
+        "A": "The area under a velocity–time graph gives displacement. The area under a displacement–time graph has no physical meaning.",
+        "B": "The gradient of a tangent at 4 hours gives the instantaneous velocity at 4 hours, not the average velocity over the whole race.",
+        "C": "The gradient of a tangent at 2 hours gives the instantaneous velocity at 2 hours, not the average velocity over the whole race."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "A Newton's third law pair has two forces of the same type, equal size, opposite directions, acting on two different objects.",
+      "right": "Weight is the Earth pulling down on the cable car by gravity. Its third-law partner must be the cable car pulling up on the Earth by gravity.",
+      "wrong": {
+        "A": "Air resistance is a drag force, not gravity, and it acts on the cable car itself rather than on the Earth.",
+        "C": "Upthrust is a fluid pressure force, not gravity, and it also acts on the cable car rather than on the Earth.",
+        "D": "Normal contact force is a contact force between the car and the cable, not a gravitational force."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Constant speed means zero acceleration, so the forces along the direction of motion are balanced.",
+      "right": "The box moves along the slope. Its speed stays constant when the forward component of weight parallel to the slope equals the sum of the resistive forces.",
+      "wrong": {
+        "B": "If the parallel weight component were bigger than the resistive forces, there would be a resultant force down the slope and the box would speed up.",
+        "C": "Forces perpendicular to the slope act at right angles to the motion. They balance the normal contact force and do not affect speed along the slope.",
+        "D": "Perpendicular forces do not speed up or slow down the box along the slope. They act across the slope, not along it."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Useful power output = energy gained ÷ time. Input power = useful power output ÷ efficiency.",
+      "right": "Useful power output is $5000 / 42$. Since efficiency = useful power ÷ input power, rearrange to get input power = $(5000 / 42) / 0.63 = \\frac{5000}{42 \\times 0.63}$.",
+      "wrong": {
+        "A": "This turns the useful output power upside down ($42 / 5000$ instead of $5000 / 42$) before dividing by 0.63.",
+        "B": "This turns the useful output power upside down ($42 / 5000$) and multiplies by 0.63 instead of dividing by it.",
+        "D": "This multiplies the useful power by 0.63 instead of dividing by 0.63. Input power must be larger than useful output power."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Up to the elastic limit, a material returns to its original length when the load is removed: this is elastic deformation.",
+      "right": "The elastic limit is the greatest stretch where the wire still behaves elastically. Beyond it, plastic deformation starts. So at the elastic limit it is elastically deformed.",
+      "wrong": {
+        "B": "Plastic deformation means permanent stretch. That only starts once the wire goes past the elastic limit.",
+        "C": "The wire can still stretch further past the elastic limit by plastic deformation before reaching its maximum extension.",
+        "D": "A thin metal wire stretches plastically beyond the elastic limit before it reaches its breaking point and snaps."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "By conservation of momentum, the momentum gained by the ball equals the momentum lost by the bat: $\\Delta p = m v$.",
+      "right": "First ball: $\\Delta p = m v$. Second ball has mass $3m$ and gains momentum $2\\Delta p$, so $2\\Delta p = 3m v_2$. Substitute $\\Delta p = m v$ to get $2 m v = 3 m v_2$, so $v_2 = \\frac{2}{3}v$.",
+      "wrong": {
+        "A": "This multiplies $2 \\times 3 = 6$ in the denominator instead of dividing $2\\Delta p$ by $3m$.",
+        "C": "This puts the 3 on top and 2 on the bottom, which comes from rearranging $2 \\Delta p = 3m v_2$ upside down.",
+        "D": "This multiplies $2 \\times 3 = 6$ instead of dividing $2\\Delta p$ by $3m$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "The component of a force along a direction is $F \\cos \\theta$, where $\\theta$ is the angle to that direction.",
+      "right": "Both $31°$ and $27°$ are measured from the forwards line. So the forwards part from boat A is $F_A \\cos(31°)$ and from boat B is $F_B \\cos(27°)$. Add them together.",
+      "wrong": {
+        "A": "$F_A \\sin(31°)$ gives the sideways component from boat A, perpendicular to the forwards direction, not along it.",
+        "B": "Using $\\sin$ for both angles gives the sideways components perpendicular to the forwards line, not the forwards pull.",
+        "D": "$F_B \\sin(27°)$ gives the sideways component from boat B, perpendicular to the forwards direction."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "In equilibrium, the total clockwise moment about the pivot equals the total anticlockwise moment.",
+      "right": "Take moments about the cylinder. Anticlockwise: $F x$. Clockwise: $(W - F) y$. Set them equal: $F x = (W - F) y$, so $W - F = \\frac{F x}{y}$, giving $W = \\frac{F x}{y} + F$.",
+      "wrong": {
+        "B": "When moving $-F$ across the equals sign from $W - F = \\frac{F x}{y}$, it becomes $+F$, not $-F$.",
+        "C": "This swaps distances $x$ and $y$, matching $F$ with $y$ and $(W - F)$ with $x$.",
+        "D": "This swaps $x$ and $y$ in the moments equation and also gets the sign of $F$ wrong when rearranging."
+      },
+      "checked": "machine"
+    }
+  }
+}

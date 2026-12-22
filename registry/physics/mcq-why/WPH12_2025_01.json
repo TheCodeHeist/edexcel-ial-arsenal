@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2025_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "In $I = nqvA$, $n$ is the charge carrier density: the number of free conduction electrons per unit volume ($1\\text{ m}^3$).",
+      "right": "For a conductor, only free conduction electrons carry current, not bound inner electrons. $n$ is their number density—the number of conduction electrons in $1\\text{ m}^3$ of the material.",
+      "wrong": {
+        "A": "$n$ is per unit volume ($\\text{m}^{-3}$), not per unit length ($\\text{m}^{-1}$). Cross-sectional area $A$ appears separately in $I = nqvA$.",
+        "C": "Two errors: $n$ counts only free conduction electrons (not bound electrons), and it is per $1\\text{ m}^3$ of volume rather than per $1\\text{ m}$ of length.",
+        "D": "Most electrons in a solid are tightly bound to atoms and cannot move. $n$ counts only the free conduction electrons per $\\text{m}^3$, not all electrons."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Total charge passing in time $t$ is $Q = I t$. Divide $Q$ by the charge of one electron $e$ to get the number of electrons.",
+      "right": "The total charge flowing past a point in time $t$ is $Q = I t$. Each electron carries charge $e$, so the number of electrons is $N = \\frac{Q}{e} = \\frac{I t}{e}$.",
+      "wrong": {
+        "A": "This multiplies $It$ by $e$ instead of dividing by $e$. Dividing total charge by one electron's charge gives the count.",
+        "B": "This uses $I / t$ instead of $I \\times t$. Current is charge per second, so multiply by $t$ to get total charge.",
+        "C": "This divides by $t$ and multiplies by $e$, flipping both $t$ and $e$ compared with $\\frac{I t}{e}$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "The sound pulse travels to the object and back in time $t$, covering twice the distance: $2d = v t$, so $d = 0.5 v t$.",
+      "right": "In time $t$, the pulse travels from the car to the object and back again, a total distance of $v t$. Halving this round-trip distance gives the car-to-object distance $0.5 v t$.",
+      "wrong": {
+        "A": "Multiplying by $2$ doubles the round-trip distance instead of halving it. You need $0.5 v t$, not $2 v t$.",
+        "B": "Two errors: it divides by $t$ ($v t^{-1}$) instead of multiplying by $t$, and it multiplies by $2$ instead of $0.5$.",
+        "D": "This gives $0.5 v / t$ instead of $0.5 v t$. Distance is speed multiplied by time, not divided by time."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Shift each wave towards the middle by $\\lambda / 2$, then add their displacements at each point.",
+      "right": "Moving each wave $\\lambda / 2$ inwards brings the left wave's front trough and the right wave's front trough into full overlap in the middle. They add constructively to give a deep trough between the two outer crests.",
+      "wrong": {
+        "A": "This shows the two leading troughs only partially overlapping, which happens when each wave has moved less than $\\lambda / 2$ (between $\\lambda / 4$ and $\\lambda / 2$), not a full $\\lambda / 2$.",
+        "C": "Complete cancellation into a flat line happens when each wave moves $3\\lambda / 4$, putting each crest directly over the other wave's trough.",
+        "D": "A tall central crest between two outer troughs happens after each wave moves a full wavelength ($\\lambda$), overlapping their crests."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "As an NTC thermistor cools, fewer conduction electrons are released, raising resistance and lowering circuit current.",
+      "right": "Decreasing the temperature of a thermistor means fewer electrons have enough thermal energy to break free as conduction electrons. With fewer charge carriers, resistance rises and the ammeter reading decreases.",
+      "wrong": {
+        "B": "Fewer conduction electrons raises the thermistor's resistance, which decreases the current on the ammeter rather than increasing it.",
+        "C": "Cooling a thermistor reduces the number of free conduction electrons rather than increasing it.",
+        "D": "This describes what happens when the temperature increases, not when it decreases."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Two identical resistors $R$ in parallel have combined resistance $R / 2$. Use potential division with the series resistor $R$.",
+      "right": "The two parallel resistors give $R_{\\text{parallel}} = R / 2$, in series with the third resistor $R$. Total resistance is $1.5 R$, so the single resistor takes $\\frac{R}{1.5 R} = \\frac{2}{3}$ of the e.m.f., giving $\\frac{2\\varepsilon}{3}$.",
+      "wrong": {
+        "A": "$\\varepsilon / 2$ assumes the parallel pair has resistance $R$, sharing the voltage equally with the single resistor.",
+        "B": "$\\varepsilon / 3$ is the p.d. across the parallel pair, not across the single resistor measured by the voltmeter.",
+        "D": "$3\\varepsilon / 2$ is greater than the cell's e.m.f. $\\varepsilon$, which is impossible by conservation of energy."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "In a stationary wave, all points within the same loop (between adjacent nodes) oscillate in phase ($0°$), with amplitude varying from $0$ to $A$.",
+      "right": "P and Q lie within the same half-wavelength loop between two nodes, so they move up and down together with a phase difference of $0°$. Neither is at the antinode, so both oscillate with amplitude less than the maximum $A$.",
+      "wrong": {
+        "A": "The phase difference is $0°$, but only the antinode at the peak of the loop has full amplitude $A$. Points P and Q have smaller amplitude.",
+        "C": "Points in the same loop of a stationary wave are in phase ($0°$), not $90°$ out of phase, and P and Q are not at the antinode.",
+        "D": "Amplitude is less than $A$, but points in a stationary wave between two adjacent nodes oscillate in phase ($0°$), never $90°$ apart."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "For a uniform wire, resistance is directly proportional to length, so scale $R$ by the length ratio $L / d$.",
+      "right": "The wire is uniform, so each length $d$ has resistance $R$. The whole wire has length $L$, which is $\\frac{L}{d}$ times as long, so its total resistance is $\\frac{L}{d} \\times R$.",
+      "wrong": {
+        "A": "Two errors: it flips the ratio to $d / L$ (making the longer wire have smaller resistance) and uses $1 / R$ instead of $R$.",
+        "B": "Since $L$ is longer than $d$, multiplying $R$ by $d / L$ makes the whole wire's resistance smaller than part of it.",
+        "C": "This puts $R$ in the denominator ($1 / R$) instead of multiplying by $R$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Convert photon energy to electronvolts ($\\div 1.60 \\times 10^{-19}$) to find the highest excited level, then count downward transitions.",
+      "right": "Photon energy is $\\frac{8.74 \\times 10^{-19}}{1.60 \\times 10^{-19}} = 5.46\\text{ eV}$, exciting electrons to the $5.46\\text{ eV}$ level. From this level there are $3$ possible downward jumps ($5.46 \\to 4.91$, $5.46 \\to 0$, and $4.91 \\to 0$), emitting $3$ frequencies.",
+      "wrong": {
+        "A": "$1$ frequency is emitted only if electrons reach the $4.91\\text{ eV}$ level, whereas $8.74 \\times 10^{-19}\\text{ J}$ reaches the $5.46\\text{ eV}$ level.",
+        "C": "$6$ frequencies are emitted if electrons reach the $6.70\\text{ eV}$ level, which needs $1.07 \\times 10^{-18}\\text{ J}$.",
+        "D": "$10$ frequencies are emitted if electrons reach the $7.73\\text{ eV}$ level, which needs $1.24 \\times 10^{-18}\\text{ J}$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Current is $I = V / R = 6 / 10$, and lost volts across internal resistance $r$ is $\\varepsilon - V = 9 - 6$. Use $r = (\\varepsilon - V) / I$.",
+      "right": "The p.d. across the $10\\text{ }\\Omega$ resistor is $6\\text{ V}$, so current $I = \\frac{6}{10}\\text{ A}$. The lost volts across the internal resistance is $9 - 6\\text{ V}$, giving $r = \\frac{9 - 6}{6 / 10} = \\frac{10 \\times (9 - 6)}{6}$.",
+      "wrong": {
+        "B": "This substitutes $V = 6\\text{ V}$ and $R = 10\\text{ }\\Omega$ backwards, giving $\\text{V}^2\\text{ }\\Omega^{-1}$ (power) instead of $\\Omega$.",
+        "C": "This divides $10$ by $6 \\times (9 - 6)$ instead of multiplying by $10$ and dividing by $6$.",
+        "D": "This is upside down: it computes $1 / r$ instead of $r$."
+      },
+      "checked": "machine"
+    }
+  }
+}

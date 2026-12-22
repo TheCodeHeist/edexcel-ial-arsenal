@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2022_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Logarithmic scales compress a huge range of values spanning many orders of magnitude onto one readable axis.",
+      "right": "Star luminosities range from tiny fractions of the Sun's luminosity to millions of times greater. A logarithmic scale fits this massive range onto one graph.",
+      "wrong": {
+        "A": "Even very large numbers can fit on a linear scale if they are close in size. The issue is the huge spread from faintest to brightest.",
+        "C": "Distance only affects a star's apparent brightness (intensity), not its actual luminosity, and distance is not plotted on an HR diagram.",
+        "D": "Each axis on a graph can use a linear or logarithmic scale independently; one does not force the other."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "In SHM, maximum velocity is $v_{\\text{max}} = 2\\pi f A$ and maximum acceleration is $a_{\\text{max}} = (2\\pi f)^2 A$.",
+      "right": "With amplitude $A$ unchanged, $v_{\\text{max}} = 2\\pi f A$ is directly proportional to frequency $f$. Doubling $f$ doubles the maximum velocity.",
+      "wrong": {
+        "A": "Maximum acceleration is $(2\\pi f)^2 A$. Since $f$ is squared, doubling $f$ makes maximum acceleration four times bigger, not double.",
+        "B": "Maximum kinetic energy is $\\frac{1}{2}kA^2$, which depends only on spring stiffness and amplitude, so it stays unchanged (since $m$ was quartered to double $f$).",
+        "D": "Period $T = 1/f$, so doubling the frequency halves the period instead of doubling it."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Redshift $z = \\Delta\\lambda/\\lambda$ is a ratio of two wavelengths, so its units cancel out.",
+      "right": "Redshift is a change in wavelength divided by wavelength, so it is dimensionless and has no units, not $\\text{s}^{-1}$.",
+      "wrong": {
+        "A": "Angular velocity is angle in radians per second, and radians are dimensionless, so its base unit is $\\text{s}^{-1}$.",
+        "B": "Frequency is measured in $\\text{Hz}$, which means cycles per second and has base unit $\\text{s}^{-1}$.",
+        "D": "Rate of decay (activity) is measured in $\\text{Bq}$, which means decays per second and has base unit $\\text{s}^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Gravitational force follows an inverse-square law: $F = GMm/r^2$, so $F \\propto 1/r^2$.",
+      "right": "At Earth's surface ($r = R_{\\text{E}}$), weight is $mg = 935 \\times 9.81 \\approx 9170\\text{ N}$. At $4R_{\\text{E}}$, distance is $4$ times bigger, so $F$ is $4^2 = 16$ times smaller: $9170 / 16 \\approx 570\\text{ N}$.",
+      "wrong": {
+        "A": "Satellites in orbit feel weightless because they are in free fall, not because gravity is zero. Gravity keeps them in orbit.",
+        "C": "This divides the surface weight by $4$ instead of $4^2 = 16$, forgetting to square the radius in $F = GMm/r^2$.",
+        "D": "This is $935 \\times 9.81$, the gravitational pull at Earth's surface. Gravity is much weaker at $4$ Earth radii."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Sustained nuclear fusion requires very high temperature to overcome electrostatic repulsion and very high density for frequent collisions.",
+      "right": "Nuclei repel each other because both are positive, so very high temperature is needed for enough kinetic energy to get close. Very high density is needed so collisions happen often enough to sustain fusion.",
+      "wrong": {
+        "A": "With moderate density and temperature, nuclei cannot overcome electrostatic repulsion and collide too rarely to sustain fusion.",
+        "B": "Very high temperature lets nuclei overcome repulsion, but moderate density gives too few collisions per second to sustain fusion.",
+        "C": "Very high density packs nuclei together, but at moderate temperature they move too slowly to overcome electrostatic repulsion."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "For a spherical planet of density $\\rho$ and radius $r$, $M = \\frac{4}{3}\\pi r^3 \\rho$, so $g = \\frac{GM}{r^2} = \\frac{4}{3}\\pi G \\rho r \\propto \\rho r$.",
+      "right": "Substituting $M = \\frac{4}{3}\\pi r^3 \\rho$ into $g = \\frac{GM}{r^2}$ gives $g = \\frac{4}{3}\\pi G \\rho r$. At constant density $\\rho$, $g$ is directly proportional to $r$, so doubling $r$ gives $2g$.",
+      "wrong": {
+        "A": "Doubling $r$ makes the mass $2^3 = 8$ times bigger, while $r^2$ in the denominator is $2^2 = 4$ times bigger, giving $8/4 = 2g$, not $4g$.",
+        "C": "This treats $g$ as inversely proportional to $r$ ($g \\propto 1/r$), ignoring both the $r^2$ in $GM/r^2$ and the $8$-fold increase in mass.",
+        "D": "This uses $g \\propto 1/r^2$ as if the planet had the same mass as Earth rather than the same density."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Momentum is a vector, so in a stationary gas with molecules moving equally in all directions, the mean momentum is zero.",
+      "right": "Because gas molecules move randomly in all directions, opposite velocities cancel out. The mean momentum of the molecules stays zero at any temperature, so it does not increase.",
+      "wrong": {
+        "A": "This is true. For a gas, raising temperature raises kinetic energy of the molecules, so internal energy increases.",
+        "B": "This is true. By $\\frac{1}{2}m\\langle c^2\\rangle = \\frac{3}{2}kT$, mean molecular kinetic energy is proportional to kelvin temperature.",
+        "D": "This is true. At constant volume, hotter molecules hit the walls harder and more often, increasing pressure."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Boyle's law ($p \\propto 1/V$) holds for a fixed number of ideal gas molecules at constant temperature.",
+      "right": "From $pV = NkT$, $p$ is inversely proportional to $V$ when $N$ and $T$ are constant. Even a mixture of different ideal gas molecules obeys Boyle's law, so the molecules need not be identical.",
+      "wrong": {
+        "A": "This is needed. Real gases fail Boyle's law at high pressures when molecular volume and forces between molecules matter.",
+        "B": "This is needed. Constant mean kinetic energy means constant temperature $T$, which Boyle's law requires.",
+        "D": "This is needed. If gas escapes or enters, changing $N$ changes the pressure even at constant volume and temperature."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "As parent bismuth decays exponentially, the number of stable daughter thallium atoms starts at zero and rises at a decreasing rate.",
+      "right": "At $t = 0$ there are no thallium atoms. As bismuth decays, thallium builds up, rapidly at first and then more slowly as fewer bismuth atoms remain, approaching a constant maximum.",
+      "wrong": {
+        "A": "This shows exponential decay from an initial maximum, which is the number of remaining bismuth atoms, not thallium.",
+        "B": "This starts at a maximum and drops to zero in a finite time, whereas thallium atoms increase from zero.",
+        "C": "This shows the number of thallium atoms growing faster and faster, whereas the rate of formation must slow down as bismuth runs out."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Velocity is the gradient of the displacement–time graph: $v = \\text{d}y/\\text{d}t$.",
+      "right": "At $t = 0$, $v = 0$, so the $y$–$t$ graph starts with zero gradient at a maximum or minimum. Since $v$ becomes negative in the first half-cycle, $y$ must slope downwards from $+y_{\\text{max}}$.",
+      "wrong": {
+        "B": "Here $y$ starts at a minimum and slopes upwards in the first half-cycle, which would give positive velocity first.",
+        "C": "Here $y$ starts at $0$ with a steep positive gradient, so velocity would start at a positive maximum rather than zero.",
+        "D": "Here $y$ starts at $0$ with a steep negative gradient, so velocity would start at a negative maximum rather than zero."
+      },
+      "checked": "machine"
+    }
+  }
+}

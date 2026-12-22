@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2025_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "In $^{A}_{Z}\\text{X}$, $Z$ is the proton number and $A - Z$ is the neutron number.",
+      "right": "For $^{213}_{85}\\text{At}$, the proton number is 85 and the nucleon number is 213. That gives 85 protons and $213 - 85 = 128$ neutrons.",
+      "wrong": {
+        "A": "This puts the nucleon number (213) as protons and the proton number (85) as neutrons.",
+        "C": "128 neutrons is right, but 213 is the nucleon number (protons plus neutrons), not the proton number.",
+        "D": "85 protons is right, but 213 is the nucleon number; you still need to subtract 85 to get 128 neutrons."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Capacitance is $C = Q / V$. On a graph of potential difference $V$ against charge $Q$, the gradient is $V / Q = 1 / C$.",
+      "right": "Because potential difference $V$ is on the vertical axis and charge $Q$ is on the horizontal axis, the gradient equals $V / Q = 1 / C$. So capacitance $C = Q / V$ is the inverse of the gradient.",
+      "wrong": {
+        "A": "The area between the line and the potential difference axis represents $\\frac{1}{2}QV$, which is the energy stored, not capacitance.",
+        "B": "The area between the line and the charge axis is $\\frac{1}{2}QV$, which is also the energy stored on the capacitor.",
+        "C": "Because $V$ is plotted on the $y$-axis and $Q$ on the $x$-axis, the gradient is $V / Q = 1 / C$, the inverse of capacitance."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Electric field strength around a point charge is $E = Q / (4\\pi\\varepsilon_0 r^2)$, so $r = \\sqrt{Q / (4\\pi\\varepsilon_0 E)}$.",
+      "right": "Rearranging $E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$ gives $r^2 = \\frac{Q}{4\\pi\\varepsilon_0 E}$. Taking the square root with $Q = 1.6 \\times 10^{-19}\\text{ C}$ and $E = 0.77\\text{ N C}^{-1}$ gives $\\sqrt{\\frac{1.6 \\times 10^{-19}}{4\\pi \\times 8.85 \\times 10^{-12} \\times 0.77}}$.",
+      "wrong": {
+        "B": "This squares the proton charge $(1.6 \\times 10^{-19})^2$, mixing up electric field strength ($\\propto Q$) with Coulomb force between two charges ($\\propto Q^2$).",
+        "C": "This gives $r^2$ instead of $r$ because the square root is missing.",
+        "D": "This both squares the charge unnecessarily and forgets to take the square root."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Relativistic time dilation makes unstable particles live longer in our frame when their speed is close to the speed of light ($v \\approx c$).",
+      "right": "Because cosmic-ray muons have mass, they cannot reach $c$, but they travel at speeds very close to $c$ ($v \\approx c$). Time dilation then increases their average lifetime as measured from Earth.",
+      "wrong": {
+        "A": "No particle with mass can travel faster than the speed of light ($v > c$ is impossible).",
+        "B": "Muons have mass, so they can never reach the speed of light ($v = c$).",
+        "D": "If $v \\ll c$, the muons are moving slowly compared with light and relativistic time dilation is negligible."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Because an atom is mostly empty space, nearly all alpha particles pass straight through a thin metal foil with almost no deflection.",
+      "right": "Position Y lies directly in line with the incoming alpha beam behind the foil. Since atoms are mostly empty space, most alpha particles pass straight through to Y.",
+      "wrong": {
+        "A": "Position W is deflected upwards through a noticeable angle; only a small fraction of alpha particles pass close enough to a nucleus to deflect there.",
+        "B": "Position X detects back-scattered alpha particles ($> 90^\\circ$); only about 1 in 8000 hits a nucleus nearly head-on and bounces back.",
+        "D": "Position Z is deflected downwards; far fewer alpha particles are scattered through an angle than pass straight through to Y."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Thermionic emission is the release of electrons from a heated metal filament.",
+      "right": "Passing a current heats the metal filament, giving free electrons enough thermal energy to escape from the surface. This process is thermionic emission.",
+      "wrong": {
+        "A": "Beta decay is the emission of high-speed electrons or positrons from an unstable atomic nucleus, not from a heated wire.",
+        "B": "Ionisation knocks electrons off individual atoms or molecules to form ions, rather than releasing conduction electrons from a hot metal.",
+        "C": "The photoelectric effect releases electrons when electromagnetic radiation (photons) hits a metal, not when it is heated."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "In electron–positron annihilation, total mass $2m$ converts into two equal-energy photons, so each photon has energy $E = mc^2$.",
+      "right": "An electron and a positron each have mass $9.11 \\times 10^{-31}\\text{ kg}$. Total mass $2m$ creates two identical photons, so one photon takes half the total energy: $mc^2 = 9.11 \\times 10^{-31} \\times (3 \\times 10^8)^2$ J.",
+      "wrong": {
+        "B": "This uses $mc$ instead of $mc^2$, forgetting to square the speed of light.",
+        "C": "This is $2mc^2$, which is the combined energy of both photons rather than the energy of a single photon.",
+        "D": "This multiplies by 2 (for two particles) and forgets to square $c$ in $E = mc^2$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "High-energy electron–nucleon collisions supply enough energy ($\\Delta E = c^2 \\Delta m$) to create new particles and probe nucleon structure.",
+      "right": "In deep inelastic scattering, very high electron energies are needed to supply the mass-energy ($\\Delta E = c^2 \\Delta m$) to produce new particles when probing inside nucleons.",
+      "wrong": {
+        "B": "Probing inside nucleons uses high-energy inelastic collisions where new particles form, not low-energy elastic collisions.",
+        "C": "Higher energy gives higher momentum and a shorter de Broglie wavelength ($\\lambda = h / p$), not a larger wavelength.",
+        "D": "Quarks are confined inside hadrons and cannot be knocked out as free, isolated quarks."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Momentum and kinetic energy are linked by $E_k = p^2 / (2m)$, so $p = \\sqrt{2mE_k}$.",
+      "right": "Since $S$ and $T$ have the same kinetic energy, $p \\propto \\sqrt{m}$. Because $T$ has twice the mass of $S$, the ratio $\\frac{\\text{momentum of }T}{\\text{momentum of }S} = \\sqrt{2}$.",
+      "wrong": {
+        "A": "$1 / 2$ inverts the mass ratio and forgets the square root in $p = \\sqrt{2mE_k}$.",
+        "B": "$1 / \\sqrt{2}$ is the ratio upside down (momentum of $S$ divided by momentum of $T$).",
+        "D": "2 treats momentum as directly proportional to mass instead of $\\sqrt{m}$ at fixed kinetic energy."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Change in velocity is $\\Delta v = v_G - v_F = v_G + (-v_F)$, placed head-to-tail.",
+      "right": "Reversing $v_F$ gives $-v_F$ pointing left. Placing $-v_F$ head-to-tail after $v_G$ produces the resultant $\\Delta v$ pointing down and left (towards the centre of the circle).",
+      "wrong": {
+        "A": "Here $v_G$ and $\\Delta v$ add head-to-tail to give $v_F$, showing $\\Delta v = v_F - v_G$ (the opposite direction).",
+        "B": "This places $v_G$ head-to-tail after $v_F$, which shows the sum $v_F + v_G$ rather than the difference $v_G - v_F$.",
+        "D": "Here $v_F$ points left (opposite to its direction in the circle) and $\\Delta v$ points up-right away from the circle's centre."
+      },
+      "checked": "machine"
+    }
+  }
+}

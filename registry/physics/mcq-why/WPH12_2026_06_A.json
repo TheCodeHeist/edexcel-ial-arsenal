@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "On a displacement–distance graph, one full cycle along the horizontal axis is one wavelength $\\lambda$.",
+      "right": "The horizontal axis shows distance along the wave. You can read the length of one complete wave cycle straight off this axis, which is the wavelength.",
+      "wrong": {
+        "A": "Frequency needs information about time, such as cycles per second. A distance axis alone cannot give time.",
+        "B": "Period is the time for one complete wave cycle. You would need a displacement–time graph to read it directly.",
+        "C": "Wave velocity needs both wavelength and frequency ($v = f\\lambda$). This graph only gives wavelength, not frequency or period."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "To emit electrons, the photon energy $hf$ must be greater than the work function $\\phi$: $f > \\phi / h$.",
+      "right": "Photon energy is $E = hf$. For the photoelectric effect to happen, $hf > 3.8 \\times 10^{-19}\\text{ J}$. Dividing both sides by Planck's constant $h = 6.63 \\times 10^{-34}\\text{ J s}$ gives $f > \\frac{3.8 \\times 10^{-19}}{6.63 \\times 10^{-34}}$.",
+      "wrong": {
+        "A": "This fraction is upside down ($h / \\phi$ instead of $\\phi / h$). Since $E = hf$, dividing energy by $h$ gives frequency.",
+        "B": "Two errors: the fraction is upside down ($h / \\phi$), and the inequality sign is flipped. Frequency must be greater than the threshold, not smaller.",
+        "D": "The fraction $\\phi / h$ is right, but the sign is wrong. Radiation with frequency below the threshold cannot release electrons."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Use circuit definitions ($I = Q/t$, $I = V/R$, $I = P/V$) to test which unit equals the ampere $\\text{A}$.",
+      "right": "From $E = I^2 R t$, energy divided by resistance has units $\\text{J }\\Omega^{-1} = \\text{A}^2\\text{ s}$, not $\\text{A}$. (To get $\\text{A}$ from $\\Omega^{-1}$, you need potential difference $\\text{V}$, not energy $\\text{J}$.) So $\\text{J }\\Omega^{-1}$ is not equivalent to $\\text{A}$.",
+      "wrong": {
+        "A": "From $I = \\Delta Q / \\Delta t$, current is charge per second. So $\\text{C s}^{-1}$ is equivalent to $\\text{A}$.",
+        "C": "From $I = V / R$, current is potential difference divided by resistance. So $\\text{V }\\Omega^{-1}$ is equivalent to $\\text{A}$.",
+        "D": "From $P = VI$, we get $I = P / V$. Power in watts divided by potential difference in volts gives $\\text{W V}^{-1}$, which equals $\\text{A}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "In an NTC thermistor, heating releases more charge carriers, so $n$ increases. Use $I = nqvA$ when $I$ is constant.",
+      "right": "Raising the temperature of an NTC thermistor frees many more charge carriers, so $n$ increases. Since $I = nqvA$ and $I$, $q$ and $A$ are constant, $v$ must decrease to keep $nv$ constant.",
+      "wrong": {
+        "A": "In an NTC thermistor, heating increases the charge carrier density $n$, rather than decreasing it. That means $v$ goes down, not up.",
+        "B": "Heating frees more charge carriers in a semiconductor thermistor, so $n$ increases, not decreases.",
+        "C": "If both $n$ and $v$ increased in $I = nqvA$, the current $I$ would increase too. Since current is constant, $v$ must decrease as $n$ increases."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Line spectra show discrete photon energies ($E = hf$), which only the particle (photon) model can explain.",
+      "right": "Atomic line spectra occur when electrons jump between fixed energy levels and emit photons of specific energies. A continuous wave model cannot explain why only sharp, discrete frequencies appear.",
+      "wrong": {
+        "B": "Diffraction is a classic wave property. Electrons diffract through crystal lattices because they behave like waves.",
+        "C": "Polarisation only happens with transverse waves. It is fully explained by the wave model of light.",
+        "D": "Refraction happens when a wave changes speed across a boundary. Sound refraction is explained by the wave model."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "In a series–parallel circuit with no internal resistance, the battery e.m.f. equals the sum of p.d.s around any single loop.",
+      "right": "The left resistor is in series with the parallel pair. Follow the top loop: $\\varepsilon = V_1 + V_2$. Since the two right resistors are in parallel, $V_2 = V_3$, so $\\varepsilon = V_1 + V_2$ is always true.",
+      "wrong": {
+        "A": "Because the resistors all have different resistances, $V_1$ and $V_2$ do not have to be equal.",
+        "B": "This adds the two parallel p.d.s together and sets them equal to $V_1$. Since the resistances can take any values, $V_1$ does not have to equal $V_2 + V_3$ (which is $2V_2$).",
+        "D": "This counts the parallel branch twice. Around one closed loop you pass through either $V_2$ or $V_3$, not both."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Shorter ultrasound pulses mean each pulse occupies less space, so the outgoing and returning pulses are less likely to overlap.",
+      "right": "When a pulse reflects off a close boundary, a long pulse may still be leaving while the reflection returns. Decreasing pulse duration makes each pulse shorter in space, reducing the chance of overlap and interference.",
+      "wrong": {
+        "A": "Diffraction depends on wavelength and gap size, not on how long each pulse lasts.",
+        "B": "Shorter pulses actually improve resolution, because reflections from two close surfaces stay separate instead of blurring together.",
+        "D": "Shorter pulses take up less space and time, so they are less likely—not more likely—to overlap and interfere."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "A tube closed at one end has a node at the piston and an antinode at the open end. Resonant lengths are odd multiples of $\\lambda / 4$.",
+      "right": "The first sound has one node and one antinode, so $0.2\\text{ m} = \\lambda / 4$. Increasing the length to the next resonance adds half a wavelength ($\\lambda / 2 = 0.4\\text{ m}$), giving $3\\lambda / 4 = 0.2 + 0.4 = 0.6\\text{ m}$.",
+      "wrong": {
+        "A": "This doubles $0.2\\text{ m}$ to $\\lambda / 2 = 0.4\\text{ m}$. At $0.4\\text{ m}$ there would be a node at the open end, so no resonance occurs.",
+        "C": "This corresponds to $4 \\times (\\lambda / 4) = \\lambda$. A tube closed at one end only resonates at odd multiples of $\\lambda / 4$.",
+        "D": "This is $5\\lambda / 4 = 1.0\\text{ m}$, which is the third resonance. You skipped the second resonance at $3\\lambda / 4 = 0.6\\text{ m}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "For constant volume $V = A l$, doubling length $l$ halves cross-sectional area $A$. Use $R = \\rho l / A$.",
+      "right": "The volume of putty stays fixed, so doubling the length to $2l$ halves the area to $A/2$. Putting these into $R = \\rho l / A$ gives $R_{\\text{new}} = \\rho (2l) / (A/2) = 4 (\\rho l / A) = 4R$.",
+      "wrong": {
+        "A": "This treats $R$ as inversely proportional to $l$ instead of directly proportional, and forgets the area change.",
+        "B": "This forgets that changing length and area both affect resistance. Neither effect cancels here: both make $R$ larger.",
+        "C": "This only doubles $R$ for the doubled length $2l$, forgetting that the cylinder also became thinner ($A/2$) to keep volume constant."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "After $1\\text{ s}$ at $1\\text{ m s}^{-1}$, each pulse shifts $1\\text{ m}$. Where the two pulses overlap, add their displacements.",
+      "right": "After $1\\text{ s}$, the taller upward pulse has moved $1\\text{ m}$ right to span $0.2\\text{ m}$ up to $P$, while the smaller downward pulse has moved $1\\text{ m}$ left to span $0.1\\text{ m}$ on each side of $P$. In the $0.1\\text{ m}$ overlap just left of $P$, they partially cancel to a smaller positive step, leaving the full upward height on the left and the downward step to the right of $P$.",
+      "wrong": {
+        "A": "This shows only a single reduced positive pulse, missing both the non-overlapping full-height upward part on the left and the downward part to the right of $P$.",
+        "C": "This has no downward displacement to the right of $P$, as if the negative pulse had flipped upward instead of staying negative where it does not overlap.",
+        "D": "This places the full upward pulse right next to the downward pulse with no partial-cancellation step in the $0.1\\text{ m}$ region where they overlap."
+      },
+      "checked": "machine"
+    }
+  }
+}

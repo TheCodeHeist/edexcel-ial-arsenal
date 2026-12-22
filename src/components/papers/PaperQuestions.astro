@@ -135,7 +135,7 @@ let order = 0;
                   </div>
                 ); })()}
                 <PartAnswer client:idle paper={p.id} q={q.number} label={part.label} kind={part.kind} marks={part.marks}
-                  answer={part.kind === 'mcq' ? part.answer : undefined} why={part.kind === 'mcq' ? mcqWhy(p, part.label) : undefined} ctx={partKContext(p, q, part, s.id, unit?.title)}
+                  answer={part.kind === 'mcq' ? part.answer : undefined} why={part.kind === 'mcq' ? mcqWhy(p, part.label, part.answer) : undefined} ctx={partKContext(p, q, part, s.id, unit?.title)}
                   over={writable(q, i)} order={order++}
                   topics={part.topics.map((t) => topics.get(t)).filter((t) => !!t).map((t) => ({ id: t.id, short: t.short, href: `${topicsBase}/${encodeURIComponent(t.id)}/` }))} />
               </div>

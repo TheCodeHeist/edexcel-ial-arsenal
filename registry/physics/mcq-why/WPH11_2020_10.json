@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2020_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "A unit is vector-only if every quantity measured in it has a direction.",
+      "right": "Newtons (N) measure force (or weight). Every force has both a size and a direction, so N is only used for vector quantities.",
+      "wrong": {
+        "A": "Joules (J) measure energy or work done, which are scalar quantities.",
+        "B": "Metres (m) measure distance as well as displacement, and distance is a scalar.",
+        "D": "Watts (W) measure power, which is energy transferred per second and is a scalar."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "A Newton's third law pair acts between the same two interacting objects.",
+      "right": "Friction $F$ and normal contact force $R$ are both contact forces between the box and the ramp, so their partner forces act on the ramp.",
+      "wrong": {
+        "A": "Friction $F$ acts from the ramp, but air resistance $D$ comes from the air, so its partner force acts on the air, not the ramp.",
+        "C": "Weight $W$ is Earth's gravity pulling the box (partner on the Earth), and air resistance $D$ has its partner on the air.",
+        "D": "Normal contact force $R$ has its partner on the ramp, but weight $W$ is Earth's gravitational pull, so its partner acts on the Earth."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "By conservation of energy, GPE lost equals KE gained: $m g \\Delta h = \\frac{1}{2} m v^2$, so $v = \\sqrt{2 g \\Delta h}$.",
+      "right": "The car drops by $\\Delta h = 75 - 30 = 45\\text{ m}$. From $\\frac{1}{2} m v^2 = m g \\Delta h$, $v = \\sqrt{2 g \\Delta h} = \\sqrt{2 \\times 45 \\times g} = \\sqrt{90g}$.",
+      "wrong": {
+        "A": "You cannot subtract the two speeds $\\sqrt{75g} - \\sqrt{30g}$ instead of subtracting the heights first, and the factor of $2$ inside the root is missing.",
+        "B": "You cannot find the speed at Q by subtracting the speeds for falling $75\\text{ m}$ and $30\\text{ m}$ from rest. Subtract the heights first to get $45\\text{ m}$.",
+        "C": "This uses $v = \\sqrt{g \\Delta h}$ instead of $\\sqrt{2 g \\Delta h}$, forgetting the $\\frac{1}{2}$ in $\\frac{1}{2} m v^2$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Change in velocity = final velocity − initial velocity: $\\Delta v = v - u$.",
+      "right": "Subtract the starting velocity from the final velocity: $\\Delta v = +20 - (+50) = -30\\text{ m s}^{-1}$. The minus sign shows the velocity decreased.",
+      "wrong": {
+        "A": "Adding $+30\\text{ m s}^{-1}$ to $+50\\text{ m s}^{-1}$ would increase the velocity to $+80\\text{ m s}^{-1}$, not slow it to $+20\\text{ m s}^{-1}$.",
+        "C": "This adds the two speeds ($50 + 20 = 70$) instead of subtracting, which would give $+120\\text{ m s}^{-1}$.",
+        "D": "Subtracting $70$ from $+50$ would reverse the car to $-20\\text{ m s}^{-1}$ (south), not $+20\\text{ m s}^{-1}$ (north)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "To add $P$ and $Q$ head-to-tail, draw $P$ then $Q$ from the tip of $P$. The resultant $R$ runs from start to finish.",
+      "right": "Follow $P$ up-right, then $Q$ down-right from the tip of $P$. The resultant $R$ starts at the tail of $P$ and points down-right to the tip of $Q$.",
+      "wrong": {
+        "A": "The parallelogram is drawn properly, but the arrow on $R$ points backwards (up-left towards the start instead of down-right).",
+        "B": "$P$ and $Q$ are drawn head-to-tail, but the arrow on $R$ points backwards from the end to the start instead of start to end.",
+        "C": "$R$ is drawn along the wrong diagonal of the parallelogram (connecting the tips of $P$ and $Q$), which gives the difference rather than the sum."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Efficiency (as a decimal) = useful energy output ÷ total energy supplied.",
+      "right": "Since efficiency is already given as a decimal ($0.68$), rearrange $\\text{efficiency} = \\text{useful} / E$ to get $E = 120 / 0.68$.",
+      "wrong": {
+        "A": "This multiplies instead of dividing and adds an extra factor of $100$ even though $0.68$ is already a decimal, not a percentage.",
+        "B": "Multiplying $0.68 \\times 120$ gives an input energy smaller than the $120\\text{ J}$ output, which breaks conservation of energy.",
+        "C": "There is no need to multiply by $100$, because $0.68$ is already a decimal efficiency rather than $68\\%$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Pick quantities that are single direct measurements and fit into a suvat equation with $u = 0$.",
+      "right": "Since the sphere starts from rest ($u = 0$), measuring displacement $s$ (one length) and time $t$ (one timer reading) gives $g$ directly from $s = \\frac{1}{2} g t^2$.",
+      "wrong": {
+        "A": "Knowing only displacement and initial velocity ($u = 0$) is not enough to find $g$, and measuring a velocity itself takes two measurements.",
+        "C": "Measuring final velocity requires two measurements (such as diameter and gate time), plus another measurement for displacement.",
+        "D": "Measuring final velocity takes two measurements on its own, plus a separate measurement of fall time."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Force on the wire is $F = \\sigma A$, and work done stretching it is $W = \\frac{1}{2} F \\Delta x$.",
+      "right": "From $\\sigma = F / A$, the stretching force is $F = \\sigma A$. Putting this into $W = \\frac{1}{2} F \\Delta x$ gives $W = \\frac{1}{2} \\times \\sigma \\times A \\times \\Delta x$.",
+      "wrong": {
+        "A": "Force is $\\sigma \\times A$, not $\\sigma / A$. Stress is force divided by area.",
+        "B": "Two errors: force is $\\sigma \\times A$ (not $\\sigma / A$), and work is $\\frac{1}{2} F \\Delta x$, not $\\frac{1}{2} F \\Delta x^2$.",
+        "D": "Work done is $\\frac{1}{2} F \\Delta x$, with $\\Delta x$ to the power $1$, not $\\Delta x^2$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "On a velocity–time graph, starting at $v = 0$ means dropped from rest, and the area between the line and the time axis equals displacement.",
+      "right": "The graph starts at $v = 0$, so the ball is dropped from rest and speeds up until it bounces (velocity flips sign). The second triangle has a smaller area than the first, so it rebounds to a lower position.",
+      "wrong": {
+        "A": "To rebound to the original height, the area below the time axis would have to equal the area above it.",
+        "C": "A ball thrown upwards starts with a non-zero initial velocity, whereas this graph starts at $v = 0$.",
+        "D": "The graph starts at $v = 0$ (dropped from rest), not at a non-zero throwing speed."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "The gradient of a displacement–time graph is velocity, and displacement cannot jump instantaneously.",
+      "right": "Before the bounce, velocity rises from zero, so displacement curves upwards getting steeper. At the bounce, displacement stays continuous with a sharp peak, then curves downwards getting flatter as the ball slows to rest.",
+      "wrong": {
+        "A": "Displacement jumps straight down at the bounce, which would mean the ball moved instantaneously without time passing.",
+        "B": "The lines are straight (constant velocity instead of acceleration) and displacement jumps instantaneously at the bounce.",
+        "D": "The straight lines mean constant velocity, whereas the velocity–time graph shows constant acceleration (so the displacement graph must curve)."
+      },
+      "checked": "machine"
+    }
+  }
+}

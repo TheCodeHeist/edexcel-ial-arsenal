@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2024_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Temperature sets mean molecular kinetic energy, while breaking bonds during melting increases molecular potential energy.",
+      "right": "Temperature stays at 0 °C, so mean molecular kinetic energy does not change. Supplied latent heat goes into breaking bonds between molecules, so mean molecular potential energy increases.",
+      "wrong": {
+        "A": "Kinetic energy stays constant, which is right. However, latent heat must go somewhere: it raises the molecular potential energy as ice melts.",
+        "C": "Both are backwards: constant temperature means kinetic energy cannot rise, while melting increases potential energy.",
+        "D": "Potential energy increases, which is right. However, temperature stays at 0 °C, so mean kinetic energy does not increase."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Stellar parallax measures the tiny apparent shift of a nearby star against a background of much further stars.",
+      "right": "Distant background stars barely shift as Earth orbits the Sun, so astronomers use them as fixed reference points to measure the nearby star's parallax angle.",
+      "wrong": {
+        "B": "Very distant stars have parallax angles too tiny to measure, so stellar parallax only works for relatively nearby stars.",
+        "C": "Luminosity matters for standard candles, not for trigonometric parallax, which relies only on geometry and angles.",
+        "D": "Further stars produce smaller parallax angles, so the parallax effect is greatest for the closest stars, not the most distant ones."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Convert atomic mass units to kilograms ($1\\text{ u} = 1.66 \\times 10^{-27}\\text{ kg}$) before using $\\Delta E = c^2 \\Delta m$.",
+      "right": "In kilograms, the muon mass is $0.113 \\times 1.66 \\times 10^{-27}\\text{ kg}$. Multiplying by $c^2 = (3.0 \\times 10^8)^2$ gives the energy in joules, which is C.",
+      "wrong": {
+        "A": "This forgets to convert from $\\text{u}$ to $\\text{kg}$. Using $\\text{u}$ directly does not give joules.",
+        "B": "This divides by $c^2$ instead of multiplying, and it also forgets to convert $\\text{u}$ into kilograms.",
+        "D": "$1.67 \\times 10^{-27}\\text{ kg}$ is the mass of a proton or neutron, whereas $1\\text{ u} = 1.66 \\times 10^{-27}\\text{ kg}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "In simple harmonic motion, $a = -\\omega^2 x$, so acceleration always points back towards the equilibrium position.",
+      "right": "Because $a = -\\omega^2 x$, whenever the mass is displaced one way, the restoring force and acceleration point the opposite way, always towards equilibrium.",
+      "wrong": {
+        "A": "Acceleration and velocity point in opposite directions while the mass slows down moving away from equilibrium, but in the same direction as it speeds up towards equilibrium.",
+        "B": "Acceleration points with velocity as the mass returns to the centre, but opposes velocity when the mass moves outward.",
+        "C": "An acceleration away from equilibrium would push the mass further out instead of pulling it back."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Spontaneous means decay happens on its own and cannot be sped up or slowed down by external conditions.",
+      "right": "Being spontaneous means temperature, pressure, and chemical bonding have no effect: we cannot influence when a nucleus decays.",
+      "wrong": {
+        "A": "Natural only means it happens in nature without human interference; it does not define spontaneous.",
+        "B": "Random and spontaneous are different properties: random is about unpredictability, while spontaneous is about external control.",
+        "D": "Not being able to predict when the next decay occurs defines the random nature of decay, not the spontaneous nature."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "As a planet moves closer to the Sun, gravitational potential energy falls and converts into kinetic energy.",
+      "right": "Closer to the Sun ($r$ smaller), $E_p = -GMm/r$ becomes more negative, so gravitational potential energy decreases. That lost potential energy becomes kinetic energy, so Mercury speeds up.",
+      "wrong": {
+        "A": "Gravitational potential energy decreases, which is right. However, the lost potential energy turns into kinetic energy, so speed increases.",
+        "C": "Both changes are backwards: falling towards the Sun lowers potential energy and speeds the planet up.",
+        "D": "Speed increases, which is right. However, moving closer to the Sun lowers gravitational potential energy rather than raising it."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "In SHM, maximum velocity is $v_{\\max} = \\omega A$, so amplitude $A = v_{\\max} / \\omega$.",
+      "right": "Since $v_{\\max} = \\omega A$, rearranging gives $A = v_{\\max}/\\omega = 10/2$.",
+      "wrong": {
+        "A": "This is upside down: $\\omega / v_{\\max}$ gives $1/A$ instead of $A$.",
+        "C": "This divides $\\omega$ by $v_{\\max}$ and keeps a $\\sin 2t$ factor. Amplitude is a constant, and at maximum velocity $\\sin(\\omega t) = 1$.",
+        "D": "Amplitude is a fixed peak displacement, not a function of time $t$. At maximum velocity, $\\sin(\\omega t) = 1$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "At the same temperature, all gas molecules have the same mean kinetic energy $\\frac{1}{2} m \\langle c^2 \\rangle$, so heavier molecules have smaller $\\langle c^2 \\rangle$.",
+      "right": "Both gases are at the same temperature, so their molecules have equal mean kinetic energy. Because helium molecules are heavier than hydrogen molecules, helium must have a smaller mean square velocity.",
+      "wrong": {
+        "A": "Mean kinetic energy depends only on temperature ($\\frac{3}{2}kT$), not molecular mass, so both gases have the same mean kinetic energy.",
+        "B": "Mean kinetic energy is set purely by temperature ($\\frac{3}{2}kT$), so it is equal for helium and hydrogen at room temperature.",
+        "C": "Since $m\\langle c^2 \\rangle$ is fixed by temperature, the heavier helium molecules must have a smaller mean square velocity than hydrogen, not a greater one."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "By Wien's law, hotter stars peak at shorter wavelengths, which means higher frequencies ($f = c/\\lambda$).",
+      "right": "Star X peaks to the left on the wavelength axis, so its peak wavelength is shorter than star Y's. Shorter wavelength means higher frequency, and hotter stars peak at higher frequencies, so $T_X > T_Y$.",
+      "wrong": {
+        "A": "Star Y does peak at a lower frequency (longer wavelength), which makes star Y cooler than star X, not hotter.",
+        "B": "Star Y peaks at a longer wavelength, so its peak is at a lower frequency, and it is cooler than star X.",
+        "C": "$T_X > T_Y$ is right, but star X's peak is at a shorter wavelength, which means a higher frequency ($f = c/\\lambda$), not a lower one."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Surface gravitational field strength is $g = GM/r^2$.",
+      "right": "Earth has 10 times the mass and 2 times the radius of Mars, so $g_E / g_M = 10 / 2^2 = 10 / 4 = 2.5$. Therefore $g_E = 2.5 g_M$.",
+      "wrong": {
+        "B": "This divides 10 by 2 instead of $2^2$. Since $g \\propto 1/r^2$, doubling the radius divides $g$ by 4, not 2.",
+        "C": "This puts the ratio the wrong way round: $g_E$ is larger than $g_M$, not smaller.",
+        "D": "This both forgets to square the radius ratio ($10/2 = 5$) and reverses the comparison between Earth and Mars."
+      },
+      "checked": "machine"
+    }
+  }
+}

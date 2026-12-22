@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2025_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "In a filament bulb, larger current heats the metal filament, increasing its resistance so the $I$–$V$ curve flattens in both directions.",
+      "right": "The $I$–$V$ graph is symmetric through the origin and curves towards the $V$-axis as $|V|$ grows, showing resistance increases with heating. That is the characteristic of a filament bulb.",
+      "wrong": {
+        "A": "A diode conducts strongly in one direction only and has virtually zero current in the reverse direction.",
+        "C": "An ohmic fixed resistor has constant resistance, so its $I$–$V$ graph is a straight line through the origin.",
+        "D": "An NTC thermistor gets lower resistance as it warms up, so its $I$–$V$ graph curves steeper towards the $I$-axis, not flatter."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "One wavelength $\\lambda$ on a longitudinal wave diagram is the distance from one compression centre to the next compression centre.",
+      "right": "Counting between adjacent dense compression bands across the $6\\text{ m}$ span gives $3$ full wavelengths ($3\\lambda = 6\\text{ m}$). Dividing gives $\\lambda = 6 / 3 = 2\\text{ m}$.",
+      "wrong": {
+        "B": "$3\\text{ m}$ would mean only $2$ wavelengths fit in $6\\text{ m}$, whereas $3$ full cycles from compression to compression are shown.",
+        "C": "$4\\text{ m}$ would fit only $1.5$ wavelengths into the $6\\text{ m}$ span.",
+        "D": "$6\\text{ m}$ is the total length of all $3$ wavelengths shown, not a single wavelength."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Read the period $T$ in seconds from the number of divisions for one full cycle, then use $f = 1 / T$.",
+      "right": "One complete wave cycle spans $4$ horizontal divisions, so $T = 4 \\times 5\\text{ ms} = 4 \\times 0.005\\text{ s}$. Frequency is $f = \\frac{1}{T} = \\frac{1}{4 \\times 0.005}\\text{ Hz}$.",
+      "wrong": {
+        "A": "This calculates the period $T = 4 \\times 0.005\\text{ s}$, forgetting to take $1 / T$ to get frequency.",
+        "B": "Two errors: it counts only $2$ divisions (half a cycle) instead of $4$, and forgets to take the reciprocal $1 / T$.",
+        "C": "This takes $2$ divisions instead of $4$ for one full wave cycle, which uses half the period ($T / 2$) and gives $2f$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Use the de Broglie wavelength $\\lambda = h / (m v)$ with the mass of an electron ($m = 9.11 \\times 10^{-31}\\text{ kg}$).",
+      "right": "Putting Planck's constant $h = 6.63 \\times 10^{-34}\\text{ J s}$, electron mass $m = 9.11 \\times 10^{-31}\\text{ kg}$, and $v = 2 \\times 10^7\\text{ m s}^{-1}$ into $\\lambda = \\frac{h}{m v}$ gives $\\frac{6.63 \\times 10^{-34}}{9.11 \\times 10^{-31} \\times 2 \\times 10^7}$.",
+      "wrong": {
+        "A": "This uses $1.67 \\times 10^{-27}\\text{ kg}$, which is the mass of a proton, not an electron.",
+        "C": "This puts $mv$ on top and $h$ underneath, giving $1 / \\lambda$ instead of $\\lambda$.",
+        "D": "Two errors: it flips the formula to $mv / h$, and uses the proton mass ($1.67 \\times 10^{-27}\\text{ kg}$) instead of the electron mass."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "A full cycle is $360°$ or $2\\pi$ radians, so multiply degrees by $\\frac{2\\pi}{360}$.",
+      "right": "Since $360° = 2\\pi\\text{ rad}$, $25°$ is the fraction $\\frac{25}{360}$ of a full cycle. Multiplying by $2\\pi$ gives $\\frac{25 \\times 2\\pi}{360}\\text{ rad}$.",
+      "wrong": {
+        "B": "Dividing $25$ by $180$ misses the factor of $\\pi$ needed to convert to radians ($180° = \\pi\\text{ rad}$).",
+        "C": "This uses $\\pi$ instead of $2\\pi$ over $360$, which treats a full circle as $\\pi\\text{ rad}$ instead of $2\\pi\\text{ rad}$.",
+        "D": "Dividing $25$ by $360$ gives the fraction of a full cycle (in wavelengths or turns), not in radians."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "The sound pulse travels to the object and back in $4\\text{ ms}$, so the one-way distance is $d = \\frac{v t}{2}$.",
+      "right": "In $4\\text{ ms} = 4 \\times 10^{-3}\\text{ s}$, sound travels a round-trip distance of $340 \\times 4 \\times 10^{-3}\\text{ m}$. Half of this is the distance to the object: $\\frac{340 \\times 4 \\times 10^{-3}}{2}$.",
+      "wrong": {
+        "A": "Multiplying by $2$ doubles the round-trip distance instead of halving it to get the one-way distance.",
+        "B": "This divides speed by $2t$ instead of multiplying speed by time and dividing by $2$.",
+        "C": "This gives the total distance there and back, forgetting to divide by $2$ for the one-way distance."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "For the same fundamental standing wave shape, wavelength $\\lambda$ is fixed. Since $v = \\sqrt{T / \\mu}$ and $f = v / \\lambda$, $f \\propto \\sqrt{T}$.",
+      "right": "The string length and standing-wave shape stay the same, so $\\lambda$ is unchanged and $f \\propto v \\propto \\sqrt{T}$. Doubling the tension $T$ multiplies the speed and frequency by $\\sqrt{2}$, giving $\\sqrt{2} \\times f$.",
+      "wrong": {
+        "A": "Dividing by $\\sqrt{2}$ is what happens if tension is halved, not doubled.",
+        "C": "Dividing by $2$ happens if tension is reduced to a quarter, or if $f$ were inversely proportional to $T$.",
+        "D": "This assumes $f$ is directly proportional to $T$ rather than $\\sqrt{T}$. Doubling $f$ would require $4$ times the tension."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Identical cells in parallel keep the same e.m.f. ($1.5\\text{ V}$), while $5$ equal internal resistances in parallel give $r_{\\text{total}} = r / 5$.",
+      "right": "Connecting identical cells in parallel does not increase e.m.f., so the battery e.m.f. stays $1.5\\text{ V}$. Five $1.0\\text{ }\\Omega$ internal resistances in parallel share the current equally, giving $r_{\\text{total}} = 1.0 / 5 = 0.2\\text{ }\\Omega$.",
+      "wrong": {
+        "B": "The e.m.f. of $1.5\\text{ V}$ is right for parallel cells, but $5\\text{ }\\Omega$ is the total internal resistance for cells in series, not parallel.",
+        "C": "The total internal resistance of $0.2\\text{ }\\Omega$ is right for parallel cells, but $7.5\\text{ V}$ ($5 \\times 1.5\\text{ V}$) only applies if the cells are in series.",
+        "D": "Both $7.5\\text{ V}$ and $5\\text{ }\\Omega$ are the values for $5$ identical cells connected in series, not in parallel."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Photon frequency is proportional to energy jump ($\\Delta E = hf$). Check which fraction of the $4\\text{ eV}$ gap does not match any pair of levels.",
+      "right": "From $n = 4$ ($-1\\text{ eV}$) to ground state ($-5\\text{ eV}$) is $4\\text{ eV}$, giving frequency $f$. A frequency of $f / 8$ needs a $0.5\\text{ eV}$ jump, but the smallest gap between any two levels is $1\\text{ eV}$, so $f / 8$ cannot be emitted.",
+      "wrong": {
+        "B": "$f / 4$ corresponds to a $1\\text{ eV}$ drop, which can be emitted when an electron falls from $n = 4$ to $n = 3$ or from $n = 2$ to $n = 1$.",
+        "C": "$f / 2$ corresponds to a $2\\text{ eV}$ drop, which is emitted when an electron falls from $n = 3$ ($-2\\text{ eV}$) to $n = 2$ ($-4\\text{ eV}$).",
+        "D": "$3f / 4$ corresponds to a $3\\text{ eV}$ drop, which can be emitted from $n = 4$ to $n = 2$ or from $n = 3$ to $n = 1$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "The internal resistance ($2\\text{ }\\Omega$) and external resistor ($4\\text{ }\\Omega$) form a potential divider across the $12\\text{ V}$ e.m.f.",
+      "right": "Total circuit resistance is $4 + 2 = 6\\text{ }\\Omega$. By potential division, the lost volts across the $2\\text{ }\\Omega$ internal resistance is $\\frac{2}{6}$ of the $12\\text{ V}$ e.m.f., so $V = 12 \\times \\frac{2}{6}$.",
+      "wrong": {
+        "A": "This uses the external $4\\text{ }\\Omega$ instead of the total resistance $6\\text{ }\\Omega$ in the denominator, forgetting that internal resistance adds to the circuit resistance.",
+        "B": "This puts the total resistance $6\\text{ }\\Omega$ on top and $4\\text{ }\\Omega$ below, giving a voltage larger than the $12\\text{ V}$ e.m.f.",
+        "C": "$12 \\times \\frac{4}{6}$ gives the terminal p.d. across the external $4\\text{ }\\Omega$ resistor, not the p.d. across the $2\\text{ }\\Omega$ internal resistance."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2023_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Nuclide notation $^A_Z\\text{X}$ puts the nucleon number $A = \\text{protons} + \\text{neutrons}$ on top and the proton number $Z$ at the bottom.",
+      "right": "Proton number $Z = 76$ goes at the bottom. Nucleon number $A = 76 + 190 = 266$ goes on top, giving $^{266}_{76}\\text{Os}$.",
+      "wrong": {
+        "B": "Puts the neutron number $190$ on top instead of the nucleon number ($76 + 190 = 266$).",
+        "C": "Puts the proton number $76$ on top and the neutron number $190$ at the bottom, swapping the positions and forgetting to add protons and neutrons.",
+        "D": "Swaps the top and bottom numbers, putting proton number $76$ on top and nucleon number $266$ at the bottom."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Change in momentum equals impulse: $\\Delta p = F \\Delta t$.",
+      "right": "Multiplying the constant force by the time it acts gives $\\Delta p = F \\Delta t = 150 \\times 15 = 2250\\text{ kg m s}^{-1}$.",
+      "wrong": {
+        "A": "$10$ comes from dividing $150$ by $15$ instead of multiplying $F \\times \\Delta t$.",
+        "B": "$1125$ is $\\frac{1}{2} \\times 150 \\times 15$, which adds an extra factor of $\\frac{1}{2}$ that does not belong in $\\Delta p = F \\Delta t$.",
+        "D": "$16\\,875$ is $\\frac{1}{2} \\times 150 \\times 15^2$, mixing up impulse ($F \\Delta t$) with a $\\frac{1}{2}at^2$ expression."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "In a linac, the alternating p.d. has a fixed frequency, so particles must spend the same time (half a cycle) in every drift tube.",
+      "right": "Because the alternating voltage switches at a constant frequency, particles must spend the same time in each tube to arrive at the next gap in phase. As they speed up, the tubes must get longer.",
+      "wrong": {
+        "A": "The frequency of the applied alternating potential difference stays constant; it does not decrease.",
+        "B": "The frequency of the applied alternating potential difference stays constant; it does not increase.",
+        "C": "The tubes get longer because the particles speed up across each gap and cover more distance in the same half-cycle time, not because of any mass increase."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Magnetic flux is $\\Phi = B A$ (magnetic flux density $\\times$ area perpendicular to the field).",
+      "right": "Magnetic flux density $B$ is in tesla ($\\text{T}$) and area $A$ is in $\\text{m}^2$, so $\\Phi = BA$ has units $\\text{T m}^2$ (which equals weber, $\\text{Wb}$).",
+      "wrong": {
+        "B": "$\\text{T m}^{-2}$ divides tesla by area instead of multiplying by area.",
+        "C": "$\\text{Wb m}^2$ multiplies magnetic flux ($\\text{Wb}$) by area, rather than giving the unit of magnetic flux itself.",
+        "D": "$\\text{Wb m}^{-2}$ is magnetic flux divided by area, which is the unit of magnetic flux density $B$ (equal to $\\text{T}$), not magnetic flux $\\Phi$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Alpha-particle scattering probed the atom via electrostatic repulsion; it could not identify protons and neutrons inside the nucleus.",
+      "right": "Alpha scattering depends on electrostatic repulsion from positive charge, not on neutral neutrons. Protons and neutrons were identified later, so this was not a valid conclusion from the experiment.",
+      "wrong": {
+        "A": "Some alpha particles bounced straight back without knocking the target aside, showing the nucleus contains most of the atom's mass.",
+        "C": "Alpha particles were deflected through large angles by repulsion, showing the nucleus is positively charged.",
+        "D": "Most alpha particles passed straight through undeflected, showing the nucleus is very small compared with the atom."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "In a magnetic field, opposite charges curve in opposite directions. Without knowing the field direction, you cannot tell which charge is positive or negative.",
+      "right": "X curves left and Y curves right from their common starting direction at O. Curving in opposite ways in the same magnetic field shows X and Y have opposite charge.",
+      "wrong": {
+        "A": "You cannot tell whether the magnetic field acts into or out of the page without first knowing the sign of the charge on X or Y.",
+        "B": "Whether X is positively or negatively charged depends on the direction of the magnetic field, which is not given.",
+        "C": "You cannot identify Y as an electron without knowing the magnetic field direction (to find its charge sign) or its mass."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Path radius in a magnetic field is $r = \\frac{mv}{BQ}$. At the same $v$ and $B$, a smaller radius means smaller mass $m$ and/or larger charge $Q$.",
+      "right": "Track Y bends in a much tighter circle (smaller radius $r$) than track X. From $r = \\frac{mv}{BQ}$ at constant $v$ and $B$, Y having less mass and greater charge makes $r$ smaller.",
+      "wrong": {
+        "A": "Greater mass and the same charge would make $\\frac{m}{Q}$ larger, giving Y a larger radius than X, not a smaller one.",
+        "C": "The same mass and less charge would make $\\frac{m}{Q}$ larger, giving Y a larger radius than X, not a smaller one.",
+        "D": "Greater mass and less charge would make $\\frac{m}{Q}$ much larger, giving Y a much larger radius than X."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Angular velocity is $\\omega = 2\\pi f$, where $f$ is the number of revolutions per second.",
+      "right": "Each revolution is $2\\pi\\text{ rad}$. Completing $12$ revolutions in $6\\text{ s}$ gives $f = \\frac{12}{6}\\text{ s}^{-1}$, so $\\omega = 2\\pi f = \\frac{12 \\times 2\\pi}{6}\\text{ rad s}^{-1}$.",
+      "wrong": {
+        "A": "Uses $\\pi$ instead of $2\\pi$ for one revolution. One full circle is $2\\pi$ radians, not $\\pi$ radians.",
+        "C": "Puts time on top ($\\frac{6}{12}$ gives the period $T$, not frequency $f$) and uses $\\pi$ instead of $2\\pi$.",
+        "D": "Puts time on top and revolutions on the bottom, calculating $2\\pi T$ instead of $\\frac{2\\pi}{T}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Capacitor discharge follows $Q = Q_0 e^{-t/(RC)}$, so the time to halve is $t = RC \\ln 2$.",
+      "right": "Setting $Q = \\frac{1}{2}Q_0$ gives $\\frac{1}{2} = e^{-t/5}$. Taking natural logs gives $-\\ln 2 = -\\frac{t}{5}$, so $t = 5\\ln 2$.",
+      "wrong": {
+        "A": "Divides $\\ln 2$ by $2$ (using $0.5$ instead of $RC = 5\\text{ s}$), rather than multiplying $\\ln 2$ by $5$.",
+        "B": "Swaps $2$ and $5$ inside the logarithm and puts $0.5$ in front instead of $5\\ln 2$.",
+        "C": "Swaps $2$ and $5$ in $RC\\ln 2$, putting $5$ inside the logarithm and $2$ in front."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "At the top of a humpback bridge, the net downward force provides centripetal force: $mg - R = \\frac{mv^2}{r}$.",
+      "right": "Weight $mg$ acts down and the contact force $R$ from the bridge acts up. The resultant downward force $mg - R$ provides the centripetal force $\\frac{mv^2}{r}$, so $R = mg - \\frac{mv^2}{r}$.",
+      "wrong": {
+        "A": "$mg$ would only be the contact force if the car were at rest ($v = 0$) or on a flat road; moving over a curve needs a net downward force.",
+        "B": "$mg + \\frac{mv^2}{r}$ is the contact force at the bottom of a dip (where $R - mg = \\frac{mv^2}{r}$), not at the top of a humpback bridge.",
+        "D": "$\\frac{mv^2}{r} - mg$ has the signs reversed; rearranging $mg - R = \\frac{mv^2}{r}$ gives $R = mg - \\frac{mv^2}{r}$."
+      },
+      "checked": "machine"
+    }
+  }
+}

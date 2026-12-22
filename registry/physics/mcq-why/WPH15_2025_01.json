@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2025_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "As a main sequence star becomes a red giant, its outer layers expand and cool.",
+      "right": "When hydrogen in the core runs low, the outer layers expand, so the diameter increases. Spreading the energy over a much larger area makes the surface cooler, so surface temperature decreases.",
+      "wrong": {
+        "A": "The surface temperature decreases, which is right. However, the star expands to become a giant, so the diameter increases.",
+        "B": "Both changes are backwards. A red giant is larger and cooler than a main sequence star, not smaller and hotter.",
+        "D": "The diameter increases, which is right. However, the expanded outer layers cool down, so surface temperature decreases rather than increases."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Damping removes energy from an oscillation by turning mechanical energy into internal energy.",
+      "right": "Plastic deformation does not bounce back. As the ductile material bends permanently, it absorbs energy from the shaking building and dissipates it as heat, reducing the amplitude.",
+      "wrong": {
+        "A": "Stiffness resists bending, so a stiff material stores little energy and does not remove energy from the oscillation.",
+        "B": "Strength stops a material from snapping, but it does not by itself absorb energy from an oscillation.",
+        "C": "Elastic deformation stores energy and then releases it back into the motion, so it does not damp the oscillation."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Gravitational force is always attractive, while electric force can attract or repel.",
+      "right": "Gravitational fields only ever pull masses together. Only electric fields can push charges apart, so it is false that both fields can produce repulsive forces.",
+      "wrong": {
+        "A": "This is true. Around a point charge or point mass, field lines point radially inward or outward, and the question asks for what is not correct.",
+        "B": "This is true. Gravity always attracts, and opposite charges attract, so both can produce attractive forces.",
+        "D": "This is true. Both Newton's law of gravitation and Coulomb's law vary as $1/r^2$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Higher binding energy per nucleon means a nucleus is more tightly bound and more stable.",
+      "right": "On the graph, P has the lowest binding energy per nucleon, R is higher, and Q is at the peak. So from least stable to most stable the order is P, R, Q.",
+      "wrong": {
+        "A": "This puts R above Q. R is further right, but it sits lower on the curve than the peak at Q, so Q is the most stable.",
+        "C": "This reverses the stability order. High binding energy per nucleon means most stable, not least stable.",
+        "D": "P is lower on the curve than R, so P is less stable than R."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Trigonometric parallax uses the Earth's orbit as a baseline to form a triangle with a nearby star.",
+      "right": "As the Earth orbits the Sun, the baseline across the triangle is the radius of the orbit, which is the distance between the Sun and the Earth.",
+      "wrong": {
+        "A": "The distance to the star is the unknown quantity we are trying to calculate, not something known beforehand.",
+        "B": "The size of the Sun does not set the baseline of Earth's orbit, so it does not affect the parallax angle.",
+        "D": "The Earth's diameter is far too tiny to create a measurable parallax angle for stars; we use the orbit around the Sun instead."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "At the same temperature, all gas molecules have the same mean kinetic energy: $\\frac{1}{2} m \\langle c^2 \\rangle = \\frac{3}{2} k T$.",
+      "right": "Same temperature means $m \\langle c^2 \\rangle$ is the same for both gases. Doubling the root mean square speed makes $\\langle c^2 \\rangle$ four times larger, so $m_X$ must be $1/4$ of $m_Y$.",
+      "wrong": {
+        "B": "This comes from taking a square root instead of squaring the speed ratio. Kinetic energy depends on speed squared.",
+        "C": "This treats $m$ as inversely proportional to speed rather than speed squared. Squaring the factor of 2 gives 4, not 2.",
+        "D": "Equal temperature means equal mean kinetic energy, not equal molecular mass."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "The age of the universe is roughly $1 / H_0$, so it is inversely proportional to the Hubble constant.",
+      "right": "Since $t = 1 / H_0$, the new age is $T \\times (1.5 \\times 10^{-17}) / (2.1 \\times 10^{-18}) = 7.1 T$.",
+      "wrong": {
+        "A": "This divides the new $H_0$ by the old $H_0$, giving $1/7.1 = 0.14$. Because age is $1/H_0$, a smaller $H_0$ gives a larger age.",
+        "B": "This drops a power of 10 when dividing $1.5 \\times 10^{-17}$ by $2.1 \\times 10^{-18}$, getting $0.71$ instead of $7.1$.",
+        "C": "This uses $2.1 / 1.5 = 1.4$, which puts the numbers upside down and loses a factor of 10."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "A pendulum's period depends only on length and $g$, while heavier bobs hold more energy for the same drag.",
+      "right": "Adding plasticine increases mass without changing the cone's outer shape. It starts with more energy for the same amplitude while air resistance stays similar, so the amplitude dies down more slowly.",
+      "wrong": {
+        "A": "Frequency depends only on the pendulum's length and $g$. Changing the mass does not change the frequency.",
+        "B": "The period $T = 2\\pi\\sqrt{L/g}$ does not depend on mass, so adding plasticine leaves it unchanged.",
+        "C": "A heavier pendulum stores more energy for the same amplitude, so air drag takes longer to reduce it, not less time."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Moving masses further apart weakens gravity ($F \\propto 1/r^2$) and raises gravitational potential energy ($E_p = -GMm/r$).",
+      "right": "As distance $r$ increases, $F = GMm/r^2$ gets smaller. Meanwhile $E_p = -GMm/r$ becomes less negative, which means potential energy increases.",
+      "wrong": {
+        "A": "Force decreases, which is right. However, $E_p = -GMm/r$ has a minus sign, so larger $r$ makes it less negative and therefore larger.",
+        "C": "Both are backwards: moving further away weakens the force, and pulling against gravity increases potential energy.",
+        "D": "Potential energy increases, which is right. However, gravity obeys an inverse square law, so greater distance decreases the force."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "At constant heating power $P$, the graph gradient is $\\Delta\\theta/\\Delta t = P/(mc)$, which is inversely proportional to specific heat capacity $c$.",
+      "right": "The solid and gas sections have the same steepness, so they have the same gradient. Since $P$ and $m$ are constant, equal gradients mean the solid and gas have equal specific heat capacities.",
+      "wrong": {
+        "A": "The solid line is steeper than the liquid line. A steeper gradient means temperature rises faster, so the solid has a smaller specific heat capacity than the liquid.",
+        "B": "The solid and gas sections have the same gradient, so their specific heat capacities are equal rather than one being larger.",
+        "C": "The solid line is steeper than the liquid line, so their gradients differ and their specific heat capacities cannot be equal."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Binding energy is the energy released when a nucleus forms from separate nucleons, or the energy needed to pull it completely apart.",
+      "right": "When individual protons and neutrons join into a nucleus, total mass drops and energy is given out. That released energy is the binding energy.",
+      "wrong": {
+        "B": "Radiation is given out during nuclear decay, not when building the nucleus from separate nucleons.",
+        "C": "Overcoming the force between nucleons is incomplete unless you pull every nucleon completely away from the rest of the nucleus.",
+        "D": "Forming a nucleus from separate nucleons releases energy. Energy is required to break a nucleus apart, not to form it."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Radioactive decay is random, so a larger total count $N$ gives a smaller percentage uncertainty (roughly proportional to $1/\\sqrt{N}$).",
+      "right": "Counting for 10 minutes instead of 1 minute records 10 times as many counts. A bigger total count makes random fluctuations a smaller fraction of the measurement, so percentage uncertainty drops.",
+      "wrong": {
+        "A": "Adding background count instead of subtracting it gives the wrong count rate for the source. It does not reduce percentage uncertainty.",
+        "C": "Moving the GM-tube further away lowers the count rate, so fewer counts are recorded in one minute. A smaller count increases percentage uncertainty.",
+        "D": "Halving the counting time halves the total count recorded. Fewer counts make random variations matter more, so percentage uncertainty increases."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Dark matter has mass and exerts gravitational force, but it does not emit or absorb electromagnetic radiation.",
+      "right": "Telescopes cannot see dark matter directly because it does not emit electromagnetic radiation such as light or radio waves.",
+      "wrong": {
+        "A": "Dark matter does not absorb electromagnetic radiation either. If it absorbed all light, it would block starlight behind it.",
+        "C": "Astronomers know dark matter exists from its gravitational pull on stars and galaxies. So it definitely exerts a gravitational force.",
+        "D": "Dark matter makes up about 25% of the mass of the Universe, so it must have mass."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "In simple harmonic motion, maximum kinetic energy is proportional to amplitude squared: $E_{\\text{k,max}} = \\frac{1}{2}m\\omega^2 A^2$.",
+      "right": "Since $E_{\\text{k,max}} \\propto A^2$, doubling $E_{\\text{k,max}}$ multiplies $A^2$ by $2$. Taking the square root makes the new amplitude $\\sqrt{2}A$.",
+      "wrong": {
+        "A": "Halving the amplitude makes $A^2$ four times smaller, which cuts the maximum kinetic energy to a quarter instead of doubling it.",
+        "B": "Dividing the amplitude by $\\sqrt{2}$ halves the maximum kinetic energy instead of doubling it.",
+        "D": "Doubling the amplitude makes $A^2$ four times bigger, so the maximum kinetic energy would become $4$ times larger instead of $2$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "In undamped SHM, total energy $E_{\\text{total}} = E_{\\text{k}} + E_{\\text{p}}$ is constant, and potential energy $E_{\\text{p}}$ is zero at equilibrium.",
+      "right": "Kinetic energy equals total energy when potential energy is zero and the mass moves fastest. That occurs at the equilibrium position, where displacement is $0$, which is C.",
+      "wrong": {
+        "A": "A is at maximum negative displacement, where the mass momentarily stops. Here kinetic energy is zero and all energy is potential.",
+        "B": "B is between maximum displacement and equilibrium. Some energy is still stored as potential energy, so kinetic energy is less than total energy.",
+        "D": "D is between equilibrium and maximum positive displacement. The mass still has potential energy here, so kinetic energy is less than total energy."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Gravitational field strength follows an inverse-square law from the Earth's centre: $g = GM/r^2$.",
+      "right": "At height $R$ above the surface, the distance from the Earth's centre is $r = R + R = 2R$. Doubling $r$ makes $r^2$ four times larger, so $g = 9.8 / 4 = 2.45\\text{ N kg}^{-1}$, which rounds to $2.5$.",
+      "wrong": {
+        "A": "$1.1$ comes from $9.8 / 9$, which uses a distance of $3R$ from the Earth's centre instead of $2R$.",
+        "C": "$3.3$ comes from $9.8 / 3$, which forgets to square the distance and uses $3R$ instead of $2R$.",
+        "D": "$4.9$ comes from $9.8 / 2$, which assumes $g \\propto 1/r$ instead of $1/r^2$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Amplitude is the maximum displacement from equilibrium. Moving from one extreme back to equilibrium takes a quarter of a period, $T/4$.",
+      "right": "Displacing the mass $5\\text{ cm}$ from equilibrium and releasing it sets the amplitude to $5\\text{ cm}$. Returning to equilibrium is one quarter of a cycle, so $T = 4 \\times 0.8 = 3.2\\text{ s}$.",
+      "wrong": {
+        "A": "The amplitude $5\\text{ cm}$ is right, but $1.6\\text{ s}$ doubles $0.8\\text{ s}$ instead of multiplying by $4$. Returning to equilibrium takes $T/4$, not $T/2$.",
+        "C": "Two errors: $10\\text{ cm}$ is the full distance between extremes rather than the amplitude, and $1.6\\text{ s}$ uses $2 \\times 0.8\\text{ s}$ instead of $4 \\times 0.8\\text{ s}$.",
+        "D": "The period $3.2\\text{ s}$ is right, but $10\\text{ cm}$ doubles the maximum displacement. Amplitude is measured from equilibrium to one extreme, which is $5\\text{ cm}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "In simple harmonic motion, the resultant force always pulls back toward equilibrium, opposite to displacement: $F = -kx$.",
+      "right": "When the mass is above equilibrium, the resultant force pulls down. When it is below equilibrium, the resultant force pushes up. So the resultant force is always opposite to displacement.",
+      "wrong": {
+        "A": "When the mass moves away from equilibrium, the restoring force pulls back against its motion, so the force is opposite to velocity for half of every cycle.",
+        "B": "When the mass heads back toward equilibrium, the force speeds it up, so the force acts in the same direction as velocity for half of every cycle.",
+        "C": "If the resultant force acted in the same direction as displacement, it would push the mass further away instead of making it oscillate."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Combine $g = GM/r^2$ with $M = \\rho V = \\frac{4}{3}\\pi r^3 \\rho$ to get $g = \\frac{4}{3}\\pi G \\rho r$.",
+      "right": "Since $M \\propto \\rho r^3$, dividing by $r^2$ gives $g \\propto \\rho r$. With the same density $\\rho$ and half the radius ($r/2$), the Moon's surface field strength is $g/2$.",
+      "wrong": {
+        "A": "$g/4$ treats $g$ as proportional to $r^2$, forgetting that dividing $M \\propto r^3$ by $r^2$ leaves $g \\propto r$.",
+        "C": "$2g$ flips the direct proportion $g \\propto \\rho r$ upside down, treating a smaller radius as giving a stronger field.",
+        "D": "$4g$ uses $g = GM/r^2$ with $r/2$ while forgetting that the Moon also has a much smaller mass than Mars."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "For a fixed mass of ideal gas, $pV = NkT$, so temperature $T$ is proportional to $pV$.",
+      "right": "Along W to X, pressure $p$ stays constant while volume $V$ increases. Since $pV$ increases and $N$ is fixed, temperature $T$ increases.",
+      "wrong": {
+        "B": "Temperature stays constant only along a curve where $pV$ is constant, such as X to Y. From W to X, $p$ is fixed while $V$ grows, so $T$ rises.",
+        "C": "From Y to Z, pressure $p$ stays constant while volume $V$ decreases. That lowers $pV$, so temperature decreases instead of increasing.",
+        "D": "From Y to Z, volume shrinks at constant pressure, so $pV$ gets smaller. Since $T \\propto pV$, temperature decreases rather than staying the same."
+      },
+      "checked": "machine"
+    }
+  }
+}

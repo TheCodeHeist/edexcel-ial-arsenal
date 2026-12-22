@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2022_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Total internal reflection needs two conditions: light travels towards a lower refractive index ($n_x > n_y$) and $i > \\text{critical angle}$.",
+      "right": "Light must hit the boundary from the higher refractive index side ($n_x > n_y$) at an angle of incidence $i$ greater than the critical angle.",
+      "wrong": {
+        "B": "If $n_x < n_y$, light enters a higher refractive index and always refracts towards the normal instead of totally internally reflecting.",
+        "C": "When $i$ is smaller than the critical angle, light refracts across into material $y$ rather than totally internally reflecting.",
+        "D": "Both conditions fail: $i$ must be greater than the critical angle, and $n_x$ must be greater than $n_y$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "A displacement–time graph lets you find amplitude, period, and frequency ($f = 1/T$), but not wavelength without wave speed.",
+      "right": "The horizontal axis is time $t$, not distance. Without knowing the wave speed $v$, you cannot turn period $T$ into wavelength $\\lambda = v T$.",
+      "wrong": {
+        "A": "Amplitude is the maximum height from the time axis to a peak, which can be read directly from the graph.",
+        "B": "Frequency is $f = \\frac{1}{T}$, so once you read the period $T$ from the time axis, you can calculate frequency.",
+        "C": "Period $T$ is the time for one complete cycle (such as between two peaks), which can be read directly from the time axis."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "For a point source spreading evenly over a sphere of radius $r$, power $P = I A = I \\times 4\\pi r^2$.",
+      "right": "Solar radiation spreads over a spherical surface of area $4\\pi r^2$ with $r = 4.60 \\times 10^{10}\\text{ m}$. Multiplying by intensity $I$ gives $(1.45 \\times 10^4)(4\\pi)(4.60 \\times 10^{10})^2$.",
+      "wrong": {
+        "A": "The surface area of a sphere is $4\\pi r^2$, not $\\pi r^2$ (which is the area of a flat circle).",
+        "C": "Two errors: it divides $I$ by area instead of multiplying ($P = I A$), and it uses $\\pi r^2$ instead of $4\\pi r^2$.",
+        "D": "Since $I = \\frac{P}{A}$, rearranging gives $P = I A$, not $\\frac{I}{A}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Unpolarised light oscillates in all directions, so a single polarising filter transmits the same intensity ($50\\%$) at any rotation angle.",
+      "right": "Because the incident light is unpolarised, rotating a single polarising filter by $90°$ still transmits half of the incoming light, so the intensity stays $I$.",
+      "wrong": {
+        "A": "Intensity only drops to $0$ when light passes through a second polarising filter crossed at $90°$ to the first.",
+        "B": "A single filter always transmits $50\\%$ of unpolarised light regardless of rotation; turning one filter does not cut $I$ to $\\frac{I}{4}$.",
+        "C": "The unpolarised light has already been halved to $I$ by the filter; rotating that single filter does not halve it again."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "For first order ($n = 1$), $\\lambda = d \\sin \\theta$, where $d = \\frac{1}{\\text{lines per metre}}$ and $\\sin \\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}}$.",
+      "right": "$300\\text{ lines per mm} = 300\\,000\\text{ lines per m}$, so $d = \\frac{1}{300\\,000}\\text{ m}$. Using $\\sin \\theta = \\frac{0.378}{2.035}$ gives $\\left(\\frac{1}{300\\,000}\\right) \\times \\left(\\frac{0.378}{2.035}\\right)$.",
+      "wrong": {
+        "A": "Two errors: $d$ is $\\frac{1}{300\\,000}$ (not $300\\,000$), and $\\frac{0.378}{2.000}$ is $\\tan \\theta$, not $\\sin \\theta$.",
+        "B": "The slit spacing $d$ is $\\frac{1}{N} = \\frac{1}{300\\,000}\\text{ m}$, not $300\\,000\\text{ m}$.",
+        "C": "$\\frac{0.378}{2.000}$ is $\\tan \\theta$ (opposite ÷ adjacent), whereas $n \\lambda = d \\sin \\theta$ uses $\\sin \\theta = \\frac{0.378}{2.035}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Total charge $Q = I t$, with time $t$ converted from minutes into seconds.",
+      "right": "Convert $2.0\\text{ minutes}$ to $2.0 \\times 60 = 120\\text{ s}$. Then $Q = I t = 3.0 \\times 120 = 360\\text{ C}$.",
+      "wrong": {
+        "A": "This divides $3.0\\text{ A}$ by $120\\text{ s}$ ($I/t$) instead of multiplying current by time.",
+        "B": "$1.5$ is $3.0 \\div 2.0$ ($I/t$ in minutes) instead of multiplying current by time in seconds.",
+        "C": "$6.0\\text{ C}$ comes from $3.0 \\times 2.0$, forgetting to convert $2.0\\text{ minutes}$ into $120\\text{ seconds}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "A photon must be absorbed all at once, so its energy must match $\\Delta E = 10.2\\text{ eV}$. A colliding electron can give just part of its kinetic energy.",
+      "right": "The gap from $-13.6\\text{ eV}$ to $-3.4\\text{ eV}$ is $10.2\\text{ eV}$. A $13.6\\text{ eV}$ photon cannot be partly absorbed, so it cannot cause this transition.",
+      "wrong": {
+        "B": "A $10.2\\text{ eV}$ photon matches the exact energy gap ($13.6 - 3.4 = 10.2\\text{ eV}$), so it is absorbed completely to cause this jump.",
+        "C": "A colliding electron with $13.6\\text{ eV}$ can transfer $10.2\\text{ eV}$ to excite the atom and keep $3.4\\text{ eV}$ as kinetic energy.",
+        "D": "A colliding electron with $10.2\\text{ eV}$ can give all its kinetic energy to lift the atomic electron by $10.2\\text{ eV}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Each $1.00\\text{ m}$ wire has $4.0\\text{ V}$ across it, so the potential drops steadily by $4.0\\text{ V per metre}$ from left to right.",
+      "right": "Taking the right side (Q, S) as $0\\text{ V}$ and left side (P, R) as $4.0\\text{ V}$, the top tap ($0.75\\text{ m}$ from Q) is at $3.0\\text{ V}$ and the bottom tap ($0.25\\text{ m}$ from S) is at $1.0\\text{ V}$. The voltmeter reads $3.0 - 1.0 = 2.0\\text{ V}$.",
+      "wrong": {
+        "A": "$1.0\\text{ V}$ is the potential at the bottom tap (or the drop across each $0.25\\text{ m}$ end), not the difference between the two taps.",
+        "C": "$3.0\\text{ V}$ is the potential at the top tap relative to the right side, forgetting to subtract the $1.0\\text{ V}$ potential at the bottom tap.",
+        "D": "$4.0\\text{ V}$ is the full battery p.d. across each wire, whereas the voltmeter only connects across the middle difference between the taps."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "In an LDR (a semiconductor), photons give bound electrons energy to break free and become conduction electrons.",
+      "right": "Brighter light means more photons hitting the LDR. Electrons gain energy from these photons and break free to conduct, so the number of conduction electrons increases.",
+      "wrong": {
+        "A": "The number of conduction electrons increases with light intensity, and lattice vibrations explain metal resistance with temperature, not LDRs.",
+        "B": "Lattice vibrations depend on temperature rather than light intensity, and they do not release extra conduction electrons in an LDR.",
+        "D": "In an LDR, electrons stay inside the semiconductor as charge carriers rather than escaping the surface, so their number inside increases."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Diffraction is a wave property, so electrons forming a diffraction pattern proves that electrons can behave as waves.",
+      "right": "Only waves spread out and interfere to form a diffraction pattern after passing through crystal layers, so this experiment shows electrons behave as waves.",
+      "wrong": {
+        "A": "Particles travelling in straight lines would not form diffraction rings; this pattern demonstrates wave behaviour, not particle behaviour.",
+        "C": "Electron diffraction alone shows wave behaviour; particle behaviour is shown by other effects such as the photoelectric effect.",
+        "D": "Producing a clear diffraction pattern directly shows wave behaviour."
+      },
+      "checked": "machine"
+    }
+  }
+}

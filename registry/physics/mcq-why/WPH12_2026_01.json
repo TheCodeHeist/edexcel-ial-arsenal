@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2026_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "A diode conducts only above a forward threshold voltage and blocks current for reverse or low forward voltages.",
+      "right": "The graph shows zero current for negative and small positive voltages, then a sharp linear rise above a forward threshold p.d. That is the characteristic shape for a diode.",
+      "wrong": {
+        "B": "A filament lamp conducts in both directions and its graph is a smooth S-curve that flattens as the wire heats up.",
+        "C": "An ohmic conductor gives a straight line passing straight through the origin in both the positive and negative quadrants.",
+        "D": "An NTC thermistor conducts in both directions and curves upwards smoothly from the origin as it warms up."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Charge is $\\Delta Q = I \\Delta t$, with current $I$ in amperes ($\\text{A}$) and time $\\Delta t$ in seconds ($\\text{s}$).",
+      "right": "Convert current to amperes: $5\\text{ mA} = 5 \\times 10^{-3}\\text{ A}$. Convert time to seconds: $8\\text{ minutes} = 8 \\times 60 = 480\\text{ s}$. Multiplying gives $\\Delta Q = 5 \\times 10^{-3} \\times 480\\text{ C}$.",
+      "wrong": {
+        "A": "This divides current by time ($I/t$) instead of multiplying ($I \\times t$).",
+        "B": "Two errors: it divides current by time ($I/t$), and it leaves time in minutes ($8$) instead of converting to seconds ($480$).",
+        "D": "This forgets to convert $8\\text{ minutes}$ into seconds ($8 \\times 60 = 480\\text{ s}$). Using minutes does not give coulombs."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "An electron can only absorb a photon whose energy exactly matches the gap between its starting level and a higher level.",
+      "right": "Starting from $-13.60\\text{ eV}$, the smallest possible jump is up to $-3.40\\text{ eV}$, which needs $13.60 - 3.40 = 10.2\\text{ eV}$. A $9.8\\text{ eV}$ photon is too small to reach any higher level, so it cannot be absorbed.",
+      "wrong": {
+        "B": "A $10.2\\text{ eV}$ photon matches the exact jump from $-13.60\\text{ eV}$ up to $-3.40\\text{ eV}$, so it can be absorbed.",
+        "C": "A $12.09\\text{ eV}$ photon matches the exact jump from $-13.60\\text{ eV}$ up to $-1.51\\text{ eV}$, so it can be absorbed.",
+        "D": "A $12.75\\text{ eV}$ photon matches the exact jump from $-13.60\\text{ eV}$ up to $-0.85\\text{ eV}$, so it can be absorbed."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "With negligible internal resistance, p.d. across a single component stays equal to the battery e.m.f. Brighter light lowers an LDR's resistance.",
+      "right": "The LDR is the only component across the $12\\text{ V}$ battery, and internal resistance is negligible, so the voltmeter stays at $12\\text{ V}$. Brighter light lowers the LDR's resistance, so $I = V/R$ means the ammeter reading increases.",
+      "wrong": {
+        "A": "The voltmeter stays at $12\\text{ V}$ because the battery has no internal resistance. Also, brighter light lowers LDR resistance, so current increases.",
+        "C": "Brighter light releases more charge carriers in an LDR, which decreases its resistance. Lower resistance means more current, not less.",
+        "D": "Current increases as expected, but the p.d. across the LDR cannot rise above the fixed $12\\text{ V}$ battery e.m.f."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "One full wavelength $\\lambda$ of path difference equals a phase difference of $2\\pi\\text{ rad}$: $\\Delta\\phi = \\frac{2\\pi}{\\lambda} \\times \\text{path difference}$.",
+      "right": "A path difference of $\\lambda$ corresponds to $2\\pi\\text{ rad}$. For a path difference of $\\frac{\\lambda}{4}$, the phase difference is $\\frac{1}{4} \\times 2\\pi = \\frac{\\pi}{2}\\text{ rad}$.",
+      "wrong": {
+        "A": "A phase difference of $2\\pi$ corresponds to a full wavelength $\\lambda$ of path difference, not $\\lambda / 4$.",
+        "B": "A phase difference of $\\pi$ corresponds to half a wavelength ($\\lambda / 2$) of path difference, not $\\lambda / 4$.",
+        "D": "This takes $\\frac{1}{4}$ of $\\pi$ instead of $\\frac{1}{4}$ of $2\\pi$. One full wavelength corresponds to $2\\pi\\text{ rad}$, not $\\pi\\text{ rad}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Transverse wave speed on a string is $v = \\sqrt{T / \\mu}$, where mass per unit length is $\\mu = m / l$.",
+      "right": "Tension is $T = 20\\text{ N}$ and mass per unit length is $\\mu = \\frac{m}{l} = \\frac{0.005}{2.5}\\text{ kg m}^{-1}$. Putting this into $v = \\sqrt{\\frac{T}{\\mu}} = \\sqrt{\\frac{T l}{m}}$ gives $\\sqrt{\\frac{20 \\times 2.5}{0.005}}$.",
+      "wrong": {
+        "A": "This divides tension by length ($T/l$), leaving out the mass $0.005\\text{ kg}$ completely.",
+        "C": "This multiplies tension by mass per unit length ($T \\times \\mu$) instead of dividing ($T / \\mu$).",
+        "D": "This divides tension by total mass ($T/m$) instead of mass per unit length ($m/l$), forgetting the $2.5\\text{ m}$ length."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Photons travel at constant speed $c = f\\lambda$, so frequency $f = c / \\lambda$ is inversely proportional to $\\lambda$.",
+      "right": "Since $c = f\\lambda$ and $c$ is constant for all photons in a vacuum, $f \\propto \\frac{1}{\\lambda}$. An inverse proportion graph is a curve that drops steeply at small $\\lambda$ and approaches the axis without touching it.",
+      "wrong": {
+        "A": "A straight line through the origin shows direct proportion ($f \\propto \\lambda$), whereas $f$ falls as $\\lambda$ grows.",
+        "B": "A straight line sloping down gives a linear drop ($f = a - b\\lambda$) rather than an inverse curve ($f = c / \\lambda$).",
+        "C": "This curve rises with $\\lambda$, meaning frequency would increase with wavelength instead of decreasing."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "In a uniform wire, resistance is proportional to length, so the potential difference across length $x$ is the fraction $x / l$ of $V$.",
+      "right": "The total p.d. $V$ is shared evenly along the full length $l$ of the uniform wire. A section of length $x$ takes the fraction $\\frac{x}{l}$ of the total p.d., giving $V \\times \\frac{x}{l}$.",
+      "wrong": {
+        "A": "This uses the upside-down fraction $\\frac{l}{x}$, which would make the p.d. across part of the wire bigger than the supply p.d. $V$.",
+        "C": "Dividing $V$ by $x \\times l$ does not even have the units of volts; you need a dimensionless ratio of lengths $\\frac{x}{l}$.",
+        "D": "Multiplying $V$ by both lengths $x$ and $l$ gives wrong units instead of scaling $V$ by the fraction $\\frac{x}{l}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Total internal reflection happens when $\\theta$ exceeds the critical angle $C$, where $n_1 \\sin C = n_2 \\sin 90°$.",
+      "right": "At the critical angle $C$, Snell's law gives $1.75 \\sin C = 1.40 \\sin 90°$, so $\\sin C = \\frac{1.40}{1.75}$. Total internal reflection occurs when the angle of incidence $\\theta$ is greater than $C$, so $\\theta > \\sin^{-1}\\left(\\frac{1.40}{1.75}\\right)$.",
+      "wrong": {
+        "B": "This puts the larger index on top ($1.75 / 1.40 > 1$), which has no inverse sine.",
+        "C": "This has the inequality the wrong way round. For total internal reflection, $\\theta$ must be greater than the critical angle, not smaller.",
+        "D": "Two errors: the inequality is reversed ($<$ instead of $>$), and the ratio $1.75 / 1.40$ is upside down."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "In a longitudinal wave, rarefactions have minimum pressure and particles right at the centre of a compression have zero displacement.",
+      "right": "At a rarefaction, particles are spread furthest apart, so pressure is at a minimum. At a compression, particles on either side are pushed toward the centre from opposite directions, so the particle at the compression itself has zero displacement.",
+      "wrong": {
+        "A": "Pressure is minimum at a rarefaction, but particles right at a compression centre have zero displacement, not maximum.",
+        "B": "Displacement is zero at a compression, but a rarefaction is where particles are spread apart, so pressure is minimum, not maximum.",
+        "C": "Both are wrong: rarefactions have minimum pressure, and particles at a compression have zero displacement."
+      },
+      "checked": "machine"
+    }
+  }
+}

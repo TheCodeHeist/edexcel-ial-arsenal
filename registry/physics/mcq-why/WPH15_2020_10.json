@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2020_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Paper stops alpha, thin aluminium stops beta, and lead greatly reduces gamma.",
+      "right": "Paper causes no drop ($850\\text{ s}^{-1}$ to $850\\text{ s}^{-1}$), so there is no alpha. Aluminium foil drops the count to $150\\text{ s}^{-1}$, showing beta was stopped, and the remaining $150\\text{ s}^{-1}$ is mostly cut by lead to $20\\text{ s}^{-1}$, showing gamma.",
+      "wrong": {
+        "A": "Paper stops alpha radiation completely, yet placing paper between source and detector did not lower the count rate at all.",
+        "B": "Aluminium foil already stops beta radiation; if only beta were present, the count rate with aluminium would drop to zero instead of $150\\text{ s}^{-1}$.",
+        "C": "There is no alpha radiation because paper caused no drop, and gamma must be present to penetrate aluminium foil."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Total energy released equals (increase in binding energy per nucleon) $\\times$ (number of nucleons involved).",
+      "right": "Although fusion of light nuclei has a bigger jump per nucleon, only a few nucleons take part. Fission of one massive nucleus ($A \\approx 235$) increases binding energy per nucleon for over $200$ nucleons, releasing the greatest total energy per reaction.",
+      "wrong": {
+        "A": "Two low-mass nuclei contain very few nucleons, so even with a larger energy gain per nucleon, the total energy released per reaction is smaller than for fission of a massive nucleus.",
+        "B": "Fusing two low-mass nuclei moves up the curve towards greater binding energy per nucleon, so energy is released, not absorbed.",
+        "D": "Splitting a massive nucleus moves up the curve to higher binding energy per nucleon, so energy is released, not absorbed."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "At the same temperature, all gas molecules have the same mean kinetic energy $\\frac{1}{2}m\\langle c^2\\rangle = \\frac{3}{2}kT$, so $v_{\\text{rms}} \\propto 1/\\sqrt{m}$.",
+      "right": "Since $m_{\\text{X}} v_{\\text{rms,X}}^2 = m_{\\text{Y}} v_{\\text{rms,Y}}^2$ and $m_{\\text{X}} = 4m_{\\text{Y}}$, we get $v_{\\text{rms,X}} / v_{\\text{rms,Y}} = \\sqrt{m_{\\text{Y}}/m_{\\text{X}}} = \\sqrt{1/4} = 1/2$.",
+      "wrong": {
+        "A": "$1/4$ is the ratio of the mean square speeds ($\\langle c^2\\rangle$), forgetting to take the square root for r.m.s. velocity.",
+        "C": "$2$ is the upside-down ratio ($v_{\\text{rms,Y}} / v_{\\text{rms,X}}$); heavier molecules move more slowly, not faster.",
+        "D": "$4$ inverts the ratio and also forgets the square root."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Cooling an NTC thermistor increases its resistance, which lowers circuit current and reduces the share of potential difference across the fixed resistor.",
+      "right": "As temperature falls, the NTC thermistor's resistance rises, so total circuit resistance rises and the ammeter current $I$ decreases. The voltmeter measures $V = IR$ across the fixed resistor $R$, so $V$ decreases too.",
+      "wrong": {
+        "B": "The voltmeter is across the fixed resistor, not the thermistor. As current $I$ falls through constant $R$, $V = IR$ decreases rather than increases.",
+        "C": "Cooling an NTC thermistor increases its resistance (not decreases it), so the circuit current decreases rather than increases.",
+        "D": "Cooling increases the NTC thermistor's resistance, lowering both the current in the loop and the potential difference across the fixed resistor."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "One full oscillation is a swing from one extreme to the other and back, and $T = 2\\pi\\sqrt{l/g}$ gives $l = T^2 g / (4\\pi^2)$.",
+      "right": "Swinging from one extreme to the other takes half a period, so the full period is $T = 2.00\\text{ s}$. Rearranging $T = 2\\pi\\sqrt{l/g}$ gives $l = T^2 g / (4\\pi^2) = (2.00)^2 \\times 9.81 / (4\\pi^2)$.",
+      "wrong": {
+        "A": "This uses $1.00\\text{ s}$ (half a full swing) as the period instead of $2.00\\text{ s}$.",
+        "C": "This rearranges the period formula upside down (giving $1/l$) and also uses $1.00\\text{ s}$ instead of $2.00\\text{ s}$.",
+        "D": "This uses the correct period $2.00\\text{ s}$, but turns the rearranged formula upside down ($4\\pi^2$ belongs in the denominator)."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Because counts were measured over different time intervals ($10\\text{ minutes}$ vs $2\\text{ minutes}$), convert to count rates before subtracting background.",
+      "right": "Background radiation adds to every reading, so it must be subtracted. Since background was counted for $10\\text{ minutes}$ and the source for $2\\text{ minutes}$, you must divide by time first and subtract the background count rate from each count rate.",
+      "wrong": {
+        "A": "Background radiation is already included in the detector's reading, so adding it makes the error worse, and the two counts are over different times.",
+        "B": "Background radiation must be subtracted from the measured rate, not added to it.",
+        "C": "The background count was measured over $10\\text{ minutes}$ while the lead readings were over $2\\text{ minutes}$, so subtracting raw counts without dividing by time is wrong."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Gamma absorption by lead is exponential: each equal thickness reduces the count rate by the same factor.",
+      "right": "Since $1.0\\text{ cm}$ of lead halves the count rate to $50\\%$, adding another $1.0\\text{ cm}$ (making $2.0\\text{ cm}$ total) halves it again: $50\\% \\times 0.5 = 25\\%$ of the initial value.",
+      "wrong": {
+        "A": "Gamma absorption is exponential, not linear, so half of $1.0\\text{ cm}$ reduces the rate by a factor of $\\sqrt{0.5} \\approx 0.71$ (to about $71\\%$), not $75\\%$.",
+        "B": "$0.5\\text{ cm}$ of lead is thinner than $1.0\\text{ cm}$, so it lets more than $50\\%$ through, not less ($25\\%$).",
+        "D": "Because absorption is exponential, doubling the thickness halves the count rate again to $25\\%$, rather than dropping it to zero."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "During melting at constant temperature, average molecular kinetic energy stays constant while energy goes into increasing molecular potential energy.",
+      "right": "Temperature measures average molecular kinetic energy, so at constant temperature it stays the same. The thermal energy absorbed weakens and breaks intermolecular bonds, increasing molecular potential energy.",
+      "wrong": {
+        "A": "This reverses the two energies: constant temperature means molecular kinetic energy stays the same, while breaking bonds raises potential energy.",
+        "B": "Because the solid melts at a constant temperature, the average kinetic energy of the molecules does not increase.",
+        "D": "Heating a melting solid supplies latent heat, which must increase the internal energy by raising molecular potential energy."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "A mass–spring system has period $T = 2\\pi\\sqrt{m/k}$, so $T \\propto 1/\\sqrt{k}$.",
+      "right": "With the same mass $m$ and a spring constant $4$ times larger ($4k$), $T \\propto 1/\\sqrt{k}$ means the period is divided by $\\sqrt{4} = 2$, giving $T/2$.",
+      "wrong": {
+        "A": "This divides by $4$ instead of $\\sqrt{4}$, forgetting the square root in $T = 2\\pi\\sqrt{m/k}$.",
+        "C": "A stiffer spring (larger $k$) oscillates faster with a shorter period, not a longer period like $2T$.",
+        "D": "This assumes $T$ is directly proportional to $k$ instead of $1/\\sqrt{k}$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Resonance happens when the periodic driving frequency matches the system's natural frequency of oscillation.",
+      "right": "When the driving frequency equals the system's natural frequency, energy transfers into the oscillation most efficiently and the amplitude reaches a maximum.",
+      "wrong": {
+        "B": "'Normal frequency' is not a physics term for the oscillation frequency that produces resonance.",
+        "C": "'Optimum frequency' is not the physics name for the system's own unforced frequency of oscillation.",
+        "D": "Damping reduces oscillation amplitude and slightly lowers the resonant peak; systems are driven at their natural frequency, not a 'damping frequency'."
+      },
+      "checked": "machine"
+    }
+  }
+}

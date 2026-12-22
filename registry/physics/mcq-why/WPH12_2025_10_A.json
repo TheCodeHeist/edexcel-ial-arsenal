@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2025_10_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "In $I = nqvA$, $n$ is charge carrier density, $q$ is charge per carrier, $v$ is drift velocity, and $A$ is cross-sectional area.",
+      "right": "In the drift velocity equation $I = nqvA$, $v$ stands for the average drift velocity of the free charge carriers moving along the sample.",
+      "wrong": {
+        "A": "$n$ is the number of free charge carriers per unit volume (in $\\text{m}^{-3}$), not the total number in the whole sample.",
+        "B": "$q$ is the charge on a single charge carrier (such as $1.60 \\times 10^{-19}\\text{ C}$ for an electron), not the total charge stored.",
+        "D": "$A$ is the cross-sectional area perpendicular to the current flow, not the outer surface area of the sample."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "In the diffraction grating equation $n\\lambda = d\\sin\\theta$, $d$ is the spacing between adjacent slits (lines).",
+      "right": "Each slit on a diffraction grating is separated by a tiny spacing $d$, which is the distance between adjacent lines on the grating.",
+      "wrong": {
+        "B": "The grating-to-screen distance is used with trigonometry to find $\\theta$, and does not appear directly in $n\\lambda = d\\sin\\theta$.",
+        "C": "The number of lines per metre is $N = 1/d$, not $d$ itself.",
+        "D": "The order of the maximum observed on the screen is represented by $n$, not $d$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "As a metal filament heats up, its resistance increases linearly with temperature $\\theta$ in $°\\text{C}$, starting above zero at $0\\text{ °C}$.",
+      "right": "The curved $I$–$V$ graph flattens as $V$ rises, showing resistance $R$ increases with temperature $\\theta$. A metal still has resistance at $0\\text{ °C}$, so the line starts at a positive $R$-intercept and rises steadily.",
+      "wrong": {
+        "A": "This shows resistance decreasing as temperature rises, which happens for a semiconductor thermistor, not a metal filament lamp.",
+        "B": "This shows constant resistance at all temperatures, which would give a straight $I$–$V$ line instead of a curve.",
+        "D": "This passes through $(0, 0)$, claiming zero resistance at $0\\text{ °C}$. A metal filament already has resistance at $0\\text{ °C}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "On a longitudinal displacement–distance graph, compressions and rarefactions are half a wavelength apart, at alternate zero crossings.",
+      "right": "At a compression ($V$), displacement is zero because particles on both sides are pushed towards $V$. Half a wavelength away at $X$, displacement is also zero, with particles pushed away from $X$ on both sides—forming a rarefaction.",
+      "wrong": {
+        "A": "$W$ is a peak of maximum displacement, which lies midway between a compression and a rarefaction.",
+        "C": "$Y$ is a trough of maximum negative displacement, midway between a rarefaction and the next compression.",
+        "D": "$Z$ is one full wavelength from $V$, so it is another compression, not a rarefaction."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Incident power is intensity $\\times$ area ($P_{\\text{in}} = I A$), and efficiency is useful output power divided by total input power.",
+      "right": "The total solar power hitting the panel is $P_{\\text{in}} = I A = 1050 \\times 1.54\\text{ W}$. Dividing the useful electrical output ($250\\text{ W}$) by the input power gives efficiency $= \\frac{250}{1050 \\times 1.54}$.",
+      "wrong": {
+        "A": "This multiplies the output power $250\\text{ W}$ by the area $1.54\\text{ m}^2$ instead of multiplying intensity $1050\\text{ W m}^{-2}$ by the area.",
+        "B": "This divides intensity by $P_{\\text{out}} \\times A$, instead of dividing output power by total input power ($I \\times A$).",
+        "C": "This writes $\\frac{250 \\times 1.54}{250}$, leaving out the incident intensity $1050\\text{ W m}^{-2}$ completely—the $250$s cancel and it just gives the area $1.54\\text{ m}^2$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "For a cube of side $x$, length is $l = x$ and cross-sectional area is $A = x^2$. Combine $R = V/I$ and $\\rho = RA/l$.",
+      "right": "Resistance is $R = V / I$. For a cube of side $x$, $l = x$ and $A = x^2$, so $\\rho = \\frac{R A}{l} = \\frac{(V / I) \\times x^2}{x} = \\frac{V x}{I}$.",
+      "wrong": {
+        "B": "This puts $x$ in the denominator as if $A = 1$ or $R = \\rho A / l$. Since $A = x^2$ and $l = x$, $A/l = x$ goes on top.",
+        "C": "This uses $I/V$ (which is $1/R$) instead of $V/I$ ($R$).",
+        "D": "Two errors: it flips $V/I$ to $I/V$, and puts $x$ in the denominator instead of the numerator."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Find the difference between the two total path lengths, then convert to phase difference using $\\Delta\\phi = \\frac{2\\pi}{\\lambda} \\times \\text{path difference}$.",
+      "right": "The top path length is $4.0 + 4.0 = 8.0\\text{ cm}$ and the bottom path is $2.5 + 2.5 = 5.0\\text{ cm}$, so the path difference is $3.0\\text{ cm}$. With $\\lambda = 2\\text{ cm}$, that is $1.5\\lambda$, giving a phase difference of $1.5 \\times 2\\pi = 3\\pi$, which is equivalent to $\\pi\\text{ rad}$ (antiphase).",
+      "wrong": {
+        "A": "A phase difference of $\\pi / 4$ corresponds to a path difference of $\\lambda / 8 = 0.25\\text{ cm}$, not $3.0\\text{ cm}$.",
+        "B": "A phase difference of $\\pi / 2$ corresponds to a path difference of $\\lambda / 4 = 0.5\\text{ cm}$, not $3.0\\text{ cm}$.",
+        "D": "A phase difference of $3\\pi / 2$ corresponds to $0.75\\lambda = 1.5\\text{ cm}$—the difference between one top segment and one bottom segment ($4.0 - 2.5$), forgetting to double both paths."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "In a semiconductor thermistor, heating releases far more charge carriers, which dominates over extra lattice vibrations and lowers resistance.",
+      "right": "When a thermistor warms up, a huge number of extra electrons gain enough energy to break free as conduction electrons. This jump in carrier density $n$ has a much bigger effect than increased vibrations, sharply lowering resistance.",
+      "wrong": {
+        "A": "Faster thermal motion of electrons does not itself lower resistance; it is the huge increase in the number of free charge carriers that causes the drop.",
+        "B": "Lattice vibrations do increase and slightly hinder electrons, but this effect is tiny compared with the large rise in conduction electrons.",
+        "C": "More collisions tend to increase resistance slightly, whereas a thermistor's resistance drops sharply because far more conduction electrons are released."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Maximum light passes through two polarising filters when their transmission axes are parallel—meaning rotated by angles $0°$ or $180°$ apart.",
+      "right": "Polarising filters repeat every $180°$. Rotating X by $270°$ and Y by $90°$ changes the angle between them by $270° - 90° = 180°$, so their axes stay parallel and intensity is a maximum again.",
+      "wrong": {
+        "A": "Rotating X by $90°$ and Y by $180°$ leaves their axes $90°$ apart (crossed), which blocks the light completely.",
+        "B": "Rotating X by $180°$ and Y by $270°$ leaves their axes $90°$ apart (crossed), giving minimum intensity instead of maximum.",
+        "D": "Rotating X by $360°$ and Y by $270°$ leaves their axes $90°$ apart (crossed), blocking the light."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Rearrange $\\frac{hc}{\\lambda} = \\phi + \\frac{1}{2}mv_{\\max}^2$ into $y = mx + c$ with $y = \\frac{1}{\\lambda}$ and $x = \\frac{1}{2}mv_{\\max}^2$.",
+      "right": "Dividing $\\frac{hc}{\\lambda} = \\frac{1}{2}mv_{\\max}^2 + \\phi$ by $hc$ gives $\\frac{1}{\\lambda} = \\frac{1}{hc}\\left(\\frac{1}{2}mv_{\\max}^2\\right) + \\frac{\\phi}{hc}$. So $\\text{gradient} = \\frac{1}{hc}$, which rearranges to $h = \\frac{1}{c \\times \\text{gradient}}$.",
+      "wrong": {
+        "A": "This forgets the speed of light $c$ from $E = hc / \\lambda$. It would only be right if the vertical axis were frequency $f$ instead of $1 / \\lambda$.",
+        "C": "This puts $c$ in the numerator instead of the denominator. Since $\\text{gradient} = 1 / (hc)$, solving for $h$ puts both $c$ and gradient in the denominator.",
+        "D": "This assumes $h$ equals the gradient directly, forgetting that the gradient is $\\frac{1}{hc}$, not $h$."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2022_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "On a velocity–time graph, area = velocity × time = displacement.",
+      "right": "Multiplying velocity (in m s⁻¹) by time (in s) gives displacement (in m), so the area under a velocity–time graph is displacement.",
+      "wrong": {
+        "A": "Acceleration is the gradient of a velocity–time graph, not the area under it.",
+        "C": "Speed is the magnitude of velocity, which you read from the vertical axis rather than from the area.",
+        "D": "Time taken is read directly from the horizontal axis, not from the area under the graph."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "A vector has both size and direction. A scalar has only size.",
+      "right": "Momentum = mass × velocity. Because velocity has a direction, momentum also has a direction, so it is a vector.",
+      "wrong": {
+        "A": "Energy has no direction, so it is a scalar.",
+        "B": "Mass has no direction, so it is a scalar.",
+        "D": "Power is energy per second and has no direction, so it is a scalar."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Stokes' law ($F = 6\\pi \\eta r v$) only holds for laminar flow around small spheres moving slowly.",
+      "right": "To keep the flow laminar without turbulence, the object must be small, spherical, and moving at low speeds.",
+      "wrong": {
+        "A": "Large spheres easily trigger turbulent flow, so the object must be small, not any size.",
+        "B": "Stokes' law does not apply to all spheres and does not require low viscosity; it requires small spheres moving slowly in laminar flow.",
+        "D": "Low viscosity is not needed; Stokes' law works at any viscosity as long as the sphere moves slowly enough for laminar flow."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Acceleration is the gradient of a velocity–time graph.",
+      "right": "On the $a$–$t$ graph, acceleration starts positive, drops steadily to zero, then goes negative. So the $v$–$t$ curve rises with decreasing gradient, peaks when $a = 0$, and then curves down.",
+      "wrong": {
+        "B": "Horizontal flat lines have zero gradient, which would mean zero acceleration everywhere except at the vertical step.",
+        "C": "This curve starts flat and then drops with a negative gradient, whereas velocity must increase at first while acceleration is positive.",
+        "D": "Straight sloping lines have constant gradients, which would match two flat steps on the acceleration graph rather than a sloping line."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Young modulus = tensile stress ÷ tensile strain.",
+      "right": "By definition, the Young modulus is the ratio of tensile stress to tensile strain in the linear region. A large Young modulus means a large stress-to-strain ratio.",
+      "wrong": {
+        "A": "A large force per unit area needed to break the wire describes a high breaking stress, not a large Young modulus.",
+        "B": "Mass per unit volume is density, which is unrelated to the Young modulus.",
+        "D": "Returning to its original length after a large stress describes a high elastic limit, not a large Young modulus."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Work done stretching = area under the loading force–extension curve up to the maximum extension.",
+      "right": "The upper curve shows the force while stretching the band. The total area beneath this loading curve down to the extension axis is $Q + R$.",
+      "wrong": {
+        "A": "Region $P$ lies above the loading curve, and region $R$ below the unloading curve is missing.",
+        "C": "$R$ is only the area under the unloading curve (energy returned), leaving out region $Q$.",
+        "D": "$Q$ is only the area between the loading and unloading curves (energy lost as heat), not the total work done stretching."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "To add vectors $X$ and $Y$, place $Y$ tip-to-tail after $X$. The resultant runs from the tail of $X$ to the tip of $Y$.",
+      "right": "Arrow $X$ goes right, arrow $Y$ starts from the tip of $X$ and goes down-right, and the resultant arrow runs from the start of $X$ to the end of $Y$.",
+      "wrong": {
+        "A": "$X$ and $Y$ start from the same point (tail-to-tail) rather than tip-to-tail, so the third side shows $X - Y$, not $X + Y$.",
+        "B": "$X$ and $Y$ start from the same point (tail-to-tail) rather than tip-to-tail, so the third side pointing to the tip of $Y$ shows $Y - X$, not $X + Y$.",
+        "D": "$X$ and $Y$ are placed tip-to-tail, but the resultant arrow points the wrong way, back towards the tail of $X$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "For a spring of stiffness $k$ under force $F$, $E = \\frac{F^2}{2k}$. Three springs in parallel have total stiffness $3k$.",
+      "right": "Three springs in parallel act like one spring of stiffness $3k$. With force $2F$, $E_{\\text{total}} = \\frac{(2F)^2}{2(3k)} = \\frac{4}{3} \\left(\\frac{F^2}{2k}\\right) = \\frac{4}{3} E$.",
+      "wrong": {
+        "A": "$\\frac{1}{3}E$ accounts for 3 springs in parallel (stiffness $3k$), but uses force $F$ instead of $2F$.",
+        "B": "$\\frac{2}{3}E$ puts $2F$ over $3k$ without squaring the $2$ in $(2F)^2$: elastic energy is proportional to $F^2$, not $F$.",
+        "D": "$2E$ multiplies by 2 for the doubled force, forgetting that force is squared in $E = \\frac{F^2}{2k}$ and that 3 parallel springs triple the stiffness."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Equal kinetic energies: $\\frac{1}{2} m_p v^2 = \\frac{1}{2} m_e v_e^2$.",
+      "right": "Since $m_p = 2000 m_e$, cancelling $\\frac{1}{2} m_e$ gives $2000 v^2 = v_e^2$. Taking the square root gives $v_e = \\sqrt{2000} \\times v$.",
+      "wrong": {
+        "B": "This makes the electron slower than the proton. Because the electron is lighter, it must move faster to have the same kinetic energy.",
+        "C": "This makes the electron slower and misses the square root from $v^2$ in $E_k = \\frac{1}{2} m v^2$.",
+        "D": "The electron is faster, but forgetting to take the square root gives $2000\\,v$ instead of $\\sqrt{2000} \\times v$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Input power = output power ÷ efficiency. Dissipated power = input power − output power = $(1 - \\text{efficiency}) \\times \\text{input power}$.",
+      "right": "With 52% efficiency, input power is $\\frac{25}{0.52}\\text{ kW}$. Since 48% ($1 - 0.52$) is dissipated, the wasted power rate is $\\frac{0.48 \\times 25}{0.52}\\text{ kW}$.",
+      "wrong": {
+        "A": "$0.48 \\times 25$ takes 48% of the output power (25 kW), whereas 48% of the total input power is dissipated.",
+        "B": "$0.52 \\times 25$ multiplies the output power by the efficiency instead of finding the input power first.",
+        "D": "$\\frac{25}{0.52}$ gives the total input power, not the rate of energy dissipated; you still need to multiply by $0.48$."
+      },
+      "checked": "machine"
+    }
+  }
+}

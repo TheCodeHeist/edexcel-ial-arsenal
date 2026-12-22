@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "In beta-minus decay of a neutron, charge, baryon number and electron lepton number must all be conserved.",
+      "right": "Charge goes from $0$ to $+1 + (-1) = 0$. Electron lepton number goes from $0$ to $+1 + (-1) = 0$ because an electron ($L_e = +1$) is paired with an electron antineutrino ($L_e = -1$).",
+      "wrong": {
+        "A": "Charge is not conserved here ($0$ on the left, $+2$ on the right). A neutron emits an electron ($e^-$), not a positron ($e^+$).",
+        "B": "Charge is not conserved ($0$ on the left, $+2$ on the right) because $e^+$ is a positron instead of an electron.",
+        "D": "Charge is conserved, but lepton number is not ($0$ on the left, $+1 + 1 = +2$ on the right). An antineutrino $\\bar{\\nu}_e$ is needed."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Impulse equals change in momentum. By Newton's third law, the impulse on the wall is equal and opposite to the impulse on the ball.",
+      "right": "Taking the ball's initial direction as positive, its momentum changes from $+mv$ to $-mv$, a change of $-2mv$. So the wall receives an equal and opposite impulse of $+2mv$.",
+      "wrong": {
+        "A": "$mv$ would be the impulse if the ball simply stopped at the wall instead of bouncing back at speed $v$.",
+        "C": "$-mv$ misses the rebound factor of 2 and gives the opposite direction (away from the wall).",
+        "D": "$-2mv$ is the impulse acting on the ball (directed away from the wall), not the impulse acting on the wall."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Thermionic emission is the release of electrons from a heated metal filament.",
+      "right": "Passing a current heats the metal filament, giving free electrons enough thermal energy to escape the metal surface. That is thermionic emission.",
+      "wrong": {
+        "A": "Electron diffraction is the spreading of an electron beam as it passes through a crystal or gap, not how electrons are emitted.",
+        "B": "Ionisation is knocking electrons off atoms to make ions, not releasing free electrons from a heated metal filament.",
+        "C": "The photoelectric effect releases electrons when light (photons) hits a metal surface, not when the metal is heated."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Between parallel plates the electric field is uniform everywhere, with strength $E = V / d$ (using $d$ in metres).",
+      "right": "Convert $4\\text{ cm}$ to $0.04\\text{ m}$. Because the field is uniform between the plates, its strength halfway across is still $E = V / d = 0.2 / 0.04 = 5\\text{ V m}^{-1}$.",
+      "wrong": {
+        "A": "$0.2 / 4 = 0.05$ forgets to convert $4\\text{ cm}$ into $0.04\\text{ m}$.",
+        "B": "$0.2 / 2 = 0.1$ forgets to convert cm to m and also halves the separation unnecessarily.",
+        "D": "$0.2 / 0.02 = 10$ uses half the plate separation ($2\\text{ cm}$), forgetting that the field is uniform and $d$ is the full separation."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Kinetic energy in terms of momentum is $E_k = p^2 / (2m)$.",
+      "right": "Doubling momentum to $2p$ multiplies $p^2$ by $2^2 = 4$. Halving mass to $m/2$ divides by $1/2$, which multiplies $E_k$ by 2. So $E_k' = 4 \\times 2 \\times E_k = 8E_k$.",
+      "wrong": {
+        "A": "$E_k / 8$ is the inverse of the true factor, coming from putting mass on top and $p^2$ on the bottom.",
+        "B": "Halving the mass doubles $E_k$ rather than halving it, and doubling $p$ multiplies $E_k$ by 4.",
+        "C": "$2E_k$ comes from multiplying $4E_k$ by $1/2$ instead of dividing by $1/2$ when the mass is halved."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "To convert mass in kg to $\\text{GeV}/c^2$, use $E = mc^2$ in joules, divide by $1.6 \\times 10^{-19}$ to get eV, and divide by $10^9$ to get GeV.",
+      "right": "Multiplying $3.17 \\times 10^{-27}$ by $(3.00 \\times 10^8)^2$ gives energy in J. Dividing by $10^9 \\times 1.6 \\times 10^{-19}$ converts J to GeV, giving the mass in $\\text{GeV}/c^2$.",
+      "wrong": {
+        "A": "This puts the $\\text{GeV}$-to-J conversion in the numerator and divides by $c$ instead of multiplying by $c^2$.",
+        "B": "This is completely upside down, multiplying by $10^9 \\times 1.6 \\times 10^{-19}$ and dividing by $c^2$.",
+        "C": "This divides by $1.6 \\times 10^{-19}$ only, converting the mass into $\\text{eV}/c^2$ rather than $\\text{GeV}/c^2$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "For capacitor discharge, $I = I_0 e^{-t/(RC)}$, so $\\ln I = \\ln I_0 - \\frac{1}{RC}t$.",
+      "right": "Comparing $\\ln I = \\ln I_0 - \\frac{1}{RC}t$ with $y = c + mx$, the gradient is $-1 / (RC)$. Rearranging gives $C = -\\frac{1}{\\text{gradient} \\times R}$.",
+      "wrong": {
+        "A": "Since $\\text{gradient} = -1 / (RC)$, multiplying $-\\text{gradient}$ by $R$ gives $1 / C$, not $C$.",
+        "C": "Rearranging $\\text{gradient} = -1 / (RC)$ puts $R$ in the denominator with the gradient, not on top.",
+        "D": "Dividing $-\\text{gradient}$ by $R$ gives $1 / (R^2 C)$, not $C$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Nothing with mass can reach the speed of light $c$, even as its kinetic energy grows without limit.",
+      "right": "As a proton gains very high energy, relativistic effects mean its speed approaches $c$ closer and closer, but it never reaches the speed of light.",
+      "wrong": {
+        "A": "Even with a steady force, acceleration drops as the proton approaches $c$, so speed does not increase uniformly.",
+        "C": "A particle with mass can never reach the speed of light, so it cannot stop accelerating at $c$.",
+        "D": "Its acceleration reduces as it approaches $c$, but its speed still keeps increasing."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "By Faraday's law, induced e.m.f. is $\\mathcal{E} = \\Delta(BAN) / \\Delta t$, and current is $I = \\mathcal{E} / R$.",
+      "right": "Increasing the time $\\Delta t$ taken to reach the maximum flux density makes the rate of change of flux linkage smaller. This reduces $\\mathcal{E}$ and gives a smaller current.",
+      "wrong": {
+        "A": "Increasing coil area $A$ increases the total flux linkage change $\\Delta(BAN)$, which makes the current larger.",
+        "B": "Increasing the maximum flux density $B$ increases $\\Delta(BAN)$, which makes the current larger.",
+        "C": "Increasing the number of turns $N$ increases $\\Delta(BAN)$, which makes the current larger."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "To probe small structures, the electron de Broglie wavelength $\\lambda = h / p$ must be as small as or smaller than the nucleon.",
+      "right": "Higher energy gives the electrons higher momentum $p$. From $\\lambda = h / p$, higher momentum produces shorter de Broglie wavelengths so fine details inside nucleons can be resolved.",
+      "wrong": {
+        "A": "The goal here is to scatter off and resolve existing nucleon structure, not to create new particles.",
+        "B": "Electrons are negative while protons are positive and neutrons are neutral, so there is no electrostatic repulsion to overcome.",
+        "C": "Electrons (and bound nucleons) are stable particles, so extending particle lifetime is not why high energies are needed."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2021_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Power $P = E / t = F d / t$ has SI base units $\\text{kg m}^2\\text{ s}^{-3}$.",
+      "right": "Since $1\\text{ W} = 1\\text{ kg m}^2\\text{ s}^{-3}$, the kilogram ($\\text{kg}$) is one of the SI base units for power.",
+      "wrong": {
+        "A": "The newton is a derived unit ($\\text{kg m s}^{-2}$), not an SI base unit.",
+        "C": "The joule is a derived unit ($\\text{kg m}^2\\text{ s}^{-2}$), not an SI base unit.",
+        "D": "The ampere is an SI base unit, but it does not appear in $\\text{kg m}^2\\text{ s}^{-3}$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Add series resistances directly ($R_\\text{total} = X + R_\\text{parallel}$), and for two resistors in parallel use $R_\\text{parallel} = Y Z / (Y + Z)$.",
+      "right": "First combine parallel resistors $Y$ and $Z$: $1 / R_\\text{parallel} = 1 / Y + 1 / Z = (Y + Z) / (Y Z)$, so $R_\\text{parallel} = Y Z / (Y + Z)$. Adding $X$ in series gives $X + Y Z / (Y + Z)$.",
+      "wrong": {
+        "A": "This forgets to invert $1 / Y + 1 / Z$ to turn $1 / R_\\text{parallel}$ back into $R_\\text{parallel}$.",
+        "B": "This treats $X$ as if it were $1 / X$ in series with $Y$ and $Z$ directly.",
+        "D": "This inverts both $X$ and the parallel pair $Y Z / (Y + Z)$, mixing up series and parallel rules."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Shorter ultrasound pulses keep reflections from nearby tissue boundaries separate, improving resolution.",
+      "right": "With a shorter pulse duration, reflected pulses from close boundaries do not overlap, so smaller details can be resolved.",
+      "wrong": {
+        "A": "Only part of the ultrasound reflects at each tissue boundary; the rest transmits onwards to deeper organs.",
+        "B": "Sound waves travel faster in denser solids and liquids like body tissue than in air.",
+        "C": "Higher resolution requires a shorter wavelength so the waves diffract less and resolve smaller gaps."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "The photoelectric effect requires light energy to arrive in discrete packets called photons.",
+      "right": "In the photoelectric effect, electrons are released only above a threshold frequency regardless of intensity, which the wave model cannot explain and only photons explain.",
+      "wrong": {
+        "A": "Diffraction patterns are explained by the wave model of light spreading around obstacles.",
+        "B": "Huygens' construction models how wavefronts propagate using the wave model of light.",
+        "D": "Plane polarisation shows that light is a transverse wave, not a stream of photons."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Terminal potential difference is $V = \\varepsilon - I r$. Compare with $y = m x + c$.",
+      "right": "Plotting $V$ on the $y$-axis against $I$ on the $x$-axis gives a straight line with gradient $-r$ and $y$-intercept $\\varepsilon$.",
+      "wrong": {
+        "A": "The area under a $V$–$I$ graph has units of $\\text{V A} = \\text{W}$ (power), not energy.",
+        "B": "The gradient is $-r$ (negative), not $+r$, because $V$ falls as $I$ increases.",
+        "C": "The line has a non-zero $y$-intercept $\\varepsilon$ and slopes downwards, so $V$ and $I$ are not directly proportional."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Total circuit resistance is external $R$ plus internal $r$ in series, so $I = \\varepsilon / R_\\text{total}$.",
+      "right": "The variable resistor $R$ and internal resistance $r$ are in series, so total resistance is $R + r$ and current is $I = \\varepsilon / (R + r)$.",
+      "wrong": {
+        "A": "This ignores the cell's internal resistance $r$ in series with $R$.",
+        "B": "This ignores the variable resistor $R$ in the external circuit.",
+        "D": "Resistances in series add up to $R + r$; they never subtract as $R - r$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "On a displacement–time graph, one complete oscillation gives the period $T$, and frequency is $f = 1 / T$.",
+      "right": "One full cycle goes from $t = 0$ to $t = 0.4\\text{ s}$, so period $T = 0.4\\text{ s}$. Then $f = 1 / 0.4 = 2.5\\text{ Hz}$.",
+      "wrong": {
+        "A": "Amplitude is the maximum displacement from zero, which is $10\\text{ cm}$, not the peak-to-peak height of $20\\text{ cm}$.",
+        "C": "A time of $0.2\\text{ s}$ is only half a cycle; one full wave takes $0.4\\text{ s}$.",
+        "D": "This is a displacement–time graph, so the horizontal axis gives period ($0.4\\text{ s}$), not wavelength."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Total internal reflection occurs when light goes from a slower medium towards a faster one at an angle above the critical angle.",
+      "right": "An angle of incidence of $45^\\circ$ is greater than the critical angle $42^\\circ$, so no refraction occurs and all the light is reflected.",
+      "wrong": {
+        "A": "At $40^\\circ$ (below $42^\\circ$), most light refracts out, but a small fraction is still partially reflected at the boundary.",
+        "B": "At $40^\\circ$ (below $42^\\circ$), total internal reflection cannot occur; most light passes into the air.",
+        "C": "At $45^\\circ$ (above $42^\\circ$), light cannot refract into the air at all; it is completely reflected."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "The de Broglie relation $\\lambda = h / p$ links wavelength and momentum for both particles and photons.",
+      "right": "Rearranging $\\lambda = h / p$ gives $p = h / \\lambda$, which also holds for a photon of wavelength $\\lambda$.",
+      "wrong": {
+        "A": "For a moving particle, $p = m v$, so $\\lambda = h / (m v)$ depends directly on mass $m$.",
+        "C": "For an electron, $p = m v$ uses the electron's speed $v$, which is always less than the speed of light $c$.",
+        "D": "$h$ is the Planck constant ($6.63 \\times 10^{-34}\\text{ J s}$); it is a universal constant, independent of the particle."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Current is total charge passing per unit time: $I = Q / t = (N e) / t$.",
+      "right": "Total charge $Q = 3.1 \\times 10^{19} \\times 1.6 \\times 10^{-19}\\text{ C}$. Dividing by time $t = 30\\text{ s}$ gives $I = (3.1 \\times 10^{19}) \\times (1.6 \\times 10^{-19}) / 30$.",
+      "wrong": {
+        "B": "This divides by the electron charge $1.6 \\times 10^{-19}$ instead of multiplying by it to get total charge.",
+        "C": "This multiplies by $30\\text{ s}$ instead of dividing by time $t$, giving $Q \\times t$ instead of $Q / t$.",
+        "D": "This puts time $30$ on top and electron charge $1.6 \\times 10^{-19}$ on the bottom, swapping both in $I = N e / t$."
+      },
+      "checked": "machine"
+    }
+  }
+}

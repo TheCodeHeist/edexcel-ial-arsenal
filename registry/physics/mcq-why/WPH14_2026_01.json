@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2026_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "In nuclide notation $^{A}_{Z}\\text{X}$, $Z$ is the proton number and $A - Z$ is the neutron number.",
+      "right": "For $^{150}_{64}\\text{Gd}$, the proton number is 64 and the nucleon number is 150. So there are 64 protons and $150 - 64 = 86$ neutrons.",
+      "wrong": {
+        "A": "This swaps the proton number (64) into the neutron column and puts the nucleon number (150) as protons.",
+        "B": "This finds 86 neutrons correctly, but uses the nucleon number (150) instead of the proton number (64) for protons.",
+        "D": "This puts the nucleon number (150) as the number of neutrons without subtracting the 64 protons."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "A scalar has size only, whereas a vector has both size and direction.",
+      "right": "Electric potential is work done per unit charge at a point. Energy and charge are both scalars, so electric potential has no direction and is a scalar.",
+      "wrong": {
+        "A": "Electric field strength is force per unit positive charge, so it has a direction and is a vector.",
+        "C": "Impulse is force × time (or change in momentum), so it has a direction and is a vector.",
+        "D": "Magnetic flux density defines the strength and direction of a magnetic field, so it is a vector."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "High-energy electrons supply enough energy ($\\Delta E = c^2 \\Delta m$) to create new particles in collisions.",
+      "right": "By $\\Delta E = c^2 \\Delta m$, creating new particles requires large amounts of energy. High-energy electrons provide this energy when they collide with nucleons.",
+      "wrong": {
+        "A": "Ionisation removes outer atomic electrons, not parts of nucleons, and does not require ultra-high electron energies.",
+        "B": "Quarks are confined inside hadrons and cannot be separated as free individual quarks.",
+        "C": "Elastic collisions happen at low energies too; probing inside nucleons relies on high-energy inelastic collisions."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Force on a current-carrying wire in a uniform magnetic field is $F = BIl \\sin\\theta$, with length $l$ in metres.",
+      "right": "Convert $4.6\\text{ cm}$ to $0.046\\text{ m}$. Using $F = BIl \\sin\\theta$ with $\\theta = 40^\\circ$ gives $0.075 \\times 0.12 \\times 0.046 \\times \\sin 40^\\circ$.",
+      "wrong": {
+        "A": "This misses $\\sin 40^\\circ$; the wire is at $40^\\circ$ to the field, not perpendicular ($90^\\circ$).",
+        "B": "Using $\\cos 40^\\circ$ takes the component of the wire parallel to the field, which feels zero magnetic force.",
+        "D": "$F = BIl \\sin\\theta$ uses $\\sin\\theta$, never $\\tan\\theta$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Electric field strength from a point charge is $E = kQ / r^2$. Fields in the same direction add as vectors.",
+      "right": "Both protons are positive and to the left of X, at distances $0.3\\text{ m}$ and $0.1\\text{ m}$. Both fields at X point right, so they add: $kQ\\left(\\frac{1}{0.3^2} + \\frac{1}{0.1^2}\\right)$.",
+      "wrong": {
+        "A": "This uses $1 / r$ (electric potential) instead of $1 / r^2$, and subtracts instead of adding.",
+        "B": "This uses $1 / r$ instead of $1 / r^2$, which calculates electric potential rather than electric field strength.",
+        "C": "Because both protons are positive and on the same side of X, their fields at X point in the same direction and must be added, not subtracted."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "The heater temperature controls how many electrons are released per second by thermionic emission.",
+      "right": "Increasing the p.d. across the heater makes the filament hotter. More electrons gain enough thermal energy to escape per second, which increases the current $I$.",
+      "wrong": {
+        "A": "Reversing the heater p.d. heats the filament at the exact same rate, so the thermionic emission and current $I$ do not change.",
+        "C": "Reversing the p.d. between the plate and electrode makes the electrode repel electrons back to the plate, stopping the current.",
+        "D": "Decreasing the accelerating p.d. pulls electrons across less strongly and lowers the current $I$ instead of raising it."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Rutherford's alpha-scattering experiment revealed a tiny, dense, positively charged nucleus surrounded by mostly empty space.",
+      "right": "Alpha scattering showed that mass and positive charge are concentrated in a tiny nucleus with mostly empty space around it. It did not identify neutrons, which were discovered later.",
+      "wrong": {
+        "A": "Most alpha particles passed straight through undeflected, showing the atom is mostly empty space.",
+        "B": "A few alpha particles bounced straight back, showing most of the atom's mass is concentrated in the nucleus.",
+        "C": "Large-angle deflections showed a strong repulsive concentration of positive charge in the nucleus."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "In a linac, particles accelerate in the gaps between drift tubes and coast at constant speed inside the metal tubes.",
+      "right": "Each metal drift tube shields its interior from the electric field. With no electric force inside, particles do not accelerate while inside the drift tubes.",
+      "wrong": {
+        "A": "Drift tubes get progressively longer along the linac because faster particles travel further in each fixed half-cycle.",
+        "B": "The metal walls shield the inside of each drift tube, so there is no electric field inside them.",
+        "D": "The alternating p.d. switches polarity while particles are shielded inside the tubes, so they always accelerate forwards across every gap."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "In a magnetic field, circular radius is $r = mv / (BQ)$. So at the same speed and field, $r \\propto m / Q$.",
+      "right": "An alpha particle has 4 times the mass and 2 times the charge of a proton. Since $r \\propto m / Q$, the ratio $r_\\alpha / r_p = 4 / 2 = 2$.",
+      "wrong": {
+        "A": "$1 / 4$ ignores the charge factor of 2 and inverts the mass ratio.",
+        "B": "$1 / 2$ is the ratio upside down ($r_p / r_\\alpha = 1 / 2$).",
+        "D": "4 uses the mass ratio $4 / 1$ while forgetting that the alpha particle also has twice the charge of a proton."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "At the bottom of a vertical circle, upward tension minus downward weight provides the upward centripetal force: $T - mg = mv^2 / r$.",
+      "right": "The resultant force towards the centre (upwards) is $T - mg$. Setting this equal to the centripetal force gives $T - mg = \\frac{mv^2}{r}$, so $T = \\frac{mv^2}{r} + mg$.",
+      "wrong": {
+        "A": "This reverses the signs on both terms, which would make tension smaller than weight and even negative at high speed.",
+        "B": "$T = mg$ would give zero net force, leaving no centripetal force to keep the ball moving in a circle.",
+        "C": "This subtracts $mg$ instead of adding it, as if weight helped pull the ball upwards towards the centre."
+      },
+      "checked": "machine"
+    }
+  }
+}

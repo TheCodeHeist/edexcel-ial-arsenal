@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2021_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Fundamental particles have no smaller parts inside them. Leptons (electrons, muons, neutrinos) and quarks are fundamental.",
+      "right": "A muon is a lepton, like a heavier cousin of the electron, so it is a fundamental particle.",
+      "wrong": {
+        "A": "An antiproton is an antibaryon made of three antiquarks ($\\bar{\\text{u}}\\bar{\\text{u}}\\bar{\\text{d}}$), so it is not fundamental.",
+        "C": "A neutron is a baryon made of three quarks ($\\text{udd}$), so it is not fundamental.",
+        "D": "A pion is a meson made of a quark and an antiquark, so it is not fundamental."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Alpha scattering showed a tiny, dense, charged centre, but deflections alone cannot tell positive repulsion from negative attraction.",
+      "right": "Large deflections show a concentrated charge, because either a positive nucleus repelling or a negative nucleus attracting alpha particles could deflect them. So the sign of the charge could not be concluded from this alone.",
+      "wrong": {
+        "A": "Nearly all alpha particles went straight through, which showed most of the atom is empty space. That was concluded.",
+        "C": "Large-angle deflections showed charge must be concentrated in a tiny volume rather than spread out. That was concluded.",
+        "D": "Alpha particles bouncing straight back showed most of the atom's mass is concentrated in the nucleus. That was concluded."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Every particle interaction must conserve charge, baryon number, and lepton number.",
+      "right": "Charge on the right for $\\text{e}^+ + \\text{n}$ is $+1 + 0 = +1$, matching $\\text{p}$. Lepton number on the right is $-1$ (since $\\text{e}^+$ is an antilepton), so the left side needs an antineutrino $\\bar{\\nu}_e$ ($L = -1$).",
+      "wrong": {
+        "A": "Charge is conserved ($+1$ on both sides), but lepton number is not: $\\nu_e$ has $L = +1$ while $\\text{e}^+$ has $L = -1$.",
+        "B": "Lepton number is conserved ($+1$ on both sides), but charge is not: the left side is $+1$ while $\\text{e}^- + \\text{n}$ has charge $-1$.",
+        "D": "Neither charge nor lepton number is conserved: left has charge $+1$ and $L = -1$, while right has charge $-1$ and $L = +1$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "A baryon is made of three quarks (not antiquarks), and a meson is made of one quark and one antiquark.",
+      "right": "A proton is $\\text{duu}$ (three quarks, a valid baryon) and $\\text{c}\\bar{\\text{c}}$ is one quark plus one antiquark (a valid meson). Together they use all five quarks.",
+      "wrong": {
+        "B": "A baryon must have three quarks (not mix in an antiquark $\\bar{\\text{c}}$), and a meson must have a quark–antiquark pair (not $\\text{dc}$).",
+        "C": "This puts only two particles in the baryon and three in the meson, which is backwards: baryons have three and mesons have two.",
+        "D": "This gives the baryon two quarks and the meson three, swapping the particle counts for baryons and mesons."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Increasing anode potential $V$ speeds up the electrons, shortening their de Broglie wavelength $\\lambda = \\frac{h}{p}$ and reducing diffraction.",
+      "right": "A larger anode potential $V$ gives electrons more kinetic energy and momentum $p$. By $\\lambda = \\frac{h}{p}$, wavelength $\\lambda$ decreases, which makes the diffraction angle $\\theta$ smaller.",
+      "wrong": {
+        "A": "Moving the screen closer shrinks the ring radius on the screen, but the angle $\\theta$ at the sample stays the same.",
+        "C": "Increasing filament current releases more electrons per second, making the rings brighter without changing electron speed or $\\theta$.",
+        "D": "A smaller atomic spacing $d$ causes wider diffraction ($\\sin\\theta \\propto \\frac{\\lambda}{d}$), which increases $\\theta$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "By Faraday's law, induced e.m.f. is the rate of change of flux linkage: $\\mathcal{E} = \\frac{\\Delta(N\\Phi)}{\\Delta t} = \\frac{NBA}{\\Delta t}$.",
+      "right": "Current is $I = \\frac{\\mathcal{E}}{R}$. Taking a longer time $\\Delta t$ to reach the same maximum flux density reduces $\\frac{NBA}{\\Delta t}$, giving a smaller induced e.m.f. and smaller current.",
+      "wrong": {
+        "A": "Increasing the area $A$ increases the flux linkage $NBA$ and its rate of change, which gives a larger current.",
+        "B": "Increasing the maximum flux density $B$ in the same time increases $\\frac{NBA}{\\Delta t}$, which gives a larger current.",
+        "C": "Increasing the number of turns $N$ increases the flux linkage $NBA$ and its rate of change, which increases the induced e.m.f. and current."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "In an elastic collision, total kinetic energy is conserved: $\\frac{1}{2}mv^2 = \\frac{1}{2}mu^2 + \\frac{1}{2}mu^2$.",
+      "right": "Since both identical spheres leave with the same speed $u$, kinetic energy conservation gives $\\frac{1}{2}mv^2 = 2 \\times \\frac{1}{2}mu^2 = mu^2$. So $\\frac{1}{2}v^2 = u^2$, giving $u = \\frac{v}{\\sqrt{2}}$.",
+      "wrong": {
+        "A": "If both spheres moved at speed $v$, total kinetic energy would double, breaking energy conservation.",
+        "C": "Sharing kinetic energy equally halves $E_k$ per sphere, not the speed. Because $E_k \\propto u^2$, halving $E_k$ divides speed by $\\sqrt{2}$, not $2$.",
+        "D": "Dividing speed by $4$ would reduce each sphere's kinetic energy to $\\frac{1}{16}$ of the original, losing almost all energy."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Electric field between the plates is $E = \\frac{V}{d}$. A weaker field gives a smaller sideways force $F = eE$ and smaller deflection angle $\\theta$.",
+      "right": "To decrease $\\theta$, we need a smaller field $E = \\frac{V}{d}$. Halving $V$ and doubling $d$ reduces $E$ to a quarter of its original value.",
+      "wrong": {
+        "A": "Doubling $V$ and halving $d$ makes $E = \\frac{V}{d}$ four times larger, which increases $\\theta$.",
+        "B": "Doubling $V$ with $d$ unchanged doubles $E = \\frac{V}{d}$, which increases $\\theta$.",
+        "D": "Keeping $V$ unchanged and halving $d$ doubles $E = \\frac{V}{d}$, which increases $\\theta$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Magnetic force on a charge moving perpendicular to a field is $F = Bqv$, so $v = \\frac{F}{Bq}$.",
+      "right": "Use $v = \\frac{F}{Bq}$ with $F = 1.20 \\times 10^{-11}\\text{ N}$, $B = 5.00\\text{ T}$, and proton charge $q = 1.60 \\times 10^{-19}\\text{ C}$. That gives $\\frac{1.20 \\times 10^{-11}}{5.00 \\times 1.60 \\times 10^{-19}}$.",
+      "wrong": {
+        "A": "This puts the proton mass ($1.67 \\times 10^{-27}\\text{ kg}$) in place of the proton charge ($1.60 \\times 10^{-19}\\text{ C}$).",
+        "C": "Two errors: the fraction is upside down ($\\frac{B \\times \\text{value}}{F}$), and it uses proton mass instead of charge.",
+        "D": "This has the right values, but the fraction is upside down: $\\frac{Bq}{F}$ instead of $\\frac{F}{Bq}$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "To resolve detail at nucleon scale, the electron's de Broglie wavelength $\\lambda = \\frac{h}{p}$ must be roughly as small as a nucleon.",
+      "right": "Higher energy gives electrons greater momentum $p$. By $\\lambda = \\frac{h}{p}$, high momentum produces very short de Broglie wavelengths small enough to probe inside nucleons.",
+      "wrong": {
+        "A": "Creating new particles happens in high-energy collisions, but deep inelastic scattering probes nucleon structure using short wavelengths.",
+        "B": "Electrons are negative and protons are positive (while neutrons are neutral), so electrons are attracted to protons, not repelled.",
+        "C": "Protons and neutrons inside stable nuclei do not decay, so extending particle lifetime is not the reason."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2025_10_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "A vector has both size and direction. A scalar has size only.",
+      "right": "Velocity is speed in a given direction, so it has both magnitude and direction. That makes velocity a vector.",
+      "wrong": {
+        "A": "Distance is how far an object moves regardless of direction, so it is a scalar.",
+        "B": "Speed tells you how fast an object moves without giving its direction, so it is a scalar.",
+        "D": "Work done is energy transferred. Energy has no direction, so work done is a scalar."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Hooke's law: $k = \\frac{\\Delta F}{\\Delta x}$. Convert compression from $\\text{cm}$ to $\\text{m}$ first.",
+      "right": "The compression is $3.0\\text{ cm} = 0.030\\text{ m}$. Dividing the force by extension in metres gives $k = \\frac{1.5}{0.030} = 50\\text{ N m}^{-1}$.",
+      "wrong": {
+        "A": "$0.02\\text{ N m}^{-1}$ comes from $\\frac{0.030}{1.5}$, which divides extension by force instead of force by extension.",
+        "B": "$0.5\\text{ N m}^{-1}$ comes from $\\frac{1.5}{3.0}$, forgetting to convert $3.0\\text{ cm}$ into $0.030\\text{ m}$.",
+        "C": "$2.0\\text{ N m}^{-1}$ comes from $\\frac{3.0}{1.5}$, both inverting the formula and forgetting to convert $\\text{cm}$ to $\\text{m}$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "If a unit can belong to a vector quantity, it is not scalar-only. Time has no vector version.",
+      "right": "Seconds ($\\text{s}$) measure time, which has size only and no direction. So $\\text{s}$ can only be used for a scalar quantity.",
+      "wrong": {
+        "A": "Metres ($\\text{m}$) are used for displacement, which is a vector, as well as distance.",
+        "C": "$\\text{m s}^{-1}$ is the unit of velocity, which is a vector, as well as speed.",
+        "D": "$\\text{m s}^{-2}$ is the unit of acceleration, which is a vector."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "From rest ($u = 0$), $s = \\frac{1}{2}gt^2$. Rearrange into $y = m x$ so the gradient $m$ equals $g$.",
+      "right": "Multiplying $s = \\frac{1}{2}gt^2$ by 2 gives $2s = g t^2$. Plotting $2s$ on the y-axis against $t^2$ on the x-axis gives a straight line of gradient $g$.",
+      "wrong": {
+        "A": "Plotting $s$ against $t^2$ gives $s = (\\frac{g}{2}) t^2$, so the gradient is $\\frac{g}{2}$, not $g$.",
+        "C": "Plotting $t^2$ against $s$ gives $t^2 = (\\frac{2}{g}) s$, so the gradient is $\\frac{2}{g}$, not $g$.",
+        "D": "Plotting $t^2$ against $2s$ gives $t^2 = (\\frac{1}{g})(2s)$, so the gradient is $\\frac{1}{g}$, not $g$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Add vectors tip-to-tail: start the second vector at the tip of the first, then draw $R$ from the first tail to the second tip.",
+      "right": "In D, Q starts at the tip of P, and the arrow on $R$ runs from the start of P to the end of Q. That correctly shows $R = P + Q$.",
+      "wrong": {
+        "A": "P and Q are drawn tail-to-tail in a parallelogram, and the arrow on $R$ points back towards the start instead of away from it.",
+        "B": "P and Q are tip-to-tail, but the arrow on $R$ points backwards from the tip of Q to the tail of P (showing $-R$).",
+        "C": "P and Q are drawn tail-to-tail, and $R$ connects the tip of P to the tip of Q, which shows $Q - P$ instead of $P + Q$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "With no air resistance, there is no horizontal force, so horizontal velocity stays constant throughout the flight.",
+      "right": "Since no horizontal force acts, horizontal acceleration is zero. So the initial horizontal velocity equals the final horizontal velocity.",
+      "wrong": {
+        "A": "Horizontal velocity is constant the whole time, so it never reaches a minimum at the top.",
+        "B": "At the maximum height, the vertical velocity is zero, not a maximum.",
+        "D": "The projectile lands lower than it launched, moving downwards faster than it went up, and in the opposite vertical direction."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Work done equals the area under the force–extension graph.",
+      "right": "A straight line to $(e_1, F_1)$ would enclose a triangle of area $0.5 F_1 e_1$. Because this curve bends upwards above that straight line, the area under it is greater than $0.5 F_1 e_1$.",
+      "wrong": {
+        "A": "$0.5 F_1 e_1$ is the area of a straight-line triangle. This graph curves above the straight line, so the area is bigger.",
+        "C": "Dividing $F_1$ by $e_1$ gives stiffness, not work done. Work done multiplies force by extension.",
+        "D": "This divides force by extension instead of multiplying them, so it does not even have units of work."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "In free fall, gravity always pulls downwards at $9.8\\text{ m s}^{-2}$, even at the highest point.",
+      "right": "Upwards is positive ($+3.0\\text{ m s}^{-1}$), so downwards is negative. At the top the ball momentarily stops, but gravity still pulls down, giving $a = -9.8\\text{ m s}^{-2}$.",
+      "wrong": {
+        "A": "Velocity is $0$ at the top, not acceleration. If acceleration were $0$, the ball would hover instead of falling back down.",
+        "B": "$-3.0\\text{ m s}^{-2}$ confuses the initial speed ($3.0\\text{ m s}^{-1}$) with the acceleration.",
+        "C": "$+9.8\\text{ m s}^{-2}$ has the wrong sign: the initial upward velocity is positive, so downward acceleration must be negative."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "A Newton's third law pair always acts on two different bodies: A pushes B and B pushes A.",
+      "right": "The two forces in a third law pair always act on different objects, never on the same body. So saying they act on the same body is not correct.",
+      "wrong": {
+        "A": "This is true: the two forces in a third law pair always point in opposite directions.",
+        "C": "This is true: both forces in a third law pair are always the same type (for example, both gravitational).",
+        "D": "This is true: the two forces in a third law pair always have the exact same size."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Loss in gravitational potential energy equals gain in kinetic energy: $mg\\Delta h = \\frac{1}{2}mv^2$, so $v = \\sqrt{2g\\Delta h}$.",
+      "right": "The height drop from P to Q is $75 - 30 = 45\\text{ m}$. Using $v = \\sqrt{2g\\Delta h}$ gives $v = \\sqrt{2 \\times g \\times 45} = \\sqrt{90g}$.",
+      "wrong": {
+        "A": "You cannot subtract speeds from different heights like $\\sqrt{79g} - \\sqrt{30g}$; you must subtract the heights first inside the square root.",
+        "B": "$\\sqrt{150g} - \\sqrt{60g}$ subtracts the speeds for 75 m and 30 m separately instead of subtracting the energies first.",
+        "C": "$\\sqrt{45g}$ drops the factor of 2 from $\\frac{1}{2}mv^2 = mg\\Delta h$."
+      },
+      "checked": "machine"
+    }
+  }
+}

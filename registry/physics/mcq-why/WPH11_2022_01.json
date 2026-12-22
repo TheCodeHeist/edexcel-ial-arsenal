@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2022_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "On a displacement–time graph, read final displacement from the vertical axis and find velocity from the gradient.",
+      "right": "At $t = 6\\text{ s}$, the line is at $+2.0\\text{ m}$, so final displacement is $2.0\\text{ m}$. The gradient is $\\frac{2.0 - (-1.0)}{6.0 - 0} = \\frac{3.0}{6.0} = 0.5\\text{ m s}^{-1}$.",
+      "wrong": {
+        "B": "$3.0\\text{ m}$ is the change in displacement from $-1.0\\text{ m}$ to $+2.0\\text{ m}$, whereas the final displacement read from the axis at $6\\text{ s}$ is $2.0\\text{ m}$.",
+        "C": "$5.0\\text{ m}$ is the sum of the two triangle areas (which has no meaning on a displacement–time graph), and $2.0\\text{ m s}^{-1}$ divides time by distance ($6 \\div 3$) upside down.",
+        "D": "$3.0\\text{ m}$ is the change in displacement rather than the final reading $2.0\\text{ m}$, and $2.0\\text{ m s}^{-1}$ divides $\\Delta t$ by $\\Delta s$ upside down."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "A vector has both size and direction. A scalar has only size.",
+      "right": "Force and acceleration both have a size and a direction, so they are vectors. Mass has only size and no direction, so it is a scalar.",
+      "wrong": {
+        "A": "Every entry is flipped: force and acceleration are vectors, while mass is a scalar.",
+        "B": "Mass (scalar) and acceleration (vector) are right, but force has a direction, so force is a vector.",
+        "C": "Force is a vector (correct), but mass is a scalar and acceleration is a vector."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Velocity is the gradient of a displacement–time graph.",
+      "right": "Velocity starts positive, falls linearly to zero, and then goes negative. So the displacement–time curve rises with decreasing gradient, peaks when $v = 0$, and then curves down.",
+      "wrong": {
+        "B": "A horizontal flat line has zero gradient everywhere, which means the particle is stationary ($v = 0$) the whole time.",
+        "C": "This curve always slopes upwards (positive gradient) except at the very ends, so the velocity never becomes negative.",
+        "D": "Flat horizontal steps have zero gradient except at the vertical jump, so velocity would be zero almost all the time."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Combine perpendicular vectors with Pythagoras ($v = \\sqrt{v_x^2 + v_y^2}$) and find the angle to the vertical using $\\tan \\theta = \\frac{\\text{opposite}}{\\text{adjacent}}$.",
+      "right": "The resultant speed is $\\sqrt{8^2 + 5^2}$. Relative to the vertical $5\\text{ m s}^{-1}$ side, the horizontal $8\\text{ m s}^{-1}$ side is opposite, so $\\theta = \\tan^{-1}\\left(\\frac{8}{5}\\right)$.",
+      "wrong": {
+        "A": "Pythagoras adds the squares ($8^2 + 5^2$), not subtracts them ($8^2 - 5^2$).",
+        "B": "Pythagoras adds the squares rather than subtracting, and the opposite and adjacent sides are $8$ and $5$, so the angle uses $\\tan^{-1}(8/5)$, not $\\sin^{-1}(5/8)$.",
+        "D": "The magnitude $\\sqrt{8^2 + 5^2}$ is right, but $5$ and $8$ are the two perpendicular components (adjacent and opposite), so $\\theta$ uses $\\tan^{-1}$, not $\\sin^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Starting from rest ($u = 0$), use $s = \\frac{1}{2} g t^2$ and rearrange for $g$.",
+      "right": "Rearranging $s = \\frac{1}{2} g t^2$ gives $g = \\frac{2s}{t^2}$. With $s = 0.32\\text{ m}$ and $t = 0.63\\text{ s}$, $g = \\frac{2 \\times 0.32}{0.63^2}$.",
+      "wrong": {
+        "A": "The $2$ should be on top (not in the denominator), and time $0.63$ must be squared.",
+        "B": "Time $0.63^2$ is squared correctly, but multiplying $s$ by $2$ puts the $2$ in the numerator, not the denominator.",
+        "D": "The $2$ is in the right place, but $t$ must be squared in $s = \\frac{1}{2} g t^2$, so divide by $0.63^2$ rather than $0.63$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "At terminal velocity for a small sphere, weight balances Stokes' drag: $m g \\approx 6\\pi \\eta r v$, so $v \\propto \\frac{m}{\\eta}$.",
+      "right": "The gradient of the graph is $\\frac{v}{m} \\propto \\frac{1}{\\eta}$. A liquid with greater viscosity $\\eta$ slows the spheres down, giving a smaller constant gradient.",
+      "wrong": {
+        "A": "Greater viscosity increases drag and lowers terminal velocity for each mass, so the gradient gets smaller, not greater.",
+        "C": "For a given liquid, viscosity $\\eta$ and sphere radius $r$ are constant, so the graph stays a straight line with a constant gradient.",
+        "D": "Since terminal velocity depends inversely on viscosity $\\eta$, changing the viscosity changes the gradient."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "A Newton's third law pair consists of two equal and opposite forces of the same type acting on two different interacting objects.",
+      "right": "Force $Q$ is the person pushing the trolley, and force $R$ is the trolley pushing back on the person. Both are contact forces between the same two objects, so $Q$ and $R$ form a pair.",
+      "wrong": {
+        "A": "Both $P$ (floor on person) and $R$ (trolley on person) act on the same object (the person), so they cannot be a third-law pair.",
+        "C": "Both $Q$ (person on trolley) and $S$ (drag on trolley) act on the same object (the trolley), so they cannot be a third-law pair.",
+        "D": "$P$ is a friction/contact force from the floor on the person, while $S$ is drag on the trolley; they are not an interaction between the same two objects."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Breaking stress $= \\frac{F}{A}$ is fixed for a given material, and cross-sectional area $A = \\frac{\\pi d^2}{4} \\propto d^2$.",
+      "right": "Doubling the diameter $d$ makes the cross-sectional area $2^2 = 4$ times bigger. To reach the same breaking stress, the breaking force must be 4 times bigger: $4T$.",
+      "wrong": {
+        "B": "Doubling the diameter quadruples the area ($2^2 = 4$), not doubles it, so the breaking force is $4T$ rather than $2T$.",
+        "C": "A thicker wire is stronger and needs a larger force to break, not a smaller force like $\\frac{T}{2}$.",
+        "D": "A thicker wire has 4 times the area and needs 4 times the force ($4T$), not one-quarter of the force."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "In equilibrium, upward forces balance downward forces ($P + Q = W$), and clockwise moments balance anticlockwise moments.",
+      "right": "The weight $W$ acts closer to support $Q$ than to support $P$. Taking moments about the centre of mass: $P d_P = Q d_Q$. Since $d_P > d_Q$, we must have $Q > P$.",
+      "wrong": {
+        "A": "Because $W$ is closer to $Q$ than to $P$, support $Q$ carries more of the weight, so $Q > P$, not $P > Q$.",
+        "B": "Since $P + Q = W$ and both reaction forces push upwards, neither $P$ nor $Q$ can be greater than $W$.",
+        "D": "Because the beam is in vertical equilibrium, the upward forces equal the downward weight: $P + Q = W$, not greater than $W$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Check each pair using base units: $1\\text{ N} = 1\\text{ kg m s}^{-2}$, $1\\text{ J} = 1\\text{ N m}$, and $1\\text{ W} = 1\\text{ J s}^{-1}$.",
+      "right": "From $F = m a$, $\\text{kg m s}^{-2}$ is equivalent to N. By contrast, $\\text{N s}$ is $\\text{kg m s}^{-1}$ (impulse or momentum), which is missing a factor of $\\text{s}^{-1}$, so they are not equivalent.",
+      "wrong": {
+        "A": "One watt (W) is defined as one joule per second (J s⁻¹), so these two units are equivalent.",
+        "C": "Since $1\\text{ N} = 1\\text{ kg m s}^{-2}$, dividing by kg gives $\\text{N kg}^{-1} = \\text{m s}^{-2}$, so these two units are equivalent.",
+        "D": "Work done = force × distance, so $1\\text{ N m} = 1\\text{ J}$; these two units are equivalent."
+      },
+      "checked": "machine"
+    }
+  }
+}

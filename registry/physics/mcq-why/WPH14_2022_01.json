@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2022_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "In $^{A}_{Z}\\text{X}$, the top number $A$ is the nucleon number (protons + neutrons) and the bottom number $Z$ is the proton number.",
+      "right": "The top number is $17$, so there are $17$ nucleons. The bottom number is $8$, so there are $8$ protons. Neutrons $= 17 - 8 = 9$.",
+      "wrong": {
+        "A": "This swaps the top number for $8$ (the proton number) and assumes neutrons also equal $8$.",
+        "B": "This gets $9$ neutrons right, but $8$ is the proton number. The nucleon number is the top number, $17$.",
+        "C": "This has $17$ nucleons right, but $8$ is the number of protons, not neutrons. Subtract $8$ from $17$ to get $9$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "An antiparticle has the same mass as its particle, and the opposite charge.",
+      "right": "A proton has charge $+1.6 \\times 10^{-19}\\text{ C}$ and mass $1.67 \\times 10^{-27}\\text{ kg}$. An antiproton has the opposite charge, $-1.6 \\times 10^{-19}\\text{ C}$, and the same positive mass, $1.67 \\times 10^{-27}\\text{ kg}$.",
+      "wrong": {
+        "A": "This uses an electron's mass ($9.11 \\times 10^{-31}\\text{ kg}$) with an impossible negative sign, and gives a positive charge instead of negative.",
+        "B": "This gives the charge and mass of an electron ($9.11 \\times 10^{-31}\\text{ kg}$), not an antiproton.",
+        "C": "Mass is always positive, and an antiproton has a negative charge. This gives the proton's charge and a negative mass."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Kinetic energy links to momentum through $E_k = \\frac{p^2}{2m}$.",
+      "right": "Substitute $p = 0.5\\text{ N s}$ and $m = 0.25\\text{ kg}$ into $E_k = \\frac{p^2}{2m}$. That gives $\\frac{0.5^2}{2 \\times 0.25} = \\frac{0.25}{0.5} = 0.5\\text{ J}$.",
+      "wrong": {
+        "B": "You get $1\\text{ J}$ if you drop the $2$ in the denominator and calculate $\\frac{p^2}{m}$ instead of $\\frac{p^2}{2m}$.",
+        "C": "You get $2\\text{ J}$ if you forget to square $p$ and calculate $\\frac{p}{m} = \\frac{0.5}{0.25}$.",
+        "D": "Finding $v = \\frac{0.5}{0.25} = 2\\text{ m s}^{-1}$ and calculating $v^2$ gives $4$, forgetting the $\\frac{1}{2}m$ in $\\frac{1}{2}mv^2$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Linear momentum is always conserved when no external force acts. An elastic collision conserves kinetic energy; an inelastic one loses kinetic energy.",
+      "right": "Before: $p = 0.5\\text{ N s}$ and $E_k = 0.5\\text{ J}$. After: total mass is $0.50\\text{ kg}$ at $1\\text{ m s}^{-1}$, so $p = 0.5\\text{ N s}$ (conserved) and $E_k = \\frac{1}{2}(0.50)(1)^2 = 0.25\\text{ J}$. Kinetic energy decreased, so it is inelastic.",
+      "wrong": {
+        "A": "Momentum is conserved, but kinetic energy drops from $0.5\\text{ J}$ to $0.25\\text{ J}$. Objects that stick together do not have an elastic collision.",
+        "C": "Momentum is conserved ($0.5\\text{ N s}$ before and after), and kinetic energy drops from $0.5\\text{ J}$ to $0.25\\text{ J}$, making it inelastic.",
+        "D": "The collision is inelastic, but momentum is still conserved ($0.5\\text{ N s}$ before and $0.50 \\times 1 = 0.5\\text{ N s}$ after)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Thermionic emission is the release of electrons from the surface of a heated metal.",
+      "right": "Heating the metal filament gives electrons enough energy to escape from its surface. That process is called thermionic emission.",
+      "wrong": {
+        "A": "Ionisation is knocking electrons out of gas atoms, usually by collision or radiation, not releasing them from a hot wire.",
+        "B": "Photoelectric emission releases electrons using light photons above a threshold frequency, not heat.",
+        "C": "Relativistic effects happen at speeds close to the speed of light, not when heating a filament."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Electric field strength between parallel plates is $E = \\frac{V}{d}$, and the deflecting force on an electron is $F = eE = \\frac{eV}{d}$.",
+      "right": "Increasing the distance $d$ between the plates reduces the field strength $E = \\frac{V}{d}$ and the sideways force $F = eE$. A smaller force gives a smaller deflection.",
+      "wrong": {
+        "A": "Increasing the filament current releases more electrons per second, but does not change the speed or sideways force on each electron.",
+        "C": "Longer plates keep the electrons in the electric field for more time, which increases the deflection.",
+        "D": "A larger potential difference $V$ makes the electric field $E = \\frac{V}{d}$ stronger, which increases the deflection."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Force on a current-carrying wire in a magnetic field is $F = BIl\\sin\\theta$, with direction given by Fleming's left-hand rule.",
+      "right": "Current in PQ runs from P to Q, parallel to the magnetic field $B$. Since $\\theta = 0^\\circ$ and $\\sin 0^\\circ = 0$, the force on PQ is $0$.",
+      "wrong": {
+        "B": "In QR the current flows downwards, at $90^\\circ$ to the field. By Fleming's left-hand rule, the force is $BIl$ out of the page, not $0$.",
+        "C": "In RS the current flows left, antiparallel to the field ($\\theta = 180^\\circ$). Since $\\sin 180^\\circ = 0$, the force on RS is $0$.",
+        "D": "In SP the current flows upwards, perpendicular to the field. By Fleming's left-hand rule, the force is $BIl$ into the page, not out of the page."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Alpha scattering showed a tiny, dense, positively charged nucleus, before neutrons were even discovered.",
+      "right": "Alpha scattering only revealed the size, mass concentration, and positive charge of the nucleus. It could not tell us what particles (protons and neutrons) are inside it.",
+      "wrong": {
+        "A": "Large-angle deflections showed electrostatic repulsion, so the nucleus must be charged. The question asks what could not be concluded.",
+        "B": "Alpha particles bouncing back off heavy nuclei showed most of the atom's mass is in the nucleus. That was a valid conclusion.",
+        "D": "Most alpha particles passing straight through undeflected showed the nucleus is tiny compared to the atom. That was a valid conclusion."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "A particle in a cyclotron only gains kinetic energy when crossing the electric field in the gap between the dees, gaining $qV$ each crossing.",
+      "right": "In one $360^\\circ$ turn, the particle crosses the gap twice and gains energy $2qV$. Increasing the maximum potential difference $V$ across the dees increases the energy gained per turn.",
+      "wrong": {
+        "A": "A wider gap reduces the electric field $E = \\frac{V}{d}$, but the work done across the full gap is still $qV$, so the energy gained is unchanged.",
+        "B": "Increasing the frequency without matching the cyclotron frequency puts the voltage out of step with the particle and does not increase the peak energy gained per turn.",
+        "C": "A magnetic field acts perpendicular to velocity, so it does no work and never changes the particle's kinetic energy."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Angular velocity is $\\omega = \\frac{2\\pi}{T}$ and orbital speed is $v = \\omega r = \\frac{2\\pi r}{T}$.",
+      "right": "Since the time period $T$ stays constant, $\\omega = \\frac{2\\pi}{T}$ is constant. With $T$ constant and radius $r$ increasing, speed $v = \\frac{2\\pi r}{T}$ must increase.",
+      "wrong": {
+        "A": "Angular velocity stays constant, but in the same time $T$ the Moon travels a larger circumference $2\\pi r$, so its speed must increase.",
+        "C": "Both parts are wrong: $\\omega = \\frac{2\\pi}{T}$ depends only on $T$ so it stays constant, while $v = \\frac{2\\pi r}{T}$ increases as $r$ increases.",
+        "D": "Speed increases as $r$ grows, but angular velocity $\\omega = \\frac{2\\pi}{T}$ only depends on $T$, so it remains constant."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2021_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Fundamental particles are not made of smaller particles. Quarks and leptons (including neutrinos) are fundamental.",
+      "right": "A neutrino is a lepton, so it is a fundamental particle with no internal structure.",
+      "wrong": {
+        "A": "An atom is made of a nucleus and electrons, so it is not fundamental.",
+        "B": "A baryon is a hadron made of three quarks, so it is not fundamental.",
+        "D": "A pion is a meson made of a quark and an antiquark, so it is not fundamental."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "An elastic collision conserves both linear momentum and total kinetic energy.",
+      "right": "With no external forces, momentum is conserved in every collision. By definition, an elastic collision also conserves total kinetic energy.",
+      "wrong": {
+        "B": "Momentum is conserved, but kinetic energy is only lost in an inelastic collision, not an elastic one.",
+        "C": "Kinetic energy is conserved, and momentum is always conserved too when no external force acts.",
+        "D": "Both momentum and kinetic energy are conserved in an elastic collision."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Momentum relates to mass and kinetic energy by $E_k = \\frac{p^2}{2m}$, so $p = \\sqrt{2mE_k}$.",
+      "right": "Using $p = \\sqrt{2mE_k}$, doubling both $m$ and $E_k$ gives $p_2 = \\sqrt{2(2m)(2E_k)} = \\sqrt{4(2mE_k)} = 2p$.",
+      "wrong": {
+        "A": "You get $\\sqrt{2}p$ if only one of mass or kinetic energy doubles, rather than both doubling.",
+        "B": "Momentum would stay $p$ only if $m$ doubled and $E_k$ halved, keeping $mE_k$ constant.",
+        "D": "You get $4p$ if you forget to take the square root in $p = \\sqrt{2mE_k}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "For a point charge, $E = \\frac{kQ}{r^2}$, so $E$ follows an inverse-square law ($E \\propto \\frac{1}{r^2}$).",
+      "right": "When $r$ doubles from $1$ to $2$ grid squares, $E$ must fall by $2^2 = 4$ times, from $4$ squares to $1$. Graph B shows $(1, 4)$ and $(2, 1)$.",
+      "wrong": {
+        "A": "A horizontal line means $E$ is constant with distance, which happens between parallel plates, not around a point charge.",
+        "C": "In graph C, doubling $r$ from $1$ to $2$ only halves $E$ from $4$ to $2$. That is $\\frac{1}{r}$ (like potential $V$), not $\\frac{1}{r^2}$.",
+        "D": "A straight line going down means $E$ decreases linearly with $r$, instead of following $E \\propto \\frac{1}{r^2}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Rotating a coil by $\\pi$ radians ($180^\\circ$) reverses the direction of the magnetic flux through it, from $+N\\phi$ to $-N\\phi$.",
+      "right": "At the start, flux linkage is $+N\\phi$. After a $\\pi$ radian rotation, the field passes through the opposite face, so flux linkage is $-N\\phi$. The change is $N\\phi - (-N\\phi) = 2N\\phi$.",
+      "wrong": {
+        "A": "The size of the flux linkage is still $N\\phi$, so students often think the change is $0$. But the direction reverses to $-N\\phi$, doubling the change.",
+        "B": "Turning by $\\pi$ radians flips the coil completely over, reversing the flux rather than halving it.",
+        "C": "$N\\phi$ is the change when rotating by $\\frac{\\pi}{2}$ ($90^\\circ$) from maximum flux to zero, not by $\\pi$ ($180^\\circ$)."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Electric field strength is the negative gradient of the potential–distance graph: $E = -\\frac{\\Delta V}{\\Delta r}$.",
+      "right": "The size of $E$ is the steepness of the $V$–$r$ graph. At A the line is flat ($E = 0$), and the curve is steepest at B before flattening out at C and D.",
+      "wrong": {
+        "A": "At A, $V$ is high, but the graph is horizontal. Zero gradient means zero electric field strength.",
+        "C": "At C, the curve is already much shallower than at B, so the electric field strength is smaller.",
+        "D": "At D, the curve is almost flat, giving the smallest non-zero gradient and weakest electric field."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "A battery pushes all charge $Q$ at constant e.m.f. $V$ ($W = QV$), while capacitor p.d. rises linearly from $0$ to $V$ ($E = \\frac{1}{2}QV$).",
+      "right": "The battery moves charge $Q$ through a steady e.m.f. $V$, so it does work $W = QV$. On the capacitor, p.d. starts at $0$ and averages $\\frac{V}{2}$, so energy stored is $\\frac{QV}{2}$.",
+      "wrong": {
+        "A": "$\\frac{QV}{2}$ is the energy stored by the capacitor, not the work done by the battery. Half of the battery's $QV$ is lost as heat in the circuit.",
+        "B": "This swaps the two formulas: the battery does $QV$ of work at constant e.m.f., and the capacitor stores $\\frac{QV}{2}$.",
+        "D": "The battery does $QV$ of work, but the capacitor p.d. grows from $0$ to $V$, so it only stores $\\frac{QV}{2}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "To probe a nucleus by diffraction, electrons need high momentum so their de Broglie wavelength $\\lambda = \\frac{h}{p}$ matches nuclear size.",
+      "right": "Being part of an atom has nothing to do with probing a nucleus. Probing relies on electrons acting as waves with a de Broglie wavelength close to the nuclear diameter.",
+      "wrong": {
+        "A": "High energy gives electrons high momentum $p$, which is needed to make $\\lambda = \\frac{h}{p}$ small enough to probe a nucleus.",
+        "C": "Electrons must diffract around nuclei so the scattering pattern reveals nuclear size. This is essential for probing.",
+        "D": "Clear diffraction only happens when the electron wavelength is comparable to the nuclear diameter. This is essential."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Pions are mesons, made of one quark and one antiquark. A $\\pi^-$ needs total charge $-1$.",
+      "right": "An anti-up quark ($\\bar{\\text{u}}$) has charge $-\\frac{2}{3}$ and a down quark ($\\text{d}$) has charge $-\\frac{1}{3}$. Together $\\bar{\\text{u}}\\text{d}$ gives a meson with charge $-\\frac{2}{3} - \\frac{1}{3} = -1$.",
+      "wrong": {
+        "A": "Three quarks ($\\text{ddd}$) make a baryon, not a pion. A pion is a meson made of one quark and one antiquark.",
+        "B": "Three antiquarks make an antibaryon, not a pion. A pion is a meson made of one quark and one antiquark.",
+        "D": "$\\text{ud}$ has two quarks (not a quark–antiquark pair) and its charge is $+\\frac{2}{3} - \\frac{1}{3} = +\\frac{1}{3}$, which cannot be a real particle."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Magnetic force on a wire is $F = BIl\\sin\\theta$, where $\\theta$ is the angle between the wire and the field.",
+      "right": "At $\\theta = 0^\\circ$, $\\sin 0^\\circ = 0$ so $F = 0$. As $\\theta$ grows to $90^\\circ$, $\\sin\\theta$ rises quickly at first and then flattens towards its peak at $90^\\circ$, matching graph B.",
+      "wrong": {
+        "A": "Graph A curves upwards more steeply near $90^\\circ$, whereas $\\sin\\theta$ has its steepest slope at $0^\\circ$ and flattens out at $90^\\circ$.",
+        "C": "Graph C starts at maximum force at $0^\\circ$ and drops to $0$ at $90^\\circ$, which is $\\cos\\theta$, not $\\sin\\theta$.",
+        "D": "Graph D drops from a maximum towards zero, which does not match $F = BIl\\sin\\theta$ starting at $0$ when $\\theta = 0^\\circ$."
+      },
+      "checked": "machine"
+    }
+  }
+}

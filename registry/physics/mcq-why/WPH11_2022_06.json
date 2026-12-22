@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2022_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Power = energy transferred ÷ time, so time = energy ÷ power. Convert kJ to joules.",
+      "right": "Convert $150\\text{ kJ}$ to $150 \\times 1000\\text{ J}$. Divide energy by power ($750\\text{ W}$): $t = \\frac{150 \\times 1000}{750}$.",
+      "wrong": {
+        "A": "This divides power by energy (upside down) and forgets to convert 150 kJ into joules by multiplying by 1000.",
+        "B": "This puts 750 in the numerator and 1000 in the denominator instead of dividing $150 \\times 1000\\text{ J}$ by $750\\text{ W}$.",
+        "D": "This converts 150 kJ to joules correctly, but flips the fraction upside down (power ÷ energy instead of energy ÷ power)."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Upthrust depends only on the volume of fluid displaced ($U = \\rho V g$). Viscous drag increases with speed ($F = 6\\pi \\eta r v$).",
+      "right": "The sphere stays fully submerged, so it displaces the same volume of liquid and upthrust stays constant. As it accelerates downwards, its speed rises, so viscous drag increases.",
+      "wrong": {
+        "A": "Viscous drag increases as speed rises (correct), but upthrust stays constant because the submerged volume does not change.",
+        "C": "Upthrust stays constant rather than increasing, and viscous drag increases with speed rather than staying constant.",
+        "D": "Upthrust stays constant (correct), but as the sphere accelerates its speed increases, so viscous drag must increase."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "A scalar has only size. A vector has both size and direction.",
+      "right": "Work done is energy transferred. Energy has no direction, so work is a scalar quantity.",
+      "wrong": {
+        "A": "Force always acts in a specific direction, so force is a vector.",
+        "B": "Momentum = mass × velocity, which has direction, so momentum is a vector.",
+        "C": "Velocity is speed in a given direction, so velocity is a vector."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Young modulus = tensile stress ÷ tensile strain in the straight (linear) region.",
+      "right": "On a stress–strain graph, the Young modulus is the gradient of the initial straight line, which equals the gradient of the tangent at the origin.",
+      "wrong": {
+        "A": "The area under a stress–strain graph up to breaking gives work done per unit volume, not the Young modulus.",
+        "B": "The area under the line up to the elastic limit gives elastic strain energy stored per unit volume, not the Young modulus.",
+        "D": "The breaking point is past the linear region where the graph bends, so stress ÷ strain there is much smaller than the Young modulus."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "From $s = \\frac{1}{2} g t^2$, we calculate $g = \\frac{2s}{t^2}$. Measuring $s$ too big makes $g$ too big.",
+      "right": "The student got $11.2\\text{ m s}^{-2}$, which is larger than $9.81\\text{ m s}^{-2}$. Recording a distance $s$ larger than the true fall increases $\\frac{2s}{t^2}$, giving a higher value of $g$.",
+      "wrong": {
+        "A": "Air resistance slows the sphere down, making time $t$ larger and giving a smaller value of $g$ (below $9.81\\text{ m s}^{-2}$).",
+        "C": "Horizontal motion does not change the vertical fall time from rest, so $s$ and $t$ still give the true $g$.",
+        "D": "If the measured time $t$ is too large, dividing by a larger $t^2$ makes the calculated $g$ smaller than $9.81\\text{ m s}^{-2}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "By Newton's second law, $a = F / m$. With constant force $F$, decreasing mass $m$ makes acceleration $a$ increase.",
+      "right": "As the rocket burns fuel, its mass $m$ goes down while resultant force $F$ stays constant. So $a = F / m$ increases with time.",
+      "wrong": {
+        "A": "Constant acceleration with decreasing mass would only happen if the resultant force decreased at the same rate as the mass.",
+        "C": "This shows acceleration decreasing with time, which would mean mass is increasing or resultant force is dropping.",
+        "D": "This also shows acceleration decreasing with time, the opposite of $a = F / m$ when mass decreases at constant force."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "In series, each spring carries the full force $F$. In parallel, two identical springs share the force ($F/2$ each) and each extends half as much.",
+      "right": "In P (series), each spring feels force $F$ and stores energy $E$, giving $2E$ total. In Q (parallel), each spring feels $\\frac{F}{2}$ and extends half as far, storing $\\frac{1}{4}E$ each, or $\\frac{1}{2}E$ total.",
+      "wrong": {
+        "A": "This swaps the series and parallel results: series gives more extension and more stored energy ($2E$), while parallel gives less ($\\frac{1}{2}E$).",
+        "B": "Q gives $\\frac{1}{2}E$ (correct), but in series P each spring carries the full force $F$, so total energy is $2E$, not $\\frac{1}{2}E$.",
+        "C": "P gives $2E$ (correct), but in parallel Q the springs share the load and stretch half as far, storing $\\frac{1}{2}E$ total rather than $2E$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Displacement is the signed area between the velocity–time line and the time axis.",
+      "right": "Area $Q$ lies below the time axis, so it is negative displacement. Area $R$ lies above the time axis, so it is positive displacement. Total displacement = $R - Q$.",
+      "wrong": {
+        "A": "Region $P$ is above the velocity–time line, not between the line and the time axis, and $Q$ must be subtracted rather than added.",
+        "B": "Region $P$ is above the graph line and is not part of the area between the line and the time axis.",
+        "C": "Since velocity is negative in region $Q$, $Q$ represents negative displacement and must be subtracted from $R$, not added."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Work done = force along the slope × distance moved along the slope.",
+      "right": "In the right-angled triangle, $\\sin \\theta = \\frac{\\Delta h}{s}$, so the distance moved along the slope is $s = \\frac{\\Delta h}{\\sin \\theta}$. Work done = $F s = \\frac{F \\Delta h}{\\sin \\theta}$.",
+      "wrong": {
+        "A": "The distance along the slope is $\\frac{\\Delta h}{\\sin \\theta}$, not $\\Delta h \\cos \\theta$.",
+        "B": "Height $\\Delta h$ is opposite the angle $\\theta$, so finding the hypotenuse uses $\\sin \\theta$, not $\\cos \\theta$.",
+        "C": "Multiplying $\\Delta h$ by $\\sin \\theta$ makes the slope distance shorter than the vertical height $\\Delta h$, which is impossible."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "By Hooke's law, stiffness $k = \\frac{\\Delta F}{\\Delta x}$, using the change in force and the change in length.",
+      "right": "Force increases by $70 - 50\\text{ N}$ while the spring compresses by $12.0 - 7.1\\text{ cm}$. So $k = \\frac{70 - 50}{12.0 - 7.1}$.",
+      "wrong": {
+        "A": "This divides each force by the wrong length and subtracts them, instead of dividing the change in force by the change in length.",
+        "C": "This divides each force by the other length and subtracts the ratios, instead of computing $\\frac{\\Delta F}{\\Delta x}$.",
+        "D": "Since $12.0 - 7.1 = 4.9\\text{ cm}$, the denominator $12.0 - 4.9$ equals $7.1\\text{ cm}$ (the compressed length) instead of the compression $12.0 - 7.1$."
+      },
+      "checked": "machine"
+    }
+  }
+}

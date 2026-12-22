@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2020_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Break each quantity down into base units using $F = m a$, $W = F s$ and $P = W / t$.",
+      "right": "Work done is force × distance: $(\\text{kg m s}^{-2}) \\times \\text{m} = \\text{kg m}^2\\text{ s}^{-2}$. Power is work ÷ time, so divide by $\\text{s}$ to get $\\text{kg m}^2\\text{ s}^{-3}$.",
+      "wrong": {
+        "A": "Force is $m a$, which has base units $\\text{kg m s}^{-2}$.",
+        "B": "Momentum is $m v$, which has base units $\\text{kg m s}^{-1}$.",
+        "D": "Work done is $F s$, which has base units $\\text{kg m}^2\\text{ s}^{-2}$, without the extra $\\text{s}^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Gravitational field strength is $g = F / m$, the force acting on each kilogram.",
+      "right": "By definition, $g = W / m$, so gravitational field strength is the gravitational force per unit mass (measured in $\\text{N kg}^{-1}$).",
+      "wrong": {
+        "A": "Force per unit length is not gravitational field strength ($g$ divides force by mass, not length).",
+        "C": "Energy per unit length is force (from $W = F s$), not gravitational field strength.",
+        "D": "Potential energy per unit mass is gravitational potential (in $\\text{J kg}^{-1}$), not gravitational field strength."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "The change in velocity $\\Delta v = v_{\\text{after}} - v_{\\text{before}}$ points from the tip of before to the tip of after when placed tail-to-tail.",
+      "right": "Place both arrows tail-to-tail. Since both have the same length, the arrow from the tip of before (straight up) to the tip of after (up-right) tilts down and to the right.",
+      "wrong": {
+        "A": "Adding a purely horizontal right arrow to an upward arrow makes the after arrow longer than before, not the same length.",
+        "C": "This points up and left instead of down and right, which is before minus after rather than after minus before.",
+        "D": "Adding a leftward arrow would turn the velocity to the left, not to the right."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Both weight and air resistance act downwards while the ball moves upwards, so they add together.",
+      "right": "While travelling upwards, gravity $mg$ pulls down and air resistance $F$ opposes the upward motion by also pushing down. Both act in the same direction, so $mg + F = ma$.",
+      "wrong": {
+        "A": "This sets the resultant force to zero, which means constant velocity, and subtracts $F$ as if drag pushed upwards.",
+        "B": "This sets $mg + F = 0$, which would mean zero acceleration, whereas the ball is decelerating downwards.",
+        "C": "Drag always opposes motion. Since the ball moves upwards, air resistance points downwards (the same way as $mg$), so add $F$ rather than subtracting it."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Displacement is the area between a velocity–time graph and the time axis (areas below the axis are negative).",
+      "right": "For P, the $+2\\text{ m}$ area from $0$ to $2\\text{ s}$ cancels the $-2\\text{ m}$ area from $2$ to $4\\text{ s}$, so P returns to the start. For Q, velocity stays positive, so Q ends up further from the start than P.",
+      "wrong": {
+        "A": "P returns to the start, but Q always moves forward (positive area), so Q is not at the initial position.",
+        "B": "P ends up at distance $0$ from the start, whereas Q ends up with a positive displacement.",
+        "C": "This mixes up P and Q, or adds P's forward and backward distances instead of finding its net position ($0\\text{ m}$)."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Use $a = (v - u) / t$ with opposite signs for opposite directions, and keep time positive.",
+      "right": "Take the initial direction as positive ($u = +7$), so rebound velocity is $v = -5$. Acceleration opposes the initial motion ($a = -300$), giving $t = (-5 - 7) / (-300) > 0$.",
+      "wrong": {
+        "B": "Rebounding reverses the direction, so $v$ and $u$ must have opposite signs. Using $5 - 7$ assumes both velocities point the same way.",
+        "C": "This gives a negative time ($-12 / 300$), because $v - u$ and $a$ must have the same sign.",
+        "D": "Two errors: $5 - 7$ ignores the reversal of direction, and dividing $-2$ by $+300$ gives a negative time."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Newton's third law says the collision forces are equal, and momentum conservation gives the final speed.",
+      "right": "Take right as positive: total momentum is $m v - 3m v = -2m v$. Dividing by total mass $4m$ gives a combined speed of $0.5 v$, which is less than $v$.",
+      "wrong": {
+        "A": "By Newton's third law, the force of X on Y is always equal in size to the force of Y on X, regardless of their masses.",
+        "B": "By Newton's third law, both trolleys experience equal-sized collision forces in opposite directions.",
+        "C": "The heavier trolley Y pushes X backwards and slows it down before reversing it to $0.5v$, so X's final speed is less than $v$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Total energy supplied = useful energy output ÷ efficiency (written as a decimal).",
+      "right": "Useful work done lifting the load is $350 \\times 25$. Convert $68\\%$ to $0.68$, then divide: $(350 \\times 25) / 0.68$.",
+      "wrong": {
+        "A": "This is upside down (giving units of $\\text{J}^{-1}$) and uses $68$ instead of $0.68$.",
+        "B": "This is upside down, dividing efficiency by useful energy instead of useful energy by efficiency.",
+        "C": "This forgets to convert $68\\%$ into the decimal $0.68$, making the supplied energy $100$ times too small."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Going up the curve from the origin: first the limit of proportionality, then the elastic limit, then the yield point.",
+      "right": "R is where the straight line begins to curve (limit of proportionality), Q is just above it where permanent deformation starts (elastic limit), and P is the sharp bend at the yield point.",
+      "wrong": {
+        "A": "The yield point is at the top bend P, not down at R where the straight line ends.",
+        "B": "P and Q are swapped: the elastic limit comes before the yield point, not after it.",
+        "D": "Q and R are swapped: the graph leaves its straight line (limit of proportionality) at R before reaching the elastic limit at Q."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "The gradient of a velocity–time graph is acceleration. As the object speeds up, drag rises and cuts the resultant force.",
+      "right": "As the object falls faster, the upward drag force increases while weight and upthrust stay constant. This reduces the downward resultant force, so acceleration (the gradient) decreases.",
+      "wrong": {
+        "B": "Near Earth's surface, the gravitational force (weight = $mg$) stays constant as the object falls.",
+        "C": "Warmer liquid has lower viscosity, which would reduce drag and increase acceleration rather than decrease it.",
+        "D": "Upthrust equals the weight of displaced liquid ($\\rho V g$), which stays constant while submerged. Even if it fell, acceleration would increase."
+      },
+      "checked": "machine"
+    }
+  }
+}

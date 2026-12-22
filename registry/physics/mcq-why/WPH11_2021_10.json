@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2021_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "On a graph against time, the gradient equals the rate of change of the y-axis quantity.",
+      "right": "Acceleration is the rate of change of velocity: $a = \\Delta v / \\Delta t$. So on a velocity–time graph, the gradient gives the acceleration.",
+      "wrong": {
+        "A": "The gradient of a displacement–time graph is velocity, not acceleration.",
+        "C": "The gradient of an acceleration–time graph is the rate of change of acceleration, not velocity. Velocity is the area under it.",
+        "D": "The gradient of an acceleration–time graph is the rate of change of acceleration. Displacement comes from the area under a velocity–time graph."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Newton's third law: two objects pull or push on each other with equal size and opposite direction.",
+      "right": "The star and planet pull on each other with gravitational forces. By Newton's third law, the forces are equal in size ($F_{\\text{planet}} = F_{\\text{star}}$) and opposite in direction.",
+      "wrong": {
+        "A": "A bigger mass does not exert a bigger pull than it feels. Both forces have the same size, even though the star is much heavier.",
+        "B": "Both forces have the same size and point towards each other, so their directions are opposite, not the same.",
+        "D": "Equal size is right, but the star pulls the planet one way while the planet pulls the star the opposite way."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Elastic strain energy is $E = \\frac{1}{2} F x$, where $F$ is the stretching force and $x$ is the extension.",
+      "right": "Mass $2m$ doubles the force to $2F$, and the extension drops to $x/3$. So $E_2 = \\frac{1}{2}(2F)(x/3) = \\frac{2}{3} \\times \\frac{1}{2}Fx = \\frac{2E}{3}$.",
+      "wrong": {
+        "A": "This multiplies $E$ by $2$ and by $3$ instead of dividing by $3$. Dividing the extension by $3$ makes the stored energy $3$ times smaller.",
+        "B": "The $3$ and $2$ are upside down. Doubling the mass multiplies $E$ by $2$, and cutting extension to $x/3$ divides $E$ by $3$.",
+        "D": "This divides by $2$ as well as $3$. Mass $2m$ doubles the force, which multiplies $E$ by $2$, not $\\frac{1}{2}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "In a right-angled triangle of velocity components, $\\sin\\theta = \\text{opposite} / \\text{hypotenuse}$.",
+      "right": "The $5.5\\text{ m s}^{-1}$ vertical component is opposite the $22.6°$ angle, and the velocity $v$ is the hypotenuse. So $\\sin 22.6° = 5.5 / v$, which gives $v = 5.5 / \\sin 22.6°$.",
+      "wrong": {
+        "A": "$13.2\\text{ m s}^{-1}$ is adjacent to the $22.6°$ angle, not opposite. That needs $\\cos 22.6°$, not $\\sin 22.6°$.",
+        "B": "This uses the adjacent side $13.2$ with $\\sin$ and multiplies instead of dividing. The hypotenuse must be larger than each component.",
+        "D": "Multiplying $5.5$ by $\\sin 22.6°$ rearranges $\\sin 22.6° = 5.5 / v$ the wrong way round and gives a speed smaller than $5.5\\text{ m s}^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "For a beam to be in equilibrium, clockwise and anticlockwise moments about the pivot must balance.",
+      "right": "Weight acts down at G, to the left of the pivot, making an anticlockwise moment. In this diagram, $F$ acts up to the right of the pivot, which is also anticlockwise. Two anticlockwise moments cannot cancel.",
+      "wrong": {
+        "A": "$F$ pushes up to the left of the pivot, giving a clockwise moment. That can balance the anticlockwise moment of the weight.",
+        "C": "$F$ pushes down to the right of the pivot, giving a clockwise moment. That can balance the anticlockwise moment of the weight.",
+        "D": "$F$ pushes up between G and the pivot, to the left of the pivot, giving a clockwise moment. That can balance the weight."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Three forces in equilibrium form a closed triangle with all arrows running head-to-tail.",
+      "right": "Weight $W$ goes straight down, string force $F$ goes up along the ramp, and normal force $N$ pushes up and left at $90°$ to the ramp. All three arrows follow head-to-tail around the loop.",
+      "wrong": {
+        "B": "The arrow for $N$ points down and right instead of up and left. The ramp pushes the block up and away from its surface.",
+        "C": "The arrows do not go head-to-tail to sum to zero, and $N$ points up and right along the wrong diagonal instead of up and left perpendicular to the ramp.",
+        "D": "The arrows do not form a head-to-tail loop, and $N$ points down and left along the wrong diagonal instead of up and left perpendicular to the ramp."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Starting from rest, $s = \\frac{1}{2} a t^2$, so $a = 2s / t^2$. Convert distance to metres.",
+      "right": "Convert $50\\text{ cm}$ to $0.50\\text{ m}$. From $s = \\frac{1}{2} a t^2$, $a = 2s / t^2 = (2 \\times 0.50) / 0.32^2 = 1 \\div 0.32^2$.",
+      "wrong": {
+        "B": "This calculates $s / t$ (average speed), not acceleration. For acceleration from rest, double $s$ and divide by $t^2$.",
+        "C": "This forgets to convert $50\\text{ cm}$ into metres. Using centimetres gives an answer in $\\text{cm s}^{-2}$, not $\\text{m s}^{-2}$.",
+        "D": "This forgets both to convert $50\\text{ cm}$ to metres and to use $a = 2s / t^2$ instead of $s / t$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Gravitational potential energy gained is $\\Delta E_{\\text{grav}} = m g \\Delta h = \\text{weight} \\times \\text{height}$.",
+      "right": "The $4.0 \\times 10^5\\text{ N}$ value is already the weight ($m g$), not the mass. Multiply weight directly by height: $4.0 \\times 10^5 \\times 25$.",
+      "wrong": {
+        "A": "The $4.0 \\times 10^5\\text{ N}$ is already weight ($m g$), not mass. Multiplying by $9.81$ includes $g$ twice.",
+        "C": "Dividing by $9.81$ turns the weight into mass in kg, leaving $m \\Delta h$ instead of $m g \\Delta h$.",
+        "D": "Dividing weight by $9.81$ just finds the mass of the container in kg, without multiplying by height or $g$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Stokes' law ($F = 6 \\pi \\eta r v$) applies to small spheres moving slowly with laminar flow.",
+      "right": "Stokes' law only works for spherical objects when the fluid flows smoothly around them in layers, which is laminar flow.",
+      "wrong": {
+        "B": "Spherical objects are needed, but Stokes' law does not require low viscosity. It requires laminar (non-turbulent) flow.",
+        "C": "Laminar flow is needed, but Stokes' law is derived for spheres, not cylinders.",
+        "D": "Neither condition holds: Stokes' law needs spherical objects and laminar flow, not cylinders or low viscosity."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Apply Newton's second law upwards: resultant force = $m a$.",
+      "right": "Upward thrust $T$ opposes both weight $mg$ and drag $D$. So $T - mg - D = ma$. Rearranging gives $D = T - mg - ma = T - m(g + a)$.",
+      "wrong": {
+        "A": "Expanding $T + m(g - a)$ gives $T + mg - ma$, which adds $mg$ instead of subtracting it. Weight acts downwards with drag, so it must be subtracted from $T$.",
+        "B": "This adds $m(a + g)$ to $T$ instead of subtracting it, which would make drag bigger than the upward thrust.",
+        "C": "Here $ma$ is added instead of subtracted when rearranging $T - mg - D = ma$ for $D$."
+      },
+      "checked": "machine"
+    }
+  }
+}

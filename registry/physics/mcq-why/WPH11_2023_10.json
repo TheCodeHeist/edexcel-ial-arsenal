@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2023_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "A scalar has only size. A vector has both size and direction.",
+      "right": "Energy has no direction, so it is a scalar. Momentum is mass × velocity, which has a direction, so it is a vector.",
+      "wrong": {
+        "B": "Displacement has a direction, so it is a vector, not a scalar.",
+        "C": "Mass has no direction, so it is a scalar, not a vector.",
+        "D": "Velocity has a direction, so it is a vector, not a scalar."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Momentum $p = m v$, so its unit is the unit of mass multiplied by the unit of velocity.",
+      "right": "Mass is in kg and velocity is in m s⁻¹. Multiplying them gives kg m s⁻¹.",
+      "wrong": {
+        "B": "J m⁻¹ is energy divided by distance, which is force (N), not momentum.",
+        "C": "m s⁻² is the unit of acceleration, not momentum (which needs kg and s⁻¹ rather than s⁻²).",
+        "D": "N s⁻¹ is force divided by time. Momentum is force × time (N s), not N s⁻¹."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Up to the elastic limit, a material returns to its original shape when the load is removed.",
+      "right": "Above the elastic limit, plastic deformation starts, so the material stays permanently deformed after the stress is removed.",
+      "wrong": {
+        "A": "That describes the limit of proportionality (where stress is no longer proportional to strain), not the elastic limit.",
+        "C": "That describes the yield point, where plastic flow causes a sudden jump in extension.",
+        "D": "That describes the breaking stress, where the material fractures."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "The gradient of a displacement–time graph is velocity. Falling from rest means starting at zero gradient and getting steeper.",
+      "right": "Downward displacement is negative. The ball starts from rest (zero gradient at $t = 0$) and speeds up downwards, so the curve bends steeper downwards.",
+      "wrong": {
+        "A": "A flat horizontal line means zero gradient and zero velocity, so the ball would be stationary.",
+        "B": "A straight sloping line means a constant gradient, which is constant velocity rather than accelerating from rest.",
+        "D": "This curve starts steep and flattens out, showing a ball that starts fast and slows down to rest."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Gravitational potential energy increases when work is done against the force of gravity.",
+      "right": "As the helicopter climbs, it must do work against its downward weight. That work against gravity equals its gain in gravitational potential energy.",
+      "wrong": {
+        "A": "Gravity pulls down while the helicopter rises, so gravity opposes the motion rather than supplying potential energy.",
+        "B": "The total work done by the helicopter goes into both gravitational potential energy and extra kinetic energy (plus drag).",
+        "D": "Work done to increase speed increases kinetic energy, not gravitational potential energy."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Kinetic energy $E_k = \\frac{1}{2} m v^2$, so $v \\propto \\sqrt{E_k}$.",
+      "right": "If $E_k$ is multiplied by 2, then $v^2$ is multiplied by 2. Taking the square root gives a new velocity of $\\sqrt{2} v$.",
+      "wrong": {
+        "B": "Doubling speed to $2v$ assumes $E_k \\propto v$ instead of $v^2$. A speed of $2v$ gives 4 times the kinetic energy.",
+        "C": "A speed of $2\\sqrt{2} v$ makes $v^2$ 8 times bigger, giving 8 times the kinetic energy.",
+        "D": "A speed of $4v$ squares the factor of 2 instead of taking the square root, giving 16 times the kinetic energy."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Efficiency = useful output power ÷ total input power, where total input = useful output + wasted power.",
+      "right": "Useful output power is 2.1 GW and wasted power is 3.4 GW. Total input power is $3.4 + 2.1$, so efficiency = $\\frac{2.1}{3.4 + 2.1}$.",
+      "wrong": {
+        "B": "This puts the wasted power (3.4 GW) on top instead of the useful output power (2.1 GW).",
+        "C": "This subtracts $3.4 - 2.1$ instead of adding them for total input, and flips the useful power to the bottom.",
+        "D": "This subtracts $3.4 - 2.1$ on top and divides by wasted power instead of dividing useful output by total input."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Extension $\\Delta x = \\frac{F L}{A E} \\propto \\frac{L}{d^2}$ for the same force and material.",
+      "right": "With length $0.5x$ and diameter $0.5d$, the factor is $\\frac{0.5}{0.5^2} = \\frac{0.5}{0.25} = 2$. So the extension doubles to $2\\Delta x$.",
+      "wrong": {
+        "B": "With length $0.5x$ and diameter $2d$, the factor is $\\frac{0.5}{2^2} = \\frac{1}{8}$, giving $\\frac{1}{8}\\Delta x$.",
+        "C": "With length $2x$ and diameter $0.5d$, the factor is $\\frac{2}{0.5^2} = 8$, giving $8\\Delta x$.",
+        "D": "With length $2x$ and diameter $2d$, the factor is $\\frac{2}{2^2} = \\frac{1}{2}$, giving $\\frac{1}{2}\\Delta x$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "When an object is in equilibrium, the vector sum of all forces acting on it is zero.",
+      "right": "Three forces act on the box: $\\vec{W}$, $\\vec{T}_1$, and $\\vec{T}_2$. Since the box is in equilibrium, they add vectorially to zero: $\\vec{W} + \\vec{T}_1 + \\vec{T}_2 = 0$.",
+      "wrong": {
+        "A": "Moving $\\vec{T}_2$ to the left gives $\\vec{W} + \\vec{T}_1 - \\vec{T}_2 = 0$, which reverses the direction of $\\vec{T}_2$.",
+        "B": "Moving $\\vec{T}_1$ to the left gives $\\vec{W} + \\vec{T}_2 - \\vec{T}_1 = 0$, which reverses the direction of $\\vec{T}_1$.",
+        "C": "Vectorially $\\vec{W}$ points downwards while $\\vec{T}_1 + \\vec{T}_2$ points upwards, so $\\vec{W} = -(\\vec{T}_1 + \\vec{T}_2)$, not $+(\\vec{T}_1 + \\vec{T}_2)$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Work done = component of force along the motion × distance: $W = F s \\cos \\theta$.",
+      "right": "The horizontal part of the 30 N tension is $30 \\cos 40°$. Multiply by 5 m: $W = 30 \\times 5 \\times \\cos 40° = 115\\text{ J}$.",
+      "wrong": {
+        "A": "$150\\text{ J} = 30 \\times 5$. This uses the full 30 N force and forgets to multiply by $\\cos 40°$.",
+        "C": "$96\\text{ J} = 30 \\times 5 \\times \\sin 40°$. Using $\\sin 40°$ gives the upward component of the force, which does no work horizontally.",
+        "D": "$23\\text{ J} = 30 \\cos 40°$. This finds the horizontal force in newtons, forgetting to multiply by the 5 m distance."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2022_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Fundamental particles (quarks and leptons, including neutrinos) have no smaller parts inside them. Hadrons (baryons and mesons) are made of quarks.",
+      "right": "A neutrino is a lepton, so it is a fundamental particle with no internal structure.",
+      "wrong": {
+        "A": "A pion is a meson made of a quark and an antiquark, so it is not fundamental.",
+        "B": "A proton is a baryon made of three quarks ($uud$), so it is not fundamental.",
+        "D": "A neutron is a baryon made of three quarks ($udd$), so it is not fundamental."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "In any particle collision, electric charge $Q$, baryon number $B$ and lepton number $L$ must all be conserved.",
+      "right": "A proton and antiproton start with total charge $+1 - 1 = 0$, baryon number $+1 - 1 = 0$, and lepton number $0$. $\\pi^+ + \\pi^-$ also has $Q = 0$, $B = 0$ and $L = 0$.",
+      "wrong": {
+        "A": "$\\pi^+ + n$ has total charge $+1$ and baryon number $+1$, neither of which matches the initial total of $0$.",
+        "B": "$\\pi^- + p^+$ conserves charge ($0$), but has baryon number $+1$ instead of the initial $0$.",
+        "C": "$\\pi^+ + e^-$ conserves charge ($0$) and baryon number ($0$), but has lepton number $+1$ instead of the initial $0$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Energy stored in a capacitor is $W = \\frac{1}{2}CV^2$, so for constant capacitance $C$, $W \\propto V^2$.",
+      "right": "Because $W = \\frac{1}{2}CV^2$ and capacitance $C$ stays the same, doubling $V$ to $2V$ multiplies the stored energy by $2^2 = 4$, giving $4W$.",
+      "wrong": {
+        "A": "$W$ treats the stored energy as independent of potential difference, ignoring $W = \\frac{1}{2}CV^2$.",
+        "B": "$2W$ treats $W$ as proportional to $V$ instead of $V^2$ (forgetting that in $W = \\frac{1}{2}QV$, both $Q$ and $V$ double).",
+        "C": "$3W$ miscalculates the scaling factor when doubling $V$ in $W = \\frac{1}{2}CV^2$, instead of squaring $2$ to get $4W$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Coulomb's law for two equal charges $Q$ is $F = k\\frac{Q^2}{r^2} = \\frac{Q^2}{4\\pi\\varepsilon_0 r^2}$, where $k = \\frac{1}{4\\pi\\varepsilon_0} = 8.99 \\times 10^9\\text{ N m}^2\\text{ C}^{-2}$.",
+      "right": "Rearranging $F = k\\frac{Q^2}{r^2}$ gives $Q^2 = \\frac{Fr^2}{k}$, so $Q = \\sqrt{\\frac{Fr^2}{k}} = \\sqrt{\\frac{4.0 \\times 10^{-9} \\times (2.4 \\times 10^{-10})^2}{8.99 \\times 10^9}}$.",
+      "wrong": {
+        "B": "Divides by $4\\pi\\varepsilon_0$ instead of multiplying by it; since $k = \\frac{1}{4\\pi\\varepsilon_0}$, $Q = \\sqrt{4\\pi\\varepsilon_0 F r^2}$, not $\\sqrt{\\frac{F r^2}{4\\pi\\varepsilon_0}}$.",
+        "C": "Gives $Q^2$ rather than $Q$, forgetting to take the square root of $\\frac{Fr^2}{k}$.",
+        "D": "Makes both mistakes: divides by $4\\pi\\varepsilon_0$ instead of multiplying by it, and forgets to take the square root."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "The component of $B$ perpendicular to the wire is along the dashed normal: $B\\cos\\phi$, giving $F = BIl\\cos\\phi$. Use Fleming's left-hand rule for direction.",
+      "right": "Angle $\\phi$ is between $B$ and the normal to the wire, so the angle between $B$ and the wire is $90^\\circ - \\phi$, giving $F = BIl\\cos\\phi$. With $B$ right and $I$ angled up-right, Fleming's left-hand rule gives force into the page.",
+      "wrong": {
+        "B": "Gets the magnitude $BIl\\cos\\phi$ right, but with $B$ right and $I$ angled up-right, Fleming's left-hand rule gives force into the page, not out of the page.",
+        "C": "Gets the direction into the page right, but uses $\\sin\\phi$ instead of $\\cos\\phi$, treating $\\phi$ as the angle to the wire rather than to the normal.",
+        "D": "Uses $\\sin\\phi$ instead of $\\cos\\phi$ (mixing up the angle to the normal with the angle to the wire) and puts the force out of the page instead of into the page."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "To probe tiny atomic nuclei, electrons need a very short de Broglie wavelength $\\lambda = \\frac{h}{p}$, which requires accelerating them to very high energies.",
+      "right": "Accelerating electrons to very high energies gives them large momentum $p$ and a tiny de Broglie wavelength $\\lambda = \\frac{h}{p}$, small enough to resolve nuclear structure.",
+      "wrong": {
+        "B": "Deflection by a magnetic field steers or helps detect electrons, but does not explain how they can resolve tiny nuclei.",
+        "C": "Electrons being part of an atom does not explain why a beam of electrons can be used to probe inside a nucleus.",
+        "D": "Thermionic emission only releases electrons from a hot filament before acceleration; it does not give them the high energy needed to probe nuclei."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "At speeds close to $c$, relativistic time dilation makes a moving particle's observed lifetime longer, and its relativistic mass larger.",
+      "right": "In the observer's frame, time dilation stretches the fast muon's lifetime so it is longer, and its relativistic mass is larger than that of a stationary muon.",
+      "wrong": {
+        "A": "Both entries are backwards: moving close to $c$ makes observed lifetime longer (time dilation) and relativistic mass larger, not shorter and smaller.",
+        "B": "Relativistic mass is larger (correct), but time dilation makes the moving muon's observed lifetime longer in our frame, not shorter.",
+        "C": "Observed lifetime is longer (correct), but relativistic mass also increases at speeds close to $c$, rather than becoming smaller."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "In a cyclotron, particles gain speed at each gap crossing, so their circular path radius $r = \\frac{mv}{BQ}$ grows as velocity increases.",
+      "right": "From $r = \\frac{mv}{BQ}$ with constant $B$, $m$ and $Q$, a larger radius corresponds to a larger particle velocity (speed) after more accelerations across the gap.",
+      "wrong": {
+        "A": "The frequency of the alternating p.d. stays constant (for non-relativistic speeds) because the time per semicircle $\\frac{\\pi m}{BQ}$ does not depend on radius.",
+        "B": "The magnetic flux density $B$ across the dees stays uniform and constant; it does not increase with radius.",
+        "C": "The amplitude of the potential difference between the dees stays constant rather than increasing as the spiral grows."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Capacitance is charge stored per unit potential difference: $C = \\frac{Q}{V}$.",
+      "right": "From $C = \\frac{Q}{V}$, charge $Q$ is in coulombs ($\\text{C}$) and potential difference $V$ is in volts ($\\text{V}$), so $1\\text{ F} = 1\\text{ C V}^{-1}$.",
+      "wrong": {
+        "B": "$\\text{J V}^{-1}$ is energy divided by potential difference ($\\frac{W}{V} = Q$), which equals coulombs ($\\text{C}$), not farads ($\\text{F}$).",
+        "C": "$\\Omega\\text{ s}^{-1}$ is resistance divided by time, which equals $\\text{F}^{-1}$ (since time constant is $RC$, $\\Omega^{-1}\\text{ s} = \\text{F}$), upside down.",
+        "D": "$\\text{s J}^{-1}$ is time divided by energy, which is the reciprocal of power ($\\text{W}^{-1}$), not capacitance."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Magnetic flux $\\Phi$ in the core is proportional to current $I$, and induced e.m.f. is $\\mathcal{E} = -N\\frac{\\text{d}\\Phi}{\\text{d}t}$, so $\\mathcal{E}$ is proportional to minus the gradient of the $I\\text{–}t$ graph.",
+      "right": "At $t = 0$, $I$ crosses zero with its steepest positive gradient, so $\\mathcal{E}$ starts at its maximum negative value. Where $I$ reaches a peak or trough (gradient zero), $\\mathcal{E} = 0$, and where $I$ crosses zero going down, $\\mathcal{E}$ reaches a positive peak, giving the inverted cosine wave in B.",
+      "wrong": {
+        "A": "Shows an inverted sine wave starting at $0$ instead of taking minus the gradient of $I$, missing the $90^\\circ$ phase shift.",
+        "C": "Has zeros at the peaks and troughs of $I$, but stays positive throughout instead of alternating between positive and negative e.m.f.",
+        "D": "Stays positive throughout and has zeros where $I = 0$ rather than where the gradient of $I$ is zero."
+      },
+      "checked": "machine"
+    }
+  }
+}

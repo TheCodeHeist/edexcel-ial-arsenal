@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2019_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Electromotive force (e.m.f.) is energy transferred per unit charge by a source, so its SI unit is the volt.",
+      "right": "Just like potential difference, e.m.f. is energy per unit charge ($\\varepsilon = W / Q$), measured in volts ($\\text{V}$ or $\\text{J C}^{-1}$).",
+      "wrong": {
+        "A": "The coulomb is the SI unit of electric charge, not e.m.f.",
+        "B": "The joule is the SI unit of energy or work done, not energy per unit charge.",
+        "C": "The newton is the SI unit of force; despite the name, e.m.f. is not a force."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Unpolarised light has equal intensity in all transverse directions, so rotating a single polarising filter transmits half the intensity at every angle.",
+      "right": "Because the lamp's light is unpolarised, every angle of the single polarising filter transmits the same $50\\%$ of incident intensity, so the intensity does not change.",
+      "wrong": {
+        "A": "Intensity changes from maximum to minimum only if the light is already polarised before reaching the rotating filter.",
+        "B": "Intensity changes from minimum to maximum only when rotating a second filter (analyser) behind a first polarising filter.",
+        "D": "A single filter blocks one perpendicular component and lets the parallel component through, so light is still transmitted."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "A plucked guitar string vibrates perpendicular to its length with fixed ends, forming a transverse stationary wave.",
+      "right": "The string moves sideways (perpendicular to the string), so the wave on the string is transverse, and reflections between the two fixed ends create a stationary wave.",
+      "wrong": {
+        "A": "The sound wave in air is longitudinal and progressive, whereas the wave on the string itself is transverse and stationary.",
+        "B": "Oscillations on a plucked string are sideways (transverse), not along the string (longitudinal).",
+        "C": "The wave reflects back and forth between two fixed ends to form nodes and antinodes, so it is stationary rather than progressive."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "From the de Broglie equation $\\lambda = h / (m v)$, smaller mass $m$ and lower speed $v$ give a larger wavelength.",
+      "right": "An electron has a much smaller mass ($9.11 \\times 10^{-31}\\text{ kg}$) than a neutron ($1.67 \\times 10^{-27}\\text{ kg}$), and $3.0 \\times 10^5\\text{ m s}^{-1}$ is slower than $4.0 \\times 10^5\\text{ m s}^{-1}$, giving the largest $\\lambda$.",
+      "wrong": {
+        "B": "This electron is faster than in A, so its momentum $m v$ is larger and its de Broglie wavelength is smaller.",
+        "C": "A neutron is nearly $2000$ times heavier than an electron, giving a much larger $m v$ and a much smaller wavelength.",
+        "D": "A neutron is much heavier and also faster here, giving the largest momentum and the smallest wavelength."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "In a negative temperature coefficient thermistor, heating frees more charge carriers so resistance $V / I$ decreases and the $I$–$V$ curve bends upwards.",
+      "right": "With $I$ on the vertical axis and $V$ on the horizontal axis, current rises steeply as $V$ increases and the thermistor warms up, matching curve C.",
+      "wrong": {
+        "A": "A straight line through the origin has constant resistance, representing an ohmic resistor.",
+        "B": "A curve that flattens out at high $V$ shows resistance increasing with temperature, which is a filament lamp.",
+        "D": "A downward-sloping straight line gives zero current at high voltage and does not match any standard component."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Fundamental frequency of a stretched string is $f = (1 / 2L) \\sqrt{T / \\mu}$, which does not depend on amplitude.",
+      "right": "Making a guitar string vibrate with a bigger amplitude makes the sound louder, not higher or lower in pitch, so frequency does not depend on amplitude.",
+      "wrong": {
+        "B": "Frequency depends inversely on length $L$: shortening the string raises the frequency.",
+        "C": "Frequency depends on mass per unit length $\\mu$: thicker, heavier strings vibrate at lower frequencies.",
+        "D": "Frequency depends on tension $T$: tightening a string raises its frequency."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "The ultrasound pulse travels through the $10\\text{ cm}$ block and reflects back, taking $25\\ \\mu\\text{s}$ one way.",
+      "right": "Total round-trip distance is $2 \\times 0.10\\text{ m} = 0.20\\text{ m}$ in $50\\ \\mu\\text{s}$, which equals one-way distance $0.10\\text{ m}$ in half the time, $25\\ \\mu\\text{s}$. So $v = 0.10 / (25 \\times 10^{-6})$.",
+      "wrong": {
+        "A": "This divides the one-way thickness $0.10\\text{ m}$ by the round-trip time $50\\ \\mu\\text{s}$, forgetting the return journey.",
+        "C": "This doubles the time to $100\\ \\mu\\text{s}$ instead of halving it, making the speed $4$ times too small.",
+        "D": "This both doubles the distance to $0.20\\text{ m}$ and halves the time to $25\\ \\mu\\text{s}$, making the speed $2$ times too big."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Two copper wires of equal area in series share the same $I$, $n$ and $v$, but can have different lengths so different resistances $R$ and potential differences $I R$.",
+      "right": "Nothing forces the two wires to have the same length. Different lengths give different resistances $R = \\rho l / A$, so $V = I R$ can be different across each wire.",
+      "wrong": {
+        "A": "Both wires are made of copper, so they have the same free electron density $n$.",
+        "B": "Because the wires are connected in series, the exact same current $I$ must flow through both.",
+        "C": "From $v = I / (n q A)$, identical $I$, $n$, $q$ and cross-sectional area $A$ force drift velocity $v$ to be the same."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Current is rate of flow of charge ($I = \\Delta Q / \\Delta t$) and potential difference is energy transferred per unit charge ($V = W / Q$).",
+      "right": "Both definitions contain charge $Q$: current is charge per unit time, and potential difference is work done per unit charge.",
+      "wrong": {
+        "B": "Resistance is defined from $V / I$, not inside the definitions of current or potential difference.",
+        "C": "Time appears in the definition of current ($I = \\Delta Q / \\Delta t$), but not in potential difference ($V = W / Q$).",
+        "D": "Work done appears in the definition of potential difference ($V = W / Q$), but not in current ($I = \\Delta Q / \\Delta t$)."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Along a stationary wave, all vibrating points share the same frequency, but amplitude varies from zero at nodes to maximum at antinodes.",
+      "right": "Point Z sits at an antinode (maximum displacement), whereas point Y is partway between a node and an antinode and reaches a smaller maximum displacement. So Y and Z do not have the same amplitude.",
+      "wrong": {
+        "A": "Points X and Z lie in adjacent loops separated by a node, so they move in opposite directions and are in antiphase.",
+        "C": "Every non-node point on a stationary wave oscillates with the exact same frequency.",
+        "D": "Point Z is at the peak of the loop, which is an antinode with maximum amplitude."
+      },
+      "checked": "machine"
+    }
+  }
+}

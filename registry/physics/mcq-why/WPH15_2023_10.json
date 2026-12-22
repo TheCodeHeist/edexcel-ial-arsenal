@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2023_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Fusion needs fast-moving nuclei packed close together to overcome electrostatic repulsion.",
+      "right": "High temperature gives nuclei enough kinetic energy to overcome repulsion, and high density keeps them close enough to collide often.",
+      "wrong": {
+        "B": "High density helps, which is right. However, at low temperature nuclei move too slowly to overcome electrostatic repulsion.",
+        "C": "High temperature helps, which is right. However, at low density nuclei are too far apart, so collisions are far too rare to sustain fusion.",
+        "D": "Fusion cannot happen with both low density and low temperature: nuclei neither collide often enough nor have enough energy to overcome repulsion."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Trigonometric parallax uses the Earth–Sun distance as the baseline of a right-angled triangle.",
+      "right": "Astronomers measure the parallax angle as Earth orbits the Sun, and they need the Earth–Sun distance to convert that angle into a star distance.",
+      "wrong": {
+        "B": "Radiation intensity is used with standard candles to find distance, not with geometric parallax.",
+        "C": "The Sun's luminosity plays no part in the geometry of a nearby star's parallax shift.",
+        "D": "The Hubble constant applies to distant receding galaxies, not nearby stars measured by parallax."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Binding energy per nucleon rises sharply for light nuclei, peaks around iron-56, and then gradually falls for heavy nuclei.",
+      "right": "From hydrogen up to iron-56, adding nucleons binds the nucleus more tightly, so binding energy per nucleon increases to a peak. Beyond iron-56, proton repulsion grows and it decreases.",
+      "wrong": {
+        "A": "Binding energy per nucleon rises up to iron-56, but for heavier nuclei beyond iron it decreases rather than rising forever.",
+        "B": "For light elements up to iron-56, binding energy per nucleon increases rather than decreases.",
+        "C": "Light nuclei like hydrogen and helium have much lower binding energy per nucleon than mid-sized nuclei near iron-56."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Damping is a resistive drag force that always opposes the direction of motion (velocity) to remove energy.",
+      "right": "Whether the mass moves up or down, drag acts against the movement, so the damping force is always in the opposite direction to the velocity.",
+      "wrong": {
+        "A": "Acceleration always points towards equilibrium, whereas damping always opposes velocity. As the mass moves away from equilibrium, acceleration and damping point the same way.",
+        "C": "When the mass moves back towards equilibrium, acceleration points towards equilibrium while damping opposes motion, so they point in opposite directions.",
+        "D": "A force in the same direction as velocity would push the mass faster and add energy instead of damping the oscillation."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Motion does not change what wavelength a star emits; receding stretches the waves so they arrive with a longer wavelength (redshift).",
+      "right": "The atoms in the star still emit the same laboratory wavelengths. Because the star is moving away, successive wave crests are spread out, so the light arrives at Earth with a longer wavelength.",
+      "wrong": {
+        "A": "The star's motion does not alter the atomic transitions inside it, so it does not emit a different wavelength, and receding shifts arriving light to longer wavelengths.",
+        "B": "In the star's own frame, light is emitted at the normal laboratory wavelength; the shift happens because of relative motion between source and observer.",
+        "C": "A shorter arriving wavelength (blueshift) occurs when a star moves towards Earth, not away from it."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "As distance $r$ increases, $V = -GM/r$ becomes less negative (increases) and $F = GMm/r^2$ gets weaker (decreases).",
+      "right": "Because $V = -GM/r$ has a minus sign, increasing $r$ makes $V$ closer to zero, so gravitational potential increases. Meanwhile, $F = GMm/r^2$ drops as $1/r^2$, so gravitational force decreases.",
+      "wrong": {
+        "A": "Force decreases, which is right. However, $V = -GM/r$ is negative, so larger $r$ makes $V$ less negative and therefore larger.",
+        "C": "Both are backwards: moving further away increases (less negative) gravitational potential and weakens gravitational force.",
+        "D": "Gravitational potential increases, which is right. However, greater separation weakens gravity ($F \\propto 1/r^2$), so the force decreases."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "At height $R_E$ above the surface, distance from Earth's centre is $2 R_E$, and $g \\propto 1/r^2$.",
+      "right": "Doubling the distance from Earth's centre divides $g$ by $2^2 = 4$, giving $g = 9.81/4 \\approx 2.45\\text{ N kg}^{-1}$. Weight is $mg = 122 \\times 2.45 \\approx 300\\text{ N}$.",
+      "wrong": {
+        "A": "Orbiting satellites feel weightless only because they are in free fall, not because gravity is zero; gravity must act to keep the satellite in orbit.",
+        "C": "This divides the surface weight ($1200\\text{ N}$) by 2 instead of $2^2 = 4$. Because $g \\propto 1/r^2$, doubling $r$ quarters the weight.",
+        "D": "$1200\\text{ N}$ is the satellite's weight at Earth's surface ($r = R_E$). At height $R_E$, its distance from the centre is $2 R_E$, so its weight is a quarter of $1200\\text{ N}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Gamma rays have no mass or charge, so they rarely ionise atoms and pass deeply through matter.",
+      "right": "Because gamma radiation carries no charge, it interacts weakly with electrons in atoms, giving it low ionising power and high penetration.",
+      "wrong": {
+        "A": "Low ionising power is right, but weak interaction with matter lets gamma rays travel very far, so their penetration is high.",
+        "C": "This describes alpha radiation, which is heavy and $+2e$ charged (high ionising power, low penetration), not gamma.",
+        "D": "Radiation that ionises strongly loses energy quickly and stops soon; gamma has low ionising power, not high."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "On the H-R diagram, a star leaves the main sequence (P) to become a red giant (S) before ending as a white dwarf (Q).",
+      "right": "Stars in P are on the main sequence. When core hydrogen runs out, they expand and cool into red giants at top right (S), then shed outer layers to leave a white dwarf at bottom left (Q).",
+      "wrong": {
+        "A": "This puts white dwarf (Q) before red giant (S). A main sequence star becomes a red giant first and only later cools into a white dwarf.",
+        "C": "Stars do not slide down the main sequence from P to R; a star's mass fixes its position on the main sequence until it runs out of core hydrogen.",
+        "D": "Red giants (S) do not go back onto the main sequence (R); after shedding their outer layers, the core becomes a white dwarf (Q)."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "For a simple pendulum, $T = 2\\pi\\sqrt{l/g}$, so frequency $f = \\frac{1}{2\\pi}\\sqrt{g/l} \\propto 1/\\sqrt{l}$.",
+      "right": "Since $f \\propto 1/\\sqrt{l}$, doubling the length $l$ multiplies $\\sqrt{l}$ by $\\sqrt{2}$, so the frequency is multiplied by $1/\\sqrt{2}$.",
+      "wrong": {
+        "B": "This treats $f$ as proportional to $1/l$. Because $l$ is inside a square root, doubling $l$ divides $f$ by $\\sqrt{2}$, not 2.",
+        "C": "A longer pendulum swings slower, not faster, so frequency decreases (factor $1/\\sqrt{2}$) rather than increasing by $\\sqrt{2}$.",
+        "D": "Doubling the length slows the pendulum down rather than doubling its frequency, and $f$ varies with $1/\\sqrt{l}$ rather than $l$."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2022_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Potential difference is energy transferred per unit charge: $V = W / Q$.",
+      "right": "Work $W$ is in joules ($\\text{J}$) and charge $Q$ is in coulombs ($\\text{C}$). So $1\\text{ V} = 1\\text{ J C}^{-1}$.",
+      "wrong": {
+        "A": "$\\text{J s}^{-1}$ is energy per second, which is power (watts), not potential difference.",
+        "B": "$\\text{W s}^{-1}$ is power divided by time, which is rate of change of power.",
+        "D": "$\\text{W C}^{-1}$ is power divided by charge, not energy divided by charge."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "de Broglie wavelength is $\\lambda = h / (m v)$, so speed $v = h / (m \\lambda)$.",
+      "right": "Use electron mass $m = 9.11 \\times 10^{-31}\\text{ kg}$, $h = 6.63 \\times 10^{-34}\\text{ J s}$ and $\\lambda = 5.47 \\times 10^{-10}\\text{ m}$. Putting them into $v = h / (m \\lambda)$ puts $h$ on top and $m \\lambda$ on the bottom.",
+      "wrong": {
+        "B": "This puts the electron charge $1.60 \\times 10^{-19}$ in place of the electron mass $9.11 \\times 10^{-31}$.",
+        "C": "This is upside down: it gives $1 / v$ instead of $v$.",
+        "D": "This is both upside down and uses the electron charge instead of its mass."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "The e.m.f. of a cell equals the sum of all potential differences around the series loop.",
+      "right": "The three potential differences are $V_1$ across $R_1$, $I R_2$ across $R_2$ and $I r$ across the internal resistance. Adding them gives $\\varepsilon = V_1 + I R_2 + I r$.",
+      "wrong": {
+        "A": "This misses the potential difference $I R_2$ across the second resistor $R_2$.",
+        "B": "$I R_1$ equals $V_1$, so this also misses the potential difference $I R_2$ across $R_2$.",
+        "C": "This misses the potential difference $V_1$ across the first resistor $R_1$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "A negative temperature coefficient thermistor is a semiconductor: heating it frees more charge carriers.",
+      "right": "As temperature rises, many more conduction electrons are released. This effect is much bigger than the extra lattice vibrations, so resistance falls.",
+      "wrong": {
+        "A": "At higher temperatures, ions vibrate more, so collisions actually become more frequent, not less.",
+        "C": "Higher temperature means more thermal energy, so the ions vibrate more, not less.",
+        "D": "Ions do vibrate more, which slightly opposes current, but that would raise resistance, not lower it."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Light bends towards the normal when it slows down and away from the normal when it speeds up.",
+      "right": "From L to M the ray bends towards the normal, so $v_\\text{L} > v_\\text{M}$. From M to N it bends away, so $v_\\text{N} > v_\\text{M}$. The bend at M to N is smaller than at L to M, so $v_\\text{L} > v_\\text{N} > v_\\text{M}$.",
+      "wrong": {
+        "A": "The ray bends away from the normal going from M to N, so light speeds up and $v_\\text{N}$ must be greater than $v_\\text{M}$.",
+        "C": "The ray bends towards the normal going from L to M, so light slows down and $v_\\text{L}$ must be greater than $v_\\text{M}$.",
+        "D": "Going from L to M the ray slows down, so $v_\\text{L}$ is greater than $v_\\text{M}$. Going from M to N it speeds up, so $v_\\text{N}$ is greater than $v_\\text{M}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Total internal reflection can only happen when light travels from a slower medium into a faster medium.",
+      "right": "Light must bend away from the normal to reach the critical angle. From the refraction angles, $v_\\text{L} > v_\\text{N} > v_\\text{M}$, so light travelling from M to L goes from slower to faster.",
+      "wrong": {
+        "A": "Light travels faster in L than in M, so it bends towards the normal and cannot totally internally reflect.",
+        "B": "Light travels faster in L than in N, so going from L to N bends towards the normal, not away.",
+        "D": "Light travels faster in N than in M, so going from N to M bends towards the normal."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "On a stationary wave, all points between two adjacent nodes are in phase. Points in neighbouring loops are in antiphase.",
+      "right": "Point X is in the first loop and point Z is in the next loop across a node. Adjacent loops move in opposite directions, so X and Z are always in antiphase.",
+      "wrong": {
+        "A": "Points W and X lie in the same loop between two nodes, so they move together and are in phase.",
+        "B": "Points W and Y are in neighbouring loops separated by one node, so they are in antiphase, not in phase.",
+        "C": "Points X and Y are in neighbouring loops separated by one node, so they are in antiphase, not in phase."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "A diode conducts strongly in one direction once a threshold voltage is reached, and blocks current in reverse.",
+      "right": "The graph shows zero current for negative $V$ and small positive $V$, then a sharp rise in current. That is the characteristic shape of a diode.",
+      "wrong": {
+        "B": "A filament lamp conducts in both directions and its curve flattens off at high $V$ as resistance rises.",
+        "C": "An ohmic conductor gives a straight line passing through the origin in both positive and negative quadrants.",
+        "D": "A thermistor conducts in both directions and curves upwards smoothly as it warms up."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "One full wavelength $\\lambda$ corresponds to a phase difference of $2\\pi$ radians.",
+      "right": "Phase difference $\\phi = 2\\pi \\times (\\text{path difference} / \\lambda) = 2\\pi \\times (1 / 8) = \\pi / 4$ radians.",
+      "wrong": {
+        "A": "$\\pi / 2$ radians is a quarter of a cycle, which comes from a path difference of $\\lambda / 4$.",
+        "C": "$\\pi / 8$ radians comes from multiplying by $\\pi$ instead of $2\\pi$ for a full cycle.",
+        "D": "$\\pi / 16$ radians would match a path difference of $\\lambda / 32$, not $\\lambda / 8$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Brighter light lowers an LDR's resistance, which increases circuit current and total power $P = \\varepsilon I$.",
+      "right": "With constant cell e.m.f. $\\varepsilon$ and higher current $I$, total power $P = \\varepsilon I$ increases. Saying the total power decreases is false.",
+      "wrong": {
+        "A": "Lower total resistance with constant e.m.f. means the current $I = \\varepsilon / R_\\text{total}$ does increase.",
+        "B": "Since current rises and the fixed resistor has constant resistance, its potential difference $I R$ does increase.",
+        "D": "More light frees more charge carriers in the LDR, so its resistance really does decrease."
+      },
+      "checked": "machine"
+    }
+  }
+}

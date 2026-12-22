@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2021_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "A vector has size and direction. A scalar has size only.",
+      "right": "Work done is energy transferred, and energy has no direction. So work done is a scalar, not a vector.",
+      "wrong": {
+        "A": "Electric field strength is force per unit positive charge, so it has a direction and is a vector.",
+        "B": "Impulse equals force × time (or change in momentum), which has a direction and is a vector.",
+        "C": "Magnetic flux density has both a size and a direction (from north to south), so it is a vector."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Kinetic energy links to momentum and mass by $E_k = \\frac{p^2}{2m}$.",
+      "right": "In $E_k = \\frac{p^2}{2m}$, doubling $p$ multiplies $p^2$ by $4$, and halving $m$ divides the denominator by $2$ (multiplying by $2$). Overall, $E_k$ is $4 \\times 2 = 8$ times bigger, giving $8E_k$.",
+      "wrong": {
+        "A": "This divides by $8$ instead of multiplying by $8$, inverting the scaling factor.",
+        "B": "Halving the mass would give $\\frac{E_k}{2}$ only if speed stayed the same, ignoring that momentum doubled to $2p$ (so speed quadrupled).",
+        "C": "You get $2E_k$ if you multiply by $4$ for $2p$ and then halve instead of double for $\\frac{m}{2}$, forgetting that $m$ is in the denominator."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "In $^{A}_{Z}\\text{X}$, the bottom number $Z$ is the proton number, and the top number $A$ is protons + neutrons.",
+      "right": "The bottom number $118$ is the number of protons. The top number $294$ is the total nucleons, so neutrons $= 294 - 118 = 176$.",
+      "wrong": {
+        "B": "This gets $118$ protons right, but $294$ is the total nucleon number, not the number of neutrons. Subtract $118$ from $294$.",
+        "C": "This puts the neutron number ($176$) as protons and the nucleon number ($294$) as neutrons.",
+        "D": "This swaps the two numbers: $294$ is the nucleon number (protons + neutrons), not protons, and $118$ is protons, not neutrons."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "To convert mass in $\\text{kg}$ to $\\text{GeV}/c^2$, find energy $E = mc^2$ in joules, then divide by $1.6 \\times 10^{-19}$ (for $\\text{eV}$) and $10^9$ (for $\\text{GeV}$).",
+      "right": "Multiply $3.17 \\times 10^{-27}\\text{ kg}$ by $c^2 = (3.00 \\times 10^8)^2$ to get joules. Then divide by $1.6 \\times 10^{-19}$ to get $\\text{eV}$, and by $10^9$ to get $\\text{GeV}/c^2$.",
+      "wrong": {
+        "A": "This divides by $c$ instead of multiplying by $c^2$, and puts $10^9 \\times 1.6 \\times 10^{-19}$ on top instead of the bottom.",
+        "B": "This multiplies by $10^9 \\times 1.6 \\times 10^{-19}$ and divides by $c^2$, completely upside down from $E = mc^2$.",
+        "C": "This converts joules to $\\text{eV}/c^2$ by dividing by $1.6 \\times 10^{-19}$, but misses the $10^9$ factor needed for $\\text{GeV}/c^2$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "As an uncharged capacitor charges, stored charge $Q$ rises towards a maximum while current (and resistor p.d. $V_R = IR$) falls exponentially to zero.",
+      "right": "Charge starts at $0$ and builds up at a slowing rate as the capacitor fills. Current starts highest when the capacitor is uncharged and drops to $0$, so resistor p.d. $V_R = IR$ decreases exponentially.",
+      "wrong": {
+        "A": "Both curves decrease, which happens when a capacitor discharges, not when an uncharged capacitor charges.",
+        "B": "Charge does not fall while charging, and resistor p.d. falls rather than rises because current decreases as the capacitor fills up.",
+        "D": "Charge builds up correctly, but the rising curve on the right shows the p.d. across the capacitor, not the resistor."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Fleming's left-hand rule sets the curve direction, and $r = \\frac{mv}{BQ}$ means heavier particles curve in a wider circle (larger radius).",
+      "right": "Moving upwards in a field into the page, a positive positron has current upwards and curves left. A negative muon has current downwards and curves right. Since a muon is much heavier than a positron, its $r = \\frac{mv}{BQ}$ is larger, so it curves more gently, matching C.",
+      "wrong": {
+        "A": "Both particles curve the wrong way, and it also makes the heavier muon curve more tightly than the lighter positron.",
+        "B": "The relative radii are right (muon gentler, positron tighter), but both particles curve the wrong way: the positive positron should curve left and the negative muon right.",
+        "D": "The directions are right, but the heavier muon has a smaller radius than the lighter positron, breaking $r = \\frac{mv}{BQ}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Electric field from a point charge is $E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$, pointing away from positive charges.",
+      "right": "Both charges are positive, so at X the $2\\text{ }\\mu\\text{C}$ field points right and the $3\\text{ }\\mu\\text{C}$ field points left. Since they oppose each other, subtract: $\\frac{2 \\times 10^{-6}}{4\\pi\\varepsilon_0(0.4)^2} - \\frac{3 \\times 10^{-6}}{4\\pi\\varepsilon_0(0.8)^2}$.",
+      "wrong": {
+        "A": "This adds the two fields as if they pointed the same way, instead of subtracting two opposing fields.",
+        "C": "Two errors: it swaps the distances ($0.8\\text{ m}$ and $0.4\\text{ m}$) for the two charges, and adds the fields instead of subtracting.",
+        "D": "This subtracts correctly, but swaps the distances: $2\\text{ }\\mu\\text{C}$ is $0.4\\text{ m}$ from X, not $0.8\\text{ m}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Use $F = BIl$ for the size of the force and Newton's third law plus Fleming's left-hand rule for the current direction.",
+      "right": "The balance reading rises by $0.003\\text{ N}$, so the wire pushes the magnets down and the magnets push the wire up. With $B$ from North to South and force up, Fleming's left-hand rule gives current from X to Y, and $I = \\frac{F}{Bl} = \\frac{0.003}{0.07 \\times 0.05}$.",
+      "wrong": {
+        "B": "The current magnitude $\\frac{0.003}{0.07 \\times 0.05}$ is right, but current from Y to X pulls the wire down and lowers the balance reading.",
+        "C": "The direction X to Y is right, but the fraction is upside down: $I = \\frac{F}{Bl}$, not $\\frac{Bl}{F}$.",
+        "D": "Two errors: the fraction is upside down ($\\frac{Bl}{F}$ instead of $\\frac{F}{Bl}$), and current from Y to X would decrease the balance reading."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Electric field lines point from positive to negative, and electric potential is highest near the positive plate.",
+      "right": "Field lines point from the $+$ plate at the bottom to the $-$ plate at the top (arrows upwards). Potential rises towards the $+$ plate, so it goes from $1.5\\text{ V}$ near the top to $4.5\\text{ V}$ near the bottom, matching D.",
+      "wrong": {
+        "A": "Both are backwards: field arrows point from $-$ to $+$ instead of $+$ to $-$, and potential rises towards the $-$ plate instead of the $+$ plate.",
+        "B": "The equipotentials are right, but the field arrows point downwards from $-$ to $+$ instead of upwards from $+$ to $-$.",
+        "C": "The field arrows point upwards correctly, but the potentials are backwards: $4.5\\text{ V}$ should be closest to the $+$ plate, not the $-$ plate."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Capacitor discharge follows $I = I_0 e^{-t/(RC)}$, so $\\ln I = \\ln I_0 - \\frac{1}{RC}t$, giving a straight line with gradient $-\\frac{1}{RC}$.",
+      "right": "Comparing $\\ln I = -\\frac{1}{RC}t + \\ln I_0$ with $y = mx + c$, the gradient is $m = -\\frac{1}{RC}$. Rearranging for $C$ gives $C = \\frac{-1}{\\text{gradient} \\times R}$.",
+      "wrong": {
+        "A": "Since gradient $= -\\frac{1}{RC}$, multiplying by $-R$ gives $\\frac{1}{C}$, not $C$. Take the reciprocal.",
+        "C": "This puts $R$ in the numerator instead of the denominator alongside the gradient, giving $R^2 C$ instead of $C$.",
+        "D": "This puts $R$ in the denominator without taking the reciprocal of the gradient: units would be wrong."
+      },
+      "checked": "machine"
+    }
+  }
+}

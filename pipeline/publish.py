@@ -19,9 +19,36 @@ import sys
 import time
 from pathlib import Path
 
+def _find_data():
+    """Find the local edexcel-ial-arsenal-data repo, including from a git worktree."""
+    env = os.environ.get("ARSENAL_DATA")
+    if env:
+        return Path(env)
+    sibling = ROOT.parent / "edexcel-ial-arsenal-data"
+    if sibling.exists():
+        return sibling
+    git_file = ROOT / ".git"
+    if git_file.is_file():
+        line = git_file.read_text(encoding="utf-8").strip()
+        if line.startswith("gitdir:"):
+            gitdir = Path(line.split(":", 1)[1].strip())
+            if not gitdir.is_absolute():
+                gitdir = (ROOT / gitdir).resolve()
+            commondir = gitdir / "commondir"
+            if commondir.is_file():
+                rel = commondir.read_text(encoding="utf-8").strip()
+                common = (gitdir / rel).resolve()
+            else:
+                common = gitdir
+            cand = common.parent.parent / "edexcel-ial-arsenal-data"
+            if cand.exists():
+                return cand
+    return sibling
+
+
 ROOT = Path(__file__).resolve().parent.parent
 SEGMENTS = ROOT / "pipeline" / "cache" / "segments"
-DATA = Path(os.environ.get("ARSENAL_DATA", ROOT.parent / "edexcel-ial-arsenal-data"))
+DATA = _find_data()
 PAGES = "https://thecodeheist.github.io/edexcel-ial-arsenal-data"
 
 

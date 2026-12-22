@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2024_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Efficiency = useful power output ÷ total power input, where total input = useful output + wasted power.",
+      "right": "Useful power output is 180 kW and wasted power is 60 kW. Total power input is 180 + 60 = 240 kW. So efficiency = $\\frac{180}{240}$.",
+      "wrong": {
+        "B": "This puts the wasted power (60 kW) on top instead of the useful power (180 kW).",
+        "C": "This divides wasted power (60 kW) by useful power (180 kW) instead of useful power by total input power.",
+        "D": "Total input power is 180 + 60 = 240 kW, not 300 kW."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "The gradient of a velocity–time graph is acceleration.",
+      "right": "The curve rises more and more gently as time passes, so its gradient gets smaller. That means the acceleration is decreasing.",
+      "wrong": {
+        "A": "Constant acceleration gives a straight line with a constant gradient, not a flattening curve.",
+        "B": "Velocity is positive and increasing, so the object keeps moving further away. Its displacement is increasing, not constant.",
+        "D": "Velocity stays positive the whole time, so the object moves forwards and its displacement keeps increasing."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Stokes' law ($F = 6 \\pi \\eta r v$) only applies to small spheres moving slowly in laminar flow.",
+      "right": "Stokes' law needs a small object, a spherical shape, and laminar flow (no swirls or eddies).",
+      "wrong": {
+        "A": "Turbulent flow breaks Stokes' law, and the object cannot be any size or shape: it must be small and spherical.",
+        "B": "Spherical is right, but the object must also be small and the flow must be laminar, not turbulent.",
+        "D": "Small and laminar are right, but Stokes' law only works for a spherical object, not any shape."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Multiplying a scalar by a vector gives a vector. Multiplying two scalars gives a scalar.",
+      "right": "Mass is a scalar and velocity is a vector. Multiplying them gives momentum, which has both size and direction, so it is a vector.",
+      "wrong": {
+        "A": "Density × volume equals mass. Mass has no direction, so it is a scalar.",
+        "B": "Force × distance moved in the direction of the force is work done (energy), which is a scalar.",
+        "D": "Power × time equals energy transferred. Energy has no direction, so it is a scalar."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Stiffness $k = \\text{force} \\div \\text{extension}$. Extension = new length − original length.",
+      "right": "The spring starts at length $p$ and reaches length $q$ under force $R$. Its extension is $q - p$. So stiffness $k = \\frac{R}{q - p}$.",
+      "wrong": {
+        "A": "This is extension ÷ force, which is $\\frac{1}{k}$ instead of $k$.",
+        "B": "This is total length ÷ force. It uses total length $q$ instead of extension $q - p$, and flips the fraction upside down.",
+        "C": "This divides force by total length $q$. You must divide by the extension $q - p$, not the full length."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Work done stretching a spring = $\\frac{1}{2} \\times \\text{force} \\times \\text{extension}$.",
+      "right": "The force grows steadily from $0$ to $R$, and the extension is $q - p$. So work done = $\\frac{1}{2} R (q - p) = \\frac{(q - p) \\times R}{2}$.",
+      "wrong": {
+        "A": "This multiplies half the force by the original length $p$, instead of the extension $q - p$.",
+        "C": "This uses $q + p$ instead of the extension $q - p$. Extension is final length minus original length.",
+        "D": "This multiplies force $R$ by extension $q - p$, forgetting the $\\frac{1}{2}$ because the force starts at zero."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "The centre of gravity is the single point where the whole weight of an object may be considered to act.",
+      "right": "Gravity pulls on every part of an object, so weight is spread out. For calculations, we treat the total weight as acting at one point: the centre of gravity.",
+      "wrong": {
+        "A": "Mass is spread throughout the object, not located at a single point, and centre of gravity is about weight.",
+        "B": "Mass is not actually concentrated at one point, and the centre of gravity is defined in terms of weight rather than mass.",
+        "C": "Weight acts on every particle of the object, not at one single location. We only treat it as acting at that point."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Using $s = \\frac{1}{2} g t^2$, $g = \\frac{2s}{t^2}$. A measured time $t$ that is too small makes $g$ too big.",
+      "right": "If the ball bearing is already moving downwards when the timer starts, it falls the distance $s$ in less time than from rest. Dividing by a smaller $t^2$ gives a larger $g$.",
+      "wrong": {
+        "B": "Moving upwards at the start makes the ball take longer to reach the bottom. A larger time $t$ gives a smaller calculated $g$.",
+        "C": "Starting the stopwatch early makes the measured time too big. Dividing by a larger $t^2$ gives a smaller $g$.",
+        "D": "Stopping the stopwatch late makes the measured time too big. Dividing by a larger $t^2$ gives a smaller $g$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Breaking strain ($\\Delta L / L$) is fixed for a given material. So breaking extension $\\Delta L = \\text{breaking strain} \\times L$.",
+      "right": "Both wires are the same material, so they break at the same strain $\\Delta L / L$. A longer wire has a bigger original length $L$, so it stretches further before breaking.",
+      "wrong": {
+        "A": "A thicker wire needs more force to break, because breaking stress is fixed. But it still breaks at the same strain, so the breaking extension stays the same.",
+        "C": "A thinner wire breaks at a smaller force, not a larger extension. With the same length and material, it breaks at the same extension.",
+        "D": "A shorter wire breaks at the same strain, so its extension before breaking would be smaller, not larger."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Use Newton's second law: resultant force = engine force − drag force = $m a$.",
+      "right": "Resultant force is $m a = 1.2 \\times 10^7 \\times 0.03$. Since engine force − drag = $m a$, rearrange to get drag = $8.0 \\times 10^5 - (0.03 \\times 1.2 \\times 10^7)$.",
+      "wrong": {
+        "B": "This adds the resultant force to the engine force, which would make drag bigger than the engine force and slow the ship down.",
+        "C": "You cannot divide force by resultant force. Forces are added or subtracted, not divided.",
+        "D": "You cannot multiply the engine force by the resultant force. Subtract $m a$ from the engine force."
+      },
+      "checked": "machine"
+    }
+  }
+}

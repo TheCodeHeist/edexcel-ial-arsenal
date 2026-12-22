@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2024_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "A white dwarf is the hot, tightly packed core left behind after a red giant sheds its cool outer layers.",
+      "right": "The core collapses to a tiny volume, so density increases massively. Exposing the hot inner core raises the surface temperature, so both increase.",
+      "wrong": {
+        "A": "Both are backwards. A white dwarf is far denser and hotter at its surface than a red giant.",
+        "B": "Surface temperature increases, which is right. However, the stellar core shrinks to Earth size, so density increases rather than decreases.",
+        "C": "Density increases, which is right. However, the exposed core is much hotter than the red giant's cool outer shell, so surface temperature increases."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Trigonometric parallax measures how much a nearby star appears to shift against distant stars as Earth orbits the Sun.",
+      "right": "Using the radius of Earth's orbit as a baseline and the measured parallax angle gives the distance to nearby stars directly by trigonometry.",
+      "wrong": {
+        "A": "Doppler shift measures how fast a star moves towards or away from us, not its distance.",
+        "B": "An H-R diagram classifies stars by luminosity and surface temperature; it does not directly measure a nearby star's distance.",
+        "C": "Hubble's law applies to distant receding galaxies, not nearby stars whose motion is dominated by local orbits."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Maximum kinetic energy equals total energy: $E = \\frac{1}{2} m \\omega^2 A^2 = \\frac{1}{2} k A^2$, proportional to $A^2$.",
+      "right": "Since $v_{\\max} = \\omega A$ and $\\omega$ stays constant, doubling the amplitude $A$ doubles $v_{\\max}$. Because $E_k = \\frac{1}{2} m v_{\\max}^2$, the maximum kinetic energy becomes $2^2 = 4$ times larger, giving $4E$.",
+      "wrong": {
+        "B": "This assumes energy is proportional to amplitude $A$. Kinetic energy depends on $v_{\\max}^2 \\propto A^2$, so doubling $A$ multiplies $E$ by 4, not 2.",
+        "C": "Changing the amplitude changes the total mechanical energy of the oscillation, so the maximum kinetic energy cannot stay at $E$.",
+        "D": "A larger amplitude means faster motion at the centre and more energy, not half as much."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "In a steady forced oscillation, the oscillating object always matches the driving frequency.",
+      "right": "Once the motion settles, the vibration generator forces the mass to move back and forth at the generator's own frequency, regardless of the natural frequency.",
+      "wrong": {
+        "A": "Maximum amplitude happens only at resonance, when the generator frequency matches the natural frequency.",
+        "B": "A free oscillation moves at its natural frequency, whereas a steady forced oscillation is locked to the driver's frequency.",
+        "D": "Maximum energy transfer occurs only at resonance, not at every driving frequency."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Random means we cannot predict which nucleus will decay next or when it will decay; spontaneous means nothing external can change it.",
+      "right": "The random nature of decay means each nucleus has a fixed probability per second, so it is impossible to predict when any single decay will happen.",
+      "wrong": {
+        "A": "Saying decay is natural means it occurs without artificial help, which does not describe its random timing.",
+        "B": "Spontaneous means decay happens on its own without external triggers; random specifically means unpredictable.",
+        "C": "Not being able to influence decay defines spontaneous decay (independent of temperature or pressure), not random decay."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "As an orbiting body moves further out, gravity weakens ($F \\propto 1/r^2$) and kinetic energy converts into gravitational potential energy.",
+      "right": "Increasing distance $r$ reduces the gravitational force ($F = GMm/r^2$). As Pluto climbs away from the Sun, kinetic energy turns into gravitational potential energy, so its velocity decreases.",
+      "wrong": {
+        "B": "Force decreases, which is right. However, climbing away from the Sun transfers kinetic energy to potential energy, so Pluto slows down.",
+        "C": "Velocity decreases, which is right. However, greater distance from the Sun weakens the gravitational attraction, so force decreases.",
+        "D": "Both changes are backwards: moving further from the Sun weakens gravity and slows the planet down."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Low temperature means a red star, and very low luminosity compared with the Sun means a tiny surface area (a dwarf).",
+      "right": "At $2700\\text{ K}$, the star is cool and glows red. A luminosity of $0.001\\,L_{\\text{Sun}}$ is very faint, placing it in the bottom right of the H-R diagram as a red dwarf.",
+      "wrong": {
+        "A": "Blue giants are extremely hot and very luminous, sitting at the top left of the H-R diagram.",
+        "C": "Red giants are cool like $2700\\text{ K}$, but they have huge surface areas and luminosities much greater than $L_{\\text{Sun}}$.",
+        "D": "White dwarfs are faint like $0.001\\,L_{\\text{Sun}}$, but they are very hot (typically around $10\\,000\\text{ K}$ or more), not $2700\\text{ K}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "At constant temperature, $\\frac{1}{2} m \\langle c^2 \\rangle = \\frac{3}{2} k T$, so $v_{\\text{rms}} \\propto 1/\\sqrt{m}$.",
+      "right": "Equal temperature means $m_X \\langle c^2 \\rangle_X = m_Y \\langle c^2 \\rangle_Y$. With $m_X = 2 m_Y$, the mean square speed ratio is $1/2$, so the r.m.s. speed ratio is $\\sqrt{1/2} = 1/\\sqrt{2}$.",
+      "wrong": {
+        "B": "This forgets to take the square root. The ratio of mean square speeds is $1/2$, so the r.m.s. speed ratio is $1/\\sqrt{2}$.",
+        "C": "Equal temperature gives equal mean kinetic energy, not equal speeds; heavier molecules move more slowly.",
+        "D": "This is upside down: gas X has heavier molecules, so it must have a smaller r.m.s. speed than gas Y, giving $1/\\sqrt{2}$ rather than $\\sqrt{2}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Acceleration is the gradient of the velocity–time graph: $a = dv/dt$.",
+      "right": "At $t = 0$, the velocity graph slopes upward most steeply, so acceleration starts at a positive maximum. When velocity peaks, its gradient is zero, so $a = 0$. This matches graph C.",
+      "wrong": {
+        "A": "Graph A is identical to the velocity graph, which would mean acceleration is zero when velocity is changing fastest.",
+        "B": "Graph B starts at a negative extreme, whereas the velocity graph starts with a positive gradient so acceleration must start positive.",
+        "D": "Graph D starts at zero and goes negative; in SHM, acceleration is $90^\\circ$ out of phase with velocity, not $180^\\circ$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Velocity is the gradient of the displacement–time graph ($v = dx/dt$), and displacement is opposite in sign to acceleration.",
+      "right": "At $t = 0$, $v = 0$ so the displacement gradient is zero; just after $t = 0$, $v$ is positive so displacement must rise from a negative minimum, giving graph B.",
+      "wrong": {
+        "A": "Graph A is the velocity graph itself. Displacement is $90^\\circ$ out of phase with velocity, so it cannot also be zero at $t = 0$.",
+        "C": "Graph C starts at a positive maximum and slopes downward right after $t = 0$, which would require a negative velocity.",
+        "D": "Graph D starts at zero and goes negative, which has a negative gradient at $t = 0$ when $v$ is zero."
+      },
+      "checked": "machine"
+    }
+  }
+}

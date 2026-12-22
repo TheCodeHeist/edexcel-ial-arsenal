@@ -1,0 +1,116 @@
+{
+  "paper": "WPH15_2023_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "An open universe expands forever because its average density is too low for gravity to stop expansion.",
+      "right": "The fate of the universe depends on average density compared with critical density. When average density is less than the critical density, gravity is too weak to halt expansion, giving an open universe.",
+      "wrong": {
+        "A": "When average density equals the critical density, the universe is flat rather than open (expansion slows toward zero without recollapsing).",
+        "C": "It is average density, not total mass, that is compared with a critical value to decide the fate of the universe.",
+        "D": "Density rather than mass determines the fate of the universe, and exceeding the critical density would make the universe contract (closed), not open."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "For a receding star, $\\Delta\\lambda/\\lambda = v/c$, and wavelength increases (redshift).",
+      "right": "With $v/c = 0.025$, the shift is $\\Delta\\lambda = 0.025 \\times 410 = 10.25\\text{ nm}$. Moving away stretches the wavelength, so observed $\\lambda = 410 + 10.25 \\approx 420\\text{ nm}$.",
+      "wrong": {
+        "A": "This subtracts $10\\text{ nm}$ instead of adding it. Moving away causes redshift (longer wavelength), whereas moving towards Earth gives blueshift ($400\\text{ nm}$).",
+        "B": "$410\\text{ nm}$ is the emitted wavelength; motion away from Earth shifts the observed wavelength to a longer value.",
+        "D": "$430\\text{ nm}$ corresponds to a $20\\text{ nm}$ shift (about $5\\%$ of $c$), which is double the actual shift of $0.025 \\times 410 \\approx 10\\text{ nm}$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Star distance is inversely proportional to parallax angle: $d \\propto 1/\\theta$.",
+      "right": "Closer stars shift more across the sky. Since Star X has twice the parallax angle of Star Y, Star X is half as far away, so Star Y is twice as far from Earth as Star X.",
+      "wrong": {
+        "A": "This reverses the relationship: a larger parallax angle means a closer star, not a further one.",
+        "B": "Parallax distance varies as $1/\\theta$, not $\\theta^2$, and a larger angle means a closer star.",
+        "D": "Distance is inversely proportional to $\\theta$, not $1/\\theta^2$, so halving the angle doubles the distance rather than quadrupling it."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Gravitational potential energy is $E_p = -GMm/r$, so $\\Delta E_p = E_{p,\\text{final}} - E_{p,\\text{initial}}$.",
+      "right": "At the surface $E_{p,i} = -GMm/R$, and at height $h$ it is $E_{p,f} = -GMm/(R+h)$. Subtracting gives $\\Delta E_p = -\\frac{GMm}{R+h} - (-\\frac{GMm}{R}) = \\frac{GMm}{R} - \\frac{GMm}{R+h}$.",
+      "wrong": {
+        "A": "This misses the satellite mass $m$ (giving potential difference, not energy) and has the signs reversed, which would make $\\Delta E_p$ negative.",
+        "C": "This uses $1/r^2$ (field strength) instead of $1/r$ (potential), misses $m$, and reverses the signs.",
+        "D": "This uses $GMm/r^2$ (the formula for gravitational force) instead of $-GMm/r$ (gravitational potential energy)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Hubble's law links recession velocity $v$ and distance $d$: $v = H_0 d$.",
+      "right": "Since $H_0 = v / d$, you must measure the galaxy's distance from Earth and its recession velocity (from redshift).",
+      "wrong": {
+        "A": "Galaxy mass does not appear in Hubble's law ($v = H_0 d$); you need recession velocity instead.",
+        "C": "Neither luminosity nor mass directly gives $H_0$ without using $v = H_0 d$; luminosity is only one step towards finding distance.",
+        "D": "Luminosity alone does not give distance unless you also know the observed intensity (flux) to apply the inverse square law."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "A ductile material stretches permanently (plastically) by a large amount before snapping.",
+      "right": "Ductility is the ability to undergo large plastic deformation before fracture, which is how ductile steels absorb earthquake energy.",
+      "wrong": {
+        "A": "Returning to the original shape under tension describes elastic behaviour, not ductility.",
+        "C": "Having a high breaking stress means a material is strong, not necessarily ductile.",
+        "D": "A high Young modulus means a material is stiff (resists stretching), not ductile."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Background count depends on time, place, and detector efficiency, whereas nuclear decay is unaffected by temperature.",
+      "right": "Radioactive decay is spontaneous, so temperature does not change the decay rate of background sources or the number of counts recorded.",
+      "wrong": {
+        "A": "Count = count rate × time, so a longer count time records a larger background count.",
+        "B": "Natural radiation from rocks, building materials, and cosmic rays varies from place to place.",
+        "D": "Different detectors have different sensitive areas and efficiencies, which changes how many background particles they detect."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Surface gravitational field strength is $g = GM/r^2$, and doubling diameter doubles radius.",
+      "right": "Twice the diameter means twice the radius ($2r$). With $8M$ and $2r$, $g$ scales by $8 / 2^2 = 2$, so $g_{\\text{Mars}} = 2 \\times 1.6 = 3.2\\text{ N kg}^{-1}$.",
+      "wrong": {
+        "A": "This gets the scaling upside down, halving $1.6$ instead of doubling it.",
+        "B": "Only if $M$ scaled by 4 and $r$ doubled would $g$ stay at $1.6\\text{ N kg}^{-1}$; here $8 / 2^2 = 2$, so $g$ doubles.",
+        "D": "This forgets to square the radius factor ($8 / 2 = 4$, giving $4 \\times 1.6 = 6.4$), instead of dividing by $2^2 = 4$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "At equal $p$, $V$, and $T$, ideal gases have equal molecule count $N$ and mean kinetic energy, so heavier molecules give higher density.",
+      "right": "By $pV = NkT$, both cylinders hold the same number of molecules $N$. Because oxygen molecules are heavier than nitrogen molecules, the oxygen cylinder has more mass in the same volume and a higher density.",
+      "wrong": {
+        "A": "This is true: $N = pV/(kT)$, and $p$, $V$, and $T$ are all the same. The question asks for the false statement.",
+        "B": "This is true: average molecular kinetic energy ($\\frac{3}{2}kT$) depends only on temperature.",
+        "D": "This is true: internal energy of an ideal gas depends on $N$ and $T$ (or $pV$), which are identical for both cylinders."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Velocity is the gradient of the displacement–time graph: $v = dx/dt$.",
+      "right": "At $t = 0$, $v = 0$, so the displacement graph must start with zero gradient (at a peak or trough). Right after $t = 0$, $v$ is positive, so displacement must increase from a negative trough, which is graph B.",
+      "wrong": {
+        "A": "Graph A is identical to the velocity graph; displacement is $90^\\circ$ out of phase with velocity, so it cannot be zero at $t = 0$.",
+        "C": "Graph C has a steep negative gradient at $t = 0$, which would require a large negative velocity at $t = 0$ instead of $v = 0$.",
+        "D": "Graph D starts at a positive peak and slopes downward right after $t = 0$, meaning velocity would be negative instead of positive."
+      },
+      "checked": "machine"
+    }
+  }
+}

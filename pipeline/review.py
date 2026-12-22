@@ -30,6 +30,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mcq_why  # noqa: E402
 import reviews  # noqa: E402
 import repeat_audit  # noqa: E402
 from publish import DATA  # noqa: E402
@@ -37,12 +38,14 @@ from publish import DATA  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = Path(__file__).resolve().parent / "review.html"
 REPEATS_PAGE = Path(__file__).resolve().parent / "repeat_review.html"
+MCQ_WHY_PAGE = Path(__file__).resolve().parent / "mcq_why_review.html"
 
 # Every review page, in the tab bar at the top of each. A new kind of review: add its page here, and a count of what
 # waits for a person in waiting() below.
 REVIEWS = [
     {"path": "/", "title": "Questions", "page": PAGE},
     {"path": "/repeats", "title": "Repeats", "page": REPEATS_PAGE},
+    {"path": "/mcq-why", "title": "MCQ why", "page": MCQ_WHY_PAGE},
 ]
 
 NAV = """<nav class="reviews">%s<span class="waiting-note">numbers: waiting for you</span></nav>
@@ -70,7 +73,8 @@ NAV = """<nav class="reviews">%s<span class="waiting-note">numbers: waiting for 
 def waiting():
     """How many things each review page has waiting for a person."""
     return {"/": sum(p.get("you", 0) for p in summary()),
-            "/repeats": sum(u["concern"] for u in repeat_units())}
+            "/repeats": sum(u["concern"] for u in repeat_units()),
+            "/mcq-why": sum(p["flagged"] for p in mcq_why.review_summary())}
 
 
 def review_page(path):
@@ -254,6 +258,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, repeat_units())
         if m := re.fullmatch(rf"/api/repeats/({ID})", path):
             return self.send(200, repeat_unit(m[1]))
+        if path == "/api/mcq-why":
+            return self.send(200, mcq_why.review_summary())
+        if m := re.fullmatch(rf"/api/mcq-why/({ID})", path):
+            data = mcq_why.review_paper(m[1])
+            return self.send(200, data) if data else self.send(404, {"error": "no such mcq-why paper"})
         if path == "/api/papers":
             return self.send(200, summary())
         if m := re.fullmatch(rf"/api/paper/({ID})", path):
@@ -261,11 +270,19 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, with_reviews(paper)) if paper else self.send(404, {"error": "no such paper"})
         if path.startswith("/crops/"):
             return self.send_file(DATA, path[len("/crops/"):])
+        if path.startswith("/katex/"):
+            return self.send_file(ROOT / "node_modules" / "katex" / "dist", path[len("/katex/"):])
         if m := re.fullmatch(rf"/pdf/({ID}_(?:qp|ms)\.pdf)", path):
             return self.send_file(PDFS, m[1])
         self.send(404, {"error": "not found"})
 
     def do_POST(self):
+        if m := re.fullmatch(rf"/api/mcq-why/({ID})", unquote(self.path)):
+            try:
+                c = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+                return self.send(200, mcq_why.person(m[1], str(c["label"]), str(c["action"]), c))
+            except (ValueError, KeyError) as e:
+                return self.send(400, {"error": str(e)})
         if m := re.fullmatch(rf"/api/repeats/({ID})", unquote(self.path)):
             try:
                 c = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))

@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2020_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Electric field points away from positive charges. Add the two field vectors by resolving horizontally and vertically.",
+      "right": "At X, the field from Y points down and right, and the equal field from Z points down and left. Their horizontal parts cancel out, while both downward parts add together, so the resultant points straight down (B).",
+      "wrong": {
+        "A": "Arrow A points right, but the rightward part from Y and leftward part from Z are equal and cancel out.",
+        "C": "Arrow C points left, but the horizontal parts from the two equal charges cancel completely.",
+        "D": "Arrow D points upwards towards the charges. Positive charges push a test charge away, so the resultant points down, not up."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "In beta-minus decay, lepton number must be conserved: $0$ before means $0$ total after.",
+      "right": "Left side has lepton number $0$ ($\\text{n}$ is a baryon). Right side has $\\text{e}^-$ ($L = +1$) and $\\nu_e$ ($L = +1$), giving $+2$ instead of $0$. It should be an antineutrino $\\bar{\\nu}_e$ ($L = -1$).",
+      "wrong": {
+        "A": "Baryon number is conserved: $\\text{n}$ has $B = +1$ on the left, and $\\text{p}$ has $B = +1$ on the right.",
+        "B": "Charge is conserved: $0$ on the left, and $+1 + (-1) + 0 = 0$ on the right.",
+        "C": "Energy is conserved in real neutron decay (mass-energy of $\\text{p} + \\text{e}^- + \\bar{\\nu}_e$ is less than $\\text{n}$, with the rest as kinetic energy), so this equation does not break energy conservation."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "For capacitors in parallel, capacitances add ($C_{\\text{total}} = C_1 + C_2$), and each has the full potential difference $V$.",
+      "right": "Two $2C$ capacitors in parallel act as a single capacitor of $2C + 2C = 4C$. With the same p.d. $V$, total charge is $Q_{\\text{total}} = 4CV = 4Q$.",
+      "wrong": {
+        "A": "You get $\\frac{Q}{4}$ if you wrongly treat the parallel capacitors as dividing capacitance by $4$.",
+        "B": "Total charge is $Q$ only if two $2C$ capacitors were combined as $C$, which happens in series ($2C$ in series gives $C$), not in parallel.",
+        "C": "Each $2C$ capacitor stores $2Q$, so one of them holds $2Q$, but there are two in parallel, giving $4Q$ total."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "The seven SI base units include $\\text{kg}$, $\\text{m}$, $\\text{s}$, and $\\text{A}$ (ampere), but not $\\text{C}$ (coulomb), $\\text{V}$ (volt), or $\\text{J}$ (joule).",
+      "right": "From $C = \\frac{Q}{V} = \\frac{Q^2}{W}$, charge $Q = It$ has units $\\text{A s}$ and work $W = Fd$ has units $\\text{kg m}^2\\text{ s}^{-2}$. So $\\frac{\\text{A}^2\\text{ s}^2}{\\text{kg m}^2\\text{ s}^{-2}} = \\text{kg}^{-1}\\text{ m}^{-2}\\text{ A}^2\\text{ s}^4$.",
+      "wrong": {
+        "A": "$\\text{C V}^{-1}$ equals one farad, but coulomb ($\\text{C}$) and volt ($\\text{V}$) are derived units, not SI base units.",
+        "B": "$\\text{C}^2\\text{ J}^{-1}$ equals one farad, but coulomb ($\\text{C}$) and joule ($\\text{J}$) are derived units, not SI base units.",
+        "D": "Coulomb ($\\text{C}$) is not an SI base unit (use $\\text{A s}$ instead), and the powers of $\\text{s}$ and $\\text{C}$ here do not match $\\text{F}$ either."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Average force equals rate of change of momentum: $F = \\frac{\\Delta p}{t}$. Only the velocity component perpendicular to the wall reverses.",
+      "right": "Because $\\theta$ is measured from the wall, the perpendicular velocity component is $v\\sin\\theta$. Reversing from $+v\\sin\\theta$ to $-v\\sin\\theta$ changes momentum by $2mv\\sin\\theta$, so $F = \\frac{2mv\\sin\\theta}{t}$.",
+      "wrong": {
+        "A": "This misses both the $\\sin\\theta$ factor (because the hit is angled) and the factor of $2$ (because the molecule bounces back).",
+        "B": "This includes the factor of $2$ for bouncing back, but uses the full speed $v$ instead of the perpendicular part $v\\sin\\theta$.",
+        "C": "This finds the perpendicular momentum $mv\\sin\\theta$, which is half the change. Reversing direction doubles the change to $2mv\\sin\\theta$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "When the oil drop floats stationary, downward weight equals upward electric force: $mg = qE = \\frac{qV}{d}$.",
+      "right": "Balancing weight and electric force gives $mg = \\frac{qV}{d}$. Multiply both sides by $d$ and divide by $V$ to get $q = \\frac{mgd}{V}$.",
+      "wrong": {
+        "A": "This drops $g$, using mass $m$ instead of weight $mg$ in the force balance.",
+        "B": "Two errors: it drops $g$ (using $m$ instead of $mg$) and flips $V$ and $d$ (using $E = Vd$ instead of $\\frac{V}{d}$).",
+        "D": "This flips $V$ and $d$, as if electric field strength were $Vd$ instead of $E = \\frac{V}{d}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Magnetic force on a moving charge is perpendicular to both the magnetic field and the velocity, found by Fleming's left-hand rule.",
+      "right": "The field points right and the upward part of the proton's velocity (conventional current) points up. By Fleming's left-hand rule, your thumb points into the page.",
+      "wrong": {
+        "A": "The magnetic force is always at $90^\\circ$ to both the field and the velocity, so it must stick out of the page's plane, not lie in it.",
+        "B": "The force is perpendicular to the plane containing $B$ and $v$, so it points into the page, not within the page.",
+        "D": "Out of the page is the direction for a negative charge (like an electron), not a positively charged proton."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Coulomb's law gives $F = \\frac{k Q_1 Q_2}{r^2}$.",
+      "right": "Doubling both charges multiplies $Q_1 Q_2$ by $2 \\times 2 = 4$. Doubling the distance multiplies $r^2$ by $2^2 = 4$, which divides $F$ by $4$. The two factors of $4$ cancel, so the force stays $F$.",
+      "wrong": {
+        "A": "This comes from dividing by $4$ for the doubled distance $2d$ while forgetting that both charges also doubled (which multiplies by $4$).",
+        "B": "This multiplies by $2$ for only one doubled charge and divides by $4$ for $2d$, forgetting that the other charge doubled too.",
+        "D": "This forgets to square $2d$ in the denominator ($\\frac{4}{2} = 2$), instead of dividing by $2^2 = 4$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Angular velocity is $\\omega = \\frac{\\Delta\\theta}{\\Delta t}$, with $1\\text{ revolution} = 2\\pi\\text{ radians}$ and $1\\text{ minute} = 60\\text{ s}$.",
+      "right": "$33$ revolutions is $33 \\times 2\\pi$ radians. Since this happens in $60\\text{ s}$, divide by $60$ to get $\\left(\\frac{33}{60}\\right) \\times 2\\pi\\text{ radian s}^{-1}$.",
+      "wrong": {
+        "A": "This multiplies by $60$ instead of dividing by $60$, giving radians per hour instead of per second.",
+        "B": "This divides by $2\\pi$ instead of multiplying by $2\\pi$: $1$ revolution is $2\\pi$ radians, so multiply revolutions by $2\\pi$.",
+        "D": "This forgets to convert minutes to seconds by dividing by $60$, giving radians per minute."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "By Lenz's law, the induced current creates magnetic poles that oppose the magnet's motion both on the way in and on the way out.",
+      "right": "As the N pole enters at X, X becomes a north pole to repel it upward. As the S pole leaves at Y, Y becomes a north pole to attract the S pole upward and oppose it leaving.",
+      "wrong": {
+        "B": "X is north when the N pole enters, but if Y were south it would repel the leaving S pole downwards instead of opposing its motion.",
+        "C": "Y is north when the S pole leaves, but if X were south it would pull the entering N pole in faster, breaking Lenz's law.",
+        "D": "Both poles would pull the magnet through faster (attracting on entry, repelling on exit), which violates Lenz's law and energy conservation."
+      },
+      "checked": "machine"
+    }
+  }
+}

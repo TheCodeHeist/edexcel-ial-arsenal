@@ -1,0 +1,116 @@
+{
+  "paper": "WPH11_2025_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Archimedes' principle: the upthrust on a submerged object equals the weight of the fluid it displaces.",
+      "right": "The cube displaces a weight $W$ of liquid, so the upthrust acting on it is equal to $W$.",
+      "wrong": {
+        "A": "Upthrust already equals the displaced weight $W$, so multiplying by $V$ gives the wrong quantity and wrong units.",
+        "B": "$V$ is the volume in $\\text{m}^3$, not a force in newtons.",
+        "C": "$V \\times \\rho$ gives the mass of displaced liquid, not its weight ($V \\rho g = W$)."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "For an object in equilibrium, both the resultant force and the resultant moment are zero.",
+      "right": "The children have equal weights at equal distances on opposite sides, so their moments cancel. The upward support force balances the weights, making both resultant force and moment zero.",
+      "wrong": {
+        "B": "Equal weights at equal distances give equal clockwise and anticlockwise moments, so the resultant moment is zero.",
+        "C": "The support pushes upwards to balance the downward weights, so the resultant force is zero, not downwards.",
+        "D": "The beam is balanced and still, so both the resultant force and the resultant moment are zero."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Horizontal and vertical motions are independent. Time to fall depends only on vertical height and $g$ ($h = \\frac{1}{2}gt^2$).",
+      "right": "Both balls drop from the same table height with zero initial vertical velocity and the same acceleration $g$. Mass and horizontal speed do not change the fall time, so it is still $t$.",
+      "wrong": {
+        "A": "Doubling horizontal speed doubles how far sideways the ball lands, not the time it takes to fall.",
+        "C": "Moving horizontally at $2v$ does not make gravity pull the ball down twice as fast; vertical fall time stays $t$.",
+        "D": "Neither doubling the mass nor doubling the horizontal speed changes the vertical acceleration $g$, so fall time stays $t$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Forces in a Newton's third law pair always act on two different objects and are of the same type.",
+      "right": "Both the weight and the normal contact force act on the person. Because they act on the same object, they cannot be a Newton's third law pair.",
+      "wrong": {
+        "A": "Whether the chair is stationary or moving does not stop two forces from forming a third law pair.",
+        "B": "Forces in a Newton's third law pair always act in opposite directions, so this cannot rule them out.",
+        "D": "Forces in a Newton's third law pair always have the same magnitude, so this cannot rule them out."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "In equilibrium, the vector sum of all forces acting on the object is zero.",
+      "right": "Because $\\vec{W}$, $\\vec{T}_1$ and $\\vec{T}_2$ are vectors that already carry their directions, equilibrium gives $\\vec{W} + \\vec{T}_1 + \\vec{T}_2 = 0$.",
+      "wrong": {
+        "A": "$\\vec{W} = \\vec{T}_1 + \\vec{T}_2$ means $\\vec{W}$ points in the same direction as $\\vec{T}_1 + \\vec{T}_2$ (upwards), instead of cancelling it.",
+        "C": "Forces balance by adding vectors, not subtracting $\\vec{T}_2$ from $\\vec{T}_1$, and $\\vec{W}$ points opposite to their sum.",
+        "D": "Subtracting $\\vec{T}_2$ reverses one tension vector instead of adding all three force vectors to zero."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "On a displacement–time graph, constant non-zero acceleration gives a curved parabola ($s = ut + \\frac{1}{2}at^2$).",
+      "right": "Graph B is a smooth parabola, whose gradient (velocity) changes at a steady rate. That represents constant non-zero acceleration.",
+      "wrong": {
+        "A": "Graph A is a straight line with constant positive gradient, showing constant velocity and zero acceleration.",
+        "C": "Graph C is a straight line with constant negative gradient, showing constant velocity and zero acceleration.",
+        "D": "Graph D is made of two straight lines, meaning zero acceleration along both segments."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Subtract opposite vertical forces first, then use Pythagoras with the horizontal force.",
+      "right": "The net vertical force is $15\\,000 - 14\\,500\\text{ N}$ downwards, and the horizontal force is $200\\text{ N}$. By Pythagoras, the resultant is $\\sqrt{(15\\,000 - 14\\,500)^2 + 200^2}$.",
+      "wrong": {
+        "A": "This squares each vertical force separately before subtracting, and also forgets the square root at the end.",
+        "B": "You must find the net vertical force ($15\\,000 - 14\\,500$) before squaring, not do $15\\,000^2 - 14\\,500^2$.",
+        "C": "This forgets the square root at the end of Pythagoras, giving the resultant squared."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "At constant speed, forces along the ramp balance: friction up the ramp equals the weight component down the ramp ($W\\sin\\theta$).",
+      "right": "Resolving weight along the ramp gives $W\\sin\\theta$ downwards. Because the box moves at constant speed, resultant force is zero, so $F = W\\sin\\theta$.",
+      "wrong": {
+        "A": "$W\\cos\\theta$ is the component of weight perpendicular to the ramp (balanced by the normal reaction), not along the ramp.",
+        "B": "$W\\cos\\theta$ is perpendicular to the ramp, and friction matches the component along the ramp.",
+        "D": "If $F < W\\sin\\theta$, there would be a net downward force and the box would accelerate instead of moving at constant speed."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Work done = power × time ($W = Pt$) and work done = force × distance ($W = Fs$), so $F = \\frac{Pt}{s}$.",
+      "right": "Power is $50 \\times 10^3\\text{ W}$ for $2.3\\text{ s}$, so work done is $50 \\times 10^3 \\times 2.3\\text{ J}$. Dividing by distance $13\\text{ m}$ gives $F = \\frac{50 \\times 10^3 \\times 2.3}{13}$.",
+      "wrong": {
+        "B": "This swaps time and distance, multiplying power by $13\\text{ m}$ and dividing by $2.3\\text{ s}$.",
+        "C": "This is upside down: it divides distance by work done ($\\frac{s}{Pt}$) instead of work done by distance.",
+        "D": "This both puts the fraction upside down and swaps time and distance."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Conserve momentum, taking opposite directions as opposite signs.",
+      "right": "Taking the train's direction as positive, total momentum before is $3m(v) + m(-2v) = mv$. After sticking together, total mass is $4m$, so speed is $\\frac{mv}{4m} = \\frac{v}{4}$.",
+      "wrong": {
+        "B": "Adding masses and speeds carelessly gives the wrong fraction; momentum conservation gives $mv$ divided by $4m$, which is $\\frac{v}{4}$.",
+        "C": "$v$ comes from subtracting speeds ($2v - v$) without weighting each object by its mass.",
+        "D": "$\\frac{5v}{4}$ comes from adding $3mv + 2mv = 5mv$, forgetting that the truck moves in the opposite direction."
+      },
+      "checked": "machine"
+    }
+  }
+}

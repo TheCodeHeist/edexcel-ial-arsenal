@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2021_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "On a graph of $V$ against $I$, the ratio $V / I$ is resistance $R$.",
+      "right": "Notice $V$ is on the vertical axis and $I$ is on the horizontal axis. As current increases, the gradient and $V / I$ get larger, so resistance rises. That happens in a filament lamp as it heats up.",
+      "wrong": {
+        "A": "A diode conducts strongly in one direction only and shows almost zero current in reverse.",
+        "C": "An ohmic conductor has constant resistance, so its graph of $V$ against $I$ is a straight line through the origin.",
+        "D": "A thermistor gets warmer at higher current so its resistance falls, making a $V$–$I$ curve flatten out rather than steepen."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Diffraction grating equation: $n \\lambda = d \\sin \\theta$, where $\\tan \\theta = x / D$ using the screen distance $D$ and fringe spacing $x$.",
+      "right": "Only the grating-to-screen distance and the separation of maxima on the screen are needed to find $\\theta$, plus the slit spacing $d$. The distance from the laser to the grating does not affect $\\theta$.",
+      "wrong": {
+        "A": "The distance from the grating to the screen is needed with $\\tan \\theta = x / D$ to find the angle $\\theta$.",
+        "B": "The distance from the central maximum to the first order maximum gives $x$, needed to find $\\theta$.",
+        "D": "The distance between the slits is $d$ in $n \\lambda = d \\sin \\theta$, which is needed to calculate $\\lambda$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "In $I = n q v A$, $n$ is charge carrier density, $q$ is charge per carrier, $v$ is drift velocity and $A$ is cross-sectional area.",
+      "right": "$v$ is the average drift velocity of the free charge carriers moving along the conductor.",
+      "wrong": {
+        "A": "$n$ is the number of charge carriers per unit volume (in $\\text{m}^{-3}$), not the total number in the sample.",
+        "B": "$q$ is the charge on a single charge carrier (such as $1.60 \\times 10^{-19}\\text{ C}$), not the total charge.",
+        "D": "$A$ is the cross-sectional area perpendicular to the current, not the outside surface area."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "In a thermistor, higher temperature both frees more conduction electrons and increases lattice vibration amplitude.",
+      "right": "Warming gives electrons energy to escape into conduction, so the number of conduction electrons increases. It also gives the lattice ions more thermal energy, so their vibration amplitude increases.",
+      "wrong": {
+        "B": "More thermal energy releases more conduction electrons in a semiconductor, so their number increases rather than decreases.",
+        "C": "Heating increases the thermal energy of the lattice ions, so their vibration amplitude increases rather than staying the same.",
+        "D": "Heating both frees more conduction electrons and makes lattice ions vibrate with larger amplitude."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Resistance $R = V / I$, where $1\\text{ V} = 1\\text{ J C}^{-1}$ and $1\\text{ A} = 1\\text{ C s}^{-1}$.",
+      "right": "Substitute the units into $R = V / I$: $(\\text{J C}^{-1}) / (\\text{C s}^{-1}) = \\text{J C}^{-2}\\text{ s}$.",
+      "wrong": {
+        "B": "$\\text{J C}^{2}\\text{ s}^{-1}$ has the signs on the powers of $\\text{C}$ and $\\text{s}$ reversed compared with $\\text{J C}^{-2}\\text{ s}$.",
+        "C": "$\\text{J C}^{-1}\\text{ s}^{-1}$ is $V$ divided by time, not $V$ divided by $\\text{C s}^{-1}$.",
+        "D": "$\\text{J C s}$ has positive powers of both $\\text{C}$ and $\\text{s}$ instead of $\\text{C}^{-2}\\text{ s}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Wave speed on a string is $v = \\sqrt{T / \\mu}$, where $T = M g$ and $\\mu$ is mass per unit length of the whole string.",
+      "right": "The total length of the string is $L + L / 3 = 4L / 3$, so $\\mu = m / (4L / 3) = 3m / (4L)$. With $T = M g$, $v = \\sqrt{M g / \\mu} = \\sqrt{4 M g L / (3m)}$.",
+      "wrong": {
+        "B": "This uses $2L / 3$ for the total length of the string instead of $L + L / 3 = 4L / 3$.",
+        "C": "This ignores the hanging piece $L / 3$ and sets total string length to $L$.",
+        "D": "This uses only the vertical part $L / 3$ as the total length of the string."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Path difference determines interference: whole wavelengths give maximum heating, and half-odd wavelengths give no heating.",
+      "right": "Path 1 length is $22 + 8 = 30\\text{ cm}$. Path 2 length is $15 + 27 = 42\\text{ cm}$. The path difference is $42 - 30 = 12\\text{ cm}$. This is $\\lambda / 2$ when $\\lambda = 24\\text{ cm}$, giving destructive interference and no heating.",
+      "wrong": {
+        "A": "With $\\lambda = 24\\text{ cm}$, a $12\\text{ cm}$ path difference is half a wavelength, which causes destructive interference and no heating.",
+        "B": "With $\\lambda = 18\\text{ cm}$, $12\\text{ cm}$ is $2/3$ of a wavelength, not a whole number of wavelengths, so maximum heating cannot occur.",
+        "D": "For no heating, the path difference $12\\text{ cm}$ must equal $(n + 0.5)\\lambda$, which does not hold for $\\lambda = 18\\text{ cm}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "When the voltmeter reads $0\\text{ V}$, the potential divider ratio along the uniform wire matches the ratio of $R_1$ and $R_2$.",
+      "right": "Length AS is $y$ and length SB is $x - y$. Since resistance is proportional to length, $R_\\text{AS} / R_\\text{SB} = y / (x - y) = R_1 / R_2$.",
+      "wrong": {
+        "A": "This puts total wire length $x$ instead of the remaining section length $x - y$ in the denominator.",
+        "C": "This flips $y$ and $x$ and misses subtracting $y$ from $x$ for section SB.",
+        "D": "The ratio $x / y$ equals $(R_1 + R_2) / R_1$, not $R_1 / (R_1 + R_2)$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Diffraction produces semicircular wavefronts when the gap width is similar to or smaller than the wavelength.",
+      "right": "In diagram B, the gap is several times wider than the wavelength $\\lambda$. Waves pass through mostly straight with slight curving only at the edges, so the wavefronts are not semicircular.",
+      "wrong": {
+        "A": "In A the gap width is roughly equal to one wavelength, so diffraction is strong and the wavefronts are semicircular.",
+        "C": "In C the gap is narrower than the wavelength, so the waves spread out in full semicircles.",
+        "D": "In D the gap width matches the wavelength, giving semicircular diffracted wavefronts."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "On a longitudinal wave, consecutive compressions are separated by one full wavelength.",
+      "right": "One full cycle on the graph runs from V to Z. Since there is a compression at V, there is also a compression one full wavelength away at Z.",
+      "wrong": {
+        "A": "W is a quarter of a wavelength from V, where air particles have maximum displacement rather than a compression.",
+        "B": "X is half a wavelength from V, where there is a rarefaction rather than a compression.",
+        "C": "Y is three-quarters of a wavelength from V, which is a point of maximum displacement rather than a compression."
+      },
+      "checked": "machine"
+    }
+  }
+}

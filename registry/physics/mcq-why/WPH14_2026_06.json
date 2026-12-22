@@ -1,0 +1,116 @@
+{
+  "paper": "WPH14_2026_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Number of neutrons = nucleon number (top) − proton number (bottom).",
+      "right": "For $^{24}_{10}\\text{Ne}$, the nucleon number is 24 and the proton number is 10. That gives $24 - 10 = 14$ neutrons, which is the most.",
+      "wrong": {
+        "A": "$^{20}_{10}\\text{Ne}$ has $20 - 10 = 10$ neutrons.",
+        "C": "$^{24}_{12}\\text{Mg}$ has $24 - 12 = 12$ neutrons.",
+        "D": "$^{25}_{12}\\text{Mg}$ has $25 - 12 = 13$ neutrons, which is still one fewer than 14."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "A full circle is $2\\pi$ radians or $360^\\circ$, so multiply radians by $360 / (2\\pi)$ to get degrees.",
+      "right": "Since $2\\pi\\text{ rad} = 360^\\circ$, divide 2.3 by $2\\pi$ to find the fraction of a full circle, then multiply by $360^\\circ$: $\\frac{2.3 \\times 360}{2\\pi}$.",
+      "wrong": {
+        "B": "This mixes up $\\pi\\text{ rad} = 180^\\circ$ with $2\\pi\\text{ rad} = 360^\\circ$, giving half the true angle.",
+        "C": "This flips the conversion factor upside down and mixes $2\\pi$ with $180^\\circ$.",
+        "D": "Multiplying by $2\\pi / 360$ converts from degrees to radians, not from radians to degrees."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Power is energy transferred per second ($P = W / t$), so its units are energy units divided by seconds.",
+      "right": "Electronvolts (and GeV) measure energy, and s⁻¹ means per second. So GeV s⁻¹ is energy per unit time, which is a unit of power.",
+      "wrong": {
+        "A": "kg m s⁻¹ is mass × velocity, which is a unit of momentum, not power.",
+        "C": "N m is force × distance, which is a unit of work done (energy) or moment, not power.",
+        "D": "kW m⁻² is power per unit area, which is a unit of intensity, not power."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Linear momentum is conserved in all collisions (with no external force). Kinetic energy is conserved only in elastic collisions.",
+      "right": "Momentum is always conserved in an isolated collision, and an elastic collision means total kinetic energy is also conserved.",
+      "wrong": {
+        "B": "Momentum is conserved, but kinetic energy is only lost in inelastic collisions. An elastic collision conserves kinetic energy.",
+        "C": "Kinetic energy is conserved, but momentum cannot be lost in a collision with no external forces.",
+        "D": "Neither quantity is lost here: momentum is always conserved, and elastic means kinetic energy is conserved too."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "A meson is a hadron made of one quark and one antiquark.",
+      "right": "$d\\bar{u}$ has one down quark and one anti-up quark, so it is a quark–antiquark pair (a meson).",
+      "wrong": {
+        "A": "$ud\\bar{d}$ contains three quarks/antiquarks, not a quark–antiquark pair.",
+        "B": "$uuu$ is made of three quarks, which is a baryon, not a meson.",
+        "D": "$uu$ is a pair of two quarks, not a quark and an antiquark."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Electric field lines point in the direction of the force on a positive test charge: away from positive charges and towards negative charges.",
+      "right": "The arrows point out of Y and into X. Therefore Y is positive and X is negative.",
+      "wrong": {
+        "A": "If both were positive, the field lines would point away from both X and Y and repel between them.",
+        "B": "This swaps the signs: field lines point into X (so X is negative) and out of Y (so Y is positive).",
+        "D": "If both were negative, the field lines would point into both X and Y."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "In an RC charging circuit, the supply p.d. is shared: $V_\\text{supply} = V_C + V_R$. As $V_C$ rises exponentially, $V_R$ falls exponentially to zero.",
+      "right": "At the start, the capacitor is uncharged ($V_C = 0$), so all the supply p.d. is across the resistor. As charge builds up, current and $V_R$ decay exponentially towards zero.",
+      "wrong": {
+        "A": "This curve rises faster and faster with time, which does not happen in a charging RC circuit.",
+        "B": "This shows the potential difference across the capacitor as it charges, not across the resistor.",
+        "C": "A charging RC circuit changes exponentially, not in a straight line, and $V_R$ decreases rather than increases."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Impulse equals change in momentum: $F\\Delta t = \\Delta p = m(v - u)$.",
+      "right": "The mass is 80 kg and the speed drops from 9 m s⁻¹ to 0 m s⁻¹. The magnitude of the change in momentum, and therefore the magnitude of the impulse, is $80 \\times (9 - 0)$ N s.",
+      "wrong": {
+        "B": "Multiplying by $g = 9.81$ uses weight instead of mass. Impulse is mass × change in velocity.",
+        "C": "Multiplying change in momentum by 3 s is wrong because impulse already equals $F\\Delta t = \\Delta p$; time is not needed here.",
+        "D": "Dividing by 3 s gives the magnitude of the average braking force ($\\Delta p / \\Delta t$), not the impulse."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Circular radius in a magnetic field is $r = mv / (BQ)$. With the same $v$, $B$ and charge magnitude $e$, smaller mass gives a smaller radius.",
+      "right": "An electron and a proton both have charge magnitude $e$, while the neutron and neutral pion have zero charge and travel straight on without curving. Because the electron has a much smaller mass than the proton, it curves into the smallest radius.",
+      "wrong": {
+        "B": "A neutral pion has zero electric charge, so the magnetic field exerts no force on it and it is not deflected.",
+        "C": "A neutron has zero electric charge, so it feels no magnetic force and moves in a straight line.",
+        "D": "A proton has the same charge magnitude as an electron, but is about 1840 times more massive, so its radius is much larger."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Coulomb's law is an inverse-square law: $F \\propto 1 / r^2$.",
+      "right": "Increasing separation from $x$ to $2x$ multiplies distance by 2. Because $F \\propto 1 / r^2$, the force decreases by $2^2 = 4$, giving $F / 4$.",
+      "wrong": {
+        "A": "Moving the charges further apart weakens the electrostatic force, so it cannot stay equal to $F$.",
+        "B": "Doubling the separation decreases the force rather than doubling it.",
+        "C": "This divides by 2 instead of $2^2 = 4$, treating the force as $1 / r$ instead of $1 / r^2$."
+      },
+      "checked": "machine"
+    }
+  }
+}

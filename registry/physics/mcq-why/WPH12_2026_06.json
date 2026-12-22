@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2026_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Charge is $\\Delta Q = I \\Delta t$. In SI base units, current is in amperes ($\\text{A}$) and time is in seconds ($\\text{s}$).",
+      "right": "Since $\\Delta Q = I \\Delta t$, multiplying current in amperes by time in seconds gives the unit ampere second ($\\text{A s}$), which uses only SI base units.",
+      "wrong": {
+        "A": "The ampere is the SI base unit for electric current, not electric charge.",
+        "C": "The coulomb is the derived SI unit for charge, not an SI base unit. Written in base units, $1\\text{ C} = 1\\text{ A s}$.",
+        "D": "Coulomb per second is $\\text{C s}^{-1}$, which equals the ampere—the unit for current, not charge."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "In an NTC thermistor, heating frees more charge carriers ($n$ increases), so resistance $R$ decreases.",
+      "right": "An NTC (negative temperature coefficient) thermistor has resistance that falls as temperature rises. Raising the temperature releases more charge carriers in the semiconductor, so $n$ increases and $R$ decreases.",
+      "wrong": {
+        "A": "Resistance decreases as expected for an NTC thermistor, because more charge carriers are released. That means $n$ must increase, not decrease.",
+        "C": "Both entries are the wrong way round for an NTC thermistor: heating frees more charge carriers, so $n$ increases and $R$ decreases.",
+        "D": "As $n$ increases, more charge carriers are available to flow for the same p.d., so the resistance $R$ decreases rather than increases."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "At a compression in a sound wave, air molecules are crowded closer together, raising both density and pressure.",
+      "right": "Air molecules are pushed closer together at a compression than at a rarefaction. More molecules in the same volume means both the air density and the air pressure are higher.",
+      "wrong": {
+        "A": "Higher pressure at a compression goes with molecules packed closer together, which makes the density higher too, not lower.",
+        "B": "Higher density means more air molecules packed into a smaller space, which increases the pressure rather than lowering it.",
+        "D": "Lower pressure and lower density describe a rarefaction, where molecules are spread further apart, not a compression."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "A phase difference of $180°$ means one wave's crest meets the other's trough, causing destructive interference and minimum displacement.",
+      "right": "Waves $180°$ out of phase have opposite displacements at every moment. When they superpose, they cancel each other out (destructive interference), giving a minimum resultant displacement.",
+      "wrong": {
+        "B": "Maximum displacement from constructive interference happens when waves are in phase ($0°$ or $360°$ phase difference), not at $180°$.",
+        "C": "Minimum displacement is correct, but it is caused by destructive interference, not constructive interference.",
+        "D": "Destructive interference cancels the waves out, so the resultant displacement is a minimum, not a maximum."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Total internal reflection happens only when light travels into a lower refractive index medium at $i$ greater than the critical angle.",
+      "right": "Light goes from glass toward water, so glass must have a higher refractive index than water. Also, the angle of incidence $i$ must be greater than the critical angle.",
+      "wrong": {
+        "B": "If $i$ is less than the critical angle, light refracts out into the water instead of reflecting totally inside the glass.",
+        "C": "Light can only undergo total internal reflection when trying to enter an optically less dense medium. Glass must have a higher refractive index than water.",
+        "D": "Both conditions are backwards here: $i$ must exceed the critical angle, and glass must have a higher refractive index than water."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "An ultrasound pulse travels down to the bottom and back up, covering twice the thickness $d$: $2d = v t$.",
+      "right": "The total distance travelled by the pulse in $0.005\\text{ s}$ is $v \\times t = 4000 \\times 0.005\\text{ m}$. Because that is a round trip (there and back), divide by $2$ to get the ice thickness: $\\frac{4000 \\times 0.005}{2}$.",
+      "wrong": {
+        "A": "This gives the total round-trip distance travelled down and back up. Divide by $2$ to find the thickness of the ice.",
+        "B": "Multiplying by $2$ doubles the round-trip distance instead of halving it. You need to divide $4000 \\times 0.005$ by $2$.",
+        "C": "This computes $t / (2v)$ instead of $v t / 2$. Speed times time gives distance, not time divided by speed."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "In series, both wires carry the same current $I = nqvA$, so $v \\propto 1/A \\propto 1/d^2$.",
+      "right": "Both nichrome wires are in series, so $I$ and $n$ are the same. Since $A = \\pi d^2 / 4$ and $d_X = 2 d_Y$, wire X has $4$ times the area of wire Y. From $I = nqvA$, $v_X$ is $\\frac{1}{4}$ of $v_Y$, so $v_X / v_Y = \\frac{1}{4}$.",
+      "wrong": {
+        "B": "This assumes $v$ is proportional to $1/d$ instead of $1/d^2$. Cross-sectional area depends on $d^2$, so doubling $d$ cuts $v$ by $4$.",
+        "C": "For the same current, a wider wire lets charge carriers drift slower, not faster. Also, area goes as $d^2$, not $d$.",
+        "D": "This flips the ratio and finds $v_Y / v_X$ instead of $v_X / v_Y$. Wire X is wider, so electrons drift $4$ times slower in X than in Y."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "In series, the cell e.m.f. splits across the diode and resistor: $V_R = \\varepsilon - V_{\\text{diode}}$, then $R = V_R / I$.",
+      "right": "The cell provides $1.5\\text{ V}$ and the diode takes $0.7\\text{ V}$, leaving $V_R = 1.5 - 0.7\\text{ V}$ across the resistor. The current is the same everywhere in series, so $R = \\frac{1.5 - 0.7}{1.8 \\times 10^{-2}}$.",
+      "wrong": {
+        "A": "This uses the diode's p.d. ($0.7\\text{ V}$) instead of the resistor's p.d. ($1.5 - 0.7\\text{ V}$). That would calculate the diode's resistance.",
+        "B": "This uses the full cell e.m.f. ($1.5\\text{ V}$), forgetting to subtract the $0.7\\text{ V}$ across the diode.",
+        "D": "Two errors: this divides current by voltage ($I/V$ instead of $V/I$), and uses the diode's $0.7\\text{ V}$ instead of $1.5 - 0.7\\text{ V}$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "For a grating with $N$ lines per metre, slit spacing $d = 1/N$. Use $n\\lambda = d \\sin\\theta$ with $n = 1$.",
+      "right": "Here $d = \\frac{1}{4.0 \\times 10^5}\\text{ m}$ and $n = 1$. Rearranging $n\\lambda = d \\sin\\theta$ gives $\\sin\\theta = \\frac{\\lambda}{d} = \\lambda N = 6.0 \\times 10^{-7} \\times 4.0 \\times 10^5$, so $\\theta = \\sin^{-1}(6.0 \\times 10^{-7} \\times 4.0 \\times 10^5)$.",
+      "wrong": {
+        "A": "This puts $N = 4.0 \\times 10^5$ in place of $d$. Remember $d = 1/N$, so dividing by $d$ means multiplying by $N$.",
+        "B": "This computes $N / \\lambda$ instead of $\\lambda N$, and gives a value far larger than $1$, which has no inverse sine.",
+        "D": "This takes the reciprocal of $\\lambda N$, which equals $d / \\lambda$ instead of $\\lambda / d$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Measure angles from the normal ($90° - 55° = 35°$), and use $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$ with $n = c/v$.",
+      "right": "The angle to the glass surface is $55°$, so the angle of incidence to the normal is $90° - 55° = 35°$. The glass index is $n = \\frac{3.00 \\times 10^8}{2.00 \\times 10^8} = \\frac{3}{2}$. By Snell's law, $1 \\times \\sin 35° = \\frac{3}{2} \\sin r$, so $r = \\sin^{-1}(\\frac{2}{3}\\sin 35°)$.",
+      "wrong": {
+        "B": "This uses $55°$ as the angle of incidence. Angles in Snell's law must be measured from the normal ($90° - 55° = 35°$), not the surface.",
+        "C": "This puts $n = 3/2$ in the numerator instead of dividing by it. Light slows down entering glass, so the ray bends toward the normal and $r < 35°$.",
+        "D": "Two errors: it uses $55°$ from the surface instead of $35°$ from the normal, and multiplies by $3/2$ instead of $2/3$."
+      },
+      "checked": "machine"
+    }
+  }
+}

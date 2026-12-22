@@ -1,0 +1,116 @@
+{
+  "paper": "WPH12_2019_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Higher potential difference heats a component: resistance drops for a thermistor and above threshold for a diode, but rises for a filament lamp.",
+      "right": "A negative temperature coefficient thermistor releases more conduction electrons as it warms, lowering resistance. A diode's resistance drops sharply once conducting above its threshold voltage.",
+      "wrong": {
+        "A": "An ohmic conductor obeys $V = I R$ with constant resistance as potential difference increases.",
+        "B": "An ohmic conductor keeps constant resistance, and a filament lamp's resistance increases as its filament heats up.",
+        "D": "A filament lamp gets hotter as potential difference rises, so its resistance increases rather than decreases."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Power dissipated in internal resistance $r$ is $P = I V_\\text{lost}$, where lost volts $V_\\text{lost} = \\varepsilon - V$.",
+      "right": "Since $\\varepsilon = V + I r$, the potential difference across the internal resistance is $\\varepsilon - V$. Multiplying by current $I$ gives $P = I (\\varepsilon - V)$.",
+      "wrong": {
+        "B": "$I^2 R$ is the power dissipated in the external resistor $R$, not in the internal resistance $r$.",
+        "C": "$I \\varepsilon$ is the total power supplied by the cell to the whole circuit, including $R$.",
+        "D": "$V$ is the terminal p.d. across $R$, not across $r$, so $V^2 / r$ mixes quantities from different parts of the circuit."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Refractive index $n = c / v$, so $n_\\text{water} v_\\text{water} = n_\\text{glass} v_\\text{glass} = c$.",
+      "right": "Using $n_\\text{water} v_\\text{water} = n_\\text{glass} v_\\text{glass}$, we get $n_\\text{water} = (2.0 \\times 10^8 \\times 1.5) / (2.3 \\times 10^8)$.",
+      "wrong": {
+        "A": "This puts $v_\\text{water}$ on top and $v_\\text{glass}$ on the bottom, giving a refractive index greater than $1.5$ for a faster medium.",
+        "C": "This divides by $1.5$ instead of multiplying by it, giving a refractive index less than $1$.",
+        "D": "This is upside down: it calculates $1 / n_\\text{water}$ instead of $n_\\text{water}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Higher light intensity sends more photons per second, increasing photoelectron emission rate $N$, while single-photon energy $h f$ fixes $E_k$.",
+      "right": "More photons per second mean $N$ is directly proportional to intensity $I$ (a straight line through the origin). Each photon still has energy $h f$, so maximum kinetic energy $E_k$ stays constant.",
+      "wrong": {
+        "A": "This swaps the two effects: $N$ does not stay constant when intensity rises, and $E_k$ does not increase with intensity.",
+        "C": "Higher intensity increases $N$, which is right, but it does not increase $E_k$ because photon energy depends only on frequency.",
+        "D": "Intensity means more photons per second, so $N$ must rise linearly with $I$ instead of staying flat."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "From $I = n q v A$, $v = I / (n q A)$ with $A = \\pi (d / 2)^2 \\propto d^2$.",
+      "right": "In series, current $I$ is the same in both wires. Doubling diameter $d$ makes area $A$ $4$ times larger, and doubling $n$ makes $n A$ $8$ times larger, so drift velocity drops by $8$ to $v / 8$.",
+      "wrong": {
+        "B": "This comes from doubling $A$ instead of quadrupling it when diameter doubles, giving $2 \\times 2 = 4$, or ignoring the $2n$ factor.",
+        "C": "Increasing both $n$ and $A$ allows the same current with slower charge carriers, so drift velocity cannot stay equal to $v$.",
+        "D": "Making $n$ and $A$ larger reduces the required drift velocity; multiplying by $4$ moves it in the wrong direction."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Sound waves are longitudinal waves, and only transverse waves can be polarised.",
+      "right": "Because sound particles oscillate parallel to the direction of travel, there is no transverse oscillation plane to filter, so sound cannot be polarised.",
+      "wrong": {
+        "A": "Sound waves diffract noticeably through doorways and around corners because their wavelengths are comparable to everyday gaps.",
+        "C": "Sound waves refract when their speed changes, for example between warm and cool layers of air.",
+        "D": "Sound waves superpose to create loud and quiet regions (interference) when two speakers emit the same note."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Efficiency is useful power output divided by total input power, where incident power is intensity $\\times$ area.",
+      "right": "Total solar power hitting the panel is $1050 \\times 1.54\\text{ W}$, and useful output is $250\\text{ W}$. So efficiency $= 250 / (1050 \\times 1.54)$.",
+      "wrong": {
+        "A": "This multiplies output power $250\\text{ W}$ by area $1.54\\text{ m}^2$ instead of multiplying intensity $1050$ by area.",
+        "B": "This puts intensity on top and $(250 \\times 1.54)$ on the bottom, inverting the ratio and pairing area with the wrong power.",
+        "C": "This is upside down: it gives input power divided by output power, which would be greater than $1$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "For an ohmic conductor, resistance $R$ is constant, so power $P = V^2 / R \\propto V^2$.",
+      "right": "With constant $R$, $P = V^2 / R$ is a parabola starting at $(0, 0)$ and curving upwards more steeply as $V$ increases.",
+      "wrong": {
+        "A": "A horizontal line means power stays constant as $V$ changes, which contradicts $P = V^2 / R$.",
+        "B": "A straight line through the origin would mean $P \\propto V$, ignoring that current $I$ also rises with $V$.",
+        "C": "This curve flattens out as $V$ grows, which happens for $P \\propto \\sqrt{V}$, not $P \\propto V^2$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Each full wavelength $\\lambda$ shifts phase by $2\\pi$ radians, and phase differences differing by $2\\pi$ are equivalent.",
+      "right": "A path difference of $7\\lambda / 4$ gives a phase difference of $(7 / 4) \\times 2\\pi = 3.5\\pi$ radians. Subtracting one full $2\\pi$ cycle leaves $1.5\\pi$ radians.",
+      "wrong": {
+        "A": "$3\\lambda / 2$ gives a phase difference of $3\\pi$ radians, which is equivalent to $\\pi$ radians (antiphase), not $1.5\\pi$.",
+        "C": "$3\\lambda$ is a whole number of wavelengths, giving $6\\pi$ radians (in phase, $0$ radians).",
+        "D": "$7\\lambda / 2$ gives $7\\pi$ radians, which is equivalent to $\\pi$ radians (antiphase), not $1.5\\pi$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "From $n \\lambda = d \\sin \\theta$ and fringe spacing $x = D \\tan \\theta$, larger $\\theta$ or larger $D$ spreads maxima further apart.",
+      "right": "Decreasing the slit spacing $d$ (distance between grating lines) makes $\\sin \\theta = n \\lambda / d$ larger, so adjacent maxima appear at wider angles and further apart.",
+      "wrong": {
+        "A": "Bringing the screen closer reduces $D$, so the beams have less room to diverge and maxima move closer together.",
+        "C": "Laser intensity changes brightness only; it does not change wavelength or slit spacing, so spacing stays the same.",
+        "D": "A smaller wavelength $\\lambda$ reduces $\\sin \\theta = n \\lambda / d$, bringing maxima closer together."
+      },
+      "checked": "machine"
+    }
+  }
+}
