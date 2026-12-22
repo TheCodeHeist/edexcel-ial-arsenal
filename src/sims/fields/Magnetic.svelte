@@ -32,6 +32,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Magnetic Fields & Motor Effect: interactive 2D bar-magnet field sandbox + 3D F = BIL sin θ, straight wire & solenoid (WPH14). */
   import View3D from './View3D.svelte';
   import MagSandbox from './MagSandbox.svelte';
@@ -176,11 +177,11 @@
     </div>
 
     {#if prefs.mode === 'sandbox'}
-      <div class="picker" role="group" aria-label="Choose magnet arrangement">
+      <Carousel newDesignPhoneLab noun="magnet arrangements" listClass="picker" role="group" aria-label="Choose magnet arrangement">
         {#each MAG_PRESETS as p (p.id)}
-          <button type="button" class="chip" class:on={prefs.preset === p.id} onclick={() => selectPreset(p.id)}>{p.name}</button>
+          <button type="button" class="chip" class:on={prefs.preset === p.id} aria-pressed={prefs.preset === p.id} onclick={() => selectPreset(p.id)}>{p.name}</button>
         {/each}
-      </div>
+      </Carousel>
 
       <div class="spacebox">
         <MagSandbox
@@ -226,11 +227,11 @@
         <button type="button" class="chip" class:on={prefs.showProbe} onclick={() => (prefs.showProbe = !prefs.showProbe)}>Test compass</button>
       </div>
     {:else if prefs.mode === 'motor'}
-      <div class="picker" role="group" aria-label="Motor effect view">
-        <button type="button" class="chip" class:on={motorSub === 'catapult'} onclick={() => (prefs.motorSub = 'catapult')}>Catapult field</button>
-        <button type="button" class="chip" class:on={motorSub === 'dcmotor'} onclick={() => (prefs.motorSub = 'dcmotor')}>DC motor &amp; commutator</button>
-        <button type="button" class="chip" class:on={motorSub === '3d'} onclick={() => (prefs.motorSub = '3d')}>3D F = BIL sin θ</button>
-      </div>
+      <Carousel newDesignPhoneLab noun="motor views" listClass="picker" role="group" aria-label="Motor effect view">
+        <button type="button" class="chip" class:on={motorSub === 'catapult'} aria-pressed={motorSub === 'catapult'} onclick={() => (prefs.motorSub = 'catapult')}>Catapult field</button>
+        <button type="button" class="chip" class:on={motorSub === 'dcmotor'} aria-pressed={motorSub === 'dcmotor'} onclick={() => (prefs.motorSub = 'dcmotor')}>DC motor &amp; commutator</button>
+        <button type="button" class="chip" class:on={motorSub === '3d'} aria-pressed={motorSub === '3d'} onclick={() => (prefs.motorSub = '3d')}>3D F = BIL sin θ</button>
+      </Carousel>
 
       <div class="spacebox">
         {#if motorSub !== '3d'}

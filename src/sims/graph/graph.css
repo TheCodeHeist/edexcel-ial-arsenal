@@ -187,3 +187,6 @@
 :root[data-surface="phone"] .gl-ufilter::-webkit-scrollbar{display:none}
 :root[data-surface="phone"] .gl-ufilter>*{flex:none}
 :root[data-surface="phone"] .gl-preset{padding:11px 12px}
+
+/* Match the existing full-width phone toolbar after adding the Carousel track. */
+:root[data-surface="phone"][data-lab-ui="flat"] .gl-two .stage-head>.car-track[data-carousel-lab]{width:100%}

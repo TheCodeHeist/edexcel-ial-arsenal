@@ -14,6 +14,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Electric Fields: interactive 2D drag-and-drop charge sandbox + 3D radial/dipole/like-charge & uniform parallel plates (WPH14). */
   import View3D from './View3D.svelte';
   import ElectricSandbox from './ElectricSandbox.svelte';
@@ -156,11 +157,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose charge arrangement">
+    <Carousel newDesignPhoneLab noun="charge arrangements" listClass="picker" role="group" aria-label="Choose charge arrangement">
       {#each ELECTRIC_PRESETS as p (p.id)}
-        <button type="button" class="chip" class:on={!custom && prefs.preset === p.id} onclick={() => { custom = null; prefs.preset = p.id; syncedKey = ''; }}>{p.name}</button>
+        <button type="button" class="chip" class:on={!custom && prefs.preset === p.id} aria-pressed={!custom && prefs.preset === p.id} onclick={() => { custom = null; prefs.preset = p.id; syncedKey = ''; }}>{p.name}</button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="spacebox">
       {#if activeMode === 'radial' && view2d}

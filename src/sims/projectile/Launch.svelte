@@ -9,6 +9,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Launch: set the speed, angle, height, gravity and air resistance, fire, and compare shots. The ball leaves its
      strobe images, shadows on both axes and velocity components; the graph below plots any component against time
      for every shot, with a cursor at the moment shown. */
@@ -232,11 +233,11 @@
 
     <section class="panel" aria-label="Examples">
       <div class="ph"><h2>Try these</h2></div>
-      <div class="exlist">
+      <Carousel newDesignPhoneLab noun="launch examples" listClass="exlist" role="group" aria-label="Launch examples">
         {#each EXAMPLES as ex (ex.id)}
           <button class="exbtn" type="button" onclick={() => example(ex.id)}><b>{ex.name}</b><small>{ex.note}</small></button>
         {/each}
-      </div>
+      </Carousel>
     </section>
   </aside>
 

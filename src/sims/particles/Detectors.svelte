@@ -14,6 +14,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Detectors: a cloud chamber (any mix of real sources), a bubble chamber (classic events, and a collision lab where
      any particle can be fired at a proton, a deuteron or a second beam) and, beyond the spec, a collider detector.
      Every track is computed from r = p/BQ and the energy the particle loses by ionising the medium (detect.ts), so
@@ -197,11 +198,11 @@
         </div>
       {/if}
     </div>
-    <div class="picker" role="group" aria-label="Detector">
+    <Carousel newDesignPhoneLab noun="detectors" listClass="picker" role="group" aria-label="Detector">
       <button type="button" class="fchip" aria-pressed={prefs.det === 'cloud'} onclick={() => choose('cloud')}>Cloud chamber</button>
       <button type="button" class="fchip" aria-pressed={prefs.det === 'bubble'} onclick={() => choose('bubble')}>Bubble chamber</button>
       <button type="button" class="fchip" aria-pressed={prefs.det === 'collider'} onclick={() => choose('collider')}>Collider detector <span class="beyond">beyond the spec</span></button>
-    </div>
+    </Carousel>
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div class="spacebox" onpointerdown={pdown} onpointerup={pup}>
       {#if seen}
