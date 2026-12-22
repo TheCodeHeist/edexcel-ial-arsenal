@@ -106,7 +106,8 @@ import Checkbox from '../ui/checkbox/Checkbox.astro';
       <Button data-edit>Change something</Button>
       <Button data-copy>Copy it</Button>
       <Button variant="primary" data-send hidden>Send</Button>
-      <Button variant="primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</Button>
+      {/* It must be a link (hence href): the script sets the GitHub address on it, which a <button> would ignore. */}
+      <Button variant="primary" href="" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</Button>
       <Button variant="primary" data-done hidden>Done</Button>
     </div>
   </section>
