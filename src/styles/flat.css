@@ -634,34 +634,8 @@
 :root[data-surface="tablet"] .flat .q-jump{top:58px}
 .flat .q-jump-pill{border-color:var(--hair);background:var(--card)}
 .flat .q-jump-pill:hover{border-color:color-mix(in srgb,var(--hue) 55%,var(--hair));color:var(--ink)}
-.flat .qcard{border-radius:var(--r-lg);scroll-margin-top:122px}
-/* in a narrow canvas (both side windows open) the question's buttons wrap under its title instead of squeezing it */
-.flat .qhead{flex-wrap:wrap;row-gap:8px}
-.flat .qhead h3,.flat .qhead .btn{white-space:nowrap}
-/* the question-size buttons (cropSize.ts): the crops grow from print size (--w, set on each) by --crop-z, never past
-   the card. Phones don't get them: a question there already fills the screen, and a tap enlarges it. */
-.flat .pq-sized img.crop[style*="--w"]{width:calc(var(--w) * var(--crop-z,1))}
-.flat .pq-size{display:inline-flex;align-items:center;margin-left:auto;padding:2px;border:1px solid var(--hair);border-radius:999px;background:var(--card)}
-.flat .pq-size button{display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border:0;border-radius:999px;background:none;
-  color:var(--ink);font:600 15px/1 var(--f-body);cursor:pointer;transition:background-color .15s}
-.flat .pq-size .pq-size-v{min-width:48px;font:600 12px/1 var(--f-mono);color:var(--muted)}
-.flat .pq-size button:hover:not(:disabled){background:var(--wash)}
-.flat .pq-size button:disabled{opacity:.4;cursor:default}
-.flat .pq-size .pq-size-v:disabled{opacity:1}
-.flat .pq-size button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-:root[data-surface="phone"] .flat .pq-size{display:none}
-:root[data-surface="phone"] .flat .pq-sized img.crop[style*="--w"]{width:auto}
-/* the mark scheme opens from a button, not a line of blue text */
-.flat .ms:not(.article)>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 12px;border:1px solid var(--hair);border-radius:999px;
-  background:var(--card);color:var(--ink);font-size:13.5px;transition:border-color .2s,background-color .2s}
-.flat .ms:not(.article)>summary:hover{border-color:var(--hair-2);background:var(--card-hover)}
-.flat .ms:not(.article)>summary::before{content:"";width:7px;height:7px;margin:0 2px 0 1px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(-45deg)}
-.flat .ms[open]:not(.article)>summary::before{transform:translateY(-2px) rotate(45deg)}
-.flat .ms[open]:not(.article)>summary{margin-bottom:6px}
 .flat .seen-more>summary{display:none}
 :root[data-surface="phone"] .flat .seen-more>summary{display:block;width:max-content;padding:8px 0 4px;font-weight:600;color:var(--accent);cursor:pointer}
-:root[data-surface="tablet"] .flat .qcard{scroll-margin-top:122px}
-@supports (corner-shape: squircle){ .flat .qcard{corner-shape:squircle} }
 .flat .paper-note{border-radius:var(--r-md)}
 
 /* the enlarged question (src/lib/ui/cropZoom.ts) */
@@ -701,8 +675,6 @@
   font:600 12px/1 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .flat .mk-ex-foot b{font-size:15px;color:var(--ink)}
 .flat .mk-ex-foot .btn{min-height:28px;padding:3px 9px;font-size:11.5px}
-.flat .mk-inline-ms{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
-.flat .mk-inline-ms h4{margin:0 0 10px;font:600 11.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .flat .mock-jump{position:static;margin-bottom:14px}
 .flat .bk-unit-track{margin:0}
 @media (max-width:740px){ .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
@@ -981,9 +953,6 @@
 :root[data-surface="phone"] .flat .pq-acts .px-col{max-height:inherit}
 :root[data-surface="phone"] .flat .px-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 :root[data-surface="phone"] .flat .px-all{flex:none}
-/* a printed question is shown at about half size on a phone: a tap enlarges it (src/lib/ui/cropZoom.ts) */
-:root[data-surface="phone"] .flat .qcard img.crop[width]{cursor:zoom-in}
-:root[data-surface="phone"] .flat .qcard:has(img.crop[width]) .qhead::after{content:"Tap the question to enlarge it";flex-basis:100%;font-size:12px;color:var(--muted)}
 :root[data-surface="phone"] .flat .pq-acts .btn{justify-content:center;width:100%}
 :root[data-surface="phone"] .flat .pq-acts>a.btn{min-height:36px;font-size:12.5px}
 :root[data-surface="phone"] .flat .pq-acts .own-ai{grid-column:1/-1}

@@ -22,6 +22,7 @@
   import { store } from '../../lib/util';
   import { Badge } from '../ui/badge';
   import { cardClass } from '../ui/card';
+  import * as QuestionCard from '../blocks/question-card';
   import * as InputGroup from '../ui/input-group';
 
   interface Point { id: string; short: string; text: string; n: number }
@@ -327,7 +328,6 @@
   const writable = (q: MockQuestion, j: number) => [
     ...(q.parts[j].intro?.length && !sameIntro(q.parts[j].intro, q.parts[j - 1]?.intro) ? q.parts[j].intro! : []), ...q.parts[j].qp,
   ].map((c) => ({ src: url(c), w: c.w, h: c.h }));
-  const size = (c: MockCrop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
   const sameIntro = (a?: MockCrop[], b?: MockCrop[]) => JSON.stringify(a ?? []) === JSON.stringify(b ?? []);
 
   function toggle(id: string) {
@@ -688,10 +688,8 @@
   <div class="pq-one ready">
     <ol class="questions mock-qs">
       {#each questions as q, i (q.paper + q.number)}
-        <li class={cardClass({ class: 'qcard' })} class:on={i === cur} id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
-          <div class="qhead">
-            <h3>Question {i + 1}</h3>
-            <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
+        <QuestionCard.Root on={i === cur} id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
+          <QuestionCard.Head title={`Question ${i + 1}`} marks={q.marks} sizer>
             {#if phase === 'marking'}
               <a class="src" href={`${papersBase}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
               <InputGroup.Root size="sm" mono class="score-wrap">
@@ -703,7 +701,7 @@
                 <InputGroup.Addon class="step"><InputGroup.Button aria-label={`Add 1 mark to question ${i + 1}`} onclick={() => stepScore(i, 1, q.marks)}>+</InputGroup.Button></InputGroup.Addon>
               </InputGroup.Root>
             {/if}
-          </div>
+          </QuestionCard.Head>
           {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
           {#if q.article}
             <div class="pq-article">
@@ -711,40 +709,26 @@
               <Button onclick={() => openArticle(q, i + 1)}>Open article</Button>
             </div>
             <div class="mock-article-print">
-              {#each q.article as c, pi}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Scientific article page ${pi + 1}`} />{/each}
+              <QuestionCard.Crops crops={q.article} alt={(pi) => `Scientific article page ${pi + 1}`} />
             </div>
           {/if}
-          {#each q.stem as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
+          <QuestionCard.Crops crops={q.stem} />
           {#each q.parts as part, j}
-            <div class="part" data-part={part.label}>
+            <QuestionCard.Part data-part={part.label}>
               {#if part.intro?.length && !sameIntro(part.intro, q.parts[j - 1]?.intro)}
-                {#each part.intro as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
+                <QuestionCard.Crops crops={part.intro} />
               {/if}
-              {#each part.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${i + 1}, part ${part.label}`} />{/each}
+              <QuestionCard.Crops crops={part.qp} alt={`Question ${i + 1}, part ${part.label}`} />
               {#if mockKey}
                 <PartAnswer paper={mockKey} q={`${q.paper}_q${q.number}`} label={part.label} id={partId(q, part)} kind={part.kind} marks={part.marks}
                   answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} why={part.kind === 'mcq' ? whyMap[partId(q, part)] : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} topics={learn(part.topics)} />
               {/if}
-            </div>
+            </QuestionCard.Part>
           {/each}
           {#if phase === 'marking'}
-            <div class="mk-inline-ms">
-              <h4>Mark scheme</h4>
-              {#each q.parts as part}
-                <div class="ms-part">
-                  {#if q.parts.length > 1}<p class="plabel">{part.label}</p>{/if}
-                  {#if part.kind === 'mcq' && part.answer}<p class="answer">Answer: <b>{part.answer}</b></p>{/if}
-                  {#each part.ms as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Mark scheme for ${part.label}`} />{/each}
-                </div>
-              {/each}
-              {#if q.msNotes?.length}
-                <div class="ms-notes"><p class="ms-cap">Notes for examiners</p>
-                  {#each q.msNotes as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="Notes for examiners" />{/each}
-                </div>
-              {/if}
-            </div>
+            <QuestionCard.MarkScheme as="section" parts={q.parts} notes={q.msNotes} labels={q.parts.length > 1} />
           {/if}
-        </li>
+        </QuestionCard.Root>
       {/each}
     </ol>
   </div>
@@ -832,8 +816,8 @@
   {/if}
   <ol class="questions mock-qs">
     {#each questions as q, i (q.paper + q.number)}
-      <li class={cardClass({ class: 'qcard' })} id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
-        <div class="qhead"><h3>Question {i + 1}</h3><span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span></div>
+      <QuestionCard.Root id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
+        <QuestionCard.Head title={`Question ${i + 1}`} marks={q.marks} sizer={flat} />
         {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
         {#if q.article}
           {#if flat}
@@ -842,26 +826,26 @@
               <Button onclick={() => openArticle(q, i + 1)}>Open article</Button>
             </div>
             <div class="mock-article-print">
-              {#each q.article as c, pi}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Scientific article page ${pi + 1}`} />{/each}
+              <QuestionCard.Crops crops={q.article} alt={(pi) => `Scientific article page ${pi + 1}`} />
             </div>
           {:else}
             <ArticlePanel pages={q.article} number={i + 1} />
           {/if}
         {/if}
-        {#each q.stem as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
+        <QuestionCard.Crops crops={q.stem} />
         {#each q.parts as part, j}
-          <div class="part">
+          <QuestionCard.Part>
             {#if part.intro?.length && !sameIntro(part.intro, q.parts[j - 1]?.intro)}
-              {#each part.intro as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
+              <QuestionCard.Crops crops={part.intro} />
             {/if}
-            {#each part.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${i + 1}, part ${part.label}`} />{/each}
+            <QuestionCard.Crops crops={part.qp} alt={`Question ${i + 1}, part ${part.label}`} />
             {#if mockKey}
               <PartAnswer paper={mockKey} q={`${q.paper}_q${q.number}`} label={part.label} id={partId(q, part)} kind={part.kind} marks={part.marks}
                 answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} why={part.kind === 'mcq' ? whyMap[partId(q, part)] : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} topics={learn(part.topics)} />
             {/if}
-          </div>
+          </QuestionCard.Part>
         {/each}
-      </li>
+      </QuestionCard.Root>
     {/each}
   </ol>
 
@@ -878,9 +862,8 @@
         <p>Each question's own mark scheme, and the paper it came from. Give yourself the marks you'd get{solve.on ? '; questions you answered above and had marked fill in by themselves' : ''}.</p></div></div>
       <ol class="questions">
         {#each questions as q, i (q.paper + q.number)}
-          <li class={cardClass({ class: 'qcard' })} id={`mm${i + 1}`}>
-            <div class="qhead">
-              <h3>Question {i + 1}</h3>
+          <QuestionCard.Root id={`mm${i + 1}`}>
+            <QuestionCard.Head title={`Question ${i + 1}`} sizer={flat}>
               <a class="src" href={`${papersBase}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
               <InputGroup.Root size="sm" mono class="score-wrap">
                 <InputGroup.Addon class="step"><InputGroup.Button aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</InputGroup.Button></InputGroup.Addon>
@@ -890,20 +873,9 @@
                 <InputGroup.Addon>/ {q.marks}</InputGroup.Addon>
                 <InputGroup.Addon class="step"><InputGroup.Button aria-label={`Add 1 mark to question ${i + 1}`} onclick={() => stepScore(i, 1, q.marks)}>+</InputGroup.Button></InputGroup.Addon>
               </InputGroup.Root>
-            </div>
-            {#each q.parts as part}
-              <div class="ms-part">
-                {#if q.parts.length > 1}<p class="plabel">{part.label}</p>{/if}
-                {#if part.kind === 'mcq' && part.answer}<p class="answer">Answer: <b>{part.answer}</b></p>{/if}
-                {#each part.ms as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Mark scheme for ${part.label}`} />{/each}
-              </div>
-            {/each}
-            {#if q.msNotes?.length}
-              <div class="ms-notes"><p class="ms-cap">Notes for examiners</p>
-                {#each q.msNotes as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="Notes for examiners" />{/each}
-              </div>
-            {/if}
-          </li>
+            </QuestionCard.Head>
+            <QuestionCard.MarkScheme as="bare" parts={q.parts} notes={q.msNotes} labels={q.parts.length > 1} />
+          </QuestionCard.Root>
         {/each}
       </ol>
       <div class={cardClass({ class: 'mock-total' })} aria-live="polite">
@@ -960,12 +932,12 @@
   .mock-end { margin-top: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-radius: var(--r-lg); }
   .mock-end p { margin: 0; }
   .marking { margin-top: 26px; }
-  .qhead .src { font: 600 12px/1 var(--f-mono); color: var(--accent); text-decoration: none; }
-  .qhead .src:hover { text-decoration: underline; }
+  :global(.qhead) .src { font: 600 12px/1 var(--f-mono); color: var(--accent); text-decoration: none; }
+  :global(.qhead) .src:hover { text-decoration: underline; }
   /* the marks box: −, the number, "/ max" and + in one field (ui/input-group); the number is centred and short */
   :global(.score-wrap) { margin-left: auto; width: auto; flex: none; }
+  :global(.score-wrap + .pq-size) { margin-left: 8px; }
   :global(.score-num) { width: 2.6em; text-align: center; font-variant-numeric: tabular-nums; }
-  .plabel { margin: 10px 0 4px; font: 600 12px/1 var(--f-mono); color: var(--muted); }
   .mock-total { margin-top: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; border-radius: var(--r-lg); }
   .mock-total b { font: 700 24px/1 var(--f-mono); }
   .mock-total .spacer { flex: 1; }
@@ -1005,6 +977,6 @@
   @media print {
     .mock-bar, .mock-end, .mock-total :global(.btn), .mock-jump, :global(.score-wrap .step), .pq-article, .pq-ex, .pq-ex-bg, .pq-top, .pq-pager { display: none !important; }
     .mock-article-print { display: block; }
-    .pq-one .qcard { display: block !important; }
+    .pq-one :global(.qcard) { display: block !important; }
   }
 </style>

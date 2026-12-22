@@ -7,7 +7,7 @@ import { buttonClass } from '../../components/ui/button/variants';
 const STEPS = [1, 1.5, 2, 3];      // times print size; before them comes "fit", the whole width on the screen
 
 /* A tap on the question shows the question only: the mark scheme's pictures are their own set, so it never spoils an answer. */
-const MARK_SCHEME = '.ms, .mk-inline-ms';
+const MARK_SCHEME = '.ms, .ms-section';
 
 export function initCropZoom() {
   document.addEventListener('click', (e) => {

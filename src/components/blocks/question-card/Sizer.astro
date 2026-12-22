@@ -1,0 +1,14 @@
+---
+/* The question-size buttons on Astro pages: plain markup that cropSize.ts serves with one click listener for the
+   page, and labels once it has read the kept size. */
+---
+<span class="pq-size" role="group" aria-label="Question size">
+  <button type="button" class="pq-size-b" data-size="-1" aria-label="Make the question smaller" title="Smaller">−</button>
+  <button type="button" class="pq-size-v" data-size="0" aria-label="Question size: 100%. Back to printed size" title="Back to printed size">100%</button>
+  <button type="button" class="pq-size-b" data-size="1" aria-label="Make the question bigger" title="Bigger">+</button>
+</span>
+
+<script>
+  import { mountCropSize } from '../../../lib/papers/cropSize';
+  mountCropSize();
+</script>

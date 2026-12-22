@@ -1,0 +1,15 @@
+---
+/* The question card's header (Head.svelte's twin): its name, its marks, then what the page adds in the slot, and the
+   question-size buttons last. */
+import Sizer from './Sizer.astro';
+import { marksText } from './crop';
+
+interface Props { title: string; href?: string; marks?: number; sizer?: boolean }
+const { title, href, marks, sizer = false } = Astro.props;
+---
+<div class="qhead">
+  <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+  {marks !== undefined && <span class="marks">{marksText(marks)}</span>}
+  <slot />
+  {sizer && <Sizer />}
+</div>

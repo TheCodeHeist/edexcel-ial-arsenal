@@ -25,6 +25,7 @@
   import type { PartKind } from '../../lib/papers/types';
   import { Badge } from '../ui/badge';
   import { cardClass } from '../ui/card';
+  import * as QuestionCard from '../blocks/question-card';
   import { SearchField } from '../ui/input-group';
   import { Checkbox } from '../ui/checkbox';
 
@@ -393,7 +394,6 @@
 
   /* ---- display ---- */
   const url = (c: MockCrop) => `${CROPS_BASE}/${c.src}`;
-  const size = (c: MockCrop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
   const sameIntro = (a?: MockCrop[], b?: MockCrop[]) => JSON.stringify(a ?? []) === JSON.stringify(b ?? []);
   const KIND_LABEL: Record<string, string> = { mcq: 'MCQ', calc: 'Calculation', short: 'Short answer', draw: 'Diagram / graph', extended: 'Extended' };
   function info(hit: Hit) {
@@ -988,12 +988,11 @@
     <ol class="questions bank-list" class:loading={pageBusy}>
       {#each shown as s, idx (s.key)}
         {@const x = info(s.hit)}
-        <li class={cardClass({ class: 'qcard' })} class:on={flat && idx === cur} data-kq={`${x.paper.id}_${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : `q${x.q.n}`}`}>
-          <div class="qhead">
-            <h3><a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>{x.paper.source} · Q{ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}</a></h3>
-            <span class="marks">{ranMode === 'parts' ? `${x.marks} mark${x.marks === 1 ? '' : 's'}` : `${x.q.m} mark${x.q.m === 1 ? '' : 's'}`}</span>
+        <QuestionCard.Root on={flat && idx === cur} data-kq={`${x.paper.id}_${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : `q${x.q.n}`}`}>
+          <QuestionCard.Head title={`${x.paper.source} · Q${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}`} href={`${papersBase}/${x.slug}/#q${x.q.n}`}
+            marks={ranMode === 'parts' ? x.marks : x.q.m} sizer={flat && !!s.mq}>
             <span class="kinds">{#each x.kinds as k}<Badge>{KIND_LABEL[k] ?? k}</Badge>{/each}</span>
-          </div>
+          </QuestionCard.Head>
           {#if !s.mq}
             <p class="pending">This question's pictures couldn't be found. <a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>Open the paper</a>.</p>
           {:else}
@@ -1009,50 +1008,29 @@
                 <ArticlePanel pages={mq.article} number={mq.number} />
               {/if}
             {/if}
-            {#each mq.stem as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
+            <QuestionCard.Crops crops={mq.stem} />
             {#if ranMode === 'parts'}
               {@const p = mq.parts[s.hit.parts[0]]}
               {#if p}
-                {#each p.intro ?? [] as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
-                {#each p.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${p.label}`} />{/each}
+                <QuestionCard.Crops crops={p.intro ?? []} />
+                <QuestionCard.Crops crops={p.qp} alt={`Question ${p.label}`} />
               {/if}
             {:else}
               {#each mq.parts as p, j}
-                <div class="part" class:hit={s.hit.parts.includes(j) && s.hit.parts.length < mq.parts.length}>
-                  {#if p.intro?.length && !sameIntro(p.intro, mq.parts[j - 1]?.intro)}
-                    {#each p.intro as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
-                  {/if}
-                  {#if s.hit.parts.includes(j) && s.hit.parts.length < mq.parts.length}<Badge tone="accent" class="hit-tag">matches</Badge>{/if}
-                  {#each p.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${p.label}`} />{/each}
-                </div>
+                {@const hit = s.hit.parts.includes(j) && s.hit.parts.length < mq.parts.length}
+                <QuestionCard.Part {hit}>
+                  {#if p.intro?.length && !sameIntro(p.intro, mq.parts[j - 1]?.intro)}<QuestionCard.Crops crops={p.intro} />{/if}
+                  {#if hit}<Badge tone="accent" class="hit-tag">matches</Badge>{/if}
+                  <QuestionCard.Crops crops={p.qp} alt={`Question ${p.label}`} />
+                </QuestionCard.Part>
               {/each}
             {/if}
-            {#if x.topics.length}
-              <div class="topics">
-                {#each x.topics as t (t.id)}<Badge href={`${topicsBase}/${encodeURIComponent(t.id)}/`} title={t.text}>{t.short}</Badge>{/each}
-              </div>
-            {/if}
-            {#if !mq.parts.some((p) => p.ms.length || p.answer) && !mq.msNotes?.length}
-              <p class="ms-missing">Mark scheme not published yet.</p>
-            {:else}
-            <details class="ms">
-              <summary>Mark scheme</summary>
-              {#each (ranMode === 'parts' ? [mq.parts[s.hit.parts[0]]] : mq.parts).filter(Boolean) as p}
-                <div class="ms-part">
-                  {#if ranMode !== 'parts' && mq.parts.length > 1}<p class="plabel">{p.label}</p>{/if}
-                  {#if p.kind === 'mcq' && p.answer}<p class="answer">Answer: <b>{p.answer}</b></p>{/if}
-                  {#each p.ms as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Mark scheme for ${p.label}`} />{/each}
-                </div>
-              {/each}
-              {#if mq.msNotes?.length}
-                <div class="ms-notes"><p class="ms-cap">Notes for examiners</p>
-                  {#each mq.msNotes as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="Notes for examiners" />{/each}
-                </div>
-              {/if}
-            </details>
-            {/if}
+            <QuestionCard.Topics topics={x.topics} base={topicsBase} />
+            <QuestionCard.MarkScheme missing={!mq.parts.some((p) => p.ms.length || p.answer) && !mq.msNotes?.length}
+              parts={(ranMode === 'parts' ? [mq.parts[s.hit.parts[0]]] : mq.parts).filter(Boolean)} notes={mq.msNotes}
+              labels={ranMode !== 'parts' && mq.parts.length > 1} />
           {/if}
-        </li>
+        </QuestionCard.Root>
       {/each}
     </ol>
     </div>
@@ -1141,18 +1119,15 @@
   .pager .gap { color: var(--muted); padding: 0 2px; }
   .pager .of { font: 600 12px/1 var(--f-mono); color: var(--muted); }
   .bank-list.loading { opacity: .55; transition: opacity .2s; }
-  .qhead { flex-wrap: wrap; }
   .kinds { display: inline-flex; gap: 4px; margin-left: auto; }
-  .part { position: relative; }
-  .part.hit { box-shadow: inset 3px 0 0 var(--accent); padding-left: 6px; border-radius: 2px; }
+  .kinds + :global(.pq-size) { margin-left: 8px; }
   :global(.hit-tag) { position: absolute; right: 0; top: 2px; }
-  .plabel { margin: 10px 0 4px; font: 600 12px/1 var(--f-mono); color: var(--muted); }
 
   :global(:root[data-surface="phone"]) .bank-bar { position: static; }
   :global(:root[data-surface="phone"]) .go :global(.btn.big) { width: 100%; justify-content: center; min-height: 48px; }
   :global(:root[data-surface="phone"]) .pager .of { flex-basis: 100%; text-align: center; }
   :global(:root[data-surface="phone"]) .kinds { margin-left: 0; }
   @media print {
-    .pq-one .bank-list .qcard { display: block !important; }
+    .pq-one .bank-list :global(.qcard) { display: block !important; }
   }
 </style>

@@ -1,0 +1,11 @@
+---
+/* A part's words as the pipeline read them off the page, under its crops, for search and screen readers. */
+interface Props { label: string; text?: string }
+const { label, text } = Astro.props;
+---
+{text && (
+  <div class="q-text-alt">
+    <span class="q-text-note">Question {label} · Extracted text (equations may look plain)</span>
+    {text}
+  </div>
+)}
