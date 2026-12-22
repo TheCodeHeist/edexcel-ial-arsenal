@@ -11,25 +11,40 @@
   import { indicator } from '../../lib/motion';
   import * as Drawer from './drawer';
   import { initLayout, getLayout, onLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
+  import { getSurface, onSurface } from '../../lib/surface';
   import { kernel } from '../../lib/kernel/store.svelte';
   import AskElsewhere from '../kernel/AskElsewhere.svelte';
   import { askPrompt } from '../../lib/kernel/handoff';
 
-  let { title, accent = 1, eyebrow, back, tabs, value, onselect }: {
+  type Overlay = 'modes' | 'tools';
+  type Tool = 'cmd' | 'booklet' | 'ai' | 'settings';
+
+  let { title, accent = 1, eyebrow, back, tabs, value, onselect, onPhoneOverlayChange }: {
     title: string; accent?: number; eyebrow: string; back: { href: string; label: string };
     tabs: readonly (readonly [T, string, string?])[]; value: T; onselect: (v: T) => void;
+    onPhoneOverlayChange?: (open: boolean, kind: Overlay) => void;
   } = $props();
 
   let tabEl = $state<HTMLElement>();
   let modeSheet = $state(false);
   let toolsSheet = $state(false);
+  let phone = $state(false);
+  let activeOverlay: Overlay | null = null;
+  let queuedTool: Tool | null = null;
   let ly = $state<LayoutChoice>('classic');
+  const betaPhone = $derived(ly === 'next' && phone);
   const backHref = $derived(mapHrefToLayout(back.href, ly));
 
   onMount(() => {
     initLayout();
     ly = getLayout();
-    return onLayout((s) => (ly = s));
+    phone = getSurface().surface === 'phone';
+    const offLayout = onLayout((s) => (ly = s));
+    const offSurface = onSurface((s) => (phone = s.surface === 'phone'));
+    return () => {
+      offLayout(); offSurface();
+      if (activeOverlay) onPhoneOverlayChange?.(false, activeOverlay);
+    };
   });
 
   const manyTabs = $derived(tabs.length >= 5);
@@ -41,8 +56,39 @@
     onselect(v);
   }
 
-  function runTool(which: 'cmd' | 'booklet' | 'ai' | 'settings') {
+  function toggleOverlay(kind: Overlay) {
+    const opening = !(kind === 'modes' ? modeSheet : toolsSheet);
+    if (betaPhone && opening) {
+      if (activeOverlay) return;
+      activeOverlay = kind;
+      onPhoneOverlayChange?.(true, kind);
+    }
+    modeSheet = kind === 'modes' && opening;
+    toolsSheet = kind === 'tools' && opening;
+  }
+
+  function overlayClosed(kind: Overlay) {
+    if (activeOverlay !== kind) return;
+    activeOverlay = null;
+    onPhoneOverlayChange?.(false, kind);
+    if (kind === 'tools' && queuedTool) {
+      const tool = queuedTool;
+      queuedTool = null;
+      launchTool(tool);
+    }
+  }
+
+  function runTool(which: Tool) {
+    if (activeOverlay === 'tools') {
+      queuedTool ??= which;
+      toolsSheet = false;
+      return;
+    }
     toolsSheet = false;
+    launchTool(which);
+  }
+
+  function launchTool(which: Tool) {
     if (which === 'ai') {
       kernel.open = true;
     } else if (which === 'cmd') {
@@ -87,7 +133,7 @@
         class="app-mode-pill"
         aria-haspopup="dialog"
         aria-expanded={modeSheet}
-        onclick={() => { toolsSheet = false; modeSheet = !modeSheet; }}
+        onclick={() => toggleOverlay('modes')}
       >
         <span>{activeLabel}</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -101,7 +147,7 @@
       aria-label="Tools and settings"
       aria-haspopup="dialog"
       aria-expanded={toolsSheet}
-      onclick={() => { modeSheet = false; toolsSheet = !toolsSheet; }}
+      onclick={() => toggleOverlay('tools')}
     >
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
@@ -124,7 +170,8 @@
   </div>
 
   <Drawer.Root bind:open={modeSheet}>
-    <Drawer.Content label={`Switch ${title} mode`}>
+    <Drawer.Content label={`Switch ${title} mode`} class={betaPhone ? 'sim-beta-native-mode' : undefined}
+      syncSheetScrim={betaPhone} onClosed={() => overlayClosed('modes')}>
       <Drawer.Header title={`${title} · Modes`} />
       <Drawer.Body class="app-mode-grid">
         {#each tabs as [v, long] (v)}
@@ -142,7 +189,7 @@
   </Drawer.Root>
 
   <Drawer.Root bind:open={toolsSheet}>
-    <Drawer.Content label="Tools and settings">
+    <Drawer.Content label="Tools and settings" onClosed={() => overlayClosed('tools')}>
       <Drawer.Header title="Tools & Settings" />
       <Drawer.Body class="app-action-list">
         <div class="app-action-pair">
@@ -168,3 +215,7 @@
     </Drawer.Content>
   </Drawer.Root>
 </header>
+
+<style>
+  :global(.ui-dialog[data-kind="drawer"][data-sync-sheet-scrim] .ui-dialog-box.sim-beta-native-mode) { box-shadow:none; }
+</style>

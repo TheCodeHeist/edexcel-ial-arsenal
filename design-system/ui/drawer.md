@@ -165,3 +165,20 @@ Local smoke test: start the dev server, install Playwright and Chromium in a thr
 `node scripts/test-persistent-drawer.mjs`. If using a system Chromium, set `CHROMIUM_EXECUTABLE` as well.
 Set `DRAWER_MOTION=normal` to exercise the animated variant as well. The viewport-shrink check is an emulation,
 not a replacement for typing on an actual iPhone.
+
+### Native tool handoff
+
+For a drawer that opens another overlay, an opt-in `onClosed` callback fires after the browser releases the
+native top layer and opener focus is restored. Queue the destination in the caller; don't start a second
+overlay while the first drawer is animating away. The New Beta phone lab header uses this to hand off its
+existing Tools drawer to Search, Kernel, the booklet or Settings.
+
+The phone New Beta Modes sheet opts into `syncSheetScrim`: its native backdrop and sheet use the shared
+motion timing, and the scrim fades only below the lowest snap point. Classic and other drawers retain
+their default behavior. An optional `SimHeader.onPhoneOverlayChange(open, kind)` lets an owning workspace
+stage its own launcher around the native overlay; it doesn't render or control the launcher.
+
+To smoke-test on the Kinetics route, start the local dev server and run
+`ARSENAL_URL=http://localhost:4329 node scripts/test-native-sim-header.mjs`. Install Playwright and Chromium in
+a throwaway workspace and set `PLAYWRIGHT_MODULE` to its Playwright package. Set `CHROMIUM_EXECUTABLE` if
+using a separate Chromium binary. This supplements, not replaces, validation on a physical phone.

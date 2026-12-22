@@ -82,3 +82,12 @@ button.ui-notch:focus-visible{outline:2px solid var(--accent);outline-offset:1px
 :root[data-motion="reduced"] .ui-dialog::before{transition:none}
 @media (prefers-reduced-motion: reduce){ .ui-dialog-box{animation:none} }
 @media print{ .ui-dialog{display:none!important} }
+
+
+/* An opted-in sheet and its scrim are animated together by SheetMotion. */
+@property --ui-scrim-o {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+.ui-dialog[data-sync-sheet-scrim]::before { transition: none; }
