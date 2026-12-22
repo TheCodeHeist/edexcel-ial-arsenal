@@ -23,8 +23,10 @@ interface Props {
   jump?: boolean;
   /** Biology Unit 5's article opens in the booklet's side panel (DataBooklet.svelte) instead of folded in the card */
   articleInPanel?: boolean;
+  /** the question-size buttons in each question's header (the redesigned page; see cropSize.ts) */
+  sizer?: boolean;
 }
-const { p, s, unit, papersBase, topicsBase = `/papers/${s.id}/topics`, jump = true, articleInPanel = false } = Astro.props;
+const { p, s, unit, papersBase, topicsBase = `/papers/${s.id}/topics`, jump = true, articleInPanel = false, sizer = false } = Astro.props;
 const insightsBase = papersBase.startsWith('/next/') ? `/next/${s.id}/insights` : `/papers/${s.id}/insights`;   // each design links to its own
 const topics = topicIndex(p.subject);
 const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
@@ -37,8 +39,12 @@ const topPart = (q: Question) => q.parts.map((x) => ({ l: x.label, a: asked.get(
 const starred = (q: Question) => (seen.get(q.number)?.same ?? 0) > 1 || !!topPart(q);
 const span = (a: { from: string; to: string }) => (a.from === a.to ? `in ${a.from}` : `from ${a.from} to ${a.to}`);
 
-/* Crops are 150 dpi; at 96 px per inch they come out the size of the printed page. */
-const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
+/* Crops are 150 dpi; at 96 px per inch they come out the size of the printed page. --w carries that width to the
+   CSS, so the question-size buttons can scale every crop by the same amount (flat.css .pq-sized). */
+const size = (c: Crop) => {
+  const width = Math.round((c.w * 96) / 150);
+  return { width, height: Math.round((c.h * 96) / 150), style: `--w:${width}px` };
+};
 const partAlt = (label: string, text?: string, idx = 0) => {
   if (idx > 0) return `Question ${label} (continued)`;
   const clean = text?.replace(/\s+/g, ' ').trim();
@@ -80,6 +86,13 @@ let order = 0;
             return null; })()}
           {isPublished(q) && <span class="kx-ask-pair"><button type="button" class="btn kx-ask" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</button><AskElsewhere /></span>}
           {isPublished(q) && <a class="btn suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number))} target="_blank" rel="noopener" title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></a>}
+          {sizer && isPublished(q) && (
+            <span class="pq-size" role="group" aria-label="Question size">
+              <button type="button" class="pq-size-b" data-size="-1" aria-label="Make the question smaller" title="Smaller">−</button>
+              <button type="button" class="pq-size-v" data-size="0" aria-label="Question size: 100%. Back to printed size" title="Back to printed size">100%</button>
+              <button type="button" class="pq-size-b" data-size="1" aria-label="Make the question bigger" title="Bigger">+</button>
+            </span>
+          )}
         </div>
         {questionNote(p, q) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(p, q)}</span></p>}
         {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return x.alike < 2 ? (
