@@ -162,7 +162,7 @@
    the bar's buttons stay put when a side window opens or the next page has one. Change the two together. */
 :root[data-ui="flat"]{scrollbar-width:thin}
 :root[data-ui="flat"]:is([data-booklet-docked],[data-explorer]){overflow:hidden;scrollbar-gutter:auto}
-:root[data-ui="flat"][data-booklet-docked]{--db-gutter:var(--gap)}
+:root[data-ui="flat"][data-booklet-docked]{--ui-gutter:var(--gap)}
 :root:is([data-booklet-docked],[data-explorer]) body.flat{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 :root[data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-w) + var(--gap) * 2)}
 :root[data-explorer] body.flat{padding-left:calc(var(--ex-w) + var(--gap) * 2)}
@@ -546,12 +546,10 @@
   width:var(--ex-w);border-radius:var(--r-canvas);overflow:visible;animation:flat-fade .3s var(--ease-out)}
 /* docked, it can't clip (the resize handle sits outside it, in the gutter), so its last part rounds its own corners */
 :root[data-explorer] .flat .pq-ex>:last-child{border-radius:0 0 calc(var(--r-canvas) - 1px) calc(var(--r-canvas) - 1px)}
-/* the resize handle, the booklet's twin (.db-resize in controls.css): the gutter just right of the window */
-.flat .pq-ex-resize{display:none;position:absolute;top:0;bottom:0;right:calc(-1 * var(--gap) - 1px);z-index:2;width:var(--gap);cursor:ew-resize;touch-action:none;outline:none}
+/* the resize handle (<Sidebar.Resize>, ui/sidebar) in the gutter just right of the window, only while it's docked */
+.flat .pq-ex{--ui-gutter:var(--gap)}
+.flat .pq-ex-resize{display:none}
 :root[data-explorer] .flat .pq-ex-resize{display:block}
-.flat .pq-ex-resize::after{content:"";position:absolute;top:50%;left:calc(50% - 2px);width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
-  background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
-.flat .pq-ex-resize:is(:hover,:focus-visible,.on)::after{opacity:1;background:var(--accent);height:64px}
 :root[data-ex-drag]{user-select:none;-webkit-user-select:none;cursor:ew-resize}
 @supports (corner-shape: squircle){ :root[data-explorer] .flat .pq-ex{corner-shape:squircle} }
 :root[data-ex-open]:not([data-explorer]) .flat .pq-ex{display:flex;position:fixed;z-index:var(--z-drop);left:50%;transform:translateX(-50%);

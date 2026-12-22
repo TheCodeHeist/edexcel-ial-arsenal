@@ -1,0 +1,10 @@
+/* Sidebar (src/components/ui/sidebar; design-system/ui/sidebar.md). The resize handle of a docked window: the whole
+   gutter between it and the canvas, with a grip in its middle on hover, focus or drag. --ui-gutter is the gutter's
+   width (the redesign sets it to --gap). Where the windows themselves sit is page layout, in flat.css. */
+.ui-resize{position:absolute;top:0;bottom:0;z-index:2;width:var(--ui-gutter,10px);cursor:ew-resize;touch-action:none;outline:none}
+.ui-resize[data-edge="right"]{left:calc(-1 * var(--ui-gutter,10px) - 1px)}
+.ui-resize[data-edge="left"]{right:calc(-1 * var(--ui-gutter,10px) - 1px)}
+.ui-resize::after{content:"";position:absolute;top:50%;left:calc(50% - 2px);width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
+  background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
+.ui-resize:is(:hover,:focus-visible,.on)::after{opacity:1;background:var(--accent);height:64px}
+:has(>.ui-resize.on){user-select:none;-webkit-user-select:none}

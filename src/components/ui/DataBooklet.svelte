@@ -23,7 +23,8 @@
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
   import { MATHS_UNITS, MATHS_BOOKLET_URL } from '../../data/mathsbooklet';
-  import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideDrag, sideKey } from '../../lib/ui/sideWindow.svelte';
+  import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideResize } from '../../lib/ui/sideWindow.svelte';
+  import * as Sidebar from './sidebar';
   import SideTabs from './SideTabs.svelte';
   import MathsTables from './MathsTables.svelte';
 
@@ -165,6 +166,7 @@
 
   // docked, the panel itself (the resize handle drags it); as a pop-up the Dialog owns focus, Escape and the backdrop
   let boxEl = $state<HTMLDivElement>();
+  const resize = sideResize(() => boxEl);
 
   function copyVal(sym: string, val: string, unit: string) {
     navigator.clipboard?.writeText(`${val} ${unit}`).catch(() => {});
@@ -371,9 +373,8 @@
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div bind:this={boxEl} class="modal-box glass db-modal db-dock" class:db-tucked={tucked} role="complementary" aria-label="Edexcel IAL Formula and Data Booklet" onkeydown={(e) => e.key === 'Escape' && asDock && hide()}>
     {#if asDock}
-      <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-      <div class="db-resize" class:on={side.dragging} role="separator" aria-orientation="vertical" aria-label="Resize the booklet (left and right arrow keys)"
-        aria-valuenow={side.w || undefined} tabindex="0" onpointerdown={(e) => sideDrag(e, boxEl!)} onkeydown={(e) => sideKey(e, boxEl!)}></div>
+      <Sidebar.Resize edge="right" label="Resize the booklet (left and right arrow keys)" dragging={side.dragging} aria-valuenow={side.w || undefined}
+        onpointerdown={resize.drag} onkeydown={resize.key} />
     {/if}
     <div class="modal-head">
       {#if asDock}<SideTabs me="booklet" />{/if}

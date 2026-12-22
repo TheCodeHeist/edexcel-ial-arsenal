@@ -1,0 +1,24 @@
+/* Command (src/components/ui/command; design-system/ui/command.md): the box, and the rows under it. The active row
+   is tinted with --accent-soft. .cmd-line is a row with a button beside it (the control centre's "more"): the line is
+   tinted, not the row in it. Imported straight after controls.css, where these rules were. */
+.cmd-in{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cmd-in svg{width:17px;height:17px;color:var(--muted);flex:none}
+.cmd-in input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15px;color:var(--ink)}
+.cmd-in input::placeholder{color:var(--muted)}
+.cmd-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px;display:flex;flex-direction:column;gap:2px}
+/* a row (not .sel: that's the dropdowns' class, which is sized for a finger on phones) */
+.cmd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid transparent;background:none;border-radius:var(--r-md);padding:9px 11px;cursor:pointer;text-align:left}
+.cmd-row.cmd-at,.cmd-line.cmd-at{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.cmd-line{display:flex;align-items:center;flex:none;border:1px solid transparent;border-radius:var(--r-md)}
+.cmd-line .cmd-row{flex:1;min-width:0;border:0}
+.cmd-line>.cmd-row.cmd-at{background:none}
+.cmd-group{margin:8px 11px 3px;font:600 11px/1.3 var(--f-body);color:var(--muted)}
+.cmd-group:first-child{margin-top:3px}
+/* big: an answer. The answer itself is what's wanted, so it's the largest thing on the row */
+.cmd-row.big b{font-size:19px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.cmd-row.big small{white-space:normal}
+.cmd-row.danger b{color:var(--bad)}
+.cmd-txt{min-width:0}
+.cmd-txt b{display:block;font-size:14px;font-weight:650;color:var(--ink)}
+.cmd-txt small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd-empty{text-align:center;color:var(--muted);padding:24px 0;margin:0;font-size:13.5px}

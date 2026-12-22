@@ -45,7 +45,7 @@
     on.animate([{ color: b }, { color: a }], 220);
     off.animate([{ color: a }, { color: b }], 220);
     const head = box.parentElement;
-    for (const el of head?.parentElement?.children ?? []) if (el !== head && el instanceof HTMLElement && !el.classList.contains('db-resize')) fadeIn(el);
+    for (const el of head?.parentElement?.children ?? []) if (el !== head && el instanceof HTMLElement && !el.classList.contains('ui-resize')) fadeIn(el);
   }
 </script>
 

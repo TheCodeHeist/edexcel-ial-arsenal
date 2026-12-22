@@ -2,12 +2,12 @@
   /* The header of the question list's window (<aside id="pq-ex">): what it lists, its buttons, and the resize handle
      in the gutter beside it. Plain markup, so the paper and topic pages can render it without hydrating it; the
      clicks and drags are handled by explorerDock.ts, through the data-ex-* attributes. */
+  import * as Sidebar from '../ui/sidebar';
   let { cap, title, noun }: { cap: string; title: string; noun: string } = $props();
 </script>
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-<div class="pq-ex-resize" data-ex-resize role="separator" aria-orientation="vertical" tabindex="0" aria-valuenow="240" aria-valuemin="208" aria-valuemax="560"
-  aria-label={`Resize the ${noun} (left and right arrow keys)`}></div>
+<Sidebar.Resize edge="left" class="pq-ex-resize" data-ex-resize aria-valuenow={240} aria-valuemin={208} aria-valuemax={560}
+  label={`Resize the ${noun} (left and right arrow keys)`} />
 <div class="pq-ex-head">
   <div><span class="pq-ex-cap">{cap}</span><b>{title}</b></div>
   <div class="pq-ex-btns">
