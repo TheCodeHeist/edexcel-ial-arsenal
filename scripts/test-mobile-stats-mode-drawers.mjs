@@ -171,6 +171,86 @@ async function probability(options) {
   } finally { await context.close(); }
 }
 
+async function dataLab(options) {
+  const { context, page, errors } = await open('data', options);
+  try {
+    const ui = lab(page);
+    const plot = ui.stage.getByRole('img', { name: 'Box plot comparison' });
+    await backdropFree(page, ui, plot);
+    const quartiles = ui.stage.getByText('Q₁ · Q₂ (Med) · Q₃', { exact: true }).locator('..').locator('dd');
+    const original = await quartiles.textContent();
+    const editor = ui.body.locator('textarea').first();
+    const update = ui.body.getByRole('button', { name: 'Update Class A', exact: true });
+    assert.equal(await editor.evaluate(el => getComputedStyle(el).fontSize), '16px');
+    await editor.tap();
+    assert.equal(await editor.evaluate(el => el === document.activeElement), true);
+    await ui.settled(true);
+    await editor.fill('1, 2');
+    await update.tap();
+    await ui.body.getByText('Enter at least 4 numbers.', { exact: true }).waitFor();
+    assert.equal(await quartiles.textContent(), original);
+    await editor.tap();
+    await ui.settled(true);
+    await editor.fill('1, 2, 3, 6, 10');
+    await update.tap();
+    await ui.body.getByText('Class A values (n = 5)', { exact: true }).waitFor();
+    assert.equal((await quartiles.textContent()).trim().split(' · ')[1], '3');
+    assert.equal(await ui.stage.getByRole('heading', { name: 'Summary Measures (Class A)' }).count(), 1);
+    const shift = ui.body.getByRole('spinbutton', { name: 'Shift a', exact: true });
+    await shift.tap();
+    await shift.fill('2');
+    const coded = ui.body.getByText('ȳ = (x̄ − a)/b', { exact: true }).locator('..').locator('dd');
+    assert.equal(Number((await coded.textContent()).trim()), 0.48);
+    await page.keyboard.press('Escape');
+    await ui.settled(null);
+    assert.equal(await ui.dock.evaluate(el => el === document.activeElement), true);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.addStyleTag({ content: 'astro-dev-toolbar{display:none!important}' });
+    await ui.dock.tap();
+    assert.equal(await ui.body.locator('textarea').first().inputValue(), '1, 2, 3, 6, 10');
+    assert.deepEqual(errors, []);
+    console.log('PASS Data native text/apply validation and persistence, real box plot and coded readout', options);
+  } finally { await context.close(); }
+}
+
+async function correlation(options) {
+  const { context, page, errors } = await open('corr', options);
+  try {
+    const ui = lab(page);
+    const plot = ui.stage.getByRole('application', { name: 'Interactive scatter plot' });
+    const point = plot.locator('circle.pt').first();
+    await point.scrollIntoViewIfNeeded();
+    const value = await point.getAttribute('aria-label');
+    await swipe(page, point, ({ x, y }) => ({ x: x + 26, y: y - 15 }));
+    assert.notEqual(await point.getAttribute('aria-label'), value, 'trusted drag changes the scatter data');
+    const count = await plot.locator('circle.pt').count();
+    const sxx = ui.stage.getByText('S_xx = Σx² − (Σx)²/n', { exact: true });
+    await sxx.waitFor();
+    await backdropFree(page, ui, plot);
+    assert.equal(await sxx.count(), 1, 'formula-book summary remains inline and is not duplicated');
+    const predict = ui.body.getByRole('spinbutton', { name: /Predict y at x/ });
+    await predict.tap();
+    await ui.settled(true);
+    const valueOut = ui.body.getByText('Predicted ŷ', { exact: true }).locator('..').locator('dd');
+    const oldPrediction = await valueOut.textContent();
+    await predict.fill('50');
+    assert.notEqual(await valueOut.textContent(), oldPrediction);
+    await ui.body.getByRole('tab', { name: 'Spearman', exact: true }).tap();
+    const table = ui.body.getByRole('table');
+    assert.equal(await table.locator('tbody tr').count(), count);
+    await ui.body.getByRole('tab', { name: 'S3 Test', exact: true }).tap();
+    await ui.body.getByText('Observed', { exact: true }).waitFor();
+    await ui.body.getByRole('tab', { name: 'Spearman', exact: true }).tap();
+    assert.equal(await table.locator('tbody tr').count(), count);
+    await ui.dock.tap();
+    await ui.settled(null);
+    await ui.dock.tap();
+    assert.equal(await table.locator('tbody tr').count(), count, 'existing analysis subtab survives close and reopen');
+    assert.deepEqual(errors, []);
+    console.log('PASS Correlation trusted scatter drag, native predictive input and original attached analysis table', options);
+  } finally { await context.close(); }
+}
+
 async function scope(modes) {
   for (const mode of modes) for (const options of [{ layout: 'classic' }, { mobile: false, width: 1280, height: 860 }]) {
     const { context, page } = await open(mode, options);
@@ -194,9 +274,17 @@ async function scope(modes) {
 }
 
 try {
+  const pair = process.env.STATS_DRAWER_PAIR || 'both';
+  assert.ok(['both', 'sampling', 'data'].includes(pair));
   for (const options of [{ width: 390, height: 844 }, { width: 667, height: 375 }]) {
-    await clt(options);
-    await probability(options);
+    if (pair !== 'data') {
+      await clt(options);
+      await probability(options);
+    }
+    if (pair !== 'sampling') {
+      await dataLab(options);
+      await correlation(options);
+    }
   }
-  await scope(['clt', 'prob']);
+  await scope(pair === 'sampling' ? ['clt', 'prob'] : pair === 'data' ? ['data', 'corr'] : ['clt', 'prob', 'data', 'corr']);
 } finally { await browser.close(); }

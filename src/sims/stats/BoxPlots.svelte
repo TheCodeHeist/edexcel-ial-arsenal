@@ -25,6 +25,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, parseNumList, boxPlotStats } from './math';
@@ -34,6 +37,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
 
   const PRESETS = [
     {
@@ -135,7 +142,7 @@
     val < st.lowFence - 1e-12 || val > st.highFence + 1e-12;
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Box plots and outliers">
     <div class="stage-head">
       <div class="label-chip">
@@ -272,6 +279,14 @@
     </div>
   </section>
 
+  {#if !manual}{@render controls()}{/if}
+</main>
+
+{#if manual}
+  <SimControls scope="stats:data" labClass="st-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Dataset & coding controls">
     <div class="ph"><h2>Datasets &amp; Coding</h2></div>
     <div class="ctls">
@@ -330,4 +345,4 @@
       { id: 'S1.2.4', label: 'Skewness & outliers' },
     ]} />
   </aside>
-</main>
+{/snippet}
