@@ -8,6 +8,11 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { Persistent } from '../../components/ui/drawer';
+  import { drawerSnapMemory } from '../../lib/drawerSnapMemory';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { Carousel } from '../../components/ui/carousel';
   /* Titration Curves & Indicators: all 4 Edexcel combinations, half-neutralisation pKa & indicator bands (Spec 14.9–14.11). */
   import { TITRATIONS, INDICATORS, titrationPH, indicatorSuitable, type TitrationKind } from './titration';
@@ -15,6 +20,18 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: TitrationPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let mobileBeta = $state(false);
+  const manualWorkspace = $derived(mobileBeta && !off);
+  const heightPreference = drawerSnapMemory('acidbase:titration', () => 'compact');
+
+  onMount(() => {
+    initLayout(); initSurface();
+    const sync = () => { mobileBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    sync();
+    const stopLayout = onLayout(sync), stopSurface = onSurface(sync);
+    return () => { stopLayout(); stopSurface(); };
+  });
 
   const meta = $derived(TITRATIONS[prefs.kind]);
   const ind = $derived(INDICATORS.find((i) => i.id === prefs.ind) ?? INDICATORS[0]);
@@ -49,7 +66,7 @@
   })());
 </script>
 
-<main class="layout ac-tit" hidden={off}>
+<main class="layout ac-tit" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Titration curve">
     <div class="stage-head">
       <div class="label-chip">
@@ -120,6 +137,18 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <Persistent title="Controls"
+    initialSnap={() => heightPreference.readSnap('controls') === 'expanded' ? 1 : 0}
+    onSnap={(index) => heightPreference.saveSnap('controls', index === 1 ? 'expanded' : 'compact')}>
+    <div class="ac-tit-native-controls ac-tit">{@render controls()}</div>
+  </Persistent>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Indicator choice">
       <div class="ph"><h2>Indicator choice</h2></div>
@@ -149,4 +178,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

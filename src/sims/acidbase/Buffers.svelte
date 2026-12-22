@@ -11,6 +11,11 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { Persistent } from '../../components/ui/drawer';
+  import { drawerSnapMemory } from '../../lib/drawerSnapMemory';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { Carousel } from '../../components/ui/carousel';
   /* Buffers & Blood: 3D HA/A⁻ reservoir, live acid/alkali spike resistance & pure-water comparison (Spec 14.12–14.14). */
   import View3D from './View3D.svelte';
@@ -22,6 +27,18 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: BuffersPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let mobileBeta = $state(false);
+  const manualWorkspace = $derived(mobileBeta && !off);
+  const heightPreference = drawerSnapMemory('acidbase:buffers', () => 'compact');
+
+  onMount(() => {
+    initLayout(); initSurface();
+    const sync = () => { mobileBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    sync();
+    const stopLayout = onLayout(sync), stopSurface = onSurface(sync);
+    return () => { stopLayout(); stopSurface(); };
+  });
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -51,7 +68,7 @@
   });
 </script>
 
-<main class="layout ac-buf" hidden={off}>
+<main class="layout ac-buf" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="3D buffer reservoir">
     <div class="stage-head">
       <div class="label-chip">
@@ -98,6 +115,18 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <Persistent title="Controls"
+    initialSnap={() => heightPreference.readSnap('controls') === 'expanded' ? 1 : 0}
+    onSnap={(index) => heightPreference.saveSnap('controls', index === 1 ? 'expanded' : 'compact')}>
+    <div class="ac-buf-native-controls ac-buf">{@render controls()}</div>
+  </Persistent>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Buffer composition">
       <div class="ph"><h2>Reservoir composition</h2></div>
@@ -135,4 +164,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
