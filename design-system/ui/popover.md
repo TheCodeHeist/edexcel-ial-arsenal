@@ -8,7 +8,8 @@ blocking it. On a phone it becomes the same bottom sheet as a [Drawer](drawer.md
 - Settings or choices tied to one button: the settings gear, the pen's thickness, "Use in your own AI".
 - A panel to pick from that the student closes by clicking away: the paper browser.
 - Not for something the student has to deal with before going back to the page. That is a [Dialog](dialog.md).
-- Not for a list of actions (Copy, Delete, …). That will be a `dropdown-menu`.
+- Not for a list of actions or choices that closes once one is picked (Copy, Delete, …). That is a
+  [Dropdown Menu](dropdown-menu.md).
 
 ## Anatomy
 

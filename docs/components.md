@@ -117,7 +117,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `sheet` | planned | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
 | `sidebar` | planned | the docked windows beside the page: the booklet, Kernel docked and the question list. Today two separate systems run them (`sideWindow.svelte.ts` and `explorerDock.ts`) and switch on at different widths (1100px and 1024px) |
 | `popover` | built: settings (PerfPicker), OwnAI's and AskElsewhere's cards (the plain-HTML one through `openPopover`), PaperExplorer's panel, InkPad's thickness box; a bottom sheet on a phone ([page](../design-system/ui/popover.md)) | none |
-| `dropdown-menu` | planned | Kernel's `.kx-menu`, InkPad's `.ip-menu` |
+| `dropdown-menu` | adopted: Kernel's "How should Kernel help?", InkPad's shapes, eraser and toolbar-position menus; stays a small menu on a phone ([page](../design-system/ui/dropdown-menu.md)) | none |
 | `command` | planned | the search list inside CommandPalette (which becomes Command inside a Dialog) |
 | `toast` (shadcn/ui's `sonner`) | built on svelte-sonner, styled only from our tokens: Undo after clearing a paper's answers, clearing the pen pad, removing what was drawn on the question and removing a photo; InkPad's hints; the update notice ([page](../design-system/ui/toast.md)) | none. Carbon Alchemy's note in the flask stays: it explains a reaction where it happened, not a toast |
 | `tooltip` | built: takes over every `title` on the site (hover, keyboard focus, long press on touch); features keep writing `title` ([page](../design-system/ui/tooltip.md)) | none |
@@ -161,7 +161,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 built as primitives only if a second place needs them. Today only Kernel does. `trace` is built
 (`ui/trace/`, "What Kernel did" above an answer), so any later AI feature shows its steps the same way.
 
-**Not needed:** `select` (we use `native-select`), `aspect-ratio`, `avatar`, `calendar`, `date-picker`, `range-calendar`, `input-otp`, `context-menu`,
+**Not needed:** `select` (we use `native-select`), `aspect-ratio`, `avatar`, `calendar`, `date-picker`, `range-calendar`, `input-otp`, `context-menu` (left out on purpose: hidden, no phone equivalent, hides the browser's menu; use a ⋯ `dropdown-menu`),
 `menubar`, `navigation-menu`, `direction`, `code-block`, `marker`. Add one when a real use turns up.
 
 ### Blocks

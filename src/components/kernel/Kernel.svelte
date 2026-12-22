@@ -28,6 +28,7 @@
   import KernelSettings from './KernelSettings.svelte';
   import QuizCard from './QuizCard.svelte';
   import { Trace } from '../ui/trace';
+  import * as DropdownMenu from '../ui/dropdown-menu';
   import QuizSetup from './QuizSetup.svelte';
   import AskSelection from './AskSelection.svelte';
 
@@ -313,16 +314,8 @@
   }
   /* The help menu above the text box. */
   let helpOpen = $state(false);
-  let helpBox = $state<HTMLElement>();
   const help = $derived(HELP.find((h) => h.id === kernel.help)!);
   $effect(() => { if (!kernel.open || kernel.view !== 'chat') helpOpen = false; });
-  function helpKey(e: KeyboardEvent) {
-    const all = [...(helpBox?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])];
-    const i = all.indexOf(document.activeElement as HTMLElement);
-    if (e.key === 'ArrowDown') { e.preventDefault(); all[(i + 1) % all.length]?.focus(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); all[(i - 1 + all.length) % all.length]?.focus(); }
-  }
-  function toggleHelp() { helpOpen = !helpOpen; if (helpOpen) tick().then(() => helpBox?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus()); }
 
   $effect(() => {
     if (kernel.open && !render) import('../../lib/kernel/render').then((m) => (render = (s) => m.renderKernel(s, true)), () => {});
@@ -499,7 +492,7 @@
     const offElse = listenForElsewhere();
     const esc = (e: KeyboardEvent) => {
       // docked, it's part of the page: Escape hides it only from inside
-      if (e.key === 'Escape' && helpOpen) { helpOpen = false; helpBox?.querySelector('button')?.focus(); return; }
+      if (e.key === 'Escape' && helpOpen) return;   // the menu closes itself (ui/dropdown-menu), Kernel stays
       if (e.key === 'Escape' && (editing || naming) && panel?.contains(document.activeElement)) { if (editing) stopEdit(); naming = null; return; }
       // Alt+K opens Kernel, or jumps into it when it's open beside the page. (The key's place, not its letter: on a Mac
       // Option+K types a symbol. Ctrl+Alt is how some keyboards type symbols, so that's left alone.)
@@ -511,11 +504,9 @@
       if (e.key === 'Escape' && kernel.open && (!docked || panel?.contains(document.activeElement))) closeKernel();
     };
     document.addEventListener('keydown', esc);
-    const outside = (e: PointerEvent) => { if (helpOpen && !helpBox?.contains(e.target as Node)) helpOpen = false; };
-    document.addEventListener('pointerdown', outside);
     const searched = (e: Event) => { stick = true; askFromSearch(String((e as CustomEvent).detail), ready); };
     addEventListener('arsenal-kernel-ask', searched);
-    return () => { removeEventListener('arsenal-kernel-ask', searched); document.removeEventListener('pointerdown', outside); clearTimeout(movedT); removeEventListener('resize', measure); stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
+    return () => { removeEventListener('arsenal-kernel-ask', searched); clearTimeout(movedT); removeEventListener('resize', measure); stopTalk(true); offAI(); offAsk(); offElse(); document.removeEventListener('keydown', esc); document.documentElement.classList.remove('kx-open'); };
   });
 </script>
 
@@ -812,18 +803,15 @@
         </div>
       {/if}
       <div class="kx-tools-row">
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <div class="kx-help" bind:this={helpBox} onkeydown={helpKey}>
-          <button type="button" class="kx-re" aria-haspopup="menu" aria-expanded={helpOpen} title="How should Kernel help?" onclick={toggleHelp}>{help.label}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg></button>
-          {#if helpOpen}
-            <div class="kx-menu" role="menu" aria-label="How should Kernel help?">
-              {#each HELP as h (h.id)}
-                <button type="button" role="menuitemradio" aria-checked={h.id === kernel.help} onclick={() => { setHelp(h.id); helpOpen = false; input?.focus(); }}><b>{h.label}</b><small>{h.about}</small></button>
-              {/each}
-            </div>
-          {/if}
-        </div>
+        <DropdownMenu.Root bind:open={helpOpen}>
+          <DropdownMenu.Trigger class="kx-re kx-help" title="How should Kernel help?">{help.label}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg></DropdownMenu.Trigger>
+          <DropdownMenu.Content label="How should Kernel help?" side="top" class="kx-help-menu">
+            {#each HELP as h (h.id)}
+              <DropdownMenu.RadioItem checked={h.id === kernel.help} onSelect={() => { setHelp(h.id); input?.focus(); }}><span><b>{h.label}</b><small>{h.about}</small></span></DropdownMenu.RadioItem>
+            {/each}
+          </DropdownMenu.Content>
+        </DropdownMenu.Root>
         <button type="button" class="kx-re" onclick={() => (kernel.view = 'quiz')}>Quiz me</button>
       </div>
       <div class="kx-inputrow">
