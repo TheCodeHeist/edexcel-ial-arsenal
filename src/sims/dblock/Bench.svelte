@@ -1,6 +1,7 @@
 <script lang="ts">
   /* The bench view: stock shelf (or the unknown-ion panel) | test tube on the white tile + reagent rack | notebook. */
   import { onMount } from 'svelte';
+  import { Icon } from '../../components/ui/icon';
   import { chem, ox, supN } from '../../lib/chem';
   import { rgba } from '../../lib/util';
   import { SP, SHELF, RG, RACK, AMT, TY, METAL, liqOf, laOf, dOf, dNote, type ReagentId, type Amount } from './data';
@@ -74,9 +75,15 @@
     <div class="stage-head">
       <div class="label-chip"><small>Tube</small><span>{#if H}Unknown sample{:else}{@html chem(S.f)}{/if}</span></div>
       <div class="stage-tools">
-        <button class="btn" type="button" disabled={!bench.canUndo} onclick={() => bench.undo()}>Undo</button>
-        <button class="btn" type="button" disabled={bench.busy}
-          onclick={() => bench.fresh(bench.mode === 'unknown' && bench.unknown ? bench.unknown : bench.start)}>Fresh tube</button>
+        <button class="btn tube-action" type="button" disabled={!bench.canUndo} onclick={() => bench.undo()}>
+          <Icon name="undo" class="tube-action-icon" width="20" height="20" focusable="false" />
+          <span>Undo</span>
+        </button>
+        <button class="btn tube-action" type="button" disabled={bench.busy}
+          onclick={() => bench.fresh(bench.mode === 'unknown' && bench.unknown ? bench.unknown : bench.start)}>
+          <Icon name="fresh-tube" class="tube-action-icon" width="20" height="20" focusable="false" />
+          <span>Fresh tube</span>
+        </button>
       </div>
     </div>
     <div class="tile" bind:this={tile}>

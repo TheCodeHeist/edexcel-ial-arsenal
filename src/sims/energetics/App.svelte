@@ -2,6 +2,8 @@
   /* Energetics Lab: Edexcel IAL Chemistry Unit 2 (Topic 6, CP 2) and Unit 4 (Topic 12: Born–Haber, Entropy & ΔG).
      Tabs with hash routes: #calorimetry, #hess, #bonds, #bornhaber, #entropy, #practice. */
   import { onMount, tick } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -33,6 +35,7 @@
   const topic = persisted<{ t: Topic | 'all' }>('energetics-topic', { t: 'all' });
   score.streak = 0;
 
+  let phoneBeta = $state(getLayout() === 'next' && getSurface().surface === 'phone');
   let mode = $state<Mode>('calorimetry');
   let calRef = $state<ReturnType<typeof Calorimetry>>();
   const views: Record<Mode, HTMLElement | undefined> = $state({
@@ -280,10 +283,14 @@
   ]);
 
   onMount(() => {
+    initLayout(); initSurface();
+    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    update();
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
@@ -291,9 +298,9 @@
   back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.calorimetry}><Calorimetry bind:this={calRef} prefs={cal} hidden={mode !== 'calorimetry'} bind:stats={stats.calorimetry} /></div>
-<div bind:this={views.hess}><Hess prefs={hess} hidden={mode !== 'hess'} bind:stats={stats.hess} /></div>
+<div bind:this={views.calorimetry}><Calorimetry bind:this={calRef} prefs={cal} {phoneBeta} hidden={mode !== 'calorimetry'} bind:stats={stats.calorimetry} /></div>
+<div bind:this={views.hess}><Hess prefs={hess} {phoneBeta} hidden={mode !== 'hess'} bind:stats={stats.hess} /></div>
 <div bind:this={views.bonds}><Bonds prefs={bonds} hidden={mode !== 'bonds'} bind:stats={stats.bonds} /></div>
 <div bind:this={views.bornhaber}><BornHaber prefs={bh} hidden={mode !== 'bornhaber'} bind:stats={stats.bornhaber} /></div>
-<div bind:this={views.entropy}><Entropy prefs={ent} hidden={mode !== 'entropy'} bind:stats={stats.entropy} /></div>
+<div bind:this={views.entropy}><Entropy prefs={ent} {phoneBeta} hidden={mode !== 'entropy'} bind:stats={stats.entropy} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

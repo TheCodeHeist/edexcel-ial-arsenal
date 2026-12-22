@@ -1,8 +1,11 @@
 <script lang="ts">
   /* The colour atlas: every species (by metal) and every reaction (cards or flowcharts), with self-test. */
-  import { tick } from 'svelte';
+  import { onMount, tick } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { chem, ox } from '../../lib/chem';
   import { enter, fadeIn } from '../../lib/motion';
+  import { Collapsible } from '../../components/ui/collapsible';
   import SubTabs from '../../components/ui/SubTabs.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import FilterRow from '../../components/ui/FilterRow.svelte';
@@ -22,6 +25,16 @@
   let epoch = $state(0);            // bumps to clear every card's self-test state
   let grid = $state<HTMLElement>(), flows = $state<HTMLElement>();
   let speciesEl = $state<HTMLElement>(), rxEl = $state<HTMLElement>(), cardsEl = $state<HTMLElement>(), flowEl = $state<HTMLElement>();
+
+  let collapsible = $state(false);
+  let collapsed = $state<Partial<Record<MetalId, boolean>>>({});
+  onMount(() => {
+    initLayout(); initSurface();
+    const update = () => (collapsible = getLayout() === 'next' && getSurface().surface === 'phone');
+    update();
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
+    return () => { stopLayout(); stopSurface(); };
+  });
 
   const bySpecies = METALS.map((m) => [m, Object.keys(SP).filter((id) => SP[id].m === m)] as const);
   const list = $derived(T.map((t, i) => ({ t, i }))
@@ -75,9 +88,23 @@
   {#key epoch}
     <div hidden={sub !== 'species'} bind:this={speciesEl}>
       {#each bySpecies as [m, ids] (m)}
-        <section class="metal"><h3>{METAL[m]} <span>{m}</span></h3>
-          <div class="agrid">{#each ids as id (id)}<SpeciesCard {id} {quiz} onscore={score1} />{/each}</div>
-        </section>
+        {#snippet metalHeading()}<h3>{METAL[m]} <span>{m}</span></h3>{/snippet}
+        {#snippet metalCards()}
+          <div class="agrid">
+            {#each ids as id (id)}<SpeciesCard {id} {quiz} onscore={score1} />{/each}
+          </div>
+        {/snippet}
+        {#if collapsible}
+          <Collapsible class="metal" bind:open={() => !collapsed[m], (open) => (collapsed[m] = !open)}>
+            {#snippet trigger()}{@render metalHeading()}{/snippet}
+            {@render metalCards()}
+          </Collapsible>
+        {:else}
+          <section class="metal">
+            {@render metalHeading()}
+            {@render metalCards()}
+          </section>
+        {/if}
       {/each}
     </div>
 

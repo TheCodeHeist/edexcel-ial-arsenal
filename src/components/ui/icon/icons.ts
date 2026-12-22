@@ -10,6 +10,7 @@ export const ICONS = {
   copy: 'M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
   search: 'm21 21-4.3-4.3',
   undo: 'm8 5-5 5 5 5M3 10h11a5 5 0 0 1 0 10h-2',
+  'fresh-tube': 'M4 3h9M5.5 3v14a3 3 0 0 0 6 0V3M5.5 12h6M17.5 6v8m-4-4h8',
   redo: 'm16 5 5 5-5 5M21 10H10a5 5 0 0 0 0 10h2',
 } as const;
 

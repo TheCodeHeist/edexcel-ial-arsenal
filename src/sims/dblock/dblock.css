@@ -59,6 +59,8 @@
 .metal{margin-bottom:22px}
 .metal h3{font:750 22px/1 var(--f-display);margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
 .metal h3 span{font:600 11px/1 var(--f-mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.metal>summary{width:100%;min-height:44px;justify-content:space-between;padding:8px 0;margin-bottom:8px}
+.metal>summary h3{margin:0}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;align-items:start}
 .at{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:10px;min-width:0;position:relative}
 .at .mt{background:var(--tile);border-radius:var(--r-sm);height:86px;display:grid;place-items:center;position:relative}
@@ -109,3 +111,22 @@
 :root[data-surface="phone"] .spcard{padding:6px 12px 12px}
 :root[data-surface="phone"] .sp-f{font-size:21px}
 :root[data-surface="phone"] .idgrid button{min-height:42px;font-size:13.5px}
+
+/* Keep the stage actions in one small row on New Beta phones. */
+.tube-action-icon{display:none}
+:root[data-surface="phone"][data-lab-ui="flat"] .stage[aria-label="Test tube"] > .stage-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .stage[aria-label="Test tube"] .label-chip{
+  min-width:0;justify-self:start;white-space:normal;overflow-wrap:anywhere;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .stage[aria-label="Test tube"] .stage-tools{
+  justify-content:flex-end;flex-wrap:nowrap;gap:6px;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .tube-action{
+  display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .tube-action-icon{display:block}
+:root[data-surface="phone"][data-lab-ui="flat"] .tube-action > span{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
