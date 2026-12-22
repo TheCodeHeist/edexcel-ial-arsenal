@@ -146,7 +146,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `kbd` | planned | 43 `<kbd>`s |
 | `alert`, `empty` | planned | notes, warnings and "nothing here yet" states |
 | `item` | planned | list rows (search results, practice topics, resource rows) |
-| `skeleton`, `spinner` | planned | loading states |
+| `skeleton`, `spinner` | adopted: the answer box and equation editor while they load (skeleton); Kernel's mic, the Mark and Check buttons, the Graph Lab's engine (spinner) ([skeleton](../design-system/ui/skeleton.md), [spinner](../design-system/ui/spinner.md)) | loading states: four hand-drawn spinners and the "Loading…" text |
 | `separator`, `breadcrumb`, `pagination`, `combobox` | planned | small one-offs (`combobox` for the contribution form's paper picker) |
 | `chart` | planned | lab plots and Insights bars (shared axes, gridlines, labels) |
 | `icon` | planned (not in shadcn, which uses an icon package) | inline SVG copied into 112 files |

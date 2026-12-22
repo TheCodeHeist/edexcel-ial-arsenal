@@ -7,6 +7,7 @@
   import { isPhone } from '../../lib/surface';
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
+  import { Spinner } from '../ui/spinner';
   import {
     kernel, initKernel, currentChat, closeKernel, openKernel, newChat, selectChat, deleteChat, undeleteChat, pinChat, renameChat, rememberHere, dockKernel, send, stop, retry, swapAnswer, askFromSearch, lookAt, putAway, setHelp, HELP,
     listenForAsks, allowanceSummary, refreshAccount, MAX_PHOTOS, type KChat, type KMsg,
@@ -859,7 +860,7 @@
             <button type="button" class="kx-icon-btn kx-mic kx-rec-done" class:busy={transcribing} disabled={transcribing} onclick={talk}
               aria-label="Done: transcribe the recording" title="Done: transcribe it">
               {#if transcribing}
-                <span class="kx-spin" aria-hidden="true"></span>
+                <Spinner />
               {:else}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               {/if}
