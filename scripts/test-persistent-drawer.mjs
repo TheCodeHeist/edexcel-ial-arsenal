@@ -103,6 +103,16 @@ try {
   await dialog.getByRole('button', {name:'Close native dialog'}).tap();
   await dialog.waitFor({state:'hidden'});
   await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Open native dialog');
+  await dialogTrigger.press('Enter');
+  await dialog.waitFor();
+  const dialogSearch = dialog.getByRole('textbox', {name:'Dialog search'});
+  await dialogSearch.focus();
+  await resizeKeyboard(true);
+  await dialogSearch.press('F2');
+  await dialog.waitFor({state:'detached'});
+  await resizeKeyboard(false);
+  assert.deepEqual(errors, [], 'removing a native dialog with focused input must not mutate Svelte state during teardown');
+
   await stage.tap();
   assert.equal(await page.getByLabel('Stage count').textContent(), '2');
   assert.equal(await done.getAttribute('aria-expanded'), 'true');
