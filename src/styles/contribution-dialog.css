@@ -38,8 +38,9 @@
 .picker-change { min-height: 24px; padding: 2px 4px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .correction-dialog form, .correction-dialog section { display: grid; gap: 14px; }
 .correction-dialog label { display: grid; gap: 6px; font-weight: 600; }
-/* the text fields and lists are the site's Input, Textarea and Native Select (ui/input); these are the checkboxes */
-.correction-dialog input:not(.ui-field) {
+/* the text fields and lists are the site's Input, Textarea and Native Select (ui/input), the ticks its Checkbox; this is
+   what's left (the hidden kind radios) */
+.correction-dialog input:not(.ui-field):not(.ui-checkbox) {
   box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; padding: 10px;
   border-radius: 10px; border: 1px solid var(--rim); background: var(--surf); color: var(--ink); font: inherit; font-weight: 400;
 }
@@ -47,7 +48,7 @@
 .field-error { margin: 0; color: var(--bad); font-size: .9em; }
 .correction-kept { color: var(--ink); }
 .correction-dialog small, .correction-note { color: var(--muted); font-size: .9em; font-weight: 400; margin: 0; }
-.correction-dialog :is(input:not(.ui-field),button,a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.correction-dialog :is(input:not(.ui-field):not(.ui-checkbox),button,a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .correction-primary { width: 100%; justify-content: center; }
 #contribution-dialog .btn { min-height: 44px; }   /* an id, because the phone and tablet rules set every .btn lower */
 .correction-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -75,8 +76,7 @@
 }
 @media print { .correction-dialog { display: none !important; } }
 .correction-dialog fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; }
-.correction-dialog .suggestion-check { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; }
-.correction-dialog .suggestion-check input { width: 20px; min-width: 20px; min-height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+.correction-dialog .suggestion-check { display: flex; font-weight: 400; }
 
 /* A phone rotated sideways is not a desktop merely because it exceeds 760px.
    Keep short desktop windows on the desktop rule unless very narrow. */

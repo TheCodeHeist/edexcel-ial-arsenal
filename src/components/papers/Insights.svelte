@@ -11,6 +11,7 @@
   import { topicStats, seriesOf, seriesLabel, type TopicStats, type UnitInsights, type InsightCluster } from '../../lib/papers/insights';
   import type { PartKind } from '../../lib/papers/types';
   import { cardClass } from '../ui/card';
+  import { Checkbox } from '../ui/checkbox';
 
   interface Unit { code: string; badge: string; title: string; papers: number }
   let { subject, units }: { subject: string; units: Unit[] } = $props();
@@ -221,7 +222,7 @@
 
     {:else if view === 'heatmap'}
       <div class="ins-bar">
-        <label class="ins-check"><input type="checkbox" bind:checked={showUnset} /> Show points never set</label>
+        <Checkbox bind:checked={showUnset}>Show points never set</Checkbox>
         <div class="ins-legend" aria-label="Marks on the point in that paper">
           <span>Marks</span>
           {#each STEPS as [a, b], i}<span class="key"><i class="s{i + 1}"></i>{b === Infinity ? `${a}+` : `${a}–${b}`}</span>{/each}
@@ -365,7 +366,6 @@
   .ins-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px}
   .ins-count{font:600 12px/1 var(--f-mono);color:var(--muted)}
   .ins-help{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:80ch}
-  .ins-check{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;cursor:pointer}
   .ins-h{font-size:16px;margin:18px 0 8px}
   .ins-h span{font:600 12px/1 var(--f-mono);color:var(--muted);margin-left:6px}
 

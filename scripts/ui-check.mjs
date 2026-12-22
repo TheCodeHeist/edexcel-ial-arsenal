@@ -38,6 +38,9 @@ const KINDS = {
   card: { re: /class=["'`](?:[^"'`]*\s)?(?:panel|glass)(?=[\s"'`])/g, use: '<Card> from ui/card, or cardClass() where the element keeps its own scoped styles' },
   // A hand-built search pill, or the old SearchInput (kept for the labs).
   search: { re: /class=["'](?:[^"']*\s)?search(?=[\s"'])|from ['"][^'"]*ui\/SearchInput\.svelte['"]/g, use: '<SearchField> or <InputGroup.Root> from ui/input-group' },
+  checkbox: { re: /type=["']checkbox["']/g, use: '<Checkbox> from ui/checkbox' },
+  radio: { re: /type=["']radio["']|role=["']radio(?:group)?["']/g, use: 'ui/radio-group (or ui/toggle-group for a view or filter)' },
+  switch: { re: /role=["']switch["']|class=["'][^"']*\b(?:sw-track|cmd-sw)\b/g, use: '<Switch> or <SwitchTrack> from ui/switch' },
   focusTrap: { re: /\bfocusTrap\b/g, use: 'the primitive, which traps focus itself' },
   unitPills: { re: /class=["'][^"']*\bu-pill\b/g, use: 'blocks/unit-picker' },
   zIndex: { re: /z-index\s*:\s*-?\d{2,}/g, use: 'a --z-* token from src/styles/tokens.css' },

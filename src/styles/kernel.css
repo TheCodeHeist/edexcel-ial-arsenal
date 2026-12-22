@@ -348,7 +348,5 @@
 .own-tutor{display:flex;flex-direction:column;gap:9px;padding-top:9px;font-size:12.5px;line-height:1.45}
 .own-tutor p,.own-tutor ul{margin:0}
 .own-tutor ul{padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
-.own-me{display:flex;align-items:center;gap:8px;cursor:pointer}
-.own-me input{accent-color:var(--accent);width:16px;height:16px;margin:0;flex:none}
 :root[data-surface="phone"] .own-card .btn,:root[data-surface="phone"] .own-tutor .btn{min-height:40px;width:auto!important}
 @media print{ .own-ai,.kx-fab,.kx-panel,.kx-asksel,.kx-scrim,.kx-ask,.kx-else{display:none !important} html.kx-open body{padding-right:0} }

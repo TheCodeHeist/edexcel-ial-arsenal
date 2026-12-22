@@ -143,10 +143,6 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .pp-txt{min-width:0}
 .pp-row .nm{display:block;font-weight:650;font-size:13.5px;line-height:1.25}
 .pp-row .vn{display:block;font:500 10.5px/1.3 var(--f-mono);color:var(--muted)}
-.sw-track{flex:none;width:36px;height:21px;border-radius:999px;padding:2px;background:color-mix(in srgb,var(--ink) 16%,transparent);display:flex;align-items:center;transition:background-color .22s}
-.sw-track i{display:block;width:17px;height:17px;border-radius:50%;background:var(--surf);box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .28s var(--spring)}
-.pp-row[aria-checked="true"] .sw-track{background:var(--accent)}
-.pp-row[aria-checked="true"] .sw-track i{transform:translateX(15px)}
 .pp-group{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
 .pp-lbl{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .pp-seg{padding:2px}
@@ -187,10 +183,6 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .cmd-x{width:26px;height:26px;margin:0;font-size:12px}
 .cmd-of{display:flex;align-items:center;gap:4px;padding:6px 14px 6px 8px;border-bottom:1px solid var(--line)}
 /* on or off, for settings: drawn like the switches in Settings */
-.cmd-sw{flex:none;position:relative;width:32px;height:19px;border-radius:999px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:background-color .2s}
-.cmd-sw i{position:absolute;top:2.5px;left:2.5px;width:14px;height:14px;border-radius:50%;background:var(--solid);box-shadow:0 1px 2px var(--shadow);transition:transform .2s}
-.cmd-sw.on{background:var(--accent)}
-.cmd-sw.on i{transform:translateX(13px)}
 .cmd-msg{margin:0;font-size:12.5px;color:var(--good);font-weight:600}
 .cmd-msg.show{padding:8px 16px;border-top:1px solid var(--line)}
 .cmd-msg.bad{color:var(--bad)}

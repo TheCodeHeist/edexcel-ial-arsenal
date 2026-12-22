@@ -11,6 +11,7 @@ import PaperPicker from './PaperPicker.astro';
 import Input from '../ui/input/Input.astro';
 import Textarea from '../ui/textarea/Textarea.astro';
 import NativeSelect from '../ui/native-select/NativeSelect.astro';
+import Checkbox from '../ui/checkbox/Checkbox.astro';
 ---
 <dialog id="contribution-dialog" class="correction-dialog" aria-labelledby="contribution-title">
   <!-- the notch: only shown on a phone, where the form is a bottom sheet (ui/dialog/native.ts) -->
@@ -63,7 +64,7 @@ import NativeSelect from '../ui/native-select/NativeSelect.astro';
       <label>Made by<Input size="lg" name="creator" maxlength="80" required /></label>
       <label><span>Start at <small>(optional)</small></span><Input size="lg" name="time" maxlength="8" placeholder="2:15" /></label>
       <label>Why it's good<Textarea size="lg" name="why" rows="3" minlength="10" maxlength="600" required /></label>
-      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> This links to the original work, shared by its creator.</label>
+      <Checkbox class="suggestion-check" name="checks" value="yes" required>This links to the original work, shared by its creator.</Checkbox>
     </fieldset>
     <fieldset data-kind="mcq-explanation" hidden disabled>
       <PaperPicker mcq />
@@ -72,7 +73,7 @@ import NativeSelect from '../ui/native-select/NativeSelect.astro';
       <label><span data-right-label>Why the answer is right</span><Textarea size="lg" name="right" rows="4" required minlength="20" maxlength="700" /></label>
       <p class="correction-note">Explain at least one wrong option. All three is best.</p>
       {['A','B','C','D'].map(letter => <label data-wrong={letter}>Why {letter} is wrong<Textarea size="lg" name={'wrong_'+letter} maxlength="500" rows="2" /></label>)}
-      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote or improved this myself and checked it against the published mark scheme.</label>
+      <Checkbox class="suggestion-check" name="checks" value="yes" required>I wrote or improved this myself and checked it against the published mark scheme.</Checkbox>
     </fieldset>
     <fieldset data-kind="recall" hidden disabled>
       <label>Video or notes<NativeSelect size="lg" name="resource" required><option value="">Choose one that's on the site</option></NativeSelect></label>
@@ -80,7 +81,7 @@ import NativeSelect from '../ui/native-select/NativeSelect.astro';
       <p class="correction-note">Add up to ten questions. Choose flashcard or multiple choice for each.</p>
       <div data-recall-list class="recall-editor"></div>
       <Button data-add-question>Add another question</Button>
-      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote these myself and checked every answer against the resource and the spec.</label>
+      <Checkbox class="suggestion-check" name="checks" value="yes" required>I wrote these myself and checked every answer against the resource and the spec.</Checkbox>
     </fieldset>
     <fieldset data-kind="feedback" hidden disabled>
       <label>What kind?<NativeSelect size="lg" name="kind" required><option value="">Choose a type</option><option>Something's broken</option><option>An idea</option><option>Something else</option></NativeSelect></label>

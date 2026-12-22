@@ -1,0 +1,9 @@
+---
+/* Checkbox for Astro pages (design-system/ui/checkbox.md): the same box as Checkbox.svelte. The slot is its words;
+   other attributes (name, value, required, checked) go to the input. */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'input'>, 'type' | 'class'> & { class?: string };
+const { class: cls, ...rest } = Astro.props;
+---
+<label class:list={['ui-check', cls]}><input type="checkbox" class="ui-checkbox" {...rest} /><span><slot /></span></label>

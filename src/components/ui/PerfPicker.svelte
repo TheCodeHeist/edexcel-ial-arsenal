@@ -19,6 +19,7 @@
   import ProgressModal from './ProgressModal.svelte';
   import * as Popover from './popover';
   import KeyboardHelp from './KeyboardHelp.svelte';
+  import { Switch } from './switch';
 
   let t = $state<ThemeState | null>(null);
   let p = $state<PerfState | null>(null);
@@ -286,47 +287,42 @@
     </div>
 
     <div class="pp-list" style="margin-top:8px">
-      <button type="button" class="pp-row" role="switch" aria-checked={p.reducedMotion} onclick={() => flip('reducedMotion')}>
+      <Switch class="pp-row" checked={p.reducedMotion} onCheckedChange={() => flip('reducedMotion')}>
         <span class="pp-txt">
           <span class="nm">Reduce motion</span>
           <span class="vn">{p.reducedMotion ? 'Stops animations, spin & transitions' : 'Smooth animations (follows OS)'}</span>
         </span>
-        <span class="sw-track" aria-hidden="true"><i></i></span>
-      </button>
+      </Switch>
 
       {#if !flat && !flatLab}
-        <button type="button" class="pp-row" role="switch" aria-checked={!p.glass} onclick={() => flip('glass')}>
+        <Switch class="pp-row" checked={!p.glass} onCheckedChange={() => flip('glass')}>
           <span class="pp-txt">
             <span class="nm">Reduce transparency</span>
             <span class="vn">{!p.glass ? 'Solid panels, no blur' : 'Some panels are see-through'}</span>
           </span>
-          <span class="sw-track" aria-hidden="true"><i></i></span>
-        </button>
+        </Switch>
       {/if}
 
-      <button type="button" class="pp-row" role="switch" aria-checked={a.colorBlind} onclick={() => flipA11y('colorBlind')}>
+      <Switch class="pp-row" checked={a.colorBlind} onCheckedChange={() => flipA11y('colorBlind')}>
         <span class="pp-txt">
           <span class="nm">Colour-blind mode</span>
           <span class="vn">{a.colorBlind ? 'Blue & orange right/wrong + Okabe–Ito charts' : 'Standard palette colours'}</span>
         </span>
-        <span class="sw-track" aria-hidden="true"><i></i></span>
-      </button>
+      </Switch>
 
-      <button type="button" class="pp-row" role="switch" aria-checked={a.readingGuide} onclick={() => flipA11y('readingGuide')}>
+      <Switch class="pp-row" checked={a.readingGuide} onCheckedChange={() => flipA11y('readingGuide')}>
         <span class="pp-txt">
           <span class="nm">Reading guide</span>
           <span class="vn">{a.readingGuide ? 'Horizontal ruler follows pointer & focus' : 'Off'}</span>
         </span>
-        <span class="sw-track" aria-hidden="true"><i></i></span>
-      </button>
+      </Switch>
 
-      <button type="button" class="pp-row" role="switch" aria-checked={a.readAsText} onclick={() => flipA11y('readAsText')}>
+      <Switch class="pp-row" checked={a.readAsText} onCheckedChange={() => flipA11y('readAsText')}>
         <span class="pp-txt">
           <span class="nm">Read questions as text</span>
           <span class="vn">{a.readAsText ? 'Shows extracted text under paper crops' : 'Show printed paper crops only'}</span>
         </span>
-        <span class="sw-track" aria-hidden="true"><i></i></span>
-      </button>
+      </Switch>
     </div>
 
     <div class="pp-a11y-links">
@@ -351,30 +347,27 @@
 
     <div class="pp-list">
       {#if !flatLab}
-        <button type="button" class="pp-row" role="switch" aria-checked={p.aurora} onclick={() => flip('aurora')}>
+        <Switch class="pp-row" checked={p.aurora} onCheckedChange={() => flip('aurora')}>
           <span class="pp-txt">
             <span class="nm">{flat ? 'Background glow' : 'Aurora glow'}</span>
             <span class="vn">{flat ? (p.aurora ? 'Soft colour behind the page' : 'Plain background') : p.aurora ? 'Drifting ambient blobs' : 'Clean static background'}</span>
           </span>
-          <span class="sw-track" aria-hidden="true"><i></i></span>
-        </button>
+        </Switch>
       {/if}
 
-      <button type="button" class="pp-row" role="switch" aria-checked={p.bloom} onclick={() => flip('bloom')}>
+      <Switch class="pp-row" checked={p.bloom} onCheckedChange={() => flip('bloom')}>
         <span class="pp-txt">
           <span class="nm">3D bloom</span>
           <span class="vn">{p.bloom ? 'Post-processing glow pass' : 'Direct render · lighter 3D'}</span>
         </span>
-        <span class="sw-track" aria-hidden="true"><i></i></span>
-      </button>
+      </Switch>
 
-      <button type="button" class="pp-row" role="switch" aria-checked={p.showFps} onclick={() => flip('showFps')}>
+      <Switch class="pp-row" checked={p.showFps} onCheckedChange={() => flip('showFps')}>
         <span class="pp-txt">
           <span class="nm">FPS counter</span>
           <span class="vn">{p.showFps ? 'Live badge on 3D views' : 'Hidden'}</span>
         </span>
-        <span class="sw-track" aria-hidden="true"><i></i></span>
-      </button>
+      </Switch>
     </div>
 
     <div class="pp-group">

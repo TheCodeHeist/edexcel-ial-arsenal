@@ -9,7 +9,8 @@
   "unitPills": 2
  },
  "src/components/contribute/ContributionDialog.astro": {
-  "dialog": 1
+  "dialog": 1,
+  "radio": 1
  },
  "src/components/kernel/AskElsewhere.astro": {
   "dialog": 1
@@ -59,6 +60,10 @@
  },
  "src/lib/contributionMotion.ts": {
   "dialog": 1
+ },
+ "src/lib/kernel/tools.ts": {
+  "radio": 1,
+  "switch": 1
  },
  "src/lib/ui/cropZoom.ts": {
   "dialog": 2
@@ -215,6 +220,7 @@
   "oldSeg": 1,
   "field": 8,
   "card": 2,
+  "checkbox": 2,
   "btn": 2
  },
  "src/sims/decision/Routes.svelte": {
@@ -222,6 +228,7 @@
   "field": 2,
   "badge": 2,
   "card": 2,
+  "checkbox": 1,
   "btn": 1
  },
  "src/sims/decision/Sorting.svelte": {
@@ -231,6 +238,7 @@
   "btn": 1
  },
  "src/sims/decision/StepBar.svelte": {
+  "checkbox": 1,
   "btn": 6
  },
  "src/sims/decision/Trees.svelte": {
@@ -297,6 +305,7 @@
   "oldSeg": 1,
   "field": 6,
   "card": 2,
+  "checkbox": 1,
   "btn": 19
  },
  "src/sims/graph/FunctionsGuide.svelte": {
@@ -349,6 +358,7 @@
   "chip": 5,
   "field": 2,
   "card": 7,
+  "checkbox": 1,
   "btn": 3
  },
  "src/sims/kinetics/Practicals.svelte": {
@@ -378,6 +388,7 @@
   "field": 11,
   "badge": 1,
   "card": 2,
+  "checkbox": 1,
   "btn": 2
  },
  "src/sims/mechanics/ElasticShm.svelte": {
@@ -391,6 +402,7 @@
   "field": 3,
   "badge": 1,
   "card": 2,
+  "checkbox": 1,
   "btn": 2
  },
  "src/sims/mechanics/Moments.svelte": {
@@ -421,6 +433,7 @@
   "oldSeg": 1,
   "field": 1,
   "card": 6,
+  "checkbox": 2,
   "btn": 8
  },
  "src/sims/particles/Matter.svelte": {
@@ -522,6 +535,7 @@
   "oldSeg": 1,
   "badge": 1,
   "card": 2,
+  "checkbox": 1,
   "btn": 4
  },
  "src/sims/stats/Correlation.svelte": {
@@ -542,6 +556,7 @@
   "field": 13,
   "badge": 4,
   "card": 2,
+  "checkbox": 1,
   "btn": 2
  },
  "src/sims/stats/Probability.svelte": {
@@ -575,6 +590,7 @@
   "chip": 4,
   "oldSeg": 1,
   "card": 10,
+  "checkbox": 3,
   "btn": 3
  },
  "src/sims/waves/Photon.svelte": {
@@ -593,6 +609,7 @@
   "oldSeg": 1,
   "field": 4,
   "card": 11,
+  "checkbox": 2,
   "btn": 13
  },
  "src/styles/controls.css": {

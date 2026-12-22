@@ -28,6 +28,7 @@
   import EquationEditor from './EquationEditor.svelte';
   import { explainUrl, isPaperId } from '../../lib/contribute';
   import { Badge } from '../ui/badge';
+  import * as RadioGroup from '../ui/radio-group';
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
      it belongs to, for marking a question's parts together. `topics` are the part's spec points with their pages,
@@ -127,7 +128,6 @@
 
   // switching between typing and writing changes how it's shown, not the answer: no new revision
   function setMode(m: AnswerMode) { answerFor(id).mode = m; save(); }
-  function pickLetter(l: Letter) { edited(id, (x) => { x.pick = x.pick === l ? undefined : l; }); }
   function onText(e: Event) {
     const t = e.currentTarget as HTMLTextAreaElement;
     edited(id, (x) => { x.text = t.value; });
@@ -277,16 +277,7 @@
   $effect(() => { if (queued) announce = `${label} will be marked when you're back online.`; });
 
   /* A–D as a radio group: arrow keys move and choose, as in any radio group */
-  function mcqKeys(e: KeyboardEvent) {
-    const order: Letter[] = ['A', 'B', 'C', 'D'];
-    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-    const letter = /^[a-d]$/i.test(e.key) ? (e.key.toUpperCase() as Letter) : null;
-    if (!step && !letter) return;
-    e.preventDefault();
-    const next = letter ?? order[(order.indexOf(a?.pick ?? (step > 0 ? 'D' : 'A')) + step + 4) % 4];
-    if (a?.pick !== next) edited(id, (x) => { x.pick = next; });
-    (e.currentTarget as HTMLElement).querySelector<HTMLButtonElement>(`[data-l="${next}"]`)?.focus();
-  }
+
   function openSelf() { selfOpen = !selfOpen; selfScore = res?.by === 'self' ? res.got : 0; }
   function saveSelf() { setResult(id, { got: selfScore, max: marks, by: 'self' }); selfOpen = false; }
 
@@ -376,14 +367,14 @@
       </div>
 
       {#if isMcq}
-        <div class="pa-mcq" role="radiogroup" tabindex="-1" aria-label={`Answer to ${label}`} onkeydown={mcqKeys}>
+        <RadioGroup.Root label={`Answer to ${label}`} class="pa-mcq" value={a?.pick} deselectable onValueChange={(l) => edited(id, (x) => { x.pick = l as Letter | undefined; })}>
           {#each ['A', 'B', 'C', 'D'] as l (l)}
             {@const right = res && !old && answer && l === answer}
             {@const wrong = res && !old && a?.pick === l && l !== answer}
-            <button type="button" role="radio" data-l={l} aria-checked={a?.pick === l} tabindex={(a?.pick ?? 'A') === l ? 0 : -1}
-              aria-label={`${l}${right ? ', the right answer' : wrong ? ', wrong' : ''}`} class:right class:wrong onclick={() => pickLetter(l as Letter)}>{l}</button>
+            <RadioGroup.Item value={l} size="lg" tone={right ? 'good' : wrong ? 'bad' : undefined}
+              aria-label={`${l}${right ? ', the right answer' : wrong ? ', wrong' : ''}`}>{l}</RadioGroup.Item>
           {/each}
-        </div>
+        </RadioGroup.Root>
       {:else if mode === 'type'}
         <Textarea bind:ref={box} size="lg" class="pa-text" rows={Math.min(8, 2 + marks)} value={a?.text ?? ''} oninput={onText}
           placeholder={kind === 'calc' ? 'Show your working, one step per line, then your answer with its unit… (x^2, sqrt(2), 3x10^8 all work)' : 'Write your answer…'}
@@ -566,15 +557,6 @@
   .pa-mode button { border: 0; background: none; padding: 5px 14px; border-radius: 999px; font: 600 12.5px/1 var(--f-body); color: var(--muted); cursor: pointer; }
   .pa-mode button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 
-  .pa-mcq { display: flex; gap: 8px; flex-wrap: wrap; }
-  .pa-mcq button { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--rim); background: var(--raised); color: var(--ink);
-    font: 700 16px/1 var(--f-display); cursor: pointer; transition: transform .15s var(--spring, ease), background-color .15s; }
-  .pa-mcq button:hover { border-color: var(--accent); }
-  .pa-mcq button:active { transform: scale(.94); }
-  .pa-mcq button[aria-checked="true"] { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
-  .pa-mcq button.right { background: color-mix(in srgb, var(--good) 12%, var(--raised)); border-color: var(--good); color: color-mix(in srgb, var(--good) 40%, var(--pk)); }
-  .pa-mcq button.wrong { background: color-mix(in srgb, var(--bad) 12%, var(--raised)); border-color: var(--bad); color: color-mix(in srgb, var(--bad) 40%, var(--pk)); }
-  .pa-mcq button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .pa-syms { display: flex; flex-wrap: wrap; gap: 4px; }
   .pa-syms .pa-eqbtn { display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; font-weight: 600; font-size: 13px; }
@@ -602,7 +584,6 @@
 
   .pa-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   :global(.btn.pa-discuss) { margin-left: auto; }
-  @media (prefers-reduced-motion: reduce) { .pa-mcq button { transition: none; } }
   :global(.btn) svg { width: 16px; height: 16px; }
   .pa-err { margin: 0; font-size: 13px; color: var(--bad); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
 

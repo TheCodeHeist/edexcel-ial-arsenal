@@ -1,0 +1,18 @@
+/* Checkbox (design-system/ui/checkbox.md): an 18px box on the field's surface with a --muted edge (3:1 against the page); ticked,
+   it fills with --accent and shows a tick in --accent-ink. The input stays native (appearance:none only), so it is
+   still a form control. 20px on a phone. */
+.ui-check{display:inline-flex;align-items:flex-start;gap:9px;cursor:pointer;line-height:1.4;-webkit-user-select:none;user-select:none}
+.ui-checkbox{-webkit-appearance:none;appearance:none;flex:none;display:inline-grid;place-items:center;width:18px;height:18px;margin:1px 0 0;
+  border:1.5px solid color-mix(in srgb,var(--muted) 85%,transparent);border-radius:5px;background:var(--solid);cursor:pointer;transition:background-color .15s,border-color .15s}
+.ui-checkbox::after{content:"";width:5px;height:9px;margin-top:-2px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .15s var(--spring)}
+.ui-checkbox:hover{border-color:var(--accent)}
+.ui-checkbox:checked{background:var(--accent);border-color:var(--accent)}
+.ui-checkbox:checked::after{transform:rotate(45deg) scale(1)}
+.ui-checkbox:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ui-checkbox:disabled{opacity:.5;cursor:not-allowed}
+.ui-check:has(.ui-checkbox:disabled){cursor:not-allowed;color:var(--muted)}
+.flat .ui-checkbox{background:var(--card)}
+.flat .ui-checkbox:checked{background:var(--accent);border-color:var(--accent)}
+:root[data-surface="phone"] .ui-checkbox{width:20px;height:20px;margin-top:0}
+:root[data-motion="reduced"] .ui-checkbox,:root[data-motion="reduced"] .ui-checkbox::after{transition:none}
+@media (forced-colors:active){.ui-checkbox{-webkit-appearance:auto;appearance:auto}.ui-checkbox::after{display:none}}
