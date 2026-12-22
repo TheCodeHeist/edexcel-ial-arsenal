@@ -262,7 +262,7 @@
         <div class="space"></div>
       {/if}
     </div>
-    <div class="playbar">
+    <div class="playbar" class:practical-conditions={prefs.view !== 'cp9a'}>
       {#if prefs.view === 'cp9a'}
         <button class="btn primary big playbtn" type="button" onclick={() => { if (t9 >= END9) reset9(); run9 = !run9; }}>{run9 ? 'Pause' : t9 >= END9 ? 'Run again' : t9 > 0 ? 'Resume' : 'Start'}</button>
         <button class="btn" type="button" onclick={skip9} disabled={t9 >= END9}>Finish the run</button>
