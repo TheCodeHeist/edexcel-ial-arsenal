@@ -10,6 +10,7 @@ import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubject
 import { topicList } from '../../../../lib/papers/registry';
 import { pool } from '../../../../lib/papers/mockPool';
 import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -49,7 +50,7 @@ const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x
       <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
     </div>
     {units.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state rise' })}>
+      <div class={emptyClass({ class: 'rise' })}>
         <h3>No {s.name} mocks yet</h3>
         <p>Mocks can be made once {s.name} papers have been split into questions and checked.</p>
       </div>

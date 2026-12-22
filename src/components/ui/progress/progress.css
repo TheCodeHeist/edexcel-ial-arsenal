@@ -1,0 +1,6 @@
+/* Progress (design-system/ui/progress.md): a thin rounded track with a fill. */
+.ui-progress{display:inline-block;flex:none;width:72px;height:7px;border-radius:999px;overflow:hidden;vertical-align:middle;
+  background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.ui-progress>i{display:block;height:100%;border-radius:inherit;background:var(--progress-c,var(--accent));transition:width .6s var(--ease-out)}
+.ui-progress.tone-bad>i{background:var(--bad)}
+.ui-progress.tone-good>i{background:var(--good)}

@@ -1,0 +1,6 @@
+---
+/* Kbd for Astro pages (design-system/ui/kbd.md): the same keycap as Kbd.svelte. */
+interface Props { size?: 'sm' | 'md'; class?: string }
+const { size = 'md', class: cls } = Astro.props;
+---
+<kbd class={['ui-kbd', size === 'sm' && 'sm', cls].filter(Boolean).join(' ')}><slot /></kbd>

@@ -53,6 +53,18 @@ const KINDS = {
   // "is this a phone?" asked of the window's width: the answer is data-surface (src/scripts/surface-rule.js)
   // a question card written by hand: its header, its mark-scheme rows, or a crop of the printed page
   questionCard: { re: /class=["'](?:[^"']*\s)?(?:qhead|ms-part)(?=[\s"'])|<img class=["']crop["']|class:\s*['"]qcard['"]/g, use: 'blocks/question-card (QuestionCard.Root, .Head, .Crops, .MarkScheme; the .astro files of the same names)', home: 'src/components/blocks/question-card/' },
+  // a key written as a bare <kbd>
+  kbd: { re: /<kbd\b/g, use: '<Kbd> from ui/kbd' },
+  // a <details> with its own header look
+  details: { re: /<details\b(?![^>]*(?:collapsibleClass|ui-collapsible))/g, use: '<Collapsible> or collapsibleClass() from ui/collapsible' },
+  // an empty state or "nothing found" line written by hand
+  empty: { re: /(?:class=["']|class:\s*['"])(?:[^"']*\s)?(?:empty-state|kx-empty|if-empty|db-empty|res-empty)(?=[\s"'])/g, use: '<Empty> or emptyClass() from ui/empty' },
+  // the clipboard used directly, without the fallback and the "Copied" state
+  clipboard: { re: /navigator\.clipboard\.writeText/g, use: '<CopyButton> or copyText() from ui/copy-button' },
+  // a note box built by hand (its "!" icon)
+  notice: { re: /<span class=["']bang["']/g, use: '<Alert> or alertClass() from ui/alert' },
+  // a pager built by hand
+  pager: { re: /class=["'](?:pq-pager|pager|pnum)["']/g, use: '<Pagination> or <PaginationSteps> from ui/pagination' },
   phoneCheck: { re: /matchMedia\(\s*['"`]\s*\(\s*(?:max|min)-width/g, use: 'isPhone() or watchSurface() from src/lib/surface.ts' },
 };
 

@@ -33,6 +33,16 @@ The brand book, [DESIGN.md](../DESIGN.md), still comes first. Everything here is
 | Hover Card | A preview of what a link points to, for mouse and keyboard (the repeat chips on a paper). | [hover-card.md](hover-card.md) |
 | Skeleton | A placeholder in the shape of what's loading, so the page doesn't jump. | [skeleton.md](skeleton.md) |
 | Spinner | Working on it, for an unknown time: in a button, or on a panel that's loading. | [spinner.md](spinner.md) |
+| Kbd | A key on the keyboard, as a keycap. | [kbd.md](kbd.md) |
+| Progress | A thin bar showing a share: Kernel's allowance, how often a topic comes up. | [progress.md](progress.md) |
+| Copy Button | Copies text and says so; `copyText()` for code with its own button. | [copy-button.md](copy-button.md) |
+| Collapsible | A header that opens what's under it (plain or boxed); several with one `name` are an accordion. | [collapsible.md](collapsible.md) |
+| Empty | "Nothing here yet": a quiet card, or one line in a list. | [empty.md](empty.md) |
+| Alert | A note, warning or error in the page: a tinted box with an icon, or one tinted line. | [alert.md](alert.md) |
+| Pagination | Numbered result pages, and the Previous / Next steps under one question. | [pagination.md](pagination.md) |
+| Separator | A hairline between groups. | [separator.md](separator.md) |
+| Sheet | A dialog from the side of a wide screen; a bottom sheet on a phone. | [sheet.md](sheet.md) |
+| Resizable | The drag handle of a docked side window (the sidebar's). | [resizable.md](resizable.md) |
 | Question card (block) | One exam question as printed: header, crops, parts, topics, mark scheme, size buttons. Papers, topics, the bank, mocks. | [question-card.md](question-card.md) |
 | Practice shell (block) | The Practice tab of a lab: topics, a generated question, the working, the score. | [practice-shell.md](practice-shell.md) |
 | Tooltip | The name of a control or a short hint, from its `title`, on hover, focus and long press. | [tooltip.md](tooltip.md) |

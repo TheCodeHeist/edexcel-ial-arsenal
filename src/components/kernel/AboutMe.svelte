@@ -6,6 +6,7 @@
   import { NativeSelect } from '../ui/native-select';
   import { PAPER_SUBJECTS } from '../../data/paperSubjects';
   import { kernel, setMe } from '../../lib/kernel/store.svelte';
+  import { collapsibleClass } from '../ui/collapsible';
 
   const now = new Date();
   // the next four exam series: January, June and October of each year
@@ -20,7 +21,7 @@
   <h3 class="kx-h">About me</h3>
   <p class="kx-fine">Helps Kernel pick the right level and examples. It's all optional. It stays on this device and goes to your AI with each message, so leave out your name and school.</p>
   {#each PAPER_SUBJECTS as s (s.id)}
-    <details class="kx-units" open={s.units.some((u) => kernel.me.units.includes(u.code))}>
+    <details class={collapsibleClass({ class: 'kx-units' })} open={s.units.some((u) => kernel.me.units.includes(u.code))}>
       <summary>{s.name}{#if s.units.some((u) => kernel.me.units.includes(u.code))}<small>{s.units.filter((u) => kernel.me.units.includes(u.code)).map((u) => u.badge).join(', ')}</small>{/if}</summary>
       <div>{#each s.units as u (u.code)}<button type="button" class="kx-re" title={u.title} aria-pressed={kernel.me.units.includes(u.code)} onclick={() => flip(u.code)}>{u.badge}<small>{u.code}</small></button>{/each}</div>
     </details>

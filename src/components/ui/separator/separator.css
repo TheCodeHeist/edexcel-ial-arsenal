@@ -1,0 +1,5 @@
+/* Separator (design-system/ui/separator.md). */
+.ui-separator{flex:none;background:var(--line)}
+.ui-separator.horizontal{height:1px;width:100%;margin:12px 0}
+.ui-separator.vertical{width:1px;align-self:stretch;margin:0 8px}
+.flat .ui-separator{background:var(--hair)}

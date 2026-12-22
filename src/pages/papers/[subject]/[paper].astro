@@ -16,6 +16,7 @@ import OwnAI from '../../../components/kernel/OwnAI.svelte';
 import { textPageOf } from '../../../lib/papers/textUnits';
 import PaperQuestions from '../../../components/papers/PaperQuestions.astro';
 import { cardClass } from '../../../components/ui/card/variants';
+import Alert from '../../../components/ui/alert/Alert.astro';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
@@ -73,10 +74,10 @@ const kindCounts = countKinds(p.questions);
         ? <> and mark scheme by <a href={ms.via.url}>{ms.via.name}</a></> : ', with its mark scheme'}. {p.source.qp.via.credit}
     </p>
     {!ms && (
-      <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>No mark scheme yet</b> {NO_MS_YET} Until
-        then these questions stay out of mock papers; Kernel can still help you work through them.</span></p>
+      <Alert class="paper-note" title="No mark scheme yet">{NO_MS_YET} Until
+        then these questions stay out of mock papers; Kernel can still help you work through them.</Alert>
     )}
-    {notes.paper && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {notes.paper}</span></p>}
+    {notes.paper && <Alert class="paper-note" title="Note">{notes.paper}</Alert>}
     <div class="originals">
       <Button href={safeUrl(p.source.qp.url)}>Original question paper (PDF)</Button>
       {ms && <Button href={safeUrl(ms.url)}>Original mark scheme (PDF)</Button>}

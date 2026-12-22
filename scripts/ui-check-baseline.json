@@ -8,6 +8,12 @@
  "src/components/UnitTools.svelte": {
   "unitPills": 2
  },
+ "src/components/blocks/question-card/MarkScheme.astro": {
+  "details": 1
+ },
+ "src/components/blocks/question-card/MarkScheme.svelte": {
+  "details": 1
+ },
  "src/components/contribute/ContributionDialog.astro": {
   "dialog": 1,
   "radio": 1
@@ -22,6 +28,9 @@
   "dialog": 1,
   "field": 2
  },
+ "src/components/papers/ArticlePanel.svelte": {
+  "details": 1
+ },
  "src/components/papers/InkPad.svelte": {
   "zIndex": 1,
   "questionCard": 2
@@ -32,6 +41,9 @@
  "src/components/papers/MockPaper.svelte": {
   "unitPills": 1,
   "zIndex": 2
+ },
+ "src/components/papers/PaperQuestions.astro": {
+  "details": 1
  },
  "src/components/papers/PartAnswer.svelte": {
   "questionCard": 1
@@ -65,12 +77,21 @@
  "src/lib/contributionMotion.ts": {
   "dialog": 1
  },
+ "src/lib/kernel/handoff.ts": {
+  "clipboard": 2
+ },
  "src/lib/kernel/tools.ts": {
   "radio": 1,
   "switch": 1
  },
  "src/lib/ui/cropZoom.ts": {
   "dialog": 2
+ },
+ "src/pages/next/[subject]/topics/[topic].astro": {
+  "details": 1
+ },
+ "src/pages/papers/[subject]/index.astro": {
+  "notice": 1
  },
  "src/sims/acidbase/Buffers.svelte": {
   "badge": 1,
@@ -315,7 +336,8 @@
  "src/sims/graph/FunctionsGuide.svelte": {
   "chip": 2,
   "search": 1,
-  "btn": 2
+  "btn": 2,
+  "empty": 1
  },
  "src/sims/kinetics/Catalyst.svelte": {
   "chip": 4,

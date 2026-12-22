@@ -1,6 +1,7 @@
 ---
 /* Unit, paper and question lists for the contribution form (src/lib/paperPicker.ts fills them in). Students don't know
    our paper ids, so they pick from names. */
+import { alertClass } from '../ui/alert/variants';
 import { PAPER_SUBJECTS } from '../../data/paperSubjects';
 import { mcqUnits } from '../../lib/papers/registry';
 import NativeSelect from '../ui/native-select/NativeSelect.astro';
@@ -18,5 +19,5 @@ const subjects = PAPER_SUBJECTS.map((s) => ({ name: s.name, units: s.units.filte
     <label>Paper<NativeSelect size="lg" name="paper" required><option value="">Choose a unit first</option></NativeSelect></label>
     <label>{mcq ? 'Question' : 'Question or part'}<NativeSelect size="lg" name="part" required><option value="">Choose a paper first</option></NativeSelect></label>
   </div>
-  <p class="field-error" data-list-problem hidden>The list of papers didn't load. Check your connection. <button type="button" class="picker-change" data-list-retry>Try again</button></p>
+  <p class={alertClass({ tone: 'bad', variant: 'inline', class: 'field-error' })} data-list-problem hidden>The list of papers didn't load. Check your connection. <button type="button" class="picker-change" data-list-retry>Try again</button></p>
 </div>

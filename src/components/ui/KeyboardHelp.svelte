@@ -4,6 +4,7 @@
      Lists site-wide navigation keys, lab 3D/canvas controls, and past-paper shortcuts. */
   import { onMount } from 'svelte';
   import * as Dialog from './dialog';
+  import { Kbd } from './kbd';
 
   let open = $state(false);
   let onSim = $state(false);
@@ -37,24 +38,24 @@
       <section class="kb-sec">
         <h3>Site-wide</h3>
         <ul class="kb-list">
-          <li><span>Search, or do anything</span><span class="kb-keys"><kbd>Ctrl</kbd><kbd>K</kbd> / <kbd>⌘</kbd><kbd>K</kbd></span></li>
-          <li><span>In search: what else a result can do</span><span class="kb-keys"><kbd>→</kbd></span></li>
-          <li><span>Formula &amp; Data Booklet</span><span class="kb-keys"><kbd>Alt</kbd><kbd>B</kbd></span></li>
-          <li><span>Kernel, the AI helper</span><span class="kb-keys"><kbd>Alt</kbd><kbd>K</kbd></span></li>
-          <li><span>Show / hide this help</span><span class="kb-keys"><kbd>?</kbd></span></li>
-          <li><span>Close open dialog or panel</span><span class="kb-keys"><kbd>Esc</kbd></span></li>
-          <li><span>Move between controls</span><span class="kb-keys"><kbd>Tab</kbd> / <kbd>Shift</kbd><kbd>Tab</kbd></span></li>
-          <li><span>Skip to main content (at top of page)</span><span class="kb-keys"><kbd>Tab</kbd> then <kbd>Enter</kbd></span></li>
+          <li><span>Search, or do anything</span><span class="kb-keys"><Kbd>Ctrl</Kbd><Kbd>K</Kbd> / <Kbd>⌘</Kbd><Kbd>K</Kbd></span></li>
+          <li><span>In search: what else a result can do</span><span class="kb-keys"><Kbd>→</Kbd></span></li>
+          <li><span>Formula &amp; Data Booklet</span><span class="kb-keys"><Kbd>Alt</Kbd><Kbd>B</Kbd></span></li>
+          <li><span>Kernel, the AI helper</span><span class="kb-keys"><Kbd>Alt</Kbd><Kbd>K</Kbd></span></li>
+          <li><span>Show / hide this help</span><span class="kb-keys"><Kbd>?</Kbd></span></li>
+          <li><span>Close open dialog or panel</span><span class="kb-keys"><Kbd>Esc</Kbd></span></li>
+          <li><span>Move between controls</span><span class="kb-keys"><Kbd>Tab</Kbd> / <Kbd>Shift</Kbd><Kbd>Tab</Kbd></span></li>
+          <li><span>Skip to main content (at top of page)</span><span class="kb-keys"><Kbd>Tab</Kbd> then <Kbd>Enter</Kbd></span></li>
         </ul>
       </section>
 
       <section class="kb-sec">
         <h3>3D &amp; interactive labs{onSim ? ' (this page)' : ''}</h3>
         <ul class="kb-list">
-          <li><span>Rotate 3D view (when canvas is focused)</span><span class="kb-keys"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span></li>
-          <li><span>Zoom in / out in 3D view</span><span class="kb-keys"><kbd>+</kbd> / <kbd>−</kbd></span></li>
-          <li><span>Reset 3D camera</span><span class="kb-keys"><kbd>R</kbd></span></li>
-          <li><span>Move focused point or component</span><span class="kb-keys"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span></li>
+          <li><span>Rotate 3D view (when canvas is focused)</span><span class="kb-keys"><Kbd>←</Kbd><Kbd>→</Kbd><Kbd>↑</Kbd><Kbd>↓</Kbd></span></li>
+          <li><span>Zoom in / out in 3D view</span><span class="kb-keys"><Kbd>+</Kbd> / <Kbd>−</Kbd></span></li>
+          <li><span>Reset 3D camera</span><span class="kb-keys"><Kbd>R</Kbd></span></li>
+          <li><span>Move focused point or component</span><span class="kb-keys"><Kbd>←</Kbd><Kbd>→</Kbd><Kbd>↑</Kbd><Kbd>↓</Kbd></span></li>
         </ul>
       </section>
 

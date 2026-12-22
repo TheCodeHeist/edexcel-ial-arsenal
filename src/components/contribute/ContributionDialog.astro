@@ -3,6 +3,7 @@
    opened from it looks the same: what would you like to do, fill it in, check it, press Create on GitHub. The button
    only decides which choice is already picked and what's filled in, so someone who pressed the wrong one can switch
    without starting again. */
+import { alertClass } from '../ui/alert/variants';
 import Button from '../ui/button/Button.astro';
 import '../../styles/contribution-dialog.css';
 import { CONTRIBUTIONS } from '../../lib/contribute';
@@ -77,7 +78,7 @@ import Checkbox from '../ui/checkbox/Checkbox.astro';
     </fieldset>
     <fieldset data-kind="recall" hidden disabled>
       <label>Video or notes<NativeSelect size="lg" name="resource" required><option value="">Choose one that's on the site</option></NativeSelect></label>
-      <p class="field-error" data-resources-problem hidden>The list didn't load. Check your connection. <button type="button" class="picker-change" data-resources-retry>Try again</button></p>
+      <p class={alertClass({ tone: 'bad', variant: 'inline', class: 'field-error' })} data-resources-problem hidden>The list didn't load. Check your connection. <button type="button" class="picker-change" data-resources-retry>Try again</button></p>
       <p class="correction-note">Add up to ten questions. Choose flashcard or multiple choice for each.</p>
       <div data-recall-list class="recall-editor"></div>
       <Button data-add-question>Add another question</Button>
@@ -166,6 +167,7 @@ import Checkbox from '../ui/checkbox/Checkbox.astro';
   import { loadSubject, loadResources, subjectNow, resourcesNow, pointsExample, pointsProblem, linkProblem } from '../../lib/suggestionData';
   import { savedSuggestion, saveSuggestion, forgetSuggestion } from '../../lib/savedSuggestion';
   import { GATEWAY } from '../../lib/gatewayConfig.mjs';
+  import { copyText } from '../ui/copy-button/copy';
   import { onPage } from '../../lib/softnav';
   onPage(import.meta.url, (signal) => {
     const dialog = document.querySelector<HTMLDialogElement>('#contribution-dialog');
@@ -611,9 +613,8 @@ import Checkbox from '../ui/checkbox/Checkbox.astro';
       get('.correction-body').scrollTop = 0;   // where the message is
     });
     copy.addEventListener('click', async () => {
-      let copied = true;
-      try { await navigator.clipboard.writeText(postText.value); }
-      catch { copied = false; postText.hidden = false; postText.focus(); postText.select(); }
+      const copied = await copyText(postText.value);
+      if (!copied) { postText.hidden = false; postText.focus(); postText.select(); }
       const said = copied ? 'Copied.' : 'Copy the text in the box below.';
       if (preview || !post?.long) { next.textContent = said; return; }
       proceed.hidden = false;

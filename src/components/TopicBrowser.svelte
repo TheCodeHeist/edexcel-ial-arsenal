@@ -37,6 +37,7 @@
   import { SearchField } from './ui/input-group';
   import { carousel } from '../lib/ui/jumpCarousel';
   import { cardClass } from './ui/card';
+  import { emptyClass } from './ui/empty';
 
   let { subject, units }: { subject: string; units: TopicBrowserUnit[] } = $props();
 
@@ -165,7 +166,7 @@
       {/each}
     </div>
   {:else}
-    <div class={cardClass({ class: 'empty-state' })}>
+    <div class={emptyClass()}>
       <h3>No topic matches “{query}”</h3>
       <p>Try another word, or clear the search to browse unit by unit.</p>
     </div>

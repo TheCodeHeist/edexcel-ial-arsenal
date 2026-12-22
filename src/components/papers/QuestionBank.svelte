@@ -28,6 +28,11 @@
   import * as QuestionCard from '../blocks/question-card';
   import { SearchField } from '../ui/input-group';
   import { Checkbox } from '../ui/checkbox';
+  import { collapsibleClass } from '../ui/collapsible';
+  import { CopyButton } from '../ui/copy-button';
+  import { Pagination, PaginationSteps } from '../ui/pagination';
+  import { Alert } from '../ui/alert';
+  import { alertClass } from '../ui/alert';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface TopicUnit { code: string; title: string; groups: { id: string; title: string; points: Point[] }[] }
@@ -372,13 +377,6 @@
       error = { msg: e instanceof Error ? e.message : String(e), fromPage: true };
     }
   }
-  function pageList(cur: number, last: number): (number | '…')[] {
-    const set = new Set([1, last, cur - 2, cur - 1, cur, cur + 1, cur + 2].filter((x) => x >= 1 && x <= last));
-    const xs = [...set].sort((a, b) => a - b);
-    const out: (number | '…')[] = [];
-    xs.forEach((x, i) => { if (i && x - xs[i - 1] > 1) out.push('…'); out.push(x); });
-    return out;
-  }
   let perPageWas = '20';
   function changePer() {
     const first = (page - 1) * Number(perPageWas);
@@ -488,10 +486,6 @@
   });
 
   /* ---- copy link ---- */
-  let copied = $state(false);
-  async function copyLink() {
-    try { await navigator.clipboard.writeText(location.href); copied = true; setTimeout(() => (copied = false), 1600); } catch { /* the address bar has it */ }
-  }
 
   const EXAMPLES = [
     'kind = calc and marks >= 4 order by marks desc',
@@ -585,7 +579,7 @@
         </div>
         <div class="topic-pick">
           {#each filteredTopicUnits as u (u.code)}
-            <details open={!!topicFilter.trim() || filteredTopicUnits.length === 1}>
+            <details class={collapsibleClass()} open={!!topicFilter.trim() || filteredTopicUnits.length === 1}>
               <summary><b>{u.code}</b> {u.title}</summary>
               {#each u.groups as g (g.id)}
                 <div class="tgroup">
@@ -714,7 +708,7 @@
       </fieldset>
     {/if}
 
-    {#if error && error.src === undefined}<p class="err" role="alert">{error.msg}</p>{/if}
+    {#if error && error.src === undefined}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error.msg}</p>{/if}
     {#if formQuery}<p class="asq">As a query: <code>{formQuery}{orderQuery}</code></p>{/if}
   {:else}
   <div class="row">
@@ -797,7 +791,7 @@
         onkeydown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
       <div class="topic-pick">
         {#each filteredTopicUnits as u (u.code)}
-          <details open={!!topicFilter.trim() || filteredTopicUnits.length === 1}>
+          <details class={collapsibleClass()} open={!!topicFilter.trim() || filteredTopicUnits.length === 1}>
             <summary><b>{u.code}</b> {u.title}</summary>
             {#each u.groups as g (g.id)}
               <div class="tgroup">
@@ -891,7 +885,7 @@
       <Button onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</Button>
     {/if}
     <span class="hint">{total} questions in the bank. Ctrl+Enter searches from the query box.</span>
-    {#if error && error.src === undefined}<p class="err" role="alert">{error.msg}</p>{/if}
+    {#if error && error.src === undefined}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error.msg}</p>{/if}
   </div>
   {#if formQuery}<p class="asq">As a query: <code>{formQuery}{orderQuery}</code></p>{/if}
   {/if}
@@ -916,7 +910,7 @@
           <Button variant="primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Questions (PDF)</Button>
           <Button disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</Button>
           {#key hits}{#key `${pdfScope}${page}`}<OwnAI paper={ownSet()} />{/key}{/key}
-          <Button onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</Button>
+          <CopyButton look="default" text={() => location.href} label="Copy link" copied="Link copied" />
           {#if pdfBusy}<span class="busy" aria-live="polite">{pdfBusy}</span>{/if}
         </div>
       {/if}
@@ -997,7 +991,7 @@
             <p class="pending">This question's pictures couldn't be found. <a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>Open the paper</a>.</p>
           {:else}
             {@const mq = s.mq}
-            {#if mq.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {mq.note}</span></p>{/if}
+            {#if mq.note}<Alert class="paper-note" title="Note">{mq.note}</Alert>{/if}
             {#if mq.article}
               {#if flat}
                 <div class="pq-article">
@@ -1037,20 +1031,8 @@
 
     {#if flat && shown.length}
       {@const absIdx = (page - 1) * per + cur + 1}
-      <nav class="pq-pager" aria-label="Results">
-        {#if absIdx > 1}
-          <button type="button" class="pq-pg prev" disabled={pageBusy} onclick={() => stepHit(-1)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-            <span><small>Previous</small>Result {absIdx - 1}</span>
-          </button>
-        {:else}<span></span>{/if}
-        {#if absIdx < hits.length}
-          <button type="button" class="pq-pg next" disabled={pageBusy} onclick={() => stepHit(1)}>
-            <span><small>Next</small>Result {absIdx + 1}</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-          </button>
-        {/if}
-      </nav>
+      <PaginationSteps label="Results" busy={pageBusy} prev={absIdx > 1 ? `Result ${absIdx - 1}` : undefined}
+        next={absIdx < hits.length ? `Result ${absIdx + 1}` : undefined} onprev={() => stepHit(-1)} onnext={() => stepHit(1)} />
     {:else if pages > 1}
       {@render pager()}
     {/if}
@@ -1058,17 +1040,7 @@
 </div>
 
 {#snippet pager()}
-  <nav class="pager" aria-label="Result pages">
-    <Button disabled={page <= 1 || pageBusy} onclick={() => go(page - 1)}>← Previous</Button>
-    <span class="nums">
-      {#each pageList(page, pages) as n, i (i)}
-        {#if n === '…'}<span class="gap">…</span>
-        {:else}<button type="button" class="pnum" aria-current={n === page ? 'page' : undefined} disabled={pageBusy} onclick={() => go(n)}>{n}</button>{/if}
-      {/each}
-    </span>
-    <span class="of">{(page - 1) * per + 1}–{Math.min(page * per, hits.length)} of {hits.length}</span>
-    <Button disabled={page >= pages || pageBusy} onclick={() => go(page + 1)}>Next →</Button>
-  </nav>
+  <Pagination label="Result pages" {page} {pages} busy={pageBusy} onpage={go} range={`${(page - 1) * per + 1}–${Math.min(page * per, hits.length)} of ${hits.length}`} />
 {/snippet}
 
 <style>
@@ -1086,7 +1058,6 @@
   .hint { margin: 0; font-size: 12.5px; color: var(--muted); }
   .picked { font-size: 12.5px; color: var(--muted); }
   .topic-pick { display: grid; gap: 8px; max-height: 60vh; overflow: auto; padding-right: 4px; }
-  .topic-pick summary { cursor: pointer; font-size: 13.5px; padding: 4px 0; }
   .topic-pick summary b { font-family: var(--f-mono); font-size: 12px; margin-right: 6px; }
   .tgroup { margin: 6px 0 8px 12px; }
   .tgroup h4 { margin: 0 0 6px; font: 600 12px/1.3 var(--f-mono); color: var(--muted); }
@@ -1101,7 +1072,7 @@
   .ref .sortable { color: var(--accent); }
   .sortrow :global(.sort-sel) { min-width: 12em; }
   .go { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
-  .err { margin: 0; color: var(--redox); font-size: 14px; flex-basis: 100%; }
+  .err { flex-basis: 100%; }
   .asq { margin: 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
 
   .bank-results { scroll-margin-top: 12px; }
@@ -1111,13 +1082,6 @@
   .byunit { display: inline-flex; flex-wrap: wrap; gap: 4px; }
   .exports { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 13px; color: var(--muted); }
   .exports .busy { font: 600 12px/1 var(--f-mono); color: var(--accent); }
-  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 12px 0; }
-  .pager .nums { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-  .pnum { min-width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--rim); background: var(--raised); color: var(--ink); font: 600 13px/1 var(--f-mono); cursor: pointer; }
-  .pnum:hover { border-color: var(--accent); }
-  .pnum[aria-current='page'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .pager .gap { color: var(--muted); padding: 0 2px; }
-  .pager .of { font: 600 12px/1 var(--f-mono); color: var(--muted); }
   .bank-list.loading { opacity: .55; transition: opacity .2s; }
   .kinds { display: inline-flex; gap: 4px; margin-left: auto; }
   .kinds + :global(.pq-size) { margin-left: 8px; }
@@ -1125,7 +1089,6 @@
 
   :global(:root[data-surface="phone"]) .bank-bar { position: static; }
   :global(:root[data-surface="phone"]) .go :global(.btn.big) { width: 100%; justify-content: center; min-height: 48px; }
-  :global(:root[data-surface="phone"]) .pager .of { flex-basis: 100%; text-align: center; }
   :global(:root[data-surface="phone"]) .kinds { margin-left: 0; }
   @media print {
     .pq-one .bank-list :global(.qcard) { display: block !important; }

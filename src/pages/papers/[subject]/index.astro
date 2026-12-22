@@ -6,6 +6,7 @@ import '../../../styles/papers.css';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
 import { papersFor, papersForUnit, isPublished, paperSlug, notesFor } from '../../../lib/papers/registry';
 import { cardClass } from '../../../components/ui/card/variants';
+import { emptyClass } from '../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -45,7 +46,7 @@ function grid(unit: string) {
     </p>
 
     {all.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state rise' })}>
+      <div class={emptyClass({ class: 'rise' })}>
         <h3>No {s.name} papers yet</h3>
         <p>{s.name} papers will appear here once they've been split into questions and checked.</p>
       </div>

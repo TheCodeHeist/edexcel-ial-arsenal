@@ -26,7 +26,7 @@ import {
 import { SITE, resourceUrl, recallUrl, suggestUrl } from '../../../../lib/contribute';
 import Badge from '../../../../components/ui/badge/Badge.astro';
 import Card from '../../../../components/ui/card/Card.astro';
-import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -134,7 +134,7 @@ const noscriptOtherUnits = units
 
   <section class="sec" aria-label="Resources by unit">
     {units.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state' })}>
+      <div class={emptyClass()}>
         <h2>No {s.name} topics yet</h2>
         <p>Resources are sorted by specification point, so they appear once {s.name}’s topic list is in.</p>
       </div>

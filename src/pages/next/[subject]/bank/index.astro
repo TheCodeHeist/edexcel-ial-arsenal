@@ -10,7 +10,7 @@ import QuestionBank from '../../../../components/papers/QuestionBank.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { bank } from '../../../../lib/papers/bankData';
 import { KINDS } from '../../../../lib/papers/mock';
-import { cardClass } from '../../../../components/ui/card/variants';
+import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -56,7 +56,7 @@ const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: ki
 
   <section class="sec" aria-label="Search the question bank">
     {b.questions.length === 0 ? (
-      <div class={cardClass({ class: 'empty-state' })}>
+      <div class={emptyClass()}>
         <h3>No {s.name} questions yet</h3>
         <p>The bank fills as {s.name} papers are split into questions and checked.</p>
       </div>

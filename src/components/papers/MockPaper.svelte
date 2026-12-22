@@ -24,6 +24,10 @@
   import { cardClass } from '../ui/card';
   import * as QuestionCard from '../blocks/question-card';
   import * as InputGroup from '../ui/input-group';
+  import { CopyButton } from '../ui/copy-button';
+  import { PaginationSteps } from '../ui/pagination';
+  import { Alert } from '../ui/alert';
+  import { alertClass } from '../ui/alert';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
@@ -340,10 +344,6 @@
     types = types.includes(k) ? types.filter((x) => x !== k) : [...types, k];
   }
 
-  let copied = $state(false);
-  async function copyLink() {
-    try { await navigator.clipboard.writeText(location.href); copied = true; setTimeout(() => (copied = false), 1600); } catch { /* the address bar has it */ }
-  }
   function startMarking() {
     stopTimer(); phase = 'marking'; moreOpen = false;
     store.set('mock-timer', null); saved = null;   // finished: no longer a mock to carry on with
@@ -498,7 +498,7 @@
 
       <div class="go">
         <Button variant="primary" size="lg" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</Button>
-        {#if error}<p class="err" role="alert">{error}</p>{/if}
+        {#if error}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error}</p>{/if}
       </div>
     </div>
   {:else}
@@ -578,7 +578,7 @@
 
     <div class="go">
       <Button variant="primary" size="lg" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</Button>
-      {#if error}<p class="err" role="alert">{error}</p>{/if}
+      {#if error}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error}</p>{/if}
     </div>
   </div>
   {/if}
@@ -657,7 +657,7 @@
         <Button variant="primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Question paper (PDF)</Button>
         <Button disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</Button>
         <Button onclick={() => print()}>Print</Button>
-        <Button onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</Button>
+        <CopyButton look="default" text={() => location.href} label="Copy link" copied="Link copied" />
         <Button disabled={loading} onclick={() => make()}>New questions</Button>
         <Button onclick={backToSetup}>Change options</Button>
       </div>
@@ -665,7 +665,7 @@
     {#if pdfBusy || error}
       <div class="mk-bar-msg">
         {#if pdfBusy}<span class="busy" aria-live="polite">{pdfBusy}</span>{/if}
-        {#if error}<span class="err" role="alert">{error}</span>{/if}
+        {#if error}<span class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error}</span>{/if}
       </div>
     {/if}
   </div>
@@ -702,7 +702,7 @@
               </InputGroup.Root>
             {/if}
           </QuestionCard.Head>
-          {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
+          {#if q.note}<Alert class="paper-note" title="Note">{q.note}</Alert>{/if}
           {#if q.article}
             <div class="pq-article">
               <span>Question {i + 1} is based on the pre-released scientific article ({q.article.length} pages).</span>
@@ -733,22 +733,10 @@
     </ol>
   </div>
 
-  <nav class="pq-pager" aria-label="Questions">
-    {#if cur > 0}
-      <button type="button" class="pq-pg prev" onclick={() => openQ(cur - 1)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-        <span><small>Previous</small>Question {cur}</span>
-      </button>
-    {:else}<span></span>{/if}
-    {#if cur < questions.length - 1}
-      <button type="button" class="pq-pg next" onclick={() => openQ(cur + 1)}>
-        <span><small>Next</small>Question {cur + 2}</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-      </button>
-    {:else if phase === 'paper'}
-      <Button variant="primary" size="lg" onclick={startMarking}>Mark my answers</Button>
-    {/if}
-  </nav>
+  <PaginationSteps label="Questions" prev={cur > 0 ? `Question ${cur}` : undefined} next={cur < questions.length - 1 ? `Question ${cur + 2}` : undefined}
+    onprev={() => openQ(cur - 1)} onnext={() => openQ(cur + 1)}>
+    {#snippet end()}{#if phase === 'paper'}<Button variant="primary" size="lg" onclick={startMarking}>Mark my answers</Button>{/if}{/snippet}
+  </PaginationSteps>
 
   {#if mockKey}<SolveBar paper={mockKey} place="bottom" />{/if}
 
@@ -779,7 +767,7 @@
       {#if mockKey}<SolveBar paper={mockKey} place="top" />{/if}
       <Button onclick={backToSetup}>Change options</Button>
       <Button disabled={loading} onclick={() => make()}>New questions</Button>
-      <Button onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</Button>
+      <CopyButton look="default" text={() => location.href} label="Copy link" copied="Link copied" />
       <Button onclick={() => print()}>Print</Button>
     </div>
     <div class="pdfs">
@@ -787,7 +775,7 @@
       <Button variant="primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Question paper (PDF)</Button>
       <Button disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</Button>
       {#if pdfBusy}<span class="busy" aria-live="polite">{pdfBusy}</span>{/if}
-      {#if error}<span class="err" role="alert">{error}</span>{/if}
+      {#if error}<span class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error}</span>{/if}
     </div>
   </div>
 
@@ -818,7 +806,7 @@
     {#each questions as q, i (q.paper + q.number)}
       <QuestionCard.Root id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
         <QuestionCard.Head title={`Question ${i + 1}`} marks={q.marks} sizer={flat} />
-        {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
+        {#if q.note}<Alert class="paper-note" title="Note">{q.note}</Alert>{/if}
         {#if q.article}
           {#if flat}
             <div class="pq-article">
@@ -913,7 +901,6 @@
   .tchips :global(.fchip) { font-size: 12.5px; font-weight: 600; }
   .tchips small { opacity: .6; margin-left: 2px; font-weight: 500; }
   .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .err { margin: 0; color: var(--redox); font-size: 14px; }
 
   .mock-bar { position: sticky; top: 8px; z-index: 36; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
     padding: 10px 14px; margin-bottom: 14px; border-radius: var(--r-lg);

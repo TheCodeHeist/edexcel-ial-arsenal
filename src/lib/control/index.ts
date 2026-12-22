@@ -13,6 +13,7 @@ import { indexItems, rank, type CmdAction, type CmdItem, type SearchIndex } from
 import { getLayout, mapHrefToLayout } from '../layoutChoice';
 import { HELP, clearChats, dockKernel, kernel, newChat, openKernel, selectChat } from '../kernel/store.svelte';
 import { store } from '../util';
+import { copyText } from '../../components/ui/copy-button/copy';
 import { calculate, convert, molarMass, type Answer } from './calc';
 import { commands, kernelRow, paperMore, runQuiz } from './commands';
 import { pageActions } from './page';
@@ -31,7 +32,7 @@ export function go(href: string, newTab = false) {
   a.click();
   a.remove();
 }
-const copy = async (text: string) => { await navigator.clipboard.writeText(text); return 'Copied'; };
+const copy = async (text: string) => ((await copyText(text)) ? 'Copied' : 'Couldn’t copy');
 
 /* ---------- favourites and what was used last ---------- */
 

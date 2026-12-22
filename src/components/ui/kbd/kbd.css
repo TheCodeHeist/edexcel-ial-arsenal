@@ -1,0 +1,6 @@
+/* Kbd (design-system/ui/kbd.md): a key, as a small mono keycap with a firmer bottom edge. */
+.ui-kbd{display:inline-block;min-width:1.6em;padding:3px 6px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;
+  background:var(--raised);color:var(--ink);font:600 11.5px/1.15 var(--f-mono);text-align:center;white-space:nowrap;vertical-align:baseline}
+.ui-kbd.sm{padding:2px 5px;font-size:10.5px;color:var(--muted);border-bottom-width:1px}
+.ui-kbd+.ui-kbd{margin-left:3px}
+.flat .ui-kbd{border-color:var(--hair);background:var(--card)}

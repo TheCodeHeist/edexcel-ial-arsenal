@@ -1,0 +1,7 @@
+/* Sheet (design-system/ui/sheet.md): on a wide screen the dialog box stands full height against one side. A phone
+   keeps the bottom sheet every dialog becomes there (dialog.css). */
+:root:not([data-surface="phone"]) .ui-dialog[data-side][open]{place-items:stretch end;padding:0}
+:root:not([data-surface="phone"]) .ui-dialog[data-side="left"][open]{place-items:stretch start}
+:root:not([data-surface="phone"]) .ui-dialog[data-side] .ui-dialog-box{width:min(var(--ui-sheet-w,420px),100%);height:100dvh;max-height:none;border-radius:0}
+:root:not([data-surface="phone"]) .ui-dialog[data-side="right"] .ui-dialog-box{border-radius:var(--r-lg) 0 0 var(--r-lg)}
+:root:not([data-surface="phone"]) .ui-dialog[data-side="left"] .ui-dialog-box{border-radius:0 var(--r-lg) var(--r-lg) 0}

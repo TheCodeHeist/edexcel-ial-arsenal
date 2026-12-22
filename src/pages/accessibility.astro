@@ -3,6 +3,7 @@ import Button from '../components/ui/button/Button.astro';
 import Base from '../layouts/Base.astro';
 import { suggestUrl } from '../lib/contribute';
 import { cardClass } from '../components/ui/card/variants';
+import Kbd from '../components/ui/kbd/Kbd.astro';
 ---
 <Base
   title="Accessibility"
@@ -22,7 +23,7 @@ import { cardClass } from '../components/ui/card/variants';
       <li><b>Colour-blind mode</b>: switches right/wrong feedback and multi-series charts to an Okabe–Ito blue/orange palette and pairs right/wrong states with ✓ / ✕ markers.</li>
       <li><b>Text &amp; reading</b>: scale text from 90% to 150%, switch to the Atkinson Hyperlegible font, turn on relaxed letter/line spacing with shorter line length, or use the horizontal reading guide ruler.</li>
       <li><b>Motion &amp; transparency</b>: turn off all animations, 3D auto-rotation and glass blur from Accessibility settings or Eco mode.</li>
-      <li><b>Keyboard</b>: every page starts with a "Skip to content" link, uses a high-contrast focus ring, traps focus safely inside dialogs, and lists shortcuts when you press <kbd>?</kbd>. Press <kbd>Ctrl+K</kbd> (or <kbd>⌘K</kbd>) to jump anywhere, including Accessibility settings.</li>
+      <li><b>Keyboard</b>: every page starts with a "Skip to content" link, uses a high-contrast focus ring, traps focus safely inside dialogs, and lists shortcuts when you press <Kbd>?</Kbd>. Press <Kbd>Ctrl+K</Kbd> (or <Kbd>⌘K</Kbd>) to jump anywhere, including Accessibility settings.</li>
       <li><b>Screen readers</b>: past-paper question images carry alt text from the extracted question text, with a "Read questions as text" toggle to show that text on the page. Maths rendered by KaTeX includes MathML, lab status bars and Kernel replies use <code>aria-live</code> regions, and charts include accessible tables.</li>
       <li><b>Saved locally</b>: all accessibility choices stay in your browser and are included when you download a progress backup file.</li>
     </ul>

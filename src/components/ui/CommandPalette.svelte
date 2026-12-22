@@ -12,6 +12,7 @@
   import type { Session } from '../../lib/control';
   import { Badge, type BadgeTone } from './badge';
   import { SwitchTrack } from './switch';
+  import { Kbd } from './kbd';
 
   /* Each result's kind as a badge: chemistry in its own colour, physics, AI and answers in the accent, actions in green. */
   function tagLook(tag: string): { tone: BadgeTone; style?: string } {
@@ -170,7 +171,7 @@
         >
           {#snippet after()}
             {#if q}<button type="button" class="cmd-x" aria-label="Clear" onclick={() => { q = ''; typed(); inputEl?.focus(); }}>✕</button>{/if}
-            <kbd>Esc</kbd>
+            <Kbd size="sm">Esc</Kbd>
           {/snippet}
         </Command.Input>
 
@@ -215,7 +216,7 @@
 
       <p class="cmd-msg" class:bad class:show={!!msg || busy} role="status">{busy ? 'One moment…' : msg}</p>
       <div class="cmd-foot">
-        <span class="cmd-keys"><span><kbd>↑</kbd><kbd>↓</kbd>choose</span><span><kbd>↵</kbd>do it</span><span><kbd>{more ? '←' : '→'}</kbd>{more ? 'back' : 'more'}</span></span>
+        <span class="cmd-keys"><span><Kbd size="sm">↑</Kbd><Kbd size="sm">↓</Kbd>choose</span><span><Kbd size="sm">↵</Kbd>do it</span><span><Kbd size="sm">{more ? '←' : '→'}</Kbd>{more ? 'back' : 'more'}</span></span>
         <button type="button" onclick={() => { q = 'help'; typed(); inputEl?.focus(); }}>What can I type?</button>
       </div>
   </Dialog.Content>
