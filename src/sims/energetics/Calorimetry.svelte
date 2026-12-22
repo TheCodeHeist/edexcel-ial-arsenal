@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Calorimetry: 3D polystyrene cup & spirit burner apparatus + cooling-curve extrapolation back to t = 4 min (Topic 6). */
   import View3D from './View3D.svelte';
   import type { CalLook } from './calorimetry3d';
@@ -157,11 +158,11 @@
       {/if}
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a reaction">
+    <Carousel newDesignPhoneLab noun="reactions" listClass="picker" role="group" aria-label="Choose a reaction">
       {#each CAL_REACTIONS as r (r.id)}
-        <button type="button" class="chip" class:on={prefs.rxn === r.id} onclick={() => pickRxn(r.id)}>{r.name}</button>
+        <button type="button" class="chip" class:on={prefs.rxn === r.id} aria-pressed={prefs.rxn === r.id} onclick={() => pickRxn(r.id)}>{r.name}</button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="spacebox">
       {#if seen}

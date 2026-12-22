@@ -11,6 +11,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Buffers & Blood: 3D HA/A⁻ reservoir, live acid/alkali spike resistance & pure-water comparison (Spec 14.12–14.14). */
   import View3D from './View3D.svelte';
   import type { BufferLook } from './buffers3d';
@@ -62,11 +63,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a buffer">
+    <Carousel newDesignPhoneLab noun="a buffer" listClass="picker" role="group" aria-label="Choose a buffer">
       {#each BUFFER_PRESETS as b (b.id)}
-        <button type="button" class="chip" class:on={prefs.preset === b.id} onclick={() => pickPreset(b.id)}>{b.name}</button>
+        <button type="button" class="chip" class:on={prefs.preset === b.id} aria-pressed={prefs.preset === b.id} onclick={() => pickPreset(b.id)}>{b.name}</button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="spacebox">
       {#if seen}

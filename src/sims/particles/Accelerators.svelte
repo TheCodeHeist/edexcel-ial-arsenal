@@ -19,6 +19,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Accelerators: an electron gun with a fine-beam tube, a linac, a cyclotron and the LHC, each in 3D with live
      readings, the working an exam answer needs (Newtonian, as the course does it) and the key facts. Where Newtonian
      mechanics gives the wrong speed (more than 1% out) the tab says so and shows the true value. */
@@ -128,11 +129,11 @@
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.kind === 'sync' ? 'Circular collider' : prefs.kind === 'cyclo' ? 'Circular accelerator' : prefs.kind === 'linac' ? 'Straight-line accelerator' : 'Electron source'}</small><span>{NAME[prefs.kind]}</span></div>
     </div>
-    <div class="picker" role="group" aria-label="Machine">
+    <Carousel newDesignPhoneLab noun="machines" listClass="picker" role="group" aria-label="Machine">
       {#each MACHINES as [k, long, sh] (k)}
         <button type="button" class="fchip" aria-pressed={prefs.kind === k} onclick={() => (prefs.kind = k)} title={long}>{sh === 'LHC' ? 'Synchrotron (LHC)' : long}</button>
       {/each}
-    </div>
+    </Carousel>
     <div class="spacebox">
       {#if seen}
         <View3D load={() => import('./accel3d').then((m) => m.AccelScene)} {look} {onscene} label="3D view of the accelerator. Drag to turn it.">

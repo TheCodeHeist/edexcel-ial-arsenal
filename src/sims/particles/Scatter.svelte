@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Nucleus: Geiger and Marsden's α-scattering experiment and Rutherford's explanation. Every α fired is sampled from
      Rutherford's law for the chosen foil (scatter.ts), counted in 5° bins and compared with the 1/sin⁴(θ/2)
      prediction; a sample of them (and every strongly deflected one) is flown in the 3D view. */
@@ -167,11 +168,11 @@
         </div>
         <div class="ctl">
           <span class="ctl-l">Foil</span>
-          <div class="picker flat" role="group" aria-label="Foil">
+          <Carousel newDesignPhoneLab noun="foil options" listClass="picker flat" role="group" aria-label="Foil">
             {#each TARGETS as x (x.id)}
               <button type="button" class="fchip" aria-pressed={prefs.target === x.id} onclick={() => (prefs.target = x.id)}>{x.name} ({x.sym}, Z = {x.Z})</button>
             {/each}
-          </div>
+          </Carousel>
         </div>
         <label class="ctl"><span class="ctl-l">α kinetic energy <b>{plain(prefs.mev, 2)} MeV</b></span>
           <input class="slider" type="range" min="4" max="8" step="0.1" bind:value={prefs.mev} /></label>

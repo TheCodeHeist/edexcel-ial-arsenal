@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Crystal Lattices: 3D giant ionic, giant covalent, giant metallic & simple molecular structures (3.1–3.12, 3.19–3.21). */
   import View3D from './View3D.svelte';
   import type { LatticeLook } from './lattices3d';
@@ -58,13 +59,13 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a crystal structure">
+    <Carousel newDesignPhoneLab noun="crystal structures" listClass="picker" role="group" aria-label="Choose a crystal structure">
       {#each LATTICES as l (l.id)}
-        <button type="button" class="chip" class:on={prefs.id === l.id} onclick={() => { prefs.id = l.id; prefs.shear = 0; }}>
+        <button type="button" class="chip" class:on={prefs.id === l.id} aria-pressed={prefs.id === l.id} onclick={() => { prefs.id = l.id; prefs.shear = 0; }}>
           {l.name}
         </button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="spacebox">
       {#if seen}
