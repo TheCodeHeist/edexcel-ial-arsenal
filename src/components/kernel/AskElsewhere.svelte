@@ -6,6 +6,7 @@
   import { Button } from '../ui/button';
   import { showCopyCard, type SendAs } from '../../lib/kernel/handoff';
   import type { KContext } from '../../lib/kernel/store.svelte';
+  import { Icon } from '../ui/icon';
 
   let { prompt, context, cover, label, sm = false }: {
     /** what to ask, worded for how it travels (handoff.ts SendAs). May be async: the copy waits for it. */
@@ -24,7 +25,7 @@
 
 <span class="kx-else" class:sm bind:this={root}>
   <Button class="kx-else-go" size={sm ? 'sm' : 'md'} title="Copy this for Claude, ChatGPT or Gemini" aria-label={label ? undefined : 'Copy this for Claude, ChatGPT or Gemini'} onclick={() => root && showCopyCard(root, { prompt, context, cover })}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>{#if label}<span>{label}</span>{/if}
+    <Icon name="copy" />{#if label}<span>{label}</span>{/if}
   </Button>
   <span class="ui-popover kx-else-card" role="dialog" aria-label="Ask Claude, ChatGPT or Gemini"></span>
 </span>

@@ -1,0 +1,14 @@
+/* The site's shared icons (design-system/ui/icon.md): 24-unit line drawings, one path each, drawn in the text
+   colour. An icon used in more than one place lives here, under a plain name; a one-off can stay inline. */
+export const ICONS = {
+  sparkle: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z',
+  'chevron-left': 'M15 6l-6 6 6 6',
+  'chevron-right': 'M9 6l6 6-6 6',
+  'chevron-down': 'M6 9l6 6 6-6',
+  plus: 'M12 5v14M5 12h14',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  copy: 'M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
+  search: 'm21 21-4.3-4.3',
+} as const;
+
+export type IconName = keyof typeof ICONS;

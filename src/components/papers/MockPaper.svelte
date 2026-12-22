@@ -30,6 +30,7 @@
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { UnitPicker } from '../blocks/unit-picker';
   import { SectionHeader } from '../blocks/section-header';
+  import { Icon } from '../ui/icon';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
@@ -640,15 +641,15 @@
 
   <div class="pq-top">
     <button type="button" class="pq-nb" disabled={cur <= 0} aria-label="Previous question" onclick={() => openQ(cur - 1)}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+      <Icon name="chevron-left" bare />
     </button>
     <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={() => (exOpen = toggleExplorer(exOpen))}>
       <b>Question {cur + 1}</b>
       <small>{questions[cur]?.marks ?? 0} mark{questions[cur]?.marks === 1 ? '' : 's'} · {cur + 1} of {questions.length}{#if phase === 'paper' && elapsed}{' · '}<span class="pq-clock" class:over={left < 0}>{left < 0 ? '+' : ''}{clock(left)}</span>{/if}</small>
-      <svg class="pq-caret" class:up={exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      <Icon name="chevron-down" bare class={["pq-caret", { up: exOpen }]} />
     </button>
     <button type="button" class="pq-nb" disabled={cur >= questions.length - 1} aria-label="Next question" onclick={() => openQ(cur + 1)}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+      <Icon name="chevron-right" bare />
     </button>
   </div>
 

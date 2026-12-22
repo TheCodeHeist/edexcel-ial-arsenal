@@ -5,6 +5,7 @@
      the name and the end (a star, a "checking" note, a unit code). Other attributes (data-q) go on the button. */
   import type { Snippet } from 'svelte';
   import type { HTMLButtonAttributes } from 'svelte/elements';
+  import { Icon } from '../../ui/icon';
 
   let { kind, name, nameSr, on = false, pending = false, twisty = false, expanded, marks, got, max, answered, noMs = false, children, ...rest }:
     Omit<HTMLButtonAttributes, 'children'> & {
@@ -29,7 +30,7 @@
 
 <button type="button" class={['qt-row', `qt-${kind}`, { on, pending }]} aria-current={on ? 'true' : undefined}
   aria-expanded={twisty ? expanded : undefined} {...rest}>
-  {#if kind === 'q'}<span class="qt-tw" aria-hidden="true">{#if twisty}<svg viewBox="0 0 24 24" class:down={expanded}><path d="M9 6l6 6-6 6" /></svg>{/if}</span>{/if}
+  {#if kind === 'q'}<span class="qt-tw" aria-hidden="true">{#if twisty}<Icon name="chevron-right" bare class={{ down: expanded }} />{/if}</span>{/if}
   <span class="qt-name">{name}{#if nameSr}<span class="sr-only">{nameSr}</span>{/if}</span>
   {@render children?.()}
   <span class="qt-end">

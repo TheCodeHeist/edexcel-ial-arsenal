@@ -7,6 +7,7 @@
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { carousel } from '../../../lib/ui/jumpCarousel';
+  import { Icon } from '../icon';
 
   let { children, class: cls = '', listClass = '', noun = 'items', bare = false, keepFocus = false, list = $bindable(), ...rest }: HTMLAttributes<HTMLDivElement> & {
     children: Snippet;
@@ -27,7 +28,7 @@
 </script>
 
 <div class={['car-track', cls]} {@attach arrows}>
-  <button type="button" class="car-arrow" data-dir="-1" aria-label={`Earlier ${noun}`} tabindex="-1" onmousedown={hold}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+  <button type="button" class="car-arrow" data-dir="-1" aria-label={`Earlier ${noun}`} tabindex="-1" onmousedown={hold}><Icon name="chevron-left" bare /></button>
   {#if bare}{@render children()}{:else}<div class={['car-list', listClass]} bind:this={list} {...rest}>{@render children()}</div>{/if}
-  <button type="button" class="car-arrow" data-dir="1" aria-label={`Later ${noun}`} tabindex="-1" onmousedown={hold}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+  <button type="button" class="car-arrow" data-dir="1" aria-label={`Later ${noun}`} tabindex="-1" onmousedown={hold}><Icon name="chevron-right" bare /></button>
 </div>
