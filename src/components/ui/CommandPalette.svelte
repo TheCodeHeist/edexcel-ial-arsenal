@@ -10,6 +10,16 @@
   import * as Command from './command';
   import type { CmdAction, CmdItem } from '../../lib/searchIndex';
   import type { Session } from '../../lib/control';
+  import { Badge, type BadgeTone } from './badge';
+
+  /* Each result's kind as a badge: chemistry in its own colour, physics, AI and answers in the accent, actions in green. */
+  function tagLook(tag: string): { tone: BadgeTone; style?: string } {
+    const t = tag.toLowerCase();
+    if (t === 'chem') return { tone: 'hue', style: '--hue: var(--ligand)' };
+    if (['phys', 'ai', 'answer'].includes(t)) return { tone: 'accent' };
+    if (['action', 'this page'].includes(t)) return { tone: 'good' };
+    return { tone: 'neutral' };
+  }
 
   type Control = typeof import('../../lib/control');
   let ctl = $state.raw<Control | null>(null);
@@ -188,7 +198,7 @@
                     <small>{it.sub}</small>
                   </span>
                   {#if it.on}<span class="cmd-sw" class:on><i aria-hidden="true"></i><span class="sr-only">{on ? 'on' : 'off'}</span></span>
-                  {:else}<span class="cmd-tag tag-{it.tag.toLowerCase().replace(/\W+/g, '-')}">{it.tag}</span>{/if}
+                  {:else}<Badge {...tagLook(it.tag)}>{it.tag}</Badge>{/if}
                 </Command.Item>
                 {#if i === sel && !it.fill && ctl?.actionsFor(it, q).length}
                   <button type="button" class="cmd-more" tabindex="-1" aria-label={`More for ${it.title}`} title="More (→)" onclick={() => showMore(it)}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg></button>

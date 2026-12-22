@@ -3,6 +3,7 @@
   import type { Tool } from '../data/tools';
   import { subjectById } from '../data/subjects';
   import Art from './Art.svelte';
+  import { Badge } from './ui/badge';
   let { tool, i = 0 }: { tool: Tool; i?: number } = $props();
   const subject = $derived(subjectById(tool.subject)!);
   const unitNs = $derived(tool.units.map((c) => subject.units.find((u) => u.code === c)?.badge).filter(Boolean));
@@ -15,6 +16,6 @@
   <h3>{tool.title}</h3>
   <p>{tool.blurb}</p>
   <div class="meta">
-    {#each tool.topics as t}<span class="chip">{t}</span>{/each}
+    {#each tool.topics as t}<Badge>{t}</Badge>{/each}
   </div>
 </a>

@@ -5,6 +5,7 @@
   import { Button } from '../ui/button';
   import RecallQuiz from './RecallQuiz.svelte';
   import type { ResourcePoint, ResourceView } from './ResourceBrowser.svelte';
+  import { Badge } from '../ui/badge';
 
   let {
     r,
@@ -29,8 +30,8 @@
 <li class="res-card" id={anchor ? `r-${r.id}` : undefined}>
   <div class="res-card-meta">
     <span class="res-kind">{r.typeLabel}</span>
-    {#if r.time}<span class="res-time">from {r.time}</span>{/if}
-    {#each unitBadges as code (code)}<span class="res-ubadge">{code}</span>{/each}
+    {#if r.time}<Badge>from {r.time}</Badge>{/if}
+    {#each unitBadges as code (code)}<Badge>{code}</Badge>{/each}
     <span class="res-creator">{`${r.creator}${r.site && !r.yt ? ` · ${r.site}` : ''}`}</span>
   </div>
 

@@ -24,6 +24,7 @@ import {
   RESOURCE_TYPES,
 } from '../../../../lib/papers/registry';
 import { SITE, resourceUrl, recallUrl, suggestUrl } from '../../../../lib/contribute';
+import Badge from '../../../../components/ui/badge/Badge.astro';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -162,7 +163,7 @@ const noscriptOtherUnits = units
                         <li class="res-card">
                           <div class="res-card-meta">
                             <span class="res-kind">{r.typeLabel}</span>
-                            {r.time && <span class="res-time">from {r.time}</span>}
+                            {r.time && <Badge>from {r.time}</Badge>}
                             <span class="res-creator">{`${r.creator}${r.site && !r.yt ? ` · ${r.site}` : ''}`}</span>
                           </div>
                           <a class="res-title" href={r.href} target="_blank" rel="noopener nofollow">

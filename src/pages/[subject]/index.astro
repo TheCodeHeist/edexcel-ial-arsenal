@@ -6,6 +6,7 @@ import ToolCard from '../../components/ToolCard.svelte';
 import { SUBJECTS, type Subject } from '../../data/subjects';
 import { toolsFor, toolsForUnit } from '../../data/tools';
 import { papersFor } from '../../lib/papers/registry';
+import Badge from '../../components/ui/badge/Badge.astro';
 
 export function getStaticPaths() {
   return SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -54,7 +55,7 @@ const papers = papersFor(s.id).length;
           <span class="code">{u.code}{u.practical && <em>Practical</em>}</span>
           <h3>{u.title}</h3>
           <div class="covered">
-            {ts.length ? ts.map((t) => <a class="chip" href={t.href}>{t.title}</a>) : <span class="none">No tools yet</span>}
+            {ts.length ? ts.map((t) => <Badge href={t.href}>{t.title}</Badge>) : <span class="none">No tools yet</span>}
           </div>
         </article>
       ); })}

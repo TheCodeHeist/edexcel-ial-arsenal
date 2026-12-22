@@ -11,6 +11,7 @@ import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubject
 import { topicList, partsByTopic, resourcesFor } from '../../../../lib/papers/registry';
 import { SITE, resourceUrl, suggestUrl } from '../../../../lib/contribute';
 import ResourceList from '../../../../components/papers/ResourceList.astro';
+import Badge from '../../../../components/ui/badge/Badge.astro';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -71,7 +72,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
       <>
         {units.length > 1 && (
           <nav class="res-jump" aria-label="Units">
-            {units.map((u) => <a class="chip" href={`#${u.code}`}>{u.code}<small>{u.count}</small></a>)}
+            {units.map((u) => <Badge href={`#${u.code}`}>{u.code}<small>{u.count}</small></Badge>)}
           </nav>
         )}
         <div class="topic-units res-units">

@@ -1,0 +1,28 @@
+/* Badge (design-system/ui/badge.md): one look for every small label on the site. A tint and squared-off corners
+   (--r-sm), mono type, no shadow: it reads as a label, never as a pill you can press. Tones tint it from a token
+   (--t), with the text mixed towards the page's ink so it stays readable (4.5:1) in every palette, light and dark.
+   Imported before controls.css, where the old .chip rule sat, so the labs' own chips keep their place in the cascade.
+   The redesign (.flat) draws the neutral badge as a hairline outline; the labs never have .flat. */
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1 var(--f-mono);padding:5px 8px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--ink) 6%,transparent);
+  border:1px solid transparent;white-space:nowrap;color:var(--ink)}
+.chip.link{text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.chip.link:hover{background:var(--accent-soft);color:var(--accent)}
+.chip.link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip.link small{font-weight:600;color:var(--muted)}
+.chip.tone{--t:var(--accent);background:color-mix(in srgb,var(--t) 18%,transparent);color:color-mix(in srgb,var(--t) 45%,var(--ink))}
+.chip.tone-good{--t:var(--good)}
+.chip.tone-warn{--t:var(--amph)}
+.chip.tone-bad{--t:var(--bad)}
+.chip.tone-hue{--t:var(--hue,var(--accent))}
+.chip.outline{background:transparent;border-color:color-mix(in srgb,var(--t,var(--ink)) 45%,transparent)}
+.chip.lg{font-size:14px;font-weight:700;padding:6px 10px}
+.chip.count{justify-content:center;min-width:19px;height:19px;padding:0 5px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 11px/1 var(--f-mono)}
+
+.flat .chip{background:transparent;border:1px solid var(--hair);font-size:11px;padding:4px 7px;color:var(--muted)}
+.flat .chip.link:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--hair));background:var(--accent-soft);color:var(--accent)}
+.flat .chip.tone{border-color:transparent;background:color-mix(in srgb,var(--t) 13%,transparent);color:color-mix(in srgb,var(--t) 40%,var(--ink))}
+.flat .chip.outline{background:transparent;border-color:color-mix(in srgb,var(--t,var(--ink)) 45%,transparent)}
+.flat .chip.lg{font-size:14px;padding:6px 10px}
+.flat .chip.count{padding:0 5px;border:0;background:var(--accent);color:var(--accent-ink);font-size:11px}
+
+@media (forced-colors:active){.chip{border-color:CanvasText}.chip.count{background:Highlight;color:HighlightText}}

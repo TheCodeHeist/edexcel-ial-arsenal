@@ -65,14 +65,23 @@
   "dialog": 2
  },
  "src/sims/acidbase/Buffers.svelte": {
+  "badge": 1,
   "btn": 4
  },
  "src/sims/acidbase/Burette.svelte": {
   "oldSeg": 1,
+  "badge": 1,
   "btn": 6
  },
+ "src/sims/acidbase/Salts.svelte": {
+  "badge": 2
+ },
  "src/sims/acidbase/Strength.svelte": {
+  "badge": 2,
   "btn": 1
+ },
+ "src/sims/acidbase/Titration.svelte": {
+  "badge": 4
  },
  "src/sims/atoms/Imf.svelte": {
   "oldSeg": 1,
@@ -80,21 +89,29 @@
  },
  "src/sims/atoms/Ionisation.svelte": {
   "oldSeg": 1,
+  "badge": 8,
   "btn": 1
  },
  "src/sims/atoms/Lattices.svelte": {
+  "badge": 2,
   "btn": 1
  },
  "src/sims/atoms/MassSpec.svelte": {
   "oldSeg": 1,
+  "badge": 2,
   "btn": 2
  },
+ "src/sims/atoms/Orbitals.svelte": {
+  "badge": 5
+ },
  "src/sims/atoms/Shapes.svelte": {
-  "oldSeg": 1
+  "oldSeg": 1,
+  "badge": 4
  },
  "src/sims/carbon/CircleView.svelte": {
   "chip": 4,
   "oldSeg": 1,
+  "badge": 2,
   "btn": 6
  },
  "src/sims/carbon/Codex.svelte": {
@@ -108,6 +125,9 @@
  "src/sims/carbon/Inventory.svelte": {
   "chip": 1,
   "btn": 2
+ },
+ "src/sims/carbon/Lab.svelte": {
+  "badge": 1
  },
  "src/sims/carbon/PhoneDrawer.svelte": {
   "oldSeg": 1
@@ -147,9 +167,11 @@
   "btn": 2
  },
  "src/sims/dblock/Bench.svelte": {
+  "badge": 4,
   "btn": 5
  },
  "src/sims/dblock/ReactionCard.svelte": {
+  "badge": 1,
   "btn": 1
  },
  "src/sims/decision/Bins.svelte": {
@@ -174,6 +196,7 @@
  "src/sims/decision/Routes.svelte": {
   "oldSeg": 1,
   "field": 2,
+  "badge": 2,
   "btn": 1
  },
  "src/sims/decision/Sorting.svelte": {
@@ -187,34 +210,49 @@
  "src/sims/decision/Trees.svelte": {
   "oldSeg": 1,
   "field": 1,
+  "badge": 1,
   "btn": 1
  },
+ "src/sims/energetics/Bonds.svelte": {
+  "badge": 4
+ },
+ "src/sims/energetics/BornHaber.svelte": {
+  "badge": 1
+ },
  "src/sims/energetics/Calorimetry.svelte": {
+  "badge": 2,
   "btn": 2
  },
  "src/sims/energetics/Entropy.svelte": {
   "oldSeg": 1,
+  "badge": 2,
   "btn": 1
  },
  "src/sims/energetics/Hess.svelte": {
-  "oldSeg": 1
+  "oldSeg": 1,
+  "badge": 2
  },
  "src/sims/fields/Electric.svelte": {
+  "badge": 3,
   "btn": 7
  },
  "src/sims/fields/Gravity.svelte": {
+  "badge": 2,
   "btn": 1
  },
  "src/sims/fields/Induction.svelte": {
   "oldSeg": 1,
+  "badge": 1,
   "btn": 8
  },
  "src/sims/fields/Lorentz.svelte": {
   "oldSeg": 1,
+  "badge": 3,
   "btn": 7
  },
  "src/sims/fields/Magnetic.svelte": {
   "oldSeg": 1,
+  "badge": 11,
   "btn": 11
  },
  "src/sims/graph/App.svelte": {
@@ -276,16 +314,19 @@
  },
  "src/sims/mechanics/CentreOfMass.svelte": {
   "oldSeg": 1,
+  "badge": 3,
   "btn": 1
  },
  "src/sims/mechanics/CircularMotion.svelte": {
   "oldSeg": 1,
   "field": 6,
+  "badge": 3,
   "btn": 1
  },
  "src/sims/mechanics/Collisions.svelte": {
   "oldSeg": 1,
   "field": 11,
+  "badge": 1,
   "btn": 2
  },
  "src/sims/mechanics/ElasticShm.svelte": {
@@ -296,6 +337,7 @@
  "src/sims/mechanics/InclinedPlane.svelte": {
   "oldSeg": 1,
   "field": 3,
+  "badge": 1,
   "btn": 2
  },
  "src/sims/mechanics/Moments.svelte": {
@@ -401,29 +443,35 @@
  "src/sims/stats/BoxPlots.svelte": {
   "oldSeg": 1,
   "field": 4,
+  "badge": 1,
   "btn": 3
  },
  "src/sims/stats/CltSampler.svelte": {
   "oldSeg": 1,
+  "badge": 1,
   "btn": 4
  },
  "src/sims/stats/Correlation.svelte": {
   "oldSeg": 2,
   "field": 6,
+  "badge": 1,
   "btn": 5
  },
  "src/sims/stats/Distributions.svelte": {
   "oldSeg": 1,
-  "field": 20
+  "field": 20,
+  "badge": 2
  },
  "src/sims/stats/HypothesisTests.svelte": {
   "oldSeg": 1,
   "field": 13,
+  "badge": 4,
   "btn": 2
  },
  "src/sims/stats/Probability.svelte": {
   "oldSeg": 1,
   "field": 9,
+  "badge": 2,
   "btn": 2
  },
  "src/sims/stats/TopicLinks.svelte": {

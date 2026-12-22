@@ -23,6 +23,7 @@
   import type { Bank, BankText } from '../../lib/papers/bank';
   import { parse, run, sortHits, toParts, quote, FIELDS, QueryError, type Hit, type Node, type SortKey } from '../../lib/papers/query';
   import type { PartKind } from '../../lib/papers/types';
+  import { Badge } from '../ui/badge';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface TopicUnit { code: string; title: string; groups: { id: string; title: string; points: Point[] }[] }
@@ -553,15 +554,15 @@
     <div class="bk-toggles">
       <Button aria-expanded={showTopics} onclick={() => (showTopics = !showTopics)}>
         {showTopics ? 'Hide spec points' : 'Spec points'}
-        {#if fTopics.length}<span class="mk-badge">{fTopics.length}</span>{/if}
+        {#if fTopics.length}<Badge variant="count">{fTopics.length}</Badge>{/if}
       </Button>
       <Button aria-expanded={showMore} onclick={() => (showMore = !showMore)}>
         {showMore ? 'Hide more filters' : 'More filters'}
-        {#if moreCount > 0}<span class="mk-badge">{moreCount}</span>{/if}
+        {#if moreCount > 0}<Badge variant="count">{moreCount}</Badge>{/if}
       </Button>
       <Button aria-expanded={showQuery} onclick={() => (showQuery = !showQuery)}>
         {showQuery ? 'Hide query' : 'Query'}
-        {#if advanced.trim()}<span class="mk-badge">1</span>{/if}
+        {#if advanced.trim()}<Badge variant="count">1</Badge>{/if}
       </Button>
       {#if formCount || advanced.trim() || sortKeys.length}
         <Button onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</Button>
@@ -695,7 +696,7 @@
               <code>&gt;=</code>, <code>~</code> (contains, or <code>/regex/</code>), <code>in (a, b)</code>,
               <code>between 2 and 5</code> or <code>2..5</code>. Sort with <code>order by year desc, marks</code>.</p>
             <p class="eg">Try:
-              {#each EXAMPLES as ex}<button type="button" class="chip" onclick={() => (advanced = ex)}>{ex}</button>{/each}
+              {#each EXAMPLES as ex}<Badge onclick={() => (advanced = ex)}>{ex}</Badge>{/each}
             </p>
             <table class="ui-table compact">
               <thead><tr><th>Field</th><th>What it is</th><th>Example</th></tr></thead>
@@ -841,7 +842,7 @@
           <code>between 2 and 5</code> or a range <code>2..5</code>. <code>*</code> is a wildcard. Words on their own,
           or in quotes, search the question's text. Sort with <code>order by year desc, marks</code>.</p>
         <p class="eg">Try:
-          {#each EXAMPLES as ex}<button type="button" class="chip" onclick={() => (advanced = ex)}>{ex}</button>{/each}
+          {#each EXAMPLES as ex}<Badge onclick={() => (advanced = ex)}>{ex}</Badge>{/each}
         </p>
         <table class="ui-table compact">
           <thead><tr><th>Field</th><th>What it is</th><th>Example</th></tr></thead>
@@ -903,7 +904,7 @@
       <div class="summary">
         {#if stats.questions}
           <b>{stats.questions}</b> question{stats.questions === 1 ? '' : 's'}{ranMode === 'parts' || stats.parts !== stats.questions ? `, ${stats.parts} matching part${stats.parts === 1 ? '' : 's'}` : ''} · {stats.marks} marks · {stats.papers} paper{stats.papers === 1 ? '' : 's'}
-          <span class="byunit">{#each stats.units as [u, n]}<span class="chip">{u} {n}</span>{/each}</span>
+          <span class="byunit">{#each stats.units as [u, n]}<Badge>{u} {n}</Badge>{/each}</span>
         {:else}
           <b>No questions match.</b> Loosen a filter or two.
         {/if}
@@ -992,7 +993,7 @@
           <div class="qhead">
             <h3><a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>{x.paper.source} · Q{ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}</a></h3>
             <span class="marks">{ranMode === 'parts' ? `${x.marks} mark${x.marks === 1 ? '' : 's'}` : `${x.q.m} mark${x.q.m === 1 ? '' : 's'}`}</span>
-            <span class="kinds">{#each x.kinds as k}<span class="chip">{KIND_LABEL[k] ?? k}</span>{/each}</span>
+            <span class="kinds">{#each x.kinds as k}<Badge>{KIND_LABEL[k] ?? k}</Badge>{/each}</span>
           </div>
           {#if !s.mq}
             <p class="pending">This question's pictures couldn't be found. <a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>Open the paper</a>.</p>
@@ -1022,14 +1023,14 @@
                   {#if p.intro?.length && !sameIntro(p.intro, mq.parts[j - 1]?.intro)}
                     {#each p.intro as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt="" />{/each}
                   {/if}
-                  {#if s.hit.parts.includes(j) && s.hit.parts.length < mq.parts.length}<span class="hit-tag">matches</span>{/if}
+                  {#if s.hit.parts.includes(j) && s.hit.parts.length < mq.parts.length}<Badge tone="accent" class="hit-tag">matches</Badge>{/if}
                   {#each p.qp as c}<img class="crop" src={url(c)} {...size(c)} loading="lazy" decoding="async" alt={`Question ${p.label}`} />{/each}
                 </div>
               {/each}
             {/if}
             {#if x.topics.length}
               <div class="topics">
-                {#each x.topics as t (t.id)}<a class="chip" href={`${topicsBase}/${encodeURIComponent(t.id)}/`} title={t.text}>{t.short}</a>{/each}
+                {#each x.topics as t (t.id)}<Badge href={`${topicsBase}/${encodeURIComponent(t.id)}/`} title={t.text}>{t.short}</Badge>{/each}
               </div>
             {/if}
             {#if !mq.parts.some((p) => p.ms.length || p.answer) && !mq.msNotes?.length}
@@ -1121,7 +1122,6 @@
   .ref p { margin: 0; max-width: 90ch; }
   .ref code, .asq code { font: 500 12.5px/1.4 var(--f-mono); background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 1px 4px; border-radius: 4px; }
   .ref .eg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .ref .eg .chip { font: 500 12px/1.3 var(--f-mono); cursor: pointer; border: 1px solid var(--rim); }
   .ref .sortable { color: var(--accent); }
   .sortrow :global(.sort-sel) { min-width: 12em; }
   .go { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
@@ -1133,7 +1133,6 @@
     background: color-mix(in srgb, var(--solid) 94%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
   .summary { font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
   .byunit { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-  .byunit .chip { font: 600 11px/1.2 var(--f-mono); }
   .exports { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 13px; color: var(--muted); }
   .exports .busy { font: 600 12px/1 var(--f-mono); color: var(--accent); }
   .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 12px 0; }
@@ -1146,10 +1145,9 @@
   .bank-list.loading { opacity: .55; transition: opacity .2s; }
   .qhead { flex-wrap: wrap; }
   .kinds { display: inline-flex; gap: 4px; margin-left: auto; }
-  .kinds .chip { font-size: 11px; }
   .part { position: relative; }
   .part.hit { box-shadow: inset 3px 0 0 var(--accent); padding-left: 6px; border-radius: 2px; }
-  .hit-tag { position: absolute; right: 0; top: 2px; font: 600 10.5px/1 var(--f-mono); color: var(--accent); background: var(--accent-soft); padding: 3px 6px; border-radius: 999px; }
+  :global(.hit-tag) { position: absolute; right: 0; top: 2px; }
   .plabel { margin: 10px 0 4px; font: 600 12px/1 var(--f-mono); color: var(--muted); }
 
   :global(:root[data-surface="phone"]) .bank-bar { position: static; }
