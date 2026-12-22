@@ -5,6 +5,8 @@
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import { RM } from '../../lib/util';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, watchSurface } from '../../lib/surface';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
   import Bench from './Bench.svelte';
@@ -23,6 +25,9 @@
   let layout = $state<'cards' | 'flow'>('cards');
   let quiz = $state(false);
   let benchEl = $state<HTMLElement>(), atlasEl = $state<HTMLElement>();
+  let benchView = $state<{ closeDrawer: () => void }>();
+  let selectedLayout = $state(getLayout()), surface = $state(getSurface().surface);
+  const mobileDrawer = $derived(selectedLayout === 'next' && surface === 'phone');
 
   const TABS = [['explore', 'Explore'], ['predict', 'Predict'], ['unknown', 'Unknown ion', 'Unknown'], ['atlas', 'Colour atlas', 'Atlas']] as const;
   const INFO: Record<Mode, [string, string]> = {
@@ -45,8 +50,12 @@
     const prev = bench.mode;
     if (bench.busy && m !== prev) return;
     bench.cancelAsk();
+    if (m === 'atlas' && prev !== m) benchView?.closeDrawer();
     bench.mode = m;
-    if ((prev === 'atlas') !== (m === 'atlas')) tick().then(() => fadeIn(m === 'atlas' ? atlasEl : benchEl));
+    if ((prev === 'atlas') !== (m === 'atlas')) void tick().then(() => {
+      // Animate the bench, not the fixed dock's ancestor.
+      fadeIn(m === 'atlas' ? atlasEl : mobileDrawer ? benchEl?.querySelector('main') : benchEl);
+    });
     if (m === 'unknown' && (prev !== 'unknown' || !bench.unknown)) bench.newUnknown();
     else if (m !== 'atlas' && prev === 'unknown') bench.fresh(bench.start);
   }
@@ -205,11 +214,14 @@
   ]);
 
   onMount(() => {
+    initLayout();
+    const offLayout = onLayout(value => { selectedLayout = value; });
+    const offSurface = watchSurface(value => { surface = value.surface; });
     if (bench.mode !== 'unknown') bench.fresh('Cu2');
     addEventListener('hashchange', fromHash);
     glint('.at,.rx,.reagent,.bottle,.flow,.tp-row');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { removeEventListener('hashchange', fromHash); unprovide(); offLayout(); offSurface(); };
   });
 </script>
 
@@ -217,5 +229,5 @@
   back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={bench.mode} onselect={setMode} />
 <StatusLine label={INFO[bench.mode][0]} hint={INFO[bench.mode][1]} {stats} />
 
-<div bind:this={benchEl}><Bench {bench} hidden={bench.mode === 'atlas'} /></div>
+<div bind:this={benchEl}><Bench bind:this={benchView} {bench} {mobileDrawer} hidden={bench.mode === 'atlas'} /></div>
 <div bind:this={atlasEl}><Atlas {score} bind:sub bind:layout bind:quiz onrun={run} hidden={bench.mode !== 'atlas'} /></div>

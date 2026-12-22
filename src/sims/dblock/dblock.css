@@ -130,3 +130,21 @@
 :root[data-surface="phone"][data-lab-ui="flat"] .tube-action > span{
   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
 }
+
+
+/* The phone Beta bench owns its drawer; the stage stays a separate, stationary grid item. */
+.layout[data-app-workspace-manual]{
+  grid-template-columns:minmax(0,1fr);padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
+}
+.dblock-bench-dock[hidden]{display:none}
+.dblock-bench-dock .panel{background:none;border:0;box-shadow:none}
+:root[data-surface="phone"] .dblock-bench-dock .shelf-list{
+  flex-direction:column;overflow:visible;scroll-snap-type:none;padding-bottom:12px;
+}
+.dblock-bench-dock .nb .log{max-height:none;overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  :root:not([data-motion="reduced"]) .dblock-bench-dock:not([hidden]){
+    animation:dblock-dock-return .26s var(--ease-out);
+  }
+  @keyframes dblock-dock-return{from{opacity:0}}
+}
