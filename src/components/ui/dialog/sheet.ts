@@ -144,7 +144,7 @@ export class SheetMotion {
       if (this.s.prepare) this.cancelAnimation();
       this.measure();
       this.set(this.s.presented?.() === false ? this.closedAt : (this.offsets[this.index()] ?? 0));
-      this.s.settled?.(this.y);
+      if (this.s.prepare) this.s.settled?.(this.y);
     });
     // a tap that ended a drag on the notch must not also count as a tap on it
     on(s.root, 'click', (e: MouseEvent) => { if (this.dragged) { e.stopPropagation(); e.preventDefault(); this.dragged = false; } }, { capture: true });
@@ -196,12 +196,12 @@ export class SheetMotion {
   enter() {
     this.measure();
     this.set(this.closedAt);
-    this.s.settled?.(this.y);
+    if (this.s.prepare) this.s.settled?.(this.y);
     requestAnimationFrame(() => { if (!this.gone && this.s.presented?.() !== false) void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE); });
   }
 
   /** Measure and place a persistent surface closed without starting an animation. */
-  park() { this.measure(); this.set(this.closedAt); this.s.settled?.(this.y); }
+  park() { this.measure(); this.set(this.closedAt); if (this.s.prepare) this.s.settled?.(this.y); }
 
   /** Sends the sheet out of sight; the promise ends when it's gone. */
   exit(): Promise<void> {
@@ -291,7 +291,7 @@ export class SheetMotion {
     if (!d || e.pointerId !== d.id) return;
     this.drag = null;
     this.s.held(false);
-    if (!d.moving) { this.s.settled?.(this.y); return; }
+    if (!d.moving) { if (this.s.prepare) this.s.settled?.(this.y); return; }
     this.dragged = true;
     setTimeout(() => { this.dragged = false; }, 0);
 

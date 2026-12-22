@@ -16,6 +16,33 @@ try {
   }));
   page.setDefaultTimeout(6000);
   await page.goto(base + '/__persistent-drawer-test');
+  const legacy = await page.evaluate(async () => {
+    const { SheetMotion } = await import('/src/components/ui/dialog/sheet.ts');
+    const el = document.createElement('div');
+    const handle = document.createElement('div');
+    handle.setAttribute('data-drag-handle', '');
+    el.append(handle);
+    document.body.append(el);
+    let calls = 0;
+    const motion = new SheetMotion({
+      root:el, target:el, measure:() => ({offsets:[20,0],closed:400}),
+      place:() => {}, frame:() => ({}), held:() => {},
+      settled:() => { if (++calls <= 6) window.dispatchEvent(new Event('resize')); },
+    }, () => ({snap:0,dismissible:true,closeThreshold:.3,onSnap:() => {},onDismiss:() => {}}));
+    try {
+      motion.enter();
+      const beforeAnimation = calls;
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await new Promise(r => setTimeout(r, 440));
+      const afterAnimation = calls;
+      window.dispatchEvent(new Event('resize'));
+      const afterResize = calls;
+      handle.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:17}));
+      window.dispatchEvent(new PointerEvent('pointerup',{pointerId:17}));
+      return [beforeAnimation, afterAnimation, afterResize, calls];
+    } finally { motion.destroy(); el.remove(); }
+  });
+  assert.deepEqual(legacy, [0,1,1,1], 'legacy settled callback runs only for completed motion');
   const launcher = page.getByRole('button', {name:'Controls', exact:true});
   const done = page.getByRole('button', {name:'Done', exact:true});
   const notch = page.getByRole('button', {name:/make this panel taller/i});
