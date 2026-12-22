@@ -17,6 +17,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, G, solveElasticShm, elasticStateAt } from './physics';
@@ -26,6 +29,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
 
   const sol = $derived.by(() => solveElasticShm(prefs));
 
@@ -111,7 +118,7 @@
   const totE = $derived(Math.max(1e-6, cur.ke + cur.epe + cur.gpe));
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Elastic strings, springs and SHM">
     <div class="stage-head">
       <div class="label-chip">
@@ -182,6 +189,14 @@
     </div>
   </section>
 
+  {#if !manual}{@render controls()}{/if}
+</main>
+
+{#if manual}
+  <SimControls scope="mechanics:elastic" labClass="mc-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Elastic SHM controls">
     <div class="ph"><h2>Elastic Parameters</h2></div>
     <div class="ctls">
@@ -210,4 +225,4 @@
       { id: 'M3.3.3', label: 'Elastic SHM' },
     ]} />
   </aside>
-</main>
+{/snippet}
