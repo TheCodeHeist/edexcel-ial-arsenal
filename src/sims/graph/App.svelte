@@ -30,6 +30,7 @@
   import { GRAPH_PRESETS, GRAPH_UNITS, matchPreset, type MathsUnitBadge } from './presets';
   import { provideGraphTools, formatAnalysis, type GraphHost, type PlotExprArg } from './kernel';
   import AskElsewhere from '../../components/kernel/AskElsewhere.svelte';
+  import { Spinner } from '../../components/ui/spinner';
   import { askPrompt } from '../../lib/kernel/handoff';
   import { loadKatex, renderMathPreview } from './mathPreview';
   import FunctionsGuide from './FunctionsGuide.svelte';
@@ -856,7 +857,7 @@
       <div class="gl-ggb" bind:this={stageEl}></div>
       {#if engineStatus === 'loading'}
         <div class="gl-overlay" role="status" aria-live="polite">
-          <span class="gl-spin" aria-hidden="true"></span>
+          <Spinner size="lg" />
           <b>Loading GeoGebra {mode.toUpperCase()}…</b>
           <p>Fetching the interactive calculator engine. First load needs an internet connection.</p>
         </div>
