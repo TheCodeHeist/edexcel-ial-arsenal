@@ -38,7 +38,10 @@ export default defineConfig({
           "'wasm-unsafe-eval'",
           'https://js.puter.com', // Kernel's default AI provider (ai.ts)
           'https://www.geogebra.org', 'https://cdn.geogebra.org', // the Graph lab (geogebra.ts)
-          'https://cdn.jsdelivr.net', // transformers.js for on-device voice typing (voice.ts)
+          // transformers.js for on-device voice typing (voice.ts). Pinned to the exact immutable package path,
+          // not the whole CDN: jsdelivr serves every npm package, so allowlisting the bare origin would let any
+          // future injected <script src="https://cdn.jsdelivr.net/…"> run. The version here must track voice.ts.
+          'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1/',
           ...(GATEWAY.url ? ['https://challenges.cloudflare.com'] : []), // the suggestion form's person check (gateway.ts)
           // the one inline handler: the paper page's "Browse papers"
           { resource: "'unsafe-hashes'", kind: 'attribute' },
