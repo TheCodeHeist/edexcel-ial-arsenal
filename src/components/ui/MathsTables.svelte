@@ -4,6 +4,7 @@
      correlation critical values are typed in from the booklet. Each table has a small look-up above it. */
   import { phi, binomCdf, poissonCdf, dp4, NORMAL_Z, NORMAL_POINTS, BINOM_N, BINOM_P, POISSON_L, binomBlock, poissonBlock } from '../../lib/stats';
   import { CHI_P, CHI2, CORR } from '../../data/mathsbooklet';
+  import * as ToggleGroup from './toggle-group';
 
   type T = 'normal' | 'points' | 'binom' | 'poisson' | 'chi' | 'corr';
   const TABLES: readonly [T, string][] = [
@@ -32,11 +33,7 @@
   const near = $derived(ok(z) ? NORMAL_Z.reduce((b, v) => (Math.abs(v - Math.abs(z)) < Math.abs(b - Math.abs(z)) ? v : b), 0) : -1);
 </script>
 
-<div class="seg mt-seg" role="group" aria-label="Statistical table">
-  {#each TABLES as [id, label]}
-    <button type="button" aria-pressed={t === id} onclick={() => (t = id)}>{label}</button>
-  {/each}
-</div>
+<ToggleGroup.Root label="Statistical table" class="mt-seg" slide={false} bind:value={t} options={TABLES} />
 
 {#if t === 'normal'}
   <p class="mt-cap">Φ(z) = P(Z ≤ z) for Z ∼ N(0, 1). For negative z use Φ(−z) = 1 − Φ(z).</p>
@@ -74,9 +71,7 @@
     <label>x <input type="number" min="0" step="1" bind:value={bx} /></label>
     <span class="mt-res">P(X ≤ x) = <b>{bOut}</b></span>
   </div>
-  <div class="seg mt-sub" role="group" aria-label="Number of trials n">
-    {#each BINOM_N as v}<button type="button" aria-pressed={n === v} onclick={() => (n = v)}>n = {v}</button>{/each}
-  </div>
+  <ToggleGroup.Root label="Number of trials n" class="mt-sub" slide={false} bind:value={n} options={BINOM_N.map((v) => [v, `n = ${v}`] as const)} />
   <div class="mt-scroll">
     <table class="mt-table">
       <thead><tr><th>x \ p</th>{#each BINOM_P as p}<th>{p.toFixed(2)}</th>{/each}</tr></thead>
@@ -90,10 +85,7 @@
     <label>x <input type="number" min="0" step="1" bind:value={px} /></label>
     <span class="mt-res">P(X ≤ x) = <b>{pOut}</b></span>
   </div>
-  <div class="seg mt-sub" role="group" aria-label="Range of λ">
-    <button type="button" aria-pressed={pi === 0} onclick={() => (pi = 0)}>λ = 0.5 – 5.0</button>
-    <button type="button" aria-pressed={pi === 1} onclick={() => (pi = 1)}>λ = 5.5 – 10.0</button>
-  </div>
+  <ToggleGroup.Root label="Range of λ" class="mt-sub" slide={false} bind:value={pi} options={[[0, 'λ = 0.5 – 5.0'], [1, 'λ = 5.5 – 10.0']]} />
   <div class="mt-scroll">
     <table class="mt-table">
       <thead><tr><th>x \ λ</th>{#each POISSON_L[pi] as l}<th>{l.toFixed(1)}</th>{/each}</tr></thead>

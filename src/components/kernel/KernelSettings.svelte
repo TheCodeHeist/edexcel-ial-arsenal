@@ -5,7 +5,7 @@
      key. */
   import { Button } from '../ui/button';
   import { onMount } from 'svelte';
-  import { indicator } from '../../lib/motion';
+  import * as ToggleGroup from '../ui/toggle-group';
   import {
     getAI, setAI, onAI, AIError, puterSignIn, puterSignOut, listGeminiModels, pickGeminiModel, GEMINI_KEY_URL,
     KEY_SERVICES, keyService, listOtherModels, type AISettings, type GeminiModel,
@@ -140,11 +140,11 @@
   <section>
     <h3 class="kx-h">Who pays for Kernel</h3>
     <p class="kx-fine">Never the site, and never you: Kernel runs on your own free allowance.</p>
-    <div class="seg kx-seg" role="group" aria-label="AI provider" use:indicator>
-      <button type="button" aria-pressed={s.provider === 'puter'} onclick={() => choose('puter')}>Puter account</button>
-      <button type="button" aria-pressed={s.provider === 'gemini'} onclick={() => choose('gemini')}>Gemini key</button>
-      <button type="button" aria-pressed={s.provider === 'other'} onclick={() => choose('other')}>Other key <small>beta</small></button>
-    </div>
+    <ToggleGroup.Root label="AI provider" class="kx-seg" value={s.provider} onValueChange={choose}>
+      <ToggleGroup.Item value="puter">Puter account</ToggleGroup.Item>
+      <ToggleGroup.Item value="gemini">Gemini key</ToggleGroup.Item>
+      <ToggleGroup.Item value="other">Other key <small>beta</small></ToggleGroup.Item>
+    </ToggleGroup.Root>
   </section>
 
   {#if s.provider === 'puter'}
@@ -236,10 +236,8 @@
 
   <section>
     <h3 class="kx-h">Voice typing</h3>
-    <div class="seg kx-seg" role="group" aria-label="Voice typing" use:indicator>
-      <button type="button" aria-pressed={voice === 'auto'} onclick={() => chooseVoice('auto')}>Automatic</button>
-      <button type="button" aria-pressed={voice === 'device'} onclick={() => chooseVoice('device')}>On this device</button>
-    </div>
+    <ToggleGroup.Root label="Voice typing" class="kx-seg" value={voice} onValueChange={chooseVoice}
+      options={[['auto', 'Automatic'], ['device', 'On this device']]} />
     {#if voice === 'auto'}
       <p class="kx-fine">Uses your browser’s live dictation where it has one (Chrome, Edge, Safari, Android). {#if s.provider === 'other' && !svc.speech}Other browsers need “On this device”: {svc.name} can’t turn recordings into text.{:else}Other browsers record you, then your {s.provider === 'gemini' ? 'Gemini key' : s.provider === 'other' ? `${svc.name} key` : 'Puter account'} turns it into text.{/if}</p>
     {:else}

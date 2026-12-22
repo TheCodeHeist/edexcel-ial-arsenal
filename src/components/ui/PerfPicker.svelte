@@ -13,7 +13,7 @@
     initA11y, onA11y, getA11y, setA11y, resetA11y, hasCustomA11y, TEXT_SIZES, announce,
     type A11ySettings, type FontPref, type SpacingPref,
   } from '../../lib/a11y';
-  import { indicator } from '../../lib/motion';
+  import * as ToggleGroup from './toggle-group';
   import { initLayout, onLayout, getLayout, setLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
   import { checkVersion, refresh } from '../../lib/update';
   import ProgressModal from './ProgressModal.svelte';
@@ -211,12 +211,13 @@
 
     <div class="pp-group" style="margin-top:0;margin-bottom:4px">
       <span class="pp-lbl">Layout</span>
-      <div class="seg pp-seg" role="group" aria-label="Site design layout" use:indicator>
-        <button type="button" aria-pressed={ly === 'classic'} onclick={() => pickLayout('classic')}>Classic</button>
-        <button type="button" aria-pressed={ly === 'next'} onclick={() => pickLayout('next')}>
+      <ToggleGroup.Root label="Site design layout" class="pp-seg" value={ly}>
+        <!-- the switch asks first and can be cancelled, so the pill moves only when the layout does -->
+        <ToggleGroup.Item value="classic" onclick={(e) => { e.preventDefault(); pickLayout('classic'); }}>Classic</ToggleGroup.Item>
+        <ToggleGroup.Item value="next" onclick={(e) => { e.preventDefault(); pickLayout('next'); }}>
           New <span class="pp-beta">Beta</span>
-        </button>
-      </div>
+        </ToggleGroup.Item>
+      </ToggleGroup.Root>
     </div>
 
     <div class="pp-sep" aria-hidden="true"></div>
@@ -228,11 +229,7 @@
 
     <div class="pp-group pp-mode-row" style="margin-top:0;margin-bottom:10px">
       <span class="pp-lbl">Appearance</span>
-      <div class="seg pp-seg" role="group" aria-label="Appearance mode" use:indicator>
-        {#each MODE_OPTS as [val, label]}
-          <button type="button" aria-pressed={t.mode === val} onclick={(e) => setTheme({ mode: val }, e)}>{label}</button>
-        {/each}
-      </div>
+      <ToggleGroup.Root label="Appearance mode" class="pp-seg" value={t.mode} options={MODE_OPTS} onValueChange={(mode, e) => setTheme({ mode }, e)} />
     </div>
 
     <div class="pp-palettes" role="group" aria-label="Colour palette">
@@ -274,29 +271,18 @@
 
     <div class="pp-group">
       <span class="pp-lbl">Text size</span>
-      <div class="seg pp-seg pp-seg-xs" role="group" aria-label="Text size percentage" use:indicator>
-        {#each TEXT_SIZES as pct}
-          <button type="button" aria-pressed={a.textSize === pct} onclick={() => setA11y({ textSize: pct })}>{pct}%</button>
-        {/each}
-      </div>
+      <ToggleGroup.Root label="Text size percentage" class="pp-seg pp-seg-xs" value={a.textSize} onValueChange={(textSize) => setA11y({ textSize })}
+        options={TEXT_SIZES.map((pct) => [pct, `${pct}%`] as const)} />
     </div>
 
     <div class="pp-group">
       <span class="pp-lbl">Font</span>
-      <div class="seg pp-seg" role="group" aria-label="Reading font" use:indicator>
-        {#each FONT_OPTS as [val, label]}
-          <button type="button" aria-pressed={a.font === val} onclick={() => setA11y({ font: val })}>{label}</button>
-        {/each}
-      </div>
+      <ToggleGroup.Root label="Reading font" class="pp-seg" value={a.font} options={FONT_OPTS} onValueChange={(v) => setA11y({ font: v })} />
     </div>
 
     <div class="pp-group">
       <span class="pp-lbl">Spacing</span>
-      <div class="seg pp-seg" role="group" aria-label="Text spacing" use:indicator>
-        {#each SPACING_OPTS as [val, label]}
-          <button type="button" aria-pressed={a.spacing === val} onclick={() => setA11y({ spacing: val })}>{label}</button>
-        {/each}
-      </div>
+      <ToggleGroup.Root label="Text spacing" class="pp-seg" value={a.spacing} options={SPACING_OPTS} onValueChange={(v) => setA11y({ spacing: v })} />
     </div>
 
     <div class="pp-list" style="margin-top:8px">
@@ -360,11 +346,7 @@
     {/if}
 
     <div class="pp-presets">
-      <div class="seg" role="group" aria-label="Performance preset" use:indicator>
-        {#each PRESET_OPTS as [id, label]}
-          <button type="button" aria-pressed={p.preset === id} onclick={() => setPreset(id)}>{label}</button>
-        {/each}
-      </div>
+      <ToggleGroup.Root label="Performance preset" value={p.preset} options={PRESET_OPTS} onValueChange={(id) => { if (id !== 'custom') setPreset(id); }} />
     </div>
 
     <div class="pp-list">
@@ -397,30 +379,18 @@
 
     <div class="pp-group">
       <span class="pp-lbl">3D resolution</span>
-      <div class="seg pp-seg" role="group" aria-label="3D resolution scale" use:indicator>
-        {#each RES_OPTS as [val, label]}
-          <button type="button" aria-pressed={p.resolution === val} onclick={() => setPerf({ resolution: val })}>{label}</button>
-        {/each}
-      </div>
+      <ToggleGroup.Root label="3D resolution scale" class="pp-seg" value={p.resolution} options={RES_OPTS} onValueChange={(v) => setPerf({ resolution: v })} />
     </div>
 
     <div class="pp-group">
       <span class="pp-lbl">Frame cap</span>
-      <div class="seg pp-seg" role="group" aria-label="Animation frame rate cap" use:indicator>
-        {#each FPS_OPTS as [val, label]}
-          <button type="button" aria-pressed={p.fps === val} onclick={() => setPerf({ fps: val })}>{label}</button>
-        {/each}
-      </div>
+      <ToggleGroup.Root label="Animation frame rate cap" class="pp-seg" value={p.fps} options={FPS_OPTS} onValueChange={(v) => setPerf({ fps: v })} />
     </div>
 
     {#if sf}
       <div class="pp-group">
         <span class="pp-lbl">Screen</span>
-        <div class="seg pp-seg" role="group" aria-label="Screen mode" use:indicator>
-          {#each SURFACE_OPTS as [val, label]}
-            <button type="button" aria-pressed={sf.pref === val} onclick={() => setSurfacePref(val)}>{label}</button>
-          {/each}
-        </div>
+        <ToggleGroup.Root label="Screen mode" class="pp-seg" value={sf.pref} options={SURFACE_OPTS} onValueChange={(v) => setSurfacePref(v)} />
       </div>
       {#if sf.desktopModeBypass}
         <p class="pp-hint" style="margin-top:6px">Browser Desktop Mode detected · showing desktop layout.</p>

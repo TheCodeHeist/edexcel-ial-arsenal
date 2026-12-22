@@ -1,7 +1,7 @@
 /* Keeps UI pieces in their own components (docs/components.md, issue #136). Run by `pnpm run build`.
 
    Counts the things only a primitive in src/components/ui/<name>/ should write: hand-built dialogs, popovers, menus,
-   tab rows and segmented controls, the browser's confirm() and alert(), svelte-sonner imported directly, a button's classes written by hand, its own focus trapping, the unit-picker pill
+   tab rows, segmented controls and filter chips (or the old Seg, FilterRow and SubTabs), the browser's confirm() and alert(), svelte-sonner imported directly, a button's classes written by hand, its own focus trapping, the unit-picker pill
    row, and bare z-index numbers. It also counts code that asks the window's width whether this is a phone: src/scripts/surface-rule.js decides that. The
    copies that exist today are listed in scripts/ui-check-baseline.json. The check fails when a file has more of any
    kind than its baseline, so no new copies appear while #136 moves the old ones onto primitives.
@@ -22,7 +22,11 @@ const KINDS = {
   popover: { re: /\bpopover=["'{]/g, use: 'ui/popover' },
   menu: { re: /role=["']menu["']/g, use: 'ui/dropdown-menu' },
   tablist: { re: /role=["']tablist["']/g, use: 'ui/tabs' },
-  seg: { re: /class=["'][^"']*\bseg\b/g, use: 'ui/toggle-group' },
+  seg: { re: /class=["'](?:[^"']*\s)?seg(?=[\s"'])/g, use: 'ui/toggle-group' },
+  // a chip or a row of chips written by hand: <Toggle> from ui/toggle, <ToggleGroup.Root look="chips">
+  chip: { re: /class=["'](?:[^"']*\s)?(?:fchip|frow)(?=[\s"'])/g, use: '<Toggle> from ui/toggle, or ToggleGroup look="chips" (toggleClass() in an .astro page)' },
+  // the old wrappers stay for the labs only: everything else uses the primitive
+  oldSeg: { re: /from ['"][^'"]*ui\/(?:Seg|FilterRow|SubTabs)\.svelte['"]/g, use: 'ui/toggle-group or ui/tabs (Seg, FilterRow and SubTabs are kept for the labs)' },
   focusTrap: { re: /\bfocusTrap\b/g, use: 'the primitive, which traps focus itself' },
   unitPills: { re: /class=["'][^"']*\bu-pill\b/g, use: 'blocks/unit-picker' },
   zIndex: { re: /z-index\s*:\s*-?\d{2,}/g, use: 'a --z-* token from src/styles/tokens.css' },

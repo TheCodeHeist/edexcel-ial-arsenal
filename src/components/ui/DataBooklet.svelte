@@ -19,6 +19,7 @@
   import { onMount, tick, untrack } from 'svelte';
   import { store } from '../../lib/util';
   import * as Dialog from './dialog';
+  import * as ToggleGroup from './toggle-group';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
   import { MATHS_UNITS, MATHS_BOOKLET_URL } from '../../data/mathsbooklet';
@@ -252,11 +253,7 @@
       <div class="db-bar">
         <div class="car-track db-tabs-track" {@attach tabArrows}>
           <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
-          <div class="seg db-tabs car-list" role="group" aria-label="Booklet section">
-            {#each TABS as [id, label]}
-              <button type="button" aria-pressed={tab === id} onclick={() => (tab = id)}>{label}</button>
-            {/each}
-          </div>
+          <ToggleGroup.Root label="Booklet section" class="db-tabs car-list" slide={false} bind:value={tab} options={TABS} />
           <button type="button" class="car-arrow" data-dir="1" aria-label="Later sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
         </div>
         {#if tab !== 'stats' && tab !== 'article'}
@@ -326,12 +323,12 @@
             From Pearson's <a href={MATHS_BOOKLET_URL} target="_blank" rel="noopener">Mathematical Formulae and Statistical Tables</a> (Issue 2), the booklet you get in IAL Maths exams.
             A unit may also need the formulae of the units before it.
           </p>
-          <div class="seg db-units" role="group" aria-label="Maths unit">
-            <button type="button" aria-pressed={mUnit === 'all'} onclick={() => (mUnit = 'all')}>All</button>
+          <ToggleGroup.Root label="Maths unit" class="db-units" slide={false} bind:value={mUnit}>
+            <ToggleGroup.Item value="all">All</ToggleGroup.Item>
             {#each MATHS_UNITS as u}
-              <button type="button" aria-pressed={mUnit === u.badge} onclick={() => (mUnit = u.badge)} title={u.title}>{u.badge}</button>
+              <ToggleGroup.Item value={u.badge} title={u.title}>{u.badge}</ToggleGroup.Item>
             {/each}
-          </div>
+          </ToggleGroup.Root>
           {#each fMaths as u}
             <div class="db-sec db-unit">
               <div class="db-sh"><span class="chip">{u.badge}</span><b>{u.title}</b><small class="db-code">{u.code}</small></div>

@@ -1,0 +1,13 @@
+/* Toggle (src/components/ui/toggle; design-system/ui/toggle.md). One on/off chip: a pill on a raised surface that
+   fills with --ink when it's on. A family class (t-redox, t-ligand …, from the d-block lab) colours the on state.
+   Imported just before controls.css: these rules used to sit in its middle, and the rules after them that adjust
+   one control (.pp-seg button, .mode-seg button, .db-tabs button …) must still win. */
+.fchip{border:1px solid var(--rim);background:var(--raised);box-shadow:inset 0 1px 0 var(--hl);border-radius:999px;padding:5px 11px;cursor:pointer;font-weight:700;font-size:13px}
+.fchip:hover{border-color:var(--accent)}
+.fchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fchip.t-redox[aria-pressed="true"]{background:var(--redox);border-color:var(--redox)}
+.fchip.t-ligand[aria-pressed="true"]{background:var(--ligand);border-color:var(--ligand)}
+.fchip.t-acidbase[aria-pressed="true"]{background:var(--acidbase);border-color:var(--acidbase)}
+.fchip.t-amph[aria-pressed="true"]{background:var(--amph);border-color:var(--amph)}
+.fchip.t-cond[aria-pressed="true"]{background:var(--cond);border-color:var(--cond)}
+.fchip.t-accent[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}

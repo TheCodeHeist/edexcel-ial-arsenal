@@ -4,6 +4,9 @@
 
 @import "./tokens.css";
 @import "./base.css";
+@import "../components/ui/toggle/toggle.css";
+@import "../components/ui/toggle-group/toggle-group.css";
+@import "../components/ui/tabs/tabs.css";
 @import "./controls.css";
 @import "../components/ui/button/button.css";
 @import "./motion.css";
