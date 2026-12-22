@@ -51,6 +51,8 @@ const KINDS = {
   // a button's look written by hand: <Button> (or buttonClass() where a component can't be used) from ui/button
   btn: { re: /class(?:Name)?\s*=\s*\{?\s*["'`](?:[^"'`]*\s)?btn(?=[\s"'`])/g, use: '<Button> from ui/button, or buttonClass() in plain TS' },
   // "is this a phone?" asked of the window's width: the answer is data-surface (src/scripts/surface-rule.js)
+  // a question card written by hand: its header, its mark-scheme rows, or a crop of the printed page
+  questionCard: { re: /class=["'](?:[^"']*\s)?(?:qhead|ms-part)(?=[\s"'])|<img class=["']crop["']|class:\s*['"]qcard['"]/g, use: 'blocks/question-card (QuestionCard.Root, .Head, .Crops, .MarkScheme; the .astro files of the same names)', home: 'src/components/blocks/question-card/' },
   phoneCheck: { re: /matchMedia\(\s*['"`]\s*\(\s*(?:max|min)-width/g, use: 'isPhone() or watchSurface() from src/lib/surface.ts' },
 };
 
@@ -73,7 +75,8 @@ for (const file of walk(SRC)) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   if (isPrimitive(rel) || SKIP.has(rel)) continue;
   const text = fs.readFileSync(file, 'utf8');
-  for (const [kind, { re }] of Object.entries(KINDS)) {
+  for (const [kind, { re, home }] of Object.entries(KINDS)) {
+    if (home && rel.startsWith(home)) continue;
     const n = (text.match(re) || []).length;
     if (n) (counts[rel] ??= {})[kind] = n;
   }

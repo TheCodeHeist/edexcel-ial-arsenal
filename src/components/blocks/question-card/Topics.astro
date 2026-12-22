@@ -1,0 +1,13 @@
+---
+/* The spec points a part tests, as chips that open each point's topic page under `base` (Topics.svelte's twin). */
+import Badge from '../../ui/badge/Badge.astro';
+import type { TopicLike } from './crop';
+
+interface Props { topics: TopicLike[]; base: string }
+const { topics, base } = Astro.props;
+---
+{topics.length > 0 && (
+  <div class="topics">
+    {topics.map((t) => <Badge href={`${base}/${encodeURIComponent(t.id)}/`} title={t.text}>{t.short}</Badge>)}
+  </div>
+)}

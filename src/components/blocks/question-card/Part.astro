@@ -1,0 +1,8 @@
+---
+/* One part of a question (Part.svelte's twin). Other attributes (data-resume-anchor) pass through. */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'div'>, 'class'>;
+const rest = Astro.props;
+---
+<div class="part" {...rest}><slot /></div>

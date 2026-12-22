@@ -78,7 +78,7 @@ export async function pageView(words = 1200): Promise<string> {
   const topic = /^\/papers\/(\w+)\/topics\/([^/]+)\/?$/.exec(path);
   if (paper) lines.push(`This is the page of past paper ${paper}. "This paper" means this one; read_paper reads all of it.`);
   if (topic) lines.push(`This is the topic page for ${topic[1]} spec point ${decodeURIComponent(topic[2])}: every past-paper part on it.`);
-  if (document.querySelector('.mock-total, .mk-inline-ms')) lines.push('The student is marking a mock paper here.');
+  if (document.querySelector('.mock-total, .ms-section')) lines.push('The student is marking a mock paper here.');
   else if (document.querySelector('.mock-bar')) lines.push('The student is sitting a mock paper here. Give hints, not answers or mark schemes, unless they clearly ask for the answer.');
   if (q) {
     const name = `${q.paper} question ${q.question}${q.part ? `, part ${q.part}` : ''}`;

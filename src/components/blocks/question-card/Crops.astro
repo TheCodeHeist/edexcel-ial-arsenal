@@ -1,0 +1,9 @@
+---
+/* Crops of the printed page, at printed size (Crops.svelte's twin). `alt` is the same words for each, or a function
+   of its place. */
+import { cropAttrs, type CropLike } from './crop';
+
+interface Props { crops: CropLike[]; alt?: string | ((i: number) => string) }
+const { crops, alt = '' } = Astro.props;
+---
+{crops.map((c, i) => <img class="crop" {...cropAttrs(c)} loading="lazy" decoding="async" alt={typeof alt === 'function' ? alt(i) : alt} />)}

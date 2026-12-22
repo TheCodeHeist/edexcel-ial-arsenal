@@ -23,7 +23,8 @@
   "field": 2
  },
  "src/components/papers/InkPad.svelte": {
-  "zIndex": 1
+  "zIndex": 1,
+  "questionCard": 2
  },
  "src/components/papers/InsightsFlat.svelte": {
   "unitPills": 1
@@ -31,6 +32,9 @@
  "src/components/papers/MockPaper.svelte": {
   "unitPills": 1,
   "zIndex": 2
+ },
+ "src/components/papers/PartAnswer.svelte": {
+  "questionCard": 1
  },
  "src/components/papers/QuestionBank.svelte": {
   "unitPills": 1,

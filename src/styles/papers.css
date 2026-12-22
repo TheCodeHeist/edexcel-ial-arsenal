@@ -1,3 +1,4 @@
+@import "../components/blocks/question-card/question-card.css";
 /* Past-paper pages (/papers/…): the subject hub, the unit grids, the question cards, and practice by topic. */
 
 .credit-note{padding:14px 18px;margin:0 0 18px;font-size:13.5px;color:var(--muted);border-radius:var(--r-lg)}
@@ -33,11 +34,6 @@
 .paper-head .pending-note{margin:12px 0 0;font-size:13px;color:var(--amph)}
 
 .questions{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.qcard{padding:14px clamp(12px,2.4vw,22px) 16px;border-radius:var(--r-lg);scroll-margin-top:16px}
-.qhead{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
-.qhead h3{margin:0;font-size:17px}
-.qhead h3 a{color:inherit;text-decoration:none}
-.qhead .marks{font:600 11.5px/1 var(--f-mono);color:var(--muted)}
 /* "Suggest a fix" / "Share a video or notes": opens the contribution form (src/lib/contribute.ts) */
 .suggest{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12.5px;color:var(--muted);text-decoration:none}
 .suggest svg{width:14px;height:14px}
@@ -106,7 +102,6 @@
 .res-gap-name{flex:1;min-width:0}
 .res-gaps li a{flex:none;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none}
 .res-gaps li a:hover{text-decoration:underline}
-.qcard .part+.part{margin-top:4px}
 .seen-badge{cursor:help}
 .pill-star{color:var(--amph);font-size:10px;margin-left:1px}
 .seen-in{margin:0 0 10px;padding:8px 12px;border-radius:var(--r-md);font-size:13px;color:var(--muted);
@@ -124,22 +119,6 @@
 .seen-twin a{color:var(--accent);font-weight:600;text-decoration:none}
 .seen-in .by{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .seen-in.part-seen{margin:2px 0 10px;padding:6px 10px;font-size:12.5px}
-.qcard .topics{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
-
-/* The crops are greyscale scans of the printed page: shown at print size, never wider than the card. */
-img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#fff}
-:root[data-mode="dark"] img.crop{filter:invert(.9) contrast(.95);background:#fff}
-
-.ms{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
-.ms summary{cursor:pointer;font-weight:600;color:var(--accent);width:max-content;list-style:none;padding:4px 0}
-.ms summary::-webkit-details-marker{display:none}
-.ms summary::before{content:"▸ ";display:inline-block;transition:transform .15s var(--ease-out)}
-.ms[open] summary::before{transform:rotate(90deg)}
-.ms-part{margin-top:8px}
-.ms .answer{margin:0 0 6px;font-size:14px}
-.ms-missing{margin:10px 0 0;border-top:1px dashed var(--line);padding-top:10px;font-size:13.5px;color:var(--muted)}
-.qcard .pending{margin:0;color:var(--muted);font-size:14px}
-.qcard .pending a{color:var(--accent)}
 
 /* practice by topic */
 .ctas{display:flex;flex-wrap:wrap;gap:8px}
@@ -253,12 +232,6 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 }
 :root[data-surface="phone"] .q-jump-lbl{display:none}
 :root[data-surface="phone"] .q-jump-pill{min-height:34px;padding:6px 11px;align-items:center}
-:root[data-surface="phone"] .qcard{
-  padding:12px 10px 14px;
-  scroll-margin-top:calc(112px + env(safe-area-inset-top,0px));
-}
-:root[data-surface="phone"] .qhead{gap:8px;flex-wrap:wrap;align-items:center}
-:root[data-surface="phone"] .qhead h3{font-size:16px}
 :root[data-surface="phone"] .kx-ask{min-height:34px;padding:5px 10px;font-size:12px}
 :root[data-surface="phone"] .kx-else .btn{min-height:34px}
 :root[data-surface="phone"] .qhead .suggest{min-height:34px;padding:5px 9px}
@@ -267,21 +240,7 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 :root[data-surface="tablet"] .q-jump{
   position:sticky;top:calc(72px + env(safe-area-inset-top,0px));z-index:35;
 }
-:root[data-surface="tablet"] .qcard{scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))}
-
-:root[data-surface="phone"] .ms summary,
-:root[data-surface="tablet"] .ms summary{
-  display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:10px 14px;
-  border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--rim));
-  background:var(--accent-soft);color:var(--accent);font-size:14px;
-}
-:root[data-surface="phone"] .ms[open] summary,
-:root[data-surface="tablet"] .ms[open] summary{margin-bottom:10px}
 :root[data-glass="off"] .q-jump{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:var(--surf)}
-
-/* Maths: the mark scheme's notes for examiners, after a question's rows */
-.ms-notes{margin-top:10px}
-.ms-cap{margin:0 0 4px;font:600 12px/1.3 var(--f-mono);color:var(--muted)}
 
 /* question-type filter (paper and topic pages) */
 .type-filter{margin:0 0 12px}
@@ -299,7 +258,7 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 .type-filter-status[hidden]{display:none}
 .linkish{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--accent);cursor:pointer}
 .linkish:hover{text-decoration:underline}
-.qcard[hidden],.q-jump-pill[hidden]{display:none !important}
+.q-jump-pill[hidden]{display:none !important}
 @media print { .type-filter { display: none !important; } }
 
 /* Biology Unit 5: the pre-released scientific article, folded above its question (ArticlePanel.svelte) */

@@ -1,0 +1,11 @@
+---
+/* Question card for Astro pages (design-system/ui/question-card.md): the same card as Root.svelte. The class names
+   stay what the page scripts look for (.qcard), so the question tree, the type filter, resume, Kernel and the crop
+   zoom find it. Other attributes (id, data-kinds) pass through. */
+import type { HTMLAttributes } from 'astro/types';
+import { cardClass } from '../../ui/card/variants';
+
+type Props = Omit<HTMLAttributes<'li'>, 'class'> & { class?: string };
+const { class: cls, ...rest } = Astro.props;
+---
+<li class={cardClass({ class: cls ? `qcard ${cls}` : 'qcard' })} {...rest}><slot /></li>

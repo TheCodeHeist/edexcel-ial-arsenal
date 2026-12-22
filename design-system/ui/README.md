@@ -33,6 +33,7 @@ The brand book, [DESIGN.md](../DESIGN.md), still comes first. Everything here is
 | Hover Card | A preview of what a link points to, for mouse and keyboard (the repeat chips on a paper). | [hover-card.md](hover-card.md) |
 | Skeleton | A placeholder in the shape of what's loading, so the page doesn't jump. | [skeleton.md](skeleton.md) |
 | Spinner | Working on it, for an unknown time: in a button, or on a panel that's loading. | [spinner.md](spinner.md) |
+| Question card (block) | One exam question as printed: header, crops, parts, topics, mark scheme, size buttons. Papers, topics, the bank, mocks. | [question-card.md](question-card.md) |
 | Practice shell (block) | The Practice tab of a lab: topics, a generated question, the working, the score. | [practice-shell.md](practice-shell.md) |
 | Tooltip | The name of a control or a short hint, from its `title`, on hover, focus and long press. | [tooltip.md](tooltip.md) |
 

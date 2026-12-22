@@ -1,0 +1,28 @@
+---
+/* A question's mark scheme, folded under a "Mark scheme" button (MarkScheme.svelte's twin): each part's rows as
+   Pearson printed them, with the letter for a multiple-choice part, then the examiners' notes. With `missing`, the
+   line saying Pearson hasn't published it yet. */
+import Crops from './Crops.astro';
+import type { CropLike, MsPart } from './crop';
+
+interface Props {
+  parts: MsPart[]; notes?: CropLike[]; notesCap?: string; notesAlt?: string; labels?: boolean; summary?: string; missing?: boolean;
+}
+const { parts, notes = [], notesCap = 'Notes for examiners', notesAlt = 'Notes for examiners', labels = false,
+  summary = 'Mark scheme', missing = false } = Astro.props;
+---
+{missing ? <p class="ms-missing">Mark scheme not published yet.</p> : (
+  <details class="ms">
+    <summary>{summary}</summary>
+    {parts.map((p) => (
+      <div class="ms-part">
+        {labels && <p class="plabel">{p.label}</p>}
+        {p.kind === 'mcq' && p.answer && <p class="answer">Answer: <b>{p.answer}</b></p>}
+        <Crops crops={p.ms} alt={`Mark scheme for ${p.label}`} />
+      </div>
+    ))}
+    {notes.length > 0 && (
+      <div class="ms-notes"><p class="ms-cap">{notesCap}</p><Crops crops={notes} alt={notesAlt} /></div>
+    )}
+  </details>
+)}
