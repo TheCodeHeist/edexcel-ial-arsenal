@@ -7,14 +7,16 @@ const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || 'playwrig
 const base = process.env.ARSENAL_URL ?? 'http://localhost:4321';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, args: ['--no-sandbox'] });
 const route = base + '/maths/decision-lab/#lp';
+const motion = process.env.ARSENAL_TEST_MOTION === '1' ? 'no-preference' : 'reduce';
 const storeKey = 'arsenal-drawer-snap:decision%3Alinear:controls';
 try {
   for (const [device, layout] of [[devices['iPhone 13'], 'next'], [devices['iPhone 13'], 'classic'], [devices['Desktop Chrome'], 'next']]) {
-    const context = await browser.newContext({ ...device, reducedMotion: 'reduce', serviceWorkers: 'block' });
+    const context = await browser.newContext({ ...device, reducedMotion: motion, serviceWorkers: 'block' });
     await context.addInitScript(choice => localStorage.setItem('arsenal-layout', JSON.stringify(choice)), layout);
     const page = await context.newPage();
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    let phase = 'initial render';
+    page.on('pageerror', error => errors.push({ phase, stack: error.stack ?? error.message }));
     page.setDefaultTimeout(10000);
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     const svg = page.getByRole('img', { name: 'Feasible region' });
@@ -37,15 +39,59 @@ try {
     const input = page.getByRole('spinbutton', { name: 'Objective x coefficient' });
     const notch = page.getByRole('button', { name: /make this panel taller/i });
     const activeStage = await svg.elementHandle();
+    await svg.evaluate(async e => {
+      // Stage enter animations begin at navigation, before tapping the drawer.
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const entering = e.closest('main').getAnimations().filter(a => Number.isFinite(a.effect?.getComputedTiming().endTime));
+      await Promise.allSettled(entering.map(a => a.finished));
+    });
+    const stageBox = await svg.boundingBox();
     await launcher.tap();
-    await page.waitForFunction(() => document.querySelector('.ui-persistent.open')?.offsetHeight > 100);
+    await page.waitForFunction(() => document.querySelector('.ui-persistent.open:not([data-moving])')?.offsetHeight > 100);
     const low = await shell.evaluate(el => el.offsetHeight);
+    assert.deepEqual(await svg.boundingBox(), stageBox);
     assert.equal(await page.locator('.app-deck-bar').count(), 0);
     assert.equal(await page.locator('.decision-linear-controls table.mx').count(), 1);
     assert.equal(await page.locator('main:not([hidden])>.side').count(), 0);
     await page.getByRole('button', { name: 'Shade R', exact: true }).tap();
     await page.locator('svg.lp polygon.feas').waitFor();
     assert.equal(await launcher.getAttribute('aria-expanded'), 'true');
+
+    const lastControl = page.getByRole('checkbox', { name: 'whole numbers only' });
+    await lastControl.scrollIntoViewIfNeeded();
+    const beforeLast = await lastControl.isChecked();
+    await lastControl.tap();
+    assert.equal(await lastControl.isChecked(), !beforeLast);
+    await lastControl.tap();
+    assert.equal(await lastControl.isChecked(), beforeLast);
+    assert.equal(await shell.evaluate(el => el.offsetHeight), low);
+
+    // Search is a genuinely separate native dialog with its own editable field.
+    // It must not cause the persistent LP sheet to raise or claim keyboard inset.
+    phase = 'outside Quick Search';
+    await page.getByRole('button', { name: 'Tools and settings' }).tap();
+    await page.getByRole('button', { name: /quick search/i }).tap();
+    const searchDialog = page.getByRole('dialog', { name: 'Search and control centre' });
+    await searchDialog.waitFor();
+    const search = searchDialog.getByRole('combobox', { name: 'Search, or type what you want to do' });
+    await search.tap();
+    await search.pressSequentially('kinetics');
+    assert.equal(await search.inputValue(), 'kinetics');
+    await page.evaluate(() => {
+      Object.defineProperty(window.visualViewport, 'height', { configurable: true, value: window.innerHeight - 285 });
+      window.visualViewport.dispatchEvent(new Event('resize'));
+    });
+    assert.equal(await shell.evaluate(el => el.offsetHeight), low);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.ui-persistent-area')).insetBlockEnd), '0px');
+    await search.press('Escape');
+    if (await searchDialog.isVisible()) await search.press('Escape');
+    await searchDialog.waitFor({ state: 'hidden' });
+    await page.evaluate(() => {
+      delete window.visualViewport.height;
+      window.visualViewport.dispatchEvent(new Event('resize'));
+    });
+
+    phase = 'LP numeric entry';
     await input.tap();
     const originalInput = await input.elementHandle();
     await page.evaluate(() => {
@@ -53,6 +99,11 @@ try {
       window.visualViewport.dispatchEvent(new Event('resize'));
     });
     await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.ui-persistent-area')).insetBlockEnd) > 250);
+    await page.waitForFunction(e => {
+      const r = e.getBoundingClientRect();
+      return e === document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    }, originalInput);
+    await input.tap();
     await input.press('Control+a');
     await input.pressSequentially('12');
     assert.equal(await input.inputValue(), '12');
@@ -66,17 +117,18 @@ try {
       delete window.visualViewport.height;
       window.visualViewport.dispatchEvent(new Event('resize'));
     });
-    await page.waitForFunction(h => document.querySelector('.ui-persistent').offsetHeight === h, low);
+    await page.waitForFunction(h => document.querySelector('.ui-persistent:not([data-moving])')?.offsetHeight === h, low);
     await notch.press('End');
-    await page.waitForFunction(h => document.querySelector('.ui-persistent').offsetHeight > h, low);
+    await page.waitForFunction(h => document.querySelector('.ui-persistent:not([data-moving])')?.offsetHeight > h, low);
     const high = await shell.evaluate(el => el.offsetHeight);
     assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k)), storeKey), 'expanded');
     await notch.press('Escape');
     assert.equal(await launcher.evaluate(e => e === document.activeElement), true);
 
+    phase = 'actual Tools and Kernel';
     // The site’s native dialog must accept the first tap while a nonmodal drawer is open.
     await launcher.tap();
-    await page.waitForFunction(h => document.querySelector('.ui-persistent.open')?.offsetHeight === h, high);
+    await page.waitForFunction(h => document.querySelector('.ui-persistent.open:not([data-moving])')?.offsetHeight === h, high);
     await page.getByRole('button', { name: 'Tools and settings' }).tap();
     const tools = page.getByRole('dialog', { name: 'Tools and settings' });
     await tools.waitFor();
@@ -88,12 +140,13 @@ try {
     await kernel.getByRole('button', { name: 'Close Kernel' }).tap();
     await kernel.waitFor({ state: 'hidden' });
     assert.equal(await input.inputValue(), '12');
+    phase = 'reload';
     await page.reload({ waitUntil: 'domcontentloaded' });
     await launcher.tap();
-    await page.waitForFunction(h => document.querySelector('.ui-persistent.open')?.offsetHeight === h, high);
+    await page.waitForFunction(h => document.querySelector('.ui-persistent.open:not([data-moving])')?.offsetHeight === h, high);
     assert.equal(await input.inputValue(), '12');
     assert.deepEqual(errors, []);
-    console.log('PASS Linear numeric entry, viewport shrink focus, results, native Tools/Kernel, saved manual height and reload', { low, high });
+    console.log('PASS Linear numeric entry, viewport shrink focus, results, native Tools/Kernel, saved manual height and reload', { low, high, motion });
     await context.close();
   }
 } finally {
