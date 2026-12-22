@@ -11,9 +11,9 @@
   import type { Tool } from '../data/tools';
   import type { Subject } from '../data/subjects';
   import ToolCard from './ToolCard.svelte';
-  import { carousel } from '../lib/ui/jumpCarousel';
   import { cardClass } from './ui/card';
   import { emptyClass } from './ui/empty';
+  import { UnitPicker } from './blocks/unit-picker';
 
   let { subject, tools, papers }: { subject: Subject; tools: Tool[]; papers: Record<string, number> } = $props();
 
@@ -23,10 +23,6 @@
   const count = (code: string) => tools.filter((t) => t.units.includes(code)).length;
 
   let rail = $state<HTMLDivElement>();
-  const arrows = (track: HTMLElement) => {
-    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
-    return () => c.destroy();
-  };
 
   onMount(() => {
     const fromHash = () => {
@@ -51,29 +47,14 @@
   }
 </script>
 
-{#snippet arrow(dir: number)}
-  <button type="button" class="car-arrow" data-dir={dir} aria-label={dir < 0 ? 'Earlier units' : 'Later units'} tabindex="-1">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={dir < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'} /></svg>
-  </button>
-{/snippet}
-
-<div class="car-track unit-track" {@attach arrows}>
-{@render arrow(-1)}
-<div class="unit-rail car-list" role="group" aria-label="Show tools for one unit" bind:this={rail}>
-  <button type="button" class="u-pill" aria-pressed={unit === 'all'} onclick={() => pick('all')}>
-    All units <span class="u-n">{tools.length}</span>
-  </button>
-  {#each subject.units as u (u.code)}
-    {@const n = count(u.code)}
-    {@const named = u.badge.length > 1}
-    <button type="button" class="u-pill" class:empty={!n} class:named aria-pressed={unit === u.code} title={`${u.code}: ${u.title}`} onclick={() => pick(u.code)}>
-      {#if named}{u.badge}<span class="sr-only"> ({u.code})</span>{:else}<span class="u-b">{u.badge}</span>{u.code}{/if}
-      {#if n}<span class="u-n">{n}<span class="sr-only"> {n === 1 ? 'tool' : 'tools'}</span></span>{/if}
+<UnitPicker units={subject.units} label="Show tools for one unit" pressed={(u) => unit === u.code} onpick={(u) => pick(u.code)}
+  count={(u) => count(u.code) || undefined} noun={(n) => (n === 1 ? 'tool' : 'tools')} empty={(u) => !count(u.code)} bind:rail>
+  {#snippet before()}
+    <button type="button" class="u-pill" aria-pressed={unit === 'all'} onclick={() => pick('all')}>
+      All units <span class="u-n">{tools.length}</span>
     </button>
-  {/each}
-</div>
-{@render arrow(1)}
-</div>
+  {/snippet}
+</UnitPicker>
 
 {#if picked}
   {#key picked.code}

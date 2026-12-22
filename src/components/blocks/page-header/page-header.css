@@ -1,0 +1,18 @@
+/* Page header (design-system/ui/page-header.md): the top of a redesign page, under the bar. A back pill or an
+   eyebrow, the big title, one line saying what the page is for, and sometimes buttons. Loaded from flat.css: only
+   the redesign has it. */
+.flat .pp-head{padding:clamp(24px,5vh,52px) 0 4px}
+.flat .pp-back{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid var(--hair);border-radius:999px;
+  background:var(--card);color:var(--muted);font:600 12.5px/1 var(--f-body);text-decoration:none;transition:color .2s,border-color .2s}
+.flat .pp-back span{transition:transform .25s var(--spring)}
+.flat .pp-back:hover{color:var(--ink);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair))}
+.flat .pp-back:hover span{transform:translateX(-3px)}
+.flat .pp-head h1{margin:22px 0 0;font-size:calc(clamp(44px,6.4vw,84px)*var(--th));line-height:.98;letter-spacing:-.03em}
+.flat .pp-head .lede{margin:14px 0 0;max-width:52ch;font-size:calc(clamp(15px,1.3vw,17px)*var(--th));color:var(--muted)}
+.flat .pp-head .pp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.flat .pp-head>h1{animation-delay:.06s}
+.flat .pp-head>.lede{animation-delay:.12s}
+/* the Formula & Data Booklet docked beside the page leaves less room */
+:root[data-booklet-docked] .flat .pp-head h1{font-size:calc(clamp(40px,4.2vw,64px)*var(--th))}
+:root[data-surface="phone"] .flat .pp-head{padding-top:18px}
+:root[data-surface="phone"] .flat .pp-head h1{margin-top:18px;font-size:calc(clamp(38px,11vw,48px)*var(--th))}

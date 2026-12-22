@@ -1,4 +1,5 @@
 ---
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
 /* The redesigned past-paper page (flat shell), at the hidden /next/<subject>/papers/<paper>/ until it replaces
    /papers/<subject>/<paper>/. The questions are the same component as the live page (PaperQuestions.astro); what
    changes is everything around them, cut down so each fact shows once:
@@ -22,7 +23,7 @@ import { cropUrl } from '../../../../lib/papers/crops';
 import QuestionTree, { type TreeQuestion } from '../../../../components/papers/QuestionTree.svelte';
 import QuestionPager from '../../../../components/papers/QuestionPager.svelte';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
-import ExplorerHead from '../../../../components/papers/ExplorerHead.svelte';
+import QuestionList from '../../../../components/blocks/question-list/Root.astro';
 import { EX_BOOT } from '../../../../lib/papers/explorerBoot';
 import PaperExplorer from '../../../../components/papers/PaperExplorer.svelte';
 import SolveBar from '../../../../components/papers/SolveBar.svelte';
@@ -84,13 +85,11 @@ const browse = s.units.map((u) => {
   resume={`${p.unit} ${seriesName(p)}`}
 >
   {tree.length > 0 && (
-    <aside class="pq-ex" id="pq-ex" slot="side" aria-label="Questions">
-      <ExplorerHead cap="Questions" title={`${p.unit} · ${seriesName(p, true)}`} noun="questions" />
-      <TypeFilter counts={kindCounts(p.questions)} noun={['question', 'questions']} />
-      <div class="pq-ex-body"><QuestionTree client:load questions={tree} /></div>
-    </aside>
+    <QuestionList slot="side" label="Questions" cap="Questions" title={`${p.unit} · ${seriesName(p, true)}`} noun="questions">
+      <Fragment slot="top"><TypeFilter counts={kindCounts(p.questions)} noun={['question', 'questions']} /></Fragment>
+      <QuestionTree client:load questions={tree} />
+    </QuestionList>
   )}
-  {tree.length > 0 && <div class="pq-ex-bg" data-ex-close aria-hidden="true" slot="side"></div>}
   {article && <div hidden data-booklet-article={article}></div>}
   {tree.length > 0 && <script is:inline set:html={EX_BOOT}></script>}
 
@@ -120,11 +119,11 @@ const browse = s.units.map((u) => {
     {shown < p.questions.length && (
       <p class="pending-note">{p.questions.length - shown} of {p.questions.length} questions are still being checked; use the original paper for those.</p>
     )}
-    <p class="pq-credit">
+    <CreditNote variant="line">
       Questions and mark schemes © Pearson Education Ltd. Question paper shared by{' '}
       <a href={p.source.qp.via.url}>{p.source.qp.via.name}</a>{!ms ? '' : ms.via.name !== p.source.qp.via.name
         ? <> and mark scheme by <a href={ms.via.url}>{ms.via.name}</a></> : ', with its mark scheme'}. {p.source.qp.via.credit}
-    </p>
+    </CreditNote>
   </header>
 
   <div class="pq-body">

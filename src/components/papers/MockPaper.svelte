@@ -15,10 +15,9 @@
   import type { KContext } from '../../lib/kernel/store.svelte';
   import { solve, initSolve, answered, stale, readSolveOn, setSolveOn, type Letter } from '../../lib/papers/solve.svelte';
   import PartAnswer from './PartAnswer.svelte';
-  import { carousel } from '../../lib/ui/jumpCarousel';
   import { mountExplorerDock, toggleExplorer } from '../../lib/papers/explorerDock';
   import SolveBar from './SolveBar.svelte';
-  import ExplorerHead from './ExplorerHead.svelte';
+  import * as QuestionList from '../blocks/question-list';
   import { store } from '../../lib/util';
   import { Badge } from '../ui/badge';
   import { cardClass } from '../ui/card';
@@ -28,6 +27,9 @@
   import { PaginationSteps } from '../ui/pagination';
   import { Alert } from '../ui/alert';
   import { alertClass } from '../ui/alert';
+  import { carousel } from '../../lib/ui/jumpCarousel';
+  import { UnitPicker } from '../blocks/unit-picker';
+  import { SectionHeader } from '../blocks/section-header';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
@@ -37,10 +39,6 @@
   const papersBase = $derived(flat ? `/next/${subject}/papers` : `/papers/${subject}`);
   const topicsBase = $derived(flat ? `/next/${subject}/topics` : `/papers/${subject}/topics`);
   let showFilters = $state(false);
-  const unitCarousel = (track: HTMLElement) => {
-    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
-    return () => c.destroy();
-  };
   function openArticle(q: MockQuestion, num: number) {
     if (!q.article?.length) return;
     dispatchEvent(new CustomEvent('arsenal-booklet', {
@@ -403,23 +401,7 @@
         <Button disabled={loading} onclick={() => openFrom(`?${s.query}`)}>Carry on</Button>
       </div>
     {/if}
-    <div class="car-track unit-track" {@attach unitCarousel}>
-      <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier units" tabindex="-1">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-      </button>
-      <div class="unit-rail car-list" role="group" aria-label="Pick a unit">
-        {#each units as u (u.code)}
-          {@const named = u.badge.length > 1}
-          <button type="button" class="u-pill" class:named aria-pressed={u.code === unitCode} title={`${u.code}: ${u.title}`} onclick={() => pickUnit(u.code)}>
-            {#if named}{u.badge}<span class="sr-only"> ({u.code})</span>{:else}<span class="u-b">{u.badge}</span>{u.code}{/if}
-            <span class="u-n">{u.questions}<span class="sr-only"> questions</span></span>
-          </button>
-        {/each}
-      </div>
-      <button type="button" class="car-arrow" data-dir="1" aria-label="Later units" tabindex="-1">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-      </button>
-    </div>
+    <UnitPicker {units} pressed={(u) => u.code === unitCode} onpick={(u) => pickUnit(u.code)} count={(u) => u.questions} noun={() => 'questions'} />
 
     <div class="u-detail">
       <div>
@@ -583,36 +565,22 @@
   </div>
   {/if}
 {:else if flat}
-  <aside class="pq-ex" id="pq-ex" aria-label="Mock questions">
-    <ExplorerHead cap={`${phase === 'marking' ? 'Marking' : 'Questions'} · ${questions.length}`} title={`${poolInfo?.unit} mock`} noun="questions" />
-    <div class="pq-ex-body">
+  <QuestionList.Root label="Mock questions" cap={`${phase === 'marking' ? 'Marking' : 'Questions'} · ${questions.length}`} title={`${poolInfo?.unit} mock`} noun="questions">
       <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
       <ul class="qt" bind:this={exTree} onkeydown={treeKeys} aria-label="Mock questions">
         {#each questions as q, i (q.paper + q.number)}
           {@const sc = scoreOf(i)}
           {@const st = qSolve(q)}
           <li>
-            <button type="button" class="qt-row qt-q" class:on={cur === i} aria-current={cur === i ? 'true' : undefined}
-              aria-expanded={q.parts.length > 1 ? cur === i : undefined} onclick={() => openQ(i)}>
-              <span class="qt-tw" aria-hidden="true">{#if q.parts.length > 1}<svg viewBox="0 0 24 24" class:down={cur === i}><path d="M9 6l6 6-6 6" /></svg>{/if}</span>
-              <span class="qt-name">Question {i + 1}</span>
-              <span class="qt-end">
-                {#if sc !== undefined}<span class="qt-score" class:full={sc === q.marks}>{sc}/{q.marks}</span>
-                {:else}{#if st.any}<i class="qt-dot" class:all={st.all} title={st.all ? 'Answered' : 'Partly answered'}><span class="sr-only">{st.all ? ' answered' : ' partly answered'}</span></i>{/if}<span class="qt-m">{q.marks}m</span>{/if}
-              </span>
-            </button>
+            <QuestionList.Row kind="q" name={`Question ${i + 1}`} on={cur === i} twisty={q.parts.length > 1} expanded={cur === i} marks={q.marks}
+              got={sc} max={sc !== undefined ? q.marks : undefined} answered={st.all ? 'all' : st.any ? 'some' : undefined} onclick={() => openQ(i)} />
             {#if cur === i && q.parts.length > 1}
               <ul class="qt-sub">
                 {#each q.parts as p (p.label)}
                   {@const ps = partDone(q, p)}
                   <li>
-                    <button type="button" class="qt-row qt-p" onclick={() => openQ(i, p.label)}>
-                      <span class="qt-name">{subLabel(p.label)}<span class="sr-only"> of question {i + 1}</span></span>
-                      <span class="qt-end">
-                        {#if ps.max !== undefined}<span class="qt-score" class:full={ps.got === ps.max}>{ps.got}/{ps.max}</span>
-                        {:else}{#if ps.done}<i class="qt-dot all" title="Answered"><span class="sr-only"> answered</span></i>{/if}<span class="qt-m">{p.marks}m</span>{/if}
-                      </span>
-                    </button>
+                    <QuestionList.Row kind="p" name={subLabel(p.label)} nameSr={` of question ${i + 1}`} marks={p.marks}
+                      got={ps.max !== undefined ? ps.got : undefined} max={ps.max} answered={ps.done ? 'all' : undefined} onclick={() => openQ(i, p.label)} />
                   </li>
                 {/each}
               </ul>
@@ -620,15 +588,15 @@
           </li>
         {/each}
       </ul>
-    </div>
+    {#snippet foot()}
     {#if phase === 'marking'}
       <div class="mk-ex-foot" aria-live="polite">
         <b>{scored} / {total}</b>
         <span>{total ? Math.round((100 * scored) / total) : 0}%</span>
       </div>
     {/if}
-  </aside>
-  <div class="pq-ex-bg" data-ex-close aria-hidden="true"></div>
+    {/snippet}
+  </QuestionList.Root>
 
   <div class={cardClass({ class: 'mock-bar mk-bar-flat' })} use:inMock>
     <div class="mk-bar-main">
@@ -846,8 +814,7 @@
     </div>
   {:else}
     <section id="marking" class="marking">
-      <div class="section-h"><div><h2>Mark scheme</h2>
-        <p>Each question's own mark scheme, and the paper it came from. Give yourself the marks you'd get{solve.on ? '; questions you answered above and had marked fill in by themselves' : ''}.</p></div></div>
+      <SectionHeader title="Mark scheme">Each question's own mark scheme, and the paper it came from. Give yourself the marks you'd get{solve.on ? '; questions you answered above and had marked fill in by themselves' : ''}.</SectionHeader>
       <ol class="questions">
         {#each questions as q, i (q.paper + q.number)}
           <QuestionCard.Root id={`mm${i + 1}`}>

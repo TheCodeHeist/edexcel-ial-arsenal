@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../components/blocks/page-header/PageHeader.astro';
 /* The redesigned Accessibility statement (flat shell), at /next/accessibility/ while the redesign is in Beta. */
 import Button from '../../components/ui/button/Button.astro';
 import Shell from '../../layouts/Shell.astro';
@@ -11,11 +12,7 @@ import Kbd from '../../components/ui/kbd/Kbd.astro';
   title="Accessibility"
   description="What accessibility features Edexcel IAL Arsenal supports, known gaps, and how to report a problem."
 >
-  <section class="pp-head" aria-labelledby="a11y-h">
-    <a class="pp-back" href="/next/"><span aria-hidden="true">←</span> Home</a>
-    <h1 id="a11y-h">Accessibility</h1>
-    <p class="lede">Built so every student can read the papers, run the labs and revise comfortably.</p>
-  </section>
+  <PageHeader id="a11y-h" title="Accessibility" back={{ href: '/next/', label: 'Home' }}>Built so every student can read the papers, run the labs and revise comfortably.</PageHeader>
 
   <section class="sec">
     <article class={cardClass({ class: 'prose flat-prose' })}>

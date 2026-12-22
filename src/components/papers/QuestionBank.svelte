@@ -15,9 +15,8 @@
   import type { OwnPaper, PackItem } from '../../lib/kernel/ownAi';
   import { thousands } from '../../lib/fmt';
   import ArticlePanel from './ArticlePanel.svelte';
-  import ExplorerHead from './ExplorerHead.svelte';
+  import * as QuestionList from '../blocks/question-list';
   import { CROPS_BASE } from '../../lib/papers/crops';
-  import { carousel } from '../../lib/ui/jumpCarousel';
   import { mountExplorerDock, toggleExplorer } from '../../lib/papers/explorerDock';
   import type { MockCrop, MockPool, MockQuestion } from '../../lib/papers/mock';
   import type { Bank, BankText } from '../../lib/papers/bank';
@@ -33,6 +32,7 @@
   import { Pagination, PaginationSteps } from '../ui/pagination';
   import { Alert } from '../ui/alert';
   import { alertClass } from '../ui/alert';
+  import { UnitPicker } from '../blocks/unit-picker';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface TopicUnit { code: string; title: string; groups: { id: string; title: string; points: Point[] }[] }
@@ -44,10 +44,6 @@
   } = $props();
   const papersBase = $derived(flat ? `/next/${subject}/papers` : `/papers/${subject}`);
   const topicsBase = $derived(flat ? `/next/${subject}/topics` : `/papers/${subject}/topics`);
-  const unitCarousel = (track: HTMLElement) => {
-    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
-    return () => c.destroy();
-  };
   let cur = $state(0);
   let exOpen = $state(false);
   let exTree = $state<HTMLElement>();
@@ -514,24 +510,8 @@
     <div class="bk-quick">
       <fieldset>
         <legend>Units <small>{fUnits.length ? `${fUnits.length} chosen` : 'all'}</small></legend>
-        <div class="car-track unit-track bk-unit-track" {@attach unitCarousel}>
-          <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier units" tabindex="-1">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-          </button>
-          <div class="unit-rail car-list" role="group" aria-label="Filter by units">
-            {#each units as u (u.code)}
-              {@const named = u.badge.length > 1}
-              <button type="button" class="u-pill" class:named aria-pressed={fUnits.includes(u.code)} title={`${u.code}: ${u.title}`}
-                onclick={() => (fUnits = toggle(fUnits, u.code))}>
-                {#if named}{u.badge}<span class="sr-only"> ({u.code})</span>{:else}<span class="u-b">{u.badge}</span>{u.code}{/if}
-                <span class="u-n">{u.questions}<span class="sr-only"> questions</span></span>
-              </button>
-            {/each}
-          </div>
-          <button type="button" class="car-arrow" data-dir="1" aria-label="Later units" tabindex="-1">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-          </button>
-        </div>
+        <UnitPicker {units} class="bk-unit-track" label="Filter by units" pressed={(u) => fUnits.includes(u.code)} onpick={(u) => (fUnits = toggle(fUnits, u.code))}
+          count={(u) => u.questions} noun={() => 'questions'} />
       </fieldset>
 
       <fieldset>
@@ -924,9 +904,7 @@
       {@const curMarks = ranMode === 'parts' ? curInfo.marks : curInfo.q.m}
       {@const absIdx = (page - 1) * per + cur + 1}
 
-      <aside class="pq-ex" id="pq-ex" aria-label="Search results">
-        <ExplorerHead cap={`Results · ${hits.length}`} title={`Page ${page} of ${pages}`} noun="results" />
-        <div class="pq-ex-body">
+      <QuestionList.Root label="Search results" cap={`Results · ${hits.length}`} title={`Page ${page} of ${pages}`} noun="results">
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <ul class="qt" bind:this={exTree} onkeydown={bankTreeKeys} aria-label="Search results">
             {#each shown as s, idx (s.key)}
@@ -935,17 +913,11 @@
               {@const lbl = `${xi.paper.source.replace(/ · no mark scheme yet$/, '')} · Q${ranMode === 'parts' ? xi.q.parts[s.hit.parts[0]].l : xi.q.n}`}
               {@const mk = ranMode === 'parts' ? xi.marks : xi.q.m}
               <li>
-                <button type="button" class="qt-row qt-tp" class:on={cur === idx} aria-current={cur === idx ? 'true' : undefined} onclick={() => openHit(idx)}>
-                  <span class="qt-name">{lbl}</span>
-                  <span class="qt-end">
-                    {#if noMs}<i class="pp-dot" title="No mark scheme yet"><span class="sr-only"> (no mark scheme yet)</span></i>{/if}
-                    <span class="qt-m">{mk}m</span>
-                  </span>
-                </button>
+                <QuestionList.Row kind="tp" name={lbl} on={cur === idx} marks={mk} noMs={noMs} onclick={() => openHit(idx)} />
               </li>
             {/each}
           </ul>
-        </div>
+        {#snippet foot()}
         {#if pages > 1}
           <div class="mk-ex-foot">
             <Button disabled={page <= 1 || pageBusy} onclick={() => go(page - 1)}>← Prev</Button>
@@ -958,8 +930,8 @@
             <Button disabled={page >= pages || pageBusy} onclick={() => go(page + 1)}>Next →</Button>
           </div>
         {/if}
-      </aside>
-      <div class="pq-ex-bg" data-ex-close aria-hidden="true"></div>
+        {/snippet}
+      </QuestionList.Root>
 
       <div class="pq-top">
         <button type="button" class="pq-nb" disabled={absIdx <= 1 || pageBusy} aria-label="Previous result" onclick={() => stepHit(-1)}>

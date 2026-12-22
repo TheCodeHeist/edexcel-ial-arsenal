@@ -195,26 +195,6 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 :root[data-surface="phone"] .ctl-timer{bottom:calc(86px + env(safe-area-inset-bottom,0px));left:12px}
 @media print{.ctl-timer{display:none}}
 
-/* A pill row that outgrows its space is a carousel (src/lib/ui/jumpCarousel.ts): no scrollbar; the end with more
-   beyond it fades and shows a round arrow. Hover an arrow to glide, click it for a page. Any sideways row of pills
-   uses this: .car-track > .car-arrow[data-dir="-1"], .car-list, .car-arrow[data-dir="1"]. */
-.car-track{position:relative;display:flex;align-items:center;min-width:0}
-.car-track>.car-list{flex:1;min-width:0;--fl:0px;--fr:0px;transition:--fl .2s,--fr .2s;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
-.car-track[data-prev]>.car-list{--fl:52px}
-.car-track[data-next]>.car-list{--fr:52px}
-@property --fl{syntax:'<length>';inherits:true;initial-value:0px}
-@property --fr{syntax:'<length>';inherits:true;initial-value:0px}
-.car-arrow{position:absolute;top:50%;z-index:1;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;
-  border:1px solid var(--rim);background:var(--raised);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px -4px var(--shadow);
-  opacity:0;pointer-events:none;transform:translateY(-50%) scale(.8);transition:opacity .18s,transform .22s var(--spring),border-color .18s,color .18s}
-.car-arrow[data-dir="-1"]{left:0}
-.car-arrow[data-dir="1"]{right:0}
-.car-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.car-track[data-prev]>.car-arrow[data-dir="-1"],.car-track[data-next]>.car-arrow[data-dir="1"]{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
-.car-arrow:hover{border-color:var(--hue,var(--accent));color:var(--hue,var(--accent))}
-.car-arrow:active{transform:translateY(-50%) scale(.9)}
 
 /* Formula & Data Booklet */
 .ui-dialog-box.db-modal{--ui-dialog-w:760px}

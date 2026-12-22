@@ -9,6 +9,7 @@
   import { enter } from '../lib/motion';
   import { cardClass } from './ui/card';
   import { emptyClass } from './ui/empty';
+  import { SectionHeader } from './blocks/section-header';
 
   // quietCount: show "n of N tools" only while a search or filter is on (the flat home page), not all the time.
   let { tools, quietCount = false }: { tools: Tool[]; quietCount?: boolean } = $props();
@@ -32,16 +33,15 @@
   async function redraw() { await tick(); enter(grid); }
 </script>
 
-<div class="section-h">
-  <div>
-    <h2>Every tool</h2>
-    <p hidden={quietCount && !q && subject === 'all'}>{shown.length} of {tools.length} {tools.length === 1 ? 'tool' : 'tools'}{q ? ` matching “${q}”` : ''}</p>
-  </div>
-  <div class="finder">
-    <SearchField bind:value={q} placeholder="Search tools, topics, units…" label="Search tools" oninput={redraw} />
-    <ToggleGroup.Root label="Subject" {options} bind:value={subject} onValueChange={redraw} />
-  </div>
-</div>
+<SectionHeader title="Every tool" quiet={quietCount && !q && subject === 'all'}>
+  {shown.length} of {tools.length} {tools.length === 1 ? 'tool' : 'tools'}{q ? ` matching “${q}”` : ''}
+  {#snippet actions()}
+    <div class="finder">
+      <SearchField bind:value={q} placeholder="Search tools, topics, units…" label="Search tools" oninput={redraw} />
+      <ToggleGroup.Root label="Subject" {options} bind:value={subject} onValueChange={redraw} />
+    </div>
+  {/snippet}
+</SectionHeader>
 
 <div class="tools" bind:this={grid}>
   {#each shown as tool, i (tool.slug)}

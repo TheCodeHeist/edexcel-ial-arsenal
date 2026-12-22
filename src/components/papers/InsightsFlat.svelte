@@ -13,13 +13,13 @@
   import * as Tabs from '../ui/tabs';
   import { SortHead } from '../ui/table';
   import { SearchField } from '../ui/input-group';
-  import { carousel } from '../../lib/ui/jumpCarousel';
   import { topicStats, seriesOf, seriesLabel, type TopicStats, type UnitInsights, type InsightCluster } from '../../lib/papers/insights';
   import type { PartKind } from '../../lib/papers/types';
   import { Badge } from '../ui/badge';
   import { cardClass } from '../ui/card';
   import { Progress } from '../ui/progress';
   import { emptyClass } from '../ui/empty';
+  import { UnitPicker } from '../blocks/unit-picker';
 
   interface Unit { code: string; badge: string; title: string; papers: number }
   let { subject, units }: { subject: string; units: Unit[] } = $props();
@@ -34,10 +34,6 @@
   let pickSeq = 0;
   const cache = new Map<string, UnitInsights>();
 
-  const unitCarousel = (track: HTMLElement) => {
-    const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' });
-    return () => c.destroy();
-  };
 
   function hashFor(code: string, l: Lens, m: 'list' | 'matrix') {
     if (l === 'overview') return `#${code}`;
@@ -287,23 +283,7 @@
 </script>
 
 <div class="ins-flat">
-  <div class="car-track unit-track" {@attach unitCarousel}>
-    <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier units" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-    </button>
-    <div class="unit-rail car-list" role="group" aria-label="Pick a unit">
-      {#each units as u (u.code)}
-        {@const named = u.badge.length > 1}
-        <button type="button" class="u-pill" class:named aria-pressed={unit === u.code} title={`${u.code}: ${u.title}`} onclick={() => pick(u.code)}>
-          {#if named}{u.badge}<span class="sr-only"> ({u.code})</span>{:else}<span class="u-b">{u.badge}</span>{u.code}{/if}
-          <span class="u-n">{u.papers}<span class="sr-only"> papers</span></span>
-        </button>
-      {/each}
-    </div>
-    <button type="button" class="car-arrow" data-dir="1" aria-label="Later units" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-    </button>
-  </div>
+  <UnitPicker {units} pressed={(u) => unit === u.code} onpick={(u) => pick(u.code)} count={(u) => u.papers} noun={() => 'papers'} />
 
   {#if loading}
     <div class={emptyClass()}><p>Reading {unit}'s papers…</p></div>

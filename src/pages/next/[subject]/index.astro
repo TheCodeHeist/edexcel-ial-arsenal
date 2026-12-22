@@ -1,4 +1,5 @@
 ---
+import SectionHeader from '../../../components/blocks/section-header/SectionHeader.astro';
 /* The redesigned subject page (flat shell), at the hidden /next/<subject>/ until it replaces /<subject>/.
    Top: who the subject is (its symbol, name, units) beside everything past papers can do for it, as one list.
    Below: the tools, filtered by unit (UnitTools.svelte), which also replaces the old separate unit map.
@@ -71,18 +72,12 @@ const study = [
 
   {subj ? (
     <section class="sec" aria-labelledby="tools-h">
-      <div class="sec-h">
-        <h2 id="tools-h">Tools</h2>
-        <p>{tools.length ? 'Pick a unit to see what covers it.' : `${s.name} tools are being built.`}</p>
-      </div>
+      <SectionHeader id="tools-h" title="Tools">{tools.length ? 'Pick a unit to see what covers it.' : `${s.name} tools are being built.`}</SectionHeader>
       <UnitTools client:load subject={subj} tools={tools} papers={perUnit} />
     </section>
   ) : (
     <section class="sec" aria-labelledby="units-h">
-      <div class="sec-h">
-        <h2 id="units-h">Units</h2>
-        <p>Pick a unit to open its past papers.</p>
-      </div>
+      <SectionHeader id="units-h" title="Units">Pick a unit to open its past papers.</SectionHeader>
       <div class="s-units">
         {units.map((u) => { const Tag = perUnit[u.code] ? 'a' : 'div'; return (
           <Tag class:list={['s-unit', { soon: !perUnit[u.code] }]} href={perUnit[u.code] ? `/next/${s.id}/papers/#${u.code}` : undefined}>

@@ -1,12 +1,6 @@
 {
- "src/components/PaperBrowser.svelte": {
-  "unitPills": 1
- },
- "src/components/TopicBrowser.svelte": {
-  "unitPills": 1
- },
  "src/components/UnitTools.svelte": {
-  "unitPills": 2
+  "unitPills": 1
  },
  "src/components/blocks/question-card/MarkScheme.astro": {
   "details": 1
@@ -35,11 +29,7 @@
   "zIndex": 1,
   "questionCard": 2
  },
- "src/components/papers/InsightsFlat.svelte": {
-  "unitPills": 1
- },
  "src/components/papers/MockPaper.svelte": {
-  "unitPills": 1,
   "zIndex": 2
  },
  "src/components/papers/PaperQuestions.astro": {
@@ -49,11 +39,7 @@
   "questionCard": 1
  },
  "src/components/papers/QuestionBank.svelte": {
-  "unitPills": 1,
   "zIndex": 1
- },
- "src/components/papers/ResourceBrowser.svelte": {
-  "unitPills": 1
  },
  "src/components/papers/TypeFilter.astro": {
   "chip": 1
@@ -162,7 +148,8 @@
  },
  "src/sims/carbon/Identify.svelte": {
   "card": 3,
-  "btn": 2
+  "btn": 2,
+  "sectionHeader": 1
  },
  "src/sims/carbon/Inventory.svelte": {
   "chip": 1,
@@ -175,6 +162,9 @@
  },
  "src/sims/carbon/PhoneDrawer.svelte": {
   "oldSeg": 1
+ },
+ "src/sims/carbon/SynItems.svelte": {
+  "sectionHeader": 2
  },
  "src/sims/carbon/Synthesis.svelte": {
   "oldSeg": 1,
@@ -394,7 +384,8 @@
   "btn": 4
  },
  "src/sims/mechanics/App.svelte": {
-  "btn": 1
+  "btn": 1,
+  "askPair": 1
  },
  "src/sims/mechanics/CentreOfMass.svelte": {
   "oldSeg": 1,
@@ -548,7 +539,8 @@
   "btn": 1
  },
  "src/sims/stats/App.svelte": {
-  "btn": 1
+  "btn": 1,
+  "askPair": 1
  },
  "src/sims/stats/BoxPlots.svelte": {
   "oldSeg": 1,

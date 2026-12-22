@@ -1,4 +1,7 @@
 ---
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
+import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../components/blocks/credit-note/Sources.astro';
 /* The redesigned Insights page (flat shell), at the hidden /next/<subject>/insights/ until it replaces
    /papers/<subject>/insights/. Auto-loads the first unit behind the shared unit-pill carousel and organises
    everything into three non-overlapping lenses (Overview briefing + paper make-up, unified Topics list/matrix,
@@ -22,11 +25,7 @@ const units = insightUnits(s.id);
   tab={s.id}
   hue={s.hue}
 >
-  <section class="pp-head" aria-labelledby="ins-h">
-    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
-    <h1 id="ins-h">Insights</h1>
-    <p class="lede">Patterns in past papers — what comes up every series, what hasn't lately, and how marks are shared.</p>
-  </section>
+  <PageHeader id="ins-h" title="Insights" back={{ href: `/next/${s.id}/`, label: s.name }}>Patterns in past papers — what comes up every series, what hasn't lately, and how marks are shared.</PageHeader>
 
   <section class="sec" aria-label="Past-paper insights by unit">
     {units.length === 0 ? (
@@ -37,11 +36,10 @@ const units = insightUnits(s.id);
     ) : (
       <InsightsFlat client:load subject={s.id} units={units} />
     )}
-    <p class="pp-credit">
+    <CreditNote variant="line">
       Patterns, not predictions: these figures describe what has been set, and Pearson can set any point on the spec in
       any series. Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}
-      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
-      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>.
-    </p>
+      <Sources />.
+    </CreditNote>
   </section>
 </Shell>

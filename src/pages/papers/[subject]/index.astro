@@ -1,4 +1,7 @@
 ---
+import SectionHeader from '../../../components/blocks/section-header/SectionHeader.astro';
+import CreditNote from '../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../components/blocks/credit-note/Sources.astro';
 /* Past papers for one subject: each unit as a year-by-series grid, every cell a link to that paper. */
 import Button from '../../../components/ui/button/Button.astro';
 import Base from '../../../layouts/Base.astro';
@@ -30,20 +33,16 @@ function grid(unit: string) {
   stats={[{ label: 'Papers', value: all.length }, { label: 'Questions', value: questions }]}
 >
   <section style={`--hue:var(${s.hue})`}>
-    <div class="section-h">
-      <div>
-        <h2><span class="d">P</span>ast papers</h2>
-        <p>Every {s.name} paper since the current specification began, split into questions with their mark schemes.</p>
-      </div>
-      <div class="ctas"><Button variant="primary" href={`/papers/${s.id}/mock/`}>Mock paper</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/resources/`}>Resources</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button><Button href={`/papers/${s.id}/insights/`}>Insights</Button>{s.tools && <Button href={`/${s.id}/`}>{s.name} tools</Button>}<Button href="/papers/">All subjects</Button></div>
-    </div>
+    <SectionHeader>Every {s.name} paper since the current specification began, split into questions with their mark schemes.
+      <Fragment slot="title"><span class="d">P</span>ast papers</Fragment>
+      <div slot="actions" class="ctas"><Button variant="primary" href={`/papers/${s.id}/mock/`}>Mock paper</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/resources/`}>Resources</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button><Button href={`/papers/${s.id}/insights/`}>Insights</Button>{s.tools && <Button href={`/${s.id}/`}>{s.name} tools</Button>}<Button href="/papers/">All subjects</Button></div>
+    </SectionHeader>
 
-    <p class={cardClass({ class: 'credit-note' })}>
+    <CreditNote>
       The papers and mark schemes are © Pearson Education Ltd. We show them question by question for revision and
       link to the originals on every paper. They were collected and shared for free by{' '}
-      <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
-      <a href="https://www.physicsandmathstutor.com/">Physics &amp; Maths Tutor</a>: thank you.
-    </p>
+      <Sources />: thank you.
+    </CreditNote>
 
     {all.length === 0 ? (
       <div class={emptyClass({ class: 'rise' })}>

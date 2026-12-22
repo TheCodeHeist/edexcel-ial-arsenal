@@ -1,0 +1,14 @@
+---
+/* Question list for Astro pages (design-system/ui/question-list.md): the same markup as Root.svelte. The slot is
+   the list (a hydrated tree); the top slot sits above it (the type filter). */
+import Head from './Head.svelte';
+
+interface Props { label: string; cap: string; title: string; noun: string }
+const { label, cap, title, noun } = Astro.props;
+---
+<aside class="pq-ex" id="pq-ex" aria-label={label}>
+  <Head cap={cap} title={title} noun={noun} />
+  <slot name="top" />
+  <div class="pq-ex-body"><slot /></div>
+</aside>
+<div class="pq-ex-bg" data-ex-close aria-hidden="true"></div>
