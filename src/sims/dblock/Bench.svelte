@@ -1,6 +1,7 @@
 <script lang="ts">
   /* The bench view: stock shelf (or the unknown-ion panel) | test tube on the white tile + reagent rack | notebook. */
   import { onMount } from 'svelte';
+  import { Icon } from '../../components/ui/icon';
   import { chem, ox, supN } from '../../lib/chem';
   import { rgba } from '../../lib/util';
   import { SP, SHELF, RG, RACK, AMT, TY, METAL, liqOf, laOf, dOf, dNote, type ReagentId, type Amount } from './data';
@@ -75,8 +76,7 @@
       <div class="label-chip"><small>Tube</small><span>{#if H}Unknown sample{:else}{@html chem(S.f)}{/if}</span></div>
       <div class="stage-tools">
         <button class="btn tube-action" type="button" disabled={!bench.canUndo} onclick={() => bench.undo()} aria-label="Undo">
-          <svg class="tube-action-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 5-5 5 5 5M3 10h11a5 5 0 0 1 0 10h-2"/></svg>
+          <Icon name="undo" class="tube-action-icon" width="20" height="20" focusable="false" />
           <span>Undo</span>
         </button>
         <button class="btn tube-action" type="button" disabled={bench.busy} aria-label="Fresh tube"
