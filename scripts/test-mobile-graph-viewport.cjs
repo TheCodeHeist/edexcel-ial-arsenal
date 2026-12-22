@@ -124,7 +124,10 @@ async function main() {
     const classic = await openGraph(browser, { layout: 'classic', mode: '3d', width: 390, height: 844, phone: true });
     try {
       assert.notEqual(await classic.locator('html').getAttribute('data-lab-ui'), 'flat');
-      assert.equal(await classic.locator(stageTab).count(), 0);
+      // Classic keeps the shared Stage/Controls workspace without the Beta sizing rule.
+      assert.equal(await classic.locator(stageTab).first().getAttribute('aria-selected'), 'true');
+      assert.equal(await classic.locator('.gl-stage-wrap').evaluate((host) =>
+        getComputedStyle(host).minHeight), 'auto');
       assert((await snapshot(classic)).labels.length > 0, 'Classic Graph did not load');
       console.log('PASS Classic keeps its existing Graph view');
     } finally {
