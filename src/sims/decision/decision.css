@@ -210,3 +210,10 @@
 :root[data-surface="phone"] .dec-two .btn{min-height:40px}
 :root[data-surface="phone"] .dec-two input,
 :root[data-surface="phone"] .dec-two textarea{font-size:16px}
+
+/* Centre existing transport and process controls on the working stage. */
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two :is(.stage-head,.sb-btns){justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two .sb-btns{flex-wrap:wrap}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two .sb-btns .sb-quiz{margin-left:0}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two > .stage .seg{display:flex;justify-content:center;flex-wrap:wrap;max-width:100%}
+:root[data-surface="phone"][data-lab-ui="flat"] .dec-two .sb-quiz input{accent-color:var(--accent)}

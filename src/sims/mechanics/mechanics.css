@@ -116,3 +116,25 @@
 @media (max-width:700px){
   .mc-two .stage-head .label-chip{font-size:15px}
 }
+
+/* Center the stage actions on New Beta phones; presets remain naturally wrapped. */
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage .stage-head{flex-direction:column;align-items:center;text-align:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage .label-chip{justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage .stage-tools{width:100%;justify-content:center;flex-wrap:wrap}
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage .stage-tools .seg{width:auto;max-width:100%;justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage .stage-tools .seg button{flex:0 1 auto}
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage .mc-presets{justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage :is(.stage-tools,.mc-presets) :is(.btn,.chip){min-height:44px}
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage :is(.stage-tools,.mc-presets) :is(.btn,.chip,.fchip)[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink)
+}
+
+.mc-two .mc-motion-readout{margin-left:6px}
+/* Longer live messages don't push the plot downward as the system changes state. */
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage .mc-motion-readout{
+  flex:0 0 100%;margin-left:0;min-height:2.9em;display:grid;place-items:center;
+  text-align:center;font-variant-numeric:tabular-nums
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .mc-two > .stage .mc-hang[aria-pressed="false"]{
+  background:var(--raised);border-color:var(--rim);color:var(--ink);box-shadow:none
+}

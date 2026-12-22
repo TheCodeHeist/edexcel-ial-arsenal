@@ -191,7 +191,7 @@
         {playing ? 'Pause' : simT > 0 && simT < totalAnimT - 1e-6 ? 'Resume' : 'Release'}
       </button>
       <button type="button" class="btn sm" onclick={() => { playing = false; simT = 0; }}>Reset</button>
-      <span class="muted" style="margin-left:6px">
+      <span class="muted mc-motion-readout">
         {anim.slack ? 'String slack (m₂ hit floor)!' : `t = ${fmt(simT, 2)} s · v = ${fmt(anim.v, 2)} m s⁻¹`}
       </span>
     </div>
