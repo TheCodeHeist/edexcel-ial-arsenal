@@ -12,6 +12,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Hess's Law: Formation, combustion & Core Practical 2 indirect cycles with route highlighter (Spec 6.8–6.9). */
   import Seg from '../../components/ui/Seg.svelte';
@@ -22,6 +25,10 @@
   let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: {
     prefs: HessPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   const cyc = $derived(HESS_CYCLES.find((c) => c.id === prefs.cycle) ?? HESS_CYCLES[0]);
   const dh1 = $derived(prefs.custom ? prefs.dh1 : cyc.dh1);
@@ -48,7 +55,7 @@
   <Seg label="Route highlight" options={[['direct', 'Direct route', 'Direct'], ['indirect', 'Indirect route', 'Indirect']]} bind:value={prefs.route} />
 {/snippet}
 
-<main class="layout en-hess" hidden={off}>
+<main class="layout en-hess" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Hess cycle diagram">
     <div class="stage-head">
       <div class="label-chip">
@@ -152,6 +159,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope="energetics:hess">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     {#if prefs.custom}
       <section class="panel" aria-label="Custom leg values">
@@ -195,4 +210,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

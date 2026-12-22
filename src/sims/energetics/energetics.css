@@ -61,3 +61,7 @@
 :root[data-surface="phone"][data-lab-ui="flat"] .en-bonds .en-bonds-progress .scrub{width:100%;min-width:0}
 :root[data-surface="phone"][data-lab-ui="flat"] .en-bonds .en-bonds-stops{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 :root[data-surface="phone"][data-lab-ui="flat"] .en-bh .en-steps{justify-content:center}
+
+/* Keep the stage independently scrollable behind the mobile Controls launcher. */
+.en-hess[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.en-cal[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}

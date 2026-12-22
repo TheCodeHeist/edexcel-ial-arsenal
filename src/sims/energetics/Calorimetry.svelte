@@ -12,6 +12,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Calorimetry: 3D polystyrene cup & spirit burner apparatus + cooling-curve extrapolation back to t = 4 min (Topic 6). */
   import View3D from './View3D.svelte';
@@ -24,6 +27,10 @@
   let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: {
     prefs: CalPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -146,7 +153,7 @@
   <button type="button" class="btn" class:primary={phoneBeta} onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
 {/snippet}
 
-<main class="layout en-cal" hidden={off}>
+<main class="layout en-cal" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="3D calorimeter and temperature data">
     <div class="stage-head">
       <div class="label-chip">
@@ -236,6 +243,14 @@
     {/if}
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope="energetics:calorimetry">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Experiment controls">
       <div class="ph"><h2>Variables</h2></div>
@@ -286,4 +301,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

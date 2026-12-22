@@ -44,3 +44,7 @@
 :root[data-surface="phone"][data-lab-ui="flat"] .layout.ac-bur>.stage .seg[aria-label="Indicator"]{margin-inline:auto}
 :root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.ac-bur,.ac-buf)>.stage>.playbar{justify-content:center}
 :root[data-surface="phone"][data-lab-ui="flat"] .layout.ac-buf>.stage>.playbar>.scrub{flex:1 0 100%;min-width:0}
+
+/* Keep the stage independently scrollable behind the mobile Controls launcher. */
+.ac-tit[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.ac-buf[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}

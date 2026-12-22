@@ -8,6 +8,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Titration Curves & Indicators: all 4 Edexcel combinations, half-neutralisation pKa & indicator bands (Spec 14.9–14.11). */
   import { TITRATIONS, INDICATORS, titrationPH, indicatorSuitable, type TitrationKind } from './titration';
@@ -15,6 +18,10 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: TitrationPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   const meta = $derived(TITRATIONS[prefs.kind]);
   const ind = $derived(INDICATORS.find((i) => i.id === prefs.ind) ?? INDICATORS[0]);
@@ -49,7 +56,7 @@
   })());
 </script>
 
-<main class="layout ac-tit" hidden={off}>
+<main class="layout ac-tit" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Titration curve">
     <div class="stage-head">
       <div class="label-chip">
@@ -120,6 +127,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope="acidbase:titration">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Indicator choice">
       <div class="ph"><h2>Indicator choice</h2></div>
@@ -149,4 +164,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
