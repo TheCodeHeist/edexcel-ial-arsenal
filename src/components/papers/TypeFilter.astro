@@ -5,6 +5,7 @@
    carries on from paper to paper; it says so on the page and one click clears it.
    On a phone the chips become one sideways row with arrows at both ends (jumpCarousel.ts), like every pill row. */
 import { KINDS } from '../../lib/papers/mock';
+import { toggleClass } from '../ui/toggle/variants';
 import type { PartKind } from '../../lib/papers/types';
 
 interface Props {
@@ -24,7 +25,7 @@ const choices = KINDS.filter((k) => counts[k.kind]);
         <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier types" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
         <div class="car-list tf-list">
           {choices.map((k) => (
-            <button type="button" class="fchip" data-kind={k.kind} aria-pressed="false">
+            <button type="button" class={toggleClass()} data-kind={k.kind} aria-pressed="false">
               {k.label} <small>{counts[k.kind]}</small>
             </button>
           ))}

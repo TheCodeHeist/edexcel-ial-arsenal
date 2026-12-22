@@ -5,8 +5,8 @@
      Every chart is one hue (the subject's) with the numbers written beside it or a table under it, so nothing
      depends on telling colours apart. */
   import { onMount } from 'svelte';
-  import Seg from '../ui/Seg.svelte';
-  import SubTabs from '../ui/SubTabs.svelte';
+  import * as ToggleGroup from '../ui/toggle-group';
+  import * as Tabs from '../ui/tabs';
   import { SortHead } from '../ui/table';
   import { topicStats, seriesOf, seriesLabel, type TopicStats, type UnitInsights, type InsightCluster } from '../../lib/papers/insights';
   import type { PartKind } from '../../lib/papers/types';
@@ -169,12 +169,14 @@
       {/if}
     </header>
 
-    <SubTabs label="Views" bind:value={view} onchange={setView}
-      options={[['topics', 'Topics', tested.length], ['heatmap', 'Heatmap'], ['repeats', 'Repeats', data.clusters.length + data.asked.length], ['makeup', 'Paper make-up']]} />
+    <Tabs.Root bind:value={view} onValueChange={setView}>
+      <Tabs.List label="Views"
+        options={[['topics', 'Topics', tested.length], ['heatmap', 'Heatmap'], ['repeats', 'Repeats', data.clusters.length + data.asked.length], ['makeup', 'Paper make-up']]} />
+    </Tabs.Root>
 
     {#if view === 'topics'}
       <div class="ins-bar">
-        <Seg label="Show" options={FILTERS} bind:value={filter} />
+        <ToggleGroup.Root label="Show" options={FILTERS} bind:value={filter} />
         <span class="ins-count">{shownStats.length} point{shownStats.length === 1 ? '' : 's'}</span>
       </div>
       <p class="ins-help">

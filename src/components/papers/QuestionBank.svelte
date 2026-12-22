@@ -6,7 +6,8 @@
   import { Button } from '../ui/button';
   import { onMount, tick } from 'svelte';
   import { ask } from '../ui/alert-dialog';
-  import Seg from '../ui/Seg.svelte';
+  import * as ToggleGroup from '../ui/toggle-group';
+  import { Toggle } from '../ui/toggle';
   import OwnAI from '../kernel/OwnAI.svelte';
   import type { OwnPaper, PackItem } from '../../lib/kernel/ownAi';
   import { thousands } from '../../lib/fmt';
@@ -540,7 +541,7 @@
         <legend>Question types <small>{fKinds.length ? `${fKinds.length} chosen` : 'any'}</small></legend>
         <div class="chips">
           {#each kinds as k (k.kind)}
-            <button type="button" class="fchip" aria-pressed={fKinds.includes(k.kind)} onclick={() => (fKinds = toggle(fKinds, k.kind))}>{k.label} <small>{k.n}</small></button>
+            <Toggle pressed={fKinds.includes(k.kind)} onclick={() => (fKinds = toggle(fKinds, k.kind))}>{k.label} <small>{k.n}</small></Toggle>
           {/each}
         </div>
       </fieldset>
@@ -588,8 +589,8 @@
                   <h4>{g.id} {g.title}</h4>
                   <div class="chips">
                     {#each g.points as p (p.id)}
-                      <button type="button" class="fchip" aria-pressed={fTopics.includes(p.id)} title={`${p.id}: ${p.text}`}
-                        onclick={() => (fTopics = toggle(fTopics, p.id))}>{p.short} <small>{p.n}</small></button>
+                      <Toggle pressed={fTopics.includes(p.id)} title={`${p.id}: ${p.text}`}
+                        onclick={() => (fTopics = toggle(fTopics, p.id))}>{p.short} <small>{p.n}</small></Toggle>
                     {/each}
                   </div>
                 </div>
@@ -613,17 +614,17 @@
             </div>
             <div class="chips">
               {#each MONTHS as [m, name] (m)}
-                <button type="button" class="fchip" aria-pressed={fMonths.includes(m)} onclick={() => (fMonths = toggle(fMonths, m))}>{name}</button>
+                <Toggle pressed={fMonths.includes(m)} onclick={() => (fMonths = toggle(fMonths, m))}>{name}</Toggle>
               {/each}
             </div>
             <div class="inline">
               <span class="lbl">Paper</span>
-              <Seg label="Paper" bind:value={fVariant} options={[['any', 'Any'], ['main', 'Main'], ['A', 'A papers']]} />
+              <ToggleGroup.Root label="Paper" bind:value={fVariant} options={[['any', 'Any'], ['main', 'Main'], ['A', 'A papers']]} />
             </div>
             {#if hasLevels}
               <div class="inline">
                 <span class="lbl">Level</span>
-                <Seg label="Level" bind:value={fLevel} options={[['', 'Any'], ['AS', 'AS'], ['A2', 'A2']]} />
+                <ToggleGroup.Root label="Level" bind:value={fLevel} options={[['', 'Any'], ['AS', 'AS'], ['A2', 'A2']]} />
               </div>
             {/if}
           </fieldset>
@@ -662,8 +663,8 @@
             {#if sortKeys.length < 3}
               <Button onclick={() => (sortKeys = [...sortKeys, { field: sortKeys.length ? 'marks' : 'date', desc: !sortKeys.length }])}>Add a sort</Button>
             {/if}
-            <Seg label="Show" bind:value={mode} options={[['questions', 'Whole questions'], ['parts', 'Matching parts']]} />
-            <div class="inline"><span class="lbl">Per page</span><Seg label="Per page" bind:value={perPage} onchange={changePer} options={[['10', '10'], ['20', '20'], ['50', '50']]} /></div>
+            <ToggleGroup.Root label="Show" bind:value={mode} options={[['questions', 'Whole questions'], ['parts', 'Matching parts']]} />
+            <div class="inline"><span class="lbl">Per page</span><ToggleGroup.Root label="Per page" bind:value={perPage} onValueChange={changePer} options={[['10', '10'], ['20', '20'], ['50', '50']]} /></div>
           </fieldset>
         </div>
       </div>
@@ -718,14 +719,14 @@
       <legend>Units <small>{fUnits.length ? `${fUnits.length} chosen` : 'all'}</small></legend>
       <div class="chips">
         {#each units as u (u.code)}
-          <button type="button" class="fchip" aria-pressed={fUnits.includes(u.code)} title={u.title}
-            onclick={() => (fUnits = toggle(fUnits, u.code))}>{u.code} <small>{u.questions}</small></button>
+          <Toggle pressed={fUnits.includes(u.code)} title={u.title}
+            onclick={() => (fUnits = toggle(fUnits, u.code))}>{u.code} <small>{u.questions}</small></Toggle>
         {/each}
       </div>
       {#if hasLevels}
         <div class="inline">
           <span class="lbl">Level</span>
-          <Seg label="Level" bind:value={fLevel} options={[['', 'Any'], ['AS', 'AS'], ['A2', 'A2']]} />
+          <ToggleGroup.Root label="Level" bind:value={fLevel} options={[['', 'Any'], ['AS', 'AS'], ['A2', 'A2']]} />
         </div>
       {/if}
     </fieldset>
@@ -740,12 +741,12 @@
       </div>
       <div class="chips">
         {#each MONTHS as [m, name] (m)}
-          <button type="button" class="fchip" aria-pressed={fMonths.includes(m)} onclick={() => (fMonths = toggle(fMonths, m))}>{name}</button>
+          <Toggle pressed={fMonths.includes(m)} onclick={() => (fMonths = toggle(fMonths, m))}>{name}</Toggle>
         {/each}
       </div>
       <div class="inline">
         <span class="lbl">Paper</span>
-        <Seg label="Paper" bind:value={fVariant} options={[['any', 'Any'], ['main', 'Main'], ['A', 'A papers']]} />
+        <ToggleGroup.Root label="Paper" bind:value={fVariant} options={[['any', 'Any'], ['main', 'Main'], ['A', 'A papers']]} />
       </div>
     </fieldset>
 
@@ -753,7 +754,7 @@
       <legend>Type and marks</legend>
       <div class="chips">
         {#each kinds as k (k.kind)}
-          <button type="button" class="fchip" aria-pressed={fKinds.includes(k.kind)} onclick={() => (fKinds = toggle(fKinds, k.kind))}>{k.label} <small>{k.n}</small></button>
+          <Toggle pressed={fKinds.includes(k.kind)} onclick={() => (fKinds = toggle(fKinds, k.kind))}>{k.label} <small>{k.n}</small></Toggle>
         {/each}
       </div>
       <div class="inline">
@@ -800,8 +801,8 @@
                 <h4>{g.id} {g.title}</h4>
                 <div class="chips">
                   {#each g.points as p (p.id)}
-                    <button type="button" class="fchip" aria-pressed={fTopics.includes(p.id)} title={`${p.id}: ${p.text}`}
-                      onclick={() => (fTopics = toggle(fTopics, p.id))}>{p.short} <small>{p.n}</small></button>
+                    <Toggle pressed={fTopics.includes(p.id)} title={`${p.id}: ${p.text}`}
+                      onclick={() => (fTopics = toggle(fTopics, p.id))}>{p.short} <small>{p.n}</small></Toggle>
                   {/each}
                 </div>
               </div>
@@ -875,9 +876,9 @@
     </fieldset>
     <fieldset>
       <legend>Show</legend>
-      <Seg label="Show" bind:value={mode} options={[['questions', 'Whole questions'], ['parts', 'Matching parts']]} />
+      <ToggleGroup.Root label="Show" bind:value={mode} options={[['questions', 'Whole questions'], ['parts', 'Matching parts']]} />
       <p class="hint">{mode === 'parts' ? 'Each matching part on its own, with the opening it needs.' : 'Each question whole, its matching parts marked.'}</p>
-      <div class="inline"><span class="lbl">Per page</span><Seg label="Per page" bind:value={perPage} onchange={changePer} options={[['10', '10'], ['20', '20'], ['50', '50']]} /></div>
+      <div class="inline"><span class="lbl">Per page</span><ToggleGroup.Root label="Per page" bind:value={perPage} onValueChange={changePer} options={[['10', '10'], ['20', '20'], ['50', '50']]} /></div>
     </fieldset>
   </div>
 
@@ -908,7 +909,7 @@
       {#if hits.length}
         <div class="exports">
           <span>PDF of</span>
-          <Seg label="PDF of" bind:value={pdfScope} options={[['all', hits.length > PDF_MAX ? `First ${PDF_MAX}` : `All ${hits.length}`], ['page', 'This page']]} />
+          <ToggleGroup.Root label="PDF of" bind:value={pdfScope} options={[['all', hits.length > PDF_MAX ? `First ${PDF_MAX}` : `All ${hits.length}`], ['page', 'This page']]} />
           <Button variant="primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Questions (PDF)</Button>
           <Button disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</Button>
           {#key hits}{#key `${pdfScope}${page}`}<OwnAI paper={ownSet()} />{/key}{/key}
@@ -1096,7 +1097,7 @@
   legend small { text-transform: none; letter-spacing: 0; margin-left: 6px; color: var(--accent); }
   .row.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px 22px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips .fchip { font-size: 12.5px; font-weight: 600; }
+  .chips :global(.fchip) { font-size: 12.5px; font-weight: 600; }
   .chips small { opacity: .6; margin-left: 2px; font-weight: 500; }
   .inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
   .lbl { font: 600 11.5px/1 var(--f-mono); color: var(--muted); min-width: 4.5em; }

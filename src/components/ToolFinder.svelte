@@ -4,7 +4,7 @@
   import type { Tool } from '../data/tools';
   import { SUBJECTS } from '../data/subjects';
   import ToolCard from './ToolCard.svelte';
-  import Seg from './ui/Seg.svelte';
+  import * as ToggleGroup from './ui/toggle-group';
   import SearchInput from './ui/SearchInput.svelte';
   import { enter } from '../lib/motion';
 
@@ -37,7 +37,7 @@
   </div>
   <div class="finder">
     <SearchInput bind:value={q} placeholder="Search tools, topics, units…" label="Search tools" oninput={redraw} />
-    <Seg label="Subject" {options} bind:value={subject} onchange={redraw} />
+    <ToggleGroup.Root label="Subject" {options} bind:value={subject} onValueChange={redraw} />
   </div>
 </div>
 

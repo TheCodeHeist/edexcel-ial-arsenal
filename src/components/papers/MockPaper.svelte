@@ -5,7 +5,8 @@
      options and seed, so it reopens or shares the same mock. */
   import { Button } from '../ui/button';
   import { onMount, tick as svelteTick, untrack } from 'svelte';
-  import Seg from '../ui/Seg.svelte';
+  import * as ToggleGroup from '../ui/toggle-group';
+  import { Toggle } from '../ui/toggle';
   import ArticlePanel from './ArticlePanel.svelte';
   import { CROPS_BASE } from '../../lib/papers/crops';
   import { pick, newSeed, toQuery, fromQuery, KINDS, type MockPool, type MockQuestion, type MockCrop } from '../../lib/papers/mock';
@@ -431,7 +432,7 @@
       <div class="mk-row">
         <fieldset>
           <legend>Length <small>in marks</small></legend>
-          <Seg label="Length" bind:value={length} options={[
+          <ToggleGroup.Root label="Length" bind:value={length} options={[
             ['quick', `Quick · ${targets.quick} marks`, `Quick ${targets.quick}`],
             ['half', `Half · ${targets.half} marks`, `Half ${targets.half}`],
             ['full', `Full · ${targets.full} marks`, `Full ${targets.full}`],
@@ -441,7 +442,7 @@
 
         <fieldset>
           <legend>Answer</legend>
-          <Seg label="Answer" value={solve.on ? 'page' : 'paper'} onchange={(v) => setSolveOn(v === 'page')} options={[
+          <ToggleGroup.Root label="Answer" value={solve.on ? 'page' : 'paper'} onValueChange={(v) => setSolveOn(v === 'page')} options={[
             ['paper', 'On paper', 'Paper'],
             ['page', 'On this page', 'Here'],
           ]} />
@@ -466,8 +467,8 @@
                 <legend>Question types <small>{types.length ? `${types.length} chosen` : 'any'}</small></legend>
                 <div class="tchips">
                   {#each kindChoices as k (k.kind)}
-                    <button type="button" class="fchip" aria-pressed={types.includes(k.kind)} onclick={() => toggleType(k.kind)}>
-                      {k.label} <small>{unit.kinds[k.kind]}</small></button>
+                    <Toggle pressed={types.includes(k.kind)} onclick={() => toggleType(k.kind)}>
+                      {k.label} <small>{unit.kinds[k.kind]}</small></Toggle>
                   {/each}
                 </div>
               </fieldset>
@@ -480,8 +481,8 @@
                     <h4>{g.unit === unit.code ? '' : `${g.unit} · `}{g.title}</h4>
                     <div class="tchips">
                       {#each g.points as p (p.id)}
-                        <button type="button" class="fchip" aria-pressed={chosen.includes(p.id)} title={p.text} onclick={() => toggle(p.id)}>
-                          {p.short} <small>{p.n}</small></button>
+                        <Toggle pressed={chosen.includes(p.id)} title={p.text} onclick={() => toggle(p.id)}>
+                          {p.short} <small>{p.n}</small></Toggle>
                       {/each}
                     </div>
                   </div>
@@ -513,7 +514,7 @@
 
     <fieldset>
       <legend>Length</legend>
-      <Seg label="Length" bind:value={length} options={[
+      <ToggleGroup.Root label="Length" bind:value={length} options={[
         ['quick', `Quick · ${targets.quick} marks`, `${targets.quick}`],
         ['half', `Half paper · ${targets.half} marks`, `${targets.half}`],
         ['full', `Full paper · ${targets.full} marks`, `${targets.full}`],
@@ -528,8 +529,8 @@
           question then has at least one part of a type you picked.</p>
         <div class="tchips">
           {#each kindChoices as k (k.kind)}
-            <button type="button" class="fchip" aria-pressed={types.includes(k.kind)} onclick={() => toggleType(k.kind)}>
-              {k.label} <small>{unit.kinds[k.kind]}</small></button>
+            <Toggle pressed={types.includes(k.kind)} onclick={() => toggleType(k.kind)}>
+              {k.label} <small>{unit.kinds[k.kind]}</small></Toggle>
           {/each}
         </div>
       </fieldset>
@@ -551,8 +552,8 @@
               <h4>{g.unit === unit.code ? '' : `${g.unit} · `}{g.title}</h4>
               <div class="tchips">
                 {#each g.points as p (p.id)}
-                  <button type="button" class="fchip" aria-pressed={chosen.includes(p.id)} title={p.text} onclick={() => toggle(p.id)}>
-                    {p.short} <small>{p.n}</small></button>
+                  <Toggle pressed={chosen.includes(p.id)} title={p.text} onclick={() => toggle(p.id)}>
+                    {p.short} <small>{p.n}</small></Toggle>
                 {/each}
               </div>
             </div>
@@ -563,7 +564,7 @@
 
     <fieldset>
       <legend>Answer</legend>
-      <Seg label="Answer" value={solve.on ? 'page' : 'paper'} onchange={(v) => setSolveOn(v === 'page')} options={[
+      <ToggleGroup.Root label="Answer" value={solve.on ? 'page' : 'paper'} onValueChange={(v) => setSolveOn(v === 'page')} options={[
         ['paper', 'On paper', 'Paper'],
         ['page', 'On this page', 'Here'],
       ]} />
@@ -938,7 +939,7 @@
   .topic-pick { margin-top: 12px; display: grid; gap: 12px; max-height: 60vh; overflow: auto; padding-right: 4px; }
   .tgroup h4 { margin: 0 0 6px; font: 600 12px/1.3 var(--f-mono); color: var(--muted); }
   .tchips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tchips .fchip { font-size: 12.5px; font-weight: 600; }
+  .tchips :global(.fchip) { font-size: 12.5px; font-weight: 600; }
   .tchips small { opacity: .6; margin-left: 2px; font-weight: 500; }
   .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .err { margin: 0; color: var(--redox); font-size: 14px; }

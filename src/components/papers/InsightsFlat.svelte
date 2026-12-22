@@ -9,8 +9,8 @@
      Every chart is single-hue (var(--hue)) with numbers beside it (docs/decisions.md). */
   import { Button } from '../ui/button';
   import { onMount } from 'svelte';
-  import Seg from '../ui/Seg.svelte';
-  import SubTabs from '../ui/SubTabs.svelte';
+  import * as ToggleGroup from '../ui/toggle-group';
+  import * as Tabs from '../ui/tabs';
   import { SortHead } from '../ui/table';
   import SearchInput from '../ui/SearchInput.svelte';
   import { carousel } from '../../lib/ui/jumpCarousel';
@@ -318,8 +318,10 @@
     </div>
 
     <div class="if-tabs">
-      <SubTabs label="Insights views" bind:value={lens} onchange={setLens}
-        options={[['overview', 'Overview'], ['topics', 'Topics', tested.length], ['repeats', 'Repeats', repeatTotal]]} />
+      <Tabs.Root bind:value={lens} onValueChange={setLens}>
+        <Tabs.List label="Insights views"
+          options={[['overview', 'Overview'], ['topics', 'Topics', tested.length], ['repeats', 'Repeats', repeatTotal]]} />
+      </Tabs.Root>
     </div>
 
     {#if lens === 'overview'}
@@ -429,8 +431,8 @@
     {:else if lens === 'topics'}
       <div class="if-toolbar">
         <SearchInput bind:value={topicQ} placeholder="Filter spec points…" label="Filter spec points" size="sm" />
-        <Seg label="Filter" options={FILTERS} bind:value={filter} />
-        <Seg label="Display" value={topicMode} onchange={setTopicMode} options={[['list', 'List'], ['matrix', 'Matrix']]} />
+        <ToggleGroup.Root label="Filter" options={FILTERS} bind:value={filter} />
+        <ToggleGroup.Root label="Display" value={topicMode} onValueChange={setTopicMode} options={[['list', 'List'], ['matrix', 'Matrix']]} />
       </div>
 
       {#if topicMode === 'list'}
@@ -510,7 +512,7 @@
     {:else}
       <div class="if-toolbar">
         <SearchInput bind:value={repQ} placeholder="Filter repeated questions…" label="Filter repeated questions" size="sm" oninput={() => (repLimit = REP_INIT)} />
-        <Seg label="Repeat type" bind:value={repKind} onchange={() => (repLimit = REP_INIT)}
+        <ToggleGroup.Root label="Repeat type" bind:value={repKind} onValueChange={() => (repLimit = REP_INIT)}
           options={[['all', 'All'], ['asked', 'Same idea'], ['same', 'Word for word', 'Exact'], ['similar', 'Similar']]} />
         <span class="if-rcount">{shownRepeats.length} {shownRepeats.length === 1 ? 'group' : 'groups'}</span>
       </div>

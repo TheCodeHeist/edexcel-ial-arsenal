@@ -127,9 +127,9 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | Primitive | Status | Replaces |
 |---|---|---|
 | `button`, `button-group` | built (`ui/button/`: `<Button>`, `Button.astro`, `buttonClass()`); adopted everywhere outside the labs, and the build fails on a new hand-written `class="btn"` ([page](../design-system/ui/button.md)) | the labs' 287 `class="btn …"` (they move over when the labs are open again); icon-only toolbar buttons (`kx-icon-btn`, `ip-btn`), `.modal-x` and other close buttons, which become `size="icon"` |
-| `toggle` | planned | 212 hand-made `aria-pressed` buttons in 77 files |
-| `toggle-group` | planned (`Seg.svelte`, `FilterRow.svelte` today) | hand-built `.seg` in PerfPicker, KernelSettings, ThemePicker, MathsTables; `.fchip` rows |
-| `tabs` | planned (`SubTabs`, `SideTabs` today) | `db-tabs`, `if-tabs`, `gl-side-tabs`, `ktab`, `ctab`, `app-tab` |
+| `toggle` | built (`ui/toggle/`: `<Toggle>`, `toggleClass()`); every filter chip outside the labs uses it, and a new hand-written `class="fchip"` fails the build ([page](../design-system/ui/toggle.md)) | the labs' `.fchip`s; about 20 other hand-made `aria-pressed` buttons that aren't chips (the pen pad's tools, the palette orbs) |
+| `toggle-group` | built (`ui/toggle-group/`, looks `seg` and `chips`); settings, Kernel's settings, the theme switch, the booklet, the maths tables, the bank, mock and Insights use it; `Seg.svelte` and `FilterRow.svelte` stay as pass-throughs for the labs, and new `class="seg"`/`"frow"` or imports of them fail the build ([page](../design-system/ui/toggle-group.md)) | the labs' `<Seg>`/`<FilterRow>`; `SideTabs` (own slide logic); `TypeFilter.astro`'s chip row (an Astro carousel) |
+| `tabs` | built (`ui/tabs/`: Root, List, Trigger, Content; arrow keys, roving Tab stop); both Insights pages use it; `SubTabs.svelte` stays as a pass-through for the labs ([page](../design-system/ui/tabs.md)) | the labs' `<SubTabs>`; `SimHeader`/`SimWorkspace` tablists (labs chrome); `ktab`, `ctab`, `app-tab`, `gl-side-tabs` |
 | `slider` + `field`, `label` | planned | the lab control row (`label.ctl` > `.ctl-l` + `input.slider`), about 190 copies in 61 files |
 | `native-select` | planned | 56 `<select>`s in 27 files. This is our only select: a styled `<select>` opens the phone's own picker, which a custom `select` list can't beat on a phone |
 | `input`, `textarea`, `input-group` | planned (`SearchInput.svelte` today) | the contribution form's fields, Kernel's box, search boxes |

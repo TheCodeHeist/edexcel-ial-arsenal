@@ -276,7 +276,6 @@
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border-color:var(--hair);box-shadow:none}
 .flat :is(.theme-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border:1px solid var(--hair);
   box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
-.flat .seg>.ind{box-shadow:none}
 .flat .tabs>a>.ind,.flat .tabs>.ind{box-shadow:none}
 .flat .chip{background:transparent;border:1px solid var(--hair);font-size:11px;padding:4px 7px;color:var(--muted)}
 .flat .search{height:40px;border-color:var(--hair);transition:border-color .2s,box-shadow .2s}

@@ -65,6 +65,7 @@
      are grouped and shown once instead of repeating the same card twelve times, while keeping one-click links to
      practise every covered spec point. */
   import { Button } from '../ui/button';
+  import { Toggle } from '../ui/toggle';
   import { onMount, tick } from 'svelte';
   import SearchInput from '../ui/SearchInput.svelte';
   import ResourceCard from './ResourceCard.svelte';
@@ -502,19 +503,11 @@
   />
   {#if typeCounts.length >= 2}
     <div class="res-types" role="group" aria-label="Filter by resource type">
-      <button type="button" class="fchip" class:on={kindFilter === 'all'} aria-pressed={kindFilter === 'all'} onclick={() => (kindFilter = 'all')}>
-        All
-      </button>
+      <Toggle pressed={kindFilter === 'all'} onclick={() => (kindFilter = 'all')}>All</Toggle>
       {#each typeCounts as t (t.type)}
-        <button
-          type="button"
-          class="fchip"
-          class:on={kindFilter === t.type}
-          aria-pressed={kindFilter === t.type}
-          onclick={() => (kindFilter = kindFilter === t.type ? 'all' : t.type)}
-        >
+        <Toggle pressed={kindFilter === t.type} onclick={() => (kindFilter = kindFilter === t.type ? 'all' : t.type)}>
           {t.label} <small>{t.count}</small>
-        </button>
+        </Toggle>
       {/each}
     </div>
   {/if}
