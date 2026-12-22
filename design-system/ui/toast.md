@@ -34,30 +34,45 @@ toast('The site has been updated. …', {                           // stays unt
 It is plain TS, so Svelte components, Astro scripts and `src/lib` code all call the same function. There is no
 `<Toaster>` to put on the page: the region makes itself the first time.
 
+Underneath is [svelte-sonner](https://svelte-sonner.vercel.app): it does the stacking, the swipe and the timers. Never
+import it in a feature: call `toast()` from `ui/toast`, so the look and the rules below stay in one place. Every
+sonner toast is made *unstyled*, so all of the look is ours, in `toast.css`.
+
 | Option | What it does |
 |---|---|
+| `description` | A second, quieter line under the message. |
 | `action` | The main button (`label`, `run`). The toast closes when it's pressed. |
 | `cancel` | A quieter second button that only closes it ("Later"). |
 | `duration` | How long it stays, in ms. Default 4 s, 8 s with an action, longer for long text. `Infinity`: until answered. |
-| `tone` | `bad` (the words turn `--bad`) or `good` (`--good`). Leave it out for most toasts. |
+| `tone` | `good`, `bad` or `info`; it picks the icon. Leave it out for most toasts. |
 | `id` | A toast with the same id replaces the one showing. Use it for hints that repeat. |
 | `keep` | Stays when a soft page swap changes the page. Only for news about the whole site. |
 | `onClose` | Runs once when it goes, however it goes. |
+
+## How it looks
+
+A card from the overlay tokens (`--r-lg`, squircle where supported), 400px wide on a computer and as wide as the
+screen allows on a phone. From left to right:
+
+- an icon chip (32px, `--r-sm`): the undo arrow on `--accent-soft` for a toast with Undo, a check on a `--good`
+  tint for `tone: 'good'`, a ! on a `--bad` tint for `tone: 'bad'`, and an i on `--accent-soft` for everything else;
+- the message in `--ink`, weight 600, with the `description` under it in `--muted`;
+- the buttons: the action as a small `--accent` pill, the cancel as quiet `--muted` text.
 
 ## How it behaves
 
 - At the bottom in the middle, in the browser's top layer (the popover API), so nothing covers it and it needs no
   z-index. It sits above the phone's tab bar and anything else fixed to the bottom that is marked
   `data-toast-avoid` (the pen's toolbar). In the labs, whose controls run along the bottom, toasts come from the top.
-- At most three show at once; the oldest goes first.
-- Its timer stops while the pointer is over it, while focus is in it, and while the tab is hidden, so a student who
-  is reaching for Undo never has it vanish under their finger.
-- Swipe it sideways, or press Escape with focus on it, to dismiss it.
+- Several toasts stack like a deck, the newest in front and at most three showing. Hover or focus fans them out.
+- Its timer stops while the pointer or focus is on it, and while the tab is hidden, so a student who is reaching
+  for Undo never has it vanish under their finger.
+- Swipe it sideways, or down (up, at the top), to dismiss it.
 - Screen readers hear it: the region is a polite live region. Its buttons are ordinary buttons a keyboard can reach.
   It never takes focus.
 - When a soft page swap changes the page, toasts about the old page go (their Undo would act on a page that is
   gone), unless they were made with `keep`.
-- It springs in and fades out. Under reduced motion it just appears and goes.
+- It slides in and fades out. Under reduced motion it just appears and goes.
 
 ## Undo, done properly
 

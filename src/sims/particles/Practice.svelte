@@ -1,29 +1,16 @@
 <script lang="ts" module>
-  export interface PScore { right: number; total: number; streak: number; best: number }
+  export type { PScore } from '../../components/blocks/practice-shell';
 </script>
 
 <script lang="ts">
   /* Practice: generated questions, four options, the working once you answer, and a figure where one helps (a track
      in a magnetic field, the quarks of a hadron, the reaction written out, the α-scattering set-up). */
+  import { PracticeShell, type PScore } from '../../components/blocks/practice-shell';
   import Sym from './Sym.svelte';
   import { newQuestion, TOPIC_NAME, type Question, type Topic } from './practice';
   import { get, qText } from './data';
 
-  let { score, topic, hidden: off = false }: { score: PScore; topic: Topic | 'all'; hidden?: boolean } = $props();
-
-  let q = $state<Question>(newQuestion('all'));
-  let picked = $state<string | null>(null);
-  let lastTopic: Topic | 'all' = 'all';
-  $effect(() => { if (topic !== lastTopic) { lastTopic = topic; next(); } });
-
-  function answer(o: string) {
-    if (picked) return;
-    picked = o;
-    score.total++;
-    if (o === q.answer) { score.right++; score.streak++; score.best = Math.max(score.best, score.streak); } else score.streak = 0;
-  }
-  function next() { q = newQuestion(topic); picked = null; }
-  const ok = $derived(picked === q.answer);
+  let { score, topic = $bindable('all'), hidden = false }: { score: PScore; topic?: Topic | 'all'; hidden?: boolean } = $props();
 
   /* the track figure: enters from the left, curving up (anticlockwise) or down */
   /** An α particle's path past a nucleus at (120, 80): repelled by an inverse-square force, integrated in small steps. */
@@ -56,32 +43,8 @@
   }
 </script>
 
-<main class="layout practice" hidden={off}>
-  <section class="panel qpanel" aria-label="Question">
-    {#key q}
-      <div class="qbody swap">
-        <h4>{TOPIC_NAME[q.topic]}</h4>
-        <p class="qprompt">{q.prompt}</p>
-        <div class="opts">
-          {#each q.options as o (o)}
-            <button type="button" disabled={!!picked} class:right={!!picked && o === q.answer} class:wrong={picked === o && o !== q.answer} onclick={() => answer(o)}>{o}</button>
-          {/each}
-        </div>
-        {#if picked}
-          <div class="reveal">
-            <p class="verdict {ok ? 'ok' : 'no'}">{ok ? 'Correct.' : `Not quite: it’s ${q.answer}.`}</p>
-            {#each q.working as w, i (i)}<div class="eq">{w}</div>{/each}
-            <p class="why">{q.why}</p>
-            <button class="btn primary big" type="button" onclick={next}>Next question</button>
-          </div>
-        {:else}
-          <button class="btn" type="button" onclick={next}>Skip</button>
-        {/if}
-      </div>
-    {/key}
-  </section>
-
-  <aside class="panel figure" aria-label="Figure">
+<PracticeShell {score} bind:topic make={newQuestion} names={TOPIC_NAME} {hidden}>
+  {#snippet figure(q)}
     {#if q.figure?.kind === 'track'}
       {@const f = q.figure}
       {@const up = (f.sign === 1) === (f.B === 'in')}
@@ -114,8 +77,8 @@
     {:else}
       <div class="fig-q"><span class="big-glyph">?</span><small>No figure for this one.</small></div>
     {/if}
-  </aside>
-</main>
+  {/snippet}
+</PracticeShell>
 
 <style>
   .pfig{width:100%;max-width:300px;height:auto;font-family:var(--f-mono)}

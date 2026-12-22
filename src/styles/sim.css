@@ -8,6 +8,7 @@
 @import "./motion.css";
 @import "./ui.css";
 @import "./app-shell.css";
+@import "../components/blocks/practice-shell/practice-shell.css";
 
 body.sim{padding-bottom:40px}
 
@@ -224,8 +225,6 @@ button.elab{font:600 11px/1.25 var(--f-mono);cursor:pointer;pointer-events:auto}
 /* ===== Unified Simulation Workspace Framework (zero-specificity base defaults so specialized labs override cleanly) ===== */
 :where(.layout){display:grid;gap:16px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(300px,370px)}
 :where(.layout.wide){grid-template-columns:minmax(0,1fr)}
-:where(.layout.practice){grid-template-columns:minmax(0,1fr) minmax(260px,340px)}
-:where(.layout.practice:has(> .topics)){grid-template-columns:minmax(220px,260px) minmax(0,1fr) minmax(260px,340px)}
 :where(.side){display:flex;flex-direction:column;gap:16px;min-width:0}
 :where(.stage){padding-bottom:14px;min-width:0}
 :where(.full){grid-column:1/-1}
@@ -283,38 +282,14 @@ button.elab{font:600 11px/1.25 var(--f-mono);cursor:pointer;pointer-events:auto}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;padding:0 16px 8px}
 .plotbox{padding:0 14px}
 
-/* Shared Practice Framework (2-col & 3-col topic sidebar) */
-.layout.practice .qprompt{font-size:16px;line-height:1.55;white-space:pre-line}
-.figure{padding:16px;display:flex;align-items:center;justify-content:center;min-height:220px}
-.layout.practice .fig-q{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.layout.practice .fig-q small{color:var(--muted);font-size:12px}
-.layout.practice .big-glyph{font:700 52px var(--f-display);color:var(--accent)}
-.layout.practice .topics{padding-bottom:8px;position:sticky;top:12px}
-.layout.practice .tlist{list-style:none;margin:0;padding:2px 8px 4px;display:flex;flex-direction:column;gap:2px}
-.layout.practice .titem{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;background:none;
-  color:var(--ink);padding:9px 10px;border-radius:var(--r-sm);cursor:pointer;font:600 14px/1.25 var(--f-body)}
-.layout.practice .titem:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.layout.practice .titem[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
-.layout.practice .titem:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.layout.practice .tm{display:flex;justify-content:space-between;width:100%;gap:8px;font:600 10.5px/1.2 var(--f-mono);color:var(--muted);letter-spacing:.03em}
-.layout.practice .tm b{color:var(--accent);font-weight:700}
-.layout.practice .topicsel{display:none;padding:0 14px 12px}
-.layout.practice .topicsel .sel{width:100%}
-.layout.practice .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* The Practice tab's styles live with it: src/components/blocks/practice-shell/practice-shell.css */
 
 @media (max-width:1180px){
   :where(.layout){grid-template-columns:minmax(0,1fr) minmax(280px,320px)}
-  :where(.layout.practice:has(> .topics)){grid-template-columns:minmax(200px,230px) minmax(0,1fr)}
-  :where(.layout.practice:has(> .topics) .topics){grid-row:span 2}
-  :where(.layout.practice:has(> .topics) .figure){grid-column:2}
 }
 @media (max-width:900px){
-  :where(.layout),:where(.layout.practice),:where(.layout.practice:has(> .topics)){grid-template-columns:minmax(0,1fr)}
+  :where(.layout){grid-template-columns:minmax(0,1fr)}
   :where(.cols2){grid-template-columns:minmax(0,1fr)}
-  :where(.layout.practice .figure){grid-column:auto}
-  :where(.layout.practice .topics){position:static;grid-row:auto}
-  :where(.layout.practice .tlist){display:none}
-  :where(.layout.practice .topicsel){display:block}
 }
 @media (max-width:760px){
   .space{aspect-ratio:1/1.05}

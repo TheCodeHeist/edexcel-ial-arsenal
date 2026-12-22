@@ -1,32 +1,15 @@
 <script lang="ts" module>
-  export interface PScore { right: number; total: number; streak: number; best: number; by?: Record<string, [number, number]> }
+  export type { PScore } from '../../components/blocks/practice-shell';
 </script>
 
 <script lang="ts">
   /* Practice: generated questions on every kinetics and equilibria statement (Topics 9, 11, 13), four options, the
      working once you answer, and a figure where one helps (Maxwell–Boltzmann curves, reaction profiles,
      concentration–time and rate–concentration graphs, a tangent, an Arrhenius plot, a results table). */
+  import { PracticeShell, type PScore } from '../../components/blocks/practice-shell';
   import { newQuestion, TOPICS, TOPIC_NAME, SPEC, type Question, type Topic } from './practice';
 
-  let { score, topic = $bindable('all'), hidden: off = false }: { score: PScore; topic?: Topic | 'all'; hidden?: boolean } = $props();
-
-  const tally = (t: Topic | 'all'): [number, number] => (t === 'all' ? [score.right, score.total] : score.by?.[t] ?? [0, 0]);
-
-  let q = $state<Question>(newQuestion('all'));
-  let picked = $state<string | null>(null);
-  let lastTopic: Topic | 'all' = 'all';
-  $effect(() => { if (topic !== lastTopic) { lastTopic = topic; next(); } });
-
-  function answer(o: string) {
-    if (picked) return;
-    picked = o;
-    score.total++;
-    const k = q.topic, was = score.by?.[k] ?? [0, 0];
-    score.by = { ...(score.by ?? {}), [k]: [was[0] + (o === q.answer ? 1 : 0), was[1] + 1] };
-    if (o === q.answer) { score.right++; score.streak++; score.best = Math.max(score.best, score.streak); } else score.streak = 0;
-  }
-  function next() { q = newQuestion(topic); picked = null; }
-  const ok = $derived(picked === q.answer);
+  let { score, topic = $bindable('all'), hidden = false }: { score: PScore; topic?: Topic | 'all'; hidden?: boolean } = $props();
 
   /* ---------- figure helpers (plot box: x 30–215, y 15–140) ---------- */
   const X0 = 30, X1 = 215, Y0 = 140, Y1 = 15;
@@ -61,52 +44,8 @@
   const halfT = (n: 1 | 2, k: number) => (n === 1 ? (k * Math.LN2) / 2.4 : (2 ** k - 1) / 7);   // time of the k-th half-life
 </script>
 
-<main class="layout practice kn-practice" hidden={off}>
-  <nav class="panel topics" aria-label="Practice topics">
-    <div class="ph"><h2>Topics</h2></div>
-    <label class="topicsel"><span class="sr">Topic</span>
-      <select class="sel" bind:value={topic}>
-        {#each TOPICS as [t, name] (t)}<option value={t}>{name}</option>{/each}
-      </select>
-    </label>
-    <ul class="tlist">
-      {#each TOPICS as [t, name] (t)}
-        {@const [r, n] = tally(t)}
-        <li>
-          <button type="button" class="titem" aria-pressed={topic === t} onclick={() => { if (topic === t) next(); else topic = t; }}>
-            <span class="tn">{name}</span>
-            <span class="tm"><span>{SPEC[t]}</span>{#if n}<b>{r}/{n}</b>{/if}</span>
-          </button>
-        </li>
-      {/each}
-    </ul>
-  </nav>
-
-  <section class="panel qpanel" aria-label="Question">
-    {#key q}
-      <div class="qbody swap">
-        <h4>{TOPIC_NAME[q.topic]}</h4>
-        <p class="qprompt">{q.prompt}</p>
-        <div class="opts">
-          {#each q.options as o (o)}
-            <button type="button" disabled={!!picked} class:right={!!picked && o === q.answer} class:wrong={picked === o && o !== q.answer} onclick={() => answer(o)}>{o}</button>
-          {/each}
-        </div>
-        {#if picked}
-          <div class="reveal">
-            <p class="verdict {ok ? 'ok' : 'no'}">{ok ? 'Correct.' : `Not quite: it’s ${q.answer}.`}</p>
-            {#each q.working as w, i (i)}<div class="eq">{w}</div>{/each}
-            <p class="why">{q.why}</p>
-            <button class="btn primary big" type="button" onclick={next}>Next question</button>
-          </div>
-        {:else}
-          <button class="btn" type="button" onclick={next}>Skip</button>
-        {/if}
-      </div>
-    {/key}
-  </section>
-
-  <aside class="panel figure" aria-label="Figure">
+<PracticeShell {score} bind:topic make={newQuestion} names={TOPIC_NAME} topics={TOPICS} spec={SPEC} {hidden} class="kn-practice">
+  {#snippet figure(q)}
     {#if q.figure?.kind === 'mb'}
       {@const f = q.figure}
       <svg viewBox="0 0 230 165" class="kfig" role="img" aria-label="Maxwell–Boltzmann distribution">
@@ -215,5 +154,5 @@
     {:else}
       <div class="fig-q"><span class="big-glyph">?</span><small>No figure for this one.</small></div>
     {/if}
-  </aside>
-</main>
+  {/snippet}
+</PracticeShell>
