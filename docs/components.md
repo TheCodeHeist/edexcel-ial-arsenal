@@ -55,6 +55,9 @@ Use it like shadcn-svelte, with a namespace import:
 
 A primitive with one part (a `Button`, a `Badge`) exports it by name: `import { Badge } from '../ui/badge'`.
 
+A block's folder is the same, in `src/components/blocks/<name>/`. Its CSS is imported once from the stylesheet of
+the pages that use it (`practice-shell.css` from `sim.css`, since only labs have a Practice tab).
+
 ## Rules for primitives
 
 1. **The primitive owns the behaviour.** Opening, closing, Escape, focus trapping and its return, scroll locking,
@@ -118,6 +121,8 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `command` | planned | the search list inside CommandPalette (which becomes Command inside a Dialog) |
 | `toast` (shadcn/ui's `sonner`) | built on svelte-sonner, styled only from our tokens: Undo after clearing a paper's answers, clearing the pen pad, removing what was drawn on the question and removing a photo; InkPad's hints; the update notice ([page](../design-system/ui/toast.md)) | none. Carbon Alchemy's note in the flask stays: it explains a reaction where it happened, not a toast |
 | `tooltip` | planned | 275 `title=` tooltips, which never show on a touch screen |
+| `toast` (shadcn/ui's `sonner`) | built: Undo after clearing a paper's answers, clearing the pen pad, removing what was drawn on the question and removing a photo; InkPad's hints; the update notice ([page](../design-system/ui/toast.md)) | none. Carbon Alchemy's note in the flask stays: it explains a reaction where it happened, not a toast |
+| `tooltip` | built: takes over every `title` on the site (hover, keyboard focus, long press on touch); features keep writing `title` ([page](../design-system/ui/tooltip.md)) | none |
 
 ### Tier 2: the controls copied most
 
@@ -177,7 +182,7 @@ used everywhere. Counts are files and uses in `src/` (December 2026).
 | `playbar` | planned | `.playbar` + `.playbtn` + `.scrub` + the clock (41 files) |
 | `chart` (primitive above) | planned | plot axes, ticks, curves, legends and `.plotbox` (about 300 uses in 65 files) |
 | `learn-panel` | planned | the `.why` / `.explain` / `.reveal` / `.note` boxes (about 240 uses in 79 files) |
-| `practice-shell` | planned | the 11 `sims/*/Practice.svelte` copies (`.qpanel`, `.titem`, `.topicsel`, `.opts`, `.qprompt`, score) |
+| `practice-shell` | adopted: all 11 labs' Practice tabs; each lab keeps only its question generator and figure ([page](../design-system/ui/practice-shell.md)) | the 11 `sims/*/Practice.svelte` copies (`.qpanel`, `.titem`, `.topicsel`, `.opts`, `.qprompt`, score) |
 | `equation` | planned | `.eq` equations (about 280 uses in 71 files), with the chemistry and maths formatting in one place |
 
 **Past papers and pages:**

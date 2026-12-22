@@ -1,60 +1,25 @@
 <script lang="ts" module>
-  export interface PScore { right: number; total: number; streak: number; best: number }
+  export type { PScore } from '../../components/blocks/practice-shell';
 </script>
 
 <script lang="ts">
   /* Practice: generated exam-style questions with four options, the working once you answer, and a small figure
      (the star in its colour, the shifted spectrum, or the HR diagram). */
+  import { PracticeShell, type PScore } from '../../components/blocks/practice-shell';
   import HRPlot from './HRPlot.svelte';
   import { newQuestion, type Question, type Topic } from './practice';
   import { bbCss, nmColor, LINES, STARS, lumOf } from './data';
 
-  let { score, topic, hidden: off = false }: { score: PScore; topic: Topic | 'all'; hidden?: boolean } = $props();
+  let { score, topic = $bindable('all'), hidden = false }: { score: PScore; topic?: Topic | 'all'; hidden?: boolean } = $props();
 
-  let q = $state<Question>(newQuestion('all'));
-  let picked = $state<string | null>(null);
-  let lastTopic: Topic | 'all' = 'all';
-  $effect(() => { if (topic !== lastTopic) { lastTopic = topic; next(); } });
-
-  function answer(o: string) {
-    if (picked) return;
-    picked = o;
-    score.total++;
-    if (o === q.answer) { score.right++; score.streak++; score.best = Math.max(score.best, score.streak); } else score.streak = 0;
-  }
-  function next() { q = newQuestion(topic); picked = null; }
-  const ok = $derived(picked === q.answer);
+  const NAMES: Record<Topic, string> = { bb: 'Black-body radiation', dist: 'Astronomical distances', cosmo: 'Redshift and Hubble’s law', life: 'HR diagram and life cycle', binary: 'Binary stars' };
 
   const dots = STARS.map((s) => ({ id: s.id, T: s.T, L: lumOf(s), R: s.R, group: s.group }));
   const lo = 370, hi = 790, sx = (nm: number) => 6 + ((nm - lo) / (hi - lo)) * 288;
 </script>
 
-<main class="layout practice" hidden={off}>
-  <section class="panel qpanel" aria-label="Question">
-    {#key q}
-      <div class="qbody swap">
-        <h4>{({ bb: 'Black-body radiation', dist: 'Astronomical distances', cosmo: 'Redshift and Hubble’s law', life: 'HR diagram and life cycle', binary: 'Binary stars' } as const)[q.topic]}</h4>
-        <p class="qprompt">{q.prompt}</p>
-        <div class="opts">
-          {#each q.options as o (o)}
-            <button type="button" disabled={!!picked} class:right={!!picked && o === q.answer} class:wrong={picked === o && o !== q.answer} onclick={() => answer(o)}>{o}</button>
-          {/each}
-        </div>
-        {#if picked}
-          <div class="reveal">
-            <p class="verdict {ok ? 'ok' : 'no'}">{ok ? 'Correct.' : `Not quite: it’s ${q.answer}.`}</p>
-            {#each q.working as w, i (i)}<div class="eq">{w}</div>{/each}
-            <p class="why">{q.why}</p>
-            <button class="btn primary big" type="button" onclick={next}>Next question</button>
-          </div>
-        {:else}
-          <button class="btn" type="button" onclick={next}>Skip</button>
-        {/if}
-      </div>
-    {/key}
-  </section>
-
-  <aside class="panel figure" aria-label="Figure">
+<PracticeShell {score} bind:topic make={newQuestion} names={NAMES} {hidden}>
+  {#snippet figure(q, picked)}
     {#if q.figure?.kind === 'star'}
       <div class="fig-star">
         <span class="ball big" style:background={bbCss(q.figure.T)} style:box-shadow="0 0 40px 8px {bbCss(q.figure.T)}"></span>
@@ -79,5 +44,5 @@
           stars={dots.filter((d) => !q.figure || q.figure.kind !== 'hr' || !q.figure.mark || picked ? true : d.group !== q.figure.mark)} label="HR diagram" />
       </div>
     {/if}
-  </aside>
-</main>
+  {/snippet}
+</PracticeShell>
