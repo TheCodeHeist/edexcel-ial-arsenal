@@ -153,8 +153,9 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `copy-button` | planned (`CopyButton.svelte` today; not in shadcn) | copy buttons built by hand |
 | `typography` | planned (styles in `base.css` today) | headings, eyebrows (`.eyebrow`), long-form pages (`.prose-page`): one set of text styles, so a feature never sets its own heading sizes |
 
-**Kernel's chat** (`message`, `bubble`, `message-scroller`, `attachment`, `trace`, `questionnaire` in shadcn's list):
-built as primitives only if a second place needs them. Today only Kernel does.
+**Kernel's chat** (`message`, `bubble`, `message-scroller`, `attachment`, `questionnaire` in shadcn's list):
+built as primitives only if a second place needs them. Today only Kernel does. `trace` is built
+(`ui/trace/`, "What Kernel did" above an answer), so any later AI feature shows its steps the same way.
 
 **Not needed:** `select` (we use `native-select`), `aspect-ratio`, `avatar`, `calendar`, `date-picker`, `range-calendar`, `input-otp`, `context-menu`,
 `menubar`, `navigation-menu`, `hover-card`, `direction`, `code-block`, `marker`. Add one when a real use turns up.
