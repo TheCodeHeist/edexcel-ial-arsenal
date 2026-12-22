@@ -8,7 +8,7 @@
 
   let { open = $bindable(false), oninsert, onplot }: {
     open: boolean;
-    oninsert: (cmd: string) => void;
+    oninsert: (cmd: string, guide: HTMLDialogElement | null) => void;
     onplot: (cmds: string[], mode: GraphMode) => void;
   } = $props();
 
@@ -27,9 +27,10 @@
 
   function close() { open = false; }
 
-  function pickInsert(f: GgbFunc) {
+  function pickInsert(event: MouseEvent, f: GgbFunc) {
+    const guide = (event.currentTarget as HTMLButtonElement).closest('dialog');
     close();
-    oninsert(f.example);
+    oninsert(f.example, guide);
   }
 
   function pickPlot(f: GgbFunc) {
@@ -82,7 +83,7 @@
                 <div class="gl-gfoot">
                   <code class="gl-gex">{fn.example}</code>
                   <div class="gl-gcard-acts">
-                    <button type="button" class="btn sm" onclick={() => pickInsert(fn)}>Insert</button>
+                    <button type="button" class="btn sm" onclick={(event) => pickInsert(event, fn)}>Insert</button>
                     <button type="button" class="btn sm primary" onclick={() => pickPlot(fn)}>Plot</button>
                   </div>
                 </div>

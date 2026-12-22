@@ -4,6 +4,7 @@ const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || 'playwrig
 const base = process.argv[2] || process.env.BASE_URL || 'http://localhost:4321';
 const plot = '.gl-ggb .EuclidianPanel canvas';
 const stageTab = '.app-deck-tab[role="tab"]';
+const nativeLauncher = '.ui-persistent-launcher';
 
 async function snapshot(page) {
   return page.evaluate(() => {
@@ -43,6 +44,7 @@ async function openGraph(browser, { layout, mode, width, height, phone }) {
     localStorage.setItem('arsenal-layout', JSON.stringify(chosenLayout)), layout);
   const url = new URL(`/maths/graph-lab/#${mode}`, base);
   await page.goto(url.href, { waitUntil: 'domcontentloaded' });
+  await page.addStyleTag({ content: 'astro-dev-toolbar{display:none!important}' });
   await page.locator(plot).first().waitFor({ timeout: 25000 });
   await page.locator('.gl-overlay[role="status"]').waitFor({ state: 'hidden', timeout: 25000 });
   return page;
@@ -50,7 +52,11 @@ async function openGraph(browser, { layout, mode, width, height, phone }) {
 
 async function enterExpression(page, command, renderedText, label) {
   const input = page.getByRole('textbox', { name: 'New equation or GeoGebra command' });
-  if (!(await input.isVisible())) {
+  const drawer = page.locator(nativeLauncher);
+  if (await drawer.count()) {
+    // A clipped drawer input can have a bounding box while still inert.
+    if (await drawer.getAttribute('aria-expanded') === 'false') await drawer.click();
+  } else if (!(await input.isVisible())) {
     await page.getByRole('tab', { name: /^(?:Controls|Equations)$/ }).first().click();
   }
   await input.fill(command);
@@ -69,15 +75,26 @@ async function testRotation(browser, layout) {
   try {
     const cold = await snapshot(page);
     expectFullPlot(cold);
-    assert.equal(await page.locator(stageTab).first().getAttribute('aria-selected'), 'true');
+    const drawer = page.locator(nativeLauncher);
+    const native = (await drawer.count()) > 0;
+    if (native) {
+      assert.equal(layout, 'next', 'Classic must keep the existing workspace');
+      assert.equal(await drawer.getAttribute('aria-expanded'), 'false');
+      assert.equal(await page.locator(stageTab).count(), 0, 'only the native drawer launch should be present');
+    } else assert.equal(await page.locator(stageTab).first().getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('html').getAttribute('data-lab-ui') === 'flat', layout === 'next');
     assert(cold.stageScrollHeight > cold.stageHeight, 'short landscape stage needs vertical scroll');
     await enterExpression(page, 'A=(1,2,3)', '(1, 2, 3)', 'A');
     await page.waitForFunction(() =>
       JSON.parse(localStorage.getItem('arsenal-graph-exprs-3d') || '{}').items?.some((item) => item.cmd === 'A=(1,2,3)'));
     const plotted = await snapshot(page);
-    await page.locator(stageTab).first().click();
-    await page.waitForFunction(() => document.documentElement.dataset.appDeck === 'stage');
+    if (native) {
+      await drawer.click();
+      await page.waitForFunction(selector => document.querySelector(selector)?.getAttribute('aria-expanded') === 'false', nativeLauncher);
+    } else {
+      await page.locator(stageTab).first().click();
+      await page.waitForFunction(() => document.documentElement.dataset.appDeck === 'stage');
+    }
     const scroll = await page.locator('.gl-ggb').evaluate((host) => {
       const stage = host.closest('.stage');
       stage.scrollTop = stage.scrollHeight;

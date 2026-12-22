@@ -4,6 +4,8 @@
      with inline sliders, P1–FP3 presets, lazy exact feature inspection, exact equation testing, live KaTeX preview,
      and Kernel AI tools. Hash routes: #2d, #3d. */
   import { onMount, tick } from 'svelte';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import * as Drawer from '../../components/ui/drawer';
   import { persisted } from '../../lib/persist.svelte';
   import { glint } from '../../lib/motion';
   import { getTheme, initTheme, onTheme } from '../../lib/theme';
@@ -97,6 +99,8 @@
   let editingVal = $state('');
   let sliderDraft = $state<Record<string, number>>({});
   let guideOpen = $state(false);
+  let phoneDrawer = $state(false), equationsOpen = $state(false);
+  $effect(() => { if (!phoneDrawer) equationsOpen = false; });
 
   // Test tab inputs
   let testExpr = $state('f(x) = (x + 2)(x - 1)(x - 3)');
@@ -553,14 +557,21 @@
     await syncExpressions();
   }
 
-  function insertFromGuide(cmd: string) {
+  function insertFromGuide(cmd: string, guide: HTMLDialogElement | null) {
     sideTab = 'equations';
     newCmd = cmd;
-    tick().then(() => {
-      if (!addInputEl) return;
-      addInputEl.focus();
-      addInputEl.setSelectionRange(cmd.length, cmd.length);
-    });
+    if (phoneDrawer) equationsOpen = true;
+    function focusEquation() {
+      void tick().then(() => {
+        if (!addInputEl || (phoneDrawer && !equationsOpen)) return;
+        addInputEl.focus(phoneDrawer ? { preventScroll: true } : undefined);
+        addInputEl.setSelectionRange(cmd.length, cmd.length);
+      });
+    }
+    // A native modal keeps the graph's input inert until its actual close,
+    // which may be after the glide and the dialog's own focus restoration.
+    if (phoneDrawer && guide?.open) guide.addEventListener('close', focusEquation, { once: true });
+    else focusEquation();
   }
 
   async function plotFromGuide(cmds: string[], targetMode: GraphMode) {
@@ -778,6 +789,7 @@
   const graphText = async () => formatAnalysis(await graphHost().readAnalysis(true));
 
   onMount(() => {
+    const stopPhone = watchNextPhone((active) => { phoneDrawer = active; });
     initTheme();
     currentPalette = getTheme().palette;
     loadKatex().then(() => { katexReady = true; }).catch(() => {});
@@ -850,6 +862,7 @@
     mountMode(mode);
 
     return () => {
+      stopPhone();
       removeEventListener('hashchange', fromHash);
       if (analysisTimer !== null) window.clearTimeout(analysisTimer);
       if (resizeTimer !== null) window.clearTimeout(resizeTimer);
@@ -876,11 +889,16 @@
   back={{ href: '/maths/', label: 'Arsenal' }}
   tabs={TABS}
   value={mode}
-  onselect={(m) => setMode(m)}
+  onselect={(m) => {
+    if (m !== mode) equationsOpen = false;
+    void setMode(m);
+  }}
 />
-<StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
+{#if !phoneDrawer}
+  <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
+{/if}
 
-<div class="layout gl-two">
+<div class="layout gl-two" data-graph-drawer={phoneDrawer ? '' : undefined}>
   <section class="panel stage" aria-label="Graph canvas">
     <div class="stage-head">
       <div class="label-chip">
@@ -939,7 +957,17 @@
     </div>
   </section>
 
-  <aside class="panel side" aria-label="Graph controls">
+  {#if !phoneDrawer}{@render graphControls(false)}{/if}
+</div>
+
+{#if phoneDrawer}
+  <Drawer.SimControls scope="graph:equations" title="Equations" labClass="gl-two gl-drawer-controls" bind:open={equationsOpen}>
+    {@render graphControls(true)}
+  </Drawer.SimControls>
+{/if}
+
+{#snippet graphControls(inDrawer: boolean)}
+  <aside class="side" class:panel={!inDrawer} aria-label="Graph controls">
     <div class="ph">
       <h2>Graph Controls</h2>
       <div class="gl-ph-right">
@@ -1251,6 +1279,6 @@
       </div>
     {/if}
   </aside>
-</div>
+{/snippet}
 
 <FunctionsGuide bind:open={guideOpen} oninsert={insertFromGuide} onplot={plotFromGuide} />
