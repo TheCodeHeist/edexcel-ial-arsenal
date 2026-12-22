@@ -14,6 +14,8 @@
 </script>
 
 <script lang="ts">
+  import { Card } from '../../components/ui/card';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Light: refraction, total internal reflection and the critical angle on a 3D optics bench (spec 45–47, 55), how to
      measure the refractive index of a block (48), plane polarisation (49) and intensity I = P/A (44). The ray tracer
@@ -26,7 +28,9 @@
   import { C, sci, plain, short } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: LightPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: LightPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
+
+  const manual = $derived(phoneDrawer && !off);
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -169,7 +173,7 @@
   }
 </script>
 
-<main class="layout wv-light" hidden={off}>
+<main class="layout wv-light" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Light">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.mode === 'refract' ? 'Ray box' : prefs.mode === 'polar' ? 'Polaroid filters' : 'I = P/A'}</small>
@@ -210,31 +214,7 @@
     {#if prefs.mode === 'refract'}
       <section class="panel" aria-label="Set-up">
         <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <div class="ctl"><span class="ctl-l">Block</span>
-            <Carousel newDesignPhoneLab noun="blocks" listClass="picker flat" role="group" aria-label="Block">
-              {#each SHAPES as [id, name] (id)}<button type="button" class="fchip" aria-pressed={prefs.shape === id} onclick={() => (prefs.shape = id)}>{name}</button>{/each}
-            </Carousel>
-          </div>
-          {#if prefs.shape !== 'tank'}
-            <div class="ctl"><span class="ctl-l">{prefs.shape === 'fibre' ? 'Core' : 'Material'}</span>
-              <Carousel newDesignPhoneLab noun="materials" listClass="picker flat" role="group" aria-label="Material">
-                {#each MATERIALS.filter((m) => m.id !== 'water' || prefs.shape !== 'fibre') as m (m.id)}<button type="button" class="fchip" aria-pressed={prefs.mat === m.id} onclick={() => (prefs.mat = m.id)}>{m.name}{m.id !== 'custom' ? ` ${m.n.toFixed(2)}` : ''}</button>{/each}
-              </Carousel>
-            </div>
-            {#if prefs.mat === 'custom'}
-              <label class="ctl"><span class="ctl-l">Refractive index <b>{plain(prefs.nCustom, 3)}</b></span>
-                <input class="slider" type="range" min="1.05" max="2.6" step="0.01" bind:value={prefs.nCustom} /></label>
-            {/if}
-            <div class="ctl"><span class="ctl-l">Surrounding medium</span>
-              <Seg label="Surrounding medium" options={[['air', 'Air, n = 1.00'], ['water', 'Water, n = 1.33']]} bind:value={prefs.outer} /></div>
-          {/if}
-          {#if prefs.shape === 'fibre'}
-            <label class="ctl"><span class="ctl-l">Cladding index <b>{plain(setup.nClad, 3)}</b></span>
-              <input class="slider" type="range" min="1.0" max="2.0" step="0.01" bind:value={prefs.nClad} /></label>
-          {/if}
-          <label class="tick"><input type="checkbox" bind:checked={prefs.white} /> White light (dispersion) <span class="beyond">beyond the spec</span></label>
-        </div>
+        {#if !manual}{@render settings1()}{/if}
         <dl class="reads pad nocase">
           <div><dt>n of {matName}</dt><dd>{plain(nBlock, 3)}</dd></div>
           <div><dt>v = c/n</dt><dd>{sci(vIn)} m s⁻¹</dd></div>
@@ -263,20 +243,7 @@
     {:else if prefs.mode === 'polar'}
       <section class="panel" aria-label="Set-up">
         <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <div class="ctl"><span class="ctl-l">Source</span>
-            <Seg label="Source" options={[['light', 'Lamp (light)', 'Light'], ['radio', 'Aerial (radio)', 'Radio'], ['sound', 'Speaker (sound)', 'Sound']]} bind:value={prefs.src} /></div>
-          <label class="tick"><input type="checkbox" bind:checked={prefs.pol} /> Polariser in place</label>
-          <label class="ctl"><span class="ctl-l">Polariser axis, from vertical <b>{prefs.polA}°</b></span>
-            <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.polA} disabled={!prefs.pol} /></label>
-          <label class="tick"><input type="checkbox" bind:checked={prefs.ana} /> Analyser in place</label>
-          <label class="ctl"><span class="ctl-l">Analyser axis, from vertical <b>{prefs.anaA}°</b></span>
-            <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.anaA} disabled={!prefs.ana} /></label>
-          <div class="picker flat">
-            <button class="fchip" type="button" onclick={() => { prefs.pol = true; prefs.ana = true; prefs.anaA = (prefs.polA + 90) % 180; }}>Cross them</button>
-            <button class="fchip" type="button" onclick={() => { prefs.pol = true; prefs.ana = true; prefs.anaA = prefs.polA; }}>Line them up</button>
-          </div>
-        </div>
+        {#if !manual}{@render settings2()}{/if}
         <dl class="reads pad nocase">
           <div><dt>Reaching the screen</dt><dd>{plain(share * 100, 3)}%</dd></div>
           <div><dt>Plane of vibration</dt><dd class="txt">{planeNow}</dd></div>
@@ -306,16 +273,7 @@
     {:else}
       <section class="panel" aria-label="Set-up">
         <div class="ph"><h2>Set-up</h2></div>
-        <div class="ctls">
-          <div class="ctl"><span class="ctl-l">Source</span>
-            <Seg label="Source" options={[['bulb', 'Lamp (all directions)', 'Lamp'], ['laser', 'Laser beam', 'Laser']]} bind:value={prefs.lamp} onchange={(v) => (prefs.P = v === 'laser' ? 1 : 60)} /></div>
-          <label class="ctl"><span class="ctl-l">Power P <b>{prefs.P} {laser ? 'mW' : 'W'}</b></span>
-            <input class="slider" type="range" min={laser ? 0.5 : 5} max={laser ? 5 : 200} step={laser ? 0.5 : 5} bind:value={prefs.P} /></label>
-          <label class="ctl"><span class="ctl-l">Distance r <b>{plain(prefs.r, 2)} m</b></span>
-            <input class="slider" type="range" min="0.5" max="5" step="0.1" bind:value={prefs.r} /></label>
-          <label class="ctl"><span class="ctl-l">Detector area <b>{prefs.A} cm²</b></span>
-            <input class="slider" type="range" min="1" max="100" step="1" bind:value={prefs.A} /></label>
-        </div>
+        {#if !manual}{@render settings3()}{/if}
         <dl class="reads pad nocase">
           <div><dt>{laser ? 'Beam area (1.5 mm across)' : 'Sphere area 4πr²'}</dt><dd>{sci(laser ? beamA : sphere)} m²</dd></div>
           <div><dt>Intensity I = P/A</dt><dd>{sci(Iat)} W m⁻²</dd></div>
@@ -466,3 +424,84 @@
     </div>
   </section>
 </main>
+
+{#if manual}
+  <SimControls scope="waves:light" labClass="wv-light">
+    <aside class="side">
+      {#if prefs.mode === 'refract'}
+      <Card as="section" variant="inset" aria-label="Set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        {@render settings1()}
+      </Card>
+      {:else if prefs.mode === 'polar'}
+      <Card as="section" variant="inset" aria-label="Set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        {@render settings2()}
+      </Card>
+      {:else}
+      <Card as="section" variant="inset" aria-label="Set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        {@render settings3()}
+      </Card>
+      {/if}
+    </aside>
+  </SimControls>
+{/if}
+
+{#snippet settings1()}
+  <div class="ctls">
+      <div class="ctl"><span class="ctl-l">Block</span>
+        <Carousel newDesignPhoneLab noun="blocks" listClass="picker flat" role="group" aria-label="Block">
+          {#each SHAPES as [id, name] (id)}<button type="button" class="fchip" aria-pressed={prefs.shape === id} onclick={() => (prefs.shape = id)}>{name}</button>{/each}
+        </Carousel>
+      </div>
+      {#if prefs.shape !== 'tank'}
+        <div class="ctl"><span class="ctl-l">{prefs.shape === 'fibre' ? 'Core' : 'Material'}</span>
+          <Carousel newDesignPhoneLab noun="materials" listClass="picker flat" role="group" aria-label="Material">
+            {#each MATERIALS.filter((m) => m.id !== 'water' || prefs.shape !== 'fibre') as m (m.id)}<button type="button" class="fchip" aria-pressed={prefs.mat === m.id} onclick={() => (prefs.mat = m.id)}>{m.name}{m.id !== 'custom' ? ` ${m.n.toFixed(2)}` : ''}</button>{/each}
+          </Carousel>
+        </div>
+        {#if prefs.mat === 'custom'}
+          <label class="ctl"><span class="ctl-l">Refractive index <b>{plain(prefs.nCustom, 3)}</b></span>
+            <input class="slider" type="range" min="1.05" max="2.6" step="0.01" bind:value={prefs.nCustom} /></label>
+        {/if}
+        <div class="ctl"><span class="ctl-l">Surrounding medium</span>
+          <Seg label="Surrounding medium" options={[['air', 'Air, n = 1.00'], ['water', 'Water, n = 1.33']]} bind:value={prefs.outer} /></div>
+      {/if}
+      {#if prefs.shape === 'fibre'}
+        <label class="ctl"><span class="ctl-l">Cladding index <b>{plain(setup.nClad, 3)}</b></span>
+          <input class="slider" type="range" min="1.0" max="2.0" step="0.01" bind:value={prefs.nClad} /></label>
+      {/if}
+      <label class="tick"><input type="checkbox" bind:checked={prefs.white} /> White light (dispersion) <span class="beyond">beyond the spec</span></label>
+    </div>
+{/snippet}
+
+{#snippet settings2()}
+  <div class="ctls">
+      <div class="ctl"><span class="ctl-l">Source</span>
+        <Seg label="Source" options={[['light', 'Lamp (light)', 'Light'], ['radio', 'Aerial (radio)', 'Radio'], ['sound', 'Speaker (sound)', 'Sound']]} bind:value={prefs.src} /></div>
+      <label class="tick"><input type="checkbox" bind:checked={prefs.pol} /> Polariser in place</label>
+      <label class="ctl"><span class="ctl-l">Polariser axis, from vertical <b>{prefs.polA}°</b></span>
+        <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.polA} disabled={!prefs.pol} /></label>
+      <label class="tick"><input type="checkbox" bind:checked={prefs.ana} /> Analyser in place</label>
+      <label class="ctl"><span class="ctl-l">Analyser axis, from vertical <b>{prefs.anaA}°</b></span>
+        <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.anaA} disabled={!prefs.ana} /></label>
+      <div class="picker flat">
+        <button class="fchip" type="button" onclick={() => { prefs.pol = true; prefs.ana = true; prefs.anaA = (prefs.polA + 90) % 180; }}>Cross them</button>
+        <button class="fchip" type="button" onclick={() => { prefs.pol = true; prefs.ana = true; prefs.anaA = prefs.polA; }}>Line them up</button>
+      </div>
+    </div>
+{/snippet}
+
+{#snippet settings3()}
+  <div class="ctls">
+      <div class="ctl"><span class="ctl-l">Source</span>
+        <Seg label="Source" options={[['bulb', 'Lamp (all directions)', 'Lamp'], ['laser', 'Laser beam', 'Laser']]} bind:value={prefs.lamp} onchange={(v) => (prefs.P = v === 'laser' ? 1 : 60)} /></div>
+      <label class="ctl"><span class="ctl-l">Power P <b>{prefs.P} {laser ? 'mW' : 'W'}</b></span>
+        <input class="slider" type="range" min={laser ? 0.5 : 5} max={laser ? 5 : 200} step={laser ? 0.5 : 5} bind:value={prefs.P} /></label>
+      <label class="ctl"><span class="ctl-l">Distance r <b>{plain(prefs.r, 2)} m</b></span>
+        <input class="slider" type="range" min="0.5" max="5" step="0.1" bind:value={prefs.r} /></label>
+      <label class="ctl"><span class="ctl-l">Detector area <b>{prefs.A} cm²</b></span>
+        <input class="slider" type="range" min="1" max="100" step="1" bind:value={prefs.A} /></label>
+    </div>
+{/snippet}
