@@ -19,8 +19,8 @@
   import { signed } from './consts';
   import { chem } from '../../lib/chem';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: HessPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: {
+    prefs: HessPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
 
   const cyc = $derived(HESS_CYCLES.find((c) => c.id === prefs.cycle) ?? HESS_CYCLES[0]);
@@ -44,6 +44,10 @@
   });
 </script>
 
+{#snippet routeSelector()}
+  <Seg label="Route highlight" options={[['direct', 'Direct route', 'Direct'], ['indirect', 'Indirect route', 'Indirect']]} bind:value={prefs.route} />
+{/snippet}
+
 <main class="layout en-hess" hidden={off}>
   <section class="panel stage" aria-label="Hess cycle diagram">
     <div class="stage-head">
@@ -51,9 +55,9 @@
         <small>Hess’s law triangle</small>
         <span>{cyc.name}</span>
       </div>
-      <div class="stage-tools">
-        <Seg label="Route highlight" options={[['direct', 'Direct route', 'Direct'], ['indirect', 'Indirect route', 'Indirect']]} bind:value={prefs.route} />
-      </div>
+      {#if !phoneBeta}
+        <div class="stage-tools">{@render routeSelector()}</div>
+      {/if}
     </div>
 
     <Carousel newDesignPhoneLab noun="Hess cycles" listClass="picker" role="group" aria-label="Choose a Hess cycle">
@@ -140,8 +144,9 @@
       </svg>
     </div>
 
-    <div class="playbar">
-      <button type="button" class="chip" class:on={prefs.custom} onclick={() => (prefs.custom = !prefs.custom)}>
+    {#if phoneBeta}<div class="en-hess-route-row">{@render routeSelector()}</div>{/if}
+    <div class="playbar en-hess-custom-row">
+      <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} onclick={() => (prefs.custom = !prefs.custom)}>
         {prefs.custom ? 'Custom values: ON' : 'Edit ΔH₁ / ΔH₂'}
       </button>
     </div>

@@ -10,3 +10,4 @@ export { SheetMotion, type SheetSurface, type SheetConfig, type SnapPoint } from
 
 export { default as Persistent } from './Persistent.svelte';
 export { default as PersistentGroup } from './PersistentGroup.svelte';
+export { default as SimControls } from './SimControls.svelte';

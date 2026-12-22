@@ -203,3 +203,20 @@ taking focus back from its new trigger. Use native Dialog/Drawer for modal UI.
 
 The browser fixture is `scripts/test-persistent-group.mjs` and uses the same
 Playwright and local server settings as the single-pane smoke test.
+
+### Native tool handoff
+
+For a drawer that opens another overlay, an opt-in `onClosed` callback fires after the browser releases the
+native top layer and opener focus is restored. Queue the destination in the caller; don't start a second
+overlay while the first drawer is animating away. The New Beta phone lab header uses this to hand off its
+existing Tools drawer to Search, Kernel, the booklet or Settings.
+
+The phone New Beta Modes sheet opts into `syncSheetScrim`: its native backdrop and sheet use the shared
+motion timing, and the scrim fades only below the lowest snap point. Classic and other drawers retain
+their default behavior. An optional `SimHeader.onPhoneOverlayChange(open, kind)` lets an owning workspace
+stage its own launcher around the native overlay; it doesn't render or control the launcher.
+
+To smoke-test on the Kinetics route, start the local dev server and run
+`ARSENAL_URL=http://localhost:4329 node scripts/test-native-sim-header.mjs`. Install Playwright and Chromium in
+a throwaway workspace and set `PLAYWRIGHT_MODULE` to its Playwright package. Set `CHROMIUM_EXECUTABLE` if
+using a separate Chromium binary. This supplements, not replaces, validation on a physical phone.

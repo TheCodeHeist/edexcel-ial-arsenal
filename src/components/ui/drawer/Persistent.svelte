@@ -172,10 +172,12 @@
 <style>
   .ui-persistent-area {
     --persistent-gap: 8px;
+    --persistent-side: max(var(--persistent-gap), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
     position:fixed; z-index:var(--z-sheet);
-    inset-inline: max(var(--persistent-gap), env(safe-area-inset-left, 0px))
-      max(var(--persistent-gap), env(safe-area-inset-right, 0px));
-    inset-block-end: var(--persistent-keyboard, 0px);
+    /* Use the visible viewport, even when wider page content makes the fixed
+       layout viewport bigger. Equal side clearance keeps the pill centered. */
+    left:50dvw; width:calc(100dvw - 2 * var(--persistent-side));
+    top:calc(100dvh - var(--persistent-keyboard, 0px)); translate:-50% -100%;
     display:flex; justify-content:center;
     padding-bottom:calc(var(--persistent-gap) + env(safe-area-inset-bottom, 0px));
     pointer-events:none;

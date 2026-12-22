@@ -13,6 +13,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsPanels from './KineticsPanels.svelte';
   /* Collisions: collision theory (spec 9.1, 9.2), the Maxwell–Boltzmann distribution and temperature (9.4), and a
      catalyst on the same curve (9.8). A real box of colliding particles: change the temperature, the concentration,
      the pressure or the surface area, or add a catalyst, and count the collisions and the successful ones. */
@@ -25,7 +26,7 @@
   import { plain } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: CollidePrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: { prefs: CollidePrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -66,14 +67,18 @@
   export function getLive() { return { ...live, playing }; }
 </script>
 
-<main class="layout kn-collide" hidden={off}>
+{#snippet experiment()}
+  <Seg label="Experiment" options={phoneBeta ? [['gas', 'Gases'], ['solid', 'Solid']] : [['gas', 'Gases: T, concentration, pressure', 'Gases'], ['solid', 'Solid: surface area', 'Solid']]} bind:value={prefs.mode} />
+{/snippet}
+
+<main class="layout kn-collide" hidden={off} data-app-workspace-manual={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The particle box">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.mode === 'gas' ? 'Two gases' : 'A solid in acid'}</small>
         <span>{prefs.mode === 'gas' ? 'A + B → products' : prefs.lump ? 'One lump of the solid' : 'The same solid as a powder'}</span></div>
-      <div class="stage-tools">
-        <Seg label="Experiment" options={[['gas', 'Gases: T, concentration, pressure', 'Gases'], ['solid', 'Solid: surface area', 'Solid']]} bind:value={prefs.mode} />
-      </div>
+      {#if !phoneBeta}
+        <div class="stage-tools">{@render experiment()}</div>
+      {/if}
     </div>
     <div class="spacebox">
       {#if seen}
@@ -90,14 +95,24 @@
         <div class="space"></div>
       {/if}
     </div>
-    <div class="playbar">
+    <div class="playbar" class:kn-experiment-row={phoneBeta}>
       <button class="btn primary big playbtn" type="button" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
       <button class="btn" type="button" onclick={() => seq++}>Start again</button>
+      {#if phoneBeta}
+        <div class="kn-experiment-switch">{@render experiment()}</div>
+      {/if}
       <label class="ctl scrub"><span class="ctl-l">Temperature <b>{prefs.T} K ({prefs.T - 273} °C)</b></span>
         <input class="slider" type="range" min="200" max="700" step="10" bind:value={prefs.T} /></label>
     </div>
   </section>
 
+  {#if !phoneBeta || off}
+    {@render panelControls()}
+    {@render panelLearn()}
+  {/if}
+</main>
+
+{#snippet panelControls()}
   <aside class="side">
     <section class="panel" aria-label="Conditions">
       <div class="ph"><h2>Conditions</h2></div>
@@ -136,7 +151,9 @@
       <p class="why pad2">Faster pairs meet more often, so the share of collisions that succeed is a little higher than the share of molecules beyond Ea.</p>
     </section>
   </aside>
+{/snippet}
 
+{#snippet panelLearn()}
   <section class="panel full" aria-label="Maxwell–Boltzmann distribution">
     <div class="ph"><h2>The Maxwell–Boltzmann distribution</h2></div>
     <div class="cols2">
@@ -214,4 +231,8 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+{#if phoneBeta && !off}
+  <KineticsPanels variant="kn-collide" controls={panelControls} learn={panelLearn} />
+{/if}

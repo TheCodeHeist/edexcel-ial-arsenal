@@ -23,8 +23,8 @@
   import { EN } from './consts';
   import { chem } from '../../lib/chem';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: ShapesPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: {
+    prefs: ShapesPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -120,6 +120,10 @@
   });
 </script>
 
+{#snippet modelPicker()}
+  <Seg label="Mode" options={[['preset', 'Spec molecules', 'Presets'], ['build', 'Pair builder', 'Builder']]} bind:value={prefs.mode} />
+{/snippet}
+
 <main class="layout ab-shapes" hidden={off}>
   <section class="panel stage" aria-label="3D molecule">
     <div class="stage-head">
@@ -130,9 +134,9 @@
           {#if active.beyond}<span class="beyond">beyond</span>{/if}
         </span>
       </div>
-      <div class="stage-tools">
-        <Seg label="Mode" options={[['preset', 'Spec molecules', 'Presets'], ['build', 'Pair builder', 'Builder']]} bind:value={prefs.mode} />
-      </div>
+      {#if !phoneBeta}
+        <div class="stage-tools">{@render modelPicker()}</div>
+      {/if}
     </div>
 
     {#if prefs.mode === 'preset'}
@@ -166,10 +170,13 @@
     </div>
 
     <div class="playbar">
-      <button type="button" class="chip" class:on={prefs.showLP} onclick={() => (prefs.showLP = !prefs.showLP)}>Lone pairs</button>
-      <button type="button" class="chip" class:on={prefs.showAngles} onclick={() => (prefs.showAngles = !prefs.showAngles)}>Bond angle</button>
-      <button type="button" class="chip" class:on={prefs.showDipoles} onclick={() => (prefs.showDipoles = !prefs.showDipoles)}>Dipoles (δ+ → δ−)</button>
+      <button type="button" class="chip" class:on={prefs.showLP} aria-pressed={prefs.showLP} onclick={() => (prefs.showLP = !prefs.showLP)}>Lone pairs</button>
+      <button type="button" class="chip" class:on={prefs.showAngles} aria-pressed={prefs.showAngles} onclick={() => (prefs.showAngles = !prefs.showAngles)}>Bond angle</button>
+      <button type="button" class="chip" class:on={prefs.showDipoles} aria-pressed={prefs.showDipoles} onclick={() => (prefs.showDipoles = !prefs.showDipoles)}>Dipoles (δ+ → δ−)</button>
     </div>
+    {#if phoneBeta}
+      <div class="atoms-shapes-model-row">{@render modelPicker()}</div>
+    {/if}
   </section>
 
   <aside class="side">
