@@ -12,6 +12,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import * as Drawer from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Nucleus: Geiger and Marsden's α-scattering experiment and Rutherford's explanation. Every α fired is sampled from
      Rutherford's law for the chosen foil (scatter.ts), counted in 5° bins and compared with the 1/sin⁴(θ/2)
@@ -121,9 +124,12 @@
 
   const rate = (p: number) => (p <= 0 ? 'never' : p >= 0.5 ? `${plain(p * 100, 2)}%` : `1 in ${short(1 / p, 2)}`);
   const ek = $derived(prefs.mev * MEV);
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone(active => { phoneNext = active; }));
 </script>
 
-<main class="layout particle-scatter" hidden={off}>
+<main class="layout particle-scatter" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="The α-scattering experiment">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.view === 'exp' ? 'Geiger–Marsden experiment' : 'Close-up'}</small><span>{prefs.view === 'exp' ? `α particles on ${tg.name} foil` : nuclear ? `One ${tg.name} nucleus` : 'One plum-pudding atom'}</span></div>
@@ -159,28 +165,9 @@
   </section>
 
   <aside class="side">
-    <section class="panel" aria-label="Set-up">
-      <div class="ph"><h2>Set-up</h2></div>
-      <div class="ctls">
-        <div class="ctl">
-          <span class="ctl-l">Model of the atom</span>
-          <Seg label="Model" options={[['nuclear', 'Nuclear (Rutherford)', 'Nuclear'], ['thomson', 'Plum pudding (Thomson)', 'Pudding']]} bind:value={prefs.model} />
-        </div>
-        <div class="ctl">
-          <span class="ctl-l">Foil</span>
-          <Carousel newDesignPhoneLab noun="foil options" listClass="picker flat" role="group" aria-label="Foil">
-            {#each TARGETS as x (x.id)}
-              <button type="button" class="fchip" aria-pressed={prefs.target === x.id} onclick={() => (prefs.target = x.id)}>{x.name} ({x.sym}, Z = {x.Z})</button>
-            {/each}
-          </Carousel>
-        </div>
-        <label class="ctl"><span class="ctl-l">α kinetic energy <b>{plain(prefs.mev, 2)} MeV</b></span>
-          <input class="slider" type="range" min="4" max="8" step="0.1" bind:value={prefs.mev} /></label>
-        <label class="ctl"><span class="ctl-l">Foil thickness <b>{plain(prefs.t, 2)} μm ≈ {short(prefs.t * 1e-6 / (2 * tg.R), 2)} atoms</b></span>
-          <input class="slider" type="range" min="0.2" max="2" step="0.1" bind:value={prefs.t} /></label>
-        <label class="ctl"><span class="ctl-l">Microscope at <b>θ = {prefs.det}°</b></span>
-          <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.det} /></label>
-      </div>
+    <section class="panel" aria-label={manual ? "Readings" : "Set-up"}>
+      <div class="ph"><h2>{manual ? "Readings" : "Set-up"}</h2></div>
+      {#if !manual}{@render setup()}{/if}
       <dl class="reads pad">
         <div><dt>Counted at {binAt * BIN}–{(binAt + 1) * BIN}°</dt><dd>{atObs}</dd></div>
         <div><dt>{nuclear ? 'Rutherford' : 'Thomson'} predicts</dt><dd>{prefs.det < BIN ? 'in the beam' : nuclear ? plain(atPred, 2) : '≈ 0'}</dd></div>
@@ -273,3 +260,37 @@
     </div>
   </section>
 </main>
+
+{#snippet setup()}
+      <div class="ctls">
+        <div class="ctl">
+          <span class="ctl-l">Model of the atom</span>
+          <Seg label="Model" options={[['nuclear', 'Nuclear (Rutherford)', 'Nuclear'], ['thomson', 'Plum pudding (Thomson)', 'Pudding']]} bind:value={prefs.model} />
+        </div>
+        <div class="ctl">
+          <span class="ctl-l">Foil</span>
+          <Carousel newDesignPhoneLab noun="foil options" listClass="picker flat" role="group" aria-label="Foil">
+            {#each TARGETS as x (x.id)}
+              <button type="button" class="fchip" aria-pressed={prefs.target === x.id} onclick={() => (prefs.target = x.id)}>{x.name} ({x.sym}, Z = {x.Z})</button>
+            {/each}
+          </Carousel>
+        </div>
+        <label class="ctl"><span class="ctl-l">α kinetic energy <b>{plain(prefs.mev, 2)} MeV</b></span>
+          <input class="slider" type="range" min="4" max="8" step="0.1" bind:value={prefs.mev} /></label>
+        <label class="ctl"><span class="ctl-l">Foil thickness <b>{plain(prefs.t, 2)} μm ≈ {short(prefs.t * 1e-6 / (2 * tg.R), 2)} atoms</b></span>
+          <input class="slider" type="range" min="0.2" max="2" step="0.1" bind:value={prefs.t} /></label>
+        <label class="ctl"><span class="ctl-l">Microscope at <b>θ = {prefs.det}°</b></span>
+          <input class="slider" type="range" min="0" max="180" step="1" bind:value={prefs.det} /></label>
+      </div>
+{/snippet}
+
+{#if manual}
+  <Drawer.SimControls scope="particles:nucleus" labClass="particle-scatter">
+    <aside class="side">
+      <section class="panel" aria-label="Set-up">
+        <div class="ph"><h2>Set-up</h2></div>
+        {@render setup()}
+      </section>
+    </aside>
+  </Drawer.SimControls>
+{/if}
