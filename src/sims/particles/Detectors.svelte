@@ -16,6 +16,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import * as Drawer from '../../components/ui/drawer';
+  import { cardClass } from '../../components/ui/card';
   import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Detectors: a cloud chamber (any mix of real sources), a bubble chamber (classic events, and a collision lab where
@@ -255,7 +256,7 @@
     {#if !hasSetup}
       {@render setup()}
     {:else if prefs.det === 'bubble' && prefs.bmode === 'collide'}
-      <section class="panel" aria-label="Collision readings">
+      <section class={cardClass()} aria-label="Collision readings">
         <div class="ctls coll">
           {@render collisionReadings()}
           {@render collisionHistory()}
