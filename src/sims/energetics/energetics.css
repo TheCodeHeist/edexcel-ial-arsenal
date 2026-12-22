@@ -64,6 +64,4 @@
 
 /* Keep the stage independently scrollable behind the mobile Controls launcher. */
 .en-hess[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-.en-hess-native-controls .side{margin:0;padding:0 0 8px;gap:8px}
 .en-cal[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-.en-cal-native-controls .side{margin:0;padding:0 0 8px;gap:8px}

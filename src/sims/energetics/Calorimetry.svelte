@@ -13,10 +13,8 @@
 
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Persistent } from '../../components/ui/drawer';
-  import { drawerSnapMemory } from '../../lib/drawerSnapMemory';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
-  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Calorimetry: 3D polystyrene cup & spirit burner apparatus + cooling-curve extrapolation back to t = 4 min (Topic 6). */
   import View3D from './View3D.svelte';
@@ -30,17 +28,9 @@
     prefs: CalPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
 
-  let mobileBeta = $state(false);
-  const manualWorkspace = $derived(mobileBeta && !off);
-  const heightPreference = drawerSnapMemory('energetics:calorimetry', () => 'compact');
-
-  onMount(() => {
-    initLayout(); initSurface();
-    const sync = () => { mobileBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
-    sync();
-    const stopLayout = onLayout(sync), stopSurface = onSurface(sync);
-    return () => { stopLayout(); stopSurface(); };
-  });
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -257,11 +247,7 @@
 </main>
 
 {#if manualWorkspace}
-  <Persistent title="Controls"
-    initialSnap={() => heightPreference.readSnap('controls') === 'expanded' ? 1 : 0}
-    onSnap={(index) => heightPreference.saveSnap('controls', index === 1 ? 'expanded' : 'compact')}>
-    <div class="en-cal-native-controls en-cal">{@render controls()}</div>
-  </Persistent>
+  <SimControls scope="energetics:calorimetry">{@render controls()}</SimControls>
 {/if}
 
 {#snippet controls()}
