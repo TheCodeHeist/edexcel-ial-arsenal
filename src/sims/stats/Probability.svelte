@@ -38,6 +38,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, venn2Stats, tree2Stats } from './math';
@@ -47,6 +50,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
 
   const VIEW_OPTS = [
     ['venn2', '2-Set Venn', 'Venn 2'],
@@ -180,7 +187,7 @@
   });
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Venn and tree probability diagrams">
     <div class="stage-head">
       <div class="label-chip">
@@ -430,6 +437,14 @@
     </div>
   </section>
 
+  {#if !manual}{@render controls()}{/if}
+</main>
+
+{#if manual}
+  <SimControls scope="stats:probability" labClass="st-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Probability controls">
     <div class="ph"><h2>Probability Setup</h2></div>
     <div class="ctls">
@@ -524,4 +539,4 @@
       { id: 'S1.3.4', label: 'Sum & product' },
     ]} />
   </aside>
-</main>
+{/snippet}
