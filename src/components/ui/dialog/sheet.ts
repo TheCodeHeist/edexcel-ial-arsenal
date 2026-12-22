@@ -78,8 +78,9 @@ export function snapPixels(points: readonly SnapPoint[] | undefined): number[] |
 }
 
 /** The surface of a Dialog's or Drawer's sheet: it slides, and the backdrop fades out below the lowest snap point. */
-export function dialogSurface(dlg: HTMLElement, box: HTMLElement): SheetSurface {
+export function dialogSurface(dlg: HTMLElement, box: HTMLElement, syncScrim = false): SheetSurface {
   let low = 0, closed = 0;
+  const opacity = (y: number) => y <= low ? 1 : Math.max(0, 1 - (y - low) / ((closed - low) || 1));
   return {
     root: box,
     target: box,
@@ -100,10 +101,22 @@ export function dialogSurface(dlg: HTMLElement, box: HTMLElement): SheetSurface 
     },
     place(y) {
       box.style.transform = `translateY(${y}px)`;
-      const o = y <= low ? 1 : Math.max(0, 1 - (y - low) / ((closed - low) || 1));
-      dlg.style.setProperty('--ui-scrim-o', o.toFixed(3));
+      dlg.style.setProperty('--ui-scrim-o', opacity(y).toFixed(3));
     },
     frame: (y) => ({ transform: `translateY(${y}px)` }),
+    ...(syncScrim ? {
+      animateCompanion: (from: number, to: number, options: KeyframeAnimationOptions) => {
+        const frames: Keyframe[] = [{ '--ui-scrim-o': String(opacity(from)), offset: 0 }];
+        const crossing = (low - from) / (to - from);
+        if (crossing > 0 && crossing < 1) frames.push({ '--ui-scrim-o': '1', offset: crossing });
+        frames.push({ '--ui-scrim-o': String(opacity(to)), offset: 1 });
+        return dlg.animate(frames, options);
+      },
+      readY: () => {
+        const transform = getComputedStyle(box).transform;
+        return transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42;
+      },
+    } : {}),
     held(on) {
       for (const n of [box, dlg]) { if (on) n.dataset.dragging = ''; else delete n.dataset.dragging; }
     },

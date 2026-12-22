@@ -16,7 +16,7 @@
 
   let {
     label, size = 'md', align = 'top', kind = 'dialog', snapPoints, snap = $bindable(0), dismissible = true,
-    closeThreshold = 0.3, onEscape, class: cls = '', children, ...rest
+    closeThreshold = 0.3, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
   }: Omit<HTMLDialogAttributes, 'class' | 'children' | 'open'> & {
     /** what a screen reader announces, when the dialog has no <Dialog.Title> */
     label?: string;
@@ -37,6 +37,10 @@
     closeThreshold?: number;
     /** return true if Escape was used for something inside (clearing a search), so the dialog stays open */
     onEscape?: () => boolean | void;
+    /** Called once after the native top layer is released and opener focus restored. */
+    onClosed?: () => void;
+    /** Keep the scrim in step with this sheet's movement instead of its independent CSS fade. */
+    syncSheetScrim?: boolean;
     class?: string;
     children: Snippet;
   } = $props();
@@ -72,6 +76,7 @@
     if (el?.open) el.close();
     if (back?.isConnected) back.focus({ preventScroll: true });
     back = null;
+    onClosed?.();
   }
 
   function fadeOut(b: HTMLElement): Promise<void> {
@@ -90,11 +95,12 @@
       shown = true;
       const sheet = sheetForm(kind);
       if (sheet) b.style.transform = 'translateY(110%)';
-      dlg.style.removeProperty('--ui-scrim-o');
+      if (sheet && syncSheetScrim) dlg.style.setProperty('--ui-scrim-o', '0');
+      else dlg.style.removeProperty('--ui-scrim-o');
       dlg.showModal();
       unlock = lockScroll();
       if (sheet) {
-        engine = new SheetMotion(dialogSurface(dlg, b), config);
+        engine = new SheetMotion(dialogSurface(dlg, b, syncSheetScrim), config);
         engine.expandWhileTyping((n) => b.contains(n));
       }
       void tick().then(() => { focusFirst(b, sheet); engine?.enter(); });
@@ -137,7 +143,7 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-<dialog bind:this={el} class="ui-dialog" data-kind={kind} data-size={size} data-align={align} {...rest}
+<dialog bind:this={el} class="ui-dialog" data-kind={kind} data-size={size} data-align={align} data-sync-sheet-scrim={syncSheetScrim ? '' : undefined} {...rest}
   aria-label={label}
   aria-labelledby={label || !ctx.hasTitle ? undefined : ctx.titleId}
   aria-describedby={ctx.hasDescription ? ctx.descriptionId : undefined}
