@@ -39,6 +39,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, G, solveBeam, solveLadder } from './physics';
@@ -48,6 +51,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   const beam = $derived.by(() =>
     solveBeam({
@@ -114,7 +121,7 @@
   });
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Moments and rigid body equilibrium">
     <div class="stage-head">
       <div class="label-chip">
@@ -249,6 +256,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope={`mechanics:moments:${prefs.view}`} labClass="mc-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Moments controls">
     <div class="ph"><h2>Setup</h2></div>
     <div class="ctls">
@@ -305,4 +320,4 @@
       { id: 'M2.5.2', label: 'Ladder equilibrium' },
     ]} />
   </aside>
-</main>
+{/snippet}

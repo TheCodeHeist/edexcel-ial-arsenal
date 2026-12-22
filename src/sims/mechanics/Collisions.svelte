@@ -35,6 +35,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, solveCollision1D, solveImpulse2D } from './physics';
@@ -44,6 +47,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   const c1 = $derived.by(() => solveCollision1D(prefs));
   const c2 = $derived.by(() => solveImpulse2D(prefs.mass2d, prefs.ux, prefs.uy, prefs.vx, prefs.vy));
@@ -172,7 +179,7 @@
   const v2sy = (y: number) => 165 - (y / max2d) * 125;
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Collisions and impulse">
     <div class="stage-head">
       <div class="label-chip">
@@ -273,6 +280,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope={`mechanics:collisions:${prefs.mode}`} labClass="mc-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Collision parameters">
     <div class="ph"><h2>Parameters</h2></div>
     <div class="ctls">
@@ -317,4 +332,4 @@
       { id: 'M2.4.3', label: 'Successive impacts' },
     ]} />
   </aside>
-</main>
+{/snippet}
