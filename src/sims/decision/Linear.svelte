@@ -7,10 +7,26 @@
 <script lang="ts">
   /* D1.5 linear programming: draw the constraints, find R, then the ruler method (slide the objective line) and the
      vertex method (test every vertex), and integer solutions when only whole numbers make sense. */
+  import { onMount } from 'svelte';
+  import { Persistent } from '../../components/ui/drawer';
+  import { drawerSnapMemory } from '../../lib/drawerSnapMemory';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import Seg from '../../components/ui/Seg.svelte';
   import { vertices, optimum, integerOptimum, range, regionPolygon, objective, feasible, fmt, conText, type Con, type Pt } from './lp';
 
   let { prefs, hidden = false, stats = $bindable([]) }: { prefs: LpPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+
+  let mobileBeta = $state(false);
+  const manualWorkspace = $derived(mobileBeta && !hidden);
+  const heightPreference = drawerSnapMemory('decision:linear', () => 'compact');
+  onMount(() => {
+    initLayout(); initSurface();
+    const sync = () => { mobileBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    sync();
+    const stopLayout = onLayout(sync), stopSurface = onSurface(sync);
+    return () => { stopLayout(); stopSurface(); };
+  });
 
   const lp = $derived(prefs.lp);
   const rg = $derived(range(lp));
@@ -54,7 +70,7 @@
   const presetIx = $derived(LPS.findIndex((x) => x.name === lp.name));
 </script>
 
-<main class="layout dec-two" {hidden}>
+<main class="layout dec-two" {hidden} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage">
     <div class="stage-head">
       <Seg label="Shading" options={[['unwanted', 'Shade unwanted'], ['feasible', 'Shade R']]} bind:value={prefs.shade} />
@@ -103,6 +119,18 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <Persistent title="Controls"
+    initialSnap={() => heightPreference.readSnap('controls') === 'expanded' ? 1 : 0}
+    onSnap={(index) => heightPreference.saveSnap('controls', index === 1 ? 'expanded' : 'compact')}>
+    <div class="dec-two decision-linear-controls">{@render controls()}</div>
+  </Persistent>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side">
     <div class="ph"><h2>Problem</h2></div>
     <div class="ctls">
@@ -116,16 +144,16 @@
     <div class="ctls form">
       <div class="lprow">
         <select class="inp xs" bind:value={lp.obj.sense} onchange={() => (lp.name = 'Edited')}><option value="max">Maximise</option><option value="min">Minimise</option></select>
-        <input class="inp xs" type="number" bind:value={lp.obj.p} onchange={() => (lp.name = 'Edited')} />x +
-        <input class="inp xs" type="number" bind:value={lp.obj.q} onchange={() => (lp.name = 'Edited')} />y
+        <input class="inp xs" type="number" bind:value={lp.obj.p} aria-label={manualWorkspace ? "Objective x coefficient" : undefined} onchange={() => (lp.name = 'Edited')} />x +
+        <input class="inp xs" type="number" bind:value={lp.obj.q} aria-label={manualWorkspace ? "Objective y coefficient" : undefined} onchange={() => (lp.name = 'Edited')} />y
       </div>
       <small class="muted">subject to</small>
       {#each lp.cons as k, j (j)}
         <div class="lprow">
-          <input class="inp xs" type="number" bind:value={k.a} onchange={() => (lp.name = 'Edited')} />x +
-          <input class="inp xs" type="number" bind:value={k.b} onchange={() => (lp.name = 'Edited')} />y
+          <input class="inp xs" type="number" bind:value={k.a} aria-label={manualWorkspace ? `Constraint ${j + 1} x coefficient` : undefined} onchange={() => (lp.name = 'Edited')} />x +
+          <input class="inp xs" type="number" bind:value={k.b} aria-label={manualWorkspace ? `Constraint ${j + 1} y coefficient` : undefined} onchange={() => (lp.name = 'Edited')} />y
           <select class="inp xs" bind:value={k.op} onchange={() => (lp.name = 'Edited')}><option value="<=">≤</option><option value=">=">≥</option></select>
-          <input class="inp xs" type="number" bind:value={k.c} onchange={() => (lp.name = 'Edited')} />
+          <input class="inp xs" type="number" bind:value={k.c} aria-label={manualWorkspace ? `Constraint ${j + 1} right-hand side` : undefined} onchange={() => (lp.name = 'Edited')} />
           <button class="btn sm" type="button" aria-label="Remove constraint" onclick={() => { lp.cons.splice(j, 1); lp.name = 'Edited'; }} disabled={lp.cons.length <= 1}>✕</button>
         </div>
       {/each}
@@ -148,4 +176,4 @@
       </p>
     {/if}
   </aside>
-</main>
+{/snippet}
