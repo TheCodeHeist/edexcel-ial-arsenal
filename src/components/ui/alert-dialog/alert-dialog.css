@@ -1,17 +1,31 @@
-/* Alert Dialog (src/components/ui/alert-dialog; design-system/ui/alert-dialog.md). Only what differs from a Dialog:
-   the explanation is body text, not a muted caption, and the two buttons sit together on the right (side by side
-   and full width in a phone's sheet, where a thumb reaches them). */
+/* Alert Dialog (src/components/ui/alert-dialog; design-system/ui/alert-dialog.md). A Dialog with a fixed shape,
+   centred like a question you have to answer: an icon chip in the dialog's tone, the question as a serif title, a
+   sentence or two of why, and the two answers side by side at equal width (the go-ahead on the right). No header
+   rule and no ✕. Narrower than other dialogs, so the eye goes straight from the question to the buttons. */
 
-.ui-alert-body{padding-top:14px}
-.ui-alert .ui-alert-desc{margin:0;color:var(--ink);font-size:14.5px;line-height:1.5}
-.ui-alert-footer{justify-content:flex-end;border-top:0;padding-top:4px;padding-bottom:16px}
+:root:not([data-surface="phone"]) .ui-alert{--ui-dialog-w:440px}
+
+.ui-alert .ui-alert-head{flex-direction:column;justify-content:center;gap:14px;padding:26px 24px 0;border-bottom:0;text-align:center}
+.ui-alert-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-md);
+  background:var(--accent-soft);color:var(--accent)}
+@supports (corner-shape: squircle){ .ui-alert-icon{corner-shape:squircle} }
+.ui-alert-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ui-dialog[data-tone="danger"] .ui-alert-icon{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.ui-alert .ui-alert-heading .ui-dialog-title{font-size:calc(21px * var(--ts,1));line-height:1.2;text-wrap:balance}
+
+.ui-alert .ui-alert-body{padding:8px 26px 4px;text-align:center}
+.ui-alert .ui-alert-desc{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;text-wrap:pretty}
+
+.ui-alert .ui-alert-footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:22px 20px 20px;border-top:0}
+.ui-alert-footer .btn{justify-content:center;width:100%;min-width:0;white-space:normal;text-align:center}
 /* strong enough to beat each design's own primary button (the redesign's .flat .btn.primary) */
 .ui-alert-footer .btn.primary.ui-alert-go[data-tone="danger"]{background:var(--bad);border-color:transparent;color:var(--bg);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px -6px color-mix(in srgb,var(--bad) 70%,transparent)}
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--bg) 25%,transparent),0 6px 16px -6px color-mix(in srgb,var(--bad) 70%,transparent)}
 .ui-alert-footer .btn.primary.ui-alert-go[data-tone="danger"]:hover{background:color-mix(in srgb,var(--bad) 88%,var(--ink))}
 .ui-alert-footer .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* In a phone's sheet the text and buttons stay together at the top, so both are in view while it rests half-way
-   (a footer pinned to the bottom of the sheet would be below the screen until it was dragged up). */
+
+/* In a phone's sheet the question and buttons stay together at the top, so all of it is in view while the sheet
+   rests half-way (a footer pinned to the bottom of the sheet would be below the screen until dragged up). */
 :root[data-surface="phone"] .ui-alert[data-snaps] .ui-dialog-body.ui-alert-body{flex:none}
-:root[data-surface="phone"] .ui-alert-footer{display:grid;grid-template-columns:1fr 1fr}
-:root[data-surface="phone"] .ui-alert-footer .btn{justify-content:center}
+:root[data-surface="phone"] .ui-alert .ui-alert-head{padding-top:14px}
+:root[data-surface="phone"] .ui-alert .ui-alert-footer{padding:20px 16px 16px}
