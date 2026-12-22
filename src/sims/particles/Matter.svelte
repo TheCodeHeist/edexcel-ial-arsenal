@@ -15,6 +15,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import * as Drawer from '../../components/ui/drawer';
+  import { cardClass } from '../../components/ui/card';
   import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Annihilation and pair production (spec: ΔE = c²Δm for the creation and annihilation of matter and antimatter;
@@ -254,7 +255,7 @@
 {#if manual}
   <Drawer.SimControls scope="particles:matter" labClass="matter">
     <aside class="side">
-      <section class="panel" aria-label="Settings">
+      <section class={cardClass()} aria-label="Settings">
         <div class="ph"><h2>Settings</h2></div>
         {@render setup()}
       </section>

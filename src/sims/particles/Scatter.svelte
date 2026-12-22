@@ -14,6 +14,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import * as Drawer from '../../components/ui/drawer';
+  import { cardClass } from '../../components/ui/card';
   import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Nucleus: Geiger and Marsden's α-scattering experiment and Rutherford's explanation. Every α fired is sampled from
@@ -287,7 +288,7 @@
 {#if manual}
   <Drawer.SimControls scope="particles:nucleus" labClass="particle-scatter">
     <aside class="side">
-      <section class="panel" aria-label="Set-up">
+      <section class={cardClass()} aria-label="Set-up">
         <div class="ph"><h2>Set-up</h2></div>
         {@render setup()}
       </section>
