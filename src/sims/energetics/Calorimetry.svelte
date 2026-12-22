@@ -12,6 +12,11 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { Persistent } from '../../components/ui/drawer';
+  import { drawerSnapMemory } from '../../lib/drawerSnapMemory';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { Carousel } from '../../components/ui/carousel';
   /* Calorimetry: 3D polystyrene cup & spirit burner apparatus + cooling-curve extrapolation back to t = 4 min (Topic 6). */
   import View3D from './View3D.svelte';
@@ -24,6 +29,18 @@
   let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: {
     prefs: CalPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let mobileBeta = $state(false);
+  const manualWorkspace = $derived(mobileBeta && !off);
+  const heightPreference = drawerSnapMemory('energetics:calorimetry', () => 'compact');
+
+  onMount(() => {
+    initLayout(); initSurface();
+    const sync = () => { mobileBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    sync();
+    const stopLayout = onLayout(sync), stopSurface = onSurface(sync);
+    return () => { stopLayout(); stopSurface(); };
+  });
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -146,7 +163,7 @@
   <button type="button" class="btn" class:primary={phoneBeta} onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
 {/snippet}
 
-<main class="layout en-cal" hidden={off}>
+<main class="layout en-cal" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="3D calorimeter and temperature data">
     <div class="stage-head">
       <div class="label-chip">
@@ -236,6 +253,18 @@
     {/if}
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <Persistent title="Controls"
+    initialSnap={() => heightPreference.readSnap('controls') === 'expanded' ? 1 : 0}
+    onSnap={(index) => heightPreference.saveSnap('controls', index === 1 ? 'expanded' : 'compact')}>
+    <div class="en-cal-native-controls en-cal">{@render controls()}</div>
+  </Persistent>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Experiment controls">
       <div class="ph"><h2>Variables</h2></div>
@@ -286,4 +315,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
