@@ -692,7 +692,7 @@
             <p class="eg">Try:
               {#each EXAMPLES as ex}<button type="button" class="chip" onclick={() => (advanced = ex)}>{ex}</button>{/each}
             </p>
-            <table>
+            <table class="ui-table compact">
               <thead><tr><th>Field</th><th>What it is</th><th>Example</th></tr></thead>
               <tbody>
                 {#each FIELDS.filter((f) => f.name !== 'random') as f (f.name)}
@@ -838,7 +838,7 @@
         <p class="eg">Try:
           {#each EXAMPLES as ex}<button type="button" class="chip" onclick={() => (advanced = ex)}>{ex}</button>{/each}
         </p>
-        <table>
+        <table class="ui-table compact">
           <thead><tr><th>Field</th><th>What it is</th><th>Example</th></tr></thead>
           <tbody>
             {#each FIELDS.filter((f) => f.name !== 'random') as f (f.name)}
@@ -1121,10 +1121,6 @@
   .ref code, .asq code { font: 500 12.5px/1.4 var(--f-mono); background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 1px 4px; border-radius: 4px; }
   .ref .eg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .ref .eg .chip { font: 500 12px/1.3 var(--f-mono); cursor: pointer; border: 1px solid var(--rim); }
-  .ref table { width: 100%; border-collapse: collapse; }
-  .ref th { text-align: left; font: 600 11px/1.3 var(--f-mono); color: var(--muted); padding: 4px 6px; }
-  .ref td { padding: 4px 6px; border-top: 1px solid var(--line); vertical-align: top; }
-  .ref td small { color: var(--muted); }
   .ref .sortable { color: var(--accent); }
   .sortrow select { min-width: 12em; }
   .go { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }

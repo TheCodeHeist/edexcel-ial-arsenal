@@ -135,7 +135,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `input`, `textarea`, `input-group` | planned (`SearchInput.svelte` today) | the contribution form's fields, Kernel's box, search boxes |
 | `badge` | planned | `mc-pill`, `st-pill`, `label-chip` and other status pills |
 | `card` | planned | `.card` plus 11 renamed copies (`res-card`, `mc-card`, `st-card`, `lt-card` …) |
-| `table`, `data-table` | planned | 55 tables in 33 files, including the lab result tables (`.rtab`) repeated across lab CSS files |
+| `table`, `data-table` | built (`ui/table/`: `.ui-table` and `SortHead`); adopted by both Insights pages and the question bank's query reference | the lab result tables (`.rtab`) repeated across lab CSS files move over when the labs are open for changes again |
 
 ### Tier 3: smaller but still copied
 

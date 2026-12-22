@@ -7,6 +7,7 @@
   import { onMount } from 'svelte';
   import Seg from '../ui/Seg.svelte';
   import SubTabs from '../ui/SubTabs.svelte';
+  import { SortHead } from '../ui/table';
   import { topicStats, seriesOf, seriesLabel, type TopicStats, type UnitInsights, type InsightCluster } from '../../lib/papers/insights';
   import type { PartKind } from '../../lib/papers/types';
 
@@ -71,6 +72,7 @@
   type Sort = 'spec' | 'share' | 'marks' | 'since';
   let filter = $state<Filter>('all');
   let sort = $state<Sort>('spec');
+  let flip = $state(false);   // the chosen column the other way round
   const FILTERS = [['all', 'All points'], ['staple', 'Staples', 'Staples'], ['due', 'Not seen lately', 'Lately'], ['never', 'Never set', 'Never']] as const;
   const shownStats = $derived.by(() => {
     let xs = stats.filter((s) => filter === 'all' ? s.seen > 0 || s.topic.group >= 0
@@ -78,7 +80,7 @@
     if (sort === 'share') xs = [...xs].sort((a, b) => b.share - a.share || b.perPaper - a.perPaper);
     else if (sort === 'marks') xs = [...xs].sort((a, b) => b.perPaper - a.perPaper);
     else if (sort === 'since') xs = [...xs].sort((a, b) => (b.seen ? b.since : -1) - (a.seen ? a.since : -1) || b.share - a.share);
-    return xs;
+    return flip ? [...xs].reverse() : xs;
   });
   const counts = $derived({ staple: stats.filter((s) => s.staple).length, due: stats.filter((s) => s.due).length,
     never: stats.filter((s) => s.seen === 0).length });
@@ -182,14 +184,14 @@
         {:else}How often each spec point has been set. A series counts once, whichever of its papers had it.{/if}
       </p>
       <div class="ins-scroll">
-        <table class="ins-table">
+        <table class="ui-table ins-table">
           <thead>
             <tr>
-              <th scope="col"><button type="button" aria-pressed={sort === 'spec'} onclick={() => (sort = 'spec')}>Spec point</button></th>
-              <th scope="col"><button type="button" aria-pressed={sort === 'share'} onclick={() => (sort = 'share')}>Series set in</button></th>
-              <th scope="col" class="num"><button type="button" aria-pressed={sort === 'marks'} onclick={() => (sort = 'marks')}>Marks / paper</button></th>
+              <SortHead key="spec" order="ascending" bind:sort bind:flip>Spec point</SortHead>
+              <SortHead key="share" bind:sort bind:flip>Series set in</SortHead>
+              <SortHead key="marks" class="num" bind:sort bind:flip>Marks / paper</SortHead>
               <th scope="col">Last set</th>
-              <th scope="col"><button type="button" aria-pressed={sort === 'since'} onclick={() => (sort = 'since')}>Since then</button></th>
+              <SortHead key="since" bind:sort bind:flip>Since then</SortHead>
             </tr>
           </thead>
           <tbody>
@@ -208,7 +210,7 @@
                 <td>{sinceText(s)}{#if s.seen >= 2}<small> · usually every {fmt(s.every)}</small>{/if}</td>
               </tr>
             {:else}
-              <tr><td colspan="5" class="none">Nothing here for {data.unit}.</td></tr>
+              <tr><td colspan="5" class="ui-table-empty">Nothing here for {data.unit}.</td></tr>
             {/each}
           </tbody>
         </table>
@@ -308,7 +310,7 @@
     {:else}
       {#snippet table(caption: string, rows: Row[])}
         <div class="ins-scroll">
-          <table class="ins-table mk">
+          <table class="ui-table ins-table mk">
             <caption>{caption}</caption>
             <thead><tr><th scope="col"></th><th scope="col">Share of the paper</th><th scope="col" class="num">Marks / paper</th><th scope="col" class="num">Range</th><th scope="col">Paper by paper</th></tr></thead>
             <tbody>
@@ -365,20 +367,11 @@
   .ins-h span{font:600 12px/1 var(--f-mono);color:var(--muted);margin-left:6px}
 
   .ins-scroll{overflow-x:auto;max-width:100%;border-radius:var(--r-lg)}
-  .ins-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
-  .ins-table caption{text-align:left;font-weight:700;padding:12px 12px 6px;font-size:14.5px}
-  .ins-table th,.ins-table td{padding:7px 10px;text-align:left;vertical-align:middle;border-top:1px solid var(--line)}
-  .ins-table thead th{font:600 11px/1.2 var(--f-mono);letter-spacing:.05em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
-  .ins-table thead button{all:unset;cursor:pointer;color:inherit}
-  .ins-table thead button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-  .ins-table thead button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .ins-table tbody th{font-weight:600;min-width:220px}
+  .ins-table{background:var(--panel)}
+  .ins-table tbody th{min-width:220px}
   .ins-table tbody th a{color:inherit;text-decoration:none}
   .ins-table tbody th a:hover{color:var(--accent)}
   .ins-table td{white-space:nowrap}
-  .ins-table td small{color:var(--muted)}
-  .ins-table .num{text-align:right;font-variant-numeric:tabular-nums}
-  .ins-table .none{text-align:center;color:var(--muted);padding:18px}
   .pid{font:600 11px/1 var(--f-mono);color:var(--muted);margin-right:7px}
   .flag{display:inline-block;margin-left:8px;font:600 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:6px;white-space:nowrap;vertical-align:1px}
   .flag.staple{color:var(--ink);background:color-mix(in srgb,var(--h) 18%,transparent)}
