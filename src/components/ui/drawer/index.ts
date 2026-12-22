@@ -7,3 +7,5 @@ export { default as Content } from './Content.svelte';
    engine, driving a surface of its own. */
 export { default as Notch } from '../dialog/Notch.svelte';
 export { SheetMotion, type SheetSurface, type SheetConfig, type SnapPoint } from '../dialog/sheet';
+
+export { default as Persistent } from './Persistent.svelte';

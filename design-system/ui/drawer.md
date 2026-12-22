@@ -132,3 +132,32 @@ Everything a Dialog's `Content` takes (except `align`, and `kind`, which is alwa
 | `snap` | `0` | Which snap point it is at (bindable). |
 | `closeThreshold` | `0.3` | How far down from the lowest point a drag has to go to close it. |
 | `dismissible` | `true` | `false`: it can't be swiped, tapped or Escaped away, only closed by its own buttons. |
+
+### Persistent launcher (nonmodal)
+
+Use `Drawer.Persistent` when the launcher must stay in place and the student should still be able to operate the
+stage while the panel is open. The launcher and panel are one rounded surface, powered by the same `SheetMotion`
+and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root` and `Content` for modal focus handling.
+
+```svelte
+<Drawer.Persistent title="Controls" bind:open bind:snap
+  initialSnap={() => readHeight()} onSnap={(value) => saveHeight(value)}>
+  <!-- controls -->
+</Drawer.Persistent>
+```
+
+- This first API owns one pane and one launcher. Keep multi-pane inventory labs on their existing implementation until
+  a separate switcher and drag-suspension contract can preserve their behavior.
+- Mount it only on surfaces that opt into this pattern. Keep the existing layout and dialog paths elsewhere.
+- `title` labels the region and is the default launcher label; the default open label is Done.
+  `launcher(open)` can supply custom label content; do not put a button inside it.
+- `snapPoints` uses the shared layout-viewport units, lowest first. Use `initialSnap` and `onSnap` for saved
+  heights; `onSnap` fires for user changes, not temporary expansion while typing.
+- The surrounding stage remains in the normal tab and pointer order. Escape from within the panel and drag-down
+  dismiss it (unless `dismissible={false}`, which leaves the launcher’s Done action available); clicking the stage is not intercepted. Use the modal Drawer if an outside tap must close instead.
+- Reserve room below important stage content for the launcher in the calling workspace, not in the primitive.
+
+Local smoke test: start the dev server, install Playwright and Chromium in a throwaway workspace, then set
+`ARSENAL_URL` to the local server origin and `PLAYWRIGHT_MODULE` to the installed Playwright package before running
+`node scripts/test-persistent-drawer.mjs`. If using a system Chromium, set `CHROMIUM_EXECUTABLE` as well.
+The viewport-shrink check is an emulation, not a replacement for typing on an actual iPhone.

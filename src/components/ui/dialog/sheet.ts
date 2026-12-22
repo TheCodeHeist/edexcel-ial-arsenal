@@ -26,7 +26,7 @@ export interface SheetConfig {
   snapPoints?: readonly SnapPoint[];
   /** which snap point it rests at, as an index into snapPoints */
   snap: number;
-  onSnap: (index: number) => void;
+  onSnap: (index: number, reason: 'user' | 'keyboard') => void;
   /** false: it can't be swiped or tapped away, only closed by its own buttons */
   dismissible: boolean;
   /** how far down from the lowest snap point (0 to 1) a drag has to go to close it */
@@ -37,6 +37,8 @@ export interface SheetConfig {
 export interface SheetSurface {
   /** drags start on [data-drag-handle] inside this element */
   root: HTMLElement;
+  /** Optional for surfaces that remain mounted in their closed pose. */
+  presented?(): boolean;
   /** the resting positions (y for each snap point, lowest first) and the y at which it is out of sight */
   measure(snapPx: number[] | null): { offsets: number[]; closed: number };
   /** puts the sheet at y now */
@@ -130,7 +132,7 @@ export class SheetMotion {
     on(window, 'pointermove', (e: PointerEvent) => this.move(e));
     on(window, 'pointerup', (e: PointerEvent) => this.up(e));
     on(window, 'pointercancel', (e: PointerEvent) => this.up(e));
-    on(window, 'resize', () => { if (!this.drag) { this.measure(); this.set(this.offsets[this.index()] ?? 0); } });
+    on(window, 'resize', () => { if (!this.drag) { this.measure(); this.set(this.s.presented?.() === false ? this.closedAt : (this.offsets[this.index()] ?? 0)); } });
     // a tap that ended a drag on the notch must not also count as a tap on it
     on(s.root, 'click', (e: MouseEvent) => { if (this.dragged) { e.stopPropagation(); e.preventDefault(); this.dragged = false; } }, { capture: true });
   }
@@ -164,8 +166,11 @@ export class SheetMotion {
   enter() {
     this.measure();
     this.set(this.closedAt);
-    requestAnimationFrame(() => { void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE); });
+    requestAnimationFrame(() => { if (!this.gone && this.s.presented?.() !== false) void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE); });
   }
+
+  /** Measure and place a persistent surface closed without starting an animation. */
+  park() { this.measure(); this.set(this.closedAt); }
 
   /** Sends the sheet out of sight; the promise ends when it's gone. */
   exit(): Promise<void> {
@@ -177,7 +182,7 @@ export class SheetMotion {
     if (this.gone) return;
     if (!this.auto) this.typing = null;   // the student chose a height: keep it after typing too
     const n = this.offsets.length, to = Math.min(Math.max(i, 0), n - 1);
-    if (to !== this.index()) { this.cfg().onSnap(to); buzz(); }
+    if (to !== this.index()) { this.cfg().onSnap(to, this.auto ? 'keyboard' : 'user'); if (!this.auto) buzz(); }
     void this.animateTo(this.offsets[to], 320, SETTLE_EASE);
   }
 
