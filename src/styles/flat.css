@@ -278,13 +278,6 @@
   box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
 .flat .seg>.ind{box-shadow:none}
 .flat .tabs>a>.ind,.flat .tabs>.ind{box-shadow:none}
-.flat .btn{background:var(--card);border-color:var(--hair);box-shadow:none;transition:border-color .2s,background-color .2s,transform .2s var(--spring)}
-.flat .btn:hover:not(:disabled){border-color:var(--hair-2);background:var(--card-hover)}
-.flat .btn.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
-.flat .btn.primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink));border-color:transparent}
-.flat .btn:active{transform:scale(.97)}
-.flat .btn.primary svg{transition:transform .25s var(--spring)}
-.flat .btn.primary:hover svg{transform:translateX(3px)}
 .flat .chip{background:transparent;border:1px solid var(--hair);font-size:11px;padding:4px 7px;color:var(--muted)}
 .flat .search{height:40px;border-color:var(--hair);transition:border-color .2s,box-shadow .2s}
 .flat .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}

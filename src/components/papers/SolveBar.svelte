@@ -3,6 +3,7 @@
      question (place="bottom"): progress, "Mark whole paper" (MCQs against their keys, everything else with Kernel,
      one request per question), the score, clearing the paper's answers, and saving or loading a copy of them (to
      carry to another device: answers live only in this browser). */
+  import { Button } from '../ui/button';
   import { onMount } from 'svelte';
   import { toast } from '../ui/toast';
   import { ask } from '../ui/alert-dialog';
@@ -99,11 +100,11 @@
 
 {#if place === 'top'}
   <div class="sb-top">
-    <button type="button" class="btn sb-toggle" class:primary={solve.on} aria-pressed={solve.on} onclick={() => setSolveOn(!solve.on)}
+    <Button class="sb-toggle" variant={solve.on ? 'primary' : 'default'} aria-pressed={solve.on} onclick={() => setSolveOn(!solve.on)}
       title={solve.on ? 'Hide the answer areas' : 'Answer the questions here: type, or write with a pen or finger, then get it marked'}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3" /></svg>
       {solve.on ? 'Solving' : 'Solve'}
-    </button>
+    </Button>
     {#if solve.on && t.parts}
       <span class="sb-stat">{t.answered}/{t.parts} answered{#if t.max} · <b>{t.got}/{t.max}</b>{/if}</span>
     {/if}
@@ -116,11 +117,11 @@
         <span class="sb-sub">{t.max ? `${pct(t.got, t.max)}% of the marks checked so far` : 'Nothing marked yet'} · {t.answered} of {t.parts} parts answered</span>
       </div>
       <div class="sb-acts">
-        <button type="button" class="btn primary big" disabled={!todo.length && !solve.marking} onclick={markAll}>
+        <Button variant="primary" size="lg" disabled={!todo.length && !solve.marking} onclick={markAll}>
           {#if solve.marking}<Spinner />Marking {solve.marking.done}/{solve.marking.total} · Stop
           {:else}Mark whole paper{/if}
-        </button>
-        <button type="button" class="btn" onclick={clear}>Clear my answers</button>
+        </Button>
+        <Button onclick={clear}>Clear my answers</Button>
       </div>
     </div>
     <div class="sb-copy">
@@ -159,7 +160,7 @@
 
 <style>
   .sb-top { display: flex; align-items: center; gap: 8px; }
-  .sb-toggle svg { width: 16px; height: 16px; }
+  :global(.btn.sb-toggle) svg { width: 16px; height: 16px; }
   .sb-stat { font: 600 12px/1 var(--f-mono); color: var(--muted); }
   .sb-stat b { color: var(--ink); }
   .sb { margin-top: 16px; padding: 14px clamp(12px, 2.4vw, 22px); border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 8px; }
@@ -177,8 +178,8 @@
   .sb-why { flex-basis: 100%; font-size: 12px; }
   .sb-tip { margin: 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; background: color-mix(in srgb, var(--amph) 12%, transparent); }
   :global(:root[data-surface="phone"]) .sb-top { flex: 1 1 100%; }
-  :global(:root[data-surface="phone"]) .sb-top .sb-toggle { flex: 1; }
+  :global(:root[data-surface="phone"]) .sb-top :global(.btn.sb-toggle) { flex: 1; }
   :global(:root[data-surface="phone"]) .sb-acts { margin-left: 0; width: 100%; }
-  :global(:root[data-surface="phone"]) .sb-acts .btn { flex: 1; justify-content: center; }
+  :global(:root[data-surface="phone"]) .sb-acts :global(.btn) { flex: 1; justify-content: center; }
   @media print { .sb, .sb-top { display: none !important; } }
 </style>

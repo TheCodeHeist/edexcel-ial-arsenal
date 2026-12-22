@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from './button';
   /* Cross-lab Revision Progress & JSON Backup/Restore modal (opened via Settings or Ctrl+K). */
   import { onMount } from 'svelte';
   import { SUBJECTS } from '../../data/subjects';
@@ -109,8 +110,8 @@
 
       <Dialog.Footer>
         <div class="pr-io">
-          <button type="button" class="btn" onclick={downloadBackup}>Export JSON</button>
-          <button type="button" class="btn" onclick={() => fileInput?.click()}>Import JSON</button>
+          <Button onclick={downloadBackup}>Export JSON</Button>
+          <Button onclick={() => fileInput?.click()}>Import JSON</Button>
           <input bind:this={fileInput} type="file" accept="application/json,.json" hidden onchange={onFile} />
         </div>
         <button type="button" class="pp-reset" class:danger={confirmClear} onclick={doClear}>

@@ -64,6 +64,7 @@
      Resources tagged across several spec points in a topic (such as a full topic revision guide covering 1.1–1.12)
      are grouped and shown once instead of repeating the same card twelve times, while keeping one-click links to
      practise every covered spec point. */
+  import { Button } from '../ui/button';
   import { onMount, tick } from 'svelte';
   import SearchInput from '../ui/SearchInput.svelte';
   import ResourceCard from './ResourceCard.svelte';
@@ -517,10 +518,10 @@
       {/each}
     </div>
   {/if}
-  <a class="btn primary res-suggest-btn" href={suggestUrl} target="_blank" rel="noopener" title="Know a clear video, lecture or set of notes? Suggest it">
+  <Button variant="primary" class="res-suggest-btn" href={suggestUrl} target="_blank" rel="noopener" title="Know a clear video, lecture or set of notes? Suggest it">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
     Share a video or notes
-  </a>
+  </Button>
 </div>
 
 <div class="car-track unit-track" {@attach arrows}>
@@ -621,13 +622,13 @@
           Suggest a whole-unit guide, or pick any spec point below.
         </p>
         <div class="res-empty-acts">
-          <a class="btn primary" href={picked.suggestUrl} target="_blank" rel="noopener">
+          <Button variant="primary" href={picked.suggestUrl} target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
             Suggest a {picked.code} guide
-          </a>
-          <a class="btn" href={`/next/${subject}/topics/#${picked.code}`}>
+          </Button>
+          <Button href={`/next/${subject}/topics/#${picked.code}`}>
             Practise {picked.code} by topic <span aria-hidden="true">→</span>
-          </a>
+          </Button>
         </div>
       </div>
 
@@ -651,7 +652,7 @@
         <h3>No {typeCounts.find((t) => t.type === kindFilter)?.label.toLowerCase() ?? 'matching'} resources in {picked.code}</h3>
         <p>{picked.code} has resources of other types.</p>
         <div class="res-empty-acts">
-          <button type="button" class="btn" onclick={() => (kindFilter = 'all')}>Show all types</button>
+          <Button onclick={() => (kindFilter = 'all')}>Show all types</Button>
         </div>
       </div>
     {:else}

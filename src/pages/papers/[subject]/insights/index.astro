@@ -1,5 +1,6 @@
 ---
 /* Insights (issue #3): patterns in a unit's past papers, worked out when a unit is picked. See lib/papers/insights.ts. */
+import Button from '../../../../components/ui/button/Button.astro';
 import Base from '../../../../layouts/Base.astro';
 import '../../../../styles/papers.css';
 import Insights from '../../../../components/papers/Insights.svelte';
@@ -27,7 +28,7 @@ const papers = units.reduce((n, u) => n + u.papers, 0);
         <p>What the past papers of a unit have in common: how often each spec point is set, what hasn't come up for a
           while, the questions Pearson has set more than once, and how the marks are shared out.</p>
       </div>
-      <div class="ctas"><a class="btn" href={`/papers/${s.id}/`}>Papers by year</a><a class="btn" href={`/papers/${s.id}/topics/`}>Practice by topic</a><a class="btn" href={`/papers/${s.id}/bank/`}>Question bank</a></div>
+      <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
     </div>
     {units.length === 0 ? (
       <div class="panel empty-state rise">

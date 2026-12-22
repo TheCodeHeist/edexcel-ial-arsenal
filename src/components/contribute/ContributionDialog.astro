@@ -3,6 +3,7 @@
    opened from it looks the same: what would you like to do, fill it in, check it, press Create on GitHub. The button
    only decides which choice is already picked and what's filled in, so someone who pressed the wrong one can switch
    without starting again. */
+import Button from '../ui/button/Button.astro';
 import '../../styles/contribution-dialog.css';
 import { CONTRIBUTIONS } from '../../lib/contribute';
 import ContributionIcon from './ContributionIcon.astro';
@@ -75,7 +76,7 @@ import PaperPicker from './PaperPicker.astro';
       <p class="field-error" data-resources-problem hidden>The list didn't load. Check your connection. <button type="button" class="picker-change" data-resources-retry>Try again</button></p>
       <p class="correction-note">Add up to ten questions. Choose flashcard or multiple choice for each.</p>
       <div data-recall-list class="recall-editor"></div>
-      <button type="button" class="btn" data-add-question>Add another question</button>
+      <Button data-add-question>Add another question</Button>
       <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote these myself and checked every answer against the resource and the spec.</label>
     </fieldset>
     <fieldset data-kind="feedback" hidden disabled>
@@ -88,7 +89,7 @@ import PaperPicker from './PaperPicker.astro';
       <label data-name-field hidden>Name to show<input name="name" maxlength="40" disabled /></label>
     </fieldset>
     <p class="correction-note" data-mode></p>
-    <button class="btn primary correction-primary" type="submit">Next: check it</button>
+    <Button variant="primary" class="correction-primary" type="submit">Next: check it</Button>
     <p role="status" data-status class="correction-note"></p>
   </form>
   <section data-result hidden aria-labelledby="contribution-check">
@@ -98,11 +99,11 @@ import PaperPicker from './PaperPicker.astro';
     <dl data-draft></dl>
     <textarea data-post rows="6" readonly hidden aria-label="Your suggestion, to copy"></textarea>
     <div class="correction-actions">
-      <button type="button" class="btn" data-edit>Change something</button>
-      <button type="button" class="btn" data-copy>Copy it</button>
-      <button type="button" class="btn primary" data-send hidden>Send</button>
-      <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
-      <button type="button" class="btn primary" data-done hidden>Done</button>
+      <Button data-edit>Change something</Button>
+      <Button data-copy>Copy it</Button>
+      <Button variant="primary" data-send hidden>Send</Button>
+      <Button variant="primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</Button>
+      <Button variant="primary" data-done hidden>Done</Button>
     </div>
   </section>
   </div>
@@ -118,7 +119,7 @@ import PaperPicker from './PaperPicker.astro';
         <label>Correct option<select data-correct required><option value="">Choose the answer</option>{['A','B','C','D','E'].map((letter, index) => <option value={String(index)}>{letter}</option>)}</select></label>
       </fieldset>
       <label><span>Why? <small>(optional)</small></span><textarea data-why rows="2" maxlength="400"></textarea></label>
-      <button type="button" class="btn" data-remove-question>Remove question</button>
+      <Button data-remove-question>Remove question</Button>
     </fieldset>
   </template>
 </dialog>

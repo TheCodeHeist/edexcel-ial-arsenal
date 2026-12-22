@@ -2,6 +2,7 @@
    around half that and the text is tiny. A tap opens the question's pictures in a full-screen window at print size, to
    drag around or make bigger still. Only pictures that are actually shown smaller than print size open it, so on a wide
    screen a click does nothing. One delegated listener covers papers, topics, mocks and the bank (flat.css .cz). */
+import { buttonClass } from '../../components/ui/button/variants';
 
 const STEPS = [1, 1.5, 2, 3];      // times print size; before them comes "fit", the whole width on the screen
 
@@ -31,7 +32,7 @@ function open(imgs: HTMLImageElement[], tapped: HTMLImageElement) {
   tip.textContent = 'Drag to move around';
   const button = (text: string, label: string, act: () => void) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'btn'; b.textContent = text;
+    b.type = 'button'; b.className = buttonClass(); b.textContent = text;
     b.setAttribute('aria-label', label);
     b.addEventListener('click', act);
     return b;

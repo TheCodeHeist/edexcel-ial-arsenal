@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from './button';
   /* Keyboard shortcuts help modal, opened with ? (outside text inputs) or from Settings / Ctrl+K.
      Lists site-wide navigation keys, lab 3D/canvas controls, and past-paper shortcuts. */
   import { onMount } from 'svelte';
@@ -59,7 +60,7 @@
 
       <div class="kb-foot">
         <a href="/accessibility/">Accessibility statement</a>
-        <button type="button" class="btn" onclick={() => { close(); setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-a11y')), 0); }}>Accessibility settings</button>
+        <Button onclick={() => { close(); setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-a11y')), 0); }}>Accessibility settings</Button>
       </div>
     </Dialog.Body>
   </Dialog.Content>

@@ -1,6 +1,7 @@
 <script lang="ts">
   /* "About me" in Kernel's settings: what the student is studying and for when, so Kernel can pitch its answers. Kept on
      this device, and sent to the student's own AI with each message. */
+  import { Button } from '../ui/button';
   import { PAPER_SUBJECTS } from '../../data/paperSubjects';
   import { kernel, setMe } from '../../lib/kernel/store.svelte';
 
@@ -28,5 +29,5 @@
     <select value={kernel.me.target} onchange={(e) => setMe({ target: e.currentTarget.value })}><option value="">Not set</option>{#each ['A*', 'A', 'B', 'C', 'D', 'E'] as g (g)}<option value={g}>{g}</option>{/each}</select></label>
   <label class="kx-note"><span class="kx-fine">Anything else, like what you find hard</span>
     <textarea rows="2" maxlength="300" value={kernel.me.note} onchange={(e) => setMe({ note: e.currentTarget.value })}></textarea></label>
-  {#if any}<button type="button" class="btn" onclick={() => setMe({ units: [], exam: '', target: '', note: '' })}>Clear</button>{/if}
+  {#if any}<Button onclick={() => setMe({ units: [], exam: '', target: '', note: '' })}>Clear</Button>{/if}
 </section>

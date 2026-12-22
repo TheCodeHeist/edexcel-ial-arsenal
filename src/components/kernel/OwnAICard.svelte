@@ -1,6 +1,7 @@
 <script lang="ts">
   /* What's in the "Use in your own AI" card: the study pack (of a paper, a topic or a selection), the paper's link (where it has a text page), and setting
      the app up as a tutor. Every step says what to do next in the other app, because the site can't do it for them. */
+  import { Button } from '../ui/button';
   import { LOGOS, canSharePdf, copyText, download } from '../../lib/kernel/handoff';
   import { countShown, linkPrompt, packPrompt, studyPack, type OwnPaper, type Pack } from '../../lib/kernel/ownAi';
   import TutorSetup from './TutorSetup.svelte';
@@ -59,10 +60,10 @@
   <h3>Study pack</h3>
   <p>One PDF: {paper.set ? (fromPage ? `the ${count} question part${count === 1 ? '' : 's'} on this page,` : 'the questions you found,') : 'every question'} as printed{paper.ms ? ', each with its official mark scheme' : '. There’s no mark scheme yet'}. {paper.set ? 'Your AI can teach you, or test you with real questions.' : 'Best for marking and for questions with diagrams.'}</p>
   <div class="kx-cc-row">
-    <button type="button" class="btn sm primary" disabled={share >= 0 || (fromPage && !count)} onclick={make}>{share >= 0 ? `Making it… ${Math.round(share * 100)}%` : pdf ? 'Save it again' : 'Make the PDF'}</button>
+    <Button variant="primary" size="sm" disabled={share >= 0 || (fromPage && !count)} onclick={make}>{share >= 0 ? `Making it… ${Math.round(share * 100)}%` : pdf ? 'Save it again' : 'Make the PDF'}</Button>
     {#if pdf && share < 0}
-      {#if canShare}<button type="button" class="btn sm" onclick={send}>Share to app</button>{/if}
-      <button type="button" class="btn sm" onclick={again}>Copy the message</button>
+      {#if canShare}<Button size="sm" onclick={send}>Share to app</Button>{/if}
+      <Button size="sm" onclick={again}>Copy the message</Button>
     {/if}
   </div>
   <p class="own-msg" role="status">{msg}</p>
@@ -73,7 +74,7 @@
   <section>
     <h3>Link</h3>
     <p>A message with a link your AI can open and read. Quick, but no diagrams, and only multiple-choice answers.</p>
-    <div class="kx-cc-row"><button type="button" class="btn sm" onclick={link}>Copy message with link</button></div>
+    <div class="kx-cc-row"><Button size="sm" onclick={link}>Copy message with link</Button></div>
     <p class="own-msg" role="status">{linkMsg}</p>
   </section>
 {/if}

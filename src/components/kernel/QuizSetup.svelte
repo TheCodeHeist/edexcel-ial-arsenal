@@ -1,6 +1,7 @@
 <script lang="ts">
   /* Choosing what to be quizzed on: subject, unit, topic, how many. Starts on the paper or subject that's open, or else
      on a unit from "About me". */
+  import { Button } from '../ui/button';
   import { onMount } from 'svelte';
   import { PAPER_SUBJECTS } from '../../data/paperSubjects';
   import { kernel, startQuiz } from '../../lib/kernel/store.svelte';
@@ -58,8 +59,8 @@
   </section>
   {#if msg}<p class="kx-msg bad" role="alert">{msg}</p>{/if}
   <div class="kx-row">
-    <button type="submit" class="btn primary" disabled={busy}>{busy ? 'Getting questions…' : 'Start'}</button>
-    <button type="button" class="btn" onclick={() => (kernel.view = 'chat')}>Cancel</button>
+    <Button variant="primary" type="submit" disabled={busy}>{busy ? 'Getting questions…' : 'Start'}</Button>
+    <Button onclick={() => (kernel.view = 'chat')}>Cancel</Button>
   </div>
   <p class="kx-fine">Maths papers, and units 3 and 6, have no multiple choice. For those, <a href={mapHrefToLayout('/papers/maths/mock/', getLayout())}>make a mock paper</a>.</p>
 </form>

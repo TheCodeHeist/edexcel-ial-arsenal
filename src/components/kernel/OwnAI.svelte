@@ -4,6 +4,7 @@
      it's first pointed at or opened, so a page nobody uses it on pays nothing for it.
 
      The card is a Popover (ui/popover): beside the button on a wide screen, a bottom sheet on a phone. */
+  import { buttonClass } from '../ui/button';
   import * as Popover from '../ui/popover';
   import type { OwnPaper } from '../../lib/kernel/ownAi';
 
@@ -18,7 +19,7 @@
 
 <div class="own-ai">
   <Popover.Root bind:open>
-    <Popover.Trigger class="btn" onpointerenter={() => void load()} onclick={() => void load()}>Use in your own AI</Popover.Trigger>
+    <Popover.Trigger class={buttonClass()} onpointerenter={() => void load()} onclick={() => void load()}>Use in your own AI</Popover.Trigger>
     <Popover.Content class="kx-else-card own-card" label="Use {paper.set ? 'these questions' : 'this paper'} in Claude, ChatGPT or Gemini">
       {#if Card}<Card {paper} close={() => (open = false)} />
       {:else}<p class="kx-cc-msg" role="status">{failed ? 'This couldn’t load. Check your connection and try again.' : 'Getting ready…'}</p>{/if}

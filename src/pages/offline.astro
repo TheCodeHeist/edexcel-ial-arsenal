@@ -2,6 +2,7 @@
 /* What the service worker shows for a page that isn't saved on this device while there is no connection. Built with the
    same layout as every page (the worker also stores the styles it needs when it installs), so it looks like part of the
    site: it lists the pages this device has saved, which open offline, and reloads itself when the connection is back. */
+import Button from '../components/ui/button/Button.astro';
 import Shell from '../layouts/Shell.astro';
 ---
 <Shell hardNav title="Offline" description="You're offline, and this page isn't saved on this device yet.">
@@ -11,8 +12,8 @@ import Shell from '../layouts/Shell.astro';
     <p class="lede">You're not connected. Pages you've opened before still work, and so does anything already loaded: answers
       you write on a past paper save here, and Kernel marks them once you're back online.</p>
     <p class="off-acts">
-      <button type="button" class="btn big primary" id="off-retry">Try again</button>
-      <a class="btn big" href="/next/">Home</a>
+      <Button variant="primary" size="lg" id="off-retry">Try again</Button>
+      <Button size="lg" href="/next/">Home</Button>
     </p>
     <p class="off-wait" id="off-wait" hidden>Back online: loading the page…</p>
   </section>

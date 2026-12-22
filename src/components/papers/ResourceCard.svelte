@@ -2,6 +2,7 @@
   /* A single community resource card inside ResourceBrowser.svelte. Owns its own local YouTube click-to-play and
      PDF/Drive preview state so opening a preview or starting a video on one mounted card never persists onto another
      unit's copy or activates a second placement on the same page. */
+  import { Button } from '../ui/button';
   import RecallQuiz from './RecallQuiz.svelte';
   import type { ResourcePoint, ResourceView } from './ResourceBrowser.svelte';
 
@@ -66,14 +67,11 @@
 
   {#if r.pdf}
     <div class="res-pdf" class:drive={r.pdf.drive}>
-      <button
-        type="button"
-        class="btn res-pdf-btn"
-        aria-expanded={previewing}
-        onclick={() => (previewing = !previewing)}
-      >
+      <Button class="res-pdf-btn"
+          aria-expanded={previewing}
+          onclick={() => (previewing = !previewing)}>
         {previewing ? 'Close preview' : 'Preview here'}
-      </button>
+      </Button>
       {#if previewing}
         <div class="res-pdf-frame">
           <iframe src={r.pdf.src} title={r.title} loading="lazy" referrerpolicy="no-referrer" sandbox={r.pdf.drive ? 'allow-scripts allow-same-origin' : undefined}></iframe>

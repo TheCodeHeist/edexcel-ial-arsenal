@@ -3,6 +3,7 @@
      fraction in place, with a maths keyboard on phones. "Put it in" hands back LaTeX, which the answer box puts
      between dollar signs at the cursor (or in place of the equation being edited). The editor itself (MathLive)
      loads only when this panel first opens; see lib/papers/mathfield.ts. */
+  import { Button } from '../ui/button';
   import { onMount } from 'svelte';
   import type { MathfieldElement } from 'mathlive';
   import { Skeleton } from '../ui/skeleton';
@@ -58,8 +59,8 @@
   </div>
   <p class="eq-hint">Type <kbd>/</kbd> for a fraction, <kbd>^</kbd> for a power, <kbd>sqrt</kbd> for a root, <kbd>pi</kbd> or <kbd>theta</kbd> for Greek letters.</p>
   <div class="eq-actions">
-    <button type="button" class="btn primary" disabled={!ready} onclick={done}>{editing ? 'Save the equation' : 'Put it in'}</button>
-    <button type="button" class="btn" onclick={cancel}>Cancel</button>
+    <Button variant="primary" disabled={!ready} onclick={done}>{editing ? 'Save the equation' : 'Put it in'}</Button>
+    <Button onclick={cancel}>Cancel</Button>
   </div>
 </div>
 

@@ -1,5 +1,6 @@
 ---
 /* Practice by topic: every spec statement of a subject, unit by unit, with how many past-paper parts test it. */
+import Button from '../../../../components/ui/button/Button.astro';
 import Base from '../../../../layouts/Base.astro';
 import '../../../../styles/papers.css';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
@@ -31,7 +32,7 @@ const share = uniq.size ? Math.min(99, Math.round((100 * checked) / uniq.size)) 
         <h2><span class="d">P</span>ractice by topic</h2>
         <p>Every past-paper question part on a specification point, from every series, with its mark scheme.</p>
       </div>
-      <div class="ctas"><a class="btn" href={`/papers/${s.id}/`}>Papers by year</a><a class="btn" href={`/papers/${s.id}/resources/`}>Resources</a><a class="btn" href={`/papers/${s.id}/mock/`}>Mock paper</a><a class="btn" href={`/papers/${s.id}/insights/`}>Insights</a></div>
+      <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/resources/`}>Resources</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button><Button href={`/papers/${s.id}/insights/`}>Insights</Button></div>
     </div>
 
     <p class="credit-note panel">

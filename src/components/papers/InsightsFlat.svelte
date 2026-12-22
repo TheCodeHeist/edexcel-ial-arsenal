@@ -7,6 +7,7 @@
        filter chips — eliminating the separate duplicate Heatmap tab.
      - Repeats: searchable, filterable by repeat kind, shown 15 at a time instead of an endless scroll.
      Every chart is single-hue (var(--hue)) with numbers beside it (docs/decisions.md). */
+  import { Button } from '../ui/button';
   import { onMount } from 'svelte';
   import Seg from '../ui/Seg.svelte';
   import SubTabs from '../ui/SubTabs.svelte';
@@ -539,7 +540,7 @@
         </ul>
         {#if shownRepeats.length > repLimit}
           <div class="if-load-more">
-            <button type="button" class="btn" onclick={() => (repLimit += REP_STEP)}>Show more ({shownRepeats.length - repLimit} left)</button>
+            <Button onclick={() => (repLimit += REP_STEP)}>Show more ({shownRepeats.length - repLimit} left)</Button>
           </div>
         {/if}
       {/if}
@@ -588,7 +589,7 @@
   .if-scroll { overflow-x: auto; border-radius: var(--r-lg); }
   /* the look is ui/table's .ui-table; the redesign's lighter hairline and the unit's hue on links stay here */
   .if-table :is(th, td) { border-top-color: var(--hair); }
-  .if-table thead th { border-top: 0; }
+  .if-table thead :global(th) { border-top: 0; }
   .if-table tbody th { font-weight: 550; min-width: 220px; }
   .if-table tbody th a { color: inherit; text-decoration: none; }
   .if-table tbody th a:hover { color: var(--h); }

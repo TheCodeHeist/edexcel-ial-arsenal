@@ -3,6 +3,7 @@
      question of a subject. Nothing runs until Search is pressed (or Enter in a field, or Ctrl+Enter in the query);
      results come a page at a time, and the crops are fetched only for the page shown, from each unit's mock pool.
      The link holds the query, so a search can be shared or bookmarked. */
+  import { Button } from '../ui/button';
   import { onMount, tick } from 'svelte';
   import { ask } from '../ui/alert-dialog';
   import Seg from '../ui/Seg.svelte';
@@ -509,7 +510,7 @@
         <span class="sr-only">Words in the question</span>
         <input type="search" placeholder="Search, e.g. terminal velocity" autocomplete="off" bind:value={fText} />
       </label>
-      <button type="submit" class="btn primary big" disabled={busy}>{busy ? 'Searching…' : 'Search'}</button>
+      <Button variant="primary" size="lg" type="submit" disabled={busy}>{busy ? 'Searching…' : 'Search'}</Button>
     </div>
 
     <div class="bk-quick">
@@ -546,20 +547,20 @@
     </div>
 
     <div class="bk-toggles">
-      <button type="button" class="btn" aria-expanded={showTopics} onclick={() => (showTopics = !showTopics)}>
+      <Button aria-expanded={showTopics} onclick={() => (showTopics = !showTopics)}>
         {showTopics ? 'Hide spec points' : 'Spec points'}
         {#if fTopics.length}<span class="mk-badge">{fTopics.length}</span>{/if}
-      </button>
-      <button type="button" class="btn" aria-expanded={showMore} onclick={() => (showMore = !showMore)}>
+      </Button>
+      <Button aria-expanded={showMore} onclick={() => (showMore = !showMore)}>
         {showMore ? 'Hide more filters' : 'More filters'}
         {#if moreCount > 0}<span class="mk-badge">{moreCount}</span>{/if}
-      </button>
-      <button type="button" class="btn" aria-expanded={showQuery} onclick={() => (showQuery = !showQuery)}>
+      </Button>
+      <Button aria-expanded={showQuery} onclick={() => (showQuery = !showQuery)}>
         {showQuery ? 'Hide query' : 'Query'}
         {#if advanced.trim()}<span class="mk-badge">1</span>{/if}
-      </button>
+      </Button>
       {#if formCount || advanced.trim() || sortKeys.length}
-        <button type="button" class="btn" onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</button>
+        <Button onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</Button>
       {/if}
       {#if !ran}<span class="hint bk-total">{thousands(total)} questions</span>{/if}
     </div>
@@ -576,7 +577,7 @@
         <div class="inline">
           <input class="textin" type="search" placeholder="Narrow the list: momentum, 4.12 …" bind:value={topicFilter} aria-label="Narrow the spec points"
             onkeydown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
-          {#if fTopics.length}<button type="button" class="btn" onclick={() => (fTopics = [])}>Clear ({fTopics.length})</button>{/if}
+          {#if fTopics.length}<Button onclick={() => (fTopics = [])}>Clear ({fTopics.length})</Button>{/if}
         </div>
         <div class="topic-pick">
           {#each filteredTopicUnits as u (u.code)}
@@ -653,13 +654,13 @@
                 <span class="lbl">{i ? 'then' : 'by'}</span>
                 <select bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</select>
                 {#if k.field !== 'random'}
-                  <button type="button" class="btn" onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</button>
+                  <Button onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</Button>
                 {/if}
-                <button type="button" class="btn" aria-label="Remove this sort" onclick={() => (sortKeys = sortKeys.filter((_, j) => j !== i))}>×</button>
+                <Button aria-label="Remove this sort" onclick={() => (sortKeys = sortKeys.filter((_, j) => j !== i))}>×</Button>
               </div>
             {/each}
             {#if sortKeys.length < 3}
-              <button type="button" class="btn" onclick={() => (sortKeys = [...sortKeys, { field: sortKeys.length ? 'marks' : 'date', desc: !sortKeys.length }])}>Add a sort</button>
+              <Button onclick={() => (sortKeys = [...sortKeys, { field: sortKeys.length ? 'marks' : 'date', desc: !sortKeys.length }])}>Add a sort</Button>
             {/if}
             <Seg label="Show" bind:value={mode} options={[['questions', 'Whole questions'], ['parts', 'Matching parts']]} />
             <div class="inline"><span class="lbl">Per page</span><Seg label="Per page" bind:value={perPage} onchange={changePer} options={[['10', '10'], ['20', '20'], ['50', '50']]} /></div>
@@ -781,9 +782,9 @@
   <fieldset>
     <legend>Spec points <small>{fTopics.length ? `${fTopics.length} chosen: any of them` : 'any'}</small></legend>
     <div class="inline">
-      <button type="button" class="btn" aria-expanded={showTopics} onclick={() => (showTopics = !showTopics)}>{showTopics ? 'Hide spec points' : 'Choose spec points'}</button>
+      <Button aria-expanded={showTopics} onclick={() => (showTopics = !showTopics)}>{showTopics ? 'Hide spec points' : 'Choose spec points'}</Button>
       {#if fTopics.length}
-        <button type="button" class="btn" onclick={() => (fTopics = [])}>Clear</button>
+        <Button onclick={() => (fTopics = [])}>Clear</Button>
         <span class="picked">{fTopics.slice(0, 4).map((id) => topicName.get(id) ?? id).join(' · ')}{fTopics.length > 4 ? ` +${fTopics.length - 4}` : ''}</span>
       {/if}
     </div>
@@ -862,14 +863,14 @@
           <span class="lbl">{i ? 'then' : 'by'}</span>
           <select bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</select>
           {#if k.field !== 'random'}
-            <button type="button" class="btn" onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</button>
+            <Button onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</Button>
           {/if}
-          <button type="button" class="btn" aria-label="Remove this sort" onclick={() => (sortKeys = sortKeys.filter((_, j) => j !== i))}>×</button>
+          <Button aria-label="Remove this sort" onclick={() => (sortKeys = sortKeys.filter((_, j) => j !== i))}>×</Button>
         </div>
       {/each}
       {#if !sortKeys.length}<p class="hint">Newest series first, then unit and question number.</p>{/if}
       {#if sortKeys.length < 3}
-        <button type="button" class="btn" onclick={() => (sortKeys = [...sortKeys, { field: sortKeys.length ? 'marks' : 'date', desc: !sortKeys.length }])}>Add a sort</button>
+        <Button onclick={() => (sortKeys = [...sortKeys, { field: sortKeys.length ? 'marks' : 'date', desc: !sortKeys.length }])}>Add a sort</Button>
       {/if}
     </fieldset>
     <fieldset>
@@ -881,9 +882,9 @@
   </div>
 
   <div class="go">
-    <button type="submit" class="btn primary big" disabled={busy}>{busy ? 'Searching…' : 'Search'}</button>
+    <Button variant="primary" size="lg" type="submit" disabled={busy}>{busy ? 'Searching…' : 'Search'}</Button>
     {#if formCount || advanced.trim() || sortKeys.length}
-      <button type="button" class="btn" onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</button>
+      <Button onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</Button>
     {/if}
     <span class="hint">{total} questions in the bank. Ctrl+Enter searches from the query box.</span>
     {#if error && error.src === undefined}<p class="err" role="alert">{error.msg}</p>{/if}
@@ -908,10 +909,10 @@
         <div class="exports">
           <span>PDF of</span>
           <Seg label="PDF of" bind:value={pdfScope} options={[['all', hits.length > PDF_MAX ? `First ${PDF_MAX}` : `All ${hits.length}`], ['page', 'This page']]} />
-          <button type="button" class="btn primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Questions (PDF)</button>
-          <button type="button" class="btn" disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</button>
+          <Button variant="primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Questions (PDF)</Button>
+          <Button disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</Button>
           {#key hits}{#key `${pdfScope}${page}`}<OwnAI paper={ownSet()} />{/key}{/key}
-          <button type="button" class="btn" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
+          <Button onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</Button>
           {#if pdfBusy}<span class="busy" aria-live="polite">{pdfBusy}</span>{/if}
         </div>
       {/if}
@@ -949,14 +950,14 @@
         </div>
         {#if pages > 1}
           <div class="mk-ex-foot">
-            <button type="button" class="btn" disabled={page <= 1 || pageBusy} onclick={() => go(page - 1)}>← Prev</button>
+            <Button disabled={page <= 1 || pageBusy} onclick={() => go(page - 1)}>← Prev</Button>
             <select class="mk-pg-sel" aria-label="Jump to result page" value={String(page)} disabled={pageBusy}
               onchange={(e) => go(Number(e.currentTarget.value))}>
               {#each Array.from({ length: pages }, (_, i) => i + 1) as p}
                 <option value={String(p)}>{p} / {pages}</option>
               {/each}
             </select>
-            <button type="button" class="btn" disabled={page >= pages || pageBusy} onclick={() => go(page + 1)}>Next →</button>
+            <Button disabled={page >= pages || pageBusy} onclick={() => go(page + 1)}>Next →</Button>
           </div>
         {/if}
       </aside>
@@ -998,7 +999,7 @@
               {#if flat}
                 <div class="pq-article">
                   <span>Question {mq.number} is based on the pre-released scientific article ({mq.article.length} pages).</span>
-                  <button type="button" class="btn" onclick={() => openArticle(mq)}>Open article</button>
+                  <Button onclick={() => openArticle(mq)}>Open article</Button>
                 </div>
               {:else}
                 <ArticlePanel pages={mq.article} number={mq.number} />
@@ -1076,7 +1077,7 @@
 
 {#snippet pager()}
   <nav class="pager" aria-label="Result pages">
-    <button type="button" class="btn" disabled={page <= 1 || pageBusy} onclick={() => go(page - 1)}>← Previous</button>
+    <Button disabled={page <= 1 || pageBusy} onclick={() => go(page - 1)}>← Previous</Button>
     <span class="nums">
       {#each pageList(page, pages) as n, i (i)}
         {#if n === '…'}<span class="gap">…</span>
@@ -1084,7 +1085,7 @@
       {/each}
     </span>
     <span class="of">{(page - 1) * per + 1}–{Math.min(page * per, hits.length)} of {hits.length}</span>
-    <button type="button" class="btn" disabled={page >= pages || pageBusy} onclick={() => go(page + 1)}>Next →</button>
+    <Button disabled={page >= pages || pageBusy} onclick={() => go(page + 1)}>Next →</Button>
   </nav>
 {/snippet}
 
@@ -1152,7 +1153,7 @@
   .plabel { margin: 10px 0 4px; font: 600 12px/1 var(--f-mono); color: var(--muted); }
 
   :global(:root[data-surface="phone"]) .bank-bar { position: static; }
-  :global(:root[data-surface="phone"]) .go .btn.big { width: 100%; justify-content: center; min-height: 48px; }
+  :global(:root[data-surface="phone"]) .go :global(.btn.big) { width: 100%; justify-content: center; min-height: 48px; }
   :global(:root[data-surface="phone"]) .pager .of { flex-basis: 100%; text-align: center; }
   :global(:root[data-surface="phone"]) .kinds { margin-left: 0; }
   @media print {

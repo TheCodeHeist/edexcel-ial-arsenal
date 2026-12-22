@@ -1,6 +1,6 @@
 <script lang="ts">
   /* The button that opens and closes the popover. It is also what the popover sits beside. Give it the look with a
-     class (a Button primitive will take over that job). */
+     class (buttonClass() from ui/button). */
   import type { Snippet } from 'svelte';
   import type { HTMLButtonAttributes } from 'svelte/elements';
   import { usePopover } from './context.svelte';

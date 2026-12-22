@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from './button';
   /* Settings popover: Theme (incl. High Contrast), Accessibility, Performance & Layout controls.
      Shared by the hub and every simulation. Reachable by keyboard and from Ctrl+K.
      A Popover (ui/popover): it hangs from the gear button on a wide screen, and is a bottom sheet on a phone (half-way
@@ -431,11 +432,11 @@
       <span class="pp-lbl">Updates</span>
       <div class="pp-upd">
         {#if upd === 'new'}
-          <button type="button" class="btn sm primary" onclick={() => refresh()}>Refresh to update</button>
+          <Button variant="primary" size="sm" onclick={() => refresh()}>Refresh to update</Button>
         {:else}
-          <button type="button" class="btn sm" disabled={upd === 'busy'} onclick={checkUpdate}>{upd === 'busy' ? 'Checking…' : 'Check for updates'}</button>
+          <Button size="sm" disabled={upd === 'busy'} onclick={checkUpdate}>{upd === 'busy' ? 'Checking…' : 'Check for updates'}</Button>
         {/if}
-        <button type="button" class="btn sm" title="Throws away this browser's copies of pages and files and loads them again" onclick={() => refresh(true)}>Reload everything</button>
+        <Button size="sm" title="Throws away this browser's copies of pages and files and loads them again" onclick={() => refresh(true)}>Reload everything</Button>
       </div>
       <p class="pp-hint" role="status">{upd === 'new' ? `A newer version is ready, from ${updDate}.` : upd === 'same' ? `You have the newest version, from ${updDate}.` : upd === 'offline' ? 'Couldn’t check. Are you online?' : 'If something looks wrong, reload everything. Your saved answers, chats and scores stay.'}</p>
     </div>

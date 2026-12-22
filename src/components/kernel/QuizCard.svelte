@@ -1,6 +1,7 @@
 <script lang="ts">
   /* A quiz inside a Kernel chat: one real multiple-choice question at a time, marked with the key from Pearson's mark
      scheme. The site does all of it (lib/kernel/quiz.ts); Kernel is only asked for a hint or an explanation. */
+  import { Button } from '../ui/button';
   import { kernel, answerQuiz, turnQuiz, askQuiz } from '../../lib/kernel/store.svelte';
   import { cropSrc, quizScore, LETTERS, type Quiz } from '../../lib/kernel/quiz';
   import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
@@ -38,8 +39,8 @@
     <p class="kx-qres" role="status"><b class:bad={x.pick !== x.answer}>{x.pick === x.answer ? 'Right.' : `Not this time. It's ${x.answer}.`}</b> From Pearson's mark scheme.</p>
   {/if}
   <div class="kx-acts">
-    {#if x.pick && next >= 0}<button type="button" class="btn sm primary" onclick={() => go(next)}>Next question</button>{/if}
-    {#if over}<button type="button" class="btn sm primary" onclick={again}>New quiz</button>{/if}
+    {#if x.pick && next >= 0}<Button variant="primary" size="sm" onclick={() => go(next)}>Next question</Button>{/if}
+    {#if over}<Button variant="primary" size="sm" onclick={again}>New quiz</Button>{/if}
     {#if ready}<button type="button" class="kx-re" disabled={kernel.busy} onclick={() => askQuiz(x)}>{x.pick ? 'Explain this' : 'Give me a hint'}</button>{/if}
     <a class="kx-fine" href={mapHrefToLayout(x.href, getLayout())}>{x.source} · {x.label}</a>
   </div>

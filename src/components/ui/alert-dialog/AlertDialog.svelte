@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from '../button';
   /* Alert Dialog: stops the student to ask one question before something that can't be taken back, or that takes a
      long time (design-system/ui/alert-dialog.md). It is a Dialog (same window, backdrop, phone sheet and focus
      handling) with a fixed shape: a title, a line or two of why, and two buttons. There is no ✕: Cancel, Escape, a
@@ -58,9 +59,13 @@
       </Dialog.Body>
     {/if}
     <Dialog.Footer class="ui-alert-footer">
-      <button type="button" class="btn big ui-alert-no" data-autofocus={tone === 'danger' ? '' : undefined} onclick={() => settle(false)}>{cancel}</button>
-      <button type="button" class="btn big primary ui-alert-go" data-tone={tone} data-autofocus={tone === 'danger' ? undefined : ''}
-        onclick={() => settle(true)}>{confirm}</button>
+      <Button size="lg" class="ui-alert-no" data-autofocus={tone === 'danger' ? '' : undefined} onclick={() => settle(false)}>{cancel}</Button>
+      <Button variant="primary"
+          size="lg"
+          class="ui-alert-go"
+          data-tone={tone}
+          data-autofocus={tone === 'danger' ? undefined : ''}
+          onclick={() => settle(true)}>{confirm}</Button>
     </Dialog.Footer>
   </Dialog.Content>
 </Dialog.Root>

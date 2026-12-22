@@ -126,7 +126,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 
 | Primitive | Status | Replaces |
 |---|---|---|
-| `button`, `button-group` | planned (`.btn` class today) | about 500 `.btn` uses with variants written in any order (`btn primary big`, `btn big primary`), `.modal-x` and the other close buttons, toolbars |
+| `button`, `button-group` | built (`ui/button/`: `<Button>`, `Button.astro`, `buttonClass()`); adopted everywhere outside the labs, and the build fails on a new hand-written `class="btn"` ([page](../design-system/ui/button.md)) | the labs' 287 `class="btn …"` (they move over when the labs are open again); icon-only toolbar buttons (`kx-icon-btn`, `ip-btn`), `.modal-x` and other close buttons, which become `size="icon"` |
 | `toggle` | planned | 212 hand-made `aria-pressed` buttons in 77 files |
 | `toggle-group` | planned (`Seg.svelte`, `FilterRow.svelte` today) | hand-built `.seg` in PerfPicker, KernelSettings, ThemePicker, MathsTables; `.fchip` rows |
 | `tabs` | planned (`SubTabs`, `SideTabs` today) | `db-tabs`, `if-tabs`, `gl-side-tabs`, `ktab`, `ctab`, `app-tab` |

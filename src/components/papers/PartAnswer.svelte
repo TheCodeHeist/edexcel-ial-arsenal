@@ -4,6 +4,7 @@
      with the camera, picked, dropped or pasted in). "Check with Kernel" marks it against the mark
      scheme with the student's own AI; "Mark it myself" shows the mark scheme and takes their own score; an MCQ with
      a key checks itself. Answers and marks are kept in this browser (solve.svelte.ts). */
+  import { Button } from '../ui/button';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { toast } from '../ui/toast';
   import { Spinner } from '../ui/spinner';
@@ -424,11 +425,13 @@
             </figure>
           {/each}
           {#if photos.length < PHOTOS_MAX}
-            <button type="button" class="btn pa-add" disabled={photoBusy} onclick={() => picker?.click()}
-              title="Worked it out on paper? Take a photo (or pick, drop or paste one) and Kernel marks that">
+            <Button class="pa-add"
+          disabled={photoBusy}
+          onclick={() => picker?.click()}
+          title="Worked it out on paper? Take a photo (or pick, drop or paste one) and Kernel marks that">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 100-8 4 4 0 000 8z" /></svg>
               {photoBusy ? 'Adding…' : photos.length ? 'Add another photo' : 'Photo of paper working'}
-            </button>
+            </Button>
           {/if}
           <input bind:this={picker} type="file" accept="image/*" multiple hidden onchange={(e) => addPhotos(e.currentTarget.files ?? [])} />
         </div>
@@ -440,18 +443,18 @@
 
       <div class="pa-actions">
         {#if isMcq && answer}
-          <button type="button" class="btn" disabled={!has} onclick={check}>Check</button>
+          <Button disabled={!has} onclick={check}>Check</Button>
         {:else}
-          <button type="button" class="btn primary" disabled={!has && !busy && !queued} onclick={check} aria-busy={busy}>
+          <Button variant="primary" disabled={!has && !busy && !queued} onclick={check} aria-busy={busy}>
             {#if queued}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0120 0M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0M12 19h.01M3 3l18 18" /></svg>Waiting for a connection · Cancel
             {:else if busy}<Spinner />{STAGE[stage!]}… {secs}s · Stop{:else}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>{res?.by === 'kernel' ? 'Mark again' : 'Check with Kernel'}{/if}
-          </button>
+          </Button>
           {#if ctx.ms.length && !isMcq}
-            <button type="button" class="btn" aria-expanded={selfOpen} onclick={openSelf}>Mark it myself</button>
+            <Button aria-expanded={selfOpen} onclick={openSelf}>Mark it myself</Button>
           {/if}
         {/if}
         {#if has || res}
-          <button type="button" class="btn pa-discuss" onclick={discuss}>Discuss with Kernel</button>
+          <Button class="pa-discuss" onclick={discuss}>Discuss with Kernel</Button>
         {/if}
       </div>
 
@@ -474,10 +477,10 @@
           {#each ctx.ms as src (src)}<img class="crop" {src} alt={`Mark scheme for ${label}`} loading="lazy" />{/each}
           <div class="pa-score">
             <span>Your mark</span>
-            <button type="button" class="btn" disabled={selfScore <= 0} onclick={() => selfScore--} aria-label="One mark less">−</button>
+            <Button disabled={selfScore <= 0} onclick={() => selfScore--} aria-label="One mark less">−</Button>
             <b aria-live="polite">{selfScore} / {marks}</b>
-            <button type="button" class="btn" disabled={selfScore >= marks} onclick={() => selfScore++} aria-label="One mark more">+</button>
-            <button type="button" class="btn primary" onclick={saveSelf}>Save</button>
+            <Button disabled={selfScore >= marks} onclick={() => selfScore++} aria-label="One mark more">+</Button>
+            <Button variant="primary" onclick={saveSelf}>Save</Button>
           </div>
         </div>
       {/if}
@@ -500,13 +503,13 @@
               {/if}
               <p class="pa-yes"><b>Why {answer}</b> {#if renderMath && HAS_TEX.test(why.right)}{@html renderMath(why.right)}{:else}{why.right}{/if}</p>
               <div class="pa-whyrow">
-                <span class="kx-ask-pair"><button type="button" class="btn" onclick={askWhy}>Ask Kernel about this</button><AskElsewhere prompt={(as) => askPrompt({ ask: whyAsk(), context: ctx, as })} context={ctx} /></span>
+                <span class="kx-ask-pair"><Button onclick={askWhy}>Ask Kernel about this</Button><AskElsewhere prompt={(as) => askPrompt({ ask: whyAsk(), context: ctx, as })} context={ctx} /></span>
                 {#if isPaperId(srcPaper)}<a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener" data-explanation={JSON.stringify({ idea: why.idea, right: why.right, wrong: why.wrong })}>Improve this explanation</a>{/if}
               </div>
               {#if why.by}<p class="pa-by-credit">Explained by {#if why.by.github}<a href={`https://github.com/${why.by.github}`} rel="noopener">{why.by.name}</a>{:else}{why.by.name}{/if}</p>{/if}
             </div>
           {:else}
-            <button type="button" class="btn pa-whybtn" onclick={() => (whyOpen = true)}>Why {answer}?</button>
+            <Button class="pa-whybtn" onclick={() => (whyOpen = true)}>Why {answer}?</Button>
           {/if}
         {:else if res.by === 'auto' && !old && answer && isPaperId(srcPaper)}
           <a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener">Know why it's {answer}? Explain it for others</a>
@@ -532,7 +535,7 @@
   .pa-why b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
   .pa-why .pa-not b { color: var(--bad); }
   .pa-why .pa-yes b { color: var(--good); }
-  .pa-why .btn, .pa-whybtn { align-self: flex-start; }
+  .pa-why :global(.btn), :global(.btn.pa-whybtn) { align-self: flex-start; }
   .pa-whyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
   .pa-whyrow .kx-ask-pair { margin-left: 0; }
   .pa-contrib { font-size: 12.5px; color: var(--muted); }
@@ -551,8 +554,8 @@
   .pa-ph.big .pa-ph-img img { height: auto; width: 100%; max-width: none; }
   .pa-ph figcaption { position: absolute; top: 4px; right: 4px; display: flex; gap: 4px; }
   .pa-ph figcaption button { width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; cursor: pointer; }
-  .pa-add { gap: 6px; }
-  .pa-add svg { width: 16px; height: 16px; }
+  :global(.btn.pa-add) { gap: 6px; }
+  :global(.btn.pa-add) svg { width: 16px; height: 16px; }
   .pa-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .pa-title { font-weight: 700; font-size: 14px; }
   .pa-title small { margin-left: 6px; font: 600 11.5px/1 var(--f-mono); color: var(--muted); }
@@ -598,9 +601,9 @@
   .pa-yours :global(p + p) { margin-top: 6px; }
 
   .pa-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .pa-discuss { margin-left: auto; }
+  :global(.btn.pa-discuss) { margin-left: auto; }
   @media (prefers-reduced-motion: reduce) { .pa-mcq button { transition: none; } }
-  .btn svg { width: 16px; height: 16px; }
+  :global(.btn) svg { width: 16px; height: 16px; }
   .pa-err { margin: 0; font-size: 13px; color: var(--bad); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
 
   .pa-self { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
