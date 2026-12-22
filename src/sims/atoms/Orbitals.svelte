@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Orbitals & Electron Configuration: 3D probability density clouds, Hund's rule boxes, Cr/Cu exceptions & ions (2.9–2.14). */
   import View3D from './View3D.svelte';
   import CopyButton from '../../components/ui/CopyButton.svelte';
@@ -69,13 +70,13 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose an orbital">
+    <Carousel newDesignPhoneLab noun="orbitals" listClass="picker" role="group" aria-label="Choose an orbital">
       {#each ORBITAL_DEFS as o (o.id)}
-        <button type="button" class="chip" class:on={prefs.orbital === o.id} onclick={() => (prefs.orbital = o.id)}>
+        <button type="button" class="chip" class:on={prefs.orbital === o.id} aria-pressed={prefs.orbital === o.id} onclick={() => (prefs.orbital = o.id)}>
           {o.id.replace('x2y2', 'x²-y²').replace('z2', 'z²')}
         </button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="spacebox">
       {#if seen}

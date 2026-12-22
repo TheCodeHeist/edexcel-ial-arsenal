@@ -13,6 +13,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Mass Spectrometer: 3D TOF drift tube & magnetic deflection, isotope peaks, Cl2/Br2 molecular ion peaks & Ar calculation (2.3–2.5). */
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -95,15 +96,15 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a sample">
+    <Carousel newDesignPhoneLab noun="samples" listClass="picker" role="group" aria-label="Choose a sample">
       {#each SAMPLES as s (s.id)}
-        <button type="button" class="chip" class:on={!prefs.custom && prefs.sample === s.id}
+        <button type="button" class="chip" class:on={!prefs.custom && prefs.sample === s.id} aria-pressed={!prefs.custom && prefs.sample === s.id}
           onclick={() => { prefs.custom = false; prefs.sample = s.id; }}>
           {s.name}
         </button>
       {/each}
-      <button type="button" class="chip" class:on={prefs.custom} onclick={() => (prefs.custom = true)}>Custom</button>
-    </div>
+      <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} onclick={() => (prefs.custom = true)}>Custom</button>
+    </Carousel>
 
     <div class="spacebox">
       {#if seen}
