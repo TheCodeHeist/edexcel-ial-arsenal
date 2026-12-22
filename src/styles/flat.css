@@ -277,7 +277,6 @@
 .flat :is(.theme-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border:1px solid var(--hair);
   box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
 .flat .tabs>a>.ind,.flat .tabs>.ind{box-shadow:none}
-.flat .chip{background:transparent;border:1px solid var(--hair);font-size:11px;padding:4px 7px;color:var(--muted)}
 .flat .search{height:40px;border-color:var(--hair);transition:border-color .2s,box-shadow .2s}
 .flat .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 /* the spotlight that follows the mouse takes the card's own subject colour */
@@ -690,8 +689,6 @@
 .flat .mk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 .flat .mk-narrow{padding-top:16px;border-top:1px solid var(--hair)}
 .flat .mk-narrow-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.flat .mk-badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
-  background:var(--accent);color:var(--accent-ink);font:700 11px/1 var(--f-mono)}
 .flat .mk-filters{margin-top:16px;display:grid;gap:16px}
 .flat .mock-bar{top:58px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 92%,transparent)}
 :root[data-ui="flat"] .flat .mock-bar.mk-bar-flat{position:static;margin-inline:0;border:1px solid var(--hair);border-radius:var(--r-lg)}
@@ -754,7 +751,6 @@
 .flat .res-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted)}
 .flat .res-kind{padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--hue) 13%,transparent);color:var(--ink);
   font:700 11px/1.1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
-.flat .res-time,.flat .res-ubadge{padding:3px 7px;border-radius:6px;background:var(--wash);font:600 11px/1.1 var(--f-mono);color:var(--muted)}
 .flat .res-card .res-title{align-self:flex-start;font-size:15.5px;font-weight:650;line-height:1.35;color:var(--ink);text-decoration:none}
 .flat .res-card .res-title:hover{color:var(--accent);text-decoration:underline}
 .flat .res-ext{font-size:12.5px;color:var(--muted)}

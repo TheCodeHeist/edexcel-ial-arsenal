@@ -1,0 +1,20 @@
+---
+/* Badge for Astro pages (design-system/ui/badge.md): the same badge as Badge.svelte, from the same classes
+   (variants.ts). With `href` it is a link; without, a <span>. Other attributes pass straight through. */
+import type { HTMLAttributes } from 'astro/types';
+import { badgeClass, type BadgeSize, type BadgeTone, type BadgeVariant } from './variants';
+
+type Props = Omit<HTMLAttributes<'a'>, 'class'> & {
+  tone?: BadgeTone;
+  variant?: BadgeVariant;
+  size?: BadgeSize;
+  class?: string;
+  href?: string;
+};
+
+const { tone = 'neutral', variant = 'soft', size = 'md', class: cls, href, ...rest } = Astro.props;
+const classes = badgeClass({ tone, variant, size, link: href !== undefined, class: cls });
+---
+{href !== undefined
+  ? <a href={href} class={classes} {...rest}><slot /></a>
+  : <span class={classes} {...rest}><slot /></span>}

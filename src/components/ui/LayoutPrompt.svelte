@@ -10,6 +10,7 @@
   import { announce } from '../../lib/a11y';
   import * as Dialog from './dialog';
   import { getSavedLayout, getLayout, setLayout, type LayoutChoice } from '../../lib/layoutChoice';
+  import { Badge } from './badge';
 
   let open = $state(false);
   let onFlatPage = $state(false);
@@ -63,7 +64,7 @@
       <Dialog.Header class="lp-head" closeLabel="Close and keep current layout">
         <div class="lp-title-wrap">
           <div class="lp-eyebrow-row">
-            <span class="lp-pill">Redesign · Beta</span>
+            <Badge tone="accent">Redesign · Beta</Badge>
           </div>
           <Dialog.Title class="lp-title">A calmer, faster Arsenal is here</Dialog.Title>
         </div>
@@ -99,7 +100,7 @@
             </div>
             <div class="lp-card-head">
               <b>New layout</b>
-              <span class="lp-badge">Beta</span>
+              <Badge tone="accent">Beta</Badge>
             </div>
             <span class="lp-card-desc">Flat, distraction-free canvas · side question explorer · instant topic &amp; resource search.</span>
           </button>
@@ -145,11 +146,6 @@
   :global(.ui-dialog-header.lp-head) { align-items: flex-start; padding: 18px 20px 14px; }
   .lp-title-wrap { min-width: 0; }
   .lp-eyebrow-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .lp-pill, .lp-badge {
-    display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--ink); border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
-    font: 700 10.5px/1.1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
-  }
   .lp-title-wrap :global(.ui-dialog-title) { margin: 0; font-size: clamp(21px, 3vw, 25px); line-height: 1.15; letter-spacing: -.015em; }
   :global(.ui-dialog-body.lp-body) { padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
   :global(.ui-dialog-desc.lp-lede) { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }

@@ -16,6 +16,7 @@
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { topicStats, seriesOf, seriesLabel, type TopicStats, type UnitInsights, type InsightCluster } from '../../lib/papers/insights';
   import type { PartKind } from '../../lib/papers/types';
+  import { Badge } from '../ui/badge';
 
   interface Unit { code: string; badge: string; title: string; papers: number }
   let { subject, units }: { subject: string; units: Unit[] } = $props();
@@ -524,7 +525,7 @@
           {#each shownRepeats.slice(0, repLimit) as r (r.key)}
             <li class="panel if-rep">
               <div class="if-rh">
-                <span class="if-rtag">{r.tag}</span>
+                <Badge>{r.tag}</Badge>
                 {#if r.checked}<span class="if-ok" title="Checked by a person">✓ checked</span>{/if}
                 {#if r.times}<span class="if-rx">{r.times}×</span>{/if}
               </div>
@@ -631,7 +632,6 @@
   .if-reps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .if-rep { padding: 14px 16px; border-radius: var(--r-lg); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .if-rh { display: flex; align-items: center; gap: 8px; font: 600 11px/1 var(--f-mono); color: var(--muted); }
-  .if-rtag { padding: 3px 7px; border-radius: 6px; background: var(--wash); text-transform: uppercase; letter-spacing: .05em; }
   .if-ok { color: var(--good); }
   .if-rx { margin-left: auto; color: var(--h); font-size: 12px; }
   .if-rt { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.4; }

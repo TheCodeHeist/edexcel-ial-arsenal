@@ -20,6 +20,7 @@
   import SolveBar from './SolveBar.svelte';
   import ExplorerHead from './ExplorerHead.svelte';
   import { store } from '../../lib/util';
+  import { Badge } from '../ui/badge';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
@@ -454,7 +455,7 @@
         <div class="mk-narrow-bar">
           <Button aria-expanded={showFilters} onclick={() => (showFilters = !showFilters)}>
             {showFilters ? 'Hide filters' : 'Filter by type or topic'}
-            {#if filterCount > 0}<span class="mk-badge">{filterCount}</span>{/if}
+            {#if filterCount > 0}<Badge variant="count">{filterCount}</Badge>{/if}
           </Button>
           {#if filterCount > 0}
             <Button onclick={() => { types = []; chosen = []; }}>Clear filters</Button>

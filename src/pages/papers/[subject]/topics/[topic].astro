@@ -17,6 +17,7 @@ import { resourceUrl } from '../../../../lib/contribute';
 import { quote } from '../../../../lib/papers/query';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
 import ResourceList from '../../../../components/papers/ResourceList.astro';
+import Badge from '../../../../components/ui/badge/Badge.astro';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.flatMap((s) => {
@@ -123,7 +124,7 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
         {x.part.topics.length > 1 && (
           <div class="topics">
             {x.part.topics.filter((t) => t !== point.id).map((t) => topics.get(t)).filter(Boolean).map((t) =>
-              <a class="chip" href={`/papers/${s.id}/topics/${t!.id}/`} title={t!.text}>{t!.short}</a>)}
+              <Badge href={`/papers/${s.id}/topics/${t!.id}/`} title={t!.text}>{t!.short}</Badge>)}
           </div>
         )}
         {!x.paper.source.ms ? <p class="ms-missing">Mark scheme not published yet.</p> : <details class="ms">

@@ -15,6 +15,7 @@ import { fixUrl } from '../../lib/contribute';
 import { kindsOf } from '../../lib/papers/paperView';
 import PartAnswer from './PartAnswer.svelte';
 import ArticlePanel from './ArticlePanel.svelte';
+import Badge from '../ui/badge/Badge.astro';
 
 interface Props {
   p: Paper; s: PaperSubject; unit?: PaperUnit; papersBase: string;
@@ -84,9 +85,9 @@ const peekData = (pk: Peek | undefined, how: 'same' | 'alike' | 'part') => pk &&
           <h3><a href={`#q${q.number}`}>Question {q.number}</a></h3>
           <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
           {(() => { const x = seen.get(q.number); const t = topPart(q);
-            if (x && x.same > 1) return <span class="seen-badge" title={`This question has been set ${x.same} times, ${span(x)}`}>★ {x.same}×</span>;
-            if (t) return <span class="seen-badge" title={`${q.parts.length > 1 ? `Part ${t.l}` : 'This question'} has been asked ${t.a!.times} times, ${span(t.a!)}: ${t.a!.label}`}>★ {q.parts.length > 1 ? `${t.l.replace(/^\d+/, '')} ` : ''}{t.a!.times}×</span>;
-            if (x && x.alike > 1) return <span class="seen-badge alike" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</span>;
+            if (x && x.same > 1) return <Badge tone="warn" class="seen-badge" title={`This question has been set ${x.same} times, ${span(x)}`}>★ {x.same}×</Badge>;
+            if (t) return <Badge tone="warn" class="seen-badge" title={`${q.parts.length > 1 ? `Part ${t.l}` : 'This question'} has been asked ${t.a!.times} times, ${span(t.a!)}: ${t.a!.label}`}>★ {q.parts.length > 1 ? `${t.l.replace(/^\d+/, '')} ` : ''}{t.a!.times}×</Badge>;
+            if (x && x.alike > 1) return <Badge class="seen-badge" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</Badge>;
             return null; })()}
           {isPublished(q) && <span class="kx-ask-pair"><Button class="kx-ask" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</Button><AskElsewhere /></span>}
           {isPublished(q) && <Button class="suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number))} target="_blank" rel="noopener" title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></Button>}
@@ -135,7 +136,7 @@ const peekData = (pk: Peek | undefined, how: 'same' | 'alike' | 'part') => pk &&
                 )}
                 {part.topics.length > 0 && (
                   <div class="topics">
-                    {part.topics.map((t) => topics.get(t)).filter(Boolean).map((t) => <a class="chip" href={`${topicsBase}/${encodeURIComponent(t!.id)}/`} title={t!.text}>{t!.short}</a>)}
+                    {part.topics.map((t) => topics.get(t)).filter(Boolean).map((t) => <Badge href={`${topicsBase}/${encodeURIComponent(t!.id)}/`} title={t!.text}>{t!.short}</Badge>)}
                   </div>
                 )}
                 {asked.get(part.label) && (() => { const a = asked.get(part.label)!; return (

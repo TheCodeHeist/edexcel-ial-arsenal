@@ -32,6 +32,8 @@ const KINDS = {
   combobox: { re: /role=["'](?:combobox|listbox)["']/g, use: 'ui/command' },
   // a text field or a list written by hand: <Input>, <Textarea>, <NativeSelect> (or fieldClass() where a directive needs the element)
   field: { re: /<(?:select|textarea)\b(?![^>]*fieldClass)|<input\b(?![^>]*(?:type=["'](?:checkbox|radio|range|file|hidden|color|submit|button)["']|fieldClass))/g, use: '<Input>, <Textarea> or <NativeSelect> from ui/input, ui/textarea, ui/native-select' },
+  // A hand-written badge: `class="chip"` (the labs still write it on their buttons) or one of the old badge classes.
+  badge: { re: /class=["'`](?:[^"'`]*\s)?(?:chip|mk-badge|cmd-tag|pa-pill|lp-badge|lp-pill|res-ubadge|if-rtag)(?=[\s"'`])/g, use: '<Badge> from ui/badge, or badgeClass() in plain TS' },
   focusTrap: { re: /\bfocusTrap\b/g, use: 'the primitive, which traps focus itself' },
   unitPills: { re: /class=["'][^"']*\bu-pill\b/g, use: 'blocks/unit-picker' },
   zIndex: { re: /z-index\s*:\s*-?\d{2,}/g, use: 'a --z-* token from src/styles/tokens.css' },

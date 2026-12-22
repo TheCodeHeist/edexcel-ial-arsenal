@@ -26,6 +26,7 @@ import ResourceList from '../../../../components/papers/ResourceList.astro';
 import TopicPartTree, { type TreeTopicPart } from '../../../../components/papers/TopicPartTree.svelte';
 import QuestionPager from '../../../../components/papers/QuestionPager.svelte';
 import { scriptHash } from '../../../../lib/cspInline';
+import Badge from '../../../../components/ui/badge/Badge.astro';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.flatMap((s) => {
@@ -192,7 +193,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
               {x.part.topics.length > 1 && (
                 <div class="topics">
                   {x.part.topics.filter((t) => t !== point.id).map((t) => topics.get(t)).filter(Boolean).map((t) =>
-                    <a class="chip" href={`/next/${s.id}/topics/${encodeURIComponent(t!.id)}/`} title={t!.text}>{t!.short}</a>)}
+                    <Badge href={`/next/${s.id}/topics/${encodeURIComponent(t!.id)}/`} title={t!.text}>{t!.short}</Badge>)}
                 </div>
               )}
               {!x.paper.source.ms ? <p class="ms-missing">Mark scheme not published yet.</p> : <details class="ms">

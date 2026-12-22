@@ -27,6 +27,7 @@
   import { hasMath, mathify, toTex } from '../../lib/papers/typedMath';
   import EquationEditor from './EquationEditor.svelte';
   import { explainUrl, isPaperId } from '../../lib/contribute';
+  import { Badge } from '../ui/badge';
 
   /* `id` is where the answer is kept (the label on a paper page; a mock passes paper and label) and `q` the question
      it belongs to, for marking a question's parts together. `topics` are the part's spec points with their pages,
@@ -355,6 +356,7 @@
   });
 
   const scoreClass = (got: number, max: number) => (got >= max ? 'full' : got > 0 ? 'some' : 'none');
+  const SCORE_TONE = { full: 'good', some: 'warn', none: 'bad' } as const;
 </script>
 
 <div class="pa" bind:this={root}>
@@ -488,7 +490,7 @@
 
       {#if res}
         <div class="pa-result" class:old>
-          <span class={`pa-pill ${scoreClass(res.got, res.max)}`}>{res.got}/{res.max}</span>
+          <Badge size="lg" tone={SCORE_TONE[scoreClass(res.got, res.max)]}>{res.got}/{res.max}</Badge>
           <span class="pa-by">{res.by === 'auto' ? (res.got ? 'Correct' : `Not quite: the answer is ${answer}`) : res.by === 'self' ? 'Your own mark' : res.noMs ? "Kernel's mark (no official mark scheme yet)" : "Kernel's mark"}</span>
           {#if old}<span class="pa-old">You've changed your answer since: check again.</span>{/if}
         </div>
@@ -619,12 +621,6 @@
      white on amber or on a pastel dark-mode colour was not */
   .pa-box { --pk: #141414; }
   :global(:root[data-mode="dark"]) .pa-box { --pk: #fff; }
-  .pa-pill { --pc: var(--muted); padding: 5px 11px; border-radius: 999px; font: 700 14px/1 var(--f-mono);
-    color: color-mix(in srgb, var(--pc) 40%, var(--pk)); background: color-mix(in srgb, var(--pc) 12%, var(--raised));
-    border: 1.5px solid color-mix(in srgb, var(--pc) 70%, transparent); }
-  .pa-pill.full { --pc: var(--good); }
-  .pa-pill.some { --pc: var(--amph); }
-  .pa-pill.none { --pc: var(--bad); }
   .pa-by { font-size: 13.5px; font-weight: 600; }
   .pa-old { font-size: 12.5px; color: var(--amph); }
   .pa-fb { font-size: 14px; }

@@ -85,9 +85,6 @@
 :root[data-surface="phone"] .res-embed{max-width:none}
 /* A subject's Resources page: units jump strip, resourced spec points, and the gaps still to fill */
 .res-jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.res-jump .chip{text-decoration:none;color:inherit}
-.res-jump .chip small{font-weight:600;color:var(--muted)}
-.res-jump .chip:hover{background:var(--accent-soft);color:var(--accent)}
 .res-unit{scroll-margin-top:80px}
 .res-unit.full{grid-column:1/-1}
 .res-group h4{font:600 12px/1.3 var(--f-mono);letter-spacing:.04em;color:var(--muted);margin:12px 0 4px}
@@ -110,9 +107,7 @@
 .res-gaps li a{flex:none;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none}
 .res-gaps li a:hover{text-decoration:underline}
 .qcard .part+.part{margin-top:4px}
-.seen-badge{font:700 11.5px/1 var(--f-mono);padding:4px 7px;border-radius:6px;white-space:nowrap;color:var(--ink);
-  background:color-mix(in srgb,var(--amph) 26%,transparent);cursor:help}
-.seen-badge.alike{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
+.seen-badge{cursor:help}
 .pill-star{color:var(--amph);font-size:10px;margin-left:1px}
 .seen-in{margin:0 0 10px;padding:8px 12px;border-radius:var(--r-md);font-size:13px;color:var(--muted);
   border-left:3px solid var(--amph);background:color-mix(in srgb,var(--amph) 8%,transparent)}
@@ -148,8 +143,6 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 
 /* practice by topic */
 .ctas{display:flex;flex-wrap:wrap;gap:8px}
-.qcard .topics a.chip{text-decoration:none;color:inherit}
-.qcard .topics a.chip:hover{background:var(--accent-soft);color:var(--accent)}
 .topic-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:12px;align-items:start}
 .topic-unit{padding:14px 16px;border-radius:var(--r-lg)}
 .topic-unit .code{font:600 11px/1.3 var(--f-mono);letter-spacing:.08em;color:var(--muted)}

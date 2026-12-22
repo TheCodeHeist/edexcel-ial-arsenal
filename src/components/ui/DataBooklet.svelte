@@ -27,6 +27,7 @@
   import * as Sidebar from './sidebar';
   import SideTabs from './SideTabs.svelte';
   import MathsTables from './MathsTables.svelte';
+  import { Badge } from './badge';
 
   type Tab = 'article' | 'const' | 'phys' | 'chem' | 'pt' | 'maths' | 'stats';
   // a page's article for this panel (see the note above), read once on mount
@@ -292,7 +293,7 @@
         {:else if tab === 'phys'}
           {#each fPhys as g}
             <div class="db-sec">
-              <div class="db-sh"><span class="chip">{g.unit}</span><b>{g.title}</b></div>
+              <div class="db-sh"><Badge>{g.unit}</Badge><b>{g.title}</b></div>
               {#each g.items as it}
                 <div class="db-eqrow">
                   <span class="db-elbl">{it.label}</span>
@@ -333,7 +334,7 @@
           </ToggleGroup.Root>
           {#each fMaths as u}
             <div class="db-sec db-unit">
-              <div class="db-sh"><span class="chip">{u.badge}</span><b>{u.title}</b><small class="db-code">{u.code}</small></div>
+              <div class="db-sh"><Badge>{u.badge}</Badge><b>{u.title}</b><small class="db-code">{u.code}</small></div>
               {#if u.also}<p class="db-also">May also need the formulae for {u.also}.</p>{/if}
               {#if u.note}<p class="db-also">{u.note}</p>{/if}
               {#each u.sections as sec}
