@@ -8,6 +8,9 @@ import '../../styles/contribution-dialog.css';
 import { CONTRIBUTIONS } from '../../lib/contribute';
 import ContributionIcon from './ContributionIcon.astro';
 import PaperPicker from './PaperPicker.astro';
+import Input from '../ui/input/Input.astro';
+import Textarea from '../ui/textarea/Textarea.astro';
+import NativeSelect from '../ui/native-select/NativeSelect.astro';
 ---
 <dialog id="contribution-dialog" class="correction-dialog" aria-labelledby="contribution-title">
   <!-- the notch: only shown on a phone, where the form is a bottom sheet (ui/dialog/native.ts) -->
@@ -30,49 +33,49 @@ import PaperPicker from './PaperPicker.astro';
     <fieldset data-kind="correction" hidden disabled>
       <PaperPicker />
       <label>What's wrong?
-        <select name="what" required>
+        <NativeSelect size="lg" name="what" required>
           <option value="">Choose one</option>
           <option>The MCQ answer is wrong</option>
           <option>The topic tags are wrong</option>
           <option>A picture is cut off, missing or wrong</option>
           <option>The mark scheme doesn't match the question</option>
           <option>Something else</option>
-        </select>
+        </NativeSelect>
       </label>
       <label data-answer-field hidden>Correct MCQ answer
-        <select name="answer" disabled><option value="">Choose the answer</option>{['A','B','C','D'].map(letter => <option value={letter}>{letter}</option>)}</select>
+        <NativeSelect size="lg" name="answer" disabled><option value="">Choose the answer</option>{['A','B','C','D'].map(letter => <option value={letter}>{letter}</option>)}</NativeSelect>
       </label>
       <label data-topics-field hidden>Correct topics
-        <input name="topics" maxlength="160" disabled />
+        <Input size="lg" name="topics" maxlength="160" disabled />
         <small>List every spec point the part should have, with commas between them. <a data-topics-link target="_blank" rel="noopener" hidden>Find the numbers</a></small>
       </label>
       <label>Tell us more
-        <textarea name="details" rows="4" minlength="10" maxlength="1000" required placeholder="What's wrong, and how do you know?"></textarea>
+        <Textarea size="lg" name="details" rows="4" minlength="10" maxlength="1000" required placeholder="What's wrong, and how do you know?" />
         <small>Include a link to supporting evidence if useful.</small>
       </label>
     </fieldset>
     <fieldset data-kind="resource" hidden disabled>
-      <label>Subject<select name="subject" required><option value="">Choose a subject</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Maths</option></select></label>
-      <label>Spec points<input name="points" maxlength="300" required /><small>The numbers this covers, or the unit code if it covers a whole unit. <a data-points-link target="_blank" rel="noopener" hidden>Find the numbers</a></small></label>
-      <label>Link<input name="url" type="url" maxlength="500" required placeholder="https://…" /></label>
-      <label>Title<input name="title" maxlength="120" required /></label>
-      <label>Type<select name="type" required><option value="">Choose a type</option><option>Video</option><option>Lecture or playlist</option><option>Notes or revision sheet</option><option>Worked examples</option><option>Interactive or simulation</option><option>Something else</option></select></label>
-      <label>Made by<input name="creator" maxlength="80" required /></label>
-      <label><span>Start at <small>(optional)</small></span><input name="time" maxlength="8" placeholder="2:15" /></label>
-      <label>Why it's good<textarea name="why" rows="3" minlength="10" maxlength="600" required></textarea></label>
+      <label>Subject<NativeSelect size="lg" name="subject" required><option value="">Choose a subject</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Maths</option></NativeSelect></label>
+      <label>Spec points<Input size="lg" name="points" maxlength="300" required /><small>The numbers this covers, or the unit code if it covers a whole unit. <a data-points-link target="_blank" rel="noopener" hidden>Find the numbers</a></small></label>
+      <label>Link<Input size="lg" name="url" type="url" maxlength="500" required placeholder="https://…" /></label>
+      <label>Title<Input size="lg" name="title" maxlength="120" required /></label>
+      <label>Type<NativeSelect size="lg" name="type" required><option value="">Choose a type</option><option>Video</option><option>Lecture or playlist</option><option>Notes or revision sheet</option><option>Worked examples</option><option>Interactive or simulation</option><option>Something else</option></NativeSelect></label>
+      <label>Made by<Input size="lg" name="creator" maxlength="80" required /></label>
+      <label><span>Start at <small>(optional)</small></span><Input size="lg" name="time" maxlength="8" placeholder="2:15" /></label>
+      <label>Why it's good<Textarea size="lg" name="why" rows="3" minlength="10" maxlength="600" required /></label>
       <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> This links to the original work, shared by its creator.</label>
     </fieldset>
     <fieldset data-kind="mcq-explanation" hidden disabled>
       <PaperPicker mcq />
       <p class="correction-note" data-improving hidden>The explanation on the site now is filled in below. Change what you like: yours replaces it.</p>
-      <label><span>The key idea <small>(optional)</small></span><input name="idea" maxlength="300" /></label>
-      <label><span data-right-label>Why the answer is right</span><textarea name="right" rows="4" required minlength="20" maxlength="700"></textarea></label>
+      <label><span>The key idea <small>(optional)</small></span><Input size="lg" name="idea" maxlength="300" /></label>
+      <label><span data-right-label>Why the answer is right</span><Textarea size="lg" name="right" rows="4" required minlength="20" maxlength="700" /></label>
       <p class="correction-note">Explain at least one wrong option. All three is best.</p>
-      {['A','B','C','D'].map(letter => <label data-wrong={letter}>Why {letter} is wrong<textarea name={'wrong_'+letter} maxlength="500" rows="2"></textarea></label>)}
+      {['A','B','C','D'].map(letter => <label data-wrong={letter}>Why {letter} is wrong<Textarea size="lg" name={'wrong_'+letter} maxlength="500" rows="2" /></label>)}
       <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote or improved this myself and checked it against the published mark scheme.</label>
     </fieldset>
     <fieldset data-kind="recall" hidden disabled>
-      <label>Video or notes<select name="resource" required><option value="">Choose one that's on the site</option></select></label>
+      <label>Video or notes<NativeSelect size="lg" name="resource" required><option value="">Choose one that's on the site</option></NativeSelect></label>
       <p class="field-error" data-resources-problem hidden>The list didn't load. Check your connection. <button type="button" class="picker-change" data-resources-retry>Try again</button></p>
       <p class="correction-note">Add up to ten questions. Choose flashcard or multiple choice for each.</p>
       <div data-recall-list class="recall-editor"></div>
@@ -80,13 +83,13 @@ import PaperPicker from './PaperPicker.astro';
       <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote these myself and checked every answer against the resource and the spec.</label>
     </fieldset>
     <fieldset data-kind="feedback" hidden disabled>
-      <label>What kind?<select name="kind" required><option value="">Choose a type</option><option>Something's broken</option><option>An idea</option><option>Something else</option></select></label>
-      <label>Tell us more<textarea name="details" rows="5" maxlength="3000" required placeholder="What happened, or what would you like to see?"></textarea><small>For a bug, include what you expected, what happened, and your device and browser if useful.</small></label>
-      <label><span>Page it's about <small>(optional)</small></span><input name="page" type="url" maxlength="500" placeholder="https://…" /></label>
+      <label>What kind?<NativeSelect size="lg" name="kind" required><option value="">Choose a type</option><option>Something's broken</option><option>An idea</option><option>Something else</option></NativeSelect></label>
+      <label>Tell us more<Textarea size="lg" name="details" rows="5" maxlength="3000" required placeholder="What happened, or what would you like to see?" /><small>For a bug, include what you expected, what happened, and your device and browser if useful.</small></label>
+      <label><span>Page it's about <small>(optional)</small></span><Input size="lg" name="page" type="url" maxlength="500" placeholder="https://…" /></label>
     </fieldset>
     <fieldset data-credit>
-      <label>Credit<select name="credit"><option>Don't credit me</option><option>The name below</option><option value="My GitHub username">My GitHub username (needs an account)</option></select></label>
-      <label data-name-field hidden>Name to show<input name="name" maxlength="40" disabled /></label>
+      <label>Credit<NativeSelect size="lg" name="credit"><option>Don't credit me</option><option>The name below</option><option value="My GitHub username">My GitHub username (needs an account)</option></NativeSelect></label>
+      <label data-name-field hidden>Name to show<Input size="lg" name="name" maxlength="40" disabled /></label>
     </fieldset>
     <p class="correction-note" data-mode></p>
     <Button variant="primary" class="correction-primary" type="submit">Next: check it</Button>
@@ -97,7 +100,7 @@ import PaperPicker from './PaperPicker.astro';
     <p class="correction-next" data-next role="status"></p>
     <div data-person hidden></div>
     <dl data-draft></dl>
-    <textarea data-post rows="6" readonly hidden aria-label="Your suggestion, to copy"></textarea>
+    <Textarea size="lg" data-post rows="6" readonly hidden aria-label="Your suggestion, to copy" />
     <div class="correction-actions">
       <Button data-edit>Change something</Button>
       <Button data-copy>Copy it</Button>
@@ -111,14 +114,14 @@ import PaperPicker from './PaperPicker.astro';
   <template data-question-template>
     <fieldset class="recall-question" data-question>
       <legend data-question-number>Question</legend>
-      <label>Question type<select data-question-kind><option value="card">Flashcard</option><option value="mcq">Multiple choice</option></select></label>
-      <label>Question<textarea data-question-text rows="2" minlength="8" maxlength="300" required></textarea></label>
-      <label data-answer-group>Answer<textarea data-answer rows="2" maxlength="400" required></textarea></label>
+      <label>Question type<NativeSelect size="lg" data-question-kind><option value="card">Flashcard</option><option value="mcq">Multiple choice</option></NativeSelect></label>
+      <label>Question<Textarea size="lg" data-question-text rows="2" minlength="8" maxlength="300" required /></label>
+      <label data-answer-group>Answer<Textarea size="lg" data-answer rows="2" maxlength="400" required /></label>
       <fieldset data-options-group hidden disabled>
-        {['A','B','C','D','E'].map((letter, index) => <label>Option {letter}<input data-option maxlength="150" required={index < 2} /></label>)}
-        <label>Correct option<select data-correct required><option value="">Choose the answer</option>{['A','B','C','D','E'].map((letter, index) => <option value={String(index)}>{letter}</option>)}</select></label>
+        {['A','B','C','D','E'].map((letter, index) => <label>Option {letter}<Input size="lg" data-option maxlength="150" required={index < 2} /></label>)}
+        <label>Correct option<NativeSelect size="lg" data-correct required><option value="">Choose the answer</option>{['A','B','C','D','E'].map((letter, index) => <option value={String(index)}>{letter}</option>)}</NativeSelect></label>
       </fieldset>
-      <label><span>Why? <small>(optional)</small></span><textarea data-why rows="2" maxlength="400"></textarea></label>
+      <label><span>Why? <small>(optional)</small></span><Textarea size="lg" data-why rows="2" maxlength="400" /></label>
       <Button data-remove-question>Remove question</Button>
     </fieldset>
   </template>

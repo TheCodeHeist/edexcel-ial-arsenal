@@ -1,0 +1,8 @@
+---
+/* Textarea for an Astro page (design-system/ui/input.md). Any starting text goes in the slot. */
+import type { HTMLAttributes } from 'astro/types';
+import { fieldClass, type FieldSize } from '../input/variants';
+type Props = HTMLAttributes<'textarea'> & { size?: FieldSize; mono?: boolean };
+const { size = 'md', mono = false, class: cls, ...rest } = Astro.props;
+---
+<textarea class={fieldClass({ size, mono, class: `ui-textarea ${cls ?? ''}` })} {...rest}><slot /></textarea>

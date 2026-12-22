@@ -1,0 +1,8 @@
+---
+/* Input for an Astro page (design-system/ui/input.md): the same field as Input.svelte, every attribute passed through. */
+import type { HTMLAttributes } from 'astro/types';
+import { fieldClass, type FieldSize } from './variants';
+type Props = HTMLAttributes<'input'> & { size?: FieldSize; mono?: boolean };
+const { size = 'md', mono = false, class: cls, ...rest } = Astro.props;
+---
+<input class={fieldClass({ size, mono, class: cls })} {...rest} />

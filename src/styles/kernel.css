@@ -218,9 +218,7 @@
 .kx-hrow b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kx-hrow small{display:block;font:500 11px/1.4 var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* (16px on touch screens, or an iPhone zooms the page in) */
-.kx-find,.kx-name input{width:100%;box-sizing:border-box;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rim);background:var(--raised);color:var(--ink);font:500 13.5px var(--f-body);outline:none;-webkit-user-select:text;user-select:text}
-.kx-find:focus,.kx-name input:focus{border-color:var(--accent)}
-@media (pointer:coarse){.kx-find,.kx-name input,.kx-edit textarea{font-size:16px}}
+@media (pointer:coarse){.kx-edit textarea{font-size:16px}}
 .kx-name{flex:1;padding:6px 4px}
 .kx-h.kx-day{margin:18px 10px 8px}
 .kx-h.kx-day:first-of-type{margin-top:12px}
@@ -297,11 +295,8 @@
 .kx-col{display:flex;flex-direction:column;gap:6px;width:100%}
 .kx-col>input{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--rim);background:var(--solid);color:var(--ink);font:inherit;font-size:13px;outline:none}
 .kx-col>input:focus{border-color:var(--accent)}
-.kx-row input,.kx-field select{flex:1;min-width:0;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--rim);background:var(--solid);color:var(--ink);
-  font:500 12.5px var(--f-mono);outline:none;-webkit-user-select:text;user-select:text}
-.kx-row input:focus,.kx-field select:focus{border-color:var(--accent)}
+.kx-row>.ui-field,.kx-field>.ui-select{flex:1;min-width:0}
 .kx-field{display:flex;align-items:center;gap:10px;width:100%;font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.kx-field select{font-family:var(--f-body);text-transform:none;letter-spacing:0}
 
 /* about me */
 .kx-units{width:100%}
@@ -310,9 +305,6 @@
 .kx-units div{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 4px}
 .kx-units .kx-re small{margin-left:5px;font:500 11px var(--f-mono);color:var(--muted)}
 .kx-note{width:100%;display:flex;flex-direction:column;gap:5px}
-.kx-note textarea{width:100%;box-sizing:border-box;resize:vertical;padding:8px 12px;border-radius:14px;border:1px solid var(--rim);background:var(--solid);color:var(--ink);font:500 13.5px/1.5 var(--f-body);outline:none}
-.kx-note textarea:focus{border-color:var(--accent)}
-@media (pointer:coarse){.kx-note textarea{font-size:16px}}
 
 /* "Ask Kernel" on past-paper questions */
 .kx-ask{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12.5px}
@@ -341,7 +333,7 @@
 .kx-cc-why{margin:0;padding-top:8px;border-top:1px dashed var(--rim);font-size:11.5px;color:var(--muted)}
 .kx-cc-why:empty{display:none}
 .kx-howto{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
-.kx-cc-text{width:100%;box-sizing:border-box;border:1px solid var(--rim);border-radius:10px;background:var(--raised);color:var(--ink);font:12px/1.4 var(--f-mono);padding:8px;resize:vertical}
+.kx-cc-text{resize:vertical}
 /* "Use in your own AI" on a paper page (OwnAI.svelte): the same card, with more in it */
 .own-ai{display:inline-flex}
 .own-card{width:min(380px,calc(100vw - 16px));gap:12px;font-size:13px}

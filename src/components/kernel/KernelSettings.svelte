@@ -4,6 +4,8 @@
      apps the button next to "Ask Kernel" opens, and clearing history. The site itself never pays and never holds a
      key. */
   import { Button } from '../ui/button';
+  import { Input } from '../ui/input';
+  import { NativeSelect } from '../ui/native-select';
   import { onMount } from 'svelte';
   import * as ToggleGroup from '../ui/toggle-group';
   import {
@@ -162,19 +164,19 @@
     <section class="kx-card">
       <label class="kx-field">
         <span>Service</span>
-        <select value={svc.id} onchange={(e) => chooseService((e.target as HTMLSelectElement).value)}>
+        <NativeSelect value={svc.id} onchange={(e) => chooseService((e.target as HTMLSelectElement).value)}>
           {#each KEY_SERVICES as v (v.id)}<option value={v.id}>{v.name}</option>{/each}
-        </select>
+        </NativeSelect>
       </label>
       <p class="kx-fine">{svc.free}</p>
       {#if otherSet}
         <p>{svc.id === 'custom' ? 'Using' : `Using your ${svc.name} key`} {#if svc.id === 'custom'}<code>{s.otherUrl}</code>{:else}<code>…{otherKey.slice(-4)}</code>{/if}.</p>
         <label class="kx-field">
           <span>Model</span>
-          <select value={s.otherModels[svc.id] ?? ''} onchange={(e) => setAI({ otherModels: { ...s.otherModels, [svc.id]: (e.target as HTMLSelectElement).value } })}>
+          <NativeSelect value={s.otherModels[svc.id] ?? ''} onchange={(e) => setAI({ otherModels: { ...s.otherModels, [svc.id]: (e.target as HTMLSelectElement).value } })}>
             <option value="">Automatic ({s.otherAuto[svc.id] || 'best free one'})</option>
             {#each otherModels as m (m.id)}<option value={m.id}>{m.label}</option>{/each}
-          </select>
+          </NativeSelect>
         </label>
         <p class="kx-fine">If a model gives weak answers or can't use Kernel's tools (building circuits, finding papers), pick another one here.</p>
         <Button onclick={removeOther}>{svc.id === 'custom' ? 'Remove address' : 'Remove key'}</Button>
@@ -190,10 +192,10 @@
         {/if}
         <form class="kx-col" onsubmit={(e) => { e.preventDefault(); saveOther(); }}>
           {#if svc.id === 'custom'}
-            <input type="url" bind:value={urlDraft} placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false" aria-label="Address of the AI service" />
+            <Input type="url" bind:value={urlDraft} placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false" aria-label="Address of the AI service" />
           {/if}
           <div class="kx-row">
-            <input type={showKey ? 'text' : 'password'} bind:value={keyDraft} placeholder={svc.id === 'custom' ? 'Key (if it needs one)' : 'Paste your key'} autocomplete="off" spellcheck="false" aria-label="{svc.name} API key" />
+            <Input type={showKey ? 'text' : 'password'} bind:value={keyDraft} placeholder={svc.id === 'custom' ? 'Key (if it needs one)' : 'Paste your key'} autocomplete="off" spellcheck="false" aria-label="{svc.name} API key" />
             <button type="button" class="kx-icon-btn" aria-label={showKey ? 'Hide key' : 'Show key'} onclick={() => (showKey = !showKey)}>{showKey ? 'Hide' : 'Show'}</button>
             <Button variant="primary" type="submit" disabled={keyBusy || (svc.id === 'custom' ? !urlDraft.trim() : !keyDraft.trim())}>{keyBusy ? 'Checking…' : 'Save'}</Button>
           </div>
@@ -208,10 +210,10 @@
         <p>Using your Gemini key <code>…{s.geminiKey.slice(-4)}</code>.</p>
         <label class="kx-field">
           <span>Model</span>
-          <select value={s.geminiModel} onchange={(e) => setAI({ geminiModel: (e.target as HTMLSelectElement).value })}>
+          <NativeSelect value={s.geminiModel} onchange={(e) => setAI({ geminiModel: (e.target as HTMLSelectElement).value })}>
             <option value="">Automatic ({s.geminiAuto || 'Flash'})</option>
             {#each models as m (m.id)}<option value={m.id}>{m.label}</option>{/each}
-          </select>
+          </NativeSelect>
         </label>
         <p class="kx-fine">If Kernel keeps saying the model is <b>experiencing high demand</b>, pick <b>Gemini Flash-Lite Latest</b> here. It runs on separate capacity, so it's usually free when the default Flash is busy.</p>
         <Button onclick={removeKey}>Remove key</Button>
@@ -222,7 +224,7 @@
           <li>Paste it here.</li>
         </ol>
         <form class="kx-row" onsubmit={(e) => { e.preventDefault(); saveKey(); }}>
-          <input type={showKey ? 'text' : 'password'} bind:value={keyDraft} placeholder="Paste your key" autocomplete="off" spellcheck="false" aria-label="Gemini API key" />
+          <Input type={showKey ? 'text' : 'password'} bind:value={keyDraft} placeholder="Paste your key" autocomplete="off" spellcheck="false" aria-label="Gemini API key" />
           <button type="button" class="kx-icon-btn" aria-label={showKey ? 'Hide key' : 'Show key'} onclick={() => (showKey = !showKey)}>{showKey ? 'Hide' : 'Show'}</button>
           <Button variant="primary" type="submit" disabled={keyBusy || !keyDraft.trim()}>{keyBusy ? 'Checking…' : 'Save'}</Button>
         </form>

@@ -3,6 +3,8 @@
      the student picks, marking only from the mark scheme, Edexcel's wording. Copied once, then every chat there follows
      them. "About me" goes in only if they tick it: it would be leaving for another company's app. */
   import { Button } from '../ui/button';
+  import { Textarea } from '../ui/textarea';
+  import { NativeSelect } from '../ui/native-select';
   import { HELP, initKernel, kernel, type Help } from '../../lib/kernel/store.svelte';
   import { copyText } from '../../lib/kernel/handoff';
   import { tutorPrompt } from '../../lib/kernel/ownAi';
@@ -23,11 +25,11 @@
 <div class="own-tutor">
   <p>Copy these instructions once, and every chat there will help you the way you choose and mark only from the mark scheme.</p>
   <label class="kx-field"><span>Help</span>
-    <select bind:value={help}>{#each HELP as h (h.id)}<option value={h.id}>{h.label}</option>{/each}</select></label>
+    <NativeSelect bind:value={help}>{#each HELP as h (h.id)}<option value={h.id}>{h.label}</option>{/each}</NativeSelect></label>
   {#if me}<label class="own-me"><input type="checkbox" bind:checked={withMe} /> Include my “About me” from Kernel</label>{/if}
   <div class="kx-cc-row"><Button size="sm" onclick={copy}>Copy the instructions</Button></div>
   <p class="own-msg" role="status">{msg}</p>
-  {#if hand}<textarea class="kx-cc-text" readonly rows="5" aria-label="The instructions, to copy by hand" onfocus={(e) => e.currentTarget.select()}>{text}</textarea>{/if}
+  {#if hand}<Textarea size="sm" mono class="kx-cc-text" readonly rows={5} aria-label="The instructions, to copy by hand" onfocus={(e) => e.currentTarget.select()} value={text} />{/if}
   <ul>
     <li><b>Claude, ChatGPT:</b> make a Project and paste them into its instructions. You can add study packs to its files.</li>
     <li><b>Gemini:</b> make a Gem and paste them into its instructions.</li>

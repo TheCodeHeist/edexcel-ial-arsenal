@@ -4,6 +4,9 @@
      results come a page at a time, and the crops are fetched only for the page shown, from each unit's mock pool.
      The link holds the query, so a search can be shared or bookmarked. */
   import { Button } from '../ui/button';
+  import { Input } from '../ui/input';
+  import { Textarea } from '../ui/textarea';
+  import { NativeSelect } from '../ui/native-select';
   import { onMount, tick } from 'svelte';
   import { ask } from '../ui/alert-dialog';
   import * as ToggleGroup from '../ui/toggle-group';
@@ -576,7 +579,7 @@
     {#if showTopics}
       <div class="bk-drawer">
         <div class="inline">
-          <input class="textin" type="search" placeholder="Narrow the list: momentum, 4.12 …" bind:value={topicFilter} aria-label="Narrow the spec points"
+          <Input class="textin" type="search" placeholder="Narrow the list: momentum, 4.12 …" bind:value={topicFilter} aria-label="Narrow the spec points"
             onkeydown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
           {#if fTopics.length}<Button onclick={() => (fTopics = [])}>Clear ({fTopics.length})</Button>{/if}
         </div>
@@ -609,8 +612,8 @@
           <fieldset>
             <legend>Series</legend>
             <div class="inline">
-              <label>From <select bind:value={fFrom}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</select></label>
-              <label>to <select bind:value={fTo}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</select></label>
+              <label>From <NativeSelect size="sm" bind:value={fFrom}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
+              <label>to <NativeSelect size="sm" bind:value={fTo}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
             </div>
             <div class="chips">
               {#each MONTHS as [m, name] (m)}
@@ -633,15 +636,15 @@
             <legend>Marks &amp; flags</legend>
             <div class="inline">
               <span class="lbl">Part marks</span>
-              <input class="numin" inputmode="numeric" placeholder="min" bind:value={fMarksMin} aria-label="Fewest marks for a part" />
+              <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fMarksMin} aria-label="Fewest marks for a part" />
               <span>to</span>
-              <input class="numin" inputmode="numeric" placeholder="max" bind:value={fMarksMax} aria-label="Most marks for a part" />
+              <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fMarksMax} aria-label="Most marks for a part" />
             </div>
             <div class="inline">
               <span class="lbl">Question</span>
-              <input class="numin" inputmode="numeric" placeholder="min" bind:value={fQMin} aria-label="Fewest marks for the whole question" />
+              <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fQMin} aria-label="Fewest marks for the whole question" />
               <span>to</span>
-              <input class="numin" inputmode="numeric" placeholder="max" bind:value={fQMax} aria-label="Most marks for the whole question" />
+              <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fQMax} aria-label="Most marks for the whole question" />
             </div>
             <label class="check"><input type="checkbox" bind:checked={fSynoptic} /> Synoptic: tests another unit's spec</label>
             <label class="check"><input type="checkbox" bind:checked={fSkill} /> Practical skills</label>
@@ -653,7 +656,7 @@
             {#each sortKeys as k, i (i)}
               <div class="inline sortrow">
                 <span class="lbl">{i ? 'then' : 'by'}</span>
-                <select bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</select>
+                <NativeSelect size="sm" class="sort-sel" bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</NativeSelect>
                 {#if k.field !== 'random'}
                   <Button onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</Button>
                 {/if}
@@ -673,8 +676,8 @@
     {#if showQuery}
       <fieldset class="bk-drawer">
         <legend>Query <small>combined with any filters above · Ctrl+Enter searches</small></legend>
-        <textarea class="query" class:bad={error?.src !== undefined} rows="2" spellcheck="false" bind:value={advanced} onkeydown={onKey}
-          placeholder={'e.g. kind = calc and marks >= 4 and year >= 2021 order by marks desc'} aria-label="Query"></textarea>
+        <Textarea mono class="query" aria-invalid={error?.src !== undefined} rows={2} spellcheck="false" bind:value={advanced} onkeydown={onKey}
+          placeholder={'e.g. kind = calc and marks >= 4 and year >= 2021 order by marks desc'} aria-label="Query" />
         {#if error?.src !== undefined}
           <div class="qerr" role="alert">
             <pre aria-hidden="true">{error.src}{'\n'}{' '.repeat(Math.min(error.pos ?? 0, error.src.length))}^</pre>
@@ -736,8 +739,8 @@
     <fieldset>
       <legend>Series</legend>
       <div class="inline">
-        <label>From <select bind:value={fFrom}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</select></label>
-        <label>to <select bind:value={fTo}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</select></label>
+        <label>From <NativeSelect size="sm" bind:value={fFrom}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
+        <label>to <NativeSelect size="sm" bind:value={fTo}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
       </div>
       <div class="chips">
         {#each MONTHS as [m, name] (m)}
@@ -759,21 +762,21 @@
       </div>
       <div class="inline">
         <span class="lbl">Part marks</span>
-        <input class="numin" inputmode="numeric" placeholder="min" bind:value={fMarksMin} aria-label="Fewest marks for a part" />
+        <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fMarksMin} aria-label="Fewest marks for a part" />
         <span>to</span>
-        <input class="numin" inputmode="numeric" placeholder="max" bind:value={fMarksMax} aria-label="Most marks for a part" />
+        <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fMarksMax} aria-label="Most marks for a part" />
       </div>
       <div class="inline">
         <span class="lbl">Question marks</span>
-        <input class="numin" inputmode="numeric" placeholder="min" bind:value={fQMin} aria-label="Fewest marks for the whole question" />
+        <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fQMin} aria-label="Fewest marks for the whole question" />
         <span>to</span>
-        <input class="numin" inputmode="numeric" placeholder="max" bind:value={fQMax} aria-label="Most marks for the whole question" />
+        <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fQMax} aria-label="Most marks for the whole question" />
       </div>
     </fieldset>
 
     <fieldset>
       <legend>Words and more</legend>
-      <input class="textin" type="search" placeholder="Words in the question, e.g. terminal velocity" bind:value={fText} aria-label="Words in the question" />
+      <Input class="textin" type="search" placeholder="Words in the question, e.g. terminal velocity" bind:value={fText} aria-label="Words in the question" />
       <label class="check"><input type="checkbox" bind:checked={fSynoptic} /> Synoptic: tests another unit's spec</label>
       <label class="check"><input type="checkbox" bind:checked={fSkill} /> Practical skills</label>
       <label class="check"><input type="checkbox" bind:checked={fHuman} /> Checked by a person</label>
@@ -790,7 +793,7 @@
       {/if}
     </div>
     {#if showTopics}
-      <input class="textin" type="search" placeholder="Narrow the list: momentum, 4.12 …" bind:value={topicFilter} aria-label="Narrow the spec points"
+      <Input class="textin" type="search" placeholder="Narrow the list: momentum, 4.12 …" bind:value={topicFilter} aria-label="Narrow the spec points"
         onkeydown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
       <div class="topic-pick">
         {#each filteredTopicUnits as u (u.code)}
@@ -817,8 +820,8 @@
 
   <fieldset>
     <legend>Query <small>optional, combined with the filters above</small></legend>
-    <textarea class="query" class:bad={error?.src !== undefined} rows="2" spellcheck="false" bind:value={advanced} onkeydown={onKey}
-      placeholder={'e.g. kind = calc and marks >= 4 and year >= 2021 order by marks desc'} aria-label="Query"></textarea>
+    <Textarea mono class="query" aria-invalid={error?.src !== undefined} rows={2} spellcheck="false" bind:value={advanced} onkeydown={onKey}
+      placeholder={'e.g. kind = calc and marks >= 4 and year >= 2021 order by marks desc'} aria-label="Query" />
     {#if error?.src !== undefined}
       <div class="qerr" role="alert">
         <pre aria-hidden="true">{error.src}{'\n'}{' '.repeat(Math.min(error.pos ?? 0, error.src.length))}^</pre>
@@ -862,7 +865,7 @@
       {#each sortKeys as k, i (i)}
         <div class="inline sortrow">
           <span class="lbl">{i ? 'then' : 'by'}</span>
-          <select bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</select>
+          <NativeSelect size="sm" class="sort-sel" bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</NativeSelect>
           {#if k.field !== 'random'}
             <Button onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</Button>
           {/if}
@@ -952,12 +955,12 @@
         {#if pages > 1}
           <div class="mk-ex-foot">
             <Button disabled={page <= 1 || pageBusy} onclick={() => go(page - 1)}>← Prev</Button>
-            <select class="mk-pg-sel" aria-label="Jump to result page" value={String(page)} disabled={pageBusy}
+            <NativeSelect size="sm" class="mk-pg-sel" aria-label="Jump to result page" value={String(page)} disabled={pageBusy}
               onchange={(e) => go(Number(e.currentTarget.value))}>
               {#each Array.from({ length: pages }, (_, i) => i + 1) as p}
                 <option value={String(p)}>{p} / {pages}</option>
               {/each}
-            </select>
+            </NativeSelect>
             <Button disabled={page >= pages || pageBusy} onclick={() => go(page + 1)}>Next →</Button>
           </div>
         {/if}
@@ -1101,11 +1104,7 @@
   .chips small { opacity: .6; margin-left: 2px; font-weight: 500; }
   .inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
   .lbl { font: 600 11.5px/1 var(--f-mono); color: var(--muted); min-width: 4.5em; }
-  select, .numin, .textin, .query { border: 1px solid var(--rim); background: var(--raised); color: var(--ink); border-radius: var(--r-sm); font: inherit; padding: 6px 8px; }
-  .numin { width: 4.5em; }
-  .textin { width: 100%; box-sizing: border-box; }
-  .query { width: 100%; box-sizing: border-box; font: 500 13.5px/1.5 var(--f-mono); resize: vertical; min-height: 3.2em; }
-  .query.bad { border-color: var(--redox); }
+  .inline :global(.numin) { width: 4.5em; }
   .check { display: flex; gap: 8px; align-items: center; font-size: 13.5px; }
   .hint { margin: 0; font-size: 12.5px; color: var(--muted); }
   .picked { font-size: 12.5px; color: var(--muted); }
@@ -1124,7 +1123,7 @@
   .ref .eg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .ref .eg .chip { font: 500 12px/1.3 var(--f-mono); cursor: pointer; border: 1px solid var(--rim); }
   .ref .sortable { color: var(--accent); }
-  .sortrow select { min-width: 12em; }
+  .sortrow :global(.sort-sel) { min-width: 12em; }
   .go { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
   .err { margin: 0; color: var(--redox); font-size: 14px; flex-basis: 100%; }
   .asq { margin: 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }

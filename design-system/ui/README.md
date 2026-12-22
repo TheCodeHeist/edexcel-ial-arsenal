@@ -15,6 +15,7 @@ The brand book, [DESIGN.md](../DESIGN.md), still comes first. Everything here is
 | Tabs | Views of one thing, one shown at a time, with arrow keys. | [tabs.md](tabs.md) |
 | Sidebar | A window docked beside the page (the question list; Kernel or the booklet): room rule, docking, resizing. | [sidebar.md](sidebar.md) |
 | Command | A box to type in over a list of rows, worked from the keyboard (the Ctrl+K search). | [command.md](command.md) |
+| Input, Textarea, Native Select | The fields: one line, several lines, a list to pick from. One look for all three. | [input.md](input.md) |
 | Dialog | A window in the middle of the screen that the student has to deal with before going back to the page. A bottom sheet on a phone. | [dialog.md](dialog.md) |
 | Drawer | A panel that comes up from the bottom on every screen size, with a notch to drag, snap points and swipe to close. | [drawer.md](drawer.md) |
 | Popover | A small window beside the button that opened it, closed by clicking away. A bottom sheet on a phone. | [popover.md](popover.md) |
