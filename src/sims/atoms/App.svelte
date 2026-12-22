@@ -2,6 +2,8 @@
   /* Atoms & Bonding Lab: Edexcel IAL Chemistry Unit 1 (WCH11) + Intermolecular Forces (Topic 8).
      Tabs with hash routes: #shapes, #orbitals, #ie, #lattices, #imf, #massspec, #practice. */
   import { onMount, tick } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -25,7 +27,9 @@
   type Mode = 'shapes' | 'orbitals' | 'ie' | 'lattices' | 'imf' | 'massspec' | 'practice';
   type Stats = [string, string | number][];
 
-  const shapes = persisted<ShapesPrefs>('atoms-shapes', SHAPES);
+  // Saved choices still win, including visits that first open a different Atoms tab.
+  const phoneShapesDefaults = getLayout() === 'next' && getSurface().surface === 'phone';
+  const shapes = persisted<ShapesPrefs>('atoms-shapes', phoneShapesDefaults ? { ...SHAPES, showDipoles: true } : SHAPES);
   const orbitals = persisted<OrbitalsPrefs>('atoms-orbitals', ORBITALS);
   const ie = persisted<IePrefs>('atoms-ie', IE_PREFS);
   const lattices = persisted<LatticesPrefs>('atoms-lattices', LATTICES_PREFS);
@@ -35,6 +39,7 @@
   const topic = persisted<{ t: Topic | 'all' }>('atoms-topic', { t: 'all' });
   score.streak = 0;
 
+  let phoneBeta = $state(getLayout() === 'next' && getSurface().surface === 'phone');
   let mode = $state<Mode>('shapes');
   let ieRef = $state<ReturnType<typeof Ionisation>>();
   let massRef = $state<ReturnType<typeof MassSpec>>();
@@ -321,10 +326,14 @@
   ]);
 
   onMount(() => {
+    initLayout(); initSurface();
+    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    update();
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
@@ -332,7 +341,7 @@
   back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.shapes}><Shapes prefs={shapes} hidden={mode !== 'shapes'} bind:stats={stats.shapes} /></div>
+<div bind:this={views.shapes}><Shapes prefs={shapes} {phoneBeta} hidden={mode !== 'shapes'} bind:stats={stats.shapes} /></div>
 <div bind:this={views.orbitals}><Orbitals prefs={orbitals} hidden={mode !== 'orbitals'} bind:stats={stats.orbitals} /></div>
 <div bind:this={views.ie}><Ionisation bind:this={ieRef} prefs={ie} hidden={mode !== 'ie'} bind:stats={stats.ie} /></div>
 <div bind:this={views.lattices}><Lattices prefs={lattices} hidden={mode !== 'lattices'} bind:stats={stats.lattices} /></div>
