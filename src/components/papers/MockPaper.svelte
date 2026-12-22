@@ -22,6 +22,7 @@
   import { store } from '../../lib/util';
   import { Badge } from '../ui/badge';
   import { cardClass } from '../ui/card';
+  import * as InputGroup from '../ui/input-group';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
@@ -693,16 +694,14 @@
             <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
             {#if phase === 'marking'}
               <a class="src" href={`${papersBase}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
-              <div class="score-wrap">
-                <button type="button" class="step-btn" aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</button>
-                <label class="score">
-                  <input type="number" inputmode="numeric" min="0" max={q.marks} value={scoreOf(i) ?? ''}
-                    title={scores[i] === undefined && auto(q) !== undefined ? 'From your answers above (Kernel and the MCQ keys); change it if you disagree' : undefined}
-                    oninput={(e) => setScore(i, e.currentTarget.value, q.marks)} aria-label={`Marks for question ${i + 1}`} />
-                  <span>/ {q.marks}</span>
-                </label>
-                <button type="button" class="step-btn" aria-label={`Add 1 mark to question ${i + 1}`} onclick={() => stepScore(i, 1, q.marks)}>+</button>
-              </div>
+              <InputGroup.Root size="sm" mono class="score-wrap">
+                <InputGroup.Addon class="step"><InputGroup.Button aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</InputGroup.Button></InputGroup.Addon>
+                <InputGroup.Input type="number" inputmode="numeric" min="0" max={q.marks} value={scoreOf(i) ?? ''} class="score-num"
+                  title={scores[i] === undefined && auto(q) !== undefined ? 'From your answers above (Kernel and the MCQ keys); change it if you disagree' : undefined}
+                  oninput={(e) => setScore(i, e.currentTarget.value, q.marks)} aria-label={`Marks for question ${i + 1}`} />
+                <InputGroup.Addon>/ {q.marks}</InputGroup.Addon>
+                <InputGroup.Addon class="step"><InputGroup.Button aria-label={`Add 1 mark to question ${i + 1}`} onclick={() => stepScore(i, 1, q.marks)}>+</InputGroup.Button></InputGroup.Addon>
+              </InputGroup.Root>
             {/if}
           </div>
           {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
@@ -883,16 +882,14 @@
             <div class="qhead">
               <h3>Question {i + 1}</h3>
               <a class="src" href={`${papersBase}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
-              <div class="score-wrap">
-                <button type="button" class="step-btn" aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</button>
-                <label class="score">
-                  <input type="number" inputmode="numeric" min="0" max={q.marks} value={scoreOf(i) ?? ''}
-                    title={scores[i] === undefined && auto(q) !== undefined ? 'From your answers above (Kernel and the MCQ keys); change it if you disagree' : undefined}
-                    oninput={(e) => setScore(i, e.currentTarget.value, q.marks)} aria-label={`Marks for question ${i + 1}`} />
-                  <span>/ {q.marks}</span>
-                </label>
-                <button type="button" class="step-btn" aria-label={`Add 1 mark to question ${i + 1}`} onclick={() => stepScore(i, 1, q.marks)}>+</button>
-              </div>
+              <InputGroup.Root size="sm" mono class="score-wrap">
+                <InputGroup.Addon class="step"><InputGroup.Button aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</InputGroup.Button></InputGroup.Addon>
+                <InputGroup.Input type="number" inputmode="numeric" min="0" max={q.marks} value={scoreOf(i) ?? ''} class="score-num"
+                  title={scores[i] === undefined && auto(q) !== undefined ? 'From your answers above (Kernel and the MCQ keys); change it if you disagree' : undefined}
+                  oninput={(e) => setScore(i, e.currentTarget.value, q.marks)} aria-label={`Marks for question ${i + 1}`} />
+                <InputGroup.Addon>/ {q.marks}</InputGroup.Addon>
+                <InputGroup.Addon class="step"><InputGroup.Button aria-label={`Add 1 mark to question ${i + 1}`} onclick={() => stepScore(i, 1, q.marks)}>+</InputGroup.Button></InputGroup.Addon>
+              </InputGroup.Root>
             </div>
             {#each q.parts as part}
               <div class="ms-part">
@@ -965,12 +962,9 @@
   .marking { margin-top: 26px; }
   .qhead .src { font: 600 12px/1 var(--f-mono); color: var(--accent); text-decoration: none; }
   .qhead .src:hover { text-decoration: underline; }
-  .score-wrap { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-  .step-btn { display: none; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--rim); background: var(--raised);
-    color: var(--ink); font: 700 18px/1 var(--f-mono); cursor: pointer; place-items: center; }
-  .step-btn:active { transform: scale(.92); }
-  .score { display: flex; gap: 6px; align-items: center; font: 600 13px/1 var(--f-mono); color: var(--muted); }
-  .score input { width: 4.2em; padding: 5px 6px; border-radius: var(--r-sm); border: 1px solid var(--rim); background: var(--raised); color: var(--ink); font: inherit; text-align: right; }
+  /* the marks box: −, the number, "/ max" and + in one field (ui/input-group); the number is centred and short */
+  :global(.score-wrap) { margin-left: auto; width: auto; flex: none; }
+  :global(.score-num) { width: 2.6em; text-align: center; font-variant-numeric: tabular-nums; }
   .plabel { margin: 10px 0 4px; font: 600 12px/1 var(--f-mono); color: var(--muted); }
   .mock-total { margin-top: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; border-radius: var(--r-lg); }
   .mock-total b { font: 700 24px/1 var(--f-mono); }
@@ -1001,17 +995,15 @@
   :global(:root[data-surface="phone"]) .acts :global(.btn),
   :global(:root[data-surface="phone"]) .pdfs :global(.btn) { justify-content: center; min-height: 38px; font-size: 12.5px; }
   :global(:root[data-surface="phone"]) .mock-jump { position: static; margin-inline: 0; border-radius: var(--r-lg); border-inline: 1px solid var(--rim); }
-  :global(:root[data-surface="phone"]) .step-btn,
-  :global(:root[data-surface="tablet"]) .step-btn { display: grid; }
-  :global(:root[data-surface="phone"]) .score input,
-  :global(:root[data-surface="tablet"]) .score input { width: 3.4em; text-align: center; min-height: 36px; font-size: 15px; }
+  :global(:root:is([data-surface="phone"],[data-surface="tablet"]) .score-wrap) { height: 40px; }
+  :global(:root:is([data-surface="phone"],[data-surface="tablet"]) .score-wrap .ui-input-group-btn) { width: 30px; height: 30px; }
   :global(:root[data-surface="tablet"]) .mock-bar { top: calc(72px + env(safe-area-inset-top, 0px)); }
   :global(:root[data-surface="tablet"]) .mock-jump { position: static; }
 
   .mock-article-print { display: none; }
 
   @media print {
-    .mock-bar, .mock-end, .mock-total :global(.btn), .mock-jump, .step-btn, .pq-article, .pq-ex, .pq-ex-bg, .pq-top, .pq-pager { display: none !important; }
+    .mock-bar, .mock-end, .mock-total :global(.btn), .mock-jump, :global(.score-wrap .step), .pq-article, .pq-ex, .pq-ex-bg, .pq-top, .pq-pager { display: none !important; }
     .mock-article-print { display: block; }
     .pq-one .qcard { display: block !important; }
   }

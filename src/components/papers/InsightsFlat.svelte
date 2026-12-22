@@ -12,7 +12,7 @@
   import * as ToggleGroup from '../ui/toggle-group';
   import * as Tabs from '../ui/tabs';
   import { SortHead } from '../ui/table';
-  import SearchInput from '../ui/SearchInput.svelte';
+  import { SearchField } from '../ui/input-group';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { topicStats, seriesOf, seriesLabel, type TopicStats, type UnitInsights, type InsightCluster } from '../../lib/papers/insights';
   import type { PartKind } from '../../lib/papers/types';
@@ -432,7 +432,7 @@
 
     {:else if lens === 'topics'}
       <div class="if-toolbar">
-        <SearchInput bind:value={topicQ} placeholder="Filter spec points…" label="Filter spec points" size="sm" />
+        <SearchField bind:value={topicQ} placeholder="Filter spec points…" label="Filter spec points" size="sm" />
         <ToggleGroup.Root label="Filter" options={FILTERS} bind:value={filter} />
         <ToggleGroup.Root label="Display" value={topicMode} onValueChange={setTopicMode} options={[['list', 'List'], ['matrix', 'Matrix']]} />
       </div>
@@ -513,7 +513,7 @@
 
     {:else}
       <div class="if-toolbar">
-        <SearchInput bind:value={repQ} placeholder="Filter repeated questions…" label="Filter repeated questions" size="sm" oninput={() => (repLimit = REP_INIT)} />
+        <SearchField bind:value={repQ} placeholder="Filter repeated questions…" label="Filter repeated questions" size="sm" oninput={() => (repLimit = REP_INIT)} />
         <ToggleGroup.Root label="Repeat type" bind:value={repKind} onValueChange={() => (repLimit = REP_INIT)}
           options={[['all', 'All'], ['asked', 'Same idea'], ['same', 'Word for word', 'Exact'], ['similar', 'Similar']]} />
         <span class="if-rcount">{shownRepeats.length} {shownRepeats.length === 1 ? 'group' : 'groups'}</span>
@@ -587,7 +587,7 @@
   .if-spark i { width: 4px; height: max(2px, calc(var(--sh) * 14px)); background: color-mix(in srgb, var(--h) 65%, transparent); border-radius: 2px 2px 0 0; }
 
   .if-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .if-toolbar :global(.search) { flex: 1 1 200px; max-width: 280px; }
+  .if-toolbar :global(.ui-search) { flex: 1 1 200px; max-width: 280px; }
   .if-rcount { margin-left: auto; font: 600 12px/1 var(--f-mono); color: var(--muted); }
 
   .if-scroll { overflow-x: auto; border-radius: var(--r-lg); }
@@ -648,6 +648,6 @@
   @media (max-width: 960px) { .if-cards { grid-template-columns: minmax(0, 1fr); } .if-makeup { grid-template-columns: minmax(0, 1fr); } }
   :global(:root[data-booklet-docked]) .if-cards { grid-template-columns: minmax(0, 1fr); }
   :global(:root[data-booklet-docked]) .if-makeup { grid-template-columns: minmax(0, 1fr); }
-  :global(:root[data-surface="phone"]) .if-toolbar :global(.search) { max-width: none; flex: 1 1 100%; }
+  :global(:root[data-surface="phone"]) .if-toolbar :global(.ui-search) { max-width: none; flex: 1 1 100%; }
   :global(:root[data-surface="phone"]) .if-rcount { margin-left: 0; }
 </style>

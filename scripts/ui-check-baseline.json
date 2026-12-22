@@ -28,12 +28,10 @@
   "unitPills": 1
  },
  "src/components/papers/MockPaper.svelte": {
-  "field": 2,
   "unitPills": 1,
   "zIndex": 2
  },
  "src/components/papers/QuestionBank.svelte": {
-  "field": 1,
   "unitPills": 1,
   "zIndex": 1
  },
@@ -44,11 +42,11 @@
   "chip": 1
  },
  "src/components/ui/DataBooklet.svelte": {
-  "field": 1,
   "card": 1
  },
  "src/components/ui/SearchInput.svelte": {
-  "field": 1
+  "field": 1,
+  "search": 1
  },
  "src/components/ui/SideTabs.svelte": {
   "seg": 1
@@ -129,6 +127,7 @@
  "src/sims/carbon/Codex.svelte": {
   "chip": 1,
   "oldSeg": 3,
+  "search": 1,
   "btn": 2
  },
  "src/sims/carbon/Identify.svelte": {
@@ -137,6 +136,7 @@
  },
  "src/sims/carbon/Inventory.svelte": {
   "chip": 1,
+  "search": 1,
   "btn": 2
  },
  "src/sims/carbon/Lab.svelte": {
@@ -301,6 +301,7 @@
  },
  "src/sims/graph/FunctionsGuide.svelte": {
   "chip": 2,
+  "search": 1,
   "btn": 2
  },
  "src/sims/kinetics/Catalyst.svelte": {

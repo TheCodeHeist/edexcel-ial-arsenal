@@ -34,7 +34,7 @@
      The first unit is rendered on the server, so topics show before JavaScript runs. */
   import { thousands } from '../lib/fmt';
   import { onMount, tick } from 'svelte';
-  import SearchInput from './ui/SearchInput.svelte';
+  import { SearchField } from './ui/input-group';
   import { carousel } from '../lib/ui/jumpCarousel';
   import { cardClass } from './ui/card';
 
@@ -125,7 +125,7 @@
 {/snippet}
 
 <div class="tp-bar">
-  <SearchInput bind:value={q} bind:input={searchEl} placeholder="Find a topic, code or keyword…" label="Find a topic across all units" />
+  <SearchField bind:value={q} bind:ref={searchEl} placeholder="Find a topic, code or keyword…" label="Find a topic across all units" />
   <a class="tp-print" href={`/next/${subject}/bank/`} title="Pick spec points in the question bank and download them with their mark scheme as PDFs">
     Print a topical PDF <span aria-hidden="true">→</span>
   </a>

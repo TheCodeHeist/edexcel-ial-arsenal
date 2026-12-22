@@ -1,5 +1,6 @@
 <script lang="ts">
-  /* A glass search field with a magnifier. size="sm" is the compact one used inside panels. */
+  /* The labs' old glass search field, kept so they look the same while they wait to move over. Everything else uses
+     SearchField from ui/input-group (design-system/ui/input-group.md); the build fails on a new SearchInput. */
   let { value = $bindable(''), input = $bindable<HTMLInputElement | undefined>(), placeholder, label, size = 'md', oninput, cls = '' }: {
     value: string; input?: HTMLInputElement; placeholder: string; label: string; size?: 'sm' | 'md'; oninput?: (v: string) => void; cls?: string;
   } = $props();

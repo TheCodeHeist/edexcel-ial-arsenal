@@ -46,7 +46,7 @@ body{line-height:1.55}
 
 /* finder */
 .finder{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.finder .search{flex:1 1 220px;max-width:340px}
+.finder .ui-search{flex:1 1 220px;max-width:340px}
 .empty-state{padding:28px;text-align:center;color:var(--muted)}
 .empty-state h3{color:var(--ink);margin-bottom:6px}
 .empty-state p{margin:0 auto;max-width:48ch}
@@ -84,5 +84,5 @@ body{line-height:1.55}
 @media (max-width:760px){
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero-art{max-width:260px;grid-row:1}
-  .finder .search{max-width:none}
+  .finder .ui-search{max-width:none}
 }

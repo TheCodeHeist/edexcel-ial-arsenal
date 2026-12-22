@@ -28,6 +28,7 @@
   import SideTabs from './SideTabs.svelte';
   import MathsTables from './MathsTables.svelte';
   import { Badge } from './badge';
+  import { SearchField } from './input-group';
 
   type Tab = 'article' | 'const' | 'phys' | 'chem' | 'pt' | 'maths' | 'stats';
   // a page's article for this panel (see the note above), read once on mount
@@ -260,12 +261,7 @@
           <button type="button" class="car-arrow" data-dir="1" aria-label="Later sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
         </div>
         {#if tab !== 'stats' && tab !== 'article'}
-        <div class="search sm db-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
-          </svg>
-          <input bind:this={inputEl} data-autofocus type="search" bind:value={q} placeholder={tab === 'maths' ? 'Filter formulae…' : 'Filter constants, equations, elements…'} aria-label="Filter data booklet" />
-        </div>
+        <SearchField size="sm" class="db-search" bind:ref={inputEl} data-autofocus bind:value={q} placeholder={tab === 'maths' ? 'Filter formulae…' : 'Filter constants, equations, elements…'} label="Filter data booklet" />
         {/if}
       </div>
 

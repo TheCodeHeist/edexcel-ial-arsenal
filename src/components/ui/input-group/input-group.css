@@ -1,0 +1,29 @@
+/* Input Group (design-system/ui/input-group.md). The group is a .ui-field (input.css draws the pill, the sizes and
+   the phone's 16px), laid out as a row; the input inside is bare and the group takes its focus ring. Addons are
+   muted; a button inside is a small round one that sits in the pill's end. */
+.ui-input-group{display:flex;align-items:center;gap:8px;cursor:text}
+.ui-input-group:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.ui-input-group:has(.ui-input-group-control[aria-invalid="true"]){border-color:var(--bad)}
+.ui-input-group-control{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;outline:none;color:inherit;font:inherit;
+  -webkit-user-select:text;user-select:text}
+.ui-input-group-control::placeholder{color:var(--muted)}
+.ui-input-group-control:focus-visible{outline:none;box-shadow:none}
+.ui-input-group-addon{display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--muted);white-space:nowrap}
+.ui-input-group-addon svg{width:16px;height:16px}
+.ui-input-group.sm{gap:6px}
+.ui-input-group.sm .ui-input-group-addon svg{width:14px;height:14px}
+.ui-input-group-addon:has(.ui-input-group-btn):first-child{margin-left:-10px}
+.ui-input-group-addon:has(.ui-input-group-btn):last-child{margin-right:-10px}
+.ui-input-group.sm .ui-input-group-addon:has(.ui-input-group-btn):first-child{margin-left:-7px}
+.ui-input-group.sm .ui-input-group-addon:has(.ui-input-group-btn):last-child{margin-right:-7px}
+.ui-input-group-btn{display:inline-grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:999px;background:transparent;
+  color:var(--ink);font:600 15px/1 var(--f-body);cursor:pointer;transition:background-color .15s}
+.ui-input-group-btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ui-input-group-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ui-input-group-btn:active{transform:scale(.92)}
+.ui-input-group.sm .ui-input-group-btn{width:22px;height:22px}
+.ui-input-group.lg .ui-input-group-btn{width:32px;height:32px}
+.ui-input-group input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+.ui-input-group input[type="number"]::-webkit-inner-spin-button,.ui-input-group input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+:root[data-motion="reduced"] .ui-input-group-btn{transition:none}
+@media (forced-colors:active){.ui-input-group:focus-within{outline:2px solid Highlight}}
