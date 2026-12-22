@@ -132,3 +132,6 @@
   flex:0 0 100%;margin-left:0;min-height:2.9em;display:grid;place-items:center;
   text-align:center;font-variant-numeric:tabular-nums
 }
+
+/* Preserve the end of the stage scroll area behind the phone Controls launcher. */
+.mc-two[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}

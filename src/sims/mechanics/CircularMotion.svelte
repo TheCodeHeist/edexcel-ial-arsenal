@@ -31,6 +31,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { deg2rad, fmt, fmtTrim, G, solveConicalPendulum, solveBankedTrack, solveVerticalCircle } from './physics';
@@ -40,6 +43,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   const vert = $derived.by(() => solveVerticalCircle(prefs.mass, prefs.radius, prefs.uBottom, prefs.support, prefs.thetaDeg));
   const con = $derived.by(() => solveConicalPendulum(prefs.mass, prefs.cLength, prefs.cOmega));
@@ -146,7 +153,7 @@
   });
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Circular motion visualiser">
     <div class="stage-head">
       <div class="label-chip">
@@ -282,6 +289,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope={`mechanics:circle:${prefs.mode}`} labClass="mc-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Circular motion controls">
     <div class="ph"><h2>Controls</h2></div>
     <div class="ctls">
@@ -334,4 +349,4 @@
       { id: 'M3.4.4', label: 'Vertical circle' },
     ]} />
   </aside>
-</main>
+{/snippet}

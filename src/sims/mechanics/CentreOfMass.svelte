@@ -37,6 +37,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import { fmt, fmtTrim, rad2deg, solveLaminaCoM, solveSolid3DCoM } from './physics';
@@ -46,6 +49,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   const PRESETS_2D: Record<string, { label: string; pieces: LaminaPiece[]; pivots: { label: string; x: number; y: number }[] }> = {
     lshape: {
@@ -181,7 +188,7 @@
   const s3y = (y: number) => 282 - y * 34;
 </script>
 
-<main class="layout mc-two" hidden={off}>
+<main class="layout mc-two" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Centre of mass visualiser">
     <div class="stage-head">
       <div class="label-chip">
@@ -341,6 +348,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope={`mechanics:com:${prefs.mode}`} labClass="mc-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Centre of mass controls">
     <div class="ph"><h2>Geometry &amp; Stability</h2></div>
     <div class="ctls">
@@ -384,4 +399,4 @@
       { id: 'M3.5.2', label: 'Toppling (M3)' },
     ]} />
   </aside>
-</main>
+{/snippet}
