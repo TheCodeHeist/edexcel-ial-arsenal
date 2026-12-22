@@ -7,6 +7,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Born–Haber Cycles: 3D energy-level staircase, lattice energy, polarisation (exp vs theo) & enthalpy of solution (Spec 12.1–12.7). */
   import View3D from './View3D.svelte';
   import type { BHLook } from './bornhaber3d';
@@ -53,14 +54,14 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose an ionic compound">
+    <Carousel newDesignPhoneLab noun="ionic compounds" listClass="picker" role="group" aria-label="Choose an ionic compound">
       {#each BH_CYCLES as c (c.id)}
-        <button type="button" class="chip" class:on={prefs.id === c.id}
+        <button type="button" class="chip" class:on={prefs.id === c.id} aria-pressed={prefs.id === c.id}
           onclick={() => { prefs.id = c.id; prefs.step = c.steps.length - 1; }}>
           <span>{@html chem(c.formula)}</span>
         </button>
       {/each}
-    </div>
+    </Carousel>
 
     <div class="spacebox">
       {#if seen}

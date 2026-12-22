@@ -14,6 +14,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   /* Kc and Kp: write the expression for a homogeneous or heterogeneous equilibrium (spec 13.1, 13.2), work out its
      units, calculate it from experimental data with an initial / change / equilibrium table (13.3), and say what its
      size means (13.9). Plus the suggested esterification practical: find Kc by titration. */
@@ -140,9 +141,9 @@
         {/if}
       </div>
     </div>
-    <div class="picker flat" role="group" aria-label="Reaction">
+    <Carousel newDesignPhoneLab noun="reactions" listClass="picker flat" role="group" aria-label="Reaction">
       {#each RXNS as r (r.id)}<button type="button" class="fchip" aria-pressed={prefs.rx === r.id} onclick={() => pick(r.id)}>{r.name}</button>{/each}
-    </div>
+    </Carousel>
     <div class="spacebox">
       {#if seen}
         <View3D load={() => import('./constants3d').then((m) => m.KScene)} {look} label="3D view of the reaction mixture. Drag to turn it.">
@@ -207,9 +208,9 @@
           <input class="num" type="number" min="0.001" step="any" bind:value={prefs.P} /></label>
       {/if}
       <div class="ctl"><span class="ctl-l">Amount measured at equilibrium</span>
-        <div class="picker flat" role="group" aria-label="Measured species">
+        <Carousel newDesignPhoneLab noun="measured species" listClass="picker flat" role="group" aria-label="Measured species">
           {#each rx.sp as s, i (s.f)}<button type="button" class="fchip" aria-pressed={prefs.meas === i} onclick={() => { prefs.meas = i; prefs.neq = sf3(neqAll[i]); }}>{s.f}</button>{/each}
-        </div>
+        </Carousel>
       </div>
     </div>
     <div class="tscroll">
