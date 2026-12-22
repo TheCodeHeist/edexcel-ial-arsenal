@@ -127,7 +127,7 @@
       <small>Motion</small>
       <button type="button" class="btn sm primary" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
       <button type="button" class="btn sm" onclick={() => { simT = 0; }}>Restart</button>
-      <span class="muted" style="margin-left:6px">
+      <span class="muted mc-motion-readout">
         {cur.isSlack ? 'SLACK PHASE (free fall, T = 0)' : `x = ${fmt(cur.ext, 3)} m · T = ${fmt(cur.tension, 2)} N`}
       </span>
     </div>

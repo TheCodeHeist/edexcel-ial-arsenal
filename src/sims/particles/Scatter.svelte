@@ -122,7 +122,7 @@
   const ek = $derived(prefs.mev * MEV);
 </script>
 
-<main class="layout" hidden={off}>
+<main class="layout particle-scatter" hidden={off}>
   <section class="panel stage" aria-label="The α-scattering experiment">
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.view === 'exp' ? 'Geiger–Marsden experiment' : 'Close-up'}</small><span>{prefs.view === 'exp' ? `α particles on ${tg.name} foil` : nuclear ? `One ${tg.name} nucleus` : 'One plum-pudding atom'}</span></div>
