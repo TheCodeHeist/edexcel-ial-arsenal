@@ -22,3 +22,11 @@
 }
 :root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.accel,.det,.matter,.particle-scatter) > .stage .stage-tools,
 :root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.zoo,.rules) :is(.ztable,.rbench) .stage-tools{flex:1 0 100%;margin-inline:0}
+
+/* Leave room for the fixed launcher and constrain the scene without hiding wide results. */
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.particle-scatter,.matter)[data-app-workspace-manual]{
+  padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px));
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.particle-scatter,.matter)[data-app-workspace-manual]>.stage .space{
+  width:100%;min-width:0;
+}

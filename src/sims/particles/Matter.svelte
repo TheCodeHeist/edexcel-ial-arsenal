@@ -13,6 +13,10 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import * as Drawer from '../../components/ui/drawer';
+  import { cardClass } from '../../components/ui/card';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { Carousel } from '../../components/ui/carousel';
   /* Annihilation and pair production (spec: ΔE = c²Δm for the creation and annihilation of matter and antimatter;
      antiparticles; MeV and MeV/c²). Annihilation: a particle meets its antiparticle and both become two photons, back
@@ -88,9 +92,12 @@
     return { tot, before, after };
   });
   const ANN: Who[] = ['e', 'mu', 'p', 'n'], PAIRS: Who[] = ['e', 'mu', 'p'];
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone(active => { phoneNext = active; }));
 </script>
 
-<main class="layout matter" hidden={off}>
+<main class="layout matter" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Annihilation and pair production">
     <div class="stage-head">
       <div class="label-chip"><small>{annih ? 'Matter + antimatter → energy' : 'Energy → matter + antimatter'}</small><span>{annih ? `${nA[0].toUpperCase() + nA.slice(1)}–${nB} annihilation` : `Pair production: ${sA} ${sB}`}</span></div>
@@ -135,20 +142,9 @@
   </section>
 
   <aside class="side">
-    <section class="panel" aria-label="Settings">
-      <div class="ph"><h2>Settings</h2></div>
-      <div class="ctls">
-        {#if annih}
-          <label class="ctl"><span class="ctl-l"><span>Kinetic energy of each, Eₖ</span><b>{K === 0 ? 'at rest' : `${short(K, 3)} MeV`}</b></span>
-            <input class="slider" type="range" min="0" max="2" step="0.01" bind:value={prefs.K} onchange={() => (seq += 1)} /></label>
-        {:else}
-          <label class="ctl"><span class="ctl-l"><span>Photon energy, E = hf</span><b>{short(Eg, 4)} MeV</b></span>
-            <input class="slider" type="range" min={EG_RANGE[prefs.pwho][0]} max={EG_RANGE[prefs.pwho][1]} step={EG_RANGE[prefs.pwho][2]} value={Eg}
-              oninput={(e) => (prefs.Eg = { ...prefs.Eg, [prefs.pwho]: +e.currentTarget.value })} /></label>
-          <label class="ctl"><span class="ctl-l"><span>Magnetic flux density, B</span><b>{plain(prefs.B, 2)} T</b></span>
-            <input class="slider" type="range" min="0" max="2" step="0.05" bind:value={prefs.B} /></label>
-        {/if}
-      </div>
+    <section class="panel" aria-label={manual ? "Readings" : "Settings"}>
+      <div class="ph"><h2>{manual ? "Readings" : "Settings"}</h2></div>
+      {#if !manual}{@render setup()}{/if}
       <dl class="reads pad">
         <div><dt>Rest mass of each</dt><dd>{short(m, 4)} MeV/c²</dd></div>
         <div><dt>in kg</dt><dd>{sci(m * MEVC2, 3)} kg</dd></div>
@@ -240,3 +236,29 @@
     </div>
   </section>
 </main>
+
+{#snippet setup()}
+      <div class="ctls">
+        {#if annih}
+          <label class="ctl"><span class="ctl-l"><span>Kinetic energy of each, Eₖ</span><b>{K === 0 ? 'at rest' : `${short(K, 3)} MeV`}</b></span>
+            <input class="slider" type="range" min="0" max="2" step="0.01" bind:value={prefs.K} onchange={() => (seq += 1)} /></label>
+        {:else}
+          <label class="ctl"><span class="ctl-l"><span>Photon energy, E = hf</span><b>{short(Eg, 4)} MeV</b></span>
+            <input class="slider" type="range" min={EG_RANGE[prefs.pwho][0]} max={EG_RANGE[prefs.pwho][1]} step={EG_RANGE[prefs.pwho][2]} value={Eg}
+              oninput={(e) => (prefs.Eg = { ...prefs.Eg, [prefs.pwho]: +e.currentTarget.value })} /></label>
+          <label class="ctl"><span class="ctl-l"><span>Magnetic flux density, B</span><b>{plain(prefs.B, 2)} T</b></span>
+            <input class="slider" type="range" min="0" max="2" step="0.05" bind:value={prefs.B} /></label>
+        {/if}
+      </div>
+{/snippet}
+
+{#if manual}
+  <Drawer.SimControls scope="particles:matter" labClass="matter">
+    <aside class="side">
+      <section class={cardClass()} aria-label="Settings">
+        <div class="ph"><h2>Settings</h2></div>
+        {@render setup()}
+      </section>
+    </aside>
+  </Drawer.SimControls>
+{/if}
