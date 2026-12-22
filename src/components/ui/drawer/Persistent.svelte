@@ -114,16 +114,26 @@
 
   onMount(() => {
     const viewport = window.visualViewport;
+    let queued = false, disposed = false;
     function updateViewport() {
-      keyboardInset = viewport && open && panel?.contains(document.activeElement)
-        ? Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop)
-        : 0;
+      if (queued || disposed) return;
+      queued = true;
+      // DOM teardown can synchronously dispatch focusout inside Svelte's
+      // render effect. Sample settled focus only after that transaction.
+      queueMicrotask(() => {
+        queued = false;
+        if (disposed) return;
+        keyboardInset = viewport && open && panel?.contains(document.activeElement)
+          ? Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop)
+          : 0;
+      });
     }
     viewport?.addEventListener('resize', updateViewport);
     viewport?.addEventListener('scroll', updateViewport);
     document.addEventListener('focusin', updateViewport);
     document.addEventListener('focusout', updateViewport);
     return () => {
+      disposed = true;
       viewport?.removeEventListener('resize', updateViewport);
       viewport?.removeEventListener('scroll', updateViewport);
       document.removeEventListener('focusin', updateViewport);
