@@ -143,7 +143,7 @@
 
       const layouts = Array.from(wrap!.querySelectorAll<HTMLElement>('.layout'));
       const vis = layouts.find((el) => !el.hidden && !el.classList.contains('practice') && !el.classList.contains('wide'));
-      if (!vis) {
+      if (!vis || vis.hasAttribute('data-app-workspace-manual')) {
         if (active) {
           active = false;
           panes = [];
@@ -232,7 +232,7 @@
     };
 
     const wrapMo = new MutationObserver(scheduleScan);
-    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-app-workspace-manual'] });
 
     const rootMo = new MutationObserver(scheduleScan);
     rootMo.observe(r, { attributes: true, attributeFilter: ['data-surface', 'class'] });
