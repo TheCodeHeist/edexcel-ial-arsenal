@@ -1,0 +1,8 @@
+/* Empty (design-system/ui/empty.md). The card is a surface card (ui/card) drawn quieter: centred, muted, dashed in the
+   redesign. The line is one muted sentence, in line with the text around it. */
+.ui-empty{padding:28px;text-align:center;color:var(--muted)}
+.ui-empty h3{color:var(--ink);margin-bottom:6px}
+.ui-empty p{margin:0 auto;max-width:48ch}
+.flat .ui-empty:not(.line){border-style:dashed;background:transparent}
+.ui-empty.line{margin:0;padding:10px 0;text-align:left;font-size:13.5px;line-height:1.55}
+.ui-empty.line a{color:var(--accent);font-weight:600}

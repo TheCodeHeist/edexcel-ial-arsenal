@@ -1,0 +1,17 @@
+/* Collapsible (design-system/ui/collapsible.md): one header look for every <details> outside the mark scheme: bold
+   words, a chevron that turns when it opens, a ring on keyboard focus. The box variant is a bordered card. */
+.ui-collapsible>summary{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:5px 0;cursor:pointer;list-style:none;
+  font-weight:600;color:var(--ink);border-radius:var(--r-sm)}
+.ui-collapsible>summary::-webkit-details-marker{display:none}
+.ui-collapsible>summary::after{content:"";flex:none;width:6px;height:6px;margin:0 3px 3px 2px;border:solid var(--muted);border-width:0 1.75px 1.75px 0;
+  transform:rotate(45deg);transition:transform .2s var(--ease-out)}
+.ui-collapsible[open]>summary::after{transform:translateY(3px) rotate(-135deg)}
+.ui-collapsible>summary:hover::after{border-color:var(--accent)}
+.ui-collapsible>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ui-collapsible.box{border:1px solid var(--rim);border-radius:var(--r-md);background:var(--raised)}
+.ui-collapsible.box>summary{width:auto;min-height:44px;padding:11px 14px;box-sizing:border-box;border-radius:var(--r-md)}
+.ui-collapsible.box>summary::after{margin-left:auto}
+.ui-collapsible.box[open]>summary{border-bottom:1px solid var(--rim);border-radius:var(--r-md) var(--r-md) 0 0}
+.flat .ui-collapsible.box{border-color:var(--hair);background:var(--card)}
+.flat .ui-collapsible.box[open]>summary{border-bottom-color:var(--hair)}
+@media (prefers-reduced-motion:reduce){ .ui-collapsible>summary::after{transition:none} }

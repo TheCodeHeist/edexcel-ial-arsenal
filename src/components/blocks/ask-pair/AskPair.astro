@@ -1,0 +1,12 @@
+---
+/* Ask pair (design-system/ui/ask-pair.md): the "Ask Kernel" button and, beside it, the small button that copies the
+   same question for the student's own Claude, ChatGPT or Gemini. Plain HTML, for pages with many questions:
+   Kernel's page script opens a chat from data-kernel, and handoff.ts listenForElsewhere() reads the same
+   data-kernel for the copy, so the two always ask about the same thing. */
+import Button from '../../ui/button/Button.astro';
+import AskElsewhere from '../../kernel/AskElsewhere.astro';
+
+interface Props { kernel: string; label?: string; class?: string }
+const { kernel, label = 'Ask Kernel', class: cls } = Astro.props;
+---
+<span class:list={['kx-ask-pair', cls]}><Button class="kx-ask" data-kernel={kernel}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>{label}</Button><AskElsewhere /></span>

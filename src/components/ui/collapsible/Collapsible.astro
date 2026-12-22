@@ -1,0 +1,12 @@
+---
+/* Collapsible for Astro pages (design-system/ui/collapsible.md): the same <details> as Collapsible.svelte. The
+   header goes in `title`, or in a slot named "trigger". */
+import { collapsibleClass, type CollapsibleVariant } from './variants';
+
+interface Props { title?: string; open?: boolean; name?: string; variant?: CollapsibleVariant; class?: string }
+const { title, open = false, name, variant = 'plain', class: cls } = Astro.props;
+---
+<details class={collapsibleClass({ variant, class: cls })} open={open} name={name}>
+  <summary>{Astro.slots.has('trigger') ? <slot name="trigger" /> : title}</summary>
+  <slot />
+</details>

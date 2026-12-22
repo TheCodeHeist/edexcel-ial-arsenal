@@ -1,10 +1,10 @@
 ---
+import AskPair from '../blocks/ask-pair/AskPair.astro';
 /* One past paper's questions: the question jumper, then every question as printed, with its repeats, topics, answer
    box (Solve mode) and mark scheme. Shared by the live paper page (/papers/<subject>/<paper>/) and the redesigned one
    (/next/<subject>/papers/<paper>/), so a fix to how questions show lands on both. papersBase is where links to other
    papers point (each page links within its own route), and the insights link follows it. */
 import Button from '../ui/button/Button.astro';
-import AskElsewhere from '../kernel/AskElsewhere.astro';
 import type { Crop, Paper, Question } from '../../lib/papers/types';
 import type { PaperSubject, PaperUnit } from '../../data/paperSubjects';
 import { cropUrl, ownCrops } from '../../lib/papers/crops';
@@ -24,6 +24,7 @@ import PartText from '../blocks/question-card/PartText.astro';
 import Topics from '../blocks/question-card/Topics.astro';
 import MarkScheme from '../blocks/question-card/MarkScheme.astro';
 import { partAlt } from '../blocks/question-card/crop';
+import Alert from '../ui/alert/Alert.astro';
 
 interface Props {
   p: Paper; s: PaperSubject; unit?: PaperUnit; papersBase: string;
@@ -84,10 +85,10 @@ const peekData = (pk: Peek | undefined, how: 'same' | 'alike' | 'part') => pk &&
             if (t) return <Badge tone="warn" class="seen-badge" title={`${q.parts.length > 1 ? `Part ${t.l}` : 'This question'} has been asked ${t.a!.times} times, ${span(t.a!)}: ${t.a!.label}`}>★ {q.parts.length > 1 ? `${t.l.replace(/^\d+/, '')} ` : ''}{t.a!.times}×</Badge>;
             if (x && x.alike > 1) return <Badge class="seen-badge" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</Badge>;
             return null; })()}
-          {isPublished(q) && <span class="kx-ask-pair"><Button class="kx-ask" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</Button><AskElsewhere /></span>}
+          {isPublished(q) && <AskPair kernel={questionContext(p, q, s.id, unit?.title)} />}
           {isPublished(q) && <Button class="suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number))} target="_blank" rel="noopener" title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></Button>}
         </QuestionHead>
-        {questionNote(p, q) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(p, q)}</span></p>}
+        {questionNote(p, q) && <Alert class="paper-note" title="Note">{questionNote(p, q)}</Alert>}
         {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return x.alike < 2 ? (
           <p class="seen-twin">The same question is on this series' other paper:{' '}
             {x.all.filter((o) => !o.here).map((o) => <a href={`${papersBase}/${o.slug}/#q${o.n}`}>{o.name} · Q{o.n}</a>)}</p>

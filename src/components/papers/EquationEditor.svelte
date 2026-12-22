@@ -7,6 +7,7 @@
   import { onMount } from 'svelte';
   import type { MathfieldElement } from 'mathlive';
   import { Skeleton } from '../ui/skeleton';
+  import { Kbd } from '../ui/kbd';
 
   let { latex = '', editing = false, label, ondone, oncancel }: {
     latex?: string; editing?: boolean; label: string; ondone: (latex: string) => void; oncancel: () => void;
@@ -57,7 +58,7 @@
     {#if failed}<p class="eq-msg" role="alert">The equation editor didn't load. Check your connection, or type the maths in the box instead.</p>
     {:else if !ready}<Skeleton h="44px" label="Loading the equation editor" />{/if}
   </div>
-  <p class="eq-hint">Type <kbd>/</kbd> for a fraction, <kbd>^</kbd> for a power, <kbd>sqrt</kbd> for a root, <kbd>pi</kbd> or <kbd>theta</kbd> for Greek letters.</p>
+  <p class="eq-hint">Type <Kbd>/</Kbd> for a fraction, <Kbd>^</Kbd> for a power, <Kbd>sqrt</Kbd> for a root, <Kbd>pi</Kbd> or <Kbd>theta</Kbd> for Greek letters.</p>
   <div class="eq-actions">
     <Button variant="primary" disabled={!ready} onclick={done}>{editing ? 'Save the equation' : 'Put it in'}</Button>
     <Button onclick={cancel}>Cancel</Button>
@@ -78,7 +79,6 @@
   .eq-hint { margin: 0; font-size: 12.5px; color: var(--muted); }
   /* the hint is for a physical keyboard; on a touch screen the maths keys do its job and the room is needed */
   @media (pointer: coarse) { .eq-hint { display: none; } }
-  .eq-hint kbd { font: 600 11.5px/1 var(--f-mono); padding: 2px 5px; border-radius: 5px; border: 1px solid var(--rim); }
   .eq-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   :global(:root[data-surface="phone"]) .eq-field :global(math-field) { font-size: 20px; }
 </style>

@@ -1,3 +1,4 @@
+@import "../components/blocks/ask-pair/ask-pair.css";
 /* Kernel, the AI helper (src/components/kernel/): the floating bubble and window, and a full-screen sheet on phones. The
    redesign's look, its bar button and the window beside the page are in flat.css. */
 
@@ -78,9 +79,6 @@
 /* allowance meter */
 .kx-meter{display:flex;align-items:center;gap:10px;padding:7px 14px;border-bottom:1px solid var(--line);background:var(--raised);font:500 11.5px/1.3 var(--f-mono);color:var(--muted);flex:none}
 .kx-meter b{color:var(--ink)}
-.kx-bar{flex:none;width:72px;height:6px;border-radius:999px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
-.kx-bar i{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .6s var(--ease-out)}
-.kx-bar.low i{background:var(--bad)}
 
 .kx-body{flex:1;min-height:0;overflow-y:auto;padding:14px;overscroll-behavior:contain}
 .kx-fine{margin:0;font:500 12px/1.45 var(--f-body);color:var(--muted)}
@@ -222,7 +220,6 @@
 .kx-name{flex:1;padding:6px 4px}
 .kx-h.kx-day{margin:18px 10px 8px}
 .kx-h.kx-day:first-of-type{margin-top:12px}
-.kx-empty{margin:20px 4px;font-size:13.5px;line-height:1.55;color:var(--muted)}
 
 /* composer */
 .kx-composer{position:relative;flex:none;border-top:1px solid var(--line);padding:10px 10px max(8px,env(safe-area-inset-bottom));background:var(--solid)}
@@ -301,7 +298,6 @@
 
 /* about me */
 .kx-units{width:100%}
-.kx-units summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:3px 0}
 .kx-units summary small{margin-left:8px;font:500 12px var(--f-mono);color:var(--muted)}
 .kx-units div{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 4px}
 .kx-units .kx-re small{margin-left:5px;font:500 11px var(--f-mono);color:var(--muted)}
@@ -310,9 +306,7 @@
 /* "Ask Kernel" on past-paper questions */
 .kx-ask{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12.5px}
 .kx-ask svg{width:14px;height:14px;color:var(--accent)}
-/* "Ask Kernel" with the student's own Claude / ChatGPT / Gemini beside it: a split button (default app | menu) */
-.kx-ask-pair{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
-.kx-ask-pair .kx-ask{margin-left:0}
+/* the copy-for-your-own-AI button (the pair itself is blocks/ask-pair) */
 .kx-else{position:relative;display:inline-flex;align-items:stretch}
 .kx-else .btn{padding:5px 8px;font-size:12.5px}
 .kx-else .btn.sm{padding:4px 7px}
@@ -344,7 +338,6 @@
 .own-card p{margin:0}
 .own-msg{color:var(--accent);font-weight:600}
 .own-msg:empty{display:none}
-.own-card summary,.own-set summary{cursor:pointer;font-weight:700}
 .own-tutor{display:flex;flex-direction:column;gap:9px;padding-top:9px;font-size:12.5px;line-height:1.45}
 .own-tutor p,.own-tutor ul{margin:0}
 .own-tutor ul{padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}

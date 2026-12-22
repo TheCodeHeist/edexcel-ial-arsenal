@@ -1,4 +1,5 @@
 ---
+import Carousel from '../ui/carousel/Carousel.astro';
 /* Show only the questions (or parts) with at least one part of the chosen types: multiple choice, short answer,
    calculation, diagram/graph, extended. Filters the elements carrying data-kinds="mcq short …" on the page:
    the question cards and the jump pills. The choice is remembered in this browser, so practising one type
@@ -21,17 +22,13 @@ const choices = KINDS.filter((k) => counts[k.kind]);
   <div class="type-filter" data-type-filter data-noun={noun[0]} data-nouns={noun[1]}>
     <div class="frow" role="group" aria-label="Question types">
       <b>Types</b>
-      <div class="car-track tf-track">
-        <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier types" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
-        <div class="car-list tf-list">
+      <Carousel class="tf-track" listClass="tf-list" noun="types">
           {choices.map((k) => (
             <button type="button" class={toggleClass()} data-kind={k.kind} aria-pressed="false">
               {k.label} <small>{counts[k.kind]}</small>
             </button>
           ))}
-        </div>
-        <button type="button" class="car-arrow" data-dir="1" aria-label="Later types" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
-      </div>
+      </Carousel>
     </div>
     <p class="type-filter-status" aria-live="polite" hidden>
       <span data-status></span> <button type="button" class="linkish" data-clear>Show all</button>
@@ -40,12 +37,8 @@ const choices = KINDS.filter((k) => counts[k.kind]);
 )}
 
 <script>
-  import { carousel } from '../../lib/ui/jumpCarousel';
   const KEY = 'arsenal.papers.types';
   for (const root of document.querySelectorAll<HTMLElement>('[data-type-filter]')) {
-    // on a phone the chips are one row that scrolls sideways, with arrows at both ends (no scrollbar)
-    const track = root.querySelector<HTMLElement>('.tf-track');
-    if (track) carousel(track, { list: '.car-list', arrow: '.car-arrow' });
     const chips = [...root.querySelectorAll<HTMLButtonElement>('button[data-kind]')];
     const status = root.querySelector<HTMLElement>('.type-filter-status')!;
     const text = root.querySelector<HTMLElement>('[data-status]')!;

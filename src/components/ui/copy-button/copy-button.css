@@ -1,0 +1,7 @@
+/* Copy Button (design-system/ui/copy-button.md): the copy chip. The labs use it too, through the old
+   ui/CopyButton.svelte, so this look is theirs as well. */
+.cpy{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rim);background:var(--raised);box-shadow:inset 0 1px 0 var(--hl);border-radius:999px;padding:3px 9px 3px 7px;cursor:pointer;
+  font:600 10.5px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:transform .3s var(--spring),color .2s,border-color .2s}
+.cpy:hover{color:var(--ink);border-color:var(--accent)} .cpy:active{transform:scale(.94)}
+.cpy.done{color:var(--good);border-color:var(--good)}
+.cpy svg{flex:none}

@@ -15,6 +15,7 @@
   import { onMount } from 'svelte';
   import { qnav, openQuestion } from '../../lib/papers/paperNav.svelte';
   import { solve, answered, stale } from '../../lib/papers/solve.svelte';
+  import * as QuestionList from '../blocks/question-list';
 
   let { questions }: { questions: TreeQuestion[] } = $props();
 
@@ -98,30 +99,21 @@
   {#each questions as q (q.n)}
     {@const st = qState(q)}
     <li hidden={qnav.hidden.includes(q.n) || undefined}>
-      <button type="button" class="qt-row qt-q" class:on={qnav.q === q.n} class:pending={!q.ready} data-q={q.n}
-        aria-current={qnav.q === q.n ? 'true' : undefined} aria-expanded={q.parts.length > 1 ? showParts(q) : undefined}
+      <QuestionList.Row kind="q" name={`Question ${q.n}`} on={qnav.q === q.n} pending={!q.ready} data-q={q.n}
+        twisty={q.parts.length > 1} expanded={showParts(q)} marks={q.marks}
+        got={st.marked ? st.got : undefined} max={st.marked ? st.max : undefined} answered={st.all ? 'all' : st.any ? 'some' : undefined}
         onclick={() => { if (qnav.q === q.n && q.parts.length > 1) toggle(q); else { shut = 0; openQuestion(q.n); } }}>
-        <span class="qt-tw" aria-hidden="true">{#if q.parts.length > 1}<svg viewBox="0 0 24 24" class:down={showParts(q)}><path d="M9 6l6 6-6 6" /></svg>{/if}</span>
-        <span class="qt-name">Question {q.n}</span>
         {#if q.star}<span class="qt-star" title="Asked before">★<span class="sr-only"> asked before</span></span>{/if}
         {#if !q.ready}<span class="qt-note">checking</span>{/if}
-        <span class="qt-end">
-          {#if st.marked}<span class="qt-score" class:full={st.got === st.max}>{st.got}/{st.max}</span>
-          {:else}{#if st.any}<i class="qt-dot" class:all={st.all} title={st.all ? 'Answered' : 'Partly answered'}><span class="sr-only">{st.all ? ' answered' : ' partly answered'}</span></i>{/if}<span class="qt-m">{q.marks}m</span>{/if}
-        </span>
-      </button>
+      </QuestionList.Row>
       {#if showParts(q)}
         <ul class="qt-sub">
           {#each q.parts as p (p.label)}
             {@const ps = partState(p)}
             <li>
-              <button type="button" class="qt-row qt-p" data-q={q.n} data-part={p.label} onclick={() => openQuestion(q.n, p.label)}>
-                <span class="qt-name">{sub(p.label)}<span class="sr-only"> of question {q.n}</span></span>
-                <span class="qt-end">
-                  {#if ps.max !== undefined}<span class="qt-score" class:full={ps.got === ps.max}>{ps.got}/{ps.max}</span>
-                  {:else}{#if ps.done}<i class="qt-dot all" title="Answered"><span class="sr-only"> answered</span></i>{/if}<span class="qt-m">{p.marks}m</span>{/if}
-                </span>
-              </button>
+              <QuestionList.Row kind="p" name={sub(p.label)} nameSr={` of question ${q.n}`} data-q={q.n} data-part={p.label} marks={p.marks}
+                got={ps.max !== undefined ? ps.got : undefined} max={ps.max} answered={ps.done ? 'all' : undefined}
+                onclick={() => openQuestion(q.n, p.label)} />
             </li>
           {/each}
         </ul>

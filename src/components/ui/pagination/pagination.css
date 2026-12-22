@@ -1,0 +1,20 @@
+/* Pagination (design-system/ui/pagination.md): numbered result pages, and the Previous / Next steps under one
+   question (the redesign's .pq-pager; the class names stay, the print rules hide them). */
+.ui-pagination{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px 0}
+.ui-pagination-nums{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ui-pagination-n{min-width:34px;height:34px;border-radius:999px;border:1px solid var(--rim);background:var(--raised);color:var(--ink);font:600 13px/1 var(--f-mono);cursor:pointer}
+.ui-pagination-n:hover:not(:disabled){border-color:var(--accent)}
+.ui-pagination-n[aria-current='page']{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ui-pagination-n:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ui-pagination-gap{color:var(--muted);padding:0 2px}
+.ui-pagination-range{font:600 12px/1 var(--f-mono);color:var(--muted)}
+.flat .ui-pagination-n{border-color:var(--hair);background:var(--card)}
+:root[data-surface="phone"] .ui-pagination-range{flex-basis:100%;text-align:center}
+.flat .pq-pager{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
+.flat .pq-pg{display:inline-flex;align-items:center;gap:12px;min-width:0;padding:10px 14px;border:1px solid var(--hair);border-radius:var(--r-lg);
+  background:var(--card);color:var(--ink);font:600 14.5px/1.2 var(--f-body);text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s}
+.flat .pq-pg.next{margin-left:auto;text-align:right}
+.flat .pq-pg small{display:block;margin-bottom:3px;font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .pq-pg svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){ .flat .pq-pg:hover{border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
+@supports (corner-shape: squircle){ .flat .pq-pg{corner-shape:squircle} }

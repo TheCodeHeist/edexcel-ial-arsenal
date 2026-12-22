@@ -1,0 +1,62 @@
+/* Question list (design-system/ui/question-list.md): the window of questions beside the page. On a desktop it can
+   dock as a window of its own left of the canvas (the docked booklet's twin); elsewhere it drops down under the
+   question bar. Its width, --ex-w, is set in flat.css with the page's other sizes. Loaded from flat.css. */
+.flat .pq-ex,.flat .pq-ex-bg{display:none}
+.flat .pq-ex{flex-direction:column;background:var(--canvas);border:1px solid var(--hair);overflow:hidden}
+:root[data-explorer] .flat .pq-ex{display:flex;position:fixed;z-index:var(--z-chrome);left:var(--gap);top:var(--ex-top,var(--gap));bottom:var(--gap);
+  width:var(--ex-w);border-radius:var(--r-canvas);overflow:visible;animation:flat-fade .3s var(--ease-out)}
+/* docked, it can't clip (the resize handle sits outside it, in the gutter), so its last part rounds its own corners */
+:root[data-explorer] .flat .pq-ex>:last-child{border-radius:0 0 calc(var(--r-canvas) - 1px) calc(var(--r-canvas) - 1px)}
+/* the resize handle (<Sidebar.Resize>, ui/sidebar) in the gutter just right of the window, only while it's docked */
+.flat .pq-ex{--ui-gutter:var(--gap)}
+.flat .pq-ex-resize{display:none}
+:root[data-explorer] .flat .pq-ex-resize{display:block}
+:root[data-ex-drag]{user-select:none;-webkit-user-select:none;cursor:ew-resize}
+@supports (corner-shape: squircle){ :root[data-explorer] .flat .pq-ex{corner-shape:squircle} }
+:root[data-ex-open]:not([data-explorer]) .flat .pq-ex{display:flex;position:fixed;z-index:var(--z-drop);left:50%;transform:translateX(-50%);
+  top:var(--ex-drop,120px);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - var(--ex-drop,120px) - 24px);
+  border-radius:var(--r-lg);box-shadow:var(--shadow);animation:flat-fade .18s var(--ease-out)}
+:root[data-ex-open]:not([data-explorer]) .flat .pq-ex-bg{display:block;position:fixed;inset:0;z-index:calc(var(--z-drop) - 1);background:var(--scrim-soft)}
+.flat .pq-ex-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px 10px 16px;border-bottom:1px solid var(--hair)}
+.flat .pq-ex-cap{display:block;font:600 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .pq-ex-head b{display:block;margin-top:3px;font-size:14px}
+.flat .pq-ex-head .modal-x{flex:none}
+.flat .pq-ex-head .modal-x svg{width:16px;height:16px}
+.flat .pq-ex-dock,.flat .pq-ex-x{display:none}
+:root[data-explorer] .flat :is(.pq-ex-hide,.pq-ex-drop){display:grid}
+:root:not([data-explorer]) .flat :is(.pq-ex-hide,.pq-ex-drop){display:none}
+:root:not([data-explorer]) .flat .pq-ex-x{display:grid}
+@media (min-width:1024px){ :root[data-surface="desktop"]:not([data-explorer]) .flat .pq-ex-dock{display:grid} }
+.flat .pq-ex-btns{display:flex;gap:4px}
+.flat .pq-ex .type-filter{margin:0;padding:10px 12px 8px;border-bottom:1px solid var(--hair)}
+.flat .pq-ex .type-filter .frow b{display:none}
+.flat .pq-ex .fchip{flex:none;padding:3px 9px;font-size:11.5px}
+/* in the tree's window the type chips wrap: one row there had space for only one and a half of them */
+.flat .pq-ex .tf-track{flex:1 1 auto;min-width:0}
+.flat .pq-ex .tf-list{gap:5px}
+.flat .pq-ex .type-filter-status{margin-top:6px;font-size:12px}
+.flat .pq-ex-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 6px 14px;scrollbar-width:thin}
+/* the tree: a question per row, its parts as a sub-tree hanging from a guide line */
+.flat .qt,.flat .qt-sub{list-style:none;margin:0;padding:0}
+.flat .qt-sub{margin:1px 0 3px 15px;padding-left:5px;border-left:1px solid var(--hair)}
+.flat .qt-row{display:flex;align-items:center;gap:6px;width:100%;height:30px;padding:0 8px 0 4px;border:0;border-radius:8px;background:none;
+  color:var(--ink);font:500 13.5px/1 var(--f-body);text-align:left;cursor:pointer;transition:background-color .15s}
+.flat .qt-row:hover{background:var(--wash)}
+.flat .qt-row.on{background:color-mix(in srgb,var(--hue) 15%,transparent);font-weight:650}
+.flat .qt-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.flat .qt-tw{display:grid;place-items:center;flex:none;width:16px;color:var(--muted)}
+.flat .qt-tw svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s var(--ease-out)}
+.flat .qt-tw svg.down{transform:rotate(90deg)}
+.flat .qt-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flat .qt-p{height:27px;padding-left:9px;color:var(--muted)}
+.flat .qt-p:hover{color:var(--ink)}
+.flat .qt-p .qt-name{font:500 12.5px/1 var(--f-mono)}
+.flat .qt-row.pending .qt-name{color:var(--muted)}
+.flat .qt-star{flex:none;color:var(--amph);font-size:11px}
+.flat .qt-note{flex:none;padding:2px 5px;border-radius:5px;background:var(--wash);font:600 11px/1.2 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.flat .qt-end{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.flat .qt-m{font:600 11px/1 var(--f-mono);color:var(--muted)}
+.flat .qt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--accent)}
+.flat .qt-dot.all{background:var(--accent)}
+.flat .qt-score{padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--amph) 20%,transparent);font:700 11px/1.2 var(--f-mono);color:var(--ink)}
+.flat .qt-score.full{background:color-mix(in srgb,var(--good) 22%,transparent)}

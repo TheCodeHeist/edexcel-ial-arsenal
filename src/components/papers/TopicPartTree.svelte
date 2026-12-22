@@ -18,6 +18,7 @@
      the sticky dropdown bar. Keys: up and down move between rows. */
   import { onMount } from 'svelte';
   import { qnav, openQuestion } from '../../lib/papers/paperNav.svelte';
+  import * as QuestionList from '../blocks/question-list';
 
   let { parts }: { parts: TreeTopicPart[] } = $props();
 
@@ -72,15 +73,10 @@
 <ul class="qt" bind:this={tree} onkeydown={keys} aria-label="Question parts">
   {#each parts as p (p.n)}
     <li hidden={qnav.hidden.includes(p.n) || undefined}>
-      <button type="button" class="qt-row qt-tp" class:on={qnav.q === p.n} data-q={p.n}
-        aria-current={qnav.q === p.n ? 'true' : undefined} onclick={() => openQuestion(p.n)}>
-        <span class="qt-name">{p.label}</span>
+      <QuestionList.Row kind="tp" name={p.label} on={qnav.q === p.n} data-q={p.n} marks={p.marks} noMs={!p.hasMs}
+        onclick={() => openQuestion(p.n)}>
         {#if p.unit}<span class="qt-note">{p.unit}</span>{/if}
-        <span class="qt-end">
-          {#if !p.hasMs}<i class="pp-dot" title="No mark scheme yet"><span class="sr-only"> (no mark scheme yet)</span></i>{/if}
-          <span class="qt-m">{p.marks}m</span>
-        </span>
-      </button>
+      </QuestionList.Row>
     </li>
   {/each}
 </ul>

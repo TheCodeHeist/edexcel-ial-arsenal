@@ -1,4 +1,5 @@
 ---
+import SectionHeader from '../../../components/blocks/section-header/SectionHeader.astro';
 /* The redesigned subject page (flat shell), at the hidden /next/<subject>/ until it replaces /<subject>/.
    Top: who the subject is (its symbol, name, units) beside everything past papers can do for it, as one list.
    Below: the tools, filtered by unit (UnitTools.svelte), which also replaces the old separate unit map.
@@ -12,7 +13,7 @@ import { subjectById } from '../../../data/subjects';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
 import { toolsFor } from '../../../data/tools';
 import { papersFor, papersForUnit } from '../../../lib/papers/registry';
-import { cardClass } from '../../../components/ui/card/variants';
+import { emptyClass } from '../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -71,18 +72,12 @@ const study = [
 
   {subj ? (
     <section class="sec" aria-labelledby="tools-h">
-      <div class="sec-h">
-        <h2 id="tools-h">Tools</h2>
-        <p>{tools.length ? 'Pick a unit to see what covers it.' : `${s.name} tools are being built.`}</p>
-      </div>
+      <SectionHeader id="tools-h" title="Tools">{tools.length ? 'Pick a unit to see what covers it.' : `${s.name} tools are being built.`}</SectionHeader>
       <UnitTools client:load subject={subj} tools={tools} papers={perUnit} />
     </section>
   ) : (
     <section class="sec" aria-labelledby="units-h">
-      <div class="sec-h">
-        <h2 id="units-h">Units</h2>
-        <p>Pick a unit to open its past papers.</p>
-      </div>
+      <SectionHeader id="units-h" title="Units">Pick a unit to open its past papers.</SectionHeader>
       <div class="s-units">
         {units.map((u) => { const Tag = perUnit[u.code] ? 'a' : 'div'; return (
           <Tag class:list={['s-unit', { soon: !perUnit[u.code] }]} href={perUnit[u.code] ? `/next/${s.id}/papers/#${u.code}` : undefined}>
@@ -92,7 +87,7 @@ const study = [
           </Tag>
         ); })}
       </div>
-      <div class={cardClass({ class: 'empty-state s-wanted' })}>
+      <div class={emptyClass({ class: 's-wanted' })}>
         <h3>No {s.name} tools yet</h3>
         <p>Tools need someone who took {s.name} to check them. If that's you, help build them in the open-source project.</p>
         <Button href={`${REPO}/issues/18`}>Help build them <span aria-hidden="true">↗</span></Button>

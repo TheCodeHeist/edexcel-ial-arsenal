@@ -42,7 +42,7 @@ const KINDS = {
   radio: { re: /type=["']radio["']|role=["']radio(?:group)?["']/g, use: 'ui/radio-group (or ui/toggle-group for a view or filter)' },
   switch: { re: /role=["']switch["']|class=["'][^"']*\b(?:sw-track|cmd-sw)\b/g, use: '<Switch> or <SwitchTrack> from ui/switch' },
   focusTrap: { re: /\bfocusTrap\b/g, use: 'the primitive, which traps focus itself' },
-  unitPills: { re: /class=["'][^"']*\bu-pill\b/g, use: 'blocks/unit-picker' },
+  unitPills: { re: /class=["'][^"']*\bu-pill\b/g, use: 'blocks/unit-picker', home: 'src/components/blocks/unit-picker/' },
   zIndex: { re: /z-index\s*:\s*-?\d{2,}/g, use: 'a --z-* token from src/styles/tokens.css' },
   // the browser's own pop-ups: grey, unstyled, no phone form, and they freeze the page
   nativeAsk: { re: /(?<![\w.])(?:window\.)?(?:confirm|alert)\(/g, use: 'ask() from ui/alert-dialog, or do it and offer Undo with ui/toast' },
@@ -53,6 +53,29 @@ const KINDS = {
   // "is this a phone?" asked of the window's width: the answer is data-surface (src/scripts/surface-rule.js)
   // a question card written by hand: its header, its mark-scheme rows, or a crop of the printed page
   questionCard: { re: /class=["'](?:[^"']*\s)?(?:qhead|ms-part)(?=[\s"'])|<img class=["']crop["']|class:\s*['"]qcard['"]/g, use: 'blocks/question-card (QuestionCard.Root, .Head, .Crops, .MarkScheme; the .astro files of the same names)', home: 'src/components/blocks/question-card/' },
+  // a key written as a bare <kbd>
+  kbd: { re: /<kbd\b/g, use: '<Kbd> from ui/kbd' },
+  // a <details> with its own header look
+  details: { re: /<details\b(?![^>]*(?:collapsibleClass|ui-collapsible))/g, use: '<Collapsible> or collapsibleClass() from ui/collapsible' },
+  // an empty state or "nothing found" line written by hand
+  empty: { re: /(?:class=["']|class:\s*['"])(?:[^"']*\s)?(?:empty-state|kx-empty|if-empty|db-empty|res-empty)(?=[\s"'])/g, use: '<Empty> or emptyClass() from ui/empty' },
+  // the clipboard used directly, without the fallback and the "Copied" state
+  clipboard: { re: /navigator\.clipboard\.writeText/g, use: '<CopyButton> or copyText() from ui/copy-button' },
+  // a note box built by hand (its "!" icon)
+  notice: { re: /<span class=["']bang["']/g, use: '<Alert> or alertClass() from ui/alert' },
+  // a pager built by hand
+  pager: { re: /class=["'](?:pq-pager|pager|pnum)["']/g, use: '<Pagination> or <PaginationSteps> from ui/pagination' },
+  // a sideways pill row with arrows, written by hand
+  carousel: { re: /class=["'](?:[^"']*\s)?car-(?:track|arrow)(?=[\s"'])/g, use: '<Carousel> from ui/carousel' },
+  // the note saying where a page's papers came from
+  creditNote: { re: /class=["'](?:[^"']*\s)?(?:pp-credit|pq-credit|credit-note)(?=[\s"'])|class: ['"]credit-note/g, use: 'blocks/credit-note (CreditNote.astro, with Sources.astro for the paper sites)', home: 'src/components/blocks/credit-note/' },
+  // the top of a redesign page, or a section's heading row
+  pageHeader: { re: /class=["']pp-head["']/g, use: 'blocks/page-header (PageHeader.astro)', home: 'src/components/blocks/page-header/' },
+  sectionHeader: { re: /class=["'](?:section-h|sec-h)["']/g, use: 'blocks/section-header (SectionHeader.astro or .svelte)', home: 'src/components/blocks/section-header/' },
+  // "Ask Kernel" and the copy-for-your-own-AI button beside it
+  askPair: { re: /class=["']kx-ask-pair["']/g, use: 'blocks/ask-pair (AskPair.astro or AskPair from blocks/ask-pair)', home: 'src/components/blocks/ask-pair/' },
+  // the question list's window or one of its rows
+  questionList: { re: /class=["'](?:qt-row|pq-ex)[\s"']/g, use: 'blocks/question-list (QuestionList.Root, .Row; Root.astro)', home: 'src/components/blocks/question-list/' },
   phoneCheck: { re: /matchMedia\(\s*['"`]\s*\(\s*(?:max|min)-width/g, use: 'isPhone() or watchSurface() from src/lib/surface.ts' },
 };
 

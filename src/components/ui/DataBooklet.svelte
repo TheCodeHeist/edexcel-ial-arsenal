@@ -20,7 +20,7 @@
   import { store } from '../../lib/util';
   import * as Dialog from './dialog';
   import * as ToggleGroup from './toggle-group';
-  import { carousel } from '../../lib/ui/jumpCarousel';
+  import { Carousel } from './carousel';
   import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
   import { MATHS_UNITS, MATHS_BOOKLET_URL } from '../../data/mathsbooklet';
   import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideResize } from '../../lib/ui/sideWindow.svelte';
@@ -29,6 +29,8 @@
   import MathsTables from './MathsTables.svelte';
   import { Badge } from './badge';
   import { SearchField } from './input-group';
+  import { copyText } from './copy-button';
+  import { emptyClass } from './empty';
 
   type Tab = 'article' | 'const' | 'phys' | 'chem' | 'pt' | 'maths' | 'stats';
   // a page's article for this panel (see the note above), read once on mount
@@ -50,7 +52,6 @@
   $effect(() => { if (asDock) return lineUp(); });
   function hide() { tucked = true; }
   // the section tabs scroll with arrows when they don't fit on one line (they don't, docked)
-  const tabArrows = (track: HTMLElement) => { const c = carousel(track, { list: '.db-tabs', arrow: '.car-arrow' }); return () => c.destroy(); };
   function toggleDock() { docked = !docked; store.set('booklet-dock', docked); }
 
   /* KaTeX is loaded the first time the booklet opens; until then each formula shows its plain-text fallback. */
@@ -171,7 +172,7 @@
   const resize = sideResize(() => boxEl);
 
   function copyVal(sym: string, val: string, unit: string) {
-    navigator.clipboard?.writeText(`${val} ${unit}`).catch(() => {});
+    void copyText(`${val} ${unit}`);
     copied = sym;
     setTimeout(() => { if (copied === sym) copied = ''; }, 1100);
   }
@@ -255,11 +256,9 @@
 
 {#snippet contents()}
       <div class="db-bar">
-        <div class="car-track db-tabs-track" {@attach tabArrows}>
-          <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+        <Carousel class="db-tabs-track" noun="sections" bare>
           <ToggleGroup.Root label="Booklet section" class="db-tabs car-list" slide={false} bind:value={tab} options={TABS} />
-          <button type="button" class="car-arrow" data-dir="1" aria-label="Later sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
-        </div>
+        </Carousel>
         {#if tab !== 'stats' && tab !== 'article'}
         <SearchField size="sm" class="db-search" bind:ref={inputEl} data-autofocus bind:value={q} placeholder={tab === 'maths' ? 'Filter formulae…' : 'Filter constants, equations, elements…'} label="Filter data booklet" />
         {/if}
@@ -283,7 +282,7 @@
                 </span>
               </button>
             {:else}
-              <p class="db-empty">No matching constants.</p>
+              <p class={emptyClass({ variant: 'line' })}>No matching constants.</p>
             {/each}
           </div>
         {:else if tab === 'phys'}
@@ -298,7 +297,7 @@
               {/each}
             </div>
           {:else}
-            <p class="db-empty">No matching physics equations.</p>
+            <p class={emptyClass({ variant: 'line' })}>No matching physics equations.</p>
           {/each}
         {:else if tab === 'chem'}
           <p class="db-note">
@@ -315,7 +314,7 @@
               {/each}
             </div>
           {:else}
-            <p class="db-empty">No matching chemistry data.</p>
+            <p class={emptyClass({ variant: 'line' })}>No matching chemistry data.</p>
           {/each}
         {:else if tab === 'maths'}
           <p class="db-note">
@@ -344,7 +343,7 @@
               {/each}
             </div>
           {:else}
-            <p class="db-empty">No matching formulae.</p>
+            <p class={emptyClass({ variant: 'line' })}>No matching formulae.</p>
           {/each}
         {:else if tab === 'stats'}
           <MathsTables />
@@ -358,7 +357,7 @@
                 <span class="pt-ar">{el.ar}</span>
               </div>
             {:else}
-              <p class="db-empty">No matching elements.</p>
+              <p class={emptyClass({ variant: 'line' })}>No matching elements.</p>
             {/each}
           </div>
         {/if}
