@@ -42,6 +42,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import SubTabs from '../../components/ui/SubTabs.svelte';
   import TopicLinks from './TopicLinks.svelte';
@@ -54,6 +57,10 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
 
   type SideView = 'summary' | 'ranks' | 'test' | 'coding';
   let sideView = $state<SideView>('summary');
@@ -227,7 +234,7 @@
   }
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Scatter and regression plot">
     <div class="stage-head">
       <div class="label-chip">
@@ -348,6 +355,14 @@
     </div>
   </section>
 
+  {#if !manual}{@render controls()}{/if}
+</main>
+
+{#if manual}
+  <SimControls scope="stats:correlation" labClass="st-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Correlation analysis">
     <div class="ph"><h2>Analysis</h2></div>
     <SubTabs label="Analysis tabs" options={[['summary', 'Predict'], ['ranks', 'Spearman'], ['test', 'S3 Test'], ['coding', 'Coding']] as const} bind:value={sideView} />
@@ -456,4 +471,4 @@
       { id: 'S3.5.2', label: 'Correlation test' },
     ]} />
   </aside>
-</main>
+{/snippet}

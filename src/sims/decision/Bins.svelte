@@ -5,6 +5,9 @@
 
 <script lang="ts">
   /* D1.1 bin packing: first-fit, first-fit decreasing and full-bin, drawn as bins filling up, with the lower bound. */
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import StepBar from './StepBar.svelte';
   import { binSteps, lowerBound, randomBinItems } from './bins';
@@ -13,6 +16,11 @@
   let { prefs, hidden = false, stats = $bindable([]), onscore }: {
     prefs: BinPrefs; hidden?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void;
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !hidden);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
+
 
   let text = $state(BIN_PREFS.items.join(', '));
   let i = $state(0);
@@ -34,7 +42,7 @@
   export function setStep(idx: number) { i = Math.max(0, Math.min(steps.length - 1, idx)); }
 </script>
 
-<main class="layout dec-two" {hidden}>
+<main class="layout dec-two" {hidden} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage">
     <div class="stage-head">
       <Seg label="Method" options={[['ff', 'First-fit', 'FF'], ['ffd', 'First-fit decreasing', 'FFD'], ['full', 'Full-bin', 'Full']]} bind:value={prefs.method} />
@@ -61,13 +69,7 @@
   </section>
 
   <aside class="panel side">
-    <div class="ph"><h2>The items</h2></div>
-    <div class="ctls">
-      <label class="ctl"><span class="ctl-l">Items (comma-separated)</span><input class="inp" type="text" bind:value={text} onchange={apply} /></label>
-      <label class="ctl"><span class="ctl-l">Bin capacity <b>{prefs.cap}</b></span>
-        <input class="slider" type="range" min={Math.min(5, prefs.cap)} max={Math.max(40, prefs.cap)} bind:value={prefs.cap} onchange={apply} /></label>
-      <button class="btn" type="button" onclick={fresh}>New random items</button>
-    </div>
+    {#if !manual}{@render setup()}{/if}
     <div class="ph"><h2>Lower bound</h2></div>
     <div class="eq pad">⌈{sum(prefs.items)} ÷ {prefs.cap}⌉ = ⌈{(sum(prefs.items) / prefs.cap).toFixed(2)}⌉ = {lb} bins</div>
     <p class="why pad">No packing can use fewer bins than this. If a method reaches it, that packing is optimal; if not, it might still be the best possible.</p>
@@ -79,3 +81,19 @@
     </p>
   </aside>
 </main>
+
+{#snippet setup()}
+  <div class="ph"><h2>The items</h2></div>
+  <div class="ctls">
+    <label class="ctl"><span class="ctl-l">Items (comma-separated)</span><input class="inp" type="text" bind:value={text} onchange={apply} /></label>
+    <label class="ctl"><span class="ctl-l">Bin capacity <b>{prefs.cap}</b></span>
+      <input class="slider" type="range" min={Math.min(5, prefs.cap)} max={Math.max(40, prefs.cap)} bind:value={prefs.cap} onchange={apply} /></label>
+    <button class="btn" type="button" onclick={fresh}>New random items</button>
+  </div>
+{/snippet}
+
+{#if manual}
+  <SimControls scope="decision:bins" labClass="dec-two">
+    <aside class="side" aria-label="Packing setup">{@render setup()}</aside>
+  </SimControls>
+{/if}

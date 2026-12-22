@@ -10,6 +10,9 @@
 
 <script lang="ts">
   import { Carousel } from '../../components/ui/carousel';
+  import { onMount } from 'svelte';
+  import * as Drawer from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   /* Launch: set the speed, angle, height, gravity and air resistance, fire, and compare shots. The ball leaves its
      strobe images, shadows on both axes and velocity components; the graph below plots any component against time
      for every shot, with a cursor at the moment shown. */
@@ -141,9 +144,13 @@
   export function kSnapshot() {
     return { sel, flights, f, tNow, p, ideal, playing: player.playing };
   }
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone(active => { phoneNext = active; }));
 </script>
 
-<main class="layout launch" hidden={off}>
+<main class="layout launch" hidden={off} data-app-workspace-manual={manual ? '' : undefined}
+  style:padding-bottom={manual ? 'calc(68px + env(safe-area-inset-bottom, 0px))' : undefined}>
   <section class="panel stage" aria-label="Flight">
     <div class="stage-head">
       <div class="label-chip"><small>Flight</small><span>{f ? `Shot ${sel + 1} · ${fmtShot(f.L)}` : 'Set it up and fire'}</span></div>
@@ -187,6 +194,36 @@
     </div>
   </section>
 
+  {#if !manual}
+    {@render controls()}
+  {/if}
+
+  <section class="panel graph" aria-label="Graph">
+    <div class="ph"><h2>Against time</h2>
+      <Seg label="Quantity" options={GRAPHS.map(([v, l, s]) => [v, l, s] as const)} bind:value={prefs.graph} />
+    </div>
+    {#if flights.length}
+      <div class="graph-body">
+        <div class="plot-box">
+          <Plot xr={range.xr} yr={range.yr} xLabel="t / s" yLabel={AXIS[prefs.graph]} {series} probe h={300}
+            now={p ? { x: tNow, y: val(prefs.graph, p) } : null} label="Graph of {AXIS[prefs.graph]} against time" />
+        </div>
+        <div class="graph-side">
+          <p class="why">{WHY[prefs.graph][0]}{anyDrag ? ' ' + WHY[prefs.graph][1] : ''}</p>
+          <p class="why">Hover or drag across the graph to read every shot at one moment. The ring is shot {sel + 1} at the time shown above.</p>
+        </div>
+      </div>
+    {:else}
+      <p class="why pad2">Each shot you fire is plotted here in its own colour.</p>
+    {/if}
+  </section>
+</main>
+
+{#if manual}
+  <Drawer.SimControls scope="projectile:launch" labClass="launch">{@render controls()}</Drawer.SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel ctlpanel" aria-label="Launch settings">
       <div class="ph"><h2>Launch</h2></div>
@@ -240,24 +277,4 @@
       </Carousel>
     </section>
   </aside>
-
-  <section class="panel graph" aria-label="Graph">
-    <div class="ph"><h2>Against time</h2>
-      <Seg label="Quantity" options={GRAPHS.map(([v, l, s]) => [v, l, s] as const)} bind:value={prefs.graph} />
-    </div>
-    {#if flights.length}
-      <div class="graph-body">
-        <div class="plot-box">
-          <Plot xr={range.xr} yr={range.yr} xLabel="t / s" yLabel={AXIS[prefs.graph]} {series} probe h={300}
-            now={p ? { x: tNow, y: val(prefs.graph, p) } : null} label="Graph of {AXIS[prefs.graph]} against time" />
-        </div>
-        <div class="graph-side">
-          <p class="why">{WHY[prefs.graph][0]}{anyDrag ? ' ' + WHY[prefs.graph][1] : ''}</p>
-          <p class="why">Hover or drag across the graph to read every shot at one moment. The ring is shot {sel + 1} at the time shown above.</p>
-        </div>
-      </div>
-    {:else}
-      <p class="why pad2">Each shot you fire is plotted here in its own colour.</p>
-    {/if}
-  </section>
-</main>
+{/snippet}

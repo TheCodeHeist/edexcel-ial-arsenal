@@ -4,6 +4,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   /* D1.3: route inspection (up to four odd vertices, optionally ending elsewhere) and travelling-salesman bounds:
      nearest neighbour for an upper bound, residual minimum spanning tree for a lower bound. */
   import Seg from '../../components/ui/Seg.svelte';
@@ -14,6 +17,11 @@
   let { prefs, hidden = false, stats = $bindable([]), onscore, customGraph = null }: {
     prefs: RoutePrefs; hidden?: boolean; stats?: [string, string | number][]; onscore: (ok: boolean) => void; customGraph?: Graph | null;
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !hidden);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
+
 
   let i = $state(0);
   const g = $derived(prefs.net === 'custom' && customGraph ? customGraph : graphFor(prefs.net, prefs.seed, true));
@@ -50,7 +58,7 @@
   export function getGraph() { return { g, nnFrom, delV }; }
 </script>
 
-<main class="layout dec-two" {hidden}>
+<main class="layout dec-two" {hidden} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage">
     <div class="stage-head">
       <Seg label="Problem" options={[['inspect', 'Route inspection', 'Inspection'], ['tsp', 'Travelling salesman', 'TSP']]} bind:value={prefs.mode} />
@@ -90,11 +98,7 @@
   </section>
 
   <aside class="panel side">
-    <div class="ph"><h2>Network</h2></div>
-    <div class="ctls">
-      <Seg label="Network" options={netOpts} bind:value={prefs.net} />
-      <button class="btn" type="button" onclick={newNet}>New random network</button>
-    </div>
+    {#if !manual}{@render setup()}{/if}
     {#if prefs.mode === 'inspect'}
       <div class="ph"><h2>Degrees</h2></div>
       <div class="arcs pad">{#each ids as v (v)}<span class="chip" class:odd={degree(g, v) % 2 === 1}>{v}: {degree(g, v)}</span>{/each}</div>
@@ -102,12 +106,12 @@
     {:else}
       <div class="ph"><h2>Upper bound: nearest neighbour</h2></div>
       <div class="ctls">
-        <label class="ctl"><span class="ctl-l">Start at</span><select class="inp" bind:value={prefs.nnStart}>{#each ids as v (v)}<option value={v}>{v}</option>{/each}</select></label>
+        {#if !manual}{@render bound1()}{/if}
         <div class="eq">{nn.tour.join(' → ')}<br />{nn.legs.join(' + ')} = {nn.length}</div>
       </div>
       <div class="ph"><h2>Lower bound: residual MST</h2></div>
       <div class="ctls">
-        <label class="ctl"><span class="ctl-l">Delete vertex</span><select class="inp" bind:value={prefs.del}>{#each ids as v (v)}<option value={v}>{v}</option>{/each}</select></label>
+        {#if !manual}{@render bound2()}{/if}
         <div class="eq">MST of the rest: {lb.arcs.map(([a, b, w]) => `${a}${b} ${w}`).join(', ')} = {lb.mst}<br />+ two shortest from {delV}: {lb.two.map(([v, w]) => `${delV}${v} ${w}`).join(', ')}<br />= {lb.bound}</div>
       </div>
       <div class="ph"><h2>Best bounds</h2></div>
@@ -115,3 +119,30 @@
     {/if}
   </aside>
 </main>
+
+{#snippet bound1()}
+  <label class="ctl"><span class="ctl-l">Start at</span><select class="inp" bind:value={prefs.nnStart}>{#each ids as v (v)}<option value={v}>{v}</option>{/each}</select></label>
+{/snippet}
+
+{#snippet bound2()}
+  <label class="ctl"><span class="ctl-l">Delete vertex</span><select class="inp" bind:value={prefs.del}>{#each ids as v (v)}<option value={v}>{v}</option>{/each}</select></label>
+{/snippet}
+
+{#snippet setup()}
+  <div class="ph"><h2>Network</h2></div>
+  <div class="ctls">
+    <Seg label="Network" options={netOpts} bind:value={prefs.net} />
+    <button class="btn" type="button" onclick={newNet}>New random network</button>
+  </div>
+{/snippet}
+
+{#if manual}
+  <SimControls scope="decision:routes" labClass="dec-two">
+    <aside class="side" aria-label="Routes setup">
+      {@render setup()}
+      {#if prefs.mode === 'tsp'}
+        <div class="ctls">{@render bound1()}{@render bound2()}</div>
+      {/if}
+    </aside>
+  </SimControls>
+{/if}
