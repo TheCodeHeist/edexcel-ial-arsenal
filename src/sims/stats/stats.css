@@ -151,3 +151,6 @@
 :root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .stage-tools .seg button{flex:0 1 auto}
 :root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage .st-presets{justify-content:center}
 :root[data-surface="phone"][data-lab-ui="flat"] .st-two > .stage :is(.stage-tools,.st-presets) :is(.btn,.chip){min-height:44px}
+
+/* Give the inline results and matrix room to scroll clear of Controls. */
+.st-two[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}

@@ -55,6 +55,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import TopicLinks from './TopicLinks.svelte';
   import {
@@ -68,6 +71,11 @@
     hidden?: boolean;
     stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  const drawerScope = $derived(prefs.mode === 'chi2' ? `stats:tests:chi2:${prefs.chiMode}` : `stats:tests:${prefs.mode}`);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   const MODE_OPTS = [
     ['binomial', 'Binomial', 'Bin'],
@@ -413,16 +421,16 @@
   });
 </script>
 
-<main class="layout st-two" hidden={off}>
+<main class="layout st-two" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Hypothesis test visualiser">
     <div class="stage-head">
       <div class="label-chip">
         {report.title}
         <small>{prefs.mode === 'chi2' ? 'S3' : prefs.mode === 'normal' ? 'S3' : 'S2'}</small>
       </div>
-      <div class="stage-tools">
-        <Seg label="Test type" options={MODE_OPTS} bind:value={prefs.mode} />
-      </div>
+      {#if !manualWorkspace}
+        <div class="stage-tools">{@render testType()}</div>
+      {/if}
     </div>
 
     <div class="st-presets">
@@ -613,10 +621,27 @@
     {/if}
   </section>
 
-  <!-- Right controls panel -->
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope={drawerScope} labClass="st-two">{@render controls()}</SimControls>
+{/if}
+
+{#snippet testType()}
+  <Seg label="Test type" options={MODE_OPTS} bind:value={prefs.mode} />
+{/snippet}
+
+{#snippet controls()}
   <aside class="panel side" aria-label="Test parameters">
     <div class="ph"><h2>Test Setup</h2></div>
     <div class="ctls">
+      {#if manualWorkspace}
+        <div class="ctl">
+          <span class="ctl-l">Test type</span>
+          {@render testType()}
+        </div>
+      {/if}
       {#if prefs.mode !== 'chi2'}
         <div class="ctl">
           <span class="ctl-l">Alternative H₁</span>
@@ -741,4 +766,4 @@
       { id: 'S3.4.2', label: 'Degrees of freedom' },
     ]} />
   </aside>
-</main>
+{/snippet}
