@@ -13,6 +13,7 @@
 </script>
 
 <script lang="ts">
+  import ControlsDock from './ControlsDock.svelte';
   import { Carousel } from '../../components/ui/carousel';
   /* Mass Spectrometer: 3D TOF drift tube & magnetic deflection, isotope peaks, Cl2/Br2 molecular ion peaks & Ar calculation (2.3–2.5). */
   import View3D from './View3D.svelte';
@@ -22,8 +23,8 @@
   import { supN } from '../../lib/chem';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: MassPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneControls = false, stats = $bindable([]) }: {
+    prefs: MassPrefs; hidden?: boolean; phoneControls?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -81,7 +82,7 @@
   }));
 </script>
 
-<main class="layout ab-mass" hidden={off}>
+<main class="layout ab-mass" hidden={off} data-app-workspace-manual={phoneControls && !off ? '' : undefined}>
   <section class="panel stage" aria-label="3D mass spectrometer">
     <div class="stage-head">
       <div class="label-chip">
@@ -154,7 +155,7 @@
     </div>
   </section>
 
-  <aside class="side">
+  <ControlsDock scope="massspec" title="Mass spectrometer" phoneControls={phoneControls} hidden={off}>
     {#if prefs.custom}
       <section class="panel" aria-label="Custom isotopes">
         <div class="ph"><h2>Custom two-isotope mix</h2></div>
@@ -197,5 +198,5 @@
         </div>
       {/if}
     </section>
-  </aside>
+  </ControlsDock>
 </main>

@@ -15,6 +15,7 @@
 </script>
 
 <script lang="ts">
+  import ControlsDock from './ControlsDock.svelte';
   /* Shapes & Polarity: 3D VSEPR shapes, lone-pair repulsion, bond angles and electronegativity/polarity (3.13–3.18, 3.22–3.24). */
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -124,7 +125,7 @@
   <Seg label="Mode" options={[['preset', 'Spec molecules', 'Presets'], ['build', 'Pair builder', 'Builder']]} bind:value={prefs.mode} />
 {/snippet}
 
-<main class="layout ab-shapes" hidden={off}>
+<main class="layout ab-shapes" hidden={off} data-app-workspace-manual={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="3D molecule">
     <div class="stage-head">
       <div class="label-chip">
@@ -179,7 +180,7 @@
     {/if}
   </section>
 
-  <aside class="side">
+  <ControlsDock scope="shapes" title="Shapes and polarity" phoneControls={phoneBeta} hidden={off}>
     {#if prefs.mode === 'build'}
       <section class="panel" aria-label="Electron pair builder">
         <div class="ph"><h2>Electron pairs</h2></div>
@@ -219,5 +220,5 @@
         </ul>
       </div>
     </section>
-  </aside>
+  </ControlsDock>
 </main>

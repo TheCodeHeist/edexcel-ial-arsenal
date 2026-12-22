@@ -100,3 +100,8 @@
 :root[data-surface="phone"][data-lab-ui="flat"] body.sim .ab-imf .ab-trend>.ph>.seg{
   justify-self:center;max-width:100%;width:fit-content;flex-wrap:wrap;justify-content:center;
 }
+
+/* On a phone the fixed Controls launcher does not occupy the stage's grid. */
+:where(.ab-shapes,.ab-orbitals,.ab-ie,.ab-lattices,.ab-imf,.ab-mass).layout[data-app-workspace-manual]{
+  grid-template-columns:minmax(0,1fr);
+}

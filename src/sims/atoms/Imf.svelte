@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import ControlsDock from './ControlsDock.svelte';
   /* Intermolecular Forces: 3D London dispersion, permanent dipole–dipole & hydrogen bonding + boiling-point trend graphs (3.25–3.29). */
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -17,8 +18,8 @@
   import { IMF_INFO, HYDRIDES, ALKANE_ISOMERS, type ImfKind } from './imf';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: ImfPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneControls = false, stats = $bindable([]) }: {
+    prefs: ImfPrefs; hidden?: boolean; phoneControls?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -62,7 +63,7 @@
   }
 </script>
 
-<main class="layout ab-imf" hidden={off}>
+<main class="layout ab-imf" hidden={off} data-app-workspace-manual={phoneControls && !off ? '' : undefined}>
   <section class="panel stage" aria-label="3D intermolecular force">
     <div class="stage-head">
       <div class="label-chip">
@@ -157,7 +158,7 @@
     </div>
   </section>
 
-  <aside class="side">
+  <ControlsDock scope="imf" title="Intermolecular forces" phoneControls={phoneControls} hidden={off}>
     <section class="panel" aria-label="Explanation">
       <div class="ph"><h2>{info.name}</h2></div>
       <dl class="reads pad">
@@ -172,5 +173,5 @@
         </ul>
       </div>
     </section>
-  </aside>
+  </ControlsDock>
 </main>

@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import ControlsDock from './ControlsDock.svelte';
   import { Carousel } from '../../components/ui/carousel';
   /* Orbitals & Electron Configuration: 3D probability density clouds, Hund's rule boxes, Cr/Cu exceptions & ions (2.9–2.14). */
   import View3D from './View3D.svelte';
@@ -63,7 +64,7 @@
     onclick={() => (prefs.showAxes = !prefs.showAxes)}>Axes</button>
 {/snippet}
 
-<main class="layout ab-orbitals" hidden={off}>
+<main class="layout ab-orbitals" hidden={off} data-app-workspace-manual={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="3D orbital shape">
     <div class="stage-head">
       <div class="label-chip">
@@ -107,7 +108,7 @@
     <p class="note pad">{orbDef.note}</p>
   </section>
 
-  <aside class="side">
+  <ControlsDock scope="orbitals" title="Orbitals" phoneControls={phoneBeta} hidden={off}>
     <section class="panel" aria-label="Element and ion selector">
       <div class="ph"><h2>Element &amp; ion (Z = 1–36)</h2></div>
       <div class="ctls">
@@ -184,5 +185,5 @@
         </ul>
       </div>
     </section>
-  </aside>
+  </ControlsDock>
 </main>

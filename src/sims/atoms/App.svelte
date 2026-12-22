@@ -80,7 +80,11 @@
   function setMode(m: Mode) {
     const prev = mode;
     mode = m;
-    if (prev !== m) tick().then(() => fadeIn(views[m]?.firstElementChild as HTMLElement));
+    if (prev !== m) void tick().then(() => {
+      const view = views[m]?.firstElementChild as HTMLElement | undefined;
+      // The fixed Controls drawer has to stay outside the transformed stage.
+      fadeIn(phoneBeta && m !== 'practice' ? view?.querySelector<HTMLElement>('.stage') : view);
+    });
   }
 
   const MODES = TABS.map((t) => t[0]) as readonly Mode[];
@@ -343,8 +347,8 @@
 
 <div bind:this={views.shapes}><Shapes prefs={shapes} {phoneBeta} hidden={mode !== 'shapes'} bind:stats={stats.shapes} /></div>
 <div bind:this={views.orbitals}><Orbitals prefs={orbitals} {phoneBeta} hidden={mode !== 'orbitals'} bind:stats={stats.orbitals} /></div>
-<div bind:this={views.ie}><Ionisation bind:this={ieRef} prefs={ie} hidden={mode !== 'ie'} bind:stats={stats.ie} /></div>
-<div bind:this={views.lattices}><Lattices prefs={lattices} hidden={mode !== 'lattices'} bind:stats={stats.lattices} /></div>
-<div bind:this={views.imf}><Imf prefs={imf} hidden={mode !== 'imf'} bind:stats={stats.imf} /></div>
-<div bind:this={views.massspec}><MassSpec bind:this={massRef} prefs={mass} hidden={mode !== 'massspec'} bind:stats={stats.massspec} /></div>
+<div bind:this={views.ie}><Ionisation phoneControls={phoneBeta} bind:this={ieRef} prefs={ie} hidden={mode !== 'ie'} bind:stats={stats.ie} /></div>
+<div bind:this={views.lattices}><Lattices phoneControls={phoneBeta} prefs={lattices} hidden={mode !== 'lattices'} bind:stats={stats.lattices} /></div>
+<div bind:this={views.imf}><Imf phoneControls={phoneBeta} prefs={imf} hidden={mode !== 'imf'} bind:stats={stats.imf} /></div>
+<div bind:this={views.massspec}><MassSpec phoneControls={phoneBeta} bind:this={massRef} prefs={mass} hidden={mode !== 'massspec'} bind:stats={stats.massspec} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>
