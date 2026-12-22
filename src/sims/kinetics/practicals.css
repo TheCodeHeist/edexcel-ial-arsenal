@@ -23,3 +23,14 @@
 @media (max-width:760px){
   .kn-cp .rtab th,.kn-cp .rtab td{padding:5px 5px;font-size:12px}
 }
+
+/* Phone Beta: every practical uses the same two-line heading structure. */
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp > .stage > .stage-head > .label-chip{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:5px;
+}
+:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp > .stage > .stage-head > .label-chip span{
+  min-width:0;overflow-wrap:anywhere;
+}
+@media(max-width:360px){
+  :root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp > .stage > .stage-head > .label-chip span{min-block-size:2.4em}
+}

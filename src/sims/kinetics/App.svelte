@@ -6,6 +6,8 @@
      #equil (dynamic equilibrium, Le Chatelier), #k (Kc and Kp), #industry (compromise, K and temperature,
      ΔStotal = R ln K) and #practice. Each tab owns its prefs and reports its own status numbers. */
   import { onMount, tick } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -645,11 +647,16 @@
     },
   ]);
 
+  let phoneBeta = $state(getLayout() === 'next' && getSurface().surface === 'phone');
   onMount(() => {
+    initLayout(); initSurface();
+    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    update();
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
     addEventListener('hashchange', fromHash);
     glint('.exbtn,.qpanel');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
@@ -657,8 +664,8 @@
   back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.collide}><Collide bind:this={collideRef} prefs={collide} hidden={mode !== 'collide'} bind:stats={stats.collide} /></div>
-<div bind:this={views.catalyst}><Catalyst bind:this={catalystRef} prefs={catalyst} hidden={mode !== 'catalyst'} bind:stats={stats.catalyst} /></div>
+<div bind:this={views.collide}><Collide bind:this={collideRef} prefs={collide} {phoneBeta} hidden={mode !== 'collide'} bind:stats={stats.collide} /></div>
+<div bind:this={views.catalyst}><Catalyst bind:this={catalystRef} prefs={catalyst} {phoneBeta} hidden={mode !== 'catalyst'} bind:stats={stats.catalyst} /></div>
 <div bind:this={views.measure}><Measure bind:this={measureRef} prefs={measure} hidden={mode !== 'measure'} bind:stats={stats.measure} /></div>
 <div bind:this={views.orders}><Orders bind:this={ordersRef} prefs={orders} hidden={mode !== 'orders'} bind:stats={stats.orders} /></div>
 <div bind:this={views.cp}><Practicals bind:this={cpRef} prefs={cp} hidden={mode !== 'cp'} bind:stats={stats.cp} /></div>
