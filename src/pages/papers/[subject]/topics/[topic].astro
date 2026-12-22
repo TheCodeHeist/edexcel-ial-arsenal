@@ -18,6 +18,7 @@ import { quote } from '../../../../lib/papers/query';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
 import ResourceList from '../../../../components/papers/ResourceList.astro';
 import Badge from '../../../../components/ui/badge/Badge.astro';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.flatMap((s) => {
@@ -72,7 +73,7 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
     {items.length > 0 && <OwnAI client:idle paper={ownSet} />}
   </nav>
 
-  <header class="panel paper-head rise">
+  <header class={cardClass({ class: 'paper-head rise' })}>
     <p class="eyebrow">{unit} · {unitTitle} · {group}</p>
     <h2>{point.short}</h2>
     <p class="credit">{point.text}</p>
@@ -80,7 +81,7 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
       newest first. Topics were suggested by an AI reader{allChecked ? ' and checked a second time, spec point by spec point' : ' and are being checked'}.</p>
   </header>
 
-  <section class="panel resources" aria-labelledby="res-h">
+  <section class={cardClass({ class: 'resources' })} aria-labelledby="res-h">
     <div class="res-head">
       <h3 id="res-h">Learn it</h3>
       <Button class="suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Share a video or notes</Button>
@@ -101,7 +102,7 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
 
   <ol class="questions">
     {items.map((x) => (
-      <li class="qcard panel" data-kinds={x.part.kind}>
+      <li class={cardClass({ class: 'qcard' })} data-kinds={x.part.kind}>
         <div class="qhead">
           <h3><a href={`/papers/${s.id}/${paperSlug(x.paper)}/#q${x.question.number}`}>{x.paper.unit} {seriesName(x.paper, true)} · {x.part.label}</a></h3>
           <span class="marks">{x.part.marks} mark{x.part.marks === 1 ? '' : 's'}</span>

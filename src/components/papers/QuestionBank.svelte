@@ -24,6 +24,7 @@
   import { parse, run, sortHits, toParts, quote, FIELDS, QueryError, type Hit, type Node, type SortKey } from '../../lib/papers/query';
   import type { PartKind } from '../../lib/papers/types';
   import { Badge } from '../ui/badge';
+  import { cardClass } from '../ui/card';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface TopicUnit { code: string; title: string; groups: { id: string; title: string; points: Point[] }[] }
@@ -507,7 +508,7 @@
   });
 </script>
 
-<form class="panel bank-form" class:rise={!flat} class:bk-flat={flat} onsubmit={(e) => { e.preventDefault(); search(); }}>
+<form class={cardClass({ class: 'bank-form' })} class:rise={!flat} class:bk-flat={flat} onsubmit={(e) => { e.preventDefault(); search(); }}>
   {#if flat}
     <div class="bk-top">
       <label class="search md bk-search">
@@ -900,7 +901,7 @@
 
 <div id="bank-results" class="bank-results">
   {#if searched}
-    <div class="panel bank-bar">
+    <div class={cardClass({ class: 'bank-bar' })}>
       <div class="summary">
         {#if stats.questions}
           <b>{stats.questions}</b> question{stats.questions === 1 ? '' : 's'}{ranMode === 'parts' || stats.parts !== stats.questions ? `, ${stats.parts} matching part${stats.parts === 1 ? '' : 's'}` : ''} · {stats.marks} marks · {stats.papers} paper{stats.papers === 1 ? '' : 's'}
@@ -989,7 +990,7 @@
     <ol class="questions bank-list" class:loading={pageBusy}>
       {#each shown as s, idx (s.key)}
         {@const x = info(s.hit)}
-        <li class="qcard panel" class:on={flat && idx === cur} data-kq={`${x.paper.id}_${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : `q${x.q.n}`}`}>
+        <li class={cardClass({ class: 'qcard' })} class:on={flat && idx === cur} data-kq={`${x.paper.id}_${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : `q${x.q.n}`}`}>
           <div class="qhead">
             <h3><a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>{x.paper.source} · Q{ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}</a></h3>
             <span class="marks">{ranMode === 'parts' ? `${x.marks} mark${x.marks === 1 ? '' : 's'}` : `${x.q.m} mark${x.q.m === 1 ? '' : 's'}`}</span>

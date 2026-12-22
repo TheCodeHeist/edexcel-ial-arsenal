@@ -5,6 +5,7 @@ import Base from '../../../../layouts/Base.astro';
 import '../../../../styles/papers.css';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList, partsByTopic } from '../../../../lib/papers/registry';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -35,12 +36,12 @@ const share = uniq.size ? Math.min(99, Math.round((100 * checked) / uniq.size)) 
       <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/resources/`}>Resources</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button><Button href={`/papers/${s.id}/insights/`}>Insights</Button></div>
     </div>
 
-    <p class="credit-note panel">
+    <p class={cardClass({ class: 'credit-note' })}>
       Want a topical to print? In the <a href={`/papers/${s.id}/bank/`}>question bank</a>, choose your spec points, press
       Search, then download the questions and their mark scheme as PDFs.
     </p>
 
-    <p class="credit-note panel">
+    <p class={cardClass({ class: 'credit-note' })}>
       Topics were suggested by an AI reader from each question and its mark scheme.{' '}
       {uniq.size > 0 && checked === uniq.size ? 'All of them have since been checked a second time, spec point by spec point,'
         : share > 0 ? `${share}% of them have since been checked a second time, spec point by spec point; the rest are being checked,`
@@ -51,14 +52,14 @@ const share = uniq.size ? Math.min(99, Math.round((100 * checked) / uniq.size)) 
     </p>
 
     {!list ? (
-      <div class="panel empty-state rise">
+      <div class={cardClass({ class: 'empty-state rise' })}>
         <h3>No {s.name} topics yet</h3>
         <p>{s.name} questions will be sorted by topic once its papers are in.</p>
       </div>
     ) : (
       <div class="topic-units">
         {list.units.map((u, i) => (
-          <article class="glass topic-unit rise" style={`--i:${i}`}>
+          <article class={cardClass({ class: 'topic-unit rise' })} style={`--i:${i}`}>
             <header>
               <span class="code">{u.code}</span>
               <h3>{u.title}</h3>

@@ -10,6 +10,7 @@ import MockPaper from '../../../../components/papers/MockPaper.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList } from '../../../../lib/papers/registry';
 import { pool } from '../../../../lib/papers/mockPool';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -45,7 +46,7 @@ const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x
 
   <section class="sec" aria-label="Mock paper setup and exam">
     {units.length === 0 ? (
-      <div class="panel empty-state">
+      <div class={cardClass({ class: 'empty-state' })}>
         <h3>No {s.name} mocks yet</h3>
         <p>Mocks can be made once {s.name} papers have been split into questions and checked.</p>
       </div>

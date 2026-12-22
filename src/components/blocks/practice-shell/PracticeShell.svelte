@@ -12,6 +12,7 @@
   import { NativeSelect } from '../../ui/native-select';
   import type { Snippet } from 'svelte';
   import { record, type PScore, type PracticeQuestion } from './score';
+  import { cardClass } from '../../ui/card';
 
   let {
     score,
@@ -66,7 +67,7 @@
 
 <main class="layout practice {cls}" {hidden}>
   {#if topics}
-    <nav class="panel topics" aria-label="Practice topics">
+    <nav class={cardClass({ class: 'topics' })} aria-label="Practice topics">
       <div class="ph"><h2>Topics</h2></div>
       <label class="topicsel"><span class="sr">Topic</span>
         <NativeSelect bind:value={topic}>
@@ -87,7 +88,7 @@
     </nav>
   {/if}
 
-  <section class="panel qpanel" aria-label="Question">
+  <section class={cardClass({ class: 'qpanel' })} aria-label="Question">
     {#key q}
       <div class="qbody swap">
         <h4>{names[q.topic]}</h4>
@@ -111,7 +112,7 @@
     {/key}
   </section>
 
-  <aside class="panel figure" aria-label={figureLabel}>
+  <aside class={cardClass({ class: 'figure' })} aria-label={figureLabel}>
     {@render figure(q, picked)}
   </aside>
 </main>

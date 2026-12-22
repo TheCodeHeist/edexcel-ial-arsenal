@@ -10,6 +10,7 @@
   import { SortHead } from '../ui/table';
   import { topicStats, seriesOf, seriesLabel, type TopicStats, type UnitInsights, type InsightCluster } from '../../lib/papers/insights';
   import type { PartKind } from '../../lib/papers/types';
+  import { cardClass } from '../ui/card';
 
   interface Unit { code: string; badge: string; title: string; papers: number }
   let { subject, units }: { subject: string; units: Unit[] } = $props();
@@ -147,16 +148,16 @@
   </nav>
 
   {#if !unit}
-    <div class="panel empty-state rise">
+    <div class={cardClass({ class: 'empty-state rise' })}>
       <h3>Pick a unit</h3>
       <p>Its past papers are read when you ask: which spec points come up, which haven't lately, and which questions have been set before.</p>
     </div>
   {:else if loading}
-    <div class="panel empty-state"><p>Reading {unit}'s papers…</p></div>
+    <div class={cardClass({ class: 'empty-state' })}><p>Reading {unit}'s papers…</p></div>
   {:else if failed}
-    <div class="panel empty-state"><h3>Couldn't load {unit}</h3><p>Check your connection and pick the unit again.</p></div>
+    <div class={cardClass({ class: 'empty-state' })}><h3>Couldn't load {unit}</h3><p>Check your connection and pick the unit again.</p></div>
   {:else if data}
-    <header class="panel ins-head rise">
+    <header class={cardClass({ class: 'ins-head rise' })}>
       <p class="eyebrow">{data.unit} · {data.title}</p>
       <dl class="ins-stats">
         <div><dt>Papers</dt><dd>{data.papers.length}</dd></div>
@@ -263,7 +264,7 @@
         <p class="ins-note">{data.asked.length ? 'Questions asked again in other words are still being found for' : 'Questions asked again in other words haven\'t been looked for in'} {data.unit} yet; the word-for-word matches below are complete.</p>
       {/if}
       {#if !data.clusters.length && !data.asked.length}
-        <div class="panel empty-state"><p>No question in {data.unit} has been found asked again.</p></div>
+        <div class={cardClass({ class: 'empty-state' })}><p>No question in {data.unit} has been found asked again.</p></div>
       {/if}
       {#if data.asked.length}
         <h3 class="ins-h">Asked again <span>{data.asked.length}</span></h3>
@@ -271,7 +272,7 @@
           every spec point's questions side by side, by an AI reader, then checked by a second; ✓ marks the groups a person has checked too.</p>
         <ul class="rep-list">
           {#each data.asked as g}
-            <li class="panel rep">
+            <li class={cardClass({ class: 'rep' })}>
               <p class="lbl"><b>{g.label}</b>{#if g.checked === 'human'}<span class="ok" title="A person checked that these ask the same thing">✓ checked</span>{/if} <span>{new Set(g.parts.map((x) => data!.papers[x.p].series)).size}×</span></p>
               <p class="seen">{#each g.parts as x}<a href={paperHref(data.papers[x.p].slug, x.n)}>{data.papers[x.p].label} · Q{x.l}<small>{x.m}m</small></a>{/each}</p>
             </li>
@@ -287,7 +288,7 @@
         <h3 class="ins-h">Set again word for word <span>{sameClusters.length}</span></h3>
         <ul class="rep-list">
           {#each sameClusters as c}
-            <li class="panel rep">
+            <li class={cardClass({ class: 'rep' })}>
               <p class="snip">“{c.snippet}”</p>
               <p class="seen">{#each c.qs as q, i}{#if i}<span class="eq" aria-label="same as">=</span>{/if}<a href={paperHref(data.papers[q.p].slug, q.n)}>{data.papers[q.p].label} · Q{q.n}<small>{q.m}m</small></a>{/each}</p>
             </li>
@@ -299,7 +300,7 @@
         <p class="ins-help">Close but not the same: usually new numbers, a changed part, or the same idea asked again.</p>
         <ul class="rep-list">
           {#each similarClusters as c}
-            <li class="panel rep">
+            <li class={cardClass({ class: 'rep' })}>
               <p class="snip">“{c.snippet}”</p>
               {#each lines(c) as line}
                 <p class="seen">{#each line as q, i}{#if i}<span class="eq" aria-label="same as">=</span>{/if}<a href={paperHref(data.papers[q.p].slug, q.n)}>{data.papers[q.p].label} · Q{q.n}<small>{q.m}m</small></a>{/each}</p>

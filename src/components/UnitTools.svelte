@@ -12,6 +12,7 @@
   import type { Subject } from '../data/subjects';
   import ToolCard from './ToolCard.svelte';
   import { carousel } from '../lib/ui/jumpCarousel';
+  import { cardClass } from './ui/card';
 
   let { subject, tools, papers }: { subject: Subject; tools: Tool[]; papers: Record<string, number> } = $props();
 
@@ -92,7 +93,7 @@
     {#each shown as tool, i (tool.slug)}<ToolCard {tool} {i} />{/each}
   </div>
 {:else}
-  <div class="panel empty-state">
+  <div class={cardClass({ class: 'empty-state' })}>
     <h3>No tool covers {picked?.code} yet</h3>
     <p>{papers[unit] ? 'Its past papers are ready to practise in the meantime.' : 'Tools for it are on the way.'}</p>
   </div>

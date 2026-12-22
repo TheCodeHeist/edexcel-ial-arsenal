@@ -2,13 +2,14 @@
 import Button from '../components/ui/button/Button.astro';
 import Base from '../layouts/Base.astro';
 import { suggestUrl } from '../lib/contribute';
+import { cardClass } from '../components/ui/card/variants';
 ---
 <Base
   title="Accessibility"
   description="What accessibility features Edexcel IAL Arsenal supports, known gaps, and how to report a problem."
   status={{ label: 'Accessibility', hint: 'Settings, keyboard controls, screen readers and known gaps.' }}
 >
-  <article class="panel prose rise">
+  <article class={cardClass({ class: 'prose rise' })}>
     <p class="eyebrow">Accessibility statement</p>
     <h2>Built to work for every student</h2>
     <p>Edexcel IAL Arsenal is free study software built by students, for students. Everyone revising for International A Levels should be able to read the papers, run the labs and use the tools comfortably, whether you rely on high contrast, larger text, a dyslexia-friendly font, reduced motion, a keyboard or a screen reader.</p>

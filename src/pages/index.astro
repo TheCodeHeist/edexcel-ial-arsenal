@@ -7,6 +7,7 @@ import ToolFinder from '../components/ToolFinder.svelte';
 import { SUBJECTS } from '../data/subjects';
 import { TOOLS, toolsFor } from '../data/tools';
 import { papersFor } from '../lib/papers/registry';
+import { cardClass } from '../components/ui/card/variants';
 
 const motif = { chemistry: 'hex', physics: 'wave', maths: 'graph' } as const;
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
@@ -26,7 +27,7 @@ const ring = (i: number, r: number) => { const a = (i * 2 * Math.PI) / SUBJECTS.
   status={{ label: 'Home', hint: 'Pick a subject, or search every tool below.' }}
   stats={[{ label: 'Tools', value: TOOLS.length }, { label: 'Subjects', value: SUBJECTS.length }, { label: 'Units covered', value: `${covered}/${allUnits.length}` }]}
 >
-  <section class="panel hero rise" aria-labelledby="hero-h">
+  <section class={cardClass({ class: 'hero rise' })} aria-labelledby="hero-h">
     <div>
       <p class="eyebrow">Chemistry · Physics · Maths</p>
       <h2 id="hero-h">Revise by <span class="d">doing</span>, not rereading.</h2>
@@ -65,7 +66,7 @@ const ring = (i: number, r: number) => { const a = (i * 2 * Math.PI) / SUBJECTS.
     <div class="section-h"><div><h2 id="subjects-h">Subjects</h2><p>Every unit, from the 2018 specifications.</p></div></div>
     <div class="subjects">
       {SUBJECTS.map((s, i) => { const n = toolsFor(s.id).length; return (
-        <a class="subject glass rise" href={`/${s.id}/`} style={`--hue:var(${s.hue});--i:${i + 1}`}>
+        <a class={cardClass({ class: 'subject rise' })} href={`/${s.id}/`} style={`--hue:var(${s.hue});--i:${i + 1}`}>
           <span class="art"><Art name={motif[s.id]} size={60} /></span>
           <h3>{s.name}</h3>
           <p>{s.blurb}</p>
@@ -73,14 +74,14 @@ const ring = (i: number, r: number) => { const a = (i * 2 * Math.PI) / SUBJECTS.
         </a>
       ); })}
       {bioPapers ? (
-        <a class="subject glass wanted rise" href="/papers/biology/" style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
+        <a class={cardClass({ class: 'subject wanted rise' })} href="/papers/biology/" style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
           <span class="art"><Art name="helix" size={60} /></span>
           <h3>Biology</h3>
           <p>Past papers only for now. Took Biology and want to help build its tools? The project is open source.</p>
           <span class="count"><b>{bioPapers}</b> past papers →</span>
         </a>
       ) : (
-        <a class="subject glass wanted rise" href={`${REPO}/issues/18`} style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
+        <a class={cardClass({ class: 'subject wanted rise' })} href={`${REPO}/issues/18`} style={`--hue:var(--acidbase);--i:${SUBJECTS.length + 1}`}>
           <span class="art"><Art name="helix" size={60} /></span>
           <h3>Biology</h3>
           <p>Thanks for asking for Biology! Its past papers are on the way: we're splitting them into questions and checking them now. Took Biology and want to help? The project is open source.</p>

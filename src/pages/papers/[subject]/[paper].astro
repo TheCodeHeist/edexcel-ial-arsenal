@@ -15,6 +15,7 @@ import SolveBar from '../../../components/papers/SolveBar.svelte';
 import OwnAI from '../../../components/kernel/OwnAI.svelte';
 import { textPageOf } from '../../../lib/papers/textUnits';
 import PaperQuestions from '../../../components/papers/PaperQuestions.astro';
+import { cardClass } from '../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
@@ -63,7 +64,7 @@ const kindCounts = countKinds(p.questions);
       currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} />
   </nav>
 
-  <header class="panel paper-head rise">
+  <header class={cardClass({ class: 'paper-head rise' })}>
     <p class="eyebrow">{p.unit} · {unit?.title}</p>
     <h2>{seriesName(p)}{p.variant && <span class="variant-note"> · Pearson's second paper of this series, for another time zone</span>}</h2>
     <p class="credit">

@@ -1,0 +1,16 @@
+/* Card (design-system/ui/card.md). The surface card is .panel, drawn in base.css (Liquid Glass) and flat.css (the
+   redesign) together with the other glass pieces. This file draws the inset card: a card inside a surface, a dialog
+   or a popover. It is solid (never glass on glass), with a hairline and --r-md corners. As a link or a button the
+   whole card is the target: its rim turns accent on hover. */
+.ui-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px;border:1px solid var(--rim);border-radius:var(--r-md);
+  background:var(--raised);color:var(--ink);text-align:left;font:inherit}
+@supports (corner-shape: squircle){ .ui-card{corner-shape:squircle} }
+.ui-card.link{text-decoration:none;cursor:pointer;transition:border-color .2s,background-color .2s}
+.ui-card.link:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--raised))}
+.ui-card.link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.flat .ui-card{background:var(--card);border-color:var(--hair)}
+.flat .ui-card.link:hover{border-color:var(--accent);background:var(--card-hover)}
+:root[data-surface="phone"] .ui-card{padding:12px}
+:root[data-motion="reduced"] .ui-card{transition:none}
+@media (prefers-reduced-motion:reduce){.ui-card{transition:none}}
+@media (forced-colors:active){.ui-card{border-color:CanvasText}.ui-card.link:hover{border-color:Highlight}}

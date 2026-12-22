@@ -9,6 +9,7 @@ import Shell from '../../../../layouts/Shell.astro';
 import TopicBrowser, { type TopicBrowserUnit } from '../../../../components/TopicBrowser.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList, partsByTopic } from '../../../../lib/papers/registry';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -55,7 +56,7 @@ const units: TopicBrowserUnit[] = (list?.units ?? []).map((u) => {
 
   <section class="sec" aria-label="Topics by unit">
     {units.length === 0 ? (
-      <div class="panel empty-state">
+      <div class={cardClass({ class: 'empty-state' })}>
         <h3>No {s.name} topics yet</h3>
         <p>{s.name} questions will be sorted by topic once its papers are in.</p>
       </div>

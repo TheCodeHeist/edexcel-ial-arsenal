@@ -11,6 +11,7 @@
   import { solve, parts, initSolve, setSolveOn, totals, answered, stale, clearAnswers, exportAnswers, importAnswers, CopyError } from '../../lib/papers/solve.svelte';
   import { store } from '../../lib/util';
   import { checkOrQueue } from '../../lib/papers/marker';
+  import { cardClass } from '../ui/card';
 
   let { paper, place }: { paper: string; place: 'top' | 'bottom' } = $props();
 
@@ -110,7 +111,7 @@
     {/if}
   </div>
 {:else if solve.on && t.parts}
-  <section class="sb panel" aria-label="Your answers">
+  <section class={cardClass({ class: 'sb' })} aria-label="Your answers">
     <div class="sb-row">
       <div class="sb-score">
         <span class="sb-big">{t.got}<small>/{t.max || 0}</small></span>

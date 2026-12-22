@@ -36,6 +36,7 @@
   import { onMount, tick } from 'svelte';
   import SearchInput from './ui/SearchInput.svelte';
   import { carousel } from '../lib/ui/jumpCarousel';
+  import { cardClass } from './ui/card';
 
   let { subject, units }: { subject: string; units: TopicBrowserUnit[] } = $props();
 
@@ -164,7 +165,7 @@
       {/each}
     </div>
   {:else}
-    <div class="panel empty-state">
+    <div class={cardClass({ class: 'empty-state' })}>
       <h3>No topic matches “{query}”</h3>
       <p>Try another word, or clear the search to browse unit by unit.</p>
     </div>

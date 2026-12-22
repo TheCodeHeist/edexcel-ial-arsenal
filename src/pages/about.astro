@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/ui/Logo.astro';
 import { TOOLS } from '../data/tools';
+import { cardClass } from '../components/ui/card/variants';
 ---
 <Base
   title="About"
@@ -9,7 +10,7 @@ import { TOOLS } from '../data/tools';
   status={{ label: 'About', hint: 'What this site is and how it works.' }}
   stats={[{ label: 'Tools', value: TOOLS.length }]}
 >
-  <article class="panel prose rise">
+  <article class={cardClass({ class: 'prose rise' })}>
     <div class="about-head">
       <Logo size={84} label="Edexcel IAL Arsenal logo" />
       <div><p class="eyebrow">About</p>

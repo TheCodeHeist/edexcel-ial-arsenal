@@ -6,6 +6,7 @@ import '../../../../styles/papers.css';
 import Insights from '../../../../components/papers/Insights.svelte';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { insightUnits } from '../../../../lib/papers/insightsData';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -31,14 +32,14 @@ const papers = units.reduce((n, u) => n + u.papers, 0);
       <div class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
     </div>
     {units.length === 0 ? (
-      <div class="panel empty-state rise">
+      <div class={cardClass({ class: 'empty-state rise' })}>
         <h3>No {s.name} papers yet</h3>
         <p>Insights come once {s.name} papers are split into questions and checked.</p>
       </div>
     ) : (
       <Insights client:load subject={s.id} units={units} />
     )}
-    <p class="credit-note panel mock-credit">
+    <p class={cardClass({ class: 'credit-note mock-credit' })}>
       Patterns, not predictions: these figures describe what has been set, and Pearson can set any point on the spec in
       any series. They come from the topic tags (suggested by an AI reader and checked a second time) and the text of
       each checked question. The questions are © Pearson Education Ltd, shared for free by{' '}

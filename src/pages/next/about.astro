@@ -2,6 +2,7 @@
 /* The redesigned About page (flat shell), at /next/about/ while the redesign is in Beta alongside Classic /about/. */
 import Shell from '../../layouts/Shell.astro';
 import Logo from '../../components/ui/Logo.astro';
+import { cardClass } from '../../components/ui/card/variants';
 ---
 <Shell
   prose
@@ -15,7 +16,7 @@ import Logo from '../../components/ui/Logo.astro';
   </section>
 
   <section class="sec">
-    <article class="panel prose flat-prose">
+    <article class={cardClass({ class: 'prose flat-prose' })}>
       <div class="about-brand">
         <Logo size={68} label="Edexcel IAL Arsenal logo" />
         <p>Edexcel IAL Arsenal is a growing set of free study tools and past papers for students taking Pearson Edexcel International A Levels in Chemistry, Physics, Biology and Mathematics. Each lab covers part of the specification you would otherwise have to memorise from a page: you run the reactions, test yourself and see what changes.</p>

@@ -6,6 +6,7 @@
   import RecallQuiz from './RecallQuiz.svelte';
   import type { ResourcePoint, ResourceView } from './ResourceBrowser.svelte';
   import { Badge } from '../ui/badge';
+  import { Card } from '../ui/card';
 
   let {
     r,
@@ -27,7 +28,7 @@
   const topicHref = (id: string) => `/next/${subject}/topics/${encodeURIComponent(id)}/`;
 </script>
 
-<li class="res-card" id={anchor ? `r-${r.id}` : undefined}>
+<Card as="li" variant="inset" class="res-card" id={anchor ? `r-${r.id}` : undefined}>
   <div class="res-card-meta">
     <span class="res-kind">{r.typeLabel}</span>
     {#if r.time}<Badge>from {r.time}</Badge>{/if}
@@ -118,4 +119,4 @@
       </a>
     {/if}
   </p>
-</li>
+</Card>

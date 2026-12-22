@@ -286,7 +286,8 @@
 .kx-seg{width:100%}
 .kx-seg button{flex:1;padding:7px 10px;font-size:13px}
 .kx-seg small{font:600 11px var(--f-mono);text-transform:uppercase;opacity:.7;margin-left:3px}
-.kx-card{border:1px solid var(--rim);border-radius:var(--r-md);background:var(--raised);padding:12px 14px;width:100%}
+.kx-card{width:100%}
+.kx-card>.btn{align-self:flex-start}
 .kx-card p{margin:0;font-size:13.5px;line-height:1.5}
 .kx-card code{font:600 12px var(--f-mono)}
 .kx-steps{margin:0;padding-left:20px;font-size:13.5px;line-height:1.6}

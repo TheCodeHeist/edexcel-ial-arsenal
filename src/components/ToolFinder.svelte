@@ -7,6 +7,7 @@
   import * as ToggleGroup from './ui/toggle-group';
   import SearchInput from './ui/SearchInput.svelte';
   import { enter } from '../lib/motion';
+  import { cardClass } from './ui/card';
 
   // quietCount: show "n of N tools" only while a search or filter is on (the flat home page), not all the time.
   let { tools, quietCount = false }: { tools: Tool[]; quietCount?: boolean } = $props();
@@ -47,7 +48,7 @@
   {/each}
 </div>
 {#if shown.length === 0}
-  <div class="panel empty-state">
+  <div class={cardClass({ class: 'empty-state' })}>
     <h3>{subject === 'biology' ? 'No Biology tools yet' : 'Nothing matches yet'}</h3>
     <p>{#if subject === 'biology'}Its past papers, topics and mocks are ready: <a href="/next/biology/">open Biology</a>.{:else}{subject === 'all' ? 'Try a different word, or clear the search.' : `No ${SUBJECTS.find((s) => s.id === subject)?.name} tool matches. More are on the way.`}{/if}</p>
   </div>

@@ -7,6 +7,7 @@ import Shell from '../../../../layouts/Shell.astro';
 import PaperBrowser, { type BrowserUnit, type BrowserPaper } from '../../../../components/PaperBrowser.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { papersForUnit, paperSlug, notesFor, hasMarkScheme } from '../../../../lib/papers/registry';
+import { cardClass } from '../../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -34,7 +35,7 @@ const units: BrowserUnit[] = s.units
 
   <section class="sec" aria-label="Papers by unit">
     {units.length === 0 ? (
-      <div class="panel empty-state">
+      <div class={cardClass({ class: 'empty-state' })}>
         <h3>No {s.name} papers yet</h3>
         <p>{s.name} papers will appear here once they've been split into questions and checked.</p>
       </div>

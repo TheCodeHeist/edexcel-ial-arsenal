@@ -70,6 +70,7 @@
   import SearchInput from '../ui/SearchInput.svelte';
   import ResourceCard from './ResourceCard.svelte';
   import { carousel } from '../../lib/ui/jumpCarousel';
+  import { cardClass } from '../ui/card';
 
   let {
     subject,
@@ -587,7 +588,7 @@
   {/if}
 
   {#if searchResults.matchedResources.length === 0 && searchResults.gapUnits.length === 0}
-    <div class="panel empty-state">
+    <div class={cardClass({ class: 'empty-state' })}>
       <h2>Nothing matches “{query}”</h2>
       <p>Try another keyword, spec code or creator name, or clear the search to browse by unit.</p>
     </div>
@@ -608,7 +609,7 @@
     </div>
 
     {#if picked.count === 0}
-      <div class="panel empty-state res-empty-unit">
+      <div class={cardClass({ class: 'empty-state res-empty-unit' })}>
         <h3>No resources for {picked.code} yet</h3>
         <p>
           Videos, lectures and notes come from students and are checked against the specification before they appear.
@@ -641,7 +642,7 @@
         </div>
       {/if}
     {:else if unitView.activeCount === 0}
-      <div class="panel empty-state res-empty-unit">
+      <div class={cardClass({ class: 'empty-state res-empty-unit' })}>
         <h3>No {typeCounts.find((t) => t.type === kindFilter)?.label.toLowerCase() ?? 'matching'} resources in {picked.code}</h3>
         <p>{picked.code} has resources of other types.</p>
         <div class="res-empty-acts">

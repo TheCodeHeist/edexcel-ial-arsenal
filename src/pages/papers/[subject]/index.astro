@@ -5,6 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import '../../../styles/papers.css';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
 import { papersFor, papersForUnit, isPublished, paperSlug, notesFor } from '../../../lib/papers/registry';
+import { cardClass } from '../../../components/ui/card/variants';
 
 export function getStaticPaths() {
   return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -36,7 +37,7 @@ function grid(unit: string) {
       <div class="ctas"><Button variant="primary" href={`/papers/${s.id}/mock/`}>Mock paper</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/resources/`}>Resources</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button><Button href={`/papers/${s.id}/insights/`}>Insights</Button>{s.tools && <Button href={`/${s.id}/`}>{s.name} tools</Button>}<Button href="/papers/">All subjects</Button></div>
     </div>
 
-    <p class="credit-note panel">
+    <p class={cardClass({ class: 'credit-note' })}>
       The papers and mark schemes are © Pearson Education Ltd. We show them question by question for revision and
       link to the originals on every paper. They were collected and shared for free by{' '}
       <a href="https://www.paperlords.org/ial">PaperLords</a> and{' '}
@@ -44,14 +45,14 @@ function grid(unit: string) {
     </p>
 
     {all.length === 0 ? (
-      <div class="panel empty-state rise">
+      <div class={cardClass({ class: 'empty-state rise' })}>
         <h3>No {s.name} papers yet</h3>
         <p>{s.name} papers will appear here once they've been split into questions and checked.</p>
       </div>
     ) : (
       <div class="paper-units">
         {s.units.map((u, i) => { const rows = grid(u.code); return rows.length > 0 && (
-          <article class="glass paper-unit rise" id={u.code} style={`--i:${i}`}>
+          <article class={cardClass({ class: 'paper-unit rise' })} id={u.code} style={`--i:${i}`}>
             <header>
               <span class={`n${u.badge.length > 1 ? ' wide' : ''}`}>{u.badge}</span>
               <div>

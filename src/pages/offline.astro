@@ -4,6 +4,7 @@
    site: it lists the pages this device has saved, which open offline, and reloads itself when the connection is back. */
 import Button from '../components/ui/button/Button.astro';
 import Shell from '../layouts/Shell.astro';
+import { cardClass } from '../components/ui/card/variants';
 ---
 <Shell hardNav title="Offline" description="You're offline, and this page isn't saved on this device yet.">
   <section class="pp-head" aria-labelledby="off-h">
@@ -18,7 +19,7 @@ import Shell from '../layouts/Shell.astro';
     <p class="off-wait" id="off-wait" hidden>Back online: loading the page…</p>
   </section>
 
-  <section class="panel off-saved" id="off-saved" hidden>
+  <section class={cardClass({ class: 'off-saved' })} id="off-saved" hidden>
     <h2 class="eyebrow">Saved on this device</h2>
     <ul id="off-list"></ul>
   </section>
