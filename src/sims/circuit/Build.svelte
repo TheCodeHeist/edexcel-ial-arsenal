@@ -2,6 +2,8 @@
   /* Build: parts bin | the board with its tools | the inspector. Keyboard: Delete removes the selection, R rotates,
      Ctrl+Z / Ctrl+Shift+Z (or Ctrl+Y) undo and redo, Escape clears the selection. */
   import { watchSurface } from '../../lib/surface';
+  import { drawerSnapMemory } from '../../lib/drawerSnapMemory';
+  import * as Drawer from '../../components/ui/drawer';
   import Board, { type Flow } from './Board.svelte';
   import Tray from './Tray.svelte';
   import Inspector from './Inspector.svelte';
@@ -15,9 +17,9 @@
   import { num } from './format';
   import Scope from './Scope.svelte';
 
-  let { ed, sol, prefs, clock = null, holding = $bindable(false), error = '', hidden: off = false, example = $bindable('') }: {
+  let { ed, sol, prefs, clock = null, holding = $bindable(false), error = '', hidden: off = false, persistentPanels = false, example = $bindable('') }: {
     ed: Editor; sol: Solution; prefs: { flow: Flow; values: boolean; zoom: number; zoomMobile: number; adv: boolean; scope: boolean; scopePins: string[]; scopeLayout: 'overlay' | 'stack' };
-    clock?: Clock | null; holding?: boolean; error?: string; hidden?: boolean; example?: string;
+    clock?: Clock | null; holding?: boolean; error?: string; hidden?: boolean; persistentPanels?: boolean; example?: string;
   } = $props();
   const SPEEDS = [['0.1', '×0.1'], ['1', '×1'], ['10', '×10']] as const;
 
@@ -31,10 +33,33 @@
   const step = (d: number) => { const i = ZOOMS.findIndex((z) => z >= zoom - 1e-9); setZoom(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, (i < 0 ? 0 : i) + d))]); };
 
   let board = $state<ReturnType<typeof Board>>();
+  let workspace: HTMLElement;
+  const panes = [{ id: 'parts', label: 'Parts' }, { id: 'inspector', label: 'Inspector' }] as const;
+  type Pane = (typeof panes)[number]['id'];
+  const memory = drawerSnapMemory<Pane>('circuit-build', () => 'compact');
+  let drawer = $state<ReturnType<typeof Drawer.PersistentGroup<Pane>>>();
+  let pane = $state<Pane>('parts'), panelsOpen = $state(false), snap = $state(0);
+  $effect(() => { if (!persistentPanels) panelsOpen = false; });
+
+  function addFromTray(k: Kind) {
+    ed.add(k); example = '';
+    if (persistentPanels) drawer?.close();
+  }
+
+  function exampleFromTray(ex: Example) {
+    loadExample(ex);
+    if (persistentPanels) drawer?.close();
+  }
   const shortNames = $derived(sol.shorts.map((id) => ed.c.parts.find((p) => p.id === id)?.name).filter(Boolean));
   const selPart = $derived(ed.sel?.t === 'part' ? ed.c.parts.find((p) => p.id === ed.sel?.id) ?? null : null);
 
   function drop(k: Kind, x: number, y: number) {
+    // A zoomed SVG may extend outside its clipped board; don't accept a drop
+    // through another layer, on the toolbar or on the hidden part of the canvas.
+    if (persistentPanels) {
+      const hit = document.elementFromPoint(x, y)?.closest('.board-box .board');
+      if (!hit || !workspace?.contains(hit)) return false;
+    }
     const at = board?.gridAt(x, y);
     if (!at) return false;
     ed.add(k, at); example = '';
@@ -63,22 +88,29 @@
     else if (mod || e.altKey) return;
     else if ((e.key === 'Delete' || e.key === 'Backspace') && ed.sel) { e.preventDefault(); ed.remove(); }
     else if (e.key.toLowerCase() === 'r' && ed.sel?.t === 'part') { e.preventDefault(); ed.rotate(); }
-    else if (e.key === 'Escape') ed.select(null);
-    else if (e.key === ' ' && clock) { e.preventDefault(); clock.playing = !clock.playing; }
+    else if (e.key === 'Escape' && !panelsOpen) ed.select(null);
+    else if (e.key === ' ' && clock && !(panelsOpen && t.closest('button'))) { e.preventDefault(); clock.playing = !clock.playing; }
   }
 </script>
 
 <!-- pressing anywhere on the board or inspector holds the clock until the press ends -->
 <svelte:window onkeydown={key} onpointerup={() => (holding = false)} onpointercancel={() => (holding = false)} onblur={() => (holding = false)} />
 
-<main class="layout build" class:timed={!!clock} hidden={off}>
-  <section class="panel tray" aria-label="Parts bin">
-    <div class="ph"><h2>Parts</h2></div>
-    <div class="tray-scope">
-      <Seg label="Syllabus" options={[['core', 'Units 2 & 3'], ['adv', '+ Unit 4: capacitors', '+ Capacitors']]} value={prefs.adv ? 'adv' : 'core'} onchange={(v) => (prefs.adv = v === 'adv')} />
-    </div>
-    <Tray adv={prefs.adv} onadd={(k) => { ed.add(k); example = ''; }} ondrop={drop} onexample={loadExample} current={example} />
-  </section>
+{#snippet trayContents(inDrawer: boolean)}
+  <div class="ph"><h2>Parts</h2></div>
+  <div class="tray-scope">
+    <Seg label="Syllabus" options={[['core', 'Units 2 & 3'], ['adv', '+ Unit 4: capacitors', '+ Capacitors']]} value={prefs.adv ? 'adv' : 'core'} onchange={(v) => (prefs.adv = v === 'adv')} />
+  </div>
+  <Tray adv={prefs.adv} onadd={addFromTray} ondrop={drop} onexample={exampleFromTray} current={example}
+    onhold={inDrawer ? () => drawer?.suspendForItemDrag() : undefined}
+    onfinish={inDrawer ? (placed) => drawer?.finishItemDrag(placed) : undefined} />
+{/snippet}
+
+<main class="layout build" class:timed={!!clock} hidden={off} bind:this={workspace}
+  data-circuit-persistent={persistentPanels ? '' : undefined}>
+  {#if !persistentPanels}
+    <section class="panel tray" aria-label="Parts bin">{@render trayContents(false)}</section>
+  {/if}
 
   <section class="panel stage" aria-label="Circuit board">
     <div class="stage-head">
@@ -148,12 +180,30 @@
     {/if}
   </section>
 
-  <section class="panel inspector" aria-label="Inspector">
+  {#if !persistentPanels}
+    <section class="panel inspector" aria-label="Inspector">{@render inspectorContents()}</section>
+  {/if}
+</main>
+
+{#if persistentPanels}
+  <Drawer.PersistentGroup {panes} bind:this={drawer} bind:pane bind:open={panelsOpen} bind:snap label="Circuit panels"
+    readSnap={(value) => memory.readSnap(value) === 'expanded' ? 1 : 0}
+    onSnap={(value, index) => memory.saveSnap(value, index === 1 ? 'expanded' : 'compact')}>
+    {#snippet content(value)}
+      {#if value === 'parts'}
+        <div class="circuit-drawer-parts">{@render trayContents(true)}</div>
+      {:else}
+        <div class="circuit-drawer-inspector">{@render inspectorContents()}</div>
+      {/if}
+    {/snippet}
+  </Drawer.PersistentGroup>
+{/if}
+
+{#snippet inspectorContents()}
     <div class="ph"><h2>Inspector</h2></div>
     {#if error}<p class="warn insp-err">{error}</p>{/if}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div onpointerdown={(e) => { if (clock && (e.target as Element).closest('input,.seg,.fchip')) holding = true; }}>
     <Inspector {ed} {sol} {clock} bind:pins={prefs.scopePins} onpin={() => (prefs.scope = true)} />
     </div>
-  </section>
-</main>
+{/snippet}
