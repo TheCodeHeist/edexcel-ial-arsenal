@@ -5,6 +5,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsPanels from './KineticsPanels.svelte';
   /* Rate equations (spec 11.1, 11.2, 11.4, 11.5). Choose the orders in A and B and the rate constant; the rate surface
      rate = k[A]^m[B]^n is drawn in 3D, a run slides down it, and the two graphs the spec asks you to read come from the
      same run: [A] against time with its successive half-lives marked, and rate against [A]. Below: the fingerprints of
@@ -17,7 +18,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: OrdersPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: { prefs: OrdersPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -152,7 +153,7 @@
   }
 </script>
 
-<main class="layout kn-orders" hidden={off}>
+<main class="layout kn-orders" hidden={off} data-app-workspace-manual={phoneBeta && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Rate surface">
     <div class="stage-head">
       <div class="label-chip"><small>The rate surface</small><span>{eqn('A', 'B', prefs.m, prefs.n)}</span></div>
@@ -175,6 +176,13 @@
     </div>
   </section>
 
+  {#if !phoneBeta || off}
+    {@render panelControls()}
+    {@render panelLearn()}
+  {/if}
+</main>
+
+{#snippet panelControls()}
   <aside class="side">
     <section class="panel" aria-label="Rate equation">
       <div class="ph"><h2>Rate equation</h2></div>
@@ -200,7 +208,9 @@
       </dl>
     </section>
   </aside>
+{/snippet}
 
+{#snippet panelLearn()}
   <section class="panel full" aria-label="Graphs">
     <div class="ph"><h2>Reading the order from graphs (11.2, 11.5)</h2></div>
     <div class="cols2">
@@ -353,4 +363,8 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+{#if phoneBeta && !off}
+  <KineticsPanels variant="kn-orders" controls={panelControls} learn={panelLearn} />
+{/if}

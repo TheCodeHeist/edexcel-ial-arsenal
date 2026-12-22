@@ -666,11 +666,11 @@
 
 <div bind:this={views.collide}><Collide bind:this={collideRef} prefs={collide} {phoneBeta} hidden={mode !== 'collide'} bind:stats={stats.collide} /></div>
 <div bind:this={views.catalyst}><Catalyst bind:this={catalystRef} prefs={catalyst} {phoneBeta} hidden={mode !== 'catalyst'} bind:stats={stats.catalyst} /></div>
-<div bind:this={views.measure}><Measure bind:this={measureRef} prefs={measure} hidden={mode !== 'measure'} bind:stats={stats.measure} /></div>
-<div bind:this={views.orders}><Orders bind:this={ordersRef} prefs={orders} hidden={mode !== 'orders'} bind:stats={stats.orders} /></div>
-<div bind:this={views.cp}><Practicals bind:this={cpRef} prefs={cp} hidden={mode !== 'cp'} bind:stats={stats.cp} /></div>
-<div bind:this={views.mech}><Mechanism bind:this={mechRef} prefs={mech} hidden={mode !== 'mech'} bind:stats={stats.mech} /></div>
-<div bind:this={views.equil}><Equil bind:this={equilRef} prefs={equil} hidden={mode !== 'equil'} bind:stats={stats.equil} /></div>
-<div bind:this={views.k}><Constants bind:this={kRef} prefs={kc} hidden={mode !== 'k'} bind:stats={stats.k} /></div>
-<div bind:this={views.industry}><Industry prefs={industry} hidden={mode !== 'industry'} bind:stats={stats.industry} /></div>
+<div bind:this={views.measure}><Measure {phoneBeta} bind:this={measureRef} prefs={measure} hidden={mode !== 'measure'} bind:stats={stats.measure} /></div>
+<div bind:this={views.orders}><Orders {phoneBeta} bind:this={ordersRef} prefs={orders} hidden={mode !== 'orders'} bind:stats={stats.orders} /></div>
+<div bind:this={views.cp}><Practicals {phoneBeta} bind:this={cpRef} prefs={cp} hidden={mode !== 'cp'} bind:stats={stats.cp} /></div>
+<div bind:this={views.mech}><Mechanism {phoneBeta} bind:this={mechRef} prefs={mech} hidden={mode !== 'mech'} bind:stats={stats.mech} /></div>
+<div bind:this={views.equil}><Equil {phoneBeta} bind:this={equilRef} prefs={equil} hidden={mode !== 'equil'} bind:stats={stats.equil} /></div>
+<div bind:this={views.k}><Constants {phoneBeta} bind:this={kRef} prefs={kc} hidden={mode !== 'k'} bind:stats={stats.k} /></div>
+<div bind:this={views.industry}><Industry {phoneBeta} prefs={industry} hidden={mode !== 'industry'} bind:stats={stats.industry} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>
