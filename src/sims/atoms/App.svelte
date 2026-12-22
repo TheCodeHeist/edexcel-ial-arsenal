@@ -342,7 +342,7 @@
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
 <div bind:this={views.shapes}><Shapes prefs={shapes} {phoneBeta} hidden={mode !== 'shapes'} bind:stats={stats.shapes} /></div>
-<div bind:this={views.orbitals}><Orbitals prefs={orbitals} hidden={mode !== 'orbitals'} bind:stats={stats.orbitals} /></div>
+<div bind:this={views.orbitals}><Orbitals prefs={orbitals} {phoneBeta} hidden={mode !== 'orbitals'} bind:stats={stats.orbitals} /></div>
 <div bind:this={views.ie}><Ionisation bind:this={ieRef} prefs={ie} hidden={mode !== 'ie'} bind:stats={stats.ie} /></div>
 <div bind:this={views.lattices}><Lattices prefs={lattices} hidden={mode !== 'lattices'} bind:stats={stats.lattices} /></div>
 <div bind:this={views.imf}><Imf prefs={imf} hidden={mode !== 'imf'} bind:stats={stats.imf} /></div>

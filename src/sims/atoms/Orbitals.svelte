@@ -18,8 +18,8 @@
   import type { OrbitalLook } from './orbitals3d';
   import { ELEMENTS, SUBSHELLS, ORBITAL_DEFS, fillConfig, formatConfig, boxStates, sup, type OrbitalKind } from './orbitals';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: OrbitalsPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: {
+    prefs: OrbitalsPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -57,6 +57,11 @@
   });
 </script>
 
+{#snippet axesToggle()}
+  <button type="button" class="chip" class:on={prefs.showAxes} aria-pressed={prefs.showAxes}
+    onclick={() => (prefs.showAxes = !prefs.showAxes)}>Axes</button>
+{/snippet}
+
 <main class="layout ab-orbitals" hidden={off}>
   <section class="panel stage" aria-label="3D orbital shape">
     <div class="stage-head">
@@ -64,9 +69,9 @@
         <small>Quantum orbital</small>
         <span>{orbDef.name} · {orbDef.shape} {#if orbDef.beyond}<span class="beyond">beyond</span>{/if}</span>
       </div>
-      <div class="stage-tools">
-        <button type="button" class="chip" class:on={prefs.showAxes} onclick={() => (prefs.showAxes = !prefs.showAxes)}>Axes</button>
-      </div>
+      {#if !phoneBeta}
+        <div class="stage-tools">{@render axesToggle()}</div>
+      {/if}
     </div>
 
     <div class="picker" role="group" aria-label="Choose an orbital">
@@ -93,6 +98,10 @@
         <div class="space"></div>
       {/if}
     </div>
+
+    {#if phoneBeta}
+      <div class="playbar">{@render axesToggle()}</div>
+    {/if}
 
     <p class="note pad">{orbDef.note}</p>
   </section>
