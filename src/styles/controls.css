@@ -176,23 +176,11 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .modal-x:hover{color:var(--ink);border-color:var(--accent)}
 .modal-body{flex:1;overflow-y:auto;padding:12px 16px 16px}
 
-/* The control centre (Ctrl+K, CommandPalette.svelte) */
+/* The control centre (Ctrl+K, CommandPalette.svelte): its extras around the Command (ui/command/command.css) */
 .ui-dialog-box.cmd-modal{--ui-dialog-w:620px}
-.cmd-in{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.cmd-in svg{width:17px;height:17px;color:var(--muted);flex:none}
-.cmd-in input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15px;color:var(--ink)}
-.cmd-in input::placeholder{color:var(--muted)}
 /* the box around them shows the focus; the page-wide focus rule would draw a square inside it */
 :is(.cmd-in,.search) input:focus-visible{box-shadow:none;outline:none}
 .cmd-in kbd,.cmd-foot kbd{font:600 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--raised);color:var(--muted)}
-.cmd-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px;display:flex;flex-direction:column;gap:2px}
-.cmd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid transparent;background:none;border-radius:var(--r-md);padding:9px 11px;cursor:pointer;text-align:left}
-/* not .sel: that's the dropdowns' class, which is sized for a finger on phones */
-.cmd-row.cmd-at,.cmd-line.cmd-at{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
-.cmd-line{display:flex;align-items:center;flex:none;border:1px solid transparent;border-radius:var(--r-md)}
-.cmd-line .cmd-row{flex:1;min-width:0;border:0}
-.cmd-group{margin:8px 11px 3px;font:600 11px/1.3 var(--f-body);color:var(--muted)}
-.cmd-group:first-child{margin-top:3px}
 /* what else a row can do: the dots, or the right arrow */
 .cmd-more,.cmd-back,.cmd-x{flex:none;display:grid;place-items:center;width:32px;height:32px;margin-right:6px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer}
 .cmd-more:hover,.cmd-back:hover,.cmd-x:hover{color:var(--accent);background:var(--raised)}
@@ -200,10 +188,6 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .cmd-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cmd-x{width:26px;height:26px;margin:0;font-size:12px}
 .cmd-of{display:flex;align-items:center;gap:4px;padding:6px 14px 6px 8px;border-bottom:1px solid var(--line)}
-/* an answer: the answer itself is what's wanted, so it's the largest thing on the row */
-.cmd-row.big b{font-size:19px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
-.cmd-row.big small{white-space:normal}
-.cmd-row.danger b{color:var(--bad)}
 /* on or off, for settings: drawn like the switches in Settings */
 .cmd-sw{flex:none;position:relative;width:32px;height:19px;border-radius:999px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:background-color .2s}
 .cmd-sw i{position:absolute;top:2.5px;left:2.5px;width:14px;height:14px;border-radius:50%;background:var(--solid);box-shadow:0 1px 2px var(--shadow);transition:transform .2s}
@@ -212,9 +196,6 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .cmd-msg{margin:0;font-size:12.5px;color:var(--good);font-weight:600}
 .cmd-msg.show{padding:8px 16px;border-top:1px solid var(--line)}
 .cmd-msg.bad{color:var(--bad)}
-.cmd-txt{min-width:0}
-.cmd-txt b{display:block;font-size:14px;font-weight:650;color:var(--ink)}
-.cmd-txt small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmd-tag{flex:none;font:600 11px/1 var(--f-body);padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
 .cmd-tag.tag-chem{color:var(--ligand);background:color-mix(in srgb,var(--ligand) 14%,transparent)}
 .cmd-tag:is(.tag-phys,.tag-ai,.tag-answer){color:var(--accent);background:var(--accent-soft)}
@@ -284,14 +265,8 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-dock .db-tabs-track{flex:1 1 100%}
 .db-dock .db-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 :root[data-booklet-docked] :is(.kx-fab,.kx-panel:not(.docked)){right:calc(var(--db-dock-w) + 20px)}
-/* the resize handle: the gutter just left of the docked booklet (so the panel must not clip it). A slim grip shows
-   in the middle of the gutter on hover, focus or drag. */
+/* the resize handle (<Sidebar.Resize>, ui/sidebar) sits in the gutter just left of the docked booklet: don't clip it */
 .db-dock{overflow:visible}
-.db-resize{position:absolute;top:0;bottom:0;left:calc(-1 * var(--db-gutter,10px) - 1px);z-index:2;width:var(--db-gutter,10px);cursor:ew-resize;touch-action:none;outline:none}
-.db-resize::after{content:"";position:absolute;top:50%;left:calc(50% - 2px);width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
-  background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
-.db-resize:hover::after,.db-resize:focus-visible::after,.db-resize.on::after{opacity:1;background:var(--accent);height:64px}
-:is(.db-dock,.kx-panel.docked):has(.db-resize.on){user-select:none;-webkit-user-select:none}
 .db-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .db-tabs button{padding:5px 11px;font-size:12.5px}
 .db-search{flex:1 1 200px;max-width:280px}

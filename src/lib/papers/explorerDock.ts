@@ -7,9 +7,12 @@
    - the gutter between it and the canvas is its resize handle (drag, or arrow keys), and the width is kept
      ('paper-tree-w'). flat.css caps the width, so the canvas always keeps room to read.
    Phones, tablets and narrow windows always get the dropdown; that doesn't change the choice kept for a desktop.
-   The choices are shared by all four pages and applied before first paint by explorerBoot.ts. */
+   The choices are shared by all four pages and applied before first paint by explorerBoot.ts.
+   It is the left-hand Sidebar (components/ui/sidebar): the room rule, docking, lining up and resizing are the same ones
+   Kernel and the booklet use on the right. */
 import { store } from '../util';
 import { onSurface } from '../surface';
+import { roomFor, dock, lineUp, resizer } from '../../components/ui/sidebar/dock';
 
 type Mode = 'side' | 'drop';
 
@@ -60,17 +63,11 @@ export function mountExplorerDock(setOpen: (open: boolean) => void): ExplorerDoc
     if (w > 0) r.style.setProperty('--ex-want', `${w}px`);
     tellWide(w);
   };
-  const wide = () => r.dataset.surface === 'desktop' && innerWidth >= 1024;
+  const wide = () => roomFor('left');
   const fit = () => {
     const on = wide() && mode === 'side' && !hidden;
     if (on) setOpen(false);   // docked, there's no dropdown, and Hide mustn't bring one back
-    if (on === r.hasAttribute('data-explorer')) return;
-    // the canvas becomes (or stops being) the scroller: keep the reading position
-    const was = getComputedStyle(canvas).overflowY === 'auto';
-    const y = was ? canvas.scrollTop : scrollY;
-    r.toggleAttribute('data-explorer', on);
-    const now = getComputedStyle(canvas).overflowY === 'auto';
-    if (now !== was) { if (now) canvas.scrollTop = y; else scrollTo(0, y); }
+    dock('data-explorer', on);
   };
   // its top lines up with the canvas's, below the contribute ribbon
   const place = () => r.style.setProperty('--ex-top', `${canvas.getBoundingClientRect().top}px`);
@@ -111,31 +108,21 @@ export function mountExplorerDock(setOpen: (open: boolean) => void): ExplorerDoc
   const want = (w: number) => { r.style.setProperty('--ex-want', `${Math.round(Math.min(Math.max(w, MIN_W), MAX_W))}px`); tellWide(w); };
   // what's kept is the width it really got, after flat.css's cap, so the next drag or key press starts from there
   const keepW = () => { const w = aside()?.offsetWidth; if (w) { want(w); store.set('paper-tree-w', w); tell(); } };
-  function drag(e: PointerEvent, h: HTMLElement) {
-    if (e.button !== 0) return;
-    e.preventDefault();
-    h.setPointerCapture(e.pointerId);
-    h.classList.add('on');
-    r.setAttribute('data-ex-drag', '');
-    const left = aside()!.getBoundingClientRect().left;
-    const off = aside()!.getBoundingClientRect().right - e.clientX;   // keep the grabbed point under the pointer
-    const end = new AbortController();
-    h.addEventListener('pointermove', (ev) => want(ev.clientX + off - left), { signal: end.signal });
-    const up = () => { end.abort(); h.classList.remove('on'); r.removeAttribute('data-ex-drag'); keepW(); };
-    h.addEventListener('pointerup', up, { signal: end.signal });
-    h.addEventListener('pointercancel', up, { signal: end.signal });
-  }
+  const resize = resizer({
+    edge: 'left',
+    box: aside,
+    set: want,
+    done: keepW,
+    dragging: (on) => { handle()?.classList.toggle('on', on); r.toggleAttribute('data-ex-drag', on); },
+  });
 
   document.addEventListener('pointerdown', (e) => {
     const h = (e.target as Element).closest?.<HTMLElement>('[data-ex-resize]');
-    if (h) drag(e, h);
+    if (h) resize.drag(e, h);
   }, { signal });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { setOpen(false); return; }
-    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || !(e.target as Element).closest?.('[data-ex-resize]')) return;
-    e.preventDefault();
-    want(aside()!.offsetWidth + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 80 : 24));
-    keepW();
+    if ((e.target as Element).closest?.('[data-ex-resize]')) resize.key(e);
   }, { signal });
   document.addEventListener('focusin', (e) => { if ((e.target as Element).closest?.('[data-ex-resize]')) tell(); }, { signal });
 
@@ -148,8 +135,7 @@ export function mountExplorerDock(setOpen: (open: boolean) => void): ExplorerDoc
     else setOpen(false);
   }, { signal });
 
-  const ro = new ResizeObserver(place);
-  ro.observe(canvas);
+  const offLine = lineUp('--ex-top');
   addEventListener('resize', refit, { signal });
   // the surface is worked out a frame after a resize, so a window maximised from phone size refits then
   const offSurface = onSurface(refit);
@@ -161,7 +147,7 @@ export function mountExplorerDock(setOpen: (open: boolean) => void): ExplorerDoc
   return {
     destroy: () => {
       ctl.abort();
-      ro.disconnect();
+      offLine();
       offSurface();
       if (bringBack === back) bringBack = null;
       r.removeAttribute('data-explorer');

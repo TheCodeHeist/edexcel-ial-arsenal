@@ -24,7 +24,8 @@
   import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
   import { onScreen } from '../../lib/kernel/view';
   import { getPaper } from '../../lib/kernel/data';
-  import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideDrag, sideKey } from '../../lib/ui/sideWindow.svelte';
+  import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideResize } from '../../lib/ui/sideWindow.svelte';
+  import * as Sidebar from '../ui/sidebar';
   import SideTabs from '../ui/SideTabs.svelte';
   import KernelSettings from './KernelSettings.svelte';
   import QuizCard from './QuizCard.svelte';
@@ -216,6 +217,7 @@
   let win = $state({ w: 0, h: 0, sheet: false });
   let resizing = $state(false);
   let panel = $state<HTMLElement>();
+  const resize = sideResize(() => panel);
   const maxed = $derived(!!size && size.w >= 9999);
   const placed = $derived.by(() => {
     if (!size || maxed || size.x === undefined || size.y === undefined || win.sheet || !win.w) return null;
@@ -546,9 +548,8 @@
   bind:this={panel} style:--kx-w={size ? size.w + 'px' : null} style:--kx-h={size ? size.h + 'px' : null}
   style:--kx-x={placed ? placed.x + 'px' : null} style:--kx-y={placed ? placed.y + 'px' : null} style:--kx-pw={placed ? placed.w + 'px' : null} style:--kx-ph={placed ? placed.h + 'px' : null}>
   {#if asDock}
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-    <div class="db-resize" class:on={side.dragging} role="separator" aria-orientation="vertical" aria-label="Resize Kernel (left and right arrow keys)"
-      aria-valuenow={side.w || undefined} tabindex="0" onpointerdown={(e) => sideDrag(e, panel!)} onkeydown={(e) => sideKey(e, panel!)}></div>
+    <Sidebar.Resize edge="right" label="Resize Kernel (left and right arrow keys)" dragging={side.dragging} aria-valuenow={side.w || undefined}
+      onpointerdown={resize.drag} onkeydown={resize.key} />
   {/if}
   {#if !docked}
     {#each ['n', 's', 'w', 'e', 'nw', 'ne', 'sw', 'se'] as edge (edge)}

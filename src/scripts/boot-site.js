@@ -30,9 +30,9 @@
   // the one surface rule (src/scripts/surface-rule.js), pasted in front of this script by src/lib/bootScript.ts
   var sr = arsenalSurface(g('surface', 'auto')), sf = sr.surface, dm = sr.desktopModeBypass, w = window.innerWidth;
   /* Kernel or the booklet was open beside the last page: make room now, so the page doesn't jump when it loads
-     (sideWindow.svelte.ts, with the same limits) */
+     (sideWindow.svelte.ts, with the same limits; arsenalDockMin is ui/sidebar's, pasted in by bootScript.ts) */
   try {
-    if (isFlat && sf === 'desktop' && w >= 1100 && sessionStorage.getItem('arsenal-side')) {
+    if (isFlat && sf === 'desktop' && w >= arsenalDockMin.right && sessionStorage.getItem('arsenal-side')) {
       var dw = parseInt(g('booklet-dock-w', 0), 10);
       r.setAttribute('data-booklet-docked', '');
       if (dw > 0) r.style.setProperty('--db-dock-w', Math.round(Math.min(Math.max(dw, 320), Math.min(760, w * 0.6))) + 'px');

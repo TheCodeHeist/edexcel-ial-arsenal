@@ -5,11 +5,14 @@
    <html data-booklet-docked> is what makes the page give way, whichever of the two is showing (the name is from when only
    the booklet could dock). The width, the resizing and lining up with the canvas are here once, so both feel the same.
 
-   Only on the redesigned pages, on a desktop, in a window wide enough for two columns. The state lives in the module, so
-   it lasts through a soft navigation; boot-site.js reads 'arsenal-side' to make room before first paint on a full load. */
+   It is the right-hand Sidebar (components/ui/sidebar): the room rule, docking, lining up and resizing are the same ones
+   the question list on the left uses. What's here is only which of the two apps is in it, and its width.
+   The state lives in the module, so it lasts through a soft navigation; boot-site.js reads 'arsenal-side' to make
+   room before first paint on a full load. */
 import { tick } from 'svelte';
 import { store } from '../util';
 import { onSurface } from '../surface';
+import { roomFor, dock, lineUp as lineUpTo, resizer } from '../../components/ui/sidebar/dock';
 
 export type SideApp = 'kernel' | 'booklet';
 export const side = $state({
@@ -23,19 +26,11 @@ const root = () => document.documentElement;
 let winW = 0;        // the window's width, so a kept width is clamped again when the window shrinks
 const clamp = (w: number) => Math.round(Math.min(Math.max(w, 320), Math.min(760, winW * 0.6)));
 
-/* Docking swaps the page's scroller (the window <-> the canvas), so the reading position is carried across. */
 function apply() {
   const r = root(), d = side.show !== null;
   if (d && side.w) r.style.setProperty('--db-dock-w', `${clamp(side.w)}px`); else r.style.removeProperty('--db-dock-w');
   try { sessionStorage.setItem('arsenal-side', side.show ?? ''); } catch { /* storage blocked */ }
-  if (d === r.hasAttribute('data-booklet-docked')) return;
-  const canvas = document.querySelector<HTMLElement>('.flat .canvas');
-  // only when the scroller really changes: a page's own side window may already have made the canvas scroll
-  const scrolls = () => !!canvas && getComputedStyle(canvas).overflowY === 'auto';
-  const before = scrolls();
-  const y = before ? canvas!.scrollTop : scrollY;
-  r.toggleAttribute('data-booklet-docked', d);
-  if (scrolls() !== before) { if (scrolls()) canvas!.scrollTop = y; else scrollTo(0, y); }
+  dock('data-booklet-docked', d);
 }
 
 let slideT: ReturnType<typeof setTimeout> | undefined;
@@ -58,23 +53,14 @@ export function leaveSide(who: SideApp) {
 }
 
 /** Lines the window's top up with the canvas's (below the contribute ribbon, if it's showing). Returns a cleanup. */
-export function lineUp(): () => void {
-  const canvas = document.querySelector<HTMLElement>('.flat .canvas');
-  if (!canvas) return () => {};
-  const place = () => root().style.setProperty('--db-dock-top', `${canvas.getBoundingClientRect().top}px`);
-  place();
-  const ro = new ResizeObserver(place);
-  ro.observe(canvas);
-  return () => ro.disconnect();
-}
+export const lineUp = () => lineUpTo('--db-dock-top');
 
 let started = false;
 /** Whether docking is possible here. Each app calls it first thing when it mounts. */
 export function startSide() {
   const fit = () => {
-    const r = root();
     winW = innerWidth;
-    side.can = r.dataset.ui === 'flat' && r.dataset.surface === 'desktop' && innerWidth >= 1100;
+    side.can = roomFor('right');
     if (side.show) apply();
   };
   if (!started) {
@@ -102,24 +88,13 @@ async function keep(box: HTMLElement) {
   apply();
   store.set('booklet-dock-w', side.w);
 }
-export function sideDrag(e: PointerEvent, box: HTMLElement) {
-  if (e.button !== 0) return;
-  e.preventDefault();
-  const h = e.currentTarget as HTMLElement;
-  h.setPointerCapture(e.pointerId);
-  side.dragging = true;
-  const r = box.getBoundingClientRect();
-  const right = r.right + e.clientX - r.left;   // keep the grabbed point under the pointer
-  const end = new AbortController();
-  const up = () => { end.abort(); side.dragging = false; void keep(box); };
-  h.addEventListener('pointermove', (ev) => { side.w = clamp(right - ev.clientX); apply(); }, { signal: end.signal });
-  h.addEventListener('pointerup', up, { signal: end.signal });
-  h.addEventListener('pointercancel', up, { signal: end.signal });
-}
-export function sideKey(e: KeyboardEvent, box: HTMLElement) {
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  e.preventDefault();
-  side.w = clamp(box.offsetWidth + (e.key === 'ArrowLeft' ? 1 : -1) * (e.shiftKey ? 80 : 24));
-  apply();
-  void keep(box);
+/** The handlers for the window's <Sidebar.Resize>. */
+export function sideResize(box: () => HTMLElement | undefined) {
+  return resizer({
+    edge: 'right',
+    box,
+    set: (w) => { side.w = clamp(w); apply(); },
+    done: () => { const b = box(); if (b) void keep(b); },
+    dragging: (on) => (side.dragging = on),
+  });
 }
