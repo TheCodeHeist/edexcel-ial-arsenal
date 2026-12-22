@@ -1,0 +1,16 @@
+/* Item (design-system/ui/item.md): one row of a list: a short code, its text, and a count, all a link. Without a
+   link it is drawn dashed and muted (nothing there yet). Loaded from flat.css: the lists that use it are the
+   redesign's. .tp-id and .tp-n are also used on their own (the resources page's point chips). */
+.flat .tp-row{display:flex;align-items:center;gap:10px;min-height:38px;padding:7px 10px;border-radius:var(--r-md);
+  color:var(--ink);text-decoration:none;transition:background-color .15s}
+.flat .tp-row.none{color:var(--muted);border:1px dashed var(--hair);cursor:default}
+.flat .tp-id{flex:none;min-width:4.5ch;font:600 11.5px/1.2 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums;transition:color .15s}
+.flat .tp-short{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.flat .tp-n{flex:none;padding:3px 7px;border-radius:999px;background:var(--wash);font:600 11px/1 var(--f-mono);color:var(--muted);
+  font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s}
+@media (hover:hover){
+  .flat a.tp-row:hover{background:var(--card-hover)}
+  .flat a.tp-row:hover .tp-id{color:var(--hue-ink)}
+  .flat a.tp-row:hover .tp-n{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue-ink)}
+}
+.flat a.tp-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}

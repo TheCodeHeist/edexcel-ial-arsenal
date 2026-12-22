@@ -5,13 +5,14 @@
      hidden); every look comes from our tokens in toast.css, since every toast is unstyled. */
   import { Toaster } from 'svelte-sonner';
   import { place } from './place.svelte';
+  import { Icon } from '../icon';
 
   const EDGE = 16;
   const offset = $derived(place.top ? { top: EDGE } : { bottom: EDGE + place.lift });
   const mobileOffset = $derived(place.top ? { top: 10, left: 10, right: 10 } : { bottom: 10 + place.lift, left: 10, right: 10 });
 </script>
 
-{#snippet good()}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{/snippet}
+{#snippet good()}<Icon name="check" bare />{/snippet}
 {#snippet bad()}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5v5.5M12 16.6v.1" /><circle cx="12" cy="12" r="9" /></svg>{/snippet}
 {#snippet info()}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v5.5M12 7.4v.1" /><circle cx="12" cy="12" r="9" /></svg>{/snippet}
 {#snippet undo()}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>{/snippet}

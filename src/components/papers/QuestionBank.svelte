@@ -33,6 +33,7 @@
   import { Alert } from '../ui/alert';
   import { alertClass } from '../ui/alert';
   import { UnitPicker } from '../blocks/unit-picker';
+  import { Icon } from '../ui/icon';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface TopicUnit { code: string; title: string; groups: { id: string; title: string; points: Point[] }[] }
@@ -935,15 +936,15 @@
 
       <div class="pq-top">
         <button type="button" class="pq-nb" disabled={absIdx <= 1 || pageBusy} aria-label="Previous result" onclick={() => stepHit(-1)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          <Icon name="chevron-left" bare />
         </button>
         <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={() => (exOpen = toggleExplorer(exOpen))}>
           <b>{curLabel}</b>
           <small>{curMarks} mark{curMarks === 1 ? '' : 's'} · {absIdx} of {hits.length}</small>
-          <svg class="pq-caret" class:up={exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          <Icon name="chevron-down" bare class={["pq-caret", { up: exOpen }]} />
         </button>
         <button type="button" class="pq-nb" disabled={absIdx >= hits.length || pageBusy} aria-label="Next result" onclick={() => stepHit(1)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          <Icon name="chevron-right" bare />
         </button>
       </div>
     {:else if pages > 1}

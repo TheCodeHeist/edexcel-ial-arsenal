@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../../components/ui/icon/Icon.astro';
 import AskPair from '../../../../components/blocks/ask-pair/AskPair.astro';
 import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
 import Sources from '../../../../components/blocks/credit-note/Sources.astro';
@@ -139,7 +140,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
       <div class="res-head">
         <h2 id="res-h">Learn it</h2>
         <Button class="suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Share a video or notes
+          <Icon name="plus" />Share a video or notes
         </Button>
       </div>
       {resources.length > 0 && <ResourceList resources={resources} subject={s.id} />}

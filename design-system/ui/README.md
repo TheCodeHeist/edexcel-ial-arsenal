@@ -45,6 +45,8 @@ The brand book, [DESIGN.md](../DESIGN.md), still comes first. Everything here is
 | Resizable | The drag handle of a docked side window (the sidebar's). | [resizable.md](resizable.md) |
 | Tooltip | The name of a control or a short hint, from its `title`, on hover, focus and long press. | [tooltip.md](tooltip.md) |
 | Carousel | A sideways row of pills or tabs wider than its space: arrows at the ends, never a scrollbar. | [carousel.md](carousel.md) |
+| Icon | The shared line icons (sparkle, chevrons, plus, tick, copy, search), drawn in the text colour. | [icon.md](icon.md) |
+| Item | One row of a list: a code, its text, a count, all a link. | [item.md](item.md) |
 | Question card (block) | One exam question as printed: header, crops, parts, topics, mark scheme, size buttons. Papers, topics, the bank, mocks. | [question-card.md](question-card.md) |
 | Practice shell (block) | The Practice tab of a lab: topics, a generated question, the working, the score. | [practice-shell.md](practice-shell.md) |
 | Credit note (block) | Where a page's papers came from, naming and linking PaperLords and Physics & Maths Tutor. | [credit-note.md](credit-note.md) |

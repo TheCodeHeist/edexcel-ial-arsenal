@@ -6,6 +6,7 @@
   import { qnav, step, shown } from '../../lib/papers/paperNav.svelte';
   import { toggleExplorer } from '../../lib/papers/explorerDock';
   import { PaginationSteps } from '../ui/pagination';
+  import { Icon } from '../ui/icon';
 
   let { place, marks, labels }: { place: 'top' | 'bottom'; marks: Record<number, number>; labels?: Record<number, string> } = $props();
 
@@ -27,7 +28,7 @@
     <button type="button" class="pq-nb" disabled={prev === undefined} aria-label="Previous question" onclick={() => step(-1)}>{@render arrow(-1)}</button>
     <button type="button" class="pq-which" aria-expanded={qnav.exOpen} aria-controls="pq-ex" onclick={() => (qnav.exOpen = toggleExplorer(qnav.exOpen))}>
       {#if qnav.q}<b>{name(qnav.q)}</b><small>{plural(marks[qnav.q] ?? 0)} · {i + 1} of {list.length}</small>{:else}<b>Questions</b>{/if}
-      <svg class="pq-caret" class:up={qnav.exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      <Icon name="chevron-down" bare class={["pq-caret", { up: qnav.exOpen }]} />
     </button>
     <button type="button" class="pq-nb" disabled={next === undefined} aria-label="Next question" onclick={() => step(1)}>{@render arrow(1)}</button>
   </div>

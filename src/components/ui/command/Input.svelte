@@ -5,6 +5,7 @@
   import type { Snippet } from 'svelte';
   import type { HTMLInputAttributes } from 'svelte/elements';
   import { useCommand } from './context.svelte';
+  import { Icon } from '../icon';
 
   let { value = $bindable(''), ref = $bindable(), label, onkeydown, after, ...rest }: Omit<HTMLInputAttributes, 'value' | 'role'> & {
     value?: string;
@@ -24,9 +25,7 @@
 </script>
 
 <div class="cmd-in">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
-  </svg>
+  <Icon name="search" />
   <input bind:this={ref} bind:value type="text" role="combobox" aria-label={label} aria-expanded="true" aria-autocomplete="list"
     aria-controls={ctx.listId} aria-activedescendant={ctx.count ? ctx.itemId(ctx.active) : undefined}
     autocomplete="off" autocapitalize="off" spellcheck="false" {...rest} onkeydown={keys} />

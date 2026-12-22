@@ -73,6 +73,8 @@
   import { collapsibleClass } from '../ui/collapsible';
   import { emptyClass } from '../ui/empty';
   import { UnitPicker } from '../blocks/unit-picker';
+  import { Icon } from '../ui/icon';
+  import { Item } from '../ui/item';
 
   let {
     subject,
@@ -455,19 +457,7 @@
 </script>
 
 {#snippet practiceRow(p: ResourcePoint)}
-  {#if p.parts > 0}
-    <a class="tp-row" href={topicHref(p.id)} title={p.text}>
-      <span class="tp-id">{p.id}</span>
-      <span class="tp-short">{p.short}</span>
-      <span class="tp-n">{p.parts}<span class="sr-only"> {p.parts === 1 ? 'part' : 'parts'}</span></span>
-    </a>
-  {:else}
-    <span class="tp-row none" title={p.text}>
-      <span class="tp-id">{p.id}</span>
-      <span class="tp-short">{p.short}</span>
-      <span class="tp-n">0<span class="sr-only"> parts</span></span>
-    </span>
-  {/if}
+  <Item href={p.parts > 0 ? topicHref(p.id) : undefined} lead={p.id} text={p.short} count={p.parts} noun={(n) => (n === 1 ? 'part' : 'parts')} title={p.text} />
 {/snippet}
 
 {#snippet gapRow(p: ResourcePoint, withAnchor = false)}
@@ -505,7 +495,7 @@
     </div>
   {/if}
   <Button variant="primary" class="res-suggest-btn" href={suggestUrl} target="_blank" rel="noopener" title="Know a clear video, lecture or set of notes? Suggest it">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+    <Icon name="plus" />
     Share a video or notes
   </Button>
 </div>
@@ -590,7 +580,7 @@
         </p>
         <div class="res-empty-acts">
           <Button variant="primary" href={picked.suggestUrl} target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            <Icon name="plus" />
             Suggest a {picked.code} guide
           </Button>
           <Button href={`/next/${subject}/topics/#${picked.code}`}>
