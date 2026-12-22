@@ -22,8 +22,8 @@
   import { chem } from '../../lib/chem';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: EntropyPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: {
+    prefs: EntropyPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -64,6 +64,10 @@
   const yZero = $derived(yG(0));
 </script>
 
+{#snippet phaseOptions()}
+  <Seg label="Phase" options={[['solid', 'Solid', 'Solid'], ['liquid', 'Liquid', 'Liquid'], ['gas', 'Gas', 'Gas'], ['decomp', 'Solid → Gas', 'Decomp']]} bind:value={prefs.phase} />
+{/snippet}
+
 <main class="layout en-ent" hidden={off}>
   <section class="panel stage" aria-label="3D entropy box and ΔG graph">
     <div class="stage-head">
@@ -71,9 +75,9 @@
         <small>Entropy &amp; disorder</small>
         <span>S(solid) &lt; S(liquid) &lt;&lt; S(gas)</span>
       </div>
-      <div class="stage-tools">
-        <Seg label="Phase" options={[['solid', 'Solid', 'Solid'], ['liquid', 'Liquid', 'Liquid'], ['gas', 'Gas', 'Gas'], ['decomp', 'Solid → Gas', 'Decomp']]} bind:value={prefs.phase} />
-      </div>
+      {#if !phoneBeta}
+        <div class="stage-tools">{@render phaseOptions()}</div>
+      {/if}
     </div>
 
     <div class="spacebox">
@@ -95,6 +99,8 @@
         <div class="space"></div>
       {/if}
     </div>
+
+    {#if phoneBeta}<div class="en-phase-row">{@render phaseOptions()}</div>{/if}
 
     <div class="playbar">
       <button type="button" class="btn primary playbtn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>

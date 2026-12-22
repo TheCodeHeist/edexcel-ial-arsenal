@@ -76,14 +76,16 @@
       {/if}
     </div>
 
-    <div class="playbar">
+    <div class="playbar en-bonds-progress">
       <label class="ctl scrub">
         <span class="ctl-l">Reaction progress <b>{Math.round(prefs.progress * 100)}%</b></span>
         <input class="slider" type="range" min="0" max="1" step="0.02" bind:value={prefs.progress} />
       </label>
-      <button type="button" class="chip" onclick={() => (prefs.progress = 0)}>Reactants</button>
-      <button type="button" class="chip" onclick={() => (prefs.progress = 0.5)}>Atoms</button>
-      <button type="button" class="chip" onclick={() => (prefs.progress = 1)}>Products</button>
+      <div class="en-bonds-stops" role="group" aria-label="Jump to reaction stage">
+        <button type="button" class="chip" onclick={() => (prefs.progress = 0)}>Reactants</button>
+        <button type="button" class="chip" onclick={() => (prefs.progress = 0.5)}>Atoms</button>
+        <button type="button" class="chip" onclick={() => (prefs.progress = 1)}>Products</button>
+      </div>
     </div>
   </section>
 

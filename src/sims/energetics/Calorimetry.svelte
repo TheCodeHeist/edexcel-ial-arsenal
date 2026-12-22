@@ -20,8 +20,8 @@
   import { chem } from '../../lib/chem';
   import { frameReady, isReducedMotion } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: CalPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: {
+    prefs: CalPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let seen = $state(false);
@@ -137,6 +137,14 @@
   );
 </script>
 
+{#snippet apparatusActions()}
+  {#if rxn.mode === 'cup'}
+    <button type="button" class="chip en-cal-lid" class:on={prefs.lid} aria-pressed={prefs.lid} onclick={() => (prefs.lid = !prefs.lid)}>Insulating lid</button>
+    <button type="button" class="btn" onclick={replay}>Replay mixing</button>
+  {/if}
+  <button type="button" class="btn" class:primary={phoneBeta} onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+{/snippet}
+
 <main class="layout en-cal" hidden={off}>
   <section class="panel stage" aria-label="3D calorimeter and temperature data">
     <div class="stage-head">
@@ -144,13 +152,9 @@
         <small>{rxn.mode === 'cup' ? 'Topic 6 · Polystyrene cup calorimetry' : 'Combustion calorimetry · Spirit burner'}</small>
         <span>{rxn.name}</span>
       </div>
-      <div class="stage-tools">
-        {#if rxn.mode === 'cup'}
-          <button type="button" class="chip" class:on={prefs.lid} onclick={() => (prefs.lid = !prefs.lid)}>Insulating lid</button>
-          <button type="button" class="btn" onclick={replay}>Replay mixing</button>
-        {/if}
-        <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
-      </div>
+      {#if !phoneBeta}
+        <div class="stage-tools">{@render apparatusActions()}</div>
+      {/if}
     </div>
 
     <div class="picker" role="group" aria-label="Choose a reaction">
@@ -178,6 +182,10 @@
         <div class="space"></div>
       {/if}
     </div>
+
+    {#if phoneBeta}
+      <div class="en-cal-actions" role="group" aria-label="Calorimeter apparatus controls">{@render apparatusActions()}</div>
+    {/if}
 
     {#if rxn.mode === 'cup'}
       <div class="en-curve">
