@@ -193,7 +193,6 @@
 
 /* New Beta phones: the fixed launcher overlays a scrollable stage without
    changing the chart's dimensions as the equations panel opens or snaps. */
-body[data-tool="graph-lab"]:has(.gl-two[data-graph-drawer]) .statusbar{display:none}
 .layout.gl-two[data-graph-drawer]{
   grid-template-columns:minmax(0,1fr);
   padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));

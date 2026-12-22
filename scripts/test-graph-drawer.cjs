@@ -64,6 +64,8 @@ async function expectHeight(p, expanded, viewportHeight) {
             const cold = await snapshot(p);
             assert.ok(cold.plot > 0 && cold.overflow <= 1, JSON.stringify(cold));
             assert.equal(await p.locator('.app-deck-bar').count(), 0);
+            assert.equal(await p.locator('.statusbar').count(), 0, 'phone Beta Graph must not render a duplicate status line');
+            assert.equal(await launcher.textContent(), 'Equations');
             await tap(launcher);
             const compact = await expectHeight(p, false, 844);
             assert.deepEqual((await snapshot(p)).host, cold.host);
@@ -106,6 +108,14 @@ async function expectHeight(p, expanded, viewportHeight) {
             await engineReady(p);
             await tap(launcher);
             assert.ok(Math.abs(await expectHeight(p, true, 844) - tall) < 2, 'expanded stop survives reload');
+            await notch.press('Home');
+            await expectHeight(p, false, 844);
+            await tap(p.getByRole('tab', { name: '3D Grapher', exact: true }));
+            await p.waitForURL('**/#3d');
+            await p.locator('.gl-stage-3d').waitFor();
+            await p.waitForFunction(() => document.querySelector('.ui-persistent-launcher')?.getAttribute('aria-expanded') === 'false');
+            await engineReady(p);
+            assert.equal(await p.locator('.statusbar').count(), 0);
             console.log('PASS native notch and remembered stop; real 2D expression, guide modal→input focus, Test results, same canvas', compact, tall, JSON.stringify(cold.host));
             await c.close();
         }
@@ -173,6 +183,7 @@ async function expectHeight(p, expanded, viewportHeight) {
             const { p, c } = await open(b, '2d', layout, width, height, mobile);
             assert.equal(await p.locator('.ui-persistent-launcher').count(), 0);
             assert.equal(await p.locator('.layout.gl-two > .side').count(), 1);
+            assert.equal(await p.locator('.statusbar').count(), 1, 'Classic and desktop keep their status line');
             assert.equal(await p.locator('.app-deck-bar').count(), mobile ? 1 : 0);
             if (!mobile)
                 await enter(p, 'g(x)=x^2+3', 'g');

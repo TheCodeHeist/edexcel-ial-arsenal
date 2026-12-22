@@ -4,9 +4,7 @@
      with inline sliders, P1–FP3 presets, lazy exact feature inspection, exact equation testing, live KaTeX preview,
      and Kernel AI tools. Hash routes: #2d, #3d. */
   import { onMount, tick } from 'svelte';
-  import { getLayout, onLayout } from '../../lib/layoutChoice';
-  import { watchSurface } from '../../lib/surface';
-  import { drawerSnapMemory } from '../../lib/drawerSnapMemory';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import * as Drawer from '../../components/ui/drawer';
   import { persisted } from '../../lib/persist.svelte';
   import { glint } from '../../lib/motion';
@@ -101,9 +99,7 @@
   let editingVal = $state('');
   let sliderDraft = $state<Record<string, number>>({});
   let guideOpen = $state(false);
-  let phone = $state(false), beta = $state(false), equationsOpen = $state(false);
-  const phoneDrawer = $derived(phone && beta);
-  const equationsMemory = drawerSnapMemory('graph-equations', () => 'compact');
+  let phoneDrawer = $state(false), equationsOpen = $state(false);
   $effect(() => { if (!phoneDrawer) equationsOpen = false; });
 
   // Test tab inputs
@@ -793,9 +789,7 @@
   const graphText = async () => formatAnalysis(await graphHost().readAnalysis(true));
 
   onMount(() => {
-    beta = getLayout() === 'next';
-    const stopLayout = onLayout((layout) => { beta = layout === 'next'; });
-    const stopSurface = watchSurface(({ surface }) => { phone = surface === 'phone'; });
+    const stopPhone = watchNextPhone((active) => { phoneDrawer = active; });
     initTheme();
     currentPalette = getTheme().palette;
     loadKatex().then(() => { katexReady = true; }).catch(() => {});
@@ -868,8 +862,7 @@
     mountMode(mode);
 
     return () => {
-      stopLayout();
-      stopSurface();
+      stopPhone();
       removeEventListener('hashchange', fromHash);
       if (analysisTimer !== null) window.clearTimeout(analysisTimer);
       if (resizeTimer !== null) window.clearTimeout(resizeTimer);
@@ -901,7 +894,9 @@
     void setMode(m);
   }}
 />
-<StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
+{#if !phoneDrawer}
+  <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
+{/if}
 
 <div class="layout gl-two" data-graph-drawer={phoneDrawer ? '' : undefined}>
   <section class="panel stage" aria-label="Graph canvas">
@@ -966,11 +961,9 @@
 </div>
 
 {#if phoneDrawer}
-  <Drawer.Persistent title="Equations" bind:open={equationsOpen}
-    initialSnap={() => equationsMemory.readSnap('equations') === 'expanded' ? 1 : 0}
-    onSnap={(index) => equationsMemory.saveSnap('equations', index === 1 ? 'expanded' : 'compact')}>
-    <div class="gl-two gl-drawer-controls">{@render graphControls(true)}</div>
-  </Drawer.Persistent>
+  <Drawer.SimControls scope="graph:equations" title="Equations" labClass="gl-two gl-drawer-controls" bind:open={equationsOpen}>
+    {@render graphControls(true)}
+  </Drawer.SimControls>
 {/if}
 
 {#snippet graphControls(inDrawer: boolean)}
