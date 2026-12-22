@@ -158,6 +158,13 @@
 :root[data-surface="phone"] .gl-two .stage-tools::-webkit-scrollbar{display:none}
 :root[data-surface="phone"] .gl-two .stage-tools>*{flex:none}
 :root[data-surface="phone"] .gl-stage-wrap{margin:0 8px;height:clamp(280px,46dvh,420px)}
+/* GeoGebra needs a 320px plot. The existing stage scrolls vertically,
+   so keep the host from shrinking under the phone header and controls. */
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .gl-two .gl-stage-3d{
+  flex:0 0 auto;
+  min-height:322px;
+  height:clamp(322px,46dvh,420px);
+}
 :root[data-surface="phone"] .gl-foot{margin:8px 8px 0;gap:6px}
 :root[data-surface="phone"] .gl-notice{margin:8px 8px 0;padding:8px 10px}
 :root[data-surface="phone"] .gl-side-tabs{padding:0 10px}
