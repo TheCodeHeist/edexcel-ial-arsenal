@@ -14,6 +14,7 @@ The brand book, [DESIGN.md](../DESIGN.md), still comes first. Everything here is
 | Popover | A small window beside the button that opened it, closed by clicking away. A bottom sheet on a phone. | [popover.md](popover.md) |
 | Alert Dialog | One question before something that can't be undone. Replaces `confirm()`. | [alert-dialog.md](alert-dialog.md) |
 | Toast | A short note that something happened, with Undo when it can be taken back. | [toast.md](toast.md) |
+| Hover Card | A preview of what a link points to, for mouse and keyboard (the repeat chips on a paper). | [hover-card.md](hover-card.md) |
 
 More pages are added here as each primitive is built (issue #136).
 

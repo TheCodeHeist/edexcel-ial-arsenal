@@ -147,6 +147,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 | `alert`, `empty` | planned | notes, warnings and "nothing here yet" states |
 | `item` | planned | list rows (search results, practice topics, resource rows) |
 | `skeleton`, `spinner` | planned | loading states |
+| `hover-card` | built: the repeat chips on a paper page preview the other question ([page](../design-system/ui/hover-card.md)) | nothing hand-built; new previews of a link use it |
 | `separator`, `breadcrumb`, `pagination`, `combobox` | planned | small one-offs (`combobox` for the contribution form's paper picker) |
 | `chart` | planned | lab plots and Insights bars (shared axes, gridlines, labels) |
 | `icon` | planned (not in shadcn, which uses an icon package) | inline SVG copied into 112 files |
@@ -157,7 +158,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 built as primitives only if a second place needs them. Today only Kernel does.
 
 **Not needed:** `select` (we use `native-select`), `aspect-ratio`, `avatar`, `calendar`, `date-picker`, `range-calendar`, `input-otp`, `context-menu`,
-`menubar`, `navigation-menu`, `hover-card`, `direction`, `code-block`, `marker`. Add one when a real use turns up.
+`menubar`, `navigation-menu`, `direction`, `code-block`, `marker`. Add one when a real use turns up.
 
 ### Blocks
 
