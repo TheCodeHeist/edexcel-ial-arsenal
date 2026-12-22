@@ -106,6 +106,30 @@ async function check(browser, [layout, width, height, touch, native]) {
       await stage.getByRole('heading', { name: /Goodness-of-Fit Table/ }).waitFor();
       assert(await stage.getByRole('cell', { name: '24', exact: true }).isVisible(), 'observed Apply did not change the stage table');
       assert.equal(await stage.getByRole('cell', { name: '18.00', exact: true }).count(), 3, 'expected Apply did not update all classes');
+
+      // The shared focused-close path must not restore typing height over a closed pill.
+      await launcher.click();
+      await launcher.click();
+      await pause(page);
+      assert(Math.abs(await measuredHeight() - compact) < 4, 'GoF did not reopen at its own compact snap');
+      const observed = panel.getByRole('textbox', { name: /Observed counts/ });
+      await observed.click();
+      await page.waitForFunction((height) =>
+        document.querySelector('.ui-persistent').getBoundingClientRect().height > height + 15, compact);
+      await observed.press('Escape');
+      await page.waitForFunction(() => {
+        const box = document.querySelector('.ui-persistent');
+        return box.querySelector('.ui-persistent-launcher').getAttribute('aria-expanded') === 'false'
+          && box.getBoundingClientRect().height <= 55;
+      });
+      await pause(page);
+      assert(await launcher.evaluate((button) => document.activeElement === button), 'Escape did not restore launcher focus');
+      assert(await measuredHeight() <= 55, 'focusout restored typing height over the closed pill');
+      await launcher.click();
+      await pause(page);
+      assert(Math.abs(await measuredHeight() - compact) < 4, 'temporary typing expansion was incorrectly saved');
+      await notch.press('End');
+      await pause(page);
       await choice(panel, 'Chi-squared kind', /^Contingency$/).click();
       await panel.getByRole('button', { name: '3 × 3', exact: true }).click();
       await launcher.click();
