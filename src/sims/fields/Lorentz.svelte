@@ -16,6 +16,9 @@
 <script lang="ts">
   import { Carousel } from '../../components/ui/carousel';
   /* Charged Particles: interactive 2D click-to-fire Bubble Chamber & Mass Spectrometer + 3D r = mv/BQ & v = E/B (WPH14). */
+  import { onMount } from 'svelte';
+  import { SimControls } from '../../components/ui/drawer';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import View3D from './View3D.svelte';
   import BubbleChamber from './BubbleChamber.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -27,6 +30,10 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: LorentzPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let phoneNext = $state(false);
+  const manual = $derived(phoneNext && !off);
+  onMount(() => watchNextPhone((active) => { phoneNext = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -61,7 +68,7 @@
   export function kReadouts() { return { playing, p, vPhys, bPhys, ePhys, cyc, vSel, matched }; }
 </script>
 
-<main class="layout fl-lor" hidden={off}>
+<main class="layout fl-lor" hidden={off} data-app-workspace-manual={manual ? '' : undefined}>
   <section class="panel stage" aria-label="Charged particle chamber">
     <div class="stage-head">
       <div class="label-chip">
@@ -135,6 +142,14 @@
     </div>
   </section>
 
+  {#if !manual}{@render controls()}{/if}
+</main>
+
+{#if manual}
+  <SimControls scope="fields:lorentz">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Field parameters">
       <div class="ph"><h2>Controls</h2></div>
@@ -179,4 +194,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
