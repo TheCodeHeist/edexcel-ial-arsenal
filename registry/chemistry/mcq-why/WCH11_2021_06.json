@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2021_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Isotopes of an element have the same number of protons but different numbers of neutrons.",
+      "right": "Y and Z both have 20 protons, so they are the same element, and they have different numbers of neutrons (20 and 22). That makes them isotopic.",
+      "wrong": {
+        "A": "W and X both have 19 protons, but they also both have 20 neutrons. They only differ in electron count (ion vs atom), so they are not isotopes.",
+        "B": "W has 19 protons and Y has 20 protons. Having different proton numbers means they are different elements, even though both have 20 neutrons.",
+        "C": "X has 19 protons and Z has 20 protons. Because their proton numbers differ, they are different elements, not isotopes."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Count the distinct combinations of ³⁵Cl and ³⁷Cl across three chlorine atoms in ICl₃⁺.",
+      "right": "Iodine has only one mass (127), so each peak's mass depends on the three Cl atoms: three ³⁵Cl (232), two ³⁵Cl + one ³⁷Cl (234), one ³⁵Cl + two ³⁷Cl (236), or three ³⁷Cl (238). That gives 4 peaks.",
+      "wrong": {
+        "A": "2 only matches a single chlorine atom (³⁵Cl or ³⁷Cl), ignoring that ICl₃⁺ contains three chlorine atoms.",
+        "B": "3 matches Cl₂⁺ (two chlorine atoms: 70, 72, 74), missing one combination because ICl₃⁺ has three chlorine atoms.",
+        "D": "5 counts too many combinations. With 0, 1, 2 or 3 atoms of ³⁷Cl out of three Cl atoms, there are only 4 possible masses."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Relative atomic mass is the weighted mean: sum of (m/z × abundance) divided by total abundance.",
+      "right": "The peaks are at 191 (abundance 25) and 193 (abundance 75). Weighted mean = (191 × 25 + 193 × 75) ÷ 100 = 192.5.",
+      "wrong": {
+        "A": "191.5 reverses the abundances, giving 75% to 191 and 25% to 193: (191 × 75 + 193 × 25) ÷ 100 = 191.5.",
+        "B": "192.0 is the unweighted midpoint between 191 and 193, which would only hold if both peaks had equal height.",
+        "D": "193.0 takes only the tallest peak (m/z 193) instead of calculating a weighted average of both isotopes."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "The second ionisation energy removes one electron from 1 mole of gaseous 1+ ions to form gaseous 2+ ions.",
+      "right": "To measure the second ionisation energy of magnesium, one electron is removed from Mg⁺(g) to give Mg²⁺(g) + e⁻. All species must be gaseous.",
+      "wrong": {
+        "A": "Mg(g) → Mg²⁺(g) + 2e⁻ removes two electrons at once, which equals the sum of the first and second ionisation energies.",
+        "C": "This uses solid state symbols (s) instead of gaseous (g), and removes two electrons at once (first plus second ionisation).",
+        "D": "This shows the right electron step, but uses solid state symbols (s). Ionisation energies are always defined for gaseous atoms or ions."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Each large upward jump marks moving to a closer inner shell. Count the jumps to find the shells, and count the first electrons before the first jump for the outer shell.",
+      "right": "There are two big jumps (after the 5th and 13th ionisations), showing 3 quantum shells in total (5 + 8 + 2 = 15 electrons). The first 5 electrons are easiest to remove, so 5 are in the outer shell.",
+      "wrong": {
+        "A": "2 is the number of electrons in the innermost shell (14th and 15th removed), not the outer shell. The outer shell holds the first 5 electrons.",
+        "C": "Two jumps mean 3 shells, not 5, and the 2 electrons are in the innermost shell. The outer shell holds 5 electrons.",
+        "D": "5 outer electrons is right, but two jumps separate only 3 quantum shells (5, then 8, then 2 electrons), not 5 shells."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Count the electrons in 1s² 2s² 2p⁶ 3s² 3p⁶ (18 electrons) and match that to each ion's proton number adjusted for its charge.",
+      "right": "The configuration holds 18 electrons. A chlorine atom has 17 electrons, so gaining 1 electron to form Cl⁻ gives 18 electrons: 1s² 2s² 2p⁶ 3s² 3p⁶.",
+      "wrong": {
+        "A": "Al has 13 electrons, so Al³⁺ has 13 − 3 = 10 electrons (1s² 2s² 2p⁶), not 18.",
+        "C": "N has 7 electrons, so N³⁻ has 7 + 3 = 10 electrons (1s² 2s² 2p⁶), not 18.",
+        "D": "Na has 11 electrons, so Na⁺ has 11 − 1 = 10 electrons (1s² 2s² 2p⁶), not 18."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Add the relative formula mass of Na₂CO₃ to the mass of all 10 water molecules.",
+      "right": "Na₂CO₃ = (2 × 23.0) + 12.0 + (3 × 16.0) = 106. Each H₂O is 18.0, so 10H₂O = 180. Total relative formula mass = 106 + 180 = 286.",
+      "wrong": {
+        "A": "106 is the relative formula mass of anhydrous Na₂CO₃ alone, forgetting to add the 10H₂O molecules.",
+        "B": "142 adds 20 H atoms and 1 O atom (106 + 20 + 16 = 142), forgetting to multiply the oxygen in H₂O by 10 as well.",
+        "C": "263 subtracts one Na atom (286 − 23 = 263), using NaCO₃·10H₂O instead of Na₂CO₃·10H₂O."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "All four ions have 10 electrons. The ion with the fewest protons pulls those electrons least tightly and is largest.",
+      "right": "O²⁻, F⁻, Na⁺ and Mg²⁺ all have 10 electrons. O²⁻ has only 8 protons, the fewest here, so its weaker nuclear pull leaves the electron cloud largest.",
+      "wrong": {
+        "A": "Na⁺ has 11 protons pulling 10 electrons, so it is pulled in smaller than O²⁻ (8 protons) and F⁻ (9 protons).",
+        "B": "Mg²⁺ has 12 protons, the most here, giving it the strongest pull and the smallest ionic radius, not the largest.",
+        "D": "F⁻ has 9 protons pulling 10 electrons, one more proton than O²⁻, so F⁻ is pulled closer and is smaller than O²⁻."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Polarisability is how easily an anion's electron cloud is distorted. Larger negative ions have loosely held outer electrons.",
+      "right": "I⁻ is the largest anion here, with outer electrons far from the nucleus and heavily shielded. Its electron cloud is distorted most easily.",
+      "wrong": {
+        "A": "Mg²⁺ is a small positive cation with tightly held electrons. Cations polarise anions rather than being easily polarised themselves.",
+        "B": "Ca²⁺ is a positive cation. Cations hold their electrons tightly and act as polarising ions rather than being polarised.",
+        "C": "Cl⁻ is an anion, but it is much smaller than I⁻, so its outer electrons are closer to the nucleus and harder to distort."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "A giant lattice of atoms means a giant covalent network where every atom is covalently bonded to neighbours.",
+      "right": "Diamond has a 3D giant covalent lattice in which each carbon atom is covalently bonded to four other carbon atoms.",
+      "wrong": {
+        "B": "Ice is a simple molecular lattice made of discrete H₂O molecules held together by hydrogen bonds, not a giant lattice of atoms.",
+        "C": "Poly(ethene) consists of long polymer molecules held together by weak intermolecular forces, not a giant lattice of atoms.",
+        "D": "Sodium chloride has a giant ionic lattice of alternating Na⁺ and Cl⁻ ions, not neutral atoms."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Bond polarity increases with the difference in electronegativity between the two bonded atoms.",
+      "right": "Oxygen is the most electronegative element among O, S, N and P. That gives O—H the largest electronegativity difference from hydrogen, so H₂O has the most polar bonds.",
+      "wrong": {
+        "B": "Sulfur is below oxygen in Group 6 and is much less electronegative, so S—H bonds are far less polar than O—H bonds.",
+        "C": "Nitrogen is less electronegative than oxygen, so N—H bonds have a smaller electronegativity difference than O—H bonds.",
+        "D": "Phosphorus has nearly the same electronegativity as hydrogen, making P—H bonds virtually non-polar."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Determine the shape around each central atom by counting bonding and lone electron pairs.",
+      "right": "In C₂F₄ (F₂C=CF₂), each carbon has 3 regions of electron density (two C—F bonds and one C=C bond), giving trigonal planar 120° geometry. The π bond locks all six atoms in one flat plane.",
+      "wrong": {
+        "A": "CF₄ has 4 bonding pairs around carbon and no lone pairs, so it is tetrahedral (109.5°), not planar.",
+        "C": "PF₅ has 5 bonding pairs around phosphorus and no lone pairs, so it is trigonal bipyramidal (3D), not planar.",
+        "D": "SF₆ has 6 bonding pairs around sulfur and no lone pairs, so it is octahedral (3D), not planar."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Conserve all C and H atoms in cracking: subtract ethene and butane from C₂₀H₄₂, then divide by 2 for two molecules of E.",
+      "right": "Subtracting ethene (C₂H₄) and butane (C₄H₁₀) from C₂₀H₄₂ leaves 20 − 6 = 14 C atoms and 42 − 14 = 28 H atoms for 2 molecules of E. Dividing by 2 gives E = C₇H₁₄.",
+      "wrong": {
+        "A": "C₇H₁₃ subtracts ethane (C₂H₆) instead of ethene (C₂H₄), leaving 26 H atoms for 2 molecules.",
+        "C": "C₁₄H₂₆ makes two mistakes: subtracting ethane (C₂H₆) instead of ethene (C₂H₄), and forgetting to divide by 2 for the two molecules of E.",
+        "D": "C₁₄H₂₈ finds the total remaining atoms (14 C and 28 H), forgetting to divide by 2 because two molecules of E are produced."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Number the longest carbon chain containing the C=C double bond from the end that gives the double bond the lowest number.",
+      "right": "The longest continuous chain with the double bond has 6 carbons (hex-1-ene). Numbering from the C=C end puts methyl branches on C4 and C5, giving 4,5-dimethylhex-1-ene.",
+      "wrong": {
+        "A": "This treats C1=C2 as a 5-carbon pent-4-ene chain and numbers from the wrong end. The longest chain has 6 carbons and the double bond gets position 1.",
+        "B": "This finds the right 6-carbon chain, but numbers from the wrong end. Give the C=C double bond position 1 (hex-1-ene), not 5.",
+        "D": "This calls the chain pent-1-ene (5 carbons) with two methyls on C5. One of those end methyls extends the main chain to 6 carbons (hex-1-ene)."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "Find theoretical moles and mass of cyclohexene from the 1 : 1 equation, then multiply by the percentage yield (0.512).",
+      "right": "Moles of cyclohexanol = 12.5 ÷ 100 = 0.125 mol, so theoretical mass of cyclohexene = 0.125 × 82 = 10.25 g. At 51.2% yield, actual mass = 10.25 × 0.512 = 5.25 g.",
+      "wrong": {
+        "B": "6.40 g takes 51.2% of the starting cyclohexanol mass (12.5 × 0.512) instead of using the molar mass of cyclohexene (82).",
+        "C": "7.80 g swaps the Mr values: (12.5 ÷ 82) × 100 × 0.512 = 7.80 g. Divide by the reactant Mr (100) and multiply by the product Mr (82).",
+        "D": "10.25 g is the theoretical mass at 100% yield. Remember to multiply by 0.512 for the 51.2% yield."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Divide 6.0 dm³ by 24.0 dm³ mol⁻¹ to find the moles of gas needed (0.25 mol), then check mass ÷ molar mass for each gas.",
+      "right": "6.0 dm³ at r.t.p. equals 6.0 ÷ 24.0 = 0.25 mol of gas. Carbon dioxide (CO₂) has Mr = 12.0 + 32.0 = 44.0, and 11.0 ÷ 44.0 = 0.25 mol.",
+      "wrong": {
+        "A": "2.0 g of helium (Ar = 4.0) is 2.0 ÷ 4.0 = 0.50 mol, which occupies 12.0 dm³, twice the volume.",
+        "B": "Oxygen gas is diatomic (O₂, Mr = 32.0), so 4.0 g is 4.0 ÷ 32.0 = 0.125 mol (3.0 dm³). Using 16.0 instead of 32.0 gives this wrong answer.",
+        "D": "Nitrogen gas is diatomic (N₂, Mr = 28.0), so 14.0 g is 14.0 ÷ 28.0 = 0.50 mol, occupying 12.0 dm³ instead of 6.0 dm³."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "D",
+      "idea": "Divide each percentage by its relative atomic mass to find the simplest whole-number mole ratio of Pb to O.",
+      "right": "In 100 g: moles of Pb = 90.7 ÷ 207.2 = 0.438, and moles of O = 9.3 ÷ 16.0 = 0.581. Dividing by 0.438 gives 1 : 1.33, or 3 : 4 in whole numbers. So the formula is Pb₃O₄.",
+      "wrong": {
+        "A": "PbO has a 1 : 1 ratio, which gives 207.2 ÷ 223.2 × 100 = 92.8% lead by mass, higher than 90.7%.",
+        "B": "PbO₂ has a 1 : 2 ratio, which gives 207.2 ÷ 239.2 × 100 = 86.6% lead by mass, lower than 90.7%.",
+        "C": "Pb₂O₃ has a 2 : 3 ratio, which gives 414.4 ÷ 462.4 × 100 = 89.6% lead by mass, lower than 90.7%."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "B",
+      "idea": "At r.t.p., gas volume is proportional to moles, H₂O(l) is a liquid, and you must include any leftover excess reactant gas.",
+      "right": "100 cm³ of C₃H₈ reacts with 5 × 100 = 500 cm³ of O₂, leaving 600 − 500 = 100 cm³ of excess O₂ and forming 300 cm³ of CO₂(g). Water is liquid at r.t.p., so total gas = 300 + 100 = 400 cm³.",
+      "wrong": {
+        "A": "300 cm³ is only the volume of CO₂ formed, forgetting to add the 100 cm³ of unreacted excess oxygen remaining.",
+        "C": "700 cm³ counts the 4H₂O as a gas (300 cm³ CO₂ + 400 cm³ H₂O = 700 cm³) and misses the 100 cm³ of leftover oxygen. Water is liquid at r.t.p.",
+        "D": "800 cm³ includes the 400 cm³ of H₂O as if it were a gas alongside 300 cm³ CO₂ and 100 cm³ O₂. H₂O(l) is liquid at r.t.p."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "C",
+      "idea": "Moles of ions = concentration (mol dm⁻³) × volume (dm³) × number of ions per formula unit.",
+      "right": "NaCl gives 2 ions (Na⁺ and Cl⁻), so C has 0.500 × 1.0 × 2 = 1.0 mol of ions. That is more than A (0.90 mol), B (0.64 mol) and D (0.75 mol).",
+      "wrong": {
+        "A": "MgCl₂ gives 3 ions (Mg²⁺ and two Cl⁻), so moles of ions = 0.200 × 1.5 × 3 = 0.90 mol, less than 1.0 mol in C.",
+        "B": "MgSO₄ gives 2 ions (Mg²⁺ and SO₄²⁻), so moles of ions = 0.400 × 0.8 × 2 = 0.64 mol, the smallest here.",
+        "D": "Na₂SO₄ gives 3 ions (two Na⁺ and SO₄²⁻), so moles of ions = 1.000 × 0.25 × 3 = 0.75 mol, less than 1.0 mol in C."
+      },
+      "checked": "machine"
+    },
+    "20": {
+      "key": "A",
+      "idea": "Scale the gold mass from 1 kg down to 1 g, divide by Ar(Au) = 197 to get moles, then multiply by Avogadro's constant.",
+      "right": "1 g is 1/1000 of 1 kg, so it holds 6 × 10⁻¹² g of gold. Moles = (6 × 10⁻¹²) ÷ 197 ≈ 3.05 × 10⁻¹⁴ mol. Atoms = 3.05 × 10⁻¹⁴ × 6 × 10²³ = 1.8 × 10¹⁰ ≈ 2 × 10¹⁰.",
+      "wrong": {
+        "B": "4 × 10¹² multiplies 6 × 10⁻¹² g by 6 × 10²³ without dividing by Ar(Au) = 197 to convert mass into moles.",
+        "C": "2 × 10¹³ forgets to divide by 1000 to scale from 1 kg to 1 g: (6 × 10⁻⁹ ÷ 197) × 6 × 10²³ ≈ 2 × 10¹³.",
+        "D": "4 × 10¹⁵ makes two errors: keeping the 1 kg mass (6 × 10⁻⁹ g) and not dividing by 197: (6 × 10⁻⁹) × 6 × 10²³ ≈ 4 × 10¹⁵."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2022_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Elements in their standard states cover all three types: noble gases as isolated atoms, non-metals like N₂ or S₈ as molecules, and metals or carbon/silicon as giant structures.",
+      "right": "Noble gases exist as single isolated atoms, elements like hydrogen, oxygen and sulfur exist as covalent molecules, and metals, carbon and silicon exist as giant lattices.",
+      "wrong": {
+        "A": "This leaves out both noble gases (isolated atoms) and molecular non-metals such as N₂, O₂ and Cl₂.",
+        "B": "This includes molecules and giant structures, but misses Group 0 noble gases (He, Ne, Ar), which exist as isolated atoms.",
+        "C": "This includes isolated atoms and giant structures, but misses covalent molecular elements such as N₂, O₂, Cl₂ and S₈."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Nitrogen gas is diatomic N₂ (Mr = 28.0). Divide molecules by L to find moles, then multiply by Mr(N₂).",
+      "right": "Moles of N₂ = (1.204 × 10²²) ÷ (6.02 × 10²³) = 0.0200 mol. Nitrogen gas is N₂ with Mr = 2 × 14.0 = 28.0, so mass = 0.0200 × 28.0 = 0.56 g.",
+      "wrong": {
+        "A": "0.14 g uses 7.0 (halving Ar) instead of doubling Ar = 14.0 to get Mr(N₂) = 28.0.",
+        "B": "0.28 g multiplies 0.0200 mol by Ar(N) = 14.0 instead of Mr(N₂) = 28.0, forgetting that nitrogen gas is diatomic.",
+        "D": "1.12 g doubles Mr(N₂) again to 56.0 (0.0200 × 56.0 = 1.12 g) instead of using 28.0."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "In an ionic equation, split aqueous strong acids and soluble salts into ions, cancel unchanged spectator ions, and keep solids and liquids intact.",
+      "right": "MgO(s) is insoluble, H₂SO₄(aq) gives 2H⁺(aq) + SO₄²⁻(aq), and MgSO₄(aq) gives Mg²⁺(aq) + SO₄²⁻(aq). Cancelling spectator SO₄²⁻(aq) leaves MgO(s) + 2H⁺(aq) → Mg²⁺(aq) + H₂O(l).",
+      "wrong": {
+        "A": "This leaves the unchanged SO₄²⁻(aq) spectator ions on both sides instead of cancelling them out.",
+        "C": "This wrongly turns MgO(s) into Mg²⁺(s) without oxide or water, and leaves the SO₄²⁻(aq) spectator ion uncancelled.",
+        "D": "Solid MgO(s) cannot be split into free O²⁻(s) ions, and Mg²⁺(aq) cannot be omitted because magnesium changes from solid oxide to aqueous ions."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Find moles = mass ÷ Mr, then divide by volume in dm³ (250.0 cm³ = 0.2500 dm³).",
+      "right": "Moles of NaCl = 10.0 ÷ 58.5 = 0.1709 mol. Volume = 250.0 ÷ 1000 = 0.2500 dm³. Concentration = 0.1709 ÷ 0.2500 = 0.684 mol dm⁻³.",
+      "wrong": {
+        "A": "0.171 is the number of moles of NaCl in 250.0 cm³, forgetting to divide by 0.2500 dm³ to convert to mol dm⁻³.",
+        "C": "10.0 is just the mass of NaCl in grams dissolved in 250.0 cm³, not the molar concentration.",
+        "D": "40.0 is the mass concentration in g dm⁻³ (10.0 ÷ 0.2500), forgetting to divide by Mr(NaCl) = 58.5."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "The precipitate stops growing once all Cl⁻ ions are used up. Compare moles of AgNO₃ needed at the plateau with moles of chromium chloride.",
+      "right": "The precipitate height levels off at 3.0 cm³ of AgNO₃. Since both solutions are 0.1 mol dm⁻³, 1.0 cm³ of chromium chloride reacts with 3.0 cm³ of AgNO₃ (1 : 3 ratio), giving 3 Cl⁻ per formula unit: CrCl₃.",
+      "wrong": {
+        "A": "CrCl assumes a 1 : 1 ratio of chromium chloride to silver nitrate, ignoring that 3.0 cm³ of AgNO₃ was needed to precipitate all Cl⁻.",
+        "B": "Cr₃Cl₄ compares the 3.0 cm³ plateau volume against the 4.0 mm precipitate height instead of the 1.0 cm³ volume of chromium chloride.",
+        "C": "Cr₄Cl₃ reverses the ratio of precipitate height (4.0 mm) to silver nitrate volume (3.0 cm³) instead of comparing solution moles."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "A",
+      "idea": "A neutral atom has electrons equal to its atomic number. A 1+ ion has lost 1 electron.",
+      "right": "Scandium has atomic number 21, so a neutral Sc atom has 21 electrons. Forming Sc⁺ removes 1 electron, leaving 21 − 1 = 20 electrons.",
+      "wrong": {
+        "B": "21 is the number of electrons in a neutral scandium atom, forgetting that 1 electron was lost to form Sc⁺.",
+        "C": "22 adds 1 electron instead of subtracting 1, which would be a negative Sc⁻ ion.",
+        "D": "23 subtracts atomic number from mass number (45 − 21 = 24 neutrons) and takes off 1, confusing neutrons with protons."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "A",
+      "idea": "In a mass spectrum, m/z is the isotopic mass divided by the ion's positive charge.",
+      "right": "Scandium's only isotope has mass number 45. For a Sc²⁺ ion with charge +2, m/z = 45 ÷ 2 = 22.5.",
+      "wrong": {
+        "B": "33.0 averages the mass number and atomic number, 0.5 × (45 + 21) = 33.0, instead of dividing mass 45 by charge 2.",
+        "C": "45.0 is the m/z value for the singly charged Sc⁺ ion (45 ÷ 1), not Sc²⁺.",
+        "D": "90.0 multiplies the mass number by 2 instead of dividing by the +2 charge."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "First ionisation energy is for 1 mole of gaseous ATOMS each losing 1 electron to form 1 mole of gaseous 1+ ions.",
+      "right": "By definition, first ionisation energy starts with gaseous atoms (not I₂ molecules or solid iodine) and removes one electron per atom: I(g) → I⁺(g) + e⁻.",
+      "wrong": {
+        "A": "This starts with solid diatomic I₂(s) and forms 2 moles of ions, which includes atomisation and double ionisation.",
+        "B": "This starts with gaseous diatomic I₂(g) instead of free I(g) atoms, and forms 2 moles of ions instead of 1.",
+        "C": "This starts with solid I₂(s) instead of gaseous I(g) atoms, so it includes the enthalpy of atomisation of iodine."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Paired electrons in the same orbital must have opposite spins (↑↓), and unpaired electrons in separate 2p orbitals must have parallel spins.",
+      "right": "Nitrogen (7 electrons) has opposite-spin pairs (↑↓) in 1s and 2s, and one electron in each of the three 2p orbitals all pointing the same way (↑, ↑, ↑).",
+      "wrong": {
+        "A": "The paired electrons in 1s and 2s are drawn with parallel spins (↑↑) instead of opposite spins (↑↓).",
+        "B": "The 1s and 2s pairs have parallel spins (↑↑), and the middle 2p electron points down instead of sharing parallel spin with the other two 2p electrons.",
+        "D": "The 1s and 2s pairs are right, but one 2p electron is drawn upside down (↑, ↓, ↑) instead of all three unpaired 2p electrons having parallel spin."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Write the full electron configuration for Z = 25: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s², then sum the electrons in s, p and d sub-shells.",
+      "right": "Manganese (Z = 25) is 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s². Summing each type gives 2 + 2 + 2 + 2 = 8 s electrons, 6 + 6 = 12 p electrons, and 5 d electrons.",
+      "wrong": {
+        "A": "6 s electrons and 7 d electrons places the two 4s electrons into 3d instead of filling 4s².",
+        "C": "18 p electrons and 1 d electron fills a 4p⁶ sub-shell before 3d, which violates orbital energy order.",
+        "D": "17 p electrons and 0 d electrons places five electrons into 4p instead of 3d."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "An ionic crystal has attractions between opposite ions and repulsions between like ions; small Li⁺ strongly polarises large I⁻, giving some covalent character.",
+      "right": "In lithium iodide, opposite Li⁺ and I⁻ ions attract, like ions (Li⁺–Li⁺ and I⁻–I⁻) repel, and small high-charge-density Li⁺ distorts large I⁻ to add some covalent character.",
+      "wrong": {
+        "A": "This misses both repulsion between nearby like-charged ions and covalent character from Li⁺ polarising I⁻.",
+        "B": "This misses the covalent character caused by small Li⁺ distorting the large, polarisable I⁻ electron cloud.",
+        "C": "This misses the electrostatic repulsion between ions with the same charge inside the crystal lattice."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "C",
+      "idea": "Metals conduct electricity well in BOTH the solid and liquid states because delocalised electrons are always mobile.",
+      "right": "Both M and N conduct electricity well as solids and as liquids (with M reacting with water like sodium and N insoluble like copper), so both M and N could be metals.",
+      "wrong": {
+        "A": "N is a metal, but M also conducts electricity well in both the solid and liquid states, so M is a metal too.",
+        "B": "L conducts poorly as a solid, so L is an ionic solid rather than a metal.",
+        "D": "M and N are metals, but L is a poor conductor as a solid (ionic lattice), so L cannot be a metal."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "D",
+      "idea": "A molecular substance with a low melting point does not conduct electricity when solid or liquid, but conducts if it ionises when dissolved in water.",
+      "right": "Q melts at 10 °C and is a poor conductor as a solid and liquid (showing neutral molecules), yet its aqueous solution conducts well, showing it forms ions in water.",
+      "wrong": {
+        "A": "L has a high melting point (770 °C) and conducts well when molten, showing it is already ionic before dissolving.",
+        "B": "M conducts well as both a solid and a liquid, showing it is metallic rather than molecular.",
+        "C": "P is molecular (low melting point, non-conducting liquid), but it is insoluble in water so it does not form a conducting solution."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "In Al₂Cl₆, two bridging Cl atoms each use a lone pair to form a dative covalent bond (arrow from Cl to Al) to the electron-deficient Al atom.",
+      "right": "C shows the neutral covalent dimer where each of the two bridging Cl atoms donates a lone pair into an Al atom (arrow pointing Cl → Al), giving each Al four bonds.",
+      "wrong": {
+        "A": "Aluminium chloride vapour at 180 °C exists as covalent Al₂Cl₆ molecules, not ionic [AlCl₂]⁺[AlCl₄]⁻ pairs.",
+        "B": "The two Al atoms are bridged by chlorine atoms, not joined directly by an Al—Al covalent bond.",
+        "D": "The dative bond arrows point from Al to Cl, which is backwards because Al has no lone pair to donate; Cl donates a lone pair to Al."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Hazard is the built-in danger of a chemical (fixed); risk is the chance of harm in how it is used (varies with amount, concentration and precautions).",
+      "right": "A chemical's hazard (such as being corrosive or flammable) never changes, so hazard is fixed. Risk changes depending on how much is used and what safety steps are taken.",
+      "wrong": {
+        "B": "This swaps the definitions: hazard is an intrinsic fixed property of the chemical, while risk varies with experimental conditions.",
+        "C": "Hazard is fixed, but risk varies because using smaller amounts, lower concentrations or a fume cupboard lowers the risk.",
+        "D": "Risk varies with how the chemical is handled, but the chemical's own hazard property stays fixed."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "In heterolytic fission, both electrons from a covalent bond go to one atom, producing a positive ion and a negative ion (ions only).",
+      "right": "Heterolytic fission splits a covalent bond unequally so one atom keeps both bonding electrons (forming an anion) and the other loses its electron (forming a cation). Only ions form.",
+      "wrong": {
+        "A": "Free radicals only are formed by homolytic fission, where each atom takes one electron from the bond.",
+        "C": "Heterolytic fission forms both a positive ion and a negative ion, never free radicals.",
+        "D": "Heterolytic fission forms positive and negative ions only; free radicals come from homolytic fission."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "D",
+      "idea": "Not decolourising bromine water means no C=C double bond (saturated). Count carbons and hydrogens to match molar mass 98 g mol⁻¹ (C₇H₁₄).",
+      "right": "D is 1,1-dimethylcyclopentane, a saturated cycloalkane with formula C₇H₁₄ (molar mass 7 × 12 + 14 × 1 = 98 g mol⁻¹) and no C=C bond, so bromine water stays orange.",
+      "wrong": {
+        "A": "A is heptane (C₇H₁₆), which is saturated but has a molar mass of 100 g mol⁻¹, not 98 g mol⁻¹.",
+        "B": "B is octane (C₈H₁₈), which has a molar mass of 114 g mol⁻¹, not 98 g mol⁻¹.",
+        "C": "C is an alkene (C₇H₁₄, molar mass 98 g mol⁻¹), but its C=C double bond would decolourise bromine water."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Alkane combustion emits unburnt hydrocarbons, CO₂, CO, sulfur dioxide (from sulfur impurities) and nitrogen oxides (from air at high temperature), never ammonia.",
+      "right": "Ammonia (NH₃) is not produced when alkane car fuels burn in air, unlike nitrogen oxides, sulfur dioxide from fuel impurities, and unburnt octane.",
+      "wrong": {
+        "B": "Nitrogen dioxide forms inside hot car engines when nitrogen and oxygen from the air react at high temperatures.",
+        "C": "Sulfur dioxide forms when trace sulfur impurities in petrol or diesel burn in oxygen.",
+        "D": "Unburnt octane and other hydrocarbons can escape in exhaust gases during incomplete combustion."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "B",
+      "idea": "Propagation reacts a radical with a molecule to form a new radical; half-arrows show one electron moving from each species to make a bond and break one bond homolytically.",
+      "right": "B shows the propagation step CH₃• + Cl₂ → CH₃Cl + Cl•. One electron from CH₃• pairs with one from Cl—Cl to form C—Cl, while the second electron moves onto the other Cl atom.",
+      "wrong": {
+        "A": "Two radicals (CH₃• and Cl•) joining together is a termination step, not a propagation step.",
+        "C": "A methyl radical reacting with a methane molecule (CH₄) only regenerates CH₄ and CH₃•, producing no chloromethane.",
+        "D": "Two neutral molecules (CH₄ and Cl₂) do not react directly like this without radicals."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "C",
+      "idea": "Use IUPAC E/Z naming: compare atomic numbers on each C=C carbon (E = highest-priority groups on opposite sides).",
+      "right": "On the left carbon, CH₃ (C = 6) beats H (1) and points up. On the right carbon, Cl (17) beats CH₃ (6) and points down. With top-priority groups on opposite sides, it is E-2-chlorobut-2-ene.",
+      "wrong": {
+        "A": "cis- is not the IUPAC E/Z system, and although the two CH₃ groups are on the same side, IUPAC uses E/Z priority rules here.",
+        "B": "trans- is non-IUPAC naming and also wrongly implies the two identical CH₃ groups are on opposite sides.",
+        "D": "Z puts top-priority groups on the same side, but here CH₃ (left, up) and Cl (right, down) sit on opposite sides, making it E."
+      },
+      "checked": "machine"
+    }
+  }
+}

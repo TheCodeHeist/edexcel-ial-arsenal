@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2021_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "The empirical formula is the simplest whole-number ratio of atoms. It matches the molecular formula when subscripts share no common factor above 1.",
+      "right": "In C₃H₈, 3 and 8 have no common factor other than 1, so C₃H₈ cannot be simplified further. Both its empirical and molecular formulas are C₃H₈.",
+      "wrong": {
+        "A": "C₂H₄ divides by 2 to give the empirical formula CH₂, which differs from its molecular formula.",
+        "C": "C₄H₁₀ divides by 2 to give the empirical formula C₂H₅, which differs from its molecular formula.",
+        "D": "C₅H₁₀ divides by 5 to give the empirical formula CH₂, which differs from its molecular formula."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Total atoms = moles of molecules × number of atoms per molecule × Avogadro's constant (6.02 × 10²³).",
+      "right": "6.02 × 10²³ atoms is 1.00 mol of atoms. Since there is 0.25 mol of molecules, each molecule needs 1.00 ÷ 0.25 = 4 atoms. BH₃ has 1 + 3 = 4 atoms, giving 6.02 × 10²³ atoms.",
+      "wrong": {
+        "A": "He has 1 atom per particle, so 0.25 mol contains 0.25 × 6.02 × 10²³ = 1.51 × 10²³ atoms, not 6.02 × 10²³.",
+        "B": "H₂O has 3 atoms per molecule, so 0.25 mol contains 0.25 × 3 × 6.02 × 10²³ = 4.52 × 10²³ atoms, fewer than 6.02 × 10²³.",
+        "D": "CH₄ has 5 atoms per molecule, so 0.25 mol contains 0.25 × 5 × 6.02 × 10²³ = 7.53 × 10²³ atoms, more than 6.02 × 10²³."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Convert g dm⁻³ to mol dm⁻³ by dividing by Mr, then multiply by the number of Cl⁻ ions per formula unit.",
+      "right": "All four solutions have 0.1 g dm⁻³. HCl has Mr = 36.5 (1 Cl⁻), giving 0.1 ÷ 36.5 = 0.0027 mol dm⁻³ of Cl⁻. That beats NaCl (0.0017), KCl (0.0013) and BaCl₂ (2 × 0.1 ÷ 208.3 = 0.00096).",
+      "wrong": {
+        "B": "NaCl has a higher Mr (58.5) than HCl (36.5), so 0.1 g dm⁻³ contains fewer moles (0.0017 mol dm⁻³) of Cl⁻.",
+        "C": "KCl has a higher Mr (74.6) than HCl (36.5), so 0.1 g dm⁻³ gives only 0.0013 mol dm⁻³ of Cl⁻.",
+        "D": "Each BaCl₂ releases two Cl⁻ ions, but its Mr is very high (208.3), giving only 2 × 0.1 ÷ 208.3 = 0.00096 mol dm⁻³ of Cl⁻."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "For reactions making 1 mol of CaCl₂, a larger total mass of waste byproducts gives a lower atom economy.",
+      "right": "All four reactions form 1 mol of CaCl₂ (Mr = 111.1). Reaction D forms Na₂CO₃ (Mr = 106.0) as waste, which is heavier than H₂O + CO₂ (62.0), H₂ (2.0) or zero waste. So D has the lowest atom economy (51.2%).",
+      "wrong": {
+        "A": "Ca + Cl₂ → CaCl₂ makes no waste products at all, so its atom economy is 100%, the highest here.",
+        "B": "Reaction B makes only H₂ gas (Mr = 2.0) as waste, giving a very high atom economy of 98.2%.",
+        "C": "Reaction C makes H₂O + CO₂ (combined Mr = 18.0 + 44.0 = 62.0) as waste, which is lighter than Na₂CO₃ (106.0), so its atom economy is higher (64.2%)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Number of neutrons = mass number (top) − atomic number (bottom).",
+      "right": "Subtract atomic number from mass number: ¹²⁴₅₀Sn has 124 − 50 = 74 neutrons, more than In (66), Sb (72) and Te (72).",
+      "wrong": {
+        "A": "¹¹⁵₄₉In has 115 − 49 = 66 neutrons, fewer than ¹²⁴₅₀Sn (74 neutrons).",
+        "C": "¹²³₅₁Sb has 123 − 51 = 72 neutrons, fewer than ¹²⁴₅₀Sn (74 neutrons).",
+        "D": "¹²⁴₅₂Te has the same mass number 124, but two more protons (52), so it has only 124 − 52 = 72 neutrons."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Period 3 p-block non-metals (P, S, Cl) gain electrons to fill the 3p sub-shell, reaching the argon configuration.",
+      "right": "Period 3 p-block non-metals such as P, S and Cl gain electrons to form P³⁻, S²⁻ or Cl⁻ ions, all with 18 electrons: 1s² 2s² 2p⁶ 3s² 3p⁶.",
+      "wrong": {
+        "A": "1s² 2s² 2p⁶ 3s² is the configuration of a neutral magnesium atom (s-block), not an ion formed by a Period 3 p-block element.",
+        "C": "This has a filled 3d¹⁰ sub-shell (28 electrons), which belongs to ions of Period 4 d-block elements (such as Cu⁺ or Zn²⁺), not Period 3 p-block.",
+        "D": "This fills up to 4p⁶ (36 electrons), which is the configuration of Period 4 p-block ions such as Se²⁻ or Br⁻, not Period 3."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Check which elements are actually in Period 2, then compare their bonding and structure.",
+      "right": "Carbon is in Period 2 and forms giant covalent structures (diamond and graphite) with very strong covalent bonds throughout, giving the highest melting temperature in Period 2.",
+      "wrong": {
+        "A": "Aluminium is in Period 3, not Period 2, and has a much lower melting temperature than carbon.",
+        "B": "Boron is in Period 2 and has a giant covalent structure, but carbon (in Group 4) has more bonds per atom and a higher melting temperature.",
+        "D": "Silicon has a giant covalent lattice, but it is in Period 3, not Period 2."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Electrical conductivity requires mobile charged particles—either delocalised electrons in metals or free-moving ions in molten or aqueous ionic compounds.",
+      "right": "Mercury, Hg(l), is a metal even when liquid. Its delocalised outer electrons move freely throughout the metal, giving it high electrical conductivity.",
+      "wrong": {
+        "A": "SF₆(g) is made of neutral simple molecules with no free ions or delocalised electrons, so it does not conduct electricity.",
+        "B": "Pure water, H₂O(l), consists of neutral covalent molecules with almost no ions, so it is a very poor conductor.",
+        "D": "Na₂O(s) is a solid ionic lattice where Na⁺ and O²⁻ ions are fixed in place and cannot move to carry charge."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "All four ions have 10 electrons. With the same electron shells, fewer protons give a weaker pull and a larger radius.",
+      "right": "N³⁻, F⁻, Na⁺ and Al³⁺ all have 10 electrons. N³⁻ has only 7 protons, the fewest here, so its weak nuclear pull leaves the electron cloud largest.",
+      "wrong": {
+        "B": "F⁻ has 9 protons pulling on 10 electrons, more than N³⁻'s 7 protons, so F⁻ is pulled closer and is smaller.",
+        "C": "Na⁺ has 11 protons pulling on 10 electrons, drawing the shells much closer than N³⁻.",
+        "D": "Al³⁺ has 13 protons pulling on 10 electrons, giving the strongest pull and the smallest radius here."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Polarising power is how strongly a cation distorts an anion. Smaller cations with a higher positive charge have greater polarising power.",
+      "right": "Ca²⁺ is a positive ion with a 2+ charge and a smaller radius than K⁺. Its high charge density gives it the strongest pull on a neighbouring anion's electrons.",
+      "wrong": {
+        "A": "S²⁻ is a negative anion; anions are polarised by cations rather than having strong polarising power themselves.",
+        "B": "Cl⁻ is a negative anion; anions get distorted by cations rather than distorting others.",
+        "C": "K⁺ is a cation, but it has only a 1+ charge and a larger radius than Ca²⁺, so its polarising power is much weaker."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Giant covalent carbon lattices extend continuously in 2D or 3D, whereas simple molecular structures consist of discrete finite molecules.",
+      "right": "C₆₀ fullerene consists of discrete, ball-shaped C₆₀ molecules held together by weak London forces, not a giant continuous lattice of carbon atoms.",
+      "wrong": {
+        "B": "Diamond is a 3D giant covalent lattice where every carbon atom is covalently bonded to four others.",
+        "C": "Graphene is a single 2D giant covalent sheet of carbon atoms bonded in hexagons.",
+        "D": "Graphite is a giant covalent lattice made of stacked 2D layers of covalently bonded carbon atoms."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Check both the electronegativity difference in the bonds and whether the 3D shape causes bond dipoles to cancel.",
+      "right": "Hydrogen and fluorine have a huge electronegativity difference, and HF is a diatomic molecule with only one H—F bond, so the dipole cannot cancel. Thus HF is strongly polar.",
+      "wrong": {
+        "B": "OF₂ is bent and polar, but oxygen and fluorine are neighbours in Period 2 with a much smaller electronegativity difference than H and F.",
+        "C": "BF₃ has polar B—F bonds, but its trigonal planar shape is symmetrical so the three bond dipoles cancel out, making it non-polar.",
+        "D": "CF₄ has polar C—F bonds, but its tetrahedral shape is symmetrical so all four bond dipoles cancel out, making it non-polar."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Match the GHS hazard pictogram (liquid eating away at a hand and a surface) to its standard hazard meaning.",
+      "right": "The pictogram showing liquid dripping from test tubes and corroding a surface and a hand is the standard hazard symbol for corrosive substances.",
+      "wrong": {
+        "A": "'Gloves must be worn' is a safety precaution (mandatory instruction), not the meaning of this GHS hazard pictogram.",
+        "C": "'Do not store with flammable substances' is a storage precaution rather than the corrosive hazard pictogram.",
+        "D": "The oxidising symbol shows a flame over a circle (O), not test tubes corroding a hand and surface."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Find the longest continuous carbon chain first (including any bent ethyl branch at an end), then number from the end giving the lowest locants.",
+      "right": "The longest chain bends down into the ethyl group on the left and down on the right, giving 8 carbons (octane). Numbering from the right gives methyl groups at C3, C4 and C6 (3,4,6-trimethyloctane), lower than 3,5,6 from the left.",
+      "wrong": {
+        "A": "This reads the horizontal path straight across as 7 carbons (heptane) with an ethyl branch. Always follow the longest continuous chain (8 carbons).",
+        "B": "This also picks a 7-carbon heptane chain instead of including the 2-carbon ethyl branch at the left end to make an 8-carbon octane chain.",
+        "D": "This finds the right 8-carbon octane chain, but numbers from the left end. Numbering from the right gives 3,4,6 instead of 3,5,6 (lower locants)."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "Compare the combustion products and sustainability of fossil petrol, crop-based bioethanol, and hydrogen.",
+      "right": "Petrol and bioethanol burn to form CO₂ and water vapour (H₂O), while hydrogen burns to form water vapour (H₂O). Both CO₂ and water vapour are greenhouse gases.",
+      "wrong": {
+        "B": "Petrol is a fossil fuel that releases trapped ancient carbon into the air, so it is not carbon neutral.",
+        "C": "Petrol comes from finite crude oil reserves, so it is non-renewable and not overall sustainable.",
+        "D": "Hydrocarbons in petrol do not break down quickly by microorganisms, so petrol does not biodegrade rapidly."
+      },
+      "checked": "machine"
+    },
+    "16(a)": {
+      "key": "D",
+      "idea": "Cyclopentane (C₅H₁₀) reacts by free-radical substitution, replacing one H atom with one Br atom and forming HBr.",
+      "right": "Cyclopentane has formula C₅H₁₀. In free-radical substitution, one Br replaces one H on the ring to give C₅H₉Br, and the displaced H joins the other Br to form HBr.",
+      "wrong": {
+        "A": "C₅H₈ is cyclopentene (an alkene) undergoing addition, not cyclopentane (C₅H₁₀) undergoing substitution.",
+        "B": "C₅H₁₀ + Br₂ → C₅H₁₀Br₂ would be an addition reaction, which cannot happen because cyclopentane has no C=C double bond.",
+        "C": "Substitution removes one H atom per Br₂ to make HBr, never H₂ gas alongside dibromocyclopentane."
+      },
+      "checked": "machine"
+    },
+    "16(b)": {
+      "key": "A",
+      "idea": "Homolytic bond fission means a covalent bond splits evenly so each atom keeps one electron, forming radicals.",
+      "right": "Both initiation (splitting Br₂ into 2Br•) and propagation (breaking C—H and Br—Br bonds to form new radicals) involve homolytic bond fission. So saying only initiation does is false.",
+      "wrong": {
+        "B": "Only a small fraction of bromine molecules absorb UV photons to split into radicals; the chain reaction keeps going from those few radicals.",
+        "C": "Each initiation event triggers many propagation cycles before two radicals meet and terminate, so propagation makes far more product.",
+        "D": "Because bromine can react with C₅H₉Br in further propagation steps, disubstituted and multisubstituted products form easily."
+      },
+      "checked": "machine"
+    },
+    "16(c)": {
+      "key": "D",
+      "idea": "In propagation, Br• pulls a hydrogen atom off the ring to form HBr and a carbon radical, never a free H• radical.",
+      "right": "Removing a hydrogen atom always forms a strong H—Br bond in HBr rather than leaving a very unstable free hydrogen atom (H•). So H• is least likely to form.",
+      "wrong": {
+        "A": "C₅H₉• forms directly in the first propagation step when a Br• radical removes an H atom from cyclopentane.",
+        "B": "Br• is regenerated in the second propagation step when a C₅H₉• radical reacts with a Br₂ molecule.",
+        "C": "C₅H₈Br• forms in secondary propagation when a Br• radical removes a second H atom from bromocyclopentane (C₅H₉Br)."
+      },
+      "checked": "machine"
+    },
+    "16(d)": {
+      "key": "C",
+      "idea": "In termination, two cyclopentyl radicals (C₅H₉•) join together via a new C—C bond without breaking open the 5-membered rings.",
+      "right": "Two C₅H₉• radicals combine in termination to form C₁₀H₁₈, which consists of two intact 5-carbon cyclopentane rings linked by a single C—C bond.",
+      "wrong": {
+        "A": "This fused bicyclic structure shares two carbons between the rings, giving only 8 carbons (C₈H₁₄) instead of 10 carbons.",
+        "B": "This spiro structure shares one carbon between the two rings, giving only 9 carbons (C₉H₁₆) instead of 10 carbons.",
+        "D": "This is straight-chain decane (C₁₀H₂₂). Termination of two C₅H₉• radicals keeps both cyclopentane rings closed rather than opening them into a chain."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "B",
+      "idea": "Effective solutions reduce, reuse, recycle, safely capture toxic gases, or break down polymer waste—not merely move it elsewhere.",
+      "right": "Exporting polymer waste only shifts the waste from one country to another without reducing its total amount or environmental harm globally.",
+      "wrong": {
+        "A": "Developing biodegradable polymers lets microorganisms break waste down naturally, reducing landfill persistence.",
+        "C": "Removing toxic waste gases (such as HCl from PVC) stops harmful pollutants from entering the atmosphere during incineration.",
+        "D": "Reusing polymer products cuts down the total amount of new plastic made and thrown away."
+      },
+      "checked": "machine"
+    }
+  }
+}

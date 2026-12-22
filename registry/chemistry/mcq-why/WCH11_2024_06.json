@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2024_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Find moles of $\\text{CH}_4$ ($m \\div M_r$), multiply by Avogadro's constant ($L$) for molecules, then multiply by 5 atoms per $\\text{CH}_4$ molecule.",
+      "right": "Moles of $\\text{CH}_4 = 10 \\div 16.0 = 0.625\\text{ mol}$. Molecules $= 0.625 \\times 6.02 \\times 10^{23} = 3.76 \\times 10^{23}$. Each $\\text{CH}_4$ has 5 atoms (1 C + 4 H), so total atoms $= 5 \\times 3.76 \\times 10^{23} = 1.88 \\times 10^{24}$.",
+      "wrong": {
+        "A": "$3.76 \\times 10^{23}$ is the number of $\\text{CH}_4$ molecules, forgetting to multiply by 5 atoms per molecule.",
+        "B": "$9.63 \\times 10^{23}$ inverts the mole step to $16.0 \\div 10$ ($1.60 \\times L$) and forgets to multiply by 5 atoms.",
+        "D": "$4.82 \\times 10^{24}$ inverts the mole step to $16.0 \\div 10$ ($1.60\\text{ mol}$) before multiplying by 5 and $6.02 \\times 10^{23}$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "At the same temperature and pressure, gas volumes react in the exact ratio shown by the balanced equation.",
+      "right": "The equation ratio is $1\\text{ C}_4\\text{H}_{10} : 6.5\\text{ O}_2$. So $39\\text{ cm}^3$ of $\\text{O}_2$ burns $39 \\div 6.5 = 6.0\\text{ cm}^3$ of butane.",
+      "wrong": {
+        "B": "$12\\text{ cm}^3$ is double the $6.0\\text{ cm}^3$ of butane actually required.",
+        "C": "$24\\text{ cm}^3$ is the volume of $\\text{CO}_2$ produced ($4 \\times 6.0\\text{ cm}^3$), not the volume of butane burned.",
+        "D": "$45\\text{ cm}^3$ adds the volumes of butane and oxygen together ($6.0 + 39$)."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "B",
+      "idea": "Count all carbons in the ring and side groups, then start from the alkane formula $\\text{C}_n\\text{H}_{2n+2}$ and subtract 2 H for the ring and 2 H for each C=C bond.",
+      "right": "Limonene has 6 ring carbons, 1 methyl carbon and 3 carbons in the side chain (10 carbons total). One ring ($-2\\text{ H}$) and two C=C bonds ($-4\\text{ H}$) reduce $\\text{C}_{10}\\text{H}_{22}$ to $\\text{C}_{10}\\text{H}_{16}$.",
+      "wrong": {
+        "A": "$\\text{C}_{10}\\text{H}_{10}$ has 6 hydrogens too few for a molecule with only one ring and two C=C double bonds.",
+        "C": "$\\text{C}_{10}\\text{H}_{18}$ has 2 extra hydrogens, as if limonene had only one C=C bond instead of two.",
+        "D": "$\\text{C}_{10}\\text{H}_{22}$ is a saturated open-chain alkane, ignoring the ring and both double bonds."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "D",
+      "idea": "Hydrogenation adds $\\text{H}_2$ across every C=C bond to turn limonene ($\\text{C}_{10}\\text{H}_{16}$) into a saturated cycloalkane ($\\text{C}_n\\text{H}_{2n}$), then simplify the formula.",
+      "right": "Adding 2 molecules of $\\text{H}_2$ across both C=C bonds turns $\\text{C}_{10}\\text{H}_{16}$ into $\\text{C}_{10}\\text{H}_{20}$ (the ring stays intact). Dividing by 10 gives the empirical formula $\\text{CH}_2$.",
+      "wrong": {
+        "A": "$\\text{C}_5\\text{H}_{11}$ simplifies $\\text{C}_{10}\\text{H}_{22}$, which would mean breaking the carbon ring as well as the double bonds.",
+        "B": "$\\text{C}_5\\text{H}_9$ is the empirical formula of $\\text{C}_{10}\\text{H}_{18}$, which only hydrogenates one of the two C=C bonds.",
+        "C": "$\\text{C}_5\\text{H}_8$ is the empirical formula of unreacted limonene ($\\text{C}_{10}\\text{H}_{16}$), before hydrogenation."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "A hydrocarbon is a compound made of carbon and hydrogen atoms chemically bonded together, with no other elements.",
+      "right": "B gives the exact definition: a compound containing carbon and hydrogen only.",
+      "wrong": {
+        "A": "Compounds that also contain oxygen (like alcohols) are not hydrocarbons.",
+        "C": "Hydrocarbons include alkenes and alkynes with double or triple bonds, not just single C—C bonds.",
+        "D": "A hydrocarbon is a chemically bonded compound, not a physical mixture of unbonded elements."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "D",
+      "idea": "Atom economy = (molar mass of desired $2\\text{CH}_3\\text{CH}_2\\text{OH}$ ÷ total molar mass of reactants or products) × 100.",
+      "right": "Desired product $2\\text{CH}_3\\text{CH}_2\\text{OH}$ has mass $2 \\times 46.0 = 92.0$. Total mass of glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$) is $180.0$. Atom economy $= (92.0 \\div 180.0) \\times 100 = 51.1\\%$.",
+      "wrong": {
+        "A": "24.4% calculates the mass percentage of 1 mol of unwanted $\\text{CO}_2$ ($44.0 \\div 180.0 \\times 100$).",
+        "B": "25.6% uses the mass of only 1 mol of ethanol (46.0) instead of multiplying by 2 ($92.0 \\div 180.0 \\times 100$).",
+        "C": "48.9% is the percentage by mass of the 2 mol of unwanted $\\text{CO}_2$ ($88.0 \\div 180.0 \\times 100$)."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "D",
+      "idea": "In an addition reaction where all reactants combine into a single product, no waste is formed, so atom economy is 100%.",
+      "right": "All atoms of ethene ($\\text{C}_2\\text{H}_4$) and water ($\\text{H}_2\\text{O}$) end up inside the single desired product, ethanol ($\\text{CH}_3\\text{CH}_2\\text{OH}$), giving an atom economy of 100%.",
+      "wrong": {
+        "A": "39.1% puts 1 mol of water (18.0) in the numerator instead of ethanol (46.0): $(18.0 \\div 46.0) \\times 100$.",
+        "B": "60.9% puts ethene (28.0) in the numerator instead of ethanol (46.0): $(28.0 \\div 46.0) \\times 100$.",
+        "C": "78.2% uses 2 mol of water (double option A) over ethanol (46.0) instead of $(46.0 \\div 46.0) \\times 100$."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "D",
+      "idea": "Find calcium's atomic number (20) and place the electrons beyond the argon core ($18\\text{ e}^-$) into the 4s subshell.",
+      "right": "Calcium (20 electrons) is in Period 4, Group 2. Argon accounts for the first 18 electrons, and the remaining 2 outer electrons fill the 4s orbital: $[\\text{Ar}]\\,4\\text{s}^2$.",
+      "wrong": {
+        "A": "$[\\text{Ne}]\\,3\\text{s}^1$ has 11 electrons, which is sodium (Period 3, Group 1).",
+        "B": "$[\\text{Ar}]\\,4\\text{s}^1$ has 19 electrons, which is potassium (Period 4, Group 1).",
+        "C": "$[\\text{Ne}]\\,3\\text{s}^2$ has 12 electrons, which is magnesium (Period 3, Group 2), one period above calcium."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "B",
+      "idea": "A neutral Cr atom is $[\\text{Ar}]\\,3\\text{d}^5\\,4\\text{s}^1$. When transition metals form ions, 4s electrons are always removed before 3d electrons.",
+      "right": "Starting from Cr ($[\\text{Ar}]\\,3\\text{d}^5\\,4\\text{s}^1$), removing 3 electrons to form $\\text{Cr}^{3+}$ takes the $4\\text{s}^1$ electron first and then two 3d electrons, leaving $[\\text{Ar}]\\,3\\text{d}^3$.",
+      "wrong": {
+        "A": "$[\\text{Ar}]\\,3\\text{d}^2\\,4\\text{s}^1$ wrongly removes all 3 electrons from 3d instead of taking the 4s electron first.",
+        "C": "$[\\text{Ar}]\\,3\\text{d}^4$ removes only 2 electrons, giving $\\text{Cr}^{2+}$ instead of $\\text{Cr}^{3+}$.",
+        "D": "$[\\text{Ar}]\\,3\\text{d}^5$ removes only 1 electron, giving $\\text{Cr}^+$ instead of $\\text{Cr}^{3+}$."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "D",
+      "idea": "Count bonding pairs and lone pairs around boron: 3 bonding pairs and 0 lone pairs repel equally to form a trigonal planar shape.",
+      "right": "Boron has 3 outer electrons forming 3 single bonds with chlorine and 0 lone pairs. Three electron pairs spread out flat at $120^\\circ$ in a trigonal planar shape.",
+      "wrong": {
+        "A": "$90^\\circ$ belongs to octahedral or square planar shapes, not 3 electron pairs around boron.",
+        "B": "$107^\\circ$ is for a trigonal pyramidal molecule with 3 bonding pairs and 1 lone pair (like $\\text{NH}_3$).",
+        "C": "$109.5^\\circ$ is for a tetrahedral molecule with 4 bonding pairs and 0 lone pairs."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "D",
+      "idea": "An ammonium ion ($\\text{NH}_4^+$) has 4 bonding pairs and 0 lone pairs around nitrogen, forming a symmetrical tetrahedral shape.",
+      "right": "Nitrogen in $\\text{NH}_4^+$ has 4 bonding pairs and no lone pairs (its lone pair formed a dative bond to $\\text{H}^+$). Four equal bonding pairs repel to give a tetrahedral angle of $109.5^\\circ$.",
+      "wrong": {
+        "A": "$90^\\circ$ belongs to square planar or octahedral shapes, not 4 electron pairs.",
+        "B": "$104.5^\\circ$ is for a bent molecule with 2 bonding pairs and 2 lone pairs, such as $\\text{H}_2\\text{O}$.",
+        "C": "$107^\\circ$ is the angle in neutral $\\text{NH}_3$ (3 bonding pairs and 1 lone pair); $\\text{NH}_4^+$ has no lone pairs."
+      },
+      "checked": "machine"
+    },
+    "7(c)": {
+      "key": "B",
+      "idea": "Oxygen has 6 outer electrons: 2 bond to fluorine, leaving 2 bonding pairs and 2 lone pairs. Lone pairs repel more strongly and squeeze the angle.",
+      "right": "Like $\\text{H}_2\\text{O}$, $\\text{OF}_2$ has 2 bonding pairs and 2 lone pairs around oxygen. The two lone pairs push the bonding pairs closer together, reducing the tetrahedral angle from $109.5^\\circ$ to $104.5^\\circ$.",
+      "wrong": {
+        "A": "$90^\\circ$ does not match 4 electron pairs around the central oxygen atom.",
+        "C": "$109.5^\\circ$ assumes 4 equal bonding pairs and ignores the stronger repulsion from oxygen's 2 lone pairs.",
+        "D": "$180^\\circ$ would only occur if oxygen had 0 lone pairs and formed a linear molecule."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "An oxidising agent gains electrons and gets reduced, displacing a less reactive halogen from its halide solution.",
+      "right": "Chlorine ($\\text{Cl}_2$) gains electrons from $\\text{Br}^-$ to form $\\text{Cl}^-$, displacing $\\text{Br}_2$. Since $\\text{Br}_2$ only displaces $\\text{I}_2$ (and cannot displace $\\text{Cl}_2$), chlorine is the strongest oxidising agent.",
+      "wrong": {
+        "B": "Bromide ions ($\\text{Br}^-$) lose electrons and are oxidised to $\\text{Br}_2$, so $\\text{Br}^-$ acts as a reducing agent.",
+        "C": "Bromine ($\\text{Br}_2$) oxidises $\\text{I}^-$, but $\\text{Cl}_2$ is strong enough to oxidise $\\text{Br}^-$ back to $\\text{Br}_2$.",
+        "D": "Iodide ions ($\\text{I}^-$) lose electrons and are oxidised to $\\text{I}_2$, so $\\text{I}^-$ acts as a reducing agent."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Polar molecules rotate so their oppositely charged end faces a charged rod, causing attraction. Non-polar liquids have no permanent dipoles to attract.",
+      "right": "Polar molecules turn their $\\delta-$ ends towards the positively charged rod, pulling the stream towards the rod. Non-polar molecules have no permanent dipole, so the stream shows no deflection.",
+      "wrong": {
+        "A": "Non-polar liquids have no permanent dipole and are not deflected away from a charged rod.",
+        "B": "Polar molecules align their negative ends towards a positive rod, so they are attracted towards it, not pushed away.",
+        "D": "This swaps the two liquids: polar streams deflect towards the rod while non-polar streams are undeflected."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Second ionisation energy removes 1 electron from each gaseous $+1$ ion to form gaseous $+2$ ions.",
+      "right": "The equation must start with gaseous $\\text{Mg}^+(\\text{g})$ and lose one electron to form $\\text{Mg}^{2+}(\\text{g})$: $\\text{Mg}^+(\\text{g}) \\rightarrow \\text{Mg}^{2+}(\\text{g}) + \\text{e}^-$.",
+      "wrong": {
+        "A": "$\\text{Mg}(\\text{g}) \\rightarrow \\text{Mg}^{2+}(\\text{g}) + 2\\text{e}^-$ removes two electrons at once, showing the sum of the first and second ionisation energies.",
+        "C": "$\\text{Mg}^+(\\text{s}) \\rightarrow \\text{Mg}^{2+}(\\text{s}) + \\text{e}^-$ wrongly uses solid state symbols (s) instead of gaseous (g).",
+        "D": "$\\text{Mg}(\\text{g}) \\rightarrow \\text{Mg}^+(\\text{g}) + \\text{e}^-$ removes the first electron from a neutral atom, which is the first ionisation energy."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "A",
+      "idea": "With the same number of electrons (10), more protons pull the shells closer, making the ion smaller.",
+      "right": "$\\text{Na}^+$ (11 protons), $\\text{Mg}^{2+}$ (12 protons) and $\\text{Al}^{3+}$ (13 protons) all have 10 electrons. Increasing nuclear pull shrinks the radius, so decreasing radius runs $\\text{Na}^+ > \\text{Mg}^{2+} > \\text{Al}^{3+}$.",
+      "wrong": {
+        "B": "$\\text{Mg}^{2+}$ has 12 protons compared with 11 in $\\text{Na}^+$, so $\\text{Mg}^{2+}$ is smaller than $\\text{Na}^+$, not larger.",
+        "C": "$\\text{Al}^{3+}$ has the most protons (13) pulling on 10 electrons, so it is the smallest ion here, not the largest.",
+        "D": "This lists the ions in reverse order (increasing radius instead of decreasing radius)."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "A",
+      "idea": "With the same number of electrons (10), fewer protons give a weaker nuclear pull and a larger ionic radius.",
+      "right": "$\\text{F}^-$ (9 protons), $\\text{O}^{2-}$ (8 protons) and $\\text{N}^{3-}$ (7 protons) all have 10 electrons. Fewer protons pull the electrons less tightly, so radius increases $\\text{F}^- < \\text{O}^{2-} < \\text{N}^{3-}$.",
+      "wrong": {
+        "B": "$\\text{N}^{3-}$ has only 7 protons compared with 8 in $\\text{O}^{2-}$, so $\\text{N}^{3-}$ is larger than $\\text{O}^{2-}$, not smaller.",
+        "C": "$\\text{F}^-$ has the most protons (9) pulling on 10 electrons, so it is the smallest ion here, not the largest.",
+        "D": "This lists the ions in reverse order (decreasing radius instead of increasing radius)."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Check the products of each pair: Group 1, ammonium, nitrate and most chloride salts are soluble, whereas AgCl, $\\text{CaCO}_3$ and $\\text{PbI}_2$ are insoluble.",
+      "right": "$\\text{Ba}(\\text{OH})_2(\\text{aq}) + 2\\text{HCl}(\\text{aq}) \\rightarrow \\text{BaCl}_2(\\text{aq}) + 2\\text{H}_2\\text{O}(\\text{l})$ forms soluble barium chloride and water, so no precipitate forms.",
+      "wrong": {
+        "A": "$\\text{AgNO}_3(\\text{aq})$ and $\\text{CaCl}_2(\\text{aq})$ form a white precipitate of insoluble silver chloride, $\\text{AgCl}(\\text{s})$.",
+        "B": "$\\text{Ca}(\\text{OH})_2(\\text{aq})$ and $\\text{CO}_2(\\text{g})$ form a white precipitate of insoluble calcium carbonate, $\\text{CaCO}_3(\\text{s})$.",
+        "D": "$\\text{KI}(\\text{aq})$ and $\\text{Pb}(\\text{NO}_3)_2(\\text{aq})$ form a yellow precipitate of insoluble lead(II) iodide, $\\text{PbI}_2(\\text{s})$."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Metal carbonates react with acids to produce $\\text{CO}_2$ gas (effervescence), and hydrated $\\text{Fe}^{2+}$ ions give a pale green solution.",
+      "right": "Iron(II) carbonate reacts with ethanoic acid to form aqueous iron(II) ethanoate (a green solution of $\\text{Fe}^{2+}$ ions) and carbon dioxide gas (effervescence).",
+      "wrong": {
+        "A": "The solution turns green due to $\\text{Fe}^{2+}(\\text{aq})$ ions (not colourless), and $\\text{CO}_2$ gas bubbles are produced.",
+        "B": "Aqueous $\\text{Fe}^{2+}$ ions make the solution green, not colourless.",
+        "D": "A green solution does form, but effervescence is also seen because carbon dioxide gas is released."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "The simplest ionic equation for acid–alkali neutralisation cancels spectator ions, uses the lowest whole-number ratio, and shows water as a liquid.",
+      "right": "Acid ($\\text{H}^+$) reacts with hydroxide ions from an alkali ($\\text{OH}^-$) to form liquid water: $\\text{H}^+(\\text{aq}) + \\text{OH}^-(\\text{aq}) \\rightarrow \\text{H}_2\\text{O}(\\text{l})$.",
+      "wrong": {
+        "A": "$2\\text{H}^+(\\text{aq}) + 2\\text{OH}^-(\\text{aq}) \\rightarrow 2\\text{H}_2\\text{O}(\\text{l})$ is not the simplest ratio; all coefficients divide by 2.",
+        "B": "Water is the liquid solvent itself, so its state symbol must be (l), not (aq).",
+        "D": "An alkali is a soluble base that provides hydroxide ions ($\\text{OH}^-$) in water, not oxide ions ($\\text{O}^{2-}$)."
+      },
+      "checked": "machine"
+    }
+  }
+}

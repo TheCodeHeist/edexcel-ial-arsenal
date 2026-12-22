@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Empirical formula is the simplest whole-number ratio of atoms of each element in a compound.",
+      "right": "Butane has the molecular formula C₄H₁₀. Dividing both 4 and 10 by their greatest common factor (2) gives the simplest whole-number ratio C₂H₅.",
+      "wrong": {
+        "A": "C₄H₁₀ is the molecular formula of butane, not the simplest ratio. Both numbers divide by 2.",
+        "C": "CH₂.₅ divides both numbers by 4, leaving a decimal. An empirical formula must use whole numbers.",
+        "D": "CₙH₂ₙ₊₂ is the general formula for alkanes, not the empirical formula of butane."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "B",
+      "idea": "A more reactive metal pushes a less reactive metal out of its salt solution in a displacement reaction.",
+      "right": "Zinc is more reactive than copper, so solid zinc displaces Cu²⁺ ions from copper(II) sulfate solution to form copper metal and zinc sulfate.",
+      "wrong": {
+        "A": "Addition joins two molecules into one single product (typical of alkenes), which is not happening here.",
+        "C": "Neutralisation is a reaction between an acid and a base to form a salt and water, not a metal reacting with a salt.",
+        "D": "Substitution swaps an atom or group in a covalent molecule (such as alkanes with halogens), whereas metal-salt reactions are called displacement."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "D",
+      "idea": "In this reaction, zinc atoms are oxidised to Zn²⁺ ions and Cu²⁺ ions are reduced to copper atoms.",
+      "right": "Zinc metal loses 2 electrons to form Zn²⁺ ions in solution: Zn → Zn²⁺ + 2e⁻. (The other half-equation is Cu²⁺ + 2e⁻ → Cu.)",
+      "wrong": {
+        "A": "Copper(II) ions gain 2 electrons all the way to Cu metal, not 1 electron to Cu⁺.",
+        "B": "The solution contains Cu²⁺ ions, not Cu⁺ ions, so Cu²⁺ + 2e⁻ → Cu happens instead.",
+        "C": "Zinc loses its two 4s electrons to form Zn²⁺ ions in compounds, not Zn⁺."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Find the longest continuous carbon chain (even if it bends), then number from the end giving the lowest substituent numbers.",
+      "right": "The longest continuous chain runs from the top ethyl branch down through the middle to the right, giving 6 carbons (hexane). Numbering from the right puts two methyls on C2 and one on C4: 2,2,4-trimethylhexane.",
+      "wrong": {
+        "A": "2,2-dimethyl-4-ethylpentane only follows the straight horizontal 5-carbon row instead of bending up into the ethyl group for 6 carbons.",
+        "B": "2-ethyl-4,4-dimethylpentane also picks the shorter 5-carbon horizontal chain instead of the longest 6-carbon chain.",
+        "C": "3,5,5-trimethylhexane uses the right 6-carbon chain, but numbers from the wrong end. Numbering from the other end gives smaller locants (2,2,4)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "p-block elements have their outer electrons in p orbitals. Fill degenerate p orbitals singly before pairing.",
+      "right": "Carbon is in the p-block (1s² 2s² 2p²). Its two 2p electrons sit in separate 2p orbitals with parallel spins, giving two unpaired electrons.",
+      "wrong": {
+        "B": "Fluorine (1s² 2s² 2p⁵) is in the p-block, but five 2p electrons pair up into two full orbitals and leave only one unpaired electron.",
+        "C": "Lithium (1s² 2s¹) is an s-block element and has only one unpaired electron.",
+        "D": "Titanium has outer electrons in 3d orbitals, so it is a d-block transition element, not a p-block element."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Parts per million (ppm) by mass = (mass of solute ÷ mass of solution) × 10⁶, so 1 mg per kg equals 1 ppm.",
+      "right": "2.7 mg = 2.7 × 10⁻³ g, and 1 kg = 1000 g. So ppm = (2.7 × 10⁻³ ÷ 1000) × 10⁶ = 2.7 ppm.",
+      "wrong": {
+        "A": "2.7 × 10⁻⁶ is the mass fraction in kg per kg (2.7 mg ÷ 10⁶ mg), before multiplying by 10⁶ to get ppm.",
+        "B": "2.7 × 10⁻³ is the mass of sulfate ions in grams, not parts per million.",
+        "D": "2.7 × 10³ multiplies by 10³ (like converting kg to g) instead of using the 10⁶ ratio between mg and kg."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Find moles of Na₂SO₄, multiply by 3 ions per formula unit (two Na⁺ + one SO₄²⁻), then multiply by Avogadro's constant.",
+      "right": "Moles of Na₂SO₄ = 284 ÷ 142 = 2.0 mol. Each Na₂SO₄ has 3 ions (2 Na⁺ and 1 SO₄²⁻), so moles of ions = 2.0 × 3 = 6.0 mol. Total ions = 6.0 × 6.0 × 10²³ = 3.6 × 10²⁴.",
+      "wrong": {
+        "A": "1.2 × 10²⁴ is the number of Na₂SO₄ formula units (2.0 × 6.0 × 10²³), forgetting to multiply by 3 ions per formula unit.",
+        "B": "2.4 × 10²⁴ multiplies by 2 ions per Na₂SO₄ instead of 3 (two Na⁺ ions and one SO₄²⁻ ion).",
+        "D": "8.4 × 10²⁴ multiplies by 7 atoms per Na₂SO₄ (2 Na + 1 S + 4 O) instead of 3 ions."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Use CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l). At room temperature, water is a liquid and contributes negligible gas volume.",
+      "right": "100 cm³ CH₄ reacts with 200 cm³ O₂ to form 100 cm³ CO₂ and liquid H₂O. Leftover O₂ = 400 − 200 = 200 cm³. Total gas = 100 + 200 = 300 cm³.",
+      "wrong": {
+        "A": "100 cm³ is only the volume of CO₂ produced, forgetting the 200 cm³ of unreacted oxygen left over.",
+        "B": "200 cm³ is only the excess oxygen left (or oxygen used), forgetting the 100 cm³ of CO₂ formed.",
+        "D": "500 cm³ includes 200 cm³ of H₂O as a gas, but water condenses to a liquid at room temperature and pressure."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "All four ions are isoelectronic (18 electrons). With the same electron shells, fewer protons pull the electrons less tightly, giving a larger radius.",
+      "right": "S²⁻, Cl⁻, K⁺ and Ca²⁺ all have 18 electrons (2,8,8). S²⁻ has the fewest protons (16), so its nucleus pulls the outer electrons least strongly, giving the largest ionic radius.",
+      "wrong": {
+        "A": "Ca²⁺ has 20 protons pulling the same 18 electrons, so it has the strongest nuclear pull and the smallest radius.",
+        "B": "Cl⁻ has 17 protons pulling 18 electrons, one more proton than S²⁻, so Cl⁻ is pulled slightly tighter than S²⁻.",
+        "C": "K⁺ has 19 protons pulling 18 electrons, giving a much stronger nuclear attraction and smaller radius than S²⁻."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Cold acidified potassium manganate(VII) oxidises an alkene into a diol by adding two —OH groups across the C=C bond.",
+      "right": "The structure shown is propane-1,2-diol. Acidified KMnO₄(aq) at room temperature oxidises propene by adding two —OH groups across the double bond.",
+      "wrong": {
+        "A": "Oxygen and water do not add two —OH groups across an alkene double bond (propene combusts in oxygen when ignited).",
+        "B": "Hydrogen peroxide solution does not convert propene into propane-1,2-diol (it forms propene oxide instead).",
+        "C": "Aqueous sodium hydroxide does not react directly with alkenes like propene."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Count all straight-chain structural isomers of C₃H₅Cl (propene with one Cl), and remember E/Z geometric isomers where each C=C carbon has two different groups.",
+      "right": "There are three structural isomers: 1-chloropropene (which has both E and Z geometric isomers, making 2), 2-chloropropene (1) and 3-chloropropene (1). Total = 2 + 1 + 1 = 4.",
+      "wrong": {
+        "A": "3 counts only the three structural isomers (1-, 2- and 3-chloropropene) and misses that 1-chloropropene has E and Z isomers.",
+        "C": "5 assumes one of 2-chloropropene or 3-chloropropene also has E/Z isomers, but both have two H atoms on one C=C carbon.",
+        "D": "6 assumes all three structural isomers exist as E/Z pairs (3 × 2 = 6), but only 1-chloropropene shows E/Z isomerism."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "In free-radical substitution of ethane, two ethyl radicals can combine in termination to form butane (C₄H₁₀).",
+      "right": "C₄H₁₀ (butane) forms when two C₂H₅• free radicals collide and join in a termination step. Forming a longer alkane chain cannot happen in an ionic mechanism and is strong evidence for free radicals.",
+      "wrong": {
+        "A": "HCl is formed in propagation steps as hydrogen is replaced by chlorine, which does not on its own prove a radical coupling step.",
+        "C": "C₂H₅Cl is the main substitution product formed in propagation, rather than a distinctive radical-coupling product.",
+        "D": "C₂H₄Cl₂ forms by further substitution of chloroethane in propagation steps, not by two radicals joining chains."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "In HCl, the shared electron cloud wraps continuously around both atoms, with a much larger region around Cl than around H.",
+      "right": "D shows a continuous shared electron cloud bridging H and Cl, with much greater size and electron density around the larger, more electronegative Cl atom.",
+      "wrong": {
+        "A": "A shows separate, disconnected spheres with no shared electron density between H and Cl, representing ions rather than a covalent bond.",
+        "B": "B shows a symmetric oval cloud shared equally between H and Cl, ignoring that Cl is much larger and more electronegative than H.",
+        "C": "C shows two equal-sized spheres overlapping, ignoring that chlorine is much larger than hydrogen."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Covalent character is greatest when the smallest cation (highest polarising power) pairs with the largest anion (highest polarisability).",
+      "right": "Li⁺ is the smallest Group 1 cation here, so it pulls most strongly on outer electrons. I⁻ is the largest halide ion here, so its electron cloud distorts most easily. Thus Li⁺ and I⁻ give the most covalent character.",
+      "wrong": {
+        "B": "Na⁺ is larger (weaker pull) than Li⁺, and Br⁻ is smaller (less easily distorted) than I⁻.",
+        "C": "K⁺ is larger than Li⁺ and Cl⁻ is smaller than I⁻, giving much less polarisation than LiI.",
+        "D": "Rb⁺ is the largest cation (weakest pull) and F⁻ is the smallest anion (least polarisable), giving the most ionic compound here."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Count the electrons in the box diagram (18 electrons: 1s² 2s² 2p⁶ 3s² 3p⁶) and find which ion does not have 18 electrons.",
+      "right": "The diagram shows 18 electrons (argon configuration). Ti has 22 electrons (1s² 2s² 2p⁶ 3s² 3p⁶ 3d² 4s²), so Ti²⁺ removes the two 4s electrons and still has 20 electrons (ending in 3d²), not 18.",
+      "wrong": {
+        "A": "K has 19 electrons, so K⁺ has 19 − 1 = 18 electrons, matching 1s² 2s² 2p⁶ 3s² 3p⁶.",
+        "B": "Ca has 20 electrons, so Ca²⁺ has 20 − 2 = 18 electrons, matching the diagram.",
+        "D": "Sc has 21 electrons, so Sc³⁺ has 21 − 3 = 18 electrons, matching the diagram."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "D",
+      "idea": "Nitrogen has 7 electrons. Forming N³⁻ adds 3 extra electrons to make 10 electrons.",
+      "right": "A neutral N atom (atomic number 7) is 1s² 2s² 2p³. Adding 3 electrons for the 3− charge fills the 2p subshell, giving 1s² 2s² 2p⁶.",
+      "wrong": {
+        "A": "1s² 2s² has only 4 electrons, which comes from losing 3 electrons (N³⁺) instead of gaining 3 electrons.",
+        "B": "1s² 2s² 2p³ has 7 electrons, which is the neutral nitrogen atom before gaining 3 electrons.",
+        "C": "1s² 2s² 2p⁴ has 8 electrons, which only adds 1 electron (N⁻) instead of 3."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "A huge jump in successive ionisation energies marks entering an inner shell. Count the electrons removed before the jump to find the group.",
+      "right": "The huge jump is between the 3rd (2745) and 4th (11 578) ionisation energies. Three outer electrons are removed before reaching an inner shell, so the element is in Group 3: aluminium.",
+      "wrong": {
+        "A": "Sodium is in Group 1, so its huge shell jump happens between the 1st and 2nd ionisation energies, not after the 3rd.",
+        "B": "Magnesium is in Group 2, so its huge shell jump happens between the 2nd and 3rd ionisation energies.",
+        "D": "Silicon is in Group 4, so its huge shell jump happens between the 4th and 5th ionisation energies."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "B",
+      "idea": "Atom economy = (molar mass of desired product ÷ total molar mass of all products or reactants) × 100%, including balancing numbers.",
+      "right": "Desired Na₂SO₄ = 142.1. Total product mass = 142.1 + 2(36.5) = 215.1 (same as reactants 98.1 + 2 × 58.5). Atom economy = (142.1 ÷ 215.1) × 100 = 66.1%, or 66%.",
+      "wrong": {
+        "A": "64% comes from an arithmetic error when adding the molar masses or dividing.",
+        "C": "80% forgets the 2 in front of HCl (142.1 ÷ (142.1 + 36.5) × 100 = 80%).",
+        "D": "91% forgets the 2 in front of NaCl (142.1 ÷ (98.1 + 58.5) × 100 = 91%)."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "A",
+      "idea": "Hexane is a volatile, highly flammable alkane liquid, so it carries the flame (flammable) hazard symbol.",
+      "right": "A is the flame symbol meaning flammable. Hexane vapour ignites easily in air, so bottles of hexane must display the flammable symbol.",
+      "wrong": {
+        "B": "B is the flame-over-circle symbol for oxidising agents. Hexane is a fuel, not an oxidiser.",
+        "C": "C is the corrosion symbol for corrosive substances like strong acids or alkalis. Hexane is not corrosive.",
+        "D": "D is the skull-and-crossbones symbol for acute toxicity. Hexane's primary hazard symbol in this set is flammable."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "A",
+      "idea": "A free radical is a species with an unpaired electron.",
+      "right": "OH has 1 (from H) + 6 (from O) = 7 outer electrons, which is an odd number so one electron must be unpaired. That makes OH a free radical.",
+      "wrong": {
+        "B": "OH⁻ has gained an extra electron (1 + 6 + 1 = 8 outer electrons), so all electrons are paired.",
+        "C": "OH₂ (water) has 2 + 6 = 8 outer electrons, all paired in two covalent bonds and two lone pairs.",
+        "D": "OH₃⁺ has 3 + 6 − 1 = 8 outer electrons, all paired in three covalent bonds and one lone pair."
+      },
+      "checked": "machine"
+    }
+  }
+}

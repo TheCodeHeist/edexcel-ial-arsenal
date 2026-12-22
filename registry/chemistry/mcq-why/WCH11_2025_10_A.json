@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2025_10_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "An element's block in the Periodic Table is set by the subshell of its highest-energy (outermost) electrons.",
+      "right": "Iron (Z = 26) has outer electrons in the 3d subshell ([Ar] 3d⁶ 4s²) and sits in the middle transition block, so it is a d-block element.",
+      "wrong": {
+        "A": "Argon has its outer electrons in the 3p subshell (Group 0), so it is in the p-block.",
+        "B": "Chlorine has its outer electrons in the 3p subshell (Group 7), so it is in the p-block.",
+        "D": "Sodium has its outer electron in the 3s subshell (Group 1), so it is in the s-block."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "For ions with the same 1+ and 1− charges, smaller ionic radii allow ions to pack closer together, giving stronger ionic bonds.",
+      "right": "All four compounds have 1+ and 1− ions. Na⁺ (0.102 nm) is smaller than K⁺, and F⁻ (0.133 nm) is smaller than Cl⁻, so sodium fluoride has the shortest distance between ions and the strongest ionic bonding.",
+      "wrong": {
+        "B": "Sodium chloride has the small Na⁺ ion, but Cl⁻ (0.180 nm) is much larger than F⁻ (0.133 nm), weakening the attraction.",
+        "C": "Potassium fluoride has the small F⁻ ion, but K⁺ (0.138 nm) is larger than Na⁺ (0.102 nm), weakening the attraction.",
+        "D": "Potassium chloride pairs the largest cation (K⁺) and largest anion (Cl⁻) here, giving the weakest ionic bonding."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Isoelectronic ions have the exact same total number of electrons.",
+      "right": "Ca (20) loses 2 electrons to form Ca²⁺ with 18 electrons. S (16) gains 2 electrons to form S²⁻ with 18 electrons. Both have 18 electrons, so they are isoelectronic.",
+      "wrong": {
+        "B": "K⁺ has 18 electrons (19 − 1), whereas Br⁻ has 36 electrons (35 + 1), so they are not isoelectronic.",
+        "C": "Li⁺ has 2 electrons (3 − 1), whereas F⁻ has 10 electrons (9 + 1), so they are not isoelectronic.",
+        "D": "Mg²⁺ has 10 electrons (12 − 2), whereas Cl⁻ has 18 electrons (17 + 1), so they are not isoelectronic."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "ppm by mass = (mass of solute ÷ mass of solution) × 10⁶, using the same mass unit (2 kg = 2000 g).",
+      "right": "2 kg = 2000 g. Rearranging ppm gives mass of nitrate = (40 ÷ 10⁶) × 2000 g = 0.080 g = 8 × 10⁻² g.",
+      "wrong": {
+        "B": "5 × 10⁻⁵ divides 2000 by 40 (giving 50) instead of multiplying 40 by 2000: (2000 ÷ 40) ÷ 10⁶ = 5 × 10⁻⁵.",
+        "C": "8 × 10⁻⁵ forgets to convert 2 kg into 2000 g: (40 ÷ 10⁶) × 2 = 8 × 10⁻⁵.",
+        "D": "5 × 10⁻⁸ makes two errors: it leaves 2 kg unconverted and divides 2 by 40 instead of multiplying."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Atom economy = (molar mass of desired product ÷ total molar mass of all products) × 100%, including balancing numbers.",
+      "right": "Desired 2Fe = 2 × 55.8 = 111.6. Total product mass = 111.6 + 3 × (12.0 + 32.0) = 243.6. Atom economy = (111.6 ÷ 243.6) × 100 = 45.8%.",
+      "wrong": {
+        "A": "29.7% omits the 2 in front of Fe: 55.8 ÷ (55.8 + 132.0) × 100 = 29.7%.",
+        "C": "55.9% omits both the 2 in front of Fe and the 3 in front of CO₂: 55.8 ÷ (55.8 + 44.0) × 100 = 55.9%.",
+        "D": "71.7% omits the 3 in front of CO₂: 111.6 ÷ (111.6 + 44.0) × 100 = 71.7%."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Convert both masses to moles, then divide by the smaller mole value to find x in CaSO₄·xH₂O.",
+      "right": "Moles of CaSO₄ = 3.405 ÷ 136.2 = 0.0250 mol. Moles of H₂O = 0.900 ÷ 18.0 = 0.0500 mol. Ratio H₂O : CaSO₄ = 0.0500 ÷ 0.0250 = 2, so x = 2.",
+      "wrong": {
+        "A": "0.5 reverses the mole ratio, dividing moles of CaSO₄ by moles of H₂O (0.0250 ÷ 0.0500 = 0.5).",
+        "C": "3 multiplies the raw masses directly (3.405 × 0.900 = 3.06) instead of converting masses to moles.",
+        "D": "4 divides the raw masses directly (3.405 ÷ 0.900 = 3.78) instead of converting masses to moles."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Count orbitals per subshell (s has 1, p has 3, d has 5) across shells 1, 2 and 3.",
+      "right": "Shell 1 has 1s (1 orbital). Shell 2 has 2s + 2p (1 + 3 = 4 orbitals). Shell 3 has 3s + 3p + 3d (1 + 3 + 5 = 9 orbitals). Total = 1 + 4 + 9 = 14 orbitals.",
+      "wrong": {
+        "A": "3 counts only the number of quantum shells, not the orbitals inside them.",
+        "B": "6 counts the number of subshells (1s, 2s, 2p, 3s, 3p, 3d), forgetting that p subshells hold 3 orbitals and d holds 5.",
+        "C": "9 counts only the orbitals in the third shell (3s, 3p, 3d) and leaves out shells 1 and 2."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Carbon forms 4 covalent bonds in diamond (no free electrons), but only 3 bonds per atom in graphite, graphene and C₆₀.",
+      "right": "In diamond, every carbon atom forms four strong covalent bonds in a tetrahedral lattice, using all four outer electrons. There are no delocalised electrons.",
+      "wrong": {
+        "A": "In graphite, each carbon bonds to three others, leaving one delocalised electron per atom free to move along the layers.",
+        "B": "Graphene is a single graphite layer where each carbon bonds to three others, leaving one delocalised electron per atom.",
+        "C": "In C₆₀ fullerene, each carbon bonds to three others, leaving one electron per atom delocalised over the cage."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "A molecule is polar when polar bonds are arranged asymmetrically (often due to lone pairs) so their dipoles do not cancel.",
+      "right": "In OF₂, oxygen has 2 bonding pairs and 2 lone pairs, making the molecule bent (V-shaped). Because it is asymmetric, the two polar O—F dipoles do not cancel, so OF₂ is polar.",
+      "wrong": {
+        "A": "BF₃ is trigonal planar and symmetrical, so its three equal B—F dipoles cancel out.",
+        "B": "CF₄ is tetrahedral and symmetrical, so all four equal C—F dipoles cancel out.",
+        "D": "PF₅ is trigonal bipyramidal and symmetrical, so all five P—F dipoles cancel out."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Burning an alkane in air oxidises carbon to CO₂ (or CO/C if incomplete) and hydrogen to H₂O, not H₂ gas.",
+      "right": "Complete combustion forms CO₂ and H₂O, and incomplete combustion forms CO (or soot) and H₂O. Hydrogen in the fuel combines with oxygen to make H₂O, not H₂ gas.",
+      "wrong": {
+        "B": "H₂O is always formed when hydrogen in an alkane burns in oxygen.",
+        "C": "CO is formed during incomplete combustion when the oxygen supply is limited.",
+        "D": "CO₂ is formed during complete combustion of alkanes."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Covalent character is greatest when a small cation (strong polarising power) pairs with a large anion (easily polarised).",
+      "right": "Mg²⁺ is much smaller than Ba²⁺, so it pulls more strongly on an anion's electrons. I⁻ is much larger than F⁻, so its outer electrons distort most easily. Thus MgI₂ has the greatest covalent character.",
+      "wrong": {
+        "A": "Mg²⁺ pulls strongly, but F⁻ is very small and holds its electrons tightly, so MgF₂ is much more ionic.",
+        "C": "Ba²⁺ is large (weak polarising power) and F⁻ is very small (hard to distort), giving BaF₂ the least covalent character here.",
+        "D": "I⁻ distorts easily, but Ba²⁺ is much larger than Mg²⁺ and has weaker polarising power."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Check that both carbon and hydrogen atoms match on each side of the reforming equation.",
+      "right": "In D, heptane (C₇H₁₆) forms methylbenzene (C₇H₈) plus 3H₂ (6 H). That gives only 8 + 6 = 14 H atoms on the right instead of 16, so D is unbalanced (it needs 4H₂).",
+      "wrong": {
+        "A": "Heptane (C₇H₁₆) isomerises to 2,3-dimethylpentane (C₇H₁₆), so both C and H atoms balance.",
+        "B": "Heptane (C₇H₁₆) forms methylcyclohexane (C₇H₁₄) plus H₂ (2 H), giving 16 H on both sides, so it balances.",
+        "C": "Methylcyclohexane (C₇H₁₄) forms methylbenzene (C₇H₈) plus 3H₂ (6 H), giving 14 H on both sides, so it balances."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Expand condensed groups like C₂H₅ to find the longest continuous carbon chain, then number from the end giving the lowest substituent numbers.",
+      "right": "Expanding C₂H₅ at C4 gives a 6-carbon longest chain (hexane) with methyl branches. Numbering from the left puts methyls at C2 and C4 (smaller than 3 and 5), giving 2,4-dimethylhexane.",
+      "wrong": {
+        "A": "2-methyl-4-ethylpentane stops at the horizontal 5-carbon chain instead of extending into the C₂H₅ group for 6 carbons (and does not list branches alphabetically).",
+        "B": "2-ethyl-4-methylpentane also stops at the shorter 5-carbon horizontal chain instead of extending into the C₂H₅ group for 6 carbons.",
+        "D": "3,5-dimethylhexane uses the right 6-carbon chain, but numbers from the right end instead of the left (2,4 is lower than 3,5)."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "Percentage by mass of N = (total mass of N atoms ÷ molar mass of NH₄NO₃) × 100%.",
+      "right": "Molar mass of NH₄NO₃ = 2(14.0) + 4(1.0) + 3(16.0) = 80.0. Total mass of the two N atoms = 28.0. Percentage of N = (28.0 ÷ 80.0) × 100 = 35.0%.",
+      "wrong": {
+        "A": "14.0% is just the relative atomic mass of one nitrogen atom written as a percentage.",
+        "B": "17.5% counts only 1 nitrogen atom instead of both nitrogen atoms in NH₄NO₃: (14.0 ÷ 80.0) × 100 = 17.5%.",
+        "C": "28.0% is just the mass of two nitrogen atoms written as a percentage, without dividing by 80.0."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "Chemical reactions involve gaining, losing or sharing outer-shell electrons, which depend on electronic configuration.",
+      "right": "An element's electronic configuration (especially its outer-shell electrons) controls how easily it loses, gains or shares electrons in reactions, determining its chemical properties.",
+      "wrong": {
+        "B": "Neutrons affect mass and isotopes, but isotopes of the same element have identical electronic configurations and chemical properties.",
+        "C": "Protons plus neutrons give the mass number, which does not determine chemical reactivity.",
+        "D": "Relative atomic mass depends on isotopic masses and abundances, not on how an atom bonds or reacts."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Subtract chromium mass from oxide mass to find oxygen mass, convert both to moles, and simplify to the smallest whole-number ratio.",
+      "right": "Mass of O = 3.8 − 2.6 = 1.2 g. Moles of Cr = 2.6 ÷ 52.0 = 0.050 mol; moles of O = 1.2 ÷ 16.0 = 0.075 mol. Dividing by 0.050 gives 1 : 1.5, or 2 : 3, so Cr₂O₃.",
+      "wrong": {
+        "A": "CrO comes from rounding both 0.050 and 0.075 up to 0.10 before finding the ratio (1 : 1).",
+        "B": "CrO₂ comes from rounding 0.075 mol of O up to 0.10 while keeping 0.050 mol of Cr (1 : 2).",
+        "D": "Cr₃O₄ uses a 3 : 4 ratio instead of the true 0.050 : 0.075 = 2 : 3 mole ratio."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "B",
+      "idea": "Write the subshell configuration and place one electron in each degenerate p orbital before pairing.",
+      "right": "Carbon (Z = 6) has ground-state configuration 1s² 2s² 2p². Its two 2p electrons occupy two separate 2p orbitals, giving two unpaired electrons.",
+      "wrong": {
+        "A": "Beryllium (1s² 2s²) has full 1s and 2s orbitals, so it has 0 unpaired electrons.",
+        "C": "Chlorine ends in 3p⁵: two 3p orbitals are paired and only one 3p orbital has 1 unpaired electron.",
+        "D": "Calcium ends in 4s², so all of its orbitals are completely paired (0 unpaired electrons)."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "A",
+      "idea": "Empirical formula differs from molecular formula only when all subscripts in the molecular formula share a common factor greater than 1.",
+      "right": "A is cyclopentane, which has molecular formula C₅H₁₀. Both 5 and 10 divide by 5, giving a different empirical formula of CH₂.",
+      "wrong": {
+        "B": "B is cyclopentene (C₅H₈). Because 5 and 8 share no common factor above 1, its empirical formula is also C₅H₈.",
+        "C": "C is pentane (C₅H₁₂). Since 5 and 12 share no common factor above 1, its empirical formula is also C₅H₁₂.",
+        "D": "D is 2-methylbutane (C₅H₁₂). Since 5 and 12 cannot be simplified, its empirical formula is also C₅H₁₂."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "D",
+      "idea": "Chlorine is a toxic gas, so the best way to lower the risk of breathing it in is containment inside a fume cupboard.",
+      "right": "Because chlorine is a toxic gas, carrying out the reaction in a fume cupboard extracts the gas safely and stops anyone inhaling it.",
+      "wrong": {
+        "A": "Working in groups does not contain chlorine gas and exposes more people to the hazard.",
+        "B": "Wearing gloves protects skin from liquids, not lungs from inhaling toxic chlorine gas.",
+        "C": "Wearing goggles protects eyes from splashes, not the respiratory system from toxic gas."
+      },
+      "checked": "machine"
+    },
+    "20": {
+      "key": "B",
+      "idea": "A metal lattice consists of positive metal ions (cations) surrounded by a sea of delocalised outer electrons.",
+      "right": "Metallic bonding is the strong electrostatic attraction between positive metal ions (cations) and the sea of delocalised outer-shell electrons.",
+      "wrong": {
+        "A": "Electrostatic attraction between cations and anions is ionic bonding, not metallic bonding.",
+        "C": "Attraction between nuclei and shared pairs of electrons describes covalent bonding.",
+        "D": "Attraction between nuclei and a shared electron pair donated by one atom describes dative covalent bonding."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2019_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "An element's block depends on which subshell holds its highest-energy outer electrons: s, p or d.",
+      "right": "Iron (atomic number 26) has configuration [Ar] 3d⁶ 4s². Its incomplete 3d subshell puts it in the d-block.",
+      "wrong": {
+        "A": "Argon is in Group 0 with outer electrons in the 3p subshell, so it is in the p-block.",
+        "B": "Chlorine is in Group 7 with outer electrons in the 3p subshell, so it is in the p-block.",
+        "D": "Sodium is in Group 1 with its outer electron in the 3s subshell, so it is in the s-block."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Successive ionisation energies remove one mole of electrons at a time from one mole of gaseous ions.",
+      "right": "The third ionisation energy removes the third electron from gaseous Al²⁺ ions, one electron at a time: Al²⁺(g) → Al³⁺(g) + e⁻.",
+      "wrong": {
+        "A": "Al(g) → Al³⁺(g) + 3e⁻ removes three electrons at once, which is the sum of the first three ionisation energies, not the third alone.",
+        "B": "This removes three electrons at once and uses solid (s) state symbols instead of gas (g).",
+        "D": "This removes one electron from Al²⁺, but uses solid (s) state symbols instead of gas (g). Ionisation energies always refer to gaseous ions."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Successive ionisation energies within the same shell rise steadily. A huge jump only happens when breaking into an inner shell.",
+      "right": "Carbon is in Group 4, so its 1st to 4th electrons all come from the same 2nd shell. Removing the 4th electron takes slightly more energy than the 3rd (4621), giving about 6200 kJ mol⁻¹ without a huge shell jump.",
+      "wrong": {
+        "A": "3500 is smaller than the 3rd value (4621). Removing each extra electron from a more positive ion always takes more energy, never less.",
+        "C": "11 000 is more than double 4621, which is too steep a rise while still removing electrons from the same outer shell.",
+        "D": "38 000 is a huge jump from 4621. That only happens for carbon's 5th ionisation energy when removing an inner 1s electron."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "First ionisation energy dips from Group 2 (Mg) to Group 3 (Al) because Al's outer electron enters the higher-energy 3p subshell.",
+      "right": "On the chart, Na (11) is around 500 and Mg (12) is around 740. Aluminium (13) has an outer 3p electron that is slightly higher in energy and more shielded than Mg's 3s² electrons, so it dips below Mg to about 600 kJ mol⁻¹.",
+      "wrong": {
+        "A": "300 is well below sodium (500). Aluminium has more protons than sodium, so its outer electron is still harder to remove than sodium's.",
+        "C": "900 is above magnesium (740). The value drops from Mg to Al because Al's outer electron enters a higher-energy 3p orbital.",
+        "D": "1200 is much higher than magnesium (740), missing the dip caused by starting the 3p subshell."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Down Group 1, atoms gain extra inner shells. Greater shielding and a larger radius weaken the attraction to the outer electron.",
+      "right": "Each step down Group 1 adds a full inner shell of electrons. Increased shielding from these inner shells outweighs the extra nuclear charge, so less energy is needed to remove the outer electron.",
+      "wrong": {
+        "A": "The attraction between the nucleus and outer electron gets weaker down Group 1, not stronger.",
+        "B": "Neutrons have no electric charge, so adding neutrons does not change the pull on the outer electron.",
+        "C": "More protons alone would pull the outer electron more tightly and raise ionisation energy, not lower it."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Add the relative atomic masses of all atoms in the formula, remembering to multiply brackets and the 6 water molecules properly.",
+      "right": "(NH₄)₂ = 2 × (14.0 + 4.0) = 36.0, Fe = 55.8, and 2 × SO₄ = 2 × (32.1 + 64.0) = 192.2, giving 284.0. Add 6H₂O = 6 × 18.0 = 108.0 to get 392.",
+      "wrong": {
+        "A": "284 is the mass of anhydrous (NH₄)₂Fe(SO₄)₂ only. You left out the 6H₂O molecules.",
+        "B": "302 adds only one H₂O (18.0) to 284 instead of six H₂O molecules (108.0).",
+        "C": "312 adds 6H₂ (12.0) and just one O (16.0) to 284. The 6 multiplies the whole H₂O unit, so there are 6 oxygen atoms too."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Find moles of water (mass ÷ Mr), multiply by Avogadro's constant for molecules, then multiply by 3 atoms per H₂O molecule.",
+      "right": "Moles of H₂O = 36.0 ÷ 18.0 = 2.00 mol. Molecules = 2.00 × 6.02 × 10²³ = 1.204 × 10²⁴. Each H₂O molecule contains 3 atoms, so total atoms = 3 × 1.204 × 10²⁴ = 3.612 × 10²⁴.",
+      "wrong": {
+        "A": "3.010 × 10²³ uses 0.5 mol (dividing 18.0 by 36.0 by mistake) and forgets to multiply by 3 atoms per molecule.",
+        "B": "1.204 × 10²⁴ is the number of H₂O molecules in 2.00 mol. Multiply by 3 because each water molecule has 2 H atoms and 1 O atom.",
+        "C": "2.408 × 10²⁴ multiplies the number of molecules by 2 instead of 3. Water has 3 atoms per molecule, not 2."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "When all ions have 1+ and 1− charges, smaller ions pack closer together and form stronger ionic bonds.",
+      "right": "All four ions have single charges (+1 or −1). Na⁺ (0.102 nm) is smaller than K⁺, and F⁻ (0.133 nm) is smaller than Cl⁻, so sodium fluoride has the shortest distance between ions and the strongest ionic bonding.",
+      "wrong": {
+        "B": "Cl⁻ (0.180 nm) is much larger than F⁻ (0.133 nm), so the ions in sodium chloride sit further apart and attract more weakly.",
+        "C": "K⁺ (0.138 nm) is larger than Na⁺ (0.102 nm), so the ions in potassium fluoride are further apart and attract more weakly.",
+        "D": "K⁺ and Cl⁻ are the two largest ions in the table, giving potassium chloride the weakest ionic bonding here."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Isoelectronic ions have the exact same total number of electrons.",
+      "right": "Calcium (20) loses 2 electrons to form Ca²⁺ with 18 electrons. Sulfur (16) gains 2 electrons to form S²⁻ with 18 electrons. So Ca²⁺ and S²⁻ are isoelectronic.",
+      "wrong": {
+        "B": "K⁺ has 19 − 1 = 18 electrons, whereas Br⁻ has 35 + 1 = 36 electrons.",
+        "C": "Li⁺ has 3 − 1 = 2 electrons, whereas F⁻ has 9 + 1 = 10 electrons.",
+        "D": "Mg²⁺ has 12 − 2 = 10 electrons, whereas Cl⁻ has 17 + 1 = 18 electrons."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "NH₄⁺ forms when an NH₃ molecule donates its lone pair to an H⁺ ion, creating a dative covalent bond alongside three covalent bonds.",
+      "right": "Inside NH₄⁺, nitrogen shares electrons with three H atoms in normal covalent bonds and donates a lone pair to H⁺ in a dative covalent bond. There is no ionic bonding inside the ion itself.",
+      "wrong": {
+        "A": "This misses the dative covalent bond formed when the nitrogen atom donates both shared electrons to H⁺.",
+        "C": "This misses the dative covalent bond and wrongly adds ionic bonding. Ionic bonding acts between separate ions, not inside NH₄⁺.",
+        "D": "Ionic bonding only acts between separate positive and negative ions, such as NH₄⁺ and Cl⁻, not inside the NH₄⁺ ion."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "A covalent bond has continuous outer electron-density contours around both nuclei. In polar HCl, the cloud bulges larger around the Cl atom.",
+      "right": "Diagram C shows shared outer contours enclosing both nuclei (covalent bonding) with higher density and a larger lobe around the more electronegative chlorine atom than hydrogen.",
+      "wrong": {
+        "A": "The contours are completely separate circles with zero overlap, which represents two separate ions, not a covalent molecule.",
+        "B": "The two ions still have separate contours, with the larger anion distorted towards the cation. That shows a polarised ionic pair, not covalent HCl.",
+        "D": "The shared contours are completely symmetrical around both nuclei, which represents a non-polar molecule with two identical atoms like H₂ or Cl₂."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Check electronegativity difference for bond polarity, then check molecular symmetry to see whether the bond dipoles cancel.",
+      "right": "Chlorine is more electronegative than aluminium, so each Al—Cl bond is polar. Because AlCl₃ is trigonal planar and symmetrical, the three equal bond dipoles point at 120° and cancel out, making the molecule non-polar.",
+      "wrong": {
+        "A": "Aluminium and chlorine have different electronegativities, so the Al—Cl bond cannot be non-polar.",
+        "B": "This gets both answers backwards. The Al—Cl bond is polar, and the symmetrical trigonal planar shape makes the dipoles cancel so the molecule is non-polar.",
+        "D": "The Al—Cl bond is polar, but trigonal planar AlCl₃ is symmetrical. Equal dipoles pulling at 120° cancel each other out, so the molecule is non-polar."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Atom economy = (mass of desired product ÷ total mass of all products, including balancing numbers) × 100%.",
+      "right": "Desired iron = 2 × 55.8 = 111.6. Total products = 111.6 + 3 × (12.0 + 32.0) = 111.6 + 132.0 = 243.6. Atom economy = (111.6 ÷ 243.6) × 100% = 45.8%.",
+      "wrong": {
+        "A": "29.7% uses 1 Fe (55.8) instead of 2Fe (111.6): 55.8 ÷ (55.8 + 132.0) × 100%. Always include the balancing number 2.",
+        "C": "55.9% leaves out both balancing numbers, using 1 Fe and 1 CO₂: 55.8 ÷ (55.8 + 44.0) × 100%.",
+        "D": "71.7% forgets to multiply CO₂ by 3 in the total mass: 111.6 ÷ (111.6 + 44.0) × 100%."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Parts per million (ppm) by mass = (mass of solute ÷ mass of solution) × 10⁶, using grams for both masses.",
+      "right": "Convert 2 kg to 2000 g. Mass of nitrate ions = (40 ÷ 10⁶) × 2000 g = 0.08 g = 8 × 10⁻² g.",
+      "wrong": {
+        "B": "5 × 10⁻⁵ divides 2000 by 40 × 10⁶ instead of multiplying 40 × 2000 ÷ 10⁶.",
+        "C": "8 × 10⁻⁵ forgets to convert 2 kg into 2000 g, using (40 ÷ 10⁶) × 2 = 8 × 10⁻⁵ instead.",
+        "D": "5 × 10⁻⁸ makes two mistakes: it leaves 2 kg unconverted as 2 and divides 2 by 40 × 10⁶."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Convert both masses to moles (mass ÷ Mr), then divide moles of H₂O by moles of CaSO₄ to find x.",
+      "right": "Moles of CaSO₄ = 3.405 ÷ 136.2 = 0.0250 mol. Moles of H₂O = 0.900 ÷ 18.0 = 0.0500 mol. Dividing by 0.0250 gives ratio 1 : 2, so x = 2.",
+      "wrong": {
+        "A": "0.5 reverses the ratio, dividing moles of CaSO₄ by moles of H₂O (0.0250 ÷ 0.0500 = 0.5). You want moles of water per mole of CaSO₄.",
+        "C": "3 multiplies the raw masses (3.405 × 0.900 ≈ 3) without converting either mass into moles.",
+        "D": "4 divides the raw masses (3.405 ÷ 0.900 ≈ 3.8, rounded to 4) instead of converting both masses into moles first."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "B",
+      "idea": "In cracking, the total number of C atoms and H atoms stays the same on both sides of the equation.",
+      "right": "Two ethene molecules (2 × C₂H₄) contain 4 C and 8 H atoms. Subtracting from C₁₀H₂₂ leaves 10 − 4 = 6 C atoms and 22 − 8 = 14 H atoms, giving C₆H₁₄.",
+      "wrong": {
+        "A": "C₆H₁₀ comes from subtracting two ethane molecules (2 × C₂H₆ = C₄H₁₂) instead of two ethene molecules (2 × C₂H₄ = C₄H₈).",
+        "C": "C₈H₁₆ comes from subtracting just one ethane molecule (C₂H₆) instead of two ethene molecules (2 × C₂H₄).",
+        "D": "C₈H₁₈ comes from subtracting only one ethene molecule (C₂H₄) instead of two."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "D",
+      "idea": "A full-headed curly arrow shows a pair of electrons moving. Moving a bonding pair onto one atom breaks the bond to form ions.",
+      "right": "The full-headed arrow starts on the C—Cl bond and points to Cl, showing a pair of electrons moving onto chlorine. That gives CH₃⁺ and Cl⁻ ions.",
+      "wrong": {
+        "A": "A single electron moving is drawn with a half-headed arrow, and moving a pair of electrons onto one atom forms ions, not free radicals.",
+        "B": "Ions do form here, but a full-headed curly arrow represents a pair of electrons moving, not a single electron.",
+        "C": "A pair of electrons does move, but because both electrons go to Cl, opposite charges form (ions), not uncharged free radicals."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "C",
+      "idea": "Every single bond is 1 σ bond, and every double bond contains 1 σ bond plus 1 π bond.",
+      "right": "Count 6 C—H single bonds, 1 C—C single bond, and 2 C=C double bonds. Each of these 9 connections has 1 σ bond (9 σ bonds total), and each C=C bond adds 1 π bond (2 π bonds total).",
+      "wrong": {
+        "A": "7 σ bonds only counts the 7 single bonds. Remember that each of the two C=C double bonds also contains 1 σ bond.",
+        "B": "This forgets the σ bond inside each C=C double bond and counts both bonds in each C=C as π bonds.",
+        "D": "9 σ bonds is right, but 4 π bonds counts 2 π bonds per C=C double bond instead of 1."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "D",
+      "idea": "During electrophilic addition to propene, the major product forms through the more stable carbocation intermediate.",
+      "right": "Adding H⁺ to propene can form either a secondary carbocation (positive charge on the middle carbon) or a primary one (charge on the end carbon). The secondary carbocation is more stable, so most reaction goes through it to give 2-bromopropane.",
+      "wrong": {
+        "A": "Product stability does not decide which isomer forms faster in this mechanism, and 2-bromopropane is the major product anyway.",
+        "B": "It is the stability of the carbocation intermediate, not the stability of the final bromoalkane product, that controls which product dominates.",
+        "C": "This is the wrong way round: two alkyl groups donate electron density to stabilise a secondary carbocation more than a primary one."
+      },
+      "checked": "machine"
+    },
+    "20": {
+      "key": "A",
+      "idea": "Find moles of propanol (mass ÷ Mr), use the 1 : 1 ratio to get theoretical mass of propene, then multiply by the percentage yield.",
+      "right": "Moles of propanol = 3.42 ÷ 60 = 0.0570 mol, giving 0.0570 mol of propene at 100% yield (0.0570 × 42 = 2.394 g). At 85.2% yield, mass = 2.394 × 0.852 = 2.04 g.",
+      "wrong": {
+        "B": "2.39 g is the theoretical mass at 100% yield (0.0570 × 42). You still need to multiply by 0.852 for the 85.2% yield.",
+        "C": "2.91 g simply multiplies the starting mass of propanol by 85.2% (3.42 × 0.852) without converting via moles to propene.",
+        "D": "4.16 g swaps the two molar masses: (3.42 ÷ 42) × 60 × 0.852. Divide by 60 for propanol and multiply by 42 for propene."
+      },
+      "checked": "machine"
+    }
+  }
+}

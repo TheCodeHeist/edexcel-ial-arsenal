@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2020_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "An empirical formula shows the simplest whole-number ratio of atoms in a compound.",
+      "right": "Butane has the molecular formula C₄H₁₀. Dividing both subscripts by 2 gives the simplest whole-number ratio, C₂H₅.",
+      "wrong": {
+        "A": "C₄H₁₀ is the molecular formula of butane, not simplified to the smallest whole numbers.",
+        "C": "CH₂.₅ uses a decimal subscript (based on 1 carbon atom). Empirical formulas must use whole numbers.",
+        "D": "CₙH₂ₙ₊₂ is the general formula for all alkanes, not the empirical formula of butane."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "B",
+      "idea": "A more reactive metal pushes a less reactive metal out of its salt solution in a displacement reaction.",
+      "right": "Zinc is more reactive than copper, so it displaces Cu²⁺ ions from copper(II) sulfate solution to form solid copper and Zn²⁺ ions.",
+      "wrong": {
+        "A": "Addition reactions join two molecules into one (usually across a C=C double bond in organic chemistry), not swapping metals.",
+        "C": "Neutralisation is a reaction between an acid and a base to form a salt and water; no acid or base reacts here.",
+        "D": "Substitution usually describes replacing an atom or group in an organic molecule (such as alkanes with halogens), not a metal reacting with a salt."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "D",
+      "idea": "In Zn + Cu²⁺ → Zn²⁺ + Cu, zinc is oxidised from 0 to +2 and copper(II) ions are reduced from +2 to 0.",
+      "right": "Zinc atoms lose two electrons each to form Zn²⁺ ions in solution: Zn → Zn²⁺ + 2e⁻.",
+      "wrong": {
+        "A": "Copper(II) ions gain two electrons straight to copper metal (Cu²⁺ + 2e⁻ → Cu); Cu⁺ ions do not form here.",
+        "B": "Cu⁺ is not present in copper(II) sulfate solution—the copper ions are Cu²⁺.",
+        "C": "Zinc always forms Zn²⁺ ions by losing 2 electrons, never Zn⁺."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Divide mass by the molar mass of CO (28.0 g mol⁻¹) to find moles, then multiply by Avogadro's constant.",
+      "right": "Carbon monoxide (CO) has Mr = 12.0 + 16.0 = 28.0. Moles = 44.0 ÷ 28.0 = 1.571 mol. Number of molecules = 1.571 × 6.02 × 10²³ = 9.46 × 10²³.",
+      "wrong": {
+        "A": "3.83 × 10²³ divides Mr by mass instead of mass by Mr: (28.0 ÷ 44.0) × 6.02 × 10²³.",
+        "B": "6.02 × 10²³ assumes Mr = 44.0 (that is CO₂, not CO), giving 1.00 mol.",
+        "D": "1.89 × 10²⁴ doubles the number of molecules, calculating the total number of atoms (2 atoms per CO molecule) instead of molecules."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Divide each mass percentage by Ar to get the empirical formula, then compare its mass with Mr = 84.",
+      "right": "In 100 g: C = 71.4 ÷ 12.0 = 5.95, H = 9.6 ÷ 1.0 = 9.6, O = 19.0 ÷ 16.0 = 1.19. Dividing by 1.19 gives C₅H₈O. Its Mr is 60 + 8 + 16 = 84, matching the compound.",
+      "wrong": {
+        "A": "C₄H₃O₂ has Mr = 83, not 84, and its oxygen percentage (32 ÷ 83 = 38.6%) is double 19.0%.",
+        "B": "C₄H₄O₂ has Mr = 84, but its C : H : O ratio gives 57.1% C and 38.1% O, which does not match the data.",
+        "D": "C₆H₁₀O comes from rounding 5.95 to 6 and 9.6 to 10 without dividing by 1.19, and its Mr is 98, not 84."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Identify whether BaCl₂ is ionic or molecular, and check its formula ratio and relative formula mass.",
+      "right": "Barium chloride is made of two different elements (barium and chlorine) chemically bonded in a fixed ratio, so it is a compound.",
+      "wrong": {
+        "A": "Barium chloride is an ionic compound made of a giant lattice of Ba²⁺ and Cl⁻ ions, not discrete molecules.",
+        "C": "The empirical formula is the simplest ratio of ions, which is BaCl₂ (1 : 2), not BaCl.",
+        "D": "Mr of BaCl₂ = 137.3 + (2 × 35.5) = 208.3. 172.8 adds only one chlorine atom (137.3 + 35.5)."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "C",
+      "idea": "Use the singly charged (1+) ion peaks at m/z 63 and 65, and divide by the sum of their abundances (46 + 20 = 66), not 100.",
+      "right": "The 1+ isotope peaks are at m/z 63 (abundance 46) and m/z 65 (abundance 20). Ar = (63 × 46 + 65 × 20) ÷ (46 + 20) = 4198 ÷ 66 = 63.6.",
+      "wrong": {
+        "A": "42.0 divides (63 × 46 + 65 × 20) by 100 instead of the actual total abundance (46 + 20 = 66).",
+        "B": "48.0 is the unweighted average of all four m/z peaks (31.5, 32.5, 63 and 65), wrongly including the 2+ ion peaks and ignoring abundances.",
+        "D": "64.0 is the simple midpoint between 63 and 65, which ignores that ⁶³Cu is more than twice as abundant as ⁶⁵Cu."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "C",
+      "idea": "In a mass spectrum, a peak's position equals mass ÷ charge (m/z). A 2+ ion appears at half its mass number.",
+      "right": "⁶⁵Cu²⁺ has mass number 65 and a 2+ charge, giving m/z = 65 ÷ 2 = 32.5, which matches the main isotope peaks at 63 and 65.",
+      "wrong": {
+        "A": "³²S⁺ would give a peak at m/z = 32 (not 32.5), and sulfur would not explain the main peaks at 63 and 65.",
+        "B": "⁶³Cu²⁺ has m/z = 63 ÷ 2 = 31.5, which is the taller peak at 31.5, just to the left of 32.5.",
+        "D": "⁹⁸Tc³⁺ has m/z = 98 ÷ 3 = 32.7 (not 32.5), and technetium would not produce peaks at 63 and 65."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Count every vertex in the skeletal ring as a carbon atom, and check whether each carbon already has 4 bonds before adding hidden H atoms.",
+      "right": "The 4-membered ring has 4 carbon atoms. Each left carbon has a C=O double bond and two ring bonds (no H). Each right carbon has a C=C double bond, one ring bond and one —OH (no extra H). Two —OH hydrogens give C₄H₂O₄.",
+      "wrong": {
+        "A": "C₂HO₂ is the empirical formula (the simplest ratio), not the molecular formula of the whole 4-carbon molecule.",
+        "C": "C₄H₄O₄ adds two extra hydrogens to the ring carbons, forgetting that the double bonds (=O and C=C) already use all 4 bonds on every carbon.",
+        "D": "C₄H₆O₄ adds four extra hydrogens to the ring, treating the ring as saturated when it contains a C=C double bond and two C=O groups."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "C",
+      "idea": "Count the carbons in molecules 1 to 4 (2, 3, 4 and 5 carbons) and add one CH₂ unit per step for the 5th molecule.",
+      "right": "Molecule 1 is ethanol (C₂H₆O), 2 is propan-2-ol (C₃H₈O), 3 is butan-2-ol (C₄H₁₀O), and 4 is pentan-2-ol (C₅H₁₂O). Adding one CH₂ gives the 5th molecule, hexan-2-ol, with formula C₆H₁₄O.",
+      "wrong": {
+        "A": "CH₄O (methanol) has only 1 carbon, which would come before molecule 1 (ethanol, 2 carbons), not 5th.",
+        "B": "C₆H₁₁O has the wrong hydrogen count; saturated alcohols follow CₙH₂ₙ₊₂O, which gives 14 hydrogens for 6 carbons.",
+        "D": "C₇H₁₆O has 7 carbons, which is the 6th molecule in this sequence rather than the 5th."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "B",
+      "idea": "A family of compounds with the same functional group and general formula, where each member differs by CH₂, is a homologous series.",
+      "right": "Each molecule contains the same —OH functional group and increases by one CH₂ group at every step. That defines a homologous series.",
+      "wrong": {
+        "A": "A functional group is the reactive part inside each molecule (here the —OH group), not the name of the sequence itself.",
+        "C": "'Homolytic series' mixes up 'homologous' with 'homolytic' (which refers to even bond breaking into radicals).",
+        "D": "'Skeletal formulae' is the drawing style used to show the molecules, not the chemical name for the sequence."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Count the electrons in the box diagram (18 electrons) and compare with each ion's atomic number minus its positive charge.",
+      "right": "The diagram shows 18 electrons (1s² 2s² 2p⁶ 3s² 3p⁶). Titanium has atomic number 22, so Ti²⁺ has 22 − 2 = 20 electrons ([Ar] 3d²), not 18.",
+      "wrong": {
+        "A": "Potassium has 19 protons, so K⁺ has 19 − 1 = 18 electrons, matching the diagram.",
+        "B": "Calcium has 20 protons, so Ca²⁺ has 20 − 2 = 18 electrons, matching the diagram.",
+        "D": "Scandium has 21 protons, so Sc³⁺ has 21 − 3 = 18 electrons, matching the diagram."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "A nitrogen atom has 7 electrons. Adding 3 electrons to form N³⁻ gives 10 electrons.",
+      "right": "Nitrogen has atomic number 7 (1s² 2s² 2p³). Gaining 3 electrons to form the N³⁻ ion fills the 2p sub-shell, giving 10 electrons: 1s² 2s² 2p⁶.",
+      "wrong": {
+        "A": "1s² 2s² has only 4 electrons, which would mean losing 3 electrons (N³⁺) instead of gaining 3.",
+        "B": "1s² 2s² 2p³ has 7 electrons, which is a neutral nitrogen atom before gaining 3 electrons.",
+        "C": "1s² 2s² 2p⁴ has 8 electrons, which would be N⁻ (gaining only 1 electron instead of 3)."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Fewer electron shells and a higher nuclear charge pull electrons closer, making the ionic radius smaller.",
+      "right": "Al³⁺, Mg²⁺ and F⁻ all have 2 electron shells (10 electrons), whereas Ga³⁺ has 3 shells and is larger. Among the 10-electron ions, Al³⁺ has the most protons (13), pulling its shells tightest to give the smallest radius.",
+      "wrong": {
+        "B": "Ga³⁺ is below Al in Group 3, so it has an extra filled electron shell (3d¹⁰ as well as 3s² 3p⁶) and is larger than Al³⁺.",
+        "C": "Mg²⁺ also has 10 electrons, but only 12 protons compared with Al³⁺'s 13, so it pulls its shells less tightly.",
+        "D": "F⁻ has 10 electrons and only 9 protons, giving a much weaker nuclear pull and the largest radius here."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Atom economy = (molar mass of desired product ÷ total molar mass of all products) × 100, using balancing numbers.",
+      "right": "Desired product is 3H₂: mass = 3 × 2.00 = 6.00. Total product mass = CO (28.0) + 3H₂ (6.00) = 34.0. Atom economy = (6.00 ÷ 34.0) × 100 = 17.6%.",
+      "wrong": {
+        "A": "8.8% divides 6.00 by 68.0 (the combined mass of reactants and products, 34.0 + 34.0), doubling the denominator.",
+        "C": "21.4% divides the mass of 3H₂ (6.00) by the mass of the byproduct CO (28.0) instead of the total mass (34.0).",
+        "D": "82.4% calculates the atom economy for carbon monoxide (28.0 ÷ 34.0 × 100) instead of hydrogen."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Sulfur is in Group 6 (6 outer electrons). Subtract 1 electron for each single bond to H, then pair up the remaining electrons.",
+      "right": "Sulfur has 6 outer-shell electrons and uses 2 of them to form two S—H single bonds. That leaves 4 unbonded outer electrons, which form 2 lone pairs.",
+      "wrong": {
+        "A": "Zero ignores the 4 unbonded outer electrons left on sulfur after forming two S—H bonds.",
+        "B": "One counts only 2 unbonded electrons (1 pair), forgetting sulfur has 6 outer electrons rather than 4.",
+        "D": "Four counts the 4 individual unbonded electrons instead of grouping them into pairs (4 electrons = 2 lone pairs)."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "The third ionisation energy removes one electron from 1 mole of gaseous 2+ ions to form gaseous 3+ ions.",
+      "right": "Removing the third electron starts from the 2+ gaseous ion and forms the 3+ gaseous ion plus one electron: J²⁺(g) → J³⁺(g) + e⁻.",
+      "wrong": {
+        "B": "J³⁺(g) → J⁴⁺(g) + e⁻ removes the fourth electron, so it represents the fourth ionisation energy.",
+        "C": "J(g) → J³⁺(g) + e⁻ is unbalanced (charge and electrons do not balance) and starts from the neutral atom.",
+        "D": "J(g) → J³⁺(g) + 3e⁻ removes all three electrons at once, which is the sum of the first, second and third ionisation energies."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "Count electron pairs around the central atom: 2 bonding pairs = 180°, 3 = 120°, 4 = 109.5°, and each lone pair reduces the angle further.",
+      "right": "BeCl₂ has 2 bonding pairs (linear, 180°), BCl₃ has 3 bonding pairs (trigonal planar, 120°), and CH₄ has 4 bonding pairs (tetrahedral, 109.5°). So 180° > 120° > 109.5°.",
+      "wrong": {
+        "B": "NH₃ has 3 bonding pairs and 1 lone pair, giving 107°, which is smaller than CH₄ (109.5°), so NH₃ > CH₄ is backwards.",
+        "C": "CH₄ (109.5°) < BCl₃ (120°) < BeCl₂ (180°) puts the angles in increasing order rather than decreasing.",
+        "D": "CH₄ (109.5°) > NH₃ (107°) is decreasing, but BeCl₂ is 180°, which is larger than both, not smaller."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Covalent character is greatest when a small, high-charge cation strongly polarises a large anion.",
+      "right": "Li⁺ is the smallest cation here (strongest polarising power), and I⁻ is the largest anion (most easily polarised). Together they produce the greatest distortion and most covalent character.",
+      "wrong": {
+        "B": "Na⁺ is larger than Li⁺ (weaker pull) and Br⁻ is smaller than I⁻ (harder to distort), giving less covalent character than LiI.",
+        "C": "K⁺ is much larger than Li⁺ and Cl⁻ is smaller than I⁻, giving much less polarisation than LiI.",
+        "D": "Rb⁺ is the largest cation (weakest pull) and F⁻ is the smallest anion (least polarisable), giving the most ionic compound here."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "D",
+      "idea": "HCl has a polar covalent bond: electron density is shared continuously between H and Cl, but pulled closer to the more electronegative Cl atom.",
+      "right": "Chlorine is much more electronegative than hydrogen, so it pulls the shared electron cloud towards itself. Diagram D shows continuous overlapping covalent electron density that is much larger around Cl than H.",
+      "wrong": {
+        "A": "The electron clouds are completely separated, which represents discrete ions in ionic bonding rather than a shared covalent bond.",
+        "B": "A uniform symmetrical oval fails to show the much larger electron density around chlorine compared with hydrogen.",
+        "C": "Two equal-sized overlapping clouds show an even, non-polar share of electrons, ignoring that Cl is far more electronegative than H."
+      },
+      "checked": "machine"
+    }
+  }
+}

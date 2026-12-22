@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2024_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "B",
+      "idea": "Ionisation energy generally rises across a period and drops sharply at the start of the next period. The element just before the big drop has a full outer shell.",
+      "right": "First ionisation energy rises from P (1251) to Q (1521), then drops sharply to R (419). That huge drop marks a new shell starting at R, so Q is the Group 0 element with a full outer shell.",
+      "wrong": {
+        "A": "P (1251) comes just before Q, so it is in Group 7 with 7 outer electrons, one short of a full shell.",
+        "C": "R (419) is right after the big drop, meaning it has 1 outer electron in a new shell, not a full shell.",
+        "D": "S (590) comes just after R, so it is in Group 2 with 2 outer electrons, not a full shell."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "A gaseous covalent compound HX means X shares one electron with hydrogen, so X must be a non-metal with 7 outer electrons (Group 7).",
+      "right": "Q is in Group 0 (full outer shell), so P just before it is in Group 7 with 7 outer electrons. A Group 7 non-metal shares 1 electron with H to form a covalent molecule HX.",
+      "wrong": {
+        "B": "Q has the highest first ionisation energy (1521) before the drop, so it has a full outer shell and does not react to form HX.",
+        "C": "R (419) is a reactive Group 1 metal in a new shell. It loses an electron to form ionic hydrides, not a covalent gas HX.",
+        "D": "S (590) is a Group 2 metal. Metals form ionic compounds rather than sharing electrons in a gaseous covalent molecule HX."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "D",
+      "idea": "In an ionic compound YF₂, two F⁻ ions balance one Y²⁺ ion, so Y must be a Group 2 metal with 2 outer electrons.",
+      "right": "R follows the sharp drop in ionisation energy, so R is in Group 1. The next element S (590) is in Group 2 with 2 outer electrons, so it loses two electrons to form Y²⁺ in YF₂.",
+      "wrong": {
+        "A": "P is a Group 7 non-metal. With fluorine it would form a covalent compound, not an ionic Y²⁺ compound.",
+        "B": "Q is a Group 0 element with a full outer shell, so it is unreactive and does not form ionic compounds.",
+        "C": "R is in Group 1 with 1 outer electron. It forms Y⁺ ions, giving an ionic compound with formula YF, not YF₂."
+      },
+      "checked": "machine"
+    },
+    "1(d)": {
+      "key": "C",
+      "idea": "Atomic radius jumps up at the start of a new period because a new electron shell is added, then shrinks across the period as proton number rises.",
+      "right": "The sharp drop from Q (1521) to R (419) shows R starts a new period with an extra electron shell. R also has one fewer proton than S, so its outer shell is pulled in less tightly.",
+      "wrong": {
+        "A": "P is in the previous period with one fewer electron shell than R and S, giving it a smaller atomic radius.",
+        "B": "Q is at the end of the previous period, with one fewer shell than R and high nuclear charge, so it is smaller.",
+        "D": "S is in the same period as R, but has one more proton pulling on the same outer shell, making S smaller than R."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Nitrogen has 7 electrons. Fill lower-energy orbitals first, put one electron in each 2p orbital before pairing, and pair electrons with opposite spins.",
+      "right": "Nitrogen (atomic number 7) has 2 electrons in 1s, 2 in 2s, and 3 in 2p. Each of the three 2p orbitals gets one unpaired electron with parallel spin.",
+      "wrong": {
+        "A": "Only 1 electron is in the 2s orbital while one 2p orbital is paired. The lower-energy 2s orbital must hold 2 electrons before filling 2p.",
+        "B": "Only 1 electron is in 2s, and four electrons are paired into two 2p orbitals instead of filling 2s and placing one electron in each 2p orbital.",
+        "D": "Two 2p electrons are paired in one orbital while the third 2p orbital stays empty. Electrons occupy separate 2p orbitals first to reduce repulsion."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Neutrons in an atom = mass number − atomic number. Add the neutrons of every atom in a molecule; gaining or losing electrons does not change neutrons.",
+      "right": "In ¹²C₂¹H₄, each ¹²C atom has 12 − 6 = 6 neutrons and each ¹H atom has 1 − 1 = 0 neutrons. Total neutrons = (2 × 6) + (4 × 0) = 12, not 16.",
+      "wrong": {
+        "B": "Each ¹⁶O atom has 16 − 8 = 8 neutrons. Two oxygen atoms in O₂ give 2 × 8 = 16 neutrons.",
+        "C": "Silicon has atomic number 14, so an atom of ³⁰Si has 30 − 14 = 16 neutrons.",
+        "D": "Sulfur has atomic number 16, so ³²S has 32 − 16 = 16 neutrons. The 2− charge only adds two electrons, leaving neutrons unchanged."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Write the electron configuration from the atomic number; the highest-energy occupied sub-shell (s, p or d) gives the element's block.",
+      "right": "Atomic number 16 (sulfur) ends in 3p⁴, putting it in the p block. Atomic number 20 (calcium) ends in 4s², putting it in the s block. So 16 and 20 are in different blocks.",
+      "wrong": {
+        "A": "Atomic number 5 (boron, 2p¹) and 9 (fluorine, 2p⁵) both have their outer electron in a p sub-shell, so both are in the p block.",
+        "B": "Atomic number 10 (neon, 2p⁶) and 16 (sulfur, 3p⁴) both end in a p sub-shell, so both are in the p block.",
+        "C": "Atomic number 13 (aluminium, 3p¹) and 18 (argon, 3p⁶) both end in a 3p sub-shell, so both are in the p block."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "A molecule is polar when it has polar bonds whose dipoles do not cancel out. Symmetrical shapes make equal bond dipoles cancel.",
+      "right": "NH₃ has polar N—H bonds and one lone pair on nitrogen, giving a trigonal pyramidal shape. Because it is not symmetrical, the three bond dipoles do not cancel, so NH₃ is polar.",
+      "wrong": {
+        "A": "CO₂ has polar C=O bonds, but it is linear and symmetrical. The two equal dipoles point in opposite directions and cancel.",
+        "B": "CCl₄ has polar C—Cl bonds, but it is tetrahedral and symmetrical. All four equal dipoles cancel out.",
+        "C": "BeCl₂ has polar Be—Cl bonds, but it is linear and symmetrical. The two equal dipoles point in opposite directions and cancel."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Percentage by mass of nitrogen = (total mass of N atoms ÷ Mr of oxide) × 100%.",
+      "right": "For NO₂, Mr = 14.0 + (2 × 16.0) = 46.0. Percentage of nitrogen = (14.0 ÷ 46.0) × 100% = 30.4%, which rounds to 30%.",
+      "wrong": {
+        "A": "For NO, Mr = 14.0 + 16.0 = 30.0. Percentage of nitrogen = (14.0 ÷ 30.0) × 100% = 47%, not 30%.",
+        "C": "For N₂O, Mr = 28.0 + 16.0 = 44.0. Percentage of nitrogen = (28.0 ÷ 44.0) × 100% = 64%, not 30%.",
+        "D": "For N₂O₃, Mr = 28.0 + 48.0 = 76.0. Percentage of nitrogen = (28.0 ÷ 76.0) × 100% = 37%, not 30%."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Convert volume from cm³ to dm³ by dividing by 1000. Moles = concentration × volume, and mass = moles × Mr.",
+      "right": "Mr(Na₂CO₃) = (2 × 23.0) + 12.0 + (3 × 16.0) = 106.0. Moles = 0.100 × (250 ÷ 1000) = 0.0250 mol. Mass = 0.0250 × 106.0 = 2.65 g.",
+      "wrong": {
+        "A": "1.30 g comes from using atomic numbers (11, 6 and 8) instead of relative atomic masses to get Mr = 52: 0.0250 × 52 = 1.30 g.",
+        "C": "5.30 g comes from using 500 cm³ (0.500 dm³) instead of 250 cm³: 0.100 × 0.500 × 106.0 = 5.30 g.",
+        "D": "10.6 g is the mass for 1000 cm³ (1.00 dm³): 0.100 × 1.00 × 106.0 = 10.6 g. Divide 250 cm³ by 1000 to convert to dm³."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Find moles by dividing atoms by L, multiply by Ar to get mass in grams, then divide mass by volume in cm³ for density.",
+      "right": "Moles of Pb = (3.295 × 10²⁵) ÷ (6.02 × 10²³) = 54.73 mol. Mass = 54.73 × 207.2 = 11 341 g. Volume = 10 × 10 × 10 = 1000 cm³, so density = 11 341 ÷ 1000 = 11.34 g cm⁻³.",
+      "wrong": {
+        "A": "3.79 divides Ar by moles (207.2 ÷ 54.73 = 3.79) instead of multiplying moles by Ar and dividing by 1000 cm³.",
+        "B": "4.49 uses the atomic number of lead (82) instead of its relative atomic mass (207.2): (54.73 × 82) ÷ 1000 = 4.49.",
+        "D": "54.73 is only the number of moles of lead atoms. You still need to multiply by Ar (207.2) to find mass and divide by 1000 cm³."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Metals form giant metallic lattices, giant covalent networks like graphene have covalent giant structures, iodine is covalent simple molecular, and salts are giant ionic.",
+      "right": "Sodium is a metal with positive ions in a sea of delocalised electrons. It has metallic bonding and a giant metallic lattice structure.",
+      "wrong": {
+        "A": "Copper(II) sulfate is a salt made of Cu²⁺ and SO₄²⁻ ions, so its bonding is ionic (giant ionic lattice), not covalent.",
+        "B": "Graphene is a giant covalent sheet of carbon atoms, so its structure is giant, not simple molecular.",
+        "C": "Iodine forms discrete I₂ molecules held together by covalent bonds inside each molecule, so its bonding is covalent, not metallic."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "With excess sodium sulfate, barium chloride limits the reaction. Find moles of BaCl₂, use the 1 : 1 equation ratio, and multiply by Mr(BaSO₄).",
+      "right": "Moles of BaCl₂ = 0.100 × (50 ÷ 1000) = 0.00500 mol. From the equation, 1 mol BaCl₂ gives 1 mol BaSO₄, so mass = 0.00500 × 233.4 = 1.167 g.",
+      "wrong": {
+        "B": "2.334 g doubles the moles by using a 1 : 2 ratio (like the 2NaCl formed) instead of the 1 : 1 ratio for BaSO₄.",
+        "C": "11.67 g is 10 times too large from a volume or concentration conversion error, such as treating 50 cm³ as 0.50 dm³ instead of 0.050 dm³.",
+        "D": "23.34 g combines a factor-of-10 conversion error (treating 50 cm³ as 0.50 dm³) with doubling the moles for a 1 : 2 ratio instead of 1 : 1."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "A cation with a higher charge and smaller radius distorts a large anion's electron cloud most strongly.",
+      "right": "Mg²⁺ is smaller and has a 2+ charge, giving it stronger polarising power than Na⁺. I⁻ is larger than Cl⁻, so its outer electrons distort more easily. So magnesium iodide has the greatest polarisation.",
+      "wrong": {
+        "A": "Na⁺ has only a 1+ charge and is larger than Mg²⁺, and Cl⁻ is smaller and less easily distorted than I⁻.",
+        "B": "I⁻ distorts easily, but Na⁺ has only a 1+ charge and a larger radius than Mg²⁺, so it pulls on I⁻ more weakly.",
+        "C": "Mg²⁺ polarises anions strongly, but Cl⁻ is smaller than I⁻ and holds its outer electrons more tightly."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Find the total mass of iodine in 10 kg in grams, divide by Ar(I) to get moles of iodine atoms, then multiply by Avogadro's constant.",
+      "right": "In 10 kg, mass of iodine = 10 × 30.0 mg = 300 mg = 0.300 g. Moles of I atoms = 0.300 ÷ 126.9 = 2.364 × 10⁻³ mol. Atoms = 2.364 × 10⁻³ × 6.02 × 10²³ = 1.42 × 10²¹.",
+      "wrong": {
+        "A": "7.12 × 10¹⁹ makes two errors: it finds the amount in 1 kg instead of 10 kg, and divides by 253.8 (I₂ molecules) instead of 126.9 (I atoms).",
+        "B": "1.42 × 10²⁰ is the number of iodine atoms in 1 kg of seaweed, forgetting to multiply by 10 for the 10 kg sample.",
+        "C": "7.12 × 10²⁰ divides 0.300 g by 253.8 (the Mr of I₂ molecules) instead of 126.9, giving molecules rather than atoms."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "1 ppm is 1 part in 10⁶. To convert from ppm to percentage (parts per 100), divide by 10⁶ and multiply by 100 (or divide by 10⁴).",
+      "right": "0.4 ppm means 0.4 molecules per 10⁶ molecules. Percentage = (0.4 ÷ 10⁶) × 100% = 0.4 ÷ 10⁴% = 0.00004%.",
+      "wrong": {
+        "A": "0.4% treats parts per million as if it were already a percentage, forgetting to divide by 10⁴.",
+        "B": "0.004% only divides 0.4 by 100 instead of dividing by 10⁴ to convert parts per million into parts per hundred.",
+        "D": "0.0000004% divides 0.4 by 10⁶ (giving the fraction) without multiplying by 100 to convert to a percentage."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Count distinct carbon skeletons for C₆H₁₄ systematically by shrinking the longest chain: 6 carbons, then 5 carbons with one methyl, then 4 carbons with two methyls.",
+      "right": "C₆H₁₄ has 5 structural isomers: hexane (6-carbon chain), 2-methylpentane and 3-methylpentane (5-carbon chain), plus 2,2-dimethylbutane and 2,3-dimethylbutane (4-carbon chain).",
+      "wrong": {
+        "A": "3 misses two branched isomers, such as counting only hexane and the two methylpentanes while forgetting the two dimethylbutanes.",
+        "B": "4 misses one of the five branched skeletons, often overlooking either 3-methylpentane or one of the two dimethylbutane isomers.",
+        "D": "6 double-counts an identical structure drawn flipped, such as treating 4-methylpentane as different from 2-methylpentane."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Addition polymerisation turns the C=C double bond of ethene into C—C single bonds in poly(ethene), which no longer reacts with bromine water.",
+      "right": "Poly(ethene) is saturated and contains only C—C and C—H single bonds, with no C=C double bonds left. So it does not decolourise bromine water, making B incorrect.",
+      "wrong": {
+        "A": "This statement is correct: ethene molecules join together by addition polymerisation without losing any atoms.",
+        "C": "This statement is correct: the strong, non-polar C—C and C—H single bonds in poly(ethene) resist breakdown, so it is non-biodegradable.",
+        "D": "This statement is correct: the repeat unit is —CH₂—CH₂—, which simplifies to the empirical formula CH₂."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "When a single C₁₂H₂₆ molecule cracks, the total carbon and hydrogen atoms in all products must still add up to 12 C and 26 H.",
+      "right": "Butene (C₄H₈), pentane (C₅H₁₂) and propene (C₃H₆) give 4 + 5 + 3 = 12 carbons and 8 + 12 + 6 = 26 hydrogens, matching C₁₂H₂₆.",
+      "wrong": {
+        "B": "Hexane (C₆H₁₄), butene (C₄H₈) and ethane (C₂H₆) total C₁₂H₂₈, which has two too many hydrogen atoms.",
+        "C": "Nonane (C₉H₂₀) and ethene (C₂H₄) total C₁₁H₂₄, which is short by 1 carbon and 2 hydrogens.",
+        "D": "Propene (C₃H₆) and decane (C₁₀H₂₂) total C₁₃H₂₈, which has too many carbon and hydrogen atoms."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "C",
+      "idea": "Petrol contains hydrocarbons (making CO₂, CO, C and H₂O) plus traces of sulfur impurities (making SO₂), not chlorine, and combustion does not make H₂.",
+      "right": "Hydrocarbons in petrol burn in air to form water and carbon dioxide, and sulfur impurities burn to form sulfur dioxide.",
+      "wrong": {
+        "A": "Hydrogen gas (H₂) is not formed when hydrocarbons burn in oxygen; the hydrogen in petrol oxidises to water.",
+        "B": "Petrol does not contain chlorine compounds, so hydrogen chloride (HCl) is not produced during combustion.",
+        "D": "Incomplete combustion can produce carbon particulates and water, but hydrogen gas (H₂) is not formed."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2022_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "In a metal displacement reaction, a more reactive metal pushes a less reactive metal out of its salt solution.",
+      "right": "Iron is more reactive than copper, so solid iron displaces Cu²⁺ ions from copper(II) sulfate solution to form copper metal and iron(II) sulfate.",
+      "wrong": {
+        "B": "Mixing lead(II) nitrate and sodium iodide swaps ions to form insoluble yellow lead(II) iodide, which is a precipitation reaction, not displacement.",
+        "C": "Hydrochloric acid and sodium hydroxide form salt and water, which is an acid-base neutralisation reaction, not displacement.",
+        "D": "Zinc is less reactive than magnesium, so zinc cannot displace magnesium ions from magnesium sulfate solution; no reaction happens."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "A precipitation reaction mixes two clear aqueous solutions and forms an insoluble solid (precipitate).",
+      "right": "Silver nitrate solution and potassium bromide solution react to form insoluble cream silver bromide, AgBr(s), which settles out as a precipitate.",
+      "wrong": {
+        "A": "Sulfuric acid and potassium hydroxide react to form soluble potassium sulfate and water, which is a neutralisation reaction with no solid formed.",
+        "B": "Iron is less reactive than calcium, so no reaction occurs when iron is added to calcium chloride solution.",
+        "C": "Chlorine displaces bromide ions to form dissolved bromine in solution; that is a halogen displacement reaction with no solid precipitate."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Atomic number gives protons, mass number minus atomic number gives neutrons, and a 3− charge means 3 extra electrons.",
+      "right": "Nitrogen (¹⁵₇N) has 7 protons and 15 − 7 = 8 neutrons. A nitride ion (N³⁻) has gained 3 electrons, giving 7 + 3 = 10 electrons.",
+      "wrong": {
+        "A": "7 protons, 8 neutrons and 7 electrons describes a neutral ¹⁵₇N atom, forgetting the 3 extra electrons gained to form N³⁻.",
+        "B": "4 electrons subtracts 3 electrons instead of adding 3, which would describe a positive N³⁺ ion rather than negative N³⁻.",
+        "D": "This swaps the proton and neutron counts. The bottom atomic number (7) is protons, and 15 − 7 = 8 is neutrons."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Write the electron configuration of sulfur (1s² 2s² 2p⁶ 3s² 3p⁴), remember p sub-shells have 3 orbitals, and fill p orbitals singly before pairing.",
+      "right": "Sulfur (16 electrons) occupies 1s (1 orbital), 2s (1), 2p (3), 3s (1), and all three 3p orbitals (one holds 2 electrons and the other two hold 1 each). Total = 1 + 1 + 3 + 1 + 3 = 9 orbitals.",
+      "wrong": {
+        "A": "3 is the number of occupied main electron shells (n = 1, 2 and 3), not the total number of individual orbitals.",
+        "B": "5 is the number of occupied sub-shells (1s, 2s, 2p, 3s and 3p), forgetting that each p sub-shell contains 3 orbitals.",
+        "C": "8 pairs the four 3p electrons into only two 3p orbitals instead of placing one electron into each of the three 3p orbitals first."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Find the 5-carbon pent-2-ene chain with Br on C2 and Cl on C3; E means the highest-priority groups (Br and Cl) sit on opposite sides of C=C.",
+      "right": "In A, C2 carries Br (up) and CH₃ (down), while C3 carries Cl (down) and C₂H₅ (up). Since Br and Cl have top priority on their carbons and sit on opposite sides, it is E-2-bromo-3-chloropent-2-ene.",
+      "wrong": {
+        "B": "In B, Br on C2 and Cl on C3 both point up on the same side of the C=C bond, making this the Z isomer instead of E.",
+        "C": "In C, Cl is attached to C2 and Br is attached to C3, which swaps their positions to give E-3-bromo-2-chloropent-2-ene.",
+        "D": "In D, the C=C double bond is shifted so Br sits on C4 (a single-bonded carbon) rather than C2 of the double bond, giving 4-bromo-3-chloropent-2-ene instead."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "C",
+      "idea": "Carbon monoxide (CO) binds tightly to haemoglobin in red blood cells, stopping oxygen transport even at very low concentrations.",
+      "right": "CO(g) is toxic at low concentrations because it binds irreversibly to haemoglobin, reducing the blood's ability to carry oxygen.",
+      "wrong": {
+        "A": "Acid rain is caused mainly by sulfur dioxide (SO₂) and nitrogen oxides (NOₓ), not carbon monoxide.",
+        "B": "Greenhouse gases like CO₂, H₂O and CH₄ strongly absorb infrared radiation; CO is not a major infrared absorber.",
+        "D": "Ozone layer depletion is caused primarily by CFCs and halogen radicals, not carbon monoxide."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "D",
+      "idea": "Equal volumes of gases contain equal moles at the same conditions. Find which reactant runs out first, then add leftover reactant gas plus all product gases.",
+      "right": "From C₄H₁₀ + 2O₂ → 4CO + 5H₂, 20 cm³ O₂ reacts with 10 cm³ C₄H₁₀, leaving 40 − 10 = 30 cm³ unreacted butane. Products formed are 40 cm³ CO + 50 cm³ H₂ = 90 cm³. Total gas = 30 + 90 = 120 cm³.",
+      "wrong": {
+        "A": "30 cm³ is only the volume of leftover unreacted butane, forgetting to add the 90 cm³ of CO and H₂ products.",
+        "B": "60 cm³ is the starting volume of butane and oxygen (40 + 20 cm³) before reaction, ignoring that the number of gas moles increases.",
+        "C": "90 cm³ is only the volume of CO and H₂ formed (40 + 50 cm³), forgetting the 30 cm³ of excess butane left in the sealed vessel."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "A",
+      "idea": "UV radiation provides just enough energy in initiation to break the weak Br—Br bond homolytically, not strong C—H or C—C bonds.",
+      "right": "UV light supplies enough energy to break the weak Br—Br bond into two Br• radicals, starting the reaction. It cannot break stronger C—H or C—C bonds.",
+      "wrong": {
+        "B": "A C—H bond is much stronger than a Br—Br bond, so UV radiation used here does not have enough energy to break C—H directly.",
+        "C": "A C—C bond is too strong to be broken by UV light in this reaction, and octane's carbon chain stays intact.",
+        "D": "UV radiation only breaks the weaker Br—Br bond; C—H bonds are broken later by colliding with Br• radicals, not directly by UV."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "D",
+      "idea": "A radical reacting with a molecule to make a new radical is propagation. Splitting Br₂ into a Br• radical and C₈H₁₇Br splits the bond equally (homolytic).",
+      "right": "An octyl radical (C₈H₁₇•) reacts with Br₂ to form product and regenerate a Br• radical, which is propagation. Each Br atom takes one bonding electron, so Br—Br breaks homolytically.",
+      "wrong": {
+        "A": "Initiation starts with no radicals (only molecules) to make radicals, and heterolytic fission would produce Br⁺ and Br⁻ ions instead of a Br• radical.",
+        "B": "Bond breaking is homolytic, but initiation has no radical on the left-hand side; a step with a radical on both sides is propagation.",
+        "C": "The step is propagation, but heterolytic fission gives both electrons to one atom to form ions, not a neutral Br• radical."
+      },
+      "checked": "machine"
+    },
+    "7(c)": {
+      "key": "B",
+      "idea": "Free-radical substitution replaces one H atom on an alkane with one Br atom, producing the bromoalkane and HBr.",
+      "right": "One bromine atom replaces one hydrogen atom on octane (C₈H₁₈), and the displaced H joins the second Br atom to form HBr: C₈H₁₈ + Br₂ → C₈H₁₇Br + HBr.",
+      "wrong": {
+        "A": "Free-radical substitution forms hydrogen bromide (HBr), not hydrogen gas (H₂).",
+        "C": "Bromine does not break C—C bonds to split octane into two 4-carbon chains.",
+        "D": "The 8-carbon chain does not split into smaller molecules, and hydrogen bromide is formed without breaking C—C bonds."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Only a liquid made of polar molecules (with an overall dipole moment) is deflected strongly by a charged rod.",
+      "right": "CH₂Cl₂ is an unsymmetrical tetrahedral molecule whose two polar C—Cl dipoles do not cancel out. Because it is polar, the charged rod attracts and deflects the stream most.",
+      "wrong": {
+        "A": "C₅H₁₂ (pentane) has only non-polar C—C and C—H bonds, so it is non-polar and is not deflected.",
+        "B": "CCl₄ has polar C—Cl bonds, but its symmetrical tetrahedral shape makes all four dipoles cancel, leaving it non-polar.",
+        "C": "BCl₃ has polar B—Cl bonds, but its symmetrical trigonal planar shape makes all three dipoles cancel, leaving it non-polar."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Find volume = l × w × h, multiply by density to get mass in grams, then divide by Ar(Cu) = 63.5 to get moles.",
+      "right": "Volume = 4 × 8 × 12 = 384 cm³. Mass = 384 × 8.96 = 3440.6 g. Moles of copper = 3440.6 ÷ 63.5 = 54.2 mol.",
+      "wrong": {
+        "A": "0.675 divides volume by density (384 ÷ 8.96 = 42.9) instead of multiplying, then divides by 63.5.",
+        "B": "1.48 divides volume by density (384 ÷ 8.96 = 42.9) and then divides by copper's atomic number (29) instead of its Ar (63.5).",
+        "C": "6.05 divides volume directly by Ar (384 ÷ 63.5 = 6.05), forgetting to multiply by density (8.96 g cm⁻³) to find mass first."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "After sample vaporisation and ionisation at the inlet, electric plates accelerate the positive ions before they enter the electromagnet.",
+      "right": "Region P is the ionisation zone next to the vaporised sample inlet. Region Q contains the accelerating plates that speed up the positive ions toward the electromagnet.",
+      "wrong": {
+        "A": "Region P is where the vaporised sample is ionised by electrons before entering the accelerating plates.",
+        "C": "Region R is inside the electromagnet, where the already-accelerated ions are deflected into curved paths.",
+        "D": "Region S is the detector at the end of the tube, connected to the amplifier and chart recorder."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "B",
+      "idea": "Lighter ions with a higher charge (smallest m/z ratio) are deflected most sharply by the magnetic field.",
+      "right": "Path 1 curves the most sharply, meaning it belongs to the ion with the lowest m/z. Comparing ⁵⁴Fe⁺ (m/z 54), ⁵⁴Fe²⁺ (27), ⁵⁶Fe⁺ (56) and ⁵⁶Fe²⁺ (28), ⁵⁴Fe²⁺ has the lowest m/z (27).",
+      "wrong": {
+        "A": "⁵⁴Fe⁺ has m/z = 54 ÷ 1 = 54, which is double the m/z of ⁵⁴Fe²⁺, so it deflects much less sharply.",
+        "C": "⁵⁶Fe⁺ has m/z = 56 ÷ 1 = 56, the largest m/z here, so it is deflected the least (outermost path 4).",
+        "D": "⁵⁶Fe²⁺ has m/z = 56 ÷ 2 = 28, slightly heavier than ⁵⁴Fe²⁺ (m/z 27), so it curves slightly less than path 1."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "C",
+      "idea": "Count every distinct mass combination for a diatomic Cl₂⁺ molecular ion made from two isotopes (³⁵Cl and ³⁷Cl).",
+      "right": "Two chlorine isotopes combine into three distinct singly-charged molecular ions: ³⁵Cl₂⁺ (m/z 70), ³⁵Cl³⁷Cl⁺ (m/z 72) and ³⁷Cl₂⁺ (m/z 74). So 3 molecular ion peaks appear.",
+      "wrong": {
+        "A": "1 assumes all Cl₂ molecules have the same mass, ignoring the two isotopes ³⁵Cl and ³⁷Cl.",
+        "B": "2 counts only ³⁵Cl₂⁺ and ³⁷Cl₂⁺, forgetting the mixed molecular ion ³⁵Cl³⁷Cl⁺ at m/z 72.",
+        "D": "4 treats ³⁵Cl–³⁷Cl⁺ and ³⁷Cl–³⁵Cl⁺ as separate peaks, even though both have the exact same mass-to-charge ratio of 72."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "B",
+      "idea": "From the graph, the drop from U to V marks pairing in a p orbital (Group 5 to Group 6). Group 6 (p⁴) has one paired p orbital and two unpaired p electrons.",
+      "right": "First ionisation energy peaks at X (Group 0) and dips between U (Group 5, p³) and V (Group 6, p⁴). V has four p electrons, giving exactly one p orbital with a pair of electrons (↑↓, ↑, ↑).",
+      "wrong": {
+        "A": "U is at the Group 5 peak (p³), so its three p orbitals each hold just one unpaired electron (↑, ↑, ↑), with no paired p orbitals.",
+        "C": "W is in Group 7 (p⁵), so it has two p orbitals containing paired electrons and one unpaired p electron.",
+        "D": "X is at the Group 0 peak (p⁶), so all three of its p orbitals contain paired electrons."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "B",
+      "idea": "The element at the top peak before the huge drop has a full outer shell (Group 0 noble gas) and is the least reactive.",
+      "right": "X sits at the highest peak just before the huge drop to Y, so X is a Group 0 noble gas with a full outer shell, making it the least reactive element.",
+      "wrong": {
+        "A": "S is in Group 3 (p¹) and reacts readily, unlike a Group 0 noble gas.",
+        "C": "Y sits at the bottom right after the big drop, so Y is a very reactive Group 1 alkali metal.",
+        "D": "Z follows Y in Group 2, so Z is a reactive alkaline earth metal."
+      },
+      "checked": "machine"
+    },
+    "11(c)": {
+      "key": "D",
+      "idea": "Group 1 elements have the greatest second ionisation energy because the second electron must be removed from a full inner shell much closer to the nucleus.",
+      "right": "Y is in Group 1 right after the sharp drop from X. After losing its one outer s electron, removing a second electron breaks into Y's full inner shell, giving the greatest second ionisation energy.",
+      "wrong": {
+        "A": "S is in Group 3 (3 outer electrons), so its second electron is still removed from the outer shell rather than an inner shell.",
+        "B": "T is in Group 4 (4 outer electrons), so its second electron comes from the same outer shell.",
+        "C": "X is in Group 0 (8 outer electrons), so both its first and second electrons come from the outer shell, not an inner shell."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Include the 5H₂O of crystallisation in Mr(CuSO₄·5H₂O), find moles = mass ÷ Mr, then divide by volume in dm³ (0.250 dm³).",
+      "right": "Mr(CuSO₄·5H₂O) = 63.5 + 32.1 + 4(16.0) + 5(18.0) = 249.6. Moles = 4.08 ÷ 249.6 = 0.01635 mol. Concentration = 0.01635 ÷ 0.250 = 0.0654 mol dm⁻³.",
+      "wrong": {
+        "A": "0.0163 is the number of moles of CuSO₄·5H₂O in 250 cm³, forgetting to divide by 0.250 dm³ to get mol dm⁻³.",
+        "B": "0.0256 uses anhydrous CuSO₄ (Mr = 159.6) instead of hydrated CuSO₄·5H₂O, and also forgets to divide by 0.250 dm³.",
+        "D": "0.102 divides 4.08 g by the anhydrous Mr of CuSO₄ (159.6) instead of including the 5H₂O water molecules (249.6)."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Find moles of NaCl, halve for the 2 : 1 equation ratio to get theoretical moles of PbCl₂, multiply by Mr(PbCl₂), then multiply by 0.95 for 95% yield.",
+      "right": "Moles of NaCl = 2.50 ÷ 58.5 = 0.04274 mol. Ratio 2 NaCl : 1 PbCl₂ gives 0.02137 mol PbCl₂. Theoretical mass = 0.02137 × 278.2 = 5.944 g. At 95% yield, mass = 5.944 × 0.95 = 5.65 g.",
+      "wrong": {
+        "B": "5.94 g is the 100% theoretical yield, forgetting to multiply by 0.95 for the 95% percentage yield.",
+        "C": "11.3 g forgets the 2 NaCl : 1 PbCl₂ ratio (using 1 : 1 instead), though it multiplies by 95%.",
+        "D": "11.9 g makes both errors: it skips halving for the 2 : 1 ratio and skips multiplying by the 95% yield."
+      },
+      "checked": "machine"
+    }
+  }
+}

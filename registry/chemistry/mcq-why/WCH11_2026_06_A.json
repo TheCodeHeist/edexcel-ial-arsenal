@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Each orbital holds at most 2 electrons with opposite spins.",
+      "right": "There are 2 s orbitals and 3 p orbitals, making 5 occupied orbitals in total. Each orbital holds up to 2 electrons, so the maximum is 5 × 2 = 10 electrons.",
+      "wrong": {
+        "A": "2 only counts the two types of orbital (s and p), or the electrons in one orbital. Here five orbitals have electrons.",
+        "B": "5 assumes each of the 2 s orbitals and 3 p orbitals holds only 1 electron. Each orbital can hold up to 2 electrons.",
+        "C": "7 puts 2 electrons in each s orbital (4) but only 1 in each p orbital (3). Each p orbital also holds up to 2 electrons, giving 4 + 6 = 10."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "A carbon-neutral fuel adds no net carbon dioxide to the atmosphere over its life cycle.",
+      "right": "Carbon neutrality means the amount of carbon dioxide emitted when the fuel burns equals the amount of carbon dioxide absorbed as the fuel source grows.",
+      "wrong": {
+        "A": "Neutrality here does not mean acid-base neutral products. It means net zero carbon dioxide added to the atmosphere.",
+        "B": "Burning carbon-based fuels always releases carbon dioxide. Carbon neutrality means those emissions are balanced by absorption.",
+        "C": "The definition compares carbon dioxide emitted and absorbed, not elemental carbon directly."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "In a fractionating column, boiling point decreases up the column. Shorter chains have lower boiling points and rise to the top.",
+      "right": "Fraction X leaves at the very top of the column, where it is coolest. Only the smallest molecules with the shortest carbon chains stay gaseous all the way to the top.",
+      "wrong": {
+        "A": "W is the crude oil inlet entering near the bottom. It is the unseparated mixture containing chains of every length.",
+        "C": "Y is collected low in the column, where it is hot. It contains medium-to-long chains, not the shortest ones.",
+        "D": "Z is the residue leaving at the very bottom. It contains the longest carbon chains with the highest boiling points."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "D",
+      "idea": "Catalytic cracking breaks long alkanes into shorter alkanes and alkenes using heat and a zeolite catalyst.",
+      "right": "Cracking passes alkane vapours over a hot zeolite catalyst in the absence of air to break long carbon chains.",
+      "wrong": {
+        "A": "Heating alkanes with oxygen causes combustion, not cracking. Cracking is done without oxygen.",
+        "B": "Phosphoric(V) acid is the catalyst for reacting alkenes with steam to make alcohols, not for cracking.",
+        "C": "Ultraviolet radiation initiates free-radical substitution between alkanes and halogens, not cracking."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "C",
+      "idea": "Cracking converts excess long-chain alkanes into shorter fuels and more useful alkenes.",
+      "right": "Crude oil has too many long-chain alkanes and not enough petrol or alkenes. Cracking breaks long alkanes into shorter, more useful alkanes and alkenes.",
+      "wrong": {
+        "A": "Reforming makes branched or cyclic alkanes that burn more smoothly. Cracking breaks long chains into shorter ones instead.",
+        "B": "Cracking breaks C—C bonds to shorten molecules. It does not remove chemical impurities from fractions.",
+        "D": "Cracking breaks large molecules into smaller ones, so it decreases chain length rather than increasing it."
+      },
+      "checked": "machine"
+    },
+    "4(c)": {
+      "key": "B",
+      "idea": "Reforming converts straight-chain alkanes into branched, cyclic or aromatic hydrocarbons, not straight-chain alkenes.",
+      "right": "B shows heptane turning into a straight-chain alkene (hept-2-ene) and H₂. Reforming produces branched, cyclic or aromatic molecules to improve combustion, not straight-chain alkenes.",
+      "wrong": {
+        "A": "A shows heptane isomerising into a branched alkane (2-methylhexane). Isomerisation is a key reforming reaction.",
+        "C": "C shows heptane forming methylcyclohexane and H₂. Cyclisation is one of the main reactions in reforming.",
+        "D": "D shows heptane forming methylbenzene. Aromatisation (forming a benzene ring) is a reforming reaction, even though the paper prints 3H₂ instead of the balanced 4H₂."
+      },
+      "checked": "machine"
+    },
+    "4(d)": {
+      "key": "C",
+      "idea": "Acid rain comes from nitrogen oxides and sulfur oxides reacting with water and oxygen, not from complete combustion of hydrocarbons.",
+      "right": "C shows complete combustion of octane forming carbon dioxide and water. CO₂ makes rain slightly acidic naturally, not acid rain from nitric or sulfuric acid.",
+      "wrong": {
+        "A": "N₂ and O₂ react in hot car engines to make NO, the first step towards nitric acid in acid rain.",
+        "B": "NO oxidises in air to NO₂, which reacts with water and oxygen to form nitric acid in acid rain.",
+        "D": "SO₂ from sulfur impurities oxidises to SO₃, which dissolves in rainwater to make sulfuric acid in acid rain."
+      },
+      "checked": "machine"
+    },
+    "4(e)": {
+      "key": "A",
+      "idea": "In CO, carbon has 4 outer electrons (crosses) and oxygen has 6 outer electrons (dots), sharing three pairs so both reach 8.",
+      "right": "A shows carbon with 4 crosses (2 shared, 2 lone) and oxygen with 6 dots (4 shared, 2 lone). Oxygen donates one pair datively, giving both atoms a full shell of 8 electrons.",
+      "wrong": {
+        "B": "B gives carbon 5 crosses and oxygen 5 dots. Carbon is in Group 4 (4 outer electrons) and oxygen is in Group 6 (6 outer electrons).",
+        "C": "C gives carbon 6 crosses and oxygen 4 dots, swapping their outer electron counts.",
+        "D": "D also gives carbon 6 crosses and oxygen 4 dots, reversing the outer electrons of carbon and oxygen."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "A propagation step starts with one radical and one molecule, and forms a new molecule plus another radical.",
+      "right": "In A, CH₃• reacts with Cl₂ to form CH₃Cl and regenerate Cl•. Having one radical on each side keeps the chain reaction going.",
+      "wrong": {
+        "B": "Two radicals (Cl• and CH₃•) join to leave no radicals. That is a termination step, not propagation.",
+        "C": "Two radicals (Cl• and CH₂Cl•) combine to leave no radicals. That is a termination step, not propagation.",
+        "D": "H• radicals do not form in methane chlorination, because Cl• removes H directly to make HCl and CH₃•."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Ionic solids only conduct when molten or dissolved, because their ions are fixed in a solid lattice and become mobile when melted.",
+      "right": "NaCl is an ionic lattice. Solid NaCl has fixed ions so it does not light the bulb, but molten NaCl has free-moving Na⁺ and Cl⁻ ions that conduct.",
+      "wrong": {
+        "A": "Sulfur (S) has a simple molecular structure with no ions or delocalised electrons, so it will not light the bulb even when molten.",
+        "B": "Glucose (C₆H₁₂O₆) is simple molecular with neutral molecules and no mobile charge carriers when solid or molten.",
+        "C": "Sodium (Na) is a metal with delocalised electrons, so it lights the bulb when solid as well as when molten."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Covalent bonds share electron density across both nuclei. Chlorine is much larger than hydrogen.",
+      "right": "A shows continuous electron density contours wrapping around both atoms in a covalent bond, with a much smaller lobe on the hydrogen end than on chlorine.",
+      "wrong": {
+        "B": "B shows two equal-sized lobes in a covalent bond. Hydrogen has only one shell and is much smaller than chlorine.",
+        "C": "C shows separate contour rings with zero density between the two ions. That represents an ionic bond, not covalent HCl.",
+        "D": "D shows separate ionic contour rings of equal size, which does not match a covalent HCl molecule."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Ionic bond strength increases with higher ion charges and smaller ionic radii.",
+      "right": "Mg²⁺ and O²⁻ both carry 2+ and 2− charges, giving four times the charge product of 1+ and 1− ions. Both ions are also small, so MgO has the strongest ionic bonds.",
+      "wrong": {
+        "A": "Li⁺ and F⁻ are similar in size to Mg²⁺ and O²⁻, but both have only 1+ and 1− charges, so attraction is much weaker.",
+        "B": "O²⁻ has a 2− charge, but Li⁺ only has a 1+ charge, giving weaker attraction than MgO (2+ and 2−).",
+        "C": "Mg²⁺ has a 2+ charge, but F⁻ only has a 1− charge, giving weaker attraction than MgO (2+ and 2−)."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "C",
+      "idea": "Atom economy = (molar mass of desired products ÷ total molar mass of all products) × 100%, including balancing numbers.",
+      "right": "Desired 4Fe = 4 × 55.8 = 223.2. Total product mass = 223.2 + 3 × (12.0 + 32.0) = 355.2. Atom economy = (223.2 ÷ 355.2) × 100 = 62.8%.",
+      "wrong": {
+        "A": "29.7% comes from omitting the 4 on Fe: 55.8 ÷ (55.8 + 132.0) × 100 = 29.7%. Include all balancing numbers.",
+        "B": "55.9% omits both the 4 on Fe and the 3 on CO₂: 55.8 ÷ (55.8 + 44.0) × 100 = 55.9%.",
+        "D": "83.5% omits the 3 on CO₂: 223.2 ÷ (223.2 + 44.0) × 100 = 83.5%."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "C",
+      "idea": "Find the mass of pure Fe₂O₃ first, then multiply by the mass fraction of Fe in Fe₂O₃.",
+      "right": "Mass of Fe₂O₃ = 68% of 100 = 68 tonnes. Molar mass of Fe₂O₃ = 2(55.8) + 3(16.0) = 159.6. Mass of Fe = 68 × (111.6 ÷ 159.6) = 47.5 tonnes.",
+      "wrong": {
+        "A": "23.8 tonnes uses only 1 Fe atom per Fe₂O₃ instead of 2: 68 × (55.8 ÷ 159.6) = 23.8 tonnes.",
+        "B": "35.0 tonnes makes two errors: it uses 100 tonnes (skipping 68%) and uses only 1 Fe per Fe₂O₃: 100 × (55.8 ÷ 159.6) = 35.0.",
+        "D": "69.9 tonnes skips the 68% purity step and assumes 100 tonnes of pure Fe₂O₃: 100 × (111.6 ÷ 159.6) = 69.9."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Concentration = moles ÷ volume (in dm³). Each MgCl₂ gives 2 Cl⁻ ions in solution.",
+      "right": "Moles of MgCl₂ = 4.76 ÷ 95.3 = 0.04995 mol. Volume = 0.0200 dm³, so [MgCl₂] = 0.04995 ÷ 0.0200 = 2.497 mol dm⁻³. Since each MgCl₂ gives 2 Cl⁻ ions, [Cl⁻] = 2 × 2.497 = 4.99 mol dm⁻³.",
+      "wrong": {
+        "B": "2.50 mol dm⁻³ is the concentration of MgCl₂, before multiplying by 2 for the two Cl⁻ ions per formula unit.",
+        "C": "1.25 mol dm⁻³ divides the MgCl₂ concentration by 2 instead of multiplying by 2 for Cl⁻.",
+        "D": "1.00 comes from multiplying moles (0.04995) by 20 cm³ instead of dividing by 0.0200 dm³, and omitting the × 2 for Cl⁻."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "Polarising power of a cation increases with higher charge and smaller ionic radius.",
+      "right": "Mg²⁺ and Ca²⁺ have a 2+ charge, giving stronger pull than the 1+ ions. Mg²⁺ is higher in Group 2 than Ca²⁺, so it has fewer shells, a smaller radius, and the greatest polarising power.",
+      "wrong": {
+        "A": "Na⁺ has only a 1+ charge and is larger than Mg²⁺, so its charge density and polarising power are much lower.",
+        "B": "K⁺ has only a 1+ charge and an extra electron shell, making it large with weak polarising power.",
+        "D": "Ca²⁺ has a 2+ charge, but it is larger than Mg²⁺ because it has an extra electron shell, so it polarises less strongly."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Cold dilute acidified potassium manganate(VII) oxidises alkenes into diols.",
+      "right": "Potassium manganate(VII) (KMnO₄) acidified with dilute sulfuric acid oxidises the C=C bond in ethene to add two OH groups, forming ethane-1,2-diol.",
+      "wrong": {
+        "A": "Hydrogen peroxide with manganese(IV) oxide decomposes into oxygen and water; it does not oxidise ethene to a diol.",
+        "B": "Oxygen gas at high pressure does not convert ethene into ethane-1,2-diol (it is used in polymerisation or combustion).",
+        "D": "Steam with a phosphoric(V) acid catalyst hydrates ethene into ethanol, adding H and OH rather than two OH groups."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Hazard is a fixed property of a substance; risk is the chance that the hazard causes harm in a specific use.",
+      "right": "2.0 mol dm⁻³ HCl always has the same corrosive/irritant properties, so its hazard is fixed. Risk depends on how much you use, temperature, and safety controls, so risk varies.",
+      "wrong": {
+        "A": "This reverses the terms: the intrinsic hazard of 2.0 mol dm⁻³ HCl stays fixed, while the risk changes with the procedure.",
+        "C": "Risk varies with how the acid is handled, but the intrinsic hazard of 2.0 mol dm⁻³ HCl does not change.",
+        "D": "The hazard is fixed, but the risk is not fixed because it depends on the experiment and precautions used."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "Graphene is a single atom-thick sheet of carbon hexagons, not a multi-layered structure.",
+      "right": "Graphene is a single one-atom-thick layer of graphite. Saying it has a multi-layered structure describes graphite, not graphene.",
+      "wrong": {
+        "A": "Graphene has delocalised electrons free to move across the sheet, so it is an excellent electrical conductor.",
+        "B": "A graphene sheet can be rolled into a hollow cylinder to form a carbon nanotube.",
+        "C": "Graphene is a giant covalent network of carbon atoms extending across a huge sheet, so it has a giant structure."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Find the mass of fluoride ions (F⁻), then calculate ppm = (mass of F⁻ ÷ mass of toothpaste) × 10⁶.",
+      "right": "Each mol of NaF contains 1 mol of F⁻ (19.0 g mol⁻¹). Mass of F⁻ = 1.45 × 10⁻⁵ × 19.0 = 2.755 × 10⁻⁴ g. In 0.500 g toothpaste, ppm = (2.755 × 10⁻⁴ ÷ 0.500) × 10⁶ = 551.",
+      "wrong": {
+        "A": "276 forgets to divide by the 0.500 g sample mass (giving half of 551, as if the toothpaste mass were 1.00 g).",
+        "C": "609 uses the molar mass of NaF (42.0) instead of F⁻ (19.0), and also forgets to divide by 0.500 g.",
+        "D": "1220 uses the molar mass of NaF (42.0) instead of F⁻ (19.0): (1.45 × 10⁻⁵ × 42.0 ÷ 0.500) × 10⁶ = 1218."
+      },
+      "checked": "machine"
+    }
+  }
+}
