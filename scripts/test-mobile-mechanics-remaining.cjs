@@ -1,3 +1,7 @@
+// Run with Playwright installed outside the project:
+// test_deps="$(mktemp -d)"; npm install --prefix "$test_deps" playwright
+// "$test_deps/node_modules/.bin/playwright" install chromium
+// NODE_PATH="$test_deps/node_modules" node scripts/test-mobile-mechanics-remaining.cjs http://localhost:4321
 const assert = require('node:assert/strict');
 const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
@@ -12,6 +16,9 @@ const cases = [
       { pick: /Conical/, input: ['slider', /Angular speed/], figure: /Conical pendulum/ },
       { pick: /Banked/, input: ['slider', /Bank angle/], figure: /Banked circular track/ },
     ], back: /Vertical Circle/ },
+  { mode: 'elastic', heading: /Hooke’s Law & SHM Equations/, input: ['spinbutton', /Mass m/],
+    figure: /Vertical elastic oscillation and displacement trace/, transport: /^(Play|Pause)$/,
+    sharedSubmode: { pick: /Elastic Spring/, input: ['slider', /Release extension/] } },
 ];
 const layouts = [
   ['next', 390, 844, true, true],
@@ -73,6 +80,14 @@ async function check(browser, item, [layout, width, height, touch, native]) {
     if (item.transport) assert(await stage.getByRole('button', { name: item.transport }).isVisible());
     assert(await stage.getByRole('img', { name: item.figure }).isVisible());
     if (item.mode === 'circle') await stage.getByRole('button', { name: 'θ = 90°', exact: true }).click();
+    if (item.mode === 'elastic') {
+      const play = stage.getByRole('button', { name: /^(Play|Pause)$/ });
+      const before = await play.textContent();
+      await play.click();
+      assert.notEqual(await play.textContent(), before, 'Elastic stage transport did not toggle');
+      await stage.getByRole('button', { name: 'Restart', exact: true }).click();
+      assert(await stage.locator('.mc-ebars').isVisible(), 'Elastic energy stopped being visible');
+    }
     const top = (await stage.boundingBox()).y;
     const shell = page.locator('.ui-persistent');
     const panel = shell.locator('.ui-persistent-body');
@@ -94,7 +109,7 @@ async function check(browser, item, [layout, width, height, touch, native]) {
     if (item.mode === 'com') {
       assert(await panel.getByText(/Critical angle/).isVisible(), 'toppling calculation is no longer next to the adjustment');
       assert(await panel.getByText(/^(Topples!|Does not topple)$/).isVisible(), 'toppling feedback missing');
-    } else {
+    } else if (item.mode === 'circle') {
       assert.equal(await panel.getByRole('slider', { name: /Inspect angle/ }).inputValue(), '90');
     }
     await launcher.click();
@@ -108,26 +123,37 @@ async function check(browser, item, [layout, width, height, touch, native]) {
       await launcher.click();
       await pause();
       assert(Math.abs(await heightOf() - expanded) < 4, 'reload lost expanded height');
-      for (const sub of item.sub) {
+      if (item.sharedSubmode) {
         await launcher.click();
-        await stage.getByRole('button', { name: sub.pick }).click();
-        assert(await stage.getByRole('img', { name: sub.figure }).isVisible());
-        assert(await stage.getByRole('heading', { name: item.heading }).isVisible(), 'working left the stage');
-        if (sub.pick.source === 'Banked') assert.equal(await stage.getByRole('button', { name: /^(Play|Pause)$/ }).count(), 0);
+        await stage.getByRole('button', { name: item.sharedSubmode.pick }).click();
+        assert(await stage.getByRole('img', { name: item.figure }).isVisible());
+        assert(await stage.getByRole('heading', { name: item.heading }).isVisible());
         await launcher.click();
         await pause();
-        assert(Math.abs(await heightOf() - compact) < 4, 'new submode inherited another submode’s height');
-        await notch.press('End');
+        assert(Math.abs(await heightOf() - expanded) < 4, 'same Elastic parameters pane lost its height on Spring');
+        await stepControl(panel, item.sharedSubmode.input);
+      } else {
+        for (const sub of item.sub) {
+          await launcher.click();
+          await stage.getByRole('button', { name: sub.pick }).click();
+          assert(await stage.getByRole('img', { name: sub.figure }).isVisible());
+          assert(await stage.getByRole('heading', { name: item.heading }).isVisible(), 'working left the stage');
+          if (sub.pick.source === 'Banked') assert.equal(await stage.getByRole('button', { name: /^(Play|Pause)$/ }).count(), 0);
+          await launcher.click();
+          await pause();
+          assert(Math.abs(await heightOf() - compact) < 4, 'new submode inherited another submode’s height');
+          await notch.press('End');
+          await pause();
+          await stepControl(panel, sub.input);
+          await notch.press('Home');
+          await pause();
+        }
+        await launcher.click();
+        await stage.getByRole('button', { name: item.back }).click();
+        await launcher.click();
         await pause();
-        await stepControl(panel, sub.input);
-        await notch.press('Home');
-        await pause();
+        assert(Math.abs(await heightOf() - expanded) < 4, 'original submode lost its independent height');
       }
-      await launcher.click();
-      await stage.getByRole('button', { name: item.back }).click();
-      await launcher.click();
-      await pause();
-      assert(Math.abs(await heightOf() - expanded) < 4, 'original submode lost its independent height');
       assert(await page.locator('.app-mode-pill').isVisible(), 'existing Modes launcher is missing');
       await page.evaluate(() => { location.hash = 'practice'; });
       await page.locator('.layout.mc-practice:not([hidden])').waitFor();
