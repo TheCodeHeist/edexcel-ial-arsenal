@@ -5,8 +5,7 @@
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import { RM } from '../../lib/util';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
-  import { getSurface, watchSurface } from '../../lib/surface';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
   import Bench from './Bench.svelte';
@@ -26,8 +25,7 @@
   let quiz = $state(false);
   let benchEl = $state<HTMLElement>(), atlasEl = $state<HTMLElement>();
   let benchView = $state<{ closeDrawer: () => void }>();
-  let selectedLayout = $state(getLayout()), surface = $state(getSurface().surface);
-  const mobileDrawer = $derived(selectedLayout === 'next' && surface === 'phone');
+  let mobileDrawer = $state(false);
 
   const TABS = [['explore', 'Explore'], ['predict', 'Predict'], ['unknown', 'Unknown ion', 'Unknown'], ['atlas', 'Colour atlas', 'Atlas']] as const;
   const INFO: Record<Mode, [string, string]> = {
@@ -214,14 +212,12 @@
   ]);
 
   onMount(() => {
-    initLayout();
-    const offLayout = onLayout(value => { selectedLayout = value; });
-    const offSurface = watchSurface(value => { surface = value.surface; });
+    const stopPhone = watchNextPhone(active => { mobileDrawer = active; });
     if (bench.mode !== 'unknown') bench.fresh('Cu2');
     addEventListener('hashchange', fromHash);
     glint('.at,.rx,.reagent,.bottle,.flow,.tp-row');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); offLayout(); offSurface(); };
+    return () => { removeEventListener('hashchange', fromHash); unprovide(); stopPhone(); };
   });
 </script>
 

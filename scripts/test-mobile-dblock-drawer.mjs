@@ -56,6 +56,14 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
     const panes=dock.locator('.group-pane'), sheet=label(rail,'Stock'), notebook=label(rail,'Notebook');
     const stockBody=panes.first(), noteBody=panes.last(), notch=shell.locator('.ui-notch');
     await sheet.waitFor({timeout:35000});
+    for(const launcher of [sheet,notebook]){
+      const icon=launcher.locator('svg');
+      assert.equal(await icon.count(),1,'launcher has one visible library icon');
+      assert.equal(await icon.getAttribute('aria-hidden'),'true','launcher text provides the accessible name');
+      assert.equal(await icon.getAttribute('focusable'),'false');
+      assert.ok((await icon.locator('path').getAttribute('d'))?.length,'library icon has a real path');
+      near((await box(icon)).width,18,'launcher icon width');
+    }
     const measure=await p.evaluate(()=>[document.documentElement.clientHeight,window.visualViewport.width,document.documentElement.dataset.surface]);
     assert.equal(measure[2],'phone');
     near(measure[1],width,'visual viewport width');
