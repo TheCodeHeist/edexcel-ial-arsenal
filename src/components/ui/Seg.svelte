@@ -8,4 +8,4 @@
   } = $props();
 </script>
 
-<ToggleGroup.Root bind:value {label} {options} class={cls} onValueChange={(v) => onchange?.(v)} />
+<ToggleGroup.Root density="lab-compact" bind:value {label} {options} class={cls} onValueChange={(v) => onchange?.(v)} />
