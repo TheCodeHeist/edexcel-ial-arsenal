@@ -185,7 +185,13 @@ not a replacement for typing on an actual iPhone.
 
 Use `Drawer.PersistentGroup` only for a workspace with several persistent launchers
 for one sheet. It uses the same Notch and SheetMotion as the single-pane drawer. The
-stage remains in the document's normal focus order and does not resize.
+stage remains in the document's normal focus order and does not resize. Both single and grouped drawers cap their
+highest phone stop below the measured sticky lab header only when it would block an actual header control
+(such as in short landscape or with a tall safe area). Lower stops remain unchanged if they fit; native modal
+stops are unaffected.
+
+The expanded and compact positions and touch behavior can be verified with
+`node scripts/test-persistent-header-headroom.mjs "$ARSENAL_URL"`.
 
 ```svelte
 <Drawer.PersistentGroup {panes} bind:pane bind:open bind:snap
