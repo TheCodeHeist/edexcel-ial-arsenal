@@ -46,7 +46,7 @@ blocking it. On a phone it becomes the same bottom sheet as a [Drawer](drawer.md
   or the window itself) and back to its button when it closes from inside.
 - `onOutside(e)` runs just before a press outside closes it. Call `e.preventDefault()` there to keep that press
   from reaching the page as well: InkPad does, so the tap that closes the thickness box doesn't draw a dot.
-- **On a phone** it is a bottom sheet with every [Drawer rule](drawer.md): half-way up when it opens, a notch to drag
+- **On a phone** it is a bottom sheet with every [Drawer rule](drawer.md): all the way up when it opens, a notch to drag
   or tap, flick or tap outside to close, and it rises while a text field in it has focus. The tap that closes a
   sheet only closes it, so it never opens a link that was under it.
 

@@ -52,7 +52,7 @@ When the question belongs in a Svelte view's markup, use the component:
 - Focus starts on the go-ahead button, or on the back-out button when `tone="danger"`, so Enter never destroys
   anything by accident.
 - **On a phone** it is the same bottom sheet as every Dialog ([drawer rules](drawer.md)). The question and both
-  buttons sit together at the top of the sheet, so all of it is in view while the sheet rests half-way.
+  buttons sit together at the top of the sheet, so all of it is in view at any height.
 - Screen readers hear it as an alert dialog (`role="alertdialog"`), with the title as its name.
 
 ## How it looks
