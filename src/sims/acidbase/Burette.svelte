@@ -6,6 +6,10 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import MobileControls from './MobileControls.svelte';
+
   /* 3D Burette Titration Bench: dropwise delivery, white tile colour spotting & concordant titres table (WCH13 / WCH14). */
   import View3D from './View3D.svelte';
   import Seg from '../../components/ui/Seg.svelte';
@@ -14,6 +18,11 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: BurettePrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let phone = $state(false), stage = $state<HTMLElement>();
+  const modal = $derived(phone && !off);
+  const modalId = 'acidbase-burette-controls';
+  onMount(() => watchNextPhone(active => { phone = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -90,7 +99,7 @@
   });
 </script>
 
-<main class="layout ac-bur" hidden={off}>
+<main class="layout ac-bur" hidden={off} bind:this={stage} data-app-controls-modal={modal ? modalId : undefined}>
   <section class="panel stage" aria-label="3D burette titration bench">
     <div class="stage-head">
       <div class="label-chip">
@@ -129,7 +138,16 @@
     </div>
   </section>
 
-  <aside class="side">
+  {#if !modal}<aside class="side">{@render controls()}</aside>{/if}
+</main>
+
+{#if modal}
+  <MobileControls id={modalId} scope="acidbase:burette" labClass="ac-bur" host={stage}>
+    {@render controls()}
+  </MobileControls>
+{/if}
+
+{#snippet controls()}
     <section class="panel" aria-label="Titration results table">
       <div class="ph">
         <h2>Titres table</h2>
@@ -169,5 +187,4 @@
         </ul>
       </div>
     </section>
-  </aside>
-</main>
+{/snippet}

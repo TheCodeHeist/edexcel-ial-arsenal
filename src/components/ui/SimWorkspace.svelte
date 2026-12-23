@@ -22,6 +22,7 @@
   let openPane = $state<PaneId | null>(null);
   let snap = $state(1);
   let cap = $state<HTMLElement>();
+  let modalControls = $state<{ layout: HTMLElement; id: string } | null>(null);
   let engine: Drawer.SheetMotion | null = null;
 
   const activePane = $derived(openPane ? panes.find((p) => p.id === openPane) ?? null : null);
@@ -40,6 +41,7 @@
       r.setAttribute('data-app-deck', openPane ?? 'stage');
       if (!openPane) r.style.setProperty('--app-sheet-h', '0px');
     } else {
+      modalControls = null;
       r.removeAttribute('data-app-workspace');
       r.removeAttribute('data-app-deck');
       r.style.removeProperty('--app-sheet-h');
@@ -85,7 +87,16 @@
     else closed();
   }
 
-  async function togglePane(p: Pane) {
+  async function togglePane(p: Pane, trigger: HTMLButtonElement) {
+    if (p.id === 'controls' && modalControls) {
+      // The opted-in lab owns its native dialog, while this workspace keeps
+      // its normal Stage layout and existing closed dock.
+      if (!modalControls.layout.hidden) {
+        trigger.focus({ preventScroll: true });
+        modalControls.layout.dispatchEvent(new Event('arsenal-sim-open-controls'));
+      }
+      return;
+    }
     if (openPane === p.id) { showStage(); return; }
     const wasOpen = openPane !== null;
     openPane = p.id;
@@ -177,7 +188,8 @@
       const hasInspector = kids.some((el) => el.classList.contains('inspector'));
       const hasShelf = kids.some((el) => el.classList.contains('shelf'));
       const hasNb = kids.some((el) => el.classList.contains('nb'));
-      const hasSide = kids.some((el) => el.classList.contains('side'));
+      const modalId = vis.dataset.appControlsModal;
+      const hasSide = !!modalId || kids.some((el) => el.classList.contains('side'));
 
       if (hasTray && hasInspector) {
         nextStageLabel = 'Board';
@@ -213,11 +225,12 @@
       r.style.setProperty('--app-layout-top', `${layoutTop}px`);
 
       const changed = !active || panes.map((p) => p.id).join(',') !== next.map((p) => p.id).join(',');
+      modalControls = modalId ? { layout: vis, id: modalId } : null;
       stageLabel = nextStageLabel;
       stageIcon = nextStageIcon;
       panes = next;
       active = true;
-      if (openPane && !next.some((p) => p.id === openPane)) {
+      if (openPane && (modalId || !next.some((p) => p.id === openPane))) {
         openPane = null;
         stopEngine();
       }
@@ -232,7 +245,7 @@
     };
 
     const wrapMo = new MutationObserver(scheduleScan);
-    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-app-workspace-manual'] });
+    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-app-workspace-manual', 'data-app-controls-modal'] });
 
     const rootMo = new MutationObserver(scheduleScan);
     rootMo.observe(r, { attributes: true, attributeFilter: ['data-surface', 'class'] });
@@ -271,12 +284,13 @@
   {/if}
 
   <nav class="app-deck-bar" aria-label="Workspace panels">
-    <div class="app-deck-tabs" role="tablist">
+    <div class="app-deck-tabs" role={modalControls ? undefined : 'tablist'}>
       <button
         type="button"
-        role="tab"
+        role={modalControls ? undefined : 'tab'}
         class="app-deck-tab"
-        aria-selected={openPane === null}
+        aria-current={modalControls ? 'true' : undefined}
+        aria-selected={modalControls ? undefined : openPane === null}
         onclick={showStage}
       >
         {#if stageIcon === 'flask'}
@@ -295,10 +309,12 @@
       {#each panes as p (p.id)}
         <button
           type="button"
-          role="tab"
+          role={modalControls ? undefined : 'tab'}
           class="app-deck-tab"
-          aria-selected={openPane === p.id}
-          onclick={() => togglePane(p)}
+          aria-selected={modalControls ? undefined : openPane === p.id}
+          aria-haspopup={modalControls && p.id === 'controls' ? 'dialog' : undefined}
+          aria-controls={p.id === 'controls' ? modalControls?.id : undefined}
+          onclick={(e) => togglePane(p, e.currentTarget)}
         >
           {#if p.icon === 'sliders'}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
