@@ -1,0 +1,61 @@
+{
+  "paper": "WBI11_2023_10",
+  "status": "checked",
+  "parts": {
+    "2(a)(i)": {
+      "key": "B",
+      "idea": "Activation energy is the minimum energy needed to start a reaction, measured from the energy of the reactants up to the peak of the curve.",
+      "right": "Arrow Q starts at the reactant energy level and goes up to the peak of the curve. That energy difference is the activation energy for the reaction.",
+      "wrong": {
+        "A": "Arrow P runs between the reactant energy level and the product energy level. It shows the overall energy change of the reaction, not the activation energy.",
+        "C": "Arrow R goes from the product energy level up to the peak, not from the reactant energy level. That is the activation energy of the reverse reaction.",
+        "D": "Arrow S goes all the way from the horizontal axis up to the peak, instead of starting at the reactant energy level."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "C",
+      "idea": "Time runs from left to right on the graph, so the reactant is present at the start (Y) and the product is present at the end (Z).",
+      "right": "The equation shows monophenol turning into o-diphenol, so monophenol is the reactant and o-diphenol is the product. Time Y is at the start and time Z is at the end, giving reactant monophenol at Y and product o-diphenol at Z.",
+      "wrong": {
+        "A": "This labels time Y as the product and time Z as the reactant, which is the wrong way round. Time Y is the start of the reaction, so monophenol there is the reactant.",
+        "B": "This swaps both the molecule types and the molecule names. At time Y (the start), the molecule present is the reactant monophenol, not the product o-diphenol.",
+        "D": "This gets reactant and product in the right columns, but swaps the two molecules. The equation shows monophenol is the reactant and o-diphenol is the product."
+      },
+      "checked": "machine"
+    },
+    "2(a)(iii)": {
+      "key": "C",
+      "idea": "An enzyme lowers the activation energy of a reaction by providing an alternative pathway, without changing the energy levels of the reactants or products.",
+      "right": "Arrow P shows the overall energy change between the reactants and products, which an enzyme does not change, so P shows no change. Arrow Q shows the activation energy, which an enzyme lowers, so Q decreases.",
+      "wrong": {
+        "A": "Arrow Q decreases because the enzyme lowers the activation energy, but arrow P does not increase. Enzymes do not change the energy levels of the reactants or products, so the overall energy change stays the same.",
+        "B": "An enzyme does not increase the overall energy change of the reaction (arrow P), and it lowers the activation energy (arrow Q), so Q decreases rather than showing no change.",
+        "D": "Arrow P correctly shows no change because the overall energy change between reactants and products stays the same. However, arrow Q must decrease because an enzyme lowers the activation energy."
+      },
+      "checked": "machine"
+    },
+    "5(d)(i)": {
+      "key": "B",
+      "idea": "Blood vessel diameter decreases from large arteries through small arteries to capillaries, which are the narrowest vessels, then increases again through small veins to large veins.",
+      "right": "Graph 3 starts high for large arteries, falls through small arteries to its lowest point at capillaries, and rises again through small veins to large veins. This matches how blood vessel diameter changes.",
+      "wrong": {
+        "A": "Graph 1 falls continuously from large arteries all the way to large veins. That describes blood pressure, not diameter, because veins become wider again as they join into large veins.",
+        "C": "Graph 4 rises steadily from large arteries to veins instead of dipping at the capillaries. Capillaries are much narrower than arteries and veins, so the graph must fall to a minimum there.",
+        "D": "Graph 6 is highest in the middle at capillaries and small veins, and lowest at large arteries and large veins. That is the opposite of vessel diameter, where capillaries are the narrowest."
+      },
+      "checked": "machine"
+    },
+    "5(d)(ii)": {
+      "key": "B",
+      "idea": "Only capillaries have walls one cell thick that are permeable for exchange. Arteries and veins have thick, impermeable walls.",
+      "right": "Graph 2 stays near zero across both arteries and veins, with a single sharp peak at the capillaries. This matches the fact that only capillaries are permeable.",
+      "wrong": {
+        "A": "Graph 1 is highest in large arteries and falls across capillaries and veins. Large arteries have thick, impermeable walls, so they do not have high permeability.",
+        "C": "Graph 3 is highest in large arteries and large veins and lowest at the capillaries. Only capillaries are permeable, while arteries and veins are not.",
+        "D": "Graph 6 rises across small arteries and stays high in small veins as well as capillaries. Small arteries and small veins have thicker walls and are not permeable like capillaries."
+      },
+      "checked": "machine"
+    }
+  }
+}

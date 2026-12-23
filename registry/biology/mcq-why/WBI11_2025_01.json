@@ -1,0 +1,61 @@
+{
+ "paper": "WBI11_2025_01",
+ "status": "checked",
+ "parts": {
+  "1(a)": {
+   "key": "C",
+   "idea": "Inside a water molecule, covalent bonds join oxygen to hydrogen. Because oxygen pulls electrons more strongly, water is polar and acts as a solvent.",
+   "right": "Statement 1 is false because covalent bonds join the oxygen atom to the two hydrogen atoms inside one molecule, whereas hydrogen bonds form between different water molecules. Statement 2 is true because water dissolves ionic and polar substances. Statement 3 is true because oxygen has a slight negative charge and each hydrogen has a slight positive charge. So 2 and 3 only are correct.",
+   "wrong": {
+    "A": "This includes statement 1 and leaves out statement 3. Statement 1 is wrong because covalent bonds, not hydrogen bonds, hold atoms together inside a water molecule, and statement 3 is correct.",
+    "B": "This includes statement 1 and leaves out statement 2. Statement 1 is wrong because covalent bonds, not hydrogen bonds, join the oxygen and hydrogen atoms in one molecule, and water is a solvent.",
+    "D": "This includes statement 1, which is wrong. Hydrogen bonds form between separate water molecules; the atoms within a single water molecule are joined by covalent bonds."
+   },
+   "checked": "machine"
+  },
+  "2(b)(ii)": {
+   "key": "D",
+   "idea": "Read both bar heights from the graph, then use the given formula to divide the difference between the two values by their mean and multiply by 100.",
+   "right": "For lung and bronchus cancer (the darkest bar), ethnic group 1 has 47 deaths per 100 000 people and ethnic group 3 has 18. The difference is $47 - 18 = 29$ and the mean is $\\frac{47 + 18}{2} = 32.5$. Using the given formula, $\\frac{29}{32.5} \\times 100 = 89.23$ (to 2 decimal places), so the percentage difference is 89.23 %.",
+   "wrong": {
+    "A": "0.45 is $\\frac{29}{65}$: the difference divided by the sum, not the mean, and never multiplied by 100.",
+    "B": "0.89 is $\\frac{29}{32.5}$ before multiplying by 100. Without the × 100 step it is a fraction, not a percentage.",
+    "C": "44.62 % is half the true percentage difference. It comes from dividing the difference (29) by the sum of the two values ($47 + 18 = 65$) instead of their mean (32.5) and multiplying by 100, which gives $\\frac{29}{65} \\times 100 = 44.62$ (to 2 decimal places)."
+   },
+   "checked": "machine"
+  },
+  "3(a)(i)": {
+   "key": "D",
+   "idea": "Platelets release the clotting factor thromboplastin when a blood vessel is damaged, starting the blood-clotting cascade.",
+   "right": "When platelets meet damaged tissue or a rough vessel wall, they break open and release thromboplastin. Thromboplastin (with calcium ions) then catalyses the conversion of prothrombin to thrombin to start clotting.",
+   "wrong": {
+    "A": "Fibrinogen is a soluble plasma protein, not a molecule released from platelets. It is converted into fibrin later in the clotting cascade.",
+    "B": "Prothrombin is an inactive precursor protein already dissolved in the blood plasma, not released from platelets.",
+    "C": "Thrombin is not released from platelets. It is an active enzyme formed in the plasma from prothrombin."
+   },
+   "checked": "machine"
+  },
+  "3(a)(ii)": {
+   "key": "C",
+   "idea": "Thromboplastin and thrombin are active enzymes in the clotting cascade, whereas prothrombin is an inactive precursor and fibrinogen is a soluble substrate protein.",
+   "right": "Thromboplastin is an active enzyme released by platelets that converts prothrombin into thrombin. Thrombin is then the active enzyme that converts soluble fibrinogen into insoluble fibrin. So both molecules in C are active enzymes.",
+   "wrong": {
+    "A": "Neither molecule is an active enzyme. Fibrinogen is a structural plasma protein (the substrate for thrombin), and prothrombin is an inactive enzyme precursor.",
+    "B": "Thrombin is an active enzyme, but prothrombin is its inactive precursor rather than an active enzyme.",
+    "D": "Thromboplastin is an active enzyme, but prothrombin is an inactive precursor until thromboplastin activates it into thrombin."
+   },
+   "checked": "machine"
+  },
+  "3(a)(iii)": {
+   "key": "A",
+   "idea": "Fibrin is an insoluble fibrous protein that forms a mesh in a blood clot, whereas fibrinogen, prothrombin and thromboplastin are soluble proteins.",
+   "right": "During blood clotting, thrombin converts soluble fibrinogen into insoluble fibrin. Fibrin molecules join together to form long insoluble fibres that trap red blood cells and platelets to make a clot.",
+   "wrong": {
+    "B": "Fibrinogen is a soluble globular protein dissolved in blood plasma; it only becomes insoluble after thrombin converts it to fibrin.",
+    "C": "Prothrombin is a soluble protein carried in the blood plasma.",
+    "D": "Thromboplastin is a soluble protein rather than an insoluble fibrous clot component."
+   },
+   "checked": "machine"
+  }
+ }
+}

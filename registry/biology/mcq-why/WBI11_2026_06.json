@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2026_06",
+  "status": "checked",
+  "parts": {
+    "4(a)(i)": {
+      "key": "C",
+      "idea": "In DNA, complementary base pairing means adenine (A) always pairs with thymine (T), and cytosine (C) always pairs with guanine (G).",
+      "right": "Base 1 is opposite A, so it must be T. Base 2 is opposite C, so it must be G. Base 3 is opposite A, so it must be T again. Only row C gives T, G and T.",
+      "wrong": {
+        "A": "This swaps the pairs around. In DNA, A pairs with T rather than G, and C pairs with G rather than T.",
+        "B": "Base 2 cannot be U because U (uracil) is found in RNA, not DNA. In DNA, C pairs with G.",
+        "D": "Uracil (U) is only found in RNA, not in a DNA molecule. In DNA, A pairs with T instead of U."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "A",
+      "idea": "In DNA, covalent bonds link bases to sugars, phosphodiester bonds link nucleotides along the backbone, and hydrogen bonds hold complementary bases together.",
+      "right": "Bond J links the base to the deoxyribose sugar, which is a covalent bond. Bond K links adjacent nucleotides through the phosphate group, which is a phosphodiester bond. Bond L is between the paired bases, where hydrogen bonds hold the two strands together. Row A matches all three.",
+      "wrong": {
+        "B": "Bond J is right, but DNA does not use ionic bonds here. Bond K is a phosphodiester bond along the backbone, and bond L is a hydrogen bond between bases.",
+        "C": "This swaps bonds J and L. Hydrogen bonds hold the paired bases together at L, while a covalent bond attaches the base to the sugar at J.",
+        "D": "All three bonds are wrong here. Bond J is a covalent bond, bond K is a phosphodiester bond rather than ionic, and bond L is a hydrogen bond."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "A",
+      "idea": "The aorta is the large arched blood vessel that carries oxygenated blood out of the left ventricle to the body.",
+      "right": "Vessel Z forms the main arch at the top of the heart with three upward branches, and it leads out of the thick-walled left ventricle. That makes Z the aorta.",
+      "wrong": {
+        "B": "The pulmonary artery leaves the right ventricle and forks beneath the arch of Z to carry blood to the lungs.",
+        "C": "The pulmonary veins enter the left atrium from the right side of the diagram, rather than forming the large arch at the top.",
+        "D": "The vena cava enters the right atrium on the left side of the diagram, rather than arching out from the top."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "B",
+      "idea": "Heart diagrams are drawn as if facing you, so the left side of the heart is on the right of the picture, with atria at the top and ventricles below.",
+      "right": "In the DCM diagram, the enlarged chamber labelled 'dilated region' is the lower chamber on the right side of the drawing. Because left and right are reversed in anatomical diagrams, this lower chamber is the left ventricle.",
+      "wrong": {
+        "A": "The left atrium is the smaller upper chamber above the valve on the right side of the drawing, not the large lower chamber.",
+        "C": "The right atrium is the upper chamber on the left side of the drawing, whereas the dilated chamber is at the bottom right.",
+        "D": "The right ventricle is the lower chamber on the left side of the drawing, whereas the dilated chamber is the lower chamber on the right."
+      },
+      "checked": "machine"
+    },
+    "5(a)(iii)": {
+      "key": "B",
+      "idea": "To find how many times thicker one wall is than another, measure both X–Y distances in the same unit and divide the HCM thickness by the healthy thickness.",
+      "right": "On the diagrams, the X–Y wall in the HCM heart is a little under twice as thick as in the healthy heart (in a ratio of about 5 to 3). Dividing 5 by 3 gives 1.67, which rounds to 1.7.",
+      "wrong": {
+        "A": "This divides the healthy wall thickness by the HCM wall thickness (about 3 ÷ 5 = 0.6). Because the HCM wall is thicker than the healthy wall, the ratio must be greater than 1.",
+        "C": "The X–Y wall in the HCM heart is less than twice as thick as in the healthy heart, so it cannot be 8.4 times thicker.",
+        "D": "The X–Y wall in the HCM heart is less than twice as thick as in the healthy heart, so it cannot be 23 times thicker."
+      },
+      "checked": "machine"
+    },
+    "7(c)(i)": {
+      "key": "A",
+      "idea": "To write a ratio a : b in the form x : 1, keep the same order and divide both numbers by b.",
+      "right": "From the chart, strawberries have 2.16 mmol and blueberries have 9.24 mmol per 100 g. Dividing both by 9.24 gives 2.16 ÷ 9.24 = 0.2337..., which rounds to 0.23. Keeping strawberries first gives 0.23 : 1.",
+      "wrong": {
+        "B": "2.16 ÷ 9.24 is 0.2337..., which rounds down to 0.23, not up to 0.24.",
+        "C": "This puts the numbers in the wrong order. It shows blueberries : strawberries (1 : 0.23) instead of strawberries : blueberries.",
+        "D": "This reverses the order of the ratio and also rounds 0.2337... up to 0.24 instead of down to 0.23."
+      },
+      "checked": "machine"
+    },
+    "7(c)(ii)": {
+      "key": "B",
+      "idea": "Read the units on the y-axis: the values are per 100 g of food. Find the mass of coffee beans needed, then divide by the mass per mug.",
+      "right": "The chart shows 22.73 mmol per 100 g of roasted coffee beans, so you need 100 g of beans. Each mug uses 15 g, so the number of mugs is 100 ÷ 15 = 6.666..., which rounds to 6.7.",
+      "wrong": {
+        "A": "100 ÷ 15 is 6.666..., which rounds up to 6.7 rather than down to 6.6.",
+        "C": "151.3 mugs is far too many: 151.3 × 15 g would use over 2200 g of coffee beans, not the 100 g that contains 22.73 mmol.",
+        "D": "151.4 mugs is far too many: 151.4 × 15 g would use over 2200 g of coffee beans, not the 100 g that contains 22.73 mmol."
+      },
+      "checked": "machine"
+    },
+    "8(c)(i)": {
+      "key": "C",
+      "idea": "Lactose is a disaccharide made of glucose and galactose. Digestion breaks it down by hydrolysis, which uses water rather than producing it.",
+      "right": "Hydrolysis of lactose splits the glycosidic bond between its two monomers, glucose and galactose. Water is used up as a reactant in hydrolysis, so galactose molecules are the only other product.",
+      "wrong": {
+        "A": "Fructose is a monomer of sucrose (glucose + fructose), not lactose. Lactose is made of glucose and galactose.",
+        "B": "Both parts are wrong: lactose contains galactose rather than fructose, and water is used up during hydrolysis rather than produced.",
+        "D": "Galactose is right, but water is not a product. Water is a reactant used to break the glycosidic bond during hydrolysis (it is only produced in condensation)."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2024_01",
+  "status": "checked",
+  "parts": {
+    "3(a)": {
+      "key": "C",
+      "idea": "Passive solute transport moves dissolved particles down a concentration gradient without using ATP. Osmosis is only the movement of water.",
+      "right": "Both diffusion and facilitated diffusion move solutes passively down a concentration gradient. Simple diffusion goes straight through the phospholipid bilayer, while facilitated diffusion uses channel or carrier proteins.",
+      "wrong": {
+        "A": "Active transport moves solutes against a concentration gradient using energy from ATP, so it is not passive movement down a gradient.",
+        "B": "Active transport moves solutes against a concentration gradient, and osmosis moves water molecules rather than a solute.",
+        "D": "Osmosis is the net movement of water molecules down a water potential gradient, not the movement of a solute."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "A",
+      "idea": "Carrier proteins span the cell membrane and change shape to move specific molecules or ions across, as in active transport and facilitated diffusion.",
+      "right": "Active transport uses membrane carrier proteins and ATP to pump substances across the membrane. Simple diffusion goes straight through the phospholipid bilayer, and exocytosis uses vesicles fusing with the membrane.",
+      "wrong": {
+        "B": "Active transport uses carrier proteins, but exocytosis moves substances out of the cell in membrane-bound vesicles rather than through carrier proteins.",
+        "C": "Simple diffusion passes directly through the phospholipid bilayer without carrier proteins, and active transport is missing.",
+        "D": "Simple diffusion crosses the phospholipid bilayer directly, and exocytosis uses vesicles rather than carrier proteins."
+      },
+      "checked": "machine"
+    },
+    "3(c)": {
+      "key": "B",
+      "idea": "Bulk transport moves particles that are too large to pass through membrane proteins or the phospholipid bilayer.",
+      "right": "Endocytosis takes large particles or bacteria into a cell by folding the cell surface membrane inwards to engulf them inside a vesicle.",
+      "wrong": {
+        "A": "Active transport uses carrier proteins to move small ions or molecules across the membrane, not large particles or bacteria.",
+        "C": "Exocytosis uses vesicles to release substances out of a cell, whereas the question asks about taking them in.",
+        "D": "Facilitated diffusion moves small ions or polar molecules through channel or carrier proteins, which are too narrow for large particles or bacteria."
+      },
+      "checked": "machine"
+    },
+    "3(d)": {
+      "key": "B",
+      "idea": "The core of the cell membrane is made of hydrophobic fatty acid tails, so small non-polar, lipid-soluble molecules can dissolve in it and pass straight through.",
+      "right": "Small lipid-soluble molecules pass directly through the hydrophobic phospholipid bilayer down their concentration gradient by simple diffusion, without needing membrane proteins.",
+      "wrong": {
+        "A": "Active transport uses carrier proteins and ATP to move ions or polar molecules against a concentration gradient, rather than lipid-soluble molecules crossing directly.",
+        "C": "Facilitated diffusion uses channel or carrier proteins for polar or charged particles that cannot cross the hydrophobic core of the bilayer.",
+        "D": "Osmosis is only the movement of water molecules across a partially permeable membrane, not lipid-soluble molecules."
+      },
+      "checked": "machine"
+    },
+    "3(e)": {
+      "key": "B",
+      "idea": "In a membrane protein, amino acid R groups match their surroundings: polar inside an aqueous pore, and non-polar against the hydrophobic lipid tails.",
+      "right": "Channel proteins let water-soluble polar molecules or ions pass through, so the R groups lining the inside of the channel must be mostly polar. The outside faces the hydrophobic fatty acid tails of the membrane, so those R groups must be mostly non-polar.",
+      "wrong": {
+        "A": "Polar R groups on the outside would be repelled by the hydrophobic fatty acid tails in the middle of the phospholipid bilayer.",
+        "C": "Non-polar R groups inside the channel would not let polar substances pass, and polar R groups outside would not mix with the hydrophobic lipid tails.",
+        "D": "Non-polar R groups lining the inside of the channel would repel the polar molecules and ions that travel through channel proteins."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "B",
+      "idea": "$\\text{BMI} = \\text{mass in kg} \\div (\\text{height in m})^2$. Convert height from centimetres to metres before squaring it.",
+      "right": "Convert 165 cm to 1.65 m. Then calculate $\\text{BMI} = \\frac{65}{1.65^2} = \\frac{65}{2.7225} = 23.88$, which rounds to 24.",
+      "wrong": {
+        "A": "23.88 rounds up to 24, not down to 23.",
+        "C": "39 comes from dividing 65 by 1.65 ($65 \\div 1.65 = 39.4$), which forgets to square the height.",
+        "D": "40 is much higher than the correct value of 23.88 from $65 \\div 1.65^2$, and even exceeds $65 \\div 1.65 = 39.4$."
+      },
+      "checked": "machine"
+    },
+    "5(a)(iii)": {
+      "key": "B",
+      "idea": "Overweight covers BMIs from 25 up to, but not including, 30 ($25 \\le \\text{BMI} < 30$). The obese category begins at a BMI of 30.",
+      "right": "Since overweight stops below 30, a BMI of exactly 30 is included in the obese category along with values above 30. That is written as $\\text{BMI} \\ge 30$.",
+      "wrong": {
+        "A": "$\\text{BMI} > 30$ leaves out a BMI of exactly 30, which is already in the obese category rather than overweight.",
+        "C": "$\\text{BMI} < 30$ describes people who are below the obese threshold (underweight, normal weight or overweight).",
+        "D": "$\\text{BMI} \\le 30$ describes a BMI of 30 or less, whereas obesity is a BMI of 30 or more."
+      },
+      "checked": "machine"
+    },
+    "5(c)(i)": {
+      "key": "C",
+      "idea": "Amylose is an unbranched chain of $\\alpha$-glucose joined by 1,4-glycosidic bonds. Breaking a glycosidic bond uses water in a hydrolysis reaction.",
+      "right": "Amylase breaks down amylose into maltose by adding water to split bonds, which is hydrolysis. Because amylose is unbranched, it only contains 1–4 glycosidic bonds.",
+      "wrong": {
+        "A": "Condensation joins monosaccharides together and releases water, whereas amylase breaks bonds by hydrolysis.",
+        "B": "Condensation builds bonds rather than breaking them, and amylose has 1–4 glycosidic bonds rather than 1–6 branches.",
+        "D": "Amylose is an unbranched chain with only 1–4 glycosidic bonds; 1–6 glycosidic bonds occur at branch points in amylopectin and glycogen."
+      },
+      "checked": "machine"
+    }
+  }
+}

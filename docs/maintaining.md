@@ -75,8 +75,8 @@ Commit a person's review verdicts on their own, as theirs, before your fixes. A 
 Pilot files (one per subject; `draft` will not overwrite one without `--force`): `registry/physics/mcq-why/WPH11_2023_06.json`,
 `registry/chemistry/mcq-why/WCH11_2023_06.json`, `registry/biology/mcq-why/WBI11_2023_06.json`.
 This is a mission of its own, not an intake step. It runs unit by unit through `pipeline/mcq_why.py`
-(order: **Physics** `WPH11`, `WPH12`, `WPH14`, `WPH15` done; **Chemistry** `WCH11`, `WCH12`, `WCH14`, `WCH15` done; next **Biology**
-`WBI11`–`WBI15`, once the owner starts it):
+(order: **Physics** `WPH11`, `WPH12`, `WPH14`, `WPH15` done; **Chemistry** `WCH11`, `WCH12`, `WCH14`, `WCH15` done; now **Biology**
+`WBI11` (under way), then `WBI12`, `WBI14`, `WBI15`; the owner asked for Biology one paper at a time: draft, blind check and review each paper before starting the next):
 
 1. Check progress: `python3 pipeline/mcq_why.py status [unit]`.
 2. Pass 1 (drafting, newest series first): `python3 pipeline/mcq_why.py briefs draft <unit> [--papers N]`.

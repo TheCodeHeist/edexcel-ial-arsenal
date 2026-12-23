@@ -1,0 +1,72 @@
+{
+  "paper": "WBI11_2023_01",
+  "status": "checked",
+  "parts": {
+    "4(a)(i)": {
+      "key": "D",
+      "idea": "Learn the features of a vein: it carries blood to the heart, has valves to stop backflow and has an endothelial lining.",
+      "right": "P is the vena cava, which brings blood back into the right atrium. In this question it is treated as a typical vein, so all three vein features count. The official answer is 3.",
+      "wrong": {
+        "A": "0 says none of the statements fit P. P is a vein, and all three statements describe a typical vein.",
+        "B": "1 counts only one feature. Carrying blood to the heart, having valves and having an endothelial lining are all counted for P as a vein.",
+        "C": "2 leaves out one feature. All three statements are counted as true for P as a vein."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "C",
+      "idea": "Blood vessels are classified by the direction of blood flow, not by oxygen content. Arteries carry blood away from the heart.",
+      "right": "Q is the pulmonary artery, which takes blood from the right ventricle to the lungs. It is classified as an artery because it carries blood away from the heart.",
+      "wrong": {
+        "A": "Q does carry deoxygenated blood to the lungs, but oxygen content does not define an artery. Systemic veins also carry deoxygenated blood.",
+        "B": "Q carries deoxygenated blood to the lungs, not oxygenated blood. In any case, oxygen level does not classify a vessel as an artery.",
+        "D": "Veins carry blood back to the heart, not arteries. Q leaves the right ventricle and carries blood away from the heart."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iii)": {
+      "key": "C",
+      "idea": "The coronary arteries branch off from the base of the aorta to supply the heart muscle with oxygenated blood.",
+      "right": "R is the aorta, the main artery leaving the left ventricle. The coronary arteries branch directly from the aorta just above the semilunar valve, so C is right.",
+      "wrong": {
+        "A": "P is the vena cava, which returns deoxygenated blood to the right atrium. The coronary arteries branch from the aorta (R), not the vena cava.",
+        "B": "Q is the pulmonary artery, which carries deoxygenated blood to the lungs. The coronary arteries carry oxygenated blood and branch from the aorta (R).",
+        "D": "S is the pulmonary vein, which brings oxygenated blood into the left atrium. The coronary arteries branch from the aorta (R) after blood leaves the left ventricle."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iv)": {
+      "key": "A",
+      "idea": "T is the left atrioventricular (bicuspid) valve. It is open whenever pressure in the left atrium is higher than in the left ventricle.",
+      "right": "During cardiac diastole, blood flows passively from the left atrium into the relaxed left ventricle through valve T. During atrial systole, the atrium contracts to push more blood through, so T is open in both stages.",
+      "wrong": {
+        "B": "T is open during atrial systole, but not only then. It is also open during cardiac diastole, when blood flows passively into the relaxed ventricle.",
+        "C": "T is open during cardiac diastole, not ventricular systole. When the ventricle contracts, higher ventricular pressure forces valve T shut to stop backflow.",
+        "D": "T is closed during ventricular systole, not open. Contracting the ventricle raises its pressure above the atrium, pushing the valve shut."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "C",
+      "idea": "A heart-healthy diet lowers cardiovascular disease risk by keeping cholesterol intake low and antioxidant intake high.",
+      "right": "Low dietary cholesterol helps reduce blood LDL levels, lowering plaque build-up in arteries. High antioxidants help protect cells and LDLs from oxidative damage. So row C (low cholesterol, high antioxidants) describes this diet.",
+      "wrong": {
+        "A": "Antioxidants are high, which is right, but cholesterol is listed as high. High cholesterol intake raises blood LDL levels and increases CVD risk.",
+        "B": "Both columns are the wrong way round. High cholesterol and low antioxidants would raise blood LDLs and increase CVD risk rather than lower it.",
+        "D": "Low cholesterol is right, but antioxidants are listed as low. A diet that lowers CVD risk is high in antioxidants, not low."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "B",
+      "idea": "A phospholipid molecule has a hydrophilic (water-attracting) phosphate head and two hydrophobic (water-repelling) fatty acid tails.",
+      "right": "The polar phosphate group forms the head and interacts with water, so it is hydrophilic. The two non-polar fatty acid chains form the tails and face away from water, so they are hydrophobic. That matches B.",
+      "wrong": {
+        "A": "This swaps the two parts of the molecule. Fatty acids form the hydrophobic tails, while the phosphate group forms the hydrophilic head.",
+        "C": "This swaps both the chemical groups and the water properties between the head and the tails. The head is a hydrophilic phosphate group, and the tails are hydrophobic fatty acids.",
+        "D": "The parts are in the right places, but their water properties are swapped. The phosphate head is hydrophilic, and the fatty acid tails are hydrophobic."
+      },
+      "checked": "machine"
+    }
+  }
+}

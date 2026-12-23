@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2024_06",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "A",
+      "idea": "Every amino acid has an amine group and a carboxyl group on a central carbon, so all amino acids contain carbon, hydrogen, oxygen and nitrogen.",
+      "right": "Every amino acid has carbon in its central backbone and oxygen in its carboxyl group. Both elements are found in all amino acids, regardless of the R group.",
+      "wrong": {
+        "B": "Sulfur is only in the R groups of a few amino acids, such as cysteine and methionine, not in all amino acids.",
+        "C": "Magnesium is not found in amino acids. It is a mineral ion found in chlorophyll, not part of amino acid structure.",
+        "D": "Magnesium is not found in amino acids, even though oxygen is present in every amino acid's carboxyl group."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "C",
+      "idea": "Amino acids join together by peptide bonds. Each bond forms in a condensation reaction that releases one molecule of water.",
+      "right": "Enzymes are proteins made of amino acids linked by peptide bonds. Joining two amino acids removes a water molecule, which is a condensation reaction.",
+      "wrong": {
+        "A": "An ester bond joins fatty acids to glycerol in lipids, not amino acids in proteins.",
+        "B": "Ester bonds belong to lipids, not proteins, and hydrolysis breaks bonds using water rather than forming them.",
+        "D": "A peptide bond is right, but hydrolysis uses water to break peptide bonds rather than join amino acids together."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "A",
+      "idea": "In DNA, complementary base pairing joins adenine (A) with thymine (T) via two hydrogen bonds, and cytosine (C) with guanine (G) via three.",
+      "right": "Q is thymine, and in DNA thymine always pairs with adenine. The diagram also shows two dashed lines between P and Q, which matches the two hydrogen bonds between adenine and thymine.",
+      "wrong": {
+        "B": "Cytosine pairs with guanine using three hydrogen bonds, not with thymine.",
+        "C": "Guanine pairs with cytosine using three hydrogen bonds, not with thymine.",
+        "D": "Uracil is found in RNA instead of thymine. In DNA, thymine pairs with adenine, not uracil."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "D",
+      "idea": "In DNA, phosphodiester bonds link sugars and phosphates along the backbone, covalent bonds join bases to sugars, and hydrogen bonds hold base pairs together.",
+      "right": "R is between a phosphate circle and a sugar pentagon in the backbone, so R is a phosphodiester bond. S joins a base rectangle to a sugar pentagon, so S is a covalent bond. T is the dashed lines between two bases, so T is a hydrogen bond.",
+      "wrong": {
+        "A": "This swaps R and S. R links a sugar and phosphate in the backbone (phosphodiester), whereas S links a base to its sugar (covalent).",
+        "B": "This swaps R and T. Hydrogen bonds (T) hold complementary bases together across the middle, while phosphodiester bonds (R) form the sugar-phosphate backbone.",
+        "C": "All three bonds are in the wrong columns: R is phosphodiester in the backbone, S is covalent between base and sugar, and T is hydrogen between bases."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "B",
+      "idea": "In the pulmonary circulation, the pulmonary artery carries blood from the right ventricle to the lungs, and the pulmonary vein returns it to the left atrium.",
+      "right": "Q is the pulmonary artery leaving the right ventricle to carry blood to the lungs. S is the pulmonary vein returning blood from the lungs into the left atrium. So Q and S serve the lungs.",
+      "wrong": {
+        "A": "P is the vena cava, which brings blood from the body rather than the lungs, though Q is the pulmonary artery.",
+        "C": "P is the vena cava and R is the aorta. Both belong to the systemic circulation carrying blood to and from the body, not the lungs.",
+        "D": "R is the aorta, which carries blood from the left ventricle to the body rather than the lungs, though S is the pulmonary vein."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "A",
+      "idea": "Veins carry blood at low pressure and have valves along their length to prevent backflow. Arteries carry blood at high pressure and do not have valves along their length.",
+      "right": "P is the vena cava, which is a vein carrying low-pressure blood back to the right atrium, so it has valves along its length. Q (pulmonary artery) and R (aorta) are arteries, which only have semilunar valves at their base.",
+      "wrong": {
+        "B": "P is a vein (vena cava), but R is the aorta, which is an artery and has no valves along its length.",
+        "C": "Q is the pulmonary artery. Arteries carry blood at high pressure and do not have valves along their length.",
+        "D": "Q is the pulmonary artery and R is the aorta. Both are arteries, so neither has valves along its length."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iii)": {
+      "key": "C",
+      "idea": "The coronary arteries branch directly from the base of the aorta to supply oxygenated blood to the heart muscle.",
+      "right": "R is the aorta, the main artery leaving the left ventricle. The coronary arteries branch off just above the aortic semilunar valve to supply heart muscle cells with oxygen and glucose.",
+      "wrong": {
+        "A": "P is the vena cava, which returns deoxygenated blood from the body into the right atrium.",
+        "B": "Q is the pulmonary artery, which carries deoxygenated blood from the right ventricle to the lungs.",
+        "D": "S is the pulmonary vein, which brings oxygenated blood from the lungs into the left atrium."
+      },
+      "checked": "machine"
+    },
+    "5(b)(ii)": {
+      "key": "C",
+      "idea": "Percentage = (number with haemophilia A ÷ total world population) × 100.",
+      "right": "Divide the number with haemophilia A by the world population: $\\frac{185218}{7.87 \\times 10^9} = 2.35 \\times 10^{-5}$. Multiply by 100 to get a percentage: $2.35 \\times 10^{-5} \\times 100 = 2.35 \\times 10^{-3}$.",
+      "wrong": {
+        "A": "This has a positive power of 10 ($10^5$ instead of $10^{-3}$), which is far above 100% and impossible for a rare condition.",
+        "B": "This has a positive power of 10 ($10^3$ instead of $10^{-3}$), giving 2350%, which is impossible when only a tiny fraction of the population is affected.",
+        "D": "This is the proportion $\\frac{185218}{7.87 \\times 10^9} = 2.35 \\times 10^{-5}$ before multiplying by 100 to convert it into a percentage."
+      },
+      "checked": "machine"
+    }
+  }
+}
