@@ -44,6 +44,7 @@ Home and End to the ends.
 | `onValueChange(v, e)` | After a different item is chosen, with the click (a theme change starts its animation from it). Choosing the chosen one again does nothing. |
 | `label` | What the group chooses, for screen readers. The chips look also shows it. |
 | `look` | `seg` or `chips`. |
+| `density` | `lab-compact` for compact New Design phone lab segments; leave unset in other controls. |
 | `slide` | seg look: the pill slides (default). `false` for a row that wraps or scrolls sideways (the booklet's sections, the maths tables), where a sliding pill would jump between lines. |
 | `heading` | chips look: show `label` before the chips (default) or not. |
 | `options` | Items from data, instead of `<ToggleGroup.Item>`s. |
@@ -62,4 +63,10 @@ docked side window) keeps its own slide logic for now.
 - seg: a pill track; the chosen item is a filled `--ink` pill with `--bg` text, the others `--muted`. The pill slides
   with the site's spring, or jumps when motion is reduced. Flat (redesign): no inner highlight on the pill.
 - On narrow screens an item with a short label shows that instead.
+- In New Design phone simulations, `density="lab-compact"` uses the original compact track and monospaced
+  labels so equally long short choices (e.g. Ni and Fe) have equal widths. The visual track stays compact while
+  the actual touch area is at least 44px in either direction, with the vertical extension reserved outside the
+  track and between wrapped rows. The indicator slides within a row, but switches directly between rows.
+  The legacy lab-only `Seg` wrapper opts in automatically. A reader's
+  dyslexia-friendly typeface or text size still takes precedence. This does not change the default phone Toggle Group (e.g. the Home subject selector), Classic, tablet, desktop, or independent toggles.
 - chips: the label in small mono capitals, 64px wide, on its own line under 760px.

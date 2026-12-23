@@ -14,6 +14,7 @@
   import { indicator } from '../../lib/motion';
   import * as Drawer from './drawer';
   import { coverModesDock, resetModesDock, revealModesDock } from './drawer/modesDock';
+  import { buttonClass } from './button';
   import { initLayout, getLayout, onLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
   import { getSurface, onSurface } from '../../lib/surface';
   import { kernel } from '../../lib/kernel/store.svelte';
@@ -203,9 +204,15 @@
   {@render modeTabs()}
 
   <Drawer.Root bind:open={modeSheet}>
-    <Drawer.Content label={`Switch ${title} mode`}
+    <Drawer.Content label={`Switch ${title} mode`} class={betaPhone ? 'app-mode-sheet' : ''} fitInitialSnap={betaPhone} sheetPreset={betaPhone ? 'calm-dim' : undefined}
       syncSheetScrim={betaPhone} onClosed={() => overlayClosed('modes')}>
-      <Drawer.Header title={`${title} · Modes`} />
+      <Drawer.Header title={`${title} · Modes`} close={!betaPhone}>
+        {#snippet actions()}
+          {#if betaPhone}
+            <Drawer.Close class={buttonClass({ class: 'app-mode-done' })}>Done</Drawer.Close>
+          {/if}
+        {/snippet}
+      </Drawer.Header>
       <Drawer.Body class="app-mode-grid">
         {#each tabs as [v, long] (v)}
           <button type="button" class="app-mode-item" aria-pressed={value === v} onclick={() => pickMode(v)}>

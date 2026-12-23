@@ -8,6 +8,34 @@
    so the sliding pill and text stay centred regardless of the number of choices. */
 :where(:root[data-surface="phone"]) .seg{align-items:center}
 :where(:root[data-surface="phone"]) .seg>button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:0 8px;line-height:1}
+/* Mobile labs have the original 39.5px track. The 31.5px painted segments
+   still have a 44px vertical hit area: reserve the extra space outside the
+   track and between any wrapped rows, rather than painting a taller pill. */
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .seg[data-density="lab-compact"] {
+  --seg-hit:44px;
+  margin-block:2.25px;
+  row-gap:12.5px;
+}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .seg[data-density="lab-compact"]>button {
+  position:relative;
+  min-height:31.5px;
+  min-width:var(--seg-hit);
+  padding:6px 14px;
+  font-family:var(--f-mono);
+  font-variant-ligatures:none;
+  line-height:1.5;
+}
+:where(:root[data-surface="phone"][data-ui="flat"][data-font="dyslexia"] body.sim) .seg[data-density="lab-compact"]>button {
+  font-family:var(--f-body);
+}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .seg[data-density="lab-compact"]>button::after {
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  inset-block-start:50%;
+  block-size:max(100%, var(--seg-hit));
+  translate:0 -50%;
+}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .seg>.ind{background:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .seg.has-ind button[aria-pressed="true"]{background:transparent}

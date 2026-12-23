@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { persistentHeadroom } from './persistentHeadroom';
   import { onMount, untrack, type Snippet } from 'svelte';
   import { Icon } from '../icon';
   import type { IconName } from '../icon/icons';
@@ -43,11 +44,15 @@
         const area = node.parentElement!;
         const inset = parseFloat(getComputedStyle(area).paddingBottom) || 0;
         const viewport = document.documentElement.clientHeight;
-        const maximum = Math.max(minHeight + 2, viewport - inset - 16);
-        const heights = (pixels ?? [maximum]).map((h) => Math.min(maximum, Math.max(minHeight + 1, Math.round(h))));
-        high = Math.max(...heights); low = heights[0];
         const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
         fullWidth = Math.min(area.clientWidth, (rem || 16) * 34);
+        const fallbackTop = 16;
+        const requestedHeight = pixels ? Math.max(...pixels) : viewport;
+        const top = persistentHeadroom(area, fallbackTop, Math.max(fallbackTop, viewport - inset - requestedHeight), fullWidth);
+        node.style.setProperty('--persistent-headroom', `${top}px`);
+        const maximum = Math.max(minHeight + 2, viewport - inset - top);
+        const heights = (pixels ?? [maximum]).map((h) => Math.min(maximum, Math.max(minHeight + 1, Math.round(h))));
+        high = Math.max(...heights); low = heights[0];
         pillWidth = Math.min(fullWidth, Math.max(112, (caption?.offsetWidth ?? 64) + 44));
         return { offsets: heights.map((h) => high - h), closed: high - minHeight };
       },
@@ -199,7 +204,7 @@
     pointer-events:none;
   }
   .ui-persistent {
-    --persistent-limit:max(52px, calc(100dvh - var(--persistent-keyboard, 0px) - env(safe-area-inset-bottom, 0px) - 24px));
+    --persistent-limit:max(52px, calc(100dvh - var(--persistent-keyboard, 0px) - env(safe-area-inset-bottom, 0px) - var(--persistent-gap) - var(--persistent-headroom, 16px)));
     position:relative; box-sizing:border-box; height:52px; min-height:52px; max-height:var(--persistent-limit);
     width:max-content; max-width:min(100%, 34rem); display:grid; grid-template-rows:minmax(0, 1fr) 52px;
     overflow:hidden; border:1px solid var(--rim); border-radius:var(--r-xl);

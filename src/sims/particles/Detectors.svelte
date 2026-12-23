@@ -208,7 +208,7 @@
         </div>
       {/if}
     </div>
-    <Carousel newDesignPhoneLab noun="detectors" listClass="picker" role="group" aria-label="Detector">
+    <Carousel newDesignPhoneLab noun="detectors" data-lab-presets listClass="picker" role="group" aria-label="Detector">
       <button type="button" class="fchip" aria-pressed={prefs.det === 'cloud'} onclick={() => choose('cloud')}>Cloud chamber</button>
       <button type="button" class="fchip" aria-pressed={prefs.det === 'bubble'} onclick={() => choose('bubble')}>Bubble chamber</button>
       <button type="button" class="fchip" aria-pressed={prefs.det === 'collider'} onclick={() => choose('collider')}>Collider detector <span class="beyond">beyond the spec</span></button>

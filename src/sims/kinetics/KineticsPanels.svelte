@@ -20,7 +20,7 @@
   readSnap={(id) => heights.readSnap(id) === 'expanded' ? 1 : 0}
   onSnap={(id, index) => heights.saveSnap(id, index === 1 ? 'expanded' : 'compact')}>
   {#snippet content(id)}
-    <div class="kinetics-pane-content {variant}">
+    <div class="kinetics-pane-content {variant}" class:kinetics-learn={id === 'learn'}>
       {#if id === 'controls'}{@render controls()}{:else}{@render learn()}{/if}
     </div>
   {/snippet}

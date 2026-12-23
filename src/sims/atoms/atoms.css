@@ -6,11 +6,6 @@
 :root[data-surface="phone"][data-ui="flat"] body[data-tool="atoms-bonding-lab"] .stage .spacebox .space{
   max-inline-size:100%;
 }
-/* Offset each side of the sticky header by its own safe-area padding. */
-:root[data-surface="phone"][data-ui="flat"] body[data-tool="atoms-bonding-lab"] .top{
-  margin-inline:calc(-1 * max(10px,env(safe-area-inset-left,0px))) calc(-1 * max(10px,env(safe-area-inset-right,0px)));
-}
-
 /* ===== shared SVG graph styling (IE, IMF, Mass Spec) ===== */
 .ab-svg{width:100%;height:auto;display:block;font-family:var(--f-mono);overflow:visible}
 .ab-svg .ax{stroke:var(--ink);stroke-width:1.4}
@@ -113,4 +108,14 @@
 /* On a phone the fixed Controls launcher does not occupy the stage's grid. */
 :where(.ab-shapes,.ab-orbitals,.ab-ie,.ab-lattices,.ab-imf,.ab-mass).layout[data-app-workspace-manual]{
   grid-template-columns:minmax(0,1fr);
+}
+
+/* Reserve enough scroll room for the last stage control to clear the fixed pill. */
+.ab-shapes[data-app-workspace-manual] .atoms-shapes-model-row{
+  padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+/* These independent display toggles use the theme accent, unlike the Mode segment. */
+:root[data-surface="phone"][data-ui="flat"] body.sim .ab-shapes[data-app-workspace-manual] .playbar > .chip[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
 }

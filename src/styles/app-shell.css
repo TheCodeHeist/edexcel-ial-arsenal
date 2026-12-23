@@ -152,6 +152,8 @@
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
   overflow-y:auto;padding-bottom:4px;
 }
+/* Full-height phone sheets keep their choices at natural row height. */
+:root[data-surface="phone"][data-ui="flat"] body.sim .app-mode-grid{align-content:start}
 .app-mode-item{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   min-height:48px;padding:10px 12px;text-align:left;
@@ -164,6 +166,12 @@
   background:var(--accent-soft);color:var(--accent);font-weight:700;
 }
 .app-mode-item svg{width:16px;height:16px;flex:none}
+/* Keep the native mode actions out of an asymmetric phone cutout. */
+.app-mode-sheet :is(.ui-dialog-header,.app-mode-grid){
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+:root[data-surface="phone"][data-ui="flat"] body.sim .app-mode-sheet button.app-mode-done{min-height:44px}
 .app-action-list{
   display:flex;flex-direction:column;gap:8px;overflow-y:auto;
 }

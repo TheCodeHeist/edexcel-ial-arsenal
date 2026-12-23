@@ -11,12 +11,12 @@
   import { tick, untrack, type Snippet } from 'svelte';
   import { useDialog, lockScroll, sheetForm } from './context.svelte';
   import Notch from './Notch.svelte';
-  import { SheetMotion, dialogSurface, openingSnap, SHEET_SNAPS, type SnapPoint } from './sheet';
+  import { SheetMotion, dialogSurface, contentOpeningPlan, openingSnap, SHEET_SNAPS, type SnapPoint } from './sheet';
   import type { HTMLDialogAttributes } from 'svelte/elements';
 
   let {
     label, size = 'md', align = 'top', kind = 'dialog', snapPoints, snap = $bindable(0), dismissible = true,
-    closeThreshold = 0.3, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
+    closeThreshold = 0.3, fitInitialSnap = false, sheetPreset, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
   }: Omit<HTMLDialogAttributes, 'class' | 'children' | 'open'> & {
     /** what a screen reader announces, when the dialog has no <Dialog.Title> */
     label?: string;
@@ -31,6 +31,10 @@
     snapPoints?: readonly SnapPoint[];
     /** sheet form only: which snap point it opens at and is at (an index into snapPoints); bind it to follow it */
     snap?: number;
+    /** Opt-in for a short, bounded sheet: use the natural content height as the lower stop when it fits. */
+    fitInitialSnap?: boolean;
+    /** Calm 360ms enter/exit and a dark dimmer synchronized with the sheet. Default is unchanged. */
+    sheetPreset?: 'calm-dim';
     /** false: no closing by backdrop, Escape or swipe; only its own buttons close it */
     dismissible?: boolean;
     /** sheet form only: how far below the lowest snap point (0 to 1) a drag must go to close it */
@@ -54,11 +58,15 @@
   let back: HTMLElement | null = null;
   let closing = false;
   let downOnBackdrop = false;
-  const points = $derived(snapPoints ?? SHEET_SNAPS);
+  let fitPoints = $state<readonly SnapPoint[]>();
+  let releaseFit: (() => void) | undefined;
+  const defaultPoints = $derived(snapPoints ?? SHEET_SNAPS);
+  const points = $derived(fitPoints ?? defaultPoints);
   const multi = $derived(points.length > 1);
+  const syncScrim = $derived(syncSheetScrim || sheetPreset === 'calm-dim');
 
   const config = () => ({
-    snapPoints: points, snap, dismissible, closeThreshold,
+    snapPoints: points, snap, dismissible, closeThreshold, modalMotion: sheetPreset === 'calm-dim' ? 'calm' as const : undefined,
     onSnap: (i: number) => { snap = i; },
     onDismiss: () => { ctx.open = false; },
   });
@@ -69,6 +77,9 @@
   function finish() {
     engine?.destroy();
     engine = null;
+    releaseFit?.();
+    releaseFit = undefined;
+    fitPoints = undefined;
     shown = false;
     closing = false;
     unlock?.();
@@ -95,16 +106,35 @@
       shown = true;
       const sheet = sheetForm(kind);
       if (sheet) b.style.transform = 'translateY(110%)';
-      if (sheet && syncSheetScrim) dlg.style.setProperty('--ui-scrim-o', '0');
+      if (sheet && syncScrim) dlg.style.setProperty('--ui-scrim-o', '0');
       else dlg.style.removeProperty('--ui-scrim-o');
       dlg.showModal();
       unlock = lockScroll();
-      if (sheet) {
-        untrack(() => { snap = openingSnap(points, snap); });
-        engine = new SheetMotion(dialogSurface(dlg, b, syncSheetScrim), config);
-        engine.expandWhileTyping((n) => b.contains(n));
+      function prepareSheet(fit: boolean) {
+        if (fit) {
+          const updateFit = (opening: boolean) => untrack(() => {
+            const keepFull = !opening && snap === points.length - 1;
+            const plan = contentOpeningPlan(defaultPoints, b!);
+            fitPoints = plan.points;
+            snap = keepFull ? plan.points.length - 1 : plan.snap;
+          });
+          updateFit(true);
+          // Update the geometry before the engine's resize listener reads the stops.
+          const resize = () => { if (!closing) updateFit(false); };
+          window.addEventListener('resize', resize);
+          releaseFit = () => window.removeEventListener('resize', resize);
+        } else untrack(() => { snap = openingSnap(points, snap); });
+        engine = new SheetMotion(dialogSurface(dlg!, b!, syncScrim), config);
+        engine.expandWhileTyping((n) => b!.contains(n));
       }
-      void tick().then(() => { focusFirst(b, sheet); engine?.enter(); });
+      if (sheet && !fitInitialSnap) prepareSheet(false);
+      void tick().then(() => {
+        if (!ctx.open || !dlg.open || closing) return;
+        // Opt-in measurements need the rendered content, before the first frame at a snap.
+        if (sheet && !engine && fitInitialSnap) prepareSheet(true);
+        focusFirst(b, sheet);
+        engine?.enter();
+      });
     } else if (dlg.open && !closing) {
       closing = true;
       void (engine ? engine.exit() : fadeOut(b)).then(finish);
@@ -112,7 +142,7 @@
   });
 
   // if the page swaps (soft navigation) while it's open, let the page scroll again
-  $effect(() => () => { engine?.destroy(); unlock?.(); });
+  $effect(() => () => { engine?.destroy(); releaseFit?.(); unlock?.(); });
 
   /* showModal() picks its focus before the content has rendered, so it lands on the notch or on nothing. Once the
      content is there, focus what asked for it (data-autofocus: the attribute, not autofocus, so the browser doesn't act
@@ -144,7 +174,7 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-<dialog bind:this={el} class="ui-dialog" data-kind={kind} data-size={size} data-align={align} data-sync-sheet-scrim={syncSheetScrim ? '' : undefined} {...rest}
+<dialog bind:this={el} class="ui-dialog" data-kind={kind} data-size={size} data-align={align} data-sync-sheet-scrim={syncScrim ? '' : undefined} data-sheet-preset={sheetPreset} {...rest}
   aria-label={label}
   aria-labelledby={label || !ctx.hasTitle ? undefined : ctx.titleId}
   aria-describedby={ctx.hasDescription ? ctx.descriptionId : undefined}
