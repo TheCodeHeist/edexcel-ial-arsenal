@@ -1,7 +1,7 @@
 <script lang="ts" generics="T extends string">
   /* The simulation top bar: title | tools | mode tabs (design book §2).
      On phone (data-surface="phone"), collapses into a native 48px app bar:
-     [←] Title | [Mode ▾] (for 5+ mode labs, opens a 2-column native Mode Sheet) | [⋯] (opens native Tools Action Sheet).
+     [←] Title | [Mode ▾] (for 5+ mode labs, opens a 2-column native Mode Sheet) | [⋯] (opens a Quick Tools popover on New Design phones).
      On desktop & tablet, renders the standard header & mode strip untouched.
      Inside the redesign's shell (a lab moved to /next/, LabShell.astro) the page already has the bar with search, the
      booklet, settings and Ask, so on desktop and tablet this draws the redesign's page header (back pill to the
@@ -13,6 +13,7 @@
   import DataBooklet from './DataBooklet.svelte';
   import { indicator } from '../../lib/motion';
   import * as Drawer from './drawer';
+  import * as Popover from './popover';
   import { coverModesDock, resetModesDock, revealModesDock } from './drawer/modesDock';
   import { buttonClass } from './button';
   import { initLayout, getLayout, onLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
@@ -35,6 +36,8 @@
   let tabEl = $state<HTMLElement>();
   let modeSheet = $state(false);
   let toolsSheet = $state(false);
+  let quickOpen = $state(false);
+  let kernelReturn = $state<HTMLElement | null>(null);
   let phone = $state(typeof window !== 'undefined' && getSurface().surface === 'phone');
   let activeOverlay: Overlay | null = null;
   const modesOwner = {};
@@ -103,6 +106,12 @@
   }
 
   function runTool(which: Tool) {
+    if (quickOpen) {
+      quickOpen = false;
+      // Let the popover release its top layer and restore focus before handing off.
+      void tick().then(() => launchTool(which, true));
+      return;
+    }
     if (activeOverlay === 'tools') {
       queuedTool ??= which;
       toolsSheet = false;
@@ -112,18 +121,34 @@
     launchTool(which);
   }
 
-  function launchTool(which: Tool) {
+  function launchTool(which: Tool, fromQuick = false) {
     if (which === 'ai') {
+      if (fromQuick && !kernel.open && document.activeElement instanceof HTMLElement) {
+        kernelReturn = document.activeElement;
+        void tick().then(() => document.querySelector<HTMLElement>('#kernel-panel .kx-head button[aria-label="Close Kernel"]')?.focus({ preventScroll: true }));
+      }
       kernel.open = true;
     } else if (which === 'cmd') {
       window.dispatchEvent(new CustomEvent('arsenal-cmd'));
     } else if (which === 'booklet') {
-      window.dispatchEvent(new CustomEvent('arsenal-booklet'));
+      window.dispatchEvent(new CustomEvent('arsenal-booklet', fromQuick ? { detail: 'open' } : undefined));
     } else {
       // Defer 1 tick so click-outside listener on PerfPicker doesn't immediately close it
       setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-settings')), 0);
     }
   }
+
+  $effect(() => {
+    if (!kernelReturn || kernel.open) return;
+    const opener = kernelReturn;
+    kernelReturn = null;
+    void tick().then(() => {
+      const focused = document.activeElement;
+      if (!kernel.open && opener.isConnected && (focused === document.body || document.querySelector('#kernel-panel')?.contains(focused))) {
+        opener.focus({ preventScroll: true });
+      }
+    });
+  });
 
   $effect(() => {
     void value;
@@ -178,6 +203,19 @@
         </svg>
       </button>
     {/if}
+    {#if betaPhone}
+      <Popover.Root bind:open={quickOpen}>
+        <Popover.Trigger class="perf-btn app-more-btn" aria-label="Tools and settings">
+          {@render moreIcon()}
+        </Popover.Trigger>
+        <Popover.Content label="Tools and settings" align="end" sheet={false} class="app-quick-tools">
+          <h2>Tools &amp; Settings</h2>
+          <div class="app-action-list">
+            {@render toolActions()}
+          </div>
+        </Popover.Content>
+      </Popover.Root>
+    {:else}
     <button
       type="button"
       class="perf-btn app-more-btn"
@@ -186,10 +224,9 @@
       aria-expanded={toolsSheet}
       onclick={() => toggleOverlay('tools')}
     >
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
-      </svg>
+      {@render moreIcon()}
     </button>
+    {/if}
     <!-- in the shell these are the bar's; a second copy would answer Ctrl+K twice -->
     {#if !inShell}
       <div class="desktop-tools">
@@ -228,31 +265,43 @@
     </Drawer.Content>
   </Drawer.Root>
 
+  {#if !betaPhone}
   <Drawer.Root bind:open={toolsSheet}>
     <Drawer.Content label="Tools and settings" onClosed={() => overlayClosed('tools')}>
       <Drawer.Header title="Tools & Settings" />
       <Drawer.Body class="app-action-list">
-        <div class="app-action-pair">
-          <button type="button" class="app-action-row" onclick={() => runTool('ai')}>
-            <span class="app-action-i accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg></span>
-            <span class="app-action-txt"><b>Ask Kernel AI</b><small>Get step-by-step help on this lab</small></span>
-          </button>
-          <AskElsewhere prompt={() => askPrompt({ ask: 'Help me understand what this lab shows and the Edexcel IAL topic behind it, step by step. I will tell you what I am stuck on.', page: { name: title } })} />
-        </div>
-        <button type="button" class="app-action-row" onclick={() => runTool('booklet')}>
-          <span class="app-action-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg></span>
-          <span class="app-action-txt"><b>Formula &amp; Data Booklet</b><small>Constants, equations, periodic &amp; stat tables</small></span>
-        </button>
-        <button type="button" class="app-action-row" onclick={() => runTool('cmd')}>
-          <span class="app-action-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></span>
-          <span class="app-action-txt"><b>Quick Search</b><small>Jump to any lab, topic, or past paper</small></span>
-        </button>
-        <button type="button" class="app-action-row" onclick={() => runTool('settings')}>
-          <span class="app-action-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" /></svg></span>
-          <span class="app-action-txt"><b>Settings &amp; Themes</b><small>Palette, appearance, performance &amp; layout</small></span>
-        </button>
+        {@render toolActions()}
       </Drawer.Body>
     </Drawer.Content>
   </Drawer.Root>
+  {/if}
 </header>
 {/if}
+
+{#snippet moreIcon()}
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
+  </svg>
+{/snippet}
+
+{#snippet toolActions()}
+  <div class="app-action-pair">
+    <button type="button" class="app-action-row" onclick={() => runTool('ai')}>
+      <span class="app-action-i accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg></span>
+      <span class="app-action-txt"><b>Ask Kernel AI</b><small>Get step-by-step help on this lab</small></span>
+    </button>
+    <AskElsewhere prompt={() => askPrompt({ ask: 'Help me understand what this lab shows and the Edexcel IAL topic behind it, step by step. I will tell you what I am stuck on.', page: { name: title } })} />
+  </div>
+  <button type="button" class="app-action-row" onclick={() => runTool('booklet')}>
+    <span class="app-action-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg></span>
+    <span class="app-action-txt"><b>Formula &amp; Data Booklet</b><small>Constants, equations, periodic &amp; stat tables</small></span>
+  </button>
+  <button type="button" class="app-action-row" onclick={() => runTool('cmd')}>
+    <span class="app-action-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></span>
+    <span class="app-action-txt"><b>Quick Search</b><small>Jump to any lab, topic, or past paper</small></span>
+  </button>
+  <button type="button" class="app-action-row" onclick={() => runTool('settings')}>
+    <span class="app-action-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" /></svg></span>
+    <span class="app-action-txt"><b>Settings &amp; Themes</b><small>Palette, appearance, performance &amp; layout</small></span>
+  </button>
+{/snippet}
