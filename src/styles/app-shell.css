@@ -147,7 +147,7 @@
   font-size:12.5px;
 }
 
-/* Mode picker and Tools list: the content of SimHeader's two Drawers (ui/drawer), which only phones open */
+/* Mode picker and Tools list: shared content for SimHeader's phone picker and Quick Tools */
 .app-mode-grid{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
   overflow-y:auto;padding-bottom:4px;
@@ -810,4 +810,25 @@
 /* Print: never show app chrome */
 @media print{
   .app-tabbar,.app-deck-bar,.sim-ai-fab{display:none !important}
+}
+
+
+/* New Design phone Quick Tools stays attached to the top-bar button. The
+   popover primitive handles top-layer placement and light dismissal. */
+.app-quick-tools{
+  width:19rem;max-width:calc(100vw - max(8px,env(safe-area-inset-left,0px)) - max(8px,env(safe-area-inset-right,0px)));
+  padding:5px;scrollbar-width:none;transform-origin:top right;
+}
+.app-quick-tools h2{margin:0;padding:6px 9px;color:var(--ink-2);font:700 12px/1.2 var(--f-body)}
+.app-quick-tools :is(.app-action-list,.app-action-pair){gap:2px}
+.app-quick-tools .app-action-list{overflow:visible}
+.app-quick-tools .app-action-row{gap:9px;padding:4px 7px;min-height:44px;border-color:transparent;background:transparent}
+.app-quick-tools .app-action-row:is(:hover,:focus-visible){background:var(--surf-2)}
+.app-quick-tools .app-action-row:active{transform:none}
+.app-quick-tools .app-action-i{width:28px;height:28px}
+.app-quick-tools .app-action-i svg{width:16px;height:16px}
+.app-quick-tools .app-action-txt b{font-size:.875rem}
+.app-quick-tools .app-action-txt small{display:none}
+.app-quick-tools .app-action-pair .kx-else > .btn.kx-else-go{
+  display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
 }
