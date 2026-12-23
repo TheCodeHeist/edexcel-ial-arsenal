@@ -1,5 +1,6 @@
 <script lang="ts" generics="P extends string">
   /* A single nonmodal surface for workspace controls whose launchers and panes stay mounted. */
+  import { outsideDrawerTap } from './outsideTap';
   import { onMount, tick, untrack, type Snippet } from 'svelte';
   import Notch from '../dialog/Notch.svelte';
   import { SHEET_SNAPS, SheetMotion, type SheetSurface } from '../dialog/sheet';
@@ -271,6 +272,12 @@
       }
     });
   }
+
+  $effect(() => {
+    const owner = area;
+    if (!open || holding || !dismissible || !owner) return;
+    return outsideDrawerTap(el => owner.contains(el), () => close(false));
+  });
 
   function escape(event: KeyboardEvent) {
     if (!open || holding || !dismissible || event.key !== 'Escape' || event.defaultPrevented || document.querySelector('dialog[open]')) return;

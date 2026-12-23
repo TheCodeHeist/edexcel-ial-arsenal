@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { outsideDrawerTap } from './outsideTap';
   import { onMount, untrack, type Snippet } from 'svelte';
   import { Icon } from '../icon';
   import type { IconName } from '../icon/icons';
@@ -20,6 +21,7 @@
   let button: HTMLButtonElement | undefined = $state(), caption: HTMLElement | undefined = $state();
   let keyboardInset = $state(0);
   let engine: SheetMotion | null = null;
+  let outsideClosing = false;
 
   const minHeight = 52;
   function makeSurface(node: HTMLElement, body: HTMLElement): SheetSurface {
@@ -110,10 +112,21 @@
       } else {
         // A queued focusout must not restore the typing stop over the closed pill.
         engine?.forgetTypingRestore();
-        if (panel?.contains(document.activeElement)) button?.focus({ preventScroll: true });
+        if (!outsideClosing && panel?.contains(document.activeElement)) button?.focus({ preventScroll: true });
+        outsideClosing = false;
         engine?.measure();
         void engine?.exit();
       }
+    });
+  });
+
+  $effect(() => {
+    const owner = shell;
+    if (!open || !dismissible || !owner) return;
+    return outsideDrawerTap(el => owner.contains(el), () => {
+      if (!open) return;
+      outsideClosing = true;
+      open = false;
     });
   });
 
