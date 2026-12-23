@@ -10,13 +10,15 @@
   import { setGroup } from './context.svelte';
   import Item from './Item.svelte';
 
-  let { value = $bindable(), onValueChange, label, look = 'seg', slide: glide = true, heading = look === 'chips', options, class: cls = '', children }: {
+  let { value = $bindable(), onValueChange, label, look = 'seg', density, slide: glide = true, heading = look === 'chips', options, class: cls = '', children }: {
     value: T;
     /** called after the value changed, with the press (a theme change starts its animation from it) */
     onValueChange?: (v: T, e: MouseEvent) => void;
     /** what the group chooses, for screen readers ("Appearance mode"); the chips look also shows it */
     label: string;
     look?: 'seg' | 'chips';
+    /** Restore the compact lab track only on phone in the New Design. */
+    density?: 'lab-compact';
     /** seg look: the pill slides between items (default). Off for a row that wraps or scrolls sideways, where a
         pill moving between lines would jump. */
     slide?: boolean;
@@ -52,7 +54,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div class="{look === 'seg' ? 'seg' : 'frow'} {cls}" role="group" aria-label={label} use:slide={look === 'seg' && glide} onkeydown={keys}>
+<div class="{look === 'seg' ? 'seg' : 'frow'} {cls}" role="group" aria-label={label} data-density={look === 'seg' ? density : undefined} use:slide={look === 'seg' && glide} onkeydown={keys}>
   {#if look === 'chips' && heading}<b>{label}</b>{/if}
   {#if options}
     {#each options as [v, text, short] (v)}
