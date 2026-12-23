@@ -66,6 +66,7 @@ docked side window) keeps its own slide logic for now.
 - In New Design phone simulations, `density="lab-compact"` uses the original compact track and monospaced
   labels so equally long short choices (e.g. Ni and Fe) have equal widths. The visual track stays compact while
   the actual touch area is at least 44px in either direction, with the vertical extension reserved outside the
-  track and between wrapped rows. The legacy lab-only `Seg` wrapper opts in automatically. A reader's
+  track and between wrapped rows. The indicator slides within a row, but switches directly between rows.
+  The legacy lab-only `Seg` wrapper opts in automatically. A reader's
   dyslexia-friendly typeface or text size still takes precedence. This does not change the default phone Toggle Group (e.g. the Home subject selector), Classic, tablet, desktop, or independent toggles.
 - chips: the label in small mono capitals, 64px wide, on its own line under 760px.

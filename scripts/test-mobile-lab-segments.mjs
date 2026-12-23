@@ -1,7 +1,7 @@
 // Requires an accessible local dev or compiled site with Playwright.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { mkdir } from 'node:fs/promises';
+import { mkdir,writeFile } from 'node:fs/promises';
 const {chromium,devices}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.argv[2]||'http://127.0.0.1:4321';
 const capture=process.env.ARSENAL_SEG_SCREENSHOTS;
@@ -22,7 +22,7 @@ async function open(p,layout,mode,label) {
 }
 async function context({viewport,surface='phone',layout='next',a11y=null,dark=false}){
   const ctx=await browser.newContext({...(surface==='phone'?devices['iPhone 13']:surface==='tablet'?devices['iPad (gen 7)']:{}),
-    viewport,screen:viewport,deviceScaleFactor:1,serviceWorkers:'block'});
+    viewport,screen:viewport,deviceScaleFactor:1,reducedMotion:'no-preference',serviceWorkers:'block'});
   await ctx.addInitScript(({layout,a11y,dark})=>{
     localStorage.setItem('arsenal-layout',JSON.stringify(layout));
     localStorage.setItem('arsenal-mode',JSON.stringify(dark?'dark':'light'));
@@ -63,7 +63,7 @@ async function phone(viewport) {
     for(const [mode,label] of modes){
       const group=await open(p,'next',mode,label);
       const mark=await group.getAttribute('data-density');
-      assert.equal(mark,'lab-compact'); 
+      assert.equal(mark,'lab-compact');
       const met=await read(group), labels=met.controls;
       if(capture&&viewport.width===390)await group.screenshot({path:`${capture}/candidate-${mode}.png`});
       assert.equal(met.surface,'phone');assert.equal(met.ui,'flat');
@@ -116,6 +116,56 @@ async function phone(viewport) {
   }finally{await ctx.close();}
 }
 
+
+async function selectionMotion(p,group,from,to) {
+  const mark=await group.evaluate((g,{from,to})=>{
+    const buttons=[...g.querySelectorAll(':scope > button')], indicator=g.querySelector(':scope > .ind');
+    const mark=[buttons[from],buttons[to]].map(b=>({x:b.offsetLeft,y:b.offsetTop}));
+    // Measure the painted indicator in the track coordinate system. The
+    // stage text may reflow above it when the chosen simulation mode changes.
+    const samples=[];
+    const state={samples,stop:false};
+    window.arsenalSegMotion=state;
+    const start=performance.now();
+    function frame(now){
+      const css=getComputedStyle(indicator);
+      samples.push({x:parseFloat(css.left),y:parseFloat(css.top)});
+      if(!state.stop&&now-start<1500)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    return mark;
+  },{from,to});
+  const r=(await items(group).nth(to).boundingBox());
+  await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2+21);
+  assert.equal(await items(group).nth(to).getAttribute('aria-pressed'),'true');
+  const samples=await p.evaluate(async()=>{
+    const state=window.arsenalSegMotion;
+    await new Promise(resolve=>setTimeout(resolve,550));
+    state.stop=true;
+    return state.samples;
+  });
+  assert.ok(samples.length>3);
+  assert.ok(samples.some(f=>near(f.x,mark[1].x,1)&&near(f.y,mark[1].y,1)),'indicator reaches the selected button');
+  return {samples,mark};
+}
+async function expectWrappedIndicator(p,group,met){
+  const cs=met.controls;
+  assert.equal(cs[0].pressed,true);
+  assert.ok(near(cs[0].rect.y,cs[1].rect.y)&&cs[2].rect.y>cs[1].rect.y+30,'fixture contains both a same-row and cross-row choice');
+  await p.waitForFunction(()=>!!document.querySelector('.seg[aria-label="Circular motion type"]>.ind[data-placed]:not(.no-anim)'));
+  const same=await selectionMotion(p,group,0,1);
+  const {samples:xSamples,mark:xMark}=same;
+  const minX=Math.min(...xMark.map(m=>m.x))+3,maxX=Math.max(...xMark.map(m=>m.x))-3;
+  assert.ok(xSamples.some(f=>f.x>minX&&f.x<maxX&&near(f.y,xMark[0].y,1)),'indicator still glides along the same row');
+  const {samples,mark}=await selectionMotion(p,group,1,2);
+  assert.ok(samples.every(f=>mark.some(end=>near(f.x,end.x,1)&&near(f.y,end.y,1))),
+    'indicator switches rows without travelling diagonally through unrelated segments');
+  if(capture){
+    await writeFile(`${capture}/wrapped-segment-motion.json`,JSON.stringify({sameRow:same,otherRow:{samples,mark}},null,2));
+    await group.screenshot({path:`${capture}/candidate-320-mechanics-wrapped.png`});
+  }
+}
+
 async function otherLabs(){
   const ctx=await context({viewport:size(320,568)}), p=await ctx.newPage();p.setDefaultTimeout(25000);
   try{
@@ -138,8 +188,11 @@ async function otherLabs(){
           assert.ok(b.rect.y+b.rect.h/2-(cs[i-1].rect.y+cs[i-1].rect.h/2)>=43.5,label+' wrapped row touch areas do not overlap');
         }
       }
-      const last=cs.at(-1).rect;
-      await p.touchscreen.tap(last.x+last.w/2,last.y+last.h/2+21);
+      if(label==='Circular motion type')await expectWrappedIndicator(p,group,met);
+      else {
+        const last=cs.at(-1).rect;
+        await p.touchscreen.tap(last.x+last.w/2,last.y+last.h/2+21);
+      }
       assert.equal(await items(group).last().getAttribute('aria-pressed'),'true');
       assert.equal(await group.locator(':scope > button[aria-pressed="true"]').count(),1);
       console.log('PASS independent lab at 320px',label,'rows',new Set(cs.map(b=>Math.round(b.rect.y))).size);
