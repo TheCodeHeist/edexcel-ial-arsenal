@@ -47,7 +47,8 @@ in view.
   If the content is too tall to fit, the existing stops stay in place and it opens fully with scroll.
 - On a New Design phone, actual drawers use the same 360ms non-overshooting enter and exit as the persistent
   lab dock. Modal Drawers share the `calm-dim` tint, synchronized with the sheet, instead of veiling the page
-  behind them. Quick Tools still opens fully on phones, and every drawer retains its snap policy.
+  behind them, and every drawer retains its snap policy. New Design phone **Quick Tools** is an anchored
+  popover (not a drawer), so it does not use this motion or dimmer.
   The same motion applies to a responsive popover only if it already opens as a bottom drawer (such as Settings);
   it synchronizes its existing popover scrim. Anchored popovers, ordinary dialogs and desktop/Classic surfaces
   keep their existing motion.
