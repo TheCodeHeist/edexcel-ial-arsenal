@@ -1,4 +1,5 @@
 <script lang="ts" generics="P extends string">
+  import { persistentHeadroom } from './persistentHeadroom';
   /* A single nonmodal surface for workspace controls whose launchers and panes stay mounted. */
   import { onMount, tick, untrack, type Snippet } from 'svelte';
   import Notch from '../dialog/Notch.svelte';
@@ -76,8 +77,11 @@
         endWidth = root.offsetWidth;
         startWidth = Math.min(endWidth, dock.offsetWidth || 160);
         const clearance = getComputedStyle(root);
-        const maximum = Math.max(floor + 2, document.documentElement.clientHeight - keyboardInset
-          - parseFloat(clearance.paddingBottom) - parseFloat(clearance.paddingTop));
+        const visibleBottom = document.documentElement.clientHeight - keyboardInset - parseFloat(clearance.paddingBottom);
+        const fallbackTop = parseFloat(clearance.paddingTop);
+        const requestedHeight = pixels ? Math.max(...pixels) : visibleBottom;
+        const top = persistentHeadroom(root, fallbackTop, Math.max(fallbackTop, visibleBottom - requestedHeight), endWidth);
+        const maximum = Math.max(floor + 2, visibleBottom - top);
         const heights = (pixels ?? [maximum]).map(h => Math.min(maximum, Math.max(floor + 1, Math.round(h))));
         high = Math.max(...heights);
         low = heights[0];
