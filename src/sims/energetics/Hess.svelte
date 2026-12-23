@@ -67,7 +67,7 @@
       {/if}
     </div>
 
-    <Carousel newDesignPhoneLab noun="Hess cycles" listClass="picker" role="group" aria-label="Choose a Hess cycle">
+    <Carousel newDesignPhoneLab data-lab-presets noun="Hess cycles" listClass="picker" role="group" aria-label="Choose a Hess cycle">
       {#each HESS_CYCLES as c (c.id)}
         <button type="button" class="chip" class:on={prefs.cycle === c.id} aria-pressed={prefs.cycle === c.id} onclick={() => pickCycle(c.id)}>{c.name}</button>
       {/each}

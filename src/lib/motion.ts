@@ -10,6 +10,8 @@
 
 import { isReducedMotion } from './perf';
 
+const compactLabSelections = new WeakMap<HTMLElement, HTMLElement>();
+
 /* Moves the pills of some containers. Adding missing pills, measuring and moving are three separate passes: mixed,
    each measurement would make the browser lay the page out again after the move before it. */
 function syncInd(cs: Iterable<HTMLElement>, instant = false) {
@@ -27,7 +29,13 @@ function measureInd(c: HTMLElement, instant: boolean): () => void {
   const ind = c.querySelector<HTMLElement>(':scope>.ind')!;
   const sel = c.querySelector<HTMLElement>(':scope>[aria-selected="true"],:scope>[aria-pressed="true"]');
   if (!sel || !sel.offsetParent) return () => { ind.style.opacity = '0'; ind.dataset.placed = ''; };
-  const snap = instant || !ind.dataset.placed; // first placement (or reappearing) snaps; every later change slides
+  const compactLab = c.matches(':root[data-ui="flat"][data-surface="phone"] body.sim .seg[data-density="lab-compact"]');
+  const previous = compactLab ? compactLabSelections.get(c) : undefined;
+  // Wrapped lab choices have no neighbour along a diagonal. Switch directly
+  // between rows, but preserve the same-row slide and every other indicator.
+  const crossedRow = previous && previous !== sel && previous.offsetParent === sel.offsetParent
+    && (previous.offsetTop + previous.offsetHeight <= sel.offsetTop || sel.offsetTop + sel.offsetHeight <= previous.offsetTop);
+  const snap = instant || !ind.dataset.placed || crossedRow;
   const under = c.classList.contains('subtabs');
   const at = {
     left: sel.offsetLeft + 'px', width: sel.offsetWidth + 'px',
@@ -35,6 +43,8 @@ function measureInd(c: HTMLElement, instant: boolean): () => void {
     height: under ? '2.5px' : sel.offsetHeight + 'px',
   };
   return () => {
+    if (compactLab) compactLabSelections.set(c, sel);
+    else compactLabSelections.delete(c);
     ind.dataset.placed = '1';
     if (snap) ind.classList.add('no-anim');
     ind.style.opacity = '1';
