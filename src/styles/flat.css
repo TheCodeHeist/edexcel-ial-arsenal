@@ -892,8 +892,9 @@
 :root[data-surface="phone"] .flat .s-head .lede{margin-top:12px;font-size:15.5px}
 :root[data-surface="phone"] .flat .unit-track{margin-inline:-18px}
 :root[data-surface="phone"] .flat .unit-rail{padding-inline:18px;scroll-padding-inline:18px}
-:root[data-surface="phone"] .flat .car-arrow[data-dir="-1"]{left:8px}
-:root[data-surface="phone"] .flat .car-arrow[data-dir="1"]{right:8px}
+/* The ordinary Carousel keeps its outer inset; lab circles use the actual list edges. */
+:root[data-surface="phone"] .flat :where(.car-track:not([data-carousel-lab]))>.car-arrow[data-dir="-1"]{left:8px}
+:root[data-surface="phone"] .flat :where(.car-track:not([data-carousel-lab]))>.car-arrow[data-dir="1"]{right:8px}
 :root[data-surface="phone"] .flat .u-detail :is(h2,h3){font-size:17px}
 /* the room for the tab bar belongs to the footer, not the page under the canvas, where it showed as an empty strip */
 :root[data-surface="phone"] body.flat{padding-bottom:0}

@@ -38,9 +38,11 @@ With `bare`, give the child row the `car-list` class as usual.
 </Carousel>
 ```
 
-The new-design phone lab opt-in uses the same round arrows and edge fade as every Carousel. Earlier lab previews
-used flat chevrons with a surface-matched fill; that variant is not part of this implementation. Earlier/later
-follow the reading direction in LTR and RTL.
+New Design phone labs use the shared 32px circular arrow inside a 44px touch target. Each arrow overlays its
+own scroll edge, centered vertically on the actual list rather than the wrapper margins. It never reserves
+a gutter. Show only Later at the start, only Earlier at the end, both when both directions overflow, and
+neither when the choices fit. Earlier/later follow the reading direction in LTR and RTL. Preserve rows that
+deliberately wrap, and do not convert compact control groups into carousels just to give them arrows.
 
 For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in a phone
 viewport with the new design, then switch to Classic and desktop. Verify the inactive arrow never blocks the
