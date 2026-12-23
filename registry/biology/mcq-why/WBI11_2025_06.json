@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2025_06",
+  "status": "checked",
+  "parts": {
+    "1(b)": {
+      "key": "B",
+      "idea": "Drugs used to treat short blood clotting times must slow down clotting. Anticoagulants and platelet inhibitors both prevent clots from forming too quickly.",
+      "right": "Anticoagulants interfere with clotting factors (such as reducing prothrombin synthesis), and platelet inhibitors stop platelets sticking together. Together, both drugs lengthen clotting time and reduce clot formation.",
+      "wrong": {
+        "A": "Anticoagulants slow clotting, but antihypertensives lower blood pressure rather than increasing blood clotting time.",
+        "C": "Antihypertensives lower blood pressure and statins lower blood cholesterol. Neither drug slows down blood clotting.",
+        "D": "Platelet inhibitors reduce clotting, but statins lower blood cholesterol rather than slowing down blood clotting."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "D",
+      "idea": "An S-shaped curve is called sigmoid. When y increases as x increases, the graph shows a positive correlation.",
+      "right": "The graph has a smooth S-shape, so it is a sigmoid curve. As the partial pressure of oxygen rises along the x-axis, the percentage saturation of haemoglobin rises too, which is a positive correlation.",
+      "wrong": {
+        "A": "It shows a positive correlation, but the line is not linear (straight). It bends into an S-shape, which is sigmoid.",
+        "B": "The curve is neither linear nor negative. It is S-shaped (sigmoid), and percentage saturation increases rather than decreases as partial pressure rises.",
+        "C": "The curve is sigmoid, but the correlation is not negative. Saturation goes up as partial pressure goes up, rather than going down."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "B",
+      "idea": "Higher carbon dioxide concentration shifts the oxygen dissociation curve to the right, which is called the Bohr effect.",
+      "right": "Increased carbon dioxide lowers blood pH, so haemoglobin has a lower affinity for oxygen and releases more oxygen to respiring tissues. This shift of the curve to the right is the Bohr effect.",
+      "wrong": {
+        "A": "Benedict is named in Benedict's test for reducing sugars, not the effect of carbon dioxide on haemoglobin.",
+        "C": "Fick's law describes the rate of diffusion across a surface, not the shift of the oxygen dissociation curve.",
+        "D": "Stahl (with Meselson) worked on semi-conservative DNA replication, not haemoglobin or gas transport."
+      },
+      "checked": "machine"
+    },
+    "3(b)(i)": {
+      "key": "D",
+      "idea": "Convert both measurements to the same unit before finding a ratio, then divide both numbers by the smaller value. There are 1000 μm in 1 mm.",
+      "right": "The lumen diameter is 30 mm = 30 000 μm and the wall thickness is 500 μm (or 0.5 mm). Dividing both by the smaller value, 500 μm (or 0.5 mm), gives 60.00 : 1.00 exactly.",
+      "wrong": {
+        "A": "This divides 30 by 500 without converting mm and μm to the same unit, giving 0.06 : 1.00 and making the lumen appear narrower than the wall.",
+        "B": "Dividing both sides of 30 mm : 0.5 mm by 30 gives 1 : 0.0167, not 1.00 : 0.02 exactly. Rounding 0.0167 to 0.02 turns the ratio into 50 : 1 instead of the exact 60.00 : 1.00 obtained by dividing by the smaller value.",
+        "C": "This divides both sides of 30 : 500 by 30 without converting mm and μm to the same unit (500 ÷ 30 = 16.67), making the wall appear 16.67 times wider than the lumen."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "B",
+      "idea": "The non-polar (hydrophobic) fatty acid tails in the centre of the bilayer block large polar (hydrophilic) molecules from passing straight through.",
+      "right": "R points to the fatty acid tails of the phospholipids. Because these tails are non-polar and hydrophobic, they repel polar molecules and stop them diffusing across the bilayer.",
+      "wrong": {
+        "A": "Q is a phosphate head. Phosphate heads are polar (hydrophilic), so they attract rather than block polar molecules.",
+        "C": "T is the carbohydrate chain of a glycoprotein on the outside of the membrane. It is polar and involved in cell recognition, not blocking diffusion.",
+        "D": "V is a transmembrane protein (carrier protein or pump). Instead of blocking polar molecules, these proteins help transport them across the membrane."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "D",
+      "idea": "Ions are charged and cannot cross the hydrophobic core on their own. They diffuse through water-filled channel proteins that span the bilayer.",
+      "right": "U is a channel protein spanning the entire membrane with a central pore. This pore provides a hydrophilic path for ions to diffuse across by facilitated diffusion.",
+      "wrong": {
+        "A": "P is an extrinsic (peripheral) protein on the surface of one side of the membrane. It does not span the bilayer or form a pore for ions to pass through.",
+        "B": "S brackets a phospholipid molecule. The non-polar fatty acid tails of phospholipids prevent charged ions from diffusing straight through the membrane.",
+        "C": "T is the carbohydrate chain of a glycoprotein on the membrane surface. It acts in cell signalling and adhesion, not ion diffusion."
+      },
+      "checked": "machine"
+    },
+    "6(a)(iii)": {
+      "key": "C",
+      "idea": "Fluidity in the fluid mosaic model comes from the phospholipids being able to move sideways within the bilayer.",
+      "right": "S brackets a whole phospholipid molecule (head and fatty acid tails). Phospholipids can move laterally past each other within their layer, which makes the membrane fluid.",
+      "wrong": {
+        "A": "P is an extrinsic (peripheral) protein on the surface of one side of the membrane. It is part of the mosaic of proteins, not what makes the membrane fluid.",
+        "B": "Q points only to a single phosphate head. Fluidity depends on the movement of the whole phospholipid molecules, not just the heads.",
+        "D": "U is a channel protein. Membrane proteins can move sideways only because the surrounding phospholipids move, so the phospholipids give the membrane its fluidity."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "B",
+      "idea": "In a cell membrane, the polar (hydrophilic) region of cholesterol interacts with the polar phosphate heads, and the non-polar (hydrophobic) region sits among the fatty acid tails.",
+      "right": "In B, the dark polar circle sits at the top beside the hydrophilic phosphate heads, while the non-polar rings extend down between the hydrophobic fatty acid tails.",
+      "wrong": {
+        "A": "In A, the cholesterol is upside down in the upper layer: its non-polar rings are next to the phosphate heads and its polar circle sits among the hydrophobic tails.",
+        "C": "In C, the cholesterol lies sideways across the middle of the bilayer, so its polar circle sits inside the hydrophobic tail core rather than beside the phosphate heads.",
+        "D": "In D, the cholesterol sits vertically in the middle of the bilayer among the fatty acid tails, so its polar circle is inside the hydrophobic core instead of beside the phosphate heads."
+      },
+      "checked": "machine"
+    }
+  }
+}
