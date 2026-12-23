@@ -235,8 +235,8 @@
     <div class="ph"><h2>Two graphs of the same wave</h2>
       {#if long}
         <div class="stage-tools">
-          <button type="button" class="fchip" aria-pressed={prefs.pressure} onclick={() => (prefs.pressure = !prefs.pressure)}>Pressure</button>
-          <button type="button" class="fchip" aria-pressed={prefs.ghost} onclick={() => (prefs.ghost = !prefs.ghost)}>Drawn sideways</button>
+          <button type="button" class="fchip" aria-pressed={prefs.pressure} data-sim-toggle onclick={() => (prefs.pressure = !prefs.pressure)}>Pressure</button>
+          <button type="button" class="fchip" aria-pressed={prefs.ghost} data-sim-toggle onclick={() => (prefs.ghost = !prefs.ghost)}>Drawn sideways</button>
         </div>
       {/if}
     </div>

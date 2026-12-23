@@ -161,9 +161,9 @@
         <CollideMB T={prefs.T} {T2} {eas} hist={prefs.hist ? energies : null} mag={prefs.mag}
           label="Maxwell–Boltzmann distribution of molecular energies at {prefs.T} K with the activation energy marked" />
         <div class="picker flat mbctl" role="group" aria-label="What to show">
-          <button type="button" class="fchip" aria-pressed={prefs.T2 !== 0} onclick={() => (prefs.T2 = prefs.T2 ? 0 : Math.min(700, prefs.T + 100) === prefs.T ? prefs.T - 100 : Math.min(700, prefs.T + 100))}>Compare a 2nd temperature</button>
-          <button type="button" class="fchip" aria-pressed={prefs.hist} onclick={() => (prefs.hist = !prefs.hist)}>Particles in the box</button>
-          <button type="button" class="fchip" aria-pressed={prefs.mag} onclick={() => (prefs.mag = !prefs.mag)}>Tail × 10</button>
+          <button type="button" class="fchip" aria-pressed={prefs.T2 !== 0} data-sim-toggle onclick={() => (prefs.T2 = prefs.T2 ? 0 : Math.min(700, prefs.T + 100) === prefs.T ? prefs.T - 100 : Math.min(700, prefs.T + 100))}>Compare a 2nd temperature</button>
+          <button type="button" class="fchip" aria-pressed={prefs.hist} data-sim-toggle onclick={() => (prefs.hist = !prefs.hist)}>Particles in the box</button>
+          <button type="button" class="fchip" aria-pressed={prefs.mag} data-sim-toggle onclick={() => (prefs.mag = !prefs.mag)}>Tail × 10</button>
         </div>
         {#if prefs.T2}
           <label class="ctl t2ctl"><span class="ctl-l">Second temperature <b>{prefs.T2} K</b></span>

@@ -159,7 +159,7 @@
       <div class="phctl">
         <Seg label="Reaction" options={[['exo', 'Exothermic'], ['endo', 'Endothermic']]} bind:value={prefs.kind} />
         <div class="picker flat" role="group" aria-label="Routes shown">
-          <button type="button" class="fchip" aria-pressed={prefs.uncat} onclick={() => (prefs.uncat = !prefs.uncat)}>Uncatalysed</button>
+          <button type="button" class="fchip" aria-pressed={prefs.uncat} data-sim-toggle onclick={() => (prefs.uncat = !prefs.uncat)}>Uncatalysed</button>
           <button type="button" class="fchip t-acidbase" aria-pressed={prefs.cat} onclick={() => (prefs.cat = !prefs.cat)}>Catalysed</button>
         </div>
       </div>

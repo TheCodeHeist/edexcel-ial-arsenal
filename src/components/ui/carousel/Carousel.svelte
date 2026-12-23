@@ -1,7 +1,7 @@
 <script lang="ts">
   /* Carousel (design-system/ui/carousel.md): a sideways row of pills or tabs that may outgrow its space. No scrollbar;
-     the end with more beyond it fades and shows a round arrow, which glides the row on hover and pages it on a click
-     (src/lib/ui/jumpCarousel.ts). Children are the row's items. With bare, the one child is the row itself and must
+     a round arrow and fade mark the overflowing edge, or a flat chevron on New Design phone lab options. The arrow
+     glides on hover and pages it on click (src/lib/ui/jumpCarousel.ts). Children are the row's items. With bare, the one child is the row itself and must
      carry the class car-list (a ToggleGroup that is also the carousel's list). keepFocus stops the arrows taking
      focus from a text box, for a row of buttons that type into one. */
   import type { Snippet } from 'svelte';
@@ -17,6 +17,7 @@
     noun?: string;
     bare?: boolean;
     keepFocus?: boolean;
+    /** Apply the flat option-strip treatment only to New Design phones in labs. */
     newDesignPhoneLab?: boolean;
     list?: HTMLDivElement;
   } = $props();

@@ -187,10 +187,10 @@
     {/if}
     <div class="shows" role="group" aria-label="Show">
       <b>Show</b>
-      <button type="button" class="fchip" aria-pressed={prefs.aim} onclick={() => (prefs.aim = !prefs.aim)}>Aim line</button>
-      <button type="button" class="fchip" aria-pressed={prefs.strobe} onclick={() => (prefs.strobe = !prefs.strobe)}>Strobe images</button>
-      <button type="button" class="fchip" aria-pressed={prefs.shadows} onclick={() => (prefs.shadows = !prefs.shadows)}>Shadows</button>
-      <button type="button" class="fchip" aria-pressed={prefs.vectors} onclick={() => (prefs.vectors = !prefs.vectors)}>Velocity components</button>
+      <button type="button" class="fchip" aria-pressed={prefs.aim} data-sim-toggle onclick={() => (prefs.aim = !prefs.aim)}>Aim line</button>
+      <button type="button" class="fchip" aria-pressed={prefs.strobe} data-sim-toggle onclick={() => (prefs.strobe = !prefs.strobe)}>Strobe images</button>
+      <button type="button" class="fchip" aria-pressed={prefs.shadows} data-sim-toggle onclick={() => (prefs.shadows = !prefs.shadows)}>Shadows</button>
+      <button type="button" class="fchip" aria-pressed={prefs.vectors} data-sim-toggle onclick={() => (prefs.vectors = !prefs.vectors)}>Velocity components</button>
     </div>
   </section>
 

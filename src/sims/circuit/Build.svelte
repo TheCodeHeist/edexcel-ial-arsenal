@@ -169,8 +169,8 @@
     <div class="board-foot">
       <Seg label="Current arrows" options={[['conv', 'Conventional current', 'Current'], ['electron', 'Electron flow', 'Electrons'], ['off', 'Off']]} bind:value={prefs.flow} />
       <div class="foot-r">
-        <button class="btn" class:primary={prefs.scope} type="button" aria-pressed={prefs.scope} onclick={() => (prefs.scope = !prefs.scope)}>Oscilloscope</button>
-        <button class="btn" type="button" aria-pressed={prefs.values} onclick={() => (prefs.values = !prefs.values)}>{prefs.values ? 'Hide values' : 'Show values'}</button>
+        <button class="btn" class:primary={prefs.scope} type="button" aria-pressed={prefs.scope} data-sim-toggle onclick={() => (prefs.scope = !prefs.scope)}>Oscilloscope</button>
+        <button class="btn" type="button" aria-pressed={prefs.values} data-sim-toggle onclick={() => (prefs.values = !prefs.values)}>{prefs.values ? 'Hide values' : 'Show values'}</button>
         <div class="zoom" role="group" aria-label="Zoom">
           <button class="btn" type="button" aria-label="Zoom out" disabled={zoom <= ZOOMS[0]} onclick={() => step(-1)}>−</button>
           <span>{Math.round(zoom * 100)}%</span>

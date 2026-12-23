@@ -11,8 +11,10 @@
   import { Carousel } from '../../components/ui/carousel';
   /* Strong vs Weak Acids/Bases, Ka & Kw(T): 3D dissociation box + live pH calculation (Spec 14.1–14.8). */
   import { onMount } from 'svelte';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
-  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import { getLayout } from '../../lib/layoutChoice';
+  import { getSurface } from '../../lib/surface';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import { SimControls } from '../../components/ui/drawer';
   import View3D from './View3D.svelte';
   import type { StrengthLook } from './strength3d';
   import { SPECIES, calcStrength } from './strength';
@@ -31,13 +33,8 @@
   const sp = $derived(SPECIES.find((s) => s.id === prefs.id) ?? SPECIES[2]);
   const res = $derived(calcStrength(sp, prefs.conc, prefs.tempC));
   let phoneBeta = $state(getLayout() === 'next' && getSurface().surface === 'phone');
-  onMount(() => {
-    initLayout(); initSurface();
-    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
-    update();
-    const stopLayout = onLayout(update), stopSurface = onSurface(update);
-    return () => { stopLayout(); stopSurface(); };
-  });
+  const manualWorkspace = $derived(phoneBeta && !off);
+  onMount(() => watchNextPhone((active) => { phoneBeta = active; }));
   const pauseAtTemperature = $derived(phoneBeta && sp.kind === 'water');
   const temperatureId = $props.id();
 
@@ -62,7 +59,7 @@
   <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
 {/snippet}
 
-<main class="layout ac-str" hidden={off}>
+<main class="layout ac-str" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="3D aqueous dissociation box">
     <div class="stage-head">
       <div class="label-chip">
@@ -122,6 +119,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope="acidbase:strength">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="pH working and key facts">
       <div class="ph"><h2>pH calculation</h2></div>
@@ -162,4 +167,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
