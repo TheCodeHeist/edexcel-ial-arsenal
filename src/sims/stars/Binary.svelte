@@ -15,7 +15,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false }: { prefs: BinPrefs; hidden?: boolean } = $props();
+  let { prefs, hidden: off = false, phoneInline = false }: { prefs: BinPrefs; hidden?: boolean; phoneInline?: boolean } = $props();
 
   const s = $derived<Sys>(SYSTEMS.find((x) => x.id === prefs.sys) ?? SYSTEMS[0]);
   const Py = $derived(periodYears(s)), Ps = $derived(periodSeconds(s));
@@ -92,7 +92,7 @@
   const sdepth = (k: number) => Math.max(0.25, Math.sqrt(share[k]));
 </script>
 
-<main class="layout bin" hidden={off}>
+<main class="layout bin" hidden={off} data-app-workspace-manual={phoneInline && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The binary system">
     <div class="stage-head">
       <div class="label-chip"><small>{s.label}</small><span>{s.name}</span></div>
