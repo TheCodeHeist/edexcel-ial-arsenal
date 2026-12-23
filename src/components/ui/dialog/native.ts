@@ -1,20 +1,20 @@
 /* The sheet form for an overlay that isn't a Svelte <Dialog>: a <dialog> built in Astro with its own plain-TS
    behaviour, like the contribution form, or a Popover on a phone (ui/popover/popover.ts). On a phone it gets exactly what every Dialog gets there (design-system/ui/drawer.md): the
-   same engine (sheet.ts), half-way up when it opens, a notch to drag or tap, flick or tap outside to close, and it
+   same engine (sheet.ts), opening where every sheet does (all the way up on a phone), a notch to drag or tap, flick or tap outside to close, and it
    rises while a text field in it has focus.
 
    The markup needs a window to move (the <dialog> or popover itself is fine) and, for the notch, the same markup
    Notch.svelte draws (NOTCH_HTML): <div class="ui-grab" data-drag-handle><button type="button" class="ui-notch" …><i></i></button></div>.
    Anything else marked data-drag-handle (a header) drags it too. The CSS for the dialog's sheet form keys off
    [data-sheet], which this sets while it is in charge. */
-import { SheetMotion, dialogSurface, SHEET_SNAPS } from './sheet';
+import { SheetMotion, dialogSurface, openingSnap, SHEET_SNAPS } from './sheet';
 
 /** The notch, for markup written as a string. Notch.svelte draws the same. */
 export const NOTCH_HTML = '<div class="ui-grab" data-drag-handle><button type="button" class="ui-notch" '
   + 'aria-label="Make this taller or shorter (arrow keys)"><i></i></button></div>';
 
 export interface NativeSheet {
-  /** slides it up from below the screen to half-way */
+  /** slides it up from below the screen to where a sheet opens (openingSnap) */
   enter(): void;
   /** slides it away; the promise ends when it's out of sight */
   exit(): Promise<void>;
@@ -44,6 +44,7 @@ export function nativeSheet(dlg: HTMLElement, box: HTMLElement, onDismiss: () =>
       // ring sits on the notch until the student does something
       if (!box.hasAttribute('tabindex')) box.tabIndex = -1;
       box.focus({ preventScroll: true });
+      snap = openingSnap(SHEET_SNAPS);
       engine.enter();
     },
     exit: () => engine.exit(),

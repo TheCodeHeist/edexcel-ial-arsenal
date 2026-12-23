@@ -8,10 +8,10 @@
        sheet.ts (snap points, a notch to drag, tap or arrow-key, flick to close);
      - the content only exists while it's open, so it is built fresh each time.
      Size and alignment are props; the look comes from the overlay tokens in tokens.css (dialog.css). */
-  import { tick, type Snippet } from 'svelte';
+  import { tick, untrack, type Snippet } from 'svelte';
   import { useDialog, lockScroll, sheetForm } from './context.svelte';
   import Notch from './Notch.svelte';
-  import { SheetMotion, dialogSurface, SHEET_SNAPS, type SnapPoint } from './sheet';
+  import { SheetMotion, dialogSurface, openingSnap, SHEET_SNAPS, type SnapPoint } from './sheet';
   import type { HTMLDialogAttributes } from 'svelte/elements';
 
   let {
@@ -100,6 +100,7 @@
       dlg.showModal();
       unlock = lockScroll();
       if (sheet) {
+        untrack(() => { snap = openingSnap(points, snap); });
         engine = new SheetMotion(dialogSurface(dlg, b, syncSheetScrim), config);
         engine.expandWhileTyping((n) => b.contains(n));
       }

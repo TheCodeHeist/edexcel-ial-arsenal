@@ -184,6 +184,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
   phone form and its looks, and features only compose them ([docs/components.md](components.md)). It is shadcn's
   convention and names, not shadcn itself: no Tailwind, no bits-ui or other new dependency, and the components are
   ours, styled with the site's own tokens. `scripts/ui-check.mjs` fails the build if a hand-built copy is added.
+- **On a phone, a modal sheet opens all the way up** (owner, 2026-12-23; this replaces "every sheet opens half-way"
+  for phones). Everything in it is in reach of the thumb at once. Tablets and wider still open half-way. It still
+  drags down to half-way and to close. The lab panels docked under the stage (`Drawer.Persistent`) are not modal and
+  keep opening half-way, remembering the student's last height, so the stage stays in view
+  ([design-system/ui/drawer.md](../design-system/ui/drawer.md)).
 
 ## Past papers
 

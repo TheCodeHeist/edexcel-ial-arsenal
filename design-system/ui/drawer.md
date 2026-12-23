@@ -31,13 +31,17 @@ The parts are the Dialog's parts. Only `Content` is different.
 
 ## Snap points
 
-**Every sheet opens half-way and can be dragged up to nearly the whole screen** (`SHEET_SNAPS`: 50% and 94%).
-The content never decides the height: a sheet holding one line can be pulled up just the same, and a long one
-scrolls inside whatever is showing. This is the house rule; don't change it for one feature.
+**Every sheet rests half-way or nearly the whole screen** (`SHEET_SNAPS`: 50% and 94%). **On a phone it opens all
+the way up**, so everything in it is in reach of the thumb straight away; on a tablet or wider it opens half-way
+(owner, 2026-12-23; `openingSnap()` in `sheet.ts`). Either way it drags between the two and down to close. The
+content never decides the height: a sheet holding one line can be pulled down or up just the same, and a long one
+scrolls inside whatever is showing. This is the house rule; don't change it for one feature. The lab panels that
+stay docked under the stage (`Drawer.Persistent`, below) are not modal and keep opening half-way, so the stage stays
+in view.
 
 - A snap point is a height the sheet can rest at: a share of the screen (`0.5`) or pixels (`'320px'`), lowest
   first. Heights come from the layout viewport, so a phone keyboard opening doesn't shrink the sheet.
-- It opens at `snap` (default `0`, half-way). Bind `snap` to follow it.
+- It opens at `openingSnap()`: the top on a phone, half-way elsewhere. Bind `snap` to follow it.
 - The sheet is as tall as the highest snap point. At lower points, the rest of it is below the screen's edge.
 - `snapPoints` exists for the rare sheet that needs other heights (the lab workspace below uses its own). Leave it
   out otherwise.
@@ -46,7 +50,7 @@ scrolls inside whatever is showing. This is the house rule; don't change it for 
 
 When a text field inside the sheet gets focus (an input, a textarea, a maths field), the sheet goes all the way up,
 so the keyboard doesn't cover what is being typed. When focus leaves the text fields, it goes back to where it was:
-half-way if it was half-way, still up if the student had already pulled it up. If the student drags it while
+half-way if it was half-way, still up if it was up. If the student drags it while
 typing, their choice stays. A sheet never focuses a text field by itself when it opens (it focuses the sheet), so
 it doesn't jump up before the student taps one.
 
@@ -107,7 +111,7 @@ write drag code of its own.
 
 The contribution form is a plain `<dialog>` written in Astro, with its own TypeScript and no Svelte. On a phone it
 still becomes the same sheet: `nativeSheet(dialog, box, onDismiss)` from `ui/dialog/native.ts` puts the engine on
-it, sets `data-sheet` on the `<dialog>` for its CSS, opens it half-way with focus on the sheet, wires the notch and
+it, sets `data-sheet` on the `<dialog>` for its CSS, opens it where every sheet opens (all the way up on a phone) with focus on the sheet, wires the notch and
 raises it while a field has focus. The markup needs the notch that `Notch.svelte` draws:
 
 ```html

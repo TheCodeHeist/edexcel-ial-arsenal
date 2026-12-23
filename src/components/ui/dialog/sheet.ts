@@ -18,9 +18,18 @@
 
 export type SnapPoint = number | `${number}px`;
 
-/** Every sheet rests at these unless it is given its own: half the screen when it opens, nearly all of it when
-   dragged up. The content never decides the height, so even a one-line sheet can be pulled up the same way. */
+/** Every sheet rests at these unless it is given its own: half the screen and nearly all of it. The content never
+   decides the height, so even a one-line sheet can be pulled up or down the same way. */
 export const SHEET_SNAPS: readonly SnapPoint[] = [0.5, 0.94];
+
+/** Where a modal sheet with the usual snap points opens. On a phone it opens all the way up, so everything in it is
+   in reach of the thumb straight away (owner, 2026-12-23); on a tablet or wider it opens half-way. A sheet with its
+   own snap points opens where its owner says. The lab panels that stay docked under the stage (drawer/Persistent)
+   are not modal and keep opening half-way, so the stage stays in view. */
+export function openingSnap(points: readonly SnapPoint[], fallback = 0): number {
+  if (points !== SHEET_SNAPS) return fallback;
+  return document.documentElement.dataset.surface === 'phone' ? points.length - 1 : 0;
+}
 
 export interface SheetConfig {
   snapPoints?: readonly SnapPoint[];

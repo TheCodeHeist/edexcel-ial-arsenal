@@ -49,7 +49,7 @@ until it closes. On a phone it comes up from the bottom as a sheet (the same she
 | `label` | | A name for screen readers when there is no `Title`. |
 | `dismissible` | `true` | `false`: Escape, the backdrop and swiping don't close it. Only its own buttons do. |
 | `onEscape` | | Called on Escape. Return `true` to keep it open (the search palette clears its box first, then closes on the next Escape). |
-| `snapPoints`, `snap` | | Phone sheet only: see [Drawer](drawer.md#snap-points). Leave them out: every sheet opens half-way and drags up. |
+| `snapPoints`, `snap` | | Phone sheet only: see [Drawer](drawer.md#snap-points). Leave them out: every sheet opens all the way up on a phone (half-way on a tablet) and drags between the two. |
 | `class` | | Added to the window, for layout tweaks only (a max height, a grid). |
 
 ## Look
