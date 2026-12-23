@@ -122,7 +122,7 @@ export const CHEM_DATA: ChemDataRow[] = [
   { group: 'Equations', key: 'Cell potential', val: 'E°_cell = E°(reduction / RHS) − E°(oxidation / LHS)', tex: [t`E^\circ_{cell} = E^\circ_{\text{reduction (RHS)}} - E^\circ_{\text{oxidation (LHS)}}`] },
 
   // IR Spectroscopy
-  { group: 'IR Peaks (cm⁻¹)', key: 'O–H (alcohol)', val: '3230 – 3550', note: 'Broad, strong' },
+  { group: 'IR Peaks (cm⁻¹)', key: 'O–H (alcohol)', val: '3200 – 3750', note: 'Broad, strong' },
   { group: 'IR Peaks (cm⁻¹)', key: 'O–H (carboxylic acid)', val: '2500 – 3300', note: 'Very broad' },
   { group: 'IR Peaks (cm⁻¹)', key: 'N–H (amine / amide)', val: '3100 – 3500', note: 'Sharp' },
   { group: 'IR Peaks (cm⁻¹)', key: 'C–H (alkane)', val: '2850 – 3000', note: 'Strong' },
