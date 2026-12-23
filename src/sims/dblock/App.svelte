@@ -222,7 +222,7 @@
 </script>
 
 <SimHeader title="d-Block Colour Bench" eyebrow="Edexcel IAL Chemistry · Units 5 & 6 · Transition metals"
-  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={bench.mode} onselect={setMode} />
+  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={bench.mode} onselect={setMode} phoneHeaderFidelity />
 <StatusLine label={INFO[bench.mode][0]} hint={INFO[bench.mode][1]} {stats} />
 
 <div bind:this={benchEl}><Bench bind:this={benchView} {bench} {mobileDrawer} hidden={bench.mode === 'atlas'} /></div>

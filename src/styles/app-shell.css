@@ -838,3 +838,27 @@
 .app-quick-tools .app-action-pair .kx-else > .btn.kx-else-go{
   display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
 }
+
+
+/* Reviewed phone lab chrome, opt-in via SimHeader. The original 36px ink and
+   right-edge spacing stay intact; a 44px pseudo hit area does not steal from
+   the tab strip below. Keep the actual theme and safe-area padding. */
+:root[data-surface="phone"][data-ui="flat"] body.sim .top.original-phone-header .top-tools{padding-inline-end:6px}
+:root[data-surface="phone"][data-ui="flat"] body.sim .top.original-phone-header .app-more-btn::after{
+  content:"";position:absolute;inset:-4px;
+}
+:root[data-surface="phone"][data-ui="flat"] body.sim .top.original-phone-header::before{
+  background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+:root[data-surface="phone"][data-ui="flat"]:not([data-palette="hc"]) body.sim .top.original-phone-header :is(.tabs,.app-more-btn,.home-link){
+  border-color:color-mix(in srgb,var(--ink) 11%,transparent);
+}
+:root[data-surface="phone"][data-ui="flat"][data-mode="light"]:not([data-palette="hc"]) body.sim .top.original-phone-header .tabs>button:not([aria-selected="true"],:hover){
+  color:var(--muted-0,var(--muted));
+}
+:root[data-surface="phone"][data-ui="flat"][data-mode="dark"]:not([data-palette="hc"]) body.sim .top.original-phone-header .home-link:not(:hover){
+  background:color-mix(in srgb,var(--surf) 72%,var(--bg));
+}
+@media (prefers-contrast: more){
+  :root[data-surface="phone"][data-ui="flat"]:not([data-palette="hc"]) body.sim .top.original-phone-header :is(.tabs,.app-more-btn,.home-link){border-color:var(--ink)}
+}

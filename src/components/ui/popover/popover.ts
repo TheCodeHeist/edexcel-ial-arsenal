@@ -15,6 +15,7 @@ import { lockScroll } from '../dialog/context.svelte';
 
 export type PopoverSide = 'bottom' | 'top' | 'left' | 'right';
 export type PopoverAlign = 'start' | 'center' | 'end';
+export type PopoverPresentation = 'lab-quick';
 
 export interface PopoverOptions {
   /** which side of the button it opens on (it flips when there's only room on the other) */
@@ -31,6 +32,8 @@ export interface PopoverOptions {
   /** false: stay a small box beside the button on a phone too, instead of the bottom sheet (Dropdown Menu: a short
       list of choices is quicker to tap where it is than in a half-screen sheet) */
   sheet?: boolean;
+  /** Original compact phone-lab action card: visual-viewport anchor and 150ms two-way motion, not a sheet. */
+  presentation?: PopoverPresentation;
 }
 
 export interface PopoverHandle {
@@ -88,15 +91,52 @@ export function placePopover(box: HTMLElement, anchor: Element, side: PopoverSid
   box.dataset.side = s;
 }
 
+/** The reviewed lab Quick Tools geometry: under the trigger with a 7px gap and room for the dock below.
+    Let safe-area CSS constrain width, then read the real width before aligning the card's right edge. */
+function placeLabQuickPopover(box: HTMLElement, anchor: Element) {
+  const a = anchor.getBoundingClientRect(), viewport = window.visualViewport;
+  const x = viewport?.offsetLeft ?? 0, y = viewport?.offsetTop ?? 0;
+  const w = viewport?.width ?? document.documentElement.clientWidth, h = viewport?.height ?? innerHeight;
+  const top = Math.max(y + EDGE, a.bottom + 7);
+  const right = Math.max(x + EDGE, Math.min(a.right, x + w - EDGE));
+  let bottom = y + h - 74;
+  for (const dock of document.querySelectorAll('body.sim :is(.group-rail,.ui-persistent-launcher,.dock,.app-deck-bar)')) {
+    const r = dock.getBoundingClientRect();
+    if (r.width > 0 && r.top > top && r.bottom <= y + h + 2) bottom = Math.min(bottom, r.top - EDGE);
+  }
+  box.style.setProperty('--lab-quick-width', `${Math.round(Math.max(0, right - x - EDGE))}px`);
+  box.style.maxHeight = `${Math.round(Math.max(0, bottom - top))}px`;
+  box.style.left = `${Math.round(Math.max(x + EDGE, right - box.offsetWidth))}px`;
+  box.style.top = `${Math.round(top)}px`;
+  box.dataset.side = 'bottom';
+}
+
+const reducedMotion = () => document.documentElement.dataset.motion === 'reduced' ||
+  matchMedia('(prefers-reduced-motion: reduce)').matches;
+const quickHiddenPose = { opacity: 0, transform: 'translateY(-4px) scale(.985)' };
+const quickOpenPose = { opacity: 1, transform: 'none' };
+const quickTiming = { duration: 150, easing: 'ease' };
+
 /** Opens `box` as a popover for `anchor`. The box needs the class ui-popover; its notch for the phone form is added
     if it hasn't one. Call close() on the handle to close it from outside. */
 export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: PopoverOptions): PopoverHandle {
   const { side = 'bottom', align = 'start', gap = 6 } = opts;
+  const labQuick = opts.presentation === 'lab-quick' && opts.sheet === false && phone();
+  // A second trusted press can reverse an exit before the last frame. Preserve
+  // its rendered pose before the previous handle releases the top layer.
+  const returnPose = labQuick && box.hasAttribute('data-closing') && box.matches(':popover-open')
+    ? { opacity: getComputedStyle(box).opacity, transform: getComputedStyle(box).transform }
+    : undefined;
   closing.get(box)?.();
   const cleanup: (() => void)[] = [];
   let sheet: NativeSheet | null = null;
   let done = false;
+  let quickAnimation: Animation | null = null;
 
+  if (labQuick) {
+    box.dataset.presentation = 'lab-quick';
+    box.inert = false;
+  }
   if (!box.hasAttribute('popover')) box.popover = 'manual';
   if (!box.hasAttribute('tabindex')) box.tabIndex = -1;
   const asSheet = opts.sheet !== false && phone();
@@ -105,7 +145,11 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
   if (typeof box.showPopover === 'function' && !box.matches(':popover-open')) box.showPopover();
 
   const dismiss = () => { if (!done) opts.onDismiss(); };
-  const place = () => { if (!sheet && !done) placePopover(box, anchor, side, align, gap); };
+  const place = () => {
+    if (sheet || done) return;
+    if (labQuick) placeLabQuickPopover(box, anchor);
+    else placePopover(box, anchor, side, align, gap);
+  };
 
   if (asSheet) {
     if (!box.querySelector(':scope > .ui-grab')) box.insertAdjacentHTML('afterbegin', NOTCH_HTML);
@@ -118,8 +162,20 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
     ro.observe(box);
     addEventListener('scroll', place, true);
     addEventListener('resize', place);
+    if (labQuick) {
+      window.visualViewport?.addEventListener('resize', place);
+      window.visualViewport?.addEventListener('scroll', place);
+      cleanup.push(() => {
+        window.visualViewport?.removeEventListener('resize', place);
+        window.visualViewport?.removeEventListener('scroll', place);
+      });
+    }
     cleanup.push(() => { ro.disconnect(); removeEventListener('scroll', place, true); removeEventListener('resize', place); });
     place();
+    if (labQuick && !reducedMotion()) {
+      const duration = returnPose ? Math.max(1, quickTiming.duration * (1 - Number(returnPose.opacity))) : quickTiming.duration;
+      quickAnimation = box.animate([returnPose ?? quickHiddenPose, quickOpenPose], { ...quickTiming, duration });
+    }
     (box.querySelector<HTMLElement>('[data-autofocus]') ?? box).focus({ preventScroll: true });
   }
 
@@ -162,15 +218,38 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
         if (finished) return;
         finished = true;
         closing.delete(box);
+        quickAnimation?.cancel();
         sheet?.destroy();
         if (typeof box.hidePopover === 'function' && box.matches(':popover-open')) box.hidePopover();
         delete box.dataset.open;
         delete box.dataset.side;
         box.style.removeProperty('max-height');
-        if (hadFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
+        if (labQuick) {
+          delete box.dataset.closing;
+          delete box.dataset.presentation;
+          box.style.removeProperty('--lab-quick-width');
+          box.inert = false;
+        } else if (hadFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
       };
       closing.set(box, finish);
       if (sheet) await sheet.exit();
+      else if (labQuick) {
+        // Release focus/hit testing immediately, but leave the card painted while it moves out.
+        // If the trigger is tapped again, the closing-map callback finishes this old animation
+        // before a new card starts. Sample the in-flight entry so reversal never jumps.
+        if (hadFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
+        box.inert = true;
+        box.dataset.closing = '';
+        if (!reducedMotion()) {
+          const style = getComputedStyle(box);
+          const from = { opacity: style.opacity, transform: style.transform };
+          const duration = quickAnimation?.playState === 'running'
+            ? Math.max(1, quickTiming.duration * Number(from.opacity)) : quickTiming.duration;
+          quickAnimation?.cancel();
+          quickAnimation = box.animate([from, quickHiddenPose], { ...quickTiming, duration, fill: 'forwards' });
+          await quickAnimation.finished.catch(() => {});
+        }
+      }
       finish();
     },
   };
