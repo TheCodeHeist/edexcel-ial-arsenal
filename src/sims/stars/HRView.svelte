@@ -13,7 +13,7 @@
   import { STARS, starById, lumOf, bbCss, sci, plain, short, LSUN, RSUN, MSUN, PC, LY, peak, GROUP_NAME, spectral, cepheidL, type Star } from './data';
   import { track, hrPath } from './evolve';
 
-  let { prefs, hidden: off = false }: { prefs: HRPrefs; hidden?: boolean } = $props();
+  let { prefs, hidden: off = false, phoneInline = false }: { prefs: HRPrefs; hidden?: boolean; phoneInline?: boolean } = $props();
 
   // label placements that keep neighbouring names apart
   const LA: Record<string, [number, number, ('start' | 'end')?]> = {
@@ -36,7 +36,7 @@
   const rT = $derived(s.T / v.T), rL = $derived(L / Lv), rR = $derived(s.R / v.R);
 </script>
 
-<main class="layout hrv" hidden={off}>
+<main class="layout hrv" hidden={off} data-app-workspace-manual={phoneInline && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Hertzsprung–Russell diagram">
     <div class="stage-head">
       <div class="label-chip"><small>Hertzsprung–Russell diagram</small><span>{STARS.length} named stars · pick one</span></div>

@@ -141,7 +141,7 @@
     </div>
 
     {#if prefs.mode === 'preset'}
-      <div class="picker" role="group" aria-label="Choose a molecule">
+      <div class="picker" role="group" aria-label="Choose a molecule" data-lab-presets>
         {#each MOLECULES as m (m.id)}
           <button type="button" class="chip" class:on={prefs.preset === m.id} aria-pressed={prefs.preset === m.id} aria-label={m.name} title={m.name} onclick={() => (prefs.preset = m.id)}>
             <span>{@html chem(m.formula)}</span>{#if m.beyond} <span class="ab-tag">ext</span>{/if}

@@ -70,7 +70,7 @@
       </div>
     </div>
 
-    <Carousel newDesignPhoneLab noun="a buffer" listClass="picker" role="group" aria-label="Choose a buffer">
+    <Carousel newDesignPhoneLab data-lab-presets noun="a buffer" listClass="picker" role="group" aria-label="Choose a buffer">
       {#each BUFFER_PRESETS as b (b.id)}
         <button type="button" class="chip" class:on={prefs.preset === b.id} aria-pressed={prefs.preset === b.id} onclick={() => pickPreset(b.id)}>{b.name}</button>
       {/each}

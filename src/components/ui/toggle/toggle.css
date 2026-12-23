@@ -11,6 +11,11 @@
 .fchip.t-amph[aria-pressed="true"]{background:var(--amph);border-color:var(--amph)}
 .fchip.t-cond[aria-pressed="true"]{background:var(--cond);border-color:var(--cond)}
 .fchip.t-accent[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+/* Lab presets are option chips, not the neutral Seg treatment. Opt-in preserves
+   specialized filter palettes and leaves Classic/desktop unchanged. */
+:root[data-surface="phone"][data-ui="flat"] body.sim [data-lab-presets] > :is(.chip,.fchip)[aria-pressed="true"] {
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+}
 
 /* Explicit opt-in for independent lab toggles. Seg, option pickers and
    chemistry/feedback tones keep their own state styles. */
