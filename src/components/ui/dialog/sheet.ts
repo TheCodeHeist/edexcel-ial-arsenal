@@ -73,6 +73,12 @@ export interface SheetSurface {
   destroy?(): void;
 }
 
+/** Real drawer callers use the original, non-overshooting motion only on New Design phones. */
+export function calmPhoneDrawers(): boolean {
+  const { surface, ui } = document.documentElement.dataset;
+  return surface === 'phone' && ui === 'flat';
+}
+
 const reduced = () =>
   document.documentElement.dataset.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const OPEN_EASE = 'cubic-bezier(.32,1.28,.5,1)';   // a small overshoot: the sheet lands, it doesn't stop dead

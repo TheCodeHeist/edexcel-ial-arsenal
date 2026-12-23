@@ -9,6 +9,7 @@
      --app-sheet-h (registered in app-shell.css so it can be animated). */
   import { onMount, tick } from 'svelte';
   import * as Drawer from './drawer';
+  import { calmPhoneDrawers } from './dialog/sheet';
 
   type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'stock' | 'notebook';
   type PaneIcon = 'stage' | 'sliders' | 'book' | 'grid' | 'flask';
@@ -97,6 +98,7 @@
     stopEngine();
     engine = new Drawer.SheetMotion(surface(cap), () => ({
       snapPoints: SNAPS, snap, dismissible: true, closeThreshold: 0.3,
+      modalMotion: calmPhoneDrawers() ? 'calm' : undefined,
       onSnap: (i) => { snap = i; },
       onDismiss: closed,
     }));
