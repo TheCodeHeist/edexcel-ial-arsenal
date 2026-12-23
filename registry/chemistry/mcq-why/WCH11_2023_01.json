@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2023_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Find moles by dividing molecules by Avogadro's constant L, then find molar mass Mr = mass ÷ moles to identify the compound.",
+      "right": "Moles = (2.35 × 10²²) ÷ (6.02 × 10²³) = 0.03904 mol. Molar mass Mr = 2.50 ÷ 0.03904 = 64.0 g mol⁻¹, which matches SO₂ (Mr = 64.1).",
+      "wrong": {
+        "A": "With Mr = 28.0, 2.50 g of CO is 0.0893 mol, which contains 0.0893 × 6.02 × 10²³ = 5.38 × 10²² molecules, too many.",
+        "B": "With Mr = 44.0, 2.50 g of CO₂ is 0.0568 mol, which contains 0.0568 × 6.02 × 10²³ = 3.42 × 10²² molecules, too many.",
+        "D": "With Mr = 80.1, 2.50 g of SO₃ is 0.0312 mol, which contains 0.0312 × 6.02 × 10²³ = 1.88 × 10²² molecules, too few."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Find moles of Ba(OH)₂, multiply by 2 because each formula unit gives two OH⁻ ions, then divide by volume in dm³ (0.250 dm³).",
+      "right": "Moles of Ba(OH)₂ = 5.00 ÷ 171.3 = 0.02919 mol. Each Ba(OH)₂ gives 2 OH⁻ ions, so moles of OH⁻ = 2 × 0.02919 = 0.05838 mol. Concentration = 0.05838 ÷ 0.250 = 0.2335 mol dm⁻³.",
+      "wrong": {
+        "A": "0.0292 is only the moles of Ba(OH)₂ in 250 cm³, without doubling for 2 OH⁻ ions or dividing by 0.250 dm³.",
+        "B": "0.0584 is the moles of OH⁻ ions in 250 cm³, forgetting to divide by 0.250 dm³ to convert to mol dm⁻³.",
+        "C": "0.1168 is the concentration of Ba(OH)₂ (0.02919 ÷ 0.250), forgetting that each Ba(OH)₂ releases 2 OH⁻ ions."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Divide each element's mass by its Ar to get moles, then divide by the smallest value to find the simplest whole-number ratio.",
+      "right": "Moles of V = 15.0 ÷ 50.9 = 0.295 mol. Moles of O = 7.07 ÷ 16.0 = 0.442 mol. Dividing by 0.295 gives V : O = 1 : 1.5, or 2 : 3, so the formula is V₂O₃.",
+      "wrong": {
+        "A": "VO is a 1 : 1 ratio, but there are 1.5 times as many moles of oxygen (0.442) as vanadium (0.295).",
+        "C": "VO₂ needs twice as many moles of oxygen as vanadium (1 : 2), whereas the actual ratio is 1 : 1.5.",
+        "D": "V₂O₅ needs a 1 : 2.5 ratio of vanadium to oxygen, whereas 0.442 ÷ 0.295 is 1.5."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Rearrange pV = nRT to p = nRT ÷ V using SI units: V in m³, T in K, and R in J K⁻¹ mol⁻¹ gives pressure in Pa.",
+      "right": "All units are already SI (5.00 mol, 1.50 m³, 500 K). Pressure p = (5.00 × 8.31 × 500) ÷ 1.50 = 20 775 ÷ 1.50 = 13 850 Pa, which rounds to 13 900 Pa.",
+      "wrong": {
+        "A": "13.9 Pa converts 1.50 m³ into 1500 dm³ (dividing by 1000 extra); in pV = nRT, volume must stay in m³.",
+        "B": "6290 Pa converts 500 K into °C (500 − 273 = 227) instead of keeping temperature in kelvin.",
+        "D": "31 200 Pa multiplies nRT by 1.50 instead of dividing by the volume 1.50 m³."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Magnesium is in Group 2 (Mg²⁺), and magnesium hydroxide is an insoluble precipitate (s). Spectator ions (Na⁺ and Cl⁻) cancel in the ionic equation.",
+      "right": "Mg²⁺(aq) reacts with two OH⁻(aq) ions to form a white precipitate of Mg(OH)₂(s), while Na⁺ and Cl⁻ remain as spectator ions: Mg²⁺(aq) + 2OH⁻(aq) → Mg(OH)₂(s).",
+      "wrong": {
+        "A": "Magnesium is in Group 2 and forms Mg²⁺ ions, not Mg⁺, so the precipitate formula must be Mg(OH)₂, not MgOH.",
+        "C": "This uses the wrong ion charge for magnesium (MgCl instead of MgCl₂) and wrongly writes Mg(OH)₂ as (aq) instead of solid (s).",
+        "D": "This balances the full equation, but gives Mg(OH)₂ the state symbol (aq) instead of (s); magnesium hydroxide is an insoluble precipitate."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Neutrons = mass number − atomic number. For a 2+ ion, electrons = atomic number − 2.",
+      "right": "Gold (¹⁹⁰₇₉Au²⁺) has 79 protons, so neutrons = 190 − 79 = 111. The 2+ charge means 2 electrons were lost, leaving 79 − 2 = 77 electrons.",
+      "wrong": {
+        "B": "111 neutrons is right, but 81 adds 2 electrons instead of subtracting 2 for the 2+ positive charge.",
+        "C": "190 is the mass number (protons + neutrons), not neutrons, and 79 is the electrons in a neutral atom, not a 2+ ion.",
+        "D": "77 electrons is right, but 190 is the mass number (protons + neutrons). Subtract the 79 protons to get 111 neutrons."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Relative atomic mass Ar = sum of (isotopic mass × percentage abundance) ÷ 100 across every peak.",
+      "right": "The peaks are at m/z 90 (60%), 91 (18%), 94 (16%) and 96 (6%). Ar = (90 × 60 + 91 × 18 + 94 × 16 + 96 × 6) ÷ 100 = 9118 ÷ 100 = 91.2.",
+      "wrong": {
+        "A": "90.0 uses only the tallest peak (m/z 90) and ignores the heavier isotopes at 91, 94 and 96.",
+        "B": "90.9 leaves out the small peak at m/z 96 (6%): (90 × 60 + 91 × 18 + 94 × 16) ÷ 94 = 90.9.",
+        "D": "92.8 takes the simple unweighted average of the four masses (90 + 91 + 94 + 96) ÷ 4 = 92.8, ignoring their abundances."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "The second ionisation energy removes 1 mole of electrons from 1 mole of gaseous 1+ ions to form gaseous 2+ ions.",
+      "right": "Second ionisation removes a second electron one step at a time from J⁺(g), giving J⁺(g) → J²⁺(g) + e⁻.",
+      "wrong": {
+        "A": "J(g) → J²⁺(g) + 2e⁻ removes two electrons at once, which equals the first plus second ionisation energies combined.",
+        "C": "J⁺(g) → J³⁺(g) + 2e⁻ removes two electrons from J⁺, which equals the second plus third ionisation energies combined.",
+        "D": "J²⁺(g) → J³⁺(g) + e⁻ removes an electron from a 2+ ion, which is the equation for the third ionisation energy."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Across Period 2, electrons enter the same outer shell with similar shielding, so more protons pull the outer electrons closer and raise ionisation energy.",
+      "right": "Fluorine has 9 protons while oxygen has 8, with outer electrons in the same 2p sub-shell and similar shielding. The greater nuclear charge holds fluorine's outer electrons more tightly.",
+      "wrong": {
+        "A": "Fluorine does have fewer unpaired electrons (1 vs 2), but that does not raise its ionisation energy; nuclear charge does.",
+        "B": "Both oxygen and fluorine are in Period 2, so both atoms have the same number of electron shells (two).",
+        "C": "Fluorine does have one more electron than oxygen, but extra electron-electron repulsion would lower ionisation energy rather than raise it."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Chromium (24 electrons) promotes one 4s electron to achieve a half-filled 3d sub-shell ([Ar] 3d⁵ 4s¹), with all 3d orbitals singly occupied.",
+      "right": "Chromium has 6 electrons past [Ar]. It adopts [Ar] 3d⁵ 4s¹ rather than 3d⁴ 4s², with one unpaired electron in each of the five 3d orbitals and one electron in 4s.",
+      "wrong": {
+        "A": "This pairs electrons in two 3d orbitals while leaving three 3d orbitals empty, and keeps 4s² full instead of 3d⁵ 4s¹.",
+        "B": "This shows [Ar] 3d⁴ 4s², missing chromium's exception where one 4s electron moves into 3d to give five unpaired 3d electrons.",
+        "D": "This uses 3d⁴ 4s² instead of 3d⁵ 4s¹, and puts two same-spin electrons (↑↑) into the 4s orbital."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Stronger ionic bonds give higher melting temperatures. Attraction is strongest between small ions with high charges.",
+      "right": "Mg²⁺ and O²⁻ both carry 2+/2− charges (stronger than 1+/1−) and are smaller ions than Sr²⁺ and S²⁻, giving the strongest electrostatic attraction and highest melting temperature.",
+      "wrong": {
+        "A": "Li⁺ and Br⁻ only have 1+ and 1− charges (plus large Br⁻), so their ionic attraction is much weaker than between 2+ and 2− ions.",
+        "C": "Sr²⁺ and S²⁻ have 2+ and 2− charges, but both ions are larger than Mg²⁺ and O²⁻, so their centres are further apart and attraction is weaker.",
+        "D": "Rb⁺ and Cl⁻ are relatively large ions with only 1+ and 1− charges, giving a much weaker lattice than MgO."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Graphene has delocalised electrons that move freely across its single-atom-thick transparent sheet, making it ideal for touch screens.",
+      "right": "Touch screens need a material that is thin, transparent and conducts electricity. Graphene's delocalised electrons give it high electrical conductivity for touch screens.",
+      "wrong": {
+        "A": "Drill tips use diamond because of its extreme hardness from a 3D tetrahedral network, not graphene's electrical conductivity.",
+        "B": "Pencils use graphite because weak forces let layers slide off onto paper, not because of graphene's electrical properties.",
+        "D": "Body armour uses graphene's high mechanical strength and toughness, not its electrical conductivity."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Count bonding pairs and lone pairs around the central atom: linear (180°) > trigonal planar (120°) > trigonal pyramidal (107°) > bent (104.5°).",
+      "right": "CO₂ has two double-bond regions and no lone pairs around carbon, so it is linear with a 180° bond angle — larger than BCl₃ (120°), NH₃ (107°) and H₂O (104.5°).",
+      "wrong": {
+        "A": "BCl₃ has 3 bonding pairs and no lone pairs around boron, giving a trigonal planar shape with a 120° angle.",
+        "C": "H₂O has 2 bonding pairs and 2 lone pairs around oxygen, squeezing the bond angle down to 104.5°.",
+        "D": "NH₃ has 3 bonding pairs and 1 lone pair around nitrogen, giving a trigonal pyramidal shape with a 107° angle."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "A molecule is polar when its bond dipoles do not cancel out by symmetry.",
+      "right": "In 1,1-dibromopropane, both bromine atoms sit on carbon 1, so the polar C—Br dipoles pull to one end of the molecule and do not cancel.",
+      "wrong": {
+        "B": "In E-1,2-dibromoethene, the two C—Br bonds point in opposite directions across the rigid double bond, so their dipoles cancel.",
+        "C": "Hexafluoroethane is symmetrical, so the polar C—F bond dipoles on both ends balance out and cancel.",
+        "D": "Tetrachloromethane is tetrahedral and symmetrical, so all four equal C—Cl dipoles cancel out."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "Match each named hazard to its standard pictogram: flame (flammable), skull and crossbones (toxic), and dead tree and fish (environmental hazard).",
+      "right": "A shows all three matching symbols in order: flame (flammable), skull and crossbones (toxic), and dead tree with dead fish (environmental hazard).",
+      "wrong": {
+        "B": "The first symbol has a circle inside the flame (oxidising, not flammable) and the third shows a person silhouette (health hazard, not environmental).",
+        "C": "The first symbol shows a flame over a circle (oxidising agent) instead of a plain flame (flammable).",
+        "D": "The third symbol shows a person silhouette (serious health hazard) instead of the dead tree and fish (environmental hazard)."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Find the 5-carbon chain, place two methyl branches on carbon 2, and attach chlorine atoms to carbons 3 and 4.",
+      "right": "Counting from the right end of A, C2 has two methyl groups (giving the cross), C3 has a Cl pointing down, and C4 has a Cl pointing up: 3,4-dichloro-2,2-dimethylpentane.",
+      "wrong": {
+        "B": "In B, one Cl is on C2 alongside a methyl group and the second methyl is on C3, making it 2,4-dichloro-2,3-dimethylpentane.",
+        "C": "In C, the two Cl atoms sit on C2 and C3 with methyl groups on C2 and C4, making it 2,3-dichloro-2,4-dimethylpentane.",
+        "D": "In D, both Cl atoms are attached to C2 and the two methyl groups sit on C3 and C4, making it 2,2-dichloro-3,4-dimethylpentane."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "C",
+      "idea": "A homologous series is a family of compounds with the same functional group and general formula, where each member differs by a —CH₂— unit.",
+      "right": "All three structures contain the same C=C and —OH functional groups and grow by one —CH₂— group each step along the chain. That defines a homologous series.",
+      "wrong": {
+        "A": "Addition is a type of reaction where two molecules combine, not the name of a family of related compounds.",
+        "B": "Heterolytic describes a type of covalent bond breaking where both electrons go to one atom, not a family of compounds.",
+        "D": "Homolytic describes bond breaking where one electron goes to each atom to form radicals, not a series of compounds."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "D",
+      "idea": "In free-radical substitution, Cl₂ splits into Cl• radicals; propane loses H to Cl• to form HCl and C₃H₇•, never producing free H• radicals.",
+      "right": "HCl is a stable product and is not broken by C₃H₇• to form hydrogen radicals (H•). Instead, C₃H₇• reacts with Cl₂ in propagation to form C₃H₇Cl + Cl•.",
+      "wrong": {
+        "A": "C₃H₇• + Cl• → C₃H₇Cl is a real termination step where two radicals combine to form chloropropane.",
+        "B": "C₃H₇• + C₃H₇• → C₆H₁₄ is a real termination step where two propyl radicals combine to form hexane.",
+        "C": "C₃H₇• + Cl₂ → C₃H₇Cl + Cl• is a real propagation step that forms product and regenerates a Cl• radical."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "C",
+      "idea": "Free-radical substitution cannot stop cleanly after one replacement: Cl• radicals keep substituting more hydrogens to make a mixture of products.",
+      "right": "Further substitution replaces additional hydrogens on the halogenoalkane, giving a mixture of mono-, di-, tri- and poly-substituted products that is costly to separate.",
+      "wrong": {
+        "A": "Free-radical substitution works in laboratories and industry too, not only in the upper atmosphere.",
+        "B": "Industry routinely uses UV light or heat for initiation, so needing UV light is not the main drawback.",
+        "D": "Termination products (like dimers) only form in tiny amounts because radical concentrations are very low."
+      },
+      "checked": "machine"
+    },
+    "20": {
+      "key": "D",
+      "idea": "An alkene shows E-Z isomerism only when BOTH carbons of the C=C double bond each hold two different groups.",
+      "right": "In 2,5-dichlorohex-3-ene, C3 holds —H and —CHClCH₃ (two different groups), and C4 also holds —H and —CHClCH₃ (two different groups). So it has E-Z isomers.",
+      "wrong": {
+        "A": "In 2-chloro-4-ethylhex-3-ene, C4 of the double bond is attached to two identical ethyl groups (—CH₂CH₃), so no E-Z isomers exist.",
+        "B": "In 3-chloro-2-methylhex-2-ene, C2 of the double bond carries two identical methyl groups (—CH₃), so no E-Z isomers exist.",
+        "C": "In 2,3-dimethylhex-2-ene, C2 of the double bond carries two identical methyl groups (—CH₃), so no E-Z isomers exist."
+      },
+      "checked": "machine"
+    }
+  }
+}

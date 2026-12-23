@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2025_10_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "A continuous monitoring method tracks a changing property inside the reaction mixture in real time without removing samples.",
+      "right": "Neutral molecules ($\\text{C}_4\\text{H}_9\\text{Cl}$ and $\\text{H}_2\\text{O}$) react to produce aqueous ions ($\\text{H}^+$ and $\\text{Cl}^-$). As ion concentration rises, electrical conductivity increases continuously and can be logged with a probe.",
+      "wrong": {
+        "A": "Colorimetry requires a coloured reactant or product to absorb light, whereas all species here are colourless.",
+        "C": "Mass change requires a gas to escape from the flask, whereas no gas is produced in this reaction.",
+        "D": "Titration with alkali requires removing samples, quenching, and titrating them one by one, so it is not a continuous monitoring method."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "A",
+      "idea": "In a rate equation, each concentration is raised to the power of its reaction order. Zero order means exponent 0.",
+      "right": "Because the decomposition of $\\text{NH}_3$ is zero order, $\\text{rate} = k[\\text{NH}_3]^0 = k$. The rate is constant and does not depend on $[\\text{NH}_3]$.",
+      "wrong": {
+        "B": "$\\text{rate} = k[\\text{NH}_3]$ is a first-order rate equation, not zero order.",
+        "C": "$\\text{rate} = k[\\text{NH}_3]^2$ is a second-order rate equation, mistakenly using the coefficient 2 from $2\\text{NH}_3$.",
+        "D": "$\\text{rate} = k[\\text{N}_2][\\text{H}_2]^3$ uses the products with their balancing numbers instead of the zero-order reactant."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "C",
+      "idea": "For a zero-order reaction, $\\text{rate} = k$, so $k$ has the same units as rate: $\\text{mol dm}^{-3}\\text{ s}^{-1}$.",
+      "right": "Rate is measured as change in concentration per second ($\\text{mol dm}^{-3}\\text{ s}^{-1}$). Since $\\text{rate} = k$ for zero order, $k$ also has units of $\\text{mol dm}^{-3}\\text{ s}^{-1}$.",
+      "wrong": {
+        "A": "Rate constants are not unitless here: $k$ equals the rate itself, which is concentration divided by time ($\\text{mol dm}^{-3}\\text{ s}^{-1}$).",
+        "B": "$\\text{s}^{-1}$ are the units of $k$ for a first-order reaction ($\\text{rate} = k[\\text{NH}_3]$), not zero order.",
+        "D": "$\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$ are the units of $k$ for a second-order reaction ($\\text{rate} = k[\\text{NH}_3]^2$), not zero order."
+      },
+      "checked": "machine"
+    },
+    "2(c)": {
+      "key": "A",
+      "idea": "For a zero-order reaction, rate stays constant regardless of reactant concentration, so Rate vs $[\\text{NH}_3]$ is a flat horizontal line.",
+      "right": "Graph A has Rate on the vertical axis and $[\\text{NH}_3]$ on the horizontal axis, showing a horizontal line. That means rate stays constant as $[\\text{NH}_3]$ changes, matching $\\text{rate} = k$.",
+      "wrong": {
+        "B": "A straight line through the origin on Rate vs $[\\text{NH}_3]$ shows rate is directly proportional to $[\\text{NH}_3]$, which is first order.",
+        "C": "Graph C swaps the axes ($[\\text{NH}_3]$ vertical, Rate horizontal) and curves downward, showing $[\\text{NH}_3]$ falling as Rate increases rather than Rate staying constant.",
+        "D": "Graph D swaps the axes ($[\\text{NH}_3]$ vertical, Rate horizontal), showing $[\\text{NH}_3]$ staying fixed while Rate changes, which does not represent a constant rate."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Tertiary halogenoalkanes hydrolyse via a two-step $\\text{S}_\\text{N}1$ mechanism: C—Br breaks first to form a carbocation, then $\\text{OH}^-$ attacks.",
+      "right": "In 2-bromo-2-methylbutane, the carbon bonded to Br is attached to three other carbons, so it is tertiary. Tertiary halogenoalkanes hydrolyse by $\\text{S}_\\text{N}1$, which takes two steps via a carbocation intermediate.",
+      "wrong": {
+        "A": "$\\text{S}_\\text{N}2$ (one step) happens with primary halogenoalkanes, whereas 2-bromo-2-methylbutane is tertiary and too crowded for backside attack.",
+        "B": "2-bromo-2-methylbutane is tertiary so it reacts by $\\text{S}_\\text{N}1$, not $\\text{S}_\\text{N}2$. Also, $\\text{S}_\\text{N}2$ has one step, not two.",
+        "C": "$\\text{S}_\\text{N}1$ is right for a tertiary halogenoalkane, but it occurs in two steps (ionisation then nucleophilic attack), not one step."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Heterogeneous equilibrium expressions ($K_c$) include gases and aqueous species, but leave out pure solids and pure liquids.",
+      "right": "In $\\text{C(s)} + \\text{H}_2\\text{O(g)} \\rightleftharpoons \\text{CO(g)} + \\text{H}_2\\text{(g)}$, carbon is a pure solid so its concentration is constant and omitted from $K_c$. Steam ($\\text{H}_2\\text{O(g)}$) is a gas and stays in the denominator, giving $K_c = [\\text{CO}][\\text{H}_2] \\div [\\text{H}_2\\text{O}]$.",
+      "wrong": {
+        "A": "This omits $[\\text{H}_2\\text{O}]$ even though $\\text{H}_2\\text{O(g)}$ is a gas, not a liquid, so its concentration varies and must be included.",
+        "B": "This leaves out the gas $\\text{H}_2\\text{O(g)}$ and wrongly includes the solid $[\\text{C}]$ in the denominator.",
+        "D": "This wrongly includes the pure solid $[\\text{C}]$ in the denominator; pure solids are omitted from $K_c$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "A Brønsted–Lowry acid is a proton ($\\text{H}^+$) donor in either the forward or reverse direction.",
+      "right": "In the forward reaction, $\\text{CH}_2\\text{ClCOOH}$ donates a proton to $\\text{CH}_3\\text{COOH}$ to form $\\text{CH}_2\\text{ClCOO}^-$, so $\\text{CH}_2\\text{ClCOOH}$ is an acid. In the reverse reaction, $\\text{CH}_3\\text{COOH}_2^+$ donates a proton back, so $\\text{CH}_3\\text{COOH}_2^+$ is also an acid.",
+      "wrong": {
+        "A": "In this mixture, $\\text{CH}_3\\text{COOH}$ accepts a proton to become $\\text{CH}_3\\text{COOH}_2^+$, so $\\text{CH}_3\\text{COOH}$ acts as a base, not an acid.",
+        "B": "$\\text{CH}_3\\text{COOH}$ acts as a proton acceptor (base) here, not a Brønsted–Lowry acid.",
+        "D": "$\\text{CH}_2\\text{ClCOO}^-$ accepts a proton in the reverse reaction to reform $\\text{CH}_2\\text{ClCOOH}$, so it is a base, not an acid."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Each $\\text{Ba(OH)}_2$ releases two $\\text{OH}^-$ ions. Use $[\\text{H}^+] = K_w \\div [\\text{OH}^-]$ and $\\text{pH} = -\\log[\\text{H}^+]$.",
+      "right": "Since $\\text{Ba(OH)}_2$ is a strong base giving $2\\text{ OH}^-$ per formula unit, $[\\text{OH}^-] = 2 \\times 0.05 = 0.10\\text{ mol dm}^{-3}$. Then $[\\text{H}^+] = (1.0 \\times 10^{-14}) \\div 0.10 = 1.0 \\times 10^{-13}\\text{ mol dm}^{-3}$, so $\\text{pH} = 13.0$.",
+      "wrong": {
+        "A": "13.3 corresponds to $[\\text{OH}^-] = 0.20\\text{ mol dm}^{-3}$, which wrongly multiplies $0.05$ by 4 instead of 2.",
+        "C": "12.7 forgets that $\\text{Ba(OH)}_2$ releases two $\\text{OH}^-$ ions per unit, using $[\\text{OH}^-] = 0.050\\text{ mol dm}^{-3}$ instead of $0.10\\text{ mol dm}^{-3}$.",
+        "D": "12.4 corresponds to dividing $0.05$ by 2 ($[\\text{OH}^-] = 0.025\\text{ mol dm}^{-3}$) instead of multiplying by 2."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "For a buffer solution, $\\text{pH} = \\text{p}K_a + \\log([\\text{salt}] \\div [\\text{acid}])$.",
+      "right": "Substitute into the buffer equation: $\\text{pH} = 4.76 + \\log(0.200 \\div 0.100) = 4.76 + \\log(2) = 4.76 + 0.30 = 5.06$.",
+      "wrong": {
+        "B": "4.76 equals $\\text{p}K_a$, which only happens when $[\\text{CH}_3\\text{COONa}] = [\\text{CH}_3\\text{COOH}]$; here the salt is twice as concentrated.",
+        "C": "4.46 comes from flipping the ratio to $\\log(0.100 \\div 0.200) = -0.30$ and subtracting $0.30$ from $4.76$ instead of adding.",
+        "D": "2.88 is the pH of a pure $0.100\\text{ mol dm}^{-3}$ $\\text{CH}_3\\text{COOH}$ solution without the ethanoate salt present."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "An indicator is suitable when its $\\text{p}K_{\\text{in}}$ lies inside the steep vertical pH drop at equivalence. Strong acid + weak base has an acidic equivalence point.",
+      "right": "Hydrochloric acid (strong acid) titrated into ammonia (weak base) gives an acidic equivalence point (around pH 5), with a vertical drop from roughly pH 7 to pH 3. Bromocresol green ($\\text{p}K_{\\text{in}} = 4.7$) sits squarely inside that vertical section.",
+      "wrong": {
+        "A": "Methyl violet ($\\text{p}K_{\\text{in}} = 0.8$) changes colour far too low, below the steep vertical section.",
+        "C": "Thymol blue ($\\text{p}K_{\\text{in}} = 8.9$) changes colour in the alkaline range, above the vertical drop for a strong acid–weak base titration.",
+        "D": "Alizarin yellow ($\\text{p}K_{\\text{in}} = 12.5$) changes colour in strongly alkaline solution, well outside the vertical equivalence region."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "C",
+      "idea": "Read each step on the Born–Haber cycle carefully: check whether an arrow covers one step or multiple combined steps.",
+      "right": "The $+1614\\text{ kJ mol}^{-1}$ arrow goes straight from $\\text{Sr(g)} + 2\\text{I(g)}$ all the way to $\\text{Sr}^{2+}\\text{(g)} + 2\\text{I(g)} + 2\\text{e}^-$. That equals the sum of the first AND second ionisation energies of strontium, not the second ionisation energy alone.",
+      "wrong": {
+        "A": "The lattice energy arrow goes downwards from gaseous ions ($\\text{Sr}^{2+}\\text{(g)} + 2\\text{I}^-\\text{(g)}$) to $\\text{SrI}_2\\text{(s)}$ at $-1963\\text{ kJ mol}^{-1}$, which is negative (exothermic), so A is true.",
+        "B": "The $-590\\text{ kJ mol}^{-1}$ step forms $2\\text{ mol}$ of $\\text{I}^-\\text{(g)}$ from $2\\text{I(g)} + 2\\text{e}^-$. Dividing by 2 gives $-295\\text{ kJ mol}^{-1}$ for 1 mol, so B is true.",
+        "D": "The $+164\\text{ kJ mol}^{-1}$ arrow turns $\\text{Sr(s)}$ into $\\text{Sr(g)}$ with $\\text{I}_2\\text{(s)}$ unchanged, which is the standard enthalpy change of atomisation of strontium, so D is true."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "D",
+      "idea": "By Hess's law, the sum of all steps from elements to $\\text{SrI}_2\\text{(s)}$ equals $\\Delta H_f^\\circ(\\text{SrI}_2)$. Atomisation of iodine is defined per mole of $\\text{I(g)}$ atoms formed.",
+      "right": "Let $x$ be the enthalpy change for $\\text{I}_2\\text{(s)} \\rightarrow 2\\text{I(g)}$. Going around the cycle: $+164 + x + 1614 - 590 - 1963 = -561$, so $x - 775 = -561$ and $x = +214\\text{ kJ mol}^{-1}$. Since standard atomisation forms $1\\text{ mol}$ of $\\text{I(g)}$, divide by 2: $+214 \\div 2 = +107\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "A": "$+542$ fails to subtract the atomisation of strontium ($+164$, adding it instead so $214 + 328 = 542$) and also forgets to divide by 2.",
+        "B": "$+271$ divides $+542$ by 2, still having added $+164$ with the wrong sign instead of subtracting it.",
+        "C": "$+214$ is the enthalpy change to produce $2\\text{ mol}$ of $\\text{I(g)}$ from $\\text{I}_2\\text{(s)}$. Atomisation is defined per mole of gaseous atoms formed, so divide by 2."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "In chromatography, retention time is the time a component takes to travel through the column from injection to the detector.",
+      "right": "In gas chromatography, the time between injecting the sample at the inlet and detecting a component at the detector is called its retention time.",
+      "wrong": {
+        "A": "'Reference time' is not the standard chromatography term for the time taken to travel through the column.",
+        "C": "'Separation time' is not the standard term used for the time a substance takes to reach the detector.",
+        "D": "'Travelling time' is not the standard chromatography term for this measurement."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "A",
+      "idea": "A carrier gas in gas chromatography must be chemically inert so it does not react with the sample or stationary phase.",
+      "right": "Argon is a noble gas with a full outer shell, so it is completely inert and will not react with hot organic samples inside the column.",
+      "wrong": {
+        "B": "Hydrogen is flammable and reactive, and can hydrogenate unsaturated samples in the heated column.",
+        "C": "Methane is flammable and can react or interfere with flame ionisation detection of organic vapours.",
+        "D": "Oxygen is a reactive oxidising agent and would oxidise heated organic compounds in the column."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "B",
+      "idea": "$R_f = \\text{distance moved by spot} \\div \\text{distance moved by solvent front}$, so $\\text{solvent distance} = \\text{spot distance} \\div R_f$.",
+      "right": "Rearranging $R_f = \\text{spot distance} \\div \\text{solvent distance}$ gives $\\text{solvent distance} = 52\\text{ mm} \\div 0.62 = 83.9\\text{ mm} \\approx 84\\text{ mm}$.",
+      "wrong": {
+        "A": "840 mm is 10 times too large, from a decimal-place error ($52 \\div 0.062$ instead of $52 \\div 0.62$).",
+        "C": "52 mm is just the distance moved by the amino acid spot; the solvent front always moves further than the spot ($R_f < 1$).",
+        "D": "32 mm comes from multiplying instead of dividing ($52 \\times 0.62 = 32$)."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Each hydroxyacid monomer forms an ester link by losing H from its $-\\text{OH}$ group (leaving $-\\text{O}-$) and $-\\text{OH}$ from its $-\\text{COOH}$ group (leaving $-\\text{C(=O)}-$).",
+      "right": "3-hydroxybutanoic acid gives $-\\text{O}-\\text{CH(CH}_3)-\\text{CH}_2-\\text{C(=O)}-$ (3-carbon backbone with a methyl branch), and 3-hydroxypentanoic acid gives $-\\text{O}-\\text{CH(CH}_2\\text{CH}_3)-\\text{CH}_2-\\text{C(=O)}-$ (3-carbon backbone with an ethyl branch). Joining them gives repeat unit A.",
+      "wrong": {
+        "B": "Structure B has an extra $\\text{CH}_2$ carbon at the left-hand end of the first monomer unit.",
+        "C": "Structure C reverses the ester connectivity and has an extra oxygen atom in the repeat unit.",
+        "D": "Structure D puts an extra oxygen atom at the right-hand end inside the bracket instead of a single ester linkage."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Acyl chlorides ($\\text{RCOCl}$) react rapidly at room temperature with primary amines ($\\text{R}'\\text{NH}_2$) to form $N$-substituted amides.",
+      "right": "Ethanoyl chloride ($\\text{CH}_3\\text{COCl}$) reacts vigorously at room temperature with methylamine ($\\text{CH}_3\\text{NH}_2$) because $\\text{Cl}^-$ is a good leaving group, forming $N$-methylethanamide ($\\text{CH}_3\\text{CONHCH}_3$).",
+      "wrong": {
+        "A": "Propanone ($\\text{CH}_3\\text{COCH}_3$) is a ketone and does not react with methylamine to form an amide.",
+        "B": "Ethanoic acid ($\\text{CH}_3\\text{COOH}$) forms a salt with methylamine at room temperature; forming the amide requires strong heating, not room temperature.",
+        "C": "Methyl ethanoate ($\\text{CH}_3\\text{COOCH}_3$) is an ester and reacts far too slowly with amines at room temperature compared with an acyl chloride."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "C",
+      "idea": "Aqueous $\\text{I}_2$ and alkali (iodoform test) forms a pale yellow $\\text{CHI}_3$ precipitate with compounds containing a $\\text{CH}_3\\text{C(=O)}-$ group.",
+      "right": "Both Y ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COCH}_3$) and Z ($\\text{CH}_3\\text{COCH}_2\\text{CH=CH}_2$) are methyl ketones containing the $\\text{CH}_3\\text{C(=O)}-$ group, so both react with iodine in alkali to give pale yellow $\\text{CHI}_3$. W and X are aldehydes without a $\\text{CH}_3\\text{C(=O)}-$ group.",
+      "wrong": {
+        "A": "W and X are aldehydes ($\\text{RCHO}$), not methyl ketones; neither has a $\\text{CH}_3\\text{C(=O)}-$ group, so neither forms $\\text{CHI}_3$.",
+        "B": "Y gives a yellow precipitate, and Z also has a $\\text{CH}_3\\text{C(=O)}-$ methyl ketone group so Z reacts positively too.",
+        "D": "Z gives a yellow precipitate, and Y also has a $\\text{CH}_3\\text{C(=O)}-$ methyl ketone group so Y reacts positively too."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "C",
+      "idea": "Benedict's or Fehling's solution oxidises aldehydes to give a brick-red $\\text{Cu}_2\\text{O}$ precipitate on warming, while ketones do not react.",
+      "right": "Only aldehydes reduce blue $\\text{Cu}^{2+}$ ions in Benedict's or Fehling's solution to a brick-red precipitate of $\\text{Cu}_2\\text{O}$. Looking at the structures, W and X have aldehyde ($-\\text{CHO}$) groups, whereas Y and Z are ketones.",
+      "wrong": {
+        "A": "W is an aldehyde and reacts, but X also has an aldehyde ($-\\text{CHO}$) group and gives a brick-red precipitate too.",
+        "B": "X is an aldehyde and reacts, but W also has an aldehyde ($-\\text{CHO}$) group and gives a brick-red precipitate too.",
+        "D": "Y and Z are both ketones, which cannot be oxidised by Benedict's or Fehling's solution."
+      },
+      "checked": "machine"
+    },
+    "13(c)": {
+      "key": "D",
+      "idea": "A mass spectrum peak at $m/z = 29$ comes from either $\\text{CH}_3\\text{CH}_2^+$ (mass 29) or $\\text{HCO}^+$ (mass 29).",
+      "right": "W has an aldehyde $-\\text{CHO}$ group, forming $\\text{HCO}^+$ ($m/z = 29$). X has both $-\\text{CHO}$ and a $\\text{CH}_3\\text{CH}_2-$ group, and Y has a $\\text{CH}_3\\text{CH}_2-$ group, forming $\\text{CH}_3\\text{CH}_2^+$ ($m/z = 29$). Z has neither $-\\text{CHO}$ nor $\\text{CH}_3\\text{CH}_2-$, so only W, X and Y give $m/z = 29$.",
+      "wrong": {
+        "A": "W and X give $m/z = 29$, and Y also has a $\\text{CH}_3\\text{CH}_2-$ group that cleaves to form $\\text{CH}_3\\text{CH}_2^+$ at $m/z = 29$.",
+        "B": "X and Y give $m/z = 29$, and W has a $-\\text{CHO}$ aldehyde group that cleaves to form $\\text{HCO}^+$ at $m/z = 29$.",
+        "C": "Y gives $m/z = 29$, but Z has neither a $\\text{CH}_3\\text{CH}_2-$ group nor a $-\\text{CHO}$ group (and W is missing from this choice)."
+      },
+      "checked": "machine"
+    }
+  }
+}

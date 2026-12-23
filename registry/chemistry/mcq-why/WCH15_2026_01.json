@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2026_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "An ion/ion half-cell needs an inert platinum electrode; a reactive metal electrode like vanadium would set up a V²⁺/V equilibrium instead.",
+      "right": "Both V³⁺ and V²⁺ are aqueous ions, so an inert platinum electrode is needed to conduct electrons. Using vanadium metal would react and set up a V²⁺/V equilibrium instead of measuring V³⁺/V²⁺.",
+      "wrong": {
+        "B": "100 kPa of hydrogen gas is one of the required standard conditions for the standard hydrogen electrode.",
+        "C": "Since Mr(VCl₂) = 121.9, a concentration of 121.9 g dm⁻³ equals 1.00 mol dm⁻³, which is the required standard concentration for V²⁺(aq).",
+        "D": "298 K (25 °C) is the standard temperature required for measuring standard electrode potentials."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Calculate standard cell EMF from Data Booklet values using $E^\\ominus_{\\text{cell}} = E^\\ominus_{\\text{reduction}} - E^\\ominus_{\\text{oxidation}}$ (more positive minus less positive).",
+      "right": "From the Data Booklet, $E^\\ominus(\\text{Ag}^+/\\text{Ag}) = +0.80\\text{ V}$ and $E^\\ominus(\\text{Cu}^{2+}/\\text{Cu}) = +0.34\\text{ V}$. Subtracting gives $+0.80 - (+0.34) = +0.46\\text{ V}$.",
+      "wrong": {
+        "A": "+1.14 V adds the two half-cell potentials (+0.80 + 0.34) instead of subtracting the less positive value from the more positive one.",
+        "C": "−0.46 V reverses the subtraction (+0.34 − 0.80); the emf of a feasible spontaneous cell is positive.",
+        "D": "−1.14 V adds the two potentials together (+0.80 + 0.34) and puts a minus sign in front."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "C",
+      "idea": "Percentage uncertainty = (measurement uncertainty ÷ measured value) × 100%.",
+      "right": "Pipette: (0.03 ÷ 25.0) × 100% = 0.12%. Volumetric flask: (0.30 ÷ 250) × 100% = 0.12%. Balance: (0.01 ÷ 4.17) × 100% = 0.24%. So the pipette and volumetric flask have the same percentage uncertainty.",
+      "wrong": {
+        "A": "The balance percentage uncertainty is 0.24%, which is double the 0.12% of the pipette and volumetric flask.",
+        "B": "The balance percentage uncertainty (0.24%) is the largest of the three, not the smallest (both glassware items are 0.12%).",
+        "D": "The flask's absolute uncertainty (±0.30 cm³) is ten times the pipette's (±0.03 cm³), but its volume (250 cm³) is also ten times larger, so their percentage uncertainties are equal."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "C",
+      "idea": "With iodine in the burette and no starch indicator, the first excess drop of iodine at the end-point turns the colourless solution very pale yellow.",
+      "right": "Before the end-point, all added iodine reacts to form colourless I⁻ and S₄O₆²⁻ ions. At the end-point, the first tiny excess of iodine stays unreacted and gives a very pale yellow colour.",
+      "wrong": {
+        "A": "Blue-black only appears when starch indicator is added to iodine; no indicator was used in this titration.",
+        "B": "The solution is colourless before the end-point while thiosulfate is in excess, not at the end-point when excess iodine appears.",
+        "D": "Concentrated iodine solution in the burette is red-brown, whereas a tiny excess drop in the conical flask at the end-point looks very pale yellow."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Find the metal ion's oxidation state from the formula, then remove the 4s electrons before any 3d electrons.",
+      "right": "In FeSO₄, iron is Fe²⁺ (since SO₄²⁻ is 2−). An Fe atom is [Ar]3d⁶4s², and d-block atoms lose their 4s electrons first when forming ions, leaving Fe²⁺ as [Ar]3d⁶.",
+      "wrong": {
+        "A": "[Ar]3d⁴4s² removes two 3d electrons instead of the two outer 4s electrons. Always remove 4s electrons first.",
+        "B": "[Ar]3d⁵ is the electronic configuration of an iron(III) ion (Fe³⁺), whereas this double salt contains iron(II) (Fe²⁺).",
+        "D": "[Ar]3d⁶4s² is the electronic structure of a neutral iron atom (Fe), not the Fe²⁺ ion in the salt."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Use oxygen's −2 oxidation state and set the sum of oxidation numbers equal to the overall charge of each ion.",
+      "right": "In VO²⁺, x + (−2) = +2, so vanadium is +4. In VO₂⁺ (x − 4 = +1), VO₄³⁻ (x − 8 = −3) and V₄O₁₂⁴⁻ (4x − 24 = −4), vanadium is +5. So VO²⁺ is the odd one out.",
+      "wrong": {
+        "B": "In VO₂⁺, x + 2(−2) = +1 gives vanadium an oxidation state of +5, the same as in VO₄³⁻ and V₄O₁₂⁴⁻.",
+        "C": "In VO₄³⁻, x + 4(−2) = −3 gives vanadium an oxidation state of +5, matching VO₂⁺ and V₄O₁₂⁴⁻.",
+        "D": "In V₄O₁₂⁴⁻, 4x + 12(−2) = −4 gives 4x = +20, so vanadium is +5, matching VO₂⁺ and VO₄³⁻."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Multidentate ligands give the highest stability by entropy; among monodentate ligands, stronger bases (alkylamine > ammonia > water) form more stable complexes.",
+      "right": "Bidentate ethane-1,2-diamine forms the most stable complex due to the chelate effect. Among monodentate ligands, basicity falls in the order CH₃NH₂ > NH₃ > H₂O, giving [Ni(H₂NCH₂CH₂NH₂)₃]²⁺ > [Ni(CH₃NH₂)₆]²⁺ > [Ni(NH₃)₆]²⁺ > [Ni(H₂O)₆]²⁺.",
+      "wrong": {
+        "A": "This reverses the order completely, putting the least stable aqua complex first and the chelate complex last.",
+        "C": "This puts the order backwards (least stable first) and also swaps methylamine and ammonia.",
+        "D": "This puts the chelate complex first and aqua complex last, which is right, but swaps NH₃ and CH₃NH₂. Methylamine is a stronger base than ammonia, so its complex is more stable."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Four-coordinate Pt(II) complexes are square planar, allowing two ligands of each type to sit adjacent (cis) or opposite (trans).",
+      "right": "[Pt(NH₃)₂Cl₂] is square planar around Pt²⁺. Because the ligands sit in one plane at 90° and 180°, it forms two isomers: cis-platin (Cl⁻ ligands adjacent) and trans-platin (Cl⁻ ligands opposite).",
+      "wrong": {
+        "A": "It is square planar, which is right, but it has two geometric isomers (cis and trans) rather than only one structure.",
+        "C": "[Pt(NH₃)₂Cl₂] is square planar rather than tetrahedral (a tetrahedral MA₂B₂ molecule would only have one structure).",
+        "D": "[Pt(NH₃)₂Cl₂] is square planar, not tetrahedral (and tetrahedral MA₂B₂ complexes cannot show cis–trans isomerism anyway)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Check ion charges for formulas, oxidation numbers for redox, and the 1 Zn : 2 Cr³⁺ electron ratio for reacting mass.",
+      "right": "Two Ag⁺ ions balance CrO₄²⁻ to give Ag₂CrO₄ (1 is true). Chromium stays +6 in both CrO₄²⁻ and Cr₂O₇²⁻, so it is not redox (2 is true). Reducing 0.1 mol Cr³⁺ to Cr²⁺ takes 0.05 mol Zn: 0.05 × 65.4 = 3.27 g (3 is true).",
+      "wrong": {
+        "A": "Statements 2 and 3 are also true: Cr stays +6 in Cr₂O₇²⁻, and 0.05 mol of Zn (3.27 g) supplies 0.1 mol of electrons.",
+        "B": "Statement 3 is also true: each Zn atom supplies 2 electrons, so 0.05 mol Zn (0.05 × 65.4 = 3.27 g) reduces 0.1 mol of Cr³⁺.",
+        "C": "Statement 1 is also true: Ag⁺ has a +1 charge and chromate(VI) is CrO₄²⁻, so the formula is Ag₂CrO₄."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "In an autocatalytic reaction, the rate starts slow, speeds up as the product catalyst (Mn²⁺) builds up, peaks, and then drops to zero as reactants run out.",
+      "right": "Graph 3 shows rate starting low, rising steeply as Mn²⁺ catalyst accumulates, reaching a maximum, and then falling back towards zero as MnO₄⁻ and C₂O₄²⁻ are used up.",
+      "wrong": {
+        "A": "Graph 1 rises smoothly to a plateau, which shows product concentration against time for a normal reaction, not rate against time for an autocatalytic one.",
+        "B": "Graph 2 starts at its highest rate and falls steadily, which describes rate against time for a reaction without autocatalysis.",
+        "D": "Graph 4 is an S-shaped curve rising to a flat plateau, which shows product concentration against time for an autocatalytic reaction, not the rate."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Match each functional group to its reaction type: alkenes undergo electrophilic addition, while phenol rings undergo electrophilic substitution.",
+      "right": "The alkene C=C bond in the side chain undergoes electrophilic addition (e.g. with Br₂), while the electron-rich phenol ring undergoes electrophilic substitution.",
+      "wrong": {
+        "B": "Neither the alkene C=C bond nor the phenol ring has an electron-deficient C=O carbon for nucleophilic addition.",
+        "C": "The compound has no leaving group such as a halogen on an sp³ carbon for nucleophilic substitution, and the C=C bond reacts by addition.",
+        "D": "Both the electron-rich C=C bond and the phenol ring attract electrophiles, not nucleophiles."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Two identical substituents on a benzene ring can occupy positions (1,2), (1,3), or (1,4).",
+      "right": "Placing the first Br at position 1, the second Br can go at position 2 (1,2-dibromobenzene), position 3 (1,3-dibromobenzene), or position 4 (1,4-dibromobenzene). Symmetry makes positions 5 and 6 identical to 3 and 2, giving 3 isomers.",
+      "wrong": {
+        "A": "2 misses one of the three distinct ring positions: 1,2-, 1,3- and 1,4-dibromobenzene.",
+        "C": "4 overcounts by treating symmetrical positions like 1,5- or 1,6-dibromobenzene as separate isomers from 1,3- and 1,2-dibromobenzene.",
+        "D": "5 ignores ring symmetry and counts every remaining carbon around the ring as giving a different isomer."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "All molecules have London forces, polar molecules also have permanent dipole interactions, and hydrogen bonding requires H directly bonded to N, O or F.",
+      "right": "Triethylamine is polar (due to the electronegative nitrogen and lone pair), so it has permanent dipole–permanent dipole interactions as well as London forces. Because nitrogen has no N—H bond, there is no hydrogen bonding between its molecules.",
+      "wrong": {
+        "A": "Triethylamine is a tertiary amine with no H bonded directly to N, so its molecules cannot form hydrogen bonds with each other.",
+        "B": "Although triethylamine has London forces and permanent dipole interactions, it has no N—H bond and therefore cannot form hydrogen bonds with itself.",
+        "C": "Triethylamine is pyramidal and polar around the nitrogen atom, so it has permanent dipole–permanent dipole interactions in addition to London forces."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Alkaline hydrolysis breaks amide links into free amine (—NH₂) and carboxylate (—COO⁻) groups, and excess alkali also neutralises any acidic side-chain —COOH group.",
+      "right": "Excess OH⁻ hydrolyses the peptide bonds to leave an unprotonated —NH₂ group and a —COO⁻ carboxylate ion, and also removes H⁺ from the side-chain —CH₂COOH to form a second —COO⁻ group.",
+      "wrong": {
+        "A": "In excess alkali, the amine stays neutral (—NH₂, not —NH₃⁺) and the side-chain —COOH is also neutralised to —COO⁻.",
+        "C": "This leaves —NH₂ and the main-chain —COO⁻, which is right, but forgets that the side-chain —CH₂COOH is also acidic and reacts with excess alkali to form —CH₂COO⁻.",
+        "D": "This leaves both carboxylic acid groups protonated (—COOH), whereas excess alkali neutralises both to carboxylate ions (—COO⁻)."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "A zwitterion has both a positive and a negative charge on the same molecule, making it electrically neutral overall.",
+      "right": "Structure A has one negatively charged carboxylate group (—COO⁻) and one positively charged ammonium group (—NH₃⁺), so the charges balance and the ion is neutral overall.",
+      "wrong": {
+        "B": "Structure B has two —NH₃⁺ groups and a neutral —COOH group, giving an overall charge of +2 rather than 0.",
+        "C": "Structure C has one —NH₃⁺ group and a neutral —COOH group, giving an overall charge of +1 rather than 0.",
+        "D": "Structure D has one —COO⁻ group and two neutral —NH₂ groups, giving an overall charge of −1 rather than 0."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "D",
+      "idea": "Count chemically distinct carbon environments in each ring using molecular symmetry.",
+      "right": "1-chloro-4-nitrobenzene has a line of symmetry through C1 and C4, so C2/C6 and C3/C5 are equivalent pairs, giving 4 peaks. 1-chloro-2-nitrobenzene has no symmetry between Cl and NO₂, so all 6 ring carbons are unique, giving 6 peaks.",
+      "wrong": {
+        "A": "3 and 3 undercounts both isomers: 1-chloro-4-nitrobenzene has 4 environments (not 3), and 1-chloro-2-nitrobenzene has 6 (not 3).",
+        "B": "3 and 4 undercounts both isomers; neither isomer has 3 peaks, and 1-chloro-2-nitrobenzene has no symmetry so all 6 carbons are distinct.",
+        "C": "4 is right for 1-chloro-4-nitrobenzene, but 1-chloro-2-nitrobenzene has two different groups (Cl and NO₂) so it lacks symmetry and has 6 peaks, not 4."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "A",
+      "idea": "Identify the reagents for each step: nitration uses HNO₃ and H₂SO₄, nitro reduction uses Sn and HCl, and acylation uses an acyl chloride (CH₃CH₂COCl).",
+      "right": "Ethanoic acid is not used in any step (the final amide has a three-carbon propanoyl group made using propanoyl chloride, not a two-carbon ethanoyl group).",
+      "wrong": {
+        "B": "Concentrated hydrochloric acid is used with tin in Step 2 to reduce the —NO₂ group to —NH₂.",
+        "C": "Concentrated nitric acid is used in Step 1 (with sulfuric acid) to nitrate chlorobenzene.",
+        "D": "Concentrated sulfuric acid is used in Step 1 as the acid catalyst with nitric acid to form NO₂⁺."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Find moles of C from CO₂ and moles of H (2 × moles of H₂O) from water, then simplify to the smallest whole-number ratio.",
+      "right": "Moles of C = 1.32 ÷ 44 = 0.030 mol. Moles of H₂O = 0.45 ÷ 18 = 0.025 mol, giving 2 × 0.025 = 0.050 mol of H atoms. The simplest whole-number ratio of 0.030 : 0.050 is 3 : 5, so the empirical formula is C₃H₅.",
+      "wrong": {
+        "A": "CH₂ comes from dividing CO₂ mass by 12 and H₂O mass by 2 (0.11 : 0.225 ≈ 1 : 2). Use the molar masses of CO₂ (44) and H₂O (18) instead.",
+        "B": "CH₄ comes from dividing 1.32 by 12 (0.11) and 0.45 by 1 (0.45) to get 1 : 4, using atomic masses of C and H instead of molecular masses of CO₂ and H₂O.",
+        "D": "C₆H₁₀ has the right 3 : 5 ratio, but it is not simplified to the smallest whole numbers for an empirical formula."
+      },
+      "checked": "machine"
+    },
+    "17(a)": {
+      "key": "B",
+      "idea": "For solvent extraction, the extracting solvent must form a separate layer (immiscible with water) and dissolve the desired organic compound well.",
+      "right": "The solvent must be immiscible with water so two separate layers form in the separating funnel, and it must dissolve the organic compound fully to extract it from the aqueous layer.",
+      "wrong": {
+        "A": "If the solvent is miscible with water, it forms a single layer and cannot be separated from the aqueous solution.",
+        "C": "A miscible solvent will not form two layers, and a solvent that only partially dissolves the compound gives poor extraction.",
+        "D": "Although it must be immiscible with water, it needs to dissolve the organic compound fully (not just partially) to extract it efficiently."
+      },
+      "checked": "machine"
+    },
+    "17(b)": {
+      "key": "C",
+      "idea": "In recrystallisation, hot filtration removes insoluble impurities; cooling then crystallises the pure solid while soluble impurities stay dissolved.",
+      "right": "Dissolving the impure solid in minimum hot solvent leaves insoluble impurities solid, so filtering the hot solution removes all insoluble impurities.",
+      "wrong": {
+        "A": "Soluble impurities are also removed during recrystallisation because they stay dissolved in the cold solvent during cold filtration.",
+        "B": "Insoluble impurities do not need to dissolve; they are removed early when the hot solution is filtered.",
+        "D": "Soluble impurities pass through the filter paper during hot filtration and are only separated when the pure crystals are filtered cold."
+      },
+      "checked": "machine"
+    }
+  }
+}

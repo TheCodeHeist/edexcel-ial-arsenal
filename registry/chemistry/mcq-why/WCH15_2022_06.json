@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2022_06",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "B",
+      "idea": "A homogeneous catalyst works in two feasible redox steps, so its $E^\\ominus$ must lie between those of the two reactants.",
+      "right": "$E^\\ominus(\\text{Fe}^{3+}/\\text{Fe}^{2+}) = +0.77\\text{ V}$ lies between $+0.54\\text{ V}$ and $+2.01\\text{ V}$. First, $\\text{S}_2\\text{O}_8^{2-}$ oxidises $\\text{Fe}^{2+}$ to $\\text{Fe}^{3+}$. Then $\\text{Fe}^{3+}$ oxidises $\\text{I}^-$ to $\\text{I}_2$, regenerating $\\text{Fe}^{2+}$.",
+      "wrong": {
+        "A": "$\\text{Cl}^-$ and $\\text{S}_2\\text{O}_8^{2-}$ are both negative ions, so they repel each other just like $\\text{S}_2\\text{O}_8^{2-}$ and $\\text{I}^-$ do.",
+        "C": "$E^\\ominus(\\text{Cu}^{2+}/\\text{Cu}^+) = +0.15\\text{ V}$ is lower than $+0.54\\text{ V}$, so $\\text{Cu}^{2+}$ cannot oxidise $\\text{I}^-$ to $\\text{I}_2$.",
+        "D": "$\\text{Cu}^+$ cannot oxidise $\\text{I}^-$, and even if $\\text{S}_2\\text{O}_8^{2-}$ oxidised it to $\\text{Cu}^{2+}$, $E^\\ominus$ ($+0.15\\text{ V}$) is too low to oxidise $\\text{I}^-$."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "D",
+      "idea": "A homogeneous catalyst is in the same physical state as the reactants; a heterogeneous catalyst is in a different state.",
+      "right": "The $\\text{Fe}^{2+}$ catalyst and both reactants ($\\text{S}_2\\text{O}_8^{2-}$ and $\\text{I}^-$) are dissolved in aqueous solution. Since all species are in the same state, it is homogeneous.",
+      "wrong": {
+        "A": "An autocatalyst is a product formed by the reaction itself. Here, $\\text{Fe}^{2+}$ is added at the start and is not a product.",
+        "B": "A biocatalyst is an enzyme made by living cells. Aqueous $\\text{Fe}^{2+}$ is a simple transition metal ion, not an enzyme.",
+        "C": "A heterogeneous catalyst is in a different physical state from the reactants, such as a solid in an aqueous reaction. Here, everything is aqueous."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "D",
+      "idea": "Vanadium(V) oxide ($\\text{V}_2\\text{O}_5$) catalyses the oxidation of $\\text{SO}_2$ to $\\text{SO}_3$ in the Contact process.",
+      "right": "Sulfuric acid is manufactured by the Contact process, where solid $\\text{V}_2\\text{O}_5$ catalyses the conversion of sulfur dioxide into sulfur trioxide.",
+      "wrong": {
+        "A": "Ammonia is made in the Haber process using an iron catalyst, not vanadium(V) oxide.",
+        "B": "Nitric acid is made industrially by oxidising ammonia over a platinum–rhodium catalyst, not vanadium(V) oxide.",
+        "C": "Sodium hydroxide is made by the electrolysis of brine, which does not use a vanadium(V) oxide catalyst."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "A",
+      "idea": "In a hydrogen–oxygen fuel cell, hydrogen is oxidised at the negative electrode, releasing electrons.",
+      "right": "Hydrogen loses electrons at the negative electrode and reacts with hydroxide ions in the alkaline electrolyte: $\\text{H}_2\\text{(g)} + 2\\text{OH}^-\\text{(aq)} \\to 2\\text{H}_2\\text{O(l)} + 2\\text{e}^-$.",
+      "wrong": {
+        "B": "This is the reverse of the negative electrode reaction, showing reduction of water instead of oxidation of hydrogen.",
+        "C": "This is the reduction of oxygen, which takes place at the positive electrode.",
+        "D": "This is the reverse of the positive electrode reaction, producing oxygen instead of consuming it."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "C",
+      "idea": "Acidic and alkaline hydrogen–oxygen fuel cells share the same overall reaction, so their thermodynamic values match.",
+      "right": "Both fuel cells have the same overall reaction, $2\\text{H}_2\\text{(g)} + \\text{O}_2\\text{(g)} \\to 2\\text{H}_2\\text{O(l)}$. However, the catalyst works more efficiently in alkaline conditions.",
+      "wrong": {
+        "A": "The overall cell reaction is the same in both cells ($+1.23\\text{ V}$ under standard conditions), so $E^\\ominus_{\\text{cell}}$ is unchanged.",
+        "B": "Because the overall chemical reaction and states are identical, $\\Delta S^\\ominus_{\\text{total}}$ is the same for both cells.",
+        "D": "Since the overall reaction and $\\Delta S^\\ominus_{\\text{total}}$ are the same at a given temperature, $K_c$ is the same too."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Use standard electrode potentials to see how far a reducing agent can reduce vanadium(+5).",
+      "right": "$E^\\ominus(\\text{S}_4\\text{O}_6^{2-}/\\text{S}_2\\text{O}_3^{2-}) = +0.09\\text{ V}$. This is lower than $+1.00\\text{ V}$ (+5 to +4) and $+0.34\\text{ V}$ (+4 to +3), so $\\text{S}_2\\text{O}_3^{2-}$ reduces $\\text{VO}_2^+$ to green $\\text{V}^{3+}$. It cannot overcome $-0.26\\text{ V}$ to reach $\\text{V}^{2+}$.",
+      "wrong": {
+        "A": "Yellow is the colour of the starting $+5$ ion ($\\text{VO}_2^+$). Excess thiosulfate reduces it past $+5$.",
+        "B": "Blue is the $+4$ ion ($\\text{VO}^{2+}$). Since $+0.34\\text{ V} > +0.09\\text{ V}$, excess thiosulfate reduces it further to $+3$.",
+        "D": "Violet is the $+2$ ion ($\\text{V}^{2+}$). Since $E^\\ominus(\\text{V}^{3+}/\\text{V}^{2+}) = -0.26\\text{ V}$ is below $+0.09\\text{ V}$, that reduction is not feasible."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Cisplatin, the cis square-planar complex $[\\text{Pt}(\\text{NH}_3)_2\\text{Cl}_2]$, is used to treat cancer.",
+      "right": "Structure C shows cisplatin: a square-planar platinum(II) complex with two $\\text{Cl}$ ligands on the same side and two $\\text{NH}_3$ ligands on the same side.",
+      "wrong": {
+        "A": "This is the tetrahedral copper(II) complex $[\\text{CuCl}_4]^{2-}$, which is not an anticancer drug.",
+        "B": "This is a tetrahedral copper(I) complex with four nitrile ligands, which is not used to treat cancer.",
+        "D": "This is the trans isomer (transplatin), with identical ligands opposite each other. Only the cis isomer binds effectively to DNA."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Dichromate(VI) and chromate(VI) exist in an acid–base equilibrium: $\\text{Cr}_2\\text{O}_7^{2-} + \\text{H}_2\\text{O} \\rightleftharpoons 2\\text{CrO}_4^{2-} + 2\\text{H}^+$.",
+      "right": "Adding $\\text{NaOH(aq)}$ removes $\\text{H}^+$ ions from the right-hand side. The equilibrium shifts right to form yellow chromate(VI) ions, $\\text{CrO}_4^{2-}$.",
+      "wrong": {
+        "B": "Adding $\\text{HCl(aq)}$ increases $\\text{H}^+$ concentration, shifting the equilibrium left so the solution stays orange ($\\text{Cr}_2\\text{O}_7^{2-}$).",
+        "C": "Zinc is a reducing agent that reduces orange $\\text{Cr}_2\\text{O}_7^{2-}$ to green $\\text{Cr}^{3+}$ and blue $\\text{Cr}^{2+}$, not yellow $\\text{CrO}_4^{2-}$.",
+        "D": "Hydrogen peroxide does not make the solution alkaline to form yellow $\\text{CrO}_4^{2-}$ from $\\text{Cr}_2\\text{O}_7^{2-}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "A burette titre uses two readings, so total uncertainty = $2 \\times 0.05 = \\pm 0.10\\text{ cm}^3$. Percentage uncertainty = $(\\text{total uncertainty} \\div \\text{titre}) \\times 100$.",
+      "right": "Each titre needs an initial and final reading, giving total uncertainty $2 \\times 0.05 = 0.10\\text{ cm}^3$. Rearranging $(0.10 \\div \\text{titre}) \\times 100 = 0.32$ gives $\\text{titre} = 10 \\div 0.32 = 31.25\\text{ cm}^3$.",
+      "wrong": {
+        "A": "This uses only one reading ($0.05$) and divides the wrong way round: $0.32 \\div 0.05 = 6.40$.",
+        "B": "This forgets to double the reading uncertainty for two burette readings, calculating $(0.05 \\div 0.32) \\times 100 = 15.625\\text{ cm}^3$ (nearest $0.05\\text{ cm}^3$ burette reading: $15.60\\text{ cm}^3$).",
+        "D": "This simply multiplies the percentage uncertainty by 100 ($0.32 \\times 100 = 32.00$) instead of using $0.10\\text{ cm}^3$."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "B",
+      "idea": "Count every atom in the repeat unit to get its formula mass, then divide the carbon mass by the total mass.",
+      "right": "The PET repeat unit has formula $\\text{C}_{10}\\text{H}_8\\text{O}_4$, with $M_r = 120 + 8 + 64 = 192$. Percentage carbon = $(120 \\div 192) \\times 100 = 62.5\\%$.",
+      "wrong": {
+        "A": "57.1% comes from missing the two carbonyl ($\\text{C=O}$) carbon atoms, giving $\\text{C}_8\\text{H}_8\\text{O}_4$ ($96 \\div 168$).",
+        "C": "65.2% comes from leaving out the 8 hydrogen atoms from the formula mass ($120 \\div 184$).",
+        "D": "66.7% comes from counting two extra carbon atoms in the repeat unit ($144 \\div 216$)."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "B",
+      "idea": "Each distinct chemical environment of carbon gives one peak in a $^{13}\\text{C}$ NMR spectrum.",
+      "right": "By symmetry, both $\\text{COOH}$ carbons are equivalent (1 peak). The two ring carbons attached to $\\text{COOH}$ are equivalent (1 peak), and the four ring $\\text{CH}$ carbons are equivalent (1 peak). That gives 3 peaks.",
+      "wrong": {
+        "A": "2 assumes all six benzene ring carbons are identical, leaving just one ring peak and one $\\text{COOH}$ peak.",
+        "C": "There are only 2 distinct carbon environments in the symmetrical benzene ring plus 1 for the $\\text{COOH}$ carbons, giving 3 peaks, not 4.",
+        "D": "There are only 2 distinct carbon environments in the symmetrical benzene ring plus 1 for the $\\text{COOH}$ carbons, giving 3 peaks, not 6."
+      },
+      "checked": "machine"
+    },
+    "7(c)": {
+      "key": "A",
+      "idea": "An addition polymer has an unbroken carbon backbone made from one alkene monomer; a condensation polymer usually has ester or amide links in the backbone.",
+      "right": "The repeating backbone is just a two-carbon $\\text{C}-\\text{C}$ unit with an ester group in the side chain. Opening a $\\text{C=C}$ bond in a single alkene monomer forms it by addition.",
+      "wrong": {
+        "B": "In a condensation polymer, the ester link would sit inside the main polymer chain, not hang off as a side group.",
+        "C": "The repeat unit has only two backbone carbons from one $\\text{C=C}$ double bond, so only one type of monomer is needed.",
+        "D": "There is no condensation link in the main chain, and only one alkene monomer is needed to form this repeat unit."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "At $5\\text{ }^\\circ\\text{C}$, nitrous acid ($\\text{NaNO}_2 + \\text{HCl}$) turns phenylamine into the benzenediazonium ion, $\\text{C}_6\\text{H}_5\\text{N}_2^+$.",
+      "right": "Structure D is the benzenediazonium ion. It has a $\\text{N}\\equiv\\text{N}$ triple bond, with the positive charge on the nitrogen atom bonded to the benzene ring (which has four bonds).",
+      "wrong": {
+        "A": "This is the phenylammonium ion ($\\text{C}_6\\text{H}_5\\text{NH}_3^+$), formed when phenylamine reacts with acid alone without $\\text{NaNO}_2$.",
+        "B": "This puts the positive charge on the outer nitrogen atom instead of the inner nitrogen atom that forms four bonds.",
+        "C": "This shows a positively charged amine structure with two hydrogens, not a diazonium ion."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "B",
+      "idea": "Grignard reagents must be made in dry ether because they react with water, alcohols, and carbonyls.",
+      "right": "Dry ether dissolves the reactants and stabilises the Grignard reagent via its oxygen lone pairs without reacting with it.",
+      "wrong": {
+        "A": "Ethanol contains an $-\\text{OH}$ group, which immediately protonates the Grignard reagent to form an alkane.",
+        "C": "Pentane is non-polar and has no lone pairs to coordinate to magnesium and keep the Grignard reagent in solution.",
+        "D": "Propanone has a $\\text{C=O}$ group, which reacts with the Grignard reagent to form a tertiary alcohol."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "D",
+      "idea": "Anti-bumping granules provide rough surfaces for small vapour bubbles to form steadily.",
+      "right": "Anti-bumping granules ensure the solvent boils smoothly by stopping large pockets of vapour from building up and splashing.",
+      "wrong": {
+        "A": "Anti-bumping granules aid bubble formation; they do not change the boiling temperature of the solvent.",
+        "B": "A reflux condenser cools vapour back into liquid to stop the solvent escaping, not anti-bumping granules.",
+        "C": "Anti-bumping granules do not reduce the flammability of the solvent."
+      },
+      "checked": "machine"
+    },
+    "9(c)": {
+      "key": "D",
+      "idea": "Carbon is more electronegative than magnesium, making the $\\text{C}-\\text{Mg}$ bond polarised $\\text{C}^{\\delta-}-\\text{Mg}^{\\delta+}$.",
+      "right": "Because carbon pulls bonding electrons away from magnesium, the circled carbon carries a partial negative charge. Electron-rich carbon acts as a nucleophile.",
+      "wrong": {
+        "A": "In haloalkanes carbon is $\\delta+$ and electrophilic, but bonded to less electronegative magnesium the polarity reverses to $\\delta-$.",
+        "B": "The carbon acts as a nucleophile, but it carries a partial negative charge, not a positive one.",
+        "C": "The carbon has a partial negative charge, which makes it an electron-pair donor (nucleophile), not an electrophile."
+      },
+      "checked": "machine"
+    },
+    "9(d)": {
+      "key": "A",
+      "idea": "A Grignard reagent ($\\text{R}-\\text{MgBr}$) adds $\\text{R}$ to a ketone's $\\text{C=O}$ carbon to form a tertiary alcohol.",
+      "right": "Removing the 2-methylpropyl group and turning $\\text{C}-\\text{OH}$ back into $\\text{C=O}$ leaves an ethyl group and a propyl group on $\\text{C=O}$: $\\text{CH}_3\\text{CH}_2\\text{COCH}_2\\text{CH}_2\\text{CH}_3$, which is hexan-3-one.",
+      "wrong": {
+        "B": "Hexan-2-one has a methyl and a butyl group on $\\text{C=O}$, which would form 2,4-dimethyloctan-4-ol instead.",
+        "C": "Hexan-3-ol is an alcohol with no $\\text{C=O}$ group. Its $-\\text{OH}$ proton would just destroy the Grignard reagent.",
+        "D": "Hexan-2-ol is an alcohol without a $\\text{C=O}$ group, so it cannot undergo nucleophilic addition to form a tertiary alcohol."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "D",
+      "idea": "In alkaline solution, an amino acid loses a proton from its acidic $-\\text{COOH}$ group, while $-\\text{NH}_2$ stays unprotonated.",
+      "right": "Sodium carbonate solution is alkaline, so it removes $\\text{H}^+$ from $-\\text{COOH}$ to form $-\\text{COO}^-$. The $-\\text{NH}_2$ and alcohol $-\\text{OH}$ groups stay neutral, giving structure D.",
+      "wrong": {
+        "A": "This positive ion forms in strongly acidic solution, where $-\\text{NH}_2$ gains a proton and $-\\text{COOH}$ keeps its proton.",
+        "B": "This is the neutral zwitterion. In alkaline sodium carbonate solution, $-\\text{NH}_3^+$ loses a proton to become $-\\text{NH}_2$.",
+        "C": "The alcohol $-\\text{OH}$ group is far too weakly acidic to lose a proton to sodium carbonate."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "B",
+      "idea": "Solid amino acids exist as zwitterions ($^+\\text{NH}_3-\\text{CHR}-\\text{COO}^-$), held together by strong ionic attractions.",
+      "right": "Each serine molecule forms a zwitterion with full $+$ and $-$ charges. Strong ionic bonds between opposite charges need a lot of energy to break, giving a high melting temperature.",
+      "wrong": {
+        "A": "Hydrogen bonds are present, but ionic attractions between zwitterions are much stronger and dominate the melting temperature.",
+        "C": "London forces are weak intermolecular forces and cannot account for a melting temperature above $200\\text{ }^\\circ\\text{C}$.",
+        "D": "Peptide bonds only form when amino acids react together to make a peptide; they are not present in solid serine."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "An oxygen lone pair on phenol's $-\\text{OH}$ group delocalises into the benzene ring, raising its electron density.",
+      "right": "Phenol's ring has a higher electron density than benzene because of the oxygen lone pair. This polarises $\\text{Br}_2$ more strongly, making phenol much more reactive.",
+      "wrong": {
+        "B": "Phenol is more reactive precisely because the ring has higher electron density, not lower.",
+        "C": "A higher electron density in the ring attracts electrophiles like bromine more strongly, making phenol more reactive, not less.",
+        "D": "The $-\\text{OH}$ group donates electron density into the ring rather than withdrawing it, so phenol is both higher in electron density and more reactive."
+      },
+      "checked": "machine"
+    }
+  }
+}

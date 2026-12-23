@@ -1,0 +1,226 @@
+{
+ "paper": "WCH14_2025_10",
+ "status": "checked",
+ "parts": {
+  "1": {
+   "key": "B",
+   "idea": "Compare experiments where only one concentration changes to find its order. Then use a row where both change to deduce the second order.",
+   "right": "From experiments 1 to 2, [NO] stays constant and [O₂] doubles, while the rate doubles (5.10 to 10.2 × 10⁻⁴). So the order with respect to O₂ is 1. From 2 to 3, both concentrations double and the rate multiplies by 8. Since O₂ gives ×2, doubling [NO] gives ×4, so NO is second order.",
+   "wrong": {
+    "A": "From experiments 2 to 3, doubling both concentrations increases the rate by 8, not 4. Since O₂ is first order (×2), NO must cause ×4, making it second order.",
+    "C": "This swaps the two orders. In experiments 1 to 2, doubling [O₂] only doubles the rate, so O₂ is first order and NO is second order.",
+    "D": "If both were second order, doubling both [NO] and [O₂] from experiment 2 to 3 would multiply the rate by 4 × 4 = 16, not 8."
+   },
+   "checked": "machine"
+  },
+  "2": {
+   "key": "A",
+   "idea": "For a graph of ln k against 1/T, the gradient equals −Ea/R. Rearrange to get Ea = −gradient × R.",
+   "right": "From the graph, Δy = −1.23 and Δx = 2.7 × 10⁻⁴, so the gradient is −1.23 ÷ (2.7 × 10⁻⁴). Since gradient = −Ea ÷ R and R = 8.31, Ea = −(−1.23 ÷ 2.7 × 10⁻⁴) × 8.31.",
+   "wrong": {
+    "B": "This divides by 8.31 instead of multiplying. Since gradient = −Ea ÷ R, rearranging gives Ea = −gradient × R.",
+    "C": "This puts Δx ÷ Δy instead of Δy ÷ Δx. Gradient is always vertical change (ln k) divided by horizontal change (1 ÷ T).",
+    "D": "This makes two errors: it inverts the gradient (Δx ÷ Δy) and divides by R instead of multiplying by R."
+   },
+   "checked": "machine"
+  },
+  "3(a)": {
+   "key": "D",
+   "idea": "Check the species at the start and end of each arrow to see whether one or two changes occur.",
+   "right": "Arrow Y goes from Mg(s) + ½O₂(g) straight to MgO(s). That is a single process: the standard enthalpy of formation of magnesium oxide.",
+   "wrong": {
+    "A": "Arrow V goes from Mg(g) to Mg²⁺(g) + 2e⁻. That combines two processes: the first and second ionisation energies of magnesium.",
+    "B": "Arrow W goes from O(g) + 2e⁻ to O²⁻(g). That combines two processes: the first and second electron affinities of oxygen.",
+    "C": "Arrow X turns both Mg(s) and ½O₂(g) into gaseous atoms. That sums two processes: atomisation of magnesium and atomisation of oxygen."
+   },
+   "checked": "machine"
+  },
+  "3(b)": {
+   "key": "B",
+   "idea": "Adding the first electron to neutral oxygen releases energy (exothermic). Forcing a second electron onto O⁻ requires energy (endothermic).",
+   "right": "Arrow W converts O(g) + 2e⁻ into O²⁻(g). The first electron affinity is exothermic because the nucleus attracts the incoming electron, while the second is endothermic due to repulsion from O⁻.",
+   "wrong": {
+    "A": "Arrow V represents the first and second ionisation energies of magnesium. Removing electrons always requires energy, so both changes are endothermic.",
+    "C": "Arrow X represents the atomisation of magnesium and oxygen. Breaking metallic and covalent bonds takes energy, so both changes are endothermic.",
+    "D": "Arrow Y represents a single process, the enthalpy of formation of MgO(s), which is exothermic rather than a pair of opposite changes."
+   },
+   "checked": "machine"
+  },
+  "3(c)": {
+   "key": "C",
+   "idea": "Born–Haber and theoretical lattice energies match closely when ions are nearly spherical and have very little covalent character.",
+   "right": "Theoretical lattice energy assumes perfectly spherical ions. The tiny 4 kJ mol⁻¹ difference shows MgO has very little covalent character because the small O²⁻ ion is not very polarisable.",
+   "wrong": {
+    "A": "Mg²⁺ is small and has a 2+ charge, so it is strongly polarising. The distortion stays small because O²⁻ resists being polarised, not because Mg²⁺ is weak.",
+    "B": "Significant covalent character makes the Born–Haber value much more exothermic than the theoretical value. Here the values differ by only 4 kJ mol⁻¹.",
+    "D": "Highly distorted ions give a large gap between the two lattice energies. A gap of just 4 kJ mol⁻¹ shows the ions stay almost spherical."
+   },
+   "checked": "machine"
+  },
+  "4(a)": {
+   "key": "A",
+   "idea": "By Hess's law, ΔsolH = −ΔLEH + ΣΔhydH, because breaking the lattice is the reverse of forming it.",
+   "right": "Dissolving breaks the NaCl lattice (−ΔLEH(NaCl)) and hydrates both ions (ΔhydH(Na⁺) + ΔhydH(Cl⁻)). So ΔsolH(NaCl) = −ΔLEH(NaCl) + ΔhydH(Na⁺) + ΔhydH(Cl⁻). Rearranging gives ΔhydH(Cl⁻) = ΔsolH(NaCl) − ΔhydH(Na⁺) + ΔLEH(NaCl).",
+   "wrong": {
+    "B": "This adds ΔhydH(Na⁺) instead of subtracting it. Moving +ΔhydH(Na⁺) to the other side of the equation changes its sign to minus.",
+    "C": "This flips the signs of both ΔsolH(NaCl) and ΔLEH(NaCl). Keeping ΔhydH(Cl⁻) positive leaves ΔsolH(NaCl) positive and turns −ΔLEH(NaCl) into +ΔLEH(NaCl).",
+    "D": "This gives −ΔsolH(NaCl) instead of +ΔsolH(NaCl). ΔsolH(NaCl) is already on the opposite side of the equation from ΔhydH(Cl⁻)."
+   },
+   "checked": "machine"
+  },
+  "4(b)": {
+   "key": "D",
+   "idea": "A process is thermodynamically feasible when ΔStotal = ΔSsystem + ΔSsurroundings > 0, and ΔSsurroundings = −ΔH ÷ T.",
+   "right": "Since ΔsolH is +1.0 kJ mol⁻¹ (endothermic), ΔSsurroundings is negative. For dissolving to be feasible, ΔStotal must be positive, so ΔSsystem must be positive enough to outweigh it.",
+   "wrong": {
+    "A": "Activation energy controls how fast a reaction happens (kinetics), not whether it is thermodynamically feasible.",
+    "B": "Hydration of gaseous ions forms attractions to water molecules and always releases energy. So ΔhydH(Na⁺) is negative, not positive.",
+    "C": "Since ΔsolH is positive, heat is taken in from the surroundings. That lowers the entropy of the surroundings, making ΔSsurroundings negative."
+   },
+   "checked": "machine"
+  },
+  "5(a)": {
+   "key": "C",
+   "idea": "For a strong monoprotic acid like HNO₃, [H⁺] equals the acid concentration and pH = −log₁₀[H⁺].",
+   "right": "Nitric acid is strong and fully dissociated, so [H⁺] = 2.0 mol dm⁻³. Taking −log₁₀(2.0) gives pH = −0.3.",
+   "wrong": {
+    "A": "+2.0 is the hydrogen ion concentration in mol dm⁻³, not the pH. You must take −log₁₀(2.0).",
+    "B": "+0.3 is log₁₀(2.0) with the minus sign missed out. Since pH = −log₁₀[H⁺], concentrations above 1 mol dm⁻³ give a negative pH.",
+    "D": "−2.0 just puts a minus sign in front of the concentration instead of taking −log₁₀(2.0)."
+   },
+   "checked": "machine"
+  },
+  "5(b)": {
+   "key": "D",
+   "idea": "Each mole of Ba(OH)₂ releases 2 moles of OH⁻ ions. Use [H⁺] = Kw ÷ [OH⁻] to find pH.",
+   "right": "Ba(OH)₂ gives two OH⁻ ions per formula unit, so [OH⁻] = 2 × 0.2 = 0.4 mol dm⁻³. Then [H⁺] = 1.0 × 10⁻¹⁴ ÷ 0.4 = 2.5 × 10⁻¹⁴ mol dm⁻³, giving pH = −log₁₀(2.5 × 10⁻¹⁴) = 13.6.",
+   "wrong": {
+    "A": "0.4 is the pOH value (−log₁₀ 0.4). Subtract it from 14 to get the pH.",
+    "B": "13.0 comes from using [OH⁻] = 0.1 mol dm⁻³, halving 0.2 instead of doubling it. Each Ba(OH)₂ gives 2 OH⁻ ions.",
+    "C": "13.3 comes from using [OH⁻] = 0.2 mol dm⁻³. That forgets Ba(OH)₂ has two hydroxide ions per formula unit."
+   },
+   "checked": "machine"
+  },
+  "5(c)": {
+   "key": "C",
+   "idea": "Find the moles of OH⁻ and H⁺ first, subtract to get the excess H⁺, then divide by the total volume.",
+   "right": "Moles of OH⁻ = 0.020 × 0.50 = 0.010 mol, and moles of H⁺ = 0.020 × 1.00 = 0.020 mol. After neutralisation, 0.010 mol H⁺ remains in 0.040 dm³. So [H⁺] = 0.010 ÷ 0.040 = 0.25 mol dm⁻³, giving pH = 0.6.",
+   "wrong": {
+    "A": "0.0 is the pH of the initial 1.00 mol dm⁻³ hydrochloric acid before any sodium hydroxide was added.",
+    "B": "0.3 comes from [H⁺] = 0.50 mol dm⁻³, as if the acid were only diluted with 20 cm³ of water instead of partly neutralised.",
+    "D": "7.0 assumes equal moles of acid and base reacted completely. Here the HCl is twice as concentrated as the NaOH, so acid is in excess."
+   },
+   "checked": "machine"
+  },
+  "5(d)": {
+   "key": "C",
+   "idea": "Partially neutralising a weak acid forms a buffer. When half the acid is neutralised, [HA] = [A⁻] and pH = pKa.",
+   "right": "Moles of NaOH = 0.020 × 1.00 = 0.020 mol, and moles of ethanoic acid = 0.040 × 1.00 = 0.040 mol. This leaves 0.020 mol acid and makes 0.020 mol ethanoate. Since [HA] = [A⁻], [H⁺] = Ka = 1.75 × 10⁻⁵, so pH = −log₁₀(1.75 × 10⁻⁵) = 4.8.",
+   "wrong": {
+    "A": "2.4 is the pH of 1.00 mol dm⁻³ ethanoic acid before any sodium hydroxide is added.",
+    "B": "2.5 is the pH if 20 cm³ of water were added instead of NaOH, diluting the weak acid without forming a buffer.",
+    "D": "5.2 comes from multiplying the leftover acid concentration (0.333 mol dm⁻³) by Ka without taking the square root, ignoring the ethanoate buffer formed."
+   },
+   "checked": "machine"
+  },
+  "6(a)": {
+   "key": "D",
+   "idea": "Primary halogenoalkanes have two small H atoms on the C−Br carbon, so nucleophiles attack easily from the back via SN2.",
+   "right": "Primary halogenoalkanes have little steric hindrance around the C−Br carbon, allowing backside attack in a single SN2 step. They do not react by SN1 because primary carbocations are too unstable.",
+   "wrong": {
+    "A": "Primary carbocations are very unstable and do not form readily. Primary halogenoalkanes react by SN2, not SN1.",
+    "B": "Having little steric hindrance makes backside attack easy, which leads to the concerted SN2 mechanism rather than SN1.",
+    "C": "An SN2 reaction happens in one step with no carbocation intermediate. Primary halogenoalkanes do not readily form carbocations."
+   },
+   "checked": "machine"
+  },
+  "6(b)": {
+   "key": "D",
+   "idea": "SN1 forms a racemic (50:50) mixture of both enantiomers, while SN2 causes inversion of configuration to form only enantiomer 2.",
+   "right": "Looking at the 3D structures, enantiomer 1 keeps the starting configuration while enantiomer 2 is inverted. SN1 gives equal amounts of enantiomer 1 and 2, and SN2 adds extra enantiomer 2 by inversion. So the product contains more of enantiomer 2 than enantiomer 1.",
+   "wrong": {
+    "A": "A 50:50 racemic mixture forms only when SN1 happens alone. Here SN2 also runs, producing extra inverted enantiomer 2.",
+    "B": "Enantiomer 2 alone forms only when SN2 happens alone. Because SN1 also occurs, some enantiomer 1 is formed too.",
+    "C": "SN2 inverts the arrangement around the chiral carbon to give enantiomer 2, not enantiomer 1. So enantiomer 2 is in excess."
+   },
+   "checked": "machine"
+  },
+  "7(a)": {
+   "key": "B",
+   "idea": "2,4-Dinitrophenylhydrazine reacts with the C=O group in aldehydes and ketones, but not in esters or carboxylic acids.",
+   "right": "Compound P is an aldehyde and compound Q is a ketone, so both react with 2,4-DNPH to give a yellow-orange precipitate. R is an ester and S is a carboxylic acid, which do not react.",
+   "wrong": {
+    "A": "Compound P (an aldehyde) reacts, but compound Q (a ketone) also reacts with 2,4-DNPH.",
+    "C": "Compound R is an ester and compound S is a carboxylic acid. Neither of these functional groups reacts with 2,4-DNPH.",
+    "D": "Even though all four contain a C=O bond, esters (R) and carboxylic acids (S) do not react with 2,4-DNPH."
+   },
+   "checked": "machine"
+  },
+  "7(b)": {
+   "key": "A",
+   "idea": "A chiral carbon atom is bonded to four different atoms or groups.",
+   "right": "In compound P, the CH carbon next to the aldehyde group is bonded to −H, −CH₃, −CH₂CH₃ and −CHO, which are four different groups. In Q, R and S, the branched CH carbon carries two identical −CH₃ groups, so none of them is chiral.",
+   "wrong": {
+    "B": "Compound P has a chiral carbon, but in ester R the branched CH carbon is attached to two identical −CH₃ groups.",
+    "C": "Q, R and S each have two identical −CH₃ groups on their CH carbon, so none is chiral, whereas P does have a chiral carbon.",
+    "D": "Only P has a carbon with four different groups; Q, R and S all have two identical methyl groups on their branched carbon."
+   },
+   "checked": "machine"
+  },
+  "7(c)": {
+   "key": "A",
+   "idea": "Lithium tetrahydridoaluminate(III) reduces ketones to secondary alcohols, while aldehydes and carboxylic acids reduce to primary alcohols.",
+   "right": "Compound Q is a ketone, so reduction with LiAlH₄ in dry ether turns its C=O group into a −CH(OH)− secondary alcohol group. Compounds P (aldehyde) and S (carboxylic acid) both reduce to primary alcohols. Ester R does not appear in any option, so A is the only valid choice among the options given.",
+   "wrong": {
+    "B": "Compound Q gives a secondary alcohol, but aldehyde P has its C=O at the end of the chain and reduces to a primary alcohol.",
+    "C": "Compound P is an aldehyde and compound S is a carboxylic acid. Both reduce to primary alcohols, not secondary alcohols.",
+    "D": "Compound Q gives a secondary alcohol, but carboxylic acid S reduces to a primary alcohol (−CH₂OH)."
+   },
+   "checked": "machine"
+  },
+  "8(a)": {
+   "key": "C",
+   "idea": "Number the longest chain from the −COOH carbon as C1. Assign E when the two higher-priority groups are on opposite sides of C=C.",
+   "right": "Starting at −COOH as C1, the 9 CH₂ carbons reach C10, so the C=C bond starts at C11 in the 18-carbon chain (octadec-11-enoic acid). On the C=C carbons, the two carbon chains beat H and sit on opposite sides, making it the E-isomer.",
+   "wrong": {
+    "A": "This numbers from the CH₃ end of the chain to get 7 instead of 11. The carboxylic acid carbon must always be C1.",
+    "B": "This numbers from the wrong end (7 instead of 11) and picks Z instead of E.",
+    "D": "This gets the position 11 right, but picks Z. Since the two alkyl/acid groups sit on opposite sides of the C=C bond, it is E."
+   },
+   "checked": "machine"
+  },
+  "8(b)": {
+   "key": "B",
+   "idea": "Match the fragment mass to 45 and check whether that group can break straight off vaccenic acid.",
+   "right": "The [COOH]⁺ ion has mass 12 + 16 + 16 + 1 = 45 and forms directly when the bond next to the carboxylic acid group breaks.",
+   "wrong": {
+    "A": "[CH₃CH₂CH₂]⁺ has a mass of 43 (3 × 12 + 7 × 1), not 45.",
+    "C": "[CH₂CH=CH]⁺ has a mass of 40 (3 × 12 + 4 × 1), not 45.",
+    "D": "[CH₂CH₂OH]⁺ has a mass of 45, but vaccenic acid has no alcohol (−CH₂CH₂OH) group, so this ion cannot easily form."
+   },
+   "checked": "machine"
+  },
+  "8(c)": {
+   "key": "A",
+   "idea": "Alkenes (C=C) decolourise bromine water, and carboxylic acids (−COOH) give misty fumes of HCl with PCl₅.",
+   "right": "Vaccenic acid has both a C=C double bond and a −COOH group. Its C=C bond reacts by addition to decolourise bromine water, and its −COOH group reacts with PCl₅ to produce misty fumes of HCl gas.",
+   "wrong": {
+    "B": "This misses that the C=C double bond in vaccenic acid reacts with and decolourises bromine water.",
+    "C": "This misses that the −COOH group reacts with phosphorus(V) chloride to give misty fumes of HCl.",
+    "D": "Vaccenic acid contains both a C=C bond and a −COOH group, so both tests give a positive result."
+   },
+   "checked": "machine"
+  },
+  "8(d)": {
+   "key": "D",
+   "idea": "All molecules have London forces, polar molecules also have permanent dipole–dipole forces, and −COOH groups form hydrogen bonds.",
+   "right": "Vaccenic acid has an −OH group for hydrogen bonding, polar C=O and C−O bonds for permanent dipole–dipole forces, and electrons in every atom for London forces. So all three types are present.",
+   "wrong": {
+    "A": "Hydrogen bonding is the strongest force here, but polar bonds also give permanent dipole–dipole forces and all molecules have London forces.",
+    "B": "This misses permanent dipole–dipole forces, which are present because the C=O and C−O bonds are polar.",
+    "C": "This misses London forces, which exist between all molecules due to temporary dipoles."
+   },
+   "checked": "machine"
+  }
+ }
+}

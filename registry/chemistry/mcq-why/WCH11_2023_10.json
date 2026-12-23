@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2023_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Atomic number gives protons, mass number minus atomic number gives neutrons, and a 3+ charge means 3 fewer electrons than protons.",
+      "right": "Aluminium has atomic number 13, so it has 13 protons and 27 − 13 = 14 neutrons. Forming Al³⁺ removes 3 electrons, leaving 13 − 3 = 10 electrons.",
+      "wrong": {
+        "A": "13 protons, 13 electrons and 14 neutrons describes a neutral Al atom. The 3+ ion has lost 3 electrons, leaving 10.",
+        "B": "This swaps the numbers of protons and electrons. Losing electrons makes Al³⁺, so protons stay at 13 while electrons drop to 10.",
+        "C": "This swaps the numbers of protons and neutrons. Atomic number 13 is the proton count, and 27 − 13 = 14 is the neutron count."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "A p orbital is dumbbell-shaped, and any single orbital can hold at most 2 electrons with opposite spins.",
+      "right": "A p orbital has a dumbbell shape. Like every individual atomic orbital, one p orbital holds a maximum of 2 electrons.",
+      "wrong": {
+        "A": "The sphere is an s orbital, not a p orbital. A p orbital is dumbbell-shaped.",
+        "B": "The sphere shows an s orbital, not a p orbital, and 6 is the capacity of a full p sub-shell (three orbitals), not one orbital.",
+        "D": "The dumbbell shape is right for a p orbital, but 6 is for all three p orbitals together. Any single orbital holds at most 2 electrons."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "C",
+      "idea": "Calcium is in Group 2, so it forms Ca²⁺ ions. The carbide ion's charge must balance +2 to make CaC₂ neutral.",
+      "right": "Calcium forms Ca²⁺ ions in ionic compounds. Because CaC₂ has one Ca²⁺ ion and one C₂ unit and is electrically neutral, the carbide ion must be C₂²⁻.",
+      "wrong": {
+        "A": "One Ca²⁺ ion and one C₂⁻ ion would leave an overall charge of +1 instead of a neutral compound.",
+        "B": "One Ca²⁺ ion and one C₂⁺ ion would both be positive, giving an overall charge of +3 instead of neutral.",
+        "D": "One Ca²⁺ ion and one C₂²⁺ ion would give an overall charge of +4 instead of a neutral compound."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "A",
+      "idea": "Find moles of water (limiting reactant), use the 2 : 1 ratio from the equation to find moles of ethyne, then multiply by Mr(C₂H₂).",
+      "right": "Moles of H₂O = 10 ÷ 18.0 = 0.556 mol. Since 2 mol H₂O makes 1 mol C₂H₂, moles of C₂H₂ = 0.556 ÷ 2 = 0.278 mol. Mass = 0.278 × 26.0 = 7.22 g.",
+      "wrong": {
+        "B": "14.4 g uses a 1 : 1 ratio instead of 2 H₂O : 1 C₂H₂, forgetting to divide moles of water by 2.",
+        "C": "23.4 g flips the moles formula to 18.0 ÷ 10 = 1.80 mol, then halves and multiplies by 26.0.",
+        "D": "28.9 g doubles the moles of water instead of halving them (0.556 × 2 × 26.0), treating the ratio as 1 H₂O : 2 C₂H₂."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "An ionic electron density map shows separate spherical contour rings around each ion with no contours shared between them, and Cl⁻ is larger than Na⁺.",
+      "right": "Sodium chloride is ionic, so Na⁺ and Cl⁻ have separate closed contour rings with zero electron density between them. Na⁺ (10 electrons) is also smaller than Cl⁻ (18 electrons).",
+      "wrong": {
+        "B": "This shows separate ions, but draws both ions the same size. A Cl⁻ ion has three electron shells and is much larger than a two-shell Na⁺ ion.",
+        "C": "The outer contours surround both nuclei, showing shared covalent electrons in an unequal molecule like HCl rather than separate ions.",
+        "D": "The outer contours wrap around both equal-sized atoms, showing a covalent molecule like Cl₂ rather than an ionic lattice."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Ammonium chloride (NH₄Cl) is an ionic lattice of NH₄⁺ and Cl⁻ ions. Inside NH₄⁺, nitrogen forms three normal covalent bonds and one dative covalent bond to H.",
+      "right": "NH₄Cl has ionic bonding between NH₄⁺ and Cl⁻ ions. Inside NH₄⁺, N shares one electron each with three H atoms (covalent) and donates a lone pair to H⁺ (dative covalent).",
+      "wrong": {
+        "A": "This misses normal covalent bonding. Three of the four N—H bonds in NH₄⁺ are ordinary covalent bonds.",
+        "B": "This misses both ionic bonding between NH₄⁺ and Cl⁻ and the dative covalent bond formed when NH₃ accepts H⁺.",
+        "C": "This misses the dative covalent bond inside NH₄⁺, where nitrogen donates both electrons of its lone pair to an H⁺ ion."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Across Period 3, first ionisation energy drops from 3s² to 3s²3p¹ because the 3p electron is further from the nucleus and shielded by 3s².",
+      "right": "1s²2s²2p⁶3s²3p¹ (aluminium) removes a 3p electron, which is higher in energy and shielded by the full 3s sub-shell. Removing a 3p electron takes less energy than Mg's 3s², and Si and P have higher nuclear charges.",
+      "wrong": {
+        "A": "1s²2s²2p⁶3s² (magnesium) removes a 3s electron, which sits closer to the nucleus with less shielding than a 3p electron.",
+        "C": "1s²2s²2p⁶3s²3p² (silicon) also removes a 3p electron, but has one more proton than aluminium with similar shielding, raising its ionisation energy.",
+        "D": "1s²2s²2p⁶3s²3p³ (phosphorus) removes a 3p electron from a nucleus with two more protons than aluminium, giving a much higher ionisation energy."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Opposite charges attract. Positive blue Cu²⁺ ions move to the negative electrode, and negative yellow CrO₄²⁻ ions move to the positive electrode.",
+      "right": "Copper(II) chromate(VI) contains blue Cu²⁺ ions and yellow CrO₄²⁻ ions. Positive Cu²⁺ ions migrate to the negative electrode (blue), and negative CrO₄²⁻ ions migrate to the positive electrode (yellow).",
+      "wrong": {
+        "A": "Blue Cu²⁺ moves to the negative electrode, but yellow CrO₄²⁻ ions also move to the positive electrode, turning it yellow rather than staying green.",
+        "B": "Negative CrO₄²⁻ ions are yellow, not blue, and positive blue Cu²⁺ ions move to the negative electrode instead of leaving it green.",
+        "D": "This swaps the colours. Positive blue Cu²⁺ ions cannot move to the positive electrode, and negative yellow CrO₄²⁻ ions cannot move to the negative electrode."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "In a mass spectrometer, particles are vaporised first, then ionised by an electron beam before being accelerated by electric plates.",
+      "right": "Region P is where the sample enters and is vaporised. In region Q, an electron gun bombards the vapour to knock off electrons and form positive ions, just before the accelerating region.",
+      "wrong": {
+        "A": "Region P is the sample inlet and heater where the sample is vaporised before entering the ionisation chamber.",
+        "C": "Region R is the accelerating region between the charged plates, where the positive ions are accelerated by an electric field rather than ionised.",
+        "D": "Region S is at the end of the tube where ions hit the detector, sending a signal to the amplifier and recorder."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Chlorine has two isotopes (³⁵Cl and ³⁷Cl). A mass spectrum of Cl₂ shows 1+ peaks for both atomic Cl⁺ ions and all distinct diatomic Cl₂⁺ combinations.",
+      "right": "Fragmentation gives two atomic ion peaks: ³⁵Cl⁺ (35) and ³⁷Cl⁺ (37). The molecular ion gives three peaks: ³⁵Cl₂⁺ (70), ³⁵Cl³⁷Cl⁺ (72) and ³⁷Cl₂⁺ (74). Total = 5 peaks.",
+      "wrong": {
+        "A": "Two counts only the atomic ions (³⁵Cl⁺ and ³⁷Cl⁺) and ignores the three molecular Cl₂⁺ peaks.",
+        "B": "Four misses the mixed molecular ion ³⁵Cl³⁷Cl⁺ at m/z 72, counting only 35, 37, 70 and 74.",
+        "D": "Six counts ³⁵Cl–³⁷Cl⁺ and ³⁷Cl–³⁵Cl⁺ as separate peaks, even though both have the same mass-to-charge ratio of 72."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "C",
+      "idea": "The reaction proceeds via the more stable secondary carbocation, and a curly arrow must point from the electron pair (lone pair on Cl⁻) to the positive carbon.",
+      "right": "C shows the more stable secondary carbocation (positive charge on the middle carbon) and the curly arrow correctly starting from the lone pair on :Cl⁻ and pointing to C⁺.",
+      "wrong": {
+        "A": "The arrow starts on the :Cl⁻ lone pair, but it attacks a less stable primary carbocation with the positive charge on the end carbon.",
+        "B": "Two errors: it uses the less stable primary carbocation, and the curly arrow points backwards from C⁺ towards :Cl⁻.",
+        "D": "This uses the stable secondary carbocation, but the curly arrow goes backwards from C⁺ instead of starting at the lone pair on :Cl⁻."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "D",
+      "idea": "The electron-rich C=C double bond attracts an electrophile (H⁺ from HCl) and adds H and Cl across the double bond without losing any atoms.",
+      "right": "Propene reacts with HCl as the Hδ⁺ electrophile accepts a pair of π electrons and HCl adds across the C=C bond. So this is electrophilic addition.",
+      "wrong": {
+        "A": "Free radical substitution happens with alkanes and halogens under UV light, not with an alkene and HCl.",
+        "B": "No free radicals form here; HCl is a polar molecule acting as an electrophile, not a radical.",
+        "C": "Nothing is replaced in propene; both atoms of HCl add onto the C=C carbons, so it is addition, not substitution."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Acidified MnO₄⁻ oxidises ethene to ethane-1,2-diol and turns from purple to colourless. The diol has tetrahedral carbons (109.5°) and no C=C bond.",
+      "right": "Two statements are correct: the reaction is oxidation, and purple MnO₄⁻ decolourises. Ethane-1,2-diol has no C=C bond (no geometric isomerism), and its 109.5° angles are smaller than ethene's 120°.",
+      "wrong": {
+        "A": "Both the second statement (oxidation) and the fourth statement (decolourises) are correct, so more than one statement is right.",
+        "C": "Only oxidation and decolourisation are true. Ethane-1,2-diol has only C—C single bonds (no geometric isomerism) and smaller bond angles (109.5° vs 120°).",
+        "D": "The product cannot show geometric isomerism because it has no C=C bond, and its tetrahedral 109.5° angles are smaller than ethene's 120°, not greater."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "B",
+      "idea": "Percentage means parts per 100, while ppm means parts per 10⁶. Multiply a percentage by 10⁴ to convert to ppm.",
+      "right": "2.19% means 2.19 parts per 100. Multiplying numerator and denominator by 10⁴ gives 2.19 × 10⁴ parts per 10⁶, so 2.19 × 10⁴ ppm.",
+      "wrong": {
+        "A": "2.19 × 10⁶ multiplies the percentage by 10⁶ instead of 10⁴, forgetting that a percentage is already out of 100.",
+        "C": "2.19 × 10⁻⁴ divides by 10⁴ instead of multiplying; a ppm value must be larger than a percentage value.",
+        "D": "2.19 × 10⁻⁶ divides by 10⁶ instead of multiplying by 10⁴."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "A",
+      "idea": "15 ppm by mass means 15 g of solute per 10⁶ g of solution. Multiply the solution mass in grams by (15 ÷ 10⁶).",
+      "right": "Mass of lead nitrate = 400 g × (15 ÷ 10⁶) = 6000 × 10⁻⁶ g = 6.00 × 10⁻³ g.",
+      "wrong": {
+        "B": "6.00 × 10⁻⁶ g is 1000 times too small, which would be the mass in 400 mg of solution rather than 400 g.",
+        "C": "6.00 × 10⁻³ kg equals 6.00 g, which is 1000 times too large (the mass in 400 kg of solution).",
+        "D": "6.00 kg equals 6000 g, which is a million times too large (the mass in 400 tonnes of solution)."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Find moles of solute = mass ÷ Mr, multiply by the number of Cl⁻ ions per formula (2 for CaCl₂, 1 for NaCl), then divide by volume in dm³.",
+      "right": "Mr(CaCl₂) = 40.1 + (2 × 35.5) = 111.1. Moles CaCl₂ = 1.39 ÷ 111.1 = 0.0125 mol, giving 2 × 0.0125 = 0.0250 mol Cl⁻. In 500 cm³ (0.500 dm³), [Cl⁻] = 0.0250 ÷ 0.500 = 0.0500 mol dm⁻³.",
+      "wrong": {
+        "A": "In 250 cm³ (0.250 dm³), 0.0250 mol Cl⁻ gives 0.0250 ÷ 0.250 = 0.100 mol dm⁻³, twice the target concentration.",
+        "C": "Mr(NaCl) = 58.5, so 1.46 g gives 0.0250 mol Cl⁻. In 250 cm³ (0.250 dm³), [Cl⁻] = 0.0250 ÷ 0.250 = 0.100 mol dm⁻³.",
+        "D": "1.46 g of NaCl gives 0.0250 mol Cl⁻. Dissolved in 1000 cm³ (1.00 dm³), [Cl⁻] = 0.0250 mol dm⁻³, half the target."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "Find moles of COCl₂ molecules, multiply by Avogadro's constant to get molecules, then multiply by 4 because each molecule contains 4 atoms.",
+      "right": "Moles of COCl₂ = 9.9 ÷ 99.0 = 0.10 mol. Number of molecules = 0.10 × 6.02 × 10²³ = 6.02 × 10²². Each molecule has 4 atoms (1 C, 1 O, 2 Cl), so total atoms = 4 × 6.02 × 10²² = 2.41 × 10²³.",
+      "wrong": {
+        "A": "1.51 × 10²² divides the number of molecules by 4 instead of multiplying by 4.",
+        "B": "6.02 × 10²² is the number of COCl₂ molecules, forgetting that each molecule is made of 4 atoms.",
+        "C": "1.81 × 10²³ multiplies by 3 (the three types of element: C, O and Cl) instead of all 4 atoms per molecule."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "D",
+      "idea": "Count distinct carbon skeletons for C₅H₁₂ by reducing the longest chain from 5 carbons to 4 carbons, then 3 carbons.",
+      "right": "C₅H₁₂ has three structural isomers: pentane (straight 5-carbon chain), 2-methylbutane (4-carbon chain with one methyl) and 2,2-dimethylpropane (3-carbon chain with two methyls).",
+      "wrong": {
+        "A": "Six counts rotated or duplicate versions, such as treating 3-methylbutane as different from 2-methylbutane.",
+        "B": "Five is the number of structural isomers for hexane (C₆H₁₄), not pentane (C₅H₁₂).",
+        "C": "Four mistakenly counts a duplicate like 3-methylbutane as a fourth isomer separate from 2-methylbutane."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Each double bond has 1 π bond and 1 σ bond; each single bond has 1 σ bond. Count all C—C, C=C and hidden C—H bonds.",
+      "right": "The 5-membered ring has two C=C bonds (giving 2 π bonds) and five carbon–carbon σ bonds around the ring. Four ring carbons have 1 C—H bond each and the CH₂ carbon has 2, adding 6 C—H σ bonds. Total σ = 5 + 6 = 11.",
+      "wrong": {
+        "B": "5 σ bonds counts only the carbon–carbon σ bonds in the ring and forgets all 6 hidden C—H single bonds.",
+        "C": "4 π and 3 σ mistakenly counts both parts of each C=C bond as π bonds (4) and leaves only the 3 C—C single bonds as σ, missing C—H bonds too.",
+        "D": "4 π counts both lines of each C=C bond as π bonds, and 10 σ assumes each carbon has only 1 C—H bond instead of 2 on the CH₂ carbon."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "C",
+      "idea": "Never store an oxidising agent (flame over circle) with a flammable substance (flame), as the oxidiser feeds a fire or causes spontaneous ignition.",
+      "right": "W has the oxidising pictogram (flame over a circle) and X has the flammable pictogram (flame). Storing an oxidiser with a flammable chemical creates a severe fire and explosion risk.",
+      "wrong": {
+        "A": "W is oxidising and Z is toxic. While care is needed, a toxic label alone does not indicate a flammable fuel that reacts violently with an oxidiser.",
+        "B": "Y is corrosive and Z is toxic. These hazards do not pose the direct fire and explosion risk of mixing an oxidiser with a flammable substance.",
+        "D": "Y is corrosive and X is flammable. Corrosives and flammables do not carry the universal incompatibility of an oxidiser (W) stored next to a flammable (X)."
+      },
+      "checked": "machine"
+    }
+  }
+}

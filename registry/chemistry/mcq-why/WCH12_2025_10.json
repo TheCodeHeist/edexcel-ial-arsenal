@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2025_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Iodine dissolves in non-polar hydrocarbon solvents as whole I₂ molecules, giving a purple solution.",
+      "right": "In a non-polar hydrocarbon solvent such as hexane, iodine stays as discrete I₂ molecules that absorb light differently from aqueous iodine. That forms a purple solution.",
+      "wrong": {
+        "A": "Brown is the colour of iodine dissolved in aqueous potassium iodide, where triiodide ions form, not in a hydrocarbon.",
+        "B": "Grey is the colour of solid iodine crystals, not iodine dissolved in a hydrocarbon solvent.",
+        "D": "Yellow is the colour of a very dilute aqueous solution of iodine in potassium iodide, not a hydrocarbon solution."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Down Group 2, reactivity increases, hydroxide solubility increases, and sulfate solubility decreases.",
+      "right": "As atomic radius and shielding increase down Group 2, outer electrons are lost more easily, so reactivity increases. Hydroxide solubility increases down the group, while sulfate solubility decreases.",
+      "wrong": {
+        "B": "Reactivity is right, but the two solubility trends are swapped. Hydroxides become more soluble down Group 2, while sulfates become less soluble.",
+        "C": "Both solubility trends are right, but reactivity increases down Group 2 because outer electrons are further from the nucleus and easier to remove.",
+        "D": "All three trends are reversed. Down Group 2, reactivity increases, hydroxide solubility increases, and sulfate solubility decreases."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "A catalyst speeds up the forward and backward reactions equally, so it does not change the position of equilibrium.",
+      "right": "Adding a catalyst increases the forward and reverse rates by the same amount. The amounts of brown NO₂ and colourless N₂O₄ stay the same, so there is no change in colour.",
+      "wrong": {
+        "A": "For the mixture to become darker, equilibrium would have to shift left to make more NO₂. A catalyst never shifts the position of equilibrium.",
+        "B": "For the mixture to become paler, equilibrium would have to shift right to make more N₂O₄. A catalyst does not shift equilibrium.",
+        "C": "A catalyst speeds up both forward and reverse reactions equally right away, so the equilibrium concentrations and colour never shift either way."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "More branching makes an alkane molecule more compact, reducing surface contact area and weakening London forces.",
+      "right": "All four isomers have the formula C₇H₁₆ and the same number of electrons. 2,2,3-trimethylbutane is the most branched, so its molecules have the smallest surface contact area and weakest London forces, giving the lowest boiling temperature.",
+      "wrong": {
+        "A": "2,3-dimethylpentane has two methyl branches on a 5-carbon chain. That leaves more surface contact area than three branches on a 4-carbon chain, so its London forces are stronger.",
+        "B": "3,3-dimethylpentane also has only two methyl branches on a 5-carbon chain, giving more surface contact and stronger London forces than 2,2,3-trimethylbutane.",
+        "D": "Heptane is a straight chain with no branching. It has the largest surface contact area, strongest London forces, and the highest boiling temperature here."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "B",
+      "idea": "Water is polar: oxygen is δ− and hydrogen is δ+. Negative ends point toward Na⁺, and positive ends point toward Cl⁻.",
+      "right": "Na⁺ is smaller than Cl⁻. Around the smaller positive Na⁺ ion, the δ− oxygen atoms point inward. Around the larger negative Cl⁻ ion, the δ+ hydrogen atoms point inward.",
+      "wrong": {
+        "A": "Both ions are backwards: δ+ hydrogen atoms point toward positive Na⁺, and δ− oxygen atoms point toward negative Cl⁻. Like charges repel.",
+        "C": "The water molecules around Na⁺ are right, with oxygen pointing in. Around the larger Cl⁻ ion, δ− oxygen atoms point inward instead of δ+ hydrogen atoms.",
+        "D": "The water molecules around Cl⁻ are right, with hydrogen pointing in. Around the smaller Na⁺ ion, δ+ hydrogen atoms point inward instead of δ− oxygen atoms."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "D",
+      "idea": "Na⁺ and Cl⁻ are charged ions, and water is a polar molecule with a permanent dipole.",
+      "right": "Sodium and chloride particles in solution are ions, and water molecules have a permanent dipole. So the attraction between them is an ion–permanent dipole interaction.",
+      "wrong": {
+        "A": "Instantaneous dipole–induced dipole forces act between all molecules, including non-polar ones. Here the main attraction is between charged ions and polar water.",
+        "B": "Permanent dipole–permanent dipole forces act between two neutral polar molecules. Na⁺ and Cl⁻ are ions, not neutral molecules.",
+        "C": "Hydrogen bonds form between an H atom attached to N, O or F and a lone pair on N, O or F. Na⁺ and Cl⁻ are ions, so they form ion–dipole attractions with water."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Water (Period 2) has hydrogen bonding, making its boiling temperature much higher than H₂S. From Period 3 to 5, stronger London forces raise boiling temperature.",
+      "right": "H₂O (Period 2) forms strong hydrogen bonds between molecules, giving it a much higher boiling temperature than H₂S (Period 3). From Period 3 to 5, more electrons strengthen London forces, so boiling temperature rises steadily, matching P.",
+      "wrong": {
+        "B": "Line Q shows H₂O boiling at the same temperature as H₂S. Hydrogen bonding makes H₂O's boiling temperature much higher than H₂S, not equal.",
+        "C": "Line R ignores hydrogen bonding and shows a steady rise from Period 2 to 5 as if only London forces mattered.",
+        "D": "Line S puts H₂O even further below H₂S, ignoring that hydrogen bonding gives water an unusually high boiling temperature."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Convert both masses to moles using n = m ÷ Mr, then divide moles of water by total moles.",
+      "right": "Moles of water (Mr = 18) = 36 ÷ 18 = 2.0 mol. Moles of ethanol (Mr = 46) = 46 ÷ 46 = 1.0 mol. Total moles = 3.0 mol, so percentage of water = (2.0 ÷ 3.0) × 100% = 67%.",
+      "wrong": {
+        "B": "56% is the percentage of ethanol by mass: 46 ÷ (36 + 46) × 100% = 56%. The question asks for water by moles, not ethanol by mass.",
+        "C": "44% is the percentage of water by mass: 36 ÷ (36 + 46) × 100% = 44%. Convert masses into moles first.",
+        "D": "33% is the percentage of ethanol by moles: (1.0 ÷ 3.0) × 100% = 33%. You found ethanol's percentage instead of water's."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Find moles of H₂O₂ with n = c × V (in dm³), use the 2 : 1 mole ratio to get moles of O₂, then multiply by 24.0 dm³ mol⁻¹.",
+      "right": "Moles of H₂O₂ = 2.00 × (20 ÷ 1000) = 0.040 mol. From 2H₂O₂ : 1O₂, moles of O₂ = 0.040 ÷ 2 = 0.020 mol. Volume of O₂ = 0.020 × 24.0 = 0.48 dm³.",
+      "wrong": {
+        "A": "1.92 dm³ multiplies moles of H₂O₂ by 2 instead of dividing by 2: 0.080 × 24.0 = 1.92 dm³. The ratio is 2H₂O₂ : 1O₂.",
+        "B": "0.96 dm³ skips dividing by 2 for the 2 : 1 ratio: 0.040 × 24.0 = 0.96 dm³. Two moles of H₂O₂ make only one mole of O₂.",
+        "D": "0.24 dm³ divides moles of H₂O₂ by 4 instead of 2: 0.010 × 24.0 = 0.24 dm³. The balanced ratio is 2 : 1, not 4 : 1."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "At r.t.p., gas volumes match the mole ratio and H₂O(l) is a liquid, not a gas. Add the product gas to any leftover reactant gas.",
+      "right": "20 cm³ of C₄H₈ reacts with 6 × 20 = 120 cm³ of O₂, leaving 200 − 120 = 80 cm³ of O₂ unused. It produces 4 × 20 = 80 cm³ of CO₂(g), while H₂O(l) is a liquid. Total gas remaining = 80 + 80 = 160 cm³.",
+      "wrong": {
+        "A": "80 cm³ is only the CO₂(g) formed (or only the leftover O₂). In a closed system, both the CO₂ produced and the excess O₂ remain as gases.",
+        "C": "240 cm³ counts 4H₂O(l) as 80 cm³ of gas (80 + 80 + 80 = 240 cm³). At r.t.p., water is a liquid with negligible volume.",
+        "D": "280 cm³ forgets to subtract the 120 cm³ of O₂ that reacted (200 + 80 = 280 cm³). That oxygen is used up during combustion."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "C",
+      "idea": "Find the oxidation number of a single Cr atom in Cr₂O₇²⁻ and in Cr³⁺, then find the change per atom.",
+      "right": "In Cr₂O₇²⁻, oxygen is −2, so 2Cr + 7(−2) = −2, giving Cr = +6. In Cr³⁺, the oxidation number is +3. Going from +6 to +3 is a decrease by 3 for each chromium atom.",
+      "wrong": {
+        "A": "12 is the total decrease across all four chromium atoms in the balanced equation (4 × 3 = 12). The question asks for each chromium atom.",
+        "B": "6 is the decrease for two chromium atoms in one Cr₂O₇²⁻ ion (2 × 3 = 6), or just the starting oxidation state +6.",
+        "D": "Going from 2− on Cr₂O₇²⁻ to 3+ on Cr³⁺ is a charge change of +5. Oxidation number is calculated per atom (+6 to +3), not from ion charges."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "B",
+      "idea": "Find moles of ethanol, use the 2 : 3 mole ratio to get moles of Cr₂O₇²⁻, then divide by concentration (dividing by 0.100 is × 10).",
+      "right": "Moles of ethanol (Mr = 46) = 23 ÷ 46 = 0.5 mol. From 3 ethanol : 2 Cr₂O₇²⁻, moles of Cr₂O₇²⁻ = 0.5 × 2/3. Volume = moles ÷ 0.100 = 0.5 × 2/3 × 10.",
+      "wrong": {
+        "A": "This flips the mole ratio to 3/2 instead of 2/3. The equation uses 2 mol Cr₂O₇²⁻ for every 3 mol ethanol, so multiply by 2/3.",
+        "C": "Two errors: it flips the mole ratio to 3/2 and multiplies by 0.100 (÷ 10) instead of dividing by concentration (× 10).",
+        "D": "The mole ratio 2/3 is right, but it uses volume = moles × concentration (÷ 10) instead of volume = moles ÷ concentration (× 10)."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "At dynamic equilibrium, forward and backward rates become equal and non-zero.",
+      "right": "Statement 1 is right because the two rate curves meet and stay flat. Statement 2 is right because reactant concentration is highest at the start, giving the fastest forward rate. Statement 3 is wrong because the equilibrium rate is non-zero, so two statements are correct.",
+      "wrong": {
+        "A": "Statement 3 is false: the flat equilibrium line sits above zero. At dynamic equilibrium, both reactions keep going at equal, non-zero rates.",
+        "C": "Both statements 1 and 2 are true. The curves meet at equilibrium, and high initial reactant concentration makes the starting forward rate fastest.",
+        "D": "Both statements 1 and 2 are true. Only statement 3 is false because the equilibrium rate is non-zero."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "The rate at a given time is the magnitude of the gradient of a tangent drawn to the curve at that time.",
+      "right": "At 4 minutes, the curve is much shallower than at the start. Drawing a tangent at 4 min (for example from about 1.2 mol dm⁻³ at 0 min to 0.0 at 8 min) gives a gradient magnitude of about 1.2 ÷ 8 = 0.15 mol dm⁻³ min⁻¹.",
+      "wrong": {
+        "A": "8.00 is far too large for the rate here. Inverting a shallow tangent gradient of about 0.125–0.15 (Δtime ÷ Δconcentration instead of Δconcentration ÷ Δtime) gives a value around 7–8.",
+        "B": "2.50 is far too large for the tangent gradient at 4 minutes. It is the reciprocal of 0.40 (4 ÷ 1.6), rather than Δconcentration ÷ Δtime from the tangent.",
+        "C": "0.40 is far too steep for the curve at 4 minutes. From 0 to 4 minutes, concentration only drops from 1.6 to about 0.6 mol dm⁻³ (mean rate ~0.25 mol dm⁻³ min⁻¹), and the tangent is shallower still. Dividing 1.6 by 4 gives 0.40, not the tangent gradient."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "A distinguishing test must react visibly with one compound and not the other. Neither alcohols nor aldehydes react with carbonate solutions.",
+      "right": "Sodium carbonate solution only fizzes with carboxylic acids, not with alcohols or aldehydes. Neither ethanol nor ethanal reacts with it, so it cannot tell them apart.",
+      "wrong": {
+        "A": "Sodium reacts with ethanol's −OH group to release hydrogen gas bubbles, but does not react with ethanal. So this distinguishes them.",
+        "C": "Warming with Fehling's solution oxidises the aldehyde ethanal to give a brick-red precipitate, while ethanol gives no change. So this distinguishes them.",
+        "D": "PCl₅ reacts with ethanol's −OH group to make steamy white HCl fumes, while ethanal gives no fumes. So this distinguishes them."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "A C=O double bond has 1 σ bond and 1 π bond, sharing 4 electrons, and is shorter than a C—O single bond.",
+      "right": "Statement 1 is true because extra electron density pulls the atoms closer, making C=O shorter than C—O. Statement 3 is true because a double bond has two pairs (four) of shared electrons. Statement 2 is false because C=O has one σ bond and one π bond, so 1 and 3 are correct.",
+      "wrong": {
+        "A": "Statement 2 is wrong: a double bond is made of one σ bond and one π bond, never two π bonds.",
+        "C": "Statement 2 is wrong (C=O has one σ and one π bond), and statement 1 is true because a double bond is shorter than a single bond.",
+        "D": "Statement 2 is wrong: a C=O double bond contains one σ bond and one π bond, not two π bonds."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "C",
+      "idea": "Single C—C bonds rotate freely, so different bent drawings show the same molecule if the chain length and chlorine positions match.",
+      "right": "Structures 1 and 3 both have a 9-carbon chain with the two chlorine atoms on adjacent carbons at C3 and C4 (3,4-dichlorononane), just drawn with single bonds rotated into different shapes. Structure 2 has a 10-carbon chain (3,4-dichlorodecane), so it is a different compound.",
+      "wrong": {
+        "A": "Structure 2 has 10 carbon atoms in its chain, while Structures 1 and 3 each have 9 carbon atoms. So Structure 2 cannot be the same compound.",
+        "B": "Count the carbons in the chain: Structure 2 has 10 carbon atoms, whereas Structure 3 has only 9 carbon atoms.",
+        "D": "Structures 1 and 3 look different on paper, but single C—C bonds rotate freely. Both have 9 carbons with the two Cl atoms at C3 and C4, so they are the same compound."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Standard enthalpy change of formation is for forming 1 mol of a compound from its elements in their standard states.",
+      "right": "Under standard conditions, strontium is a solid, Sr(s), and fluorine is a gas of diatomic molecules, F₂(g). Forming 1 mol of SrF₂(s) from Sr(s) + F₂(g) matches the definition.",
+      "wrong": {
+        "A": "This starts from ions (Sr²⁺ and F⁻) instead of the neutral elements in their standard states.",
+        "B": "This is the lattice energy equation, starting from gaseous ions Sr²⁺(g) and 2F⁻(g), not from the elements in their standard states.",
+        "D": "Strontium's standard state is a solid, Sr(s), not a gas, Sr(g)."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "C",
+      "idea": "Standard enthalpy of formation, ΔfH⦵, is for making 1 mol of a substance from its elements (elements → compound). An arrow pointing the other way flips the sign, and 4 mol multiplies it by 4.",
+      "right": "On the right of the cycle, two downward arrows split the products back into the elements below. The inner arrow starts under 3CO₂(g), and the outer arrow labelled x starts under 4H₂O(l). Because arrow x points down from 4H₂O(l) to its elements (4H₂(g) + 2O₂(g)), it reverses the formation of 4 mol of water, giving x = −4 × ΔfH⦵(H₂O(l)).",
+      "wrong": {
+        "A": "The minus sign is right because arrow x points down from water to its elements (the reverse of formation), but it forgets to multiply by 4 for the 4 mol of H₂O(l).",
+        "B": "This misses both the factor of 4 for 4 mol of H₂O(l) and the minus sign needed because arrow x points down from H₂O(l) to its elements, opposite to formation.",
+        "D": "This includes the factor of 4 for 4 mol of H₂O(l), but misses the minus sign. Formation goes from elements up to H₂O(l), whereas arrow x points down from H₂O(l) to the elements."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "A",
+      "idea": "A peak at m/z = 31 comes from the [CH₂OH]⁺ fragment ion (12 + 3 + 16 = 31), typical of primary alcohols.",
+      "right": "Propan-1-ol (CH₃CH₂CH₂OH) breaks between C1 and C2 to form the [CH₂OH]⁺ ion, which has m/z = 12 + 2 + 16 + 1 = 31. Only primary alcohols like propan-1-ol give a major peak at m/z = 31.",
+      "wrong": {
+        "B": "Propan-2-ol (CH₃CH(OH)CH₃) loses a CH₃• radical to give [CH₃CHOH]⁺ at m/z = 45, not [CH₂OH]⁺ at m/z = 31.",
+        "C": "Propanal (CH₃CH₂CHO) breaks next to the C=O group to give [CHO]⁺ and [CH₃CH₂]⁺ at m/z = 29, not 31.",
+        "D": "Propanone (CH₃COCH₃) loses a methyl group to give [CH₃CO]⁺ at m/z = 43, not 31."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2021_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "At 298 K and 1 atm, gases have much higher molar entropy than liquids and solids, and larger gas molecules have higher entropy than smaller ones.",
+      "right": "CO₂ and H₂ are gases here, so both have higher entropy than liquid ethanol or solid copper. Between the two gases, CO₂ has more atoms (3 vs 2) and higher molar mass (44 vs 2), giving it the highest standard molar entropy.",
+      "wrong": {
+        "B": "Copper is a solid at 298 K and 1 atm, so its particles only vibrate in fixed positions and have the lowest entropy.",
+        "C": "Ethanol is a liquid at 298 K and 1 atm, so its molecules are much more restricted than gas molecules and have lower entropy than CO₂.",
+        "D": "Hydrogen is also a gas at 298 K and 1 atm, but its molecules are smaller and lighter (2 atoms, $M_r = 2$) than CO₂ (3 atoms, $M_r = 44$)."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "A reaction is thermodynamically feasible when $\\Delta S_{\\text{total}} = \\Delta S_{\\text{surroundings}} + \\Delta S_{\\text{system}} > 0$.",
+      "right": "Adding the two columns gives $\\Delta S_{\\text{total}}$: P is $+245 + 34 = +279$ (feasible), Q is $+350 - 276 = +74$ (feasible), R is $-482 + 65 = -417$ (not feasible) and S is $-563 - 128 = -691$ (not feasible). So only P and Q are feasible.",
+      "wrong": {
+        "A": "This misses reaction Q. Although $\\Delta S_{\\text{system}}$ for Q is negative ($-276$), $\\Delta S_{\\text{surroundings}}$ ($+350$) is larger, making $\\Delta S_{\\text{total}} = +74 > 0$.",
+        "C": "Reaction R has $\\Delta S_{\\text{total}} = -482 + 65 = -417\\text{ J K}^{-1}\\text{ mol}^{-1}$, which is negative, so it is not feasible.",
+        "D": "Both R ($-417$) and S ($-691$) have negative values for $\\Delta S_{\\text{total}}$, so neither reaction is feasible."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Standard enthalpy change of atomisation forms 1 mole of gaseous atoms from the element in its standard state.",
+      "right": "At 298 K and 1 atm, bromine's standard state is liquid Br₂(l). Forming 1 mole of gaseous Br(g) atoms gives $\\frac{1}{2}\\text{Br}_2(l) \\to \\text{Br}(g)$.",
+      "wrong": {
+        "B": "$\\text{Br}_2(l) \\to 2\\text{Br}(g)$ forms 2 moles of gaseous atoms instead of 1 mole.",
+        "C": "$\\frac{1}{2}\\text{Br}_2(g) \\to \\text{Br}(g)$ starts from gaseous bromine rather than liquid $\\text{Br}_2(l)$, bromine's standard state.",
+        "D": "$\\text{Br}_2(g) \\to 2\\text{Br}(g)$ starts from gaseous bromine instead of liquid $\\text{Br}_2(l)$ and forms 2 moles of atoms instead of 1 mole."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "C",
+      "idea": "Lattice energy is least exothermic when the ions have small charges and large ionic radii.",
+      "right": "Calcium and magnesium chlorides contain $2+$ ions, which attract anions much more strongly than $1+$ ions. Between KBr and NaBr (both with $1+$ and $1-$ ions), $\\text{K}^+$ is larger than $\\text{Na}^+$, so KBr has the weakest attraction and least exothermic lattice energy.",
+      "wrong": {
+        "A": "$\\text{Ca}^{2+}$ ions are smaller and have a higher charge ($2+$) than $\\text{K}^+$ ($1+$), giving calcium chloride a much more exothermic lattice energy.",
+        "B": "$\\text{Mg}^{2+}$ ions are small and doubly charged ($2+$), giving magnesium chloride a much more exothermic lattice energy than KBr.",
+        "D": "$\\text{Na}^+$ is smaller than $\\text{K}^+$, so the ions sit closer together in NaBr, making NaBr's lattice energy more exothermic than KBr's."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "B",
+      "idea": "Experimental and theoretical lattice energies differ most when a small, highly charged cation strongly polarises the anion (giving covalent character).",
+      "right": "Magnesium chloride contains $\\text{Mg}^{2+}$, which is smaller than $\\text{Ca}^{2+}$ and has twice the charge of $\\text{Na}^+$ or $\\text{K}^+$. Its high charge density polarises $\\text{Cl}^-$ most strongly, creating the greatest covalent character and largest difference.",
+      "wrong": {
+        "A": "$\\text{Ca}^{2+}$ has the same $2+$ charge as $\\text{Mg}^{2+}$ but is larger, so it has lower charge density and polarises $\\text{Cl}^-$ less.",
+        "C": "$\\text{K}^+$ is larger than $\\text{Mg}^{2+}$ and has only a $1+$ charge, so it polarises the anion far less.",
+        "D": "$\\text{Na}^+$ is larger than $\\text{Mg}^{2+}$ and has only a $1+$ charge, so it polarises the anion far less."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "An endothermic dissolving process occurs spontaneously when the total entropy change ($\\Delta S_{\\text{total}} = \\Delta S_{\\text{system}} + \\Delta S_{\\text{surroundings}}$) is positive.",
+      "right": "Breaking KCl's ordered solid lattice into free aqueous ions increases $\\Delta S_{\\text{system}}$ enough to outweigh the negative $\\Delta S_{\\text{surroundings}}$ from $\\Delta H_{\\text{sol}} = +17\\text{ kJ mol}^{-1}$. That makes $\\Delta S_{\\text{total}}$ positive, so KCl dissolves.",
+      "wrong": {
+        "A": "Hydration enthalpies and lattice formation energies are exothermic for all ionic salts, and here breaking the lattice outweighs hydration ($\\Delta H_{\\text{sol}} = +17\\text{ kJ mol}^{-1}$), so this does not explain solubility.",
+        "B": "Hydration enthalpy of $\\text{K}^+$ and lattice formation energy are both exothermic, not endothermic.",
+        "D": "A process with a negative total entropy change is not thermodynamically feasible, so KCl would not dissolve spontaneously if $\\Delta S_{\\text{total}}$ were negative."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "$\\Delta S_{\\text{total}} = R \\ln K$, so $K = e^{\\Delta S_{\\text{total}} / R}$.",
+      "right": "Rearranging gives $\\ln K = \\Delta S_{\\text{total}} / R = -85.0 \\div 8.31 = -10.23$. Taking the exponential gives $K = e^{-10.23} = 3.61 \\times 10^{-5}$.",
+      "wrong": {
+        "B": "$9.07 \\times 10^{-1}$ comes from swapping $R$ and $\\Delta S_{\\text{total}}$: $e^{-8.31 / 85.0} = 0.907$.",
+        "C": "$9.66 \\times 10^{-1}$ comes from wrongly dividing by temperature ($298\\text{ K}$): $e^{-85.0 / (8.31 \\times 298)} = 0.966$. Temperature is not in $\\Delta S_{\\text{total}} = R \\ln K$.",
+        "D": "$2.77 \\times 10^4$ drops the minus sign on $\\Delta S_{\\text{total}}$ and calculates $e^{+85.0 / 8.31}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Only reactants appearing in or before the slow (rate-determining) step appear in the rate equation.",
+      "right": "Since $\\text{rate} = k[\\text{CH}_3\\text{COCH}_3][\\text{H}^+]$, both propanone and $\\text{H}^+$ must take part up to the slow step, while $\\text{I}_2$ must react only in a fast step afterwards. Mechanism A has $\\text{CH}_3\\text{COCH}_3$ and $\\text{H}^+$ reacting before and in Step 2 (slow), with $\\text{I}_2$ in Step 3 (fast).",
+      "wrong": {
+        "B": "Mechanism B puts $\\text{I}_2$ in the slow step, which would make the rate depend on $[\\text{I}_2]$ and contradict the rate equation.",
+        "C": "Mechanism C starts with a slow step that omits $\\text{H}^+$ and also has $\\text{I}_2$ in a slow step, which does not match $\\text{rate} = k[\\text{CH}_3\\text{COCH}_3][\\text{H}^+]$.",
+        "D": "Mechanism D makes breaking $\\text{I}_2$ a slow step, which would put $[\\text{I}_2]$ in the rate equation and omit propanone and $\\text{H}^+$ up to the first slow step."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Rearrange $\\text{rate} = k[A]^2[B]^0$ to $k = \\text{rate} / [A]^2$, since $[B]^0 = 1$.",
+      "right": "Because reaction order in B is zero, $[B]^0 = 1$. So $k = (9.0 \\times 10^{-5}) \\div 0.30^2 = (9.0 \\times 10^{-5}) \\div 0.090 = 1.0 \\times 10^{-3}\\text{ dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$.",
+      "wrong": {
+        "A": "$8.1 \\times 10^{-6}$ multiplies the rate by $[A]^2$ ($9.0 \\times 10^{-5} \\times 0.090$) instead of dividing by $[A]^2$.",
+        "B": "$3.0 \\times 10^{-4}$ forgets to square $[A]$: $9.0 \\times 10^{-5} \\div 0.30 = 3.0 \\times 10^{-4}$.",
+        "D": "$5.0 \\times 10^{-3}$ divides by $[B]$ ($0.20$) as well: $9.0 \\times 10^{-5} \\div (0.30^2 \\times 0.20)$. Since $[B]^0 = 1$, $[B]$ drops out."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "B",
+      "idea": "Convert $\\text{p}K_a$ to $K_a = 10^{-\\text{p}K_a}$, then use $[H^+] = \\sqrt{K_a \\times c}$ and $\\text{pH} = -\\log_{10}[H^+]$.",
+      "right": "$K_a = 10^{-2.9} = 1.26 \\times 10^{-3}\\text{ mol dm}^{-3}$. Then $[H^+] = \\sqrt{1.26 \\times 10^{-3} \\times 0.100} = 1.12 \\times 10^{-2}\\text{ mol dm}^{-3}$, giving $\\text{pH} = -\\log_{10}(1.12 \\times 10^{-2}) = 1.95$.",
+      "wrong": {
+        "A": "0.27 uses $\\text{p}K_a = 2.9$ directly in $\\sqrt{2.9 \\times 0.100}$ without converting $\\text{p}K_a$ to $K_a = 10^{-2.9}$.",
+        "C": "2.90 is the pH of $0.100\\text{ mol dm}^{-3}$ ethanoic acid ($\\text{p}K_a = 4.8$), or simply repeats the $\\text{p}K_a$ of chloroethanoic acid.",
+        "D": "3.90 comes from $-\\log_{10}(K_a \\times 0.100)$ without taking the square root first."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "C",
+      "idea": "The stronger acid (lower $\\text{p}K_a$) donates a proton to form its conjugate base.",
+      "right": "Chloroethanoic acid ($\\text{p}K_a = 2.9$) is stronger than ethanoic acid ($\\text{p}K_a = 4.8$), so $\\text{CH}_2\\text{ClCOOH}$ acts as the acid and loses $\\text{H}^+$ to form its conjugate base, $\\text{CH}_2\\text{ClCOO}^-$.",
+      "wrong": {
+        "A": "Ethanoic acid has the higher $\\text{p}K_a$ (4.8 vs 2.9), so it acts as a base by accepting a proton rather than donating one to form $\\text{CH}_3\\text{COO}^-$.",
+        "B": "Ethanoic acid acts as a base here, so $\\text{CH}_3\\text{COOH}_2^+$ is its conjugate acid, not a conjugate base.",
+        "D": "When $\\text{CH}_2\\text{ClCOOH}$ acts as an acid it loses $\\text{H}^+$ to give $\\text{CH}_2\\text{ClCOO}^-$, whereas $\\text{CH}_2\\text{ClCOOH}_2^+$ has gained a proton."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "A titration buffer region is the flat, slowly changing part of the curve before the vertical drop, where weak base and its conjugate acid coexist.",
+      "right": "In region U, roughly half the aqueous ammonia has been neutralised to $\\text{NH}_4^+$, leaving comparable amounts of weak base ($\\text{NH}_3$) and conjugate acid ($\\text{NH}_4^+$). That makes pH resist change, giving the most effective buffer.",
+      "wrong": {
+        "A": "Region T is the start of the titration where almost pure aqueous ammonia is present and very little $\\text{NH}_4^+$ has formed yet.",
+        "C": "Region V is the steep vertical section at the end-point, where pH changes rapidly with tiny drops of acid rather than buffering.",
+        "D": "Region W is after the end-point, where all ammonia has been neutralised and excess HCl dominates the pH."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "A",
+      "idea": "Pick an indicator whose entire colour-change range lies inside the steep vertical region V (roughly pH 7.5 down to 3.5).",
+      "right": "The vertical section V runs from about pH 7.5 down to 3.5. Methyl red changes colour between pH 4.2 and 6.3, completely inside region V.",
+      "wrong": {
+        "B": "Phenol red changes over pH 6.8–8.4, so its upper limit (8.4) sits above the vertical section in the buffer region.",
+        "C": "Phenolphthalein changes over pH 8.2–10.0, which lies in the alkaline buffer region U before the vertical drop.",
+        "D": "Thymol blue changes in the acid range at pH 1.2–2.8 (below region V) or alkali range at 8.0–9.6 (above region V)."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "B",
+      "idea": "At the equivalence point of HCl + NH₃, the solution contains ammonium chloride, whose $\\text{NH}_4^+$ ion is weakly acidic (middle of vertical drop V).",
+      "right": "Ammonium chloride is formed at the equivalence point, located at the midpoint of the vertical drop V on the graph. Because $\\text{NH}_4^+$ is a weak acid, its solution is slightly acidic at about pH 5.8.",
+      "wrong": {
+        "A": "pH 2.0 is far too acidic for $\\text{NH}_4\\text{Cl}(aq)$ and matches region W where excess strong HCl is present.",
+        "C": "pH 9.7 matches the alkaline buffer region U where excess unreacted ammonia is still present.",
+        "D": "pH 11.3 matches the initial $0.1\\text{ mol dm}^{-3}$ aqueous ammonia solution at point T before HCl is added."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Find moles of NaOH, use the $1 : 2$ equation ratio to get moles of $\\text{H}_2\\text{A}$, then divide by the acid volume in $\\text{dm}^3$.",
+      "right": "Moles of NaOH $= 0.100 \\times 0.0250 = 2.50 \\times 10^{-3}\\text{ mol}$. From $\\text{H}_2\\text{A} : 2\\text{NaOH}$, moles of $\\text{H}_2\\text{A} = 2.50 \\times 10^{-3} \\div 2 = 1.25 \\times 10^{-3}\\text{ mol}$. Concentration $= 1.25 \\times 10^{-3} \\div 0.01280 = 9.77 \\times 10^{-2}\\text{ mol dm}^{-3}$.",
+      "wrong": {
+        "A": "$2.56 \\times 10^{-2}$ reverses the two volumes in the calculation: $0.100 \\times 12.80 \\div (2 \\times 25.0)$.",
+        "C": "$1.95 \\times 10^{-1}$ uses a $1 : 1$ mole ratio instead of $1\\text{ H}_2\\text{A} : 2\\text{ NaOH}$, giving double the true concentration.",
+        "D": "$3.91 \\times 10^{-1}$ multiplies by 2 instead of dividing by 2, treating the ratio as $2\\text{ H}_2\\text{A} : 1\\text{ NaOH}$."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Tertiary halogenoalkanes react exclusively by SN1 (forming a planar carbocation that gives a racemic mixture), whereas primary use SN2 and secondary use both.",
+      "right": "An SN1 mechanism forms a planar carbocation attacked equally from both sides to give a racemic mixture. Primary bromoalkanes react by SN2, and secondary ones react by both SN1 and SN2 (giving optical activity), so RBr is most likely tertiary only.",
+      "wrong": {
+        "A": "Primary bromoalkanes react via the one-step SN2 mechanism, which inverts configuration to give an optically active product rather than a racemic mixture.",
+        "B": "Secondary bromoalkanes can react by both SN1 and SN2 pathways, so the product could still be optically active rather than purely racemic.",
+        "D": "Primary bromoalkanes react by SN2 and secondary ones by a mix of SN1 and SN2, so neither reacts purely by SN1 like a tertiary bromoalkane."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "2,4-DNPH detects any aldehyde or ketone, while Tollens' reagent gives a silver mirror only with aldehydes (not ketones).",
+      "right": "Giving a silver mirror with Tollens' reagent proves X is an aldehyde. Structures A, B and C all have a terminal CHO aldehyde group, whereas D is a ketone (3-methylbutan-2-one), which does not react with Tollens' reagent and could not be X.",
+      "wrong": {
+        "A": "Structure A is 3-methylbutanal, which is an aldehyde and would give a silver mirror with Tollens' reagent.",
+        "B": "Structure B is 2-methylbutanal, which is an aldehyde and would give a silver mirror with Tollens' reagent.",
+        "C": "Structure C is 2,2-dimethylpropanal, which is an aldehyde and would give a silver mirror with Tollens' reagent."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Alkaline hydrolysis of an ester $\\text{RCOOR}'$ with aqueous NaOH forms the sodium carboxylate salt $\\text{RCOONa}$ and the alcohol $\\text{R}'\\text{OH}$.",
+      "right": "Propyl ethanoate ($\\text{CH}_3\\text{COOCH}_2\\text{CH}_2\\text{CH}_3$) splits into propan-1-ol ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{OH}$) and ethanoic acid, which is immediately neutralised by NaOH to form sodium ethanoate ($\\text{CH}_3\\text{COONa}$).",
+      "wrong": {
+        "A": "Ethanoic acid ($\\text{CH}_3\\text{COOH}$) cannot remain free in aqueous NaOH; it reacts immediately to form the salt $\\text{CH}_3\\text{COONa}$.",
+        "B": "This gets both wrong: ethanoic acid forms $\\text{CH}_3\\text{COONa}$ in NaOH, while propan-1-ol is too weakly acidic to react with aqueous NaOH.",
+        "D": "Propan-1-ol does not react with aqueous NaOH to form $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{ONa}$; it remains as $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{OH}$."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "C",
+      "idea": "Convert both masses to moles ($n = m / M_r$), then divide actual moles of product by theoretical moles (× 100%).",
+      "right": "Moles of ethanol $= 2.50 \\div 46 = 0.05435\\text{ mol}$ (theoretical moles of ethanoic acid). Actual moles of ethanoic acid $= 2.95 \\div 60 = 0.04917\\text{ mol}$. Percentage yield $= (0.04917 \\div 0.05435) \\times 100 = 90.5\\%$.",
+      "wrong": {
+        "A": "65.0% swaps the molar masses ($46$ and $60$) and flips the fraction: $(2.50 \\div 60) \\div (2.95 \\div 46) \\times 100$.",
+        "B": "84.7% divides the mass of ethanol by the mass of ethanoic acid ($2.50 \\div 2.95 \\times 100$), instead of converting to moles first.",
+        "D": "118% divides the mass of ethanoic acid by the mass of ethanol ($2.95 \\div 2.50 \\times 100$) without converting masses to moles (and a yield cannot exceed 100%)."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "D",
+      "idea": "A high $R_f$ value (near 1) means the component travels with the mobile phase and barely sticks to the stationary phase.",
+      "right": "With $R_f = 0.92$, the component moved almost as far as the solvent front. That shows it has a weak attraction to the stationary phase and a strong attraction to the mobile phase.",
+      "wrong": {
+        "A": "A strong attraction to the stationary phase would hold the component back near the baseline, giving a much lower $R_f$ value.",
+        "B": "Strong attraction to the stationary phase and weak attraction to the mobile phase would keep the spot near the baseline ($R_f$ near 0).",
+        "C": "A weak attraction to the mobile phase would prevent the solvent from carrying the component far up the plate, resulting in a low $R_f$ value."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2025_06",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "D",
+      "idea": "Use ΔH = −(m × c × ΔT) ÷ n, where m is the total solution mass and n is the moles of the limiting reactant.",
+      "right": "Total volume = 25 + 30 = 55 cm³, so mass m = 55 g. Moles of NaOH = 0.025 × 2.00 = 0.05 mol, and moles of ethanoic acid = 0.030 × 1.00 = 0.03 mol. Ethanoic acid is limiting, so ΔH = −(55 × 4.18 × 6.5) ÷ 0.03.",
+      "wrong": {
+        "A": "This uses only the NaOH volume (25 cm³) instead of the total mixture volume (55 cm³), and divides by NaOH moles (0.05) instead of the limiting acid moles (0.03).",
+        "B": "The moles (0.03) are right, but it uses only the acid volume (30 cm³) for mass instead of the total mixture volume (25 + 30 = 55 cm³).",
+        "C": "Total mass (55 g) is right, but it divides by 0.05 mol of excess NaOH. Ethanoic acid (0.03 mol) runs out first and limits the reaction."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "C",
+      "idea": "Finding a temperature change needs two thermometer readings, so double the reading uncertainty before dividing by ΔT.",
+      "right": "Each reading has ±0.5 °C uncertainty, so ΔT has a total uncertainty of 2 × 0.5 = ±1.0 °C. Percentage uncertainty = (1.0 ÷ 6.5) × 100% = 15.4%.",
+      "wrong": {
+        "A": "3.8% halves the single-reading uncertainty (±0.25 ÷ 6.5 × 100%). Two readings are taken, so you must double ±0.5 °C, not halve it.",
+        "B": "7.7% uses the uncertainty of only one reading (±0.5 ÷ 6.5 × 100%). A temperature change subtracts two readings, so the uncertainties add to ±1.0 °C.",
+        "D": "30.8% doubles the uncertainty twice (2.0 ÷ 6.5 × 100%). Two readings give 2 × 0.5 = 1.0 °C, not 2.0 °C."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "B",
+      "idea": "ΔH = sum of bonds broken − sum of bonds formed. Count every bond in the balanced equation, including both C=O bonds in CO₂.",
+      "right": "Bonds broken = 4(413) + 2(498) = 2648 kJ. Bonds formed = 2(C=O) + 4(464) = 2(C=O) + 1856 kJ. Since −810 = 2648 − (2(C=O) + 1856), 2(C=O) = 1602, so C=O = 801 kJ mol⁻¹.",
+      "wrong": {
+        "A": "552 counts only one O=O bond instead of 2O₂ on the reactant side: (1652 + 498 − 1856 + 810) ÷ 2 = 552.",
+        "C": "1016 counts only one O=O bond on the left and only two O—H bonds instead of four on the right.",
+        "D": "1265 counts only two O—H bonds instead of four in 2H₂O: (2648 − 928 + 810) ÷ 2 = 1265."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "B",
+      "idea": "The only difference between standard combustion (−890) and forming steam (−810) is vaporising 2 mol of water.",
+      "right": "Turning 2H₂O(l) into 2H₂O(g) takes −810 − (−890) = +80 kJ mol⁻¹. Vaporisation is endothermic, and the equation is for 1 mol of water, so ΔH = +80 ÷ 2 = +40 kJ mol⁻¹.",
+      "wrong": {
+        "A": "−40 has the wrong sign: it is the enthalpy of condensation, H₂O(g) → H₂O(l). Breaking intermolecular forces to vaporise water is endothermic (+40).",
+        "C": "−80 has both the wrong sign (condensation) and forgets to divide by 2 for 1 mol of H₂O.",
+        "D": "+80 is the enthalpy change for vaporising 2 mol of water, as formed by 1 mol of methane. Divide by 2 for 1 mol of H₂O."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Primary and secondary amines have N—H bonds and form hydrogen bonds. Tertiary amines have no N—H bonds, so they only have weaker intermolecular forces.",
+      "right": "(CH₃)₃N is a tertiary amine with no hydrogen attached to nitrogen, so it cannot form hydrogen bonds between its molecules. With only weaker forces, it has the lowest boiling temperature.",
+      "wrong": {
+        "B": "CH₃CH₂NHCH₃ is a secondary amine with an N—H bond, so its molecules form hydrogen bonds and need more energy to boil.",
+        "C": "CH₃CH₂CH₂NH₂ is a primary amine with an NH₂ group, so it forms hydrogen bonds between molecules and has a higher boiling temperature.",
+        "D": "CH₃CH(NH₂)CH₃ is a primary amine with an NH₂ group, so its molecules form hydrogen bonds and boil higher than (CH₃)₃N."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Hexane is less dense than water, so it forms the upper layer. Iodine prefers non-polar hexane (purple) and dissolves only slightly in water (yellow).",
+      "right": "Hexane floats on top of the denser aqueous layer. Iodine stays mostly in the upper hexane layer, making it purple, while a small amount dissolves in the lower aqueous layer to tint it yellow.",
+      "wrong": {
+        "B": "This swaps the densities of the layers. Hexane is less dense than water, so the purple hexane layer sits on top, not at the bottom.",
+        "C": "A small amount of iodine dissolves in the aqueous layer, giving it a pale yellow colour rather than staying completely colourless.",
+        "D": "This puts hexane at the bottom and leaves the aqueous layer colourless. Hexane floats on top, and some iodine colours the lower water layer yellow."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Assign oxidation numbers using H = +1 and O = −2, then arrange from lowest (most negative) to highest.",
+      "right": "In NH₃, N + 3(+1) = 0, so N = −3. In NO, N + (−2) = 0, so N = +2. In NO₃⁻, N + 3(−2) = −1, so N = +5. Increasing order is NH₃ (−3), NO (+2), NO₃⁻ (+5).",
+      "wrong": {
+        "B": "This puts NO₃⁻ (+5) before NO (+2). Nitrogen in NO₃⁻ has a higher oxidation number than in NO.",
+        "C": "This puts NO (+2) before NH₃ (−3). Hydrogen is +1 in NH₃, making nitrogen negative (−3), which is lower than +2.",
+        "D": "This puts NO₃⁻ (+5) first, which is the highest oxidation number, not the lowest."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Check the oxidation numbers of every element. If one species is oxidised and a different species is reduced, the reaction is redox (not disproportionation).",
+      "right": "Iodine in I⁻ goes from −1 to 0 in I₂ (oxidation), while iodine in IO₃⁻ goes from +5 to 0 in I₂ (reduction). Since two different reactants are oxidised and reduced, it is a redox reaction.",
+      "wrong": {
+        "A": "Disproportionation happens when a single species is both oxidised and reduced. Here, two separate ions (I⁻ and IO₃⁻) react to form I₂.",
+        "B": "Neutralisation is an acid–base reaction with no oxidation-number changes. Here iodine changes from −1 and +5 to 0.",
+        "C": "I⁻ is oxidised (−1 to 0), but IO₃⁻ is reduced (+5 to 0) at the same time. Oxidation and reduction always occur together in a redox reaction."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Flame colours come from light emitted when an excited electron drops from a higher energy level back down to a lower one.",
+      "right": "Heat excites sodium's outer electron from 3s to 3p. When that electron falls back from the 3p orbital to the 3s orbital, it emits yellow light.",
+      "wrong": {
+        "A": "Adding an electron to a sodium ion is not the transition that produces the characteristic visible yellow line.",
+        "C": "Moving from 3s to 3p absorbs energy to excite the electron. The yellow flame colour is emitted when the electron drops back from 3p to 3s.",
+        "D": "Removing an electron from a sodium atom is ionisation, which absorbs energy and does not emit the yellow flame colour."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Find moles of CO₂ (V ÷ 24), convert to mass of pure CaCO₃ (n × 100), then divide by the total 20 g sample mass.",
+      "right": "Moles of CO₂ = 3.6 ÷ 24 = 0.15 mol. From 1CaCO₃ : 1CO₂, moles of CaCO₃ = 0.15 mol, so mass of pure CaCO₃ = 0.15 × 100 = 15 g. Percentage purity = (15 ÷ 20) × 100% = 75%.",
+      "wrong": {
+        "A": "15% confuses the 15 g of pure CaCO₃ (or 0.15 mol of CO₂) with the percentage. Divide 15 g by the 20 g sample mass to get 75%.",
+        "B": "20% takes the 20 g sample mass (or 0.20 mol if the 20 g were pure) as a percentage, instead of calculating (15 ÷ 20) × 100%.",
+        "C": "25% is the percentage of impurities in the sample (5 g ÷ 20 g × 100%), not the percentage of CaCO₃."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Smaller solid pieces increase surface area and rate. Total gas depends only on the moles of the limiting reactant.",
+      "right": "Moles of Mg = 0.24 ÷ 24 = 0.010 mol in both experiments, while H₂SO₄ is 0.025 mol (then 0.050 mol). Mg is limiting both times, so total H₂ is unchanged. Using powder increases surface area, so the rate increases.",
+      "wrong": {
+        "A": "Replacing magnesium ribbon with magnesium powder increases the surface area, so particles collide more often and the rate increases.",
+        "B": "Magnesium powder reacts faster, and doubling excess acid does not make more H₂ because 0.010 mol of magnesium still runs out first.",
+        "D": "Doubling the acid volume does not double the H₂ produced because magnesium is the limiting reactant in both experiments (0.010 mol Mg needs only 0.010 mol H₂SO₄)."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Only raising temperature shifts the Maxwell–Boltzmann distribution to higher energies, increasing the fraction of particles with at least the activation energy.",
+      "right": "Increasing temperature gives particles more kinetic energy, shifting the Maxwell–Boltzmann curve to the right. A larger proportion of particles now have energy equal to or greater than the activation energy.",
+      "wrong": {
+        "B": "Lowering the temperature shifts the energy distribution to the left, so a smaller proportion of particles have enough energy to react.",
+        "C": "Increasing concentration packs more particles into the same volume, raising collision frequency, but it does not change the fraction of particles with enough energy.",
+        "D": "Decreasing concentration lowers collision frequency and does not increase the energy of individual particles."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "C",
+      "idea": "At dynamic equilibrium, forward and backward reactions keep occurring at equal rates, while concentrations stay constant (not necessarily equal).",
+      "right": "Dynamic equilibrium means the forward reaction (forming SO₃) and backward reaction (decomposing SO₃) proceed at the same rate, so overall amounts stay constant.",
+      "wrong": {
+        "A": "Equilibrium is dynamic, not static. Both the forward and reverse reactions continue at equal rates instead of stopping.",
+        "B": "Equilibrium does not require the mass of reactants to equal the mass of products; only their amounts stop changing.",
+        "D": "Equilibrium means concentrations are constant, not equal. The concentrations of SO₂ and SO₃ can be very different."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "D",
+      "idea": "A catalyst speeds up the forward and backward reactions equally, so it does not shift the position of equilibrium.",
+      "right": "Adding a catalyst lowers the activation energy for both the forward and reverse pathways by the same amount. Both rates increase equally, so there is no effect on the position of equilibrium.",
+      "wrong": {
+        "A": "A catalyst increases the rates of both the forward and the reverse reactions equally, never just the forward one.",
+        "B": "Because both forward and reverse rates increase equally, equilibrium does not shift to the right; it just reaches equilibrium faster.",
+        "C": "A catalyst does not favour the reverse reaction either; both rates increase equally, leaving the equilibrium position unchanged."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "C",
+      "idea": "The molecular ion peak gives the relative molecular mass Mr, and fragment peaks show which group broke off.",
+      "right": "Butan-2-ol (C₄H₁₀O) has Mr = 74, giving a peak at m/z 74. Losing an ethyl radical (•CH₂CH₃, 29) from CH₃CH(OH)CH₂CH₃ leaves [CH₃CHOH]⁺ at m/z = 74 − 29 = 45.",
+      "wrong": {
+        "A": "Butanone (C₄H₈O) has Mr = 72, so its molecular ion peak is at m/z 72, not 74.",
+        "B": "Butanal (C₄H₈O) also has Mr = 72, so it has no molecular ion peak at m/z 74.",
+        "D": "Methylpropan-2-ol ((CH₃)₃COH) has Mr = 74, but losing a methyl radical (15) gives m/z 59 instead of 45."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "C",
+      "idea": "Secondary alcohols oxidise to form ketones. Primary alcohols oxidise to aldehydes then carboxylic acids, and tertiary alcohols resist oxidation.",
+      "right": "Butan-2-ol is a secondary alcohol (the −OH is on a carbon attached to two other carbons). Oxidising it with acidified dichromate(VI) forms the ketone butanone.",
+      "wrong": {
+        "A": "Butanone is already a ketone and is not oxidised further by acidified dichromate(VI).",
+        "B": "Butanal is an aldehyde. Oxidising an aldehyde gives a carboxylic acid (butanoic acid), not a ketone.",
+        "D": "Methylpropan-2-ol is a tertiary alcohol with no hydrogen on the C—OH carbon, so it resists oxidation."
+      },
+      "checked": "machine"
+    },
+    "12(c)": {
+      "key": "B",
+      "idea": "Fehling's solution is a mild oxidising agent that forms a red precipitate of Cu₂O only when warmed with an aldehyde.",
+      "right": "Butanal is an aldehyde. Warming it with Fehling's solution oxidises the aldehyde to a carboxylate ion and reduces Cu²⁺ ions to a brick-red precipitate of copper(I) oxide.",
+      "wrong": {
+        "A": "Butanone is a ketone, which cannot be oxidised by Fehling's solution, so the blue solution stays unchanged.",
+        "C": "Butan-2-ol is a secondary alcohol. Fehling's solution only oxidises aldehydes, not alcohols.",
+        "D": "Methylpropan-2-ol is a tertiary alcohol and does not react with Fehling's solution."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "D",
+      "idea": "Halogenoalkane hydrolysis speed depends on how easily the carbon–halogen bond breaks, not on bond polarity.",
+      "right": "Down Group 7, halogen atoms get larger, so the C—X bond gets longer and weaker. Because the C—I bond needs the least energy to break, 1-iodobutane hydrolyses fastest and 1-chlorobutane slowest.",
+      "wrong": {
+        "A": "The reaction breaks the C—X bond in the halogenoalkane, not an H—X bond in a hydrogen halide molecule.",
+        "B": "Although C—Cl is more polar than C—I, bond strength controls the rate here, not polarity; weaker bonds break faster.",
+        "C": "Ionisation energy applies to removing an electron from a gaseous atom, not breaking a covalent C—X bond during hydrolysis."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "C",
+      "idea": "Hydrolysis releases Br⁻ ions, which react with Ag⁺ to form cream AgBr. Silver bromide is insoluble in dilute ammonia.",
+      "right": "Hydrolysis of 1-bromobutane produces Br⁻ ions, which react with Ag⁺ ions to form a cream precipitate of AgBr. Unlike AgCl, AgBr is insoluble in dilute aqueous ammonia.",
+      "wrong": {
+        "A": "Hydrolysis releases bromide ions (Br⁻), not bromine (Br₂), so it forms a cream AgBr precipitate rather than an orange solution.",
+        "B": "Only white silver chloride (AgCl) dissolves in dilute aqueous ammonia. Cream silver bromide (AgBr) needs concentrated ammonia to dissolve.",
+        "D": "Silver bromide (AgBr) is cream, not yellow. A yellow precipitate forms with iodide ions (AgI) from an iodoalkane."
+      },
+      "checked": "machine"
+    },
+    "13(c)": {
+      "key": "D",
+      "idea": "Water uses an oxygen lone pair as a nucleophile to attack the δ+ carbon and replace the halogen atom.",
+      "right": "In hydrolysis to form an alcohol, water acts as a nucleophile, donating a lone pair to the δ+ carbon bonded to the halogen and substituting for the halide leaving group. This is nucleophilic substitution.",
+      "wrong": {
+        "A": "Electrophilic addition happens across a C=C double bond, and water is a nucleophile here, not an electrophile.",
+        "B": "Elimination removes HX to form an alkene using a strong base (such as hot ethanolic OH⁻), not hydrolysis to an alcohol.",
+        "C": "Free radical substitution needs UV light and radicals, whereas aqueous silver nitrate hydrolysis uses polar water molecules."
+      },
+      "checked": "machine"
+    }
+  }
+}

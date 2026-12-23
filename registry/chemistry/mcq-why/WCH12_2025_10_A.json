@@ -1,0 +1,226 @@
+{
+ "paper": "WCH12_2025_10_A",
+ "status": "checked",
+ "parts": {
+  "1": {
+   "key": "A",
+   "idea": "Activation energy is the minimum energy needed to start a reaction — shown by the upward vertical distance from the reactants to the peak.",
+   "right": "Arrow X goes from the reactants' energy level up to the top of the curve (the transition state), which represents the activation energy for the forward reaction.",
+   "wrong": {
+    "B": "Arrow Y goes from the products' energy level up to the peak, which is the activation energy for the reverse reaction.",
+    "C": "X − Y is the energy gap between reactants and products, which is the overall enthalpy change ($\\Delta H$) of the reaction.",
+    "D": "X + Y adds the forward and reverse activation energies together, which does not represent any energy barrier on the profile."
+   },
+   "checked": "machine"
+  },
+  "2": {
+   "key": "C",
+   "idea": "An oxidising agent removes electrons from another substance and is itself reduced (its oxidation number decreases).",
+   "right": "In $\\ce{Mg(s) + 2HCl(aq) -> MgCl2(aq) + H2(g)}$, hydrogen ions ($\\ce{H+}$) go from $+1$ to $0$ in $\\ce{H2}$ by gaining electrons from magnesium, so $\\ce{H+}$ ions act as oxidising agents.",
+   "wrong": {
+    "A": "Magnesium atoms lose electrons (oxidised from $0$ to $+2$), so magnesium acts as the reducing agent, not the oxidising agent.",
+    "B": "Hydrogen molecules ($\\ce{H2}$) are a product formed at the end of the reaction, not a reactant acting as a reducing agent.",
+    "D": "Chloride ions ($\\ce{Cl-}$) stay at oxidation number $-1$ on both sides, so they neither gain nor lose electrons."
+   },
+   "checked": "machine"
+  },
+  "3": {
+   "key": "C",
+   "idea": "Count moles of $\\ce{SO4^{2-}}$ ions (3 per $\\ce{Ga2(SO4)3}$ formula unit), then use the 1 : 1 ratio with $\\ce{Ba^{2+}}$ to find volume.",
+   "right": "Moles of $\\ce{Ga2(SO4)3} = 0.05 \\times 0.200 = 0.010\\text{ mol}$, giving $3 \\times 0.010 = 0.030\\text{ mol}$ of $\\ce{SO4^{2-}}$. This needs $0.030\\text{ mol}$ of $\\ce{BaCl2}$, so volume $= 0.030 \\div 0.100 = 0.300\\text{ dm}^3 = 300\\text{ cm}^3$.",
+   "wrong": {
+    "A": "100 cm³ forgets the 3 sulfate ions per $\\ce{Ga2(SO4)3}$, using $0.010\\text{ mol}$ instead of $0.030\\text{ mol}$.",
+    "B": "200 cm³ simply copies the volume of gallium sulfate, ignoring both the 3 : 1 sulfate stoichiometry and the doubled concentration of $\\ce{BaCl2}$.",
+    "D": "400 cm³ forgets the 3 : 1 sulfate ratio and uses the concentration ratio upside down ($200 \\times 0.100 \\div 0.05$)."
+   },
+   "checked": "machine"
+  },
+  "4": {
+   "key": "B",
+   "idea": "Find total moles of gas produced from the equation ratio ($2\\text{ Mg(NO}_3)_2 \\rightarrow 5\\text{ mol gas}$), then multiply by $24\\,000\\text{ cm}^3\\text{ mol}^{-1}$.",
+   "right": "From the equation, $2\\text{ mol}$ of $\\ce{Mg(NO3)2}$ make $4 + 1 = 5\\text{ mol}$ of gas ($\\ce{NO2}$ and $\\ce{O2}$). So $0.005\\text{ mol}$ gives $0.005 \\times (5 \\div 2) = 0.0125\\text{ mol}$ of gas. Volume $= 0.0125 \\times 24\\,000 = 300\\text{ cm}^3$.",
+   "wrong": {
+    "A": "600 cm³ uses a 1 : 5 ratio ($0.005 \\times 5 \\times 24\\,000$), forgetting the 2 in front of $\\ce{Mg(NO3)2}$ in the equation.",
+    "C": "240 cm³ calculates $0.005 \\times 2 \\times 24\\,000$, counting only the $\\ce{NO2}$ gas and forgetting the $\\ce{O2}$ gas formed.",
+    "D": "120 cm³ uses a 1 : 1 ratio ($0.005 \\times 24\\,000$) instead of the 2 : 5 ratio for all gas products."
+   },
+   "checked": "machine"
+  },
+  "5": {
+   "key": "D",
+   "idea": "Ammonium ions ($\\ce{NH4+}$) give no flame colour and release alkaline ammonia gas ($\\ce{NH3}$) when warmed with sodium hydroxide.",
+   "right": "$\\ce{NH4Cl}$ gives no colour in a flame test, and warming it with $\\ce{NaOH(aq)}$ produces $\\ce{NH3(g)}$, an alkaline gas that turns damp red litmus blue.",
+   "wrong": {
+    "A": "$\\ce{BeCl2}$ gives no flame colour, but beryllium ions do not produce an alkaline gas when warmed with $\\ce{NaOH(aq)}$.",
+    "B": "$\\ce{Ca(OH)2}$ gives a brick-red flame colour from $\\ce{Ca^{2+}}$, and does not release an alkaline gas with $\\ce{NaOH(aq)}$.",
+    "C": "$\\ce{Mg(OH)2}$ gives no flame colour, but magnesium ions do not release an alkaline gas when warmed with $\\ce{NaOH(aq)}$."
+   },
+   "checked": "machine"
+  },
+  "6": {
+   "key": "B",
+   "idea": "At a higher temperature $T_2$, the peak shifts right (higher energy) and drops lower so the total area under the curve stays constant.",
+   "right": "In B, the $T_2$ curve has its peak shifted to the right (higher most probable energy) and lower down than $T_1$, keeping the same area for the fixed number of particles.",
+   "wrong": {
+    "A": "In A, the $T_2$ peak shifts right, but stays just as tall as $T_1$, wrongly increasing the area under the curve.",
+    "C": "In C, the $T_2$ peak is taller than $T_1$ instead of lower, which wrongly increases the area under the curve.",
+    "D": "In D, the $T_2$ peak is lower, but stays at the exact same energy as $T_1$ instead of shifting to the right."
+   },
+   "checked": "machine"
+  },
+  "7": {
+   "key": "A",
+   "idea": "Learn the four Group 2 trends going down the group. Nitrates and carbonates get more thermally stable, sulfates get less soluble, and hydroxides get more soluble.",
+   "right": "Down the group the 2+ ion gets bigger, so it polarises the nitrate ion less. The nitrate ion is distorted less, so it needs more heat to decompose. This is the official answer.",
+   "wrong": {
+    "B": "Because larger cations polarise the carbonate ion less, Group 2 carbonates become more thermally stable down the group, not less.",
+    "C": "Group 2 sulfates become less soluble going down the group (from soluble $\\ce{MgSO4}$ to insoluble $\\ce{BaSO4}$), not more soluble.",
+    "D": "D is also a true statement: hydroxides do get more soluble down Group 2. The official reason for rejecting D says exactly this, so D was most likely meant to say 'decreases'. In the exam, A is the answer that scores."
+   },
+   "checked": "human"
+  },
+  "8(a)": {
+   "key": "B",
+   "idea": "A reducing agent donates electrons and is oxidised; an oxidising agent accepts electrons and is reduced.",
+   "right": "In $\\ce{Cl2 + 2I- -> I2 + 2Cl-}$, $\\ce{Cl2}$ goes from $0$ to $-1$ (reduced) while $\\ce{I-}$ goes from $-1$ to $0$ (oxidised). So iodide ions reduce chlorine.",
+   "wrong": {
+    "A": "Chlorine's oxidation number drops from $0$ to $-1$, so chlorine is reduced by iodide ions, not oxidised.",
+    "C": "Chlorine gains electrons from iodide ions, so chlorine oxidises iodide ions rather than reducing them.",
+    "D": "Chlorine's oxidation number changes from $0$ to $-1$, so chlorine is definitely reduced."
+   },
+   "checked": "machine"
+  },
+  "8(b)": {
+   "key": "A",
+   "idea": "Cyclohexane ($0.79\\text{ g cm}^{-3}$) is less dense than water ($1.0\\text{ g cm}^{-3}$), so it floats on top and extracts iodine as a purple layer.",
+   "right": "Because cyclohexane is less dense than water, it forms the upper layer. Displaced $\\ce{I2}$ dissolves much better in non-polar cyclohexane, turning the upper layer purple.",
+   "wrong": {
+    "B": "Cyclohexane has density $0.79\\text{ g cm}^{-3}$, less than water, so the purple cyclohexane layer sits at the top, not the bottom.",
+    "C": "Iodine in non-polar cyclohexane is purple, not brown (brown/yellow is iodine in aqueous solution).",
+    "D": "Iodine moves out of the aqueous layer into cyclohexane, leaving the lower aqueous layer pale yellow rather than dark brown."
+   },
+   "checked": "machine"
+  },
+  "9": {
+   "key": "A",
+   "idea": "Use $\\text{mass} = \\text{density} \\times \\text{volume}$, then $\\text{moles} = \\text{mass} \\div M_r$.",
+   "right": "The mass of $15.1\\text{ cm}^3$ of propan-1-ol is $0.80 \\times 15.1\\text{ g}$. Dividing by $M_r = 60$ gives moles $= (0.80 \\times 15.1) \\div 60$.",
+   "wrong": {
+    "B": "This divides density by volume instead of multiplying them to find the mass.",
+    "C": "This calculates $M_r \\div \\text{mass}$ instead of $\\text{mass} \\div M_r$, flipping the moles formula upside down.",
+    "D": "This multiplies volume by $M_r$ and divides by density, which mixes up both the mass and moles steps."
+   },
+   "checked": "machine"
+  },
+  "10": {
+   "key": "D",
+   "idea": "Convert product mass to moles, divide by the percentage yield ($0.36$) to get required reactant moles, then multiply by $M_r(\\text{propan-1-ol})$.",
+   "right": "Moles of propanoic acid $= 37.0 \\div 74 = 0.500\\text{ mol}$. At 36% yield, moles of propan-1-ol needed $= 0.500 \\div 0.36 = 1.389\\text{ mol}$. Mass $= 1.389 \\times 60 = 83.3\\text{ g}$.",
+   "wrong": {
+    "A": "10.8 g multiplies by $0.36$ ($0.500 \\times 0.36 \\times 60$) instead of dividing by $0.36$. Because yield is under 100%, you need more reactant, not less.",
+    "B": "36.0 g is not the mass of propan-1-ol needed: even at 100% yield you need $30.0\\text{ g}$ ($0.500 \\times 60$), and dividing by $0.36$ for a 36% yield gives $83.3\\text{ g}$.",
+    "C": "40.8 g increases the 100%-yield mass ($30.0\\text{ g}$) by 36% ($30.0 \\times 1.36$) instead of dividing by $0.36$."
+   },
+   "checked": "machine"
+  },
+  "11": {
+   "key": "D",
+   "idea": "Standard enthalpy change of formation forms 1 mole of compound from its elements in their standard states ($\\ce{H2(g)}$ and $\\ce{I2(s)}$).",
+   "right": "At standard conditions, hydrogen is $\\ce{H2(g)}$ and iodine is solid $\\ce{I2(s)}$. Balancing to form 1 mole of $\\ce{HI(g)}$ gives $\\frac{1}{2}\\ce{H2(g)} + \\frac{1}{2}\\ce{I2(s)} \\rightarrow \\ce{HI(g)}$.",
+   "wrong": {
+    "A": "This starts from single gaseous atoms ($\\ce{H(g)}$ and $\\ce{I(g)}$) rather than the elements in their standard molecular states.",
+    "B": "This forms 2 moles of $\\ce{HI(g)}$ instead of 1 mole, and uses gaseous $\\ce{I2(g)}$ instead of solid $\\ce{I2(s)}$.",
+    "C": "This uses gaseous $\\ce{I2(g)}$, whereas iodine's standard state at 298 K and 100 kPa is solid $\\ce{I2(s)}$."
+   },
+   "checked": "machine"
+  },
+  "12(a)": {
+   "key": "A",
+   "idea": "Higher temperature always speeds up reaction rate, and shifts equilibrium in the endothermic direction (here, backwards since $\\Delta H = -88\\text{ kJ mol}^{-1}$).",
+   "right": "Raising temperature gives particles more energy, increasing the rate of reaction. Since the forward reaction is exothermic ($\\Delta H = -88\\text{ kJ mol}^{-1}$), equilibrium shifts left, decreasing $\\ce{PCl5}$ yield.",
+   "wrong": {
+    "B": "Increasing temperature always increases reaction rate because more collisions exceed the activation energy.",
+    "C": "The forward reaction is exothermic, so higher temperature shifts equilibrium to the endothermic left side, decreasing $\\ce{PCl5}$ yield.",
+    "D": "Both entries are wrong: higher temperature increases rate and shifts equilibrium left, decreasing $\\ce{PCl5}$ yield."
+   },
+   "checked": "machine"
+  },
+  "12(b)": {
+   "key": "C",
+   "idea": "Higher pressure speeds up gas reactions by increasing collision frequency, and shifts equilibrium towards fewer gas moles.",
+   "right": "Higher pressure packs gas molecules closer together, increasing rate. There are 2 gas moles on the left and 1 on the right, so equilibrium shifts right and $\\ce{PCl5}$ yield increases.",
+   "wrong": {
+    "A": "Higher pressure shifts equilibrium to the right (1 gas mole vs 2 on the left), so the yield of $\\ce{PCl5}$ increases, not decreases.",
+    "B": "Both entries are wrong: higher pressure increases both the rate (more frequent collisions) and the yield (fewer gas moles on the right).",
+    "D": "Increasing pressure increases gas concentration and collision frequency, so the rate increases rather than decreases."
+   },
+   "checked": "machine"
+  },
+  "13": {
+   "key": "C",
+   "idea": "$\\Delta H = \\Sigma(\\text{bonds broken in reactants}) - \\Sigma(\\text{bonds formed in products})$. Remember $2\\ce{NH3}$ contains 6 N–H bonds.",
+   "right": "Bonds broken: $1(\\ce{N#N}) + 3(\\ce{H-H}) = 945 + 3(436) = 2253\\text{ kJ mol}^{-1}$. Bonds formed: $6(\\ce{N-H}) = 6(391) = 2346\\text{ kJ mol}^{-1}$. So $\\Delta H = 2253 - 2346 = -93\\text{ kJ mol}^{-1}$.",
+   "wrong": {
+    "A": "+1080 uses only 3 N–H bonds ($2253 - 1173$) instead of 6 N–H bonds for the two $\\ce{NH3}$ molecules.",
+    "B": "+852 counts 2 $\\ce{N#N}$ bonds instead of 1 ($1890 + 1308 - 2346$).",
+    "D": "−529 counts only 2 $\\ce{H-H}$ bonds instead of 3 ($945 + 872 - 2346$)."
+   },
+   "checked": "machine"
+  },
+  "14": {
+   "key": "D",
+   "idea": "In spirit-burner calorimetry, huge errors come from heat escaping to the air, incomplete burning and fuel evaporating.",
+   "right": "Having non-standard temperature or pressure only shifts $\\Delta_c H$ by a tiny amount compared with the large losses from heat escaping, incomplete combustion and fuel evaporation.",
+   "wrong": {
+    "A": "Heat lost from the copper calorimeter to the air and beaker makes the measured temperature rise much smaller, so $\\Delta_c H$ looks far less exothermic.",
+    "B": "Incomplete combustion releases less heat per mole than complete combustion, making the experimental value much less exothermic.",
+    "C": "If ethanol evaporates from the wick without burning, the measured mass loss looks too big, making the calculated heat per mole much less exothermic."
+   },
+   "checked": "machine"
+  },
+  "15": {
+   "key": "D",
+   "idea": "Hydrolysis gets faster from chloro- to bromo- to iodoalkanes because the C–X bond becomes weaker and breaks more easily.",
+   "right": "Although C–Cl is the most polar bond, the rate increases down Group 7 because C–X bond enthalpy drops sharply from C–Cl to C–I. Breaking the C–X bond is the key barrier, so bond strength controls the trend.",
+   "wrong": {
+    "A": "Electronegativity decreases from Cl to I, which would predict the opposite trend (chloroalkanes reacting fastest) if polarity controlled the rate.",
+    "B": "Halogen ionisation energy applies to losing electrons from free gaseous atoms, not breaking a covalent C–X bond.",
+    "C": "Oxidising ability decreases from Cl to I, whereas hydrolysis involves nucleophilic substitution, not redox by the halogen."
+   },
+   "checked": "machine"
+  },
+  "16(a)": {
+   "key": "B",
+   "idea": "Propanone ($\\ce{CH3COCH3}$) has $M_r = 58$. Breaking one C–C bond gives $\\ce{CH3+}$ (15) and $\\ce{CH3CO+}$ (43).",
+   "right": "Propanone ($\\ce{CH3COCH3}$) has no two-carbon $\\ce{-C2H5}$ or aldehyde $\\ce{-CHO}$ group, so it cannot break one bond to form a $m/z = 29$ fragment ion.",
+   "wrong": {
+    "A": "$m/z = 15$ is $\\ce{CH3+}$, formed when one $\\ce{CH3-C}$ bond breaks in propanone.",
+    "C": "$m/z = 43$ is $\\ce{CH3CO+}$, formed when one $\\ce{CH3}$ group breaks off propanone ($58 - 15 = 43$).",
+    "D": "$m/z = 58$ is the molecular ion peak ($\\ce{CH3COCH3+}$) matching propanone's $M_r$ of 58."
+   },
+   "checked": "machine"
+  },
+  "16(b)": {
+   "key": "C",
+   "idea": "Aldehydes (propanal) are oxidised by acidified dichromate(VI) or Fehling's solution; ketones (propanone) are not.",
+   "right": "Warming with acidified $\\ce{K2Cr2O7}$ oxidises propanal to propanoic acid, turning the orange solution green, while propanone cannot be oxidised (no change).",
+   "wrong": {
+    "A": "This reverses the two observations: propanal gives the red precipitate with Fehling's solution, while propanone gives no change.",
+    "B": "Solid $\\ce{PCl5}$ gives misty HCl fumes only with $\\ce{-OH}$ groups; neither propanal nor propanone contains an $\\ce{-OH}$ group.",
+    "D": "$\\ce{NaHCO3}$ fizzes only with carboxylic acids; neither propanal nor propanone has a $\\ce{-COOH}$ group."
+   },
+   "checked": "machine"
+  },
+  "17": {
+   "key": "C",
+   "idea": "$\\ce{CH2=CHCH2OH}$ has both an alcohol $\\ce{-OH}$ group (broad trough around $3350\\text{ cm}^{-1}$) and a $\\ce{C=C}$ bond (peak around $1650\\text{ cm}^{-1}$).",
+   "right": "Spectrum C shows both the broad alcohol O–H absorption around $3200\\text{–}3550\\text{ cm}^{-1}$ and the sharp alkene C=C peak near $1650\\text{ cm}^{-1}$, matching $\\ce{CH2=CHCH2OH}$.",
+   "wrong": {
+    "A": "Spectrum A shows a broad O–H peak around $3350\\text{ cm}^{-1}$, but has no C=C peak near $1650\\text{ cm}^{-1}$.",
+    "B": "Spectrum B has a sharp C=O peak around $1720\\text{ cm}^{-1}$, with neither the broad O–H peak nor the C=C peak.",
+    "D": "Spectrum D shows a C=C peak near $1650\\text{ cm}^{-1}$, but is missing the broad alcohol O–H trough around $3350\\text{ cm}^{-1}$."
+   },
+   "checked": "machine"
+  }
+ }
+}

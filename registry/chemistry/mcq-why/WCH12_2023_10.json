@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2023_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Bond enthalpy is the energy needed to break 1 mol of covalent bonds in the gaseous state into gaseous atoms (always endothermic).",
+      "right": "CF₄(g) has four C–F bonds. Breaking all four bonds to form gaseous C(g) and 4F(g) absorbs 4 × 485 = +1940 kJ mol⁻¹.",
+      "wrong": {
+        "A": "Forming four C–F bonds from gaseous atoms releases energy, so ΔH is −1940 kJ mol⁻¹ (exothermic), not +1940 kJ mol⁻¹.",
+        "B": "C(s) + 2F₂(g) → CF₄(g) is the standard enthalpy change of formation of CF₄, which starts from elements in their standard states and is exothermic.",
+        "D": "Breaking CF₄(g) into C(s) and 2F₂(g) includes forming C(s) and F–F bonds, so its enthalpy change is not simply four C–F bond enthalpies."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Using enthalpies of formation, ΔrH⦵ = ΣΔfH⦵(products) − ΣΔfH⦵(reactants).",
+      "right": "Products are BaO(s) and CO₂(g), giving −554 + (−394). Subtracting the reactant BaCO₃(s) gives (−554 − 394) − (−1216) = −554 − 394 + 1216.",
+      "wrong": {
+        "B": "This adds ΔfH⦵(BaCO₃) instead of subtracting it, leaving −1216 instead of +1216.",
+        "C": "This flips the signs on the products (+554 + 394) as if you subtracted products instead of reactants.",
+        "D": "This computes ΣΔfH⦵(reactants) − ΣΔfH⦵(products), reversing the sign of the entire reaction enthalpy."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Each extra –CH₂– group in an alkane adds roughly −650 kJ mol⁻¹ (about −630 to −660 kJ mol⁻¹) to the enthalpy change of combustion.",
+      "right": "From C₅H₁₂ (−3509 kJ mol⁻¹) to −6125 kJ mol⁻¹ is a difference of −2616 kJ mol⁻¹. Dividing 2616 by roughly 650 gives 4 extra CH₂ groups, so the alkane is C₉H₂₀.",
+      "wrong": {
+        "A": "Adding one CH₂ group to C₅H₁₂ (−3509) only brings ΔcH⦵ to around −4140 kJ mol⁻¹, far less exothermic than −6125 kJ mol⁻¹.",
+        "B": "Adding two CH₂ groups (C₇H₁₆) only gives roughly −4770 to −4820 kJ mol⁻¹, much smaller in magnitude than −6125 kJ mol⁻¹.",
+        "C": "Adding three CH₂ groups (C₈H₁₈) only reaches around −5400 to −5470 kJ mol⁻¹, still short of −6125 kJ mol⁻¹."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "All molecules have London forces; bent polar molecules without O–H, N–H or F–H bonds have permanent dipoles but no hydrogen bonding.",
+      "right": "H₂S is a bent molecule with slightly polar S–H bonds, so it has London forces and permanent dipole–dipole attractions, but sulfur cannot form hydrogen bonds.",
+      "wrong": {
+        "A": "BF₃ is trigonal planar and symmetrical, so it is non-polar (no permanent dipole) and still has London forces.",
+        "B": "Methane (CH₄) has non-polar C–H bonds and is symmetrical, so it cannot form hydrogen bonds.",
+        "C": "Ammonia (NH₃) is polar and has N–H bonds, so it has both permanent dipole–dipole attractions and hydrogen bonding."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Alcohols form strong hydrogen bonds, and straight unbranched chains pack closer than branched chains for stronger London forces.",
+      "right": "The three alcohols can hydrogen bond, whereas pentane cannot. Among the alcohols, butan-1-ol has an unbranched chain with the largest surface area, giving the strongest London forces and highest boiling point.",
+      "wrong": {
+        "B": "2-methylpropan-1-ol has hydrogen bonding, but its branched chain gives less surface contact and weaker London forces than butan-1-ol.",
+        "C": "2-methylpropan-2-ol is heavily branched and compact, giving the weakest London forces among the three alcohols.",
+        "D": "Pentane has no –OH group, so it cannot form hydrogen bonds and has only weak London forces."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Balance atoms first, then balance the total electrical charge on both sides using electrons (e⁻).",
+      "right": "On the left there are 4 O atoms and 4 H atoms, which make 4 OH⁻ ions on the right. To balance the 4− charge on 4OH⁻, n must be 4.",
+      "wrong": {
+        "A": "With n = 2, 2OH⁻ gives only 2 O and 2 H atoms on the right, leaving 2 O and 2 H atoms unbalanced.",
+        "B": "With n = 3, neither the O atoms (4 vs 3) nor the H atoms (4 vs 3) balance.",
+        "D": "With n = 5, there are 5 O and 5 H atoms on the right against 4 of each on the left."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "In disproportionation, one single element is both oxidised (oxidation number rises) and reduced (oxidation number falls) in the same reaction.",
+      "right": "In S₂O₃²⁻, the average oxidation number of sulfur is +2. On the right, sulfur becomes +4 in SO₂ (oxidised) and 0 in S (reduced), so sulfur disproportionates.",
+      "wrong": {
+        "A": "Here copper is oxidised (0 to +2) and nitrogen is reduced (+5 to +4). Two different elements change, not the same element.",
+        "B": "Here iodine is oxidised (0 to +5) and oxygen in ozone is reduced (0 to −2), which is not disproportionation.",
+        "C": "Mn in MnO₄⁻ (+7) and MnO₂ (+4) both change into MnO₄²⁻ (+6). That is the reverse of disproportionation (comproportionation)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Bromide ions reduce concentrated H₂SO₄ to SO₂ while being oxidised to Br₂, alongside HBr from the initial acid–base reaction.",
+      "right": "NaBr first reacts with H₂SO₄ to form NaHSO₄ and HBr. Br⁻ is strong enough to reduce H₂SO₄ to SO₂ (forming Br₂ as well), but not strong enough to reduce it further to S or H₂S.",
+      "wrong": {
+        "A": "Hydrogen bromide does form first, but it is a strong enough reducing agent to react further with concentrated H₂SO₄ to make Br₂ and SO₂.",
+        "B": "To oxidise HBr to Br₂, the concentrated sulfuric acid itself must be reduced, producing sulfur dioxide (SO₂) gas too.",
+        "D": "Solid sulfur (and H₂S) only form with a stronger reducing agent like iodide ions (NaI), not bromide ions."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Down Group 2, sulfate solubility decreases while hydroxide solubility, atomic radius, reactivity and nitrate thermal stability all increase.",
+      "right": "Going down Group 2 from MgSO₄ to BaSO₄, the sulfates become much less soluble (BaSO₄ is insoluble). So sulfate solubility decreases.",
+      "wrong": {
+        "A": "Atoms gain extra electron shells down Group 2, so atomic radius increases.",
+        "B": "Outer electrons are further from the nucleus and more shielded, making them easier to lose, so reactivity increases.",
+        "D": "Larger Group 2 cations polarise the nitrate ion less, so nitrates become harder to decompose and thermal stability increases."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Find the moles of salt formed from the 1 : 1 equation, then divide by the total combined volume of both solutions in dm³.",
+      "right": "Moles of HNO₃ = 0.0200 × 0.500 = 0.0100 mol, and moles of NaOH = 0.0100 × 1.00 = 0.0100 mol, giving 0.0100 mol NaNO₃. Total volume = 20.0 + 10.0 = 30.0 cm³ = 0.0300 dm³, so concentration = 0.0100 ÷ 0.0300 = 0.33 mol dm⁻³.",
+      "wrong": {
+        "B": "0.50 mol dm⁻³ divides 0.0100 mol by 0.0200 dm³ only, forgetting to add the 10.0 cm³ of NaOH solution to the total volume.",
+        "C": "0.67 mol dm⁻³ adds the moles of acid and alkali together (0.0200 ÷ 0.0300) instead of recognising a 1 : 1 reaction makes only 0.0100 mol of salt.",
+        "D": "1.0 mol dm⁻³ divides 0.0100 mol by 0.0100 dm³ only, ignoring the 20.0 cm³ of nitric acid added."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "D",
+      "idea": "Lowering temperature always slows down the rate, and shifts an exothermic equilibrium in the forward (exothermic) direction to release heat.",
+      "right": "Cooler particles have less energy and collide less often with E ≥ Ea, so the rate decreases. Since ΔrH is negative (−192 kJ mol⁻¹), cooling shifts equilibrium right to raise the yield of SO₃.",
+      "wrong": {
+        "A": "Lower temperature lowers particle energy so the rate decreases, not increases, and cooling an exothermic reaction raises the yield.",
+        "B": "Although cooling increases the yield of an exothermic reaction, particles move slower with lower energy so the rate decreases.",
+        "C": "The rate decreases as expected, but since the forward reaction is exothermic, cooling shifts equilibrium to the right and increases the yield."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "B",
+      "idea": "Higher gas pressure packs particles closer so rate increases, and shifts equilibrium toward the side with fewer moles of gas.",
+      "right": "More molecules per unit volume means more frequent collisions, so the rate increases. There are 3 mol of gas on the left (2SO₂ + O₂) and 2 mol on the right (2SO₃), so higher pressure shifts equilibrium right and increases yield.",
+      "wrong": {
+        "A": "Higher pressure pushes equilibrium toward the side with fewer gas moles (2 mol SO₃ vs 3 mol reactants), so yield increases, not decreases.",
+        "C": "Increasing pressure increases collision frequency so the rate increases, and fewer gas moles on the right means yield also increases.",
+        "D": "Higher pressure concentrates the gas molecules so they collide more often, which increases the rate as well as the yield."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Adding OH⁻ removes H⁺ ions by neutralisation, shifting the equilibrium to the side that replaces H⁺.",
+      "right": "Adding NaOH neutralises H⁺ ions (H⁺ + OH⁻ → H₂O), lowering [H⁺]. By Le Chatelier's principle, equilibrium shifts left to replace H⁺, making more yellow CrO₄²⁻ ions.",
+      "wrong": {
+        "A": "NaOH reacts with the H⁺ ions in the equilibrium, so the concentration of H⁺ drops and the position of equilibrium shifts.",
+        "B": "Both CrO₄²⁻ (yellow) and Cr₂O₇²⁻ (orange) are still coloured chromium(VI) ions, so the solution stays coloured.",
+        "D": "Removing H⁺ shifts equilibrium to the left (reactants), not the right, forming more yellow CrO₄²⁻ rather than orange Cr₂O₇²⁻."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "A",
+      "idea": "In a tertiary alcohol, the carbon attached to the –OH group is bonded directly to three other carbon atoms (zero hydrogens).",
+      "right": "In 1-methylcyclopentanol, C1 carries the –OH group, a methyl group, and two ring carbons (C2 and C5). With three carbon neighbours on C1, it is a tertiary alcohol.",
+      "wrong": {
+        "B": "In 2-methylcyclopentanol, the –OH is on C1, which is attached to two ring carbons (C2 and C5) and one H atom, making it secondary.",
+        "C": "In 2-methylbutan-1-ol, the –OH is on C1 (a –CH₂OH group), attached to only one carbon, making it a primary alcohol.",
+        "D": "In 3-methylpentan-2-ol, the –OH is on C2, which is bonded to two carbons (C1 and C3) and one H, making it secondary."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "C",
+      "idea": "Tertiary alcohols resist oxidation by dichromate(VI), but their –OH group still reacts with PCl₅ to give a chloroalkane.",
+      "right": "Phosphorus(V) chloride (PCl₅) reacts with any –OH group in alcohols—primary, secondary or tertiary—replacing –OH with –Cl and releasing steamy HCl fumes.",
+      "wrong": {
+        "A": "Tertiary alcohols have no hydrogen on the –OH carbon, so acidified potassium dichromate(VI) cannot oxidise them.",
+        "B": "Bromine water tests for C=C double bonds (alkenes), not –OH groups in saturated alcohols.",
+        "D": "Alcohols are far too weakly acidic to react with sodium carbonate solution (unlike carboxylic acids, which fizz)."
+      },
+      "checked": "machine"
+    },
+    "14(a)": {
+      "key": "D",
+      "idea": "Refluxing a secondary alcohol oxidises it to a ketone, whose C=O stretch appears at 1720–1700 cm⁻¹ in an IR spectrum.",
+      "right": "Propan-2-ol is a secondary alcohol, so refluxing with excess acidified dichromate(VI) oxidises it completely to propanone (a ketone). Ketones have a C=O peak at 1720–1700 cm⁻¹.",
+      "wrong": {
+        "A": "With excess oxidising agent under reflux, all the propan-2-ol is oxidised, so no O–H alcohol peak remains.",
+        "B": "1740–1720 cm⁻¹ is the C=O range for an aldehyde. Secondary alcohols oxidise to ketones, never aldehydes.",
+        "C": "1725–1700 cm⁻¹ is the C=O range for a carboxylic acid, and ketones cannot be oxidised further to carboxylic acids."
+      },
+      "checked": "machine"
+    },
+    "14(b)": {
+      "key": "B",
+      "idea": "Distilling off the product as a primary alcohol is oxidised isolates the aldehyde before it can oxidise further to a carboxylic acid.",
+      "right": "Propan-1-ol (a primary alcohol) oxidises first to propanal (an aldehyde), which boils at a lower temperature and distils out immediately. Aldehydes show a C=O stretch at 1740–1720 cm⁻¹.",
+      "wrong": {
+        "A": "The aldehyde product distils off at a lower temperature than unreacted propan-1-ol, so the distillate does not show an O–H alcohol stretch.",
+        "C": "1725–1700 cm⁻¹ is for a carboxylic acid, which only forms if you reflux instead of distilling off the aldehyde immediately.",
+        "D": "1720–1700 cm⁻¹ is for a ketone, which comes from a secondary alcohol; primary alcohols oxidise to aldehydes or carboxylic acids."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Halogenoalkane hydrolysis rate is controlled by C–X bond strength: a stronger C–X bond requires more energy to break and reacts slower.",
+      "right": "Chlorine is smaller than bromine, so the C–Cl bond has a higher bond enthalpy than C–Br. Breaking C–Cl takes more energy, so 1-chloropropane hydrolyses slower and forms AgCl later.",
+      "wrong": {
+        "A": "Both halogenoalkanes dissolve well in ethanol; hydrolysis rate depends on breaking the C–X bond, not solubility.",
+        "C": "The C–Cl bond is indeed more polar than C–Br, which would make it react faster if polarity controlled the rate. Bond strength dominates instead.",
+        "D": "AgCl is slightly more soluble than AgBr, but precipitation happens rapidly once halide ions form; the slow step is breaking the C–X bond."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Excess PCl₅ replaces every –OH group with –Cl. Find moles of the diol, then multiply by the Mr of the dichloroalkane product.",
+      "right": "Propane-1,2-diol (C₃H₈O₂, Mr = 76.0) gives 1.52 ÷ 76.0 = 0.0200 mol. Excess PCl₅ replaces both –OH groups with –Cl to form C₃H₆Cl₂ (Mr = 113.0). Mass = 0.0200 × 113.0 = 2.26 g.",
+      "wrong": {
+        "A": "1.13 g is half the actual mass (0.0100 × 113.0), from dividing the moles by 2 by mistake.",
+        "B": "1.89 g comes from replacing only one –OH group with –Cl (C₃H₇OCl, Mr = 94.5). Excess PCl₅ reacts with both –OH groups.",
+        "D": "4.52 g is double the actual mass (0.0400 × 113.0), from wrongly doubling the moles because two –OH groups react."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "B",
+      "idea": "Heating a halogenoalkane with excess ammonia substitutes the halogen atom with an –NH₂ group at that exact carbon position.",
+      "right": "In CH₃CH(NH₂)CH₃, the –NH₂ group is on carbon 2. Nucleophilic substitution of 2-chloropropane (CH₃CHClCH₃) with ammonia replaces –Cl with –NH₂ at carbon 2.",
+      "wrong": {
+        "A": "1-chloropropane has the chlorine on carbon 1, so reacting with ammonia forms propan-1-amine (CH₃CH₂CH₂NH₂), not the carbon-2 isomer.",
+        "C": "Propane is an unreactive alkane with no polar C–Cl bond, so it does not undergo nucleophilic substitution with ammonia.",
+        "D": "Propene is an alkene with a C=C double bond and does not react directly with ammonia in this way."
+      },
+      "checked": "machine"
+    }
+  }
+}

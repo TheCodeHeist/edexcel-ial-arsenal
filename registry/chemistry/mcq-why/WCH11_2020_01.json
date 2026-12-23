@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2020_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Atomic number gives the protons. Mass number minus protons gives the neutrons. A negative charge adds extra electrons.",
+      "right": "Chlorine has atomic number 17, so it has 17 protons. Neutrons = 37 − 17 = 20. A 1− charge means 1 extra electron, giving 17 + 1 = 18 electrons.",
+      "wrong": {
+        "A": "16 electrons comes from subtracting 1 instead of adding 1. That would be a positive ³⁷Cl⁺ ion, not a negative ³⁷Cl⁻ ion.",
+        "B": "17 electrons is for a neutral chlorine-37 atom. This ion has a 1− charge, so it has gained 1 extra electron.",
+        "D": "This swaps the proton and neutron counts (20 protons would be calcium, not chlorine) and uses 20 + 1 = 21 for electrons."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Relative atomic mass = sum of (isotope mass × percentage abundance) ÷ 100. Round to the requested decimal places.",
+      "right": "Multiply each mass by its percentage and divide by 100: (58 × 68.077 + 60 × 26.223 + 61 × 1.140 + 62 × 3.634 + 64 × 0.926) ÷ 100 = 58.75958. To three decimal places, this rounds to 58.760.",
+      "wrong": {
+        "B": "58.8 is rounded to three significant figures instead of three decimal places. Keep three digits after the decimal point to get 58.760.",
+        "C": "This uses 59 instead of 58 for the first isotope, and rounds to three significant figures instead of three decimal places.",
+        "D": "This uses 59 instead of 58 for the ⁵⁸X isotope, shifting the answer up by 0.681 to 59.440."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Shell 1 holds 1s (1 orbital). Shell 2 holds 2s and 2p (1 + 3 = 4 orbitals). Shell 3 holds 3s, 3p and 3d (1 + 3 + 5 = 9 orbitals).",
+      "right": "Add the orbitals in each shell: 1 in shell 1, 4 in shell 2 (one 2s and three 2p), and 9 in shell 3 (one 3s, three 3p and five 3d). Total = 1 + 4 + 9 = 14 orbitals.",
+      "wrong": {
+        "A": "3 is just the number of quantum shells, not the total number of orbitals inside them.",
+        "B": "6 counts the subshells (1s, 2s, 2p, 3s, 3p, 3d). Remember that p subshells contain 3 orbitals and d subshells contain 5 orbitals.",
+        "C": "9 is the number of orbitals in the third shell alone (1 + 3 + 5). You must also add the 1 orbital in shell 1 and 4 in shell 2."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "An element's block comes from its highest-energy occupied subshell. Put one electron in each p or d orbital before pairing.",
+      "right": "Carbon has configuration 1s² 2s² 2p². Its highest-energy electrons are in a p subshell, so it is in the p-block, and the two 2p electrons occupy separate orbitals unpaired.",
+      "wrong": {
+        "A": "Lithium (1s² 2s¹) has only 1 unpaired electron and sits in the s-block, not the p-block.",
+        "C": "Fluorine (1s² 2s² 2p⁵) is in the p-block, but four of its five 2p electrons are paired up, leaving only 1 unpaired electron.",
+        "D": "Titanium ([Ar] 3d² 4s²) does have two unpaired electrons in 3d orbitals, but that puts it in the d-block, not the p-block."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "A huge jump in ionisation energy shows an electron is removed from an inner shell. Count the electrons before the jump to find the group.",
+      "right": "The huge jump is between the 3rd (2745) and 4th (11 578) values. That means 3 outer electrons are removed before reaching a full inner shell, so the element is in Group 3: aluminium.",
+      "wrong": {
+        "A": "Sodium is in Group 1 with 1 outer electron, so its huge jump happens between the 1st and 2nd ionisation energies.",
+        "B": "Magnesium is in Group 2 with 2 outer electrons, so its huge jump happens between the 2nd and 3rd ionisation energies.",
+        "D": "Silicon is in Group 4 with 4 outer electrons, so its huge jump happens between the 4th and 5th ionisation energies."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Add the relative atomic masses of every atom in the formula, including all the water molecules.",
+      "right": "Ba(OH)₂ = 137.3 + 2 × (16.0 + 1.0) = 171.3. Each H₂O has mass 18.0, so 8H₂O = 8 × 18.0 = 144.0. Total = 171.3 + 144.0 = 315.3.",
+      "wrong": {
+        "A": "171.3 is the mass of anhydrous Ba(OH)₂ only. You forgot to add the 8H₂O molecules.",
+        "B": "203.3 adds 8H₂ (16.0) and only 1 oxygen (16.0) to 171.3. The 8 applies to the whole H₂O unit, so there are 8 oxygens too.",
+        "C": "299.3 uses 16 instead of 18 for the mass of H₂O (171.3 + 8 × 16 = 299.3). Remember to include the two H atoms in each water molecule."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Concentration (mol dm⁻³) = moles ÷ volume (in dm³), where moles = mass ÷ Mr and 1 dm³ = 1000 cm³.",
+      "right": "Moles of Na₂SO₄ = 11.0 ÷ 142.1 = 0.07741 mol. Volume = 70 ÷ 1000 = 0.070 dm³. Concentration = 0.07741 ÷ 0.070 = 1.1 mol dm⁻³.",
+      "wrong": {
+        "A": "0.0011 divides moles by 70 cm³ without converting to dm³ (0.07741 ÷ 70). Divide 70 by 1000 first to get 0.070 dm³.",
+        "B": "0.90 divides volume in dm³ by moles (0.070 ÷ 0.07741). Concentration is moles divided by volume, not the other way round.",
+        "D": "900 makes two mistakes: it skips converting 70 cm³ to dm³ and divides volume by moles (70 ÷ 0.07741)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Ionic bond strength increases with higher ion charges and smaller ionic radii. Stronger attraction needs more heat energy to melt.",
+      "right": "MgO and CaS both have 2+ and 2− ions, which attract much more strongly than 1+ and 1− ions. Mg²⁺ and O²⁻ are smaller than Ca²⁺ and S²⁻, so MgO has the strongest bonding and highest melting temperature.",
+      "wrong": {
+        "A": "NaF has only 1+ and 1− ions, so the electrostatic attraction is much weaker than between 2+ and 2− ions in MgO.",
+        "C": "KCl has only 1+ and 1− ions and both ions are larger, giving much weaker ionic attraction than MgO.",
+        "D": "CaS also has 2+ and 2− ions, but Ca²⁺ and S²⁻ are larger than Mg²⁺ and O²⁻. Larger ions are further apart, so the attraction is weaker."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Covalent character grows when a small, highly charged positive ion distorts a large negative ion.",
+      "right": "Mg²⁺ is smaller than Ba²⁺, so it has higher charge density and pulls electrons more strongly. I⁻ is larger than F⁻, so its outer electrons distort more easily. So MgI₂ has the greatest covalent character.",
+      "wrong": {
+        "A": "Mg²⁺ polarises strongly, which helps. But F⁻ is very small and holds its electrons tightly, so it distorts much less than I⁻.",
+        "C": "Ba²⁺ is larger than Mg²⁺ so it pulls weakly, and F⁻ is small so it resists distortion. Together, BaF₂ has the least covalent character here.",
+        "D": "I⁻ distorts easily, which helps. But Ba²⁺ is much larger than Mg²⁺ with the same 2+ charge, so its polarising power is weaker."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "D",
+      "idea": "Look at the state symbols in the equation. Forming an insoluble solid from two solutions produces a precipitate.",
+      "right": "The equation shows BaSO₄(s) forming from two aqueous solutions. Barium sulfate is insoluble and white, so you see a white precipitate.",
+      "wrong": {
+        "A": "Both BaCl₂(aq) and Na₂SO₄(aq) are colourless solutions, not blue copper-containing solutions.",
+        "B": "Effervescence means fizzing from a gas being given off. None of the products in the equation is a gas.",
+        "C": "The state symbol (s) on BaSO₄(s) shows an insoluble solid forms, so there is a clear visible change."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "C",
+      "idea": "An ionic equation removes spectator ions that stay dissolved and unchanged, leaving only the ions that form the solid precipitate.",
+      "right": "Both Na⁺(aq) and Cl⁻(aq) stay dissolved on both sides as spectator ions. Removing them leaves Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s).",
+      "wrong": {
+        "A": "Barium is in Group 2 so it forms Ba²⁺, and sulfate is SO₄²⁻. Using +1 and −1 charges is wrong.",
+        "B": "Na⁺(aq) and Cl⁻(aq) are spectator ions that stay dissolved as aqueous ions. This equation does not show the BaSO₄ precipitate forming.",
+        "D": "This includes the spectator ions Na⁺(aq) and Cl⁻(aq) instead of cancelling them, and shows NaCl(aq) combined rather than as separate aqueous ions."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "C",
+      "idea": "Find moles of BaCl₂ (mass ÷ Mr), use the 1 : 1 equation ratio to get moles of BaSO₄, then multiply by the Mr of BaSO₄.",
+      "right": "Moles of BaCl₂ = 0.500 ÷ 208.3 = 0.002400 mol. From the 1 : 1 ratio, this makes 0.002400 mol of BaSO₄. Mass = 0.002400 × 233.4 = 0.560 g.",
+      "wrong": {
+        "A": "0.446 g swaps the two molar masses: 0.500 × 208.3 ÷ 233.4. You must divide by the Mr of BaCl₂ first, then multiply by the Mr of BaSO₄.",
+        "B": "0.500 g assumes a 1 : 1 mass ratio. The 1 : 1 ratio in the equation is in moles, not grams, and BaSO₄ is heavier per mole than BaCl₂.",
+        "D": "0.821 g divides 0.500 g by the Mr of Na₂SO₄ (142.1) instead of BaCl₂ (208.3): (0.500 ÷ 142.1) × 233.4."
+      },
+      "checked": "machine"
+    },
+    "10(d)": {
+      "key": "C",
+      "idea": "Atom economy = (Mr of desired product ÷ sum of Mr of all products, using balancing numbers) × 100%.",
+      "right": "Desired product BaSO₄ = 233.4. Total mass of all products = 233.4 + (2 × 58.5) = 350.4. Atom economy = (233.4 ÷ 350.4) × 100% = 66.6%.",
+      "wrong": {
+        "A": "33.3% adds both the reactants and products together in the bottom line (233.4 ÷ 700.8). Only count the products (or only the reactants) once.",
+        "B": "62.2% uses 1 mol of Na₂SO₄ (142.1) instead of 2 mol of NaCl (117.0) with BaSO₄: 233.4 ÷ (233.4 + 142.1) × 100%.",
+        "D": "80.0% uses only 1 mol of NaCl (58.5) instead of 2 mol: 233.4 ÷ (233.4 + 58.5) × 100%. Always include the balancing number 2."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Carbon has 4 outer electrons. Forming 4 covalent bonds leaves none free, whereas forming 3 bonds leaves 1 delocalised electron per atom.",
+      "right": "In diamond, each carbon forms 4 single covalent bonds in a tetrahedral lattice. All 4 outer electrons are held in bonds, so there are no delocalised electrons.",
+      "wrong": {
+        "B": "In C₆₀ fullerene, each carbon bonds to 3 others, leaving 1 outer electron per atom delocalised over the molecule.",
+        "C": "In graphene, each carbon bonds to 3 others in a flat sheet, leaving 1 delocalised electron per atom.",
+        "D": "In graphite, each carbon forms 3 covalent bonds in layers, leaving 1 delocalised electron per atom to carry charge along the layers."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "A molecule is polar when it has polar bonds whose dipoles do not cancel out. Symmetrical shapes cancel equal bond dipoles.",
+      "right": "Oxygen has 2 bonding pairs and 2 lone pairs in OF₂, giving a bent shape. The two polar O—F bond dipoles do not point in opposite directions, so they do not cancel and OF₂ is polar.",
+      "wrong": {
+        "B": "BF₃ has polar bonds, but its trigonal planar shape is symmetrical so the three equal bond dipoles cancel out.",
+        "C": "CF₄ has polar bonds, but its tetrahedral shape is symmetrical so all four equal bond dipoles cancel out.",
+        "D": "PF₅ has polar bonds, but its trigonal bipyramidal shape is symmetrical so all five bond dipoles cancel out."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Count bonding pairs and lone pairs around the central atom to find the shape. Lone pairs repel more strongly than bonding pairs.",
+      "right": "CH₃⁺ has 3 bonding pairs and no lone pairs around carbon. Three pairs spread out evenly into a trigonal planar shape with a 120° bond angle.",
+      "wrong": {
+        "B": "NH₃ is pyramidal, but its 1 lone pair repels more strongly than bonding pairs, squeezing the bond angle down to 107°, not 109.5°.",
+        "C": "NH₄⁺ has 4 bonding pairs and no lone pairs, so it is tetrahedral with a 109.5° bond angle, not square planar (90°).",
+        "D": "H₂O has 2 bonding pairs and 2 lone pairs, so it is bent with a 104.5° bond angle, not linear (180°)."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "A balanced skeletal equation must have the same number of carbon atoms and hydrogen atoms on both sides.",
+      "right": "In D, the reactant is heptane (C₇H₁₆), which has 7 carbons and 16 hydrogens. The right side has methylbenzene (C₇H₈) plus 3H₂, giving 7 carbons but only 8 + 6 = 14 hydrogens. It would need 4H₂ to balance.",
+      "wrong": {
+        "A": "The reactant is heptane (C₇H₁₆) and the branched product is 2,3-dimethylpentane (C₇H₁₆). Both sides have 7 carbons and 16 hydrogens, so it is balanced.",
+        "B": "Heptane (C₇H₁₆) forms methylcyclohexane (C₇H₁₄) plus H₂. Both sides have 7 carbons and 16 hydrogens, so it is balanced.",
+        "C": "Methylcyclohexane (C₇H₁₄) forms methylbenzene (C₇H₈) plus 3H₂. Both sides have 7 carbons and 14 hydrogens, so it is balanced."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "Alkanes burn in oxygen to oxidise carbon and hydrogen. Complete combustion gives CO₂ and H₂O; incomplete combustion can give CO.",
+      "right": "Hydrogen in the alkane reacts with oxygen to form water (H₂O), not hydrogen gas (H₂). So H₂ is not a combustion product.",
+      "wrong": {
+        "B": "H₂O is always formed when the hydrogen atoms in an alkane burn in oxygen.",
+        "C": "CO is formed during incomplete combustion when there is not enough oxygen.",
+        "D": "CO₂ is formed during complete combustion when there is plenty of oxygen."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "B",
+      "idea": "Every single bond is 1 σ bond, and every double bond is 1 σ bond plus 1 π bond. Remember that skeletal formulas hide C—H bonds.",
+      "right": "The 11-carbon ring with 4 methyl groups has formula C₁₅H₂₄, so there are 15 C—C σ bonds and 24 C—H σ bonds, giving 39 σ bonds in total. There are 3 C=C double bonds, giving 3 π bonds.",
+      "wrong": {
+        "A": "15 only counts the 15 carbon–carbon σ bonds. Skeletal structures hide C—H bonds, so you missed all 24 C—H σ bonds.",
+        "C": "This misses the 24 hidden C—H σ bonds and counts 2 π bonds per C=C double bond instead of 1.",
+        "D": "39 σ bonds is right, but 6 π bonds counts both bonds in each C=C double bond as π bonds. Each double bond has 1 σ bond and 1 π bond."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "D",
+      "idea": "An alkene monomer only has E/Z (geometric) isomers if each carbon of its C=C bond is attached to two different groups.",
+      "right": "In D, the repeating two-carbon unit is —CH(CH₃)—CH(CH₃)—, so the monomer is but-2-ene (CH₃CH=CHCH₃). Each C=C carbon holds one H and one CH₃, so it has E/Z isomers.",
+      "wrong": {
+        "A": "The repeating two-carbon unit is —CH₂—CH(CH₃)—, from propene (CH₂=CHCH₃). One C=C carbon has two H atoms, so it has no E/Z isomers.",
+        "B": "This chain joins propene units (—CH₂—CH(CH₃)— and —CH(CH₃)—CH₂—) in different directions. The monomer is still propene, which has no E/Z isomers.",
+        "C": "The repeating unit is —CH₂—C(CH₃)₂—, from 2-methylpropene (CH₂=C(CH₃)₂). Neither C=C carbon has two different groups, so it has no E/Z isomers."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2023_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "A",
+      "idea": "The rate equation describes the actual reaction mechanism and reactants, so halving the numbers in the balanced equation does not change the rate equation.",
+      "right": "Rate equations come from the mechanism's slow step, not the balanced equation's coefficients. Both equations represent the same reaction, so both share the same rate equation in terms of the reactants: $\\text{rate} = k[\\ce{NO}]^2[\\ce{O2}]$.",
+      "wrong": {
+        "B": "For Equation 2, this copies the coefficients $1$ and $\\frac{1}{2}$ from the stoichiometric equation into the orders. Orders come from experiment, not equation numbers.",
+        "C": "$\\ce{NO2}$ is the product, not a reactant. Rate equations contain reactant concentrations (and catalysts), not products alone.",
+        "D": "$\\ce{NO2}$ is a product, and this also changes the order to match the coefficient in Equation 2. Rate depends on reactant concentrations, not products."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "B",
+      "idea": "Continuous monitoring needs a physical property that changes during the reaction without stopping it or removing samples.",
+      "right": "Brown $\\ce{NO2}$ gas forms from colourless $\\ce{NO}$ and $\\ce{O2}$, so colorimetry tracks the colour deepening. Also, $3$ moles of gas become $2$ moles of gas, so gas volume (at constant pressure) decreases continuously.",
+      "wrong": {
+        "A": "Titration requires taking and quenching separate samples at intervals, so it is a sampling method rather than continuous monitoring (and there is no acid or base here).",
+        "C": "In a sealed container, no gas escapes, so the total mass does not change during the reaction.",
+        "D": "Total mass stays constant in a closed gas system, and titration uses separated samples rather than continuous monitoring."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Half-life ($t_{1/2}$) is the time taken for a reactant's concentration to fall to half of its value.",
+      "right": "By definition, the half-life of any reaction is the time taken for the concentration of a reactant to halve.",
+      "wrong": {
+        "A": "Because a first-order reaction slows down as reactant is used up, it takes much longer to finish than twice the first half-life.",
+        "B": "The rate constant $k$ stays constant throughout the reaction at a fixed temperature; it never halves.",
+        "D": "A product starts at zero concentration and rises towards a limit, so its time to double varies and is not the half-life."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "When the first step is the slow (rate-determining) step, the rate equation uses the exact reactants in that first step.",
+      "right": "Step 1 ($\\text{E} + \\text{F} \\to \\text{J}$) is the slow step, so it controls the overall rate. It uses one molecule of E and one molecule of F, giving $\\text{rate} = k[\\text{E}][\\text{F}]$.",
+      "wrong": {
+        "B": "$\\text{rate} = k[\\text{E}][\\text{F}]^2$ takes the powers from the overall balanced equation ($\\text{E} + 2\\text{F}$) instead of the slow step. The second F only reacts in the fast step.",
+        "C": "$\\text{rate} = k[\\text{F}][\\text{J}]$ uses the fast Step 2 and includes the short-lived intermediate J, which must not appear in a rate equation.",
+        "D": "$\\text{rate} = k[\\text{E}][\\text{F}]^2[\\text{J}]$ wrongly combines the overall equation with the intermediate J instead of using only the reactants of slow Step 1."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Heating a substance increases particle motion (so entropy slopes up within each phase), and boiling causes a much bigger jump in disorder than melting.",
+      "right": "Graph 4 slopes upwards with temperature inside each state, and shows a much larger vertical jump when boiling (liquid to gas) than when melting (solid to liquid).",
+      "wrong": {
+        "A": "Graph 1 has flat lines inside each state (ignoring that entropy rises with temperature) and makes the melting jump bigger than the boiling jump.",
+        "B": "Graph 2 shows the boiling jump bigger than the melting jump, but draws flat lines within each state instead of sloping upwards as temperature rises.",
+        "C": "Graph 3 slopes up with temperature, but shows a larger entropy jump for melting (solid to liquid) than for boiling (liquid to gas)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Expanding an ideal gas into a larger volume increases disorder (entropy), while having no intermolecular forces means internal energy stays unchanged.",
+      "right": "Spreading the argon atoms across both flasks gives them more positions to occupy, so entropy increases. Because an ideal gas has no intermolecular forces, moving atoms further apart takes no energy, so energy is unchanged.",
+      "wrong": {
+        "A": "There are no intermolecular attractions to pull against or release energy in an ideal gas, so energy stays unchanged rather than decreasing.",
+        "B": "Entropy increases (not decreases) because the gas occupies a larger volume, and energy is unchanged for an ideal gas expanding into a vacuum.",
+        "D": "Occupying twice the volume increases the number of ways the atoms can be arranged, so entropy increases rather than decreases."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Kinetic stability means a high activation energy prevents reaction at room temperature; thermodynamic instability means products are lower in free energy so the reaction can go once started.",
+      "right": "Without platinum, the mixture does not react because its activation energy is too high, so it is kinetically stable. Once the catalyst lowers the barrier, it explodes violently, proving the reactants are thermodynamically unstable relative to water.",
+      "wrong": {
+        "A": "If it were thermodynamically stable, no catalyst could make it react and explode, because catalysts cannot make an unfeasible reaction happen.",
+        "C": "Without a catalyst it does not react (kinetically stable, not unstable), and exploding with a catalyst shows it is thermodynamically unstable, not stable.",
+        "D": "If it were kinetically unstable, it would react immediately on mixing without needing a platinum catalyst."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "C",
+      "idea": "Electron affinity is the enthalpy change when $1\\text{ mol}$ of gaseous atoms (or $1-$ ions) gains $1\\text{ mol}$ of electrons.",
+      "right": "Arrow $y$ converts gaseous oxygen atoms $\\ce{O(g)}$ plus $2\\ce{e-}$ into $\\ce{O^{2-}(g)}$, which adds both outer electrons and equals the first plus second electron affinities of oxygen.",
+      "wrong": {
+        "A": "The first electron affinity only adds one electron to form $\\ce{O-(g)}$, whereas $y$ goes all the way to $\\ce{O^{2-}(g)}$.",
+        "B": "The second electron affinity only goes from $\\ce{O-(g)}$ to $\\ce{O^{2-}(g)}$, whereas $y$ starts from neutral $\\ce{O(g)}$.",
+        "D": "Atomisation of oxygen ($\\frac{1}{2}\\ce{O2(g)} \\to \\ce{O(g)}$) is already shown by arrow $w$ on the left, not included in $y$."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "D",
+      "idea": "Follow the arrows head-to-tail from the elements to $\\ce{Na2O(s)}$; add any step whose arrow points along your route, and subtract any step pointing against it.",
+      "right": "Starting at $2\\ce{Na(s)} + \\frac{1}{2}\\ce{O2(g)}$ and following arrows $v$, $w$, $x$, $y$, and $z$ head-to-tail takes you straight to $\\ce{Na2O(s)}$ without going against any arrow. So $\\Delta_f H = v + w + x + y + z$.",
+      "wrong": {
+        "A": "Subtracting $y$ and $z$ reverses those two arrows, even though both $y$ and $z$ already point along the route towards $\\ce{Na2O(s)}$.",
+        "B": "Subtracting $z$ reverses the lattice energy arrow, which already points down to $\\ce{Na2O(s)}$ along the route.",
+        "C": "Subtracting $y$ reverses the electron-affinity arrow, which already points down along the route towards $2\\ce{Na+(g)} + \\ce{O^{2-}(g)}$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Small, high-charge cations polarise large anions, creating covalent character and making the experimental (Born–Haber) lattice energy more exothermic than the purely ionic model.",
+      "right": "A cation pulls and distorts the electron cloud of the anion (anion polarised by cation). This extra covalent sharing strengthens the bonding, so the Born–Haber lattice energy is more exothermic than the purely ionic theoretical value.",
+      "wrong": {
+        "A": "The Born–Haber lattice energy is indeed more exothermic, but small cations polarise large anions — anions do not polarise cations.",
+        "B": "The cation polarises the anion, and the extra covalent bonding makes the Born–Haber lattice energy more exothermic (more negative), not less exothermic.",
+        "C": "Both parts are backwards: the anion is polarised by the cation, and the resulting covalent character makes the Born–Haber lattice energy more exothermic, not less."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "D",
+      "idea": "Exclude solids from $K_c$ expressions; include only gases (or aqueous solutions), raised to their equation coefficients.",
+      "right": "$\\ce{Fe}$ and $\\ce{Fe3O4}$ are solids, so both are omitted from $K_c$. Only the gases $\\ce{H2}$ and $\\ce{H2O}$ appear, each raised to the power $4$: $K_c = \\frac{[\\ce{H2}]^4}{[\\ce{H2O}]^4}$.",
+      "wrong": {
+        "A": "This wrongly includes both solids $\\ce{Fe3O4}$ and $\\ce{Fe}$ in the $K_c$ expression. Solids have constant concentration and are omitted.",
+        "B": "This omits solid $\\ce{Fe}$, but wrongly keeps solid $\\ce{Fe3O4}$ in the numerator.",
+        "C": "This omits solid $\\ce{Fe3O4}$, but wrongly keeps solid $\\ce{Fe}$ in the denominator."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "D",
+      "idea": "Only temperature changes $K_c$. Particle size (surface area) affects how fast equilibrium is reached, not the value of $K_c$.",
+      "right": "Using iron powder increases surface area, speeding up both forward and reverse rates equally, so $K_c$ stays unchanged. Because the forward reaction is exothermic ($\\Delta H = -151.2\\text{ kJ mol}^{-1}$), raising the temperature shifts equilibrium left and decreases $K_c$.",
+      "wrong": {
+        "A": "Particle size never changes $K_c$, and heating an exothermic equilibrium lowers $K_c$ rather than increasing it.",
+        "B": "$K_c$ is unchanged by iron powder, but since the forward reaction is exothermic ($\\Delta H < 0$), raising temperature lowers $K_c$ instead of increasing it.",
+        "C": "Iron powder increases surface area and reaches equilibrium faster, but does not change the position of equilibrium or $K_c$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "A lower $\\text{p}K_a$ means a stronger acid. The stronger acid donates $\\ce{H+}$ to the weaker acid, which acts as a base.",
+      "right": "Methanoic acid ($\\text{p}K_a = 3.8$) is stronger than ethanoic acid ($\\text{p}K_a = 4.8$), so $\\ce{HCOOH}$ donates $\\ce{H+}$ to $\\ce{CH3COOH}$, forming $\\ce{HCOO-}$ and $\\ce{CH3COOH2+}$. Thus the conjugate pairs are $\\ce{HCOOH}/\\ce{HCOO-}$ and $\\ce{CH3COOH2+}/\\ce{CH3COOH}$.",
+      "wrong": {
+        "B": "This makes ethanoic acid ($\\text{p}K_a = 4.8$) protonate methanoic acid ($\\text{p}K_a = 3.8$). A weaker acid cannot force a proton onto a stronger acid.",
+        "C": "This pairs $\\ce{HCOOH}$ with $\\ce{CH3COOH}$ and $\\ce{CH3COOH2+}$ with $\\ce{HCOO-}$; conjugate pairs must differ only by one $\\ce{H+}$ of the same molecule.",
+        "D": "This both reverses who donates the proton (putting $\\ce{HCOOH2+}$) and pairs different molecules together instead of true conjugate pairs."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Diluting a weak acid decreases $[\\ce{H+}]$ (raising pH) and shifts the dissociation equilibrium towards more ions (increasing degree of dissociation).",
+      "right": "Adding water lowers the concentration of all dissolved species, so $\\ce{CH3COOH <=> CH3COO- + H+}$ shifts right to oppose the dilution and the degree of dissociation increases. Even so, the extra water lowers $[\\ce{H+}]$, so pH increases.",
+      "wrong": {
+        "B": "Although the degree of dissociation rises, the extra water still lowers the overall $[\\ce{H+}]$, so the solution becomes less acidic and pH increases, not decreases.",
+        "C": "Dilution shifts the dissociation equilibrium towards the side with more particles (ions), so the degree of dissociation increases rather than decreases.",
+        "D": "Both are backwards: dilution increases the fraction of acid molecules that dissociate and lowers $[\\ce{H+}]$, making the pH increase."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "C",
+      "idea": "Each $\\ce{Mg(OH)2}$ dissolves to give two $\\ce{OH-}$ ions, so $[\\ce{OH-}] = 2 \\times \\text{solubility}$. Then find $[\\ce{H+}] = K_w / [\\ce{OH-}]$.",
+      "right": "$[\\ce{OH-}] = 2 \\times (1.1 \\times 10^{-4}) = 2.2 \\times 10^{-4}\\text{ mol dm}^{-3}$. Using $K_w = 1.0 \\times 10^{-14}$, $[\\ce{H+}] = \\frac{1.0 \\times 10^{-14}}{2.2 \\times 10^{-4}} = 4.55 \\times 10^{-11}\\text{ mol dm}^{-3}$, giving $\\text{pH} = -\\log_{10}(4.55 \\times 10^{-11}) = 10.3$.",
+      "wrong": {
+        "A": "$9.7$ halves the solubility ($0.55 \\times 10^{-4}$) instead of doubling it for the two $\\ce{OH-}$ ions in $\\ce{Mg(OH)2}$.",
+        "B": "$10.0$ sets $[\\ce{OH-}] = 1.1 \\times 10^{-4}\\text{ mol dm}^{-3}$, forgetting that each $\\ce{Mg(OH)2}$ unit releases two $\\ce{OH-}$ ions.",
+        "D": "$12.0$ takes the square root of $1.1 \\times 10^{-4}$ ($\\approx 1.0 \\times 10^{-2}$) instead of doubling it."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "B",
+      "idea": "Compare $[\\ce{OH-}]$ from the solubility at each temperature, then compute $[\\ce{H+}] = K_w / [\\ce{OH-}]$ using the given $K_w$ at each temperature to compare pH.",
+      "right": "Solubility at $100\\text{ °C}$ ($4.0 \\times 10^{-3}\\text{ mol dm}^{-3}$) is over $36$ times higher than at $25\\text{ °C}$ ($1.1 \\times 10^{-4}\\text{ mol dm}^{-3}$), so $[\\ce{OH-}]$ is higher ($8.0 \\times 10^{-3}\\text{ mol dm}^{-3}$). Using the given $K_w = 5.5 \\times 10^{-14}\\text{ mol}^2\\text{ dm}^{-6}$, $[\\ce{H+}] = \\frac{5.5 \\times 10^{-14}}{8.0 \\times 10^{-3}} = 6.9 \\times 10^{-12}\\text{ mol dm}^{-3}$, giving $\\text{pH} = 11.2$ (higher than $10.3$).",
+      "wrong": {
+        "A": "Although the given $K_w$ increases by $5.5\\times$ at $100\\text{ °C}$, $[\\ce{OH-}]$ increases much more (over $36\\times$), so $[\\ce{H+}] = K_w / [\\ce{OH-}]$ falls and pH is higher ($11.2$), not lower.",
+        "C": "Solubility is higher at $100\\text{ °C}$ ($4.0 \\times 10^{-3} > 1.1 \\times 10^{-4}$), so $[\\ce{OH-}]$ is higher, not lower.",
+        "D": "Both are backwards: higher solubility at $100\\text{ °C}$ gives a higher $[\\ce{OH-}]$, and calculating $\\text{pH}$ with the given $K_w = 5.5 \\times 10^{-14}\\text{ mol}^2\\text{ dm}^{-6}$ gives $\\text{pH} = 11.2 > 10.3$."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Aldehydes have a polar $\\text{C=O}$ bond (permanent dipole–permanent dipole forces), but no $\\text{O}-\\text{H}$ bond so pure aldehydes cannot hydrogen-bond with themselves.",
+      "right": "Propanal and butane have the same molar mass and similar numbers of electrons, so their London forces are similar. Propanal has a polar $\\text{C=O}$ group, adding permanent dipole–permanent dipole forces that require more energy to overcome.",
+      "wrong": {
+        "A": "Because propanal and butane have the same molar mass ($58$) and similar electron counts, their London forces are similar in strength.",
+        "C": "Pure propanal has no hydrogen bonded to N, O, or F, so propanal molecules cannot form hydrogen bonds with each other.",
+        "D": "Propanal does form permanent dipole–permanent dipole forces, but pure propanal cannot form hydrogen bonds because it lacks an $\\text{O}-\\text{H}$ group."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "Split the ester at the $\\text{C(=O)}-\\text{O}$ bond: the $\\text{R}-\\text{C(=O)}-$ part comes from the acyl chloride and the $-\\text{O}-\\text{R}'$ part comes from the alcohol.",
+      "right": "The acyl chain $\\ce{CH3CH2CH2CO}-$ has $4$ carbons, so it comes from butanoyl chloride. On the oxygen side, $-\\ce{OCH(CH3)CH(CH3)2}$ is a $4$-carbon chain with $-\\text{O}-$ on C2 and a methyl branch on C3, coming from 3-methylbutan-2-ol.",
+      "wrong": {
+        "A": "2-methylbutan-2-ol would put $-\\text{O}-$ and the methyl branch on the same carbon (giving $-\\ce{OC(CH3)2CH2CH3}$), whereas here they are on adjacent carbons.",
+        "C": "This gets both halves wrong: propanoyl chloride has only $3$ carbons (not $4$), and 2-methylbutan-2-ol has the methyl branch on C2 instead of C3.",
+        "D": "3-methylbutan-2-ol is right, but propanoyl chloride only gives a $3$-carbon acyl chain instead of the $4$-carbon chain shown."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "The iodoform test ($\\ce{I2}$ in aqueous alkali) gives a pale yellow precipitate of $\\ce{CHI3}$ with any $\\ce{CH3CO}-$ (or $\\ce{CH3CH(OH)}-$) group.",
+      "right": "Both ethanal ($\\ce{CH3CHO}$) and propanone ($\\ce{CH3COCH3}$) contain the $\\ce{CH3C(=O)}-$ group, so both give a pale yellow precipitate of triiodomethane ($\\ce{CHI3}$).",
+      "wrong": {
+        "B": "Propanone ($\\ce{CH3COCH3}$) also contains a $\\ce{CH3CO}-$ group, so it gives a positive iodoform test too.",
+        "C": "Ethanal ($\\ce{CH3CHO}$) also contains a $\\ce{CH3CO}-$ group (the only aldehyde that does), so it gives a positive iodoform test too.",
+        "D": "Both ethanal and propanone contain the $\\ce{CH3CO}-$ group needed to form the yellow $\\ce{CHI3}$ precipitate."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "$R_f = \\text{distance moved by spot from baseline} \\div \\text{distance moved by solvent front from baseline}$.",
+      "right": "Measuring both distances from the baseline (to the centre of spot X and to the solvent front) gives $R_f = 0.70$.",
+      "wrong": {
+        "A": "$0.28$ measures down from the solvent front to spot X instead of up from the baseline (giving roughly $1 - R_f$).",
+        "B": "$0.62$ measures the solvent front distance from the bottom edge of the plate instead of from the baseline.",
+        "D": "$0.86$ measures spot X's distance from the bottom edge of the plate instead of from the baseline."
+      },
+      "checked": "machine"
+    }
+  }
+}

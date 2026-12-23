@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2021_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "D",
+      "idea": "When neither half-cell has a solid metal reactant or product, both electrodes must be inert platinum.",
+      "right": "Electrode 1 is part of the standard hydrogen electrode (H₂ gas and H⁺ ions), and Electrode 2 is in a Cr₂O₇²⁻/Cr³⁺ solution with no solid metal. So both electrodes must be platinum.",
+      "wrong": {
+        "A": "Solid chromium compounds are not used as electrodes here; both half-cells require inert platinum electrodes.",
+        "B": "H₂ is a gas rather than an electrode, and Cr metal is not part of the Cr₂O₇²⁻/Cr³⁺ half-cell; both electrodes must be platinum.",
+        "C": "Electrode 1 is platinum, but Cr metal is not in the Cr₂O₇²⁻/Cr³⁺ half-cell, so Electrode 2 must also be platinum."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "C",
+      "idea": "The standard hydrogen electrode requires a strong monoprotic acid at 1.00 mol dm⁻³ so that [H⁺(aq)] = 1.00 mol dm⁻³.",
+      "right": "HCl is a strong monoprotic acid that completely ionises in water, so 1.00 mol dm⁻³ HCl(aq) gives [H⁺(aq)] = 1.00 mol dm⁻³.",
+      "wrong": {
+        "A": "H₃PO₄ is a weak acid and does not completely ionise, so [H⁺] is less than 1.00 mol dm⁻³.",
+        "B": "In 0.50 mol dm⁻³ H₂SO₄, the second dissociation of HSO₄⁻ is incomplete, so [H⁺] is less than 1.00 mol dm⁻³.",
+        "D": "Ethanoic acid (CH₃COOH) is a weak acid and is only partially ionised, so [H⁺] is much less than 1.00 mol dm⁻³."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "B",
+      "idea": "Standard conditions require equal 1.00 mol dm⁻³ concentrations of Cr₂O₇²⁻ and Cr³⁺ ions, so moles of Cr³⁺ must equal moles of Cr₂O₇²⁻.",
+      "right": "Moles of K₂Cr₂O₇ = 14.71 ÷ 294.2 = 0.0500 mol, giving 0.0500 mol of Cr₂O₇²⁻. We need 0.0500 mol of Cr³⁺, and each mole of Cr₂(SO₄)₃·18H₂O gives 2 mol of Cr³⁺, so we need 0.0250 mol = 0.0250 × 716.3 = 17.91 g.",
+      "wrong": {
+        "A": "8.95 g is 0.0125 mol of Cr₂(SO₄)₃·18H₂O, giving only 0.0250 mol of Cr³⁺ instead of 0.0500 mol.",
+        "C": "19.62 g does not supply 0.0500 mol of Cr³⁺ ions to match the moles of Cr₂O₇²⁻.",
+        "D": "35.82 g is 0.0500 mol of Cr₂(SO₄)₃·18H₂O, which supplies 0.100 mol of Cr³⁺ ions — double the required amount."
+      },
+      "checked": "machine"
+    },
+    "1(d)": {
+      "key": "A",
+      "idea": "Acidify dichromate(VI) solutions with sulfuric acid, because halide ions are oxidised by Cr₂O₇²⁻ and chromic acid alters the Cr(VI) concentration.",
+      "right": "H₂SO₄ supplies H⁺ ions without reacting with Cr₂O₇²⁻ or introducing extra chromium species.",
+      "wrong": {
+        "B": "Chloride ions from HCl can be oxidised to chlorine by dichromate(VI) ions.",
+        "C": "Bromide ions from HBr are oxidised to bromine by dichromate(VI) ions.",
+        "D": "Adding H₂CrO₄ introduces extra chromium(VI) species into Solution 2, altering the concentration."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Write oxidation on the left and reduction on the right, using Pt electrodes when all species in a half-cell are aqueous.",
+      "right": "Fe²⁺ is oxidised to Fe³⁺ on the left and MnO₄⁻ + 8H⁺ is reduced to Mn²⁺ + 4H₂O on the right. Because no solid metals take part, both electrodes are Pt: C.",
+      "wrong": {
+        "A": "This uses Fe and Mn electrodes instead of Pt electrodes, even though neither solid metal is in the redox reaction.",
+        "B": "This uses Fe and Mn electrodes instead of Pt, and reverses the right-hand half-cell so it shows oxidation rather than reduction.",
+        "D": "This uses Pt electrodes, but places Mn²⁺ + 4H₂O before MnO₄⁻ + 8H⁺ on the right, showing oxidation instead of reduction."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "A disproportionation 2Xⁿ⁺ → X⁽ⁿ⁻¹⁾⁺ + X⁽ⁿ⁺¹⁾⁺ is feasible when $E^\\ominus_{\\text{reduction}} - E^\\ominus_{\\text{oxidation}} > 0$.",
+      "right": "For 2Ag²⁺ → Ag⁺ + Ag³⁺, Ag²⁺/Ag⁺ is reduced ($+1.98\\text{ V}$) and Ag³⁺/Ag²⁺ is oxidised ($+1.80\\text{ V}$). This gives $E^\\ominus_{\\text{cell}} = +1.98 - (+1.80) = +0.18\\text{ V} > 0$, so it is feasible.",
+      "wrong": {
+        "A": "2Bk³⁺ → Bk²⁺ + Bk⁴⁺ gives $E^\\ominus_{\\text{cell}} = -2.80 - (+1.67) = -4.47\\text{ V}$, which is negative and not feasible.",
+        "B": "2Cu²⁺ → Cu⁺ + Cu³⁺ gives $E^\\ominus_{\\text{cell}} = +0.15 - (+2.40) = -2.25\\text{ V}$, which is negative and not feasible.",
+        "C": "2Au⁺ → Au + Au²⁺ gives $E^\\ominus_{\\text{cell}} = +1.69 - (+1.80) = -0.11\\text{ V}$, which is negative and not feasible."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "In any electrochemical cell, oxidation happens at the anode (more negative) and reduction happens at the cathode (more positive).",
+      "right": "In a hydrogen–oxygen fuel cell, oxygen is reduced at the cathode and hydrogen is oxidised at the anode, so the cathode has a more positive potential than the anode.",
+      "wrong": {
+        "B": "Oxidation always occurs at the anode, so hydrogen is oxidised at the anode rather than the cathode.",
+        "C": "Oxygen is reduced at the positive electrode (cathode), not at the negative electrode.",
+        "D": "The overall reaction (2H₂ + O₂ → 2H₂O) is the same in acidic and alkaline fuel cells, so the cell potential is the same."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Carbon monoxide is toxic because it forms a much stronger coordinate bond to Fe²⁺ in haemoglobin than oxygen does.",
+      "right": "CO donates a lone pair to Fe²⁺ in haemoglobin to form a stronger dative covalent bond than O₂ does, stopping oxygen from binding.",
+      "wrong": {
+        "A": "CO binding is not strictly irreversible; it can be displaced by high concentrations of oxygen.",
+        "C": "Binding gaseous CO to haemoglobin reduces freedom of movement, so it does not cause a large increase in system entropy.",
+        "D": "Having a triple bond in CO versus a double bond in O₂ does not by itself explain why CO forms a stronger dative covalent bond to iron(II)."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Aqueous [Co(H₂O)₆]²⁺ is pink, forms a blue precipitate of Co(H₂O)₄(OH)₂ with a little ammonia, and dissolves in excess ammonia to give a yellow-brown solution.",
+      "right": "CoCl₂(aq) starts as a pink solution, forms a blue precipitate on adding aqueous ammonia, and dissolves in excess ammonia to form a yellow-brown [Co(NH₃)₆]²⁺ solution.",
+      "wrong": {
+        "A": "Aqueous CoCl₂ is pink rather than blue, and excess ammonia gives a yellow-brown solution rather than dark blue.",
+        "B": "This leaves out the final step where the blue precipitate dissolves in excess aqueous ammonia to give a yellow-brown solution.",
+        "C": "Aqueous CoCl₂ is pink (not blue), the precipitate is blue (not pink), and excess ammonia forms a yellow-brown solution."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Replacing monodentate water ligands with a multidentate ligand increases the total number of particles in solution, making $\\Delta S_{\\text{system}}$ more positive.",
+      "right": "EDTA⁴⁻ is hexadentate, so one EDTA⁴⁻ ion replaces all six water molecules in [Ni(H₂O)₆]²⁺: 2 particles become 7 particles (+5 increase), giving the largest positive $\\Delta S_{\\text{system}}$.",
+      "wrong": {
+        "A": "Cl⁻ is monodentate, so forming [NiCl₄]²⁻ changes 5 particles into 7 (+2 increase), which is smaller than with EDTA⁴⁻.",
+        "C": "C₂O₄²⁻ is bidentate, so forming [Ni(C₂O₄)₂]²⁻ changes 3 particles into 7 (+4 increase), which is still smaller than +5 with hexadentate EDTA⁴⁻.",
+        "D": "1,2-diaminoethane is bidentate, so forming [Ni(H₂NCH₂CH₂NH₂)₃]²⁺ changes 4 particles into 7 (+3 increase), which is smaller than +5."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Catalytic converters remove toxic CO and NOₓ by heterogeneous catalysis, forming N₂ and CO₂ (which is still a greenhouse gas).",
+      "right": "One product is carbon dioxide (CO₂), a greenhouse gas that contributes to global warming, so it is false to say the products cause no harm to the environment.",
+      "wrong": {
+        "A": "The solid metal catalyst and gaseous exhaust reactants are in different phases, so this statement is true.",
+        "B": "CO molecules adsorb onto active sites on the catalyst surface before reacting, so this statement is true.",
+        "C": "Nitrogen gas formed on the catalyst surface desorbs into the exhaust stream, so this statement is true."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "In autocatalysis, a product formed during the reaction acts as the catalyst for that same reaction.",
+      "right": "Mn²⁺ ions are produced in this reaction and then react with MnO₄⁻ to provide a faster pathway, making Mn²⁺ the autocatalyst.",
+      "wrong": {
+        "A": "MnO₄⁻ is a reactant that is consumed during the reaction, not a catalyst.",
+        "B": "H⁺ is a reactant that is used up to form H₂O, not a catalyst.",
+        "D": "CO₂ is a product gas that leaves the solution and does not catalyse the reaction."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Both Fe²⁺(aq) and Fe³⁺(aq) catalyse the oxidation of I⁻ by S₂O₈²⁻ because they cycle between +2 and +3.",
+      "right": "Fe²⁺ reduces S₂O₈²⁻ to SO₄²⁻ while forming Fe³⁺, and Fe³⁺ oxidises I⁻ to I₂ while regenerating Fe²⁺. So adding either Fe²⁺(aq) or Fe³⁺(aq) catalyses the reaction.",
+      "wrong": {
+        "B": "Fe³⁺(aq) also catalyses the reaction by oxidising I⁻ to I₂ to form Fe²⁺, which then reduces S₂O₈²⁻.",
+        "C": "Fe²⁺(aq) also catalyses the reaction by reducing S₂O₈²⁻ to SO₄²⁻ to form Fe³⁺, which then oxidises I⁻.",
+        "D": "Both Fe²⁺(aq) and Fe³⁺(aq) provide a two-step pathway with lower activation energy, so both catalyse the reaction."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "In Friedel–Crafts alkylation with CHCl₃ and AlCl₃, each C–Cl bond can be replaced by a phenyl ring, up to a maximum of three rings.",
+      "right": "CHCl₃ has only three chlorine atoms and one hydrogen atom. Replacing one, two or three chlorines gives A, B or C, but four benzene rings (D) cannot attach to the carbon.",
+      "wrong": {
+        "A": "Structure A forms when one chlorine atom in CHCl₃ is substituted by a benzene ring.",
+        "B": "Structure B forms when two chlorine atoms in CHCl₃ are substituted by benzene rings.",
+        "C": "Structure C forms when all three chlorine atoms in CHCl₃ are substituted by benzene rings."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Phenol reacts with excess bromine water at room temperature to give 2,4,6-tribromophenol.",
+      "right": "The –OH group strongly activates the ring, so excess Br₂(aq) substitutes at positions 2, 4 and 6 to give C₆H₂Br₃OH (C₆H₃Br₃O). Its molar mass is 6(12.0) + 3(1.0) + 3(79.9) + 16.0 = 330.7 g mol⁻¹.",
+      "wrong": {
+        "A": "156.9 g mol⁻¹ is the molar mass of bromobenzene (C₆H₅Br), missing the –OH group and two bromine atoms.",
+        "B": "172.9 g mol⁻¹ is the molar mass of monosubstituted bromophenol (C₆H₄BrOH), rather than the trisubstituted product.",
+        "D": "488.5 g mol⁻¹ is the molar mass of pentabromophenol (C₆Br₅OH), whereas only the 2, 4 and 6 positions react."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Alkylamines are stronger bases than ammonia due to the electron-donating alkyl group; phenylamine is weaker because its nitrogen lone pair delocalises into the ring.",
+      "right": "In CH₃CH₂CH₂NH₂, the propyl group pushes electrons towards nitrogen, making the lone pair more available than in NH₃. In C₆H₅NH₂, the lone pair delocalises into the benzene ring, making it the weakest base: C.",
+      "wrong": {
+        "A": "C₆H₅NH₂ is the weakest base because its lone pair delocalises into the benzene ring, so it cannot come first.",
+        "B": "CH₃CH₂CH₂NH₂ is a stronger base than NH₃ because of its electron-donating propyl group.",
+        "D": "This places the compounds in order of increasing basicity rather than decreasing basicity."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "Reducing a nitrile R–C≡N always places the –NH₂ group on a –CH₂– carbon (R–CH₂NH₂).",
+      "right": "In amine B, the –NH₂ group is attached to a CH carbon rather than a CH₂ group, so it cannot be made by reducing a nitrile.",
+      "wrong": {
+        "A": "This primary amine has a –CH₂NH₂ group, so it can be made by reducing butanenitrile.",
+        "C": "This primary amine has a –CH₂NH₂ group, so it can be made by reducing 2-methylpropanenitrile.",
+        "D": "This primary amine has a –CH₂NH₂ group, so it can be made by reducing 2,2-dimethylpropanenitrile."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Split the polypeptide chain at each –C(=O)–NH– peptide bond and count the distinct side chains.",
+      "right": "The repeat unit contains six amino acid residues with side chains –CH₃, –H, –CH₂C₆H₄OH, –CH₂SH, –H and –CH₃. Because –CH₃ and –H repeat, there are four different amino acids.",
+      "wrong": {
+        "A": "Three undercounts the four distinct amino acid side chains present in the repeat unit.",
+        "C": "Five overcounts because two amino acids (with –CH₃ and –H side chains) appear twice, leaving four different amino acids.",
+        "D": "Six is the total number of amino acid residues in the repeat unit, ignoring that two of them are repeated."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "D",
+      "idea": "Grignard reagents R–MgBr react with CO₂ followed by dilute acid to form carboxylic acids R–COOH.",
+      "right": "The δ− carbon of a Grignard reagent attacks the δ+ carbon of CO₂; adding aqueous acid then produces a carboxylic acid, R–COOH.",
+      "wrong": {
+        "A": "Grignard reagents react with water to form alkanes (R–H), not primary alcohols.",
+        "B": "Not all aldehydes give secondary alcohols: methanal (HCHO) reacts with Grignard reagents to give primary alcohols.",
+        "C": "Ketones react with Grignard reagents to give tertiary alcohols only, never secondary alcohols."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "C",
+      "idea": "Impurities disrupt the crystal lattice, lowering the melting temperature below the pure data book value.",
+      "right": "Impurities weaken the regular crystal packing, so less thermal energy is needed to melt the solid and the measured melting temperature is lower than the pure value.",
+      "wrong": {
+        "A": "Impurities disrupt the crystal lattice, so the melting temperature does not stay at the pure data book value.",
+        "B": "Impurities lower the melting temperature rather than raising it above the pure value.",
+        "D": "Impurities always depress the melting temperature below the pure value, never raise it."
+      },
+      "checked": "machine"
+    }
+  }
+}

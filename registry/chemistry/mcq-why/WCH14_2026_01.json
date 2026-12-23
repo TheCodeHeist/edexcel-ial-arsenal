@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2026_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "The half-life is the time taken for the reactant concentration to fall to half of its value.",
+      "right": "The initial concentration at $t = 0$ is $0.005\\text{ mol dm}^{-3}$. Half of this is $0.0025\\text{ mol dm}^{-3}$, which is reached at $70\\text{ s}$ on the time axis. Halving again to $0.00125\\text{ mol dm}^{-3}$ takes another $70\\text{ s}$ (to $140\\text{ s}$), confirming $t_{1/2} = 70\\text{ s}$.",
+      "wrong": {
+        "A": "$0.0007\\text{ mol dm}^{-3}$ is the concentration left at $200\\text{ s}$ (half the maximum time on the graph), not a time in seconds.",
+        "B": "$0.0025\\text{ mol dm}^{-3}$ is half of the starting concentration. Read across to the curve and down to the time axis to get $70\\text{ s}$.",
+        "D": "200 s is half of the 400 s maximum time shown on the axis, not the time taken for the concentration to halve."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "B",
+      "idea": "A constant half-life means the reaction is first order. For a first-order reaction, $\\text{rate} = k[\\text{reactant}]$, a straight line through the origin.",
+      "right": "From the graph, halving from $0.005$ to $0.0025$ takes $70\\text{ s}$, and halving from $0.0025$ to $0.00125$ also takes $70\\text{ s}$. A constant half-life means first order, so rate is directly proportional to $[\\text{Reactant}]$ (graph B).",
+      "wrong": {
+        "A": "A horizontal line shows rate is independent of concentration, which is a zero-order reaction (whose concentration–time graph would be a straight line, not a curve).",
+        "C": "An upward curve shows rate rising with $[\\text{Reactant}]^2$, which is second order (whose half-life increases over time rather than staying constant).",
+        "D": "A downward curve shows rate falling as concentration rises, which does not match any standard positive order."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "To follow reaction rate, pick a measurable property that actually changes between reactants and products.",
+      "right": "In $\\text{H}_2\\text{(g)} + \\text{I}_2\\text{(g)} \\rightarrow 2\\text{HI(g)}$, purple iodine vapour ($\\text{I}_2$) is used up to form colourless $\\text{HI}$ gas. Measuring the drop in purple colour intensity tracks the reaction rate.",
+      "wrong": {
+        "B": "All substances are gases, not aqueous solutions, so pH cannot be measured.",
+        "C": "There are 2 moles of gas on the left and 2 moles of gas on the right. Total gas moles stay constant, so pressure in a fixed volume does not change.",
+        "D": "Because gas moles stay equal (2 moles on each side), volume at a fixed pressure does not change."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Classify a halogenoalkane by counting carbons attached to the C—Br carbon. A rate equation $\\text{rate} = k[\\text{RBr}]$ shows a one-species rate-determining step ($\\text{S}_\\text{N}1$).",
+      "right": "In $(\\text{CH}_3)_2\\text{CHBr}$, the C—Br carbon is bonded to two methyl carbons and one hydrogen, so it is secondary. Because only $[(\\text{CH}_3)_2\\text{CHBr}]$ appears in the rate equation (first order overall), the mechanism is $\\text{S}_\\text{N}1$.",
+      "wrong": {
+        "A": "$(\\text{CH}_3)_2\\text{CHBr}$ has two carbon groups on the C—Br carbon, making it secondary rather than primary.",
+        "B": "It is secondary, not primary. Also, only the halogenoalkane is in the rate equation (no $[\\text{OH}^-]$), so the mechanism is $\\text{S}_\\text{N}1$, not $\\text{S}_\\text{N}2$.",
+        "D": "Although the halogenoalkane is secondary, an $\\text{S}_\\text{N}2$ mechanism would be second order overall ($\\text{rate} = k[\\text{RBr}][\\text{OH}^-]$), whereas here the rate depends only on $[\\text{RBr}]$."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "B",
+      "idea": "A homogeneous catalyst is in the same physical state as the reactants, speeds up the reaction by taking part in a step, and is regenerated unchanged.",
+      "right": "$\\text{I}^-\\text{(aq)}$ reacts with $\\text{H}_2\\text{O}_2\\text{(aq)}$ in Step 1 and is regenerated in Step 2, so it is a catalyst. Because $\\text{I}^-\\text{(aq)}$ and $\\text{H}_2\\text{O}_2\\text{(aq)}$ are both aqueous (same phase), it is a homogeneous catalyst.",
+      "wrong": {
+        "A": "A heterogeneous catalyst is in a different phase (such as a solid in a solution), whereas $\\text{I}^-\\text{(aq)}$ is dissolved in the same aqueous phase as $\\text{H}_2\\text{O}_2\\text{(aq)}$.",
+        "C": "$\\text{I}^-$ is used in Step 1 and regenerated unchanged at the end of Step 2, so it acts as a catalyst rather than an oxidising agent.",
+        "D": "$\\text{I}^-$ is present at the start and regenerated at the end, so it is a catalyst rather than a newly formed product."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "C",
+      "idea": "Add the elementary steps together and cancel any species that appear on both sides (catalysts and intermediates).",
+      "right": "Adding Step 1 and Step 2 gives $2\\text{H}_2\\text{O}_2\\text{(aq)} + \\text{I}^-\\text{(aq)} + \\text{OI}^-\\text{(aq)} \\rightarrow 2\\text{H}_2\\text{O(l)} + \\text{O}_2\\text{(g)} + \\text{OI}^-\\text{(aq)} + \\text{I}^-\\text{(aq)}$. Cancelling $\\text{I}^-$ and $\\text{OI}^-$ from both sides leaves $2\\text{H}_2\\text{O}_2\\text{(aq)} \\rightarrow 2\\text{H}_2\\text{O(l)} + \\text{O}_2\\text{(g)}$.",
+      "wrong": {
+        "A": "This leaves the catalyst $\\text{I}^-$ and intermediate $\\text{OI}^-$ uncancelled on both sides of the equation.",
+        "B": "This leaves the intermediate $\\text{OI}^-\\text{(aq)}$ uncancelled on both sides, even though it cancels out when the two steps are added.",
+        "D": "This fails to cancel the catalyst $\\text{I}^-$ and wrongly includes the intermediate $\\text{OI}^-$ as a product in the overall equation."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Total entropy change relates directly to the equilibrium constant by $\\Delta S_{\\text{total}} = R \\ln K$.",
+      "right": "A positive total entropy change corresponds to a product-favoured equilibrium with $K > 1$ (where $\\ln K > 0$). Thus the relation has a positive sign and uses total entropy: $\\Delta S_{\\text{total}} = R \\ln K$.",
+      "wrong": {
+        "A": "The minus sign would make $\\Delta S_{\\text{total}}$ negative whenever $K > 1$, contradicting that spontaneous forward reactions have $\\Delta S_{\\text{total}} > 0$.",
+        "C": "It is $\\Delta S_{\\text{total}}$ (not $\\Delta S_{\\text{sys}}$ alone) that equals $R \\ln K$, and the sign should be positive rather than negative.",
+        "D": "The equilibrium constant depends on total entropy change ($\\Delta S_{\\text{total}} = \\Delta S_{\\text{sys}} + \\Delta S_{\\text{surr}}$), not $\\Delta S_{\\text{sys}}$ alone."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "First electron affinity is the enthalpy change when 1 mole of gaseous atoms each gains 1 mole of electrons to form gaseous $1-$ ions.",
+      "right": "Starting from gaseous neutral sulfur atoms $\\text{S(g)}$, adding one electron per atom produces gaseous $\\text{S}^-\\text{(g)}$ ions: $\\text{S(g)} + \\text{e}^- \\rightarrow \\text{S}^-\\text{(g)}$.",
+      "wrong": {
+        "A": "$\\text{S(g)} \\rightarrow \\text{S}^+\\text{(g)} + \\text{e}^-$ removes an electron to make a positive ion, which is the first ionisation energy of sulfur.",
+        "C": "$\\text{S(g)} + 2\\text{e}^- \\rightarrow \\text{S}^{2-}\\text{(g)}$ adds two electrons at once, which equals the sum of the first and second electron affinities.",
+        "D": "$\\text{S}^-\\text{(g)} + \\text{e}^- \\rightarrow \\text{S}^{2-}\\text{(g)}$ adds a second electron to an already negative $\\text{S}^-$ ion, which is the second electron affinity."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Purely ionic lattice energy is least exothermic when ion charges are smallest ($1+$ and $1-$) and ionic radii are largest.",
+      "right": "Calcium sulfide ($\\text{Ca}^{2+}\\text{S}^{2-}$) and magnesium oxide ($\\text{Mg}^{2+}\\text{O}^{2-}$) have $2+$ and $2-$ ions, giving much stronger attraction than $1+$ and $1-$ ions. Between LiF and NaCl, $\\text{Na}^+$ is larger than $\\text{Li}^+$ and $\\text{Cl}^-$ is larger than $\\text{F}^-$, so sodium chloride has the least exothermic lattice energy.",
+      "wrong": {
+        "A": "Calcium sulfide has $2+$ and $2-$ ions ($\\text{Ca}^{2+}$ and $\\text{S}^{2-}$), giving strong electrostatic attraction and a much more exothermic lattice energy than NaCl.",
+        "B": "Lithium fluoride has $1+$ and $1-$ ions, but $\\text{Li}^+$ and $\\text{F}^-$ are much smaller than $\\text{Na}^+$ and $\\text{Cl}^-$, so they pack closer and release more energy.",
+        "C": "Magnesium oxide has small, doubly charged $\\text{Mg}^{2+}$ and $\\text{O}^{2-}$ ions, giving the most exothermic lattice energy in this list."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "C",
+      "idea": "In $K_c$, products go on top and reactants go on the bottom, each raised to the power of its balancing coefficient.",
+      "right": "For $2\\text{NO(g)} + \\text{Br}_2\\text{(g)} \\rightleftharpoons 2\\text{NOBr(g)}$, the product $\\text{NOBr}$ has coefficient 2 and goes in the numerator as $[\\text{NOBr}]^2$. The reactants go in the denominator as $[\\text{NO}]^2[\\text{Br}_2]$, giving $K_c = [\\text{NOBr}]^2 \\div ([\\text{Br}_2][\\text{NO}]^2)$.",
+      "wrong": {
+        "A": "This expression is upside down, putting reactants in the numerator and products in the denominator.",
+        "B": "This inverts the $K_c$ expression and also omits the squared powers on $[\\text{NO}]$ and $[\\text{NOBr}]$.",
+        "D": "This omits the power of 2 on $[\\text{NOBr}]$ and $[\\text{NO}]$ from the 2 moles in the balanced equation."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "A",
+      "idea": "The forward reaction is exothermic ($\\Delta H = -16.1\\text{ kJ mol}^{-1}$). Lowering temperature shifts equilibrium in the exothermic (forward) direction and increases $K_c$.",
+      "right": "Because $\\Delta H$ is negative, cooling favours the exothermic forward reaction. Equilibrium shifts to the right, increasing the yield of $\\text{NOBr}$ and increasing the value of $K_c$.",
+      "wrong": {
+        "B": "$K_c$ increases, so the product-to-reactant ratio rises, meaning the yield of $\\text{NOBr}$ must also increase rather than decrease.",
+        "C": "An increase in product yield means $[\\text{NOBr}]^2$ grows while reactants fall, so $K_c$ must increase, not decrease.",
+        "D": "Cooling shifts an exothermic equilibrium forward (not backward), so both $K_c$ and the yield of $\\text{NOBr}$ increase."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Find $[\\text{H}^+] = 10^{-\\text{pH}}$, then $[\\text{OH}^-] = K_w \\div [\\text{H}^+]$. Remember $\\text{Ca(OH)}_2$ gives two $\\text{OH}^-$ ions per formula unit.",
+      "right": "$[\\text{H}^+] = 10^{-12.32} = 4.79 \\times 10^{-13}\\text{ mol dm}^{-3}$. Using $K_w = 1.0 \\times 10^{-14}$, $[\\text{OH}^-] = (1.0 \\times 10^{-14}) \\div (4.79 \\times 10^{-13}) = 2.09 \\times 10^{-2}\\text{ mol dm}^{-3}$. Since each $\\text{Ca(OH)}_2$ releases $2\\text{ OH}^-$, $[\\text{Ca(OH)}_2] = 2.09 \\times 10^{-2} \\div 2 = 1.04 \\times 10^{-2}\\text{ mol dm}^{-3}$.",
+      "wrong": {
+        "A": "$4.79 \\times 10^{-13}\\text{ mol dm}^{-3}$ is $[\\text{H}^+] = 10^{-12.32}$, not the concentration of calcium hydroxide.",
+        "C": "$2.09 \\times 10^{-2}\\text{ mol dm}^{-3}$ is $[\\text{OH}^-]$. Because $\\text{Ca(OH)}_2$ produces two $\\text{OH}^-$ ions per unit, you must divide by 2.",
+        "D": "$2.09 \\times 10^{12}$ comes from using $+12.32$ instead of $-12.32$ for $[\\text{H}^+]$ ($10^{12.32}$)."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "A chiral carbon atom is a tetrahedral carbon bonded to four different groups (ignoring planar $\\text{C=O}$ and benzene ring carbons).",
+      "right": "Only the two saturated $\\text{CH}$ carbons in the middle backbone have four different groups: the $\\text{CH}$ bonded to $-\\text{NH}_2$, $-\\text{CH}_2\\text{COOH}$, $-\\text{CONH}-$ and $-\\text{H}$ (1), and the $\\text{CH}$ bonded to $-\\text{NH}-$, $-\\text{COOCH}_3$, $-\\text{CH}_2\\text{Ph}$ and $-\\text{H}$ (2). All other carbons are $\\text{CH}_2$, $\\text{CH}_3$ or planar.",
+      "wrong": {
+        "A": "1 misses one of the two asymmetric $\\text{CH}$ carbons in the backbone.",
+        "C": "3 counts an extra carbon (such as a $\\text{CH}_2$ or $\\text{C=O}$ carbon) that does not have four different single-bonded groups.",
+        "D": "4 counts two extra carbons that are either $\\text{CH}_2$ (two identical H atoms) or trigonal planar ($\\text{C=O}$ or benzene carbons) and cannot be chiral."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "D",
+      "idea": "Count every H atom carefully: drawn H atoms on $-\\text{OH}$, $-\\text{NH}_2$ and $-\\text{NH}-$, plus hidden H atoms on methyl, $\\text{CH}_2$, $\\text{CH}$ and benzene CH carbons.",
+      "right": "Count from left to right: $\\text{HO}-$ (1), $\\text{CH}_2$ (2), $\\text{CH}$ (1), $\\text{H}_2\\text{N}-$ (2), $-\\text{NH}-$ (1), $\\text{CH}$ (1), $-\\text{CH}_2-$ (2), benzene ring $\\text{C}_6\\text{H}_5$ (5), and $-\\text{OCH}_3$ (3). Adding them gives $1 + 2 + 1 + 2 + 1 + 1 + 2 + 5 + 3 = 18$ hydrogens.",
+      "wrong": {
+        "A": "12 misses the 4 hydrogens on the two $\\text{CH}_2$ groups and the 2 hydrogens on the two $\\text{CH}$ carbons (6 hidden alkyl hydrogens in total).",
+        "B": "16 misses the 2 hidden hydrogens on the two tertiary $\\text{CH}$ carbons of the backbone.",
+        "C": "17 misses 1 of the two hidden $\\text{CH}$ hydrogens (only counting one of the two $\\text{CH}$ carbons)."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "D",
+      "idea": "$\\text{LiAlH}_4$ is a strong reducing agent that reduces both aldehydes (to primary alcohols) and ketones (to secondary alcohols), leaving existing $-\\text{OH}$ groups unchanged.",
+      "right": "Compound X has an aldehyde group at the left end, a ketone carbonyl in the middle, and a primary alcohol $-\\text{OH}$ on the right. $\\text{LiAlH}_4$ reduces the aldehyde to $-\\text{CH}_2\\text{OH}$ and the ketone to $-\\text{CH(OH)}-$, giving the triol shown in D.",
+      "wrong": {
+        "A": "Structure A reduces the aldehyde to $-\\text{CH}_2\\text{OH}$ but leaves the middle ketone $\\text{C=O}$ unreduced.",
+        "B": "Structure B leaves both the aldehyde and ketone $\\text{C=O}$ groups unreduced and wrongly oxidises the alcohol $-\\text{OH}$ to an aldehyde.",
+        "C": "Structure C reduces the middle ketone to $-\\text{CH(OH)}-$ but leaves the left-hand aldehyde group unreduced."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "C",
+      "idea": "Refluxing with an oxidising agent oxidises both primary alcohols and aldehydes to carboxylic acids ($-\\text{COOH}$), leaving ketones unchanged. Excess $\\text{PCl}_5$ converts every $-\\text{COOH}$ to $-\\text{COCl}$.",
+      "right": "Oxidising X under reflux turns both the left-hand aldehyde and the right-hand primary alcohol into $-\\text{COOH}$ groups, while the middle ketone does not oxidise (giving Y). Excess $\\text{PCl}_5$ converts both $-\\text{COOH}$ groups into $-\\text{COCl}$, leaving the ketone $\\text{C=O}$ untouched (structure C).",
+      "wrong": {
+        "A": "Structure A converts only one of the two carboxylic acid groups in Y into $-\\text{COCl}$, leaving the right-hand $-\\text{COOH}$ unreacted despite excess $\\text{PCl}_5$.",
+        "B": "Structure B substitutes the middle ketone oxygen with a chlorine atom and leaves one $-\\text{COOH}$ group unchanged.",
+        "D": "Structure D wrongly replaces the middle ketone $\\text{C=O}$ oxygen with $-\\text{Cl}$ as well; $\\text{PCl}_5$ turns $-\\text{COOH}$ into $-\\text{COCl}$, not ketones."
+      },
+      "checked": "machine"
+    },
+    "11(c)": {
+      "key": "D",
+      "idea": "Check proton environments in X ($\\text{HCO}-\\text{CO}-\\text{CH}_2\\text{OH}$): an aldehyde $-\\text{CHO}$ proton sits around $9.4–10.0\\text{ ppm}$, $-\\text{CH}_2\\text{O}-$ around $3.5–4.5\\text{ ppm}$, and $-\\text{OH}$ around $0.5–5\\text{ ppm}$.",
+      "right": "X has three proton environments: 1 aldehyde $-\\text{CHO}$ proton at $\\delta \\approx 9.5–10\\text{ ppm}$, 2 $-\\text{CH}_2-$ protons next to oxygen and carbonyl at $\\delta \\approx 3.8\\text{ ppm}$ (tallest peak), and 1 $-\\text{OH}$ proton near $\\delta \\approx 2.3\\text{ ppm}$. Spectrum D matches both the chemical shifts and the 1 : 2 : 1 peak heights.",
+      "wrong": {
+        "A": "In A, the tallest peak (for the 2 $\\text{CH}_2$ protons) is near $0.5\\text{ ppm}$ instead of around $3.5–4.5\\text{ ppm}$ where protons on a $-\\text{CH}_2\\text{O}-$ carbon appear.",
+        "B": "B places the aldehyde $-\\text{CHO}$ peak near $11.5\\text{ ppm}$ (characteristic of $-\\text{COOH}$, not $-\\text{CHO}$) and puts the tallest peak near $0.5\\text{ ppm}$.",
+        "C": "C places the aldehyde $-\\text{CHO}$ peak near $11.5\\text{ ppm}$ (typical of a carboxylic acid $-\\text{COOH}$ proton) rather than around $9.4–10.0\\text{ ppm}$."
+      },
+      "checked": "machine"
+    },
+    "11(d)": {
+      "key": "A",
+      "idea": "Use the $n+1$ rule: count only protons on adjacent carbons. Protons on oxygen ($-\\text{OH}$) do not split neighbouring $\\text{CH}_2$ peaks here.",
+      "right": "In $\\text{O=CH}-\\text{C(=O)}-\\text{CH}_2-\\text{OH}$, the carbon adjacent to the $\\text{CH}_2$ group is the ketone $\\text{C=O}$ carbon, which has zero hydrogens ($n = 0$). Since the $-\\text{OH}$ proton does not cause splitting, $n + 1 = 1$ gives a singlet.",
+      "wrong": {
+        "B": "A doublet would need $n = 1$ proton on an adjacent carbon, whereas the neighbouring $\\text{C=O}$ carbon has zero protons.",
+        "C": "A triplet would require 2 protons on an adjacent carbon ($n = 2$), whereas the neighbouring $\\text{C=O}$ carbon has no protons.",
+        "D": "A quartet would require 3 protons on an adjacent carbon ($n = 3$), whereas the neighbouring $\\text{C=O}$ carbon has no protons."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "A",
+      "idea": "Symmetry makes chemically equivalent carbons share a single $^{13}\\text{C}$ NMR peak.",
+      "right": "Compound Z is 1,4-bis(hydroxymethyl)cyclohexane, which has mirror symmetry across the ring. The two $-\\text{CH}_2\\text{OH}$ carbons are equivalent (1 peak), the two ring CH carbons holding them are equivalent (1 peak), and all four ring $-\\text{CH}_2-$ carbons are equivalent (1 peak). Total = 3 peaks.",
+      "wrong": {
+        "B": "There are only 3 distinct carbon environments, not 4, because symmetry makes both $-\\text{CH}_2\\text{OH}$ carbons, both ring CH carbons, and all four ring $-\\text{CH}_2-$ carbons equivalent.",
+        "C": "6 ignores the left–right symmetry of the molecule; because both ends are identical, there are only 3 distinct carbon environments.",
+        "D": "8 counts every carbon in the 8-carbon molecule as a separate peak, ignoring all symmetry."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "A",
+      "idea": "In a polyester formed from a diol ($\\text{HO}-\\text{R}-\\text{OH}$) and a dicarboxylic acid ($\\text{HOOC}-\\text{COOH}$), each ester link is $-\\text{O}-\\text{C(=O)}-$, retaining both alcohol oxygens.",
+      "right": "Compound Z loses the two H atoms from its $-\\text{OH}$ groups (keeping both $-\\text{O}-$ atoms), and ethanedioic acid loses both $-\\text{OH}$ groups (keeping both $\\text{C=O}$ groups). Joining them gives repeat unit A with two $-\\text{O}-\\text{C(=O)}-$ ester linkages.",
+      "wrong": {
+        "B": "Structure B is missing both alcohol oxygen atoms, leaving ketones instead of ester linkages.",
+        "C": "Structure C is missing the left-hand alcohol oxygen atom, so only one end forms an ester link.",
+        "D": "Structure D adds an extra oxygen atom between the right-hand $\\text{C=O}$ and the bracket instead of forming a single ester link."
+      },
+      "checked": "machine"
+    }
+  }
+}

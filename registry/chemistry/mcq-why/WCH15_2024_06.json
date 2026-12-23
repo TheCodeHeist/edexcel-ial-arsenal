@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2024_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Vanadium's common aqueous oxidation states have characteristic colours: +5 (VO₂⁺) yellow, +4 (VO²⁺) blue, +3 (V³⁺) green and +2 (V²⁺) purple.",
+      "right": "Vanadium(III) is the aqueous V³⁺ ion (+3 oxidation state), which forms a green solution.",
+      "wrong": {
+        "A": "Blue is the colour of aqueous vanadium(IV) ions (VO²⁺), not vanadium(III).",
+        "C": "Purple is the colour of aqueous vanadium(II) ions (V²⁺), not vanadium(III).",
+        "D": "Yellow is the colour of aqueous vanadium(V) ions (VO₂⁺), not vanadium(III)."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "In the contact process, V₂O₅ (+5) catalyses SO₂ → SO₃ by being reduced to V₂O₄ (+4) and then re-oxidised back to V₂O₅ (+5) by oxygen.",
+      "right": "V₂O₅ catalyses the oxidation of SO₂ to SO₃. Vanadium starts at +5 in V₂O₅, is reduced to +4 in V₂O₄ as it oxidises SO₂ to SO₃, and is then re-oxidised back to +5 by O₂.",
+      "wrong": {
+        "A": "S + O₂ → SO₂ is the uncatalysed combustion of sulfur, not the step catalysed by vanadium(V) oxide.",
+        "B": "SO₂ → SO₃ is the right reaction, but vanadium starts at +5 in V₂O₅ and drops to +4 first, rather than starting at +4 and rising to +5.",
+        "D": "SO₃ + H₂O → H₂SO₄ is not the catalysed step, and the oxidation number sequence +4 → +5 → +4 is backwards."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "A",
+      "idea": "Compare the oxidation numbers of iron and manganese on both sides of $2\\text{KMnO}_4 + 10\\text{FeSO}_4 + 8\\text{H}_2\\text{SO}_4 \\rightarrow \\text{K}_2\\text{SO}_4 + 2\\text{MnSO}_4 + 5\\text{Fe}_2(\\text{SO}_4)_3 + 8\\text{H}_2\\text{O}$.",
+      "right": "In FeSO₄, iron is +2 (II) and is oxidised to +3 (III) in Fe₂(SO₄)₃. In KMnO₄, manganese is +7 (VII) and is reduced to +2 (II) in MnSO₄.",
+      "wrong": {
+        "B": "Iron II → III is right, but Mn in MnSO₄ has oxidation state +2 (II), not +4 (IV).",
+        "C": "This reverses both redox changes: Fe²⁺ is oxidised (II → III) and MnO₄⁻ is reduced (VII → II).",
+        "D": "This reverses iron (it goes II → III, not III → II) and gets both manganese oxidation numbers wrong (Mn goes VII → II)."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "C",
+      "idea": "Find moles of KMnO₄, multiply by 5 using the 2:10 (1:5) equation ratio to get moles of FeSO₄, then divide by the 0.02500 dm³ sample volume.",
+      "right": "Moles of KMnO₄ $= 0.100 \\times 0.02250 = 2.25 \\times 10^{-3}$ mol. From the 1:5 ratio, moles of FeSO₄ $= 5 \\times 2.25 \\times 10^{-3} = 0.01125$ mol. Concentration $= \\frac{0.01125}{0.02500} = 0.450$ mol dm⁻³.",
+      "wrong": {
+        "A": "0.011 mol dm⁻³ is just the number of moles of FeSO₄ in 25.00 cm³ (0.01125 mol), forgetting to divide by 0.02500 dm³.",
+        "B": "0.100 mol dm⁻³ is the concentration of the KMnO₄ solution, not the FeSO₄ solution.",
+        "D": "0.900 mol dm⁻³ divides 22.50 cm³ by 25.00 cm³ (or uses a 1:10 ratio instead of 2:10, giving double the true concentration)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Calculate $E^{\\ominus}_{\\text{cell}} = E^{\\ominus}(\\text{Cu}^{2+}/\\text{Cu}) - E^{\\ominus}(\\text{Mg}^{2+}/\\text{Mg})$, then add 0.50% to find the highest possible reading.",
+      "right": "From the Data Booklet, $E^{\\ominus}(\\text{Cu}^{2+}/\\text{Cu}) = +0.34$ V and $E^{\\ominus}(\\text{Mg}^{2+}/\\text{Mg}) = -2.37$ V, so $E^{\\ominus}_{\\text{cell}} = +0.34 - (-2.37) = 2.71$ V. Highest reading $= 2.71 + (0.0050 \\times 2.71) = 2.72$ V.",
+      "wrong": {
+        "A": "2.70 V subtracts 0.50% from 2.71 V ($2.71 - 0.0136$), which gives the lowest possible reading instead of the highest.",
+        "C": "2.74 V adds 1.0% ($2 \\times 0.50\\%$) to 2.71 V instead of 0.50%. A voltmeter reading is a single measurement, so uncertainty is not doubled.",
+        "D": "2.85 V adds 5% to 2.71 V instead of 0.50% ($2.71 \\times 1.05 = 2.85$ V)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "For a positive $E^{\\ominus}_{\\text{cell}}$, put the half-cell with the more negative $E^{\\ominus}$ (oxidation) on the left and the more positive $E^{\\ominus}$ (reduction) on the right, with solid electrodes at the outer ends.",
+      "right": "$E^{\\ominus}(\\text{Zn}^{2+}/\\text{Zn}) = -0.76$ V is more negative than $E^{\\ominus}(\\text{Ni}^{2+}/\\text{Ni}) = -0.25$ V, so Zn is oxidised on the left and Ni²⁺ is reduced on the right: $\\text{Zn(s) | Zn}^{2+}\\text{(aq) || Ni}^{2+}\\text{(aq) | Ni(s)}$.",
+      "wrong": {
+        "B": "In standard cell notation, solid electrodes must sit on the outer ends and aqueous ions next to the salt bridge (||), not the reverse.",
+        "C": "Putting nickel on the left and zinc on the right makes $E^{\\ominus}_{\\text{cell}} = -0.76 - (-0.25) = -0.51$ V, which is negative.",
+        "D": "This both puts the more positive half-cell (Ni) on the left (giving negative $E^{\\ominus}_{\\text{cell}}$) and reverses the electrode/ion order."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Since $E^{\\ominus}_{\\text{cell}} = \\frac{T\\Delta S_{\\text{total}}}{nF}$, at constant temperature $\\Delta S_{\\text{total}}$ is directly proportional to $E^{\\ominus}_{\\text{cell}}$: a straight line with positive gradient through the origin.",
+      "right": "Rearranging $E^{\\ominus}_{\\text{cell}} = \\frac{T\\Delta S_{\\text{total}}}{nF}$ gives $\\Delta S_{\\text{total}} = \\frac{nF}{T}E^{\\ominus}_{\\text{cell}}$. Graph A shows a straight line with positive gradient passing through (0, 0).",
+      "wrong": {
+        "B": "Graph B has a negative gradient, whereas $\\Delta S_{\\text{total}}$ increases linearly as $E^{\\ominus}_{\\text{cell}}$ becomes more positive.",
+        "C": "Graph C shows a curve rather than the linear directly proportional relationship between $\\Delta S_{\\text{total}}$ and $E^{\\ominus}_{\\text{cell}}$.",
+        "D": "Graph D is a straight line with a non-zero y-intercept, so $\\Delta S_{\\text{total}}$ would not be zero when $E^{\\ominus}_{\\text{cell}} = 0$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Benzene's delocalised ring structure and stability are supported by X-ray bond lengths, thermochemical enthalpies of hydrogenation and IR bond vibrations, not mass spectrometry.",
+      "right": "Mass spectrometry measures molecular mass and fragmentation patterns, which gives the formula C₆H₆ rather than evidence for equal C–C bond lengths or delocalisation stability.",
+      "wrong": {
+        "A": "Infrared spectroscopy shows that all C–C bonds in benzene have the same stretching vibration peak, supporting equal bond strengths.",
+        "C": "Thermochemical data (enthalpy of hydrogenation being less exothermic than predicted for Kekulé benzene) proves benzene's extra delocalisation stability.",
+        "D": "X-ray diffraction measures bond lengths directly, showing all six C–C bonds in benzene have the exact same intermediate length."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Concentrated sulfuric acid acts as a stronger acid than nitric acid, protonating HNO₃ and removing water to generate the nitronium ion NO₂⁺ alongside HSO₄⁻ and H₃O⁺.",
+      "right": "Nitric acid reacts with two molecules of sulfuric acid to form the nitronium electrophile NO₂⁺: $\\text{HNO}_3 + 2\\text{H}_2\\text{SO}_4 \\rightarrow \\text{NO}_2^+ + 2\\text{HSO}_4^- + \\text{H}_3\\text{O}^+$.",
+      "wrong": {
+        "A": "The mixture of concentrated nitric and sulfuric acids is too acidic for $\\text{SO}_4^{2-}$ to form; $\\text{H}_2\\text{SO}_4$ only loses one proton to form $\\text{HSO}_4^-$.",
+        "C": "This starts with nitrous acid (HNO₂) instead of nitric acid (HNO₃) and forms $\\text{NO}_3^+$ instead of the nitronium ion $\\text{NO}_2^+$.",
+        "D": "Hydroxide ions (OH⁻) cannot exist as a reactant in concentrated nitric and sulfuric acids."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "B",
+      "idea": "Atom economy $= \\frac{M_r\\text{ of desired product (tribromophenol)}}{\\text{total }M_r\\text{ of all products (or reactants)}} \\times 100\\%$.",
+      "right": "Total mass of products $= 330.7 + 3(80.9) = 573.4$. Atom economy for 2,4,6-tribromophenol $= \\frac{330.7}{573.4} \\times 100\\% = 57.7\\%$.",
+      "wrong": {
+        "A": "42.3% ($\\frac{3 \\times 80.9}{573.4} \\times 100\\%$) is the atom economy of the 3HBr byproduct instead of 2,4,6-tribromophenol.",
+        "C": "69.0% ($\\frac{330.7}{3 \\times 159.8} \\times 100\\%$) divides only by the mass of 3Br₂, leaving out the mass of phenol (94.0).",
+        "D": "100% would only apply if there were no byproduct, ignoring the 3HBr formed alongside 2,4,6-tribromophenol."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "B",
+      "idea": "Convert 5.00 g of phenol to moles, find the 1:1 theoretical mass of 2,4,6-tribromophenol, then multiply by 0.768.",
+      "right": "Moles of phenol $= \\frac{5.00}{94.0} = 0.05319$ mol. Theoretical mass of 2,4,6-tribromophenol $= 0.05319 \\times 330.7 = 17.59$ g. Actual mass $= 17.59 \\times 0.768 = 13.5$ g.",
+      "wrong": {
+        "A": "3.84 g takes 76.8% of the starting 5.00 g of phenol ($5.00 \\times 0.768$) without converting to moles and scaling to $M_r = 330.7$.",
+        "C": "17.6 g is the theoretical mass for a 100% yield, forgetting to multiply by the 76.8% yield.",
+        "D": "22.9 g divides the theoretical mass by 0.768 ($\\frac{17.59}{0.768}$) instead of multiplying by 0.768."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "C",
+      "idea": "At pH 12 (strongly alkaline), all acidic −COOH groups lose H⁺ to form −COO⁻, while the −NH₂ group remains unprotonated.",
+      "right": "Aspartic acid has two −COOH groups and one −NH₂ group. At pH 12, both −COOH groups are deprotonated to −COO⁻ and the amine stays neutral as −NH₂, matching structure C.",
+      "wrong": {
+        "A": "A shows the zwitterion formed near neutral pH, with only one −COOH deprotonated and the amine protonated as −NH₃⁺.",
+        "B": "B leaves the left-hand carboxylic acid protonated as −COOH; at pH 12 both acid groups lose H⁺.",
+        "D": "D shows the fully protonated cation formed at very low pH, not at alkaline pH 12."
+      },
+      "checked": "machine"
+    },
+    "10(b)(i)": {
+      "key": "D",
+      "idea": "A dipeptide links the α-carboxyl (−COOH) group of one amino acid to the α-amino (−NH₂) group of the other, leaving both side chains intact.",
+      "right": "In D, the 4-carbon aspartic acid unit (left) links via its α-carbonyl to the α-nitrogen of the 5-carbon glutamine unit (right), keeping both side chains intact.",
+      "wrong": {
+        "A": "In A, both monomers are joined through their side-chain carbonyl and amide groups rather than their α-carboxyl and α-amino groups.",
+        "B": "In B, aspartic acid is joined through its side-chain carboxyl group (two carbons away from its −NH₂ group) rather than through its α-carboxyl group.",
+        "C": "In C, the left-hand unit is missing the −NH₂ group of aspartic acid, and the link connects to glutamine's side-chain amide nitrogen instead of its α-amino nitrogen."
+      },
+      "checked": "machine"
+    },
+    "10(b)(ii)": {
+      "key": "C",
+      "idea": "Each amino acid residue (aspartic acid and glutamine) has one chiral α-carbon bonded to four different groups, and neither side chain is chiral.",
+      "right": "Both the aspartic acid α-carbon and the glutamine α-carbon are bonded to four different groups, while none of the side-chain carbons are chiral. That gives 2 chiral centres in total.",
+      "wrong": {
+        "A": "0 ignores that both α-carbons are bonded to four different groups.",
+        "B": "1 counts only one α-carbon as chiral, missing that both the aspartic acid and glutamine residues have a chiral α-carbon.",
+        "D": "3 wrongly treats a side-chain carbon as chiral, even though every side-chain CH₂ or C=O carbon has at least two identical atoms or a double bond."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "D",
+      "idea": "The bath liquid in a melting-temperature apparatus must have a boiling temperature well above the sample's melting point (135 °C).",
+      "right": "Pure aspirin melts at 135 °C. Mineral oil has a boiling point well above 135 °C, so it can heat the sample above its melting point without boiling away.",
+      "wrong": {
+        "A": "Deionised water boils at 100 °C, which is below aspirin's 135 °C melting temperature.",
+        "B": "Ethanol boils at 78 °C, well below aspirin's 135 °C melting temperature (and is flammable).",
+        "C": "Hexane boils at 69 °C, well below aspirin's 135 °C melting temperature (and is flammable)."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "D",
+      "idea": "After recrystallisation from ethanol–water, water-soluble liquids wash away in the filtrate, while sparingly soluble solid reactant can co-crystallise as an impurity.",
+      "right": "Ethanoic acid, ethanoic anhydride (which hydrolyses in water) and ethanol are all soluble in the ethanol–water solvent and stay in solution. Unreacted solid 2-hydroxybenzoic acid is less soluble and can crystallise with the aspirin.",
+      "wrong": {
+        "A": "Ethanoic acid dissolves readily in the ethanol–water mixture and stays in the filtrate during recrystallisation.",
+        "B": "Ethanoic anhydride reacts with water to form soluble ethanoic acid, so it does not remain as solid crystals.",
+        "C": "Ethanol is the solvent itself and is completely miscible with water, so it stays in the filtrate (and any trace evaporates on drying)."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "C",
+      "idea": "A Grignard reagent (RMgX) is formed by reacting a halogenoalkane (RX) with magnesium metal in dry ether.",
+      "right": "Magnesium (Mg) inserts into the carbon–halogen bond of a halogenoalkane in dry ether to form the Grignard reagent RMgX.",
+      "wrong": {
+        "A": "Chromium is not used to form Grignard reagents; magnesium is.",
+        "B": "Copper is not used to form Grignard reagents; magnesium is.",
+        "D": "Manganese is not used to form Grignard reagents; magnesium is."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "C",
+      "idea": "The C−Mg bond in a Grignard reagent is polarised $\\text{R}^{\\delta-}-\\text{Mg}^{\\delta+}\\text{X}$, so the carbon acts as an electron-pair donor (nucleophile) to form a new C−C bond.",
+      "right": "Magnesium is much less electronegative than carbon, so the carbon bonded to Mg carries a $\\delta^-$ charge. It donates an electron pair to a $\\delta^+$ carbon (such as in a carbonyl or CO₂), acting as a nucleophile.",
+      "wrong": {
+        "A": "Forming a new C–C bond with a carbonyl or CO₂ is nucleophilic addition, not a redox reduction.",
+        "B": "The Grignard reagent donates an electron pair to form a C–C bond rather than acting as an oxidising agent.",
+        "D": "The carbon bonded to Mg is $\\delta^-$ (electron-rich), so it is a nucleophile, not an electron-seeking electrophile."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "D",
+      "idea": "Acyl chloride + secondary amine gives a tertiary amide: join the 3-carbon propanoyl group ($\\text{CH}_3\\text{CH}_2\\text{CO}-$) to the nitrogen of N-methylpropylamine ($-\\text{N}(\\text{CH}_3)\\text{CH}_2\\text{CH}_2\\text{CH}_3$).",
+      "right": "Eliminating HCl joins the carbonyl carbon of propanoyl chloride (with an ethyl group on C=O) to the nitrogen of N-methylpropylamine (which carries a methyl group and a 3-carbon propyl chain), giving tertiary amide D.",
+      "wrong": {
+        "A": "A shows a secondary amide (N–H) with a branched 4-carbon chain on N instead of separate methyl and propyl groups.",
+        "B": "B shows a secondary amide (N–H) with a branched acyl group instead of a straight 3-carbon propanoyl group, and misses the methyl group on N.",
+        "C": "C has only a 2-carbon ethanoyl group on C=O (instead of 3-carbon propanoyl) and a branched 4-carbon group on N alongside the methyl group (instead of a 3-carbon propyl group)."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "A",
+      "idea": "Find the molar mass of the amide $\\text{C}_7\\text{H}_{15}\\text{NO}$ ($M_r = 129.0$), calculate moles of amide (equal to moles of HCl in a 1:1 ratio), and multiply by 24.0 dm³.",
+      "right": "The amide is $\\text{C}_7\\text{H}_{15}\\text{NO}$, with $M_r = 7(12.0) + 15(1.0) + 14.0 + 16.0 = 129.0$. Moles of amide $= \\text{moles of HCl} = \\frac{64.3}{129.0} = 0.498$ mol. Volume of HCl $= 0.498 \\times 24.0 = 12.0$ dm³.",
+      "wrong": {
+        "B": "12.2 dm³ comes from miscalculating the amide's $M_r$ as 127 instead of 129 ($\\frac{64.3}{127} \\times 24.0 = 12.2$ dm³).",
+        "C": "23.9 dm³ doubles the answer ($2 \\times 0.498 \\times 24.0$), wrongly assuming 2 mol of HCl are produced per mole of amide instead of 1.",
+        "D": "120 dm³ is ten times too large (a decimal-place error, using 5.0 mol instead of 0.50 mol)."
+      },
+      "checked": "machine"
+    }
+  }
+}

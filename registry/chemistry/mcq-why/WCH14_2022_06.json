@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2022_06",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "B",
+      "idea": "Each distinct hydrogen environment gives one peak in a low resolution proton NMR spectrum.",
+      "right": "2-methylpropan-2-ol has structure (CH₃)₃COH. The three CH₃ groups are symmetrical and share one environment, while the OH hydrogen is in a second environment. That gives 2 peaks in total.",
+      "wrong": {
+        "A": "One peak would mean every hydrogen atom is in the same environment. The OH hydrogen is in a different environment from the methyl hydrogens.",
+        "C": "There are only two hydrogen environments in (CH₃)₃COH, not three. All three CH₃ groups are symmetrical and give a single peak, with the OH hydrogen giving the second.",
+        "D": "Four peaks counts the three CH₃ groups and the OH group as four separate environments. Because the molecule is symmetrical around the central carbon, all three CH₃ groups give one peak."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "Count the number of distinct hydrogen environments for the number of peaks, and count the hydrogens in each for the area ratio.",
+      "right": "Propanal is CH₃CH₂CHO. It has three hydrogen environments: 3 H in CH₃, 2 H in CH₂, and 1 H in CHO, giving three peaks in a 3 : 2 : 1 ratio.",
+      "wrong": {
+        "B": "Propane is CH₃CH₂CH₃. Both end CH₃ groups are identical, so it has only two peaks in the ratio 6 : 2, which simplifies to 3 : 1.",
+        "C": "Propan-1-ol is CH₃CH₂CH₂OH. The two CH₂ groups are in different environments, so it gives four peaks in the ratio 3 : 2 : 2 : 1.",
+        "D": "Propan-2-ol is (CH₃)₂CHOH. It has three peaks, but the two methyl groups are identical, so the peak area ratio is 6 : 1 : 1."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "C",
+      "idea": "A singlet occurs when a proton has no neighbouring hydrogens on adjacent carbons (n + 1 = 1), or when it is an OH or COOH proton.",
+      "right": "Butanal is CH₃CH₂CH₂CHO. Every CH₃, CH₂ and CHO group sits next to carbons that carry hydrogens, and there is no OH group, so every peak is split and none is a singlet.",
+      "wrong": {
+        "A": "Butanoic acid (CH₃CH₂CH₂COOH) has an acidic OH proton in the COOH group, which appears as a singlet.",
+        "B": "Butanone (CH₃COCH₂CH₃) has a CH₃ group attached directly to the C=O carbon. That carbon has no hydrogens, so the CH₃ peak is a singlet.",
+        "D": "Butan-1-ol (CH₃CH₂CH₂CH₂OH) has an OH proton, which does not split and gives a singlet peak."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "High-resolution m/z values identify exact molecular formulas and fragment ions.",
+      "right": "A molecular ion at m/z = 58.0417 matches C₃H₆O (3×12.0000 + 6×1.0078 + 15.9949 = 58.0417). The peak at 29.0390 matches C₂H₅⁺ (24.0000 + 5.0390), which forms when propanal (CH₃CH₂CHO) breaks next to its CHO group.",
+      "wrong": {
+        "A": "Propanone (CH₃COCH₃) also has a molecular ion at m/z = 58.0417, but it breaks into CH₃⁺ (15) and CH₃CO⁺ (43). It cannot easily form C₂H₅⁺ at m/z = 29.0390.",
+        "C": "Butane (C₄H₁₀) can form C₂H₅⁺ at 29.0390, but its molecular ion has m/z = 58.0780, not 58.0417.",
+        "D": "Methylpropane (C₄H₁₀) has a molecular ion at m/z = 58.0780 rather than 58.0417, and its branched structure does not give a C₂H₅⁺ fragment at 29.0390."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "In reversed-phase HPLC, a polar mobile phase carries polar molecules through fastest, while non-polar molecules stick to the non-polar stationary phase longest.",
+      "right": "Methanol and water make a polar mobile phase. Octan-1-ol is most polar (with an OH group) so it moves fastest and has the shortest retention time, followed by polar octanal, then non-polar octane.",
+      "wrong": {
+        "A": "This reverses the order, putting non-polar octane first. Octane dissolves least well in the polar solvent and clings to the non-polar column longest.",
+        "B": "This swaps octan-1-ol and octanal. Octan-1-ol forms hydrogen bonds with water and methanol, so it is more polar than octanal and elutes sooner.",
+        "C": "This puts non-polar octane shortest and octanal longest. Non-polar octane is held back most strongly by the non-polar stationary phase, giving it the longest retention time."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Rf = distance moved by substance from baseline ÷ distance moved by solvent front from baseline.",
+      "right": "Measuring from the baseline, spot Y has travelled three-quarters of the way to the solvent front. Dividing spot distance by solvent distance gives Rf = 0.75.",
+      "wrong": {
+        "A": "0.25 measures the gap from the spot up to the solvent front (1 − 0.75). Always measure both distances upward from the baseline.",
+        "B": "0.60 divides by the total height of the TLC plate instead of the distance between the baseline and the solvent front.",
+        "D": "1.33 comes from flipping the fraction upside down (1 ÷ 0.75). Since a spot cannot overtake the solvent front, Rf must be 1 or less."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Hydrolysis in alkali forms a carboxylate salt rather than a free carboxylic acid because the acid reacts with the base.",
+      "right": "Alkaline hydrolysis of an ester using aqueous NaOH produces an alcohol and a carboxylate salt (such as sodium ethanoate), not a carboxylic acid unless acid is added afterwards.",
+      "wrong": {
+        "A": "Heating a primary alcohol under reflux with excess acidified potassium dichromate(VI) oxidises it fully to a carboxylic acid.",
+        "B": "Heating a nitrile with dilute aqueous acid hydrolyses the C≡N group into a carboxylic acid and an ammonium salt.",
+        "D": "An acyl chloride reacts vigorously with water at room temperature to form a carboxylic acid and misty fumes of HCl."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Reducing an aldehyde gives a primary alcohol, and reducing a ketone gives a secondary alcohol. Tertiary alcohols cannot be made this way.",
+      "right": "In 3-methylpentan-3-ol, the OH group and the methyl branch sit on carbon-3, making it a tertiary alcohol. Reducing a carbonyl C=O adds hydrogen to that carbon, so it always leaves at least one H on the C—OH carbon.",
+      "wrong": {
+        "A": "2-methylpentan-1-ol is a primary alcohol, so it forms by reducing the aldehyde 2-methylpentanal.",
+        "B": "3-methylpentan-2-ol is a secondary alcohol, so it forms by reducing the ketone 3-methylpentan-2-one.",
+        "D": "2-methylpentan-3-ol is a secondary alcohol, so it forms by reducing the ketone 2-methylpentan-3-one."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "For a weak monoprotic acid, $[H^+] = \\sqrt{K_a \\times c}$ and $\\text{pH} = -\\log_{10}[H^+]$.",
+      "right": "First find $[H^+] = \\sqrt{4.5 \\times 10^{-7} \\times 0.010} = \\sqrt{4.5 \\times 10^{-9}} = 6.71 \\times 10^{-5}\\text{ mol dm}^{-3}$. Then $\\text{pH} = -\\log_{10}(6.71 \\times 10^{-5}) = 4.17$.",
+      "wrong": {
+        "A": "2.00 comes from $-\\log_{10}(0.010)$, which assumes carbonic acid dissociates completely like a strong acid.",
+        "C": "6.35 is $\\text{p}K_a = -\\log_{10}(4.5 \\times 10^{-7})$, ignoring the acid concentration and square root.",
+        "D": "8.35 comes from $-\\log_{10}(K_a \\times c)$ without taking the square root first. Because $[H^+]^2 = K_a \\times c$, you must take the square root before taking the log."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "NaOH is a strong base, so $[OH^-]$ equals its concentration. Use $[H^+] = K_w / [OH^-]$ and $\\text{pH} = -\\log_{10}[H^+]$.",
+      "right": "Since $[OH^-] = 0.27\\text{ mol dm}^{-3}$, $[H^+] = (1.0 \\times 10^{-14}) \\div 0.27 = 3.70 \\times 10^{-14}\\text{ mol dm}^{-3}$. Taking $-\\log_{10}[H^+]$ gives $\\text{pH} = 13.43$ (or $14.00 - 0.57$).",
+      "wrong": {
+        "A": "0.57 is $\\text{pOH} = -\\log_{10}(0.27)$. Subtract it from 14.00 (or divide $K_w$ by $[OH^-]$ first) to find pH.",
+        "C": "13.73 comes from doubling $[OH^-]$ to $0.54\\text{ mol dm}^{-3}$. Each NaOH gives only one $OH^-$ ion, not two.",
+        "D": "14.57 adds $-\\log_{10}[OH^-]$ (0.57) to 14 instead of subtracting it. An aqueous solution at 298 K has a pH below 14 here."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "D",
+      "idea": "Match the starting pH (alkali strength), final pH (acid strength), and the pH range of the vertical drop to identify the acid and base.",
+      "right": "The curve starts near pH 11 (a weak base, ammonia), drops sharply between pH 7.5 and 3 (typical of a strong acid–weak base titration), and ends near pH 1.3 (a strong acid, HCl). So HCl is added to ammonia.",
+      "wrong": {
+        "A": "Sodium hydroxide is a strong base, so 0.1 mol dm⁻³ NaOH starts at pH 13, not 11. Ethanoic acid would also give a vertical drop above pH 7.",
+        "B": "Sodium hydroxide is a strong base, so the curve would start at pH 13 and have its vertical section centred at pH 7 rather than in the acidic region.",
+        "C": "Ethanoic acid is a weak acid and ammonia is a weak base. A weak acid–weak base titration has no sharp vertical drop and ends near pH 3, not near pH 1."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "C",
+      "idea": "An indicator must change colour completely within the steep vertical section of the titration curve.",
+      "right": "The vertical drop at 25 cm³ spans roughly pH 7.5 down to 3.5, with the equivalence point near pH 5.3. Methyl red changes at pH 4.2–6.3, right inside the vertical section.",
+      "wrong": {
+        "A": "Malachite green changes at pH 0.2–1.8, far below the vertical section in the flat excess-acid region.",
+        "B": "Methyl yellow changes around pH 2.9–4.0, right at or past the bottom bend of the vertical drop, so it changes too late for a sharp end point.",
+        "D": "Thymol blue changes at pH 8.0–9.6, well before the vertical drop in the flat buffer region."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "C",
+      "idea": "For a zero-order reactant, rate = k, so rate is constant and does not change with concentration.",
+      "right": "Because rate does not depend on concentration in a zero-order reaction, plotting rate against concentration gives a horizontal straight line. That is Graph 3.",
+      "wrong": {
+        "A": "Graph 1 curves upwards from the origin, which represents a second-order reaction where rate is proportional to concentration squared.",
+        "B": "Graph 2 slopes downwards at a steady gradient. That is a concentration against time graph for a zero-order reaction, not rate against concentration.",
+        "D": "Graph 4 is a straight line through the origin, which shows rate is directly proportional to concentration for a first-order reaction."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "D",
+      "idea": "For a first-order reactant, rate = k[A], so rate is directly proportional to concentration.",
+      "right": "When rate is proportional to concentration, doubling concentration doubles the rate. Plotting rate against concentration gives a straight line through the origin, which is Graph 4.",
+      "wrong": {
+        "A": "Graph 1 curves upwards, showing rate is proportional to concentration squared (a second-order reaction).",
+        "B": "Graph 2 is a straight line sloping downwards, which shows concentration falling at a constant rate over time for a zero-order reaction.",
+        "C": "Graph 3 is a horizontal line, showing rate stays constant regardless of concentration (a zero-order reaction)."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "A",
+      "idea": "Follow a reaction by tracking a physical property that changes smoothly, such as the colour of a coloured reactant.",
+      "right": "Aqueous iodine (I₂) is brown while the other reactants and products are colourless. Colorimetry measures how quickly the absorbance drops as the brown iodine is used up.",
+      "wrong": {
+        "B": "Every species in the equation is aqueous, so no solid precipitate forms and the solution never goes cloudy.",
+        "C": "There is no alkali or base in the mixture to titrate against an acid. To titrate iodine, you quench the acid catalyst and titrate with sodium thiosulfate.",
+        "D": "Starch is an indicator, not a titrating reagent. Adding starch while iodine is still present immediately turns the mixture blue-black."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "B",
+      "idea": "Since rate is first order in $[H^+]$, dividing the rate by 3 means dividing $[H^+]$ by 3, which increases pH by $\\log_{10}(3)$.",
+      "right": "At pH 1.50, $[H^+] = 10^{-1.50} = 0.0316\\text{ mol dm}^{-3}$. Because experiment 2 is three times slower, $[H^+]_2 = 0.0316 \\div 3 = 0.0105\\text{ mol dm}^{-3}$, so $\\text{pH} = -\\log_{10}(0.0105) = 1.98$.",
+      "wrong": {
+        "A": "1.02 comes from multiplying $[H^+]$ by 3 ($1.50 - \\log_{10} 3$). Experiment 2 has a slower rate, so $[H^+]$ must be lower and the pH higher.",
+        "C": "2.28 comes from dividing $[H^+]$ by 6 ($1.50 + \\log_{10} 6$), likely from doubling the factor of 3 for sulfuric acid. The rate depends directly on $[H^+]$, so $[H^+]$ is only 3 times smaller.",
+        "D": "4.50 multiplies the pH by 3 ($1.50 \\times 3$). Because pH is a log scale, dividing $[H^+]$ by 3 adds $\\log_{10}(3) = 0.48$, rather than multiplying pH."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "In $\\ln k = -(E_a / R)(1/T) + \\text{constant}$, the gradient equals $-E_a / R$, so $E_a = -\\text{gradient} \\times R$ (in $\\text{J mol}^{-1}$).",
+      "right": "$E_a = -(-4670\\text{ K}) \\times 8.31\\text{ J mol}^{-1}\\text{ K}^{-1} = 38\\,808\\text{ J mol}^{-1}$. Dividing by 1000 gives $+38.8\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "B": "The number 38.8 is right in $\\text{kJ mol}^{-1}$, not $\\text{J mol}^{-1}\\text{ K}^{-1}$. Multiplying $\\text{K}$ by $\\text{J mol}^{-1}\\text{ K}^{-1}$ cancels $\\text{K}$ and leaves energy per mole.",
+        "C": "562 comes from dividing 4670 by 8.31 instead of multiplying. Since $\\text{gradient} = -E_a / R$, you must multiply by $R$.",
+        "D": "This makes two errors: it divides 4670 by 8.31 instead of multiplying, and uses the wrong units ($\\text{J mol}^{-1}\\text{ K}^{-1}$)."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "A catalyst speeds up equilibrium without changing yield, and lowering temperature shifts an exothermic equilibrium towards the products.",
+      "right": "The forward reaction is exothermic ($\\Delta H = -196\\text{ kJ mol}^{-1}$). Decreasing the temperature shifts the equilibrium to oppose the drop, favouring the exothermic forward direction and increasing sulfur trioxide yield.",
+      "wrong": {
+        "A": "Solid vanadium(V) oxide is in a different physical state from the gaseous reactants, so it is a heterogeneous catalyst, not homogeneous.",
+        "B": "There are 3 moles of gas on the left and 2 moles on the right. Decreasing the pressure shifts the equilibrium towards the side with more gas moles, reducing the yield.",
+        "C": "A catalyst with a larger surface area speeds up both forward and reverse reactions equally. It helps reach equilibrium faster, without increasing the equilibrium yield."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Standard molar entropy increases from solid to liquid to gas, and increases with molar mass and molecular complexity among gases.",
+      "right": "Entropy rises from solid CaO(s) to liquid H₂O(l) to gases. Between the two triatomic gases, SO₂(g) has a larger molar mass (64 vs 44) and lower symmetry than linear CO₂(g), giving CaO(s) < H₂O(l) < CO₂(g) < SO₂(g).",
+      "wrong": {
+        "B": "This swaps the two gases. SO₂(g) has a greater standard molar entropy than CO₂(g), not smaller.",
+        "C": "This puts the order backwards, from highest entropy to lowest. Gases always have higher molar entropy than liquids and solids.",
+        "D": "This places the gases below liquid H₂O(l) and solid CaO(s). Gases have much higher standard molar entropy than liquids and solids, so they belong at the top of the series."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Experimental and theoretical lattice energies differ most when covalent character is greatest, caused by a small cation polarising a large anion.",
+      "right": "P⁺ (0.076 nm) is smaller than Q⁺, so it has higher charge density and polarises anions more strongly. S⁻ (0.220 nm) is larger than R⁻, so its outer electrons distort more easily. Together, PS has the greatest covalent character.",
+      "wrong": {
+        "A": "P⁺ polarises strongly, but R⁻ (0.133 nm) is smaller than S⁻ (0.220 nm) and holds its outer electrons more tightly.",
+        "C": "Q⁺ is larger than P⁺ and R⁻ is smaller than S⁻, so QR has the weakest polarisation and the smallest difference.",
+        "D": "S⁻ is easily polarised, but Q⁺ (0.167 nm) is much larger than P⁺ (0.076 nm) and pulls on the anion's electrons more weakly."
+      },
+      "checked": "machine"
+    }
+  }
+}

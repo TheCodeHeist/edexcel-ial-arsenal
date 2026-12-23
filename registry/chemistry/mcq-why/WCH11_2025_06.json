@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2025_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Neutrons = mass number − atomic number. A 1− negative ion has 1 more electron than protons.",
+      "right": "Bromine has atomic number 35 (35 protons). Neutrons = $79 - 35 = 44$. A neutral Br atom has 35 electrons, so the $\\text{Br}^-$ ion has gained 1 electron to give 36.",
+      "wrong": {
+        "A": "35 is the number of electrons in a neutral bromine atom. The 1− charge on $\\text{Br}^-$ means 1 extra electron (36).",
+        "C": "46 neutrons is for the $^{81}\\text{Br}$ isotope ($81 - 35$), and 35 electrons is for a neutral atom rather than $\\text{Br}^-$.",
+        "D": "46 neutrons is for the $^{81}\\text{Br}^-$ ion ($81 - 35$). The question specifies $^{79}\\text{Br}^-$, which has $79 - 35 = 44$ neutrons."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Find moles of NaOH ($c \\times V$ in $\\text{dm}^3$), use the 1 : 2 ratio to get moles of $\\text{SO}_2$, then multiply by 24 $\\text{dm}^3$.",
+      "right": "Moles of NaOH = $0.12 \\times (50 \\div 1000) = 0.0060\\text{ mol}$. Since 1 $\\text{SO}_2$ reacts with 2 NaOH, moles of $\\text{SO}_2 = 0.0060 \\div 2 = 0.0030\\text{ mol}$. Volume = $0.0030 \\times 24 = 0.072\\text{ dm}^3$.",
+      "wrong": {
+        "B": "$0.144\\text{ dm}^3$ forgets to divide by 2 for the 1 : 2 stoichiometry ($0.0060 \\times 24 = 0.144$).",
+        "C": "$0.288\\text{ dm}^3$ multiplies moles of NaOH by 2 instead of dividing by 2 ($0.012 \\times 24$).",
+        "D": "$72\\text{ dm}^3$ forgets to divide $50\\text{ cm}^3$ by 1000 to convert the volume into $\\text{dm}^3$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Mass = moles × molar mass ($m = n \\times M$). Check each option against 6 g.",
+      "right": "For copper(II) sulfate, mass $= 0.025 \\times 159.6 = 3.99\\text{ g}$, which is around 4 g, not 6 g.",
+      "wrong": {
+        "A": "$0.33 \\times 18 = 5.94\\text{ g}$, which is approximately 6 g.",
+        "B": "$0.25 \\times 24.3 = 6.075\\text{ g}$, which is approximately 6 g.",
+        "C": "$0.033 \\times 180 = 5.94\\text{ g}$, which is approximately 6 g."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Find mass from density ($m = \\rho \\times V$), divide by $M_r$ (18.0) to get moles, then multiply by Avogadro's constant ($L$).",
+      "right": "Mass of water = $0.050 \\times 1 = 0.050\\text{ g}$. Moles = $0.050 \\div 18.0 = 2.78 \\times 10^{-3}\\text{ mol}$. Molecules = $2.78 \\times 10^{-3} \\times 6.02 \\times 10^{23} = 1.67 \\times 10^{21}$.",
+      "wrong": {
+        "A": "$2.17 \\times 10^{26}$ inverts the mole formula to $M_r \\div m$ ($18 \\div 0.050 = 360$) before multiplying by $6.02 \\times 10^{23}$.",
+        "B": "$6.69 \\times 10^{23}$ divides $L$ by $0.050 \\times 18$ ($0.90$) instead of finding $(0.050 \\div 18) \\times L$.",
+        "C": "$1.67 \\times 10^{22}$ uses $0.50\\text{ g}$ of water instead of $0.050\\text{ g}$, making the answer ten times too large."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Mass of nitrogen = mass of fertiliser × (total $A_r$ of N in formula ÷ $M_r$ of fertiliser).",
+      "right": "Urea ($\\text{NH}_2\\text{CONH}_2$, $M_r = 60$) has 2 N atoms (total $A_r = 28$). In 1 kg (1000 g), mass of N = $1000 \\times (28 \\div 60) = 467\\text{ g}$.",
+      "wrong": {
+        "A": "2 kg of $\\text{NaNO}_3$ ($M_r = 85$, 1 N atom = 14) contains $2000 \\times (14 \\div 85) = 329\\text{ g}$ of nitrogen.",
+        "C": "1 kg of $\\text{NH}_4\\text{NO}_3$ ($M_r = 80$, 2 N atoms = 28) contains $1000 \\times (28 \\div 80) = 350\\text{ g}$ of nitrogen.",
+        "D": "1 kg of $(\\text{NH}_4)_2\\text{SO}_4$ ($M_r = 132.1$, 2 N atoms = 28) contains $1000 \\times (28 \\div 132.1) = 212\\text{ g}$ of nitrogen."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "In a mass spectrometer, the sample is turned into gas, ionised, accelerated, bent by a magnet, and finally detected.",
+      "right": "The correct order is vaporisation, then ionisation, then deflection (after acceleration), and finally detection.",
+      "wrong": {
+        "A": "Deflection cannot come first; the sample must be vaporised and ionised before a magnetic field can deflect it.",
+        "C": "Ionisation happens after vaporisation; the sample is turned into a gas first.",
+        "D": "Deflection cannot happen before ionisation because neutral atoms are not deflected by a magnetic field."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "A molecule is polar if its polar bonds do not cancel out by symmetry.",
+      "right": "HCl has two different atoms, so its bond dipole cannot cancel and HCl is polar. $\\text{BeCl}_2$ (linear) and $\\text{BCl}_3$ (trigonal planar) are both symmetrical, so their bond dipoles cancel.",
+      "wrong": {
+        "B": "Neither $\\text{BeCl}_2$ nor $\\text{BCl}_3$ is polar because both are symmetrical with no lone pairs on the central atom.",
+        "C": "$\\text{BCl}_3$ is trigonal planar (120°), so its three equal B—Cl dipoles cancel out.",
+        "D": "$\\text{BeCl}_2$ and $\\text{BCl}_3$ both have symmetrical shapes where all bond dipoles cancel to zero."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Giant lattices extend continuously through millions of particles; simple molecular substances exist as separate discrete molecules.",
+      "right": "Buckminsterfullerene ($\\text{C}_{60}$) is made of separate football-shaped molecules of 60 carbon atoms, not a continuous giant lattice.",
+      "wrong": {
+        "A": "Silver has a giant metallic lattice of positive $\\text{Ag}^+$ ions in a sea of delocalised electrons.",
+        "B": "Sodium chloride has a giant ionic lattice of alternating $\\text{Na}^+$ and $\\text{Cl}^-$ ions.",
+        "C": "Graphite has a giant covalent lattice of stacked hexagonal sheets of carbon atoms."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Atom economy = (molar mass of desired $\\text{H}_2$ produced ÷ total molar mass of reactants) × 100.",
+      "right": "In $\\text{CH}_4 + \\text{H}_2\\text{O} \\rightarrow 3\\text{H}_2 + \\text{CO}$, the desired product $3\\text{H}_2$ has mass 6.0 and total reactant mass is $16.0 + 18.0 = 34.0$, giving $(6.0 \\div 34.0) \\times 100 = 17.6\\%$, the highest here.",
+      "wrong": {
+        "A": "Atom economy is $(4.0 \\div 36.0) \\times 100 = 11.1\\%$, lower than 17.6%.",
+        "C": "Atom economy is $(2.0 \\div 46.0) \\times 100 = 4.35\\%$, the lowest of the four.",
+        "D": "Atom economy is $(6.0 \\div 50.0) \\times 100 = 12.0\\%$, lower than 17.6%."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Atom economy = (molar mass of desired $\\text{Cu}(\\text{NO}_3)_2$ ÷ total molar mass of all products) × 100.",
+      "right": "In $\\text{Cu} + 2\\text{AgNO}_3 \\rightarrow \\text{Cu}(\\text{NO}_3)_2 + 2\\text{Ag}$, total product mass is $187.5 + 2(107.9) = 403.3$. Atom economy = $(187.5 \\div 403.3) \\times 100 = 46.5\\%$.",
+      "wrong": {
+        "A": "Total product mass is $187.5 + 92.0 + 36.0 = 315.5$, giving $(187.5 \\div 315.5) \\times 100 = 59.4\\%$.",
+        "B": "This forms 2 mol of $\\text{Cu}(\\text{NO}_3)_2$ (375.0) plus Pt (195.1), giving $(375.0 \\div 570.1) \\times 100 = 65.8\\%$.",
+        "D": "Total product mass is $187.5 + 18.0 = 205.5$, giving $(187.5 \\div 205.5) \\times 100 = 91.2\\%$."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "At the same temperature and pressure, gas volumes react in the exact molar ratio shown by the balanced equation.",
+      "right": "The equation ratio is $1\\text{ C}_4\\text{H}_{10} : 6.5\\text{ O}_2$. So $130\\text{ cm}^3$ of $\\text{O}_2$ burns $130 \\div 6.5 = 20\\text{ cm}^3$ of butane.",
+      "wrong": {
+        "A": "$10\\text{ cm}^3$ divides by 13 instead of 6.5 (doubling the $\\text{O}_2$ coefficient without doubling the butane).",
+        "B": "$15\\text{ cm}^3$ is three-quarters of $20\\text{ cm}^3$ and does not match the $1 : 6.5$ ratio.",
+        "D": "$40\\text{ cm}^3$ doubles the $20\\text{ cm}^3$ result (as if multiplying by 2 from a doubled equation)."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Find C from $\\text{CO}_2$, H from $\\text{H}_2\\text{O}$ (remember 2 H per $\\text{H}_2\\text{O}$), and subtract their masses from 3.50 g to find O.",
+      "right": "Moles of C = $5.15 \\div 44.0 = 0.117$ (1.405 g). Moles of H = $2 \\times (2.11 \\div 18.0) = 0.234$ (0.234 g). Mass of O = $3.50 - 1.405 - 0.234 = 1.86\\text{ g}$, so moles of O = $1.86 \\div 16.0 = 0.116$. Ratio is 1 : 2 : 1, giving $\\text{CH}_2\\text{O}$.",
+      "wrong": {
+        "B": "$\\text{CH}_3\\text{O}$ has too much hydrogen; $0.234\\text{ mol}$ H divided by $0.117\\text{ mol}$ C gives 2, not 3.",
+        "C": "$\\text{C}_2\\text{HO}$ has a $2 : 1 : 1$ ratio (too much carbon and too little hydrogen), whereas the calculated moles ($0.117 : 0.234 : 0.116$) give a $1 : 2 : 1$ ratio.",
+        "D": "$\\text{CH}_2\\text{O}_2$ has too much oxygen, e.g. from dividing oxygen's mass by 8 instead of 16.0."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "Cracking uses high temperature (often with a catalyst) to break long-chain alkanes into smaller molecules.",
+      "right": "Breaking down a compound into smaller molecules using heat is thermal decomposition.",
+      "wrong": {
+        "A": "Combustion burns the alkane in oxygen, whereas cracking happens without oxygen.",
+        "B": "Hydrolysis breaks bonds using water, which is not part of alkane cracking.",
+        "C": "Neutralisation is a reaction between an acid and a base, not the breakdown of an alkane."
+      },
+      "checked": "machine"
+    },
+    "14(a)": {
+      "key": "A",
+      "idea": "Match each hazard to its GHS symbol: eye damage = corrosive, harmful = exclamation mark, oxidising = flame over a circle.",
+      "right": "A shows the corrosive symbol (serious eye damage), the exclamation mark (harmful if swallowed), and the flame over a circle (oxidising agent).",
+      "wrong": {
+        "B": "This uses the flammable symbol (plain flame) and toxic symbol (skull and crossbones). Dilute hydrogen peroxide is neither flammable nor toxic.",
+        "C": "This uses the flammable symbol (plain flame) instead of the oxidising symbol (flame over a circle).",
+        "D": "This uses the toxic symbol (skull and crossbones) instead of the corrosive symbol for eye damage."
+      },
+      "checked": "machine"
+    },
+    "14(b)": {
+      "key": "C",
+      "idea": "You can reduce risk by scaling down quantities and using safety precautions, without changing the reaction you are meant to study.",
+      "right": "Working on a smaller scale (II) and taking precautions specific to the hazard (III) both reduce risk while keeping hydrogen peroxide in the rate experiment.",
+      "wrong": {
+        "A": "Switching to less hazardous materials (I) is not suitable here because the experiment specifically measures hydrogen peroxide decomposition.",
+        "B": "Taking hazard-specific precautions (III) helps, but working on a smaller scale (II) also reduces risk.",
+        "D": "Using less hazardous materials (I) does not work when you need to measure the rate of hydrogen peroxide decomposition itself."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "D",
+      "idea": "Cracking conserves every atom, so add up all the C and H atoms in the product molecules.",
+      "right": "Two ethene ($2 \\times \\text{C}_2\\text{H}_4 = \\text{C}_4\\text{H}_8$), two propene ($2 \\times \\text{C}_3\\text{H}_6 = \\text{C}_6\\text{H}_{12}$), and one propane ($\\text{C}_3\\text{H}_8$) add up to $4 + 6 + 3 = 13$ carbons and $8 + 12 + 8 = 28$ hydrogens: $\\text{C}_{13}\\text{H}_{28}$.",
+      "wrong": {
+        "A": "$\\text{C}_8\\text{H}_{18}$ only adds one ethene, one propene and one propane instead of two ethene and two propene.",
+        "B": "$\\text{C}_{10}\\text{H}_{22}$ leaves out one of the propene molecules ($\\text{C}_3\\text{H}_6$): $\\text{C}_{13}\\text{H}_{28} - \\text{C}_3\\text{H}_6 = \\text{C}_{10}\\text{H}_{22}$.",
+        "C": "$\\text{C}_{11}\\text{H}_{24}$ leaves out one of the ethene molecules ($\\text{C}_2\\text{H}_4$)."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Find moles of $\\text{CH}_4$ ($m \\div M_r$), multiply by 4 for moles of H atoms, then multiply by Avogadro's constant ($L$).",
+      "right": "Moles of $\\text{CH}_4 = 14 \\div 16.0 = 0.875\\text{ mol}$. Each $\\text{CH}_4$ has 4 H atoms, so moles of H $= 0.875 \\times 4 = 3.50\\text{ mol}$. Atoms $= 3.50 \\times 6.02 \\times 10^{23} = 2.107 \\times 10^{24}$.",
+      "wrong": {
+        "A": "$5.268 \\times 10^{23}$ is the number of $\\text{CH}_4$ molecules ($0.875 \\times L$), forgetting to multiply by 4 H atoms per molecule.",
+        "B": "$6.880 \\times 10^{23}$ inverts the mole calculation ($16 \\div 14$) and forgets to multiply by 4.",
+        "D": "$2.752 \\times 10^{24}$ inverts the mole calculation to $16 \\div 14$ before multiplying by 4 and $6.02 \\times 10^{23}$."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "A",
+      "idea": "Structural isomers must have the exact same molecular formula but a different arrangement of atoms.",
+      "right": "In A, both skeletal structures have 6 carbons and no rings or double bonds: 2-methylpentane and 2,3-dimethylbutane both have formula $\\text{C}_6\\text{H}_{14}$, so they are isomers.",
+      "wrong": {
+        "B": "The first structure is pentane ($\\text{C}_5\\text{H}_{12}$), while the second has 6 carbons ($\\text{C}_6\\text{H}_{14}$), so they are not isomers.",
+        "C": "The first structure is 2-methylbutane ($\\text{C}_5\\text{H}_{12}$), while the second has 6 carbons ($\\text{C}_6\\text{H}_{14}$).",
+        "D": "The first structure has 5 carbons ($\\text{C}_5\\text{H}_{12}$), while the second is methylpropane with 4 carbons ($\\text{C}_4\\text{H}_{10}$)."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "D",
+      "idea": "A molecule has geometric (E–Z) isomers only when each carbon of the C=C bond carries two different groups.",
+      "right": "In D, pent-2-ene has H and $\\text{CH}_3$ on one C=C carbon, and H and $\\text{C}_2\\text{H}_5$ on the other. Because both ends have two different groups, it has E and Z geometric isomers.",
+      "wrong": {
+        "A": "One end of the C=C bond has two identical methyl groups, so swapping them gives the same molecule.",
+        "B": "One end of the C=C bond has two identical methyl groups, so geometric isomerism is impossible.",
+        "C": "Both ends of the C=C bond have two identical methyl groups, so it has no geometric isomers."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "B",
+      "idea": "Curly arrows always start from an electron pair (bond or lone pair) and point to an electron-poor atom, forming a full bromide ion $\\text{Br}^-$.",
+      "right": "In B, an arrow goes from the C=C bond to $\\text{H}^{\\delta+}$ while the H—Br bond breaks onto $\\text{Br}^{\\delta-}$, giving a secondary carbocation and $:\\text{Br}^-$. Then a lone pair on $:\\text{Br}^-$ attacks $\\text{C}^+$.",
+      "wrong": {
+        "A": "The second curly arrow wrongly points from the positive carbocation to the bromide ion instead of from $:\\text{Br}^-$ to $\\text{C}^+$.",
+        "C": "The first curly arrow wrongly starts at $\\text{H}^{\\delta+}$ and points to the C=C bond; arrows must move electrons from the C=C bond.",
+        "D": "In the second step, the bromide ion is wrongly labelled $\\text{Br}^{\\delta-}$ (partial charge) instead of a full negative $\\text{Br}^-$ ion."
+      },
+      "checked": "machine"
+    }
+  }
+}

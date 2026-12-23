@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2022_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Group 2 atoms lose 2 electrons to form X²⁺ ions. Group 7 atoms gain 1 electron to form Y⁻ ions.",
+      "right": "For a neutral compound, the total positive and negative charges must balance. One X²⁺ ion balances two Y⁻ ions, giving the formula XY₂.",
+      "wrong": {
+        "A": "XY has a 2+ charge from X and only a 1− charge from Y, leaving a net 1+ charge instead of a neutral compound.",
+        "B": "X₂Y has two X²⁺ ions (+4 total) and one Y⁻ ion (−1), which does not balance. You swapped the ion charges.",
+        "D": "X₂Y₂ has two X²⁺ ions (+4 total) and two Y⁻ ions (−2 total), so the charges do not balance, and its simplest ratio is XY rather than XY₂."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "D",
+      "idea": "Ionic compounds conduct electricity only when their ions are free to move and carry charge.",
+      "right": "In a solid lattice, ions are locked in place and cannot move. When melted (liquid) or dissolved in water (aqueous), the ions are free to move and carry charge.",
+      "wrong": {
+        "A": "Solid ionic compounds do not conduct electricity because the ions are fixed in a rigid lattice and cannot move.",
+        "B": "This includes the solid state, where ions cannot move, and misses the liquid (molten) state, where ions are free to move.",
+        "C": "This includes the solid state, where ions are fixed in place, and leaves out aqueous solution, where ions move freely."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Stronger electrostatic attraction between smaller, higher-charge ions gives a higher melting temperature.",
+      "right": "All four ions have 1+ or 1− charges, so size decides lattice strength. Na⁺ is smaller than K⁺, and F⁻ is smaller than Cl⁻. Smaller ions pack closer together, giving NaF the strongest attraction and highest melting temperature.",
+      "wrong": {
+        "A": "NaCl has the small Na⁺ ion, which helps. However, Cl⁻ is larger than F⁻, so the attraction in NaCl is weaker than in NaF.",
+        "C": "K⁺ is larger than Na⁺ and Cl⁻ is larger than F⁻. Larger ions sit further apart, giving KCl the weakest attraction here.",
+        "D": "KF has the small F⁻ ion, which helps. However, K⁺ is larger than Na⁺, so the attraction in KF is weaker than in NaF."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Positive ions move towards the negative electrode, and negative ions move towards the positive electrode.",
+      "right": "Green copper(II) chromate(VI) contains blue Cu²⁺ ions and yellow CrO₄²⁻ ions. Blue Cu²⁺ ions move towards the negative end, while yellow CrO₄²⁻ ions move towards the positive end.",
+      "wrong": {
+        "A": "The green colour splits into its separate ions under a DC supply. Blue Cu²⁺ ions move to the negative end, not a green mixture.",
+        "B": "The green solution is a mixture of blue and yellow ions that separate. Only the yellow CrO₄²⁻ ions move to the positive end.",
+        "D": "This reverses the ion charges. Positive Cu²⁺ (blue) is attracted to the negative end, and negative CrO₄²⁻ (yellow) to the positive end."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Isoelectronic ions have the same number of electrons. More protons pull the same electron shells in closer.",
+      "right": "N³⁻, F⁻, Na⁺ and Al³⁺ all have 10 electrons. Al³⁺ has 13 protons, the most here. Its stronger nuclear pull draws the electrons closest to the nucleus, giving the smallest radius.",
+      "wrong": {
+        "A": "N³⁻ has 10 electrons but only 7 protons. With the weakest nuclear pull on 10 electrons, it has the largest radius here.",
+        "B": "F⁻ has 10 electrons and 9 protons. Fewer protons than Al³⁺ means a weaker pull on the shells, so F⁻ is larger.",
+        "C": "Na⁺ has 10 electrons and 11 protons. It is smaller than N³⁻ and F⁻, but larger than Al³⁺ which has 13 protons."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "A cation has greater polarising power when it has a high charge density: a small radius and a large positive charge.",
+      "right": "A small radius concentrates the positive charge into a tiny volume, and a large charge pulls harder. Together, they give the strongest pull on a neighbouring anion's electrons.",
+      "wrong": {
+        "A": "A large charge helps, but a large radius spreads that charge out over a bigger volume, lowering charge density.",
+        "B": "A large radius spreads the charge out, and a small charge gives a weak pull. This gives the weakest polarising power.",
+        "C": "A small radius helps concentrate charge, but a small charge produces a much weaker pull on the anion's electrons."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "An anion is more easily polarised when its outer electrons are held loosely: a large radius and a large negative charge.",
+      "right": "In a large anion, outer electrons are far from the nucleus and well shielded. A large negative charge adds extra electron-electron repulsion. Both make the electron cloud easy to distort.",
+      "wrong": {
+        "B": "A large radius makes the anion easier to distort, which helps. However, a small charge gives less repulsion, so electrons are held tighter.",
+        "C": "A small radius keeps outer electrons close to the nucleus, and a small charge gives weak repulsion. This anion resists polarisation.",
+        "D": "A large charge helps, but a small radius keeps outer electrons close to the nucleus, where they are held tightly."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "An ionic equation removes spectator ions and shows only the ions that react to form the solid precipitate.",
+      "right": "Barium sulfate (BaSO₄) is insoluble, while Na⁺ and NO₃⁻ stay dissolved as spectator ions. Mixing Ba²⁺(aq) and SO₄²⁻(aq) forms solid BaSO₄(s).",
+      "wrong": {
+        "A": "Sodium nitrate (NaNO₃) is soluble in water, so Na⁺ and NO₃⁻ remain as aqueous spectator ions and do not form a solid.",
+        "B": "Barium is in Group 2, so it forms Ba²⁺ ions, not Ba⁺. One Ba²⁺ balances one SO₄²⁻ to make BaSO₄.",
+        "C": "Sodium is in Group 1, so it forms Na⁺ ions, not Na²⁺. Also, sodium nitrate is soluble and does not precipitate."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "A molecule is non-polar if its shape is symmetrical so all bond dipoles cancel out.",
+      "right": "CO₂ has polar C=O bonds, but the molecule is linear and symmetrical. The two equal dipoles point in opposite directions and cancel out, leaving no overall dipole.",
+      "wrong": {
+        "B": "HCl has only one polar bond (H—Cl) with chlorine more electronegative than hydrogen. Nothing cancels this dipole, so HCl is polar.",
+        "C": "H₂O is bent (V-shaped) because of two lone pairs on oxygen. Its two O—H dipoles do not point opposite each other, so it is polar.",
+        "D": "NH₃ is trigonal pyramidal with a lone pair on nitrogen. Its three N—H dipoles do not cancel out, making NH₃ polar."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Parts per million (ppm) is parts per 10⁶, while percentage (%) is parts per 100. Divide ppm by 10⁴ to get %.",
+      "right": "0.5 ppm means 0.5 molecules in 10⁶ air molecules. As a percentage: (0.5 ÷ 10⁶) × 100 = 0.5 × 10⁻⁴ = 0.00005%.",
+      "wrong": {
+        "A": "0.5% treats ppm as equal to percentage. A percentage is parts per 100, not per million, so divide 0.5 by 10 000.",
+        "B": "0.005% divides 0.5 by 100 instead of 10 000. Remember 1% is 10 000 ppm, not 100 ppm.",
+        "D": "0.0000005% divides 0.5 by 10⁶ without multiplying by 100. That gives the fraction, not the percentage."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "Alkanes react with halogens under UV light by free-radical substitution, swapping one H atom for one halogen atom.",
+      "right": "One Br atom replaces one H atom on ethane (C₂H₆) to make bromoethane (C₂H₅Br). The displaced H combines with the other Br atom to form HBr.",
+      "wrong": {
+        "A": "Substitution replaces one H atom and forms HBr, not H₂ gas. Making C₂H₄Br₂ + H₂ would require removing two H atoms.",
+        "C": "Breaking the C—C bond in ethane to make two CH₃Br molecules does not happen here. UV substitution swaps H, not C—C bonds.",
+        "D": "This splits ethane into CH₄ and CH₂Br₂ by breaking the C—C bond. Free-radical substitution keeps the carbon chain intact."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "A",
+      "idea": "UV light provides enough energy to break the weak Br—Br bond homolytically in initiation, forming two bromine radicals.",
+      "right": "Each bromine atom keeps one bonding electron when the Br—Br bond breaks (Br₂ → 2Br•). That homolytic fission starts the radical chain reaction.",
+      "wrong": {
+        "B": "Heterolytic breaking would form Br⁺ and Br⁻ ions, leaving both electrons on one atom. UV light splits the non-polar Br—Br bond evenly into radicals.",
+        "C": "The C—H bond is much stronger than the Br—Br bond, so UV light breaks Br—Br first to start the reaction.",
+        "D": "C—H bonds do not break heterolytically under UV light; UV light triggers homolytic fission of the weaker Br—Br bond."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Members of a homologous series share the same general formula, with each member differing by a CH₂ group.",
+      "right": "All non-cyclic alkanes follow the general formula CₙH₂ₙ₊₂. Each step up the series adds one CH₂ unit.",
+      "wrong": {
+        "A": "Empirical formula is the simplest ratio of atoms, which changes across alkanes: CH₄ for methane, CH₃ for ethane, C₃H₈ for propane.",
+        "C": "Molecular formula gives the actual number of atoms in one molecule, so it is different for each alkane (CH₄, C₂H₆, C₃H₈).",
+        "D": "Structural formula shows how atoms are arranged in a specific molecule, so different alkanes and isomers have different structural formulas."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Cracking conserves atoms: the total numbers of C and H atoms in all products must equal those in the original alkane (C₁₀H₂₂).",
+      "right": "Hexene (C₆H₁₂) plus propane (C₃H₈) totals C₉H₂₀, missing 1 C and 2 H atoms from C₁₀H₂₂. Since atoms cannot vanish, this mixture cannot form.",
+      "wrong": {
+        "A": "Pentene (C₅H₁₀) plus pentane (C₅H₁₂) totals C₁₀H₂₂, which balances all C and H atoms.",
+        "B": "Ethene (C₂H₄), butene (C₄H₈) and butane (C₄H₁₀) total C₁₀H₂₂, which balances all C and H atoms.",
+        "C": "Propene (C₃H₆), propane (C₃H₈) and butene (C₄H₈) total C₁₀H₂₂, which balances all C and H atoms."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "List structural isomers systematically by placing the two chlorine atoms on the 3-carbon propane chain without repeating mirror flips.",
+      "right": "On a 3-carbon chain (C1–C2–C3), two Cl atoms can sit on the same carbon (1,1-dichloropropane and 2,2-dichloropropane) or on different carbons (1,2-dichloropropane and 1,3-dichloropropane). That gives 4 structural isomers.",
+      "wrong": {
+        "A": "2 misses several positions, such as putting both chlorines on the middle carbon (2,2-) or at opposite ends (1,3-).",
+        "B": "3 misses one arrangement, often forgetting either 2,2-dichloropropane or 1,3-dichloropropane.",
+        "D": "5 double-counts a duplicate like 2,3-dichloropropane, which is identical to 1,2-dichloropropane numbered from the other end."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "Use the equation ratio to find moles of CO₂, then multiply by Avogadro's constant L to get the number of molecules.",
+      "right": "1 mol hexane gives 6 mol CO₂, so 2 × 10⁻³ mol hexane gives 6 × 2 × 10⁻³ = 0.012 mol CO₂. Molecules = 0.012 × 6.02 × 10²³ = 7.22 × 10²¹.",
+      "wrong": {
+        "A": "1.20 × 10²¹ multiplies 2 × 10⁻³ mol directly by L, using a 1 : 1 ratio instead of multiplying by 6 for CO₂.",
+        "C": "8.43 × 10²¹ uses the coefficient 7 (from 7H₂O) instead of 6 (from 6CO₂): 7 × 2 × 10⁻³ × L.",
+        "D": "3.18 × 10²³ multiplies 0.012 × L by 44 (the molar mass of CO₂). Multiply moles directly by L without using molar mass."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "Combustion pollutants come from elements present in the alkane fuel (C, H, sulfur impurities) and air.",
+      "right": "Alkanes contain only carbon and hydrogen, sometimes with sulfur impurities. Neither the fuel nor air contains chlorine, so hydrogen chloride (HCl) cannot form.",
+      "wrong": {
+        "B": "Fossil alkane fuels often contain small amounts of sulfur impurities, which burn in air to form sulfur dioxide.",
+        "C": "Incomplete combustion of alkanes in a limited oxygen supply produces soot (carbon particulates).",
+        "D": "Incomplete combustion of alkanes in limited oxygen produces toxic carbon monoxide gas."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Track the iron atoms between the starting Fe₂O₃ and final Fe: each 1 mol of Fe₂O₃ contains 2 mol of Fe atoms.",
+      "right": "Each 1 mol of Fe₂O₃ (Mr = 159.6) produces 2 mol of Fe (2 × 55.8 = 111.6). Mass of Fe = (39.9 ÷ 159.6) × 111.6 = 0.25 × 111.6 = 27.90 tonnes.",
+      "wrong": {
+        "A": "6.98 tonnes divides the correct mass by 4, using a 2 : 1 ratio of Fe₂O₃ to Fe instead of 1 : 2.",
+        "B": "13.95 tonnes uses a 1 : 1 ratio of Fe₂O₃ to Fe (0.25 × 55.8). Remember each Fe₂O₃ formula unit has 2 Fe atoms.",
+        "D": "41.85 tonnes uses a 1 : 3 ratio (0.75 × 55.8), taking the 3Fe from Step 2 without accounting for 3Fe₂O₃ making 2Fe₃O₄."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "B",
+      "idea": "Moles of ions = concentration (mol dm⁻³) × volume (dm³) × number of ions per formula unit. Convert cm³ to dm³ by dividing by 1000.",
+      "right": "KCl gives 2 ions (K⁺ and Cl⁻). For B: 0.40 × 0.03 × 2 = 0.024 mol of ions. That is greater than A (0.020 mol), C (0.018 mol) and D (0.018 mol).",
+      "wrong": {
+        "A": "20.0 cm³ is 0.020 dm³, and KCl gives 2 ions. Moles of ions = 0.020 × 0.5 × 2 = 0.020 mol, which is less than 0.024 mol.",
+        "C": "10.0 cm³ is 0.010 dm³, and CaCl₂ gives 3 ions. Moles of ions = 0.010 × 0.6 × 3 = 0.018 mol, which is less than 0.024 mol.",
+        "D": "CaCl₂ gives 3 ions (Ca²⁺ and two Cl⁻). Moles of ions = 0.15 × 0.04 × 3 = 0.018 mol, which is less than 0.024 mol."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "C",
+      "idea": "Atom economy = (molar mass of desired product ÷ total molar mass of all reactants) × 100, using equation balancing numbers.",
+      "right": "Desired product is 3O₂: mass = 3 × 32.0 = 96.0. Total mass of 2KClO₃ = 2 × (39.1 + 35.5 + 48.0) = 245.2. Atom economy = (96.0 ÷ 245.2) × 100 = 39.2%.",
+      "wrong": {
+        "A": "13.1% uses only one O₂ molecule (32.0 ÷ 245.2 × 100) instead of 3O₂ (96.0). Always include the balancing number.",
+        "B": "26.1% uses two O₂ molecules (64.0 ÷ 245.2 × 100) instead of 3O₂ (96.0).",
+        "D": "64.3% divides the mass of 3O₂ by the mass of the byproduct 2KCl (96.0 ÷ 149.2 × 100), instead of the total mass of 2KClO₃."
+      },
+      "checked": "machine"
+    }
+  }
+}

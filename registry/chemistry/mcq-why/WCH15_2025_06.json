@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2025_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "A redox reaction is feasible under standard conditions when $E^{\\ominus}_{\\text{cell}} = E^{\\ominus}_{\\text{reduction}} - E^{\\ominus}_{\\text{oxidation}} > 0$.",
+      "right": "Here $\\text{V}^{3+}$ is reduced to $\\text{V}^{2+}$ ($E^{\\ominus} = -0.26$ V). Only $\\text{Zn}^{2+}/\\text{Zn}$ ($-0.76$ V) has a more negative $E^{\\ominus}$, giving $E^{\\ominus}_{\\text{cell}} = -0.26 - (-0.76) = +0.50$ V, so Zn can reduce $\\text{V}^{3+}$.",
+      "wrong": {
+        "A": "$\\text{Ag}^+/\\text{Ag}$ has $E^{\\ominus} = +0.80$ V, which is more positive than $-0.26$ V, giving $E^{\\ominus}_{\\text{cell}} = -1.06$ V. Ag cannot reduce $\\text{V}^{3+}$.",
+        "B": "$\\text{Cu}^{2+}/\\text{Cu}^+$ has $E^{\\ominus} = +0.15$ V, which is more positive than $-0.26$ V, giving $E^{\\ominus}_{\\text{cell}} = -0.41$ V. $\\text{Cu}^+$ cannot reduce $\\text{V}^{3+}$.",
+        "C": "$\\text{Fe}^{3+}/\\text{Fe}^{2+}$ has $E^{\\ominus} = +0.77$ V, which is more positive than $-0.26$ V, giving $E^{\\ominus}_{\\text{cell}} = -1.03$ V. $\\text{Fe}^{2+}$ cannot reduce $\\text{V}^{3+}$."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "C",
+      "idea": "In a manganate(VII) titration against $\\text{Fe}^{2+}$, purple $\\text{MnO}_4^-$ is decolourised until the first drop in excess turns the pale green flask contents pale pink.",
+      "right": "The flask holds pale green $\\text{Fe}^{2+}$ ions (forming pale yellow/green $\\text{Fe}^{3+}$ and almost colourless $\\text{Mn}^{2+}$). At the end-point, the first excess drop of purple $\\text{MnO}_4^-$ turns the mixture pale pink.",
+      "wrong": {
+        "A": "Pale pink to pale green reverses the colour change. The flask starts pale green with $\\text{Fe}^{2+}$ and ends pale pink when excess $\\text{MnO}_4^-$ appears.",
+        "B": "Purple to pale pink describes the $\\text{MnO}_4^-$ solution being diluted, not the flask solution changing from pale green at the end-point.",
+        "D": "Pale pink is the final end-point colour, not the starting colour, and you stop at pale pink rather than adding enough to turn it deep purple."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "A",
+      "idea": "Find moles of $\\text{MnO}_4^-$ from $c \\times V$, multiply by 5 using the 1:5 equation ratio, then divide by the $\\text{Fe}^{2+}$ volume in dm³.",
+      "right": "Moles of $\\text{MnO}_4^- = 0.0500 \\times 0.01895 = 9.475 \\times 10^{-4}$ mol. From the 1:5 ratio, moles of $\\text{Fe}^{2+} = 5 \\times 9.475 \\times 10^{-4} = 4.7375 \\times 10^{-3}$ mol. Concentration $= \\frac{4.7375 \\times 10^{-3}}{0.0250} = 0.190$ mol dm⁻³.",
+      "wrong": {
+        "B": "$7.58 \\times 10^{-3}$ divides the moles of $\\text{MnO}_4^-$ by 5 instead of multiplying by 5. One $\\text{MnO}_4^-$ reacts with five $\\text{Fe}^{2+}$ ions.",
+        "C": "$4.74 \\times 10^{-3}$ is the number of moles of $\\text{Fe}^{2+}$ in 25.0 cm³. You still must divide by 0.0250 dm³ to get concentration.",
+        "D": "$1.90 \\times 10^{-4}$ divides by 25.0 cm³ without converting to dm³ (giving moles per cm³ instead of moles per dm³)."
+      },
+      "checked": "machine"
+    },
+    "2(c)": {
+      "key": "D",
+      "idea": "A titre is the difference between two burette readings, so total uncertainty is $2 \\times 0.05 = \\pm 0.10$ cm³; percentage error $= \\frac{\\text{total uncertainty}}{\\text{titre}} \\times 100\\%$.",
+      "right": "Two burette readings give a total uncertainty of $2 \\times 0.05 = \\pm 0.10$ cm³. Percentage error $= \\frac{0.10}{18.95} \\times 100\\% = \\pm 0.53\\%$.",
+      "wrong": {
+        "A": "$\\pm 0.20\\%$ uses only one reading's uncertainty ($\\pm 0.05$ cm³) and divides by the 25.0 cm³ pipette volume instead of the 18.95 cm³ titre.",
+        "B": "$\\pm 0.26\\%$ uses only one burette reading ($\\frac{0.05}{18.95} \\times 100\\%$). A titre needs two readings (start and end), doubling the uncertainty to $\\pm 0.10$ cm³.",
+        "C": "$\\pm 0.40\\%$ uses two readings ($\\pm 0.10$ cm³), but divides by the 25.0 cm³ flask volume instead of the 18.95 cm³ titre."
+      },
+      "checked": "machine"
+    },
+    "2(d)": {
+      "key": "D",
+      "idea": "Find the oxidation numbers of Mn in $\\text{MnO}_4^-$ and $\\text{Mn}^{2+}$, and of Fe in $\\text{Fe}^{2+}$ and $\\text{Fe}^{3+}$.",
+      "right": "In $\\text{MnO}_4^-$, four $\\text{O}^{2-}$ give $-8$, so Mn is $+7$ (VII), falling to $+2$ (II) in $\\text{Mn}^{2+}$. $\\text{Fe}^{2+}$ is $+2$ (II) and is oxidised to $+3$ (III) in $\\text{Fe}^{3+}$.",
+      "wrong": {
+        "A": "This reverses both changes: $\\text{MnO}_4^-$ is reduced from VII to II (not oxidised II to VII), and $\\text{Fe}^{2+}$ is oxidised from II to III.",
+        "B": "Iron II → III is right, but manganese goes from VII in $\\text{MnO}_4^-$ to II in $\\text{Mn}^{2+}$, not II → VII.",
+        "C": "Manganese VII → II is right, but $\\text{Fe}^{2+}$ is oxidised to $\\text{Fe}^{3+}$ (II → III), not reduced (III → II)."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "An electrode reaction in a fuel cell is a half-equation showing either oxidation (losing $\\text{e}^-$) or reduction (gaining $\\text{e}^-$).",
+      "right": "$\\text{O}_2(\\text{g}) + 2\\text{H}_2\\text{O}(\\text{l}) + 4\\text{e}^- \\rightarrow 4\\text{OH}^-(\\text{aq})$ is the reduction half-equation at the positive electrode in an alkaline hydrogen–oxygen fuel cell.",
+      "wrong": {
+        "A": "$\\text{O}_2(\\text{g}) + 2\\text{H}_2(\\text{g}) \\rightarrow 2\\text{H}_2\\text{O}(\\text{l})$ is the overall cell reaction, not an individual electrode half-equation.",
+        "C": "$4\\text{H}^+(\\text{aq}) + 4\\text{OH}^-(\\text{aq}) \\rightarrow 4\\text{H}_2\\text{O}(\\text{l})$ is a neutralisation reaction with no electron transfer.",
+        "D": "This equation produces $\\text{H}_2$ and $\\text{O}_2$ rather than consuming them as fuel and oxidant at a fuel cell electrode."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "When d-block atoms form positive ions, electrons are removed from the 4s sub-shell before the 3d sub-shell.",
+      "right": "A neutral Zn atom has configuration [Ar] 3d¹⁰ 4s². Forming $\\text{Zn}^{2+}$ removes the two outer 4s electrons, leaving [Ar] 3d¹⁰.",
+      "wrong": {
+        "B": "[Ar] 3d¹⁰ 4s² is the electronic configuration of a neutral Zn atom before any electrons are lost.",
+        "C": "[Ar] 3d⁹ 4s¹ wrongly removes one 3d electron and one 4s electron. Both 4s electrons are lost before any 3d electron.",
+        "D": "[Ar] 3d⁸ 4s² removes two 3d electrons instead of the two outer 4s electrons."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Aqueous vanadium ions have characteristic colours by oxidation state: $+5$ (VO₂⁺) yellow, $+4$ (VO²⁺) blue, $+3$ (V³⁺) green, $+2$ (V²⁺) purple.",
+      "right": "An aqueous solution of V²⁺ ions (oxidation state $+2$) is purple.",
+      "wrong": {
+        "A": "Blue is the colour of aqueous VO²⁺ ions (vanadium in the $+4$ oxidation state), not V²⁺.",
+        "B": "Green is the colour of aqueous V³⁺ ions (vanadium in the $+3$ oxidation state), not V²⁺.",
+        "D": "Yellow is the colour of aqueous VO₂⁺ ions (vanadium in the $+5$ oxidation state), not V²⁺."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "A bidentate ligand needs two separate atoms with lone pairs positioned to form two dative covalent bonds to one metal ion; H₂O, OH⁻ and NH₃ are monodentate.",
+      "right": "Each of H₂O, OH⁻ and NH₃ has only one donor atom (O or N) that bonds to a metal ion, so they are monodentate ligands, not bidentate.",
+      "wrong": {
+        "B": "All three have a lone pair on O or N, so all can act as electron pair donors (this statement is true, not incorrect).",
+        "C": "All three donate a lone pair to a central metal ion to form dative covalent bonds (this statement is true, not incorrect).",
+        "D": "All three commonly act as ligands in transition metal complex ions such as [Cu(H₂O)₆]²⁺, [Cu(NH₃)₄(H₂O)₂]²⁺ and Cr(OH)₃(H₂O)₃ (true, not incorrect)."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "An amine $\\text{RNH}_2$ reacts with an acyl chloride $\\text{R}'\\text{COCl}$ to form an N-substituted amide $\\text{R}'\\text{CONHR}$, named after the acyl chain with the alkyl group on N.",
+      "right": "Butylamine ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{NH}_2$) attacks ethanoyl chloride ($\\text{CH}_3\\text{COCl}$) to form $\\text{CH}_3\\text{CONHCH}_2\\text{CH}_2\\text{CH}_2\\text{CH}_3$. The 2-carbon acyl part gives ethanamide, with a butyl group on N: N-butylethanamide.",
+      "wrong": {
+        "A": "Ethanamide ($\\text{CH}_3\\text{CONH}_2$) would form from ammonia plus ethanoyl chloride. Butylamine leaves its butyl group attached to nitrogen.",
+        "B": "Butanamide ($\\text{C}_3\\text{H}_7\\text{CONH}_2$) would come from butanoyl chloride plus ammonia, not butylamine plus ethanoyl chloride.",
+        "D": "N-ethylbutanamide swaps the chains, putting the 4-carbon chain on the $\\text{C=O}$ side and the 2-carbon chain on N. Here the $\\text{C=O}$ comes from ethanoyl chloride (2 carbons)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Reducing an aromatic nitro group ($-\\text{NO}_2$) to an amino group ($-\\text{NH}_2$) uses tin and concentrated hydrochloric acid under reflux (followed by NaOH to free the amine).",
+      "right": "In the lab, nitrobenzene compounds are reduced to phenylamines by heating under reflux with tin (Sn) and concentrated hydrochloric acid (HCl), then neutralising the salt formed.",
+      "wrong": {
+        "A": "$\\text{K}_2\\text{Cr}_2\\text{O}_7$ and $\\text{H}^+$ is an oxidising agent, whereas converting $-\\text{NO}_2$ to $-\\text{NH}_2$ is a reduction.",
+        "B": "$\\text{LiAlH}_4$ in dry ether reduces carbonyls, carboxylic acids and nitriles, but does not reduce aromatic nitro groups to amines in this syllabus.",
+        "C": "Passing $\\text{H}_2$ gas alone at high temperature without a metal catalyst does not reduce aromatic nitro groups."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "An amino acid exists as a zwitterion ($\\text{H}_3\\text{N}^+\\text{CHRCOO}^-$) near its isoelectric point (around pH 6), while acidic pH protonates $-\\text{COO}^-$ and alkaline pH deprotonates $-\\text{NH}_3^+$.",
+      "right": "The structure shown has both $-\\text{NH}_3^+$ and $-\\text{COO}^-$, which is the neutral zwitterion. Phenylalanine is in this form around neutral or slightly acidic pH (pH 6).",
+      "wrong": {
+        "A": "At pH 2 (strongly acidic), excess $\\text{H}^+$ protonates the carboxylate group to $-\\text{COOH}$, giving a positive ion with $-\\text{NH}_3^+$ and $-\\text{COOH}$.",
+        "C": "At pH 10 (alkaline), $\\text{OH}^-$ removes a proton from $-\\text{NH}_3^+$, leaving a negative ion with $-\\text{NH}_2$ and $-\\text{COO}^-$.",
+        "D": "At pH 14 (strongly alkaline), the amine group loses $\\text{H}^+$, giving $-\\text{NH}_2$ and $-\\text{COO}^-$ instead of the zwitterion."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "A dicarboxylic acid and a diamine condense by losing $\\text{H}_2\\text{O}$ between each $-\\text{COOH}$ and $-\\text{NH}_2$ to form amide links ($-\\text{CO}-\\text{NH}-$).",
+      "right": "The diacid loses OH from each end, leaving two $\\text{C=O}$ groups on the benzene ring. The diamine loses H from each end, leaving two NH groups on the 3-carbon chain. Joining them gives repeat unit C.",
+      "wrong": {
+        "A": "This replaces one of the NH nitrogen atoms with a carbon and adds an extra carbonyl group to the repeat unit.",
+        "B": "This includes an extra $\\text{C=O}$ group at the right-hand end of the repeat unit instead of ending at the NH nitrogen.",
+        "D": "This includes an extra NH group at the left-hand end of the repeat unit, whereas the diacid ends at a $\\text{C=O}$ group."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "B",
+      "idea": "The $-\\text{C}\\equiv\\text{N}$ group is the nitrile functional group.",
+      "right": "In step A, the $-\\text{C}\\equiv\\text{N}$ group attached to the benzene ring is replaced by a $-\\text{COCH}_2\\text{CH}_3$ acyl group. A $-\\text{C}\\equiv\\text{N}$ group is a nitrile.",
+      "wrong": {
+        "A": "The phenyl group ($\\text{C}_6\\text{H}_5-$) stays unchanged in the product of step A.",
+        "C": "An amine has nitrogen single-bonded to carbon and hydrogens ($-\\text{NH}_2$), whereas here nitrogen is triple-bonded to carbon ($-\\text{C}\\equiv\\text{N}$).",
+        "D": "An amide has nitrogen next to a carbonyl group ($-\\text{CONH}_2$), whereas here there is no oxygen or $\\text{C=O}$."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "C",
+      "idea": "In step B, HCN adds across the $\\text{C=O}$ double bond as $\\text{CN}^-$ attacks the $\\delta^+$ carbonyl carbon, which is nucleophilic addition.",
+      "right": "The cyanide ion ($\\text{CN}^-$) acts as a nucleophile, donating a lone pair to the electron-deficient $\\delta^+$ carbon of $\\text{C=O}$, and the group adds across the double bond without anything leaving: nucleophilic addition.",
+      "wrong": {
+        "A": "The carbonyl carbon is $\\delta^+$ (electron-deficient), so it is attacked by a nucleophile, not an electrophile.",
+        "B": "Nothing is substituted and the carbon is attacked by a nucleophile (CN⁻), not an electrophile.",
+        "D": "Atoms add across the $\\text{C=O}$ bond to form a single product with no group lost, so it is addition, not substitution."
+      },
+      "checked": "machine"
+    },
+    "11(c)": {
+      "key": "B",
+      "idea": "Adding HCN to a ketone or aldehyde uses HCN with a catalytic amount of KCN (slightly acidic) to supply both $\\text{CN}^-$ nucleophiles and $\\text{H}^+$.",
+      "right": "Step B forms a hydroxynitrile from a ketone using HCN and KCN. KCN provides enough $\\text{CN}^-$ ions for the initial nucleophilic attack, while HCN supplies $\\text{H}^+$ to protonate the $\\text{O}^-$ intermediate.",
+      "wrong": {
+        "A": "KCN with NaOH is too alkaline, leaving too few $\\text{H}^+$ ions; the reaction needs slightly acidic conditions from HCN and KCN.",
+        "C": "HCl and $\\text{KNO}_2$ (nitrous acid) react with aromatic amines to form diazonium ions, not with ketones.",
+        "D": "$\\text{HNO}_3$ and $\\text{H}_2\\text{SO}_4$ are nitrating reagents used for electrophilic substitution on benzene rings."
+      },
+      "checked": "machine"
+    },
+    "11(d)": {
+      "key": "C",
+      "idea": "Count the carbon atoms in the final product ($\\text{C}_{10}\\text{H}_{15}\\text{NO}$), multiply by 12.0, and divide by $M_r = 165$.",
+      "right": "The final product has 6 carbons in the benzene ring, 1 at the C(OH) carbon, 1 in $\\text{CH}_2\\text{NH}_2$, and 2 in the ethyl group: 10 carbons total. Percentage of carbon $= \\frac{10 \\times 12.0}{165} \\times 100\\% = 72.7\\%$.",
+      "wrong": {
+        "A": "58.2% comes from counting only 8 carbon atoms ($\\frac{96}{165} \\times 100\\%$), missing two of the side-chain carbons.",
+        "B": "65.5% comes from counting only 9 carbon atoms ($\\frac{108}{165} \\times 100\\%$), missing one carbon in the side chain.",
+        "D": "80.0% comes from counting 11 carbon atoms ($\\frac{132}{165} \\times 100\\%$), adding one extra carbon."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Find moles of $\\text{CO}_2$ formed, divide by moles of compound to get the number of carbons $n$, then find the $M_r$ of $\\text{C}_n\\text{H}_{2n-6}$.",
+      "right": "Moles of $\\text{CO}_2 = \\frac{11.0}{44.0} = 0.250$ mol. Each mole of compound gives $\\frac{0.250}{0.025} = 10$ mol of $\\text{CO}_2$, so $n = 10$. The formula is $\\text{C}_{10}\\text{H}_{14}$, giving $M_r = 10(12) + 14(1) = 134$.",
+      "wrong": {
+        "A": "64 is the $M_r$ of $\\text{C}_5\\text{H}_4$, from halving $n = 10$ to 5. A benzene ring needs at least 6 carbons, and 0.25 mol $\\text{CO}_2$ from 0.025 mol means $n = 10$.",
+        "B": "78 is the $M_r$ of unsubstituted benzene ($\\text{C}_6\\text{H}_6$), which would produce only $6 \\times 0.025 = 0.15$ mol of $\\text{CO}_2$ instead of 0.25 mol.",
+        "C": "128 is the $M_r$ of $\\text{C}_{10}\\text{H}_8$ (doubling $\\text{C}_5\\text{H}_4$), which does not fit $\\text{C}_n\\text{H}_{2n-6}$ ($2(10) - 6 = 14$ hydrogens, not 8)."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "B",
+      "idea": "Count the number of chemically different carbon environments in the molecule; each unique environment gives one ¹³C NMR peak.",
+      "right": "2,2-dimethylpropane is $\\text{C}(\\text{CH}_3)_4$. By symmetry, all four $\\text{CH}_3$ carbons are identical (1 peak), and the central carbon is a second environment (1 peak), giving two peaks in total.",
+      "wrong": {
+        "A": "One peak assumes all five carbons are equivalent, forgetting that the central carbon has no hydrogens while the four outer methyl carbons each have three.",
+        "C": "Three peaks treats some of the four methyl groups as different, even though all four are joined symmetrically to the same central carbon.",
+        "D": "Five peaks assumes every carbon atom gives its own peak, ignoring the symmetry that makes all four methyl carbons equivalent."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "B",
+      "idea": "In 2,3-dimethylbutane, $(\\text{CH}_3)_2\\text{CH}-\\text{CH}(\\text{CH}_3)_2$, the 12 equivalent $\\text{CH}_3$ protons are split by 1 adjacent CH proton into a tall doublet, while the 2 CH protons split into a small multiplet.",
+      "right": "Spectrum B shows a large doublet near $\\delta$ 0.9 ppm for the 12 equivalent $\\text{CH}_3$ protons split by 1 adjacent CH proton ($n + 1 = 2$). It also has a small multiplet near $\\delta$ 1.4 ppm for the 2 CH protons split by 6 adjacent $\\text{CH}_3$ protons.",
+      "wrong": {
+        "A": "Spectrum A shows a single singlet, meaning only one proton environment (like 2,3-dimethylbut-2-ene, which has no CH protons).",
+        "C": "Spectrum C shows a triplet near $\\delta$ 0.9 ppm and a multiplet near $\\delta$ 1.4 ppm, matching a $\\text{CH}_3$ next to a $\\text{CH}_2$ (like propane) rather than next to a single CH.",
+        "D": "Spectrum D has many overlapping multiplets from four proton environments (like 2-methylbutane), whereas symmetrical 2,3-dimethylbutane has only two."
+      },
+      "checked": "machine"
+    }
+  }
+}

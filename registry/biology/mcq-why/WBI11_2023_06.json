@@ -1,0 +1,86 @@
+{
+  "paper": "WBI11_2023_06",
+  "status": "pilot",
+  "parts": {
+    "2(a)": {
+      "key": "C",
+      "idea": "Heart valves open and shut because of pressure differences. The mitral valve shuts when the pressure in the ventricle rises above the pressure in the atrium.",
+      "right": "At R the ventricle starts to contract, so its pressure starts to rise. It is soon higher than the pressure in the atrium. Blood is pushed back against the mitral valve and shuts it. The volume graph agrees: the ventricle is full here and its volume stops changing.",
+      "wrong": {
+        "A": "At P the pressure is already rising steeply, so the ventricle is already contracting. The mitral valve shut before this, right at the start of the rise.",
+        "B": "At Q the pressure is falling at the end of contraction. The mitral valve shut much earlier, before the contraction began.",
+        "D": "At S the pressure has dropped to almost zero after contraction. It is now lower than in the atrium, so the mitral valve opens here. Look at the volume graph: it starts to rise just after S."
+      }
+    },
+    "4(a)(i)": {
+      "key": "D",
+      "idea": "Magnification = image size ÷ actual size. Both sizes must be in the same unit.",
+      "right": "The body in the drawing measures about 48 mm. The real body is 1.8 mm long. So magnification = $\\frac{48}{1.8}$ = 26.7, which is $2.67 \\times 10^1$.",
+      "wrong": {
+        "A": "This is 1.8 ÷ 48, the sum turned upside down. You divide the image size by the actual size, not the other way round. A drawing bigger than the real hydra must give a number above 1.",
+        "B": "This is 1.8 ÷ 4.8. The sum is upside down, and the drawing was measured in cm while the real length is in mm. Use mm for both, and put the image size on top.",
+        "C": "This is 4.8 ÷ 1.8. The drawing was measured in cm (4.8 cm) but the real length is in mm. Change 4.8 cm to 48 mm first, so both are in mm."
+      }
+    },
+    "4(a)(ii)": {
+      "key": "B",
+      "idea": "The radius is half the diameter. Put the radius and the length into the formula surface area = 2πrl.",
+      "right": "The diameter is 1 mm, so r = 0.5 mm. The length is l = 1.8 mm. So surface area = 2π × 0.5 × 1.8 = 1.8π mm².",
+      "wrong": {
+        "A": "This is half the right answer. It comes from leaving out the 2 in 2πrl, or halving the radius twice. Use 2 × π × 0.5 × 1.8.",
+        "C": "This uses the diameter (1 mm) as the radius. The formula needs the radius, which is half the diameter: 0.5 mm.",
+        "D": "This is three times the right answer, so a number has gone in wrong. Check each value: 2, then r = 0.5 mm, then l = 1.8 mm. Their product with π is 1.8π."
+      }
+    },
+    "5(c)(i)": {
+      "key": "D",
+      "idea": "The genetic code is a triplet code: 3 bases code for one amino acid. A gene also needs a stop codon at the end.",
+      "right": "32 amino acids need 32 × 3 = 96 bases. The gene must also end with a stop codon, which is 3 more bases. So the minimum is 96 + 3 = 99 bases.",
+      "wrong": {
+        "A": "This gives one base for each amino acid. But each amino acid is coded by a triplet of 3 bases, so 32 is far too few.",
+        "B": "This counts 33 codons: 32 for the amino acids and 1 stop codon. But each codon is 3 bases, so multiply by 3 to get 99.",
+        "C": "96 bases code for the 32 amino acids. But this forgets the stop codon at the end, which adds 3 more bases."
+      }
+    },
+    "6(a)": {
+      "key": "C",
+      "idea": "Every amino acid has an amine group and a carboxyl group, so proteins always contain C, H, O and N. Many also contain sulfur.",
+      "right": "Statement 1 is false: proteins also contain oxygen, and often sulfur. Statement 2 is true: haemoglobin, for example, is made of four polypeptide chains. Statement 3 is true: hydrogen bonds hold the secondary structure in place. So 2 statements are true.",
+      "wrong": {
+        "A": "Statements 2 and 3 are true. Some proteins, like haemoglobin, have more than one chain. Hydrogen bonds hold helices and sheets in shape.",
+        "B": "Only one statement is false, not two. Both statement 2 (more than one chain) and statement 3 (hydrogen bonds) are true.",
+        "D": "Statement 1 is false. The carboxyl group of every amino acid contains oxygen, so proteins are not made only of C, H and N."
+      }
+    },
+    "6(b)": {
+      "key": "D",
+      "idea": "An unsaturated fatty acid has at least one C=C double bond. Each double bond means two fewer hydrogen atoms in the chain.",
+      "right": "Unsaturated means the chain has C=C double bonds, so the answer is yes. With fewer hydrogens for the same number of carbons, the carbon : hydrogen ratio is higher than in a saturated fatty acid.",
+      "wrong": {
+        "A": "Both parts are wrong. An unsaturated fatty acid does contain C=C double bonds. Having fewer hydrogens also makes its carbon : hydrogen ratio higher, not lower.",
+        "B": "The ratio is right, but an unsaturated fatty acid does contain C=C double bonds. A fatty acid with none is saturated.",
+        "C": "The double bonds are right. But each C=C means fewer hydrogens for the same carbons, so the carbon : hydrogen ratio goes up, not down."
+      }
+    },
+    "8(a)": {
+      "key": "A",
+      "idea": "A lifestyle factor is one a person can change by what they do, such as diet, exercise or smoking. Age cannot be changed.",
+      "right": "The table lists age, blood pressure, smoking, total cholesterol and HDL cholesterol. Smoking is a lifestyle choice. Diet and exercise change blood pressure and both cholesterol levels. Only age is not influenced by lifestyle, so the answer is 1.",
+      "wrong": {
+        "B": "Only age is out of a person's control. Blood pressure may seem fixed, but salt, weight, exercise and stress all change it.",
+        "C": "This probably counts the two cholesterol readings with age. But diet and exercise change both total and HDL cholesterol, so they are influenced by lifestyle.",
+        "D": "This counts everything except smoking. But blood pressure and both cholesterol levels also change with diet and exercise. Only age cannot be changed."
+      }
+    },
+    "9(a)(i)": {
+      "key": "B",
+      "idea": "Read how each line follows the sea water. A strict osmoconformer matches it all the way, a partial one changes with it only partly, and an osmoregulator stays constant.",
+      "right": "Q is a straight line that rises steadily with the sea water, so Q is a strict osmoconformer. R is flat: its cells stay the same whatever the sea water does, so R is an osmoregulator. P changes only a little at first and then rises, so P is a partial osmoconformer.",
+      "wrong": {
+        "A": "P is right, but Q and R are swapped. Q's line keeps rising with the sea water, so it does not control its cells. R's flat line shows the control of an osmoregulator.",
+        "C": "This swaps P and R. P's line changes with the sea water, so P is not an osmoregulator. R is the flat line, so R is the osmoregulator.",
+        "D": "This swaps P and Q. Q's straight line matches the sea water all the way, so Q is the strict one. P's line bends, changing only partly, so P is partial."
+      }
+    }
+  }
+}

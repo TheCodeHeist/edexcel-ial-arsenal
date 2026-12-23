@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2026_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "An ionic equation removes all spectator ions — aqueous ions that appear unchanged on both sides of the equation.",
+      "right": "In $\\ce{HCO3-(aq) + H+(aq) -> CO2(g) + H2O(l)}$, every species shown actually reacts or forms a new molecule. No unchanged spectator ions remain, so it is a true ionic equation.",
+      "wrong": {
+        "A": "The ethanoate ion, $\\ce{CH3COO-(aq)}$, appears unchanged on both sides. Since a spectator ion is still written in, it has not been cancelled out.",
+        "B": "The sulfate ion, $\\ce{SO4^{2-}(aq)}$, appears unchanged on both sides. It is a spectator ion and should be cancelled out.",
+        "C": "Both $\\ce{K+(aq)}$ and $\\ce{NO3-(aq)}$ appear unchanged on both sides. They are spectator ions and must be omitted."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Hydrogen bonding needs a hydrogen atom covalently bonded to N, O or F, plus a lone pair on N, O or F in a neighbouring molecule.",
+      "right": "Ammonia ($\\ce{NH3}$) has H atoms bonded directly to electronegative N, and each N atom has a lone pair. So liquid $\\ce{NH3}$ molecules form hydrogen bonds with each other.",
+      "wrong": {
+        "B": "In hydrogen chloride ($\\ce{HCl}$), Cl is too large and not electronegative enough for hydrogen bonding; it only has permanent dipole–dipole and London forces.",
+        "C": "In hydrogen cyanide ($\\ce{H-C#N}$), the H atom is covalently bonded to carbon, not nitrogen. Without an $\\ce{H-N}$, $\\ce{H-O}$ or $\\ce{H-F}$ bond, it cannot hydrogen bond.",
+        "D": "Methane ($\\ce{CH4}$) has only C–H bonds and no lone pairs, so its molecules are non-polar and only have London forces."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Permanent dipole–permanent dipole interactions occur between polar molecules — molecules with polar bonds that do not cancel out by symmetry.",
+      "right": "Chloromethane ($\\ce{CH3Cl}$) has a polar C–Cl bond and is not symmetrical, so the molecule has an overall dipole and permanent dipole–dipole attractions.",
+      "wrong": {
+        "B": "Ethene ($\\ce{C2H4}$) is symmetrical and has very weakly polar C–H bonds, so the molecule is non-polar and only has London forces.",
+        "C": "Sulfur hexafluoride ($\\ce{SF6}$) has polar S–F bonds, but its symmetrical octahedral shape makes all six bond dipoles cancel out, leaving a non-polar molecule.",
+        "D": "Tetrachloromethane ($\\ce{CCl4}$) has four polar C–Cl bonds arranged symmetrically in a tetrahedron. The dipoles cancel out, so it is non-polar."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Oxygen almost always has an oxidation number of −2 in compounds, except in peroxides (like $\\ce{H2O2}$) where it is −1, and with fluorine.",
+      "right": "In neutral $\\ce{H2O2}$, each H is +1, giving +2 in total. The two O atoms must add up to −2 to balance to zero, so each O has an oxidation number of −1.",
+      "wrong": {
+        "A": "−2 is oxygen's usual oxidation number in oxides and water, not in peroxides where two oxygen atoms are bonded together.",
+        "C": "0 is the oxidation number of oxygen only in the pure element, $\\ce{O2}$ or $\\ce{O3}$, not in compounds.",
+        "D": "+2 only happens when oxygen bonds to more electronegative fluorine, in $\\ce{OF2}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Write the equation ($\\ce{CH4 + 2O2 -> CO2 + 2H2O}$) and compare each element's oxidation number before and after reaction.",
+      "right": "Carbon goes from −4 in $\\ce{CH4}$ to +4 in $\\ce{CO2}$ (increase). Hydrogen stays +1 in both $\\ce{CH4}$ and $\\ce{H2O}$ (no change). Oxygen goes from 0 in $\\ce{O2}$ to −2 in $\\ce{CO2}$ and $\\ce{H2O}$ (decrease).",
+      "wrong": {
+        "A": "Hydrogen is +1 in $\\ce{CH4}$ and still +1 in $\\ce{H2O}$, so its oxidation number does not increase.",
+        "C": "This flips carbon and oxygen. Carbon increases from −4 to +4, while oxygen decreases from 0 to −2.",
+        "D": "All three changes are wrong: carbon is oxidised (increases), hydrogen stays at +1, and oxygen is reduced (decreases)."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Increasing container volume lowers gas pressure. By Le Chatelier's principle, equilibrium shifts towards the side with more gas moles.",
+      "right": "Bigger volume gives gas particles more space, so pressure decreases. There are 4 gas moles on the left ($\\ce{N2 + 3H2}$) and 2 on the right ($\\ce{2NH3}$), so equilibrium shifts left to restore pressure.",
+      "wrong": {
+        "B": "Increasing the container volume at constant temperature decreases the pressure, it does not increase it.",
+        "C": "When pressure decreases, equilibrium shifts towards more gas moles (4 on the left, not 2 on the right), so it shifts left.",
+        "D": "Both entries are wrong: larger volume decreases pressure, and lower pressure shifts equilibrium left towards 4 gas moles."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "A primary standard must be pure, stable, soluble in water, and react quickly and completely. High molar mass actually helps reduce weighing error.",
+      "right": "A primary standard does not need a low molar mass — in fact, a high molar mass is preferred so a larger mass is weighed out, reducing percentage weighing uncertainty.",
+      "wrong": {
+        "A": "A primary standard must form stable solutions whose concentration does not change over time.",
+        "B": "A primary standard must dissolve easily in water so a standard solution can be made accurately.",
+        "D": "A primary standard must react rapidly and completely so the titration end-point is sharp and stoichiometric."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "B",
+      "idea": "Accuracy is how close the measured mean value is to the true value.",
+      "right": "The true titre is 24.00 cm³. Student 2's mean of concordant titres is 24.05 cm³, only 0.05 cm³ away — closer than every other student.",
+      "wrong": {
+        "A": "Student 1's mean is 24.15 cm³, which is 0.15 cm³ from 24.00 cm³ — less accurate than Student 2's 24.05 cm³.",
+        "C": "Student 3's mean is 23.75 cm³, which is 0.25 cm³ away from 24.00 cm³ — the least accurate mean.",
+        "D": "Student 4's mean is 23.90 cm³, which is 0.10 cm³ away from 24.00 cm³ — less accurate than Student 2's 0.05 cm³ difference."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "A",
+      "idea": "Precision is how close repeated measurements are to each other (the smallest spread or range).",
+      "right": "Student 1's three numbered titres (24.20, 24.15, 24.10 cm³) all lie within a tiny range of 0.10 cm³. Students 2, 3 and 4 each have much wider spreads across their three trials.",
+      "wrong": {
+        "B": "Student 2's first titre is 23.65 cm³, giving a spread of 0.45 cm³ across trials 1 to 3 — wider than Student 1's 0.10 cm³.",
+        "C": "Student 3's trials span from 23.40 to 23.80 cm³ (a range of 0.40 cm³), wider than Student 1's 0.10 cm³.",
+        "D": "Student 4's trials span from 23.05 to 23.95 cm³ (a range of 0.90 cm³), the least precise set of results."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Match all three test results: does not support burning (extinguishes splint), precipitates $\\ce{CaCO3}$ in limewater, and is acidic in water.",
+      "right": "Carbon dioxide does not support combustion (extinguishes a lighted splint), reacts with $\\ce{Ca(OH)2}$ to turn limewater cloudy, and dissolves slightly to form an acidic solution that turns blue litmus red.",
+      "wrong": {
+        "A": "Ammonia is alkaline, so it turns red litmus blue rather than turning blue litmus red, and it does not turn limewater cloudy.",
+        "C": "Nitrogen dioxide is acidic (turns blue litmus red), but it does not turn limewater cloudy.",
+        "D": "Sulfur dioxide extinguishes a splint and turns blue litmus red, but it does not turn limewater cloudy."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Only non-polar molecular or polymer solids held together solely by instantaneous dipole–induced dipole forces break only London forces when melting.",
+      "right": "Poly(ethene) consists of long non-polar hydrocarbon chains. Melting only separates the chains by overcoming London forces between them, without breaking covalent C–C bonds.",
+      "wrong": {
+        "A": "Diamond has a giant covalent lattice. Melting it requires breaking strong covalent bonds, not London forces.",
+        "B": "Magnesium oxide has a giant ionic lattice. Melting it breaks strong electrostatic ionic bonds between $\\ce{Mg^{2+}}$ and $\\ce{O^{2-}}$ ions.",
+        "D": "Silver has a giant metallic lattice. Melting it breaks metallic bonds between positive silver ions and delocalised electrons."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "Combustion, formation and neutralisation all define enthalpy change per 1 mole of a specific substance, whereas enthalpy change of reaction applies to the equation as written.",
+      "right": "$\\Delta_r H^\\ominus$ is the enthalpy change for the molar quantities shown in a given chemical equation, which can involve any number of moles rather than necessarily 1 mole of a substance.",
+      "wrong": {
+        "A": "$\\Delta_c H^\\ominus$ is defined for the complete combustion of exactly 1 mole of a substance.",
+        "B": "$\\Delta_f H^\\ominus$ is defined for the formation of exactly 1 mole of a compound from its elements.",
+        "D": "$\\Delta_{\\text{neut}} H^\\ominus$ is defined for the formation of exactly 1 mole of water from neutralisation."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "A catalyst speeds up a reaction and lowers the energy needed (allowing lower temperatures or pressures), but it does not change the balanced equation.",
+      "right": "Statements II and III are correct: catalysts increase reaction rate by offering an alternative pathway with lower activation energy, so less energy is needed to heat or pressurise the process.",
+      "wrong": {
+        "A": "Statement I is false: atom economy depends only on the balanced equation's product masses, so a catalyst cannot force it to 100%. Statement III is true.",
+        "B": "Statement I is false because catalysts do not change the stoichiometry or atom economy of a reaction. Statement II is true.",
+        "C": "Statement I is false: adding a catalyst does not alter the balanced equation, so it does not automatically raise atom economy to 100%."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "A nucleophile is an electron-pair donor, so it must have an available lone pair of electrons to form a new covalent bond.",
+      "right": "$\\ce{NH3}$ has a lone pair of electrons on the nitrogen atom that it can donate to an electron-deficient atom, so it acts as a nucleophile.",
+      "wrong": {
+        "A": "In $\\ce{NH4+}$, nitrogen's lone pair has already formed a dative bond to $\\ce{H+}$. With no lone pair left and a positive charge, it cannot act as a nucleophile.",
+        "B": "$\\ce{Cl2}$ is a neutral, non-polar molecule and usually acts as an electrophile or forms radicals, rather than donating a lone pair as a nucleophile.",
+        "D": "$\\ce{CO2}$ has an electron-deficient $\\delta+$ carbon atom, so nucleophiles attack it rather than $\\ce{CO2}$ acting as a nucleophile."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Draw every distinct carbon chain (straight 4-carbon chain and branched 3-carbon chain) and place Br in every non-equivalent position.",
+      "right": "From a straight butane chain, Br on C1 or C2 gives 1-bromobutane and 2-bromobutane. From a branched methylpropane chain, Br on an end or middle carbon gives 1-bromo-2-methylpropane and 2-bromo-2-methylpropane. That makes 4 isomers.",
+      "wrong": {
+        "A": "2 only counts the straight-chain isomers (1-bromobutane and 2-bromobutane) and misses the two branched isomers.",
+        "B": "3 misses one isomer, usually 2-bromo-2-methylpropane or 1-bromo-2-methylpropane.",
+        "D": "5 overcounts by naming an equivalent position twice, such as treating 3-bromobutane as different from 2-bromobutane."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "A redox reaction must show a change in oxidation number for at least one element.",
+      "right": "In $\\ce{C2H4 + H2 -> C2H6}$, hydrogen changes from 0 in $\\ce{H2}$ to +1 in $\\ce{C2H6}$ (oxidised), while carbon goes from −2 to −3 (reduced). So this is a redox reaction.",
+      "wrong": {
+        "B": "Neutralisation ($\\ce{HCl + NaOH -> NaCl + H2O}$) keeps H at +1, Cl at −1, Na at +1 and O at −2. No oxidation numbers change.",
+        "C": "Nucleophilic substitution of $\\ce{-OH}$ by $\\ce{-Cl}$ keeps all oxidation numbers unchanged, so it is not redox.",
+        "D": "Acid–base reaction of $\\ce{CaO}$ and $\\ce{SiO2}$ keeps Ca (+2), Si (+4) and O (−2) unchanged, so it is not redox."
+      },
+      "checked": "machine"
+    },
+    "16(a)": {
+      "key": "D",
+      "idea": "Group 2 metals like calcium react directly with cold water to form an alkaline metal hydroxide solution and hydrogen gas.",
+      "right": "Calcium reacts with water ($\\ce{Ca + 2H2O -> Ca(OH)2 + H2}$) to form an alkaline solution of calcium hydroxide (pH 12.4). Only substance Y reacts with water to give pH 12.4.",
+      "wrong": {
+        "A": "V is slightly soluble without reacting with water, which matches calcium hydroxide rather than metallic calcium.",
+        "B": "W simply dissolves very well to give a neutral pH 7.0 solution, whereas calcium reacts vigorously to give an alkaline solution.",
+        "C": "X dissolves slightly to give a neutral pH 7.0 solution, whereas calcium reacts with water to make an alkaline solution."
+      },
+      "checked": "machine"
+    },
+    "16(b)": {
+      "key": "D",
+      "idea": "Group 2 sulfates become less soluble down the group; barium sulfate is virtually insoluble in water.",
+      "right": "Barium sulfate ($\\ce{BaSO4}$) is insoluble in water and forms no solution. Only substance Z is listed as insoluble with no solution.",
+      "wrong": {
+        "A": "V is slightly soluble and forms an alkaline solution (pH 12.4), whereas $\\ce{BaSO4}$ is insoluble.",
+        "B": "W is very soluble and gives a neutral solution, whereas $\\ce{BaSO4}$ does not dissolve.",
+        "C": "Y reacts with water to form an alkaline solution, whereas $\\ce{BaSO4}$ is completely unreactive and insoluble."
+      },
+      "checked": "machine"
+    },
+    "16(c)": {
+      "key": "A",
+      "idea": "Group 2 hydroxides become more soluble down the group. Calcium hydroxide is slightly soluble and forms an alkaline solution.",
+      "right": "Calcium hydroxide ($\\ce{Ca(OH)2}$) dissolves slightly in water without reacting and gives an alkaline solution (pH 12.4). That matches substance V.",
+      "wrong": {
+        "B": "W is very soluble and neutral (pH 7.0), whereas $\\ce{Ca(OH)2}$ is only slightly soluble and strongly alkaline.",
+        "C": "Y reacts with water to make a solution (like calcium metal), whereas $\\ce{Ca(OH)2}$ is already a hydroxide and simply dissolves slightly.",
+        "D": "Z is completely insoluble and forms no solution, whereas $\\ce{Ca(OH)2}$ dissolves slightly to give pH 12.4."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "D",
+      "idea": "All four isomers have the same mass ($\\ce{C9H20}$). More branching gives a more compact shape with smaller surface contact, weaker London forces and a lower boiling temperature.",
+      "right": "D has three methyl branches ($2,4,4$-trimethylhexane), making it the most compact isomer. Smaller surface area between molecules weakens London forces, so less energy is needed to boil it.",
+      "wrong": {
+        "A": "A is a straight chain with no branches. Long unbranched chains pack closely with maximum contact, giving the strongest London forces and highest boiling temperature.",
+        "B": "B has only one methyl branch, so it still has a large surface area and stronger London forces than D.",
+        "C": "C has two methyl branches, leaving a longer unbranched tail than D, so its London forces are stronger than D's."
+      },
+      "checked": "machine"
+    }
+  }
+}

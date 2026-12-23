@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2026_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Moles = mass ÷ molar mass. Multiply moles of molecules by Avogadro's constant and by the number of atoms per molecule.",
+      "right": "Molar mass of H₂O₂ is 2(1.0) + 2(16.0) = 34.0 g mol⁻¹. Moles of H₂O₂ = 17.0 ÷ 34.0 = 0.500 mol. Each H₂O₂ molecule has 4 atoms, so atoms = 0.500 × 4 × 6.02 × 10²³ = 1.20 × 10²⁴.",
+      "wrong": {
+        "A": "3.01 × 10²³ is the number of H₂O₂ molecules in 0.500 mol. Multiply by 4 because each molecule contains 4 atoms.",
+        "B": "6.02 × 10²³ multiplies 0.500 mol by 2 (the two elements H and O) instead of by 4 atoms per molecule.",
+        "D": "2.41 × 10²⁴ is the number of atoms in 1.00 mol of H₂O₂ (4 × 6.02 × 10²³), forgetting that 17.0 g is only 0.500 mol."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Number of atoms is proportional to moles = mass ÷ relative atomic mass.",
+      "right": "Moles of He = 5.0 ÷ 4.0 = 1.25 mol. Moles of Ne = 5.0 ÷ 20.2 = 0.248 mol. Dividing both by 0.248 gives a He : Ne atom ratio of 5 : 1.",
+      "wrong": {
+        "A": "1 : 1 compares the equal masses (5.0 g : 5.0 g) instead of dividing each mass by its relative atomic mass.",
+        "B": "5 : 2 uses the atomic number of neon (10) instead of its relative atomic mass (20.2): 10 ÷ 4 = 5 : 2.",
+        "C": "1 : 5 gives the ratio of neon atoms to helium atoms (Ne : He), reversing the order asked for."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Include water of crystallisation in the molar mass, then divide moles by volume in dm³.",
+      "right": "Molar mass of Na₂CO₃·10H₂O = 106.0 + 10(18.0) = 286.0 g mol⁻¹. Moles = 5.72 ÷ 286.0 = 0.0200 mol. Concentration = 0.0200 ÷ 0.250 dm³ = 0.080 mol dm⁻³.",
+      "wrong": {
+        "A": "0.020 is the number of moles in 250 cm³, before dividing by 0.250 dm³ to get mol dm⁻³.",
+        "C": "0.054 omits the 10H₂O from the molar mass (5.72 ÷ 106.0 = 0.054 mol) and forgets to divide by 0.250 dm³.",
+        "D": "0.220 is close to what you get if you leave the 10H₂O out of the molar mass: 5.72 ÷ 106.0 ÷ 0.250 = 0.216 mol dm⁻³. The water of crystallisation must be included."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Fill orbitals up to 26 electrons for Fe, then remove 4s electrons before 3d electrons to form Fe²⁺.",
+      "right": "Neutral Fe (26 electrons) is 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s². Removing two electrons from 4s gives Fe²⁺: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶, which has 6 s, 12 p and 6 d electrons.",
+      "wrong": {
+        "B": "0 d electrons and 18 p electrons wrongly puts the six 3d electrons into a 4p subshell.",
+        "C": "8 s and 4 d electrons removes two 3d electrons instead of the two 4s electrons. Always remove 4s electrons first.",
+        "D": "8 s, 12 p and 6 d electrons is the neutral Fe atom (26 electrons), forgetting to remove 2 electrons for the 2+ charge."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "A mass spectrum of Br₂ shows peaks for individual Br⁺ ions and for all isotopic combinations of Br₂⁺ molecular ions.",
+      "right": "Individual ⁷⁹Br⁺ and ⁸¹Br⁺ ions give peaks at m/z 79 and 81. Molecular Br₂⁺ ions can be ⁷⁹Br—⁷⁹Br (158), ⁷⁹Br—⁸¹Br (160) or ⁸¹Br—⁸¹Br (162), giving all five peaks.",
+      "wrong": {
+        "A": "79 and 81 only includes the Br⁺ fragment ions and misses the Br₂⁺ molecular ions.",
+        "B": "79, 81 and 160 misses the molecular ions made of two identical isotopes: ⁷⁹Br₂⁺ (158) and ⁸¹Br₂⁺ (162).",
+        "C": "79, 81, 158 and 162 misses the mixed molecular ion ⁷⁹Br—⁸¹Br⁺ at m/z 160."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Two electrons in the same orbital must have opposite spins (Pauli exclusion principle).",
+      "right": "The up and down arrows show that the two electrons occupying the same 1s orbital have opposite spins.",
+      "wrong": {
+        "B": "Electron spin is an intrinsic quantum property, not electrons orbiting the nucleus in opposite circular directions.",
+        "C": "While 1s is the lowest-energy orbital, that does not explain why the two arrows point in opposite directions.",
+        "D": "Two electrons in the same orbital have the same energy, not different energies."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Metallic bond strength increases when positive ions are smaller, because they attract delocalised electrons more strongly.",
+      "right": "Both Li⁺ and Na⁺ have a 1+ charge, but Li⁺ has a smaller ionic radius. Its higher charge density attracts delocalised electrons more strongly, needing more energy to melt.",
+      "wrong": {
+        "B": "Lithium and sodium are both in Group 1, so both atoms have 1 outer-shell electron.",
+        "C": "Li⁺ has the same 1+ charge in a smaller volume, so its charge density is higher than Na⁺, not lower.",
+        "D": "Electrical conductivity measures how easily electrons move under a voltage; it does not cause a higher melting temperature."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Opposite charges attract: positive ions move to the negative electrode and negative ions move to the positive electrode.",
+      "right": "Green copper(II) chromate(VI) contains blue Cu²⁺ ions and yellow CrO₄²⁻ ions. Positive Cu²⁺ ions migrate to the negative electrode (blue) and negative CrO₄²⁻ ions migrate to the positive electrode (yellow).",
+      "wrong": {
+        "B": "This would mean neither ion goes to the negative electrode and both stay green at the positive electrode. Opposite charges move to opposite ends.",
+        "C": "This moves only blue Cu²⁺ ions and leaves the positive electrode colourless, ignoring the yellow CrO₄²⁻ ions moving to the positive electrode.",
+        "D": "This swaps the colours, which would happen only if Cu²⁺ moved to the positive electrode and CrO₄²⁻ moved to the negative electrode."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Ammonium bromide (NH₄Br) has covalent and dative covalent bonds inside NH₄⁺, plus ionic attraction between NH₄⁺ and Br⁻.",
+      "right": "In NH₄⁺, nitrogen forms three N—H covalent bonds and one dative covalent bond to H⁺. Between NH₄⁺ and Br⁻ ions there is ionic bonding. So all three types are present.",
+      "wrong": {
+        "A": "Ionic only ignores the covalent and dative covalent N—H bonds holding the NH₄⁺ ion together.",
+        "B": "Ionic and covalent only misses the dative covalent bond formed when NH₃ donates a lone pair to H⁺.",
+        "C": "Covalent and dative covalent only describes the NH₄⁺ ion alone and misses the ionic bonding to Br⁻."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "C",
+      "idea": "A molecule is polar when it has polar bonds arranged asymmetrically so their dipoles do not cancel.",
+      "right": "NH₃ has three polar N—H bonds and a lone pair on nitrogen, giving a trigonal pyramidal shape. Because it is asymmetric, the bond dipoles do not cancel, so NH₃ is polar.",
+      "wrong": {
+        "A": "BF₃ is trigonal planar and symmetrical, so its three equal B—F bond dipoles cancel out.",
+        "B": "CO₂ is linear and symmetrical, so its two equal C=O bond dipoles point in opposite directions and cancel.",
+        "D": "SF₆ is octahedral and symmetrical, so all six S—F bond dipoles cancel out."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "A",
+      "idea": "Bond polarity increases with the difference in electronegativity between the two bonded atoms.",
+      "right": "Fluorine is the most electronegative element, and boron is much further left in Period 2. B and F have the largest electronegativity difference here, making B—F the most polar bond.",
+      "wrong": {
+        "B": "C and O are closer together across Period 2 than B and F, so their electronegativity difference is smaller.",
+        "C": "Si and Cl are both in Period 3 and have a smaller electronegativity difference than B and F.",
+        "D": "P and S sit right next to each other in Period 3, so P—S is only weakly polar."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Covalent character is greatest when a small, highly charged cation strongly polarises a large, easily distorted anion.",
+      "right": "Li⁺ is much smaller than K⁺, so it has greater polarising power. I⁻ is much larger than F⁻, Cl⁻ or Br⁻, so its outer electrons distort most easily. Thus LiI has the greatest covalent character.",
+      "wrong": {
+        "A": "Li⁺ polarises strongly, but Br⁻ is smaller than I⁻ and holds its outer electrons more tightly, so LiBr has less covalent character.",
+        "C": "K⁺ is larger than Li⁺ (weaker polarising power) and F⁻ is very small (hard to polarise), giving KF almost pure ionic character.",
+        "D": "K⁺ polarises more weakly than Li⁺, and Cl⁻ is smaller and less polarisable than I⁻."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Metals conduct electricity because their outer-shell electrons are delocalised and free to move through the lattice.",
+      "right": "In a metallic lattice, outer-shell electrons become delocalised and can move freely through the structure to carry electric charge when a potential difference is applied.",
+      "wrong": {
+        "A": "Positive metal ions vibrate about fixed positions in the solid lattice; they are not free to move.",
+        "B": "Close packing of ions does not by itself conduct electricity; mobile charge carriers (delocalised electrons) are needed.",
+        "D": "Inner-shell electrons remain tightly bound to each metal ion; only outer-shell electrons are delocalised."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "Restore the C=C double bond between the two repeat-unit carbons, then name using the longest carbon chain.",
+      "right": "Joining the two backbone carbons with a double bond gives (CH₃)₂C=C(CH₃)₂. The longest chain through the C=C bond has 4 carbons (but-2-ene) with methyls on C2 and C3: 2,3-dimethylbut-2-ene.",
+      "wrong": {
+        "A": "1,2,3,4-tetramethylethene treats only the C=C carbons as the main chain and numbers incorrectly. Always pick the longest chain containing the C=C bond (4 carbons).",
+        "B": "1,1,2-trimethylpropene uses a 3-carbon chain instead of the longest 4-carbon chain through the C=C bond.",
+        "C": "2,3-dimethylbut-1-ene puts the double bond at carbon 1 instead of between carbons 2 and 3."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Atom economy = (molar mass of desired products ÷ total molar mass of all products) × 100%, including balancing numbers.",
+      "right": "Desired 2CO = 2 × (12.0 + 16.0) = 56.0. Total product mass = 56.0 + 2(2.0) = 60.0. Atom economy = (56.0 ÷ 60.0) × 100 = 93.3%, which rounds to 93%.",
+      "wrong": {
+        "A": "47% uses 1 × CO (28.0) instead of 2 × CO (56.0): 28.0 ÷ 60.0 × 100 = 47%.",
+        "B": "50% comes from the 2 : 2 mole ratio of CO to H₂ instead of using masses.",
+        "D": "97% uses 1 × H₂ (2.0) instead of 2 × H₂ (4.0) in the total mass: 56.0 ÷ 58.0 × 100 = 97%."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "C",
+      "idea": "At constant temperature and pressure, gas volumes react in the equation's mole ratio. Liquid water adds negligible gas volume.",
+      "right": "30 cm³ O₂ reacts completely with 20 cm³ CH₄ (2 : 3 ratio), making 20 cm³ CO and liquid H₂O. Unreacted CH₄ = 60 − 20 = 40 cm³. Total gas = 40 + 20 = 60 cm³.",
+      "wrong": {
+        "A": "20 cm³ counts only the CO produced and forgets the 40 cm³ of excess methane remaining.",
+        "B": "40 cm³ counts only the leftover methane and forgets the 20 cm³ of CO gas formed.",
+        "D": "100 cm³ includes 40 cm³ for H₂O as a gas, but H₂O is liquid once cooled back to room temperature."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "B",
+      "idea": "Carbon monoxide binds strongly to haemoglobin in red blood cells, stopping oxygen transport.",
+      "right": "Carbon monoxide is toxic even at low concentrations because it binds irreversibly to haemoglobin, preventing blood from carrying oxygen around the body.",
+      "wrong": {
+        "A": "CO is a neutral oxide, not an acidic gas, so it does not cause acid rain (unlike SO₂ and NO₂).",
+        "C": "CO is not a major greenhouse gas, so global warming is not its main hazard.",
+        "D": "CO does not deplete the ozone layer (unlike CFCs and nitrogen oxides in the stratosphere)."
+      },
+      "checked": "machine"
+    },
+    "16(a)": {
+      "key": "D",
+      "idea": "Number a cycloalkene ring through the C=C bond (C1 and C2) in the direction that gives substituents the lowest numbers.",
+      "right": "The C=C carbons must be C1 and C2. Going round the 5-membered ring from C1 to C2 puts the two methyl groups on C4, giving 4,4-dimethylcyclopentene.",
+      "wrong": {
+        "A": "1,1-dimethylcyclopentene starts numbering at the methyl carbon instead of the C=C double bond.",
+        "B": "2,2-dimethylcyclopentene does not number through the double bond as C1 and C2 (and C2 already has a double bond).",
+        "C": "3,3-dimethylcyclopentene puts the methyls next to the C=C bond, whereas in the diagram a CH₂ sits between the C=C bond and the dimethyl carbon."
+      },
+      "checked": "machine"
+    },
+    "16(b)": {
+      "key": "D",
+      "idea": "Every single bond is 1 σ bond and every double bond has 1 σ bond (plus 1 π bond). Count all C—C and C—H bonds.",
+      "right": "C₇H₁₂ has 6 C—C single bonds, 1 C=C double bond (1 σ bond) and 12 C—H single bonds. Total σ bonds = 6 + 1 + 12 = 19.",
+      "wrong": {
+        "A": "6 only counts the 6 single C—C bonds, missing the σ bond in C=C and all 12 C—H bonds.",
+        "B": "7 counts the 7 carbon–carbon σ bonds (6 single + 1 from C=C) and forgets all 12 C—H bonds.",
+        "C": "13 counts the 7 C—C σ bonds and the 6 methyl C—H bonds, forgetting the 6 C—H bonds on the cyclopentene ring."
+      },
+      "checked": "machine"
+    },
+    "16(c)": {
+      "key": "A",
+      "idea": "Cold acidified potassium manganate(VII) oxidises a C=C double bond to a diol (two alcohol —OH groups).",
+      "right": "At room temperature, acidified KMnO₄ adds two —OH groups across the C=C double bond to form a diol, which has the alcohol functional group.",
+      "wrong": {
+        "B": "Alkenes do not form aldehydes with acidified KMnO₄ at room temperature (alcohols/diols form instead).",
+        "C": "Carboxylic acids are not formed from this cyclopentene with KMnO₄ at room temperature.",
+        "D": "Ketones are not formed when an alkene reacts with acidified KMnO₄ at room temperature."
+      },
+      "checked": "machine"
+    }
+  }
+}

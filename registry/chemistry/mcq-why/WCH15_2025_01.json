@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2025_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "A ligand must have at least one lone pair of electrons to donate into a dative covalent bond to a metal ion.",
+      "right": "Ethane (C₂H₆) has only single covalent bonds and no lone pairs of electrons, so it cannot form a dative covalent bond to act as a ligand.",
+      "wrong": {
+        "B": "CO has lone pairs on both C and O, so it can donate a lone pair to act as a ligand.",
+        "C": "OH⁻ has lone pairs on the oxygen atom, so it can donate a lone pair to act as a ligand.",
+        "D": "Butylamine (C₄H₉NH₂) has a lone pair on the nitrogen atom, so it can act as a ligand."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "A solution's colour comes from the wavelengths of visible light it transmits rather than absorbs (for example, absorbing red, yellow and green leaves blue).",
+      "right": "Absorbing green, yellow and red light removes the longer wavelengths, leaving mainly blue light transmitted. Aqueous Cu²⁺ ions are pale blue.",
+      "wrong": {
+        "A": "Aqueous Mn²⁺ ions are very pale pink, meaning they transmit red light rather than absorbing it.",
+        "B": "Aqueous Co²⁺ ions are pink, meaning they transmit red light rather than absorbing it.",
+        "C": "Aqueous Ni²⁺ ions are green, meaning they transmit green light rather than absorbing it."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Transition metals show a gradual rise across consecutive ionisation energies because 4s and 3d electrons have similar energies, unlike main-group elements that jump sharply at an inner shell.",
+      "right": "In D (758, 1646, 3232, 4950, 7671), each ionisation energy roughly doubles or rises steadily with no huge shell jump across the first five electrons, which is typical of a transition metal.",
+      "wrong": {
+        "A": "A jumps sharply between the 1st (419) and 2nd (3051) ionisation energies, showing 1 outer electron (Group 1, not a transition metal).",
+        "B": "B jumps sharply between the 3rd (2745) and 4th (11 578) ionisation energies, showing 3 outer electrons (Group 3, not a transition metal).",
+        "C": "C jumps sharply between the 2nd (1451) and 3rd (7733) ionisation energies, showing 2 outer electrons (Group 2, not a transition metal)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Vanadium's common aqueous oxidation states have characteristic colours: +5 (VO₂⁺) yellow, +4 (VO²⁺) blue, +3 (V³⁺) green and +2 (V²⁺) violet.",
+      "right": "In VO²⁺, vanadium has oxidation state +4, and its aqueous solution is blue.",
+      "wrong": {
+        "B": "Green is the colour of aqueous V³⁺ ions (+3 oxidation state), not VO²⁺.",
+        "C": "Violet is the colour of aqueous V²⁺ ions (+2 oxidation state), not VO²⁺.",
+        "D": "Yellow is the colour of aqueous VO₂⁺ ions (+5 oxidation state), not VO²⁺."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "In heterogeneous catalysis on a catalytic converter, reactant gases adsorb onto the solid catalyst surface rather than absorbing into its bulk.",
+      "right": "CO and NO are adsorbed onto the surface of the platinum/rhodium catalyst, not absorbed into it. Adsorption is a surface process, so saying they are absorbed is false.",
+      "wrong": {
+        "A": "Catalytic converters genuinely contain platinum (along with rhodium or palladium), so this statement is true.",
+        "C": "Once CO and NO react on the surface to form CO₂ and N₂, those products desorb from the catalyst, so this statement is true.",
+        "D": "Gaseous reactants reacting on a solid metal catalyst is heterogeneous catalysis, so this statement is true."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "A transition metal is a d-block element that forms at least one stable ion with an incomplete d sub-shell.",
+      "right": "Titanium forms Ti³⁺ ([Ar] 3d¹) and gold forms Au³⁺ (5d⁸), so both have stable ions with partially filled d sub-shells and are transition metals.",
+      "wrong": {
+        "A": "Gold is a transition metal, but scandium only forms Sc³⁺ ([Ar] 3d⁰) with an empty 3d sub-shell, so scandium is not a transition metal.",
+        "C": "Neither is a transition metal: Sc³⁺ has an empty 3d⁰ sub-shell and Zn²⁺ has a full 3d¹⁰ sub-shell.",
+        "D": "Titanium is a transition metal, but zinc only forms Zn²⁺ ([Ar] 3d¹⁰) with a completely full 3d sub-shell, so zinc is not a transition metal."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Four-coordinate [CuCl₄]²⁻ with large chloride ligands is tetrahedral (109.5°), whereas Pt(NH₃)₂Cl₂ is square planar (90°).",
+      "right": "In [CuCl₄]²⁻, four large Cl⁻ ligands arrange as far apart as possible in a tetrahedral shape. Pt(NH₃)₂Cl₂ (such as cisplatin) has a square planar geometry around platinum.",
+      "wrong": {
+        "A": "[CuCl₄]²⁻ is tetrahedral, not square planar, because the four large Cl⁻ ligands repel each other into 109.5° angles.",
+        "B": "This swaps the shapes: [CuCl₄]²⁻ is tetrahedral (not square planar), and Pt(NH₃)₂Cl₂ is square planar (not tetrahedral).",
+        "D": "Pt(NH₃)₂Cl₂ is square planar, not tetrahedral (which is why cis and trans isomers exist)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "From $\\ln K = \\frac{nFE^{\\ominus}_{\\text{cell}}}{RT}$ and $E^{\\ominus}_{\\text{cell}} = \\frac{T\\Delta S_{\\text{total}}}{nF}$, at constant $T$, $E^{\\ominus}_{\\text{cell}}$ is directly proportional to both $\\ln K$ and $\\Delta S_{\\text{total}}$.",
+      "right": "Rearranging both thermodynamic equations at constant temperature gives $E^{\\ominus}_{\\text{cell}} = \\frac{RT}{nF}\\ln K$ and $E^{\\ominus}_{\\text{cell}} = \\frac{T}{nF}\\Delta S_{\\text{total}}$. So $E^{\\ominus}_{\\text{cell}}$ is proportional to $\\ln K$ and $\\Delta S_{\\text{total}}$.",
+      "wrong": {
+        "A": "$E^{\\ominus}_{\\text{cell}}$ is directly proportional to $\\Delta S_{\\text{total}}$ itself, not to $\\ln \\Delta S_{\\text{total}}$.",
+        "C": "$E^{\\ominus}_{\\text{cell}}$ itself (not $\\ln E^{\\ominus}_{\\text{cell}}$) is proportional to $\\ln K$ (not $K$).",
+        "D": "$E^{\\ominus}_{\\text{cell}}$ is proportional to $\\Delta S_{\\text{total}}$, not $\\Delta S_{\\text{surroundings}}$ alone, because $\\Delta S_{\\text{total}} = \\Delta S_{\\text{system}} + \\Delta S_{\\text{surroundings}}$."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "A",
+      "idea": "Diazotisation converts phenylamine (C₆H₅NH₂) into the benzenediazonium ion using nitrous acid formed in situ from sodium nitrite (NaNO₂) and HCl below 5 °C.",
+      "right": "NaNO₂ reacts with HCl to make HNO₂, which reacts with phenylamine (C₆H₅NH₂) to form the benzenediazonium ion (C₆H₅N₂⁺).",
+      "wrong": {
+        "B": "C₆H₅NO₂ is nitrobenzene, which has an −NO₂ group rather than −NH₂ and does not form a diazonium ion with NaNO₂ and HCl.",
+        "C": "Nitrobenzene (C₆H₅NO₂) does not react to form a diazonium ion, and sodium nitrate (NaNO₃) does not form HNO₂ with HCl.",
+        "D": "NaNO₃ is sodium nitrate, which does not generate HNO₂ with HCl; sodium nitrite (NaNO₂) is required."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "D",
+      "idea": "Coupling a diazonium ion with phenol needs alkaline solution (to form the more reactive phenoxide ion) kept cold around 5 °C so the diazonium ion does not decompose.",
+      "right": "Dissolving phenol in alkaline solution (NaOH) turns it into the phenoxide ion, which activates the ring toward coupling. Keeping the temperature at 5 °C stops the benzenediazonium ion decomposing into phenol and nitrogen.",
+      "wrong": {
+        "A": "In acid, phenol stays neutral and is too unreactive to couple, and at 25 °C the benzenediazonium ion decomposes.",
+        "B": "Alkaline conditions are right, but at 25 °C the unstable benzenediazonium ion decomposes before coupling cleanly.",
+        "C": "5 °C keeps the diazonium ion stable, but in acid phenol is not converted to the reactive phenoxide ion needed for coupling."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Recrystallisation dissolves the solid in minimum hot solvent, filters hot to remove insoluble impurities, cools to crystallise, and filters cold to remove soluble impurities.",
+      "right": "Using minimum hot solvent dissolves the product and soluble impurities while leaving insoluble impurities solid, which are removed by hot filtration. Cooling crystallises the product so soluble impurities stay in the filtrate when filtered.",
+      "wrong": {
+        "A": "Dissolving in cold solvent first leaves the desired product undissolved; you must dissolve in hot solvent first.",
+        "B": "Soluble impurities pass through the hot filter in solution, so filtering hot removes insoluble impurities, not soluble ones, and you must cool to crystallise.",
+        "D": "This swaps the two filtrations: filtering hot removes insoluble impurities, and filtering after cooling leaves soluble impurities in the filtrate."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Convert mass of phenol to moles, find the 1:1 theoretical mass of aspirin, then multiply by both step yields ($0.80 \\times 0.75$).",
+      "right": "Moles of phenol $= \\frac{23.5}{94} = 0.250$ mol. Theoretical mass of aspirin $= 0.250 \\times 180 = 45.0$ g. Actual mass $= 45.0 \\times 0.80 \\times 0.75 = 27.0$ g.",
+      "wrong": {
+        "A": "14.1 g multiplies the phenol mass directly by the yields ($23.5 \\times 0.80 \\times 0.75$) without converting to moles and scaling to aspirin's $M_r$ (180).",
+        "C": "33.8 g ($45.0 \\times 0.75$) only applies the 75% yield from step 2 and forgets the 80% yield from step 1.",
+        "D": "36.0 g ($45.0 \\times 0.80$) only applies the 80% yield from step 1 and forgets the 75% yield from step 2."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Find the mass and moles of C from CO₂, subtract from the sample mass to get the mass and moles of H, find the empirical formula, and pick the valid molecular formula.",
+      "right": "Moles of C $= \\frac{26.4}{44.0} = 0.60$ mol, which has mass $0.60 \\times 12.0 = 7.2$ g. Mass of H $= 8.4 - 7.2 = 1.2$ g ($1.2$ mol), giving a 1:2 C:H ratio (CH₂). Among the choices, only C₆H₁₂ is a valid molecule with that ratio.",
+      "wrong": {
+        "A": "CH₂ is the empirical formula (1:2 ratio), not a stable molecular formula.",
+        "B": "C₆H₆ (1:1 ratio) comes from dividing the 1.2 g of hydrogen by 2.0 (for H₂) instead of 1.0 (for H atoms), giving 0.60 mol C to 0.60 mol H.",
+        "C": "C₂H₆ has a 1:3 C:H ratio instead of the 1:2 ratio found from 0.60 mol C and 1.2 mol H."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Write the balanced combustion equation $\\text{C}_4\\text{H}_{10} + 6.5\\text{O}_2 \\rightarrow 4\\text{CO}_2 + 5\\text{H}_2\\text{O}$, find moles of butane, then multiply gas moles by 24.0 dm³.",
+      "right": "Moles of butane $= \\frac{5.8}{58.0} = 0.10$ mol. From the equation, $\\text{O}_2$ needed $= 6.5 \\times 0.10 = 0.65$ mol ($0.65 \\times 24.0 = 15.6$ dm³), and $\\text{CO}_2$ formed $= 4 \\times 0.10 = 0.40$ mol ($0.40 \\times 24.0 = 9.6$ dm³).",
+      "wrong": {
+        "B": "12.0 dm³ uses 5 mol of O₂ per mol of butane ($0.50 \\times 24.0$) instead of 6.5 mol O₂.",
+        "C": "21.6 dm³ uses 0.90 mol O₂ (9 O₂ per butane instead of 6.5), and 2.4 dm³ forgets to multiply the 0.10 mol of butane by 4 to get moles of CO₂.",
+        "D": "12.0 dm³ for CO₂ uses 5 mol (the stoichiometric coefficient of H₂O, which is also liquid at r.t.p.) instead of 4 mol of CO₂."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "Poly(ethenol) has the addition polymer repeat unit $-\\text{CH}_2-\\text{CH(OH)}-$, with one OH group on every second backbone carbon.",
+      "right": "Monomer ethenol is $\\text{CH}_2=\\text{CH(OH)}$. Opening the double bond gives the repeat unit in B: one carbon with two H atoms and the other carbon with one H and one OH group.",
+      "wrong": {
+        "A": "This puts two OH groups on the repeat unit (one on each carbon), whereas poly(ethenol) has only one OH group per two-carbon repeat unit.",
+        "C": "This puts two OH groups on the right-hand carbon, whereas ethenol has only one OH group.",
+        "D": "This puts four OH groups on the repeat unit instead of one OH group and three H atoms."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "Split each amide link ($-\\text{NH}-\\text{CO}-$) in the polyamide repeat unit to restore $-\\text{NH}_2$ on the diamine and $-\\text{COOH}$ on the dicarboxylic acid.",
+      "right": "The repeat unit has $-\\text{NH(CH}_2)_6\\text{NH}-$ joined to $-\\text{CO(CH}_2)_4\\text{CO}-$. Restoring H to each N gives $\\text{H}_2\\text{N(CH}_2)_6\\text{NH}_2$, and restoring OH to each $\\text{C=O}$ gives $\\text{HOOC(CH}_2)_4\\text{COOH}$.",
+      "wrong": {
+        "B": "Nitriles ($\\text{NC(CH}_2)_6\\text{CN}$) do not condense with carboxylic acids to make a polyamide; a diamine is needed.",
+        "C": "This swaps the chain lengths: the repeat unit has 6 $\\text{CH}_2$ groups between the nitrogens and 4 $\\text{CH}_2$ groups between the carbonyls, not the reverse.",
+        "D": "A diol ($\\text{HO(CH}_2)_6\\text{OH}$) would form neither an amide link nor react with an amine to make a polyamide."
+      },
+      "checked": "machine"
+    },
+    "16(a)": {
+      "key": "C",
+      "idea": "An optically active amino acid must have both $-\\text{NH}_2$ and $-\\text{COOH}$ groups and a chiral carbon bonded to four different groups.",
+      "right": "Compound Y has both $-\\text{NH}_2$ and $-\\text{COOH}$, and its central carbon is bonded to four different groups ($-\\text{H}$, $-\\text{CH}_3$, $-\\text{NH}_2$ and $-\\text{COOH}$), making it chiral and optically active.",
+      "wrong": {
+        "A": "Compound W has no $-\\text{NH}_2$ group (so it is not an amino acid) and has two identical $-\\text{CH}_3$ groups (not chiral).",
+        "B": "Compound X is an amino acid, but its central carbon has two identical $-\\text{CH}_3$ groups, so it is not chiral or optically active.",
+        "D": "Compound Z is an amino acid, but its central carbon has two identical $-\\text{COOH}$ groups, so it is not chiral or optically active."
+      },
+      "checked": "machine"
+    },
+    "16(b)": {
+      "key": "C",
+      "idea": "Count distinct proton environments (low-res ¹H NMR peaks) and distinct carbon environments (¹³C NMR peaks) for each structure.",
+      "right": "Compound Y ($\\text{CH}_3\\text{CH(NH}_2)\\text{COOH}$) has 4 proton environments ($\\text{CH}_3$, $\\text{CH}$, $\\text{NH}_2$, $\\text{COOH}$) but only 3 carbon environments ($\\text{CH}_3$, $\\text{CH}$, $\\text{COOH}$), so the peak counts differ.",
+      "wrong": {
+        "A": "Compound W has 3 proton environments (two equivalent $\\text{CH}_3$, $\\text{CH}$, $\\text{COOH}$) and 3 carbon environments (two equivalent $\\text{CH}_3$, $\\text{CH}$, $\\text{COOH}$), so both give 3 peaks.",
+        "B": "Compound X has 3 proton environments (two equivalent $\\text{CH}_3$, $\\text{NH}_2$, $\\text{COOH}$) and 3 carbon environments (two equivalent $\\text{CH}_3$, central C, $\\text{COOH}$), giving 3 peaks in each.",
+        "D": "Compound Z has 3 proton environments ($\\text{CH}_3$, $\\text{NH}_2$, two equivalent $\\text{COOH}$) and 3 carbon environments ($\\text{CH}_3$, central C, two equivalent $\\text{COOH}$), giving 3 peaks in each."
+      },
+      "checked": "machine"
+    },
+    "17(a)": {
+      "key": "D",
+      "idea": "At pH 2 (strongly acidic), the basic amine group ($-\\text{NH}_2$) is protonated to $-\\text{NH}_3^+$ while $-\\text{COOH}$ stays un-ionised and the neutral amide side chain is not protonated.",
+      "right": "In excess acid (pH 2), the amine group accepts $\\text{H}^+$ to form $-\\text{NH}_3^+$, while the carboxylic acid remains $-\\text{COOH}$. The amide group's nitrogen lone pair is delocalised into $\\text{C=O}$, so it is not protonated, giving D.",
+      "wrong": {
+        "A": "A leaves the amine group unprotonated as $-\\text{NH}_2$, which cannot stay unprotonated in strongly acidic pH 2 solution.",
+        "B": "B shows the neutral zwitterion ($-\\text{NH}_3^+$ and $-\\text{COO}^-$), which forms near neutral pH; at pH 2, $-\\text{COO}^-$ is protonated to $-\\text{COOH}$.",
+        "C": "C protonates the amide carbonyl oxygen as well as the amine; amides are too weakly basic to be protonated in pH 2 solution."
+      },
+      "checked": "machine"
+    },
+    "17(b)": {
+      "key": "B",
+      "idea": "Use the $n + 1$ rule on protons attached to the carbon(s) directly next to the $\\text{CH}_2$ group.",
+      "right": "The arrow points to the $\\text{CH}_2$ protons. One neighbouring carbon is $\\text{C=O}$ (0 protons) and the other is the $\\text{CH}$ carbon (1 proton). So $n = 1$, giving $n + 1 = 2$ (a doublet).",
+      "wrong": {
+        "A": "A singlet would mean 0 protons on adjacent carbons, forgetting the 1 proton on the neighbouring CH carbon.",
+        "C": "A triplet would require 2 protons on adjacent carbons, whereas the neighbouring CH carbon has only 1 proton (and C=O has none).",
+        "D": "A quartet would require 3 protons on adjacent carbons, whereas there is only 1 proton on the neighbouring CH carbon."
+      },
+      "checked": "machine"
+    }
+  }
+}

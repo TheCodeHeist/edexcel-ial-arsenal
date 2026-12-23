@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2024_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Count the carbons in the fused two-ring skeleton, remembering that the two shared carbons already have 4 bonds and hold no hydrogens.",
+      "right": "Naphthalene has two fused six-membered rings sharing 2 carbons, so there are $6 + 6 - 2 = 10$ carbons. Each of the 8 outer carbons holds 1 H atom, while the 2 shared carbons hold none, giving $\\text{C}_{10}\\text{H}_8$.",
+      "wrong": {
+        "B": "$\\text{C}_{10}\\text{H}_{10}$ puts a hydrogen on all 10 carbons, forgetting that the 2 shared carbons already have four bonds.",
+        "C": "$\\text{C}_{12}\\text{H}_{10}$ counts $6 + 6 = 12$ carbons instead of subtracting the 2 carbons shared between the fused rings.",
+        "D": "$\\text{C}_{12}\\text{H}_{12}$ treats the molecule as two separate 6-carbon rings with 1 H on every carbon."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Magnesium forms $\\text{Mg}^{2+}$ ions. Balance the $2+$ charge with enough $1-$ azide ions ($\\text{N}_3^-$) to make the compound neutral.",
+      "right": "One $\\text{Mg}^{2+}$ ion needs two $\\text{N}_3^-$ ions to balance charges, giving $\\text{Mg}(\\text{N}_3)_2$, or $\\text{MgN}_6$.",
+      "wrong": {
+        "A": "$\\text{Mg}_3\\text{N}$ puts the subscript 3 on magnesium instead of nitrogen; one $\\text{Mg}^{2+}$ ion needs two $\\text{N}_3^-$ ions to balance charges, giving $\\text{MgN}_6$.",
+        "B": "$\\text{MgN}_2$ uses two $1-$ ions to balance $\\text{Mg}^{2+}$, forgetting that each azide ion contains 3 nitrogen atoms.",
+        "C": "$\\text{MgN}_3$ combines one $\\text{Mg}^{2+}$ with one $\\text{N}_3^-$, leaving an unbalanced $1+$ charge."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Multiply moles of $\\text{H}_2\\text{SO}_4$ by 4 (oxygen atoms per unit), then multiply by Avogadro's constant ($L$).",
+      "right": "Each $\\text{H}_2\\text{SO}_4$ unit has 4 O atoms, so moles of O atoms $= 0.0100 \\times 4 = 0.0400\\text{ mol}$. Number of O atoms $= 0.0400 \\times 6.020 \\times 10^{23} = 2.408 \\times 10^{22}$.",
+      "wrong": {
+        "A": "$6.020 \\times 10^{21}$ is the number of $\\text{H}_2\\text{SO}_4$ formula units ($0.0100 \\times L$), forgetting to multiply by 4 oxygen atoms.",
+        "B": "$1.204 \\times 10^{22}$ multiplies by 2 instead of 4 (which gives the number of $\\text{O}_2$ molecules or H atoms, not O atoms).",
+        "D": "$4.214 \\times 10^{22}$ multiplies by all 7 atoms in $\\text{H}_2\\text{SO}_4$ instead of just the 4 oxygen atoms."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Equal volumes of gases at the same temperature and pressure contain equal numbers of moles. Find $M_r = m \\div n$.",
+      "right": "Flask B also contains $4.0 \\times 10^{-3}\\text{ mol}$ of gas. Converting $160\\text{ mg} = 0.160\\text{ g}$ gives molar mass $= 0.160 \\div (4.0 \\times 10^{-3}) = 40\\text{ g mol}^{-1}$, which matches argon ($A_r = 39.9$).",
+      "wrong": {
+        "B": "Carbon dioxide ($M_r = 44.0$) would have a mass of $4.0 \\times 10^{-3} \\times 44.0 = 0.176\\text{ g} = 176\\text{ mg}$, not 160 mg.",
+        "C": "Helium ($A_r = 4.0$) would have a mass of $4.0 \\times 10^{-3} \\times 4.0 = 0.016\\text{ g} = 16\\text{ mg}$.",
+        "D": "Neon is monatomic ($A_r = 20.2$, giving 81 mg), not diatomic ($\\text{Ne}_2$ at 40)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Balance phosphorus atoms first, then hydrogen atoms, and finally count oxygen atoms on the right to balance $\\text{O}_2$.",
+      "right": "To balance 4 P in $\\text{P}_4\\text{O}_{10}$, $x = 2$. That gives $2 \\times 4 = 8$ H atoms, so $z = 4$ for $4\\text{H}_2\\text{O}$. Total O on the right is $10 + 4 = 14$, so $y = 7$.",
+      "wrong": {
+        "A": "$x = 1$ gives only 2 P atoms on the left, which does not balance the 4 P atoms in $\\text{P}_4\\text{O}_{10}$.",
+        "B": "With $x = 2$, there are 8 H atoms on the left, so $z$ must be 4 (not 2) to give 8 H atoms on the right.",
+        "D": "$x = 4$ gives 8 P atoms on the left, double the 4 P atoms in $\\text{P}_4\\text{O}_{10}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Find moles of copper ($10 \\div 63.5$), double it for moles of silver, then multiply by silver's $A_r$ (107.9).",
+      "right": "Moles of Cu $= 10 \\div 63.5 = 0.157\\text{ mol}$. Since 1 Cu forms 2 Ag, moles of Ag $= 0.315\\text{ mol}$. Mass of Ag $= 0.315 \\times 107.9 = 34.0\\text{ g}$, which is between 20 g and 40 g.",
+      "wrong": {
+        "A": "Each Cu atom (63.5) makes 2 heavier Ag atoms ($2 \\times 107.9$), so 10 g of Cu must make well over 20 g of Ag.",
+        "B": "20 g would only form if Ag had the same atomic mass as Cu. Since Ag (107.9) is heavier than Cu (63.5), more than 20 g is collected.",
+        "D": "Since $2 \\times 107.9 = 215.8$ is less than $4 \\times 63.5 = 254$, the mass of Ag is less than $4 \\times 10 = 40\\text{ g}$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Add the moles of all gas products ($4\\text{NO}_2 + \\text{O}_2 = 5\\text{ mol}$ gas per $2\\text{ mol}$ $\\text{Ca}(\\text{NO}_3)_2$), then multiply by $24\\text{ dm}^3\\text{ mol}^{-1}$.",
+      "right": "Each $2\\text{ mol}$ of $\\text{Ca}(\\text{NO}_3)_2$ produces $4 + 1 = 5\\text{ mol}$ of gas (CaO is solid). So $0.050\\text{ mol}$ produces $0.050 \\times (5 \\div 2) = 0.125\\text{ mol}$ of gas. Volume $= 0.125 \\times 24 = 3.00\\text{ dm}^3$.",
+      "wrong": {
+        "A": "$600\\text{ cm}^3$ ($0.600\\text{ dm}^3$) only counts the $\\text{O}_2$ gas ($0.025 \\times 24$) and ignores the $4\\text{NO}_2$ gas.",
+        "B": "$1.20\\text{ dm}^3$ uses a $1 : 1$ gas ratio ($0.050 \\times 24$) instead of $2 : 5$.",
+        "D": "$6.00\\text{ dm}^3$ multiplies $0.050\\text{ mol}$ by 5 instead of $5 \\div 2$ ($0.250 \\times 24$)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Atom economy = (molar mass of desired $2\\text{C}_2\\text{H}_5\\text{OH}$ ÷ total molar mass of reactants or products) × 100.",
+      "right": "Desired product $2\\text{C}_2\\text{H}_5\\text{OH}$ has mass $2 \\times 46.0 = 92.0$. Total mass of glucose $\\text{C}_6\\text{H}_{12}\\text{O}_6$ is $180.0$. Atom economy $= (92.0 \\div 180.0) \\times 100 = 51\\%$.",
+      "wrong": {
+        "A": "26% uses the mass of one ethanol molecule (46.0) instead of multiplying by 2 for $2\\text{C}_2\\text{H}_5\\text{OH}$.",
+        "B": "49% is the percentage by mass of the unwanted $\\text{CO}_2$ ($88.0 \\div 180.0 \\times 100$).",
+        "D": "96% divides the mass of $\\text{CO}_2$ (88.0) by the mass of ethanol (92.0) instead of dividing by total mass."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "B",
+      "idea": "A $^1\\text{H}$ atom contains 1 proton and 1 electron, with zero neutrons. Add their masses from the table.",
+      "right": "Adding 1 proton and 1 electron gives $(1.6725 + 0.0009) \\times 10^{-24} = 1.6734 \\times 10^{-24}\\text{ g}$.",
+      "wrong": {
+        "A": "$1.6725 \\times 10^{-24}$ is the mass of the proton alone, forgetting to add the electron's mass.",
+        "C": "$3.3473 \\times 10^{-24}$ adds 1 proton and 1 neutron instead of 1 proton and 1 electron ($^1\\text{H}$ has no neutrons).",
+        "D": "$3.3482 \\times 10^{-24}$ adds a proton, a neutron and an electron, which is deuterium ($^2\\text{H}$), not $^1\\text{H}$."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "B",
+      "idea": "Only charged particles are deflected by an electric field; uncharged particles pass straight through.",
+      "right": "Electrons (charge $-1$) and protons (charge $+1$) are both charged, so both are deflected by an electric field. Neutrons have zero charge and are not deflected.",
+      "wrong": {
+        "A": "Protons are positively charged, so an electric field deflects protons as well as electrons.",
+        "C": "Neutrons are uncharged and are not deflected, whereas negatively charged electrons are deflected.",
+        "D": "Neutrons have no electric charge, so they are not deflected by an electric field."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "Across Period 3, atomic radius shrinks and first ionisation energy rises. Between isoelectronic ions, more protons give a smaller radius.",
+      "right": "$\\text{Cl}^-$ and $\\text{S}^{2-}$ both have 18 electrons, but $\\text{Cl}^-$ has 17 protons while $\\text{S}^{2-}$ has 16. The extra proton pulls electrons closer, so $\\text{Cl}^-$ is smaller than $\\text{S}^{2-}$, making statement B false.",
+      "wrong": {
+        "A": "This statement is true: nuclear attraction is strongest on the right here, so Cl has the highest first ionisation energy.",
+        "C": "This statement is true: Na has the fewest protons for the same 3 shells, giving it the largest atomic radius.",
+        "D": "This statement is true: P ($3\\text{p}^3$) has 3 unpaired electrons, more than any of the other six elements."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "D",
+      "idea": "Only simple molecular elements (P, S, Cl) have intermolecular forces between molecules; higher melting temperature means stronger intermolecular forces.",
+      "right": "P ($\\text{P}_4$), S ($\\text{S}_8$) and Cl ($\\text{Cl}_2$) are simple molecular. Sulfur has the highest melting temperature of these three (392 K), showing it has the strongest intermolecular forces.",
+      "wrong": {
+        "A": "Al has a giant metallic lattice held together by metallic bonds, not intermolecular forces.",
+        "B": "Si has a giant covalent lattice held together by strong covalent bonds, not intermolecular forces.",
+        "C": "P is simple molecular, but its melting temperature (317 K) is lower than sulfur's (392 K), so its intermolecular forces are weaker."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Giant ionic lattices dissolve in water, melt at high temperatures, and only conduct when molten or dissolved because solid ions cannot move.",
+      "right": "Row A matches ionic bonding: typically soluble in water, high melting temperature due to strong ionic bonds, and poor solid electrical conductivity because ions are fixed in the lattice.",
+      "wrong": {
+        "B": "Ionic solids have high melting temperatures (not low) and do not conduct electricity while solid.",
+        "C": "Metals are insoluble in water and usually have high melting temperatures (not low).",
+        "D": "Metals have mobile delocalised electrons, so they are good electrical conductors when solid (not poor)."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Write the electron count of each ion and compare with the noble gases (He = 2, Ne = 10, Ar = 18, Kr = 36).",
+      "right": "Scandium has 21 electrons ($[\\text{Ar}]\\,3\\text{d}^1\\,4\\text{s}^2$). Losing 3 electrons gives $\\text{Sc}^{3+}$ with 18 electrons, matching the noble gas argon.",
+      "wrong": {
+        "A": "$\\text{H}^+$ has 0 electrons, whereas the smallest noble gas (He) has 2 electrons.",
+        "B": "$\\text{O}^-$ has $8 + 1 = 9$ electrons, one fewer than neon (10).",
+        "D": "$\\text{Zn}^{2+}$ loses its two 4s electrons to leave $[\\text{Ar}]\\,3\\text{d}^{10}$ (28 electrons), which is 10 more than argon."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Count the number of chemically different hydrogen environments in each molecule; each distinct position gives one monochlorinated isomer.",
+      "right": "Isomer X (methylcyclobutane) has 4 distinct H environments: the methyl group, C1, C2/C4, and C3. Isomer Z (ethylcyclopropane) also has 4: the ethyl $\\text{CH}_3$, ethyl $\\text{CH}_2$, ring CH, and the two equivalent ring $\\text{CH}_2$ carbons.",
+      "wrong": {
+        "A": "Isomer Y (1,1-dimethylcyclopropane) only has 2 distinct H environments (the two identical methyls, and the two identical ring $\\text{CH}_2$ carbons), giving 2 products.",
+        "C": "Isomer Y only forms 2 monochlorinated products, whereas Isomer X forms 4.",
+        "D": "Isomer Z also forms 4 different monochlorinated products, not just Isomer X."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Initiation breaks a weak covalent bond in a non-radical molecule by homolytic fission to generate two free radicals.",
+      "right": "In A, the weak O—O peroxide bond breaks homolytically in $\\text{R—O—O—R} \\rightarrow 2\\text{R—O}\\bullet$, turning a stable molecule into two radicals.",
+      "wrong": {
+        "B": "A radical reacts with an ethene molecule to form a longer radical, which is a propagation step.",
+        "C": "Two radicals combine into a single non-radical molecule, which is a termination step.",
+        "D": "An $\\text{R—O}\\bullet$ radical adds to an ethene molecule to form a new radical, which is a propagation step."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "B",
+      "idea": "Start with the alkane formula $\\text{C}_n\\text{H}_{2n+2}$, then subtract 2 H for the ring and 2 more H for the C=C double bond.",
+      "right": "Subtracting 4 H from $\\text{C}_n\\text{H}_{2n+2}$ gives $\\text{C}_n\\text{H}_{2n-2}$ (for example, cyclohexene is $\\text{C}_6\\text{H}_{10}$).",
+      "wrong": {
+        "A": "$\\text{C}_n\\text{H}_{2n-4}$ has 2 hydrogens too few; that would fit a cyclic diene with two double bonds.",
+        "C": "$\\text{C}_n\\text{H}_{2n}$ is for open-chain alkenes or saturated cycloalkanes, missing the extra 2 H lost from having both a ring and a double bond.",
+        "D": "$\\text{C}_n\\text{H}_{2n+2}$ is the general formula for saturated open-chain alkanes."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "D",
+      "idea": "In addition polymerisation, the $\\pi$ bond of C=C breaks so the two adjacent carbons of the double bond link into the polymer chain.",
+      "right": "In D, each cyclohexene ring connects to the chain through two adjacent carbons (where the C=C bond used to be), with the continuation bonds at those same two positions.",
+      "wrong": {
+        "A": "This joins the chain through carbons 1 and 3 of each hexagon (separated by a $\\text{CH}_2$ carbon) instead of two adjacent carbons (1 and 2) from the C=C bond.",
+        "B": "This joins the chain through opposite carbons (1 and 4) of each hexagon rather than adjacent carbons (1 and 2) from the C=C bond.",
+        "C": "This joins the two rings at a single shared carbon vertex instead of linking through two single bonds from the opened C=C bond."
+      },
+      "checked": "machine"
+    },
+    "15(c)": {
+      "key": "D",
+      "idea": "Divide the target mass of cyclohexene by the yield (0.720) to find the 100% theoretical mass, convert to moles, and multiply by $M_r$ of cyclohexanol.",
+      "right": "Theoretical cyclohexene needed $= 7.20 \\div 0.720 = 10.0\\text{ g}$, which is $10.0 \\div 82.0 = 0.1220\\text{ mol}$. Since 1 mol cyclohexanol gives 1 mol cyclohexene, mass needed $= 0.1220 \\times 100 = 12.2\\text{ g}$.",
+      "wrong": {
+        "A": "4.25 g reverses the $M_r$ values ($82.0 \\div 100$) and multiplies by 0.720 instead of dividing.",
+        "B": "5.90 g reverses the $M_r$ values ($7.20 \\div 100 \\times 82.0$) and assumes a 100% yield.",
+        "C": "8.78 g calculates the mass needed for a 100% yield ($(7.20 \\div 82.0) \\times 100$), forgetting the 72.0% yield."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Compare the highest-priority group on each carbon of a C=C bond using atomic numbers at the first point of difference (E = opposite sides, Z = same side).",
+      "right": "On bond 1, left has $\\text{CH}_3$ (up) > H and right has the alkenyl chain (down, C bonded to C) > $\\text{CH}_3$ (up, C bonded to H), making it E. On bond 2, left has the alkenyl chain (up) > $\\text{CH}_3$ (down) and right has ethyl (down) > H, so bond 2 is also E.",
+      "wrong": {
+        "B": "Bond 2 has its higher-priority groups (alkenyl chain up-left, ethyl down-right) on opposite sides, so it is E, not Z.",
+        "C": "Bond 1 has $\\text{CH}_3$ up-left and the alkenyl chain down-right on opposite sides, so it is E, not Z.",
+        "D": "Both double bonds have their highest-priority groups on opposite sides, so both are E, not Z."
+      },
+      "checked": "machine"
+    }
+  }
+}

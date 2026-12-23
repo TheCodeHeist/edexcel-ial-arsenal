@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2020_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Benzene is stabilised by about 150 kJ mol⁻¹ of delocalisation energy compared with three C=C bonds, so its hydrogenation is less exothermic than −360 kJ mol⁻¹.",
+      "right": "Three separate C=C bonds would give 3 × (−120) = −360 kJ mol⁻¹. Because benzene's delocalised ring is roughly 150 kJ mol⁻¹ more stable, hydrogenation releases about 150 kJ mol⁻¹ less heat: −360 + 150 = −210 kJ mol⁻¹.",
+      "wrong": {
+        "A": "−150 kJ mol⁻¹ is the approximate delocalisation stabilisation energy of benzene, not its enthalpy change of hydrogenation.",
+        "C": "−360 kJ mol⁻¹ is the theoretical value for three isolated C=C bonds (3 × −120), ignoring benzene's delocalisation stabilisation.",
+        "D": "−510 kJ mol⁻¹ (−360 − 150) assumes benzene is 150 kJ mol⁻¹ less stable than three C=C bonds, whereas delocalisation makes it more stable."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Each carbon in benzene contributes one p orbital; sideways overlap of these p orbitals forms the delocalised π system.",
+      "right": "Each of the six carbon atoms has one unhybridised p orbital perpendicular to the ring. These p orbitals overlap sideways to form a delocalised π bond.",
+      "wrong": {
+        "B": "Sideways overlap of p orbitals forms a π bond, not a σ bond. The σ bonds lie along the C–C and C–H axes.",
+        "C": "The delocalised ring is made only from p orbitals, not s orbitals.",
+        "D": "The delocalised ring comes from p orbitals overlapping sideways to form a π bond, not s and p orbitals forming a σ bond."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Making a ketone on a benzene ring (Friedel–Crafts acylation) uses an acyl chloride and an anhydrous aluminium chloride (AlCl₃) catalyst.",
+      "right": "Ethanoyl chloride (CH₃COCl) reacts with anhydrous aluminium chloride (AlCl₃) to form the CH₃CO⁺ electrophile, which substitutes onto benzene to give phenylethanone.",
+      "wrong": {
+        "A": "Ethanal (CH₃CHO) is an aldehyde and does not acylate benzene; an acyl chloride (ethanoyl chloride) is needed.",
+        "B": "Neither the reagent nor the catalyst works: ethanal does not acylate benzene, and platinum is a hydrogenation catalyst, not a Friedel–Crafts catalyst.",
+        "D": "Platinum catalyses hydrogenation, not electrophilic substitution. Friedel–Crafts acylation requires anhydrous aluminium chloride (AlCl₃)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "In UV light, chlorine does free-radical substitution on the –CH₃ side chain, rather than electrophilic substitution on the benzene ring.",
+      "right": "Ultraviolet light splits Cl₂ into Cl• radicals, which substitute hydrogen atoms on the methyl side chain to form (chloromethyl)benzene (structure A).",
+      "wrong": {
+        "B": "Chlorobenzene has no methyl carbon left; UV light does not replace the –CH₃ group or substitute Cl onto the ring.",
+        "C": "Chlorine substitutes on the benzene ring only with a halogen carrier catalyst in the dark, not in UV light.",
+        "D": "UV light does not substitute chlorine atoms onto the benzene ring; ring substitution needs a halogen carrier catalyst."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Fix the –OH group at carbon 1 of the benzene ring, then list every unique pair of positions for the two –NO₂ groups without counting mirror images twice.",
+      "right": "With –OH at position 1, the two –NO₂ groups can sit at (2,3), (2,4), (2,5), (2,6), (3,4) or (3,5). Other pairs such as (4,6) or (5,6) are identical by ring symmetry, so there are 6 isomers.",
+      "wrong": {
+        "A": "4 misses two of the six distinct arrangements of the two –NO₂ groups around the –OH group.",
+        "B": "5 leaves out one of the six valid arrangements: (2,3), (2,4), (2,5), (2,6), (3,4) and (3,5).",
+        "D": "7 overcounts by including a duplicate position that is identical by symmetry around the –OH group (such as counting both 2,4 and 4,6)."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Convert product mass to moles, divide by the percentage yield (0.850) to find starting moles of phenol, then multiply by phenol's Mr.",
+      "right": "Actual moles of phenyl ethanoate = 3.67 ÷ 136 = 0.02699 mol. At 85.0% yield, moles of phenol needed = 0.02699 ÷ 0.850 = 0.03175 mol. Mass of phenol = 0.03175 × 94 = 2.98 g.",
+      "wrong": {
+        "A": "2.16 g multiplies by 0.850 instead of dividing by 0.850. Because some reactant is lost, the starting mass must be larger than the 100%-yield mass, not smaller.",
+        "B": "2.54 g is (3.67 ÷ 136) × 94, which assumes a 100% yield instead of dividing by 0.850.",
+        "D": "4.51 g is the mass of phenyl ethanoate formed from 3.67 g of phenol ((3.67 ÷ 94) × 136 × 0.850), working forwards from phenol instead of backwards."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Calculate the percentage by mass of carbon as (12 × number of C atoms ÷ Mr) × 100%, and match 91.3%.",
+      "right": "For C₇H₈, Mr = (7 × 12) + 8 = 92. Percentage of carbon = (84 ÷ 92) × 100% = 91.3%, which matches.",
+      "wrong": {
+        "A": "For C₆H₆, Mr = 78, giving (72 ÷ 78) × 100% = 92.3% carbon, not 91.3%.",
+        "C": "For C₈H₁₀, Mr = 106, giving (96 ÷ 106) × 100% = 90.6% carbon, not 91.3%.",
+        "D": "For C₉H₁₂, Mr = 120, giving (108 ÷ 120) × 100% = 90.0% carbon, not 91.3%."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Amines act as nucleophiles with halogenoalkanes, forming a substituted ammonium halide salt (or a secondary amine with excess amine).",
+      "right": "Ethylamine (C₂H₅NH₂) attacks chloroethane (C₂H₅Cl) by nucleophilic substitution, attaching a second ethyl group to nitrogen and forming the salt (C₂H₅)₂NH₂⁺Cl⁻.",
+      "wrong": {
+        "A": "NH₂CH₂COCl is an acyl chloride amino compound; chloroethane has no carbonyl or oxygen atom to form a –COCl group.",
+        "B": "C₂H₅NH₃⁺Cl⁻ is ethylammonium chloride, which forms when ethylamine reacts with HCl, without attaching the second ethyl group from chloroethane.",
+        "C": "C₂H₅NHCOC₂H₅ is an amide containing a C=O group, which would form from an acyl chloride rather than chloroethane."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Split a polyester at its ester C–O bonds: add –OH to each C=O to get the carboxylic acid monomer and –H to each –O– to get the diol monomer.",
+      "right": "Cutting the ester C–O bonds gives –C(=O)–C₆H₄–C(=O)– from benzene-1,4-dicarboxylic acid (HOOCC₆H₄COOH) and –O–CH₂–CH₂–O– from ethane-1,2-diol (HOCH₂CH₂OH).",
+      "wrong": {
+        "A": "This swaps the functional groups between the ring and the 2-carbon chain: in the polymer, the C=O groups are attached to the benzene ring, not the CH₂CH₂ chain.",
+        "B": "This also puts the –OH groups on the ring monomer and the –COOH groups on the chain, adding two extra CH₂ carbons that are not in the polymer.",
+        "C": "Using two hydroxycarboxylic acids would give head-to-tail –C(=O)–R–O– units rather than alternating diacid and diol blocks, and puts CH₂ on the wrong fragment."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Break the protein chain at every –C(=O)–NH– peptide link and compare the side chains (R groups) on each –NH–CHR–CO– unit.",
+      "right": "Splitting at the peptide links reveals six residues. The 1st and 6th share a –CH₃ side chain, the 3rd and 5th share –CH₂OH, the 2nd has –H, and the 4th has –CH(OH)CH₃. That is 4 different amino acids.",
+      "wrong": {
+        "A": "3 misses one of the four distinct side chains (–CH₃, –H, –CH₂OH and –CH(OH)CH₃) present in this chain.",
+        "C": "5 counts one of the repeated amino acids twice; both the 1st and 6th (–CH₃) and the 3rd and 5th (–CH₂OH) are matching pairs.",
+        "D": "6 is the total number of amino acid residues in the chain, not the number of different amino acids."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "With a Grignard reagent then water/acid: CO₂ gives a carboxylic acid, methanal gives a primary alcohol, other aldehydes give secondary alcohols, and ketones give tertiary alcohols.",
+      "right": "Ethanal (CH₃CHO) already has one alkyl group on its C=O carbon. Adding the R group from the Grignard reagent puts two alkyl groups on that carbon, forming a secondary alcohol after hydrolysis.",
+      "wrong": {
+        "A": "Carbon dioxide reacts with a Grignard reagent followed by hydrolysis to form a carboxylic acid, not a secondary alcohol.",
+        "C": "Methanal (HCHO) has two hydrogens on its C=O carbon, so adding one R group gives a primary alcohol, not a secondary alcohol.",
+        "D": "Propanone is a ketone with two methyl groups on its C=O carbon, so adding an R group gives a tertiary alcohol, not a secondary alcohol."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Equivalent carbons created by molecular symmetry share one ¹³C NMR peak; count the distinct carbon environments in each C₆H₁₄ isomer.",
+      "right": "Structure B (3-methylpentane) has 4 carbon environments: the two end CH₃ groups match (1), the two CH₂ carbons match (2), the central CH is unique (3), and the C3 methyl branch is unique (4). That gives 4 peaks.",
+      "wrong": {
+        "A": "Hexane is symmetrical down the middle, so C1/C6, C2/C5 and C3/C4 form 3 pairs, giving 3 peaks instead of 4.",
+        "C": "In 2-methylpentane, only the two CH₃ groups at the branched end are equivalent, leaving 5 distinct environments and 5 peaks.",
+        "D": "2,3-Dimethylbutane is highly symmetrical: all four CH₃ groups are equivalent and both CH carbons are equivalent, giving only 2 peaks."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Count every carbon in the ring and both side chains, and remember that substituted ring carbons have no hydrogen attached.",
+      "right": "There are 6 carbons in the benzene ring, 3 in the –CH(CH₃)₂ group and 2 in the –COCH₃ group, giving 11 carbons. Hydrogens: 4 on the ring + 7 on –CH(CH₃)₂ + 3 on –COCH₃ = 14, plus 1 oxygen, giving C₁₁H₁₄O.",
+      "wrong": {
+        "A": "C₁₀H₁₃O has only 10 carbons instead of 11 (6 in the ring + 3 on the left + 2 on the right) and the wrong hydrogen count.",
+        "B": "C₁₀H₁₅O undercounts the carbons as 10 instead of 11 and miscounts the hydrogens.",
+        "D": "C₁₁H₁₆O has two too many hydrogens, as if the two substituted benzene ring carbons still held hydrogen atoms."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Set the sum of oxidation numbers in a neutral compound to zero, using +1 for Group 1 metals and −2 for oxygen.",
+      "right": "In KBrO₃, K is +1 and three O atoms are −6, so Br is +5. In N₂O₅, five O atoms give −10, so two N atoms total +10, making each N +5 as well.",
+      "wrong": {
+        "B": "In KMnO₄, K (+1) and four O (−8) leave Mn with an oxidation number of +7, not +5.",
+        "C": "In K₂FeO₄, two K (+2) and four O (−8) leave Fe with an oxidation number of +6, not +5.",
+        "D": "In Na₂SO₃, two Na (+2) and three O (−6) leave S with an oxidation number of +4, not +5."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "In a redox reaction, oxidation numbers change: at least one species is oxidised (oxidation number increases) and one is reduced (oxidation number decreases).",
+      "right": "In A, chromium is reduced from +6 in Cr₂O₇²⁻ to +3 in Cr₂O₃, while carbon is oxidised from 0 to +4 in CO₃²⁻ and +2 in CO. So A is a redox reaction.",
+      "wrong": {
+        "B": "Chromium stays at +6, chlorine stays at −1, oxygen at −2 and hydrogen at +1; no oxidation numbers change.",
+        "C": "Chromium stays at +6 in both Cr₂O₇²⁻ and CrO₃Cl⁻, and all other elements keep the same oxidation numbers.",
+        "D": "This is an acid–base equilibrium between chromate(VI) and dichromate(VI): chromium stays at +6 and no oxidation numbers change."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Early d-block elements can reach a maximum oxidation number equal to the total number of 3d and 4s electrons.",
+      "right": "This atom has 5 electrons in 3d and 1 in 4s, giving 6 outer electrons in total. Removing or sharing all 3d and 4s electrons gives a maximum oxidation number of +6 (chromium).",
+      "wrong": {
+        "A": "+1 only uses the single 4s¹ electron, ignoring the five 3d electrons that can also take part in bonding.",
+        "B": "+5 only counts the five 3d electrons, forgetting the 4s¹ electron.",
+        "D": "+7 would require seven 3d and 4s electrons (like manganese, 3d⁵ 4s²), but this atom has only six."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "D",
+      "idea": "A ligand needs a lone pair of electrons to form a dative covalent bond to a metal ion.",
+      "right": "In the ammonium ion (NH₄⁺), nitrogen uses all four outer electron pairs in N–H covalent bonds and has no lone pair left to donate. So NH₄⁺ cannot act as a ligand.",
+      "wrong": {
+        "A": "Methylamine (CH₃NH₂) has a lone pair of electrons on its nitrogen atom, so it can form a dative covalent bond and act as a ligand.",
+        "B": "The cyanide ion (CN⁻) has lone pairs on carbon and nitrogen, so it can form a dative covalent bond and act as a ligand.",
+        "C": "Ammonia (NH₃) has a lone pair of electrons on its nitrogen atom, so it readily acts as a ligand."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "D",
+      "idea": "Coordination number is the total number of dative covalent bonds to the metal ion; overall charge is the sum of the metal ion and ligand charges.",
+      "right": "Ni²⁺ forms 6 dative covalent bonds (one from each of the two Cl⁻ ligands and two from each bidentate C₂O₄²⁻ ligand), so coordination number is 6. Total charge = (+2) + 2(−1) + 2(−2) = 4−.",
+      "wrong": {
+        "A": "Coordination number is 6, not 2 (all six dative covalent bonds count, not just the two from Cl⁻), and the overall charge is 4−, not 0 (each C₂O₄²⁻ ligand has a 2− charge).",
+        "B": "This gets the charge 4− right, but counts only the two Cl⁻ bonds for coordination number 2, forgetting the 4 bonds from the two bidentate C₂O₄²⁻ ligands.",
+        "C": "This gets coordination number 6 right, but gives charge 0 by ignoring the 2− charge on each ethanedioate (C₂O₄²⁻) ligand."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "C",
+      "idea": "Compare electrons gained per MnO₄⁻ ion: +7 to +2 takes 5 electrons, whereas +7 to +4 takes only 3 electrons, so more MnO₄⁻ is needed to oxidise the same Fe²⁺.",
+      "right": "In acid, Mn(+7) → Mn(+2) gains 5 electrons, so 1 MnO₄⁻ oxidises 5 Fe²⁺. In neutral solution, Mn(+7) → Mn(+4) gains only 3 electrons, so 1 MnO₄⁻ oxidises 3 Fe²⁺. Volume needed = 22.0 × (5 ÷ 3) = 36.7 cm³.",
+      "wrong": {
+        "A": "12.6 cm³ comes from multiplying 22.0 by 4 ÷ 7, using the oxidation numbers +4 and +7 instead of the electron changes (3 and 5).",
+        "B": "13.2 cm³ is 22.0 × (3 ÷ 5). Because MnO₄⁻ gains fewer electrons in neutral solution (3 instead of 5), a larger volume is needed, not smaller.",
+        "D": "38.5 cm³ comes from multiplying 22.0 by 7 ÷ 4, using the oxidation numbers +7 and +4 rather than the electron changes (5 and 3)."
+      },
+      "checked": "machine"
+    },
+    "20": {
+      "key": "C",
+      "idea": "Divide mass concentration by molar mass to get the concentration of Cr₂(SO₄)₃, then multiply by 3 because each formula unit contains 3 sulfate ions.",
+      "right": "Concentration of Cr₂(SO₄)₃ = 19.6 ÷ 392 = 0.050 mol dm⁻³. Each formula unit releases 3 SO₄²⁻ ions, so [SO₄²⁻] = 3 × 0.050 = 0.15 mol dm⁻³.",
+      "wrong": {
+        "A": "0.05 mol dm⁻³ is the concentration of Cr₂(SO₄)₃ itself, before multiplying by 3 for the three sulfate ions per formula unit.",
+        "B": "0.10 mol dm⁻³ (2 × 0.050) is the concentration of Cr³⁺ ions (2 per formula unit), not SO₄²⁻ ions (3 per formula unit).",
+        "D": "0.25 mol dm⁻³ (5 × 0.050) is the total concentration of all ions (2 Cr³⁺ + 3 SO₄²⁻), rather than sulfate ions alone."
+      },
+      "checked": "machine"
+    }
+  }
+}

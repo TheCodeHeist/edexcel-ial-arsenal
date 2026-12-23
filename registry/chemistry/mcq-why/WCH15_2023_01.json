@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2023_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Sum the oxidation numbers of all atoms and ligands in a species to equal its overall charge.",
+      "right": "CO is a neutral ligand with zero charge, and Ni(CO)₄ is neutral overall, so nickel has oxidation number 0. That is lower than +1, +2 and +3.",
+      "wrong": {
+        "A": "In [Cu(NH₃)₂]⁺, NH₃ is neutral, so copper has oxidation number +1, which is higher than 0.",
+        "B": "In [Fe(CN)₆]³⁻, six CN⁻ ions give −6, so iron has oxidation number +3, which is higher than 0.",
+        "C": "In MnSO₄, the sulfate ion is SO₄²⁻, so manganese has oxidation number +2, which is higher than 0."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "D",
+      "idea": "Coordination number is the total number of coordinate bonds formed to the central metal ion. Bidentate ligands form two bonds each.",
+      "right": "In [CrCl₂(NH₂CH₂CH₂NH₂)₂]ˣ, each Cl⁻ ion is monodentate (2 × 1 = 2 bonds) and each NH₂CH₂CH₂NH₂ ligand is bidentate (2 × 2 = 4 bonds). The total coordination number is 2 + 4 = 6.",
+      "wrong": {
+        "A": "2 only counts the two different types of ligand present, not the total number of coordinate bonds.",
+        "B": "3 is the oxidation number of chromium(III), not its coordination number.",
+        "C": "4 counts the four ligand particles (2 + 2) without doubling the two bidentate NH₂CH₂CH₂NH₂ ligands."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "B",
+      "idea": "The overall charge on a complex ion equals the metal ion's charge plus the charges of all its ligands.",
+      "right": "Chromium(III) has a +3 charge, two Cl⁻ ligands contribute −2, and two NH₂CH₂CH₂NH₂ ligands are neutral (0). Adding these gives +3 − 2 + 0 = +1.",
+      "wrong": {
+        "A": "0 is not the overall charge because +3 from Cr³⁺ and −2 from two Cl⁻ leaves +1.",
+        "C": "+2 is not the overall charge because two Cl⁻ ions lower +3 by two units to +1, not to +2.",
+        "D": "+3 is the charge on Cr³⁺ alone, ignoring the −2 charge from the two Cl⁻ ligands."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Transition-metal aqua ions with partially filled 3d orbitals are coloured; main-group ions like Al³⁺ have no d–d transitions and are colourless.",
+      "right": "Aluminium is not a transition metal, so Al³⁺ has no partially filled d orbitals and cannot absorb visible light by d–d transitions. Thus [Al(H₂O)₆]³⁺ is colourless.",
+      "wrong": {
+        "B": "[Cu(H₂O)₆]²⁺ forms a blue aqueous solution, not a colourless one.",
+        "C": "[Fe(H₂O)₆]³⁺ forms an orange-brown aqueous solution, not a colourless one.",
+        "D": "[Ni(H₂O)₆]²⁺ forms a green aqueous solution, not a colourless one."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "An amphoteric metal hydroxide dissolves in excess NaOH, and some metal hydroxides also dissolve in excess NH₃ by ligand exchange.",
+      "right": "Zn(OH)₂ is amphoteric, dissolving in excess NaOH to form [Zn(OH)₄]²⁻, and also dissolves in excess NH₃ by ligand exchange to form [Zn(NH₃)₄]²⁺.",
+      "wrong": {
+        "A": "Cu(OH)₂ dissolves in excess aqueous ammonia, but does not dissolve in excess aqueous sodium hydroxide.",
+        "B": "Fe(OH)₂ is insoluble in both excess aqueous ammonia and excess aqueous sodium hydroxide.",
+        "C": "Ni(OH)₂ dissolves in excess aqueous ammonia, but does not dissolve in excess aqueous sodium hydroxide."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Percentage by mass of water of crystallisation = (total mass of H₂O ÷ molar mass of hydrated salt) × 100.",
+      "right": "Mᵣ(CuBr₂) = 63.5 + 2(79.9) = 223.3 and Mᵣ(4H₂O) = 4 × 18.0 = 72.0, giving a total molar mass of 295.3. Percentage of water = (72.0 ÷ 295.3) × 100 = 24.4%.",
+      "wrong": {
+        "A": "6.10% uses only 1 mol of H₂O (18.0 ÷ 295.3 × 100) instead of all 4 mol of water in CuBr₂·4H₂O.",
+        "B": "8.06% uses only 1 mol of H₂O and divides by anhydrous CuBr₂ (18.0 ÷ 223.3 × 100) instead of the hydrated mass.",
+        "D": "32.2% divides 72.0 by anhydrous CuBr₂ (223.3) instead of the total hydrated molar mass (295.3)."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "EDTA⁴⁻ is hexadentate, so it replaces all six water ligands in a 1 : 1 mole ratio rather than 6 : 1.",
+      "right": "0.001 mol of Cr³⁺ reacts with 0.001 mol of hexadentate EDTA⁴⁻, so the graph peaks at 0.001 mol. Because the EDTA⁴⁻ complex has a greater colour intensity than the cyanide complex (> 6), the peak reaches 8 in C.",
+      "wrong": {
+        "A": "The peak is at 0.001 mol, but its intensity is only 6, which is not greater than the cyanide complex.",
+        "B": "The peak is at 0.003 mol instead of 0.001 mol, and the intensity is only 6 rather than greater than 6.",
+        "D": "The intensity reaches 8, but the peak is at 0.003 mol instead of the 1 : 1 ratio at 0.001 mol."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Thermodynamic quantities ($E^\\ominus_{\\text{cell}}$, $\\Delta_{\\text{r}}H$, $\\Delta S_{\\text{total}}$) show feasibility, whereas reaction rate depends on activation energy.",
+      "right": "S₂O₈²⁻ and I⁻ ions are both negatively charged and repel each other, so the uncatalysed reaction has a high activation energy and is slow at room temperature.",
+      "wrong": {
+        "A": "A positive $E^\\ominus_{\\text{cell}}$ shows the reaction is thermodynamically feasible, not why it is slow.",
+        "B": "$\\Delta_{\\text{r}}H$ is a thermodynamic change that is unaffected by a catalyst and does not explain kinetic slowness.",
+        "C": "A positive $\\Delta S_{\\text{total}}$ shows the reaction is feasible, not why it proceeds slowly without a catalyst."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "When $E^\\ominus_{\\text{cell}}$ is positive, oxidation happens in the left-hand half-cell and reduction happens in the right-hand half-cell.",
+      "right": "With $E^\\ominus_{\\text{cell}} = +0.32\\text{ V}$, the left-hand half-cell is oxidation: Fe²⁺(aq) ⇌ Fe³⁺(aq) + e⁻. The right-hand half-cell is reduction: Br₂(aq) + 2e⁻ ⇌ 2Br⁻(aq).",
+      "wrong": {
+        "A": "Both half-equations are written as oxidations, so electrons cannot flow from one half-cell to the other.",
+        "C": "This writes reduction on the left and oxidation on the right, which reverses the cell and would give $E^\\ominus_{\\text{cell}} = -0.32\\text{ V}$.",
+        "D": "Both half-equations are written as reductions, so there is no oxidation half-reaction."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "At the same temperature and pressure, gas volumes react in the same ratio as moles in the balanced equation.",
+      "right": "Propene reacts as C₃H₆ + 4.5O₂ → 3CO₂ + 3H₂O, needing 50 × 4.5 = 225 cm³ of O₂. But-1-ene reacts as C₄H₈ + 6O₂ → 4CO₂ + 4H₂O, needing 50 × 6 = 300 cm³ of O₂. Total = 225 + 300 = 525 cm³.",
+      "wrong": {
+        "A": "225 cm³ is the oxygen needed for 50 cm³ of propene alone, leaving out the but-1-ene.",
+        "B": "300 cm³ is the oxygen needed for 50 cm³ of but-1-ene alone, leaving out the propene.",
+        "D": "700 cm³ comes from balancing the equations wrongly as if 1 mol of O₂ were needed per mol of H₂O formed."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Parts per million (ppm) by volume means parts of gas per 10⁶ parts of air.",
+      "right": "Volume of CO₂ = 250 × (405 ÷ 10⁶) = 0.101 cm³, which is approximately 0.1 cm³.",
+      "wrong": {
+        "A": "0.001 cm³ is a hundred times too small: 250 × 405 ÷ 10⁶ equals 0.101 cm³, not 0.001 cm³.",
+        "B": "0.01 cm³ is ten times too small: 250 × 405 ÷ 10⁶ equals 0.101 cm³, not 0.01 cm³.",
+        "D": "1 cm³ is ten times too large: 250 × 405 ÷ 10⁶ equals 0.101 cm³, not 1 cm³."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "B",
+      "idea": "Match the functional groups in valine ((CH₃)₂CHCH(NH₂)COOH) to their infrared wavenumber ranges.",
+      "right": "The 3095 – 3010 cm⁻¹ range corresponds to C–H stretching in an alkene or arene, and valine has neither a C=C double bond nor a benzene ring.",
+      "wrong": {
+        "A": "3500 – 3300 cm⁻¹ is the N–H stretching absorption of the –NH₂ amine group present in valine.",
+        "C": "2962 – 2853 cm⁻¹ is the alkane C–H stretching absorption from valine's alkyl chain.",
+        "D": "1725 – 1700 cm⁻¹ is the C=O stretching absorption from the carboxylic acid group in valine."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "A",
+      "idea": "Under the n + 1 rule, a proton signal is split into n + 1 peaks by n non-equivalent protons on adjacent carbons.",
+      "right": "In (CH₃)₂CHCH(NH₂)COOH, the CH₃ protons are adjacent to one CH proton (n = 1), giving a doublet. The (CH₃)₂CH proton is adjacent to six CH₃ protons plus one CH(NH₂) proton (n = 7), giving an octet.",
+      "wrong": {
+        "B": "A septet only counts the six CH₃ protons next to (CH₃)₂CH, forgetting the neighbouring CH(NH₂) proton that makes n = 7 (an octet).",
+        "C": "A singlet ignores the adjacent CH proton next to the CH₃ groups, which splits the CH₃ signal into a doublet.",
+        "D": "This misses the adjacent CH proton for the CH₃ groups (giving a singlet) and misses the CH(NH₂) proton for (CH₃)₂CH (giving a septet)."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "D",
+      "idea": "The carbon bonded to MgBr in a Grignard reagent carries a partial negative charge (δ−) and adds as a nucleophile to a C=O group.",
+      "right": "In a Grignard reagent, the δ− carbon atom acts as a nucleophile and adds across the polar C=O double bond, so the reaction is nucleophilic addition.",
+      "wrong": {
+        "A": "Electrophiles attack electron-rich sites, whereas the Grignard carbon is δ− and acts as a nucleophile.",
+        "B": "Grignard reactions proceed through polar carbon–magnesium bonds rather than free radicals or substitution.",
+        "C": "Adding an alkyl group to a carbonyl to extend the carbon chain is not oxidation."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "B",
+      "idea": "A Grignard reagent R–MgBr adds the R group directly to the carbonyl carbon of the aldehyde.",
+      "right": "Benzaldehyde supplies the C₆H₅CH(OH)– part of 2-methyl-1-phenylbutan-1-ol. The attached four-carbon group on C1 is –CH(CH₃)CH₂CH₃, so the Grignard reagent is CH₃CH₂CH(CH₃)MgBr.",
+      "wrong": {
+        "A": "CH₃CH₂CH₂CH₂MgBr would attach an unbranched butyl chain and form 1-phenylpentan-1-ol.",
+        "C": "(CH₃)₂CHCH₂MgBr has the methyl branch one carbon further along, forming 3-methyl-1-phenylbutan-1-ol.",
+        "D": "(CH₃)₃CMgBr would attach a tert-butyl group and form 2,2-dimethyl-1-phenylpropan-1-ol."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "$R_f = \\text{distance moved by spot} \\div \\text{distance moved by solvent front}$, both measured from the baseline.",
+      "right": "Spot X is a little over halfway from the baseline to the solvent front, giving an $R_f$ value of about 0.6.",
+      "wrong": {
+        "A": "0.2 is the approximate $R_f$ value of the lowest spot, not spot X.",
+        "B": "0.4 measures the distance from the solvent front down to spot X instead of from the baseline up to spot X.",
+        "D": "0.8 is the approximate $R_f$ value of the highest spot, not spot X."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "To make a polyamide with two –C(=O)– groups on one ring and two –NH– groups on the next ring, react a dioyl dichloride with a diamine.",
+      "right": "The repeat unit has two carbonyl carbons on one benzene ring and two –NH– groups on the other, which forms from the dioyl dichloride and diamine in D.",
+      "wrong": {
+        "A": "This monomer has one –NH₂ and one –COOH on the same ring, which would not give alternating diacyl and diamine rings, and amines do not react directly with carboxylic acids here.",
+        "B": "Amides do not condense with themselves to form polyamides.",
+        "C": "A diamide and a diol will not react to produce this polyamide repeat unit."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "A",
+      "idea": "Diazotisation of phenylamine uses nitrous acid (generated from NaNO₂ and HCl) below 10 °C to keep the diazonium ion stable.",
+      "right": "NaNO₂ reacts with HCl to make nitrous acid, and keeping the mixture cold at 5 °C prevents the benzenediazonium ion from decomposing.",
+      "wrong": {
+        "B": "NaNO₃ (sodium nitrate) does not react with HCl to produce nitrous acid, so no diazonium ion forms.",
+        "C": "At 50 °C, both nitrous acid and benzenediazonium ions decompose.",
+        "D": "NaNO₃ cannot form nitrous acid, and at 50 °C any diazonium ions would decompose."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "B",
+      "idea": "Azo coupling with a naphthol requires alkaline conditions, and the –OH position on the ring must match the final dye.",
+      "right": "The dye has the –OH group at position 2 of the naphthalene ring (next to the –N=N– link), and coupling with 2-naphthol requires alkaline conditions.",
+      "wrong": {
+        "A": "This uses the right 2-naphthol isomer, but coupling requires alkaline conditions rather than acidic ones.",
+        "C": "Here the –OH group is in the wrong position on the naphthalene ring, and acidic conditions prevent coupling.",
+        "D": "Although the conditions are alkaline, the –OH group is in the wrong position on the naphthalene ring."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "The –NH₂ amine group is basic and accepts a proton from strong acids, whereas the weakly acidic phenol –OH group does not.",
+      "right": "With hydrochloric acid, the basic –NH₂ group is protonated by H⁺ to form –NH₃⁺, leaving the phenol –OH group unchanged.",
+      "wrong": {
+        "B": "The –OH group is not protonated in preference to the much more basic –NH₂ group.",
+        "C": "Adding an acid causes protonation rather than removing a proton from the –OH group.",
+        "D": "Adding an acid causes protonation rather than removing protons from both –OH and –NH₂."
+      },
+      "checked": "machine"
+    }
+  }
+}

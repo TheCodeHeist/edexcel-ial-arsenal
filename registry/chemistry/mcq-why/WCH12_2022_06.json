@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2022_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Standard enthalpy change of formation is the enthalpy change when 1 mol of a compound forms from its elements in their standard states.",
+      "right": "Aluminium is a solid, Al(s), and oxygen is a diatomic gas, O₂(g), in their standard states. Forming 1 mol of Al₂O₃(s) gives 2Al(s) + 1½O₂(g) → Al₂O₃(s).",
+      "wrong": {
+        "B": "This uses oxygen atoms, 3O(g), instead of diatomic oxygen molecules. In its standard state, oxygen exists as O₂(g).",
+        "C": "This forms 2 mol of Al₂O₃(s). Standard enthalpy change of formation is defined for forming 1 mol of compound.",
+        "D": "This makes two errors: it forms 2 mol of Al₂O₃(s) instead of 1 mol, and uses oxygen atoms, 6O(g), instead of O₂(g)."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "An oxidising agent oxidises another species by taking electrons from it, so the oxidising agent itself is reduced.",
+      "right": "Because an oxidising agent is reduced during a redox reaction, it gains electrons and its oxidation number decreases.",
+      "wrong": {
+        "B": "Gaining electrons is reduction, which lowers oxidation number. An increase in oxidation number happens during oxidation, not reduction.",
+        "C": "Losing electrons is oxidation, which is what a reducing agent does. An oxidising agent must gain electrons.",
+        "D": "Losing electrons and an increase in oxidation number describe a reducing agent being oxidised, not an oxidising agent."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Alcohols form hydrogen bonds between molecules, which are much stronger than London forces in alkanes. Straight chains pack closer than branched chains.",
+      "right": "CH₃CH₂CH₂CH₂OH is a straight-chain alcohol. It forms strong hydrogen bonds between molecules and has the largest surface contact for London forces, giving the highest boiling temperature.",
+      "wrong": {
+        "A": "(CH₃)₃COH forms hydrogen bonds, but its branched shape keeps molecules further apart. Weaker London forces give it a lower boiling temperature than CH₃CH₂CH₂CH₂OH.",
+        "C": "CH₃CH₂CH(CH₃)₂ is a branched alkane with no —OH group. It has no hydrogen bonds and only weak London forces.",
+        "D": "CH₃CH₂CH₂CH₂CH₃ is an alkane with a similar number of electrons, but it cannot form hydrogen bonds. So it boils at a much lower temperature than an alcohol."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Use known oxidation numbers (K is +1, O is −2) to find the oxidation number of chlorine, then write it as a Roman numeral.",
+      "right": "In KClO₂, potassium is +1 and two oxygens are 2 × (−2) = −4. For the compound to be neutral (+1 + Cl − 4 = 0), chlorine must be +3, giving potassium chlorate(III).",
+      "wrong": {
+        "A": "Chlorate(II) means chlorine is +2, which would give a total charge of +1 + 2 − 4 = −1 instead of a neutral compound.",
+        "C": "Chlorate(IV) means chlorine is +4, which matches ClO₂, not the ClO₂⁻ ion paired with K⁺.",
+        "D": "Chlorate(V) means chlorine is +5, which is the oxidation number in KClO₃, not KClO₂."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "D",
+      "idea": "Group 2 metals react with cold water to form the metal hydroxide, M(OH)₂, and hydrogen gas.",
+      "right": "Calcium forms Ca²⁺ ions, so calcium hydroxide is Ca(OH)₂. Balancing calcium with water gives Ca + 2H₂O → Ca(OH)₂ + H₂.",
+      "wrong": {
+        "A": "Calcium forms calcium hydroxide, Ca(OH)₂, with cold water, not calcium oxide, CaO.",
+        "B": "Calcium reacts with cold water to form calcium hydroxide, Ca(OH)₂, not CaO₂.",
+        "C": "Calcium is in Group 2 so its ion is Ca²⁺, which needs two OH⁻ ions: Ca(OH)₂, not CaOH."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "A",
+      "idea": "Oxidation is an increase in oxidation number; reduction is a decrease in oxidation number.",
+      "right": "Calcium changes from 0 in Ca to +2 in Ca(OH)₂, so calcium is oxidised. Hydrogen changes from +1 in H₂O to 0 in H₂, so hydrogen is reduced.",
+      "wrong": {
+        "B": "Calcium is oxidised from 0 to +2, but oxygen stays at −2 in both H₂O and Ca(OH)₂, so oxygen is not reduced.",
+        "C": "This swaps the two changes. Calcium's oxidation number rises (oxidised), while hydrogen's falls from +1 to 0 (reduced).",
+        "D": "Hydrogen's oxidation number drops from +1 to 0, so it is reduced, not oxidised. Oxygen stays at −2 throughout."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Ionic equations keep insoluble solids whole and leave out spectator ions that stay unchanged in solution.",
+      "right": "BaCO₃(s) is insoluble, so it stays whole. HCl(aq) and BaCl₂(aq) are dissolved ionic solutions, so Cl⁻(aq) is a spectator ion and cancels, leaving BaCO₃(s) + 2H⁺(aq) → Ba²⁺(aq) + CO₂(g) + H₂O(l).",
+      "wrong": {
+        "B": "Barium is in Group 2 and forms Ba²⁺ ions, not Ba⁺. So barium carbonate is BaCO₃, not Ba₂CO₃.",
+        "C": "Solid BaCO₃(s) is insoluble and does not split into free CO₃²⁻(s) ions before reacting.",
+        "D": "This splits solid BaCO₃(s) wrongly and fails to split aqueous HCl(aq) so that spectator Cl⁻(aq) ions cancel."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Warming ammonium ions with aqueous sodium hydroxide releases ammonia gas, which is alkaline and turns damp red litmus paper blue.",
+      "right": "Adding NaOH(aq) and warming converts NH₄⁺ into NH₃(g). Ammonia dissolves in the moisture on damp red litmus paper to form an alkaline solution, turning it blue.",
+      "wrong": {
+        "A": "Hydrochloric acid, HCl(aq), does not react with ammonium ions to release an acidic gas.",
+        "B": "Ammonia does turn damp red litmus blue, but HCl(aq) cannot release ammonia from ammonium ions; an alkali like NaOH(aq) is needed.",
+        "C": "NaOH(aq) releases ammonia gas, which is alkaline, not acidic. It turns damp red litmus blue, not blue litmus red."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "More reactive chlorine displaces iodide ions to form iodine, which looks violet in a non-polar organic solvent.",
+      "right": "Chlorine oxidises I⁻ to I₂. When shaken with a non-polar organic solvent, the iodine dissolves in the organic layer and gives a violet colour.",
+      "wrong": {
+        "A": "Iodine looks brown when dissolved in aqueous potassium iodide, not in the non-polar organic layer.",
+        "B": "Green is the colour of chlorine gas, whereas the reaction forms iodine, which is violet in a non-polar solvent.",
+        "C": "Orange is the colour of bromine in a non-polar organic solvent, which would form from bromide ions, not iodide ions."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "C",
+      "idea": "Methyl orange is yellow in alkali, red in excess acid, and orange right at the neutral end-point.",
+      "right": "The flask starts with aqueous sodium hydroxide, so methyl orange is yellow. Adding sulfuric acid from the burette turns it orange at the end-point.",
+      "wrong": {
+        "A": "Red to orange happens when alkali is added to acid. Here the flask holds alkali first, so the indicator starts yellow.",
+        "B": "Red to yellow is the reverse direction, when alkali is added past the end-point into an acidic solution.",
+        "D": "Methyl orange turns red only when excess acid has been added past the end-point. At the end-point itself, it is orange."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "C",
+      "idea": "An air bubble that fills during the first titration adds extra burette volume to the reading, making the first titre too high. Accurate repeats should be lower and concordant.",
+      "right": "Filling the air bubble uses extra acid from the burette, so the first titre (22.80 cm³) is larger than the accurate repeats. The second and third titres (22.35 and 22.40 cm³) are lower and within 0.20 cm³ of each other.",
+      "wrong": {
+        "A": "All three titres are identical (22.65 cm³), which ignores the extra volume needed to fill the air bubble during the first run.",
+        "B": "The second and third titres (22.35 and 23.25 cm³) differ by 0.90 cm³, so they are not concordant, and 23.25 cm³ is higher than the first titre.",
+        "D": "Here the first titre (22.80 cm³) is lower than the two repeats (23.25 and 23.30 cm³), which is the opposite of an air bubble filling up."
+      },
+      "checked": "machine"
+    },
+    "9(c)": {
+      "key": "B",
+      "idea": "Find moles of NaOH, use the 2 : 1 equation ratio to get moles of H₂SO₄, then divide by the acid volume in dm³.",
+      "right": "Moles of NaOH = 0.100 × 0.0250 = 0.00250 mol. From 2NaOH : 1H₂SO₄, moles of H₂SO₄ = 0.00250 ÷ 2 = 0.00125 mol. Concentration = 0.00125 ÷ 0.01870 = 0.0668 mol dm⁻³.",
+      "wrong": {
+        "A": "This swaps the two volumes in the calculation: 0.100 × (18.70 ÷ 25.0) ÷ 2 = 0.0374 mol dm⁻³.",
+        "C": "This forgets the 2 : 1 mole ratio, dividing 0.00250 mol directly by 0.01870 dm³ to get 0.134 mol dm⁻³.",
+        "D": "This uses the 2 : 1 ratio backwards, multiplying 0.00250 mol by 2 instead of dividing by 2 to get 0.267 mol dm⁻³."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "D",
+      "idea": "A catalyst provides an alternative reaction pathway with a lower activation energy without changing particle kinetic energy.",
+      "right": "Lowering the activation energy means a larger fraction of H₂O₂ molecules have enough energy to react when they collide, so the rate increases.",
+      "wrong": {
+        "A": "Only an increase in temperature raises the average kinetic energy of the molecules; a catalyst does not change kinetic energy.",
+        "B": "Only a decrease in temperature lowers the average kinetic energy of the molecules, which would slow the reaction down.",
+        "C": "Increasing the activation energy would make it harder for collisions to react, decreasing the rate of decomposition."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "D",
+      "idea": "Convert the oxygen gas volume from 1 cm³ of solution into moles, double it for the 2 : 1 H₂O₂ : O₂ ratio, and scale to 1000 cm³ (1 dm³).",
+      "right": "1 cm³ of solution makes 10 cm³ of O₂, which is 10 ÷ 24 000 = 4.17 × 10⁻⁴ mol O₂. By the 2 : 1 ratio, 1 cm³ holds 8.33 × 10⁻⁴ mol H₂O₂, so 1000 cm³ (1 dm³) holds 0.833 mol dm⁻³.",
+      "wrong": {
+        "A": "This does not convert the 10 cm³ of oxygen into moles using the molar gas volume of 24 000 cm³ mol⁻¹.",
+        "B": "This uses the 2 : 1 mole ratio backwards, dividing 4.17 × 10⁻⁴ mol by 2 instead of multiplying by 2, giving 0.208 mol dm⁻³.",
+        "C": "This finds 4.17 × 10⁻⁴ mol O₂ in 1 cm³ (0.417 mol dm⁻³), forgetting to multiply by 2 for the 2 : 1 H₂O₂ : O₂ ratio."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Cooling shifts equilibrium in the exothermic direction. Iodine vapour is dark purple, while HI is colourless.",
+      "right": "Darkening on cooling shows more purple I₂ forms, so equilibrium shifts to the left. Because cooling favours the exothermic direction, the reverse reaction is exothermic and the forward reaction is endothermic.",
+      "wrong": {
+        "B": "If the forward reaction were exothermic, cooling would shift equilibrium to the right to make colourless HI, lightening the mixture.",
+        "C": "Shifting to the right forms more colourless HI and uses up purple I₂, which would make the mixture paler, not darker.",
+        "D": "Darkening means more I₂ is present, so equilibrium shifted left, not right."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "A carbon with a partial positive charge (δ+) attracts electron-rich reagents that donate a lone pair of electrons (nucleophiles).",
+      "right": "The Cδ+ atom is electron-deficient, so it is attacked by a nucleophile, which donates a pair of electrons to form a new bond.",
+      "wrong": {
+        "A": "Electrophiles are electron-pair acceptors that attack electron-rich regions with a δ− or negative charge, not a Cδ+ atom.",
+        "B": "Free radicals have an unpaired electron and react via homolytic fission, rather than targeting a polar Cδ+ centre with an electron pair.",
+        "D": "Oxidising agents remove electrons from another species; they do not donate a lone pair of electrons to a Cδ+ atom."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Only primary alcohols oxidise to carboxylic acids when heated under reflux with acidified potassium dichromate(VI).",
+      "right": "In P (butan-1-ol) and Q (2-methylpropan-1-ol), the —OH carbon is attached to only one other carbon, so both are primary alcohols and oxidise to carboxylic acids.",
+      "wrong": {
+        "A": "Q (2-methylpropan-1-ol) also has a —CH₂OH group, so it is a primary alcohol too and will oxidise to a carboxylic acid.",
+        "C": "R (butan-2-ol) has its —OH carbon joined to two other carbons. It is a secondary alcohol, so it oxidises to a ketone, not a carboxylic acid.",
+        "D": "R is a secondary alcohol (forms a ketone) and S is a tertiary alcohol, which is not oxidised by acidified potassium dichromate(VI)."
+      },
+      "checked": "machine"
+    },
+    "14(a)": {
+      "key": "C",
+      "idea": "Heating an alcohol with concentrated phosphoric(V) acid dehydrates it into an alkene.",
+      "right": "Reaction 1 removes water from cyclohexanol to form cyclohexene, which requires concentrated phosphoric(V) acid as the dehydrating agent.",
+      "wrong": {
+        "A": "Acidified potassium manganate(VII) oxidises an alkene into a diol; it does not turn cyclohexanol into cyclohexene.",
+        "B": "Aqueous bromine reacts with an alkene's C=C bond to form a bromoalcohol, rather than dehydrating an alcohol.",
+        "D": "Phosphorus(V) chloride replaces the —OH group with —Cl to give chlorocyclohexane, not cyclohexene."
+      },
+      "checked": "machine"
+    },
+    "14(b)": {
+      "key": "C",
+      "idea": "In organic oxidation equations with acidified potassium dichromate(VI), represent oxygen from the oxidising agent as [O] and form water.",
+      "right": "Oxidising secondary alcohol cyclohexanol (C₆H₁₁OH) to cyclohexanone (C₆H₁₀O) removes two hydrogens as water using [O]: C₆H₁₁OH + [O] → C₆H₁₀O + H₂O.",
+      "wrong": {
+        "A": "Oxidation with acidified potassium dichromate(VI) uses [O] from the oxidising agent to form water, not hydrogen gas (H₂).",
+        "B": "The oxidising agent supplies [O] to combine with the removed hydrogens as H₂O; free hydrogen atoms, 2[H], are not released.",
+        "D": "Oxygen gas, ½O₂, is not the oxidising agent here. Equations for dichromate(VI) oxidation must use [O]."
+      },
+      "checked": "machine"
+    },
+    "14(c)": {
+      "key": "C",
+      "idea": "Cyclohexanol has a broad O—H peak at 3750–3200 cm⁻¹; cyclohexene has a C=C peak at 1669–1645 cm⁻¹.",
+      "right": "Only cyclohexanol has an O—H bond (3750–3200 cm⁻¹), and only cyclohexene has a C=C double bond (1669–1645 cm⁻¹).",
+      "wrong": {
+        "A": "2962–2853 cm⁻¹ is for C—H bonds, which are present in both cyclohexanol and cyclohexene.",
+        "B": "2962–2953 cm⁻¹ is a C—H bond present in both compounds, and 1720–1700 cm⁻¹ is a C=O peak (found in cyclohexanone, not cyclohexene).",
+        "D": "1720–1700 cm⁻¹ is for a C=O bond, which is absent in cyclohexene. Cyclohexene's unique C=C peak is at 1669–1645 cm⁻¹."
+      },
+      "checked": "machine"
+    }
+  }
+}

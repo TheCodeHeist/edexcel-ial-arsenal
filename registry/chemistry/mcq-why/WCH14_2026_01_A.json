@@ -1,0 +1,226 @@
+{
+ "paper": "WCH14_2026_01_A",
+ "status": "checked",
+ "parts": {
+  "1": {
+   "key": "D",
+   "idea": "Tertiary halogenoalkanes hydrolyse via a two-step $\\text{S}_\\text{N}1$ mechanism: first forming a carbocation, then reacting with $\\text{OH}^-$.",
+   "right": "In 2-bromo-2-methylbutane, the carbon bonded to Br is attached to three other carbons, so it is tertiary. Tertiary halogenoalkanes undergo $\\text{S}_\\text{N}1$ hydrolysis, which happens in two steps via a carbocation intermediate.",
+   "wrong": {
+    "A": "$\\text{S}_\\text{N}2$ (one step) happens with primary halogenoalkanes, whereas 2-bromo-2-methylbutane is tertiary and too hindered for backside attack.",
+    "B": "2-bromo-2-methylbutane is tertiary so it reacts by $\\text{S}_\\text{N}1$, not $\\text{S}_\\text{N}2$. Also, $\\text{S}_\\text{N}2$ is a single concerted step, not two steps.",
+    "C": "$\\text{S}_\\text{N}1$ is right for a tertiary halogenoalkane, but it takes two steps (C—Br breaks first, then $\\text{OH}^-$ attacks), not one step."
+   },
+   "checked": "machine"
+  },
+  "2": {
+   "key": "D",
+   "idea": "Standard molar entropy of gases rises with molecular complexity (more atoms) and more electrons or higher molar mass.",
+   "right": "All four substances are gases. $\\text{SO}_2$ has the highest molar mass and the most electrons (32 electrons across 3 atoms), giving it more ways to store energy and the greatest standard molar entropy.",
+   "wrong": {
+    "A": "$\\text{H}_2$ is a small diatomic molecule with only 2 electrons and very low mass, so it has the lowest molar entropy here.",
+    "B": "$\\text{N}_2$ is a diatomic molecule with 14 electrons and lower complexity and mass than $\\text{SO}_2$, so its entropy is lower.",
+    "C": "Although $\\text{NH}_3$ has 4 atoms, it has only 10 electrons and a much lower molar mass than $\\text{SO}_2$ (32 electrons), so its molar entropy is lower."
+   },
+   "checked": "machine"
+  },
+  "3": {
+   "key": "B",
+   "idea": "Entropy measures disorder. Converting a condensed phase (solid or liquid) into a gas creates the largest jump in disorder.",
+   "right": "In $\\text{Hg(l)} \\rightarrow \\text{Hg(g)}$, liquid mercury vaporises into a gas where particles move freely and spread far apart. Forming a gas from a liquid gives the largest positive entropy change.",
+   "wrong": {
+    "A": "Melting ice ($\\text{H}_2\\text{O(s)} \\rightarrow \\text{H}_2\\text{O(l)}$) increases disorder, but much less than vaporising a liquid into a gas.",
+    "C": "Converting solid graphite to solid diamond keeps the state solid with no gas formed, so there is very little entropy change.",
+    "D": "Dissolving $\\text{HCl(g)}$ in water turns a free gas into hydrated aqueous ions, which reduces disorder so entropy decreases."
+   },
+   "checked": "machine"
+  },
+  "4": {
+   "key": "A",
+   "idea": "$\\Delta S^\\circ_{\\text{system}} = \\sum S^\\circ(\\text{products}) - \\sum S^\\circ(\\text{reactants})$, multiplied by the equation coefficients.",
+   "right": "$\\Delta S^\\circ_{\\text{system}} = 2 \\times S^\\circ(\\text{NH}_3) - [S^\\circ(\\text{N}_2) + 3 \\times S^\\circ(\\text{H}_2)] = 2(192.3) - [191.6 + 3(130.6)] = 384.6 - 583.4 = -198.8\\text{ J K}^{-1}\\text{ mol}^{-1}$.",
+   "wrong": {
+    "B": "$-129.9$ ignores the mole coefficients (2 for $\\text{NH}_3$ and 3 for $\\text{H}_2$): $192.3 - (191.6 + 130.6) = -129.9$.",
+    "C": "$+129.9$ makes two mistakes: it omits the mole coefficients (2 and 3) and subtracts products from reactants.",
+    "D": "$+198.8$ has the wrong sign because it calculates reactants minus products instead of products minus reactants."
+   },
+   "checked": "machine"
+  },
+  "5": {
+   "key": "B",
+   "idea": "Hess's law for dissolving an ionic solid uses: $\\Delta H_{\\text{sol}} = -\\Delta H_{\\text{lattice}} + \\sum \\Delta H_{\\text{hyd}}$ (solid to gaseous ions to aqueous ions).",
+   "right": "To find $\\Delta H_{\\text{sol}}$ of $\\text{Na}_2\\text{SO}_4$, break the lattice into gaseous $\\text{Na}^+$ and $\\text{SO}_4^{2-}$ ions (using lattice energy) and hydrate both ions (using their hydration enthalpies). Enthalpy of formation from elements is not needed.",
+   "wrong": {
+    "A": "The lattice energy of $\\text{Na}_2\\text{SO}_4$ is needed to find the endothermic energy required to separate the solid lattice into gaseous ions.",
+    "C": "The hydration enthalpy of $\\text{Na}^+$ is needed (multiplied by 2) for the exothermic step when gaseous $\\text{Na}^+$ ions dissolve in water.",
+    "D": "The hydration enthalpy of $\\text{SO}_4^{2-}$ is needed for the exothermic step when gaseous $\\text{SO}_4^{2-}$ ions become hydrated."
+   },
+   "checked": "machine"
+  },
+  "6": {
+   "key": "D",
+   "idea": "The equilibrium constant $K_c = [\\text{products}] \\div [\\text{reactants}]$. A moderate value slightly above 1 means all species are present, with more products than reactants.",
+   "right": "Since $K_c = [\\text{Y}][\\text{Z}] \\div ([\\text{W}][\\text{X}]) = 4.85$ is moderately greater than 1 (not huge), equilibrium contains all four substances, with more products (Y and Z) than reactants (W and X).",
+   "wrong": {
+    "A": "Having almost all Y and Z would require a very large $K_c$ (such as $10^6$ or more), whereas $4.85$ is close to 1.",
+    "B": "Having almost all W and X would require a very small $K_c \\ll 1$, not $4.85$.",
+    "C": "Having less Y and Z than W and X would mean $K_c < 1$, whereas here $K_c = 4.85 > 1$."
+   },
+   "checked": "machine"
+  },
+  "7(a)": {
+   "key": "C",
+   "idea": "Approaching equilibrium from the right-hand side means starting with products (ester and water) and no initial reactants (acid or ethanol).",
+   "right": "Flasks 1 and 4 start with ethyl ethanoate and water (from the added $\\text{H}_2\\text{O}$ or the aqueous $\\text{HCl}$), with zero ethanoic acid and zero ethanol. So both approach equilibrium from the right-hand side.",
+   "wrong": {
+    "A": "Flask 1 approaches from the right, and so does Flask 4: it also starts with ester and water (from $\\text{HCl(aq)}$) and no acid or alcohol.",
+    "B": "Flask 4 approaches from the right, and so does Flask 1: it also contains only ester, water and $\\text{HCl(aq)}$ initially.",
+    "D": "Flasks 2 and 3 start with ethanoic acid and ethanol and zero ester, so they approach equilibrium from the left-hand side."
+   },
+   "checked": "machine"
+  },
+  "7(b)": {
+   "key": "A",
+   "idea": "Direct titration only measures true equilibrium concentrations if the equilibrium position does not shift noticeably while titrating.",
+   "right": "Esterification and ester hydrolysis are very slow at room temperature (even with HCl catalyst, the flasks needed a week to equilibrate). Because the equilibrium reaction is slow, titrating the acid with $\\text{NaOH}$ finishes before the equilibrium shifts.",
+   "wrong": {
+    "B": "If $\\text{NaOH}$ quickly hydrolysed the ester during the titration, that would destroy the equilibrium mixture and ruin the measurement.",
+    "C": "Reactant concentrations do not stay constant during titration: $\\text{NaOH}$ neutralises $\\text{H}^+$ and $\\text{CH}_3\\text{COOH}$ as it is added.",
+    "D": "A buffer would not stop the ester equilibrium from shifting if hydrolysis were fast."
+   },
+   "checked": "machine"
+  },
+  "8": {
+   "key": "D",
+   "idea": "Titration volume depends on the total moles of transferable $\\text{H}^+$ (not whether the acid is strong or weak). $\\text{H}_2\\text{SO}_4$ is diprotic while $\\text{CH}_3\\text{COOH}$ is monoprotic.",
+   "right": "Moles of $\\text{H}_2\\text{SO}_4 = 0.05 \\times 0.020 = 0.0010\\text{ mol}$, giving $2 \\times 0.0010 = 0.0020\\text{ mol}$ of neutralisable $\\text{H}^+$. Moles of $\\text{CH}_3\\text{COOH} = 0.10 \\times 0.020 = 0.0020\\text{ mol}$, also neutralised by $20\\text{ cm}^3$ of $0.10\\text{ mol dm}^{-3}$ $\\text{NaOH}$.",
+   "wrong": {
+    "A": "$\\text{H}_2\\text{SO}_4$ is a strong acid, whereas $\\text{CH}_3\\text{COOH}$ is weak and only partly ionised, so $\\text{H}_2\\text{SO}_4$ has a much lower pH.",
+    "B": "Because $\\text{CH}_3\\text{COOH}$ is a weak acid, very little of it is ionised, so its total ion concentration is far lower than in $\\text{H}_2\\text{SO}_4$.",
+    "C": "The two solutions have different starting concentrations and $\\text{CH}_3\\text{COOH}$ barely ionises, so its concentration of negative ions ($\\text{CH}_3\\text{COO}^-$) is much smaller than in $\\text{H}_2\\text{SO}_4$."
+   },
+   "checked": "machine"
+  },
+  "9": {
+   "key": "D",
+   "idea": "Two 3D tetrahedral drawings show the same enantiomer if rotating one in 3D maps every group onto the matching group of the other. Swapping any two groups gives the mirror image.",
+   "right": "Compare A and D, which both have OH at the top and CH₃ coming towards you (wedge). Going Cl → OH → CH₂CH₃ runs clockwise in A but anticlockwise in D. So D is the mirror image of A, not the same molecule.",
+   "wrong": {
+    "A": "A is the same molecule as B and C, so it is not the odd one out.",
+    "B": "Turn B upside down (180° about a horizontal axis). OH goes to the top, CH₃ comes forward (wedge), CH₂CH₃ goes back (dashed) and Cl stays on the left, exactly as in A.",
+    "C": "C is the same molecule as A and B, just drawn from a different angle, so it is not the odd one out."
+   },
+   "checked": "machine"
+  },
+  "10(a)": {
+   "key": "C",
+   "idea": "A chiral centre is a tetrahedral carbon bonded to four different groups around the ring or chain.",
+   "right": "Look at the cyclohexane ring carbons in menthol: C1 (bonded to $-\\text{OH}$), C2 (bonded to $-\\text{CH(CH}_3)_2$) and C5 (bonded to $-\\text{CH}_3$) each have four different groups (including the hidden H). The three $-\\text{CH}_2-$ ring carbons and the $-\\text{CH(CH}_3)_2$ carbon are not chiral. Total = 3.",
+   "wrong": {
+    "A": "1 only counts the $\\text{CH}-\\text{OH}$ carbon and misses the two other substituted ring carbons, which also have four different groups because the ring is asymmetrical.",
+    "B": "2 misses one of the three substituted ring carbons; all three substituted ring carbons are chiral.",
+    "D": "4 mistakenly counts the $-\\text{CH(CH}_3)_2$ carbon on the side chain, which has two identical $-\\text{CH}_3$ groups so is not chiral."
+   },
+   "checked": "machine"
+  },
+  "10(b)": {
+   "key": "B",
+   "idea": "Acidified dichromate(VI) oxidises a secondary alcohol to a ketone. Ketones react with 2,4-DNP, do not reduce Fehling's, and do not react with $\\text{PCl}_5$.",
+   "right": "Menthol is a secondary alcohol, so heating with acidified sodium dichromate(VI) oxidises it to a ketone. Ketones give a positive 2,4-DNP test (✓), negative Fehling's test (✗, only aldehydes react), and negative $\\text{PCl}_5$ test (✗, no $-\\text{OH}$ group left), matching Group Two.",
+   "wrong": {
+    "A": "Group One predicts a positive $\\text{PCl}_5$ test (✓), which would only happen if an $-\\text{OH}$ group were still present, not in a ketone.",
+    "C": "Group Three predicts a positive Fehling's test (✓), which happens for aldehydes, not ketones.",
+    "D": "Group Four records negative 2,4-DNP (✗) and positive $\\text{PCl}_5$ (✓), which describes an unoxidised alcohol rather than the ketone product."
+   },
+   "checked": "machine"
+  },
+  "11(a)": {
+   "key": "A",
+   "idea": "Acyl chlorides hydrolyse rapidly and completely in water to release strong hydrochloric acid ($\\text{HCl}$), giving a very low pH.",
+   "right": "Compound 1 is an acyl chloride (pentanoyl chloride). It reacts vigorously with water to form pentanoic acid and strong acid $\\text{HCl(aq)}$, producing the highest $[\\text{H}^+]$ and lowest pH.",
+   "wrong": {
+    "B": "Compound 2 is an aldehyde (pentanal). Aldehydes are neutral and do not react with water to form acid.",
+    "C": "Compound 3 is a ketone (pentan-2-one). Ketones are neutral and do not lower the pH of water.",
+    "D": "Compound 4 is a primary amide (pentanamide). Amides are effectively neutral in water and do not release $\\text{H}^+$ ions like acyl chlorides."
+   },
+   "checked": "machine"
+  },
+  "11(b)": {
+   "key": "A",
+   "idea": "Acyl chlorides react rapidly with primary amines at room temperature to form $N$-substituted amides.",
+   "right": "Compound 1 is an acyl chloride (pentanoyl chloride). It reacts with ethylamine ($\\text{CH}_3\\text{CH}_2\\text{NH}_2$) by nucleophilic addition–elimination to give the $N$-substituted amide $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{CONHCH}_2\\text{CH}_3$.",
+   "wrong": {
+    "B": "Compound 2 is an aldehyde, which does not react with ethylamine to form an $N$-substituted amide.",
+    "C": "Compound 3 is a ketone, which does not react with ethylamine to form an $N$-substituted amide.",
+    "D": "Compound 4 is already an amide, and amides do not react with amines to form $N$-substituted amides."
+   },
+   "checked": "machine"
+  },
+  "11(c)": {
+   "key": "C",
+   "idea": "Aqueous $\\text{I}_2$ and $\\text{NaOH}$ (the iodoform test) gives a pale yellow $\\text{CHI}_3$ precipitate with compounds containing a $\\text{CH}_3\\text{CO}-$ group.",
+   "right": "Compound 3 is pentan-2-one ($\\text{CH}_3\\text{COCH}_2\\text{CH}_2\\text{CH}_3$), which contains the $\\text{CH}_3\\text{CO}-$ methyl ketone group. Warming with $\\text{I}_2$ and $\\text{NaOH(aq)}$ produces a pale yellow precipitate of triiodomethane ($\\text{CHI}_3$).",
+   "wrong": {
+    "A": "Compound 1 is an acyl chloride ($\\text{RCOCl}$) with no $\\text{CH}_3\\text{CO}-$ group, so it does not form $\\text{CHI}_3$.",
+    "B": "Compound 2 is an aldehyde ($\\text{CH}_3(\\text{CH}_2)_3\\text{CHO}$); only ethanal among aldehydes has a $\\text{CH}_3\\text{CO}-$ group.",
+    "D": "Compound 4 is a primary amide ($\\text{RCONH}_2$) with no $\\text{CH}_3\\text{CO}-$ group, so it gives no yellow precipitate."
+   },
+   "checked": "machine"
+  },
+  "12": {
+   "key": "D",
+   "idea": "Carboxylic acids are converted into acyl chlorides by reacting with phosphorus(V) chloride ($\\text{PCl}_5$).",
+   "right": "Phosphorus(V) chloride ($\\text{PCl}_5$) replaces the $-\\text{OH}$ group of ethanoic acid with $-\\text{Cl}$ at room temperature: $\\text{CH}_3\\text{COOH} + \\text{PCl}_5 \\rightarrow \\text{CH}_3\\text{COCl} + \\text{POCl}_3 + \\text{HCl}$.",
+   "wrong": {
+    "A": "Chlorine ($\\text{Cl}_2$) does not replace the $-\\text{OH}$ group of a carboxylic acid to form an acyl chloride.",
+    "B": "Chloroethane does not react with ethanoic acid to make ethanoyl chloride.",
+    "C": "Hydrogen chloride ($\\text{HCl}$) does not convert carboxylic acids into acyl chlorides."
+   },
+   "checked": "machine"
+  },
+  "13": {
+   "key": "A",
+   "idea": "Excess $\\text{NaOH(aq)}$ neutralises every carboxylic acid group ($-\\text{COOH}$) into its sodium salt ($-\\text{COONa}$), without reacting with an alkene $\\text{C=C}$ bond.",
+   "right": "$\\text{HOOCCH=CHCOOH}$ has two $-\\text{COOH}$ groups. With excess $\\text{NaOH(aq)}$, both acidic $-\\text{COOH}$ groups are neutralised to $-\\text{COONa}$, while the $\\text{C=C}$ double bond is untouched, forming $\\text{NaOOCCH=CHCOONa}$.",
+   "wrong": {
+    "B": "$\\text{HOOCCH=CHCOONa}$ only neutralises one of the two $-\\text{COOH}$ groups, ignoring that $\\text{NaOH(aq)}$ is in excess.",
+    "C": "$\\text{NaOOCC(OH)HC(OH)HCOONa}$ wrongly adds $-\\text{OH}$ groups across the $\\text{C=C}$ double bond; alkenes do not undergo addition with aqueous $\\text{NaOH}$.",
+    "D": "$\\text{NaOOCCH=CHCHO}$ wrongly reduces one carboxylic acid group to an aldehyde; $\\text{NaOH}$ is a base, not a reducing agent."
+   },
+   "checked": "machine"
+  },
+  "14": {
+   "key": "B",
+   "idea": "Condensation polymerisation joins monomers with two functional groups while eliminating a small molecule (such as $\\text{HCl}$ or $\\text{H}_2\\text{O}$).",
+   "right": "Hexanedioyl chloride ($-\\text{COCl}$ at both ends) reacts with hexane-1,6-diamine ($-\\text{NH}_2$ at both ends) to form polyamide chains and eliminate $\\text{HCl}$ gas at each link. Because a small molecule is lost, it is condensation polymerisation.",
+   "wrong": {
+    "A": "Addition polymerisation requires monomers with $\\text{C=C}$ double bonds and loses no atoms, whereas neither monomer has a $\\text{C=C}$ bond and $\\text{HCl}$ is eliminated.",
+    "C": "Free-radical polymerisation is a mechanism for addition polymerisation of alkenes, not the reaction between an acyl chloride and a diamine.",
+    "D": "Substitution is a general reaction type (nucleophilic acyl substitution happens at each step), not the name of the polymerisation type."
+   },
+   "checked": "machine"
+  },
+  "15(a)": {
+   "key": "C",
+   "idea": "Lattice energy is least exothermic when ions have the lowest charges ($1+$ and $1-$) and the largest ionic radii.",
+   "right": "$\\text{KBr}$ and $\\text{NaBr}$ contain $1+$ and $1-$ ions, giving much weaker attraction than the $2+$ ions in $\\text{CaCl}_2$ and $\\text{MgCl}_2$. Between them, $\\text{K}^+$ is larger than $\\text{Na}^+$, so ions in potassium bromide are furthest apart and give the least exothermic lattice energy.",
+   "wrong": {
+    "A": "Calcium chloride has $2+$ $\\text{Ca}^{2+}$ ions, which attract $\\text{Cl}^-$ ions much more strongly than $1+$ ions do, making its lattice energy far more exothermic.",
+    "B": "Magnesium chloride has small $2+$ $\\text{Mg}^{2+}$ ions, giving a strongly exothermic lattice energy.",
+    "D": "Sodium bromide also has $1+$ and $1-$ ions, but $\\text{Na}^+$ is smaller than $\\text{K}^+$, so its ions pack closer and release more energy than $\\text{KBr}$."
+   },
+   "checked": "machine"
+  },
+  "15(b)": {
+   "key": "B",
+   "idea": "The gap between experimental and theoretical lattice energy comes from covalent character due to polarisation. Small, high-charge cations polarise anions most.",
+   "right": "$\\text{Mg}^{2+}$ has a $2+$ charge and is smaller than $\\text{Ca}^{2+}$, giving it the highest charge density here. It distorts the $\\text{Cl}^-$ electron cloud most strongly, giving magnesium chloride the greatest covalent character and largest lattice energy difference.",
+   "wrong": {
+    "A": "$\\text{Ca}^{2+}$ has a $2+$ charge, but it is larger than $\\text{Mg}^{2+}$, so it has lower charge density and polarises $\\text{Cl}^-$ less.",
+    "C": "$\\text{K}^+$ has only a $1+$ charge and is much larger than $\\text{Mg}^{2+}$, so it barely polarises $\\text{Br}^-$ even though $\\text{Br}^-$ is large.",
+    "D": "$\\text{Na}^+$ has only a $1+$ charge and is larger than $\\text{Mg}^{2+}$, so its polarising power is much weaker than that of $\\text{Mg}^{2+}$."
+   },
+   "checked": "machine"
+  }
+ }
+}

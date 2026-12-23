@@ -1,0 +1,226 @@
+{
+ "paper": "WCH12_2021_01",
+ "status": "checked",
+ "parts": {
+  "1": {
+   "key": "A",
+   "idea": "Activation energy is the minimum energy needed to start a reaction, measured from the reactants level up to the peak of the curve.",
+   "right": "Arrow X goes from the reactants energy level up to the transition-state peak, so X is the activation energy of the forward reaction.",
+   "wrong": {
+    "B": "Arrow Y goes from the products level up to the peak, which is the activation energy of the reverse reaction, not the forward reaction.",
+    "C": "X − Y is the energy difference between reactants and products, which is the enthalpy change (ΔH), not the activation energy.",
+    "D": "X + Y adds the forward and reverse activation energies together, which has no physical meaning here."
+   },
+   "checked": "machine"
+  },
+  "2": {
+   "key": "C",
+   "idea": "Among alkane isomers with the same formula, more branching makes the molecule more spherical, reducing surface contact and weakening London forces.",
+   "right": "All four compounds are C₈H₁₈ isomers. CH₃C(CH₃)₂CH₂CH(CH₃)CH₃ has three methyl branches (the most branched and compact shape), giving the weakest London forces and lowest boiling temperature.",
+   "wrong": {
+    "A": "CH₃CH(CH₃)CH₂CH₂CH(CH₃)CH₃ has only two methyl branches, so it has greater surface contact and stronger London forces than C.",
+    "B": "CH₃CH(CH₃)CH₂CH₂CH₂CH₂CH₃ has only one methyl branch, allowing closer packing and stronger London forces.",
+    "D": "CH₃CH₂CH₂CH₂CH₂CH₂CH₂CH₃ is unbranched octane, giving the largest surface contact and highest boiling temperature."
+   },
+   "checked": "machine"
+  },
+  "3": {
+   "key": "C",
+   "idea": "Hydrogen bonding requires a hydrogen atom bonded directly to a highly electronegative N, O or F atom, plus a lone pair on N, O or F.",
+   "right": "In HF, hydrogen is bonded directly to fluorine, which is very electronegative and has lone pairs, so strong hydrogen bonds form between HF molecules.",
+   "wrong": {
+    "A": "CH₃CCl₃ contains no N, O or F atom, so its hydrogens cannot form hydrogen bonds.",
+    "B": "(CH₃)₃N has nitrogen, but all hydrogens are bonded to carbon rather than nitrogen, so pure (CH₃)₃N cannot form hydrogen bonds with itself.",
+    "D": "H₂S contains sulfur, not N, O or F. Sulfur is not electronegative enough for hydrogen bonding."
+   },
+   "checked": "machine"
+  },
+  "4": {
+   "key": "C",
+   "idea": "Count bonding pairs and lone pairs around oxygen in H₃O⁺. Four electron pairs adopt a tetrahedral arrangement; one lone pair leaves a trigonal pyramidal shape at 107°.",
+   "right": "Oxygen in H₃O⁺ has 3 O—H bonding pairs and 1 lone pair. The lone pair repels more strongly than bonding pairs, giving a trigonal pyramidal shape with an H—O—H angle of 107°.",
+   "wrong": {
+    "A": "Trigonal planar with 120° applies when there are 3 bonding pairs and no lone pairs around the central atom, whereas H₃O⁺ has 1 lone pair.",
+    "B": "Trigonal planar ignores the lone pair on oxygen, which pushes the three O—H bonds out of a flat plane.",
+    "D": "104.5° is the bond angle in neutral H₂O, which has 2 lone pairs squeezing the bonds closer; H₃O⁺ has only 1 lone pair, so the angle is 107°."
+   },
+   "checked": "machine"
+  },
+  "5": {
+   "key": "C",
+   "idea": "The air bubble takes longest in the most viscous liquid. More —OH groups per molecule create more hydrogen bonds and higher viscosity.",
+   "right": "Compound C has three —OH groups, so each molecule forms an extensive network of hydrogen bonds with its neighbours. That gives the highest viscosity and slowest bubble rise.",
+   "wrong": {
+    "A": "Compound A has only one —OH group, forming far fewer hydrogen bonds and giving a much lower viscosity.",
+    "B": "Compound B has two —OH groups, so it forms fewer hydrogen bonds per molecule than C's three —OH groups.",
+    "D": "Compound D has ester groups (C=O and C—O) with no —OH groups at all, so it cannot form hydrogen bonds between its molecules."
+   },
+   "checked": "machine"
+  },
+  "6(a)": {
+   "key": "D",
+   "idea": "Solid KI reduces concentrated H₂SO₄ through S, SO₂ and H₂S while forming misty fumes of HI and black solid iodine (I₂).",
+   "right": "Misty fumes (HI), black solid (I₂) and yellow solid (sulfur) are all seen. Dense white smoke is not formed in this reaction.",
+   "wrong": {
+    "A": "Misty fumes of HI gas are seen when concentrated sulfuric acid protonates iodide ions and HI meets moist air.",
+    "B": "Black solid iodine (I₂) forms (along with purple vapour) as iodide ions are oxidised by concentrated sulfuric acid.",
+    "C": "A yellow solid of elemental sulfur (S) forms as one of the reduction products of sulfuric acid."
+   },
+   "checked": "machine"
+  },
+  "6(b)": {
+   "key": "A",
+   "idea": "Find sulfur's oxidation number before (in H₂SO₄) and after (in H₂S), then calculate final minus initial.",
+   "right": "In H₂SO₄, sulfur is +6. In H₂S, two hydrogens (+1 each) make sulfur −2. The change in oxidation number is −2 − (+6) = −8.",
+   "wrong": {
+    "B": "−6 is the change when H₂SO₄ (+6) is reduced to elemental sulfur (0), not to H₂S (−2).",
+    "C": "−2 is the final oxidation number of sulfur in H₂S, forgetting to subtract the starting value of +6 in H₂SO₄.",
+    "D": "+6 is the starting oxidation number of sulfur in H₂SO₄, not the change during reduction."
+   },
+   "checked": "machine"
+  },
+  "7": {
+   "key": "D",
+   "idea": "Balance iodine atoms first (x = 2 for I₂), match electrons transferred between IO₃⁻ and S₂O₆²⁻, then check sulfur atoms and charges.",
+   "right": "Making I₂ needs 2 IO₃⁻ (x = 2), where each I drops from +5 to 0 (10e⁻ gained total). Oxidising S₂O₆²⁻ (+5) to 2 SO₄²⁻ (+6) releases 2e⁻ per S₂O₆²⁻, so 5 S₂O₆²⁻ (y = 5) give 10 SO₄²⁻ (z = 10).",
+   "wrong": {
+    "A": "x = 2, y = 1, z = 2 leaves only 2e⁻ released against 10e⁻ gained, so oxygen atoms and overall charge do not balance.",
+    "B": "x = 2, y = 2, z = 4 releases only 4e⁻ against 10e⁻ gained, leaving oxygen atoms and ionic charges unbalanced.",
+    "C": "x = 2, y = 5, z = 5 has 10 sulfur atoms on the left in 5 S₂O₆²⁻ but only 5 sulfur atoms on the right in 5 SO₄²⁻."
+   },
+   "checked": "machine"
+  },
+  "8": {
+   "key": "C",
+   "idea": "An oxidising agent accepts electrons and is reduced. Check which species' oxidation number decreases.",
+   "right": "H⁺ ions from HCl gain electrons to form H₂ gas, dropping in oxidation number from +1 to 0. Because H⁺ oxidises Mg to Mg²⁺, hydrogen ions act as oxidising agents.",
+   "wrong": {
+    "A": "Magnesium atoms lose electrons (0 to +2) and are oxidised, so magnesium acts as the reducing agent, not an oxidising agent.",
+    "B": "H₂ is a product formed by reduction of H⁺ ions, not a reactant acting as a reducing agent.",
+    "D": "Chloride ions stay at −1 on both sides as spectator ions and neither gain nor lose electrons."
+   },
+   "checked": "machine"
+  },
+  "9": {
+   "key": "C",
+   "idea": "Warming ammonium ions (NH₄⁺) with NaOH(aq) releases alkaline ammonia gas (NH₃). Ammonium compounds give no flame colour.",
+   "right": "NH₄Cl gives no colour in a flame test, and warming it with NaOH(aq) converts NH₄⁺ into alkaline NH₃ gas.",
+   "wrong": {
+    "A": "Ca(OH)₂ gives a brick-red flame colour and contains no ammonium ions to release ammonia gas with NaOH(aq).",
+    "B": "Mg(OH)₂ gives no flame colour, but it contains no ammonium ions so it does not release an alkaline gas when warmed with NaOH(aq).",
+    "D": "BeCl₂ gives no flame colour, but Be²⁺ does not release an alkaline gas when warmed with NaOH(aq)."
+   },
+   "checked": "machine"
+  },
+  "10": {
+   "key": "B",
+   "idea": "Down Group 7, halide ions get larger with more shielding, so they lose their outer electron more easily and become stronger reducing agents.",
+   "right": "From F⁻ to I⁻, the ionic radius increases and outer electrons are further from the nucleus with more shielding. So halide ions give up an electron more easily and their reducing ability increases.",
+   "wrong": {
+    "A": "Oxidising ability of halogen molecules decreases down Group 7 because larger atoms attract an incoming electron less strongly.",
+    "C": "Electrostatic attraction between the nucleus and outer-shell electrons decreases down the group as distance and shielding increase.",
+    "D": "Electronegativity decreases down Group 7 as atomic radius and shielding increase."
+   },
+   "checked": "machine"
+  },
+  "11": {
+   "key": "D",
+   "idea": "Multiply each alkane's energy released per gram by its molar mass (Mr) to get its enthalpy change of combustion per mole.",
+   "right": "Butane (C₄H₁₀) has Mr = 58.0 g mol⁻¹. Energy released per mole = 49.6 × 58.0 = 2877 kJ mol⁻¹, giving ΔcH⦵ = −2877 kJ mol⁻¹.",
+   "wrong": {
+    "A": "Methane (Mr = 16.0) releases 55.6 × 16.0 = 890 kJ mol⁻¹, giving −890 kJ mol⁻¹, not −2877 kJ mol⁻¹.",
+    "B": "Ethane (Mr = 30.0) releases 52.0 × 30.0 = 1560 kJ mol⁻¹, giving −1560 kJ mol⁻¹, not −2877 kJ mol⁻¹.",
+    "C": "Propane (Mr = 44.0) releases 50.4 × 44.0 = 2218 kJ mol⁻¹, giving −2218 kJ mol⁻¹, not −2877 kJ mol⁻¹."
+   },
+   "checked": "machine"
+  },
+  "12": {
+   "key": "B",
+   "idea": "Use Hess's Law: combine the two equations to cancel OH⁻(aq) and H₂O(l) and leave CH₃COOH(aq) → CH₃COO⁻(aq) + H⁺(aq).",
+   "right": "Keep the second equation (−56.0) and reverse the first equation (+57.2) so OH⁻ and H₂O cancel. Adding them gives ΔH = −56.0 + 57.2 = +1.2 kJ mol⁻¹.",
+   "wrong": {
+    "A": "+113.2 adds +56.0 and +57.2, which corresponds to reversing both reactions rather than cancelling OH⁻ and H₂O.",
+    "C": "−1.2 has the wrong sign (56.0 − 57.2), which is for the reverse association reaction CH₃COO⁻ + H⁺ → CH₃COOH.",
+    "D": "−113.2 adds −57.2 and −56.0 directly instead of reversing the first equation to cancel OH⁻ and H₂O."
+   },
+   "checked": "machine"
+  },
+  "13": {
+   "key": "B",
+   "idea": "Number a 6-carbon chain (hexane) from the end that gives the substituents the lowest numbers: Cl at C2 and two methyls at C4.",
+   "right": "Structure B has a 6-carbon zigzag chain with Cl on C2 (counting from the right) and two methyl branches on C4, matching 2-chloro-4,4-dimethylhexane.",
+   "wrong": {
+    "A": "Counting along the chain from the end nearest the Cl, the two methyl groups in A are on C5, not C4. So A is a different isomer.",
+    "C": "Counting from the right puts Cl on C2 and the two methyl groups on C3, giving 2-chloro-3,3-dimethylhexane.",
+    "D": "D is a six-carbon ring (3-chloro-1,1-dimethylcyclohexane), not an open hexane chain."
+   },
+   "checked": "machine"
+  },
+  "14(a)": {
+   "key": "B",
+   "idea": "Removing a small molecule (H₂O) from an alcohol to form a C=C double bond is an elimination reaction.",
+   "right": "Concentrated phosphoric(V) acid dehydrates the alcohol by removing —OH and a neighbouring —H as water to create a C=C bond, which is elimination.",
+   "wrong": {
+    "A": "Addition adds atoms across an existing double bond, whereas alcohols have no C=C double bond to add to.",
+    "C": "Hydrolysis uses water as a reactant to break a bond, whereas here water is removed as a product.",
+    "D": "Substitution swaps one group for another without forming a C=C double bond."
+   },
+   "checked": "machine"
+  },
+  "14(b)": {
+   "key": "C",
+   "idea": "Eliminating —OH from C3 with a hydrogen from C2 or C4 gives two structural isomers; check each for E/Z stereoisomerism.",
+   "right": "Removing H from C2 gives 2-methylpent-2-ene (no E/Z isomers because C2 has two CH₃ groups). Removing H from C4 gives 4-methylpent-2-ene, which forms both E and Z isomers, making 3 alkenes in total.",
+   "wrong": {
+    "A": "The alcohol is not symmetrical around C3, so eliminating H from C2 or C4 gives different alkenes, plus E/Z isomers.",
+    "B": "Two counts only the structural isomers (2-methylpent-2-ene and 4-methylpent-2-ene), missing that 4-methylpent-2-ene has both E and Z isomers.",
+    "D": "Four assumes both structural isomers have E/Z forms, forgetting that 2-methylpent-2-ene has two identical CH₃ groups on C2 so no E/Z isomers exist."
+   },
+   "checked": "machine"
+  },
+  "15": {
+   "key": "B",
+   "idea": "Count total gas moles on the right (4 NO₂ + 1 O₂ = 5 mol gas from 2 mol Mg(NO₃)₂), then multiply gas moles by 24 000 cm³ mol⁻¹.",
+   "right": "From 2 Mg(NO₃)₂ : 5 mol gas, 0.005 mol Mg(NO₃)₂ makes 0.005 × (5 ÷ 2) = 0.0125 mol of gas. Volume = 0.0125 × 24 000 = 300 cm³.",
+   "wrong": {
+    "A": "600 cm³ uses a 1 : 5 ratio instead of 2 : 5: 0.005 × 5 × 24 000 = 600 cm³.",
+    "C": "240 cm³ counts only the 4 NO₂ gas molecules (0.005 × 2 × 24 000), forgetting the O₂ gas also formed.",
+    "D": "120 cm³ uses a 1 : 1 ratio (0.005 × 24 000), ignoring the 5 mol of gas per 2 mol of magnesium nitrate."
+   },
+   "checked": "machine"
+  },
+  "16": {
+   "key": "A",
+   "idea": "First find mass using mass = density × volume, then divide mass by Mr to get moles.",
+   "right": "Mass of propan-1-ol = 0.80 × 15.1 g. Dividing by Mr (60) gives moles = (0.80 × 15.1) ÷ 60.",
+   "wrong": {
+    "B": "0.80 ÷ (60 × 15.1) divides density by volume instead of multiplying density by volume to get mass.",
+    "C": "60 ÷ (0.80 × 15.1) flips the fraction upside down, calculating Mr ÷ mass instead of mass ÷ Mr.",
+    "D": "(60 × 15.1) ÷ 0.80 multiplies Mr by volume and divides by density, giving neither mass nor moles."
+   },
+   "checked": "machine"
+  },
+  "17": {
+   "key": "D",
+   "idea": "Find moles of propanoic acid needed, use the 1 : 1 ratio to get the 100%-yield mass of propan-1-ol, then divide by 0.36 for the 36% yield.",
+   "right": "Moles of propanoic acid = 37.0 ÷ 74 = 0.500 mol, so 0.500 mol of propan-1-ol (0.500 × 60 = 30.0 g) would be needed at 100% yield. At 36% yield, mass = 30.0 ÷ 0.36 = 83.3 g.",
+   "wrong": {
+    "A": "10.8 g multiplies 30.0 g by 0.36 instead of dividing by 0.36, which shrinks the reactant mass instead of scaling it up.",
+    "B": "36.0 g is too small: scaling the 30.0 g needed at 100% yield for a 36% yield requires dividing by 0.36, which gives 83.3 g.",
+    "C": "40.8 g multiplies 30.0 g by 1.36 (136 ÷ 100) instead of dividing by 0.36 (100 ÷ 36)."
+   },
+   "checked": "machine"
+  },
+  "18": {
+   "key": "C",
+   "idea": "Each mole of Ga₂(SO₄)₃ provides 3 moles of SO₄²⁻ ions, and each Ba²⁺ precipitates 1 SO₄²⁻ ion.",
+   "right": "Moles of Ga₂(SO₄)₃ = 0.05 × 0.200 = 0.010 mol, giving 3 × 0.010 = 0.030 mol of SO₄²⁻. Volume of 0.100 mol dm⁻³ BaCl₂ needed = (0.030 ÷ 0.100) × 1000 = 300 cm³.",
+   "wrong": {
+    "A": "100 cm³ forgets the 3 sulfate ions in Ga₂(SO₄)₃, using 0.010 mol instead of 0.030 mol (0.010 ÷ 0.100 × 1000 = 100 cm³).",
+    "B": "200 cm³ ignores both the 3 sulfate ions per formula unit and the difference in concentration between 0.05 and 0.100 mol dm⁻³.",
+    "D": "400 cm³ ignores the 3 : 1 sulfate ratio and uses the concentration ratio upside down (200 × 0.100 ÷ 0.05 = 400 cm³)."
+   },
+   "checked": "machine"
+  }
+ }
+}

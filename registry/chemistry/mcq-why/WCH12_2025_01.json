@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2025_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Oxygen is more electronegative than carbon, making the C—O bond polar with a δ+ carbon atom that attracts nucleophiles.",
+      "right": "In an alcohol, the electronegative oxygen atom pulls electron density away from carbon. This makes the C—O bond polar (Cδ+—Oδ−), so a nucleophile's lone pair is attracted to the δ+ carbon atom.",
+      "wrong": {
+        "A": "Bond strength affects how fast a bond breaks once attacked, not why an electron-rich nucleophile is attracted to the carbon in the first place.",
+        "C": "Hydrogen bonding happens between molecules through the −OH group, which does not make the carbon atom attract a nucleophile.",
+        "D": "The polar O—H bond leaves the hydrogen δ+, which explains reactions with active metals or bases, not nucleophilic attack at carbon."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Find calcium's atomic number (20), read the decomposition temperature in kelvin from the curve, then subtract 273 to convert to °C.",
+      "right": "Calcium has atomic number 20. Reading up from 20 on the x-axis meets the curve at 860 K. Converting to Celsius gives 860 − 273 = 587 °C.",
+      "wrong": {
+        "B": "767 °C reads at 40 on the x-axis (calcium's relative atomic mass instead of its atomic number 20), giving 1040 K − 273 = 767 °C.",
+        "C": "860 °C reads the right value from the y-axis (860 K) but forgets to subtract 273 to convert kelvin into °C.",
+        "D": "1040 °C makes two errors: it reads at calcium's relative atomic mass (40) instead of atomic number (20), and forgets to convert K to °C."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Scale the mass precipitated from 20 g of water to 100 g of water (× 5), then add the mass that stays dissolved at 20 °C.",
+      "right": "20 cm³ of water has a mass of 20 g, so scaling to 100 g gives 9.32 × 5 = 46.6 g of crystals precipitated. Adding the 3.74 g still dissolved at 20 °C gives 46.6 + 3.74 = 50.3 g per 100 g of water.",
+      "wrong": {
+        "A": "13.1 adds 9.32 + 3.74 without scaling 9.32 g from 20 g of water up to 100 g of water (× 5).",
+        "B": "41.0 multiplies 9.32 g by 4 instead of 5 (9.32 × 4 + 3.74). 100 g is 5 times 20 g, not 4 times.",
+        "C": "46.6 scales 9.32 × 5 correctly, but forgets to add the 3.74 g that stays dissolved in 100 g of water at 20 °C."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Group 2 ions give characteristic flame colours when heated: calcium is brick-red, strontium is red, and barium is apple-green.",
+      "right": "Strontium ions (Sr²⁺) emit light in the red region of the spectrum when excited electrons drop back down, giving a red flame.",
+      "wrong": {
+        "A": "Green (apple-green) is the flame colour of barium ions (Ba²⁺), not strontium ions.",
+        "C": "Bright white light is seen when magnesium metal burns in oxygen, not in a strontium flame test.",
+        "D": "Yellow is the flame colour of sodium ions (Na⁺), not strontium ions."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Group 2 sulfates become less soluble going down the group from magnesium to barium.",
+      "right": "Down Group 2 (Mg → Ca → Sr → Ba), sulfate solubility decreases. So calcium sulfate is more soluble than strontium sulfate, which is more soluble than barium sulfate.",
+      "wrong": {
+        "A": "This reverses the trend. Barium sulfate is the least soluble Group 2 sulfate, and magnesium sulfate is the most soluble.",
+        "B": "Magnesium sits above calcium in Group 2, so magnesium sulfate is more soluble than both calcium and strontium sulfates.",
+        "C": "Calcium sits above barium in Group 2, so calcium sulfate is more soluble than barium sulfate."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Ethanol has both a non-polar hydrocarbon chain and a polar −OH group, so it dissolves halogenoalkanes and mixes with aqueous reagents.",
+      "right": "Chloroethane is a polar halogenoalkane with a short ethyl chain. Ethanol has both a non-polar ethyl group and a polar −OH group, so it dissolves chloroethane and also mixes with aqueous reagents such as silver nitrate.",
+      "wrong": {
+        "B": "Hexane is completely non-polar and does not mix with water. In halogenoalkane reactions, ethanol is used as the solvent because it dissolves both the halogenoalkane and aqueous reagents such as silver nitrate.",
+        "C": "Hydrochloric acid is an aqueous solution, and halogenoalkanes cannot break water's strong hydrogen bonds to dissolve in it.",
+        "D": "Water molecules are held together by strong hydrogen bonds that chloroethane cannot form, so chloroethane is almost insoluble in water."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "C",
+      "idea": "Without hydrogen bonding, hydrogen halides' boiling temperatures rise smoothly with relative molecular mass from HCl to HBr to HI.",
+      "right": "HCl (Mr = 36.5) boils at −85.0 °C and HI (Mr = 127.9) boils at −35.1 °C. HBr (Mr = 80.9) has intermediate London forces, so its boiling temperature lies between them at −67 °C.",
+      "wrong": {
+        "A": "59 °C is higher than HF's boiling point (and is actually the boiling point of liquid Br₂). HBr has no hydrogen bonding and boils far below 0 °C.",
+        "B": "−20 °C is higher than HI (−35.1 °C). Since HBr has fewer electrons and weaker London forces than HI, it must boil below −35.1 °C.",
+        "D": "−90 °C is lower than HCl (−85.0 °C). HBr is larger with more electrons than HCl, so its stronger London forces give a higher boiling temperature than HCl."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "A",
+      "idea": "Fluorine is small and very electronegative, so HF molecules form strong hydrogen bonds between each other.",
+      "right": "HF has an H atom bonded to strongly electronegative fluorine, allowing strong hydrogen bonds between HF molecules. Breaking these requires much more energy than breaking the forces in HCl, HBr, or HI.",
+      "wrong": {
+        "B": "Being smaller usually lowers London forces and boiling temperature, so small size alone would make HF boil lower, not higher.",
+        "C": "Cl, Br, and I are electronegative, but they are too large to form hydrogen bonds like fluorine does, so that does not explain HF's high boiling point.",
+        "D": "Chemical reactivity does not determine boiling temperature; intermolecular force strength does."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "A",
+      "idea": "Initial rate is the magnitude of the gradient of the tangent drawn to the concentration–time curve at t = 0 s.",
+      "right": "Drawing a tangent to the curve at t = 0 s starts at 0.005 mol dm⁻³ and meets the time axis near 110 s. The gradient magnitude is 0.005 ÷ 110 ≈ 4.5 × 10⁻⁵.",
+      "wrong": {
+        "B": "1.8 × 10⁻⁵ is the rate later in the reaction at around 100 s, where the curve is much shallower than at t = 0 s.",
+        "C": "1.3 × 10⁻⁵ is the average rate over the whole 400 s (0.005 ÷ 400), not the initial rate at t = 0 s.",
+        "D": "2.0 × 10⁻⁶ is the very slow rate near the end of the graph around 385 s."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "B",
+      "idea": "Rate of reaction is change in concentration (mol dm⁻³) divided by time (s).",
+      "right": "Rate = Δconcentration ÷ Δtime. Dividing mol dm⁻³ by s gives units of mol dm⁻³ s⁻¹.",
+      "wrong": {
+        "A": "mol s⁻¹ measures change in moles per second, missing the volume term (dm⁻³) needed for concentration.",
+        "C": "mol dm³ s⁻¹ has dm³ instead of dm⁻³; concentration is moles divided by volume, not multiplied by volume.",
+        "D": "dm³ mol⁻¹ s flips the signs of every power, giving time divided by concentration instead of concentration divided by time."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Concentrated sulfuric acid oxidises iodide ions to iodine while sulfur is reduced from +6 to +4, 0, or −2.",
+      "right": "Iodide ions are strong reducing agents, so concentrated sulfuric acid acts as an oxidising agent, oxidising I⁻ (−1) to I₂ (0) while being reduced itself.",
+      "wrong": {
+        "B": "Concentrated sulfuric acid is reduced in this reaction, so it acts as the oxidising agent; iodide ions are the reducing agent.",
+        "C": "Sulfuric acid acts as a Brønsted–Lowry acid (a proton donor) when making HI, never a proton acceptor.",
+        "D": "A lone pair donor is a nucleophile or base; concentrated sulfuric acid acts as an acid and oxidising agent here."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Disproportionation occurs when the same element is both oxidised and reduced in one reaction.",
+      "right": "In Mg + 2HCl → MgCl₂ + H₂, magnesium is oxidised (0 to +2) and hydrogen is reduced (+1 to 0). Because two different elements change oxidation number, it is redox, not disproportionation.",
+      "wrong": {
+        "A": "Copper in Cu₂O (+1) is both reduced to Cu (0) and oxidised to CuSO₄ (+2), so this is disproportionation.",
+        "B": "Nitrogen in HNO₂ (+3) is both oxidised to HNO₃ (+5) and reduced to NO (+2), so this is disproportionation.",
+        "C": "Chlorine in ClO⁻ (+1) is both reduced to Cl⁻ (−1) and oxidised to ClO₃⁻ (+5), so this is disproportionation."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "A more reactive halogen (higher in Group 7) displaces a less reactive halide ion from aqueous solution.",
+      "right": "Bromine is more reactive than iodine, so Br₂ oxidises I⁻ ions to I₂. The reaction 2NaI + Br₂ → 2NaBr + I₂ proceeds and produces brown aqueous iodine.",
+      "wrong": {
+        "A": "Astatine is below chlorine in Group 7 and is much less reactive, so At₂ cannot displace Cl⁻.",
+        "B": "Iodine is below bromine in Group 7 and is a weaker oxidising agent, so I₂ cannot displace Br⁻.",
+        "D": "Chlorine is below fluorine in Group 7 and is less reactive, so Cl₂ cannot displace F⁻."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "D",
+      "idea": "Write the balanced equation H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O, multiply acid moles by 2, then divide by NaOH volume in dm³.",
+      "right": "Moles of H₂SO₄ = 0.205 × 0.0250 = 0.005125 mol. Because H₂SO₄ reacts with 2NaOH, moles of NaOH = 2 × 0.005125 = 0.01025 mol. Concentration = 0.01025 ÷ 0.01460 = 0.702 mol dm⁻³.",
+      "wrong": {
+        "A": "0.176 divides moles of H₂SO₄ by 2 instead of multiplying by 2 (0.005125 ÷ 2 ÷ 0.01460).",
+        "B": "0.239 swaps the two volumes, using 14.60 cm³ for the acid and 25.0 cm³ for the alkali.",
+        "C": "0.351 forgets the 1 : 2 mole ratio and divides 0.005125 directly by 0.01460."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "D",
+      "idea": "A titre is the difference between two burette readings, so double the single-reading error before dividing by the titre.",
+      "right": "Two burette readings give a total uncertainty of 2 × 0.05 = 0.10 cm³. Percentage error = (0.10 ÷ 14.60) × 100% = 0.68%.",
+      "wrong": {
+        "A": "0.10% confuses the absolute uncertainty in cm³ (2 × 0.05 = 0.10 cm³) with a percentage.",
+        "B": "0.34% uses only one reading's uncertainty (0.05 ÷ 14.60 × 100%) instead of two readings.",
+        "C": "0.40% divides 0.10 cm³ by the pipette volume (25.0 cm³) instead of the burette titre (14.60 cm³)."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Percentage atom economy = (Mr of desired product ÷ total Mr of all reactants) × 100%.",
+      "right": "Mr(CaO) = 40.0 + 16.0 = 56.0, and Mr(CaCO₃) = 40.0 + 12.0 + 48.0 = 100.0. Atom economy for CaO = (56.0 ÷ 100.0) × 100% = 56.0%.",
+      "wrong": {
+        "A": "44.0% is the atom economy for the waste gas CO₂ (44.0 ÷ 100.0 × 100%), not for CaO.",
+        "C": "78.6% divides Mr(CO₂) by Mr(CaO) (44.0 ÷ 56.0 × 100%), which is not the atom economy formula.",
+        "D": "100% only happens when there is a single product; here CO₂ is formed as a by-product."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "Convert mass to moles with n = m ÷ Mr, convert 750 cm³ to 0.750 dm³, then use c = n ÷ V.",
+      "right": "Moles of NaNO₃ = 64.5 ÷ 85.0 = 0.7588 mol. Volume = 750 ÷ 1000 = 0.750 dm³. Concentration = 0.7588 ÷ 0.750 = 1.012 mol dm⁻³.",
+      "wrong": {
+        "A": "0.086 divides mass in grams directly by volume in cm³ (64.5 ÷ 750) without converting to moles or dm³.",
+        "B": "0.113 divides the Mr by the volume in cm³ (85.0 ÷ 750) instead of finding moles and dividing by 0.750 dm³.",
+        "C": "0.759 is the number of moles of NaNO₃ (64.5 ÷ 85.0), forgetting to divide by 0.750 dm³."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "C",
+      "idea": "Find moles of Mg(OH)₂ precipitated, use the 1 : 1 ratio to get moles of MgCl₂, then divide by 0.0100 dm³.",
+      "right": "Moles of Mg(OH)₂ = 0.398 ÷ 58.3 = 0.00683 mol. From 1MgCl₂ : 1Mg(OH)₂, moles of MgCl₂ = 0.00683 mol in 0.0100 dm³. Concentration = 0.00683 ÷ 0.0100 = 0.683 mol dm⁻³.",
+      "wrong": {
+        "A": "0.00683 is the number of moles in the 10.0 cm³ sample; you must divide by 0.0100 dm³ to get mol dm⁻³.",
+        "B": "0.0137 doubles the moles in the sample (using a 2 : 1 ratio) and forgets to divide by 0.0100 dm³.",
+        "D": "1.37 doubles the concentration by wrongly using a 2 : 1 ratio instead of 1 : 1 between MgCl₂ and Mg(OH)₂."
+      },
+      "checked": "machine"
+    },
+    "16(a)": {
+      "key": "C",
+      "idea": "Find total moles of gas from 1 mol of Mg(NO₃)₂ using the equation ratio, then use V = nRT ÷ P.",
+      "right": "Dividing the equation by 2 shows 1 mol Mg(NO₃)₂ gives 2 mol NO₂ + 0.5 mol O₂ = 2.5 mol of gas. Volume V = (2.5 × 8.31 × 600) ÷ 101 000 = 0.123 m³.",
+      "wrong": {
+        "A": "0.025 m³ uses only the 0.5 mol of O₂ produced, ignoring the 2 mol of NO₂ gas.",
+        "B": "0.099 m³ uses only the 2 mol of NO₂ produced, ignoring the 0.5 mol of O₂ gas.",
+        "D": "0.247 m³ uses 5 mol of gas from decomposing 2 mol of Mg(NO₃)₂ instead of 1 mol."
+      },
+      "checked": "machine"
+    },
+    "16(b)": {
+      "key": "D",
+      "idea": "Find the theoretical mass of MgO from 1 mol of Mg(NO₃)₂, then divide actual mass by theoretical mass × 100%.",
+      "right": "From the equation, 1 mol of Mg(NO₃)₂ forms 1 mol of MgO, giving a theoretical mass of 40.3 g. Percentage yield = (25.0 ÷ 40.3) × 100% = 62.0%.",
+      "wrong": {
+        "A": "13.6% divides 25.0 g by the mass of 4 mol of NO₂ (184.0 g) instead of 1 mol of MgO.",
+        "B": "16.9% divides 25.0 g by the mass of 1 mol of reactant Mg(NO₃)₂ (148.3 g) instead of product MgO.",
+        "C": "31.0% divides 25.0 g by the mass of 2 mol of MgO (80.6 g), forgetting that only 1 mol of Mg(NO₃)₂ decomposed."
+      },
+      "checked": "machine"
+    }
+  }
+}

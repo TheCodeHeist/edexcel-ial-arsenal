@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2025_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Find moles ($m \\div M_r$), multiply by Avogadro's constant ($L$) for molecules, then multiply by 3 atoms per $\\text{CO}_2$ molecule.",
+      "right": "Moles of $\\text{CO}_2 = 8.8 \\div 44 = 0.20\\text{ mol}$. Molecules $= 0.20 \\times 6.02 \\times 10^{23} = 1.20 \\times 10^{23}$. Each $\\text{CO}_2$ has 3 atoms, so total atoms $= 3 \\times 1.20 \\times 10^{23} = 3.6 \\times 10^{23}$.",
+      "wrong": {
+        "A": "$1.2 \\times 10^{23}$ is the number of $\\text{CO}_2$ molecules in 8.8 g, forgetting to multiply by 3 atoms per molecule.",
+        "C": "$1.2 \\times 10^{24}$ uses 88 g instead of 8.8 g and also forgets to multiply by 3 atoms per molecule.",
+        "D": "$3.6 \\times 10^{24}$ uses 88 g instead of 8.8 g, making the answer ten times too large."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Moles of ions = concentration × volume (in $\\text{dm}^3$) × number of ions in one formula unit.",
+      "right": "Moles of $\\text{Mg}(\\text{NO}_3)_2 = 0.050 \\times (40 \\div 1000) = 0.0020\\text{ mol}$. Each unit splits into 3 ions (one $\\text{Mg}^{2+}$ and two $\\text{NO}_3^-$), so moles of ions $= 3 \\times 0.0020 = 0.0060\\text{ mol}$.",
+      "wrong": {
+        "A": "$0.0020\\text{ mol}$ is the moles of $\\text{Mg}(\\text{NO}_3)_2$ itself, forgetting to multiply by 3 ions per formula unit.",
+        "B": "$0.0040\\text{ mol}$ multiplies by 2 ions instead of 3 (as if the formula were $\\text{MgNO}_3$).",
+        "D": "$0.0080\\text{ mol}$ multiplies by 4 ions instead of 3 (counting two magnesium ions and two nitrate ions)."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Add the isotopic masses of two $^1\\text{H}$ atoms and one $^{16}\\text{O}$ atom in amu, then divide the mass in grams by that total in amu.",
+      "right": "One $\\text{H}_2\\text{O}$ molecule has mass $15.995 + 2(1.0080) = 18.011\\text{ amu}$. Mass of $1\\text{ amu} = (2.9908 \\times 10^{-23}) \\div 18.011 = 1.6605 \\times 10^{-24}\\text{ g}$.",
+      "wrong": {
+        "A": "$6.0185 \\times 10^{23}$ uses whole mass numbers (18) and divides amu by grams instead of grams by amu.",
+        "B": "$6.0221 \\times 10^{23}$ divides $18.011\\text{ amu}$ by $2.9908 \\times 10^{-23}\\text{ g}$, giving Avogadro's constant rather than the mass of 1 amu.",
+        "D": "$1.6616 \\times 10^{-24}$ uses integer mass numbers ($16 + 2 = 18$) instead of the given isotopic masses ($18.011$)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Use the fixed oxygen mass ($4 \\times 16.0 = 64.0$) and its percentage (69.57%) to find the total $M_r$.",
+      "right": "Four oxygen atoms have mass $4 \\times 16.0 = 64.0$, which makes up $69.57\\%$ of the molecule. So $M_r = 64.0 \\div 0.6957 = 92$ (corresponding to $\\text{N}_2\\text{O}_4$).",
+      "wrong": {
+        "A": "78 is the $M_r$ of $\\text{NO}_4$, which contains $64 \\div 78 = 82.05\\%$ oxygen, not $69.57\\%$.",
+        "C": "106 is the $M_r$ of $\\text{N}_3\\text{O}_4$, which contains $64 \\div 106 = 60.38\\%$ oxygen.",
+        "D": "109 flips the ratio to $(69.57 \\div 64.0) \\times 100$ instead of $64.0 \\div (69.57 \\div 100)$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Moles of $\\text{Cl}^-$ ions = concentration × volume (in $\\text{dm}^3$) × number of $\\text{Cl}^-$ ions in the formula.",
+      "right": "$\\text{MgCl}_2$ gives 2 $\\text{Cl}^-$ ions per formula unit, so $0.90 \\times 0.0100 \\times 2 = 0.018\\text{ mol}$ of $\\text{Cl}^-$. The other three solutions each contain $0.012\\text{ mol}$ of $\\text{Cl}^-$.",
+      "wrong": {
+        "A": "HCl gives 1 $\\text{Cl}^-$ ion: $0.80 \\times 0.0150 \\times 1 = 0.012\\text{ mol}$ of chloride ions.",
+        "B": "$\\text{FeCl}_3$ gives 3 $\\text{Cl}^-$ ions: $0.40 \\times 0.0100 \\times 3 = 0.012\\text{ mol}$ of chloride ions.",
+        "D": "NaCl gives 1 $\\text{Cl}^-$ ion: $0.60 \\times 0.0200 \\times 1 = 0.012\\text{ mol}$ of chloride ions."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Parts per million (ppm) by mass means grams of solute per $10^6\\text{ g}$ of solution (or mg per kg).",
+      "right": "95 ppm means 95 g in $10^6\\text{ g}$ of solution. Since $1\\text{ kg} = 1000\\text{ g}$, the solute mass is $95 \\times (1000 \\div 10^6) = 0.095\\text{ g}$.",
+      "wrong": {
+        "A": "95 g divides by 1000 instead of $10^6$ (95 parts per thousand, not per million).",
+        "B": "0.95 g is ten times too large (dividing by $10^5$ instead of $10^6$).",
+        "D": "0.000095 is the mass in kilograms ($95 \\div 10^6\\text{ kg}$), whereas the options are in grams."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "In 100 g of hydrated salt, divide 43 g by $M_r(\\text{H}_2\\text{O})$ and 57 g by $M_r(\\text{MgSO}_4)$, then find their ratio.",
+      "right": "$M_r(\\text{MgSO}_4) = 120.4$. Moles of $\\text{MgSO}_4 = 57 \\div 120.4 = 0.473$; moles of $\\text{H}_2\\text{O} = 43 \\div 18.0 = 2.39$. Ratio $= 2.39 \\div 0.473 = 5.0$, giving $\\text{MgSO}_4\\cdot5\\text{H}_2\\text{O}$.",
+      "wrong": {
+        "A": "$\\text{MgSO}_4\\cdot9\\text{H}_2\\text{O}$ contains $57\\%$ water by mass, which swaps the water and salt percentages.",
+        "C": "$\\text{MgSO}_4\\cdot2.5\\text{H}_2\\text{O}$ contains only $27\\%$ water by mass.",
+        "D": "$\\text{MgSO}_4\\cdot1.25\\text{H}_2\\text{O}$ contains only $16\\%$ water by mass."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Atom economy = (molar mass of desired $\\text{CH}_3\\text{COOH}$ produced ÷ total molar mass of all products) × 100.",
+      "right": "Desired product $4\\text{CH}_3\\text{COOH}$ has mass $4 \\times 60.0 = 240.0$. Total product mass $= 240.0 + 2(18.0) = 276.0$. Atom economy $= (240.0 \\div 276.0) \\times 100 = 87\\%$.",
+      "wrong": {
+        "A": "13% is the atom economy of the by-product water ($36.0 \\div 276.0 \\times 100$).",
+        "B": "67% divides the moles of ethanoic acid (4) by total moles of products (6) instead of using masses.",
+        "C": "77% ignores the balancing numbers in the equation ($60.0 \\div (60.0 + 18.0) \\times 100$)."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Group 3 elements (Ga, In) show a big jump between the 3rd and 4th ionisation energies. Higher up the group (Ga vs In), 1st ionisation energy is larger.",
+      "right": "Both A and B jump sharply after the 3rd value, showing Group 3. Gallium is above indium in Group 3, so its outer electron is closer to the nucleus and needs more energy to remove (579 vs 557 kJ mol⁻¹).",
+      "wrong": {
+        "A": "This also jumps between the 3rd and 4th values (Group 3), but its lower 1st ionisation energy (557) belongs to indium, which is below gallium.",
+        "C": "There is no big jump between the 3rd and 4th values (2943 to 3930), so this is a Group 4 element (tin).",
+        "D": "There is no big jump between the 3rd and 4th values (3302 to 4411), so this is a Group 4 element (germanium)."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Simple molecular solids melt when weak London forces between molecules break. More electrons per molecule mean stronger London forces.",
+      "right": "Sulfur forms $\\text{S}_8$ molecules (128 electrons) while white phosphorus forms $\\text{P}_4$ molecules (60 electrons). Having more electrons gives $\\text{S}_8$ stronger London forces, raising its melting temperature.",
+      "wrong": {
+        "A": "Both $\\text{S}_8$ and $\\text{P}_4$ contain identical atoms with zero electronegativity difference, so neither molecule has a permanent dipole.",
+        "B": "Melting simple molecular sulfur and phosphorus breaks weak intermolecular forces between molecules, not the covalent bonds inside them.",
+        "C": "Sulfur has a simple molecular structure ($\\text{S}_8$), not a giant covalent lattice."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "More electron shells give a larger radius. With the same number of electrons, more protons pull the shells closer.",
+      "right": "$\\text{K}^+$, Ar and $\\text{Cl}^-$ all have 18 electrons in 3 shells. Proton counts are 19, 18 and 17, so radius increases $\\text{K}^+ < \\text{Ar} < \\text{Cl}^-$. $\\text{Br}^-$ has 4 shells, making it the largest.",
+      "wrong": {
+        "B": "This puts $\\text{K}^+$ larger than $\\text{Cl}^-$ and Ar, even though $\\text{K}^+$ has the most protons (19) pulling the same 18 electrons.",
+        "C": "This puts $\\text{Br}^-$ as the smallest instead of the largest, ignoring its extra fourth shell of electrons.",
+        "D": "This puts $\\text{Br}^-$ smaller than Ar and $\\text{K}^+$ despite its extra shell, and puts $\\text{K}^+$ largest."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Polarising power is highest for a cation with a high charge packed into a tiny radius (high charge density).",
+      "right": "A small radius and a large positive charge give the highest charge density, allowing the cation to distort a negative ion's electron cloud most strongly.",
+      "wrong": {
+        "B": "A small charge gives a weaker electric pull on the negative ion's electrons.",
+        "C": "A large radius and small charge give the lowest charge density and weakest polarising power.",
+        "D": "A large radius spreads the charge over a bigger volume, reducing its polarising power compared with a small cation."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "A trigonal bipyramidal molecule has no dipole when identical atoms sit opposite each other at 180° (axial) and symmetrically at 120° (equatorial).",
+      "right": "Replacing the two axial Cl atoms first gives $\\text{PCl}_3\\text{F}_2$, with two F atoms opposite each other axially and three Cl atoms in a flat triangle equatorially. All bond dipoles cancel out.",
+      "wrong": {
+        "A": "$\\text{PCl}_4\\text{F}$ has one axial F opposite an axial Cl, so those two different bond dipoles do not cancel.",
+        "C": "$\\text{PCl}_2\\text{F}_3$ has two axial F atoms, plus one equatorial F and two equatorial Cl atoms, so the equatorial dipoles do not cancel.",
+        "D": "$\\text{PClF}_4$ has one equatorial Cl and two equatorial F atoms, leaving an unsymmetrical equatorial plane with a net dipole."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Alkanes like hexane are volatile fuels that catch fire easily, so they carry the flammable hazard symbol.",
+      "right": "A shows the flammable symbol (flame), which is required on bottles of hexane.",
+      "wrong": {
+        "B": "Flame over a circle is the oxidising symbol; hexane is a fuel, not an oxidising agent.",
+        "C": "This is the corrosive symbol; hexane does not corrode skin or metals.",
+        "D": "Skull and crossbones is the acute toxicity symbol; hexane is labelled flammable, not acutely toxic."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Find the longest continuous carbon chain (even if it bends up into an ethyl group), then number from the end that gives branches the lowest numbers.",
+      "right": "Following the chain up into the ethyl group gives 10 carbons (decane). Numbering from that top-right end puts the two methyl branches on carbons 3 and 4, giving 3,4-dimethyldecane.",
+      "wrong": {
+        "A": "2-ethyl-3-methylnonane stops at a 9-carbon chain instead of tracing the longer 10-carbon chain through the ethyl group.",
+        "C": "8-ethyl-7-methylnonane both picks a shorter 9-carbon chain and numbers from the wrong end.",
+        "D": "7,8-dimethyldecane finds the 10-carbon chain, but numbers from the far end instead of giving the branches lower numbers (3,4)."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "D",
+      "idea": "Cracking breaks large, long-chain alkane molecules into smaller alkanes and alkenes.",
+      "right": "Splitting big hydrocarbon molecules into smaller ones reduces the average number of carbon atoms per molecule.",
+      "wrong": {
+        "A": "Cracking produces a mixture of shorter alkanes and alkenes, not pure compounds.",
+        "B": "Separating crude oil into fractions by boiling temperature is fractional distillation, not cracking.",
+        "C": "Cracking forms new alkenes by breaking C—C bonds; it does not separate saturated from unsaturated molecules."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "A",
+      "idea": "In bromine water, $\\text{Br}^{\\delta+}$ adds first to form the more stable tertiary carbocation, and then abundant $\\text{H}_2\\text{O}$ attacks to place —OH on that carbon.",
+      "right": "Adding $\\text{Br}^+$ to C3 of 2-methylbut-2-ene forms the stable tertiary carbocation at C2. Water then attacks C2 and loses $\\text{H}^+$, placing —OH on C2 and —Br on C3 (structure A).",
+      "wrong": {
+        "B": "This puts —Br on the tertiary carbon (C2) and —OH on C3, which comes from the less stable secondary carbocation (minor product).",
+        "C": "This puts —Br on C1 and —OH on C2, which is the major product of adding bromine water to 2-methylbut-1-ene, not 2-methylbut-2-ene.",
+        "D": "This puts —OH on C1 and —Br on C2, which is the minor product from 2-methylbut-1-ene."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "D",
+      "idea": "Count carbons and hydrogens from the IUPAC name: cyclohexene has a 6-carbon ring with one C=C bond, plus two 2-carbon ethyl groups at positions 1 and 4.",
+      "right": "Structure (i) correctly shows a cyclohexene ring with ethyl groups at C1 and C4. Total atoms are 10 C and 18 H, giving molecular formula $\\text{C}_{10}\\text{H}_{18}$ (ii) and simplest ratio $\\text{C}_5\\text{H}_9$ (iii). All three are correct.",
+      "wrong": {
+        "A": "Every one of (i), (ii) and (iii) is correct for 1,4-diethylcyclohexene.",
+        "B": "Along with the skeletal formula (i), the molecular formula $\\text{C}_{10}\\text{H}_{18}$ (ii) and empirical formula $\\text{C}_5\\text{H}_9$ (iii) are also correct.",
+        "C": "The skeletal formula (i) is also correct: the ethyl groups sit on C1 (one end of the C=C bond) and C4 (opposite side of the ring)."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "B",
+      "idea": "Every double bond has 1 $\\pi$ bond and 1 $\\sigma$ bond. In a chain molecule without rings, total $\\sigma$ bonds = total atoms − 1.",
+      "right": "The molecule has 4 C=C double bonds, giving 4 $\\pi$ bonds. Its formula is $\\text{C}_{15}\\text{H}_{24}$ (39 atoms in an acyclic chain), so it has $39 - 1 = 38$ $\\sigma$ bonds (14 C—C plus 24 C—H).",
+      "wrong": {
+        "A": "$31\\sigma$ leaves out the 7 C—H single bonds attached to the carbons of the C=C double bonds ($38 - 7 = 31$).",
+        "C": "$8\\pi$ counts each double bond as two $\\pi$ bonds instead of one $\\sigma$ bond and one $\\pi$ bond, and undercounts $\\sigma$ bonds.",
+        "D": "$8\\pi$ and $34\\sigma$ counts each double bond as two $\\pi$ bonds rather than one $\\pi$ and one $\\sigma$, losing 4 $\\sigma$ bonds ($38 - 4 = 34$)."
+      },
+      "checked": "machine"
+    },
+    "20": {
+      "key": "D",
+      "idea": "In a Z-isomer, the higher-priority group (higher atomic number at the first point of difference) on each C=C carbon sits on the same side.",
+      "right": "In D, on the left carbon Cl (17) beats C (6) and points up. On the right carbon ethyl ($\\text{—CH}_2\\text{CH}_3$) beats methyl ($\\text{—CH}_3$) and points up. Both top-priority groups are on the same side, so it is Z.",
+      "wrong": {
+        "A": "On the left carbon Cl beats methyl (down), while on the right carbon methyl beats H (up). They are on opposite sides (E-isomer).",
+        "B": "On the left carbon Cl (17) beats O (8) and points down, while on the right carbon ethyl beats methyl and points up. Opposite sides make it E.",
+        "C": "On the left carbon Br (35) beats Cl (17) and points up, while on the right carbon Cl (17) beats C (6) and points down. Opposite sides make it E."
+      },
+      "checked": "machine"
+    }
+  }
+}

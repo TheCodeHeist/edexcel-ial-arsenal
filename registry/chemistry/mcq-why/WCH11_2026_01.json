@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2026_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Elements in the modern Periodic Table are arranged in order of increasing atomic number (number of protons).",
+      "right": "Each element has a unique number of protons in its nucleus (atomic number), and the Periodic Table orders elements by increasing proton number.",
+      "wrong": {
+        "A": "First ionisation energy fluctuates across periods and down groups, so elements are not ordered by it.",
+        "B": "Relative atomic mass generally rises, but pairs like Ar and K or Te and I are reversed compared with proton number.",
+        "C": "Outer-shell electrons repeat cyclically from 1 to 8 across each period (giving groups), rather than increasing continuously across the table."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Hund's rule puts one electron in each degenerate orbital before pairing. Remember chromium's half-filled 3d⁵ 4s¹ exception.",
+      "right": "Chromium (Z = 24) promotes one 4s electron into 3d to give [Ar] 3d⁵ 4s¹. All five 3d orbitals and the 4s orbital each hold a single unpaired electron, making 6 singly occupied orbitals.",
+      "wrong": {
+        "A": "Carbon (1s² 2s² 2p²) has only 2 singly occupied 2p orbitals.",
+        "C": "Manganese (Z = 25) is [Ar] 3d⁵ 4s². Its 4s orbital is paired, leaving only 5 singly occupied 3d orbitals.",
+        "D": "Nitrogen (1s² 2s² 2p³) has only 3 singly occupied 2p orbitals."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Use the outer-shell electron count to find the ion charge, then balance positive and negative charges to zero.",
+      "right": "X has 6 outer electrons (3s² 3p⁴), so it is in Group 6 (sulfur) and gains 2 electrons to form X²⁻. Potassium forms K⁺, so two K⁺ ions balance one X²⁻ ion, giving K₂X.",
+      "wrong": {
+        "A": "KX assumes X forms a 1− ion, but X has 6 outer electrons and needs 2 electrons to complete its octet.",
+        "C": "K₃X assumes X forms a 3− ion (Group 5), whereas 3s² 3p⁴ has 6 outer electrons (Group 6).",
+        "D": "KX₂ assumes X forms a 1− ion and K forms a 2+ ion, getting both ion charges wrong."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Isoelectronic species have the exact same total number of electrons.",
+      "right": "Ca²⁺, P³⁻ and Cl⁻ all have 18 electrons (argon configuration). Titanium has 22 electrons, so Ti³⁺ has 22 − 3 = 19 electrons and is not isoelectronic with the others.",
+      "wrong": {
+        "B": "Ca has 20 electrons, so Ca²⁺ has 20 − 2 = 18 electrons.",
+        "C": "P has 15 electrons, so P³⁻ has 15 + 3 = 18 electrons.",
+        "D": "Cl has 17 electrons, so Cl⁻ has 17 + 1 = 18 electrons."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Polarising power depends on charge density: a small radius and a large positive charge pull most strongly on an anion's electrons.",
+      "right": "A cation with a small ionic radius and a large charge concentrates its positive charge into a tiny space, giving the highest charge density and greatest polarising power.",
+      "wrong": {
+        "A": "A small radius helps, but a small charge gives a weaker electrostatic pull on the anion's electrons.",
+        "B": "A large charge helps, but a large radius spreads that charge out, reducing charge density and polarising power.",
+        "D": "A large radius and a small charge give the lowest charge density and weakest polarising power."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "A huge jump in ionisation energy marks entering an inner shell. Count the outer electrons before the jump to find the ion's charge.",
+      "right": "The huge jump is between the 2nd (1451) and 3rd (7733) ionisation energies. Z has 2 outer electrons (Group 2) and forms a stable Z²⁺ ion, which pairs with two Cl⁻ ions to give ZCl₂.",
+      "wrong": {
+        "A": "ZCl₄ implies Z⁴⁺ (Group 4), which would require a big jump after the 4th ionisation energy.",
+        "B": "ZCl₃ implies Z³⁺ (Group 3), which would require a big jump after the 3rd ionisation energy.",
+        "D": "ZCl implies Z⁺ (Group 1), which would show the huge jump right after the 1st ionisation energy."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Neutralisation is an acid reacting with a base (such as a metal oxide, hydroxide, carbonate or ammonia) to form a salt without forming H₂ gas.",
+      "right": "Zn + H₂SO₄ → ZnSO₄ + H₂ is a redox reaction between a metal and an acid that produces hydrogen gas, not a neutralisation reaction between an acid and a base.",
+      "wrong": {
+        "B": "CuO is a basic metal oxide reacting with HCl to form a salt and water, which is neutralisation.",
+        "C": "NH₃ is a base accepting a proton from HNO₃ to form the salt NH₄NO₃, which is neutralisation.",
+        "D": "CaCO₃ acts as a base reacting with ethanoic acid to form a salt, water and CO₂, which is neutralisation."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Divide each mass percentage by Ar to find the empirical formula, then pick a valid whole-number multiple for the molecular formula.",
+      "right": "In 100 g: C = 82.8 ÷ 12.0 = 6.90 mol and H = 17.2 ÷ 1.0 = 17.2 mol. Dividing by 6.90 gives C : H = 1 : 2.5, so the empirical formula is C₂H₅. Doubling gives the valid alkane C₄H₁₀.",
+      "wrong": {
+        "A": "CH₃ has only 80.0% C (too much hydrogen, from rounding 1 : 2.5 up to 1 : 3) and is a methyl radical, not a valid molecular formula.",
+        "B": "C₂H₆ has 80.0% C (24.0 ÷ 30.0 × 100), not 82.8% C.",
+        "C": "C₂H₅ is the empirical formula (with 82.8% C), but a hydrocarbon with 2 carbons cannot have an odd number of hydrogens as a molecular formula."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Percentage by mass of an element = (total mass of that element in the formula ÷ molar mass of the compound) × 100%.",
+      "right": "Molar mass of (NH₄)₂SO₄ = 2(14.0 + 4.0) + 32.1 + 4(16.0) = 132.1. There are 2 N atoms (28.0). %N = (28.0 ÷ 132.1) × 100 = 21.2%.",
+      "wrong": {
+        "A": "27.3% uses the mass of two NH₄⁺ groups (36.0) instead of just the two nitrogen atoms (28.0).",
+        "C": "13.6% uses the mass of a single NH₄⁺ group (18.0) instead of two nitrogen atoms (28.0).",
+        "D": "10.6% counts only 1 nitrogen atom (14.0) instead of 2 nitrogen atoms (28.0) in (NH₄)₂SO₄."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Find moles of Fe₂(SO₄)₃, multiply by 5 ions per formula unit (two Fe³⁺ + three SO₄²⁻), then multiply by Avogadro's constant.",
+      "right": "Moles of Fe₂(SO₄)₃ = 10.0 ÷ 399.9 = 0.0250 mol. Each formula unit contains 2 Fe³⁺ + 3 SO₄²⁻ = 5 ions. Total ions = 0.0250 × 5 × 6.02 × 10²³ = 7.5 × 10²².",
+      "wrong": {
+        "A": "1.5 × 10²² is the number of Fe₂(SO₄)₃ formula units (0.0250 × 6.02 × 10²³), forgetting 5 ions per unit.",
+        "B": "3.0 × 10²² counts only the Fe³⁺ ions (2 per formula unit) and misses the 3 SO₄²⁻ ions.",
+        "C": "4.5 × 10²² counts only the SO₄²⁻ ions (3 per formula unit) and misses the 2 Fe³⁺ ions."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "Moles = concentration × volume (in dm³), then mass = moles × molar mass.",
+      "right": "Volume = 0.500 dm³, so moles = 0.100 × 0.500 = 0.0500 mol. Molar mass of BaCl₂ = 137.3 + 2(35.5) = 208.3 g mol⁻¹. Mass = 0.0500 × 208.3 = 10.42 g.",
+      "wrong": {
+        "A": "41.66 g is the mass needed for 2000 cm³ (2.00 dm³), four times too large.",
+        "B": "20.83 g is the mass needed for 1000 cm³ (1.00 dm³) instead of 500 cm³.",
+        "D": "8.64 g leaves out the second chlorine atom in BaCl₂, using 172.8 instead of 208.3 g mol⁻¹."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "At constant temperature and pressure, gas volumes react in the mole ratio. Notice H₂O(g) is a gas here, and check which reactant is in excess.",
+      "right": "50 cm³ CH₄ uses 100 cm³ O₂, forming 50 cm³ CO₂(g) and 100 cm³ H₂O(g). Excess O₂ left = 200 − 100 = 100 cm³. Total final gas = 50 + 100 + 100 = 250 cm³.",
+      "wrong": {
+        "A": "150 cm³ counts only the products (50 cm³ CO₂ + 100 cm³ H₂O) and forgets the 100 cm³ of leftover oxygen.",
+        "B": "200 cm³ leaves out the 50 cm³ of CO₂ produced (counting only 100 cm³ H₂O + 100 cm³ excess O₂).",
+        "D": "400 cm³ adds the 150 cm³ of products to the initial 250 cm³ of reactants without subtracting the 50 cm³ CH₄ and 100 cm³ O₂ used up."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Use V = nRT ÷ p with T in kelvin (K = °C + 273) and p in Pa. Convert m³ to cm³ by multiplying by 10⁶.",
+      "right": "T = 250 + 273 = 523 K. V = (0.0100 × 8.31 × 523) ÷ 200 000 = 2.17 × 10⁻⁴ m³. Multiplying by 10⁶ gives 217 cm³.",
+      "wrong": {
+        "A": "104 cm³ forgets to convert 250 °C into kelvin (using T = 250 instead of 523 K).",
+        "C": "104 dm³ makes two errors: it uses T = 250 without adding 273, and converts m³ to dm³ wrongly (× 10⁶ instead of × 10³).",
+        "D": "217 dm³ converts m³ to dm³ wrongly by multiplying by 10⁶ instead of 10³ (2.17 × 10⁻⁴ m³ is 0.217 dm³, or 217 cm³)."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "For the same desired product (CaCl₂), the reaction with the largest total mass of waste by-products has the lowest atom economy.",
+      "right": "All four reactions produce 1 mol of CaCl₂. Reaction A makes the heaviest by-products (H₂O + CO₂ = 18.0 + 44.0 = 62.0 g mol⁻¹), so it has the lowest atom economy.",
+      "wrong": {
+        "B": "Reaction B only produces 1 mol of H₂O (18.0) as waste without CO₂, giving a higher atom economy than A.",
+        "C": "Reaction C produces 2 mol of H₂O (36.0) as waste, which is lighter than H₂O + CO₂ (62.0) in A.",
+        "D": "Reaction D produces only 1 mol of H₂ (2.0) as waste, giving the highest atom economy of the four."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "D",
+      "idea": "When one C₁₀H₂₂ molecule is cracked and reformed, the products together must still contain 10 carbons and 22 hydrogens (unless H₂ is also listed).",
+      "right": "Pent-2-ene is C₅H₁₀ and cyclopentane is C₅H₁₀. Together they give C₁₀H₂₀, which is short of 2 hydrogens compared with C₁₀H₂₂ (and no H₂ is listed).",
+      "wrong": {
+        "A": "Pent-1-ene (C₅H₁₀) and 2-methylbutane (C₅H₁₂) sum to C₁₀H₂₂, which matches decane.",
+        "B": "Propene (C₃H₆), ethene (C₂H₄) and 2,2-dimethylpropane (C₅H₁₂) sum to C₁₀H₂₂.",
+        "C": "Butane (C₄H₁₀), cyclobutane (C₄H₈) and ethene (C₂H₄) sum to C₁₀H₂₂."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Every single bond is 1 σ bond, and every double bond is 1 σ bond plus 1 π bond.",
+      "right": "The molecule has 10 single bonds (2 C—C and 8 C—H) and 2 C=C double bonds. That gives 10 + 2 = 12 σ bonds and 2 π bonds.",
+      "wrong": {
+        "A": "2 σ and 4 π counts only the 2 C—C single bonds for σ bonds and counts 2 π bonds per double bond instead of 1.",
+        "B": "10 σ and 2 π counts the 10 single bonds and forgets the 2 σ bonds inside the two C=C double bonds.",
+        "D": "12 σ and 4 π counts the σ bonds correctly, but doubles the π bonds to 4 (each C=C bond has only 1 π bond, not 2)."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "B",
+      "idea": "Isomers have the exact same molecular formula but different structural arrangements.",
+      "right": "Compound 1 (hex-3-ene) has formula C₆H₁₂, and compound 4 (cyclohexane) also has formula C₆H₁₂. Same formula, different structures, so 1 and 4 are isomers.",
+      "wrong": {
+        "A": "Compound 1 is C₆H₁₂, whereas compound 3 (2-methylbutane) is C₅H₁₂, so they have different molecular formulae.",
+        "C": "Compound 2 (cyclopentane) is C₅H₁₀, whereas compound 3 (2-methylbutane) is C₅H₁₂, so they are not isomers.",
+        "D": "Compound 2 (cyclopentane) is C₅H₁₀, whereas compound 4 (cyclohexane) is C₆H₁₂, so they have different formulae."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "B",
+      "idea": "Draw all carbon skeletons of C₄ (butane and 2-methylpropane), then place Br in every distinct position.",
+      "right": "From the straight C₄ chain you get 1-bromobutane and 2-bromobutane (2 isomers). From 2-methylpropane you get 1-bromo-2-methylpropane and 2-bromo-2-methylpropane (2 isomers). Total = 4.",
+      "wrong": {
+        "A": "5 double-counts an equivalent position, such as 3-bromobutane (which is the same as 2-bromobutane).",
+        "C": "3 misses one of the branched isomers from 2-methylpropane (either primary 1-bromo- or tertiary 2-bromo-2-methylpropane).",
+        "D": "2 counts only the straight-chain isomers (1-bromobutane and 2-bromobutane) and forgets the branched C₄ chain."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "D",
+      "idea": "E–Z isomerism requires restricted rotation around a C=C double bond and two different groups on BOTH carbons of the C=C bond.",
+      "right": "In but-2-ene (CH₃CH=CHCH₃), each C=C carbon is bonded to a CH₃ group and an H atom (two different groups on both carbons), so it forms E and Z isomers.",
+      "wrong": {
+        "A": "2-methylbut-1-ene has two H atoms on C1 of the double bond, so swapping them gives the same molecule.",
+        "B": "2-methylbut-2-ene has two identical CH₃ groups on C2 of the double bond, so it cannot show E–Z isomerism.",
+        "C": "But-1-ene has two H atoms on C1 of the double bond, so it does not have two different groups on both C=C carbons."
+      },
+      "checked": "machine"
+    },
+    "20": {
+      "key": "D",
+      "idea": "Find the longest continuous carbon chain (with the most substituents if tied), number from the end giving lowest locants, and list branches alphabetically.",
+      "right": "The longest chain runs from the isopropyl end through the central carbon to an ethyl end, making 5 carbons (pentane) with three substituents. Numbering from the isopropyl end gives two methyls at C2 and C3, plus an ethyl at C3: 3-ethyl-2,3-dimethylpentane.",
+      "wrong": {
+        "A": "3-methyl-3-propylpentane misnames the branched isopropyl (1-methylethyl) group as a straight propyl group, and picks a 5-carbon chain with fewer substituents.",
+        "B": "2,3-dimethyl-3,3-diethylpropane picks only a 3-carbon chain instead of extending into an ethyl group for the 5-carbon chain.",
+        "C": "2-ethyl-3-propylbutane picks a 4-carbon chain instead of the longest 5-carbon chain."
+      },
+      "checked": "machine"
+    }
+  }
+}

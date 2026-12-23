@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2022_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "ΔH = Σ(bonds broken) − Σ(bonds formed). Solve for the unknown O–H bond enthalpy, remembering H₂O has two O–H bonds.",
+      "right": "Bonds broken = 436 + 0.5 × 498 = 685 kJ mol⁻¹. Using 685 − 2 × E(O–H) = −242 gives 2 × E(O–H) = 685 + 242 = 927, so E(O–H) = 927 ÷ 2 = 463.5 kJ mol⁻¹.",
+      "wrong": {
+        "A": "221.5 comes from subtracting 242 instead of adding it: (685 − 242) ÷ 2 = 221.5.",
+        "C": "588 forgets to halve the O=O bond enthalpy (498) for ½O₂(g), giving (436 + 498 + 242) ÷ 2 = 588.",
+        "D": "927 is the total energy released forming both O–H bonds in one H₂O molecule; divide by 2 for one O–H bond."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Standard enthalpy change of formation forms 1 mol of compound from its elements in their standard states (Na(s) and Cl₂(g)).",
+      "right": "NaCl(s) is made from solid sodium, Na(s), and gaseous chlorine, Cl₂(g). To form exactly 1 mol of NaCl(s), the equation is Na(s) + ½Cl₂(g) → NaCl(s).",
+      "wrong": {
+        "B": "This forms 2 mol of NaCl(s), which is double the standard enthalpy change of formation.",
+        "C": "Standard states at 298 K and 100 kPa are solid Na(s) and diatomic gas Cl₂(g), not gaseous atoms Na(g) and Cl(g).",
+        "D": "Na⁺(g) + Cl⁻(g) → NaCl(s) represents the lattice enthalpy of sodium chloride, not formation from its elements."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Using enthalpies of combustion, ΔfH = ΣΔcH(elements) − ΔcH(compound). Balance carbon and H₂ carefully.",
+      "right": "Forming 1 mol CH₃CHO(l) needs 2C(s) and 2H₂(g). So ΔfH = 2(−394) + 2(−286) − (−1167) = −788 − 572 + 1167 = −193 kJ mol⁻¹.",
+      "wrong": {
+        "A": "+765 uses 4 mol of H₂ instead of 2 mol (confusing 4 H atoms with 4 H₂ molecules) and reverses the overall sign.",
+        "B": "−765 uses 4 mol of H₂ (−1144) instead of 2 mol of H₂ (−572) when balancing the four hydrogen atoms in CH₃CHO.",
+        "C": "+193 has the right magnitude (1360 − 1167) but reverses the sign by computing ΔcH(compound) − ΣΔcH(elements)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Find moles of propan-1-ol (Mr = 60.0), multiply by 2 from the 1 : 2 ratio to get moles of C(s), then multiply by 12.0 g mol⁻¹.",
+      "right": "Moles of C₃H₇OH = 1.80 ÷ 60.0 = 0.0300 mol. The equation makes 2 mol C(s) per mole of alcohol, so moles of C = 0.0600 mol. Mass = 0.0600 × 12.0 = 0.72 g.",
+      "wrong": {
+        "A": "0.18 g uses a 2 : 1 ratio backwards (0.0150 × 12.0) instead of 1 : 2.",
+        "B": "0.36 g uses a 1 : 1 ratio (0.0300 × 12.0), ignoring the 2 in front of C(s).",
+        "D": "1.08 g uses a 1 : 3 ratio (0.0900 × 12.0), counting all 3 carbons in propan-1-ol rather than only the 2 C(s) formed."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Down Group 2, sulfate solubility decreases while reactivity, hydroxide solubility and thermal stability of carbonates all increase.",
+      "right": "Group 2 sulfates become less soluble going down the group (from soluble MgSO₄ to insoluble BaSO₄), so sulfate solubility decreases.",
+      "wrong": {
+        "A": "Outer electrons become easier to lose down Group 2 because atomic radius and shielding increase, so reactivity increases.",
+        "B": "Group 2 hydroxides become more soluble down the group (Mg(OH)₂ is sparingly soluble, Ba(OH)₂ is soluble).",
+        "D": "Larger Group 2 cations polarise the carbonate ion less, making carbonates harder to decompose, so thermal stability increases."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Benedict's and Fehling's solutions oxidise aldehydes (giving a brick-red precipitate), not ketones. Count the structural isomers of C₄H₉–CHO.",
+      "right": "To react with Benedict's or Fehling's solutions, the C₅H₁₀O isomer must be an aldehyde (C₄H₉–CHO). There are 4 structural isomers of the butyl group: pentanal, 2-methylbutanal, 3-methylbutanal and 2,2-dimethylpropanal.",
+      "wrong": {
+        "A": "There are 4 structural aldehyde isomers of C₅H₁₀O, not 2.",
+        "B": "There are 4 structural aldehyde isomers of C₅H₁₀O, not 3 (3 is the number of ketone isomers, which do not react with Benedict's or Fehling's solutions).",
+        "D": "There are only 4 distinct structural aldehyde isomers with the formula C₅H₁₀O, not 5."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "The cyanide ion (:CN⁻) donates a lone pair (nucleophile) to replace –Br on a saturated carbon (substitution).",
+      "right": "The :CN⁻ ion acts as a nucleophile, attacking the δ+ carbon of 1-bromopropane and replacing Br⁻. Replacing one group with another via a nucleophile is nucleophilic substitution.",
+      "wrong": {
+        "A": "CN⁻ is electron-rich (a nucleophile, not an electrophile), and 1-bromopropane has no C=C bond for addition.",
+        "B": "1-bromopropane is saturated and loses Br⁻ as CN⁻ joins, so it undergoes substitution rather than addition.",
+        "C": "CN⁻ has a lone pair and negative charge, making it a nucleophile that seeks δ+ carbon, not an electrophile."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Heating excites electrons up to higher shells; flame colour is seen when those electrons drop back down and emit visible light.",
+      "right": "Bunsen heat excites electrons to higher energy levels, and as they return from the excited state to the ground state, they emit light of characteristic wavelengths.",
+      "wrong": {
+        "A": "Absorbing energy promotes electrons to a higher level, which does not directly give out the coloured light we see.",
+        "B": "Electrons absorb energy to move from the ground state to an excited state; they cannot emit energy while moving up.",
+        "C": "Returning from a higher excited state to the ground state releases (emits) energy rather than absorbing it."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Among HCl, HBr and HI (none can hydrogen bond), boiling point rises down the group because larger molecules have more electrons and stronger London forces.",
+      "right": "HI has more electrons than HBr (54 vs 36), giving stronger London forces between HI molecules. Overcoming these stronger intermolecular forces takes more energy, raising its boiling temperature.",
+      "wrong": {
+        "B": "Iodine is less electronegative than bromine, so HI actually has a smaller permanent dipole than HBr.",
+        "C": "Neither HBr nor HI contains F, O or N, so neither forms intermolecular hydrogen bonds.",
+        "D": "Boiling breaks intermolecular forces between molecules, not covalent H–X bonds (and the H–I bond is actually weaker than H–Br)."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Most Group 1 nitrates (Na to Cs) decompose mildly to a nitrite and oxygen only, whereas LiNO₃ and Group 2 nitrates form NO₂ and O₂.",
+      "right": "Na⁺ has a low charge density and does not polarise NO₃⁻ strongly enough to break it down completely. Heating NaNO₃ gives NaNO₂(s) + ½O₂(g), so oxygen is the only gas formed.",
+      "wrong": {
+        "A": "Li⁺ is very small with high charge density like Group 2 cations, so LiNO₃ decomposes fully to Li₂O, NO₂ and O₂.",
+        "C": "Mg²⁺ has a 2+ charge and high charge density, so Mg(NO₃)₂ decomposes to MgO, brown NO₂ gas and O₂ gas.",
+        "D": "Ca²⁺ is a Group 2 cation, so Ca(NO₃)₂ decomposes to CaO, brown NO₂ gas and O₂ gas."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Alcohols boil much higher than alkanes due to hydrogen bonding, and unbranched chains pack closer for stronger London forces than branched isomers.",
+      "right": "Compounds A (propan-2-ol) and B (propan-1-ol) both form hydrogen bonds, unlike alkanes C and D. Propan-1-ol (B) is unbranched, giving larger surface contact and stronger London forces than branched propan-2-ol.",
+      "wrong": {
+        "A": "Propan-2-ol forms hydrogen bonds, but its branched shape reduces surface contact between molecules, giving it a lower boiling point than propan-1-ol.",
+        "C": "Butane has no –OH group, so it cannot form hydrogen bonds and only has weak London forces.",
+        "D": "2-methylpropane has no hydrogen bonds and is branched, giving it the weakest intermolecular forces of the four."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Hydrogen bonding only happens when hydrogen is covalently bonded to one of the three small, highly electronegative atoms: N, O or F.",
+      "right": "Chlorine is larger than N, O and F, so its lone pairs are too diffuse to form hydrogen bonds. HCl only has permanent dipole–dipole and London forces between its molecules.",
+      "wrong": {
+        "B": "Water (H₂O) has H bonded directly to O, forming extensive intermolecular hydrogen bonds.",
+        "C": "Hydrogen fluoride (HF) has H bonded directly to F, forming strong intermolecular hydrogen bonds.",
+        "D": "Ammonia (NH₃) has H bonded directly to N, forming intermolecular hydrogen bonds."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Set the sum of oxidation numbers equal to the 1− ion charge, taking each oxygen as −2.",
+      "right": "In BrO₃⁻, Br + 3(−2) = −1, so Br − 6 = −1, giving Br = +5.",
+      "wrong": {
+        "A": "+1 would apply to BrO⁻, where Br + (−2) = −1.",
+        "B": "+3 would apply to BrO₂⁻, where Br + 2(−2) = −1.",
+        "D": "+7 would apply to BrO₄⁻, where Br + 4(−2) = −1."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "In disproportionation, one single element is simultaneously oxidised and reduced; in ordinary redox, two different elements change oxidation state.",
+      "right": "In Zn + CuSO₄ → ZnSO₄ + Cu, zinc is oxidised (0 to +2) while copper is reduced (+2 to 0). Two different elements change oxidation state, so it is a displacement (not disproportionation).",
+      "wrong": {
+        "A": "Chlorine starts at 0 in Cl₂ and becomes +5 in NaClO₃ (oxidised) and −1 in NaCl (reduced), which is disproportionation.",
+        "B": "Oxygen starts at −1 in H₂O₂ and becomes −2 in H₂O (reduced) and 0 in O₂ (oxidised), which is disproportionation.",
+        "C": "Chlorine starts at 0 in Cl₂ and becomes −1 in HCl (reduced) and +1 in HClO (oxidised), which is disproportionation."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "D",
+      "idea": "Down Group 7, atoms get larger with more shielding, so outer shells attract an incoming electron less strongly and reactivity decreases.",
+      "right": "Down Group 7 from F₂ to I₂, it becomes harder for the halogen to gain an electron because of greater atomic radius and shielding. So reactivity decreases, not increases.",
+      "wrong": {
+        "A": "Atoms gain extra electron shells down Group 7, so atomic radius genuinely increases.",
+        "B": "Molecules gain more electrons down Group 7, strengthening London forces, so boiling temperature genuinely increases.",
+        "C": "Larger atoms with more shielding attract bonding electrons less strongly, so electronegativity genuinely decreases."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "The rate at a specific time on a volume–time curve is the gradient (rise ÷ run) of the tangent drawn at that time.",
+      "right": "At t = 40 s, the curve is flattening out at around 88 cm³. Drawing a tangent at 40 s gives a slope of about 30 cm³ ÷ 40 s = 0.75 cm³ s⁻¹.",
+      "wrong": {
+        "B": "1.3 s cm⁻³ is the reciprocal of the gradient (40 ÷ 30 instead of ΔV ÷ Δt).",
+        "C": "2.2 cm³ s⁻¹ is the average rate from 0 to 40 s (88 ÷ 40), which is steeper than the tangent at 40 s.",
+        "D": "6.0 cm³ s⁻¹ is the steep initial rate at t = 0, not the much gentler rate at 40 s."
+      },
+      "checked": "machine"
+    },
+    "17(a)": {
+      "key": "C",
+      "idea": "On a Maxwell–Boltzmann curve, the peak X is the most probable (mode) energy, and the area beyond Ea is the number of particles able to react.",
+      "right": "The area under any section of the curve gives the number of molecules in that energy range, so the area to the right of Ea equals the particles with E ≥ Ea.",
+      "wrong": {
+        "A": "Peak X is the most probable (mode) energy; the mean energy lies slightly to the right of the peak because the curve is skewed.",
+        "B": "Ea is the minimum energy particles need in order to react, not their mean energy.",
+        "D": "A catalyst provides a lower-energy pathway, moving Ea to the left (lower energy), not to the right."
+      },
+      "checked": "machine"
+    },
+    "17(b)": {
+      "key": "D",
+      "idea": "Cooling lowers average molecular energy (peak shifts left). Because the total area stays constant, a narrower curve must have a taller peak.",
+      "right": "Lower temperature means molecules have less energy on average, so the peak shifts left. With the same number of molecules (same total area) packed into a narrower energy spread, the peak becomes higher.",
+      "wrong": {
+        "A": "Cooling moves the curve to lower energy (left) and makes the peak taller, not right and lower.",
+        "B": "Cooling lowers molecular energy so the peak shifts left, not right.",
+        "C": "Although the peak shifts left, the total area stays constant, so narrowing the spread forces the peak higher, not lower."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "C",
+      "idea": "Curly arrows show the movement of an electron pair from a lone pair or covalent bond towards an atom or new bond, never from a positively charged nitrogen back into a bond.",
+      "right": "In the second step, a second :NH₃ molecule acts as a base to remove H⁺ from –NH₃⁺. Arrow 3 is drawn backwards from the positively charged nitrogen atom to the N–H bond; it should instead start from the N–H bond and point onto the nitrogen atom.",
+      "wrong": {
+        "A": "Arrow 1 correctly shows the C–Br bonding electron pair moving onto the electronegative bromine atom to form :Br⁻.",
+        "B": "Arrow 2 correctly starts at the lone pair on :NH₃ and points to the δ+ carbon atom to form a C–N bond.",
+        "D": "Arrow 4 correctly starts at the lone pair on a second :NH₃ molecule and points to the H atom being removed."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "B",
+      "idea": "The conical flask starts with NaOH (alkali) and HCl (acid) is added from the burette until the end-point.",
+      "right": "In alkali, methyl orange is yellow and turns orange at the end-point; phenolphthalein is pink in alkali and turns colourless as soon as the alkali is neutralised.",
+      "wrong": {
+        "A": "Both colour changes are reversed (red to orange and colourless to pink would happen if acid started in the flask and alkali were in the burette).",
+        "C": "Red to orange for methyl orange happens when adding alkali to acid, not when adding HCl to NaOH.",
+        "D": "Colourless to pink for phenolphthalein happens when adding alkali to acid, whereas here the flask starts alkaline (pink)."
+      },
+      "checked": "machine"
+    }
+  }
+}

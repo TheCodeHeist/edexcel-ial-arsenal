@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "B",
+      "idea": "Use $E^\\ominus_{\\text{cell}} = E^\\ominus_{\\text{reduction}} - E^\\ominus_{\\text{oxidation}}$ to solve for the unknown standard electrode potential.",
+      "right": "Fe³⁺ is reduced to Fe²⁺ (+0.77 V), and Ti is oxidised to Ti²⁺. So $+2.40 = +0.77 - E^\\ominus(\\text{Ti}^{2+}/\\text{Ti})$, giving $E^\\ominus(\\text{Ti}^{2+}/\\text{Ti}) = 0.77 - 2.40 = -1.63\\text{ V}$.",
+      "wrong": {
+        "A": "−3.17 V adds +0.77 V to +2.40 V before applying a minus sign (−(2.40 + 0.77)), instead of subtracting +2.40 V from +0.77 V.",
+        "C": "+1.63 V finds the right magnitude (2.40 − 0.77), but drops the negative sign from $0.77 - 2.40 = -1.63\\text{ V}$.",
+        "D": "+3.17 V adds +2.40 V and +0.77 V together instead of solving $0.77 - E^\\ominus = 2.40$."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "C",
+      "idea": "Use an inert platinum electrode when both species in a half-cell are aqueous ions, and use the metal itself when a half-cell contains a solid metal.",
+      "right": "Fe³⁺/Fe²⁺ has only ions in solution, so it needs an inert platinum electrode to conduct electrons. Ti²⁺/Ti includes solid titanium metal, so titanium itself acts as the electrode.",
+      "wrong": {
+        "A": "Using an iron electrode in the Fe³⁺/Fe²⁺ half-cell would react and set up an Fe²⁺/Fe equilibrium instead of measuring Fe³⁺/Fe²⁺.",
+        "B": "This swaps the metals: Fe³⁺/Fe²⁺ needs inert platinum (not iron), and Ti²⁺/Ti uses solid titanium directly.",
+        "D": "Ti²⁺/Ti already has solid titanium metal to serve as the electrode, so a platinum electrode is not needed there."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "C",
+      "idea": "Standard half-cells need 1 mol dm⁻³ for every ion in the final mixture; mixing equal volumes halves concentrations, and Fe₂(SO₄)₃ gives two Fe³⁺ ions.",
+      "right": "Mixing equal volumes doubles the total volume and halves concentrations, so we need 2 mol dm⁻³ of each ion before mixing. That takes 2 mol dm⁻³ FeSO₄ (1 Fe²⁺ per unit) and 1 mol dm⁻³ Fe₂(SO₄)₃ (2 Fe³⁺ per unit).",
+      "wrong": {
+        "A": "Mixing equal volumes halves these concentrations to 0.5 mol dm⁻³ Fe²⁺ and 0.5 mol dm⁻³ Fe³⁺, instead of the required 1 mol dm⁻³.",
+        "B": "1 mol dm⁻³ FeSO₄ halves to 0.5 mol dm⁻³ Fe²⁺ after mixing, which is too dilute (though 1 mol dm⁻³ Fe₂(SO₄)₃ gives the right 1 mol dm⁻³ Fe³⁺).",
+        "D": "2 mol dm⁻³ Fe₂(SO₄)₃ supplies 4 mol dm⁻³ Fe³⁺ before mixing, leaving 2 mol dm⁻³ Fe³⁺ after mixing instead of 1 mol dm⁻³."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Standard cell EMF depends only on the overall chemical reaction and standard conditions, not on the pathway.",
+      "right": "Combining the two half-equations in either acid or alkali cancels out H⁺ or OH⁻ to give the exact same overall equation (methanol + oxygen → carbon dioxide + water). Since the overall reaction is identical, $E^\\ominus_{\\text{cell}}$ is the same.",
+      "wrong": {
+        "A": "H⁺ and OH⁻ take part in the individual half-equations rather than acting as catalysts, and catalysts never change $E^\\ominus_{\\text{cell}}$ anyway.",
+        "B": "The individual half-cell potentials in alkaline conditions are much more negative than in acidic conditions; only their difference is the same.",
+        "D": "Matching temperature and pressure alone does not guarantee equal $E^\\ominus_{\\text{cell}}$ values; they match because the overall reaction is identical."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "In conventional cell notation, oxidation goes on the left and reduction on the right, with the aqueous ions next to the central salt bridge (||).",
+      "right": "Fe(s) is oxidised to Fe²⁺(aq) on the left: Fe(s) | Fe²⁺(aq). Sn²⁺(aq) is reduced to Sn(s) on the right: Sn²⁺(aq) | Sn(s). Placing aqueous ions next to || gives Fe(s) | Fe²⁺(aq) || Sn²⁺(aq) | Sn(s).",
+      "wrong": {
+        "A": "The right-hand half-cell is backwards: Sn²⁺(aq) should sit next to the || salt bridge, with solid Sn(s) on the outside.",
+        "B": "The left-hand half-cell is backwards: solid Fe(s) goes on the outside and Fe²⁺(aq) sits next to the || salt bridge.",
+        "D": "Both half-cells are reversed, placing the solid metals next to the || salt bridge instead of the aqueous ions."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "A",
+      "idea": "Choose an acid whose anion will not be oxidised by Cr₂O₇²⁻(aq) and will not add extra chromium species.",
+      "right": "Sulfuric acid (H₂SO₄) supplies H⁺ ions, and its sulfate ions (SO₄²⁻) cannot be oxidised by Cr₂O₇²⁻ or interfere with the chromium half-cell.",
+      "wrong": {
+        "B": "Dichromate(VI) ions can oxidise chloride ions (Cl⁻) from HCl into chlorine gas, changing the half-cell reaction.",
+        "C": "Dichromate(VI) ions readily oxidise bromide ions (Br⁻) from HBr into bromine, interfering with the half-cell potential.",
+        "D": "H₂CrO₄ is chromic acid, which adds extra chromium(VI) species and alters the chromium concentration in the half-cell."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "B",
+      "idea": "Standard half-cells need equal molar concentrations (1.00 mol dm⁻³) of Cr₂O₇²⁻ and Cr³⁺ ions. One mole of Cr₂(SO₄)₃·18H₂O gives two moles of Cr³⁺ ions.",
+      "right": "Moles of K₂Cr₂O₇ (and Cr₂O₇²⁻) = 14.71 ÷ 294.2 = 0.0500 mol. For equal concentrations of Cr³⁺ and Cr₂O₇²⁻, we need 0.0500 mol of Cr³⁺. Since each Cr₂(SO₄)₃·18H₂O gives 2 Cr³⁺ ions, we need 0.0250 mol: 0.0250 × 716.3 = 17.91 g.",
+      "wrong": {
+        "A": "9.81 g uses 0.0250 mol, which is right, but multiplies by the anhydrous molar mass (392.3) instead of the molar mass of hydrated Cr₂(SO₄)₃·18H₂O (716.3).",
+        "C": "19.62 g makes two mistakes: it uses 0.0500 mol (doubling [Cr³⁺]) and multiplies by the anhydrous molar mass (392.3) instead of 716.3.",
+        "D": "35.82 g uses 0.0500 × 716.3, forgetting that each mole of Cr₂(SO₄)₃·18H₂O provides two moles of Cr³⁺ ions, which doubles [Cr³⁺]."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "A transition element is a d-block element that forms at least one stable ion with an incomplete d subshell.",
+      "right": "Copper is in the d-block and forms Cu²⁺ ions with a 3d⁹ configuration (an incomplete d subshell), so it is both a d-block element and a transition element.",
+      "wrong": {
+        "A": "Calcium is in Group 2 (the s-block), so it is neither a d-block element nor a transition element.",
+        "C": "Scandium is in the d-block, but it only forms Sc³⁺ ions with an empty 3d⁰ subshell, so it is not a transition element.",
+        "D": "Zinc is in the d-block, but it only forms Zn²⁺ ions with a full 3d¹⁰ subshell, so it is not a transition element."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Replacing six monodentate ligands with one hexadentate EDTA⁴⁻ ligand releases six separate molecules, making $\\Delta S_{\\text{system}}$ strongly positive.",
+      "right": "One EDTA⁴⁻ ion replaces two H₂O and four NH₃ ligands, turning 2 particles into 7 particles in solution. This large increase in disorder makes $\\Delta S_{\\text{system}}$ positive and drives the reaction forward.",
+      "wrong": {
+        "A": "All these copper(II) complexes are soluble in water; solubility does not drive this ligand exchange equilibrium.",
+        "B": "No precipitate forms here, and solubility does not explain why EDTA displaces water and ammonia ligands.",
+        "C": "A positive $\\Delta H$ works against feasibility; it is the large positive entropy change ($\\Delta S_{\\text{system}}$) that makes this exchange favourable."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "A substance that reacts as a base with acids and as an acid with alkalis is amphoteric.",
+      "right": "Zinc hydroxide reacts with acids to form [Zn(H₂O)₆]²⁺ and with alkalis to form [Zn(OH)₄]²⁻. Reacting with both acids and alkalis means it is amphoteric.",
+      "wrong": {
+        "A": "Being only acidic would mean reacting only with alkalis, whereas zinc hydroxide also reacts with acids.",
+        "B": "Being only basic would mean reacting only with acids, whereas zinc hydroxide also reacts with alkalis.",
+        "D": "It reacts with both acids and alkalis, which is the exact definition of amphoteric."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Copper(II) complexes with nitrogen-donor ligands (like amines or NH₃) are deep blue, while [CuCl₄]²⁻ is yellow.",
+      "right": "Replacing water ligands with butylamine gives a deep blue complex [Cu(C₄H₉NH₂)₄(H₂O)₂]²⁺. Replacing water with four Cl⁻ ions gives yellow [CuCl₄]²⁻.",
+      "wrong": {
+        "A": "[CuCl₄]²⁻ is yellow (only a mixture with blue [Cu(H₂O)₆]²⁺ looks green, whereas pure [CuCl₄]²⁻ is yellow).",
+        "C": "This swaps the two colours: the butylamine complex is blue (not yellow), and [CuCl₄]²⁻ is yellow (not blue).",
+        "D": "This gives the wrong colour for both ions: the butylamine complex is blue, and pure [CuCl₄]²⁻ is yellow rather than green."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Four-coordinate Pt(II) complexes are square planar, whereas most other four-coordinate d-block chloride complexes are tetrahedral.",
+      "right": "Pt(NH₃)₂Cl₂ has a square planar shape around Pt²⁺ with 90° bond angles. CrCl₄⁻ has four bulky Cl⁻ ligands repelling around Cr³⁺ in a tetrahedral shape (109.5°).",
+      "wrong": {
+        "A": "CrCl₄⁻ is tetrahedral due to repulsion between four Cl⁻ ligands, not square planar.",
+        "B": "Pt(NH₃)₂Cl₂ is square planar (a characteristic Pt(II) geometry), not tetrahedral.",
+        "C": "This swaps the two shapes: Pt(NH₃)₂Cl₂ is square planar and CrCl₄⁻ is tetrahedral."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Divide the moles of CO₂ and H₂O by the moles of hydrocarbon burned to find the number of C and H atoms per molecule.",
+      "right": "Moles of CO₂ = 66 ÷ 44 = 1.5 mol, so 1 mol of hydrocarbon gives 1.5 ÷ 0.25 = 6 mol CO₂ (6 C atoms). Moles of H₂O = 22.5 ÷ 18 = 1.25 mol, so 1 mol gives 5 mol H₂O (10 H atoms). C₆H₁₀ is cyclohexene.",
+      "wrong": {
+        "A": "Cyclohexane is C₆H₁₂, so 0.25 mol would produce 1.5 mol (27 g) of water instead of 22.5 g.",
+        "C": "Benzene is C₆H₆, so 0.25 mol would produce only 0.75 mol (13.5 g) of water instead of 22.5 g.",
+        "D": "Ethylbenzene is C₈H₁₀, so 0.25 mol would produce 2.0 mol (88 g) of CO₂ instead of 66 g."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "Grignard reagents react with CO₂ followed by acid to form carboxylic acids, with water to give alkanes, and with carbonyls to give alcohols.",
+      "right": "The nucleophilic R group of a Grignard reagent attacks CO₂ and, after adding dilute acid, forms a carboxylic acid (RCOOH) with one extra carbon.",
+      "wrong": {
+        "A": "Grignard reagents are hydrolysed by water to form alkanes (RH), not primary alcohols.",
+        "B": "Most aldehydes give secondary alcohols, but methanal (HCHO) gives a primary alcohol, so not all aldehydes give secondary alcohols.",
+        "C": "Ketones already have two carbon groups on C=O, so adding a Grignard reagent always gives a tertiary alcohol, never a secondary one."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Recrystallisation dissolves the solid in minimum hot solvent, filters hot to remove insoluble impurities, then cools so pure crystals form while soluble impurities stay dissolved.",
+      "right": "At high temperature, the desired solid dissolves while insoluble impurities remain solid, so filtering the hot solution removes all insoluble impurities before cooling.",
+      "wrong": {
+        "B": "Soluble impurities pass right through the hot filter paper dissolved in the solvent; they are separated later when the product crystallises on cooling.",
+        "C": "Both soluble and insoluble impurities can be removed by recrystallisation; soluble impurities stay dissolved in the cold solvent.",
+        "D": "Insoluble impurities do not prevent recrystallisation because they are filtered off while the solution is still hot."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Electrophilic attack on benzene disrupts its stable delocalised π system in the intermediate, creating a high activation energy (kinetic barrier).",
+      "right": "Forming the carbocation intermediate in benzene breaks the delocalised π ring, costing extra energy. This creates a high activation energy (kinetic barrier), so heat and a catalyst are needed.",
+      "wrong": {
+        "B": "Benzene's delocalised π electrons are negatively charged, so they attract electrophiles rather than repel them.",
+        "C": "Both benzene and ethene have endothermic enthalpies of formation, so that does not explain benzene's lower reactivity.",
+        "D": "A catalyst lowers activation energy (a kinetic effect); it cannot change whether a reaction is thermodynamically feasible."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Find moles of benzene, multiply by phenylamine's molar mass for theoretical yield, then multiply by both step yields.",
+      "right": "Moles of benzene = 3.90 ÷ 78 = 0.0500 mol. Theoretical 100% mass of phenylamine = 0.0500 × 93 = 4.65 g. Multiplying by both yields gives 4.65 × 0.70 × 0.60 = 1.95 g.",
+      "wrong": {
+        "B": "2.79 g multiplies 4.65 g only by Step 2's 60% yield (4.65 × 0.60 = 2.79 g), forgetting Step 1's 70% yield.",
+        "C": "3.26 g multiplies 4.65 g only by Step 1's 70% yield (4.65 × 0.70 = 3.26 g), forgetting Step 2's 60% yield.",
+        "D": "4.65 g is the 100% theoretical yield (0.0500 × 93), forgetting to apply the 70% and 60% step yields."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "B",
+      "idea": "Check every functional group in the skeletal structure: an amide needs a C=O bonded to nitrogen.",
+      "right": "Salbutamol has no C=O bond anywhere in its structure, so there is no amide group.",
+      "wrong": {
+        "A": "Salbutamol has two alcohol —OH groups: one on the —CH₂OH group attached to the ring and one on the —CH(OH)— carbon in the side chain.",
+        "C": "Salbutamol has a secondary amine —NH— group in the right-hand side chain attached to the tert-butyl group.",
+        "D": "Salbutamol has a phenol —OH group attached directly to the benzene ring at the bottom left."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "B",
+      "idea": "Count every carbon vertex, heteroatom and implied hydrogen in the skeletal formula, remembering that carbon forms 4 bonds.",
+      "right": "There are 13 carbons (6 ring + 1 CH₂OH + 2 side chain + 4 tert-butyl), 1 nitrogen and 3 oxygens. Adding 3 ring H, 3 CH₂OH H, 2 CH(OH) H, 2 CH₂ H, 1 phenol H, 1 NH and 9 tert-butyl H gives 21 hydrogens: C₁₃H₂₁NO₃.",
+      "wrong": {
+        "A": "C₁₃H₂₂NO₃ has one hydrogen too many (a neutral molecule with 1 nitrogen must have an odd number of hydrogens).",
+        "C": "C₁₃H₂₀NO₃ is one hydrogen short, such as missing the H on the —NH— group or on an —OH group.",
+        "D": "C₁₃H₁₉NO₃ is two hydrogens short, such as miscounting the hydrogens on the benzene ring or side-chain CH₂ groups."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Stronger bases produce more OH⁻ and higher pH. Alkyl groups push electrons onto nitrogen, while a benzene ring withdraws the lone pair.",
+      "right": "Phenylamine is the weakest base (lowest pH) because its nitrogen lone pair delocalises into the benzene ring. Butylamine is strongest (highest pH) because the alkyl group pushes electron density onto nitrogen. Increasing pH is phenylamine, ammonia, butylamine.",
+      "wrong": {
+        "B": "This places phenylamine last (highest pH), whereas delocalisation of its lone pair into the benzene ring makes it the weakest base (lowest pH).",
+        "C": "This puts the strongest base (butylamine) first and ammonia last, mixing up the basicity order.",
+        "D": "This puts ammonia before phenylamine, forgetting that phenylamine is a much weaker base than ammonia."
+      },
+      "checked": "machine"
+    }
+  }
+}

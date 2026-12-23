@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2021_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Parts per million (ppm) by mass = (mass of solute ÷ mass of solution) × 10⁶, using the same mass unit.",
+      "right": "10 mg = 0.010 g and 1 kg = 1000 g. ppm = (0.010 ÷ 1000) × 10⁶ = 10 ppm.",
+      "wrong": {
+        "A": "0.00001 is the mass ratio (0.010 g ÷ 1000 g) without multiplying by 10⁶.",
+        "B": "0.01 divides 10 mg by 1000 to convert to grams, treating 1 kg as 1 g. Keep both masses in the same unit.",
+        "D": "10 000 uses 10 g instead of 10 mg in 1 kg. Since 1 kg = 10⁶ mg, 10 mg in 1 kg is 10 ppm."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "Find the mass of sulfur in 3.2 kg of fuel, convert to moles using Ar(S) = 32.1, then multiply by 24 dm³ mol⁻¹.",
+      "right": "Mass of sulfur = 3.2 × 10 mg = 32 mg = 0.032 g. Each mol of S forms 1 mol of SO₂, so moles = 0.032 ÷ 32.1 ≈ 0.0010 mol. Volume = 0.0010 × 24 = 0.024 dm³.",
+      "wrong": {
+        "B": "0.77 dm³ multiplies 0.032 g directly by 24 without dividing by the molar mass of sulfur (32.1 g mol⁻¹).",
+        "C": "2.4 dm³ assumes 3.2 g of sulfur (0.10 mol) instead of 0.032 g. Remember 1 kg of fuel holds 10 mg, not 1 g.",
+        "D": "24 dm³ uses 32 g of sulfur instead of 32 mg (0.032 g), ignoring the milli- (10⁻³) prefix."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "The second ionisation energy removes one electron from each 1+ gaseous ion to form a 2+ gaseous ion.",
+      "right": "Starting from Cl⁺(g), removing one more electron gives Cl²⁺(g) + e⁻. Both species must be in the gas state.",
+      "wrong": {
+        "A": "This adds an electron to Cl⁻(g) to form Cl²⁻(g). Ionisation removes electrons rather than adding them.",
+        "B": "This adds two electrons to neutral Cl(g) to form Cl²⁻(g). Ionisation removes electrons to form positive ions.",
+        "C": "This removes one electron each from two separate Cl atoms (twice the first ionisation energy), not a second electron from Cl⁺."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "B",
+      "idea": "Inside a mass spectrometer, region R is the ionisation chamber, where fast electrons knock electrons off gaseous particles.",
+      "right": "In region R (next to the heated filament), fast-moving electrons collide with gaseous atoms or molecules and knock electrons off them to form positive ions.",
+      "wrong": {
+        "A": "Vaporisation happens before the sample enters region R. Region R ionises the gaseous sample.",
+        "C": "High-energy electrons knock electrons out of the sample particles to make positive ions, rather than adding electrons to make negative ions.",
+        "D": "Acceleration by an electric field takes place between the charged plates in region S, after the ions leave R."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "A",
+      "idea": "In the magnetic field (region T), heavier ions have more momentum and are deflected less, while higher-charge ions are deflected more.",
+      "right": "Ions with a greater mass (larger m/z ratio) are harder for the magnetic field to bend, so they undergo a smaller deflection.",
+      "wrong": {
+        "B": "Heavier ions have more inertia and bend less in the magnetic field, giving a smaller deflection, not a greater one.",
+        "C": "Ions with a greater positive charge experience a stronger magnetic force, so they have a greater deflection, not smaller.",
+        "D": "A magnetic field changes the direction of moving ions, not their speed. Ions are accelerated earlier in the electric field at S."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "B",
+      "idea": "Find moles of Na (and NaOH from the 1 : 1 ratio), then divide by the solution volume in dm³.",
+      "right": "Moles of Na = 0.23 ÷ 23.0 = 0.010 mol, which forms 0.010 mol NaOH. Volume = 350 ÷ 1000 = 0.350 dm³. Concentration = 0.010 ÷ 0.350 = 0.029 mol dm⁻³.",
+      "wrong": {
+        "A": "0.010 is the number of moles of NaOH formed, not its concentration. Divide 0.010 mol by 0.350 dm³.",
+        "C": "0.29 uses 0.10 mol instead of 0.010 mol (0.10 ÷ 0.350). Remember 0.23 ÷ 23.0 = 0.010, not 0.1.",
+        "D": "0.66 divides the mass of sodium (0.23 g) by 0.350 dm³, giving g dm⁻³ of sodium instead of mol dm⁻³ of NaOH."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "A",
+      "idea": "Use the 1 Na : ½ H₂ mole ratio to find moles of H₂, then multiply by 24 000 cm³ mol⁻¹.",
+      "right": "Moles of Na = 0.010 mol, so moles of H₂ = 0.010 ÷ 2 = 0.0050 mol. At r.t.p., 1 mol occupies 24 000 cm³, so volume = 0.0050 × 24 000 = 120 cm³.",
+      "wrong": {
+        "B": "240 cm³ uses a 1 : 1 ratio between Na and H₂ (0.010 × 24 000). The equation produces only ½ mol H₂ per mol Na.",
+        "C": "480 cm³ multiplies by 2 (0.020 × 24 000), using a 1 Na : 2 H₂ ratio instead of 1 : ½.",
+        "D": "2800 cm³ uses 0.23 g as the moles of Na (0.23 ÷ 2 × 24 000) without dividing by Ar(Na) = 23.0."
+      },
+      "checked": "machine"
+    },
+    "4(c)": {
+      "key": "A",
+      "idea": "In strong acid–alkali neutralisation, Na⁺ and SO₄²⁻ are spectator ions and cancel out, leaving H⁺ and OH⁻ forming water.",
+      "right": "Removing the aqueous spectator ions (Na⁺ and SO₄²⁻) from both sides leaves the net ionic equation: H⁺(aq) + OH⁻(aq) → H₂O(l).",
+      "wrong": {
+        "B": "This pairs the spectator ions (SO₄²⁻ and Na⁺) and leaves out the actual reaction forming water. Na₂SO₄ stays dissolved.",
+        "C": "Sulfuric acid is a strong acid that dissociates into H⁺(aq) and SO₄²⁻(aq) in water, and spectator ions are still left uncancelled.",
+        "D": "This is a full ionic equation where Na⁺(aq) and SO₄²⁻(aq) appear unchanged on both sides. Spectator ions must be cancelled."
+      },
+      "checked": "machine"
+    },
+    "4(d)": {
+      "key": "A",
+      "idea": "Atom economy = (molar mass of desired product ÷ total molar mass of all products) × 100.",
+      "right": "Mr of Mg(OH)₂ = 24.3 + 2(17.0) = 58.3. Mr of Na₂SO₄ = 46.0 + 32.1 + 64.0 = 142.1, giving a total product mass of 200.4. Atom economy = (58.3 ÷ 200.4) × 100 = 29.1%.",
+      "wrong": {
+        "B": "41.0% divides the mass of Mg(OH)₂ by the mass of Na₂SO₄ alone (58.3 ÷ 142.1 × 100), instead of the total mass of all products.",
+        "C": "48.4% divides the mass of Mg(OH)₂ by the mass of MgSO₄ alone (58.3 ÷ 120.4 × 100), forgetting 2NaOH in the reactants.",
+        "D": "50.0% uses the mole ratio (1 product out of 2 product moles = 50%), rather than comparing molar masses."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "For isoelectronic ions, more protons pull the shells closer so radius decreases. Going down a group adds extra shells, so radius increases.",
+      "right": "N³⁻ (7 protons), O²⁻ (8 protons) and F⁻ (9 protons) all have 10 electrons. As nuclear charge increases, the outer shell is pulled closer, so radius decreases: N³⁻ > O²⁻ > F⁻.",
+      "wrong": {
+        "A": "Al³⁺ (13 protons), Mg²⁺ (12) and Na⁺ (11) all have 10 electrons. Al³⁺ has the strongest pull and smallest radius, so the order is increasing, not decreasing.",
+        "B": "Li⁺, Na⁺ and K⁺ gain an extra electron shell at each step down Group 1, so radius increases down the series, not decreases.",
+        "D": "O²⁻, S²⁻ and Se²⁻ gain an extra electron shell at each step down Group 6, so radius increases down the series, not decreases."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Add the 3 lost electrons back to find the neutral atom's atomic number, then locate its block.",
+      "right": "M³⁺ has 18 electrons, so neutral atom M has 18 + 3 = 21 electrons (atomic number 21, scandium). Its configuration is [Ar] 3d¹ 4s², placing it in the d-block.",
+      "wrong": {
+        "A": "Adding 3 electrons gives 21 electrons (scandium), which is a d-block element, not a Group 1 or 2 element in the s-block.",
+        "B": "Elements in the p-block with 18-electron ions (like P³⁻, S²⁻, Cl⁻) gain electrons to form negative ions, not M³⁺. Aluminium forms Al³⁺ with 10 electrons.",
+        "D": "The f-block contains elements with atomic numbers 58 and higher, far more than 21 electrons."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "C",
+      "idea": "Sum the relative atomic masses of every atom in (NH₄)₂Fe(SO₄)₂·6H₂O, including the brackets and all six water molecules.",
+      "right": "Two NH₄⁺ = 2 × 18.0 = 36.0. One Fe = 55.8. Two SO₄²⁻ = 2 × 96.1 = 192.2. Six H₂O = 6 × 18.0 = 108.0. Total relative formula mass = 36.0 + 55.8 + 192.2 + 108.0 = 392.0.",
+      "wrong": {
+        "A": "277.9 ignores the brackets around NH₄⁺ and SO₄²⁻, counting only one NH₄⁺ (18.0) and one SO₄²⁻ (96.1) instead of two of each.",
+        "B": "284.0 leaves out the six water molecules of crystallisation (6 × 18.0 = 108.0): 392.0 − 108.0 = 284.0.",
+        "D": "447.8 doubles the iron atom (adding an extra 55.8): 392.0 + 55.8 = 447.8."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "D",
+      "idea": "Identify both the attraction between oppositely charged ions and the bonds inside polyatomic ions like NH₄⁺ and SO₄²⁻.",
+      "right": "Ionic bonds hold NH₄⁺ and SO₄²⁻ ions together. Within each NH₄⁺ and SO₄²⁻ ion, atoms share covalent bonds, and NH₄⁺ also contains a dative covalent bond from N to H⁺.",
+      "wrong": {
+        "A": "Ionic bonding holds the ions together, but the atoms inside NH₄⁺ and SO₄²⁻ are joined by covalent and dative covalent bonds.",
+        "B": "This misses the dative covalent bond in NH₄⁺, where nitrogen donates both electrons of its lone pair to an H⁺ ion.",
+        "C": "This misses the ordinary covalent bonds inside NH₄⁺ (three N—H bonds) and inside SO₄²⁻ (S—O and S=O bonds)."
+      },
+      "checked": "machine"
+    },
+    "7(c)": {
+      "key": "C",
+      "idea": "Count how many separate ions make up one formula unit (ignoring neutral water molecules), then multiply by 0.1 mol and Avogadro's constant.",
+      "right": "One formula unit splits into 5 ions: two NH₄⁺, one Fe²⁺ and two SO₄²⁻ (water is neutral). Moles of ions = 0.1 × 5 = 0.5 mol. Total ions = 0.5 × 6.02 × 10²³ = 3.01 × 10²³.",
+      "wrong": {
+        "A": "1.80 × 10²³ counts only 3 ions per formula unit (one NH₄⁺, one Fe²⁺, one SO₄²⁻), ignoring the brackets.",
+        "B": "2.41 × 10²³ counts only 4 ions per formula unit, missing the Fe²⁺ ion (counting only two NH₄⁺ and two SO₄²⁻).",
+        "D": "6.62 × 10²³ counts 11 particles per formula unit by wrongly adding the 6 neutral H₂O molecules to the 5 ions."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Melting temperature rises steeply across Period 2 from metallic bonding (Li, Be) to giant covalent lattices (B, C).",
+      "right": "Li (1+ ion) has weaker metallic bonding than Be (2+ ion, smaller radius). Boron and carbon (diamond/graphite) form giant covalent networks with very strong bonds, so Li < Be < B < C.",
+      "wrong": {
+        "A": "Halogen molecules get larger down Group 7, strengthening London forces. So melting temperature increases down the group: F₂ < Cl₂ < Br₂ < I₂, the reverse of A.",
+        "C": "Group 1 metal ions get larger down the group, weakening metallic bonding. Melting temperature decreases down Group 1: Rb < K < Na < Li, the reverse of C.",
+        "D": "Silicon is giant covalent and has the highest melting temperature in Period 3, much higher than simple molecular P₄, S₈ and Cl₂."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "S and F have different electronegativities, making each bond polar. Check the 3D symmetry of SF₆ to see if dipoles cancel.",
+      "right": "Fluorine is much more electronegative than sulfur, so each S—F bond is polar. However, SF₆ is octahedral and completely symmetrical, so all six bond dipoles cancel out and the molecule is non-polar.",
+      "wrong": {
+        "A": "Each S—F bond is polar, but SF₆ has six identical bonds arranged symmetrically in an octahedron, so their dipoles cancel out.",
+        "C": "This swaps the two properties: the S—F bond is polar (fluorine is much more electronegative than sulfur), and the symmetrical SF₆ molecule is non-polar.",
+        "D": "While the whole SF₆ molecule is non-polar due to symmetry, each individual S—F bond is polar because F attracts electrons more strongly than S."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "Initiation breaks the Cl—Cl bond homolytically using UV light. Show each of the two bonding electrons moving to a different Cl atom with half-arrows.",
+      "right": "In homolytic fission, one electron from the shared pair goes to each chlorine atom to form two Cl• radicals. This movement of a single electron is drawn with two half-headed (fishhook) arrows from the bond to each Cl.",
+      "wrong": {
+        "A": "One full-headed arrow shows both bonding electrons moving to one chlorine atom, which is heterolytic fission forming Cl⁺ and Cl⁻ ions.",
+        "C": "Full-headed arrows mean a pair of electrons moving, not a single electron. Homolytic fission uses half-headed arrows.",
+        "D": "The half-arrows point inward from the atoms towards the bond, showing bond formation rather than bond breaking."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "D",
+      "idea": "A termination step joins two free radicals into a molecule. Only radicals present in the mixture can combine, and H• radicals never form.",
+      "right": "Propagation forms HCl alongside CH₃• or Cl• (never H• radicals). Without H• radicals in the mixture, HCl cannot be made by joining two radicals in termination.",
+      "wrong": {
+        "A": "Two methyl radicals (CH₃• + CH₃•) can combine in a termination step to form ethane (C₂H₆).",
+        "B": "A methyl radical and a chlorine radical (CH₃• + Cl•) can combine in termination to form chloromethane (CH₃Cl).",
+        "C": "With excess chlorine, further substitution produces •CH₂Cl radicals, which can combine with Cl• in termination to form dichloromethane (CH₂Cl₂)."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "A",
+      "idea": "Put Cl on C2 of but-2-ene. In the E isomer, the higher-priority groups on each C=C carbon (Cl vs CH₃ on C2, and CH₃ vs H on C3) sit on opposite sides.",
+      "right": "On C2, Cl (atomic number 17) has higher priority than CH₃ (C, 6) and points up. On C3, CH₃ (C, 6) has higher priority than the hidden H (1) and points down. Opposite sides mean E-2-chlorobut-2-ene.",
+      "wrong": {
+        "B": "Here the Cl is attached to C1 (at the end of the chain), with both chain ends on the same side of the C=C bond. That is Z-1-chlorobut-2-ene.",
+        "C": "Here Cl points down on C2 and CH₃ points down on C3, putting both higher-priority groups on the same side. That is Z-2-chlorobut-2-ene.",
+        "D": "Here the Cl is on C1 at the end of the chain, with the chain going across the double bond. That is E-1-chlorobut-2-ene."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "D",
+      "idea": "Every single bond is 1 σ bond, and the C=C double bond contains 1 σ bond plus 1 π bond. Count all bonds, including hidden C—H bonds.",
+      "right": "Z-2-chlorobut-2-ene (CH₃CH=C(Cl)CH₃) has 7 C—H single bonds, 2 C—C single bonds, 1 C—Cl single bond, and 1 C=C double bond (1 σ + 1 π). Total σ bonds = 7 + 2 + 1 + 1 = 11.",
+      "wrong": {
+        "A": "3 only counts the three carbon–carbon bonds in the main 4-carbon chain, missing the C—Cl bond and all 7 C—H bonds.",
+        "B": "4 counts only the four non-hydrogen bonds drawn in the skeletal formula (C—C, C=C, C—C, C—Cl), forgetting the 7 hidden C—H bonds.",
+        "C": "10 misses one σ bond—for instance, forgetting the σ bond inside the C=C double bond or one C—C single bond."
+      },
+      "checked": "machine"
+    }
+  }
+}

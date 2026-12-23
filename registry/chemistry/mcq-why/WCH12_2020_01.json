@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2020_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Standard enthalpy change of formation forms 1 mol of a compound from its elements in their standard states under standard conditions.",
+      "right": "Hydrogen is a gas, H₂(g), and iodine is a solid, I₂(s), at 298 K and 100 kPa. To form 1 mol of HI(g), the equation is ½H₂(g) + ½I₂(s) → HI(g).",
+      "wrong": {
+        "A": "H(g) and I(g) are free gaseous atoms, not the elements in their standard molecular states (H₂(g) and I₂(s)).",
+        "B": "This forms 2 mol of HI(g) instead of 1 mol. Enthalpy of formation is always defined per mole of compound formed.",
+        "C": "Iodine is written as a gas, I₂(g), instead of a solid, I₂(s), which is its standard state at 298 K."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Heat released depends on moles of water formed (from the limiting reactant), while ΔT = Q ÷ (mc) divides that heat by the total solution volume.",
+      "right": "Moles of HCl halve (0.050 mol instead of 0.100 mol), so HCl is limiting and heat released Q halves. Total volume changes from 100 cm³ to 75 cm³ (¾ as much). So ΔT = 13.0 × (½ ÷ ¾) = 8.7 °C.",
+      "wrong": {
+        "A": "This multiplies by ¾ instead of dividing by ¾: 13.0 × ½ × ¾ = 4.9 °C. A smaller total volume heats up more, not less.",
+        "B": "6.5 °C is just half of 13.0 °C, which forgets that the total solution volume also dropped from 100 cm³ to 75 cm³.",
+        "D": "13.0 °C assumes the same ΔT because concentrations did not change. Reducing the acid volume halves the heat released while total volume only drops by a quarter."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "ΔH = (sum of bonds broken) − (sum of bonds formed). Count all bonds in the balanced equation, including 6 N–H bonds in 2NH₃.",
+      "right": "Bonds broken = 945 + 3(436) = 2253 kJ mol⁻¹. Bonds formed = 6 × E(N–H). So −92 = 2253 − 6 E(N–H), giving 6 E(N–H) = 2253 + 92 = 2345, and E(N–H) = 2345 ÷ 6 = 391 kJ mol⁻¹.",
+      "wrong": {
+        "A": "This only uses 1 mol of H₂ instead of 3 mol: (945 + 436 + 92) ÷ 6 = 246. Always multiply bond energies by the equation coefficients.",
+        "B": "This subtracts 92 instead of adding it: (2253 − 92) ÷ 6 = 360. Rearranging ΔH = broken − formed gives formed = broken − ΔH = 2253 − (−92).",
+        "C": "376 comes from ignoring ΔrH altogether: 2253 ÷ 6 = 376. Include ΔrH = −92 kJ mol⁻¹ in the energy balance."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Find the limiting reactant from the 2 : 5 equation ratio, then use the mole ratio to find moles of CO₂ formed.",
+      "right": "3.0 mol of C₂H₃Cl needs 3.0 × (5 ÷ 2) = 7.5 mol of O₂. Since 10.0 mol O₂ is present, O₂ is in excess and C₂H₃Cl is limiting. Ratio 2 C₂H₃Cl : 4 CO₂ is 1 : 2, so 3.0 × 2 = 6.0 mol CO₂ forms.",
+      "wrong": {
+        "A": "This uses a 1 : 1 ratio between C₂H₃Cl and CO₂ instead of 2 : 4 (1 : 2). Each C₂H₃Cl molecule has 2 carbon atoms, giving 2 CO₂.",
+        "B": "4.0 is just the coefficient of CO₂ in the balanced equation, without scaling for 3.0 mol of C₂H₃Cl.",
+        "D": "This treats 10.0 mol O₂ as limiting: 10.0 × (4 ÷ 5) = 8.0 mol CO₂. Check both reactants first: 10.0 mol O₂ would need 4.0 mol C₂H₃Cl, so O₂ is in excess."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Boiling temperature rises with stronger intermolecular forces: more —OH groups give more hydrogen bonding, and unbranched or larger molecules have stronger London forces.",
+      "right": "All three compounds are C₆H₁₄ isomers with London forces only. Straight-chain hexane has the largest surface contact, singly branched 2-methylpentane is next, and doubly branched 2,2-dimethylbutane has the least, so boiling temperature decreases across the list.",
+      "wrong": {
+        "A": "This lists butane > pentane > hexane, which is increasing boiling temperature. Longer carbon chains have more electrons and stronger London forces, so hexane boils highest.",
+        "C": "Moving left to right adds more —OH groups (1, then 2, then 3), increasing hydrogen bonding and raising the boiling temperature instead of lowering it.",
+        "D": "Going from CH₃Cl to CH₃Br to CH₃I increases the number of electrons and strengthens London forces, so boiling temperature increases rather than decreases."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "B",
+      "idea": "Reduction is a drop in oxidation number (gaining electrons); a reducing agent loses electrons and causes another species to be reduced.",
+      "right": "Chlorine drops from 0 in Cl₂ to −1 in Cl⁻ (it gains electrons and is reduced), while I⁻ rises from −1 to 0 (it loses electrons and is oxidised). Giving electrons to Cl₂ means iodide ions reduce chlorine.",
+      "wrong": {
+        "A": "Iodide ions lose electrons and get oxidised themselves; a species that loses electrons is a reducing agent, so it reduces chlorine rather than oxidising it.",
+        "C": "Chlorine gains electrons from iodide ions, which oxidises iodide ions from −1 to 0. So chlorine is the oxidising agent, not a reducing agent.",
+        "D": "Chlorine's oxidation number changes from 0 in Cl₂ to −1 in Cl⁻, so chlorine is definitely reduced."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "A",
+      "idea": "Non-polar iodine dissolves much better in non-polar cyclohexane (forming a purple solution), and cyclohexane floats on water because its density is less than 1.0 g cm⁻³.",
+      "right": "Cyclohexane has a density of 0.79 g cm⁻³, which is less than water (1.0 g cm⁻³), so cyclohexane forms the upper layer. Iodine dissolves readily in cyclohexane to give a purple upper layer.",
+      "wrong": {
+        "B": "Iodine in cyclohexane is purple, but cyclohexane is less dense than water (0.79 < 1.0 g cm⁻³), so it floats as the upper layer, not the lower layer.",
+        "C": "Iodine looks brown in water, not in cyclohexane. Because cyclohexane is non-polar, iodine molecules dissolve in it to form a purple upper layer.",
+        "D": "Iodine is much more soluble in non-polar cyclohexane than in water, so it moves into the upper cyclohexane layer and turns it purple, leaving the lower aqueous layer pale."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Down Group 2, atoms have more electron shells and more shielding, so outer electrons are held more weakly.",
+      "right": "Going from Ca to Ba adds electron shells, increasing atomic radius and shielding. Even though nuclear charge increases, the outer electron is further from the nucleus and easier to remove, so first ionisation energy decreases.",
+      "wrong": {
+        "A": "Going down Group 2 adds extra filled electron shells, so the M²⁺ ionic radius increases from Ca²⁺ to Ba²⁺, not decreases.",
+        "C": "Larger Group 2 cations have lower charge density and attract delocalised electrons more weakly, so metallic bonding weakens and melting temperature generally decreases down the group.",
+        "D": "Because the two outer electrons are easier to remove down the group, Group 2 metals react faster and more vigorously with water from Ca to Ba."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Down Group 2, larger cations have lower charge density and polarise anions less; sulfate solubility decreases while hydroxide solubility and thermal stability increase.",
+      "right": "As M²⁺ ions get larger from Mg²⁺ to Ba²⁺, their charge density falls. They polarise and distort the nitrate ion's electron cloud less, so more heat is needed to break the N–O bonds and thermal stability increases.",
+      "wrong": {
+        "A": "Group 2 sulfate solubility decreases down the group: MgSO₄ is soluble, whereas BaSO₄ is insoluble.",
+        "B": "Group 2 hydroxide solubility increases down the group: Mg(OH)₂ is sparingly soluble, while Ba(OH)₂ is much more soluble.",
+        "D": "Like nitrates, Group 2 carbonates become more thermally stable down the group because larger M²⁺ ions polarise the carbonate ion less."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Balance oxidation number changes in disproportionation (I₂ → I⁻ is −1 per I; I₂ → IO₃⁻ is +5 per I), then balance O and H atoms.",
+      "right": "Forming 1 IO₃⁻ increases iodine's oxidation number by +5 (0 to +5), which balances 5 I⁻ ions dropping by −1 each (0 to −1). That gives 6 I atoms total (3 I₂), 6 NaOH to match 5 NaI + 1 NaIO₃, and 3 H₂O to balance the 6 H and 6 O atoms: 6, 3, 5, 1, 3.",
+      "wrong": {
+        "A": "Left side has 2 O atoms (in 2 NaOH) while the right side has 4 O atoms (3 in NaIO₃ + 1 in H₂O). It also fails to balance the +5 and −1 oxidation number changes.",
+        "B": "Left side has 4 O atoms (in 4 NaOH) while the right side has 5 O atoms (3 in NaIO₃ + 2 in H₂O). Five I⁻ ions are needed per IO₃⁻, not three.",
+        "C": "Iodine atoms do not balance: 1 I₂ gives 2 I atoms on the left against 4 on the right (3 NaI + 1 NaIO₃). Also, 4 NaOH gives 4 H atoms against only 2 H in 1 H₂O."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "A",
+      "idea": "Silver halides darken in colour and become less soluble in ammonia down the group: AgCl (white, soluble in dilute NH₃), AgBr (cream, soluble in conc. NH₃), AgI (yellow, insoluble).",
+      "right": "Silver iodide, AgI, forms a yellow precipitate that does not dissolve even in concentrated aqueous ammonia.",
+      "wrong": {
+        "B": "AgI is yellow, but it is insoluble in concentrated aqueous ammonia. Only AgCl (in dilute or concentrated) and AgBr (in concentrated) dissolve in ammonia.",
+        "C": "Cream is the colour of silver bromide (AgBr), not silver iodide. AgI is a brighter yellow precipitate.",
+        "D": "Cream and soluble in concentrated ammonia describes silver bromide (AgBr), not silver iodide (AgI), which is yellow and insoluble."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "D",
+      "idea": "Percentage atom economy = (molar mass of desired product ÷ sum of molar masses of all products) × 100%.",
+      "right": "Sum of product molar masses = 85.0 + 234.8 = 319.8 (matching reactants 149.9 + 169.9 = 319.8). Atom economy = (234.8 ÷ 319.8) × 100% = 73.4% ≈ 73%.",
+      "wrong": {
+        "A": "29% comes from dividing the number of atoms in AgI (2) by the total atoms in the products (5 in NaNO₃ + 2 in AgI = 7): 2 ÷ 7 = 29%. Atom economy uses molar masses, not atom counts.",
+        "B": "37% comes from dividing by the sum of both reactants and products (234.8 ÷ 639.6 = 37%). Divide by the total mass of products only (or reactants only), not both together.",
+        "C": "50% comes from counting formula units (1 desired product out of 2 products = 50%), ignoring their molar masses."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "D",
+      "idea": "In nucleophilic substitution, an OH⁻ ion replaces the halogen atom (—Cl) on the carbon chain.",
+      "right": "Aqueous hydroxide ions (OH⁻) replace the chlorine atom in chloroethane to form ethanol and chloride ions, which is nucleophilic substitution.",
+      "wrong": {
+        "A": "Addition adds two groups across a double or triple bond without removing any atom. Chloroethane is saturated, and Cl⁻ leaves.",
+        "B": "Elimination removes HCl to form ethene (which happens with hot ethanolic KOH), whereas aqueous KOH replaces —Cl with —OH to make ethanol.",
+        "C": "Reduction involves gaining hydrogen or electrons. Replacing —Cl with —OH is not a redox reaction."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "A",
+      "idea": "Strong hydrogen bonds between —OH groups require much more energy to break than the weaker dipole–dipole and London forces in chloroethane.",
+      "right": "Ethanol has an —OH group, so its molecules form strong intermolecular hydrogen bonds. Chloroethane only has permanent dipole–dipole and London forces, so ethanol has the higher boiling temperature.",
+      "wrong": {
+        "B": "Ethanol does have 9 atoms compared with 8 in chloroethane, but atom count does not explain the big jump in boiling point—hydrogen bonding between —OH groups does.",
+        "C": "Ethanol has fewer electrons (26) than chloroethane (34), giving weaker London forces, yet strong hydrogen bonding still makes ethanol boil much higher (78 °C vs 12 °C).",
+        "D": "Ethanol's molar mass (46 g mol⁻¹) is lower than chloroethane's (64.5 g mol⁻¹), so London forces are weaker, but strong hydrogen bonding makes ethanol's boiling temperature higher overall."
+      },
+      "checked": "machine"
+    },
+    "11(c)": {
+      "key": "B",
+      "idea": "Hydrolysis rate of halogenoalkanes depends on carbon–halogen bond strength (bond enthalpy), not bond polarity. Weaker bonds break faster.",
+      "right": "Although C–Cl is more polar than C–Br, the C–Br bond has a lower bond enthalpy (it is weaker) because bromine is larger. Less energy is needed to break C–Br, so bromoethane reacts faster.",
+      "wrong": {
+        "A": "Bromoethane is indeed faster, but lower bond polarity would slow a reaction down if polarity controlled rate. It reacts faster because the C–Br bond is weaker.",
+        "C": "This assumes bond polarity controls the rate. Even though C–Br is less polar than C–Cl, bond enthalpy dominates, making bromoethane faster, not slower.",
+        "D": "Going down Group 7, halogen atoms get larger and overlap less well with carbon, so the C–Br bond is weaker than C–Cl, not stronger, making bromoethane faster."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "B",
+      "idea": "At r.t.p., water is a liquid (zero gas volume). Add the volume of CO₂ formed to any leftover unreacted O₂.",
+      "right": "Moles of butanol = 7.40 ÷ 74.0 = 0.100 mol. It uses 0.600 mol O₂ (14.4 dm³), leaving 16.0 − 14.4 = 1.6 dm³ of excess O₂. It forms 0.400 mol CO₂ (0.400 × 24.0 = 9.60 dm³). Water is liquid at r.t.p., so total gas = 9.60 + 1.6 = 11.2 dm³.",
+      "wrong": {
+        "A": "9.60 dm³ is only the volume of CO₂ produced. Because 16.0 dm³ of O₂ was supplied and only 14.4 dm³ reacted, 1.6 dm³ of unreacted O₂ remains in the gas mixture.",
+        "C": "This misses the 1.6 dm³ of leftover O₂ and mistakenly treats the 0.500 mol of H₂O as a gas (9.60 + 12.0 = 21.6 dm³). At r.t.p., H₂O is a liquid.",
+        "D": "23.2 dm³ includes 12.0 dm³ for the 0.500 mol of H₂O (9.60 + 1.6 + 12.0 = 23.2). After cooling to r.t.p., water condenses to a liquid and adds no gas volume."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "B",
+      "idea": "Sodium hydroxide is an alkali that absorbs acidic CO₂ gas, leaving only the unreacted oxygen gas. Convert dm³ to cm³ (× 1000).",
+      "right": "Acidic CO₂ reacts with NaOH and is completely removed from the mixture. Only the 1.6 dm³ of unreacted O₂ passes through, which equals 1.6 × 1000 = 1600 cm³.",
+      "wrong": {
+        "A": "0.0 assumes all the gas is CO₂ and gets absorbed, forgetting the 1.6 dm³ of excess O₂ that does not react with NaOH.",
+        "C": "9600 cm³ is the volume of CO₂ alone, which is the gas that NaOH absorbs instead of the gas left over, and it also ignores the 1.6 dm³ of excess O₂.",
+        "D": "12 000 cm³ is the volume of 0.500 mol H₂O if it were steam, forgetting both that H₂O is liquid at r.t.p. and that 1600 cm³ of excess O₂ remains."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "Tertiary halogenoalkanes hydrolyse fastest (via a stable tertiary carbocation), giving an immediate AgCl precipitate with AgNO₃.",
+      "right": "A white precipitate shows chloride ions (AgCl). Forming immediately means it is a tertiary chloroalkane, and 2-chloro-2-methylpropane has the Cl atom on a carbon bonded to three other carbons.",
+      "wrong": {
+        "A": "1-chlorobutane is a primary halogenoalkane, which hydrolyses very slowly with aqueous silver nitrate rather than forming a precipitate immediately.",
+        "B": "2-chlorobutane is a secondary halogenoalkane; it hydrolyses faster than a primary one, but still much more slowly than a tertiary halogenoalkane.",
+        "C": "1-chloro-2-methylpropane has the chlorine on C1 (bonded to only one other carbon), so it is still a primary halogenoalkane and reacts slowly."
+      },
+      "checked": "machine"
+    },
+    "14(a)": {
+      "key": "B",
+      "idea": "Fragmentation of propanone (CH₃COCH₃, Mr = 58) breaks C–C bonds to give CH₃⁺ (15) and CH₃CO⁺ (43), but not C₂H₅⁺ or CHO⁺ (29).",
+      "right": "Propanone (CH₃COCH₃) gives the molecular ion at m/z 58 and splits at a C–C bond to form CH₃⁺ (m/z 15) and CH₃CO⁺ (m/z 43). It has no ethyl (C₂H₅⁺) or aldehyde (CHO⁺) group to give m/z 29.",
+      "wrong": {
+        "A": "Breaking either C–C bond in CH₃COCH₃ forms a CH₃⁺ fragment ion, which gives a strong peak at m/z 15.",
+        "C": "Losing one CH₃ group from CH₃COCH₃ leaves the CH₃CO⁺ ion (15 + 12 + 16 = 43), so m/z 43 is expected.",
+        "D": "The molecular ion [CH₃COCH₃]⁺• has a total mass of 3(12) + 6(1) + 16 = 58, so m/z 58 is expected."
+      },
+      "checked": "machine"
+    },
+    "14(b)": {
+      "key": "C",
+      "idea": "Aldehydes (propanal) are easily oxidised by acidified dichromate(VI) (orange to green) or Fehling's solution, whereas ketones (propanone) resist oxidation.",
+      "right": "Warm acidified potassium dichromate(VI) oxidises the aldehyde propanal to propanoic acid, reducing orange Cr₂O₇²⁻ to green Cr³⁺. Ketones like propanone cannot be oxidised, so there is no change.",
+      "wrong": {
+        "A": "This swaps the results: propanal (an aldehyde) reduces Fehling's solution to a brick-red precipitate, while propanone (a ketone) gives no change.",
+        "B": "Solid PCl₅ gives misty HCl fumes with —OH groups (alcohols or carboxylic acids). Neither propanal nor propanone has an —OH group, so neither gives misty fumes.",
+        "D": "Sodium hydrogencarbonate fizzes (releasing CO₂) only with acids such as carboxylic acids. Neither propanal nor propanone is acidic enough to react."
+      },
+      "checked": "machine"
+    }
+  }
+}

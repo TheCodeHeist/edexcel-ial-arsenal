@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2020_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "A",
+      "idea": "Acyl chlorides hydrolyse rapidly in water to form a carboxylic acid and hydrochloric acid ($\\ce{HCl}$), producing a strongly acidic solution.",
+      "right": "Compound 1 is an acyl chloride (pentanoyl chloride). It reacts with water to make pentanoic acid and hydrochloric acid ($\\ce{HCl}$), a strong acid that gives the lowest pH.",
+      "wrong": {
+        "B": "Compound 2 is an aldehyde (pentanal). Aldehydes do not react with water to release $\\ce{H+}$ ions, so the pH stays near 7.",
+        "C": "Compound 3 is a ketone (pentan-2-one). Ketones do not react with water to produce $\\ce{H+}$ ions, so the pH stays neutral.",
+        "D": "Compound 4 is a neutral amide (pentanamide). It does not hydrolyse in cold water to release acid, so it does not lower the pH."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "Acyl chlorides react readily with primary amines ($\\ce{RNH2}$) by nucleophilic addition–elimination to form an N-substituted amide.",
+      "right": "Compound 1 is an acyl chloride (pentanoyl chloride). Ethylamine attacks its carbonyl carbon and displaces $\\ce{Cl-}$, forming N-ethylpentanamide (and $\\ce{HCl}$).",
+      "wrong": {
+        "B": "Compound 2 is an aldehyde (pentanal). Aldehydes do not react with ethylamine to form an amide.",
+        "C": "Compound 3 is a ketone (pentan-2-one). Ketones do not react with amines to form an amide.",
+        "D": "Compound 4 is already an amide (pentanamide). Amides are unreactive toward ethylamine and do not form an N-substituted amide."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "C",
+      "idea": "The iodoform test ($\\ce{I2}$ + $\\ce{NaOH}$) produces a pale yellow precipitate of $\\ce{CHI3}$ only with compounds containing a $\\ce{CH3CO-}$ or $\\ce{CH3CH(OH)-}$ group.",
+      "right": "Compound 3 is pentan-2-one ($\\ce{CH3CH2CH2COCH3}$), which has a $\\ce{CH3CO-}$ group. Warmed with iodine and $\\ce{NaOH}$, it forms a pale yellow precipitate of triiodomethane ($\\ce{CHI3}$).",
+      "wrong": {
+        "A": "Compound 1 is an acyl chloride ($\\ce{RCOCl}$). It has no $\\ce{CH3CO-}$ group and hydrolyses in $\\ce{NaOH}$ without forming $\\ce{CHI3}$.",
+        "B": "Compound 2 is pentanal ($\\ce{CH3CH2CH2CH2CHO}$). Ethanal is the only aldehyde with a $\\ce{CH3CO-}$ group, so pentanal does not form $\\ce{CHI3}$.",
+        "D": "Compound 4 is pentanamide ($\\ce{RCONH2}$). It has no $\\ce{CH3CO-}$ group, so it does not form $\\ce{CHI3}$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "A molecule is optically active if it contains a chiral carbon atom bonded to four different groups.",
+      "right": "In $\\ce{ClCH2C(CH3)(Cl)COOH}$, the central carbon is bonded to four different groups: $\\ce{-CH2Cl}$, $\\ce{-CH3}$, $\\ce{-Cl}$, and $\\ce{-COOH}$. This chiral centre rotates plane-polarised light.",
+      "wrong": {
+        "A": "In $\\ce{H2NCH2COOH}$ (glycine), the $\\ce{-CH2-}$ carbon has two identical $\\ce{-H}$ atoms, so there is no chiral centre.",
+        "B": "In $\\ce{HOCH2CH2COOH}$, both $\\ce{-CH2-}$ carbons carry two identical $\\ce{-H}$ atoms, so there is no chiral centre.",
+        "D": "In $\\ce{H2NC(CH3)2COOH}$, the central carbon is attached to two identical $\\ce{-CH3}$ groups, so it is not chiral."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Condensation polymerisation joins monomers together while eliminating a small molecule such as $\\ce{H2O}$ or $\\ce{HCl}$.",
+      "right": "Hexanedioyl dichloride ($\\ce{-COCl}$) reacts with the diamine ($\\ce{-NH2}$) to form amide links while eliminating small $\\ce{HCl}$ molecules. Eliminating a small molecule defines condensation polymerisation.",
+      "wrong": {
+        "A": "Addition polymerisation requires $\\ce{C=C}$ double bonds and forms no small by-product. Neither monomer has a $\\ce{C=C}$ bond, and $\\ce{HCl}$ is eliminated.",
+        "C": "Hydrolysis means breaking bonds with water, not joining monomers into a polymer chain.",
+        "D": "Substitution swaps one group in a molecule; joining bifunctional monomers into a polymer chain while losing $\\ce{HCl}$ is condensation polymerisation."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Carboxylic acids are neutralised by aqueous $\\ce{NaOH}$ to form carboxylate salts ($\\ce{-COONa}$). Aqueous $\\ce{NaOH}$ does not react with $\\ce{C=C}$ double bonds.",
+      "right": "$\\ce{HOOCCH=CHCOOH}$ has two $\\ce{-COOH}$ groups. With excess $\\ce{NaOH(aq)}$, both acid groups are neutralised to $\\ce{-COONa}$ while the $\\ce{C=C}$ bond stays intact, giving $\\ce{NaOOCCH=CHCOONa}$.",
+      "wrong": {
+        "B": "$\\ce{HOOCCH=CHCOONa}$ only neutralises one $\\ce{-COOH}$ group. Because $\\ce{NaOH}$ is in excess, both acid groups react.",
+        "C": "This adds $\\ce{-OH}$ groups across the $\\ce{C=C}$ double bond. Aqueous $\\ce{NaOH}$ does not add across an alkene double bond.",
+        "D": "This only neutralises one $\\ce{-COOH}$ group and reduces the other to an aldehyde ($\\ce{-CHO}$). $\\ce{NaOH}$ is a base, not a reducing agent."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "A second-order nucleophilic substitution ($\\mathrm{S_N2}$) happens in one concerted step via a 5-coordinate transition state, with arrows flowing from electron-rich to electron-poor.",
+      "right": "1-bromoethane is a primary bromoalkane and reacts by $\\mathrm{S_N2}$. In Diagram 3, one arrow goes from the lone pair on $\\ce{:OH-}$ to the $\\delta+$ carbon and one goes from the C—Br bond onto Br, passing through the negatively charged transition state.",
+      "wrong": {
+        "A": "Diagram 1 shows a two-step $\\mathrm{S_N1}$ mechanism via a primary carbocation. That would be first order, not second order.",
+        "B": "Diagram 2 also shows a first-order $\\mathrm{S_N1}$ carbocation intermediate, and the second arrow points backwards from $\\ce{C+}$ into the lone pair on $\\ce{OH-}$.",
+        "D": "Diagram 4 shows the right transition state, but the first arrow is backwards: it points from the $\\delta+$ carbon to the lone pair on $\\ce{OH-}$ instead of from $\\ce{OH-}$ to carbon."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Carboxylic acids react with phosphorus(V) chloride ($\\ce{PCl5}$) to replace the $\\ce{-OH}$ group with $\\ce{-Cl}$, forming an acyl chloride.",
+      "right": "Phosphorus(V) chloride ($\\ce{PCl5}$) reacts directly with ethanoic acid at room temperature to form ethanoyl chloride, $\\ce{POCl3}$, and steamy $\\ce{HCl}$ fumes.",
+      "wrong": {
+        "A": "Chlorine does not replace the $\\ce{-OH}$ group of a carboxylic acid to make an acyl chloride.",
+        "B": "Chloroethane is a halogenoalkane and does not react with ethanoic acid to form ethanoyl chloride.",
+        "C": "Hydrogen chloride cannot convert a carboxylic acid into an acyl chloride."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Gases have much greater disorder than liquids or solids, so turning a liquid or solid into a gas gives the largest increase in system entropy.",
+      "right": "Boiling liquid mercury ($\\ce{Hg(l) -> Hg(g)}$) turns a condensed liquid into freely moving gas atoms, producing by far the largest increase in disorder.",
+      "wrong": {
+        "A": "Melting ice ($\\text{s} \\rightarrow \\text{l}$) increases entropy, but the disorder jump from solid to liquid is much smaller than from liquid to gas.",
+        "C": "Dissolving $\\ce{HCl}$ gas removes gas molecules into aqueous solution, which decreases system entropy rather than increasing it.",
+        "D": "Both graphite and diamond are solids, and diamond has a rigid 3D lattice, so there is no large increase in disorder."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "$K_c = \\frac{[\\text{products}]}{[\\text{reactants}]}$. When $K_c$ is moderately above 1, both reactants and products are present at equilibrium, with more products than reactants.",
+      "right": "With $K_c = 4.85 > 1$, $\\frac{[\\text{Y}][\\text{Z}]}{[\\text{W}][\\text{X}]} = 4.85$, so there are more products (Y and Z) than reactants (W and X). Because $K_c$ is not huge, significant W and X still remain.",
+      "wrong": {
+        "A": "Almost complete conversion to Y and Z only occurs when $K_c$ is very large (such as $> 10^4$), not $4.85$.",
+        "B": "Having almost all W and X would mean $K_c$ is very small ($K_c \\ll 1$), not $4.85$.",
+        "C": "Having less Y and Z than W and X would make $\\frac{[\\text{Y}][\\text{Z}]}{[\\text{W}][\\text{X}]} < 1$, whereas here $K_c = 4.85 > 1$."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Enthalpy of hydration is the enthalpy change when 1 mol of gaseous ions dissolves in water to form infinitely dilute aqueous ions.",
+      "right": "Arrow X goes from gaseous ions $\\ce{Li+(g) + Cl-(g)}$ directly down to aqueous ions $\\ce{Li+(aq) + Cl-(aq)}$. That equals the sum of the enthalpy changes of hydration of the gaseous $\\ce{Li+}$ and $\\ce{Cl-}$ ions.",
+      "wrong": {
+        "B": "Enthalpy change of formation of LiCl would start from the elements in their standard states, $\\ce{Li(s) + 1/2Cl2(g)}$, which are not shown here.",
+        "C": "Enthalpy change of solution of LiCl is the shorter arrow from $\\ce{LiCl(s)}$ down to $\\ce{Li+(aq) + Cl-(aq)}$.",
+        "D": "Lattice energy of LiCl is the upper arrow from $\\ce{Li+(g) + Cl-(g)}$ down to $\\ce{LiCl(s)}$."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Both strong and weak acids react completely with a strong alkali in the mole ratio of their ionisable $\\ce{H+}$ atoms, regardless of acid strength.",
+      "right": "$20\\text{ cm}^3$ of $0.05\\text{ mol dm}^{-3}\\text{ }\\ce{H2SO4}$ has $0.0010\\text{ mol}$ of diprotic acid, giving $0.0020\\text{ mol }\\ce{H+}$. $20\\text{ cm}^3$ of $0.10\\text{ mol dm}^{-3}\\text{ }\\ce{CH3COOH}$ has $0.0020\\text{ mol}$ of monoprotic acid. Both need $0.0020\\text{ mol}$ ($20\\text{ cm}^3$ of $0.10\\text{ mol dm}^{-3}$) $\\ce{NaOH}$.",
+      "wrong": {
+        "A": "$\\ce{H2SO4}$ is a strong acid while $\\ce{CH3COOH}$ is a weak acid that only partly dissociates, so $\\ce{H2SO4}$ has a much lower pH.",
+        "B": "$\\ce{H2SO4}$ ($0.05\\text{ mol dm}^{-3}$) dissociates strongly into ions, whereas weak $\\ce{CH3COOH}$ ($0.10\\text{ mol dm}^{-3}$) barely dissociates, so total ion concentrations differ.",
+        "C": "Because $\\ce{H2SO4}$ is strong and $\\ce{CH3COOH}$ is weak (and their concentrations differ), they do not have the same concentration of negative ions."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "At $0.10\\text{ mol dm}^{-3}$, a weak acid starts near pH 2–3 instead of 1, and adding a strong alkali finishes near pH 13 with an alkaline equivalence point.",
+      "right": "The curve starts near pH 2.5 (weak acid, $\\ce{HCOOH}$) with a buffer region, has its vertical jump centred above pH 7, and finishes near pH 13 (strong alkali, $\\ce{KOH}$). So the pair is $\\ce{HCOOH(aq)}$ and $\\ce{KOH(aq)}$.",
+      "wrong": {
+        "A": "$\\ce{HCl}$ is a strong acid, so $0.10\\text{ mol dm}^{-3}\\text{ }\\ce{HCl}$ would start at pH 1 and give a steep vertical rise centred at pH 7.",
+        "C": "$\\ce{HCl}$ is a strong acid (starting at pH 1) and $\\ce{NH3}$ is a weak base (finishing near pH 9–10, with an acidic equivalence point below 7), opposite to this curve.",
+        "D": "With weak acid $\\ce{HCOOH}$ and weak base $\\ce{NH3}$, there is no sharp vertical section and the curve would finish near pH 9–10, not near pH 13."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "For a strong base, $[\\ce{OH-}] = \\text{concentration}$, $[\\ce{H+}] = K_w \\div [\\ce{OH-}]$ (with $K_w = 1.0 \\times 10^{-14}$), and $\\text{pH} = -\\log_{10}[\\ce{H+}]$.",
+      "right": "$\\ce{NaOH}$ is a strong base, so $[\\ce{OH-}] = 0.0080\\text{ mol dm}^{-3}$. Then $[\\ce{H+}] = (1.0 \\times 10^{-14}) \\div 0.0080 = 1.25 \\times 10^{-12}\\text{ mol dm}^{-3}$, giving $\\text{pH} = -\\log_{10}(1.25 \\times 10^{-12}) = 11.9$, which is between 11 and 13.",
+      "wrong": {
+        "A": "A pH between 7 and 9 would require a much more dilute $\\ce{NaOH}$ solution ($[\\ce{OH-}]$ between $10^{-7}$ and $10^{-5}\\text{ mol dm}^{-3}$).",
+        "B": "A pH between 9 and 11 would require $[\\ce{OH-}]$ between $10^{-5}$ and $10^{-3}\\text{ mol dm}^{-3}$, whereas $0.0080$ is $8.0 \\times 10^{-3}\\text{ mol dm}^{-3}$.",
+        "D": "A pH above 13 requires $[\\ce{OH-}] > 0.10\\text{ mol dm}^{-3}$, which is over ten times more concentrated than $0.0080\\text{ mol dm}^{-3}$."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "C",
+      "idea": "Approaching equilibrium from the right-hand side means starting with only the products (ethyl ethanoate and water, including water from $\\ce{HCl(aq)}$) and no reactants.",
+      "right": "Both flasks 1 and 4 start with ethyl ethanoate and no ethanoic acid or ethanol. Flask 4 still contains water because the $2.0\\text{ cm}^3$ of $\\ce{HCl(aq)}$ is an aqueous solution, so both flasks 1 and 4 approach from the right.",
+      "wrong": {
+        "A": "Flask 1 approaches from the right, but flask 4 does too: even with $0\\text{ cm}^3$ of pure water added, the $2.0\\text{ cm}^3$ of $\\ce{HCl(aq)}$ supplies water.",
+        "B": "Flask 4 approaches from the right, and so does flask 1, which also contains only ethyl ethanoate and water (plus the $\\ce{HCl}$ catalyst).",
+        "D": "Flasks 2 and 3 start with ethanoic acid and ethanol and no ester, so they approach equilibrium from the left-hand side."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "A",
+      "idea": "Direct titration of an equilibrium mixture works only if the equilibrium reaction is so slow that its position barely shifts during the titration.",
+      "right": "Esterification and ester hydrolysis are very slow at room temperature, even with $\\ce{HCl}$ catalyst (the flasks took a week to equilibrate). During a quick titration, the equilibrium barely shifts, so the titre measures the equilibrium acid.",
+      "wrong": {
+        "B": "If $\\ce{NaOH}$ quickly hydrolysed the ester during the titration, it would use up extra $\\ce{NaOH}$ and ruin the measurement.",
+        "C": "Reactant concentrations do not remain constant during the titration: $\\ce{NaOH}$ neutralises the ethanoic acid and $\\ce{HCl}$ as it is added.",
+        "D": "Even if a buffer forms during titration, that does not stop the ester equilibrium from shifting; the slow reaction rate is what makes direct titration possible."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "For a first-order reaction, $\\text{rate} = k[\\text{Q}]$, so a graph of rate against $[\\text{Q}]$ is a straight line passing through the origin.",
+      "right": "In Graph 3, rate is plotted against $[\\text{Q}]$ and forms a straight line through the origin. This shows $\\text{rate} \\propto [\\text{Q}]$, which defines a first-order reaction.",
+      "wrong": {
+        "A": "Graph 1 plots $[\\text{Q}]$ against time as a straight line with constant negative gradient, which means constant rate and zero order.",
+        "B": "Graph 2 plots rate against $[\\text{Q}]$ as a horizontal line, showing rate does not depend on $[\\text{Q}]$, which is zero order.",
+        "D": "Graph 4 plots $[\\text{Q}]$ against time as a horizontal line, showing $[\\text{Q}]$ is not changing at all rather than reacting at first order."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "D",
+      "idea": "Substitute concentration factors into $\\text{rate} = k[\\ce{NO}]^2[\\ce{O2}]$: overall factor $= (\\ce{NO}\\text{ factor})^2 \\times (\\ce{O2}\\text{ factor})$.",
+      "right": "Doubling $[\\ce{NO}]$ multiplies the rate by $2^2 = 4$, and quadrupling $[\\ce{O2}]$ multiplies it by 4. The total factor is $4 \\times 4 = 16$, not 8, so statement D is incorrect.",
+      "wrong": {
+        "A": "Adding the powers in $\\text{rate} = k[\\ce{NO}]^2[\\ce{O2}]$ gives $2 + 1 = 3$, so the reaction is third order overall. That statement is correct.",
+        "B": "Rate measures change in concentration per second, so its units are $\\text{mol dm}^{-3}\\text{ s}^{-1}$. That statement is correct.",
+        "C": "Increasing gas pressure packs more molecules into the same volume, increasing both $[\\ce{NO}]$ and $[\\ce{O2}]$ and raising the rate. That statement is correct."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "D",
+      "idea": "Rearrange $k = \\text{rate} \\div ([\\ce{NO}]^2[\\ce{O2}])$ and cancel units of $\\text{mol dm}^{-3}$.",
+      "right": "Dividing $\\text{mol dm}^{-3}\\text{ s}^{-1}$ by $(\\text{mol dm}^{-3})^3 = \\text{mol}^3\\text{ dm}^{-9}$ gives $\\text{mol}^{1-3}\\text{ dm}^{-3-(-9)}\\text{ s}^{-1} = \\text{dm}^6\\text{ mol}^{-2}\\text{ s}^{-1}$.",
+      "wrong": {
+        "A": "$\\text{dm}^9\\text{ mol}^{-3}\\text{ s}^{-1}$ divides by $(\\text{mol dm}^{-3})^4$, which is for a fourth-order reaction instead of third-order.",
+        "B": "$\\text{mol}^3\\text{ dm}^{-9}\\text{ s}^{-1}$ has both the wrong exponents and the wrong signs: it does not cancel one $\\text{mol dm}^{-3}$ factor or invert the powers when dividing by $(\\text{mol dm}^{-3})^3$.",
+        "C": "$\\text{mol}^2\\text{ dm}^{-6}\\text{ s}^{-1}$ has the signs on the powers of mol and dm reversed: dividing $\\text{mol dm}^{-3}\\text{ s}^{-1}$ by $\\text{mol}^3\\text{ dm}^{-9}$ gives $\\text{dm}^6\\text{ mol}^{-2}\\text{ s}^{-1}$, not $\\text{mol}^2\\text{ dm}^{-6}\\text{ s}^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "15(c)": {
+      "key": "A",
+      "idea": "Rearrange $\\text{rate} = k[\\ce{NO}]^2[\\ce{O2}]$ to get $[\\ce{NO}] = \\sqrt{\\text{rate} \\div (k[\\ce{O2}])}$.",
+      "right": "$[\\ce{NO}]^2 = (3.20 \\times 10^{-3}) \\div (1.70 \\times 10^3 \\times 1.10 \\times 10^{-2}) = 1.71 \\times 10^{-4}$. Taking the square root gives $[\\ce{NO}] = 1.31 \\times 10^{-2}\\text{ mol dm}^{-3}$.",
+      "wrong": {
+        "B": "$1.71 \\times 10^{-4}$ is the value of $[\\ce{NO}]^2$, not $[\\ce{NO}]$. Remember to take the square root because NO is second order.",
+        "C": "$2.02 \\times 10^{-3}$ swaps rate and $[\\ce{O2}]$ ($(1.10 \\times 10^{-2}) \\div (1.70 \\times 10^3 \\times 3.20 \\times 10^{-3})$) and forgets to take the square root.",
+        "D": "$4.50 \\times 10^{-2}$ comes from taking the square root after swapping rate and $[\\ce{O2}]$ in the fraction: $\\sqrt{(1.10 \\times 10^{-2}) \\div (1.70 \\times 10^3 \\times 3.20 \\times 10^{-3})}$."
+      },
+      "checked": "machine"
+    }
+  }
+}

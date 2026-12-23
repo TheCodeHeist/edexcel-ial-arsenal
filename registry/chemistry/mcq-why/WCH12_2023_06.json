@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2023_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "When products are lower in enthalpy than reactants, ΔH is negative (exothermic). Forming covalent bonds from gaseous atoms releases energy.",
+      "right": "The diagram shows products lower in enthalpy than reactants, so the process is exothermic. Joining two gaseous Cl atoms to form a Cl–Cl covalent bond (2Cl(g) → Cl₂(g)) releases energy.",
+      "wrong": {
+        "A": "Atomising solid sodium (Na(s) → Na(g)) requires energy to break metallic bonds, so it is endothermic.",
+        "B": "Ionising a gaseous sodium atom (Na(g) → Na⁺(g) + e⁻) requires energy to remove an electron, so it is endothermic.",
+        "D": "Dissolving solid ammonium nitrate in water absorbs heat from the surroundings, making it an endothermic process."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "C",
+      "idea": "Percentage error = (|experimental value − true value| ÷ |true value|) × 100%.",
+      "right": "The difference from the data book value is |−185 − (−217)| = 32 kJ mol⁻¹. Dividing by the true value 217 gives (32 ÷ 217) × 100% = 14.7%.",
+      "wrong": {
+        "A": "±7.37% halves the difference (16 instead of 32) before dividing by 217, treating a percentage error like a ± half-range uncertainty.",
+        "B": "±8.65% both halves the difference (16 instead of 32) and divides by the experimental value (185) instead of the data book value (217).",
+        "D": "17.3% divides the 32 kJ mol⁻¹ difference by the experimental value 185 instead of the true data book value 217."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "B",
+      "idea": "Since q = mcΔT, using a specific heat capacity that is larger than the true value increases the calculated |ΔH|.",
+      "right": "Heat loss makes the experimental value (−185 kJ mol⁻¹) smaller in magnitude than −217 kJ mol⁻¹. Using 4.18 instead of 3.85 makes the calculated magnitude larger and closer to 217, which lowers the error.",
+      "wrong": {
+        "A": "Because heat loss makes the measured |ΔH| too small, overestimating c with 4.18 pushes the calculated value closer to −217, reducing the error rather than adding to it.",
+        "C": "The difference between 4.18 and 3.85 is 0.33 ÷ 3.85 = 8.6%, which is a significant change, not negligible.",
+        "D": "An 8.6% shift in specific heat capacity is large compared with typical thermometer and balance uncertainties."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Use Hess's Law: reverse and scale the given equations so they add up to the target equation, then add their ΔH values.",
+      "right": "Reverse the first equation (+824 kJ mol⁻¹) so Fe₂O₃(s) is a reactant, and triple the second equation (3 × −111 = −333 kJ mol⁻¹) to make 3CO(g). Total ΔrH = +824 − 333 = +491 kJ mol⁻¹.",
+      "wrong": {
+        "B": "+713 kJ mol⁻¹ uses +824 − 111, forgetting to multiply the CO formation enthalpy (−111) by 3.",
+        "C": "−491 kJ mol⁻¹ has the correct magnitude (824 − 333) but the wrong sign, matching the reverse reaction.",
+        "D": "−713 kJ mol⁻¹ both reverses the overall sign and forgets to triple −111 kJ mol⁻¹ for 3CO(g)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Always count the total number of carbons first: an alkane with more carbons has more electrons and stronger London forces than smaller isomers.",
+      "right": "Structures A (hexane), B (2-methylpentane) and C (2,2-dimethylbutane) all have 6 carbons (C₆H₁₄). Structure D (2,2,3-trimethylbutane) has 7 carbons (C₇H₁₆), so it has more electrons and the highest boiling point.",
+      "wrong": {
+        "A": "Hexane is unbranched, which beats its 6-carbon isomers B and C, but it only has 6 carbons compared with 7 carbons in D.",
+        "B": "2-methylpentane has only 6 carbons and is branched, giving weaker London forces than 7-carbon D.",
+        "C": "2,2-dimethylbutane has only 6 carbons and is heavily branched, giving weaker London forces than 7-carbon D."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Cyclohexane's ring keeps its molecules more rigid and lets them pack closer together than flexible hexane chains.",
+      "right": "Hexane and cyclohexane are both non-polar and have similar numbers of electrons. Cyclohexane's ring shape gives a larger effective area of surface contact between molecules, strengthening London forces.",
+      "wrong": {
+        "A": "Cyclohexane (C₆H₁₂, 48 electrons) actually has two fewer electrons than hexane (C₆H₁₄, 50 electrons), not more.",
+        "B": "Both hexane and cyclohexane contain only non-polar C–C and C–H bonds, so neither has permanent dipole–dipole forces.",
+        "D": "Neither hexane nor cyclohexane has O–H, N–H or F–H bonds, so neither can form hydrogen bonds."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Polar molecules of similar molar mass have permanent dipole–dipole attractions in addition to London forces, raising the boiling temperature.",
+      "right": "Butane and propanal both have Mr = 58, so their London forces are similar. Propanal has a polar C=O group, giving permanent dipole–dipole forces that raise its boiling point to 49 °C.",
+      "wrong": {
+        "A": "Butane (C₄H₁₀, 34 electrons) actually has more electrons than propanal (C₃H₆O, 32 electrons), not fewer.",
+        "C": "Both molecules are similar in chain size and shape, so any difference in surface contact area is too small to cause a 49 °C rise.",
+        "D": "Pure propanal has no O–H, N–H or F–H bond, so propanal molecules cannot form hydrogen bonds with each other."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "A hydrogen bond links an H attached to O, N or F to a lone pair on another O, N or F, with the O–H···O atoms in a 180° straight line.",
+      "right": "Structure A shows the lone pair on methanol's oxygen pointing directly at a δ+ hydrogen of water in a linear 180° O–H···O arrangement.",
+      "wrong": {
+        "B": "In B, the O···H–O hydrogen bond is shown bent instead of linear (180°).",
+        "C": "In C, the hydrogen bond is drawn to a hydrogen bonded to carbon. C–H hydrogens are not δ+ enough to form hydrogen bonds.",
+        "D": "In D, the hydrogen bond also goes to a hydrogen bonded to carbon instead of the –OH hydrogen."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Work out oxidation numbers using O = −2 (except −1 in peroxides) and Group 1/2 metals as +1/+2.",
+      "right": "In K₂Cr₂O₇, 2(+1) + 2Cr + 7(−2) = 0 gives Cr = +6. In K₂CrO₄, 2(+1) + Cr + 4(−2) = 0 also gives Cr = +6. Both have chromium in +6.",
+      "wrong": {
+        "A": "Chlorine is +7 in Cl₂O₇, but only +5 in Ca(ClO₃)₂ (where each ClO₃⁻ ion has Cl + 3(−2) = −1).",
+        "C": "Manganese is +6 in K₂MnO₄, whereas it is +7 in Mn₂O₇.",
+        "D": "Oxygen is −2 in normal oxide K₂O, but −1 in potassium peroxide K₂O₂."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Balance the positive and negative charges of the ions: barium(II) is Ba²⁺ and ferrate(VI) means iron is +6 in FeO₄²⁻.",
+      "right": "Barium(II) is Ba²⁺. In ferrate(VI), Fe is +6 and four oxygens give 4(−2) = −8, leaving an FeO₄²⁻ ion with a 2− charge. One Ba²⁺ balances one FeO₄²⁻ to give BaFeO₄.",
+      "wrong": {
+        "A": "Ba₂FeO₃ would mean two Ba⁺ ions (+1 each) and Fe as +4, rather than Ba(II) and Fe(VI).",
+        "B": "BaFeO₃ has Ba²⁺ and three O²⁻ (−6), which leaves Fe in the +4 oxidation state instead of +6.",
+        "C": "Ba₂FeO₄ gives two Ba atoms (+4 total if Ba²⁺), which does not balance FeO₄²⁻; it treats barium as +1."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Small cations with high charge density strongly polarise and destabilise large peroxide ions (O₂²⁻), favouring the smaller oxide ion (O²⁻).",
+      "right": "Na⁺ has a larger ionic radius and lower charge density than Li⁺. Because Na⁺ polarises the large O₂²⁻ peroxide ion much less strongly, sodium peroxide is stable enough to form alongside Na₂O.",
+      "wrong": {
+        "A": "Being more reactive increases the speed of reaction, but does not explain why the peroxide anion O₂²⁻ is stabilised.",
+        "B": "A lower first ionisation energy makes Na form Na⁺ ions more easily, not peroxide ions instead of oxide ions.",
+        "D": "Na⁺ has a larger radius with the same 1+ charge, so its charge density is lower than Li⁺, not higher."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "Find moles of Na (mass ÷ 23.0), use the 2 : 2 (1 : 1) ratio to get moles of NaOH, then divide by volume in dm³ (0.250 dm³).",
+      "right": "Moles of Na = 1.15 ÷ 23.0 = 0.0500 mol. From the 2 : 2 ratio, moles of NaOH = 0.0500 mol. Concentration = 0.0500 ÷ 0.250 = 0.200 mol dm⁻³.",
+      "wrong": {
+        "A": "0.025 mol dm⁻³ halves the moles of NaOH (0.025 instead of 0.0500) and also forgets to divide by 0.250 dm³.",
+        "B": "0.050 mol dm⁻³ is just the moles of NaOH (0.0500 mol); you forgot to divide by 0.250 dm³ to scale to 1 dm³.",
+        "C": "0.100 mol dm⁻³ halves the moles of NaOH by misreading the 2 : 2 ratio as 2 : 1 (0.025 ÷ 0.250)."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Find total moles of gas formed, use the equation ratio (2 mol Mg(NO₃)₂ → 5 mol gas total) to find moles of Mg(NO₃)₂, then multiply by Mr.",
+      "right": "Total moles of gas = 1200 ÷ 24 000 = 0.0500 mol. The equation produces 4 + 1 = 5 mol gas from 2 mol Mg(NO₃)₂, so moles of Mg(NO₃)₂ = 0.0500 × (2 ÷ 5) = 0.0200 mol. Mass = 0.0200 × 148.3 = 2.97 g.",
+      "wrong": {
+        "A": "1.48 g uses a 1 : 5 ratio instead of 2 : 5 (0.0100 × 148.3), forgetting the 2 in front of Mg(NO₃)₂.",
+        "C": "7.42 g uses 0.0500 × 148.3, forgetting both the 2 mol Mg(NO₃)₂ and the 5 mol of gas in the equation.",
+        "D": "14.8 g uses 0.100 × 148.3, multiplying 0.0500 by 2 without dividing by the 5 mol of gas."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Flame colours occur when heat excites electrons to higher energy levels and they emit visible light of specific wavelengths as they drop back down.",
+      "right": "Heat from the Bunsen flame excites sodium electrons to higher energy levels. As these excited electrons fall back to lower levels (the ground state), they emit yellow light.",
+      "wrong": {
+        "B": "Sodium emits yellow light, not blue-violet light (blue-violet is the complementary colour, or potassium's lilac colour).",
+        "C": "Flame emission comes from releasing (emitting) light when electrons fall back down, not from absorbing yellow light.",
+        "D": "Absorbing blue-violet light from white light describes reflection or solution colour, not a Bunsen flame emission colour."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "A catalyst lowers the reaction time compared with the uncatalysed control (205 s). Compare ions across salts to isolate which one speeds it up.",
+      "right": "Only copper(II) sulfate sharply cuts the time from 205 s to 75 s. Since zinc sulfate (202 s) and sodium nitrate (204 s) barely change the time, sulfate ions are inactive and copper(II) ions must be the catalyst.",
+      "wrong": {
+        "B": "Adding lead(II) nitrate more than doubles the reaction time to 464 s, so lead(II) slows the reaction down instead of speeding it up.",
+        "C": "Adding sodium nitrate gives 204 s, essentially unchanged from 205 s, showing nitrate ions have no catalytic effect.",
+        "D": "Adding zinc sulfate gives 202 s, almost identical to 205 s, showing sulfate ions do not speed up the reaction."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "The instantaneous rate at a point on a volume–time curve equals the gradient (slope) of the tangent drawn at that point.",
+      "right": "At X (t = 4 min), the curve is levelling off. Drawing a tangent at t = 4 min gives a gentle slope of roughly ΔV ÷ Δt ≈ 5.2 cm³ ÷ 4 min ≈ 1.3 cm³ min⁻¹.",
+      "wrong": {
+        "B": "2.5 cm³ min⁻¹ is the overall average rate up to the end of the reaction (20 cm³ ÷ 8 min), not the tangent gradient at X.",
+        "C": "4.4 cm³ min⁻¹ is the average rate from t = 0 to point X (17.5 cm³ ÷ 4 min), which is steeper than the tangent at X.",
+        "D": "25 cm³ min⁻¹ is the steep initial rate at t = 0, not the much gentler slope at t = 4 min."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "A tertiary halogenoalkane has the halogen atom bonded to a carbon that is attached directly to three other carbon atoms.",
+      "right": "In R, the carbon carrying Br is bonded to two methyl groups and a –CH(CH₃)₂ group (three carbons in total), making R tertiary.",
+      "wrong": {
+        "A": "In P, the Br-bearing carbon is attached to two carbons and one H, so P is a secondary bromoalkane.",
+        "B": "In Q, the Br is on a –CH₂Br carbon attached to only one carbon, so Q is a primary bromoalkane (even though the next carbon is branched).",
+        "D": "While R is tertiary, Q has Br on a –CH₂Br group bonded to only one carbon, so Q is primary."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "D",
+      "idea": "In aqueous ethanol with AgNO₃, water molecules donate a lone pair to attack the δ+ carbon of the halogenoalkane (hydrolysis).",
+      "right": "Water has lone pairs on oxygen and acts as the nucleophile that attacks the δ+ carbon in 1-chlorobutane to form butan-1-ol and Cl⁻, which then precipitates with Ag⁺.",
+      "wrong": {
+        "A": "Ethanol acts only as a co-solvent to mix the insoluble halogenoalkane with the aqueous silver nitrate solution.",
+        "B": "Nitrate ions (NO₃⁻) are very poor nucleophiles and stay as spectator ions in solution.",
+        "C": "Silver ions (Ag⁺) are positively charged, so they cannot donate an electron pair to act as a nucleophile; instead they precipitate Cl⁻ as AgCl."
+      },
+      "checked": "machine"
+    },
+    "18(a)": {
+      "key": "C",
+      "idea": "Alcohols are dehydrated to alkenes by heating with a concentrated acid catalyst such as phosphoric(V) acid or concentrated sulfuric acid.",
+      "right": "Hot concentrated phosphoric(V) acid (H₃PO₄) acts as an acid catalyst and dehydrating agent to remove H₂O from propan-1-ol and form propene.",
+      "wrong": {
+        "A": "50% sulfuric acid is too dilute; dehydrating an alcohol requires concentrated sulfuric acid (or concentrated phosphoric(V) acid).",
+        "B": "Ethanolic potassium hydroxide causes elimination in halogenoalkanes, not alcohols.",
+        "D": "Red phosphorus (used with iodine) converts an alcohol into an iodoalkane by substitution, not into an alkene."
+      },
+      "checked": "machine"
+    },
+    "18(b)": {
+      "key": "A",
+      "idea": "Removing a small molecule (like H₂O) from a single organic molecule to form a C=C double bond is an elimination reaction.",
+      "right": "In propan-1-ol → propene + H₂O, an H and an OH are removed from adjacent carbons to form a C=C bond, which is an elimination reaction.",
+      "wrong": {
+        "B": "Hydrolysis uses water as a reactant to split a bond, whereas here water is formed as a product.",
+        "C": "Both hydrogen and oxygen are lost (as H₂O), so the organic molecule is not being reduced.",
+        "D": "No atom or group replaces the –OH group; instead H₂O is removed and a double bond forms."
+      },
+      "checked": "machine"
+    }
+  }
+}

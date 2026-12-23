@@ -1,0 +1,226 @@
+{
+ "paper": "WCH12_2021_06",
+ "status": "checked",
+ "parts": {
+  "1": {
+   "key": "A",
+   "idea": "In an exothermic reaction, products have lower enthalpy than reactants. Ea goes from reactants up to the peak; ΔH goes from reactants down to products.",
+   "right": "Profile A puts products lower than reactants (exothermic), draws Ea from the reactants level up to the transition-state peak, and draws ΔH from reactants down to products.",
+   "wrong": {
+    "B": "This puts reactants above products, but swaps the labels: ΔH is drawn from reactants to the peak and Ea from reactants to products.",
+    "C": "Here products are higher than reactants (endothermic), and Ea is wrongly drawn from the products level up to the peak.",
+    "D": "Here products are higher than reactants (endothermic), and the ΔH and Ea labels are also swapped."
+   },
+   "checked": "machine"
+  },
+  "2": {
+   "key": "D",
+   "idea": "Check standard enthalpy definitions: atomisation makes 1 mol of gaseous atoms, combustion burns 1 mol completely, and formation makes 1 mol of compound.",
+   "right": "The equation makes 2 mol of CO(g) rather than 1 mol, and CO is incomplete combustion of carbon. So it is not ΔatH, ΔcH or ΔfH, and only the general ΔrH applies.",
+   "wrong": {
+    "A": "ΔatH is for forming 1 mol of gaseous atoms from an element in its standard state, not for reacting carbon with oxygen to make CO(g).",
+    "B": "ΔcH is for complete combustion of 1 mol of substance in excess oxygen to form CO₂(g), whereas this forms CO(g) and burns 2 mol of carbon.",
+    "C": "ΔfH is for forming 1 mol of a compound from its elements, whereas this equation forms 2 mol of CO(g)."
+   },
+   "checked": "machine"
+  },
+  "3": {
+   "key": "A",
+   "idea": "The instantaneous rate of reaction at a given time equals the gradient of the tangent to the concentration–time curve at that time.",
+   "right": "At 8 s, [I₂] is 0.25 mol dm⁻³. Drawing a tangent at 8 s gives a rise of about 0.13 mol dm⁻³ over 13 s (from 0.17 to 0.30), so the gradient is 0.13 ÷ 13 = 0.01 mol dm⁻³ s⁻¹.",
+   "wrong": {
+    "B": "0.02 mol dm⁻³ s⁻¹ is the average rate over the whole 15 s (0.30 ÷ 15), not the tangent gradient at 8 s.",
+    "C": "0.03 mol dm⁻³ s⁻¹ is the average rate over the first 8 s (0.25 ÷ 8), which is steeper than the curve at 8 s.",
+    "D": "0.25 is simply the [I₂] concentration read off the y-axis at 8 s, not the gradient of the tangent."
+   },
+   "checked": "machine"
+  },
+  "4": {
+   "key": "C",
+   "idea": "Higher temperature flattens the Maxwell–Boltzmann curve and shifts its peak to the right. A catalyst lowers the activation energy to the left.",
+   "right": "At a higher temperature, more molecules have high energy, so the curve flattens and shifts right (curve Y). A catalyst lowers the activation energy below Ea (to W).",
+   "wrong": {
+    "A": "W shows the lowered activation energy correctly, but curve X has a taller peak shifted left, which represents a lower temperature.",
+    "B": "Curve X is for a lower temperature, and Z is to the right of Ea, which would mean a higher activation energy.",
+    "D": "Curve Y correctly shows a higher temperature, but Z lies to the right of Ea, representing an increased activation energy instead of a catalysed decrease."
+   },
+   "checked": "machine"
+  },
+  "5": {
+   "key": "D",
+   "idea": "In a neutral compound, all oxidation numbers add up to 0. Sodium is +1 and oxygen is −2.",
+   "right": "In Na₂Cr₂O₇, two Na⁺ ions give +2 and seven oxygens give 7 × (−2) = −14. So +2 + 2Cr − 14 = 0 gives 2Cr = +12, meaning each chromium is +6.",
+   "wrong": {
+    "A": "+1 is the oxidation number of sodium, ignoring the two chromium atoms and seven oxygens.",
+    "B": "+2 is simply the subscript (number of chromium atoms) in the formula, not chromium's oxidation number.",
+    "C": "+3 forgets to take the two sodium ions (+2) and seven oxygens (−14) into account properly (or splits +6 between two Cr atoms by mistake)."
+   },
+   "checked": "machine"
+  },
+  "6": {
+   "key": "C",
+   "idea": "In a neutral oxide, each oxygen is −2, so nitrogen's total positive oxidation number must balance the total negative charge of oxygen.",
+   "right": "If nitrogen is +4, two nitrogen atoms give +8, which balances four oxygens (4 × −2 = −8). So the formula is N₂O₄.",
+   "wrong": {
+    "A": "In N₂O, one oxygen is −2, so two nitrogens total +2, giving nitrogen an oxidation number of +1.",
+    "B": "In N₂O₃, three oxygens total −6, so two nitrogens total +6, giving nitrogen an average oxidation number of +3.",
+    "D": "In N₂O₅, five oxygens total −10, so two nitrogens total +10, giving nitrogen an oxidation number of +5."
+   },
+   "checked": "machine"
+  },
+  "7": {
+   "key": "D",
+   "idea": "In 2H₂O₂ → 2H₂O + O₂, check oxidation numbers before and after: oxygen in peroxides is −1, in water is −2, and in O₂ is 0.",
+   "right": "Hydrogen stays at +1 in both H₂O₂ and H₂O, so it is unchanged. Oxygen in H₂O₂ starts at −1 and is both reduced to −2 in H₂O and oxidised to 0 in O₂ (disproportionation).",
+   "wrong": {
+    "A": "Hydrogen remains +1 throughout, so it is not oxidised, and oxygen is both oxidised (to 0) and reduced (to −2).",
+    "B": "This gets the two elements backwards: oxygen undergoes both oxidation and reduction, while hydrogen does not change.",
+    "C": "Hydrogen stays at +1 (not reduced), and oxygen is both oxidised to 0 and reduced to −2."
+   },
+   "checked": "machine"
+  },
+  "8": {
+   "key": "B",
+   "idea": "Ionisation energy decreases down Group 1 because the outer electron is further from the nucleus and has more inner-shell shielding, outweighing extra protons.",
+   "right": "Down Group 1, atoms gain extra electron shells, so the outer electron is further away (II) and more shielded (III). Both weaken nuclear attraction and lower the ionisation energy.",
+   "wrong": {
+    "A": "Factor I (more protons) pulls the outer electron more strongly and would increase ionisation energy, so it does not explain the decrease.",
+    "C": "All Group 1 atoms have one unpaired outer electron (ns¹), so factor IV does not increase down the group.",
+    "D": "Factors I (more protons) and IV (unpaired outer electrons) do not explain why ionisation energy decreases down Group 1."
+   },
+   "checked": "machine"
+  },
+  "9(a)": {
+   "key": "A",
+   "idea": "Halogenoalkane hydrolysis rate depends on C—X bond strength: weaker bonds break faster.",
+   "right": "Down Group 7, the C—X bond becomes longer and weaker, with C—I being the weakest. Less energy is needed to break C—I, so CH₃CHICH₃ hydrolyses fastest.",
+   "wrong": {
+    "B": "The C—Br bond is stronger than the C—I bond, so CH₃CHBrCH₃ hydrolyses more slowly than CH₃CHICH₃.",
+    "C": "The C—Cl bond is stronger than both C—I and C—Br, so CH₃CHClCH₃ reacts much more slowly.",
+    "D": "The C—F bond is the strongest of the four, making CH₃CHFCH₃ the slowest to hydrolyse."
+   },
+   "checked": "machine"
+  },
+  "9(b)": {
+   "key": "B",
+   "idea": "For bromoalkanes, hydrolysis with aqueous ethanol and silver nitrate is fastest for tertiary halogenoalkanes and slowest for primary ones.",
+   "right": "CH₃CH₂CBr(CH₃)CH₃ has bromine on a carbon bonded to three other carbons, making it a tertiary bromoalkane, which hydrolyses fastest.",
+   "wrong": {
+    "A": "CH₃CHBrCH(CH₃)CH₃ has bromine on a carbon bonded to two other carbons (secondary), which hydrolyses slower than a tertiary bromoalkane.",
+    "C": "CH₃CH(CH₂Br)CH₂CH₃ has a —CH₂Br group (primary), which hydrolyses slower than secondary and tertiary bromoalkanes.",
+    "D": "CH₃CH₂CH₂CH₂CH₂Br has a —CH₂Br group (primary), so it hydrolyses slower than the tertiary bromoalkane."
+   },
+   "checked": "machine"
+  },
+  "10": {
+   "key": "A",
+   "idea": "Draw a 4-carbon chain (butane), place a bromo and methyl group on C2, and place a chloro group on C3.",
+   "right": "Structure A has a 4-carbon backbone with Br and CH₃ on C2, and Cl and H on C3, which matches 2-bromo-3-chloro-2-methylbutane.",
+   "wrong": {
+    "B": "This puts the Cl and methyl on C2 and the Br on C3, which is 3-bromo-2-chloro-2-methylbutane.",
+    "C": "This has an extra methyl group on C3 instead of a hydrogen atom, making it 2-bromo-3-chloro-2,3-dimethylbutane.",
+    "D": "This attaches both Br and Cl to C2 and the methyl group to C3, which is 2-bromo-2-chloro-3-methylbutane."
+   },
+   "checked": "machine"
+  },
+  "11": {
+   "key": "C",
+   "idea": "A primary halogenoalkane has the halogen attached to a carbon atom that is bonded to at most one other carbon atom (a —CH₂X group).",
+   "right": "In structure C, the Cl atom is bonded to an end —CH₂— carbon that is attached to only one other carbon, making it a primary halogenoalkane.",
+   "wrong": {
+    "A": "In structure A, the C—Cl carbon is bonded to a methyl carbon and a tert-butyl carbon (two carbons), so it is secondary.",
+    "B": "In structure B, the C—Cl carbon is bonded to three other carbon atoms, making it a tertiary halogenoalkane.",
+    "D": "In structure D, the C—Cl carbon is bonded to two other carbon atoms, so it is secondary."
+   },
+   "checked": "machine"
+  },
+  "12": {
+   "key": "C",
+   "idea": "CH₂=CHCH₂OH contains both a C=C double bond (1669–1645 cm⁻¹) and an —OH alcohol group (broad peak at 3750–3200 cm⁻¹).",
+   "right": "Spectrum C shows both the broad O—H stretch around 3350 cm⁻¹ and the sharp C=C peak near 1650 cm⁻¹, matching CH₂=CHCH₂OH.",
+   "wrong": {
+    "A": "This has the broad O—H peak around 3350 cm⁻¹, but no C=C peak near 1650 cm⁻¹.",
+    "B": "This lacks both the broad O—H peak above 3200 cm⁻¹ and the C=C peak near 1650 cm⁻¹.",
+    "D": "This shows a C=C peak near 1650 cm⁻¹, but has no broad O—H peak above 3200 cm⁻¹."
+   },
+   "checked": "machine"
+  },
+  "13": {
+   "key": "B",
+   "idea": "Propanone is CH₃—CO—CH₃. Breaking one C—C bond next to the carbonyl group gives a CH₃CO⁺ fragment at m/z = 43.",
+   "right": "Losing a •CH₃ radical (15) from propanone (58) leaves CH₃CO⁺, whose mass is 15 + 12 + 16 = 43.",
+   "wrong": {
+    "A": "CH₃CH₂CH₂⁺ has m/z = 43, but propanone (CH₃COCH₃) contains a carbonyl oxygen and no three-carbon alkyl chain.",
+    "C": "CH₂CHO⁺ cannot form by simple cleavage of propanone because propanone's carbonyl carbon is bonded to two CH₃ groups, not a H atom.",
+    "D": "CHCH₂O⁺ does not match the atoms arranged in propanone (CH₃COCH₃)."
+   },
+   "checked": "machine"
+  },
+  "14": {
+   "key": "D",
+   "idea": "Use c₁V₁ = c₂V₂ to find the volume of concentrated acid needed, then subtract it from 150 cm³ to find the volume of water.",
+   "right": "Volume of 4.00 mol dm⁻³ acid = (0.35 × 150) ÷ 4.00 = 13.1 cm³. Volume of water needed = 150 − 13.1 = 136.9 cm³.",
+   "wrong": {
+    "A": "13.1 cm³ is the volume of concentrated acid required, not the volume of water to add to it.",
+    "B": "52.5 is just 0.35 × 150 (moles of acid × 1000), without dividing by the 4.00 mol dm⁻³ concentration or subtracting from 150 cm³.",
+    "C": "97.5 cm³ subtracts 52.5 from 150 cm³ instead of subtracting the acid volume (13.1 cm³)."
+   },
+   "checked": "machine"
+  },
+  "15(a)": {
+   "key": "B",
+   "idea": "Find moles of NaOH in 350 cm³ (c × V), multiply by Mr (40) to get total mass, then divide by 0.700 g per pellet.",
+   "right": "Moles of NaOH = 0.25 × 0.350 = 0.0875 mol. Total mass = 0.0875 × 40 = 3.50 g. Number of pellets = 3.50 ÷ 0.700 = 5.",
+   "wrong": {
+    "A": "4 is simply the total mass of NaOH needed (3.50 g) rounded to the nearest whole number, not divided by 0.700 g per pellet.",
+    "C": "This divides pellet mass by moles (0.700 ÷ 0.0875 = 8) instead of converting moles to mass first.",
+    "D": "This converts moles to millimoles (0.0875 × 1000 = 87.5) and divides by 0.700 to get 125, skipping Mr = 40."
+   },
+   "checked": "machine"
+  },
+  "15(b)": {
+   "key": "A",
+   "idea": "Find moles of NaOH in 25.0 cm³ using c × V, then halve it because 2 mol of NaOH react with 1 mol of H₂SO₄.",
+   "right": "Moles of NaOH = 0.25 × 0.0250 = 0.00625 mol. From 2NaOH : 1H₂SO₄, moles of H₂SO₄ = 0.00625 ÷ 2 = 0.0031 mol.",
+   "wrong": {
+    "B": "0.0063 mol is the moles of NaOH in 25.0 cm³, forgetting to divide by 2 for the 2 : 1 equation ratio.",
+    "C": "This multiplies the moles of NaOH by 2 (0.00625 × 2 ≈ 0.013) instead of dividing by 2.",
+    "D": "0.044 mol halves the moles in the whole 350 cm³ flask (0.0875 ÷ 2) instead of using the 25.0 cm³ sample."
+   },
+   "checked": "machine"
+  },
+  "15(c)": {
+   "key": "B",
+   "idea": "Phenolphthalein is pink in alkali (NaOH) and colourless in acid or at neutralisation.",
+   "right": "The conical flask starts with NaOH(aq), so phenolphthalein is pink. Adding sulfuric acid from the burette turns it colourless at the endpoint.",
+   "wrong": {
+    "A": "Colourless to pink happens when alkali is added to acid. Here the flask holds alkali first, so it starts pink.",
+    "C": "Orange to yellow is a methyl orange colour change when going from neutral to alkali, not phenolphthalein.",
+    "D": "Yellow to orange is the colour change for methyl orange when acid is added to alkali, not phenolphthalein."
+   },
+   "checked": "machine"
+  },
+  "16": {
+   "key": "C",
+   "idea": "AgCl dissolves in both dilute and concentrated NH₃(aq). AgBr dissolves only in concentrated NH₃(aq). AgI is insoluble in both.",
+   "right": "Silver halide solubility in ammonia decreases down Group 7: AgCl and AgBr both dissolve in concentrated aqueous ammonia, while AgI does not.",
+   "wrong": {
+    "A": "AgBr dissolves in concentrated aqueous ammonia, but AgI stays as a yellow precipitate.",
+    "B": "AgCl dissolves in concentrated aqueous ammonia, but AgI is insoluble even in concentrated ammonia.",
+    "D": "AgCl is the only one that dissolves in dilute aqueous ammonia, but in concentrated ammonia AgBr also dissolves."
+   },
+   "checked": "machine"
+  },
+  "17": {
+   "key": "C",
+   "idea": "Convert 3.00 g of lithium to moles (using Ar = 6.9), halve for the 2 : 1 Li : H₂ ratio, and multiply by 24.0 dm³ mol⁻¹.",
+   "right": "Moles of Li = 3.00 ÷ 6.9 = 0.435 mol. Moles of H₂ = 0.435 ÷ 2 = 0.217 mol. Volume of H₂ = 0.217 × 24.0 = 5.22 dm³.",
+   "wrong": {
+    "A": "0.217 is the number of moles of H₂ gas, forgetting to multiply by the molar volume of 24.0 dm³ mol⁻¹.",
+    "B": "0.435 is the number of moles of lithium, without halving for H₂ or multiplying by 24.0 dm³ mol⁻¹.",
+    "D": "10.4 dm³ multiplies the moles of lithium (0.435) directly by 24.0, forgetting the 2 : 1 Li : H₂ mole ratio."
+   },
+   "checked": "machine"
+  }
+ }
+}

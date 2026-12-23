@@ -1,0 +1,226 @@
+{
+  "paper": "WCH11_2025_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "In isotope notation, the top number is the mass number (protons + neutrons) and the bottom number is the atomic number (protons).",
+      "right": "The top number on $^{84}_{36}\\text{Kr}$ is 84, which is the mass number. It gives the total number of protons and neutrons in the nucleus.",
+      "wrong": {
+        "A": "36 is the bottom number, which is the atomic number (number of protons), not the mass number.",
+        "B": "48 is the number of neutrons (84 − 36). The mass number is the total of protons and neutrons, shown at the top.",
+        "D": "120 adds the mass number and atomic number together (84 + 36). The mass number is simply the top number, 84."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "B",
+      "idea": "An element is identified by its atomic number (proton number), not its mass number.",
+      "right": "Atomic number 15 means the atom has 15 protons. Element 15 on the Periodic Table is phosphorus, P, which has a relative atomic mass around 31.",
+      "wrong": {
+        "A": "Ga has atomic number 31. You looked up the mass number (31) as the atomic number instead of 15.",
+        "C": "Pd has atomic number 46, which is 15 + 31. Do not add the atomic number and mass number together.",
+        "D": "S has atomic number 16, which is 31 − 15 (the number of neutrons). Use the proton number (15) to identify the element."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "B",
+      "idea": "A neutral atom has equal protons and electrons. A 2− negative ion has gained 2 extra electrons.",
+      "right": "The bottom number 34 is the atomic number, so Se has 34 protons and 34 electrons when neutral. A 2− charge means 2 extra electrons: 34 + 2 = 36.",
+      "wrong": {
+        "A": "34 is the number of electrons in a neutral selenium atom. The 2− charge shows the ion has gained 2 more electrons.",
+        "C": "80 is the mass number (protons + neutrons), not the number of electrons.",
+        "D": "82 adds 2 electrons to the mass number (80 + 2). Add the 2 gained electrons to the atomic number (34), not the mass number."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "B",
+      "idea": "In a mass spectrometer, positive ions are accelerated by an electric field and deflected by a magnetic field.",
+      "right": "Charged plates create an electric field that pulls and speeds up the positive ions to the same kinetic energy.",
+      "wrong": {
+        "A": "A beam of high-energy electrons is used to ionise the sample by knocking off electrons, not to accelerate the ions.",
+        "C": "A magnetic field bends (deflects) the moving ions onto different paths based on mass and charge, rather than accelerating them.",
+        "D": "Vaporisation turns the sample into a gas before ionisation. It does not accelerate the ions."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "C",
+      "idea": "Relative atomic mass is the weighted mean of isotope masses: $A_r = \\frac{\\sum(\\text{mass} \\times \\text{percentage})}{100}$.",
+      "right": "$A_r = \\frac{(10 \\times 20.6) + (11 \\times 79.4)}{100} = \\frac{206 + 873.4}{100} = 10.794$, which rounds to 10.79.",
+      "wrong": {
+        "A": "10.21 swaps the two percentages: $(10 \\times 79.4 + 11 \\times 20.6) \\div 100$. Multiply each mass by its own percentage.",
+        "B": "10.50 is the simple average of 10 and 11, assuming 50% of each. There is much more $^{11}\\text{B}$ than $^{10}\\text{B}$, so $A_r$ must be closer to 11.",
+        "D": "10.80 is the value printed on the Periodic Table, not the result from this sample's percentages (which gives 10.794)."
+      },
+      "checked": "machine"
+    },
+    "2(c)": {
+      "key": "C",
+      "idea": "Mass spectrometry measures mass-to-charge ratio ($m/z$). A 2+ ion halves the $m/z$ value.",
+      "right": "A $^{79}\\text{Br}$—$^{81}\\text{Br}$ molecule has mass 160. If it loses two electrons to form $^{79}\\text{Br}^{81}\\text{Br}^{2+}$, its $m/z = 160 \\div 2 = 80$.",
+      "wrong": {
+        "A": "Mass spectrometers ionise and fragment molecules; they do not fuse nuclei or create new isotopes.",
+        "B": "The question states it is a pure sample of bromine, so the peak comes from bromine ions, not an impurity.",
+        "D": "80 is indeed the mean of 79 and 81, but single atoms only have masses 79 and 81. A true $m/z = 80$ peak comes from $\\text{Br}_2^{2+}$ of mass 160."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "To find an empirical formula, divide each mass percentage by its $A_r$ and simplify to the smallest whole-number ratio.",
+      "right": "In 100 g: C = $53.3 \\div 12.0 = 4.44$, H = $11.1 \\div 1.0 = 11.1$, O = $35.6 \\div 16.0 = 2.225$. Dividing by 2.225 gives 2 : 5 : 1, so the empirical formula is $\\text{C}_2\\text{H}_5\\text{O}$.",
+      "wrong": {
+        "A": "$\\text{C}_4\\text{H}_{10}\\text{O}$ uses 32 instead of 16 for oxygen's $A_r$, halving the oxygen moles. Oxygen atoms have $A_r = 16.0$.",
+        "B": "$\\text{C}_4\\text{H}_{10}\\text{O}_2$ has molar mass 90.0 g mol⁻¹, so it is the molecular formula. An empirical formula must be simplified to the smallest ratio, $\\text{C}_2\\text{H}_5\\text{O}$.",
+        "C": "$\\text{C}_4\\text{H}_5\\text{O}_2$ divides percentages by atomic numbers (6, 1, 8) instead of relative atomic masses (12.0, 1.0, 16.0)."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "C",
+      "idea": "An ionic equation removes aqueous spectator ions that stay unchanged, while keeping solids, liquids and gases intact.",
+      "right": "$\\text{HNO}_3(\\text{aq})$ and $\\text{Sr}(\\text{NO}_3)_2(\\text{aq})$ are both dissolved, so $\\text{NO}_3^-(\\text{aq})$ cancels out. Solid $\\text{SrCO}_3$ stays whole, leaving $\\text{SrCO}_3(\\text{s}) + 2\\text{H}^+(\\text{aq}) \\rightarrow \\text{Sr}^{2+}(\\text{aq}) + \\text{CO}_2(\\text{g}) + \\text{H}_2\\text{O}(\\text{l})$.",
+      "wrong": {
+        "A": "This only shows $\\text{Sr}^{2+}$ and $\\text{NO}_3^-$ combining to form aqueous strontium nitrate, rather than the reaction of solid $\\text{SrCO}_3$ with $\\text{H}^+$ ions.",
+        "B": "This treats $\\text{CO}_3^{2-}$ as a separate ion, which only works for a soluble carbonate. Solid $\\text{SrCO}_3$ must stay written as $\\text{SrCO}_3(\\text{s})$.",
+        "D": "This splits $\\text{Sr}(\\text{NO}_3)_2$ on the right but leaves $\\text{HNO}_3$ unsplit on the left, so the spectator $\\text{NO}_3^-$ ions are not cancelled."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "C",
+      "idea": "Percentage atom economy = $(\\text{molar mass of desired product} \\div \\text{total molar mass of all products}) \\times 100$.",
+      "right": "Molar mass of $\\text{Sr}(\\text{NO}_3)_2 = 87.6 + 2(14.0 + 48.0) = 211.6$. Total mass of products = $211.6 + 44.0 + 18.0 = 273.6$. Atom economy = $(211.6 \\div 273.6) \\times 100 = 77.3\\%$.",
+      "wrong": {
+        "A": "22.7% is the mass percentage of the waste products $\\text{CO}_2$ and $\\text{H}_2\\text{O}$: $(62.0 \\div 273.6) \\times 100$. Use the desired product, $\\text{Sr}(\\text{NO}_3)_2$.",
+        "B": "70.7% uses $\\text{SrNO}_3$ with only one nitrate group ($M_r = 149.6$) instead of $\\text{Sr}(\\text{NO}_3)_2$ ($M_r = 211.6$).",
+        "D": "82.8% leaves out $\\text{H}_2\\text{O}$ from the total mass of products ($211.6 \\div (211.6 + 44.0) \\times 100$). Include all products in the denominator."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Isoelectronic ions have the same number of electrons. With equal electrons, the ion with the fewest protons has the weakest pull and the largest radius.",
+      "right": "All four ions have 18 electrons. Sulfur has only 16 protons, the fewest here, so its nucleus pulls the outer electrons least strongly, giving $\\text{S}^{2-}$ the largest radius.",
+      "wrong": {
+        "A": "$\\text{Ca}^{2+}$ has 20 protons pulling on 18 electrons. With the most protons, it pulls its shells in tightest and is the smallest ion here.",
+        "B": "$\\text{Cl}^-$ has 17 protons pulling on 18 electrons. That is one more proton than $\\text{S}^{2-}$ (16), so $\\text{Cl}^-$ is smaller.",
+        "C": "$\\text{K}^+$ has 19 protons pulling on 18 electrons. With 3 more protons than $\\text{S}^{2-}$, it pulls its shells in tighter."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Convert moles to mass ($m = n \\times M$) and volume from $\\text{cm}^3$ to $\\text{dm}^3$ ($\\div 1000$), then divide mass by volume in $\\text{dm}^3$.",
+      "right": "Mass of $\\text{NaNO}_3 = 0.100 \\times 85.0 = 8.50\\text{ g}$. Volume $= 250 \\div 1000 = 0.250\\text{ dm}^3$. Concentration $= 8.50 \\div 0.250 = 34.0\\text{ g dm}^{-3}$.",
+      "wrong": {
+        "A": "0.034 divides 8.50 g by 250 $\\text{cm}^3$, giving $\\text{g cm}^{-3}$. Convert 250 $\\text{cm}^3$ to 0.250 $\\text{dm}^3$ first.",
+        "B": "0.400 divides 0.100 mol by 0.250 $\\text{dm}^3$, giving $\\text{mol dm}^{-3}$. Multiply by molar mass (85.0) to get $\\text{g dm}^{-3}$.",
+        "C": "8.50 g is the total mass dissolved in 250 $\\text{cm}^3$, not the concentration per $\\text{dm}^3$. Divide by 0.250 $\\text{dm}^3$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Graphite and graphene consist of flat layers of carbon atoms bonded in hexagonal rings, whereas diamond has a 3D tetrahedral lattice.",
+      "right": "Graphene is a single flat sheet of hexagonal carbon rings, and graphite is built from stacked layers of those same flat hexagonal sheets.",
+      "wrong": {
+        "A": "Diamond has a 3D tetrahedral lattice where each carbon bonds to four others. Its six-membered rings are puckered, not flat.",
+        "B": "Graphene does have flat hexagonal rings, but graphite is made of stacked graphene layers, so graphite has them too.",
+        "C": "Graphite has flat hexagonal layers, and graphene is a single layer of graphite, so both contain flat hexagonal rings."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Convert kJ mol⁻¹ to J mol⁻¹ by multiplying by 1000, then divide by Avogadro's constant ($L$) to find the energy for one atom.",
+      "right": "$1312\\text{ kJ mol}^{-1} = 1.312 \\times 10^6\\text{ J mol}^{-1}$. Energy per atom $= (1.312 \\times 10^6) \\div (6.02 \\times 10^{23}) = 2.18 \\times 10^{-18}\\text{ J}$.",
+      "wrong": {
+        "A": "$1.09 \\times 10^{-18}$ divides the result by 2, treating the energy as being for an $\\text{H}_2$ molecule instead of 1 mol of H atoms.",
+        "C": "$1.09 \\times 10^{-21}$ both forgets to multiply kJ by 1000 to get joules and divides by 2 as if for $\\text{H}_2$.",
+        "D": "$2.18 \\times 10^{-21}$ forgets to convert kilojoules to joules ($1312 \\div 6.02 \\times 10^{23}$). Multiply by 1000 to get joules."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "A molecule is polar when it has polar bonds arranged unsymmetrically so their dipoles do not cancel.",
+      "right": "$\\text{NCl}_3$ has 3 bonding pairs and 1 lone pair on nitrogen, giving a trigonal pyramidal shape. Because it is not symmetrical, the polar $\\text{N—Cl}$ bond dipoles do not cancel out.",
+      "wrong": {
+        "A": "$\\text{BeCl}_2$ has 2 bonding pairs and no lone pairs, so it is linear. Its two equal bond dipoles point in opposite directions and cancel.",
+        "C": "$\\text{CCl}_4$ has 4 bonding pairs and no lone pairs, so it is symmetrical tetrahedral. All four bond dipoles cancel out.",
+        "D": "$\\text{PCl}_5$ has 5 bonding pairs and no lone pairs, so it is symmetrical trigonal bipyramidal. Its bond dipoles cancel out."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Write the full electron configuration up to zinc (atomic number 30) and add the electrons in every p subshell.",
+      "right": "Zinc (30 electrons) has configuration $1\\text{s}^2\\,2\\text{s}^2\\,2\\text{p}^6\\,3\\text{s}^2\\,3\\text{p}^6\\,3\\text{d}^{10}\\,4\\text{s}^2$. Both the 2p and 3p subshells are full, giving $6 + 6 = 12$ electrons in p orbitals.",
+      "wrong": {
+        "B": "10 is the number of electrons in zinc's 3d orbitals, not its p orbitals.",
+        "C": "8 is the total number of electrons in zinc's s orbitals ($2 + 2 + 2 + 2$ across 1s, 2s, 3s and 4s).",
+        "D": "6 is the number of electrons in a single p subshell (like 3p alone). Zinc has both 2p and 3p subshells filled."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "Find the moles of each element ($n = m \\div A_r$) and divide by the smaller number of moles to get the formula ratio.",
+      "right": "Moles of Ce $= 6.300 \\div 140.1 = 0.04497\\text{ mol}$. Moles of O atoms $= 1.439 \\div 16.0 = 0.08994\\text{ mol}$. Ratio $\\text{Ce} : \\text{O} = 1 : 2$, giving $\\text{CeO}_2$.",
+      "wrong": {
+        "A": "$\\text{CeO}_4$ comes from dividing 1.439 g by 8 (oxygen's atomic number) instead of 16.0, giving twice as many moles of oxygen.",
+        "B": "$\\text{Ce}_2\\text{O}_3$ gives a $1 : 1.5$ ratio, whereas the calculated ratio $0.08994 \\div 0.04497$ is $2.00$.",
+        "D": "$\\text{Ce}_3\\text{O}_4$ gives a $1 : 1.33$ ratio, whereas dividing $0.08994$ by $0.04497$ gives $2.00$, matching $\\text{CeO}_2$."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Cis–trans naming only works when the two C=C carbons share an identical group. E–Z naming is needed when all four groups around C=C are different.",
+      "right": "In A, the left carbon holds Cl and $\\text{CH}_3$, while the right carbon holds H and $\\text{C}_2\\text{H}_5$. With no matching group on both carbons, only E–Z naming can be used.",
+      "wrong": {
+        "B": "Both C=C carbons have an H atom on the same side, so this can be named cis-pent-2-ene.",
+        "C": "Both C=C carbons carry a Cl atom on opposite sides, so this can be named trans-1,2-dichloropropene.",
+        "D": "Both C=C carbons carry an H atom (and an ethyl group) on opposite sides, so this can be named trans-hex-3-ene."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "A",
+      "idea": "Initiation breaks the Cl—Cl bond by homolytic fission: one half-arrow from the bond points to each Cl atom.",
+      "right": "Half-arrows show one electron moving. In A, one half-arrow starts at the Cl—Cl bond and goes to each Cl atom, forming two $\\text{Cl}\\bullet$ radicals.",
+      "wrong": {
+        "B": "These half-arrows point from the Cl atoms into the bond, which shows bond formation rather than bond breaking.",
+        "C": "Both half-arrows move electrons from the bond onto the same Cl atom, showing heterolytic fission to form $\\text{Cl}^+$ and $\\text{Cl}^-$ ions instead of two radicals.",
+        "D": "One half-arrow goes from a Cl atom into the bond while the other moves away from the bond, which does not split the bond equally."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "A",
+      "idea": "In free-radical substitution, a Cl radical removes an H atom to make HCl and a carbon radical, never knocking off an $\\text{H}\\bullet$ radical.",
+      "right": "$\\text{CH}_4 + \\text{Cl}\\bullet \\rightarrow \\text{CH}_3\\text{Cl} + \\text{H}\\bullet$ cannot happen because breaking a C—H bond to leave a high-energy $\\text{H}\\bullet$ atom is unfavourable; $\\text{Cl}\\bullet$ forms HCl and $\\text{CH}_3\\bullet$ instead.",
+      "wrong": {
+        "B": "This is the real first propagation step, where $\\text{Cl}\\bullet$ abstracts an H atom to form $\\text{CH}_3\\bullet$ and HCl.",
+        "C": "This is the real second propagation step, where the $\\text{CH}_3\\bullet$ radical reacts with $\\text{Cl}_2$ to form $\\text{CH}_3\\text{Cl}$ and regenerate $\\text{Cl}\\bullet$.",
+        "D": "This is a real propagation step in further substitution, where excess $\\text{Cl}\\bullet$ removes an H atom from $\\text{CH}_3\\text{Cl}$."
+      },
+      "checked": "machine"
+    },
+    "13(c)": {
+      "key": "C",
+      "idea": "Termination joins two radicals to leave only stable molecules, whereas propagation keeps a radical alive in the products.",
+      "right": "In a termination step, two radicals combine to form a single covalent molecule, so no new free radicals are formed.",
+      "wrong": {
+        "A": "Covalent bonds are formed in both propagation (such as H—Cl and C—Cl) and termination.",
+        "B": "Free-radical substitution involves homolytic fission and radicals; heterolytic fission does not happen in propagation or termination.",
+        "D": "Ultraviolet radiation is only needed for initiation to break $\\text{Cl}_2$, not for either propagation or termination."
+      },
+      "checked": "machine"
+    }
+  }
+}

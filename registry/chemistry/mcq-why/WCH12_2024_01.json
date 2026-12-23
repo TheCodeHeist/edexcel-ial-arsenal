@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2024_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Intermolecular hydrogen bonding only occurs when hydrogen is bonded directly to fluorine, oxygen or nitrogen.",
+      "right": "Fluorine is small and very electronegative, so the H–F bond is strongly polarised. This lets HF molecules form hydrogen bonds with each other.",
+      "wrong": {
+        "B": "Tellurium has the same electronegativity as hydrogen (2.1), so H₂Te has non-polar bonds and no hydrogen bonding.",
+        "C": "Arsenic is less electronegative than hydrogen, and the As atom is too large to form hydrogen bonds.",
+        "D": "Tin is less electronegative than hydrogen, so the Sn–H bond lacks the strong δ+ hydrogen needed for hydrogen bonding."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Boiling or evaporating a molecular liquid breaks intermolecular forces, not the covalent bonds inside molecules.",
+      "right": "Liquid water holds molecules together with intermolecular hydrogen bonds. Boiling water to steam separates the molecules and breaks those hydrogen bonds.",
+      "wrong": {
+        "A": "Splitting H₂(g) into 2H(g) atoms breaks strong H–H covalent bonds, not intermolecular hydrogen bonds.",
+        "C": "Boiling liquid hydrogen breaks weak London forces between non-polar H₂ molecules. Hydrogen has no hydrogen bonds.",
+        "D": "Burning hydrogen in oxygen is a chemical reaction that breaks H–H and O=O covalent bonds and forms new O–H bonds."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "A molecule can have non-polar bonds (equal electronegativities) and still have a permanent dipole if a lone pair makes it asymmetrical.",
+      "right": "Phosphorus and hydrogen both have an electronegativity of 2.1, so P–H bonds are non-polar. However, PH₃ is trigonal pyramidal with a lone pair, making the molecule polar overall.",
+      "wrong": {
+        "A": "Nitrogen (3.0) and oxygen (3.5) have different electronegativities, so the bond in NO is polar.",
+        "B": "Beryllium (1.5) and chlorine (3.0) have very different electronegativities, giving polar bonds. Also, linear BeCl₂ is symmetrical so dipoles cancel.",
+        "D": "CI₄ is tetrahedral and symmetrical, so it has no overall dipole. Only London forces act between its molecules."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "London forces grow stronger with more electrons and with straight, unbranched chains that pack closely together.",
+      "right": "CH₃(CH₂)₇CH₃ has 9 carbons (more electrons than the 5-carbon alkanes) and an unbranched chain. Its larger surface contact gives the strongest London forces.",
+      "wrong": {
+        "A": "(CH₃)₄C only has 5 carbons, so it has fewer electrons, and its compact branched shape reduces surface contact.",
+        "B": "Pentane is unbranched, but it only has 5 carbons. With fewer electrons than the 9-carbon alkanes, its London forces are much weaker.",
+        "C": "(C₂H₅)₄C has the same number of electrons as nonane (9 carbons), but branching keeps the molecules further apart and weakens surface contact."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Ionic solids dissolve best in polar solvents that can hydrate or solvate the ions, and poorly in non-polar solvents.",
+      "right": "Cyclohexane is non-polar and only forms weak London forces. It cannot attract Li⁺ and Cl⁻ ions strongly enough to overcome the ionic lattice.",
+      "wrong": {
+        "A": "Liquid ammonia is polar and has a lone pair on nitrogen, so its molecules can surround and attract the Li⁺ and Cl⁻ ions.",
+        "C": "Methanol has a polar O–H group, allowing ion–dipole attractions with Li⁺ and Cl⁻ ions.",
+        "D": "Water is strongly polar and readily hydrates Li⁺ and Cl⁻ ions, so LiCl is very soluble in water."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Assign oxidation numbers using the more electronegative element as negative; hydrogen is +1 with non-metals and −1 with metals.",
+      "right": "In CH₄, carbon is more electronegative than hydrogen, so each H is +1 and C is −4. Neither element has an oxidation number of −1.",
+      "wrong": {
+        "A": "Fluorine is always −1 in compounds, so F has an oxidation number of −1 in HF (and H is +1).",
+        "B": "Sodium is a Group 1 metal (+1), so hydrogen acts as a hydride ion with an oxidation number of −1 in NaH.",
+        "C": "In hydrogen peroxide (H₂O₂), hydrogen is +1, which makes each oxygen atom −1."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Oxidation is an increase in oxidation number. Check how the oxidation number of each halogen changes from reactants to products.",
+      "right": "In Br₂, bromine starts at 0. In BrF, fluorine is more electronegative (−1), so bromine rises to +1. Bromine is oxidised.",
+      "wrong": {
+        "B": "In ClF₃ → ClF, chlorine drops from +3 to +1 (reduction), while fluorine stays at −1 throughout.",
+        "C": "In F₂ → HF, fluorine drops from 0 to −1, so it is reduced while oxygen is oxidised from −2 to 0.",
+        "D": "In KCl and HCl, chlorine stays at −1, and no oxidation numbers change. This is an acid–base reaction, not redox."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Check which ions form insoluble solids (AgCl and BaSO₄) and compare how much precipitate forms from equal volumes of 0.01 mol dm⁻³ solutions.",
+      "right": "Mixing BaCl₂(aq) and Ag₂SO₄(aq) precipitates both BaSO₄(s) and 2 mol of AgCl(s) per mole of BaCl₂. Getting two insoluble solids gives the greatest total mass of precipitate.",
+      "wrong": {
+        "A": "BaCl₂ and AgNO₃ only precipitate 1 mol of AgCl(s) per mole of AgNO₃; Ba(NO₃)₂ stays dissolved. Mixing with Ag₂SO₄ precipitates twice as much AgCl(s) plus BaSO₄(s).",
+        "C": "Neither Ba(NO₃)₂ nor NaCl is insoluble, so mixing BaCl₂ and NaNO₃ gives no precipitate at all.",
+        "D": "BaCl₂ and Na₂SO₄ only precipitate BaSO₄(s); NaCl stays dissolved. Mixing with Ag₂SO₄ gives that same BaSO₄ plus AgCl(s)."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Carbonate and hydrogencarbonate ions fizz with dilute acid, releasing carbon dioxide gas.",
+      "right": "Adding dilute nitric acid to HCO₃⁻(aq) produces CO₂ gas, seen as fizzing (effervescence). You can then confirm the gas turns limewater cloudy.",
+      "wrong": {
+        "A": "Sodium carbonate is used to test for acidic groups like carboxylic acids, not another carbonate-type ion. Both are bases, so nothing fizzes.",
+        "B": "Sodium hydroxide reacts with HCO₃⁻ to form CO₃²⁻ and water, giving no gas or precipitate to observe.",
+        "D": "Aqueous ammonia is used to tell apart silver halide precipitates, not to test for hydrogencarbonate ions."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Use the equation ratio to find moles of Na₂S₂O₃, divide by concentration to get volume in dm³, then multiply by 1000 for cm³.",
+      "right": "Ratio Br₂ : Na₂S₂O₃ is 1 : 2, so 0.01 mol Br₂ needs 0.02 mol Na₂S₂O₃. Volume = 0.02 ÷ 0.5 = 0.04 dm³, which is 0.04 × 1000 = 40 cm³.",
+      "wrong": {
+        "A": "0.01 comes from using a 2 : 1 ratio backwards (0.01 ÷ 2 = 0.005 mol), dividing by 0.5 to get 0.01 dm³, and forgetting to convert dm³ to cm³.",
+        "B": "0.04 is the right volume in dm³ (0.02 ÷ 0.5). You forgot to multiply by 1000 to convert into cm³.",
+        "C": "10 cm³ uses the 1 : 2 ratio the wrong way round (0.005 ÷ 0.5 = 0.01 dm³ = 10 cm³). Each mole of Br₂ needs 2 moles of Na₂S₂O₃."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "Find moles of NH₄NO₃ first, double it because each formula unit holds 2 N atoms, then multiply by 14.0 g mol⁻¹.",
+      "right": "Moles of NH₄NO₃ = 2.0 × (50 ÷ 1000) = 0.10 mol. Each formula unit has 2 N atoms (in NH₄⁺ and NO₃⁻), giving 0.20 mol N. Mass = 0.20 × 14.0 = 2.8 g.",
+      "wrong": {
+        "A": "35 is the percentage by mass of nitrogen in NH₄NO₃ (28 ÷ 80 × 100), not the mass in this solution.",
+        "B": "8.0 g is the total mass of ammonium nitrate (0.10 × 80), not just the nitrogen atoms inside it.",
+        "D": "1.4 g comes from taking only 1 N atom per formula unit (0.10 × 14.0). NH₄NO₃ contains two N atoms: one in NH₄⁺ and one in NO₃⁻."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Down Group 7, molecules gain more electrons so boiling point rises, while larger atoms with more shielding attract electrons less strongly.",
+      "right": "More electrons strengthen London forces, so boiling temperature increases down Group 7. Larger atomic radius and more shielding weaken attraction for electrons, so electronegativity and oxidising power both decrease.",
+      "wrong": {
+        "B": "This gets all three trends backwards. Bigger molecules boil at higher temperatures, and larger atoms pull electrons more weakly.",
+        "C": "Boiling temperature increases and electronegativity decreases, which are right. But weaker pull on electrons means oxidising power also decreases down the group.",
+        "D": "Boiling temperature rises down Group 7 because London forces get stronger with more electrons, and electronegativity falls as atomic radius grows."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "Higher temperature gives particles more kinetic energy, shifting the Maxwell–Boltzmann curve so far more collisions have energy ≥ Ea.",
+      "right": "At higher temperature, a much larger fraction of molecules have energy equal to or above the activation energy Ea. Combined with faster movement, the frequency of successful collisions with E ≥ Ea increases.",
+      "wrong": {
+        "A": "Temperature does not change the activation energy Ea; only a catalyst lowers Ea by providing an alternative pathway.",
+        "B": "Particles do collide slightly more often, but that alone is a small effect. Saying only that collisions increase misses the main reason: collision energy vs Ea.",
+        "C": "Higher kinetic energy explains why molecules move faster, but rate depends on how often molecules actually collide with E ≥ Ea."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "A catalyst speeds up forward and backward reactions equally, so it helps reach equilibrium faster without shifting its position.",
+      "right": "Temperature and pressure can shift the position of equilibrium, but catalysts never change the equilibrium position. So statement A is false.",
+      "wrong": {
+        "B": "At dynamic equilibrium, both reactions continue at the same speed, so reactant and product concentrations stay constant. This statement is true.",
+        "C": "Equal forward and backward rates is the exact definition of dynamic equilibrium. This statement is true.",
+        "D": "A reversible system settles to the same equilibrium mixture whether you start from reactants or products. This statement is true."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "D",
+      "idea": "Hydrolysis speed depends on the C–X bond enthalpy: a weaker C–X bond breaks faster and gives a silver halide precipitate sooner.",
+      "right": "Going down Group 7, halogen atoms get larger and the C–X bond gets longer and weaker. C–I has the lowest bond enthalpy, so 1-iodobutane hydrolyses fastest and forms AgI first.",
+      "wrong": {
+        "A": "The C–Br bond is stronger than C–I, so 1-bromobutane hydrolyses more slowly than 1-iodobutane.",
+        "B": "The C–Cl bond is stronger than both C–Br and C–I, so 1-chlorobutane takes longer to form a precipitate.",
+        "C": "The C–F bond is very strong, so 1-fluorobutane hardly hydrolyses at all and would not beat 1-iodobutane."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "Count every distinct way to connect a ring of 3 or 4 carbons with one –OH group for C₄H₈O.",
+      "right": "There are 4 cyclic alcohol structural isomers: cyclobutanol (4-carbon ring), plus three 3-carbon ring isomers — 1-methylcyclopropanol, 2-methylcyclopropanol and cyclopropylmethanol.",
+      "wrong": {
+        "A": "2 misses most of the 3-membered ring isomers (for example counting only cyclobutanol and one methylcyclopropanol).",
+        "B": "3 usually overlooks cyclopropylmethanol (–CH₂OH attached to a cyclopropane ring) or treats both methylcyclopropanols as one.",
+        "D": "5 either counts cis/trans stereoisomers of 2-methylcyclopropanol or includes a cyclic ether like tetrahydrofuran, which is not an alcohol."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "C",
+      "idea": "Incomplete combustion forms carbon monoxide (CO) and water, and remember to count the oxygen atom inside butan-1-ol when balancing.",
+      "right": "Butan-1-ol (C₄H₁₀O) burns in limited oxygen to give 4CO and 5H₂O, which needs 9 oxygen atoms on the right. The alcohol supplies 1 O atom, leaving 8 O atoms, so 4O₂ balances it.",
+      "wrong": {
+        "A": "This forms CO₂, which is complete combustion, not incomplete combustion.",
+        "B": "This forms CO₂ (complete combustion) and also miscounts the O atom in the alcohol, giving 14 O atoms on the left vs 13 on the right.",
+        "D": "This gives 4CO + 5H₂O (9 O atoms on the right), but uses 4½O₂ (9 O atoms) and forgets the 1 O atom already in butan-1-ol."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "A",
+      "idea": "All three reagents replace the –OH group in a tertiary alcohol with –Cl.",
+      "right": "Alcohols react with PCl₅ to make chloroalkanes, and tertiary alcohols also react rapidly with concentrated HCl at room temperature. Concentrated H₂SO₄ and KCl generate HCl in the flask, so 1, 2 and 3 all work.",
+      "wrong": {
+        "B": "This leaves out 2, forgetting that concentrated HCl alone easily converts tertiary alcohols into chloroalkanes by shaking.",
+        "C": "This leaves out 1, forgetting that solid PCl₅ reacts with all alcohols, including tertiary ones, to form a chloroalkane.",
+        "D": "This leaves out both concentrated HCl (2) and the HCl made from concentrated H₂SO₄ + KCl (3), which both chlorinate tertiary alcohols."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "D",
+      "idea": "Oxidising a primary alcohol to a carboxylic acid needs 2 [O], and oxidising a secondary alcohol to a ketone needs 1 [O].",
+      "right": "Pentane-1,3,5-triol has two primary alcohol groups (ends) and one secondary alcohol group (middle). Each end needs 2 mol [O] to become –COOH, and the middle needs 1 mol [O] to become C=O: 2 + 2 + 1 = 5 mol [O].",
+      "wrong": {
+        "A": "2 mol [O] would only oxidise one primary alcohol to a carboxylic acid, leaving the other two –OH groups unchanged.",
+        "B": "3 mol [O] comes from using 1 [O] for each of the three –OH groups, which only turns the primary alcohols into aldehydes, not carboxylic acids.",
+        "C": "4 mol [O] oxidises the two primary alcohols to carboxylic acids (2 × 2), but forgets the 1 [O] needed for the middle secondary alcohol."
+      },
+      "checked": "machine"
+    },
+    "20": {
+      "key": "B",
+      "idea": "Match the highest significant peak (molecular ion M⁺) to the Mr, then use major fragment peaks like m/z = 43 (CH₃CO⁺) and 15 (CH₃⁺) to identify the structure.",
+      "right": "The molecular ion peak is at m/z = 58, matching propanone (CH₃COCH₃, Mr = 58). Breaking off a CH₃• radical leaves CH₃CO⁺ at m/z = 43 (the tallest peak) and CH₃⁺ gives m/z = 15, with no m/z = 29 peak.",
+      "wrong": {
+        "A": "CH₃COOH has Mr = 60, so its molecular ion peak would be at m/z = 60, and losing CH₃ would give a peak at m/z = 45, neither of which is present.",
+        "C": "Propanal (CH₃CH₂CHO) has Mr = 58, but it splits to give strong peaks at m/z = 29 (CHO⁺ and CH₃CH₂⁺). Here the m/z = 29 peak is missing.",
+        "D": "Butane (CH₃CH₂CH₂CH₃) has Mr = 58 and gives m/z = 43 (C₃H₇⁺), but splitting in the middle would also produce a clear m/z = 29 (C₂H₅⁺) peak."
+      },
+      "checked": "machine"
+    }
+  }
+}

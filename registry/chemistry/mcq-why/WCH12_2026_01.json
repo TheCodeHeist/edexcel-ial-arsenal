@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2026_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "On an enthalpy profile, activation energy goes from the starting level up to the peak, while $\\Delta H$ is the vertical gap between reactants and products.",
+      "right": "From reactants to the peak is $+30\\text{ kJ mol}^{-1}$, and products sit $40\\text{ kJ mol}^{-1}$ below reactants. So going from products up to the peak takes $40 + 30 = +70\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "B": "−30 kJ mol⁻¹ flips the forward activation energy (+30). The backward enthalpy change goes up from products to reactants, so it is $+40\\text{ kJ mol}^{-1}$.",
+        "C": "−70 kJ mol⁻¹ adds the 40 and 30 gaps with a minus sign. The forward enthalpy change is simply from reactants to products, which is $-40\\text{ kJ mol}^{-1}$.",
+        "D": "+40 kJ mol⁻¹ is the enthalpy change for the backward reaction. Since the products sit lower than the reactants, the forward reaction is $-40\\text{ kJ mol}^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Atomisation breaks bonds into gaseous atoms (always endothermic). Combustion releases heat (always exothermic). Formation can be either.",
+      "right": "$\\Delta_{\\text{at}} H$ is always positive because energy is needed to break bonds into separate gaseous atoms. $\\Delta_c H$ is always negative because burning releases energy. $\\Delta_f H$ can be exothermic or endothermic depending on the compound.",
+      "wrong": {
+        "A": "$\\Delta_{\\text{at}} H$ cannot be negative because separating bonded atoms into gaseous atoms always takes in energy.",
+        "B": "Combustion always releases energy ($\\Delta_c H$ is negative, not positive), and $\\Delta_f H$ can be positive for endothermic compounds like NO.",
+        "D": "$\\Delta_{\\text{at}} H$ is always positive, not negative, and $\\Delta_f H$ can be either positive or negative."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Use $Q = m c \\Delta T$, where $m$ is the mass of solution in grams and $\\Delta T$ is the change in temperature.",
+      "right": "Taking $50\\text{ cm}^3$ of solution as $50\\text{ g}$ with $c = 4.18\\text{ J g}^{-1\\circ}\\text{C}^{-1}$, the temperature rise is $34.5 - 21.0 = 13.5^\\circ\\text{C}$. So $Q = 50 \\times 4.18 \\times 13.5\\text{ J}$.",
+      "wrong": {
+        "B": "This divides by $\\Delta T$ (13.5) instead of multiplying by it in $Q = m c \\Delta T$.",
+        "C": "This multiplies by the final temperature ($34.5^\\circ\\text{C}$) instead of the temperature rise ($34.5 - 21.0 = 13.5^\\circ\\text{C}$).",
+        "D": "This makes two errors: it uses the final temperature ($34.5^\\circ\\text{C}$) instead of the temperature rise, and divides instead of multiplying."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "$\\Delta_r H = \\Sigma\\Delta_f H(\\text{products}) - \\Sigma\\Delta_f H(\\text{reactants})$, remembering elements in standard states have $\\Delta_f H = 0$.",
+      "right": "$\\ce{H2(g)}$ is an element, so its $\\Delta_f H = 0$. Therefore $\\Delta_r H = -425 - (-394) = -425 + 394 = -31\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "A": "−819 kJ mol⁻¹ adds $-425 + (-394)$ instead of subtracting the reactant's enthalpy of formation.",
+        "C": "+31 kJ mol⁻¹ calculates $-394 - (-425)$, subtracting product from reactant instead of reactant from product.",
+        "D": "+819 kJ mol⁻¹ adds the two values and reverses the sign ($+425 + 394$)."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "A",
+      "idea": "Hydrogen bonding only occurs between molecules when H is covalently bonded to N, O or F.",
+      "right": "Ammonia ($\\ce{NH3}$) has H atoms bonded directly to electronegative N, and N has a lone pair, so liquid $\\ce{NH3}$ forms hydrogen bonds.",
+      "wrong": {
+        "B": "In $\\ce{HBr}$, Br is too large and not electronegative enough to form hydrogen bonds; it has permanent dipole–dipole and London forces.",
+        "C": "In $\\ce{H2S}$, S is not electronegative enough for hydrogen bonding; only N, O and F form hydrogen bonds.",
+        "D": "In $\\ce{SiH4}$, H is bonded to Si (not N, O or F), and the symmetrical molecule is non-polar with only London forces."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "B",
+      "idea": "London forces grow stronger as the total number of electrons in a molecule increases.",
+      "right": "Count the electrons per molecule: $\\ce{HBr}$ has $1 + 35 = 36$ electrons, far more than $\\ce{NH3}$ (10), $\\ce{H2S}$ (18) or $\\ce{SiH4}$ (18). More electrons mean stronger temporary dipoles and stronger London forces.",
+      "wrong": {
+        "A": "$\\ce{NH3}$ has only 10 electrons per molecule, giving it the weakest London forces here (even though its overall boiling point is raised by hydrogen bonding).",
+        "C": "$\\ce{H2S}$ has 18 electrons per molecule, half as many as $\\ce{HBr}$'s 36, so its London forces are weaker.",
+        "D": "$\\ce{SiH4}$ has 18 electrons per molecule, fewer than $\\ce{HBr}$'s 36, so its London forces are weaker."
+      },
+      "checked": "machine"
+    },
+    "5(c)": {
+      "key": "D",
+      "idea": "A molecule has no permanent dipole if it is completely symmetrical so its bond dipoles cancel out.",
+      "right": "Silane ($\\ce{SiH4}$) has a symmetrical tetrahedral shape with four identical Si–H bonds, so all bond dipoles cancel out and the molecule has no permanent dipole.",
+      "wrong": {
+        "A": "$\\ce{NH3}$ is trigonal pyramidal with a lone pair on N, so its polar N–H bond dipoles do not cancel.",
+        "B": "$\\ce{HBr}$ is a diatomic molecule with a polar H–Br bond, so it has a permanent dipole.",
+        "C": "$\\ce{H2S}$ is bent (V-shaped) because of two lone pairs on S, so its bond dipoles do not cancel."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Set the sum of oxidation numbers to 0 for each neutral compound, taking Na as +1 and O as −2.",
+      "right": "In $\\ce{Na2SO3}$, $2(+1) + \\text{S} + 3(-2) = 0$, giving $\\text{S} = +4$. That is higher than in the other three compounds.",
+      "wrong": {
+        "B": "In $\\ce{Na2S2O4}$, $2(+1) + 2\\text{S} + 4(-2) = 0$, so the average oxidation state of S is $+3$, lower than $+4$.",
+        "C": "In $\\ce{Na2S3O6}$, $2(+1) + 3\\text{S} + 6(-2) = 0$, so the average oxidation state of S is $+3.33$, lower than $+4$.",
+        "D": "In $\\ce{Na2S4O6}$, $2(+1) + 4\\text{S} + 6(-2) = 0$, so the average oxidation state of S is $+2.5$, lower than $+4$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "An oxidising agent takes electrons from another substance. Gaining electrons is reduction (OIL RIG).",
+      "right": "An oxidising agent oxidises something else by removing electrons from it, so the oxidising agent itself gains electrons and is reduced.",
+      "wrong": {
+        "A": "Gaining electrons is reduction, not oxidation.",
+        "C": "Losing electrons and being oxidised describes a reducing agent, not an oxidising agent.",
+        "D": "A species that loses electrons is oxidised, not reduced, and that describes a reducing agent."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "In disproportionation, the same element is both oxidised and reduced from a single oxidation state.",
+      "right": "In $\\ce{MnO2 + 4HCl -> MnCl2 + Cl2 + 2H2O}$, Mn is reduced (+4 to +2) while a different element, Cl, is oxidised (−1 to 0). Since no single element is both oxidised and reduced, it is not disproportionation.",
+      "wrong": {
+        "A": "Mn changes from +6 in $\\ce{MnO4^{2-}}$ to +7 in $\\ce{MnO4-}$ (oxidised) and +4 in $\\ce{MnO2}$ (reduced), so this is disproportionation.",
+        "B": "Cu changes from +1 in $\\ce{Cu2O}$ to +2 in $\\ce{CuSO4}$ (oxidised) and 0 in $\\ce{Cu}$ (reduced), so this is disproportionation.",
+        "C": "I changes from +1 in $\\ce{IO-}$ to −1 in $\\ce{I-}$ (reduced) and +5 in $\\ce{IO3-}$ (oxidised), so this is disproportionation."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "In a balanced half-equation, total electric charge on both sides must be equal.",
+      "right": "The right-hand side has total charge $-1$ (from $\\ce{Cl-}$). On the left, $-1 + 6(+1) - n = 5 - n$. For $5 - n = -1$, $n = 6$ (matching Cl changing from +5 to −1).",
+      "wrong": {
+        "A": "$n = 4$ gives a total charge of $+1$ on the left side instead of $-1$ to match the right side.",
+        "B": "$n = 5$ gives a total charge of $0$ on the left side instead of $-1$.",
+        "D": "$n = 7$ gives a total charge of $-2$ on the left side instead of $-1$."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "D",
+      "idea": "Forward reaction rate depends on reactant concentrations (or pressures), temperature, and catalyst surface area — not on removing a product.",
+      "right": "Removing $\\ce{NH3}$ slows the reverse reaction so equilibrium shifts right, but it does not change how fast $\\ce{N2}$ and $\\ce{H2}$ collide, so the forward rate does not increase.",
+      "wrong": {
+        "A": "Smaller catalyst pieces give a larger surface area, increasing the rate of the forward reaction.",
+        "B": "Higher pressure packs $\\ce{N2}$ and $\\ce{H2}$ molecules closer together, increasing collision frequency and forward rate.",
+        "C": "Higher temperature makes particles move faster and gives more molecules energy above $E_a$, increasing forward rate."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "C",
+      "idea": "Calculate nitrogen's oxidation number before and after each reaction, taking H as +1 and O as −2.",
+      "right": "In $4\\ce{NH3} + 5\\ce{O2} \\rightarrow 4\\ce{NO} + 6\\ce{H2O}$, N changes from −3 in $\\ce{NH3}$ to +2 in $\\ce{NO}$ — a change of 5, larger than any other option.",
+      "wrong": {
+        "A": "In $2\\ce{NO} + \\ce{O2} \\rightarrow 2\\ce{NO2}$, N changes from +2 to +4, a change of only 2.",
+        "B": "In $3\\ce{NO2} + \\ce{H2O} \\rightarrow 2\\ce{HNO3} + \\ce{NO}$, N changes from +4 to +5 (change of 1) and +2 (change of 2).",
+        "D": "In $4\\ce{NH3} + 6\\ce{NO} \\rightarrow 5\\ce{N2} + 6\\ce{H2O}$, N changes from −3 to 0 (change of 3) and from +2 to 0 (change of 2)."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "B",
+      "idea": "Industrial conditions balance yield, rate and cost: 450 °C is needed so the catalyst works fast enough, even though lower temperature would give higher yield.",
+      "right": "At temperatures much below 450 °C, the vanadium(V) oxide catalyst does not work efficiently and the reaction is too slow.",
+      "wrong": {
+        "A": "The forward reaction is exothermic ($\\Delta H$ is negative), so lowering temperature actually increases the equilibrium yield of $\\ce{SO3}$.",
+        "C": "There are 3 gas moles on the left and 2 on the right, so increasing pressure increases the equilibrium yield of $\\ce{SO3}$.",
+        "D": "Lower pressures allow thinner vessel walls, so vessel costs decrease at lower pressure (higher pressure increases costs)."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "The most probable energy is the horizontal (x-axis) value at the peak of the curve. Lower temperature gives a taller peak shifted to the left.",
+      "right": "The taller curve on the left is at the lower temperature. Its peak sits directly above horizontal coordinate C, so C is the most probable energy at the lower temperature.",
+      "wrong": {
+        "A": "A is on the vertical axis — it shows the number of molecules at the most probable energy, not the energy itself.",
+        "B": "B is on the vertical axis — it shows the number of molecules at the peak of the higher-temperature curve.",
+        "D": "D is on the horizontal axis, but under the lower, wider curve — it is the most probable energy at the higher temperature."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "To make the mixture more purple, shift the equilibrium left towards $\\ce{V^{2+}}$ by adding one of the products.",
+      "right": "Increasing pH adds $\\ce{OH-}$ ions. By Le Chatelier's principle, higher $[\\ce{OH-}]$ shifts equilibrium left to use up $\\ce{OH-}$, forming more purple $\\ce{V^{2+}}$.",
+      "wrong": {
+        "A": "Precipitating $\\ce{V^{3+}}$ removes a product, which shifts equilibrium right to replace it, using up purple $\\ce{V^{2+}}$.",
+        "B": "Adding an acid introduces $\\ce{H+}$ that removes $\\ce{OH-}$, shifting equilibrium right and turning the solution greener.",
+        "C": "Letting $\\ce{H2}$ escape removes a product, shifting equilibrium right and turning the solution greener."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "Cis–trans (E/Z) isomerism at a C=C bond requires each double-bonded carbon to hold two different groups.",
+      "right": "The right-hand C=C bond has two different groups on each carbon, giving one pair of cis–trans isomers. The left-hand C=C bond has two identical $\\ce{-CH3}$ groups on its end carbon, so it has no cis–trans isomers — only one pair exists in total, not two.",
+      "wrong": {
+        "A": "This statement is true: geraniol has a primary $\\ce{-CH2OH}$ group, which reduces orange dichromate(VI) to green $\\ce{Cr^{3+}}$ on heating.",
+        "B": "This statement is true: counting the skeletal formula shows three $\\ce{CH3}$ ends and three $\\ce{CH2}$ carbons (two between the double bonds, one next to OH).",
+        "C": "This statement is true: geraniol contains C=C double bonds, which undergo addition with bromine and decolourise it."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "Primary alcohols ($\\ce{-CH2OH}$) oxidise to aldehydes and then carboxylic acids; secondary alcohols ($\\ce{-CH(OH)-}$) oxidise to ketones.",
+      "right": "The molecule has primary $\\ce{-CH2OH}$ groups at both ends (forming aldehydes and carboxylic acids) and four secondary $\\ce{-CH(OH)-}$ groups along the middle chain (forming ketones).",
+      "wrong": {
+        "A": "This misses the four secondary alcohol groups along the middle of the chain, which oxidise to ketones.",
+        "C": "This misses the two primary $\\ce{-CH2OH}$ groups at the ends, which oxidise to aldehydes and carboxylic acids.",
+        "D": "None of the six —OH groups are tertiary, so every single one of them can be oxidised."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "D",
+      "idea": "Less dense cyclohexane floats on top of water. Iodine dissolves in water as yellow/brown and in non-polar cyclohexane as purple.",
+      "right": "Cyclohexane is less dense than water, so it forms the upper layer, while water forms the lower layer. Iodine moves mainly into cyclohexane (purple upper layer), leaving a pale yellow dilute aqueous lower layer.",
+      "wrong": {
+        "A": "Iodine turns cyclohexane purple (not yellow), and after extraction most iodine leaves the aqueous layer so the lower water layer is yellow rather than brown.",
+        "B": "This swaps the densities, putting the purple cyclohexane layer at the bottom instead of floating on top.",
+        "C": "Iodine in non-polar cyclohexane is purple, not brown."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Use the IR spectrum to spot —OH or C=O groups, and read the molecular ion ($m/z = M_r$) in the mass spectrum.",
+      "right": "In ir 1, there is neither a broad alcohol O–H peak (around 3300 cm⁻¹) nor a C=O peak (around 1700 cm⁻¹), so it is 2-iodopropane. In ms 1, the molecular ion peak is at $m/z = 170$ ($M_r$ of 2-iodopropane), with $\\ce{I+}$ at 127. Both are 2-iodopropane.",
+      "wrong": {
+        "B": "ir 1 is 2-iodopropane, whereas ms 2 has its molecular ion at $m/z = 58$, which is propanone ($M_r = 58$), not 2-iodopropane.",
+        "C": "ir 2 has a broad O–H peak around 3350 cm⁻¹ and no C=O peak, so it is propan-2-ol, whereas ms 1 ($m/z = 170$) is 2-iodopropane.",
+        "D": "ir 2 is propan-2-ol ($M_r = 60$), whereas ms 2 ends at $m/z = 58$ (propanone), not 60."
+      },
+      "checked": "machine"
+    }
+  }
+}
