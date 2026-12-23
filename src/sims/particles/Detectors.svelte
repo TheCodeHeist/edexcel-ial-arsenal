@@ -208,7 +208,7 @@
         </div>
       {/if}
     </div>
-    <Carousel newDesignPhoneLab noun="detectors" listClass="picker" role="group" aria-label="Detector">
+    <Carousel newDesignPhoneLab noun="detectors" data-lab-presets listClass="picker" role="group" aria-label="Detector">
       <button type="button" class="fchip" aria-pressed={prefs.det === 'cloud'} onclick={() => choose('cloud')}>Cloud chamber</button>
       <button type="button" class="fchip" aria-pressed={prefs.det === 'bubble'} onclick={() => choose('bubble')}>Bubble chamber</button>
       <button type="button" class="fchip" aria-pressed={prefs.det === 'collider'} onclick={() => choose('collider')}>Collider detector <span class="beyond">beyond the spec</span></button>
@@ -428,7 +428,7 @@
       <div class="ph"><h2>Sources <small class="ph-s">pick any mix</small></h2></div>
       <div class="srcs" role="group" aria-label="Sources">
         {#each CSOURCES as s (s.id)}
-          <button type="button" class="fchip" aria-pressed={prefs.srcs.includes(s.id)} onclick={() => toggleSrc(s.id)}>{s.label}</button>
+          <button type="button" class="fchip" aria-pressed={prefs.srcs.includes(s.id)} data-sim-toggle onclick={() => toggleSrc(s.id)}>{s.label}</button>
         {/each}
       </div>
       <div class="mixes"><small>Quick mixes:</small>{#each MIXES as [n, ids] (n)}<button type="button" class="linkish" onclick={() => { prefs.srcs = [...ids]; if (ids[0]) prefs.info = ids[0]; }}>{n}</button>{/each}</div>

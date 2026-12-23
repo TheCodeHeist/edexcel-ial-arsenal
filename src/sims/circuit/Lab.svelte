@@ -121,7 +121,7 @@
           <div><dt>R = V / I</dt><dd>{Math.abs(m.i) < 1e-6 ? '—' : ohms(Math.abs(m.v / m.i))}</dd></div>
         </dl>
         <div class="graph-acts">
-          <button class="btn" type="button" aria-pressed={showCurve} onclick={() => (showCurve = !showCurve)}>{showCurve ? 'Hide' : 'Show'} the true curve</button>
+          <button class="btn" type="button" aria-pressed={showCurve} data-sim-toggle onclick={() => (showCurve = !showCurve)}>{showCurve ? 'Hide' : 'Show'} the true curve</button>
           <button class="btn" type="button" disabled={!pts.length || sweeping} onclick={() => (pts = [])}>Clear readings</button>
           {#if pts.length}<CopyButton text={ivText} label="Copy the readings as a table" />{/if}
         </div>

@@ -67,7 +67,7 @@
       {/if}
     </div>
 
-    <Carousel newDesignPhoneLab noun="Hess cycles" listClass="picker" role="group" aria-label="Choose a Hess cycle">
+    <Carousel newDesignPhoneLab data-lab-presets noun="Hess cycles" listClass="picker" role="group" aria-label="Choose a Hess cycle">
       {#each HESS_CYCLES as c (c.id)}
         <button type="button" class="chip" class:on={prefs.cycle === c.id} aria-pressed={prefs.cycle === c.id} onclick={() => pickCycle(c.id)}>{c.name}</button>
       {/each}
@@ -153,7 +153,7 @@
 
     {#if phoneBeta}<div class="en-hess-route-row">{@render routeSelector()}</div>{/if}
     <div class="playbar en-hess-custom-row">
-      <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} onclick={() => (prefs.custom = !prefs.custom)}>
+      <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} data-sim-toggle onclick={() => (prefs.custom = !prefs.custom)}>
         {prefs.custom ? 'Custom values: ON' : 'Edit ΔH₁ / ΔH₂'}
       </button>
     </div>

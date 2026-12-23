@@ -8,6 +8,7 @@
      flick, rubber band, a spring on the way up). Here the engine resizes the panel instead of sliding it, through
      --app-sheet-h (registered in app-shell.css so it can be animated). */
   import { onMount, tick } from 'svelte';
+  import { outsideDrawerTap } from './drawer/outsideTap';
   import * as Drawer from './drawer';
   import { calmPhoneDrawers } from './dialog/sheet';
 
@@ -23,6 +24,7 @@
   let openPane = $state<PaneId | null>(null);
   let snap = $state(1);
   let cap = $state<HTMLElement>();
+  let rail = $state<HTMLElement>();
   let engine: Drawer.SheetMotion | null = null;
 
   const activePane = $derived(openPane ? panes.find((p) => p.id === openPane) ?? null : null);
@@ -106,6 +108,19 @@
     engine.expandWhileTyping((n) => !!n.closest('.layout:not([hidden])>:not(.stage)'));
     engine.enter();
   }
+
+  $effect(() => {
+    const selected = openPane, ledge = cap, launcher = rail;
+    if (!selected || !ledge || !launcher) return;
+    return outsideDrawerTap(el => {
+      if (ledge.contains(el) || launcher.contains(el)) return true;
+      const panel = el.closest('.layout:not([hidden]) > *');
+      if (!panel) return false;
+      if (selected === 'learn') return !panel.matches('.stage,.side');
+      const classes = { controls: 'side', parts: 'tray', inspector: 'inspector', stock: 'shelf', notebook: 'nb' };
+      return panel.classList.contains(classes[selected]);
+    }, showStage);
+  });
 
   onMount(() => {
     const r = document.documentElement;
@@ -272,7 +287,7 @@
     </div>
   {/if}
 
-  <nav class="app-deck-bar" aria-label="Workspace panels">
+  <nav class="app-deck-bar" aria-label="Workspace panels" bind:this={rail}>
     <div class="app-deck-tabs" role="tablist">
       <button
         type="button"
