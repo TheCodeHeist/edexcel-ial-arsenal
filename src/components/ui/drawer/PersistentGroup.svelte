@@ -334,6 +334,9 @@
     overflow:hidden; overflow:clip;
   }
   .group-shell:not([inert]) { pointer-events:auto; box-shadow:var(--overlay-shadow); }
+  /* The rail owns its own shadow; the phone sheet should not reveal a
+     second, unclipped shadow when its animated lip settles. */
+  :global(:root[data-surface="phone"]) .group-shell:not([inert]) { box-shadow:none; }
   .group-shell::after {
     content:""; position:absolute; inset:0; border:1px solid var(--rim); border-radius:inherit;
     pointer-events:none; opacity:0; transition:opacity .13s ease-out;
