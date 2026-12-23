@@ -136,8 +136,14 @@
 .layout[data-app-workspace-manual]{
   grid-template-columns:minmax(0,1fr);
 }
-:root[data-surface="phone"][data-ui="flat"] body.sim[data-tool="d-block-colour-bench"]:has(.layout[data-app-workspace-manual]:not([hidden])){
+/* The rail and sheet are viewport-fixed descendants of the Next canvas. Keep
+   the existing bottom reserve *inside* that canvas: at the last scroll stop
+   the old body padding put the entire rail below its clipping boundary.
+   Safari can clip that fixed layer during scrolling. The bench needs no
+   canvas clip (its stage, sheet and lists contain their own content). */
+:root[data-surface="phone"][data-ui="flat"] body.sim[data-tool="d-block-colour-bench"]:has(.layout[data-app-workspace-manual]:not([hidden])) .canvas{
   padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
+  overflow:visible;
 }
 .dblock-bench-dock[hidden]{display:none}
 .dblock-bench-dock .panel{background:none;border:0;box-shadow:none}

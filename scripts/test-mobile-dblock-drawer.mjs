@@ -278,6 +278,65 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
   } finally {await p.close()}
 }
 
+// Mobile Safari may clip fixed descendants of an overflow:clip ancestor
+// at the page's last scroll stop. Check the invariant itself even in Chromium,
+// whose paint/hit-testing does not currently reproduce Safari's clipping.
+async function checkScrollRail(width,height,insets){
+  const {p,errors}=await page(width,height,'next',{motion:'reduce'});
+  try{
+    const cdp=await p.context().newCDPSession(p);
+    if(insets)await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets});
+    await p.goto(lab('next')+'#explore',{waitUntil:'domcontentloaded'});
+    const rail=p.locator('.dblock-bench-dock .group-rail'), top=p.locator('header.top');
+    await rail.waitFor({timeout:35000});
+    await p.evaluate(()=>document.fonts.ready);
+    const initial=await box(rail);
+    for(const mode of ['Explore','Predict','Unknown ion']){
+      await top.getByRole('tab',{name:mode,exact:true}).tap();
+      await p.evaluate(()=>window.scrollTo(0,0));
+      const x=Math.round(width/2), y0=Math.round(height*.77), y1=Math.round(height*.27);
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:y0}]});
+      for(let i=1;i<=8;i++){
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:Math.round(y0+(y1-y0)*i/8)}]});
+        await p.waitForTimeout(25);
+      }
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await p.waitForFunction(()=>scrollY>0);
+      // Scroll the rest, if any, after a trusted physical swipe.
+      await p.waitForTimeout(400);
+      await p.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+      await p.waitForFunction(()=>scrollY+innerHeight>=document.documentElement.scrollHeight-1);
+      const bounds=await rail.evaluate(el=>{
+        const canvas=el.closest('.canvas'), c=canvas.getBoundingClientRect(), r=el.getBoundingClientRect();
+        const stage=document.querySelector('main.layout:not([hidden]) .stage').getBoundingClientRect();
+        const style=getComputedStyle(canvas);
+        return {canvasBottom:c.bottom,railBottom:r.bottom,stageBottom:stage.bottom,
+          canvasOverflow:style.overflow, reserve:parseFloat(style.paddingBottom),
+          width:document.documentElement.scrollWidth,viewWidth:innerWidth,scrollY};
+      });
+      assert.equal(bounds.canvasOverflow,'visible',mode+' fixed rail cannot be clipped by the canvas');
+      near(bounds.reserve,88+(insets?.bottom??0),mode+' original reserve inside canvas');
+      assert.ok(bounds.canvasBottom>=bounds.railBottom,mode+' entire rail remains inside canvas at its last scroll stop');
+      assert.ok(bounds.stageBottom<=initial.y,mode+' last stage content remains above rail');
+      near(bounds.width,bounds.viewWidth,mode+' no page width bleed');
+      assert.deepEqual(await box(rail),initial,mode+' fixed rail unchanged at bottom');
+      for(const name of ['Stock','Notebook']){
+        const btn=label(rail,name);
+        assert.ok(await nativeHit(btn),mode+' bottom '+name+' remains hittable');
+        await btn.tap();assert.equal(await btn.getAttribute('aria-expanded'),'true');
+        await btn.tap();assert.equal(await btn.getAttribute('aria-expanded'),'false');
+        assert.deepEqual(await box(rail),initial);
+      }
+      await p.evaluate(()=>window.scrollTo(0,0));
+    }
+    await top.getByRole('tab',{name:'Colour atlas',exact:true}).tap();
+    await rail.waitFor({state:'hidden'});
+    assert.equal(await p.locator('.canvas').evaluate(el=>getComputedStyle(el).overflow),'clip','Atlas keeps the standard canvas clip');
+    assert.deepEqual(errors,[]);
+    console.log('d-Block',width,height,'all three bench modes bottom scroll, fixed rail hit/clip, Atlas scope: PASS');
+  }finally{await p.close()}
+}
+
 async function legacy(width,height,layout,desktop=false){
   const {p,errors}=await page(width,height,layout,{desktop,motion:'reduce'});
   try{
@@ -305,12 +364,17 @@ async function legacy(width,height,layout,desktop=false){
   } finally {await p.close()}
 }
 try{
-  if(process.env.ARSENAL_CASE==='landscape')await checkMobile(667,375,{insets:{top:24,right:13,bottom:16,left:39}});
+  if(process.env.ARSENAL_CASE==='scroll'){
+    await checkScrollRail(390,844);
+    await checkScrollRail(667,375,{top:24,right:13,bottom:16,left:39});
+  }else if(process.env.ARSENAL_CASE==='landscape')await checkMobile(667,375,{insets:{top:24,right:13,bottom:16,left:39}});
   else if(process.env.ARSENAL_CASE==='narrow-legacy'){
     await checkMobile(320,568,{motion:'reduce'});
     await legacy(390,844,'classic');
     await legacy(1220,900,'next',true);
   }else{
+    await checkScrollRail(390,844);
+    await checkScrollRail(667,375,{top:24,right:13,bottom:16,left:39});
     await checkMobile(390,844,{full:true,motion:'reduce'});
     await checkMobile(667,375,{insets:{top:24,right:13,bottom:16,left:39}});
     await checkMobile(320,568,{motion:'reduce'});
