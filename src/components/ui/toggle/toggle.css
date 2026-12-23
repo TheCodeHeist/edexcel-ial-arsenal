@@ -16,3 +16,13 @@
 :root[data-surface="phone"][data-ui="flat"] body.sim [data-lab-presets] > :is(.chip,.fchip)[aria-pressed="true"] {
   background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
 }
+
+/* Explicit opt-in for independent lab toggles. Seg, option pickers and
+   chemistry/feedback tones keep their own state styles. */
+:root[data-surface="phone"][data-ui="flat"] body.sim button[data-sim-toggle]:not(:where(.t-redox,.t-ligand,.t-acidbase,.t-amph,.t-cond,.right,.wrong))[aria-pressed="false"]{
+  background:var(--raised);color:var(--ink);border-color:var(--rim)
+}
+:root[data-surface="phone"][data-ui="flat"] body.sim button[data-sim-toggle]:not(:where(.t-redox,.t-ligand,.t-acidbase,.t-amph,.t-cond,.right,.wrong))[aria-pressed="true"]{
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent)
+}
+:root[data-surface="phone"][data-ui="flat"] body.sim input[type="checkbox"]{accent-color:var(--accent)}

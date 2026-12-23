@@ -153,7 +153,7 @@
 
     {#if phoneBeta}<div class="en-hess-route-row">{@render routeSelector()}</div>{/if}
     <div class="playbar en-hess-custom-row">
-      <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} onclick={() => (prefs.custom = !prefs.custom)}>
+      <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} data-sim-toggle onclick={() => (prefs.custom = !prefs.custom)}>
         {prefs.custom ? 'Custom values: ON' : 'Edit ΔH₁ / ΔH₂'}
       </button>
     </div>

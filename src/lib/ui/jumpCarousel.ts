@@ -29,6 +29,8 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
   const arrows = [...track.querySelectorAll<HTMLButtonElement>(sel.arrow)];
   if (!list) return { destroy() {} };
 
+  const labOptions = track.hasAttribute('data-carousel-lab');
+  const root = document.documentElement;
   let sign = 1, max = 0, measured = false;
   const update = () => {
     if (!measured) return;
@@ -40,6 +42,14 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
     measured = true;
     sign = sel.rtl && getComputedStyle(list).direction === 'rtl' ? -1 : 1;
     max = list.scrollWidth - list.clientWidth;
+    if (labOptions && max > 2 && root.dataset.surface === 'phone' && root.dataset.ui === 'flat') {
+      // The wrapper may include list margins. Align to the scrolling viewport.
+      // These reads only happen on measurement, not horizontal scrolling.
+      const outer = track.getBoundingClientRect(), inner = list.getBoundingClientRect();
+      track.style.setProperty('--car-lab-left', `${inner.left - outer.left}px`);
+      track.style.setProperty('--car-lab-right', `${outer.right - inner.right}px`);
+      track.style.setProperty('--car-lab-center', `${inner.top + inner.height / 2 - outer.top}px`);
+    }
     update();
   };
 
@@ -85,7 +95,7 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
 
   const observed = new Set<Element>();
   const syncChoices = () => {
-    const current = new Set([list, ...list.children]);
+    const current = new Set([list, ...list.children, ...(labOptions ? [track] : [])]);
     for (const element of observed) {
       if (!current.has(element)) { unobserveResize(element); observed.delete(element); }
     }
@@ -98,7 +108,8 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
     if (measured) measure();
   });
   mo.observe(list, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class', 'dir'] });
-  if (sel.rtl) mo.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+  const rootChanges = [...(sel.rtl ? ['dir'] : []), ...(labOptions ? ['data-surface', 'data-ui'] : [])];
+  if (rootChanges.length) mo.observe(root, { attributes: true, attributeFilter: rootChanges });
   syncChoices();
 
   return { destroy() {

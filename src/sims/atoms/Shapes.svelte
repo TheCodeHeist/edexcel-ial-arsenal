@@ -171,9 +171,9 @@
     </div>
 
     <div class="playbar">
-      <button type="button" class="chip" class:on={prefs.showLP} aria-pressed={prefs.showLP} onclick={() => (prefs.showLP = !prefs.showLP)}>Lone pairs</button>
-      <button type="button" class="chip" class:on={prefs.showAngles} aria-pressed={prefs.showAngles} onclick={() => (prefs.showAngles = !prefs.showAngles)}>Bond angle</button>
-      <button type="button" class="chip" class:on={prefs.showDipoles} aria-pressed={prefs.showDipoles} onclick={() => (prefs.showDipoles = !prefs.showDipoles)}>Dipoles (δ+ → δ−)</button>
+      <button type="button" class="chip" class:on={prefs.showLP} aria-pressed={prefs.showLP} data-sim-toggle onclick={() => (prefs.showLP = !prefs.showLP)}>Lone pairs</button>
+      <button type="button" class="chip" class:on={prefs.showAngles} aria-pressed={prefs.showAngles} data-sim-toggle onclick={() => (prefs.showAngles = !prefs.showAngles)}>Bond angle</button>
+      <button type="button" class="chip" class:on={prefs.showDipoles} aria-pressed={prefs.showDipoles} data-sim-toggle onclick={() => (prefs.showDipoles = !prefs.showDipoles)}>Dipoles (δ+ → δ−)</button>
     </div>
     {#if phoneBeta}
       <div class="atoms-shapes-model-row">{@render modelPicker()}</div>

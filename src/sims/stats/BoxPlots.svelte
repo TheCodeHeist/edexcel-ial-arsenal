@@ -150,7 +150,7 @@
         <small>S1 · WST01</small>
       </div>
       <div class="stage-tools">
-        <button type="button" class="btn sm" aria-pressed={prefs.compare} onclick={() => (prefs.compare = !prefs.compare)}>
+        <button type="button" class="btn sm" aria-pressed={prefs.compare} data-sim-toggle onclick={() => (prefs.compare = !prefs.compare)}>
           {prefs.compare ? 'Comparing 2 groups' : 'Compare 2 groups'}
         </button>
       </div>

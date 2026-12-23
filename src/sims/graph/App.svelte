@@ -909,8 +909,8 @@
         <button type="button" class="btn sm primary" title="Plot a graph from a photo using Kernel AI" onclick={() => photoInputEl?.click()}>{@render twinkle()}Plot from photo</button>
         <input bind:this={photoInputEl} type="file" accept="image/*" hidden onchange={onPickPhoto} />
         <span class="gl-askpair"><button type="button" class="btn sm" title="Explain this graph using Kernel AI" onclick={askKernelExplain}>{@render twinkle()}Explain</button><AskElsewhere sm prompt={async () => askPrompt({ ask: 'Explain the curves, roots, turning points, asymptotes or intersections plotted here, for Edexcel IAL Maths.', page: { name: 'Graph Lab', state: await graphText() } })} /></span>
-        <button type="button" class="btn sm" class:active={showGrid} aria-pressed={showGrid} onclick={toggleGrid}>Grid</button>
-        <button type="button" class="btn sm" class:active={showNativeTools} aria-pressed={showNativeTools} onclick={toggleNativeTools}>GGB tools</button>
+        <button type="button" class="btn sm" class:active={showGrid} aria-pressed={showGrid} data-sim-toggle onclick={toggleGrid}>Grid</button>
+        <button type="button" class="btn sm" class:active={showNativeTools} aria-pressed={showNativeTools} data-sim-toggle onclick={toggleNativeTools}>GGB tools</button>
         <button type="button" class="btn sm" onclick={resetView}>Reset view</button>
         <button type="button" class="btn sm" onclick={exportPng}>PNG</button>
         <button type="button" class="btn sm" onclick={clearCanvas}>Clear</button>
@@ -961,7 +961,7 @@
 </div>
 
 {#if phoneDrawer}
-  <Drawer.SimControls scope="graph:equations" title="Equations" launcherIcon="sliders-vertical" labClass="gl-two gl-drawer-controls" bind:open={equationsOpen}>
+  <Drawer.SimControls inset={false} scope="graph:equations" title="Equations" launcherIcon="sliders-vertical" labClass="gl-two gl-drawer-controls" bind:open={equationsOpen}>
     {@render graphControls(true)}
   </Drawer.SimControls>
 {/if}

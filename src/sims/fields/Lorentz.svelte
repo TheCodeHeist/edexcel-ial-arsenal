@@ -76,7 +76,7 @@
         <span>{prefs.mode === 'orbit' ? `${p.name} (${p.sym}) · click chamber to fire` : matched ? 'Balanced (v = E/B) → isotopes separate!' : 'Tune E and B so v = E/B passes the slit'}</span>
       </div>
       <div class="stage-tools">
-        <button type="button" class="chip" class:on={view2d} onclick={() => (prefs.view2d = !view2d)}>{view2d ? '2D Chamber' : '3D View'}</button>
+        <button type="button" class="chip" class:on={view2d} aria-pressed={view2d} data-sim-toggle onclick={() => (prefs.view2d = !view2d)}>{view2d ? '2D Chamber' : '3D View'}</button>
         <Seg label="Mode" options={[['orbit', 'Bubble chamber', 'Chamber'], ['selector', 'Mass spec (v = E/B)', 'Mass spec']]} bind:value={prefs.mode} />
       </div>
     </div>
@@ -130,7 +130,7 @@
       {#if view2d && prefs.mode === 'orbit'}
         <button type="button" class="btn" onclick={() => chamberCmp?.fire(prefs.particle)}>Fire {p.sym}</button>
         <button type="button" class="btn" onclick={() => chamberCmp?.fireAll()}>Fire all 3 (e⁻, p⁺, α)</button>
-        <button type="button" class="chip" class:on={revB} onclick={() => (prefs.revB = !revB)}>Flip B ({revB ? '⊙' : '⊗'})</button>
+        <button type="button" class="chip" class:on={revB} aria-pressed={revB} data-sim-toggle onclick={() => (prefs.revB = !revB)}>Flip B ({revB ? '⊙' : '⊗'})</button>
         <button type="button" class="btn" onclick={() => chamberCmp?.clearTracks()}>Clear</button>
       {:else if prefs.mode === 'selector'}
         <button type="button" class="btn" onclick={() => (prefs.eScale = Math.min(4.0, Math.max(0.15, Number((prefs.vScale * prefs.bScale).toFixed(2)))))}>Balance (v = E/B)</button>
