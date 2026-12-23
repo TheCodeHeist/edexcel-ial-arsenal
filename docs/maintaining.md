@@ -72,9 +72,11 @@ Commit a person's review verdicts on their own, as theirs, before your fixes. A 
 
 ### MCQ explanations
 
-Pilot files: `registry/physics/mcq-why/WPH11_2023_06.json`, `registry/chemistry/mcq-why/WCH11_2023_06.json`.
+Pilot files (one per subject; `draft` will not overwrite one without `--force`): `registry/physics/mcq-why/WPH11_2023_06.json`,
+`registry/chemistry/mcq-why/WCH11_2023_06.json`, `registry/biology/mcq-why/WBI11_2023_06.json`.
 This is a mission of its own, not an intake step. It runs unit by unit through `pipeline/mcq_why.py`
-(order: **Physics** `WPH11`, `WPH12`, `WPH14`, `WPH15` done; next **Chemistry** `WCH11`–`WCH15`, then **Biology** `WBI11`–`WBI15`):
+(order: **Physics** `WPH11`, `WPH12`, `WPH14`, `WPH15` done; **Chemistry** `WCH11`, `WCH12`, `WCH14`, `WCH15` done; next **Biology**
+`WBI11`–`WBI15`, once the owner starts it):
 
 1. Check progress: `python3 pipeline/mcq_why.py status [unit]`.
 2. Pass 1 (drafting, newest series first): `python3 pipeline/mcq_why.py briefs draft <unit> [--papers N]`.
@@ -90,6 +92,8 @@ This is a mission of its own, not an intake step. It runs unit by unit through `
    `scripts/check-mcq-why-katex.mjs`).
 5. Human review: `pipeline/review.py` → `/mcq-why` tab shows flagged items (with live KaTeX preview, QP/MS crops,
    and blind solve notes) to confirm, edit, or flag.
+   Read the Pass-2 fixes before committing a unit, above all those about diagrams, workings or names. Checkers sometimes invent a working for a distractor, misread
+   a grid scale, or name a structure wrongly; compare against the review crops and correct by hand.
 6. Site behaviour: `mcqWhy()` shows only `checked`, `pilot`, or `community` files, hides any part with an open
    `concern` or key mismatch, and mock papers lazily fetch `/papers/<subject>/mcq-why/<unit>.json` when Solve
    mode is on.
