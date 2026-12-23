@@ -39,13 +39,14 @@ With `bare`, give the child row the `car-list` class as usual.
 ```
 
 New Design phone labs use the shared 32px circular arrow inside a 44px touch target. Each arrow overlays its
-own scroll edge, centered vertically on the actual list rather than the wrapper margins. It never reserves
-a gutter. Show only Later at the start, only Earlier at the end, both when both directions overflow, and
+own scroll edge, centered vertically on the actual list rather than the wrapper margins. It has a solid
+theme fill and there is no background fade on these strips. It never reserves a gutter. Show only Later at the start, only Earlier at the end, both when both directions overflow, and
 neither when the choices fit. Earlier/later follow the reading direction in LTR and RTL. Preserve rows that
 deliberately wrap, and do not convert compact control groups into carousels just to give them arrows.
 
 For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in a phone
 viewport with the new design, then switch to Classic and desktop. Verify the inactive arrow never blocks the
-first or last option, the standard edge fade works in light and dark, and earlier/later reverse in RTL.
+first or last option, the solid circles work in light and dark without a fade, and earlier/later reverse in RTL.
+Ordinary non-lab Carousels still use the standard edge fade.
 For optional automation, install Playwright in a scratch project with `pnpm add -D playwright` and
 `pnpm exec playwright install chromium`. Playwright is not needed for the app build.

@@ -53,13 +53,17 @@ async function metrics(list) {
     };
     return {
       x: r.x, y: r.y, right: r.right, w: r.width, h: r.height, max: e.scrollWidth - e.clientWidth, sl: Math.abs(e.scrollLeft),
-      rtl: style.direction === 'rtl', firstGap: items[0]?.getBoundingClientRect().left - r.left - parseFloat(style.paddingInlineStart),
+      mask: style.maskImage, rtl: style.direction === 'rtl', firstGap: items[0]?.getBoundingClientRect().left - r.left - parseFloat(style.paddingInlineStart),
       scrollport: [r.x, r.y, r.width, r.height, style.paddingInlineStart, style.paddingInlineEnd],
       firstHit: !!items[0] && physical(items[0]), lastHit: !!items.at(-1) && physical(items.at(-1)),
       arrows: [...t.querySelectorAll(':scope>.car-arrow')].map(a => {
         const b = a.getBoundingClientRect(), css = getComputedStyle(a), face = getComputedStyle(a, '::before');
+        const pixel = document.createElement('canvas');
+        pixel.width = 1; pixel.height = 1;
+        const ctx = pixel.getContext('2d');
+        ctx.fillStyle = face.backgroundColor; ctx.fillRect(0, 0, 1, 1);
         return {
-          x: b.x, y: b.y, w: b.width, h: b.height, hit: physical(a),
+          alpha: ctx.getImageData(0, 0, 1, 1).data[3], x: b.x, y: b.y, w: b.width, h: b.height, hit: physical(a),
           visible: css.visibility === 'visible' && css.pointerEvents !== 'none', label: a.getAttribute('aria-label'),
           face: [face.width, face.height, face.borderRadius, face.backgroundImage], color: face.backgroundColor,
         };
@@ -75,6 +79,7 @@ async function state(page, list, pattern) {
     return [e.parentElement.hasAttribute('data-prev'), e.parentElement.hasAttribute('data-next')].every((x, i) => x === pattern[i]);
   }, { label: await list.getAttribute('aria-label'), pattern });
   const d = await metrics(list);
+  assert.equal(d.mask, 'none');
   assert.deepEqual(d.arrows.map(a => a.visible), pattern);
   for (const [i, a] of d.arrows.entries()) {
     if (!a.visible) { assert.equal(a.hit, false); continue; }
@@ -84,6 +89,7 @@ async function state(page, list, pattern) {
     const left = (i === 0) !== d.rtl;
     near(a.x + (left ? 0 : 44), left ? d.x : d.right, 'actual scrollport edge');
     assert.deepEqual(a.face, ['32px', '32px', '50%', 'none']);
+    assert.equal(a.alpha, 255);
     assert.match(a.label, i === 0 ? /^Earlier / : /^Later /);
     assert.equal(a.hit, true);
   }

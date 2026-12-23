@@ -1,9 +1,8 @@
-/* Carousel (design-system/ui/carousel.md, src/lib/ui/jumpCarousel.ts). A pill row that outgrows its space: no scrollbar; the end with more
-   beyond it fades and shows a round arrow. Hover an arrow to glide, click it for a page. Any sideways row of pills
+/* Carousel (design-system/ui/carousel.md, src/lib/ui/jumpCarousel.ts). A pill row that outgrows its space: no scrollbar;
+   a round arrow marks the end with more beyond it. Ordinary rows fade under the arrow. Hover to glide, click for a page. Any sideways row of pills
    uses this: .car-track > .car-arrow[data-dir="-1"], .car-list, .car-arrow[data-dir="1"]. */
 .car-track{position:relative;display:flex;align-items:center;min-width:0}
-.car-track:where(:not([data-carousel-lab]))>.car-list,
-:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track:where([data-carousel-lab])>.car-list{flex:1;min-width:0;--fl:0px;--fr:0px;transition:--fl .2s,--fr .2s;
+.car-track:where(:not([data-carousel-lab]))>.car-list{flex:1;min-width:0;--fl:0px;--fr:0px;transition:--fl .2s,--fr .2s;
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
   mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
 .car-track[data-prev]>.car-list{--fl:52px}
@@ -34,6 +33,7 @@
 .car-track[data-carousel-lab]>.car-arrow{display:none}
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]{display:flex}
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-arrow{
+  --car-arrow-fill:var(--solid);
   display:grid;top:var(--car-lab-center,50%);width:44px;height:44px;
   border:0;background:transparent;box-shadow:none;visibility:hidden
 }
@@ -50,7 +50,7 @@
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]:dir(rtl)>.car-arrow[data-dir="-1"]{left:auto;right:var(--car-lab-right,0px)}
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]:dir(rtl)>.car-arrow[data-dir="1"]{right:auto;left:var(--car-lab-left,0px)}
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-list{
-  display:flex;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none
+  display:flex;flex:1;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none
 }
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-list::-webkit-scrollbar{display:none}
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-list>*{flex:none}
