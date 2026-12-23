@@ -1,0 +1,83 @@
+{
+  "paper": "WBI11_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "2(a)(i)": {
+      "key": "B",
+      "idea": "Fick's law links the rate of diffusion to surface area, concentration difference and diffusion distance.",
+      "right": "Fick's law states that the rate of diffusion is proportional to surface area × difference in concentration ÷ thickness of the gas exchange surface. So Fick's is the law used to calculate it.",
+      "wrong": {
+        "A": "Benedict's reagent is a chemical test for reducing sugars, not a law for diffusion.",
+        "C": "Meselson worked with Stahl on semi-conservative DNA replication, not diffusion.",
+        "D": "Stahl worked with Meselson on semi-conservative DNA replication, not diffusion."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "D",
+      "idea": "A ratio of 4 : 1 means 4 + 1 = 5 equal parts in total. Divide the total by 5, then multiply by 4 for red eyes.",
+      "right": "Add the parts of the ratio: 4 + 1 = 5 parts altogether. One part is 2000 ÷ 5 = 400 flies. Red eyes make up 4 parts, so there are 4 × 400 = 1600 red-eyed flies.",
+      "wrong": {
+        "A": "400 is one fifth of 2000, which is the number of white-eyed flies, not red-eyed flies. Red eyes make up 4 parts, so multiply 400 by 4.",
+        "B": "500 is one quarter of 2000 (dividing by 4 instead of 5). A 4 : 1 ratio has 4 + 1 = 5 parts in total, and red eyes are 4 of those 5 parts.",
+        "C": "1500 is three quarters of 2000, not four fifths. A 4 : 1 ratio has 5 parts in total, so red eyes are $\\frac{4}{5}$ of 2000."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "B",
+      "idea": "Non-lifestyle risk factors cannot be changed by a person's choices or habits. Age and biological sex cannot be changed.",
+      "right": "Age and sex are biological traits that a person cannot change, so both are non-lifestyle risk factors for coronary heart disease.",
+      "wrong": {
+        "A": "Age is non-lifestyle, but a diet high in cholesterol is a lifestyle factor because a person can change what they eat.",
+        "C": "Neither is non-lifestyle. Both physical inactivity and a diet high in cholesterol are lifestyle choices that a person can change.",
+        "D": "Sex is non-lifestyle, but inactivity is a lifestyle factor because a person can choose how much exercise they do."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "A",
+      "idea": "A saturated fatty acid has only C−C single bonds and no C=C double bonds, so it holds the maximum number of hydrogen atoms.",
+      "right": "Saturated fatty acids have no carbon-carbon double bonds, so the first column is no. Each carbon holds as many hydrogens as possible, so the carbon : hydrogen ratio is lower than in an unsaturated fatty acid (second column: no).",
+      "wrong": {
+        "B": "The first column is right, but the second is wrong. Having no double bonds means more hydrogen atoms per carbon, so the carbon : hydrogen ratio is lower, not higher.",
+        "C": "The second column is right, but a saturated fatty acid has no carbon-carbon double bonds. A fatty acid with C=C double bonds is unsaturated.",
+        "D": "Both columns describe an unsaturated fatty acid, not a saturated one. A saturated fatty acid has no C=C double bonds and has a lower carbon : hydrogen ratio."
+      },
+      "checked": "machine"
+    },
+    "6(c)(iii)": {
+      "key": "C",
+      "idea": "Saturated fatty acids have higher melting points than unsaturated fatty acids. More saturated fatty acid gives the oil a higher melting point.",
+      "right": "The first graph shows saturated fatty acids have much higher melting points than unsaturated ones. From the pie charts, peanut oil has the largest share of saturated fatty acids, so it has the highest melting point (3 °C). Canola oil has the smallest share, so it has the lowest melting point (−10 °C), leaving sesame oil in the middle at −6 °C.",
+      "wrong": {
+        "A": "This reverses canola and peanut oil. Canola oil has the smallest white slice (least saturated fatty acid), so it has the lowest melting point (−10 °C), not the highest (3 °C).",
+        "B": "Peanut oil is right at 3 °C, but canola and sesame are swapped. Canola oil has less saturated fatty acid than sesame oil, so canola oil must have the lower melting point (−10 °C).",
+        "D": "Peanut oil has the largest proportion of saturated fatty acids, so its melting point is the highest (3 °C), not the lowest (−10 °C). Sesame oil is in the middle at −6 °C."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "B",
+      "idea": "Lactose is a disaccharide made of one glucose molecule and one galactose molecule joined by a glycosidic bond.",
+      "right": "Lactase hydrolyses the glycosidic bond in lactose, breaking the disaccharide into its two monosaccharides: galactose and glucose.",
+      "wrong": {
+        "A": "Neither fructose nor sucrose is formed from lactose. Sucrose is itself a disaccharide, and fructose is part of sucrose.",
+        "C": "Sucrose is a disaccharide, not a product of digesting lactose. Lactase breaks lactose into galactose and glucose.",
+        "D": "Glucose and fructose are the products when sucrose is digested, not lactose. Lactose contains galactose instead of fructose."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "C",
+      "idea": "Multiply the total population by 0.68 to find 68%, then round to two significant figures.",
+      "right": "68% of $8.1 \\times 10^9$ is $0.68 \\times 8.1 \\times 10^9 = 5.508 \\times 10^9$. Rounding to two significant figures keeps the first two digits, giving $5.5 \\times 10^9$.",
+      "wrong": {
+        "A": "$2.59 \\times 10^9$ is 32% of the population (the people who can digest lactose), and it is rounded to three significant figures instead of two.",
+        "B": "$2.6 \\times 10^9$ is 32% of the population ($0.32 \\times 8.1 \\times 10^9$), which is the number of people who are not lactose intolerant, not the 68% who are.",
+        "D": "$5.51 \\times 10^9$ comes from rounding $5.508 \\times 10^9$ to three significant figures. The question asks for two significant figures, which is $5.5 \\times 10^9$."
+      },
+      "checked": "machine"
+    }
+  }
+}
