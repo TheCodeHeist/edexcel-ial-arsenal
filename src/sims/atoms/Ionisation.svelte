@@ -189,12 +189,12 @@
       {#if prefs.mystery}
         <div class="ab-mystery">
           <p class="note">Which group does this mystery element belong to?</p>
-          <div class="picker">
+          <Carousel newDesignPhoneLab noun="groups" listClass="picker" role="group" aria-label="Guess the group">
             {#each [1, 2, 3, 4, 5, 6, 7] as g (g)}
               <button type="button" class="chip" class:right={guess !== null && g === activeSucc.group}
                 class:wrong={guess === g && g !== activeSucc.group} onclick={() => (guess = g)}>Group {g}</button>
             {/each}
-          </div>
+          </Carousel>
           {#if guess !== null}
             <p class="note">
               <b>{guess === activeSucc.group ? 'Correct!' : `Not quite — it is Group ${activeSucc.group}.`}</b>

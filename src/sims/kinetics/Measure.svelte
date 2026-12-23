@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   import KineticsPanels from './KineticsPanels.svelte';
   /* Measuring rates (spec 9.3, 11.3, 11.4ii and the Topic 9A practicals). Five reactions on a 3D bench, each followed
      by a method that suits it: a gas syringe, mass loss on a balance, the disappearing cross or a colorimeter. The
@@ -256,9 +257,9 @@
     <section class="panel" aria-label="Reaction">
       <div class="ph"><h2>Reaction</h2></div>
       <div class="ctls">
-        <div class="picker flat col" role="group" aria-label="Reaction">
+        <Carousel newDesignPhoneLab noun="reactions" listClass="picker flat col" role="group" aria-label="Reaction">
           {#each RX as r (r.id)}<button type="button" class="fchip" aria-pressed={prefs.rx === r.id} onclick={() => (prefs.rx = r.id)}>{r.short}</button>{/each}
-        </div>
+        </Carousel>
         <p class="eqn">{rxi.eq}</p>
         {#if rxi.methods.length > 1}
           <Seg label="Method" options={rxi.methods.map((m) => [m, METHOD_NAME[m], m === 'syringe' ? 'Syringe' : 'Mass'] as const)} bind:value={prefs.method} />
@@ -409,11 +410,11 @@
       <div class="tq">
         <p class="gh">Which technique for this reaction?</p>
         <p class="eqn big">{tq.rx}</p>
-        <div class="picker flat" role="group" aria-label="Technique">
+        <Carousel newDesignPhoneLab noun="techniques" listClass="picker flat" role="group" aria-label="Technique">
           {#each TECHS as tc (tc.id)}
             <button type="button" class="fchip" class:right={chose !== null && tq.best.includes(tc.id)} class:wrong={chose === tc.id && !tq.best.includes(tc.id)} aria-pressed={chose === tc.id} onclick={() => (chose = tc.id)}>{tc.name.split(' (')[0]}</button>
           {/each}
-        </div>
+        </Carousel>
         {#if chose}
           <p class="verdict" class:ok={tq.best.includes(chose)}>{tq.best.includes(chose) ? 'Good choice.' : 'Not the best here.'}</p>
           <p class="why">{tq.why}</p>

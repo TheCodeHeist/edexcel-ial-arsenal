@@ -138,11 +138,11 @@
   <aside class="side">
     <section class="panel" aria-label="Indicator choice">
       <div class="ph"><h2>Indicator choice</h2></div>
-      <div class="picker" role="group" aria-label="Choose an indicator">
+      <Carousel newDesignPhoneLab noun="indicators" listClass="picker" role="group" aria-label="Choose an indicator">
         {#each INDICATORS as i (i.id)}
-          <button type="button" class="chip" class:on={prefs.ind === i.id} onclick={() => (prefs.ind = i.id)}>{i.name}</button>
+          <button type="button" class="chip" class:on={prefs.ind === i.id} aria-pressed={manualWorkspace ? prefs.ind === i.id : undefined} onclick={() => (prefs.ind = i.id)}>{i.name}</button>
         {/each}
-      </div>
+      </Carousel>
       <dl class="reads pad">
         <div><dt>pH range</dt><dd>{ind.low} – {ind.high}</dd></div>
         <div><dt>Colour change</dt><dd class="txt">{ind.acidCol} → {ind.baseCol}</dd></div>

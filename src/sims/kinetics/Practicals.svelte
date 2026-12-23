@@ -11,6 +11,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   import KineticsPanels from './KineticsPanels.svelte';
   /* Core practicals for Unit 4 kinetics: CP9a (the iodine–propanone reaction followed by titration, or by colorimetry),
      CP9b (an iodine clock, initial-rate method) and CP10 (the activation energy from the clock at several
@@ -281,9 +282,9 @@
             </div></div>
         {:else}
           <div class="ctl"><span class="ctl-l">Water bath</span>
-            <div class="picker flat" role="group" aria-label="Bath temperature">
+            <Carousel newDesignPhoneLab noun="bath temperatures" listClass="picker flat" role="group" aria-label="Bath temperature">
               {#each TEMPS as T (T)}<button type="button" class="fchip" aria-pressed={prefs.T === T} onclick={() => (prefs.T = T)}>{T} °C</button>{/each}
-            </div></div>
+            </Carousel></div>
         {/if}
       {/if}
     </div>
