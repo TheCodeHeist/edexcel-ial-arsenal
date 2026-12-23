@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2022_10",
+  "status": "checked",
+  "parts": {
+    "1(a)(ii)": {
+      "key": "A",
+      "idea": "A phospholipid is made of glycerol, two fatty acids and a phosphate group joined by ester bonds.",
+      "right": "In a phospholipid, the fatty acid chains and the phosphate group are joined to glycerol by covalent ester bonds formed in condensation reactions.",
+      "wrong": {
+        "B": "Glycosidic bonds join monosaccharides together in carbohydrates, not the components of a phospholipid.",
+        "C": "Hydrogen bonds are weak attractions between polar molecules or parts of proteins and DNA, not the bonds holding a phospholipid molecule together.",
+        "D": "Peptide bonds join amino acids together in polypeptide chains and proteins, not fatty acids and glycerol."
+      },
+      "checked": "machine"
+    },
+    "1(b)(i)": {
+      "key": "B",
+      "idea": "Nonpolar molecules dissolve in the hydrophobic fatty acid tails of the bilayer and move down a concentration gradient by simple diffusion.",
+      "right": "A nonpolar molecule can pass straight through the hydrophobic centre of the phospholipid bilayer. Moving down a concentration gradient into the cell without using ATP is diffusion.",
+      "wrong": {
+        "A": "Active transport uses ATP and carrier proteins to move ions or polar molecules against a concentration gradient, not nonpolar molecules down a gradient.",
+        "C": "Exocytosis moves bulk substances out of a cell in vesicles, whereas this molecule is moving into the cell down its concentration gradient.",
+        "D": "Osmosis is specifically the passive movement of water molecules down a water potential gradient, not the movement of nonpolar molecules."
+      },
+      "checked": "machine"
+    },
+    "1(b)(ii)": {
+      "key": "B",
+      "idea": "Endocytosis is an active bulk-transport process that moves substances into a cell by enclosing them in a vesicle made from the cell membrane.",
+      "right": "Only the second statement is correct because the cell membrane folds around the substance to form a vesicle. Endocytosis moves substances into the cell rather than out, and it uses ATP so it does not require a concentration gradient. That makes one correct statement.",
+      "wrong": {
+        "A": "The second statement is correct: during endocytosis, the cell surface membrane surrounds the substance and pinches off to form a vesicle.",
+        "C": "Only one statement is correct, not two. Endocytosis brings substances into the cell rather than out, and it uses ATP so it is not limited to moving down a concentration gradient.",
+        "D": "Only the second statement is correct. The first describes exocytosis, which moves substances out, and the third is false because endocytosis uses ATP instead of relying on a gradient."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "D",
+      "idea": "Heart diagrams are drawn as if facing the person, so the right atrium is on the left side of the diagram. Veins bring blood into the atria.",
+      "right": "The arrows show blood flowing down through vessel Q into the right atrium, which sits on the left side of the drawing. The vena cava is the vein that brings deoxygenated blood from the body into the right atrium.",
+      "wrong": {
+        "A": "The aorta is the artery that carries oxygenated blood out of the left ventricle to the body, whereas vessel Q brings blood into the right atrium.",
+        "B": "The pulmonary artery carries deoxygenated blood out of the right ventricle to the lungs, whereas vessel Q empties into the right atrium.",
+        "C": "The pulmonary vein brings oxygenated blood from the lungs into the left atrium on the right side of the diagram, not into the right atrium."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "B",
+      "idea": "Activation energy is the extra energy needed above the starting energy of the reactants to reach the peak of the curve and start the reaction.",
+      "right": "Arrow Q starts at the energy level of the reactants and ends at the peak of the curve. That rise is the activation energy, which is the energy needed to start the reaction.",
+      "wrong": {
+        "A": "Arrow P goes between the reactant level and the lower product level, showing the overall energy change of the reaction rather than the rise to the peak needed to start it.",
+        "C": "Arrow R goes from the lower product level up to the peak, so it shows the energy difference between the products and the peak instead of from the reactants.",
+        "D": "Arrow S goes all the way from the bottom axis to the peak, showing the total energy at the peak rather than the extra energy needed above the reactants."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "C",
+      "idea": "Substitute the new factor for each variable into Fick's law: $\\text{rate} \\propto \\frac{\\text{surface area} \\times \\text{concentration gradient}}{\\text{diffusion distance}}$.",
+      "right": "Both surface area and concentration gradient are halved, and diffusion distance is halved. Putting these factors in gives $\\frac{0.5 \\times 0.5}{0.5} = 0.5$, so the rate of diffusion halves.",
+      "wrong": {
+        "A": "The rate stays the same only if the numerator and denominator change by the same factor. Here both top terms halve, making the numerator $0.25$ while the denominator is $0.5$.",
+        "B": "A quarter is $0.5 \\times 0.5$ from halving the two top terms, leaving out the halved diffusion distance underneath that divides $0.25$ by $0.5$.",
+        "D": "The rate doubles when only the diffusion distance is halved. Because surface area and concentration gradient both halve as well, the overall rate falls to half."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "C",
+      "idea": "The simplified clotting model taught here treats thromboplastin as an active enzyme stored in platelets that catalyses the conversion of prothrombin into thrombin.",
+      "right": "In the simplified clotting model used here, the first two statements are treated as true: thromboplastin is stored in platelets and acts as an active enzyme. The third statement is false because prothrombin, not thromboplastin, is converted into thrombin. That gives two correct statements.",
+      "wrong": {
+        "A": "The first two statements (stored in platelets and acting as an active enzyme) are both treated as true in this simplified clotting model, so two statements are correct rather than none.",
+        "B": "Both the first statement (stored in platelets) and the second statement (an active enzyme) are treated as true in this simplified clotting model, while only the third statement (converted into thrombin) is false. That gives two correct statements, not one.",
+        "D": "The third statement is false: thromboplastin is not converted into thrombin, because prothrombin is the plasma protein converted into thrombin. Only the first two statements are treated as true, not all three."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "A",
+      "idea": "A polypeptide chain runs in one direction from its amino ($\\ce{NH2}$) end to its carboxyl ($\\ce{COOH}$) end, and cutting out a middle section keeps that direction.",
+      "right": "The proinsulin diagram labels an $\\ce{NH2}$ group at the right end of the B chain. Tracing left along the B chain to position P ends at a carboxyl ($\\ce{COOH}$) group where the connecting region was attached. Continuing along the connecting region to position R reaches the amino ($\\ce{NH2}$) end of the A chain.",
+      "wrong": {
+        "B": "This swaps the two positions: position P is the carboxyl end of the B chain, while position R is the amino end of the A chain.",
+        "C": "Position Q is at the far end of the A chain from the connecting region, so it has a carboxyl group rather than an amino group, and position R has the amino group.",
+        "D": "Position P is rightly a carboxyl group, but position Q is also a carboxyl group at the far end of the A chain rather than an amino group."
+      },
+      "checked": "machine"
+    }
+  }
+}
