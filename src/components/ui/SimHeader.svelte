@@ -191,7 +191,7 @@
   {@render modeTabs()}
 
   <Drawer.Root bind:open={modeSheet}>
-    <Drawer.Content label={`Switch ${title} mode`} class={betaPhone ? 'app-mode-sheet' : ''} fitInitialSnap={betaPhone} modalMotion={betaPhone ? 'calm' : undefined}
+    <Drawer.Content label={`Switch ${title} mode`} class={betaPhone ? 'app-mode-sheet' : ''} fitInitialSnap={betaPhone} sheetPreset={betaPhone ? 'calm-dim' : undefined}
       syncSheetScrim={betaPhone} onClosed={() => overlayClosed('modes')}>
       <Drawer.Header title={`${title} · Modes`} close={!betaPhone}>
         {#snippet actions()}

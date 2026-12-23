@@ -21,6 +21,7 @@
   /* Overlays (issue #136): every modal, sheet, popover and drawer takes its backdrop, its place in the stacking order
      and its phone bottom-sheet look from here, so they all look and behave the same on every device. */
   --scrim:rgba(10,12,20,.45);
+  --sheet-calm-dim:rgba(10,12,20,.22);
   /* the stacking order, lowest first. Use these (or a small calc() offset inside a layer), never a bare number. */
   --z-bar:40;        /* the redesign's sticky bar on the canvas */
   --z-skip:50;       /* the "skip to content" link */
