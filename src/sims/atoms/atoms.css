@@ -114,3 +114,8 @@
 .ab-shapes[data-app-workspace-manual] .atoms-shapes-model-row{
   padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px));
 }
+
+/* These independent display toggles use the theme accent, unlike the Mode segment. */
+:root[data-surface="phone"][data-ui="flat"] body.sim .ab-shapes[data-app-workspace-manual] .playbar > .chip[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+}
