@@ -34,7 +34,7 @@
 
   let board = $state<ReturnType<typeof Board>>();
   let workspace: HTMLElement;
-  const panes = [{ id: 'parts', label: 'Parts' }, { id: 'inspector', label: 'Inspector' }] as const;
+  const panes = [{ id: 'parts', label: 'Parts', icon: partsIcon }, { id: 'inspector', label: 'Inspector', icon: inspectorIcon }] as const;
   type Pane = (typeof panes)[number]['id'];
   const memory = drawerSnapMemory<Pane>('circuit-build', () => 'compact');
   let drawer = $state<ReturnType<typeof Drawer.PersistentGroup<Pane>>>();
@@ -92,6 +92,9 @@
     else if (e.key === ' ' && clock && !(panelsOpen && t.closest('button'))) { e.preventDefault(); clock.playing = !clock.playing; }
   }
 </script>
+
+{#snippet partsIcon()}<Icon name="parts-grid" width="18" height="18" stroke-width="1.8" focusable="false" />{/snippet}
+{#snippet inspectorIcon()}<Icon name="inspect" width="18" height="18" stroke-width="1.8" focusable="false" />{/snippet}
 
 <!-- pressing anywhere on the board or inspector holds the clock until the press ends -->
 <svelte:window onkeydown={key} onpointerup={() => (holding = false)} onpointercancel={() => (holding = false)} onblur={() => (holding = false)} />
