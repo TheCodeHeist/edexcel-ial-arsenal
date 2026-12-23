@@ -332,7 +332,7 @@
     <div class="ctls">
       <div class="ctl">
         <span class="ctl-l">Sample size n <b>{prefs.n}</b></span>
-        <div class="st-presets" style="margin:0">
+        <div class="st-presets" data-lab-presets style="margin:0">
           {#each SAMPLE_SIZES as sz (sz)}
             <button type="button" class="chip" aria-pressed={prefs.n === sz} onclick={() => (prefs.n = sz)}>n = {sz}</button>
           {/each}
