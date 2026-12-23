@@ -62,10 +62,12 @@ async function metrics(list) {
         pixel.width = 1; pixel.height = 1;
         const ctx = pixel.getContext('2d');
         ctx.fillStyle = face.backgroundColor; ctx.fillRect(0, 0, 1, 1);
+        const outer = (size, one, two) => parseFloat(size) + (face.boxSizing === 'border-box' ? 0 : parseFloat(one) + parseFloat(two));
         return {
           alpha: ctx.getImageData(0, 0, 1, 1).data[3], x: b.x, y: b.y, w: b.width, h: b.height, hit: physical(a),
           visible: css.visibility === 'visible' && css.pointerEvents !== 'none', label: a.getAttribute('aria-label'),
-          face: [face.width, face.height, face.borderRadius, face.backgroundImage], color: face.backgroundColor,
+          face: [outer(face.width, face.borderLeftWidth, face.borderRightWidth),
+            outer(face.height, face.borderTopWidth, face.borderBottomWidth), face.borderRadius, face.backgroundImage], color: face.backgroundColor,
         };
       }),
     };
@@ -88,7 +90,7 @@ async function state(page, list, pattern) {
     near(a.y + 22, d.y + d.h / 2, 'vertical scrollport center');
     const left = (i === 0) !== d.rtl;
     near(a.x + (left ? 0 : 44), left ? d.x : d.right, 'actual scrollport edge');
-    assert.deepEqual(a.face, ['32px', '32px', '50%', 'none']);
+    assert.deepEqual(a.face, [32, 32, '50%', 'none']);
     assert.equal(a.alpha, 255);
     assert.match(a.label, i === 0 ? /^Earlier / : /^Later /);
     assert.equal(a.hit, true);
