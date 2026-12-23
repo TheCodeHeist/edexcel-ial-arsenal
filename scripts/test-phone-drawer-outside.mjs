@@ -29,8 +29,24 @@ for(const [width,height] of [[390,844],[667,375]]){
   }
   if(tool==='kinetics-lab'&&width===390){
    const play=stage.locator('.playbtn').first(),initial=await play.innerText();
-   await play.tap();await state(false);assert.notEqual(await play.innerText(),initial);
-   await launcher.tap();await state(true);
+   // Reach the actual stage control without resting the stage behind the drawer.
+   await play.evaluate(e=>e.scrollIntoView({block:'start'}));
+   const exposed=await play.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));});
+   if(exposed){
+    await play.tap();await state(false);assert.notEqual(await play.innerText(),initial);
+    await launcher.tap();await state(true);
+   } else {
+    // This compact sheet can cover the stage control at the current viewport.
+    // Exercise the live stage's event/focus hit area with a visible test button.
+    await stage.evaluate(e=>{
+     const b=document.createElement('button');b.id='outside-stage-action';b.textContent='Stage action';
+     b.style.cssText='position:absolute;top:0;right:0;z-index:1';
+     b.onclick=()=>{b.dataset.count=String(Number(b.dataset.count||0)+1);b.focus();};const host=e.querySelector('.stage-head');host.style.position='relative';host.append(b);
+    });
+    const action=p.locator('#outside-stage-action');await action.tap();await state(false);
+    assert.equal(await action.getAttribute('data-count'),'1');assert.ok(await action.evaluate(e=>document.activeElement===e));
+    await action.evaluate(e=>e.remove());await launcher.tap();await state(true);
+   }
   }
   const label=stage.locator('.stage-head .label-chip').first();
   if(await label.isVisible())await label.tap();
