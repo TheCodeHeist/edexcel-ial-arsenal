@@ -1,0 +1,72 @@
+{
+  "paper": "WBI11_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "D",
+      "idea": "Cell membranes contain a phospholipid bilayer with embedded proteins such as channel proteins and carrier proteins.",
+      "right": "V is a carrier protein and W is a channel protein. Both are membrane proteins, so V and W is the correct pair.",
+      "wrong": {
+        "A": "V is a membrane protein, but P is the phosphate head of a phospholipid, not a protein.",
+        "B": "P is the phosphate head and Q is a fatty acid tail of a phospholipid. Neither is made of protein.",
+        "C": "W is a channel protein, but Q is a fatty acid tail of a phospholipid, not a protein."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "B",
+      "idea": "In a membrane bilayer, fatty acid tails and the hydrocarbon region of cholesterol are nonpolar (hydrophobic), while phosphate heads are polar (hydrophilic).",
+      "right": "Q is a hydrophobic fatty acid tail of a phospholipid. U is the nonpolar, hydrophobic region of cholesterol sitting among the tails. So both Q and U are nonpolar.",
+      "wrong": {
+        "A": "Q is a hydrophobic fatty acid tail, but P is a hydrophilic (polar) phosphate head.",
+        "C": "R is a whole phospholipid, which includes a polar phosphate head, and T is the hydrophilic part of cholesterol.",
+        "D": "U is the hydrophobic part of cholesterol, whereas W is a channel protein with hydrophilic regions."
+      },
+      "checked": "machine"
+    },
+    "1(a)(iii)": {
+      "key": "D",
+      "idea": "Active transport moves substances across a membrane using energy from ATP via a carrier protein (protein pump).",
+      "right": "V is a carrier protein in the membrane. Active transport through a carrier protein requires ATP to change shape and move ions or molecules against a concentration gradient.",
+      "wrong": {
+        "A": "R is a phospholipid, which forms part of the membrane bilayer and does not use ATP.",
+        "B": "T is the hydrophilic part of cholesterol, which helps regulate membrane fluidity and does not use ATP.",
+        "C": "U is the hydrophobic part of cholesterol, which sits between fatty acid tails to regulate fluidity and does not use ATP."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "C",
+      "idea": "Within a water molecule, oxygen and hydrogen atoms are joined by covalent bonds. Between different water molecules, weak hydrogen bonds form.",
+      "right": "Bond J is the dashed attraction between the H of one water molecule and the O of another, which is a hydrogen bond. Bond K is the solid bond between O and H inside one water molecule, which is a covalent bond.",
+      "wrong": {
+        "A": "This names bond J as covalent and bond K as ester. In fact, J is a hydrogen bond between molecules, and K is a covalent bond (ester bonds join glycerol and fatty acids in lipids).",
+        "B": "This swaps the two bonds. J is the hydrogen bond between water molecules, while K is the covalent bond within a water molecule.",
+        "D": "Bond J is correctly named as a hydrogen bond, but bond K is a covalent bond between O and H, not an ester bond."
+      },
+      "checked": "machine"
+    },
+    "3(b)(i)": {
+      "key": "B",
+      "idea": "A solute is the substance that dissolves, a solvent is the liquid it dissolves in, and a solution is the mixture formed.",
+      "right": "The salt dissolves in the water, so salt is the solute. Water is the liquid doing the dissolving, so water is the solvent.",
+      "wrong": {
+        "A": "Salt is the solute, but water is the solvent, not the solution. The solution is the salt water mixture formed after dissolving.",
+        "C": "Salt is the solute, not the solvent, and water is the solvent, not the solution. Salt water is the solution.",
+        "D": "This swaps the two terms. Salt dissolves, so it is the solute, while water dissolves it, so water is the solvent."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "B",
+      "idea": "Total pressure underwater equals the 1 atm surface pressure plus 1 atm for every 10 m of depth.",
+      "right": "At 70 m, the pressure is $1 + \\frac{70}{10} = 8$ atm. At 100 m, the pressure is $1 + \\frac{100}{10} = 11$ atm. Dividing gives $\\frac{11}{8} = 1.375$, which rounds to 1.38 times more.",
+      "wrong": {
+        "A": "1.25 comes from $\\frac{10}{8}$, which leaves out the 1 atm surface pressure at 100 m (10 atm instead of 11 atm).",
+        "C": "1.43 comes from $\\frac{10}{7}$ (or $\\frac{100}{70}$), which leaves out the 1 atm surface pressure at both depths.",
+        "D": "1.57 comes from $\\frac{11}{7}$, which leaves out the 1 atm surface pressure at 70 m (7 atm instead of 8 atm)."
+      },
+      "checked": "machine"
+    }
+  }
+}
