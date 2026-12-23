@@ -165,6 +165,9 @@ and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root
 - The surrounding stage remains in the normal tab and pointer order. Escape from within the panel and drag-down
   dismiss it (unless `dismissible={false}`, which leaves the launcher’s Done action available); clicking the stage is not intercepted. Use the modal Drawer if an outside tap must close instead.
 - Reserve room below important stage content for the launcher in the calling workspace, not in the primitive.
+- The mobile lab's native Modes picker closes and temporarily hides the persistent workspace drawer. On dismissal,
+  the closed launcher rises back into place (instantly with reduced motion), without changing saved pane heights.
+  The native modal owns pointer and keyboard focus throughout.
 
 Local smoke test: start the dev server, install Playwright and Chromium in a throwaway workspace, then set
 `ARSENAL_URL` to the local server origin and `PLAYWRIGHT_MODULE` to the installed Playwright package before running

@@ -5,6 +5,7 @@
   import Notch from '../dialog/Notch.svelte';
   import { SHEET_SNAPS, SheetMotion, type SheetSurface } from '../dialog/sheet';
   import '../dialog/dialog.css';
+  import { modesDock } from './modesDock';
 
   let {
     open = $bindable(false), snap = $bindable(0),
@@ -81,6 +82,10 @@
     };
   }
 
+  $effect(() => {
+    if ($modesDock === 'hidden') open = false;
+  });
+
   // This lifecycle intentionally tracks only presentation and element identity.
   // Geometry and snap updates, including keyboard resize, cannot re-enter it or refocus.
   $effect(() => {
@@ -110,7 +115,7 @@
       } else {
         // A queued focusout must not restore the typing stop over the closed pill.
         engine?.forgetTypingRestore();
-        if (panel?.contains(document.activeElement)) button?.focus({ preventScroll: true });
+        if ($modesDock !== 'hidden' && panel?.contains(document.activeElement)) button?.focus({ preventScroll: true });
         engine?.measure();
         void engine?.exit();
       }
@@ -163,7 +168,8 @@
 
 <svelte:window onkeydown={escape} />
 
-<div class="ui-persistent-area" style:--persistent-keyboard={`${keyboardInset}px`}>
+<div class="ui-persistent-area" data-modes-dock={$modesDock} inert={$modesDock === 'hidden'}
+  style:--persistent-keyboard={`${keyboardInset}px`}>
   <div class="ui-persistent" class:open bind:this={shell}>
     <span class="ui-persistent-caption" class:icon-label={!!launcherIcon} aria-hidden="true" inert bind:this={caption}>
       {@render launcherContent(false)}
