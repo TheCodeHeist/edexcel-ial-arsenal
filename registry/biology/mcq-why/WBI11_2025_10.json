@@ -1,0 +1,50 @@
+{
+  "paper": "WBI11_2025_10",
+  "status": "checked",
+  "parts": {
+    "2(a)": {
+      "key": "C",
+      "idea": "Read the genetic code wheel from the inside out: first base in the centre circle, second base in the middle ring, and third base in the dark outer ring. The amino acid name is on the outside.",
+      "right": "Start at T in the bottom-left inner circle, move to T in the next ring, then follow to A in the dark ring. This lands on leucine, so TTA codes for leucine.",
+      "wrong": {
+        "A": "Reading from the centre out, ATG (A then T then G) lands on methionine, not leucine.",
+        "B": "Reading from the centre out, GTT (G then T then T) lands on valine, not leucine.",
+        "D": "Reading from the centre out, TTT (T then T then T) lands on phenylalanine, not leucine."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "A",
+      "idea": "Enzymes are proteins that act as biological catalysts by lowering the activation energy of reactions. They can work inside or outside cells.",
+      "right": "Only statement 2 is true: enzymes speed up reactions by lowering their activation energy. Statement 1 is false because extracellular enzymes work outside cells. Statement 3 is false because proteins also contain nitrogen and often sulfur.",
+      "wrong": {
+        "B": "Statement 3 is false and statement 2 is true. Enzymes are proteins, so they also contain nitrogen and often sulfur, not only carbon, hydrogen and oxygen.",
+        "C": "Statement 2 is true, but statement 1 is false. Not all enzymes stay inside cells; many are extracellular enzymes, such as digestive enzymes in the gut.",
+        "D": "Both statements 1 and 3 are false. Some enzymes act outside cells as extracellular enzymes, and as proteins they also contain nitrogen and often sulfur."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "C",
+      "idea": "A water molecule has one oxygen atom bonded to two hydrogen atoms. Oxygen pulls electrons closer, giving oxygen a slight negative charge ($\\delta^-$) and each hydrogen a slight positive charge ($\\delta^+$).",
+      "right": "Diagram C shows one central oxygen atom joined to two hydrogen atoms. The oxygen has a slight negative charge ($\\delta^-$) and both hydrogens have a slight positive charge ($\\delta^+$), which matches the polar structure of water.",
+      "wrong": {
+        "A": "Diagram A has the partial charges the wrong way round. It puts $\\delta^+$ on the oxygen atom and $\\delta^-$ on the hydrogen atoms, whereas oxygen is $\\delta^-$ and hydrogen is $\\delta^+$.",
+        "B": "Diagram B shows the wrong atoms: one hydrogen atom joined to two oxygen atoms. A water molecule has one oxygen atom and two hydrogen atoms.",
+        "D": "Diagram D shows one hydrogen atom joined to two oxygen atoms, instead of one oxygen atom joined to two hydrogen atoms. It also puts $\\delta^-$ on hydrogen and $\\delta^+$ on oxygen."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "D",
+      "idea": "Monosaccharides (like glucose and fructose) are single sugars. Disaccharides (like sucrose and maltose) are two sugars joined. Polysaccharides (like starch) are chains of many sugars.",
+      "right": "Row D matches all three columns correctly: starch is a polysaccharide made of many glucose units, sucrose is a disaccharide of two sugar units, and fructose is a single-sugar monosaccharide.",
+      "wrong": {
+        "A": "Row A puts fructose under polysaccharide and sucrose under monosaccharide. Fructose is a monosaccharide, and sucrose is a disaccharide.",
+        "B": "Row B puts maltose under polysaccharide. Maltose is a disaccharide made of two glucose molecules, not a polysaccharide.",
+        "C": "Row C puts sucrose under monosaccharide. Sucrose is a disaccharide made of glucose and fructose, not a monosaccharide."
+      },
+      "checked": "machine"
+    }
+  }
+}
