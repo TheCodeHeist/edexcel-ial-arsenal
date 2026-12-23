@@ -156,6 +156,8 @@ and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root
   not temporary expansion while typing.
 - Moving uses a rounded clip and translation, so text is never stretched and hit testing follows the visible
   panel. The real width and height change only once setup finishes and once the panel reaches its stop.
+- Single and grouped persistent sheets ease back into the visible pill in 360ms, instead of using a modal's fast exit.
+  Reopening during the return continues from the painted outline. Reduced motion settles immediately.
 - The surrounding stage remains in the normal tab and pointer order. Escape from within the panel and drag-down
   dismiss it (unless `dismissible={false}`, which leaves the launcher’s Done action available); clicking the stage is not intercepted. Use the modal Drawer if an outside tap must close instead.
 - Reserve room below important stage content for the launcher in the calling workspace, not in the primitive.
@@ -163,6 +165,8 @@ and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root
 Local smoke test: start the dev server, install Playwright and Chromium in a throwaway workspace, then set
 `ARSENAL_URL` to the local server origin and `PLAYWRIGHT_MODULE` to the installed Playwright package before running
 `node scripts/test-persistent-drawer.mjs`. If using a system Chromium, set `CHROMIUM_EXECUTABLE` as well.
+Use `node scripts/test-persistent-dock-return.mjs "$ARSENAL_URL"` for the real-lab return, reversal, and reduced-motion
+checks. Set `DRAWER_RETURN_TRACE_DIR` to retain the frame measurements.
 Set `DRAWER_MOTION=normal` to exercise the animated variant as well. The viewport-shrink check is an emulation,
 not a replacement for typing on an actual iPhone.
 

@@ -14,7 +14,7 @@
 
    The engine only works in one number, y: how far below its highest point the sheet is (0 = fully up). A
    SheetSurface turns y into something on screen. A Dialog's sheet slides (a transform, and the backdrop fades with
-   it); the lab workspace resizes (its panel's height, so the stage above stays in view). */
+   it); a persistent lab sheet morphs back into its dock. */
 
 export type SnapPoint = number | `${number}px`;
 
@@ -39,6 +39,8 @@ export interface SheetSurface {
   root: HTMLElement;
   /** Optional for surfaces that remain mounted in their closed pose. */
   presented?(): boolean;
+  /** This surface stays visible as a dock pill instead of sliding away. */
+  returnsToDock?: boolean;
   /** the resting positions (y for each snap point, lowest first) and the y at which it is out of sight */
   measure(snapPx: number[] | null): { offsets: number[]; closed: number };
   /** puts the sheet at y now */
@@ -50,6 +52,8 @@ export interface SheetSurface {
   /** the element to animate and the keyframe that puts it at y */
   target: Element;
   frame(y: number): Keyframe;
+  /** Preserve the actually painted shape when reversing or retargeting motion. */
+  readFrame?(): Keyframe;
   /** Optional second visual track driven by the same engine and easing. */
   animateCompanion?(from: number, to: number, options: KeyframeAnimationOptions): Animation;
   /** marks the drag (the notch lights up, transitions pause) */
@@ -64,6 +68,7 @@ const reduced = () =>
 const OPEN_EASE = 'cubic-bezier(.32,1.28,.5,1)';   // a small overshoot: the sheet lands, it doesn't stop dead
 const SETTLE_EASE = 'cubic-bezier(.2,.85,.25,1)';  // --sheet-ease
 const AWAY_EASE = 'cubic-bezier(.4,0,.8,.4)';
+const DOCK_RETURN_EASE = 'cubic-bezier(.2,.8,.23,1)';
 const rubber = (over: number) => 36 * (1 - Math.exp(-over / 90));
 // the layout viewport: unlike visualViewport it doesn't shrink when a phone keyboard opens, so the sheet keeps its size
 const screenH = () => document.documentElement.clientHeight || innerHeight;
@@ -181,6 +186,7 @@ export class SheetMotion {
 
   private animateTo(y: number, ms: number, easing: string): Promise<void> {
     const from = this.currentY();
+    const paintedStart = this.anim?.playState === 'running' ? this.s.readFrame?.() : undefined;
     this.cancelAnimation();
     if (reduced() || ms === 0 || Math.abs(from - y) < 1) {
       this.set(y);
@@ -190,7 +196,7 @@ export class SheetMotion {
     this.s.prepare?.();
     this.set(y);
     const options = { duration: ms, easing };
-    this.anim = this.s.target.animate([this.s.frame(from), this.s.frame(y)], options);
+    this.anim = this.s.target.animate([paintedStart ?? this.s.frame(from), this.s.frame(y)], options);
     this.companion = this.s.animateCompanion?.(from, y, options) ?? null;
     return this.anim.finished.then(() => { this.s.settled?.(y); }, () => undefined);
   }
@@ -208,6 +214,11 @@ export class SheetMotion {
   /** Brings the sheet up from out of sight to its snap point. */
   enter() {
     this.measure();
+    // Don't collapse a still-clipped plane to pill size for a frame on reversal.
+    if (this.s.returnsToDock && this.anim?.playState === 'running') {
+      void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE);
+      return;
+    }
     this.set(this.closedAt);
     if (this.s.prepare) this.s.settled?.(this.y);
     requestAnimationFrame(() => { if (!this.gone && this.s.presented?.() !== false) void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE); });
@@ -216,9 +227,11 @@ export class SheetMotion {
   /** Measure and place a persistent surface closed without starting an animation. */
   park() { this.measure(); this.set(this.closedAt); if (this.s.prepare) this.s.settled?.(this.y); }
 
-  /** Sends the sheet out of sight; the promise ends when it's gone. */
+  /** A modal slides away; a persistent sheet eases back into its visible launcher. */
   exit(): Promise<void> {
-    return this.animateTo(this.closedAt, 220, AWAY_EASE);
+    return this.s.returnsToDock
+      ? this.animateTo(this.closedAt, 360, DOCK_RETURN_EASE)
+      : this.animateTo(this.closedAt, 220, AWAY_EASE);
   }
 
   /** Moves to a snap point (the notch's tap and arrow keys use this). */
@@ -319,7 +332,10 @@ export class SheetMotion {
     const low = this.offsets[0];
 
     if (dismissible && (aim > low + (this.closedAt - low) * closeThreshold || (v > 0.9 && this.y > low))) {
-      void this.exit().then(() => this.cfg().onDismiss());
+      // Keep a persistent launcher responsive while its visual return runs.
+      // Its owner starts the return when open changes, just as for Done.
+      if (this.s.returnsToDock) this.cfg().onDismiss();
+      else void this.exit().then(() => this.cfg().onDismiss());
       return;
     }
     let best = 0;

@@ -37,7 +37,7 @@
       node.style.width = `${width}px`;
     };
     return {
-      root: node, target: node, presented: () => open,
+      root: node, target: node, presented: () => open, returnsToDock: true,
       measure(pixels) {
         const area = node.parentElement!;
         const inset = parseFloat(getComputedStyle(area).paddingBottom) || 0;
@@ -64,6 +64,7 @@
         body.style.transform = translated(y);
       },
       frame: (y) => ({ clipPath: clip(y) }),
+      readFrame: () => ({ clipPath: getComputedStyle(node).clipPath }),
       animateCompanion: (from, to, options) =>
         body.animate([{ transform: translated(from) }, { transform: translated(to) }], options),
       readY() {

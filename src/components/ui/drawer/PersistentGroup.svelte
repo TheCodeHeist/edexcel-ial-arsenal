@@ -69,7 +69,7 @@
     }
 
     return {
-      root: node, target: node, presented: () => open,
+      root: node, target: node, presented: () => open, returnsToDock: true,
       measure(pixels) {
         floor = dock.offsetHeight || 52;
         railHeight = floor;
@@ -98,6 +98,7 @@
         body.style.transform = translated(y);
       },
       frame: y => ({ clipPath: clip(y) }),
+      readFrame: () => ({ clipPath: getComputedStyle(node).clipPath }),
       animateCompanion: (from, to, options) =>
         body.animate([{ transform: translated(from) }, { transform: translated(to) }], options),
       readY() {
