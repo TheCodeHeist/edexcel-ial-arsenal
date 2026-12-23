@@ -18,3 +18,64 @@
   width:100%;
   min-width:0;
 }
+
+/* Restore the approved reading gutters in the phone Learn pane only. The
+   shared drawer still owns sizing, scroll, focus, dragging and memory. */
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn{
+  --kinetics-learn-inset:clamp(12px,3.6vw,16px);
+  --kinetics-learn-gap:12px;
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn{
+  gap:var(--kinetics-learn-gap);
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn>.panel>.ph{
+  flex-wrap:wrap;align-items:flex-start;padding:12px var(--kinetics-learn-inset) 8px;
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn>.panel>.ph h2{
+  min-width:0;line-height:1.35;overflow-wrap:anywhere;
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn>.panel>:is(.cols2,.ex-body,.cases,.fps,.factors){
+  padding:0 var(--kinetics-learn-inset) var(--kinetics-learn-gap);
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn>.panel>.ex-body:first-child{
+  padding-top:var(--kinetics-learn-gap);
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn>.panel>:is(.ctls,.concl,.exhead){
+  padding-inline:var(--kinetics-learn-inset);
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn>.panel>:is(.tscroll,.work,.why.pad2){
+  margin-inline:var(--kinetics-learn-inset);
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn :is(.cols2,.cases,.fps,.factors,.techs){
+  grid-template-columns:minmax(0,1fr);gap:var(--kinetics-learn-gap);
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn .cols2>*{min-width:0}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn .ex-body>.cols2.bare{padding:0}
+/* Nested desktop padding used to leave plots and prose on different lines. */
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn :is(.cols2>.plotbox,.cols2 .work){
+  margin:0;padding-inline:0;min-width:0;
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn .cols2 .ctls{padding-inline:0}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn .cols2 .facts{margin-block:0}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn :is(.why,.cap,.alt,.safety,.facts li){
+  line-height:1.55;overflow-wrap:anywhere;
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn :is(.rtab,.ice) th{
+  white-space:normal;overflow-wrap:anywhere;
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn :is(.tabwrap,.tscroll){
+  max-width:100%;min-width:0;
+}
+/* The five-column iodination readings are the only bare table still wider
+   than a 320px Learn card. Keep the numbers intact and reclaim gutter space. */
+@media(max-width:360px){
+  :root[data-surface="phone"][data-ui="flat"] .kinetics-learn.kn-mech .rtab :is(th,td){padding-inline:5px}
+}
+
+/* Wrap the three live graph toggles instead of adding a horizontal scroll row. */
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn.kn-collide .mbctl{
+  flex-wrap:wrap;overflow:visible;scroll-snap-type:none;
+}
+:root[data-surface="phone"][data-ui="flat"] .kinetics-learn.kn-collide .mbctl>button{
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;scroll-snap-align:none;
+}
