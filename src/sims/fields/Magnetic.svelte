@@ -223,7 +223,7 @@
         <button type="button" class="btn" disabled={!selectedMag} onclick={flipSelected}>Flip N ↔ S</button>
         <button type="button" class="btn" disabled={!selectedMag} onclick={() => rotateSelected(45)}>Rotate 45°</button>
         <button type="button" class="btn" disabled={!selectedMag || magnets.length <= 1} onclick={removeSelected}>Remove</button>
-        <button type="button" class="chip" class:on={prefs.showLines} onclick={() => (prefs.showLines = !prefs.showLines)}>Field lines</button>
+        <button type="button" class="chip" class:on={prefs.showLines} aria-pressed={prefs.showLines} data-sim-toggle onclick={() => (prefs.showLines = !prefs.showLines)}>Field lines</button>
         <button
           type="button"
           class="chip"
@@ -232,7 +232,7 @@
         >
           Grid: {prefs.gridMode === 'compass' ? 'Compasses' : prefs.gridMode === 'filings' ? 'Iron filings' : 'Off'}
         </button>
-        <button type="button" class="chip" class:on={prefs.showProbe} onclick={() => (prefs.showProbe = !prefs.showProbe)}>Test compass</button>
+        <button type="button" class="chip" class:on={prefs.showProbe} aria-pressed={prefs.showProbe} data-sim-toggle onclick={() => (prefs.showProbe = !prefs.showProbe)}>Test compass</button>
       </div>
     {:else if prefs.mode === 'motor'}
       <Carousel newDesignPhoneLab noun="motor views" listClass="picker" role="group" aria-label="Motor effect view">
@@ -280,11 +280,11 @@
           <button type="button" class="btn" onclick={() => catapultCmp?.resetWire()}>Reset wire</button>
         {:else if motorSub === 'dcmotor'}
           <button type="button" class="btn primary" onclick={() => (motorPlaying = catapultCmp?.toggleMotorPlay() ?? !motorPlaying)}>{motorPlaying ? 'Pause' : 'Play'}</button>
-          <button type="button" class="chip" class:on={commutatorOn} onclick={() => (prefs.commutator = !commutatorOn)}>Split-ring commutator: {commutatorOn ? 'ON' : 'OFF'}</button>
+          <button type="button" class="chip" class:on={commutatorOn} aria-pressed={commutatorOn} data-sim-toggle onclick={() => (prefs.commutator = !commutatorOn)}>Split-ring commutator: {commutatorOn ? 'ON' : 'OFF'}</button>
           <button type="button" class="btn" onclick={() => catapultCmp?.kickMotor()}>Kick coil</button>
         {/if}
-        <button type="button" class="chip" class:on={prefs.revI} onclick={() => (prefs.revI = !prefs.revI)}>Reverse current I</button>
-        <button type="button" class="chip" class:on={prefs.revB} onclick={() => (prefs.revB = !prefs.revB)}>Swap N / S poles</button>
+        <button type="button" class="chip" class:on={prefs.revI} aria-pressed={prefs.revI} data-sim-toggle onclick={() => (prefs.revI = !prefs.revI)}>Reverse current I</button>
+        <button type="button" class="chip" class:on={prefs.revB} aria-pressed={prefs.revB} data-sim-toggle onclick={() => (prefs.revB = !prefs.revB)}>Swap N / S poles</button>
       </div>
     {:else}
       <div class="spacebox">
@@ -306,7 +306,7 @@
       </div>
 
       <div class="playbar">
-        <button type="button" class="chip" class:on={prefs.revI} onclick={() => (prefs.revI = !prefs.revI)}>Reverse current I</button>
+        <button type="button" class="chip" class:on={prefs.revI} aria-pressed={prefs.revI} data-sim-toggle onclick={() => (prefs.revI = !prefs.revI)}>Reverse current I</button>
       </div>
     {/if}
   </section>

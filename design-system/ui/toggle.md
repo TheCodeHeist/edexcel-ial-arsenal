@@ -11,6 +11,19 @@ it's on. Screen readers hear it as a pressed or unpressed button (`aria-pressed`
 - Not for a setting with a sliding switch (Reduce motion, Reading guide): those are `role="switch"` rows in
   settings and will be `switch`.
 
+## Independent controls in New Design phone simulations
+
+Shared Toggle gets this treatment automatically in a New Design phone simulation. Use `data-sim-toggle`
+with `aria-pressed` on an existing native button whose established size/style must stay intact. Pass
+`phoneLab={false}` if a Toggle needs another semantic treatment; built-in family and feedback classes retain
+their colors. A generic independent toggle is neutral when off,
+and uses `--accent` with `--accent-ink` when on. Native checkboxes keep their checkbox semantics and
+use the theme's accent. These visual rules apply only to New Design phone simulations.
+
+This is not a selector for every pressed button. Do not opt in a mutually exclusive Seg, a launcher,
+a momentary action such as Play/Pause, or semantic feedback such as chemistry family and correct/wrong
+states. Option selection is separate. Classic, wider layouts and unmarked controls keep their styling.
+
 ## Using it
 
 ```svelte

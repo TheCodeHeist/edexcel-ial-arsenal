@@ -170,8 +170,12 @@ and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root
   ease-out curve. They do not overshoot the selected height; modal opening and closing are unchanged.
   Reopening during the return continues from the painted outline. Reduced motion settles immediately.
 - The surrounding stage remains in the normal tab and pointer order. Escape from within the panel and drag-down
-  dismiss it (unless `dismissible={false}`, which leaves the launcher’s Done action available); clicking the stage is not intercepted. Use the modal Drawer if an outside tap must close instead.
+  dismiss it (unless `dismissible={false}`, which leaves the launcher’s Done action available); the New Design phone drawer also closes after a deliberate tap outside. Stage input is not intercepted, and
+  dragging or scrolling does not dismiss it. Use the modal Drawer if background interaction should be blocked.
 - Reserve room below important stage content for the launcher in the calling workspace, not in the primitive.
+- The mobile lab's native Modes picker closes and temporarily hides the persistent workspace drawer. On dismissal,
+  the closed launcher rises back into place (instantly with reduced motion), without changing saved pane heights.
+  The native modal owns pointer and keyboard focus throughout.
 
 Local smoke test: start the dev server, install Playwright and Chromium in a throwaway workspace, then set
 `ARSENAL_URL` to the local server origin and `PLAYWRIGHT_MODULE` to the installed Playwright package before running
@@ -185,7 +189,13 @@ not a replacement for typing on an actual iPhone.
 
 Use `Drawer.PersistentGroup` only for a workspace with several persistent launchers
 for one sheet. It uses the same Notch and SheetMotion as the single-pane drawer. The
-stage remains in the document's normal focus order and does not resize.
+stage remains in the document's normal focus order and does not resize. Both single and grouped drawers cap their
+highest phone stop below the measured sticky lab header only when it would block an actual header control
+(such as in short landscape or with a tall safe area). Lower stops remain unchanged if they fit; native modal
+stops are unaffected.
+
+The expanded and compact positions and touch behavior can be verified with
+`node scripts/test-persistent-header-headroom.mjs "$ARSENAL_URL"`.
 
 ```svelte
 <Drawer.PersistentGroup {panes} bind:pane bind:open bind:snap

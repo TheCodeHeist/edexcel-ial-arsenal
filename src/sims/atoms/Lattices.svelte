@@ -53,7 +53,7 @@
       </div>
       <div class="stage-tools">
         {#if hasElectrons}
-          <button type="button" class="chip" class:on={prefs.showElectrons} onclick={() => (prefs.showElectrons = !prefs.showElectrons)}>
+          <button type="button" class="chip" class:on={prefs.showElectrons} aria-pressed={prefs.showElectrons} data-sim-toggle onclick={() => (prefs.showElectrons = !prefs.showElectrons)}>
             Delocalised e⁻
           </button>
         {/if}

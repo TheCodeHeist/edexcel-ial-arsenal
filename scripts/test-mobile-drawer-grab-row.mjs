@@ -1,0 +1,73 @@
+// ARSENAL_URL=http://127.0.0.1:4321 PLAYWRIGHT_MODULE=/path/to/playwright
+// CHROMIUM_EXECUTABLE=/path/to/chrome node scripts/test-mobile-drawer-grab-row.mjs
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const {chromium,devices}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
+const base=process.env.ARSENAL_URL ?? 'http://127.0.0.1:4321';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-webgl']});
+const cases=[
+ ['next/chemistry/atoms-bonding-lab/#shapes','Controls','.ui-persistent-panel'],
+ ['next/physics/circuit-builder/#build','Parts','.group-panel'],
+ ['next/chemistry/energetics-lab/#hess','Hess','.ui-dialog[open] .ui-dialog-box'],
+];
+const near=(got,want)=>assert.ok(Math.abs(got-want)<3,`expected ${want}, got ${got}`);
+try{
+ for(const [width,height] of [[390,844],[667,375]]){
+  for(const [path,name,selector] of cases){
+   const ctx=await browser.newContext({...devices['iPhone 13'],viewport:{width,height},reducedMotion:'reduce'});
+   await ctx.addInitScript(()=>localStorage.setItem('arsenal-layout','"next"'));
+   const p=await ctx.newPage();p.setDefaultTimeout(10000);
+   await p.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
+   await p.getByRole('button',{name,exact:true}).filter({visible:true}).first().tap();
+   const sheet=p.locator(selector+':visible').first();
+   const handle=sheet.locator('.ui-grab:visible').first(), notch=handle.getByRole('button');
+   await handle.waitFor();
+   const top=async()=> (await sheet.boundingBox()).y;
+   const settle=()=>p.waitForTimeout(340);
+   await settle();
+   const first=await top();
+   const tap=async side=>{
+    const r=await handle.boundingBox(), n=await notch.boundingBox();
+    near(r.height,36); near(n.width,r.width);
+    const bar=await notch.locator('i').boundingBox(); near(bar.width,40); near(bar.height,4);
+    const x=side==='left'?r.x+18:r.x+r.width-18,y=r.y+30;
+    assert.equal(await notch.evaluate((e,[x,y])=>e.contains(document.elementFromPoint(x,y)),[x,y]),true);
+    await p.touchscreen.tap(x,y); await settle();
+   };
+   await tap('left');const second=await top();assert.ok(Math.abs(second-first)>70,path);
+   await tap('right');near(await top(),first);
+   await notch.focus(); await notch.press('Enter');await settle(); near(await top(),second);
+   await notch.press('Enter');await settle();near(await top(),first);
+   const c=await ctx.newCDPSession(p);
+   const swipe=async(x,y,dy,check)=>{
+    await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+    for(let i=1;i<=10;i++)await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+dy*i/10}]});
+    await check();
+    await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await settle();
+   };
+   // Stay clear of native scroll while dragging, and avoid dismissing at the lowest stop.
+   const compact=Math.max(first,second);
+   for(const side of ['left','right']){
+    if(Math.abs((await top())-compact)>3){await notch.press('Enter');await settle();}
+    near(await top(),compact);
+    const r=await handle.boundingBox(), x=side==='left'?r.x+18:r.x+r.width-18;
+    await swipe(x,r.y+30,-50,async()=>assert.ok((await top())<compact-30,path+' '+side));
+   }
+   const body=sheet.locator('.ui-persistent-body, .group-content, .group-pane, .ui-dialog-body').filter({visible:true}).first();
+   const r=await body.boundingBox(), y=r.y+Math.min(14,r.height/4), x=r.x+r.width/2;
+   assert.equal(await p.evaluate(([x,y])=>!!document.elementFromPoint(x,y)?.closest('[data-drag-handle]'),[x,y]),false);
+   const unchanged=await top();await swipe(x,y,35,async()=>near(await top(),unchanged));near(await top(),unchanged);
+   console.log('PASS',width,height,path,'left/right tap and drag, Enter, no drag below grip');
+   await ctx.close();
+  }
+ }
+ for(const [width,height,classic] of [[390,844,true],[1280,850,false]]){
+  const p=await browser.newPage({...classic?devices['iPhone 13']:{},viewport:{width,height}});
+  await p.addInitScript(classic=>localStorage.setItem('arsenal-layout',classic?'"classic"':'"next"'),classic);
+  await p.goto(base+(classic?'/':'/next/')+'chemistry/atoms-bonding-lab/#shapes',{waitUntil:'domcontentloaded'});
+  await p.locator('h1:visible').first().waitFor();
+  assert.equal(await p.locator('.ui-persistent-panel .ui-grab:visible').count(),0);
+  console.log('UNCHANGED',width,height,classic?'Classic':'desktop');
+  await p.close();
+ }
+}finally{await browser.close();}

@@ -81,7 +81,7 @@
     <p>{intro}</p>
     <div class="qscore">
       {#if quiz && score.aTotal}<button class="btn" type="button" onclick={resetScore}>Reset score</button>{/if}
-      <button class="btn primary" type="button" aria-pressed={quiz} onclick={toggleQuiz}>Self-test: {quiz ? 'on' : 'off'}</button>
+      <button class="btn primary" type="button" aria-pressed={quiz} data-sim-toggle onclick={toggleQuiz}>Self-test: {quiz ? 'on' : 'off'}</button>
     </div>
   </div>
 

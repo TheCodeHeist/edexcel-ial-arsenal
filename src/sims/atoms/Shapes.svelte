@@ -141,7 +141,7 @@
     </div>
 
     {#if prefs.mode === 'preset'}
-      <div class="picker" role="group" aria-label="Choose a molecule">
+      <div class="picker" role="group" aria-label="Choose a molecule" data-lab-presets>
         {#each MOLECULES as m (m.id)}
           <button type="button" class="chip" class:on={prefs.preset === m.id} aria-pressed={prefs.preset === m.id} aria-label={m.name} title={m.name} onclick={() => (prefs.preset = m.id)}>
             <span>{@html chem(m.formula)}</span>{#if m.beyond} <span class="ab-tag">ext</span>{/if}
@@ -171,9 +171,9 @@
     </div>
 
     <div class="playbar">
-      <button type="button" class="chip" class:on={prefs.showLP} aria-pressed={prefs.showLP} onclick={() => (prefs.showLP = !prefs.showLP)}>Lone pairs</button>
-      <button type="button" class="chip" class:on={prefs.showAngles} aria-pressed={prefs.showAngles} onclick={() => (prefs.showAngles = !prefs.showAngles)}>Bond angle</button>
-      <button type="button" class="chip" class:on={prefs.showDipoles} aria-pressed={prefs.showDipoles} onclick={() => (prefs.showDipoles = !prefs.showDipoles)}>Dipoles (δ+ → δ−)</button>
+      <button type="button" class="chip" class:on={prefs.showLP} aria-pressed={prefs.showLP} data-sim-toggle onclick={() => (prefs.showLP = !prefs.showLP)}>Lone pairs</button>
+      <button type="button" class="chip" class:on={prefs.showAngles} aria-pressed={prefs.showAngles} data-sim-toggle onclick={() => (prefs.showAngles = !prefs.showAngles)}>Bond angle</button>
+      <button type="button" class="chip" class:on={prefs.showDipoles} aria-pressed={prefs.showDipoles} data-sim-toggle onclick={() => (prefs.showDipoles = !prefs.showDipoles)}>Dipoles (δ+ → δ−)</button>
     </div>
     {#if phoneBeta}
       <div class="atoms-shapes-model-row">{@render modelPicker()}</div>
