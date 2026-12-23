@@ -122,13 +122,18 @@ export const CHEM_DATA: ChemDataRow[] = [
   { group: 'Equations', key: 'Cell potential', val: 'E°_cell = E°(reduction / RHS) − E°(oxidation / LHS)', tex: [t`E^\circ_{cell} = E^\circ_{\text{reduction (RHS)}} - E^\circ_{\text{oxidation (LHS)}}`] },
 
   // IR Spectroscopy
-  { group: 'IR Peaks (cm⁻¹)', key: 'O–H (alcohol)', val: '3230 – 3550', note: 'Broad, strong' },
+  // Ranges as Edexcel prints them in its papers' IR tables (and its Data Booklet), lowest first.
+  { group: 'IR Peaks (cm⁻¹)', key: 'O–H (alcohol)', val: '3200 – 3750', note: 'Broad, strong' },
   { group: 'IR Peaks (cm⁻¹)', key: 'O–H (carboxylic acid)', val: '2500 – 3300', note: 'Very broad' },
-  { group: 'IR Peaks (cm⁻¹)', key: 'N–H (amine / amide)', val: '3100 – 3500', note: 'Sharp' },
-  { group: 'IR Peaks (cm⁻¹)', key: 'C–H (alkane)', val: '2850 – 3000', note: 'Strong' },
+  { group: 'IR Peaks (cm⁻¹)', key: 'N–H (amine)', val: '3300 – 3500' },
+  { group: 'IR Peaks (cm⁻¹)', key: 'N–H (amide)', val: '3140 – 3500' },
+  { group: 'IR Peaks (cm⁻¹)', key: 'C–H (alkane)', val: '2853 – 2962', note: 'Strong' },
   { group: 'IR Peaks (cm⁻¹)', key: 'C≡N (nitrile)', val: '2220 – 2260', note: 'Sharp' },
-  { group: 'IR Peaks (cm⁻¹)', key: 'C=O (aldehyde/ketone/acid/ester)', val: '1680 – 1750', note: 'Very strong, sharp' },
-  { group: 'IR Peaks (cm⁻¹)', key: 'C=C (alkene)', val: '1620 – 1680', note: 'Variable' },
+  { group: 'IR Peaks (cm⁻¹)', key: 'C=O (aldehyde)', val: '1720 – 1740', note: 'Strong, sharp' },
+  { group: 'IR Peaks (cm⁻¹)', key: 'C=O (ketone)', val: '1700 – 1720', note: 'Strong, sharp' },
+  { group: 'IR Peaks (cm⁻¹)', key: 'C=O (carboxylic acid)', val: '1700 – 1725', note: 'Strong, sharp' },
+  { group: 'IR Peaks (cm⁻¹)', key: 'C=O (amide)', val: '1630 – 1700', note: 'Strong' },
+  { group: 'IR Peaks (cm⁻¹)', key: 'C=C (alkene)', val: '1645 – 1669', note: 'Variable' },
 
   // Standard Electrode Potentials
   { group: 'Electrode E° (V)', key: 'Zn²⁺ + 2e⁻ ⇌ Zn', val: '−0.76 V' },
