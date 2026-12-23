@@ -229,7 +229,7 @@
   .ui-persistent.open .ui-persistent-launcher { border-block-start:1px solid var(--rim); }
   /* The original phone sheet paints its solid lip, not an extra shadow.
      Keep the outer edge in one plane and fade its rim in after the snap. */
-  :global(:root[data-surface="phone"]) .ui-persistent { border-color:transparent; box-shadow:none; }
+  :global(:root[data-surface="phone"]) .ui-persistent { border-width:0; box-shadow:none; }
   :global(:root[data-surface="phone"]) .ui-persistent::after {
     content:""; position:absolute; inset:0; border:1px solid var(--rim); border-radius:inherit;
     pointer-events:none; opacity:1; transition:opacity .13s ease-out;
