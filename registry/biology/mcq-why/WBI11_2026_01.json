@@ -1,0 +1,83 @@
+{
+  "paper": "WBI11_2026_01",
+  "status": "checked",
+  "parts": {
+    "2(a)(i)": {
+      "key": "B",
+      "idea": "Fick's law links the rate of diffusion to surface area, concentration difference and thickness of the exchange surface.",
+      "right": "Fick's law gives the rate of diffusion across a surface: rate of diffusion is proportional to (surface area × concentration difference) ÷ thickness of membrane.",
+      "wrong": {
+        "A": "Benedict's reagent is used in the food test for reducing sugars, not a law for diffusion.",
+        "C": "Meselson is known for the Meselson and Stahl experiment on DNA replication, not a law for diffusion.",
+        "D": "Stahl is known for proving semi-conservative DNA replication with Meselson, not for a diffusion law."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "D",
+      "idea": "A ratio of 4 : 1 has 4 + 1 = 5 equal parts in total, so red eyes make up 4 out of every 5 flies.",
+      "right": "There are 4 + 1 = 5 parts in total. One part is 2 000 ÷ 5 = 400 flies. Red eyes are 4 parts, so 4 × 400 = 1 600 flies.",
+      "wrong": {
+        "A": "400 is 1 part out of 5, which is the number of white-eyed flies, not red-eyed flies.",
+        "B": "500 is one-quarter of 2 000 (2 000 ÷ 4). A 4 : 1 ratio has 5 parts in total, so divide by 5 first and take 4 parts.",
+        "C": "1 500 is three-quarters of 2 000. A 4 : 1 ratio means 4 out of 5 parts have red eyes, which is 1 600."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "B",
+      "idea": "Non-lifestyle risk factors are factors a person cannot change, such as age and biological sex.",
+      "right": "Age and sex cannot be changed by lifestyle choices, so both are non-lifestyle risk factors for CHD.",
+      "wrong": {
+        "A": "Age is non-lifestyle, but a diet high in cholesterol is a lifestyle factor because a person can change what they eat.",
+        "C": "Both inactivity and a diet high in cholesterol are lifestyle factors, because a person can change their activity level and diet.",
+        "D": "Sex is non-lifestyle, but inactivity is a lifestyle factor because a person can choose to exercise more."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "A",
+      "idea": "A saturated fatty acid has only single C−C bonds, so it holds more hydrogen atoms per carbon than an unsaturated fatty acid.",
+      "right": "Saturated fatty acids have no carbon-carbon double bonds, so the first column is no. With more hydrogen atoms for the same number of carbons, their carbon : hydrogen ratio is lower, so the second column is also no.",
+      "wrong": {
+        "B": "A saturated fatty acid has no double bonds, which is right. However, having more hydrogens per carbon makes its carbon : hydrogen ratio lower, not higher.",
+        "C": "The lower carbon : hydrogen ratio is right. However, a saturated fatty acid has only single carbon-carbon bonds, not double bonds.",
+        "D": "Both columns are wrong for a saturated fatty acid. It has no carbon-carbon double bonds, and its extra hydrogens give it a lower carbon : hydrogen ratio."
+      },
+      "checked": "machine"
+    },
+    "6(c)(iii)": {
+      "key": "C",
+      "idea": "The first graph shows saturated fatty acids have higher melting points than unsaturated ones, so a higher proportion of saturated fatty acid gives a higher melting point.",
+      "right": "Peanut oil has the largest white sector (most saturated fatty acid), so it has the highest melting point at 3 °C. Canola oil has the smallest white sector (least saturated fatty acid), so it has the lowest at −10 °C. Sesame oil is in between at −6 °C.",
+      "wrong": {
+        "A": "This swaps Canola and Peanut. Canola oil has the smallest proportion of saturated fatty acids, so it cannot have the highest melting point (3 °C).",
+        "B": "Peanut is right at 3 °C, but Canola and Sesame are swapped. Canola oil has less saturated fatty acid than Sesame oil, so Canola must have the lower melting point (−10 °C).",
+        "D": "All three oils are matched to the wrong temperatures. Peanut oil has the most saturated fatty acid so it is 3 °C, Sesame is −6 °C, and Canola is −10 °C."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "B",
+      "idea": "Lactose is a disaccharide made of one galactose molecule and one glucose molecule joined by a glycosidic bond.",
+      "right": "When lactase digests lactose by hydrolysis, it breaks the glycosidic bond to release the two monosaccharides galactose and glucose.",
+      "wrong": {
+        "A": "Neither fructose nor sucrose is part of lactose, and sucrose is itself a disaccharide rather than a digestion product of lactose.",
+        "C": "Galactose is one product, but sucrose is a disaccharide made of glucose and fructose and is not part of lactose.",
+        "D": "Glucose and fructose are the products when sucrose is digested, not lactose."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "C",
+      "idea": "Find 68% of the world population by multiplying by 0.68, then round the answer to two significant figures.",
+      "right": "68% of $8.1 \\times 10^9$ is $0.68 \\times 8.1 \\times 10^9 = 5.508 \\times 10^9$. Rounding to two significant figures gives $5.5 \\times 10^9$.",
+      "wrong": {
+        "A": "$2.59 \\times 10^9$ is 32% of the population (the people who are not lactose intolerant), and it is rounded to three significant figures instead of two.",
+        "B": "$2.6 \\times 10^9$ is 32% of the population, which is the people who are not lactose intolerant rather than the 68% who are.",
+        "D": "$5.51 \\times 10^9$ comes from rounding $5.508 \\times 10^9$ to three significant figures instead of two."
+      },
+      "checked": "machine"
+    }
+  }
+}
