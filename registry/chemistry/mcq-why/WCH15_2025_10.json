@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2025_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "The OH group activates the benzene ring, so phenol undergoes rapid tri-substitution with bromine water at the 2, 4 and 6 positions, forming 2,4,6-tribromophenol and HBr.",
+      "right": "The lone pair on the oxygen of OH overlaps with the ring, making it electron-rich. Bromine substitutes at positions 2, 4 and 6 without a catalyst, giving 2,4,6-tribromophenol and 3HBr from 3Br₂.",
+      "wrong": {
+        "A": "This shows mono-substitution at position 4 and misses the HBr byproduct. Phenol is activated enough to react three times with bromine water, not once.",
+        "B": "This replaces the OH group with bromine to make bromobenzene and HOBr. Phenol keeps its OH group and undergoes electrophilic substitution on the ring instead.",
+        "C": "This gives the right tri-substituted product, 2,4,6-tribromophenol, but leaves out the three HBr molecules formed and uses 1½Br₂ instead of 3Br₂."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "In delocalised benzene, all carbon–carbon bonds are identical, so adjacent (1,2) substituents are the same regardless of bond placement in Kekulé structures.",
+      "right": "Structures 1 and 2 both have two chlorine atoms on adjacent carbons (1,2-dichlorobenzene). In Kekulé's model they look different (across a C=C bond vs a C–C bond), but in delocalised benzene all C–C bonds are equal, so 1 and 2 are the same.",
+      "wrong": {
+        "B": "Structure 1 has chlorines at positions 1 and 2, while structure 4 has them opposite at 1 and 4. Those are different isomers.",
+        "C": "Structure 2 has chlorines on adjacent carbons (1 and 2), whereas structure 3 has them at 1 and 3. Moving a chlorine changes the isomer.",
+        "D": "Structure 3 is 1,3-dichlorobenzene and structure 4 is 1,4-dichlorobenzene. Both stay distinct isomers in the delocalised model."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "D",
+      "idea": "π-bonds in benzene form when parallel p orbitals overlap sideways above and below the flat ring of carbon atoms.",
+      "right": "Each carbon has a p orbital perpendicular to the ring. Adjacent p orbitals overlap sideways above and below the plane of the ring to form a delocalised π system.",
+      "wrong": {
+        "A": "Head-on overlap in the plane of the ring forms σ-bonds between carbons, not π-bonds.",
+        "B": "Head-on overlap forms σ-bonds, not π-bonds. The p orbitals are parallel to each other, so they overlap sideways.",
+        "C": "Sideways overlap is right for π-bonds, but the p-orbital lobes lie perpendicular to the ring, so overlap happens above and below the plane, not inside it."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "C",
+      "idea": "Delocalisation affects carbon–carbon bond lengths, stability (enthalpy of hydrogenation) and C–C stretching vibrations, whereas C–H bonds are σ-bonds.",
+      "right": "The C–H bonds are single σ-bonds outside the π system. They are all the same length because each carbon is bonded to one hydrogen in the same way, not because of π-bond delocalisation.",
+      "wrong": {
+        "A": "Delocalisation makes benzene more stable than three separate C=C bonds, so its enthalpy of hydrogenation is less exothermic than expected for Kekulé benzene.",
+        "B": "In Kekulé benzene, C=C bonds would be shorter than C–C single bonds. Delocalisation spreads the π electrons evenly, making all C–C bond lengths equal.",
+        "D": "Because delocalisation makes every carbon–carbon bond identical and intermediate between single and double, they all absorb at the same infrared stretching frequency."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "C",
+      "idea": "Friedel–Crafts acylation introduces an acyl group (−COCH₃) onto benzene using an acyl chloride, CH₃COCl.",
+      "right": "Phenylethanone has a CH₃CO− group joined to the benzene ring. Reacting benzene with ethanoyl chloride (CH₃COCl) and a halogen carrier catalyst replaces one ring H with CH₃CO−.",
+      "wrong": {
+        "A": "CH₃COOH is ethanoic acid. Its OH group does not leave easily to form the acylium electrophile needed to react with benzene.",
+        "B": "CH₃COCH₃ is propanone, a ketone. It does not react with halogen carriers to form an electrophile for benzene.",
+        "D": "CH₃CONH₂ is ethanamide. Amides do not react with a halogen carrier catalyst to generate the acylium electrophile."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "D",
+      "idea": "Friedel–Crafts acylation needs a Lewis acid halogen carrier such as AlCl₃, FeCl₃ or FeBr₃ to remove Cl⁻ from the acyl chloride.",
+      "right": "PCl₅ is a chlorinating agent used to convert carboxylic acids or alcohols into acyl chlorides or chloroalkanes. It is not a halogen carrier catalyst for acylation.",
+      "wrong": {
+        "A": "AlCl₃ is the standard halogen carrier catalyst for Friedel–Crafts acylation. It accepts Cl⁻ from CH₃COCl to generate CH₃CO⁺ and AlCl₄⁻.",
+        "B": "FeBr₃ is a halogen carrier catalyst that can accept a halide ion from an acyl chloride to form the electrophile.",
+        "C": "FeCl₃ is a halogen carrier catalyst that accepts Cl⁻ from CH₃COCl to produce CH₃CO⁺ and FeCl₄⁻."
+      },
+      "checked": "machine"
+    },
+    "4(c)": {
+      "key": "B",
+      "idea": "When a halogen carrier removes Cl⁻ from CH₃COCl, the carbonyl carbon loses a bonding pair and forms the acylium ion CH₃C⁺=O.",
+      "right": "Removing Cl⁻ from CH₃COCl leaves the carbonyl carbon with a positive charge while keeping the C=O double bond: H₃C−C⁺=O.",
+      "wrong": {
+        "A": "This shows a single C–O bond with a negative charge on oxygen. Removing Cl⁻ leaves the C=O double bond intact and gives no negative charge on oxygen.",
+        "C": "This puts the positive charge on oxygen instead of the carbonyl carbon. The benzene ring attacks the electron-deficient carbon atom.",
+        "D": "This shows a lone pair on the carbonyl carbon and no positive charge. An electrophile must be electron-deficient, not a nucleophile with a lone pair."
+      },
+      "checked": "machine"
+    },
+    "4(d)": {
+      "key": "B",
+      "idea": "In the intermediate, four π electrons delocalise over five ring carbons, shown by a horseshoe opening towards the tetrahedral carbon, with a + inside.",
+      "right": "The COCH₃ group bonds to one ring carbon, making it tetrahedral and breaking delocalisation at that corner. The horseshoe spans the other five carbons, with its open end facing the tetrahedral carbon and the + inside.",
+      "wrong": {
+        "A": "This draws a complete circle inside the ring. Once the COCH₃ group bonds, one carbon becomes tetrahedral and can no longer join the π system.",
+        "C": "This puts the positive charge right on the tetrahedral carbon instead of inside the delocalised horseshoe over the five remaining ring carbons.",
+        "D": "This draws the horseshoe over the tetrahedral carbon itself, leaving the gap on the opposite side. The horseshoe must exclude the tetrahedral carbon."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "B",
+      "idea": "Rearrange $E^{\\ominus}_{\\text{cell}} = \\frac{T\\Delta S_{\\text{total}}}{nF}$ to $\\Delta S_{\\text{total}} = \\frac{nFE^{\\ominus}_{\\text{cell}}}{T}$, with $T$ in kelvin and $n$ electrons transferred.",
+      "right": "Zn loses 2 electrons to form Zn²⁺, so $n = 2$. Convert temperature to kelvin: $T = 25 + 273 = 298$ K. Then $\\Delta S_{\\text{total}} = \\frac{2 \\times 96\\,500 \\times 0.76}{298} = 492$ J mol⁻¹ K⁻¹.",
+      "wrong": {
+        "A": "246 comes from using $n = 1$ instead of $n = 2$. Zn oxidises to Zn²⁺ and two H⁺ ions reduce to H₂, so 2 electrons are transferred.",
+        "C": "2934 uses both $n = 1$ (instead of 2) and $T = 25$ °C instead of converting to kelvin (298 K).",
+        "D": "5867 comes from putting $T = 25$ °C into the formula instead of converting to kelvin ($25 + 273 = 298$ K)."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "A",
+      "idea": "Use $\\ln K = \\frac{nFE^{\\ominus}_{\\text{cell}}}{RT}$ to find $\\ln K$, then calculate $K = e^{\\ln K}$.",
+      "right": "Two Fe³⁺ ions gain 1 electron each to become two Fe²⁺ ions, so $n = 2$. Then $\\ln K = \\frac{2 \\times 96\\,500 \\times 0.23}{8.31 \\times 298} = 17.93$, giving $K = e^{17.93} = 6.1 \\times 10^7$.",
+      "wrong": {
+        "B": "$7.8 \\times 10^3$ uses $n = 1$ instead of $n = 2$. The balanced equation transfers 2 electrons ($2\\text{Fe}^{3+} \\rightarrow 2\\text{Fe}^{2+}$ and $2\\text{I}^- \\rightarrow \\text{I}_2$).",
+        "C": "17.9 is the value of $\\ln K$, not $K$. You still need to take the inverse natural log, $e^{17.9}$, to get $K$.",
+        "D": "8.96 makes two mistakes: it uses $n = 1$ instead of $n = 2$, and stops at $\\ln K$ without finding $e^{\\ln K}$."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "C",
+      "idea": "Electrons flow through the external circuit from the negative electrode (where H₂ is oxidised) to the positive electrode, while ions cross the membrane.",
+      "right": "Hydrogen loses electrons at the negative electrode (H₂ → 2H⁺ + 2e⁻). Those electrons travel through the external wire and cell load to the positive electrode, shown by arrow C.",
+      "wrong": {
+        "A": "Arrow A goes through the membrane inside the cell. Electrons cannot flow through the electrolyte or membrane; only H⁺ ions cross it.",
+        "B": "Arrow B goes through the membrane inside the cell. Only H⁺ ions move across the acidic membrane; electrons must travel round the external wire.",
+        "D": "Arrow D is in the external wire, but points from the positive electrode to the negative electrode. Electrons leave the negative electrode and move to the positive one."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "A",
+      "idea": "Subtract the reduction half-equation from the overall equation (or balance H₂ oxidising to H₂O in alkaline OH⁻ solution) to get the oxidation half-equation.",
+      "right": "In alkaline conditions, hydrogen reacts with OH⁻ ions to form water and release electrons: H₂(g) + 2OH⁻(aq) ⇌ 2H₂O(l) + 2e⁻. Adding this to the reduction equation cancels OH⁻ and gives the overall equation.",
+      "wrong": {
+        "B": "This shows OH⁻ turning into H₂ and O₂ (simultaneous reduction of hydrogen and oxidation of oxygen) rather than oxidising the H₂ fuel into water.",
+        "C": "This shows H₂O and OH⁻ forming H₂ and O₂ (simultaneous reduction of hydrogen and oxidation of oxygen) instead of oxidising H₂ fuel into water.",
+        "D": "H₂(g) ⇌ 2H⁺(aq) + 2e⁻ is the oxidation half-equation for an acidic fuel cell, not an alkaline one containing OH⁻ ions."
+      },
+      "checked": "machine"
+    },
+    "6(c)": {
+      "key": "D",
+      "idea": "Find the theoretical mass of water from 1 kg of H₂ using the 1:1 mole ratio in H₂ + ½O₂ → H₂O, then compare actual yield to theoretical yield.",
+      "right": "Molar mass of H₂ is 2 g mol⁻¹ and H₂O is 18 g mol⁻¹. So 1 kg of H₂ (500 mol) theoretically makes 500 mol of H₂O = $500 \\times 18$ g = 9 kg. Yield = $(9 \\div 9) \\times 100\\% = 100\\%$.",
+      "wrong": {
+        "A": "11% divides the 1 kg of H₂ used by the 9 kg of water formed ($(1 \\div 9) \\times 100\\%$), which is the percentage by mass of hydrogen in water, not the percentage yield.",
+        "B": "25% would mean a theoretical yield of 36 kg of water from 1 kg of H₂, which does not match the 1:1 mole ratio ($M_r = 2$ for H₂ and 18 for H₂O).",
+        "C": "50% comes from thinking 1 kg of H₂ gives 18 kg of water ($9 \\div 18 = 50\\%$). Because $M_r(\\text{H}_2) = 2$, 1 kg of H₂ makes only $18 \\div 2 = 9$ kg of water."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Chromium (3d⁵ 4s¹) and copper (3d¹⁰ 4s¹) each promote one 4s electron to gain a half-filled or full 3d sub-shell.",
+      "right": "Following the pattern, Cr would be 3d⁴ 4s² and Cu would be 3d⁹ 4s². Instead, Cr is [Ar] 3d⁵ 4s¹ and Cu is [Ar] 3d¹⁰ 4s¹ because half-filled and full 3d sub-shells give extra stability.",
+      "wrong": {
+        "B": "Chromium is an exception (3d⁵ 4s¹), but manganese follows the normal pattern with [Ar] 3d⁵ 4s².",
+        "C": "Copper is an exception (3d¹⁰ 4s¹), but scandium follows the normal pattern with [Ar] 3d¹ 4s².",
+        "D": "Both scandium (3d¹ 4s²) and zinc (3d¹⁰ 4s²) follow the normal filling pattern with two 4s electrons."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Carbon monoxide binds more strongly to the Fe²⁺ ion in haemoglobin than oxygen does, replacing the O₂ ligand in a ligand exchange reaction.",
+      "right": "In oxyhaemoglobin, an O₂ molecule is a ligand bonded to the central Fe²⁺ ion. When CO binds, it replaces that O₂ ligand, which is ligand exchange.",
+      "wrong": {
+        "A": "Deprotonation means losing an H⁺ ion, which does not happen when CO replaces O₂ on haemoglobin.",
+        "B": "CO does not add to an empty site on Fe²⁺; it swaps places with the O₂ ligand already bonded there.",
+        "D": "Reduction means a gain of electrons or drop in oxidation number, whereas Fe²⁺ stays Fe²⁺ and swaps its O₂ ligand for CO."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "A",
+      "idea": "Electrophilic addition shows a C=C bond (for addition polymerisation), while no reaction with carbonates or water rules out −COOH and −COCl groups needed for condensation polymerisation.",
+      "right": "Reacting by electrophilic addition shows X has an alkene C=C bond, so it can undergo addition polymerisation. Failing to react with carbonates (no −COOH) or water (no −COCl) means it cannot form polyesters or polyamides by condensation.",
+      "wrong": {
+        "B": "Condensation polymerisation requires groups such as −COOH or −COCl (which react with carbonates or water), and X lacks these while having a C=C bond for addition.",
+        "C": "X can undergo addition polymerisation via its C=C bond, but failing to react with carbonates or water means it lacks −COOH and −COCl groups for condensation.",
+        "D": "Because X undergoes electrophilic addition, it contains a C=C double bond and can therefore undergo addition polymerisation."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "D",
+      "idea": "Count every carbon, hydrogen, nitrogen and oxygen atom in the repeat unit C₁₄H₁₀N₂O₂, then divide the mass of carbon by the repeat unit's $M_r$.",
+      "right": "The repeat unit has 14 C (6 in each ring plus 2 in C=O), 10 H (4 on each ring plus 2 on N), 2 N and 2 O. Total $M_r = 14(12) + 10(1) + 2(14) + 2(16) = 238$, so $\\%\\text{ C} = \\frac{168}{238} \\times 100\\% = 70.6\\%$.",
+      "wrong": {
+        "A": "67.3% leaves out the two carbonyl (C=O) carbon atoms, giving $\\frac{144}{214} \\times 100\\% = 67.3\\%$.",
+        "B": "69.4% counts 6 hydrogens on each benzene ring instead of 4 (each ring has two bonds to the chain, leaving 4 H), giving $\\frac{168}{242} \\times 100\\% = 69.4\\%$.",
+        "C": "70.0% adds an extra H atom at each end of the repeat unit (C₁₄H₁₂N₂O₂, $M_r = 240$). A repeat unit leaves those bonds open to the next units."
+      },
+      "checked": "machine"
+    },
+    "9(c)": {
+      "key": "B",
+      "idea": "Split the polypeptide chain at each amide link (−CONH−) to inspect each amino acid side chain, then count how many distinct units appear.",
+      "right": "Breaking each peptide bond between C=O and NH gives 5 units with side chains: −CH₃, −H, −CH₃, −CH₂SH and −H. Units 1 and 3 are identical, and units 2 and 5 are identical, leaving 3 different amino acids.",
+      "wrong": {
+        "A": "There are 3 different side chains (−CH₃, −H and −CH₂SH), not 2.",
+        "C": "4 assumes only one pair of units is repeated, missing that both the −CH₃ unit (1 and 3) and the −H unit (2 and 5) appear twice.",
+        "D": "5 counts the total number of amino acid units in the repeat section, forgetting that two of them are repeated."
+      },
+      "checked": "machine"
+    },
+    "9(d)": {
+      "key": "B",
+      "idea": "Melting separates polymer chains by overcoming intermolecular forces, not covalent bonds inside the chain; polyamides form strong hydrogen bonds between N−H and C=O groups.",
+      "right": "Polyamides have polar N−H and C=O groups in their amide links, allowing strong hydrogen bonds between chains. Polyalkenes only have weak London forces between chains, so polyamides need more energy to melt.",
+      "wrong": {
+        "A": "Melting separates polymer chains from each other without breaking the strong covalent amide or C−C bonds inside the chains.",
+        "C": "Both polymers have similar molar mass and therefore similar London forces; the higher melting point comes from hydrogen bonding between polyamide chains.",
+        "D": "The stability of the monomers does not set the polymer's melting temperature; intermolecular forces between the polymer chains do."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "Phenylamine reacts via its nitrogen lone pair in nucleophilic substitution with chloroethane, adding ethyl groups onto nitrogen rather than onto the benzene ring.",
+      "right": "A shows an ethyl group attached to the benzene ring (4-ethylphenylamine). Chloroethane reacts by nucleophilic substitution at the nitrogen atom, not electrophilic substitution on the ring, so A is not formed.",
+      "wrong": {
+        "B": "This secondary amine forms in the first nucleophilic substitution step when phenylamine's nitrogen lone pair attacks chloroethane.",
+        "C": "This tertiary amine forms when the secondary amine in B reacts with a second chloroethane molecule.",
+        "D": "This quaternary ammonium salt forms when the tertiary amine in C reacts with a third chloroethane molecule."
+      },
+      "checked": "machine"
+    }
+  }
+}

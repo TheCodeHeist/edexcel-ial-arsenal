@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2026_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "In a fuel cell, the fuel is oxidised at the negative electrode, releasing electrons, while oxygen is reduced at the positive electrode.",
+      "right": "Methanol is the fuel, so it loses electrons (is oxidised) to supply current, making its electrode the negative electrode.",
+      "wrong": {
+        "B": "Oxidation of the fuel occurs at the negative electrode, not the positive electrode. Oxygen is reduced at the positive electrode.",
+        "C": "Methanol is the fuel, so it is oxidised rather than reduced; oxygen is the substance that gets reduced.",
+        "D": "Oxygen is reduced at the positive electrode. Methanol is the fuel, so it is oxidised at the negative electrode instead."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Haemoglobin has an Fe²⁺ ion bound to a polydentate haem ligand, and CO replaces O₂ by ligand exchange.",
+      "right": "Haemoglobin contains a polydentate (tetradentate) haem ligand (2 is true), and carbon monoxide displaces bound oxygen by ligand exchange (3 is true). Statement 1 is false because haemoglobin is an iron(II) complex, not iron(III).",
+      "wrong": {
+        "A": "Statement 1 is false: haemoglobin is an iron(II) complex, not an iron(III) complex. Only statements 2 and 3 are correct.",
+        "B": "Statement 1 is false (it is an iron(II) complex), and statement 3 is true because CO displaces O₂ by ligand exchange.",
+        "D": "Statement 2 is also true: the haem group in haemoglobin is a polydentate ligand bonded to the central Fe²⁺ ion."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "D",
+      "idea": "Ni²⁺(aq) gives a green Ni(OH)₂ precipitate with a few drops of NH₃(aq) that redissolves in excess NH₃(aq) to form blue [Ni(NH₃)₆]²⁺.",
+      "right": "Ni²⁺ reacts with a few drops of NH₃(aq) to form green Ni(OH)₂(s), which dissolves in excess NH₃(aq) to give blue [Ni(NH₃)₆]²⁺(aq). Adding ethane-1,2-diamine then forms violet [Ni(en)₃]²⁺(aq).",
+      "wrong": {
+        "A": "Cr³⁺ forms a green Cr(OH)₃ precipitate with a few drops of NH₃(aq), which does not redissolve in excess ammonia to form a blue solution.",
+        "B": "Cu²⁺ forms a pale blue Cu(OH)₂ precipitate with a few drops of NH₃(aq), not a green precipitate.",
+        "C": "Fe²⁺ forms a green Fe(OH)₂ precipitate with a few drops of NH₃(aq), which does not redissolve in excess ammonia."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "D",
+      "idea": "The chelate effect is driven by entropy: replacing monodentate NH₃ ligands with bidentate ethane-1,2-diamine increases the total number of particles.",
+      "right": "Three ethane-1,2-diamine molecules replace six NH₃ ligands around Ni²⁺, turning 4 reactant particles into 7 product particles. Increasing the total number of particles gives a large positive entropy change.",
+      "wrong": {
+        "A": "Both NH₃ and ethane-1,2-diamine coordinate through nitrogen lone pairs, so the metal–ligand bond strengths are very similar.",
+        "B": "Because similar N→Ni²⁺ bonds are broken and formed, the enthalpy change is small, not extremely exothermic.",
+        "C": "Activation energy controls how fast a reaction occurs, not whether the equilibrium position favours the product."
+      },
+      "checked": "machine"
+    },
+    "3(c)": {
+      "key": "A",
+      "idea": "Three bidentate ligands form six dative covalent bonds around the central metal ion, giving an octahedral complex with 90° bond angles.",
+      "right": "Each ethane-1,2-diamine molecule forms two dative covalent bonds, so three ligands form six bonds in total. A six-coordinate complex is octahedral, with a 90° bond angle between adjacent bonds.",
+      "wrong": {
+        "B": "107° is the bond angle in a trigonal pyramidal molecule like NH₃, not in an octahedral six-coordinate complex.",
+        "C": "109.5° is the tetrahedral bond angle for four-coordinate species, whereas [Ni(en)₃]²⁺ is six-coordinate and octahedral.",
+        "D": "120° is a trigonal planar angle for three-coordinate species, whereas six dative covalent bonds give an octahedral 90° geometry."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "D",
+      "idea": "Coordination number is the total number of dative covalent bonds to the central metal ion, not just the number of ligands.",
+      "right": "Six H₂O ligands each form 1 bond, giving coordination number 6. Ethanedioate (OOCCOO²⁻) is bidentate, so three ligands form 3 × 2 = 6 bonds, also giving coordination number 6.",
+      "wrong": {
+        "A": "2 is the oxidation number of copper (+2) in both complexes, not the number of dative covalent bonds around it.",
+        "B": "2 and 4 are simply the numerical values of the overall charges on the two complex ions, not their coordination numbers.",
+        "C": "3 counts the number of ethanedioate ligands in [Cu(OOCCOO)₃]⁴⁻, forgetting that each ethanedioate ion is bidentate and forms two bonds."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "D",
+      "idea": "Six-coordinate complexes are octahedral; four-coordinate complexes with large chloride ligands like [CuCl₄]²⁻ are tetrahedral.",
+      "right": "[Cu(H₂O)₆]²⁺ has six ligands around Cu²⁺, so it is octahedral. [CuCl₄]²⁻ has four bulky Cl⁻ ligands that repel to stay as far apart as possible, giving a tetrahedral shape.",
+      "wrong": {
+        "A": "Six-coordinate complexes are 3D octahedral, not flat hexagonal, and [CuCl₄]²⁻ is tetrahedral rather than square planar.",
+        "B": "Six-coordinate [Cu(H₂O)₆]²⁺ is octahedral in 3D, not flat hexagonal.",
+        "C": "[CuCl₄]²⁻ is tetrahedral because of repulsion between four large Cl⁻ ligands, not square planar."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "B",
+      "idea": "A Grignard reagent RMgBr adds its R group directly to the aldehyde carbonyl carbon, forming Ph—CH(OH)—R.",
+      "right": "Removing the Ph—CH(OH)— unit from 3-methyl-1-phenylbutan-1-ol leaves the added alkyl group —CH₂CH(CH₃)₂. So the Grignard reagent must be (CH₃)₂CHCH₂MgBr.",
+      "wrong": {
+        "A": "CH₃CH₂CH₂CH₂MgBr adds a straight butyl chain, forming 1-phenylpentan-1-ol instead of the branched 3-methylbutyl alcohol.",
+        "C": "CH₃CH₂CH(CH₃)MgBr attaches at a secondary carbon, forming 2-methyl-1-phenylbutan-1-ol instead of 3-methyl-1-phenylbutan-1-ol.",
+        "D": "(CH₃)₃CMgBr adds a tert-butyl group, forming 2,2-dimethyl-1-phenylpropan-1-ol instead of 3-methyl-1-phenylbutan-1-ol."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "B",
+      "idea": "The C=O bond is polarised (Cδ+ and Oδ−), so the nucleophilic carbon of a Grignard reagent attacks the carbonyl carbon and adds across the double bond.",
+      "right": "The δ− carbon of the Grignard reagent acts as a nucleophile and attacks the δ+ carbonyl carbon of benzaldehyde, adding across the C=O bond by nucleophilic addition.",
+      "wrong": {
+        "A": "The carbonyl carbon is δ+, so it attracts nucleophiles rather than electrophiles; electrophilic addition happens at electron-rich C=C bonds.",
+        "C": "Aldehydes undergo addition across C=O rather than substitution, and they react with nucleophiles rather than electrophiles.",
+        "D": "The Grignard R group adds across the C=O double bond without replacing any atom on the carbonyl carbon, so it is addition, not substitution."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "D",
+      "idea": "Check each functional group in isoleucine (amine —NH₂, alkyl C—H, carboxylic acid —COOH) against the Data Booklet IR wavenumber ranges.",
+      "right": "Isoleucine contains an amine —NH₂, alkyl C—H bonds and a carboxylic acid —COOH, but no amide C=O group. So it will not show the amide C=O absorption at 1700–1630 cm⁻¹.",
+      "wrong": {
+        "A": "Isoleucine has an amine —NH₂ group, whose N—H stretch absorbs at 3500–3300 cm⁻¹.",
+        "B": "Isoleucine has alkyl CH, CH₂ and CH₃ groups, whose C—H bonds absorb at 2962–2853 cm⁻¹.",
+        "C": "Isoleucine has a carboxylic acid —COOH group, whose C=O bond absorbs at 1725–1700 cm⁻¹."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "D",
+      "idea": "By the n + 1 rule, a proton NMR peak splits into n + 1 lines where n is the number of non-equivalent protons on adjacent carbons.",
+      "right": "The two $H^X$ protons sit on a CH₂ carbon next to CH₃ (3 H) and CH (1 H), giving n = 4 neighbours and 4 + 1 = 5 lines (quintet). The three $H^Y$ protons sit on CH₃ next to CH₂ (2 H), giving n = 2 neighbours and 2 + 1 = 3 lines (triplet).",
+      "wrong": {
+        "A": "This gets both wrong. $H^X$ has 4 neighbouring protons (quintet, not doublet) and $H^Y$ has 2 neighbouring protons (triplet, not doublet).",
+        "B": "$H^Y$ is right (triplet), but $H^X$ is next to both a CH₃ and a CH carbon (4 neighbouring hydrogens), giving a quintet rather than a doublet.",
+        "C": "$H^X$ is right (quintet), but $H^Y$ is next to a CH₂ group (2 neighbouring hydrogens), giving a triplet rather than a doublet."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "C",
+      "idea": "Inspect every C=O group in the molecule to tell ketones (C—CO—C) apart from carboxylic acids, amides and esters.",
+      "right": "Aspartame has three C=O groups: a carboxylic acid (—COOH), an amide (—CONH—) and an ester (—COO—). None is bonded to two carbons, so no ketone is present.",
+      "wrong": {
+        "A": "Aspartame has an —NH₂ group on the left of the molecule, so an amine group is present.",
+        "B": "Aspartame has a —C(=O)O— group on the right-hand side, so an ester group is present.",
+        "D": "Aspartame has a benzene ring attached to a —CH₂— group at the top right, so a phenyl group is present."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "C",
+      "idea": "A chiral carbon is bonded to four different atoms or groups.",
+      "right": "Two CH carbons have four different groups: the carbon holding —NH₂ (bonded to H, —NH₂, —CH₂COOH and —CONH—) and the carbon next to the ester (bonded to H, —NHCO—, —CH₂C₆H₅ and —COOCH₃).",
+      "wrong": {
+        "A": "Aspartame is not achiral; both α-amino acid CH carbons in the chain are attached to four different groups.",
+        "B": "1 misses one of the two chiral CH carbons—either the one carrying the —NH₂ group or the one carrying the —CH₂C₆H₅ group.",
+        "D": "3 counts an extra carbon, such as a CH₂ carbon (which has two identical H atoms) or a trigonal planar C=O carbon (only three groups)."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "A",
+      "idea": "Standard conditions require 1.00 mol dm⁻³ ions. Each mole of Fe₂(SO₄)₃ provides 2 moles of Fe³⁺ ions.",
+      "right": "In 250 cm³ (0.250 dm³) of 1.00 mol dm⁻³ Fe³⁺, moles of Fe³⁺ = 0.250 mol. Since each Fe₂(SO₄)₃ gives 2 Fe³⁺ ions, moles of Fe₂(SO₄)₃ = 0.125 mol, so mass = 0.125 × 399.9 = 49.99 g.",
+      "wrong": {
+        "B": "99.98 g is 0.250 mol of Fe₂(SO₄)₃, which forgets to divide by 2 for the two Fe³⁺ ions per formula unit and gives a 2 mol dm⁻³ Fe³⁺ solution.",
+        "C": "199.95 g is 0.500 mol of Fe₂(SO₄)₃, the mass needed for 1 dm³ of 1.00 mol dm⁻³ Fe³⁺, forgetting to scale down to 250 cm³.",
+        "D": "399.90 g is the mass of 1.00 mol of Fe₂(SO₄)₃, forgetting both the 250 cm³ volume (÷ 4) and the two Fe³⁺ ions per formula unit (÷ 2)."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "D",
+      "idea": "Oxidation is loss of electrons and reduction is gain of electrons. A reducing agent supplies electrons to another species.",
+      "right": "Fe³⁺ gains an electron to become Fe²⁺, so iron(III) ions are reduced. Cr²⁺ loses an electron to become Cr³⁺, so chromium(II) ions act as a reducing agent.",
+      "wrong": {
+        "A": "This gets both halves backwards: Cr²⁺ loses electrons (reducing agent, not oxidising agent) and Fe³⁺ gains electrons (reduced, not oxidised).",
+        "B": "Cr²⁺ is the reducing agent, which is right, but Fe³⁺ gains an electron to form Fe²⁺, so iron(III) ions are reduced, not oxidised.",
+        "C": "Fe³⁺ is reduced, which is right, but Cr²⁺ loses an electron to reduce Fe³⁺, so chromium(II) ions act as a reducing agent, not an oxidising agent."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Delocalisation in benzene affects bond lengths (X-ray), stability (thermochemistry) and bond vibrations (IR), whereas mass spectrometry only measures ion masses.",
+      "right": "Mass spectrometry measures the m/z values of ions to find relative molecular mass and fragments, which cannot distinguish delocalised benzene from alternating single and double bonds.",
+      "wrong": {
+        "A": "Infrared spectroscopy shows no typical C=C alkene stretch around 1650 cm⁻¹, supporting the delocalised model over alternating double bonds.",
+        "C": "Thermochemistry (enthalpy of hydrogenation) shows benzene is 152 kJ mol⁻¹ more stable than the hypothetical cyclohexa-1,3,5-triene model.",
+        "D": "X-ray diffraction shows all six carbon–carbon bonds in benzene have the same intermediate length (0.139 nm), rather than alternating C—C and C=C lengths."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Sideways overlap of six unhybridised p orbitals above and below the benzene ring forms a delocalised π system.",
+      "right": "Each carbon in benzene has one unhybridised p orbital perpendicular to the ring. These p orbitals overlap sideways (p–p overlap) to form the delocalised π ring of electrons.",
+      "wrong": {
+        "A": "p–p sideways overlap above and below the ring forms a delocalised π bond, not a σ bond (σ bonds lie along the axis between nuclei).",
+        "C": "s–s overlap forms a σ bond between atoms like H₂, not the delocalised π electron ring in benzene.",
+        "D": "The delocalised ring is a π bond, which is right, but it forms from sideways overlap of p orbitals, not spherical s orbitals."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "B",
+      "idea": "Find moles of reactant, multiply by product molar mass for 100% theoretical yield, then multiply by the percentage yield.",
+      "right": "Moles of benzoic acid = 11.9 ÷ 122 = 0.0975 mol. Theoretical mass of methyl benzoate = 0.0975 × 136 = 13.27 g. At 66% yield, actual mass = 13.27 × 0.66 = 8.8 g.",
+      "wrong": {
+        "A": "7.0 g flips the molar mass ratio (11.9 × 122 ÷ 136 × 0.66), dividing by the product molar mass instead of the reactant molar mass.",
+        "C": "10.7 g both flips the molar mass ratio (11.9 × 122 ÷ 136) and forgets to multiply by the 66% yield.",
+        "D": "13.3 g is the theoretical 100% yield (0.0975 × 136), forgetting to multiply by the 66% yield for Step 1."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "C",
+      "idea": "Overall percentage yield compares actual moles of final product to the theoretical moles from the starting reactant.",
+      "right": "Moles of benzoic acid = 11.9 ÷ 122 = 0.0975 mol. Moles of methyl 3-nitrobenzoate = 10.0 ÷ 181 = 0.0552 mol. Overall yield = (0.0552 ÷ 0.0975) × 100% = 57%.",
+      "wrong": {
+        "A": "22% multiplies the molar mass ratio (122 ÷ 181) by half of Step 1's yield (33%), instead of comparing the actual product moles to the starting moles.",
+        "B": "44% multiplies the molar mass ratio (122 ÷ 181) by Step 1's yield (66%), ignoring the actual 10.0 g mass of final product obtained.",
+        "D": "66% is only the percentage yield of Step 1, ignoring the further loss of material in Step 2."
+      },
+      "checked": "machine"
+    },
+    "11(c)": {
+      "key": "A",
+      "idea": "Nitration of a benzene ring requires concentrated nitric acid and concentrated sulfuric acid to generate the NO₂⁺ electrophile.",
+      "right": "Concentrated H₂SO₄ protonates concentrated HNO₃ to generate the nitronium ion (NO₂⁺), which substitutes onto the benzene ring of methyl benzoate.",
+      "wrong": {
+        "B": "Concentrated HCl is not strong enough to protonate HNO₃ to form the NO₂⁺ electrophile needed for aromatic nitration.",
+        "C": "Sodium nitrite (NaNO₂) alone cannot generate NO₂⁺ ions for nitration of a benzene ring.",
+        "D": "NaNO₂ and concentrated HCl produce nitrous acid to turn primary aromatic amines into diazonium ions, not to nitrate an ester ring."
+      },
+      "checked": "machine"
+    }
+  }
+}

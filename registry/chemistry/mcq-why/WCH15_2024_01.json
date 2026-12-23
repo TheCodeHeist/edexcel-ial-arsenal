@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2024_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "D",
+      "idea": "Use the metal itself as the electrode when it appears in the half-equation. Use an inert platinum electrode when only ions in solution are involved.",
+      "right": "Zinc metal appears in the reaction equation ($\\ce{Zn(s) -> Zn^{2+}(aq)}$), so electrode 1 must be zinc. The right-hand half-cell contains only $\\ce{Cr^{2+}(aq)}$ and $\\ce{Cr^{3+}(aq)}$ ions, so electrode 2 must be inert platinum.",
+      "wrong": {
+        "A": "Electrode 1 cannot be platinum because solid zinc takes part in the reaction and must form the electrode.",
+        "B": "Electrode 1 needs solid zinc, and chromium metal cannot be used at electrode 2 because it is reactive rather than inert.",
+        "C": "Chromium metal is not inert and is not in the half-equation, so electrode 2 must be platinum to conduct electrons between $\\ce{Cr^{2+}}$ and $\\ce{Cr^{3+}}$."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "C",
+      "idea": "Standard electrode potentials require $1.00\\text{ mol dm}^{-3}$ of each ion. Account for both the formula stoichiometry and the water of crystallisation.",
+      "right": "A $1.00\\text{ mol dm}^{-3}$ solution of $\\ce{Cr^{3+}}$ in $1.00\\text{ dm}^3$ needs $1.00\\text{ mol}$ of $\\ce{Cr^{3+}}$. Each formula unit of $\\ce{Cr2(SO4)3.18H2O}$ provides two $\\ce{Cr^{3+}}$ ions, so $0.500\\text{ mol}$ is needed. Mass $= 0.500 \\times 716.3 = 358\\text{ g}$.",
+      "wrong": {
+        "A": "52.0 g is just the mass of $1\\text{ mol}$ of chromium atoms, ignoring the sulfate ions and the 18 waters of crystallisation.",
+        "B": "196 g is $0.500\\text{ mol}$ of anhydrous $\\ce{Cr2(SO4)3}$, omitting the $\\ce{18H2O}$ from the molar mass.",
+        "D": "716 g is $1.00\\text{ mol}$ of $\\ce{Cr2(SO4)3.18H2O}$, which would give a $2.00\\text{ mol dm}^{-3}$ solution of $\\ce{Cr^{3+}}$ ions."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "A",
+      "idea": "Both $\\Delta S_{\\text{total}}$ and $\\ln K$ are directly proportional to $E^\\ominus_{\\text{cell}}$. A positive $E^\\ominus_{\\text{cell}}$ means the reaction is feasible.",
+      "right": "Since $\\Delta S_{\\text{total}}$ and $\\ln K$ are both directly proportional to $E^\\ominus_{\\text{cell}}$, a positive $E^\\ominus_{\\text{cell}}$ makes both $\\Delta S_{\\text{total}}$ and $\\ln K$ positive.",
+      "wrong": {
+        "B": "Both $\\Delta S_{\\text{total}}$ and $\\ln K$ are directly proportional to $E^\\ominus_{\\text{cell}}$, so neither can be negative when $E^\\ominus_{\\text{cell}}$ is positive.",
+        "C": "Since $\\Delta S_{\\text{total}} = R\\ln K$, $\\Delta S_{\\text{total}}$ and $\\ln K$ always have the same sign, and both are positive here.",
+        "D": "Since $\\Delta S_{\\text{total}} = R\\ln K$, $\\Delta S_{\\text{total}}$ and $\\ln K$ cannot have opposite signs, and both are positive here."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "C",
+      "idea": "In a spontaneous cell, the more negative half-equation reverses to be oxidised, and electrons and common species cancel when adding the two half-equations.",
+      "right": "Reversing the more negative half-equation gives $\\ce{H2(g) + 2OH^-(aq) -> 2H2O(l) + 2e^-}$. Adding this to $\\frac{1}{2}\\ce{O2(g) + H2O(l) + 2e^- -> 2OH^-(aq)}$ cancels $\\ce{2OH^-}$, $\\ce{2e^-}$ and one $\\ce{H2O}$, leaving $\\ce{H2(g) + 1/2O2(g) -> H2O(l)}$.",
+      "wrong": {
+        "A": "This has $\\ce{H2O}$ as a reactant and $\\ce{H2}$ and $\\ce{OH^-}$ as products, whereas the fuel cell consumes $\\ce{H2}$ and $\\ce{O2}$ to form $\\ce{H2O}$.",
+        "B": "This puts $\\ce{O2}$ as a product instead of a reactant and leaves $\\ce{OH^-}$ uncancelled.",
+        "D": "This is the reverse reaction (splitting water into hydrogen and oxygen), whereas the fuel cell forms water."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "D",
+      "idea": "$E^\\ominus_{\\text{cell}} = E^\\ominus_{\\text{reduction}} - E^\\ominus_{\\text{oxidation}}$, where the more positive $E^\\ominus$ is the reduction half-cell.",
+      "right": "Oxygen is reduced ($E^\\ominus = +0.40\\text{ V}$) and hydrogen is oxidised ($E^\\ominus = -0.83\\text{ V}$). So $E^\\ominus_{\\text{cell}} = +0.40 - (-0.83) = +1.23\\text{ V}$.",
+      "wrong": {
+        "A": "This subtracts in the wrong order ($-0.83 - 0.40 = -1.23\\text{ V}$), giving a negative $E^\\ominus_{\\text{cell}}$ for a spontaneous cell.",
+        "B": "This adds the two potentials ($-0.83 + 0.40 = -0.43\\text{ V}$) instead of subtracting the more negative value from the more positive one.",
+        "C": "This flips both signs or calculates $+0.83 - 0.40 = +0.43\\text{ V}$ instead of $+0.40 - (-0.83)$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Transition elements have $4\\text{s}$ and $3\\text{d}$ electrons with similar energies, so successive ionisation energies rise steadily without an early huge jump.",
+      "right": "The values $759, 1561, 2958, 5290, 7236$ increase steadily across all five ionisations with no large shell jump. That steady rise matches removing $4\\text{s}$ and $3\\text{d}$ electrons from a transition element.",
+      "wrong": {
+        "A": "There is a large jump between the 3rd ($2745$) and 4th ($11\\,578$) ionisation energies, which shows a Group 3 element.",
+        "C": "There is a large jump between the 4th ($4356$) and 5th ($16\\,091$) ionisation energies, which shows a Group 4 element.",
+        "D": "There is a large jump between the 3rd ($3660$) and 4th ($25\\,026$) ionisation energies, which shows a Group 3 element."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "The more negative the $E^\\ominus$ of $\\ce{M^{3+}/M^{2+}}$, the more readily $\\ce{M^{2+}}$ loses an electron and the stronger reducing agent it is.",
+      "right": "From the Data Booklet, $E^\\ominus$ values are $\\ce{Cr^{3+}/Cr^{2+}} = -0.41\\text{ V}$, $\\ce{V^{3+}/V^{2+}} = -0.26\\text{ V}$, and $\\ce{Fe^{3+}/Fe^{2+}} = +0.77\\text{ V}$. More negative $E^\\ominus$ means a stronger reducing agent, so $\\ce{Fe^{2+} < V^{2+} < Cr^{2+}}$.",
+      "wrong": {
+        "A": "This puts $\\ce{V^{2+}}$ before $\\ce{Fe^{2+}}$, even though $\\ce{V^{2+}}$ ($-0.26\\text{ V}$) is a stronger reducing agent than $\\ce{Fe^{2+}}$ ($+0.77\\text{ V}$).",
+        "B": "This puts $\\ce{Cr^{2+}}$ ($-0.41\\text{ V}$) as the weakest reducing agent, reversing the meaning of a negative $E^\\ominus$ value.",
+        "C": "This is the exact reverse order, listing the ions from strongest reducing agent to weakest instead of weakest to strongest."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "D",
+      "idea": "Copper has an exceptional $[\\text{Ar}]\\,3\\text{d}^{10}\\,4\\text{s}^1$ configuration, and transition metals lose $4\\text{s}$ electrons before $3\\text{d}$ electrons when forming ions.",
+      "right": "A copper atom fills its $3\\text{d}$ sub-shell to give $[\\text{Ar}]\\,3\\text{d}^{10}\\,4\\text{s}^1$. Removing the $4\\text{s}$ electron gives $\\ce{Cu^+}$ ($[\\text{Ar}]\\,3\\text{d}^{10}$), and removing one $3\\text{d}$ electron gives $\\ce{Cu^{2+}}$ ($[\\text{Ar}]\\,3\\text{d}^9$).",
+      "wrong": {
+        "A": "This writes Cu without the full-$3\\text{d}$ exception ($3\\text{d}^9\\,4\\text{s}^2$) and removes one $4\\text{s}$ electron to give $3\\text{d}^9\\,4\\text{s}^1$ for $\\ce{Cu^+}$.",
+        "B": "This misses the $3\\text{d}^{10}\\,4\\text{s}^1$ configuration for Cu and removes $3\\text{d}$ electrons instead of $4\\text{s}$ electrons when forming the ions.",
+        "C": "This starts with the right Cu atom, but removes $3\\text{d}$ electrons before the $4\\text{s}$ electron to form $\\ce{Cu^+}$ and $\\ce{Cu^{2+}}$."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "C",
+      "idea": "Identify each copper species by its colour and reactions: pink solid Cu is $\\text{Cu(0)}$, colourless solution $\\ce{[Cu(NH3)2]^+}$ is $\\text{Cu(I)}$, and blue aqueous $\\ce{Cu^{2+}}$ is $\\text{Cu(II)}$.",
+      "right": "$\\ce{CuI}$ disproportionates in acid to pink copper metal T ($\\text{Cu(0)}$) and blue $\\ce{Cu^{2+}(aq)}$ U ($\\text{Cu(II)}$). $\\ce{CuI}$ dissolves in ammonia to form colourless S ($\\text{Cu(I)}$), and P is the starting blue $\\ce{Cu^{2+}(aq)}$ solution ($\\text{Cu(II)}$).",
+      "wrong": {
+        "A": "S is a colourless $\\text{Cu(I)}$ complex solution rather than $\\text{Cu(0)}$ metal, and U is the blue $\\text{Cu(II)}$ solution rather than $\\text{Cu(I)}$.",
+        "B": "S is a $\\text{Cu(I)}$ solution rather than $\\text{Cu(0)}$ metal, and R is the dark blue $\\text{Cu(II)}$ tetraammine complex rather than $\\text{Cu(I)}$.",
+        "D": "T is $\\text{Cu(0)}$ and Q is $\\text{Cu(II)}$, but U is the blue $\\ce{Cu^{2+}(aq)}$ solution from disproportionation, so U is $\\text{Cu(II)}$, not $\\text{Cu(I)}$."
+      },
+      "checked": "machine"
+    },
+    "5(c)": {
+      "key": "D",
+      "idea": "Aqueous ammonia reacts with $\\ce{Cu(OH)2}$ by ligand exchange to give a dark blue solution, and dissolves $\\ce{CuI}$ to give a colourless $\\text{Cu(I)}$ ammine complex.",
+      "right": "Aqueous $\\ce{NH3}$ converts pale blue $\\ce{Cu(OH)2}$ (Q) into dark blue $[\\ce{Cu(NH3)4(H2O)2}]^{2+}$ (R) and dissolves $\\ce{CuI}$ into colourless $[\\ce{Cu(NH3)2}]^+$ (S).",
+      "wrong": {
+        "A": "$\\ce{H2SO4(aq)}$ turns $\\ce{Cu(OH)2}$ into a pale blue $\\ce{Cu^{2+}(aq)}$ solution rather than the dark blue complex R.",
+        "B": "$\\ce{KI(aq)}$ reduces $\\ce{Cu^{2+}}$ to $\\ce{CuI}$ rather than dissolving $\\ce{Cu(OH)2}$ or $\\ce{CuI}$ into complex solutions.",
+        "C": "$\\ce{Cu(OH)2}$ is not amphoteric, so $\\ce{NaOH(aq)}$ does not dissolve Q to form a dark blue solution."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Distinguish an amide ($\\text{C=O}$ bonded to N) from a ketone ($\\text{C=O}$ bonded to two carbons) and an amine (N bonded only to carbons).",
+      "right": "Both $\\text{C=O}$ groups in the six-membered ring are bonded directly to nitrogen atoms, so they are amides rather than ketones. The molecule has no $\\text{C=O}$ group bonded to two carbon atoms.",
+      "wrong": {
+        "A": "Two methyl alkyl groups ($-\\ce{CH3}$) are attached to nitrogen atoms in the rings.",
+        "B": "There are two amide groups in the six-membered ring, where each $\\text{C=O}$ is bonded directly to a nitrogen atom.",
+        "C": "There are two amine groups in the five-membered ring, where nitrogen is bonded only to carbon atoms."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Break the peptide at each $-\\text{CO}-\\text{NH}-$ amide link and compare the side chains on each amino acid residue.",
+      "right": "Hydrolysing the 7 peptide bonds gives 8 amino acids: glycine ($-\\text{H}$), glutamic acid ($-\\ce{CH2CH2COOH}$), four identical aspartic acid residues ($-\\ce{CH2COOH}$), tryptophan, and phenylalanine. That makes 5 different types.",
+      "wrong": {
+        "A": "There are 5 distinct side chains, not 4, because the $-\\ce{CH2CH2COOH}$ (glutamic acid) side chain is different from the four $-\\ce{CH2COOH}$ (aspartic acid) side chains.",
+        "C": "There are only 5 distinct side chains in the structure because the $-\\ce{CH2COOH}$ residue appears four times.",
+        "D": "8 is the total number of amino acid residues in the octapeptide, whereas four of them are the same amino acid."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Solid amino acids form zwitterions ($\\ce{H3N^+}$ and $\\ce{COO^-}$). At high pH, hydroxide ions remove $\\ce{H^+}$ from protonated amine groups to leave $-\\ce{NH2}$ and $-\\ce{COO^-}$.",
+      "right": "As a solid, lysine exists as a zwitterion with $-\\ce{NH3^+}$ and $-\\ce{COO^-}$ (plus the side-chain $-\\ce{NH2}$). At high pH, $\\ce{OH^-}$ deprotonates $-\\ce{NH3^+}$ to give $-\\ce{NH2}$ and $-\\ce{COO^-}$.",
+      "wrong": {
+        "A": "This shows the solid as an uncharged molecule ($-\\ce{NH2}$ and $-\\ce{COOH}$) instead of a zwitterion.",
+        "C": "This shows a neutral molecule instead of a zwitterion for the solid, and shows protonated $-\\ce{NH3^+}$ groups in solution which only exist at low pH.",
+        "D": "The solid structure is the correct zwitterion, but the solution structure shows the fully protonated low-pH form rather than the high-pH form."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Add $\\ce{H2O}$ to the dipeptide formula to get the two amino acids combined, subtract achiral glycine ($\\ce{C2H5NO2}$), and match the remaining formula.",
+      "right": "Adding $\\ce{H2O}$ to $\\ce{C7H12N2O3}$ gives $\\ce{C7H14N2O4}$. Subtracting the only achiral common amino acid, glycine ($\\ce{C2H5NO2}$), leaves $\\ce{C5H9NO2}$, which matches the cyclic amino acid proline in C.",
+      "wrong": {
+        "A": "Structure A contains a sulfur atom, whereas the dipeptide formula $\\ce{C7H12N2O3}$ contains no sulfur.",
+        "B": "Structure B has formula $\\ce{C5H11NO2}$, which has two more hydrogen atoms than $\\ce{C5H9NO2}$.",
+        "D": "Structure D has formula $\\ce{C6H13NO2}$, which has one more carbon and four more hydrogens than $\\ce{C5H9NO2}$."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "C",
+      "idea": "Count the number of non-equivalent carbon environments in each isomer; symmetry reduces the number of $^{13}\\text{C}$ NMR peaks.",
+      "right": "All six carbons in P and Q are in different environments, giving 6 peaks each. R and S each have two equivalent methyl carbons on a branched $-\\ce{CH(CH3)2}$ group, leaving 5 distinct carbon environments and 5 peaks.",
+      "wrong": {
+        "A": "P has an unbranched chain with no equivalent carbons, so it has 6 carbon environments and 6 peaks.",
+        "B": "R has 5 peaks, but Q has 6 non-equivalent carbons (one chiral branch with ethyl and methyl), so Q gives 6 peaks.",
+        "D": "R and S give 5 peaks each, but Q has 6 non-equivalent carbons and gives 6 peaks."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "A",
+      "idea": "By the $(n + 1)$ rule, a doublet appears when a proton environment is adjacent to a carbon with $n = 1$ hydrogen (a $\\text{CH}$ group).",
+      "right": "Esters Q, R and S each have at least one $-\\ce{CH3}$ group next to a $\\text{CH}$ carbon, giving a doublet. Ester P has only $\\ce{CH3}$ and $\\ce{CH2}$ groups, so its peaks split into triplets, quartets and a sextet, with no doublet.",
+      "wrong": {
+        "B": "Ester Q has a methyl group next to a $\\text{CH}$ carbon ($n = 1$), so that methyl signal splits into a doublet.",
+        "C": "Ester R has two equivalent methyl groups next to a $\\text{CH}$ carbon ($n = 1$), giving a doublet.",
+        "D": "Ester S has two equivalent methyl groups on the isopropyl group next to a $\\text{CH}$ carbon ($n = 1$), giving a doublet."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "A",
+      "idea": "Only chiral molecules with a carbon bonded to four different groups can rotate plane-polarised light.",
+      "right": "In ester Q, carbon-2 is bonded to four different groups ($-\\text{H}$, $-\\ce{CH3}$, $-\\ce{CH2CH3}$ and $-\\ce{COOCH3}$), making Q optically active. P, R and S have no chiral carbon.",
+      "wrong": {
+        "B": "Ester R has two identical methyl groups on its branched carbon, so R has no chiral centre and is optically inactive.",
+        "C": "Neither R nor S has a chiral carbon because the branched carbon in both carries two identical methyl groups.",
+        "D": "Neither R nor S has a carbon bonded to four different groups, as both have a $-\\ce{CH(CH3)2}$ group."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Addition polymers have a carbon-only main chain made from $\\text{C=C}$ monomers. Condensation polymers have amide or ester links in the backbone.",
+      "right": "Polymers X and Y both have a continuous carbon-only backbone ($-\\ce{CH2}-\\text{CHR}-$) formed by opening $\\text{C=C}$ double bonds. Polymer Z has an amide link ($-\\text{NH}-\\text{CO}-$) in its backbone, making it a condensation polyamide.",
+      "wrong": {
+        "A": "Z has an amide group in its main chain, so it is a condensation polymer rather than an addition polymer.",
+        "C": "Z is a condensation polymer with an amide link in its backbone, whereas Y has a carbon-only backbone made by addition polymerisation.",
+        "D": "Z is a condensation polymer rather than an addition polymer, and X is an addition polymer made from chloroethene."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "A",
+      "idea": "Match the percentage uncertainty of the balance to the volumetric flask, then halve the mass uncertainty because two weighings are made.",
+      "right": "The flask percentage uncertainty is $(0.25 \\div 250.0) \\times 100\\% = 0.10\\%$. For $5.00\\text{ g}$, $0.10\\%$ gives a maximum total mass uncertainty of $0.0050\\text{ g}$. With two weighings, the balance uncertainty must be at most $0.0050 \\div 2 = \\pm 0.0025\\text{ g}$.",
+      "wrong": {
+        "B": "$\\pm 0.005\\text{ g}$ is $0.10\\%$ of $5.00\\text{ g}$ for a single reading, forgetting to halve it for two weighings.",
+        "C": "$\\pm 0.01\\text{ g}$ doubles the total mass uncertainty ($0.0050 \\times 2$) instead of halving it for two weighings.",
+        "D": "$\\pm 0.05\\text{ g}$ forgets to divide by 2 for two weighings and is also 10 times too large ($1\\%$ instead of $0.1\\%$)."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "C",
+      "idea": "Starch forms a blue-black complex with iodine. At the end-point, all iodine has been reduced to colourless iodide ions.",
+      "right": "Adding starch near the end-point turns the remaining iodine solution blue-black. Once all the iodine is reduced to $\\ce{I^-}$ by thiosulfate, the blue-black complex disappears and the solution becomes colourless.",
+      "wrong": {
+        "A": "Blue-black is the colour seen right after adding starch just before the end-point, while iodine is still present.",
+        "B": "Brown is the colour of the iodine solution at the start of the titration when iodine concentration is high.",
+        "D": "Pale yellow is the colour of the dilute iodine solution just before adding starch, not at the end-point."
+      },
+      "checked": "machine"
+    }
+  }
+}

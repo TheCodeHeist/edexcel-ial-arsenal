@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2023_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "A transition element is a d-block element that forms at least one stable ion with an incompletely filled d-sub-shell.",
+      "right": "Zinc is in the d-block, but its only stable ion is $\\ce{Zn^{2+}}$ with a full $3\\text{d}^{10}$ sub-shell. Because it forms no ion with an incomplete d-sub-shell, zinc is not a transition element.",
+      "wrong": {
+        "A": "Cobalt forms stable ions such as $\\ce{Co^{2+}}$ ($3\\text{d}^7$) with incompletely filled d-orbitals, so it is a transition element.",
+        "B": "Copper forms a stable $\\ce{Cu^{2+}}$ ion ($3\\text{d}^9$) with an incompletely filled d-sub-shell, so it is a transition element.",
+        "C": "Nickel forms a stable $\\ce{Ni^{2+}}$ ion ($3\\text{d}^8$) with incompletely filled d-orbitals, so it is a transition element."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Calculate the metal oxidation number in each species using $\\text{O} = -2$, $\\text{Cl} = -1$, and $\\ce{NH3} = 0$, ensuring the sum equals the overall charge.",
+      "right": "In $\\ce{VO3^-}$, $V + 3(-2) = -1$, so vanadium is $+5$. In $\\ce{VO2^+}$, $V + 2(-2) = +1$, so vanadium is also $+5$.",
+      "wrong": {
+        "A": "In $\\ce{CrO2Cl2}$ chromium is $+6$, whereas in $\\ce{[Cr(NH3)4Cl2]^+}$ chromium is $+3$.",
+        "B": "In $\\ce{[Cu(NH3)2]^+}$ copper is $+1$, whereas in $\\ce{[CuCl4]^{2-}}$ copper is $+2$.",
+        "C": "In $\\ce{Mn2O3}$ manganese is $+3$, whereas in $\\ce{MnO2}$ manganese is $+4$."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Co-ordination number is the total number of coordinate bonds to the central metal ion, not the number of ligands.",
+      "right": "Each 1,2-diaminoethane ligand is bidentate and forms two $\\text{N} \\rightarrow \\text{Cr}$ coordinate bonds, giving $2 \\times 2 = 4$ bonds. Each $\\ce{Cl^-}$ ligand forms one bond, giving $4 + 2 = 6$ in total.",
+      "wrong": {
+        "A": "2 is the number of different types of ligand present, not the total number of coordinate bonds to chromium.",
+        "B": "3 is the oxidation state of chromium ($+3$), not its co-ordination number.",
+        "C": "4 counts the number of ligands (two $\\ce{Cl^-}$ and two bidentate ligands), forgetting that each bidentate ligand forms two bonds."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Identify transition metal ions from their solution colour and precipitate tests with $\\ce{NaOH(aq)}$ and $\\ce{NH3(aq)}$.",
+      "right": "Pale green $\\ce{Ni^{2+}(aq)}$ forms a green precipitate of $\\ce{Ni(OH)2}$ with both $\\ce{NaOH(aq)}$ and $\\ce{NH3(aq)}$. The precipitate stays insoluble in excess $\\ce{NaOH}$, but dissolves in excess $\\ce{NH3}$ to give a pale blue solution.",
+      "wrong": {
+        "A": "$\\ce{Cu^{2+}(aq)}$ is blue and gives a pale blue precipitate with $\\ce{NaOH(aq)}$ and $\\ce{NH3(aq)}$, forming a deep blue solution in excess ammonia.",
+        "B": "$\\ce{Fe^{2+}(aq)}$ gives a green precipitate with $\\ce{NH3(aq)}$, but it does not dissolve in excess ammonia.",
+        "D": "$\\ce{V^{2+}(aq)}$ is a purple solution, not pale green."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "With a small amount of aqueous ammonia, $\\ce{NH3}$ acts as a base and deprotonates two water ligands to give an uncharged hydroxide precipitate.",
+      "right": "Two $\\ce{NH3}$ molecules remove two $\\text{H}^+$ ions from $\\ce{[Zn(H2O)6]^{2+}}$, forming the neutral white precipitate $\\ce{Zn(OH)2(H2O)4}$ and $2\\ce{NH4^+}$.",
+      "wrong": {
+        "A": "This gives the precipitate a $2+$ charge, which fails to balance the overall charge and would not form a neutral precipitate.",
+        "C": "This shows ligand exchange to $\\ce{[Zn(NH3)4(H2O)2]^{2+}}$, which happens only when excess ammonia redissolves the precipitate.",
+        "D": "This leaves the tetraammine complex uncharged instead of $2+$ and writes an unbalanced equation forming $\\ce{H3O^+}$ alongside $\\ce{NH3}$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "In autocatalysis, a reaction product speeds up the reaction at first; the rate later drops as reactants are used up.",
+      "right": "The product $\\ce{Mn^{2+}}$ acts as an autocatalyst, providing an alternative pathway with lower activation energy so the rate increases. As the reactants are used up, their concentrations fall and the rate decreases.",
+      "wrong": {
+        "A": "$\\ce{Mn^{2+}}$ is the catalyst, but the temperature does not fall, so the kinetic energy of the particles does not decrease.",
+        "C": "$\\ce{MnO4^-}$ is a reactant being consumed rather than a catalyst, and particle kinetic energy does not decrease.",
+        "D": "$\\ce{MnO4^-}$ is a reactant rather than a catalyst; it is the product $\\ce{Mn^{2+}}$ that catalyses the reaction."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Under standard conditions, $E^\\ominus_{\\text{cell}}$ is directly proportional to $\\Delta S_{\\text{total}}$, and $\\Delta S_{\\text{total}} = R\\ln K$.",
+      "right": "Because $E^\\ominus_{\\text{cell}}$ is directly proportional to $\\Delta S_{\\text{total}}$ and $\\Delta S_{\\text{total}} = R\\ln K$, $E^\\ominus_{\\text{cell}}$ is directly proportional to both $\\Delta S_{\\text{total}}$ and $\\ln K$.",
+      "wrong": {
+        "A": "$E^\\ominus_{\\text{cell}}$ depends on $\\Delta S_{\\text{total}}$ (and $\\Delta G^\\ominus$), not directly on $\\Delta_r H$ alone.",
+        "B": "$E^\\ominus_{\\text{cell}}$ is not directly proportional to $\\Delta_r H$ or to $\\ln(RT)$.",
+        "D": "$E^\\ominus_{\\text{cell}}$ is directly proportional to $\\Delta S_{\\text{total}}$, not to $\\ln(RT)$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Standard electrode potentials are written as reduction half-equations and ordered in the electrochemical series from most negative to most positive.",
+      "right": "Every standard half-cell equation is written as a reduction, so $E^\\ominus$ is also called a standard reduction potential. The electrochemical series lists them from most negative to most positive.",
+      "wrong": {
+        "B": "Standard reduction potential is right, but the electrochemical series lists potentials from most negative to most positive, not the reverse.",
+        "C": "Standard cell potential ($E^\\ominus_{\\text{cell}}$) is the potential difference between two half-cells, not the name of a single electrode potential.",
+        "D": "This confuses electrode potential with cell potential, and reverses the order of the electrochemical series."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "At the negative electrode of an alkaline fuel cell, hydrogen is oxidised by $\\ce{OH^-}$ ions to water; no free $\\ce{H^+}$ ions form in alkali.",
+      "right": "Hydrogen is oxidised at the negative electrode in alkaline conditions by reacting with $\\ce{OH^-}$ ions: $\\ce{H2 + 2OH^- -> 2H2O + 2e^-}$.",
+      "wrong": {
+        "B": "This produces $\\ce{H^+}$ ions, which cannot form in an alkaline solution.",
+        "C": "This is the negative-electrode half-equation for an acidic fuel cell, not an alkaline one.",
+        "D": "This shows $\\ce{H2}$ reacting with $\\ce{H2O}$ to produce $\\ce{H^+}$ and $\\ce{OH^-}$, whereas $\\ce{H^+}$ ions cannot form in an alkaline fuel cell."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "$E^\\ominus_{\\text{cell}} = E^\\ominus_{\\text{right}} - E^\\ominus_{\\text{left}}$. To sum the magnitudes $0.17$ and $0.40$ to $+0.57\\text{ V}$, the two potentials must have opposite signs.",
+      "right": "Since $0.17 + 0.40 = 0.57$, the formula $E^\\ominus_{\\text{right}} - E^\\ominus_{\\text{left}} = +0.57\\text{ V}$ requires a positive right-hand half-cell and a negative left-hand half-cell (either $+0.17 - (-0.40)$ or $+0.40 - (-0.17)$).",
+      "wrong": {
+        "A": "If both half-cells were negative, $E^\\ominus_{\\text{right}} - E^\\ominus_{\\text{left}}$ would equal $\\pm 0.23\\text{ V}$, not $+0.57\\text{ V}$.",
+        "C": "A negative right-hand half-cell minus a positive left-hand half-cell gives $-0.57\\text{ V}$, not $+0.57\\text{ V}$.",
+        "D": "If both half-cells were positive, $E^\\ominus_{\\text{right}} - E^\\ominus_{\\text{left}}$ would equal $\\pm 0.23\\text{ V}$, not $+0.57\\text{ V}$."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "Both metals form $2+$ ions, so equal moles of electrons transfer equal moles of metal at each electrode.",
+      "right": "Moles of zinc deposited $= 1.635 \\div 65.4 = 0.0250\\text{ mol}$. Since both $\\ce{ZnCl2}$ and $\\ce{GCl2}$ have $2+$ ions, $0.0250\\text{ mol}$ of metal G dissolves. $A_r(\\text{G}) = 0.6075 \\div 0.0250 = 24.3$, which is magnesium.",
+      "wrong": {
+        "A": "Copper has $A_r = 63.5$, so $0.0250\\text{ mol}$ would have a mass of $1.59\\text{ g}$, not $0.6075\\text{ g}$.",
+        "B": "Iron has $A_r = 55.8$, so $0.0250\\text{ mol}$ would have a mass of $1.40\\text{ g}$, not $0.6075\\text{ g}$.",
+        "D": "Manganese has $A_r = 54.9$, so $0.0250\\text{ mol}$ would have a mass of $1.37\\text{ g}$, not $0.6075\\text{ g}$."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Base strength depends on how available the nitrogen lone pair is to accept a proton. Delocalisation into a benzene ring reduces availability.",
+      "right": "In phenylamine, the lone pair on nitrogen overlaps with the delocalised $\\pi$-system of the benzene ring. This makes the lone pair far less available to accept a proton, so phenylamine is the weakest base.",
+      "wrong": {
+        "A": "Ammonia's nitrogen lone pair is not delocalised into a ring, so it accepts a proton more readily than phenylamine.",
+        "B": "The butyl group donates electron density to nitrogen, making butylamine a stronger base than both ammonia and phenylamine.",
+        "C": "The ethyl group donates electron density to nitrogen, making ethylamine a stronger base than both ammonia and phenylamine."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Above the isoelectric point (at alkaline pH 9.0), $\\ce{OH^-}$ removes a proton from the $-\\ce{NH3^+}$ group of the zwitterion.",
+      "right": "At pH 9.0, the solution is more alkaline than pH 6.0, so $\\ce{OH^-}$ removes $\\ce{H^+}$ from the $-\\ce{NH3^+}$ group of the zwitterion. This leaves $\\ce{H2NCH(CH3)COO^-}$.",
+      "wrong": {
+        "A": "This uncharged molecule does not exist at pH 9.0 because the acidic $-\\text{COOH}$ group is deprotonated in alkaline solution.",
+        "C": "Both groups are protonated here, which only happens in acidic solution below pH 6.0, not at pH 9.0.",
+        "D": "This is the zwitterion present at pH 6.0, before hydroxide ions remove $\\ce{H^+}$ at pH 9.0."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Match each test to a functional group: $\\ce{NaOH}$ salt formation needs an acid or phenol; $\\ce{H2}$/Ni needs $\\text{C=C}$; esterification with ethanol needs $-\\text{COOH}$.",
+      "right": "$\\ce{CH2=CHCOOH}$ has both a carboxylic acid group (which forms an ionic salt with $\\ce{NaOH}$ and an ester with ethanol/$\\ce{H2SO4}$) and a $\\text{C=C}$ bond (which reacts with $\\ce{H2}$ over a nickel catalyst).",
+      "wrong": {
+        "B": "Phenol forms a salt with $\\ce{NaOH}$, but it does not undergo esterification with ethanol and sulfuric acid.",
+        "C": "$\\ce{CH2=CHCH2OH}$ is an alcohol, so it does not react with $\\ce{NaOH}$ to form an ionic salt or esterify with ethanol.",
+        "D": "$\\ce{CH3COOH}$ has no $\\text{C=C}$ double bond, so it does not react with hydrogen over a nickel catalyst."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "A",
+      "idea": "Nitration of benzene is kept around $55\\,^\\circ\\text{C}$ to control the rate and stop multiple nitro groups substituting onto the ring.",
+      "right": "At higher temperatures such as $80\\,^\\circ\\text{C}$, the reaction goes too fast and further electrophilic substitution occurs, forming dinitrobenzenes instead of mainly nitrobenzene.",
+      "wrong": {
+        "B": "Nitrobenzene is stable at $80\\,^\\circ\\text{C}$ and does not decompose at this temperature.",
+        "C": "Sulfonation to add an $-\\ce{SO3H}$ group requires fuming sulfuric acid, not nitrating mixture at $80\\,^\\circ\\text{C}$.",
+        "D": "Concentrated nitric acid does not decompose at $80\\,^\\circ\\text{C}$ in this mixture."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "C",
+      "idea": "Nitrobenzene is reduced by heating with tin and concentrated $\\ce{HCl(aq)}$, which forms the phenylammonium salt; $\\ce{NaOH(aq)}$ is added afterwards to release phenylamine.",
+      "right": "Tin and concentrated $\\ce{HCl(aq)}$ are heated with nitrobenzene first to reduce it to $\\ce{C6H5NH3^+Cl^-}$. $\\ce{NaOH(aq)}$ is then added at the end to deprotonate the ion and release free phenylamine.",
+      "wrong": {
+        "A": "Adding $\\ce{HCl(aq)}$ and $\\ce{NaOH(aq)}$ together neutralises the acid straight away, preventing reduction.",
+        "B": "Adding $\\ce{HCl(aq)}$ and $\\ce{NaOH(aq)}$ together neutralises the acid, and dilute $\\ce{HCl}$ is too slow.",
+        "D": "Dilute $\\ce{HCl(aq)}$ does not react fast enough with tin; concentrated $\\ce{HCl(aq)}$ is required."
+      },
+      "checked": "machine"
+    },
+    "15(c)": {
+      "key": "B",
+      "idea": "A diazonium salt has an $-\\text{N}^+\\equiv\\text{N}$ group with a nitrogen-nitrogen triple bond and the positive charge on the four-bonded nitrogen attached to the ring, paired with a $\\ce{Cl^-}$ ion.",
+      "right": "Nitrous acid at $5\\,^\\circ\\text{C}$ converts phenylamine into benzenediazonium chloride, $\\ce{C6H5-N^+ # N Cl^-}$. Structure B shows the triple bond, the positive charge on the ring-bonded nitrogen, and a separate $\\ce{Cl^-}$ ion.",
+      "wrong": {
+        "A": "This draws chlorine covalently bonded to nitrogen ($-\\text{N}\\equiv\\text{N}-\\text{Cl}$) instead of as an ionic $\\ce{Cl^-}$ counter-ion, and omits the positive charge.",
+        "C": "This draws a double bond ($-\\text{N=N}-\\text{Cl}$) with chlorine covalently bonded to nitrogen instead of a triple-bonded diazonium ion and $\\ce{Cl^-}$.",
+        "D": "This draws a double bond ($-\\text{N}^+\\text{=N}$) between the nitrogen atoms instead of the triple bond ($-\\text{N}^+\\equiv\\text{N}$) in a diazonium ion."
+      },
+      "checked": "machine"
+    },
+    "15(d)": {
+      "key": "B",
+      "idea": "Phenol couples rapidly with a diazonium ion only in alkaline solution, which turns phenol into the more reactive phenoxide ion.",
+      "right": "Alkaline conditions ($\\ce{NaOH(aq)}$) convert phenol into the phenoxide ion ($\\ce{C6H5O^-}$), which has higher electron density in the ring and couples rapidly with the diazonium ion.",
+      "wrong": {
+        "A": "In acidic solution, phenol remains un-ionised and is not reactive enough to couple rapidly with the diazonium ion.",
+        "C": "Ethanolic conditions do not form the phenoxide ion needed for the coupling reaction.",
+        "D": "Neutral phenol does not form enough phenoxide ions for coupling to occur effectively."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "D",
+      "idea": "Equal volumes of gases at the same temperature and pressure contain equal moles. Use the combustion equation to find the methane volume, then subtract from $10\\text{ cm}^3$.",
+      "right": "For $\\ce{CH4 + 2O2 -> CO2 + 2H2O}$, methane and oxygen react in a $1:2$ volume ratio. So $4\\text{ cm}^3$ of $\\ce{O2}$ reacts with $4 \\div 2 = 2\\text{ cm}^3$ of $\\ce{CH4}$. Argon does not burn, so $V(\\text{Ar}) = 10 - 2 = 8\\text{ cm}^3$.",
+      "wrong": {
+        "A": "$2\\text{ cm}^3$ is the volume of methane that reacts with $4\\text{ cm}^3$ of oxygen; subtract it from $10\\text{ cm}^3$ to find the argon volume.",
+        "B": "$4\\text{ cm}^3$ assumes methane and oxygen react in a $1:1$ ratio instead of $1:2$, and forgets to subtract from $10\\text{ cm}^3$.",
+        "C": "$6\\text{ cm}^3$ comes from assuming a $1:1$ ratio ($4\\text{ cm}^3$ of methane), then subtracting $10 - 4 = 6\\text{ cm}^3$."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "A",
+      "idea": "At room temperature, $\\ce{H2O(l)}$ has negligible volume. Find the net gas volume change from the equation, then the $\\ce{CO2}$ volume absorbed by $\\ce{NaOH(aq)}$.",
+      "right": "$10\\text{ cm}^3$ of $\\ce{C4H8(g)}$ reacts with $60\\text{ cm}^3$ of $\\ce{O2(g)}$ ($70\\text{ cm}^3$ gas consumed) to give $40\\text{ cm}^3$ of $\\ce{CO2(g)}$ and liquid water. So $x = 70 - 40 = 30\\text{ cm}^3$. $\\ce{NaOH(aq)}$ absorbs the $40\\text{ cm}^3$ of $\\ce{CO2}$, so $y = 40\\text{ cm}^3$.",
+      "wrong": {
+        "B": "$y = 80$ wrongly treats the $40\\text{ cm}^3$ of water as a gas, whereas $\\ce{H2O}$ is liquid at room temperature.",
+        "C": "$x = 40$ takes the volume of $\\ce{CO2}$ formed ($40\\text{ cm}^3$) instead of the overall decrease in gas volume ($70 - 40 = 30\\text{ cm}^3$).",
+        "D": "This mistakes the $\\ce{CO2}$ volume for the initial decrease $x$, and wrongly treats liquid water as a gas for $y$."
+      },
+      "checked": "machine"
+    }
+  }
+}

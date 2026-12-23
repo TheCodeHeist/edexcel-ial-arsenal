@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2023_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "In a cell diagram, oxidation goes on the left and reduction on the right. Use a Pt(s) electrode when both redox species are aqueous.",
+      "right": "V²⁺(aq) is oxidised to V³⁺(aq), so it goes on the left with Pt(s) and the reduced form next to the electrode: Pt(s) | V²⁺(aq), V³⁺(aq). Cu²⁺(aq) is reduced to Cu(s) on the right: Cu²⁺(aq) | Cu(s).",
+      "wrong": {
+        "A": "This uses a V(s) electrode instead of Pt(s), swaps V³⁺ and V²⁺, and puts Cu(s) before Cu²⁺(aq) on the right.",
+        "B": "This uses a solid vanadium electrode V(s) instead of an inert platinum electrode Pt(s) for the aqueous V²⁺ and V³⁺ half-cell.",
+        "C": "This puts V³⁺ before V²⁺ on the left and Cu(s) before Cu²⁺(aq) on the right, reversing both half-cell conventions."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "A reaction is thermodynamically feasible when the overall cell potential $E^\\ominus_{\\text{cell}} = E^\\ominus_{\\text{reduction}} - E^\\ominus_{\\text{oxidation}}$ is positive.",
+      "right": "In D, Mg is oxidised ($E^\\ominus = -2.37\\text{ V}$) and Ce⁴⁺ is reduced ($E^\\ominus = +1.70\\text{ V}$). This gives $E^\\ominus_{\\text{cell}} = +1.70 - (-2.37) = +4.07\\text{ V}$, which is positive and feasible.",
+      "wrong": {
+        "A": "Ce ($-2.33\\text{ V}$) is oxidised and Mg²⁺ ($-2.37\\text{ V}$) is reduced, giving $E^\\ominus_{\\text{cell}} = -2.37 - (-2.33) = -0.04\\text{ V}$, which is not feasible.",
+        "B": "Ce³⁺ is reduced to Ce ($-2.33\\text{ V}$) and oxidised to Ce⁴⁺ ($+1.70\\text{ V}$), giving $E^\\ominus_{\\text{cell}} = -2.33 - 1.70 = -4.03\\text{ V}$, which is negative.",
+        "C": "Mn²⁺ is reduced to Mn ($-1.19\\text{ V}$) and oxidised to Mn³⁺ ($+1.49\\text{ V}$), giving $E^\\ominus_{\\text{cell}} = -1.19 - 1.49 = -2.68\\text{ V}$, which is negative."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Standard cell potential $E^\\ominus_{\\text{cell}}$ is directly proportional to $\\Delta S^\\ominus_{\\text{total}}$ and to $\\ln K_c$.",
+      "right": "Since $nFE^\\ominus_{\\text{cell}} = RT \\ln K_c$ and $\\Delta S^\\ominus_{\\text{total}} = R \\ln K_c$, $E^\\ominus_{\\text{cell}}$ is directly proportional to $\\Delta S^\\ominus_{\\text{total}}$.",
+      "wrong": {
+        "A": "$E^\\ominus_{\\text{cell}}$ is directly proportional to $\\ln K_c$, not to $K_c$ itself.",
+        "B": "$E^\\ominus_{\\text{cell}}$ relates to total entropy change $\\Delta S^\\ominus_{\\text{total}}$, not to the enthalpy change $\\Delta_{\\text{r}}H^\\ominus$ alone.",
+        "C": "$E^\\ominus_{\\text{cell}}$ is directly proportional to $\\Delta S^\\ominus_{\\text{total}}$, not to $\\Delta S^\\ominus_{\\text{system}}$ without the surroundings term."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "A positive $E^\\ominus_{\\text{cell}}$ shows thermodynamic feasibility, but tells us nothing about reaction rate or non-standard conditions.",
+      "right": "Because $E^\\ominus_{\\text{cell}} = +0.89\\text{ V}$ is positive, the reaction is thermodynamically feasible, meaning the reactants are thermodynamically unstable relative to the products.",
+      "wrong": {
+        "A": "A positive $E^\\ominus_{\\text{cell}}$ means the reaction is thermodynamically feasible, not impossible under all conditions.",
+        "B": "$E^\\ominus_{\\text{cell}}$ is a thermodynamic quantity, so it gives no information about activation energy or kinetic stability.",
+        "D": "A positive $E^\\ominus_{\\text{cell}}$ does not tell us the reaction is fast; it may have a high activation energy and conditions may be non-standard."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "At the negative electrode of an alkaline hydrogen–oxygen fuel cell, hydrogen is oxidised to water.",
+      "right": "Hydrogen enters at the negative electrode and loses electrons to react with hydroxide ions: H₂ + 2OH⁻ → 2H₂O + 2e⁻.",
+      "wrong": {
+        "B": "This equation produces hydrogen gas by reduction, whereas hydrogen is consumed by oxidation in a fuel cell.",
+        "C": "Oxygen is reduced at the positive electrode, not at the negative electrode.",
+        "D": "This equation produces oxygen gas, whereas oxygen is consumed in a hydrogen–oxygen fuel cell."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "4s electrons are removed before 3d electrons when transition metals form ions. Cr and Cu promote one 4s electron for extra stability.",
+      "right": "Copper has 29 electrons and promotes one 4s electron to complete the 3d subshell, giving [Ar]3d¹⁰4s¹.",
+      "wrong": {
+        "A": "Titanium is [Ar]3d²4s², and 4s electrons are removed first, so Ti²⁺ is [Ar]3d² rather than [Ar]4s².",
+        "B": "Chromium promotes one 4s electron to half-fill the 3d subshell, so Cr is [Ar]3d⁵4s¹ rather than [Ar]3d⁴4s².",
+        "C": "Iron is [Ar]3d⁶4s², and removing the two 4s electrons before a 3d electron makes Fe³⁺ [Ar]3d⁵ rather than [Ar]3d³4s²."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Coordination number is the number of bonds attached directly to one central metal atom in the complex.",
+      "right": "Looking at one chromium atom in the diagram, it has six bonds around it: four to ethanoate oxygen atoms, one to a water ligand, and one to the other chromium atom. So the coordination number is six.",
+      "wrong": {
+        "A": "Two only counts the two water ligands in the dimer, ignoring the ethanoate oxygen atoms and the chromium–chromium bond.",
+        "B": "Four only counts the four bridging ethanoate ions, ignoring the water ligand and the chromium–chromium bond.",
+        "D": "Twelve adds together the coordination numbers of both chromium atoms (6 + 6) instead of giving the value for one chromium."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "A monodentate ligand donates one lone pair to form one coordinate bond to the central metal ion.",
+      "right": "In [Fe(CN)₆]⁴⁻, each cyanide ion (CN⁻) uses one lone pair to form a single coordinate bond, so all ligands are monodentate.",
+      "wrong": {
+        "B": "The ethanedioate ion C₂O₄²⁻ forms two coordinate bonds per ligand, so it is bidentate rather than monodentate.",
+        "C": "EDTA⁴⁻ forms six coordinate bonds per ligand, so it is hexadentate rather than monodentate.",
+        "D": "Although Cl⁻ is monodentate, NH₂CH₂CH₂NH₂ forms two coordinate bonds per ligand, so it is bidentate."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "A tetrahedral complex has four ligands around the central ion with bond angles of 109.5°.",
+      "right": "[CuCl₄]²⁻ has four chloride ligands arranged in a tetrahedral shape, giving a Cl–Cu–Cl bond angle of 109.5°.",
+      "wrong": {
+        "B": "[Fe(EDTA)]⁻ is an octahedral complex with 90° bond angles, not 109.5°.",
+        "C": "[Ag(NH₃)₂]⁺ is a linear complex with a 180° bond angle, not 109.5°.",
+        "D": "[Pt(NH₃)₂Cl₂] is a square planar complex with 90° bond angles, not 109.5°."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Learn the colours of common aqueous transition-metal ions: VO²⁺, [Cr(H₂O)₆]²⁺ and [Cu(H₂O)₆]²⁺ are blue, while [Co(H₂O)₆]²⁺ is pink.",
+      "right": "Aqueous [Co(H₂O)₆]²⁺ ions are pink, not blue.",
+      "wrong": {
+        "A": "Aqueous VO²⁺ is blue, so it is not the answer.",
+        "C": "Aqueous [Cr(H₂O)₆]²⁺ is pale blue, so it is not the answer.",
+        "D": "Aqueous [Cu(H₂O)₆]²⁺ is pale blue, so it is not the answer."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "A redox reaction changes oxidation numbers. Yellow CrO₄²⁻ ions form when Cr(OH)₃ is oxidised by H₂O₂ in alkaline solution.",
+      "right": "In D, chromium is oxidised from +3 in Cr(OH)₃ to +6 in yellow K₂CrO₄ (while oxygen in H₂O₂ is reduced from −1 to −2), giving a yellow solution.",
+      "wrong": {
+        "A": "This is a redox reaction, but aqueous FeCl₂ is pale green rather than yellow.",
+        "B": "Vanadium stays at +5 on both sides, so this is not a redox reaction.",
+        "C": "The solution turns yellow, but chromium stays at +6 on both sides, so this is not a redox reaction."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Excess aqueous ammonia exchanges four water ligands around Cu²⁺ for four NH₃ ligands, forming deep blue [Cu(NH₃)₄(H₂O)₂]²⁺.",
+      "right": "When ammonia is in excess, four water molecules in [Cu(H₂O)₆]²⁺ are replaced by four NH₃ ligands: [Cu(H₂O)₆]²⁺ + 4NH₃ → [Cu(NH₃)₄(H₂O)₂]²⁺ + 4H₂O.",
+      "wrong": {
+        "A": "This shows deprotonation to the precipitate [Cu(H₂O)₄(OH)₂], which happens with a small amount of ammonia rather than excess.",
+        "B": "This exchanges only two water ligands, whereas excess ammonia exchanges four water ligands.",
+        "D": "This exchanges all six water ligands, whereas Cu²⁺ exchanges only four water ligands for ammonia in aqueous solution."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Neutral metal hydroxides with zero overall charge are insoluble precipitates; charged complex ions are soluble.",
+      "right": "[Zn(H₂O)₄(OH)₂] has no overall charge and is insoluble in water, so adding acid (H₃O⁺) to [Zn(OH)₄]²⁻ forms a white precipitate.",
+      "wrong": {
+        "B": "[Zn(OH)₄]²⁻ is a charged complex ion that is soluble in water, not a precipitate.",
+        "C": "[Cr(H₂O)₆]³⁺ is a soluble complex ion, so this reaction dissolves a precipitate rather than forming one.",
+        "D": "[Cr(OH)₆]³⁻ is a soluble complex ion, so this reaction dissolves a precipitate rather than forming one."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "In the Contact process, V₂O₅ (+5) oxidises SO₂ to SO₃ while dropping to VO₂ (+4), then O₂ re-oxidises VO₂ back to V₂O₅ (+5).",
+      "right": "Vanadium starts at +5 in V₂O₅, is reduced to +4 in VO₂ as it oxidises SO₂, and is then re-oxidised back to +5 in V₂O₅ by oxygen.",
+      "wrong": {
+        "A": "Vanadium in V₂O₅ has an oxidation number of +5, not +2, and does not drop to +1.",
+        "B": "Vanadium starts at +5 in V₂O₅ and is reduced first to +4, rather than starting at +2 and being oxidised to +5.",
+        "D": "Vanadium has five valence electrons, so its highest oxidation state is +5 and it cannot be oxidised to +6."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "C",
+      "idea": "In fused aromatic rings, each ring carbon contributes one electron from a p-orbital to the delocalised $\\pi$ system.",
+      "right": "Anthracene has three fused six-membered rings made of 14 carbon atoms in total. Each carbon contributes one p-orbital electron, giving 14 delocalised electrons.",
+      "wrong": {
+        "A": "6 is the number of delocalised electrons in a single benzene ring, not in three-ring anthracene.",
+        "B": "10 is the number of ring carbons and delocalised electrons in two fused rings, whereas anthracene has 14 ring carbons.",
+        "D": "18 counts six electrons per ring without accounting for the four shared carbons between the fused rings."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "A lone pair on oxygen in phenol delocalises into the benzene ring, increasing electron density and attracting electrophiles more strongly.",
+      "right": "One lone pair on the oxygen atom overlaps with the ring's $\\pi$ system and delocalises into it, making the ring much more susceptible to attack by bromine.",
+      "wrong": {
+        "A": "The polarity of the O–H bond does not increase electron density inside the benzene ring.",
+        "B": "Oxygen's high electronegativity pulls electrons away along the C–O $\\sigma$ bond rather than activating the ring.",
+        "D": "Phenol has a higher electron density in the ring than benzene, not a lower one."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "B",
+      "idea": "Nucleophilic substitution between a primary amine and a halogenoalkane can replace one N–H hydrogen with an alkyl group to make a secondary amine.",
+      "right": "Ethylamine (C₂H₅NH₂) reacts with bromoethane (C₂H₅Br) by nucleophilic substitution to form diethylamine, (C₂H₅)₂NH, which is a secondary amine.",
+      "wrong": {
+        "A": "Reducing a nitrile (–C≡N) with LiAlH₄ adds hydrogen to form a primary amine (–CH₂NH₂), not a secondary amine.",
+        "C": "Diethylamine is already a secondary amine; reacting it with C₂H₅Br forms a tertiary amine and a quaternary ammonium salt.",
+        "D": "Alkaline hydrolysis of this N-substituted amide breaks the C–N bond to give a carboxylate salt and ethylamine, a primary amine."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "D",
+      "idea": "Excess nitrous acid converts every aromatic –NH₂ group into a diazonium group, which then couples with phenol to form an –N=N– azo link.",
+      "right": "Because both nitrous acid and phenol are in excess, both –NH₂ groups on compound X form diazonium ions and couple with phenol, producing a dye with two –N=N– azo links.",
+      "wrong": {
+        "A": "Here one phenol ring is joined directly to the left ring while both –NH₂ groups remain unreacted, so there is no –N=N– azo link.",
+        "B": "Here two phenol rings are joined directly to the biphenyl rings while both –NH₂ groups stay intact, with no –N=N– azo links.",
+        "C": "Only one –NH₂ group has formed an –N=N– azo link here, which could only happen if the reagents were not in excess."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "B",
+      "idea": "Among equal-concentration solutions of amino acids, the one with more carboxylic acid groups than basic amine groups gives the lowest pH.",
+      "right": "Amino acid B has two acidic –COOH groups and only one basic –NH₂ group, so it is overall acidic and gives the lowest pH.",
+      "wrong": {
+        "A": "Amino acid A has one acidic –COOH group and one basic –NH₂ group (the –OH is an alcohol), so it is much less acidic than B.",
+        "C": "Amino acid C has one acidic –COOH group and two basic –NH₂ groups, so its solution is basic rather than having the lowest pH.",
+        "D": "Amino acid D has one acidic –COOH group and two nitrogen-containing basic groups, so it is less acidic than B."
+      },
+      "checked": "machine"
+    },
+    "20": {
+      "key": "A",
+      "idea": "A Grignard reagent R'MgBr adds R' to a ketone R₂C=O to make a tertiary alcohol R₂C(OH)R'. Aldehydes form secondary alcohols instead.",
+      "right": "Compound Y is a tertiary alcohol with cyclopropyl, methyl, and –CH₂CH=C(CH₃)₂ groups on the C–OH carbon. In A, the carbonyl is an aldehyde (missing the methyl group) and the Grignard reagent is branched at the MgBr carbon, so it cannot form compound Y.",
+      "wrong": {
+        "B": "Adding BrMgCH₂CH=C(CH₃)₂ to cyclopropyl methyl ketone attaches the –CH₂CH=C(CH₃)₂ group and forms compound Y.",
+        "C": "Adding BrMgCH₃ to this ketone attaches the methyl group and forms compound Y.",
+        "D": "Adding cyclopropyl-MgBr to this ketone attaches the cyclopropyl group and forms compound Y."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2021_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Reduction is the gain of electrons, which causes oxidation number to decrease.",
+      "right": "Purple manganate(VII) ions (MnO₄⁻, Mn is +7) are reduced to colourless Mn²⁺ ions (+2) as the alkene is oxidised. Reduction means manganese gains electrons, so its oxidation number decreases.",
+      "wrong": {
+        "A": "Manganese gains electrons, which lowers its oxidation number. Its oxidation number decreases from +7 to +2, rather than increasing.",
+        "C": "Manganese is reduced, not oxidised. It gains electrons and its oxidation number decreases, rather than losing electrons and increasing.",
+        "D": "Its oxidation number decreases, which means it is reduced. Reduction is a gain of electrons, not a loss of electrons."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Platinum black is finely divided platinum with a huge surface area, acting as a catalyst for the H₂ / H⁺ equilibrium.",
+      "right": "Finely divided platinum black gives a very large surface area. This catalyses the reaction between hydrogen gas and hydrogen ions, so the equilibrium is reached faster.",
+      "wrong": {
+        "B": "Platinum black is chemically the same metal as shiny platinum, so it does not provide an inert protective coating over a reactive metal.",
+        "C": "Platinum black has the same electrical conductivity as solid platinum. Its large surface area speeds up the surface reaction, not electron flow through the wire.",
+        "D": "Standard conditions depend on 298 K, 100 kPa H₂ gas and 1.0 mol dm⁻³ H⁺ ions. The platinum black coating does not control those conditions."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "C",
+      "idea": "In a cell diagram, oxidation goes on the left and reduction on the right, with the higher oxidation state (aq ions) next to the salt bridge ||.",
+      "right": "Fe(s) is oxidised to Fe²⁺(aq), so the left half-cell is Fe(s) | Fe²⁺(aq). Sn²⁺(aq) is reduced to Sn(s), so the right half-cell is Sn²⁺(aq) | Sn(s), putting both ions next to ||.",
+      "wrong": {
+        "A": "The right half-cell is backwards. Sn²⁺(aq) is the higher oxidation state, so it must sit next to the salt bridge ||, not on the outside.",
+        "B": "The left half-cell is backwards. Fe²⁺(aq) is the oxidised form, so it must sit next to the salt bridge ||, giving Fe(s) | Fe²⁺(aq).",
+        "D": "Both half-cells are written backwards, placing the solid metals next to the salt bridge instead of the aqueous ions."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "B",
+      "idea": "Use $E^\\ominus_{\\text{cell}} = E^\\ominus_{\\text{right}} - E^\\ominus_{\\text{left}}$, where the species reduced (Sn²⁺/Sn) is on the right.",
+      "right": "Sn²⁺ is reduced and Fe is oxidised, so +0.30 = E⦵(Sn²⁺/Sn) − (−0.44). Rearranging gives E⦵(Sn²⁺/Sn) = +0.30 − 0.44 = −0.14 V.",
+      "wrong": {
+        "A": "−0.74 V comes from subtracting 0.30 from −0.44 (−0.44 − 0.30). Since Sn²⁺ is reduced, its electrode potential must be more positive than −0.44 V, not more negative.",
+        "C": "+0.14 V has the wrong sign for −0.44 + 0.30, which equals −0.14 V.",
+        "D": "+0.74 V is neither −0.44 + 0.30 nor a valid rearrangement; it reverses the sign of −0.74 V."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Oxidation happens at the anode. In a hydrogen–oxygen fuel cell, hydrogen fuel is oxidised by losing electrons.",
+      "right": "Hydrogen is oxidised at the anode, releasing electrons. In alkaline solution, OH⁻ ions combine with H₂ to form water: H₂(g) + 2OH⁻(aq) → 2H₂O(l) + 2e⁻.",
+      "wrong": {
+        "A": "This gains electrons (reduction of O₂), so it is the cathode reaction, not the anode reaction.",
+        "B": "This oxidises OH⁻ to O₂, which is the reverse of the cathode reaction. In the fuel cell, hydrogen is the fuel oxidised at the anode.",
+        "C": "This gains electrons (reduction of water to H₂), not oxidation. The anode must release electrons by oxidising H₂."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Write the electron configuration of each atom, remembering chromium's half-filled 3d⁵ 4s¹ exception, then count unpaired electrons.",
+      "right": "A chromium atom is [Ar] 3d⁵ 4s¹. All five 3d orbitals and the 4s orbital have one electron each, giving 6 unpaired electrons—the highest here.",
+      "wrong": {
+        "B": "An iron atom is [Ar] 3d⁶ 4s². Two 3d electrons pair up, leaving only 4 unpaired electrons, fewer than chromium's 6.",
+        "C": "A manganese atom is [Ar] 3d⁵ 4s². The 4s electrons are paired, leaving 5 unpaired 3d electrons, fewer than chromium's 6.",
+        "D": "A vanadium atom is [Ar] 3d³ 4s², which has only 3 unpaired 3d electrons, fewer than chromium's 6."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "A transition metal is a d-block element that forms at least one stable ion with an incomplete d sub-shell (partially filled d orbitals).",
+      "right": "By definition, a transition metal forms one or more stable ions with partially filled d orbitals. For example, Ni²⁺ is [Ar] 3d⁸, which is incomplete.",
+      "wrong": {
+        "A": "Being in the d block is not enough. Scandium and zinc are d-block elements, yet neither is a transition metal.",
+        "B": "Having partially filled d orbitals in the neutral atom is not the definition. Copper has a full 3d¹⁰ atom, while scandium has 3d¹ in its atom but is not a transition metal.",
+        "D": "Forming compounds in different oxidation states is a property of many elements, including non-transition elements such as sulfur or chlorine, not the defining rule."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "D",
+      "idea": "4-coordinate platinum(II) complexes are square planar, whereas 4-coordinate complexes with large chloride ligands such as CrCl₄⁻ are tetrahedral.",
+      "right": "Pt(NH₃)₂Cl₂ is a platinum(II) complex, which is square planar. CrCl₄⁻ has four large Cl⁻ ligands around chromium, giving a tetrahedral shape.",
+      "wrong": {
+        "A": "CrCl₄⁻ is tetrahedral, not square planar.",
+        "B": "Pt(NH₃)₂Cl₂ is square planar, not tetrahedral.",
+        "C": "This swaps the two shapes: Pt(NH₃)₂Cl₂ is square planar and CrCl₄⁻ is tetrahedral."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "B",
+      "idea": "In all transition metal complex ions and complexes, ligands donate a lone pair of electrons to form dative covalent bonds.",
+      "right": "Both neutral ligands (NH₃) and negative ligands (Cl⁻) donate a lone pair into empty orbitals on the central metal ion. So the metal–ligand bonding is dative covalent in both complexes.",
+      "wrong": {
+        "A": "Even when ligands carry a negative charge like Cl⁻, the bond inside the complex to the metal ion is dative covalent, not ionic.",
+        "C": "The Cr–Cl bonds inside CrCl₄⁻ are dative covalent formed by lone pairs on Cl⁻, not ionic bonds.",
+        "D": "Neither complex has ionic metal–ligand bonds; both NH₃ and Cl⁻ form dative covalent bonds to the metal."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Adding water to blue anhydrous cobalt(II) chloride paper forms pink hydrated [Co(H₂O)₆]²⁺ ions.",
+      "right": "Anhydrous cobalt(II) chloride is blue, and adding water forms pink hydrated cobalt(II) chloride, [Co(H₂O)₆]Cl₂. The cobalt remains in the +2 oxidation state.",
+      "wrong": {
+        "B": "This swaps the colours: anhydrous cobalt(II) chloride is blue and hydrated cobalt(II) chloride is pink.",
+        "C": "Testing for water is a ligand exchange (hydration), not a redox reaction, so cobalt stays as cobalt(II) and does not change to cobalt(III).",
+        "D": "Testing for water does not oxidise cobalt(II) to cobalt(III); the colour change is between anhydrous and hydrated cobalt(II) chloride."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Homogeneous catalysis with Fe²⁺ works via variable oxidation states: Fe²⁺ reduces S₂O₈²⁻ to form Fe³⁺, then Fe³⁺ oxidises I⁻ back to I₂ and regenerates Fe²⁺.",
+      "right": "Fe²⁺ is oxidised by S₂O₈²⁻ to Fe³⁺ (2Fe²⁺ + S₂O₈²⁻ → 2Fe³⁺ + 2SO₄²⁻). Then Fe³⁺ oxidises I⁻ (2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂), regenerating the Fe²⁺ catalyst.",
+      "wrong": {
+        "A": "Fe²⁺ does not react with I⁻ ions. It is Fe³⁺, formed when Fe²⁺ reduces S₂O₈²⁻, that oxidises the I⁻ ions.",
+        "B": "Having many outer electrons is not why homogeneous catalysis works. The key is switching easily between +2 and +3 oxidation states.",
+        "C": "Active sites describe solid heterogeneous catalysts, not aqueous Fe²⁺ ions in homogeneous catalysis."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Each carbon in benzene has one unhybridised p orbital; sideways overlap of these six p orbitals forms the delocalised π system.",
+      "right": "Each carbon atom in the benzene ring has one p orbital perpendicular to the ring. Sideways overlap of these six p orbitals forms a delocalised π ring above and below the plane.",
+      "wrong": {
+        "A": "σ bonds hold the C–C and C–H framework together; they are localised between two atoms, not delocalised.",
+        "B": "s orbitals are spherical and cannot overlap sideways to form π bonds.",
+        "C": "End-on overlap forms localised σ bonds, whereas the delocalised ring in benzene comes from sideways overlap forming π bonds."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Breaking benzene's delocalised ring to form the carbocation intermediate requires extra activation energy (a kinetic barrier).",
+      "right": "To form the intermediate during electrophilic substitution, the stable delocalised π system must be disrupted. That gives a higher activation energy—a kinetic barrier—so heat and a catalyst are needed.",
+      "wrong": {
+        "A": "Delocalised π electrons are negatively charged, so they attract electrophiles rather than repelling them.",
+        "C": "Both ethene and benzene have endothermic enthalpies of formation, so that does not explain why benzene reacts slower than ethene.",
+        "D": "A catalyst lowers activation energy (kinetics) and does not change thermodynamic stability. The barrier to intermediate formation is kinetic."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Include the amide carbonyl carbon (C=O) as C1 of the longest carbon chain when naming an amide.",
+      "right": "The longest chain containing the C=O carbon has 4 carbons (butanamide). Numbering from the C=O carbon as C1 puts the methyl branch on C2, giving 2-methylbutanamide.",
+      "wrong": {
+        "A": "This leaves the C=O carbon out of the chain, naming only 3 carbons (propanamide). The amide carbon is C1 of the chain.",
+        "B": "This also leaves the C=O carbon out of the main chain (propanamide) and numbers from the wrong end.",
+        "D": "This finds the 4-carbon butanamide chain, but numbers from the alkyl end instead of starting at the C=O carbon as C1."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Stronger bases produce more OH⁻ ions and a higher pH. Alkyl groups push electrons onto nitrogen (stronger base), while a benzene ring pulls the lone pair in (weaker base).",
+      "right": "In phenylamine, the N lone pair delocalises into the benzene ring, making it the weakest base (lowest pH). In butylamine, the butyl group donates electrons to N, making it stronger than ammonia (highest pH). Order: phenylamine, ammonia, butylamine.",
+      "wrong": {
+        "A": "This puts butylamine first, even though it is the strongest base and has the highest pH.",
+        "B": "This puts phenylamine last, even though it is the weakest base and has the lowest pH.",
+        "D": "This puts ammonia before phenylamine, but phenylamine is a weaker base than ammonia so phenylamine has the lower pH."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Turn an addition polymer repeat unit back into its monomer by dropping the trailing bonds and placing a C=C double bond between the two backbone carbons.",
+      "right": "Removing the outer bonds and adding a C=C bond between the CH₂ and CH carbons gives CH₂=CHCONH₂ (propenamide), which has 3 carbons in total. That matches structure A.",
+      "wrong": {
+        "B": "Structure B has a methyl group on the CH₂ end (4 carbons in total), which would leave a methyl branch on that CH₂ carbon in the repeat unit.",
+        "C": "Structure C has an extra methyl branch on the middle carbon (4 carbons in total), which is absent from the repeat unit.",
+        "D": "Structure D has two extra methyl groups on the C=C carbons (5 carbons in total), which do not appear in the repeat unit."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "D",
+      "idea": "All polymers with –CONH– links are polyamides, whereas polypeptides are made only from amino acid monomers (each with both –NH₂ and –COOH).",
+      "right": "The repeat unit contains amide links (–CONH–), so the polymer is a polyamide. Because it is built from a dicarboxylic acid and a diamine rather than amino acids, it is not a polypeptide.",
+      "wrong": {
+        "A": "It is not a polypeptide because polypeptides are formed from amino acid monomers, not alternating diacid and diamine units.",
+        "B": "It contains amide links (–CONH–) between carbonyl and NH groups, so it is a polyamide.",
+        "C": "This gets it backwards: it has amide links from a diacid and a diamine, making it a polyamide, not a polypeptide."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "B",
+      "idea": "Count the number of chemically different carbon environments; symmetry makes identical carbons give just one ¹³C NMR peak.",
+      "right": "In 1,1-dimethylcyclohexane, the two CH₃ carbons are equivalent (1), C1 is unique (2), C2 and C6 are equivalent (3), C3 and C5 are equivalent (4), and C4 is unique (5). That gives 5 peaks.",
+      "wrong": {
+        "A": "Four misses one carbon environment, such as forgetting the quaternary C1 carbon that holds the two methyl groups.",
+        "C": "Seven treats most ring carbons as separate environments instead of using the plane of symmetry through C1 and C4.",
+        "D": "Eight counts all 8 carbon atoms separately, ignoring both the identical methyl groups and the symmetry of the ring."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "C",
+      "idea": "Find moles of C from CO₂ and moles of H (2 × moles of H₂O) from water, then double the C₂H₃ empirical formula so H is even.",
+      "right": "Moles of C = 2.64 ÷ 44 = 0.060 mol. Moles of H₂O = 0.81 ÷ 18 = 0.045 mol, so moles of H = 2 × 0.045 = 0.090 mol. The C : H ratio is 0.060 : 0.090 = 2 : 3. A hydrocarbon needs an even number of H atoms, so C₄H₆ fits.",
+      "wrong": {
+        "A": "C₂H₃ is the empirical formula, not a possible molecular formula, because a hydrocarbon molecule cannot have an odd number of hydrogen atoms.",
+        "B": "C₄H₃ uses the 4 : 3 ratio of C to H₂O (0.060 : 0.045) without doubling H₂O moles for H, and has an odd number of H atoms.",
+        "D": "C₁₂H₉ simplifies to a 4 : 3 ratio instead of 2 : 3, and cannot be a hydrocarbon molecule because 9 hydrogen atoms is odd."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "C",
+      "idea": "Work backwards from product moles: divide by both percentage yields (0.45 and 0.60) to find the starting moles of benzene, then multiply by its Mr.",
+      "right": "Moles of benzenecarboxylic acid = 8.24 ÷ 122 = 0.06754 mol. With yields of 45% and 60%, moles of benzene used = 0.06754 ÷ (0.45 × 0.60) = 0.2502 mol. Mass of benzene = 0.2502 × 78 = 19.51 g.",
+      "wrong": {
+        "A": "3.48 g is the mass of benzenecarboxylic acid that would be made from 8.24 g of benzene, working forwards instead of backwards.",
+        "B": "5.27 g is (8.24 ÷ 122) × 78, which assumes 100% yield in both steps instead of accounting for the 45% and 60% yields.",
+        "D": "30.52 g is 8.24 ÷ (0.45 × 0.60), which divides the product mass by the yields without converting using the molar masses 122 and 78."
+      },
+      "checked": "machine"
+    }
+  }
+}

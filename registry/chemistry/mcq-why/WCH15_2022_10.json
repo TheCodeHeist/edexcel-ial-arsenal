@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2022_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Reduction decreases oxidation number because electrons are gained; oxidation increases oxidation number because electrons are lost.",
+      "right": "Copper reacts with concentrated nitric acid to form brown NO₂ gas. Nitrogen's oxidation number drops from +5 in HNO₃ to +4 in NO₂, meaning nitrogen is reduced and gains electrons.",
+      "wrong": {
+        "B": "A decrease in oxidation number means electrons are gained, not lost.",
+        "C": "Nitrogen is reduced from +5 to +4 so its oxidation number decreases rather than increases, and gaining electrons lowers oxidation number.",
+        "D": "Copper's oxidation number increases as it loses electrons, whereas nitrogen's oxidation number decreases and it gains electrons."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Standard conditions for the standard hydrogen electrode use hydrogen gas at 100 kPa, which equals 100 000 Pa.",
+      "right": "The standard pressure is 100 kPa, and since 1 kPa = 1000 Pa, the hydrogen gas pressure is 100 000 Pa.",
+      "wrong": {
+        "A": "1 Pa is far too small; standard pressure is 100 kPa, which is 100 000 Pa.",
+        "B": "100 Pa equals 0.1 kPa, whereas standard pressure is 100 kPa (100 000 Pa).",
+        "C": "1 000 Pa equals 1 kPa, whereas standard pressure is 100 kPa (100 000 Pa)."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "D",
+      "idea": "When a half-cell contains only aqueous ions and no solid metal, use an inert platinum electrode.",
+      "right": "Both the Cr₂O₇²⁻/Cr³⁺ half-cell and the TiO²⁺/Ti³⁺ half-cell contain only ions in solution with no solid metal, so both require platinum electrodes.",
+      "wrong": {
+        "A": "Neither chromium metal nor titanium metal is present in either half-cell.",
+        "B": "Chromium metal is not part of the Cr₂O₇²⁻/Cr³⁺ half-cell, so an inert platinum electrode is needed.",
+        "C": "Titanium metal is not part of the TiO²⁺/Ti³⁺ half-cell, so an inert platinum electrode is needed."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "C",
+      "idea": "Use $E^\\ominus_{\\text{cell}} = E^\\ominus_{\\text{reduced}} - E^\\ominus_{\\text{oxidised}}$ to find the unknown standard electrode potential.",
+      "right": "Cr₂O₇²⁻ is reduced ($+1.33\\text{ V}$) and Ti³⁺ is oxidised, so $+1.14 = +1.33 - E^\\ominus(\\text{TiO}^{2+}/\\text{Ti}^{3+})$. Rearranging gives $E^\\ominus(\\text{TiO}^{2+}/\\text{Ti}^{3+}) = 1.33 - 1.14 = +0.19\\text{ V}$.",
+      "wrong": {
+        "A": "−2.47 V adds +1.14 to +1.33 instead of subtracting and then flips the sign.",
+        "B": "−0.19 V has the wrong sign from subtracting 1.33 from 1.14 instead of 1.14 from 1.33.",
+        "D": "+2.47 V adds +1.14 to +1.33 instead of subtracting +1.14 from +1.33."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Increasing reactant concentration shifts electrode equilibria to make $E_{\\text{cell}}$ more positive, while activation energy $E_{\\text{a}}$ is only lowered by a catalyst, not by changing concentration.",
+      "right": "Using concentrated HCl increases [H⁺] and [Cl⁻], shifting the equilibrium to make $E_{\\text{cell}}$ more positive. Concentration changes do not alter the activation energy $E_{\\text{a}}$.",
+      "wrong": {
+        "A": "Higher HCl concentration makes $E_{\\text{cell}}$ more positive rather than less positive, and concentration does not decrease $E_{\\text{a}}$.",
+        "B": "$E_{\\text{a}}$ stays unchanged, but higher HCl concentration makes $E_{\\text{cell}}$ more positive rather than less positive.",
+        "C": "$E_{\\text{cell}}$ becomes more positive, but changing concentration does not lower the activation energy $E_{\\text{a}}$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "A transition metal forms at least one stable ion with an incomplete d subshell.",
+      "right": "Zinc only forms one stable ion, Zn²⁺, which has the configuration [Ar]3d¹⁰. Because its 3d subshell is completely full, zinc is not classed as a transition metal.",
+      "wrong": {
+        "A": "The neutral atom's configuration does not decide classification; copper atoms also have a full 3d¹⁰ subshell, yet Cu²⁺ has an incomplete 3d⁹ subshell.",
+        "B": "Forming more than one ion is typical of transition metals, but the defining rule is whether an ion has an incomplete d subshell.",
+        "D": "Catalytic behaviour is a common property of transition metals, not the rule that defines them."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "Remove 4s electrons before 3d electrons when forming transition-metal ions, and spread electrons singly across 3d orbitals before pairing.",
+      "right": "An iron atom is [Ar]3d⁶4s². Removing both 4s electrons gives Fe²⁺ as [Ar]3d⁶ with an empty 4s orbital, placing one pair and four unpaired electrons in the 3d orbitals.",
+      "wrong": {
+        "A": "This leaves one electron in the 4s orbital, whereas both 4s electrons are removed before any 3d electrons.",
+        "C": "This keeps both 4s electrons and removes 3d electrons instead.",
+        "D": "This pairs four 3d electrons into two orbitals and leaves one 3d orbital empty, rather than filling all five 3d orbitals singly first."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Cisplatin is the square planar cis isomer of Pt(NH₃)₂Cl₂, with identical ligands adjacent to each other.",
+      "right": "Structure X shows the square planar cis isomer, which is the active form used in cancer treatment.",
+      "wrong": {
+        "B": "Structure Y is the square planar trans isomer, which is not used in cancer treatment.",
+        "C": "Structure Z is tetrahedral, whereas Pt(NH₃)₂Cl₂ complexes are square planar.",
+        "D": "Only the cis isomer (structure X) is used, not a mixture with the trans isomer (structure Y)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "In haemoglobin, oxygen binds reversibly as a ligand to the iron(II) ion in the haem group.",
+      "right": "Each O₂ molecule forms a weak, reversible coordinate bond to an Fe²⁺ ion in haem so it can be carried to tissues and released.",
+      "wrong": {
+        "B": "Oxygen must be released in respiring tissues, so its binding to Fe²⁺ is reversible, not irreversible.",
+        "C": "Oxygen binds to the Fe²⁺ ion as a ligand; it does not replace the Fe²⁺ ion.",
+        "D": "Oxygen neither replaces the Fe²⁺ ion nor binds irreversibly; it binds reversibly to Fe²⁺."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "A catalyst is consumed in an early step and regenerated unchanged by the end of the mechanism; an intermediate is formed and then consumed.",
+      "right": "Ag⁺ reacts with Ce⁴⁺ in Step 1 to form Ag²⁺ and is regenerated in Step 2 as Ti⁺ is oxidised. Adding Steps 1 to 3 gives Ti⁺ + 2Ce⁴⁺ → Ti³⁺ + 2Ce³⁺, so Ag⁺ catalyses the oxidation of Ti⁺.",
+      "wrong": {
+        "A": "Ag⁺ is regenerated unchanged overall while Ce⁴⁺ is reduced to Ce³⁺, so Ce⁴⁺ is a reactant rather than a catalyst.",
+        "B": "Ag⁺ is not oxidised overall, and Ti²⁺ is an intermediate formed in Step 2 and used up in Step 3.",
+        "D": "Ag²⁺ is an intermediate formed in Step 1 and consumed in Step 2, whereas Ag⁺ is the catalyst present at the start and regenerated."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Count every single C–C and C–H bond as 1 σ bond, and treat the delocalised ring as 3 π bonds (6 delocalised π electrons).",
+      "right": "Benzene (C₆H₆) has six C–C σ bonds around the ring and six C–H σ bonds (12 σ bonds in total), plus three π bonds holding six delocalised electrons.",
+      "wrong": {
+        "A": "6 σ bonds only counts the six C–C bonds around the ring and misses the six C–H σ bonds.",
+        "B": "6 σ bonds misses the six C–H bonds, and 6 π bonds confuses six delocalised electrons with six π bonds (there are 3 π bonds).",
+        "D": "12 σ bonds is right, but six delocalised electrons make 3 π bonds (two electrons per bond), not 6."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "Fuming sulfuric acid (oleum) is concentrated sulfuric acid with dissolved sulfur trioxide, SO₃.",
+      "right": "Fuming sulfuric acid is concentrated sulfuric acid containing dissolved sulfur trioxide (SO₃), which acts as the electrophile in sulfonation.",
+      "wrong": {
+        "A": "98% sulfuric acid is ordinary concentrated sulfuric acid, without dissolved sulfur trioxide.",
+        "B": "Pure sulfuric acid does not contain the dissolved sulfur trioxide present in fuming sulfuric acid.",
+        "C": "Fuming sulfuric acid contains dissolved sulfur trioxide (SO₃), not sulfur dioxide (SO₂)."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "B",
+      "idea": "Number a carboxylic acid from the –COOH carbon (C1) along the longest carbon chain.",
+      "right": "Starting at the –COOH carbon as C1, the longest continuous chain in isoleucine has five carbons (pentanoic acid), with an –NH₂ group on C2 and a –CH₃ branch on C3: 2-amino-3-methylpentanoic acid.",
+      "wrong": {
+        "A": "This uses a four-carbon butanoic chain with an ethyl branch instead of finding the longest five-carbon pentanoic chain.",
+        "C": "This uses a four-carbon chain instead of five and numbers from the wrong end instead of starting at the –COOH carbon.",
+        "D": "This uses the five-carbon chain, but puts the –NH₂ group on C3 and the –CH₃ group on C2 instead of –NH₂ on C2 and –CH₃ on C3."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "B",
+      "idea": "In strongly acidic solution (pH = 2), an amino acid is fully protonated: the amine becomes –NH₃⁺ and the carboxylic acid stays –COOH.",
+      "right": "At pH = 2, excess H⁺ ions protonate the basic –NH₂ group to –NH₃⁺ while keeping the acidic –COOH group protonated, as in structure B.",
+      "wrong": {
+        "A": "The –COO⁻ and –NH₂ form occurs in alkaline solution, not at pH = 2.",
+        "C": "The basic –NH₂ group is protonated in preference to the carboxylic acid –OH group at pH = 2.",
+        "D": "The neutral zwitterion with –COO⁻ and –NH₃⁺ occurs near neutral pH, not at pH = 2."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Amines are bases that react with hydrochloric acid to form ionic alkylammonium chloride salts.",
+      "right": "Butylamine (CH₃CH₂CH₂CH₂NH₂) accepts H⁺ from HCl in an acid–base reaction to form solid butylammonium chloride, CH₃CH₂CH₂CH₂NH₃Cl.",
+      "wrong": {
+        "A": "CH₃CH₂CH₂CH₂Cl would require nucleophilic substitution of –NH₂ by Cl⁻, which does not happen with dilute HCl.",
+        "C": "An amide does not form when an amine reacts with dilute hydrochloric acid.",
+        "D": "A carboxylic acid does not form when an amine reacts with dilute hydrochloric acid."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Reducing a nitrile R–CN with LiAlH₄ adds hydrogen across C≡N to form a primary amine R–CH₂NH₂ with the same carbon chain length.",
+      "right": "To make four-carbon butylamine (CH₃CH₂CH₂CH₂NH₂), start with four-carbon butanenitrile (CH₃CH₂CH₂CN) and reduce it using lithium tetrahydridoaluminate(III) (LiAlH₄).",
+      "wrong": {
+        "A": "Propanenitrile has only three carbons, so reducing it gives propylamine instead of butylamine.",
+        "B": "Propanenitrile has only three carbons, and tin with concentrated HCl reduces nitroarenes rather than nitriles.",
+        "D": "Butanenitrile has the right carbon chain, but tin with concentrated HCl does not reduce nitriles."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "In addition polymerisation, the C=C double bond opens to form a two-carbon backbone repeat unit carrying the attached groups.",
+      "right": "Opening the C=C bond in CH₃CH=CHCONH₂ gives a two-carbon backbone with H and CH₃ on one carbon and H and –CONH₂ on the other, matching A.",
+      "wrong": {
+        "B": "This puts the CH₃ carbon inside the main polymer backbone, which does not happen in addition polymerisation.",
+        "C": "This breaks the amide group to form a –C(=O)–NH– link in the backbone, which does not happen in addition polymerisation.",
+        "D": "This puts both the CH₃ group and the amide –C(=O)–NH– link into the main backbone."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Count the number of chemically non-equivalent carbon environments in the ¹³C NMR spectrum, using molecular symmetry.",
+      "right": "cis-1,2-dimethylcyclopentane has a plane of symmetry through C4 and the C1–C2 bond. This leaves four distinct environments: the two CH₃ carbons, C1/C2, C3/C5, and C4.",
+      "wrong": {
+        "B": "Five counts the five ring carbons while ignoring the plane of symmetry (or ignoring the methyl carbons).",
+        "C": "Six misses the symmetry plane through the ring and overcounts the environments.",
+        "D": "Seven is simply the total number of carbon atoms in the molecule, ignoring symmetry."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "C",
+      "idea": "Carboxylic acids (–COOH) form stronger hydrogen bonds with water and are more acidic than esters (–COOCH₃).",
+      "right": "Benzoylecgonine has a –COOH group where cocaine has a methyl ester. So cocaine forms fewer hydrogen bonds with water (less soluble) and is less acidic (higher pH).",
+      "wrong": {
+        "A": "Cocaine lacks the –COOH group of benzoylecgonine, so it is less soluble in water, not more soluble.",
+        "B": "Because cocaine has an ester rather than a –COOH group, it is both less soluble in water and less acidic (higher pH).",
+        "D": "Benzoylecgonine's –COOH group makes it more acidic than cocaine, so cocaine has a higher pH, not a lower one."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "B",
+      "idea": "In recrystallisation, the desired solid must dissolve in hot solvent so insoluble impurities can be filtered off, and crystallise out on cooling.",
+      "right": "The compound should be soluble at high temperature to dissolve during hot filtration, and insoluble at low temperature so pure crystals separate on cooling.",
+      "wrong": {
+        "A": "If the compound remains soluble at low temperature, it will stay dissolved and fail to crystallise on cooling.",
+        "C": "If it is insoluble when hot, hot filtration cannot separate it from insoluble impurities, and being soluble when cold stops crystals forming.",
+        "D": "If it is insoluble even at high temperature, it will not dissolve for hot filtration."
+      },
+      "checked": "machine"
+    }
+  }
+}

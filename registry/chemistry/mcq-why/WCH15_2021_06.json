@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2021_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Assign oxygen an oxidation number of −2 and chlorine −1, then balance to match the overall charge on each species.",
+      "right": "In VO₂⁺, V + 2(−2) = +1 so vanadium is +5. In VO²⁺, V + (−2) = +2 so vanadium is +4. The oxidation numbers are different.",
+      "wrong": {
+        "A": "Chromium has oxidation number +6 in both CrO₄²⁻ and Cr₂O₇²⁻.",
+        "B": "Chromium has oxidation number +6 in both CrO₄²⁻ and CrO₃Cl⁻.",
+        "C": "Vanadium has oxidation number +5 in both V₂O₅ and VO₄³⁻."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "B",
+      "idea": "Use $E^\\ominus_{\\text{cell}} = E^\\ominus_{\\text{reduced}} - E^\\ominus_{\\text{oxidised}}$ to calculate the missing electrode potential.",
+      "right": "Fe³⁺ is reduced ($+0.77\\text{ V}$) and Ti is oxidised, so $+2.40 = +0.77 - E^\\ominus(\\text{Ti}^{2+}/\\text{Ti})$. Rearranging gives $E^\\ominus(\\text{Ti}^{2+}/\\text{Ti}) = 0.77 - 2.40 = -1.63\\text{ V}$.",
+      "wrong": {
+        "A": "−3.17 V adds 0.77 and 2.40 instead of subtracting and applies a negative sign.",
+        "C": "+1.63 V has the wrong sign from subtracting 0.77 from 2.40 instead of 2.40 from 0.77.",
+        "D": "+3.17 V adds +0.77 to +2.40 instead of subtracting +2.40 from +0.77."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "C",
+      "idea": "Use the metal itself as the electrode when a half-cell contains that solid metal, and use inert platinum when both species are aqueous ions.",
+      "right": "The Fe³⁺/Fe²⁺ half-cell has only aqueous ions, so it needs a platinum electrode. The Ti²⁺/Ti half-cell includes solid titanium metal, so it uses a titanium electrode.",
+      "wrong": {
+        "A": "Iron metal is not part of the Fe³⁺/Fe²⁺ half-cell, which requires an inert platinum electrode.",
+        "B": "Fe³⁺/Fe²⁺ needs a platinum electrode rather than iron, and Ti²⁺/Ti uses a titanium electrode rather than platinum.",
+        "D": "The Ti²⁺/Ti half-cell contains solid titanium metal, so it uses a titanium electrode rather than platinum."
+      },
+      "checked": "machine"
+    },
+    "2(c)": {
+      "key": "C",
+      "idea": "Mixing equal volumes halves every concentration, and each mole of Fe₂(SO₄)₃ provides two moles of Fe³⁺ ions.",
+      "right": "Standard conditions need [Fe²⁺] = 1 mol dm⁻³ and [Fe³⁺] = 1 mol dm⁻³ after mixing equal volumes. Halving 2 mol dm⁻³ FeSO₄ gives 1 mol dm⁻³ Fe²⁺, and halving 1 mol dm⁻³ Fe₂(SO₄)₃ (which starts at 2 mol dm⁻³ Fe³⁺) gives 1 mol dm⁻³ Fe³⁺.",
+      "wrong": {
+        "A": "Mixing equal volumes halves these to 0.5 mol dm⁻³ Fe²⁺ and 0.5 mol dm⁻³ Fe³⁺ instead of 1 mol dm⁻³ for both ions.",
+        "B": "Mixing equal volumes gives 1 mol dm⁻³ Fe³⁺, but dilutes Fe²⁺ to 0.5 mol dm⁻³ instead of 1 mol dm⁻³.",
+        "D": "Mixing equal volumes gives 1 mol dm⁻³ Fe²⁺, but leaves Fe³⁺ at 2 mol dm⁻³ because each Fe₂(SO₄)₃ gives two Fe³⁺ ions."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Chromium promotes one 4s electron into 3d so both the 3d and 4s subshells are half-filled (3d⁵4s¹), with parallel spins in separate orbitals.",
+      "right": "Chromium has 24 electrons and adopts [Ar]3d⁵4s¹ for extra stability, placing five unpaired electrons across the five 3d orbitals and one electron in 4s, as shown in A.",
+      "wrong": {
+        "B": "This shows [Ar]3d⁴4s², missing the promotion of a 4s electron to half-fill the 3d subshell.",
+        "C": "This pairs electrons in two 3d orbitals and leaves two 3d orbitals empty, instead of placing one electron in each 3d orbital first.",
+        "D": "This pairs electrons in 4s and one 3d orbital instead of putting one unpaired electron in each of the five 3d orbitals and one in 4s."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "A ligand uses a lone pair of electrons to form a coordinate bond to a central metal ion.",
+      "right": "Every ligand donates an electron pair to form a dative covalent bond with the metal ion, so it must be an electron-pair donor.",
+      "wrong": {
+        "B": "Ligands do not have to be negatively charged; neutral molecules such as H₂O and NH₃ also act as ligands.",
+        "C": "The central metal ion is the electron-pair acceptor; a ligand donates an electron pair.",
+        "D": "Ligands are electron-pair donors rather than acceptors, and they can be neutral rather than negatively charged."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Transition-metal complexes are coloured when electrons absorb visible light to jump between split d orbitals (d–d transitions).",
+      "right": "Cu⁺ has a completely full 3d¹⁰ configuration. Because all five d orbitals are fully occupied, electrons cannot jump between split d orbitals, so no d–d transitions occur.",
+      "wrong": {
+        "A": "The d orbitals in copper(I) complexes do split; the lack of colour is because all 3d orbitals are full.",
+        "B": "When the 3d subshell is completely full (3d¹⁰), no d–d transitions can happen at all.",
+        "D": "Ease of oxidation does not determine whether a complex ion absorbs visible light."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "1,2-diaminoethane (en) is bidentate (two donor nitrogens per molecule), so multiply the number of ligands by 2 for the coordination number.",
+      "right": "Each 1,2-diaminoethane molecule donates two lone pairs (bidentate). With three en ligands around Cu²⁺ in [Cu(en)₃]²⁺, the coordination number is 3 × 2 = 6.",
+      "wrong": {
+        "A": "1,2-diaminoethane is bidentate, but 3 is only the number of en ligands rather than the total coordination number (6).",
+        "C": "1,2-diaminoethane has two donor nitrogen atoms so it is bidentate rather than tridentate, and 3 is the ligand count rather than coordination number.",
+        "D": "The coordination number is 6, but 1,2-diaminoethane forms two coordinate bonds per molecule (bidentate), not three (tridentate)."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Aqueous Fe²⁺ forms a green Fe(OH)₂ precipitate with NaOH, which slowly oxidises in air to brown Fe(OH)₃.",
+      "right": "Immediately after adding NaOH(aq), green Fe(OH)₂ precipitates. On standing in air, oxygen oxidises iron(II) to iron(III), turning the precipitate brown.",
+      "wrong": {
+        "A": "Iron(II) hydroxide is green initially, not brown.",
+        "B": "The green precipitate does not stay unchanged; oxygen in the air oxidises it to brown iron(III) hydroxide on standing.",
+        "C": "This reverses the sequence: iron(II) hydroxide starts green and turns brown on standing, not brown to green."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Small amounts of aqueous ammonia deprotonate [Zn(H₂O)₆]²⁺ to a white hydroxide precipitate; excess ammonia causes ligand exchange to form [Zn(NH₃)₄]²⁺.",
+      "right": "First, NH₃ removes H⁺ from two water ligands (deprotonation) to form insoluble Zn(H₂O)₄(OH)₂. Excess NH₃ then replaces the ligands (ligand exchange) to form soluble, colourless [Zn(NH₃)₄]²⁺.",
+      "wrong": {
+        "B": "Forming the white precipitate is deprotonation, but dissolving it in excess ammonia to make [Zn(NH₃)₄]²⁺ is ligand exchange.",
+        "C": "This swaps the two processes: precipitation is deprotonation of water ligands, and redissolving in excess ammonia is ligand exchange.",
+        "D": "Dissolving in excess ammonia is ligand exchange, but forming the hydroxide precipitate first is deprotonation of water ligands."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "In a fixed Kekulé ring with alternating single and double bonds, 1,2-dichlorobenzene would have two different isomers.",
+      "right": "With fixed single and double bonds, 1,2-dichlorobenzene has one isomer with both chlorines on a C=C bond and another with both on a C–C bond. Adding 1,3- and 1,4-dichlorobenzene gives four isomers.",
+      "wrong": {
+        "A": "Two omits two of the four isomers.",
+        "B": "Three is the number of isomers for real delocalised benzene, overlooking that a fixed Kekulé ring gives two distinct 1,2-isomers.",
+        "D": "Five overcounts by treating symmetrical positions such as 1,3- and 1,5-dichlorobenzene as different."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Sulfonation of benzene with fuming sulfuric acid attaches a sulfonic acid group, –SO₃H, directly to the ring via a C–S bond.",
+      "right": "Benzene reacts with SO₃ in fuming sulfuric acid to form benzenesulfonic acid, C₆H₅SO₃H, where sulfur is bonded to the ring with two S=O bonds and one S–OH bond (structure D).",
+      "wrong": {
+        "A": "This structure has three oxygen atoms double-bonded to sulfur with no –OH group, instead of –SO₃H.",
+        "B": "This attaches the group through an oxygen atom (C–O–S) instead of forming a direct C–S bond as in –SO₃H.",
+        "C": "This has two –OH groups and only one S=O bond on sulfur, instead of the –SO₃H group."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "A hydrogen bond forms linearly (180°) between a lone pair on N or O and a δ+ hydrogen bonded to N, O or F.",
+      "right": "In B, the lone pair on the nitrogen atom of methylamine forms a linear 180° hydrogen bond to a δ+ hydrogen atom on a water molecule.",
+      "wrong": {
+        "A": "The N····H–O bond angle should be 180° (linear), whereas this diagram shows it bent.",
+        "C": "This draws a hydrogen bond to a C–H hydrogen on methylamine, but hydrogens bonded to carbon cannot form hydrogen bonds.",
+        "D": "This draws a hydrogen bond from water's oxygen to a C–H hydrogen on methylamine, which cannot form hydrogen bonds."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Polyamides form from amino acids or from diamines reacting with diacyl chlorides (or dicarboxylic acids), not from simple amides.",
+      "right": "Simple amides do not condense with each other or with other monomers here to build polyamide chains, so amides cannot be a monomer.",
+      "wrong": {
+        "B": "Amino acids have both –NH₂ and –COOH groups, so they condense together to form polypeptides, which are polyamides.",
+        "C": "Diacyl chlorides react with diamines in condensation polymerisation to form polyamides.",
+        "D": "Diamines react with diacyl chlorides or dicarboxylic acids to form polyamides."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "B",
+      "idea": "At high pH (alkaline solution), the acidic –COOH group is deprotonated to –COO⁻ while the –NH₂ group stays unprotonated.",
+      "right": "Excess OH⁻ ions at high pH remove H⁺ from the –COOH group of alanine to give H₃C–CH(NH₂)–COO⁻ (structure B).",
+      "wrong": {
+        "A": "This neutral molecule only exists in tiny amounts near neutral pH, not at high pH where –COOH loses a proton.",
+        "C": "This protonated cation forms at low (acidic) pH, not at high pH.",
+        "D": "This zwitterion is the main species near neutral pH, not at high pH."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "D",
+      "idea": "Solid amino acids exist as lattices of oppositely charged zwitterions held together by strong ionic attractions.",
+      "right": "In solid alanine, positive –NH₃⁺ and negative –COO⁻ groups on neighbouring zwitterions attract strongly, so ionic bonds are the main forces broken on melting.",
+      "wrong": {
+        "A": "London forces are very weak compared with the electrostatic attractions between charged zwitterions.",
+        "B": "Hydrogen bonds are present, but they are weaker than the ionic attractions between zwitterions.",
+        "C": "Covalent bonds within each alanine molecule are not broken when the solid melts."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "Aldehydes show a sharp C–H stretch around 2900–2700 cm⁻¹ and a C=O stretch around 1740–1720 cm⁻¹.",
+      "right": "Peak P is a sharp C–H aldehyde doublet near 2850–2750 cm⁻¹, and peak Q is a C=O aldehyde stretch near 1730 cm⁻¹ (outside the 1725–1700 cm⁻¹ carboxylic acid range).",
+      "wrong": {
+        "A": "Peak P is far too sharp to be a broad carboxylic acid O–H stretch, and peak Q lies outside the 1725–1700 cm⁻¹ carboxylic acid C=O range.",
+        "B": "Peak Q matches an aldehyde C=O stretch, but peak P is too sharp to be a carboxylic acid O–H stretch.",
+        "C": "Peak P matches an aldehyde C–H stretch, but peak Q lies outside the 1725–1700 cm⁻¹ range for a carboxylic acid C=O stretch."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "C",
+      "idea": "Use symmetry through the ring to count the number of distinct carbon environments in the ¹³C NMR spectrum.",
+      "right": "Methylcyclohexane has a plane of symmetry passing through the methyl carbon, C1, and C4. This leaves five distinct environments: CH₃, C1, C2/C6, C3/C5, and C4.",
+      "wrong": {
+        "A": "One would mean every carbon in methylcyclohexane is identical, which is not true.",
+        "B": "Three undercounts the non-equivalent ring carbons and methyl group; there are five distinct environments.",
+        "D": "Seven is the total number of carbons in the molecule, ignoring the symmetry that makes C2/C6 and C3/C5 equivalent."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Using the n + 1 rule, count the adjacent non-equivalent protons on neighbouring carbons; the –OH proton normally gives a singlet.",
+      "right": "In CH₃CHOHCH₃, the –OH proton gives one singlet. The six equivalent CH₃ protons are adjacent to one CH proton (1 + 1 = 2, one doublet). The CH proton is adjacent to six CH₃ protons (6 + 1 = 7, a heptet).",
+      "wrong": {
+        "B": "The two CH₃ groups on C1 and C3 are chemically equivalent by symmetry, so they give one doublet rather than two.",
+        "C": "The CH₃ protons split into a doublet (adjacent to 1 CH proton) and the CH proton splits into a heptet (adjacent to 6 CH₃ protons), not triplets.",
+        "D": "This misses splitting on the CH₃ groups and treats the CH proton as coupled to only three protons (a quartet) instead of all six CH₃ protons."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "B",
+      "idea": "Balance the combustion equation carefully, remembering to subtract the oxygen atoms already inside C₃H₈O₃ before multiplying by 24.0 dm³ mol⁻¹.",
+      "right": "Moles of C₃H₈O₃ = 9.2 ÷ 92 = 0.10 mol. Complete combustion is C₃H₈O₃ + 3.5O₂ → 3CO₂ + 4H₂O, needing 0.10 × 3.5 = 0.35 mol of O₂. Volume = 0.35 × 24.0 = 8.4 dm³.",
+      "wrong": {
+        "A": "4.8 dm³ (0.20 mol O₂) doubles the 3 oxygen atoms already in C₃H₈O₃, subtracting 6 oxygen atoms instead of 3.",
+        "C": "12.0 dm³ (0.50 mol O₂) forgets to subtract the 3 oxygen atoms already present in C₃H₈O₃ (using 5 O₂ per mole instead of 3.5).",
+        "D": "16.8 dm³ (0.70 mol O₂) omits the oxygen atoms in C₃H₈O₃ and counts one O₂ molecule per pair of H atoms (using 7 O₂ per mole instead of 3.5)."
+      },
+      "checked": "machine"
+    }
+  }
+}

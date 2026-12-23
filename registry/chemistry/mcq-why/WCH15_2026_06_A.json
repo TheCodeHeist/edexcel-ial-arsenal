@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "D",
+      "idea": "A salt bridge needs a concentrated, unreactive ionic solution so ions flow easily without forming a precipitate.",
+      "right": "Potassium nitrate ions do not react with Ag⁺ or Zn²⁺ ions in the half-cells. A saturated solution provides plenty of ions to carry charge easily between the beakers.",
+      "wrong": {
+        "A": "Chloride ions from KCl react with Ag⁺ ions in silver nitrate to form a white AgCl precipitate. A 1 mol dm⁻³ solution is also less concentrated than a saturated one.",
+        "B": "Although a saturated solution conducts well, chloride ions react with Ag⁺ ions in the silver nitrate half-cell to form an insoluble AgCl precipitate.",
+        "C": "Potassium nitrate is unreactive here, which is good. However, a 1 mol dm⁻³ solution is less concentrated than a saturated solution, so ions flow less easily."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "Calculate standard cell potential using $E^\\ominus_{\\text{cell}} = E^\\ominus_{\\text{reduction}} - E^\\ominus_{\\text{oxidation}}$ (more positive minus less positive).",
+      "right": "The Ag⁺/Ag half-cell (+0.80 V) is more positive, so reduction happens there. The Zn²⁺/Zn half-cell (−0.76 V) is oxidised. $E^\\ominus_{\\text{cell}} = +0.80 - (-0.76) = +1.56\\text{ V}$.",
+      "wrong": {
+        "B": "−1.56 V reverses the subtraction: −0.76 − (+0.80). Always subtract the more negative potential from the more positive one for a feasible cell.",
+        "C": "+0.04 V adds the two values directly (+0.80 + (−0.76)) instead of subtracting the oxidation half-cell potential.",
+        "D": "−0.04 V adds with the wrong signs (−0.80 + 0.76) instead of subtracting −0.76 from +0.80."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "C",
+      "idea": "The species reduced (from the more positive half-cell) is the oxidising agent; the species oxidised (from the less positive half-cell) is the reducing agent.",
+      "right": "Ag⁺/Ag (+0.80 V) is more positive, so Ag⁺(aq) gains electrons and is reduced, acting as the oxidising agent. Zn(s) loses electrons to form Zn²⁺(aq) and is oxidised, acting as the reducing agent.",
+      "wrong": {
+        "A": "Ag(s) and Zn²⁺(aq) are the products formed by the cell reaction, not the starting reactants that oxidise or reduce each other.",
+        "B": "This swaps the roles. Ag⁺(aq) gains electrons (oxidising agent), while Zn(s) loses electrons (reducing agent).",
+        "D": "Ag(s) and Zn²⁺(aq) are the products of the feasible reaction, not the reactants. Also, Ag(s) cannot reduce Zn²⁺(aq) under standard conditions."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Standard cell potential is linked to total entropy change by $\\Delta G^\\ominus = -nFE^\\ominus_{\\text{cell}} = -T\\Delta S_{\\text{total}}$, so $E^\\ominus_{\\text{cell}}$ is directly proportional to $\\Delta S_{\\text{total}}$.",
+      "right": "Since $E^\\ominus_{\\text{cell}}$ is proportional to $\\Delta S_{\\text{total}}$ (and to $\\ln K$), $E^\\ominus_{\\text{cell}}$ is directly proportional to the total entropy change, $\\Delta S_{\\text{total}}$.",
+      "wrong": {
+        "A": "Cell feasibility depends on the total entropy change, not $\\Delta S_{\\text{system}}$ alone, because heat released or absorbed changes $\\Delta S_{\\text{surroundings}}$ too.",
+        "B": "$E^\\ominus_{\\text{cell}}$ is directly proportional to $\\ln K$, not to the equilibrium constant $K$ itself.",
+        "D": "$E^\\ominus_{\\text{cell}}$ depends on the total entropy change ($\\Delta S_{\\text{system}} + \\Delta S_{\\text{surroundings}}$), not $\\Delta S_{\\text{surroundings}}$ alone."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Stronger bases give higher pH in equimolar solutions. Alkyl groups push electrons towards nitrogen, while a benzene ring draws the nitrogen lone pair in.",
+      "right": "In phenylamine, the nitrogen lone pair delocalises into the benzene ring, making it the weakest base (lowest pH). In butylamine, the electron-donating butyl group increases electron density on nitrogen, making it stronger than ammonia. So C₆H₅NH₂ < NH₃ < C₄H₉NH₂.",
+      "wrong": {
+        "A": "This reverses the order. It puts the strongest base (butylamine) at the lowest pH and the weakest base (phenylamine) at the highest pH.",
+        "C": "This puts phenylamine lowest, which is right, but places ammonia above butylamine. The butyl group pushes electron density onto nitrogen, making butylamine more basic than ammonia.",
+        "D": "This puts phenylamine at the highest pH. Delocalisation of the lone pair into the benzene ring makes phenylamine much less basic than ammonia, not more."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Check the geometry around central atoms: square planar complexes, trigonal planar carbonyls, and benzene rings are planar, whereas tetrahedral centres are not.",
+      "right": "Butylamine (CH₃CH₂CH₂CH₂NH₂) has four tetrahedral carbon centres (109.5°) and a pyramidal nitrogen centre (about 107°). None of its centres are planar.",
+      "wrong": {
+        "A": "[Pt(NH₃)₂Cl₂] is a square planar platinum(II) complex with 90° bond angles, so the platinum centre is planar.",
+        "C": "Ethanoyl chloride (CH₃COCl) has a C=O carbonyl carbon with three regions of electron density, making that centre trigonal planar (120°).",
+        "D": "Benzene is a flat hexagonal ring where every carbon has three regions of electron density (120°), making the whole molecule planar."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "C",
+      "idea": "Transition metal complexes are coloured when the central metal ion has a partially filled d subshell. Ions with full d¹⁰ or empty d⁰ subshells are colourless.",
+      "right": "Fe³⁺ (d⁵), Cu²⁺ (d⁹) and Ni²⁺ (d⁸) all have partially filled d orbitals, so complexes 2, 3 and 4 are coloured. Zn²⁺ has a full 3d¹⁰ subshell, so [Zn(OH)₄]²⁻ is colourless.",
+      "wrong": {
+        "A": "This includes complex 1, [Zn(OH)₄]²⁻. Zn²⁺ has a full 3d¹⁰ subshell, so d–d electron transitions cannot occur and it is colourless.",
+        "B": "This misses complex 2, [Fe(EDTA)]⁻. Iron(III) has a partially filled 3d⁵ subshell, so this complex is coloured.",
+        "D": "This includes colourless complex 1 ([Zn(OH)₄]²⁻, d¹⁰) and leaves out coloured complex 2 ([Fe(EDTA)]⁻, d⁵)."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "D",
+      "idea": "Add the ligand charges and equate the sum to the overall charge of the complex ion to find the metal's oxidation state.",
+      "right": "OH⁻ is 1− so Zn in [Zn(OH)₄]²⁻ is +2. Cl⁻ is 1− so Cu in [CuCl₄]²⁻ is +2. NH₃ is neutral so Ni in [Ni(NH₃)₆]²⁺ is +2. EDTA⁴⁻ is 4− so Fe in [Fe(EDTA)]⁻ is +3. Thus 1, 3 and 4 are +2.",
+      "wrong": {
+        "A": "This includes complex 2, [Fe(EDTA)]⁻. Since the EDTA⁴⁻ ligand has a 4− charge, iron must be +3 to give an overall 1− charge.",
+        "B": "This misses complex 1, [Zn(OH)₄]²⁻. Four OH⁻ ligands give 4−, so Zn must be +2 to leave a 2− overall charge.",
+        "C": "This wrongly includes complex 2 (Fe is +3 with EDTA⁴⁻) and excludes complex 1 (Zn is +2 with four OH⁻ ligands)."
+      },
+      "checked": "machine"
+    },
+    "5(c)": {
+      "key": "C",
+      "idea": "Ligand exchange replaces water ligands with different ligands. Deprotonation removes H⁺ from coordinated water molecules to leave OH⁻ ligands.",
+      "right": "Complexes 2, 3 and 4 form when EDTA⁴⁻, Cl⁻ or NH₃ ligands replace H₂O ligands around the metal ion. Complex 1, [Zn(OH)₄]²⁻, forms by deprotonation of water ligands by OH⁻, not ligand exchange.",
+      "wrong": {
+        "A": "Complex 1, [Zn(OH)₄]²⁻, forms when OH⁻ ions remove H⁺ from coordinated water ligands (acid–base deprotonation), not by replacing water ligands.",
+        "B": "This misses complex 2, [Fe(EDTA)]⁻, which forms by ligand exchange when one EDTA⁴⁻ ion replaces six H₂O ligands.",
+        "D": "This treats complex 1 ([Zn(OH)₄]²⁻) as ligand exchange instead of deprotonation, and wrongly excludes [Fe(EDTA)]⁻."
+      },
+      "checked": "machine"
+    },
+    "5(d)": {
+      "key": "B",
+      "idea": "Forming a complex with a polydentate ligand like EDTA⁴⁻ releases many water molecules, greatly increasing the number of free particles and system entropy.",
+      "right": "When [Fe(H₂O)₆]³⁺ reacts with one EDTA⁴⁻ ion, 2 ions become 7 particles (1 complex + 6 H₂O molecules). This large increase of +5 particles gives the greatest increase in system entropy.",
+      "wrong": {
+        "A": "Forming [Zn(OH)₄]²⁻ from [Zn(H₂O)₆]²⁺ and four OH⁻ ions releases six H₂O molecules, increasing the particle count by only 2 (from 5 to 7), much less than the +5 increase with EDTA⁴⁻.",
+        "C": "Replacing six H₂O ligands with four Cl⁻ ions increases the particle count by only 2 (from 5 to 7), much less than the +5 increase with EDTA⁴⁻.",
+        "D": "Replacing six H₂O ligands with six NH₃ molecules leaves 7 particles on both sides of the equation, so the entropy change is minimal."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Two different substituents on a benzene ring can sit at positions (1,2), (1,3), or (1,4).",
+      "right": "Fixing Br at carbon 1, Cl can go at position 2 (adjacent), position 3 (one carbon apart), or position 4 (opposite). Positions 5 and 6 repeat 3 and 2 by symmetry, so there are 3 isomers.",
+      "wrong": {
+        "B": "4 overcounts a symmetrical position on the ring. Positions 1,5 and 1,6 are identical to 1,3 and 1,2.",
+        "C": "5 counts every remaining ring carbon around Br as different, forgetting that the ring is symmetrical across the C1–C4 axis.",
+        "D": "6 ignores ring symmetry and counts positions around the ring separately. Only 1,2, 1,3 and 1,4 are distinct."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Successive nucleophilic substitutions replace hydrogens on nitrogen with ethyl groups from bromoethane, leaving the single original propyl group unchanged.",
+      "right": "Each reaction with bromoethane adds one ethyl group (C₂H₅) to nitrogen, eventually forming CH₃CH₂CH₂N⁺(C₂H₅)₃. Nothing in the mixture can add a second propyl group, so (CH₃CH₂CH₂)₂N⁺(C₂H₅)₂ cannot form.",
+      "wrong": {
+        "A": "CH₃CH₂CH₂NHC₂H₅ is the secondary amine formed when propylamine reacts with one molecule of bromoethane.",
+        "B": "CH₃CH₂CH₂N(C₂H₅)₂ is the tertiary amine formed when propylamine reacts with two molecules of bromoethane.",
+        "C": "CH₃CH₂CH₂N⁺(C₂H₅)₃ is the quaternary ammonium ion formed when the tertiary amine reacts with a third molecule of bromoethane."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Split the amide bond (—CONH—) in the polymer section to recover the dicarboxylic acid and diamine monomers.",
+      "right": "Splitting the C—N amide bonds leaves a —CO(CH₂)₄CO— block and a —NH(CH₂)₆NH— block. These come from hexanedioic acid, HOOC(CH₂)₄COOH, and hexane-1,6-diamine, H₂N(CH₂)₆NH₂.",
+      "wrong": {
+        "A": "ClOC(CH₂)₄NH₂ is a single 5-carbon monomer. It would form a polymer with repeating —CO(CH₂)₄NH— units, not two different 6-carbon blocks.",
+        "B": "HOOC(CH₂)₆NH₂ is a single 7-carbon amino acid monomer. It would give —CO(CH₂)₆NH— units, not —CO(CH₂)₄CO— and —NH(CH₂)₆NH—.",
+        "C": "This swaps the (CH₂)₄ and (CH₂)₆ segments: it puts (CH₂)₆ between the carbonyls (an 8-carbon diacyl chloride) and (CH₂)₄ between the nitrogens (a 4-carbon diamine), which does not match the polymer shown."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "The —OH group activates the benzene ring strongly and directs incoming bromine atoms to positions 2, 4 and 6.",
+      "right": "With excess bromine water, electrophilic substitution happens rapidly at all three activated positions (2, 4 and 6) relative to the —OH group, forming 2,4,6-tribromophenol.",
+      "wrong": {
+        "A": "This shows only one substitution at position 2. With excess bromine water, substitution does not stop at one bromine; positions 4 and 6 also react.",
+        "B": "This puts bromines at positions 3 and 5. The —OH group directs substitution to positions 2, 4 and 6, never 3 and 5.",
+        "D": "This substitutes every carbon on the ring, including positions 3 and 5. Positions 3 and 5 are not activated by the —OH group."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "C",
+      "idea": "An amide group has a carbonyl carbon (C=O) bonded directly to a nitrogen atom.",
+      "right": "Both C=O groups in caffeine's six-membered ring are bonded directly to ring nitrogen atoms, so caffeine contains amide groups.",
+      "wrong": {
+        "A": "A primary amine has an —NH₂ group. Every nitrogen in caffeine is bonded to two or three carbons, with no —NH₂ group present.",
+        "B": "A ketone has a C=O carbon bonded to two other carbons. Here, both C=O carbons are bonded to nitrogen atoms (making them amides), not two carbons.",
+        "D": "An aldehyde has a —CHO group at the end of a chain. Both C=O carbons in caffeine are inside the ring and bonded to nitrogen, with no H attached."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "D",
+      "idea": "Each chemically distinct carbon environment gives one peak in a ¹³C NMR spectrum.",
+      "right": "Caffeine has 8 carbons in total: three different N-methyl carbons and five ring carbons (two C=O, two bridgehead C=C and one C=N). Because the molecule has no symmetry, all 8 give separate peaks.",
+      "wrong": {
+        "A": "5 only counts the five carbons inside the two rings, forgetting the three methyl (CH₃) carbons attached to the nitrogen atoms.",
+        "B": "6 misses two distinct carbon environments, such as treating two of the methyl groups or two ring carbons as equivalent.",
+        "C": "7 misses one carbon environment, often assuming two of the three N-methyl groups are equivalent."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "X-ray diffraction measures the positions of atoms in a crystal, giving direct bond lengths.",
+      "right": "X-ray diffraction maps electron density in crystalline benzene and directly measures all six carbon–carbon bond lengths as equal, intermediate between C—C and C=C.",
+      "wrong": {
+        "B": "Proton NMR shows that all six hydrogens are in the same chemical environment, not the direct lengths of the carbon–carbon bonds.",
+        "C": "Infrared spectroscopy identifies functional groups from bond vibrations, rather than measuring exact bond lengths.",
+        "D": "Calorimetry measures enthalpy changes (such as enthalpy of hydrogenation) to show benzene's extra stability, not direct bond lengths."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Sulfonation of benzene with fuming sulfuric acid replaces one ring H with a sulfonic acid group (—SO₃H).",
+      "right": "Fuming sulfuric acid supplies SO₃, which reacts with benzene by electrophilic substitution to form benzenesulfonic acid, C₆H₅SO₃H.",
+      "wrong": {
+        "A": "C₆H₅SO₃ is missing the hydrogen atom bonded to oxygen in the —SO₃H group.",
+        "C": "C₆H₅SO₃H₂ has one hydrogen too many; the sulfonic acid group is —SO₃H, not —SO₃H₂.",
+        "D": "C₆H₅SO₄H has four oxygens instead of three, as if oxygen sits between the ring and sulfur. Sulfur bonds directly to the benzene ring."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Match each wavenumber range to its bond: 1740–1720 cm⁻¹ is an aldehyde C=O (ketones are 1720–1700 cm⁻¹), and a broad peak above 3300 cm⁻¹ is an alcohol O—H.",
+      "right": "CH₃CH(OH)CH₂CHO has an alcohol —OH group (broad peak above 3300 cm⁻¹) and an aldehyde C=O group (peak at 1740–1720 cm⁻¹), matching both absorptions.",
+      "wrong": {
+        "B": "C₃H₇COOH is a carboxylic acid, whose —OH stretch gives a very broad peak lower down at 3300–2500 cm⁻¹, not above 3300 cm⁻¹.",
+        "C": "C₂H₅COOCH₃ is an ester with no —OH group at all, so it cannot give a broad O—H peak above 3300 cm⁻¹.",
+        "D": "CH₃COC₂H₄OH has an alcohol —OH, but its C=O is a ketone, which absorbs lower at 1720–1700 cm⁻¹ rather than 1740–1720 cm⁻¹."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "Polymers with —OH groups dissolve in water when they can form hydrogen bonds with water molecules.",
+      "right": "Each repeat unit of poly(ethenol) carries an —OH group, which forms strong hydrogen bonds with water molecules so the polymer dissolves.",
+      "wrong": {
+        "A": "London forces alone between the polymer and water are too weak to overcome the hydrogen bonds between water molecules.",
+        "C": "Dissolving is a physical process driven by hydrogen bonding with water; heating in water does not break the polymer's covalent backbone.",
+        "D": "Detergent capsules dissolve in water because of poly(ethenol)'s —OH groups; the detergent itself does not break the polymer chains down."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "paper": "WCH15_2024_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Chromium ($Z = 24$) promotes one 4s electron into 3d so it gains a more stable half-filled 3d⁵ sub-shell.",
+      "right": "Instead of [Ar] 3d⁴ 4s², one 4s electron moves into the 3d sub-shell to give a half-filled 3d⁵ and half-filled 4s¹ configuration: [Ar] 3d⁵ 4s¹.",
+      "wrong": {
+        "A": "[Ar] 3d⁴ 4s² follows the simple filling order, forgetting that chromium promotes a 4s electron to achieve a half-filled 3d⁵ sub-shell.",
+        "C": "[Ar] 3d⁶ puts all six outer electrons into 3d, causing extra pairing repulsion instead of keeping one electron in 4s.",
+        "D": "[Ar] 3d¹ 4s² 4p³ wrongly fills high-energy 4p orbitals while 3d orbitals are still mostly empty."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Transition metal ions form coloured complexes when they have a partially filled d sub-shell (d¹ to d⁹), allowing d-d electron transitions.",
+      "right": "Ni²⁺ has configuration [Ar] 3d⁸, an incomplete 3d sub-shell. Electrons can absorb visible light to jump between split 3d orbitals, producing coloured complexes.",
+      "wrong": {
+        "A": "Cu⁺ has a completely full [Ar] 3d¹⁰ sub-shell, so no d-d transitions can occur and its complexes are colourless.",
+        "C": "Sc³⁺ has an empty [Ar] 3d⁰ sub-shell, so there are no 3d electrons to move between split orbitals.",
+        "D": "Zn²⁺ has a completely full [Ar] 3d¹⁰ sub-shell, so d-d transitions cannot occur and its complexes are colourless."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Subtract the counter-ion Cl⁻ mass (35.5) from 230.5 to get the complex ion mass, then divide the mass of the two Cl ligands inside the brackets by that complex ion mass.",
+      "right": "The complex ion is [Cr(H₂O)₄Cl₂]⁺, which excludes the outer Cl⁻. Its molar mass is $230.5 - 35.5 = 195.0$ g mol⁻¹. Two Cl ligands weigh $2 \\times 35.5 = 71.0$ g, so $\\%\\text{ Cl} = \\frac{71.0}{195.0} \\times 100\\% = 36.4\\%$.",
+      "wrong": {
+        "A": "18.2% uses only one chlorine atom ($\\frac{35.5}{195.0} \\times 100\\%$) instead of the two Cl ligands in [Cr(H₂O)₄Cl₂]⁺.",
+        "B": "30.8% divides the two Cl ligands (71.0) by the whole compound's molar mass (230.5) instead of the complex ion's molar mass (195.0).",
+        "D": "46.2% includes all three chlorines ($3 \\times 35.5 = 106.5$) divided by 230.5, which is the percentage of chlorine in the whole compound rather than the complex ion."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "C",
+      "idea": "Two negatively charged ions repel each other electrostatically, so a large energy barrier (activation energy) must be overcome for them to collide and react.",
+      "right": "Both peroxodisulfate (S₂O₈²⁻) and iodide (I⁻) ions carry negative charges. They strongly repel each other, making the uncatalysed activation energy high.",
+      "wrong": {
+        "A": "Peroxodisulfate is a strong oxidising agent ($E^{\\ominus} = +2.01$ V), so the reaction is very feasible; the slow rate is kinetic (ion repulsion), not weak oxidising power.",
+        "B": "Iodide is a reasonably strong reducing agent, and thermodynamic strength does not cause the high activation energy.",
+        "D": "Reaction stoichiometry does not mean all three ions collide at once or explain the high activation energy; like-charge repulsion does."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "C",
+      "idea": "Iron(II) ions act as a homogeneous catalyst by easily cycling between +2 and +3 oxidation states: first oxidised by S₂O₈²⁻, then reduced back by I⁻.",
+      "right": "Fe²⁺ is first oxidised to Fe³⁺ by S₂O₈²⁻, then Fe³⁺ oxidises I⁻ to I₂ and is reduced back to Fe²⁺. Both steps involve oppositely charged ions, giving lower activation energies.",
+      "wrong": {
+        "A": "Fe²⁺ is oxidised to Fe³⁺ during catalysis, not reduced to metallic iron.",
+        "B": "Aqueous Fe²⁺ ions are in the same phase as the reactants (homogeneous catalysis); adsorption happens on solid heterogeneous catalysts.",
+        "D": "Fe²⁺ cannot be reduced first here; it is oxidised to Fe³⁺ by S₂O₈²⁻ and then reduced back to Fe²⁺ by I⁻."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "An amphoteric hydroxide can react as both an acid and a base, so it dissolves in both strong acids and strong alkalis.",
+      "right": "Amphoteric Cr(OH)₃(H₂O)₃ reacts with strong acids to form [Cr(H₂O)₆]³⁺ and with strong alkalis (excess OH⁻) to form [Cr(OH)₆]³⁻, dissolving in both.",
+      "wrong": {
+        "A": "Cr(OH)₃(H₂O)₃ is an insoluble precipitate in neutral water.",
+        "B": "Because it is amphoteric, it dissolves in strong alkalis as well as strong acids.",
+        "C": "Because it is amphoteric, it dissolves in strong acids as well as strong alkalis."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "A",
+      "idea": "Convert the mass of naphthalene to moles, find the 1:1 theoretical mass of 1-nitronaphthalene, then divide actual mass by theoretical mass.",
+      "right": "Moles of naphthalene $= \\frac{2.00}{128} = 0.01563$ mol. Theoretical mass of 1-nitronaphthalene $= 0.01563 \\times 173 = 2.703$ g. Yield $= \\frac{2.57}{2.703} \\times 100\\% = 95.1\\%$.",
+      "wrong": {
+        "B": "77.8% divides the mass of naphthalene by the mass of product ($\\frac{2.00}{2.57} \\times 100\\%$) without using molar masses.",
+        "C": "74.0% divides the two molar masses ($\\frac{128}{173} \\times 100\\%$) instead of calculating moles and theoretical yield.",
+        "D": "57.6% flips the mass ratio ($\\frac{2.00 \\times 128}{2.57 \\times 173} \\times 100\\%$), dividing by the wrong molar masses."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "C",
+      "idea": "A percentage yield above 100% happens when the weighed product contains extra mass such as leftover solvent or water.",
+      "right": "If the 1-nitronaphthalene crystals were still damp with water or solvent when weighed, that extra mass makes the measured mass larger than the theoretical yield, giving over 100%.",
+      "wrong": {
+        "A": "Unreacted naphthalene means less 1-nitronaphthalene was formed (and even if left mixed in, naphthalene has a smaller molar mass of 128 than 1-nitronaphthalene at 173), so the yield would be below 100%.",
+        "B": "Impure starting naphthalene means less than 2.00 g of real naphthalene reacted, giving a lower yield (under 100%).",
+        "D": "Other isomers have the exact same molar mass as 1-nitronaphthalene, so forming isomers cannot make the total yield exceed 100%."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "A",
+      "idea": "Sodium nitrite (NaNO₂) reacts with hydrochloric acid in a double-displacement reaction to form nitrous acid (HNO₂) and sodium chloride (NaCl).",
+      "right": "Protonating nitrite ions from NaNO₂ with HCl gives nitrous acid (HNO₂) and NaCl: $\\text{NaNO}_2 + \\text{HCl} \\rightarrow \\text{HNO}_2 + \\text{NaCl}$.",
+      "wrong": {
+        "B": "This uses sodium nitrate (NaNO₃) and forms nitric acid (HNO₃), not nitrous acid (HNO₂).",
+        "C": "Sodium nitrate (NaNO₃) cannot react with HCl to form HNO₂ and NaClO.",
+        "D": "Reaction between NaNO₂ and HCl forms NaCl, never reactive metallic sodium (Na) and chlorine gas (Cl₂)."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "D",
+      "idea": "In the benzenediazonium ion, the two nitrogens are joined by a triple bond ($\\text{N}\\equiv\\text{N}$) and the $+1$ formal charge sits on the inner nitrogen bonded to the ring.",
+      "right": "Structure D has a triple bond between the two nitrogens, a lone pair on the outer nitrogen, and the positive charge on the inner nitrogen bonded to the benzene ring.",
+      "wrong": {
+        "A": "Structure A draws a double bond ($\\text{N=N}$) instead of a triple bond ($\\text{N}\\equiv\\text{N}$) between the nitrogen atoms.",
+        "B": "Structure B draws a double bond ($\\text{N=N}$) and puts the positive charge on the outer nitrogen instead of the inner one.",
+        "C": "Structure C has the right triple bond, but puts the positive charge on the outer nitrogen instead of the inner nitrogen bonded to the benzene ring."
+      },
+      "checked": "machine"
+    },
+    "7(c)": {
+      "key": "A",
+      "idea": "Chrysoidine has a benzene ring with two $-\\text{NH}_2$ groups (1,3 to each other) coupled to a phenylazo ($\\text{C}_6\\text{H}_5\\text{N=N}-$) group.",
+      "right": "Looking at chrysoidine's structure, the right-hand ring carries two $-\\text{NH}_2$ groups meta (1,3) to each other and no other substituents, so it is formed by coupling with benzene-1,3-diamine (A).",
+      "wrong": {
+        "B": "B has an $-\\text{OH}$ group as well as two $-\\text{NH}_2$ groups, and the $-\\text{OH}$ group is not present in chrysoidine.",
+        "C": "C has three $-\\text{NH}_2$ groups, whereas chrysoidine only has two $-\\text{NH}_2$ groups on that ring.",
+        "D": "D is a diazonium salt itself; two diazonium ions do not couple together, and chrysoidine has only one azo bridge."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "D",
+      "idea": "The $-\\text{COOH}$ group takes priority (carbon 1, ending in -oic acid); number the longest carbon chain from it and list $-\\text{NH}_2$ (amino) and $-\\text{OH}$ (hydroxy) alphabetically.",
+      "right": "The longest chain including $-\\text{COOH}$ has 3 carbons (propanoic acid). Numbering from the $-\\text{COOH}$ carbon gives amino at C2 and hydroxy at C3: 2-amino-3-hydroxypropanoic acid.",
+      "wrong": {
+        "A": "This uses ethanol as the main chain, but carboxylic acid ($-\\text{COOH}$) outranks alcohol ($-\\text{OH}$) and must be part of the parent chain.",
+        "B": "This uses a 2-carbon ethanoic acid chain and puts $-\\text{OH}$ at C1, ignoring the third carbon in the chain.",
+        "C": "This has the right propanoic acid chain, but puts hydroxy at C1 (the $-\\text{COOH}$ carbon) instead of C3."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "A",
+      "idea": "Aqueous NaOH neutralises the carboxylic acid group ($-\\text{COOH} \\rightarrow -\\text{COO}^-\\text{Na}^+$), leaves the amine group unprotonated ($-\\text{NH}_2$), and does not react with the alcohol ($-\\text{OH}$).",
+      "right": "NaOH removes $\\text{H}^+$ from the acidic $-\\text{COOH}$ group to give the sodium salt ($-\\text{COO}^-\\text{Na}^+$). In alkali, $-\\text{NH}_2$ stays neutral and the alcohol $-\\text{CH}_2\\text{OH}$ is too weakly acidic to react, giving A.",
+      "wrong": {
+        "B": "B wrongly turns the alcohol ($-\\text{CH}_2\\text{OH}$) into an alkoxide salt ($-\\text{CH}_2\\text{O}^-\\text{Na}^+$); alcohols do not react with aqueous NaOH.",
+        "C": "C keeps the amine protonated as $-\\text{NH}_3^+$, which cannot remain protonated in alkaline NaOH solution.",
+        "D": "D makes two mistakes: it leaves the amine protonated as $-\\text{NH}_3^+$ in alkali and wrongly reacts the alcohol group with NaOH."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "B",
+      "idea": "Atom economy $= \\frac{M_r\\text{ of desired product (phenol)}}{\\text{total }M_r\\text{ of all reactants (or all products)}} \\times 100\\%$.",
+      "right": "Phenol ($\\text{C}_6\\text{H}_5\\text{OH}$) has $M_r = 94$, and byproduct propanone ($\\text{CH}_3\\text{COCH}_3$) has $M_r = 58$. Total product mass $= 94 + 58 = 152$, so atom economy $= \\frac{94}{152} \\times 100\\% = 61.8\\% \\approx 62\\%$.",
+      "wrong": {
+        "A": "61% comes from adding an extra H atom to propanone (using 59 instead of 58, giving $\\frac{94}{153} \\times 100\\% = 61.4\\%$).",
+        "C": "94% is just the molar mass of phenol (94 g mol⁻¹), not the atom economy percentage.",
+        "D": "95% is the molar mass of phenol miscalculated with one extra hydrogen atom (95 instead of 94)."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "In an aromatic ring, $\\pi$ electrons are delocalised equally around the ring, so all carbon–carbon bonds have similar intermediate lengths.",
+      "right": "Delocalisation spreads the $\\pi$ electrons around the ten-carbon ring rather than fixing alternating single and double bonds, so all C–C bonds have similar lengths.",
+      "wrong": {
+        "A": "Alternating single and double bond lengths would be expected for a non-aromatic, localised structure, not an aromatic ring.",
+        "C": "Delocalisation gives uniform bond lengths around the ring, not an irregular pattern.",
+        "D": "The C–C bonds are intermediate in length between single and double bonds, not as short as pure C=C double bonds."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "C",
+      "idea": "Aromatic $\\pi$ bonds form by sideways overlap of parallel p orbitals on the ring carbons.",
+      "right": "Each carbon in the ring has an unhybridised p orbital perpendicular to the ring, and these p orbitals overlap sideways to form the delocalised $\\pi$ system.",
+      "wrong": {
+        "A": "s orbitals overlap head-on to form $\\sigma$ bonds, not $\\pi$ bonds.",
+        "B": "Carbon has no d orbitals in its valence shell, so d orbitals are not involved.",
+        "D": "Carbon uses 2p orbitals, not d orbitals, to form aromatic $\\pi$ bonds."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "Nylon 6-10 uses a 6-carbon diamine ($-\\text{NH(CH}_2)_6\\text{NH}-$) and a 10-carbon dicarboxylic acid ($-\\text{CO(CH}_2)_8\\text{CO}-$, since 2 carbons are in the carbonyl groups).",
+      "right": "The 6-carbon diamine gives $-\\text{NH(CH}_2)_6\\text{NH}-$. The 10-carbon diacid has two $\\text{C=O}$ carbons plus 8 $\\text{CH}_2$ carbons, giving $-\\text{CO(CH}_2)_8\\text{CO}-$, which matches D.",
+      "wrong": {
+        "A": "A puts 10 carbons between the nitrogens and 8 carbons total in the diacid part ($6 + 2$), which would be nylon 10-8.",
+        "B": "B puts 10 $\\text{CH}_2$ groups between the $\\text{C=O}$ groups, giving a 12-carbon diacid ($10 + 2$), which would be nylon 6-12.",
+        "C": "C swaps the chains into a 10-carbon diamine and a 6-carbon diacid ($4 + 2$), which would be nylon 10-6."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Hydrogen bonding requires H bonded to N, O or F; none of CO, NO, CO₂ or N₂ contain any hydrogen atoms.",
+      "right": "None of the reacting or product gases (CO, NO, CO₂, N₂) contain hydrogen, so hydrogen bonds cannot form between the gases and the catalytic converter.",
+      "wrong": {
+        "A": "Weak covalent (chemisorption) bonds form between the gas molecules and the solid metal surface during catalysis.",
+        "C": "All molecules have electrons and temporary dipoles, so London forces occur between the gases and the catalyst surface.",
+        "D": "CO and NO are polar molecules, so they can induce dipoles in the metal surface and interact via permanent dipole-induced dipole forces."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "In the contact process, $\\text{V}_2\\text{O}_5$ oxidises $\\text{SO}_2$ to $\\text{SO}_3$ (forming $\\text{V}_2\\text{O}_4$), and $\\text{O}_2$ then re-oxidises $\\text{V}_2\\text{O}_4$ back to $\\text{V}_2\\text{O}_5$.",
+      "right": "First, vanadium(+5) oxidises $\\text{SO}_2$ to $\\text{SO}_3$ while dropping to vanadium(+4): $\\text{V}_2\\text{O}_5 + \\text{SO}_2 \\rightarrow \\text{V}_2\\text{O}_4 + \\text{SO}_3$. Then $\\text{O}_2$ re-oxidises $\\text{V}_2\\text{O}_4$ back to $\\text{V}_2\\text{O}_5$.",
+      "wrong": {
+        "A": "Vanadium's maximum oxidation state is +5, so $\\text{V}_2\\text{O}_6$ (+6) does not exist; $\\text{V}_2\\text{O}_5$ reacts with $\\text{SO}_2$ first, not $\\text{O}_2$.",
+        "B": "$\\text{V}_2\\text{O}$ (vanadium +1) is not the intermediate formed here, and the first step would release $\\text{O}_2$ rather than use it later.",
+        "C": "$\\text{VO}_3$ (vanadium +6) does not exist; $\\text{V}_2\\text{O}_5$ is reduced to $\\text{V}_2\\text{O}_4$ by $\\text{SO}_2$ first."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "An autocatalysed reaction starts slowly, speeds up sharply as the Mn²⁺ catalyst builds up, and then flattens out as reactants are used up (an S-shaped curve).",
+      "right": "Graph D shows an S-shaped curve: initially shallow (slow uncatalysed reaction between negative ions), then much steeper as Mn²⁺ ions form and catalyse the reaction, before levelling off when reactants run out.",
+      "wrong": {
+        "A": "Graph A shows a constant straight-line rate from $t = 0$, missing both the slow start and the acceleration caused by autocatalysis.",
+        "B": "Graph B is steepest right at $t = 0$ (no slow start), which is a normal uncatalysed reaction rather than autocatalysis.",
+        "C": "Graph C shows the rate accelerating, but never slows down and levels off to a horizontal plateau when the reaction finishes."
+      },
+      "checked": "machine"
+    }
+  }
+}
