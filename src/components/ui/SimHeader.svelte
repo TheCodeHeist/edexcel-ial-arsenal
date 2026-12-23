@@ -42,7 +42,7 @@
   // The labs are client-only apps, so the shell is already in the document when this runs: no flash of the other header.
   const inShell = typeof document !== 'undefined' && document.documentElement.dataset.ui === 'flat';
   // In the shell the back pill names the subject page it goes to, as on every redesign page.
-  const backLabel = inShell ? (SUBJECTS.find((s) => back.href.replace(/\//g, '') === s.id)?.name ?? back.label) : back.label;
+  const backLabel = $derived(inShell ? (SUBJECTS.find((s) => back.href.replace(/\//g, '') === s.id)?.name ?? back.label) : back.label);
   const shellHead = $derived(inShell && !phone);
 
   onMount(() => {
