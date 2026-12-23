@@ -1,0 +1,8 @@
+---
+import LabShell from '../../../layouts/LabShell.astro';
+import App from '../../../sims/circuit/App.svelte';
+import '../../../sims/circuit/circuit.css';
+---
+<LabShell slug="circuit-builder" description="Build d.c. circuits, predict meter readings and plot I–V characteristics, for Edexcel IAL Physics.">
+  <App client:only="svelte" />
+</LabShell>
