@@ -277,7 +277,7 @@
               {#each VARY as v (v)}<button type="button" class="fchip" aria-pressed={prefs.vary === v} onclick={() => (prefs.vary = v)}>{name(v)}</button>{/each}
             </div></div>
           <div class="ctl"><span class="ctl-l">Volume of {name(prefs.vary)} (+ water to 10 cm³)</span>
-            <div class="picker flat" role="group" aria-label="Volume">
+            <div class="picker flat" role="group" aria-label="Volume" data-lab-option-wrap>
               {#each VOLS as v (v)}<button type="button" class="fchip" aria-pressed={prefs.vol === v} onclick={() => (prefs.vol = v)}>{v} cm³</button>{/each}
             </div></div>
         {:else}

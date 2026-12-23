@@ -218,7 +218,7 @@
       </div>
     </div>
     <div class="steps">
-      <div class="picker flat" role="group" aria-label="Mechanism step">
+      <div class="picker flat" role="group" aria-label="Mechanism step" data-lab-option-wrap>
         {#each IOD_STEPS as s, i (i)}<button type="button" class="fchip" aria-pressed={prefs.step === i} onclick={() => (prefs.step = i)}>{i + 1}. {s.speed === 'slow' ? 'slow' : s.speed === 'fast ⇌' ? 'fast ⇌' : 'fast'}</button>{/each}
       </div>
       <div class="mechfig">

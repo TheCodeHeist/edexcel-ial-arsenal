@@ -244,7 +244,7 @@
           <text class="tt" x="100" y="22" text-anchor="middle">{step.temp}</text>
         </svg>
         <div class="costeps">
-          <div class="picker flat" role="group" aria-label="Demonstration step">
+          <div class="picker flat" role="group" aria-label="Demonstration step" data-lab-option-wrap>
             {#each CO_STEPS as s, i (s.id)}<button type="button" class="fchip" aria-pressed={co === i} onclick={() => { clearTimeout(coRun); co = i; }}>{i + 1}. {s.title}</button>{/each}
           </div>
           <button class="btn primary" type="button" onclick={runCo}>Run the demonstration</button>

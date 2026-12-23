@@ -293,7 +293,7 @@
           <label class="ctl"><span class="ctl-l">k (a number) {#if checked}<b class:good={okK} class:bad={!okK}>{okK ? '✓' : '✗'}</b>{/if}</span>
             <input class="field" type="text" inputmode="decimal" placeholder="e.g. 2.5e-3" bind:value={gk} /></label>
           <div class="ctl"><span class="ctl-l">Units of k</span>
-            <div class="picker flat" role="group" aria-label="Units of k">{#each UNIT_CHOICES as u (u)}<button type="button" class="fchip" class:right={checked && u === kUnits(prob.sys.m + prob.sys.n)} class:wrong={checked && gu === u && !okU} aria-pressed={gu === u} onclick={() => (gu = u)}>{u}</button>{/each}</div></div>
+            <div class="picker flat" role="group" aria-label="Units of k" data-lab-option-wrap>{#each UNIT_CHOICES as u (u)}<button type="button" class="fchip" class:right={checked && u === kUnits(prob.sys.m + prob.sys.n)} class:wrong={checked && gu === u && !okU} aria-pressed={gu === u} onclick={() => (gu = u)}>{u}</button>{/each}</div></div>
           <label class="ctl"><span class="ctl-l">Initial rate in experiment 4 {#if checked}<b class:good={ok4} class:bad={!ok4}>{ok4 ? '✓' : '✗'}</b>{/if}</span>
             <input class="field" type="text" inputmode="decimal" placeholder="mol dm⁻³ s⁻¹" bind:value={g4} /></label>
           <div class="btns">
