@@ -87,7 +87,14 @@ async function normalClose(browser,test,width,height) {
     }
     await p.evaluate(()=>document.fonts.ready);
     const stationary=await rail.boundingBox();
+    await trace(p,selector);
     await button.tap();await finish(p,selector,true);
+    const opening=await result(p);await keep(id+'-'+width+'-open',opening);
+    const openingFrames=opening.frames, openAt=openingFrames.at(-1), openingAnims=openingFrames.filter(f=>f.duration!==undefined);
+    assert.ok(openingAnims.length>=4&&openingAnims.every(f=>f.duration===360&&f.easing==='cubic-bezier(0.2, 0.8, 0.23, 1)'),
+      id+' uses the original persistent opening motion');
+    assert.ok(openingFrames.every((f,i)=>f.height<=openAt.height+1&&f.top>=openAt.top-1&&
+      (i===0||f.height>=openingFrames[i-1].height-1)),id+' grows without overshooting the selected height');
     if(id==='mechanics') {
       // Wait for independent stage-caption and mount rendering after Pause.
       await p.evaluate(async()=>{
