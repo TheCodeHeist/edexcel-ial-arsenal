@@ -5,10 +5,9 @@
   import Art from './Art.svelte';
   import { Badge } from './ui/badge';
   import { cardClass } from './ui/card';
-  import { nextLabPath } from '../data/nextLabs';
-  // next: on a redesign page, a lab that has moved opens its redesign page straight away (src/data/nextLabs.ts)
+  // next: on a redesign page, a tool opens its redesign page (/next/<subject>/<slug>/) straight away
   let { tool, i = 0, next = false }: { tool: Tool; i?: number; next?: boolean } = $props();
-  const href = $derived((next && nextLabPath(tool.href)) || tool.href);
+  const href = $derived(next ? `/next${tool.href}` : tool.href);
   const subject = $derived(subjectById(tool.subject)!);
   const unitNs = $derived(tool.units.map((c) => subject.units.find((u) => u.code === c)?.badge).filter(Boolean));
   const unitLabel = $derived(unitNs.length === 1 ? `Unit ${unitNs[0]}` : `Units ${unitNs.slice(0, -1).join(', ')} & ${unitNs.at(-1)}`);

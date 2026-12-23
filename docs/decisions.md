@@ -44,14 +44,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
   window or a dropdown, whichever was used last; hiding the side window only tucks it away, so the question bar brings
   it back as a side window. Its width is dragged from the gutter and kept. One controller does all four pages
   (`explorerDock.ts`), with the same rule before first paint in `explorerBoot.ts`.
-- **The labs move into the redesign's shell, one at a time** (owner, 2026-12-23; this replaces "one version, two looks").
-  A moved lab has a second page at `/next/<subject>/<slug>/` on `LabShell.astro`: the same frame, bar, Ask button and
-  footer as every redesigned page, and the redesign's page header (back pill to the subject, title, mode tabs) drawn
-  by `SimHeader.svelte` when it finds the shell. The lab's app and Classic page are unchanged. `src/data/nextLabs.ts`
-  lists the moved labs; students on the new design are sent from the Classic page before the first paint
-  (`boot-sim.js`), and back the other way by `boot-site.js`. On a phone the lab keeps its own app bar and panels, and
-  the shell's bar, ribbon, tab bar and footer step aside (`lab-next.css`). Labs not moved yet keep the old way:
-  `boot-sim.js` sets `data-lab-ui="flat"` and `flat-lab.css` swaps glass for flat cards.
+- **The labs live in the redesign's shell** (owner, 2026-12-23; this replaces "one version, two looks"). All 16 moved
+  one at a time on 2026-12-23. Each lab has a second page at `/next/<subject>/<slug>/` on `LabShell.astro`: the same
+  frame, bar, Ask button and footer as every redesigned page, and the redesign's page header (back pill to the
+  subject, title, mode tabs) drawn by `SimHeader.svelte` when it finds the shell. The lab's app and Classic page are
+  unchanged. Every page on `Sim.astro` is a lab, so there is no list: students on the new design are sent from the
+  Classic page before the first paint (`boot-sim.js`), and back the other way by `boot-site.js`, by path alone. A new
+  lab needs both pages. On a phone the lab keeps its own app bar and panels, and the shell's bar, ribbon, tab bar and
+  footer step aside (`lab-next.css`).
 - **The redesign must never be heavier than Classic** (owner, 2026-12-16), judged on a computer with no graphics card and
   a slow processor. So on its pages and in the labs' flat look: nothing moves on its own in the background, nothing
   blurs what's behind it, `:has()` stays off big containers, and scripts don't measure the page while it loads (use an

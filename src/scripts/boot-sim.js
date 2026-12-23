@@ -4,9 +4,9 @@
   var m = g('mode', 'auto'); if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   var pal = g('palette', null); if (!pal) pal = matchMedia('(prefers-contrast: more)').matches ? 'hc' : 'catppuccin';
   r.setAttribute('data-palette', pal); r.setAttribute('data-mode', m);
-  // a lab that has moved into the redesign is marked by Sim.astro (src/data/nextLabs.ts): go to its /next/ page before
-  // the first paint. The address is built from this page's own path, never read from the document.
-  if (r.hasAttribute('data-next-lab') && g('layout', null) === 'next') {
+  // Every lab has a page on the redesign's shell at /next/<subject>/<slug>/ (src/layouts/LabShell.astro): students on
+  // the new design go there before the first paint. The address is built from this page's own path.
+  if (g('layout', null) === 'next') {
     var lp = location.pathname.replace(/\/{2,}/g, '/'); if (lp.slice(-1) !== '/') lp += '/';
     try { r.style.visibility = 'hidden'; location.replace('/next' + lp + location.search + location.hash); return; } catch (e) { r.style.visibility = ''; }
   }
