@@ -961,7 +961,7 @@
 </div>
 
 {#if phoneDrawer}
-  <Drawer.SimControls scope="graph:equations" title="Equations" launcherIcon="sliders-vertical" labClass="gl-two gl-drawer-controls" bind:open={equationsOpen}>
+  <Drawer.SimControls inset={false} scope="graph:equations" title="Equations" launcherIcon="sliders-vertical" labClass="gl-two gl-drawer-controls" bind:open={equationsOpen}>
     {@render graphControls(true)}
   </Drawer.SimControls>
 {/if}
