@@ -52,6 +52,14 @@ in view.
   The same motion applies to a responsive popover only if it already opens as a bottom drawer (such as Settings);
   it synchronizes its existing popover scrim. Anchored popovers, ordinary dialogs and desktop/Classic surfaces
   keep their existing motion.
+- The original New Design phone lab dock is a deliberate real-layout variant of `PersistentGroup`.
+  Its opted-in `realMorph` keeps the clickable rounded box, full-width notch, lower lip and stationary
+  launcher in the same real geometry throughout motion. It uses the original calm 360ms trajectory for
+  opening, snapping and closing, with original finger travel and release behavior, rather than an
+  independently animated compositor clip and translated body. It accepts a per-pane `compactHeight` and
+  bounds the 97% expanded stop and full reading width by actual safe-area insets. It retains shared
+  focus, memory, Escape, outside dismissal and reduced-motion handling. Initially d-Block is the only
+  consumer; other surfaces keep their current visual/motion rules.
 - The sheet is as tall as the highest snap point. At lower points, the rest of it is below the screen's edge.
 - `snapPoints` exists for the rare sheet that needs other heights (the lab workspace below uses its own). Leave it
   out otherwise.

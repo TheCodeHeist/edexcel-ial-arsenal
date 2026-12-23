@@ -19,6 +19,12 @@
 .chip.count{justify-content:center;min-width:19px;height:19px;padding:0 5px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 11px/1 var(--f-mono)}
 
 .flat .chip{background:transparent;border:1px solid var(--hair);font-size:11px;padding:4px 7px;color:var(--muted)}
+/* Scientific notebook labels are not selection chips or web-page metadata.
+   The original reading badge remains a compact filled label on phone labs. */
+:root[data-surface="phone"][data-ui="flat"] .flat .chip.lab-reading{
+  background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:transparent;
+  font-size:11.5px;padding:5px 8px;color:var(--ink);
+}
 .flat .chip.link:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--hair));background:var(--accent-soft);color:var(--accent)}
 .flat .chip.tone{border-color:transparent;background:color-mix(in srgb,var(--t) 13%,transparent);color:color-mix(in srgb,var(--t) 40%,var(--ink))}
 .flat .chip.outline{background:transparent;border-color:color-mix(in srgb,var(--t,var(--ink)) 45%,transparent)}

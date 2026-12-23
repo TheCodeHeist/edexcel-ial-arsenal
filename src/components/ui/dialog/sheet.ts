@@ -51,6 +51,10 @@ export interface SheetSurface {
   presented?(): boolean;
   /** This surface stays visible as a dock pill instead of sliding away. */
   returnsToDock?: boolean;
+  /** Real-layout morph: animate hit geometry directly at each frame, using the original calm snap timing. */
+  realMorph?: boolean;
+  /** Physical full-height track for original real-layout gestures. */
+  realTrackHeight?(): number;
   /** the resting positions (y for each snap point, lowest first) and the y at which it is out of sight */
   measure(snapPx: number[] | null): { offsets: number[]; closed: number };
   /** puts the sheet at y now */
@@ -224,7 +228,7 @@ export class SheetMotion {
 
   private animateTo(y: number, ms: number, easing: string): Promise<void> {
     const from = this.currentY();
-    const paintedStart = this.anim?.playState === 'running' ? this.s.readFrame?.() : undefined;
+    const paintedStart = (this.s.realMorph || this.anim?.playState === 'running') ? this.s.readFrame?.() : undefined;
     this.cancelAnimation();
     if (reduced() || ms === 0 || Math.abs(from - y) < 1) {
       this.set(y);
@@ -265,7 +269,9 @@ export class SheetMotion {
     }
     this.set(this.closedAt);
     if (this.s.prepare) this.s.settled?.(this.y);
-    requestAnimationFrame(() => { if (!this.gone && this.s.presented?.() !== false) void show(); });
+    // The real-layout morph is ready in the same transaction; don't impose an extra frame on pointer release.
+    if (this.s.realMorph) void show();
+    else requestAnimationFrame(() => { if (!this.gone && this.s.presented?.() !== false) void show(); });
   }
 
   /** Measure and place a persistent surface closed without starting an animation. */
@@ -284,7 +290,7 @@ export class SheetMotion {
     if (!this.auto) this.typing = null;   // the student chose a height: keep it after typing too
     const n = this.offsets.length, to = Math.min(Math.max(i, 0), n - 1);
     if (to !== this.index()) { this.cfg().onSnap(to, this.auto ? 'keyboard' : 'user'); if (!this.auto) buzz(); }
-    void this.animateTo(this.offsets[to], 320, SETTLE_EASE);
+    void this.animateTo(this.offsets[to], this.s.realMorph ? CALM_MS : 320, this.s.realMorph ? CALM_EASE : SETTLE_EASE);
   }
 
   private autoGo(i: number) {
@@ -348,12 +354,17 @@ export class SheetMotion {
     const d = this.drag;
     if (!d || e.pointerId !== d.id) return;
     const dy = e.clientY - d.startY;
-    if (!d.moving && Math.abs(dy) > 4) { d.moving = true; this.s.prepare?.(); this.s.held(true); }
+    if (!d.moving && Math.abs(dy) > (this.s.realMorph ? 6 : 4)) { d.moving = true; this.s.prepare?.(); this.s.held(true); }
     if (!d.moving) return;
     d.samples.push([e.timeStamp, e.clientY]);
     if (d.samples.length > 6) d.samples.shift();
     let y = d.from + dy;
     const top = this.offsets[this.offsets.length - 1];
+    if (this.s.realMorph) {
+      // The original real surface clamps physical travel; it never spills
+      // above the expanded safe-area stop or stretches the moving box.
+      return this.set(Math.max(top, Math.min(this.s.realTrackHeight?.() ?? this.closedAt, y)));
+    }
     if (y < top) y = top - rubber(top - y);
     if (!this.cfg().dismissible && y > this.offsets[0]) y = this.offsets[0] + rubber(y - this.offsets[0]);
     this.set(Math.min(y, this.closedAt));
@@ -367,6 +378,20 @@ export class SheetMotion {
     if (!d.moving) { if (this.s.prepare) this.s.settled?.(this.y); return; }
     this.dragged = true;
     setTimeout(() => { this.dragged = false; }, 0);
+
+    if (this.s.realMorph && this.offsets.length === 2) {
+      // The original phone morph samples the last movement, not a long
+      // momentum average. A pause before releasing means no velocity.
+      const [t1, y1] = d.samples.at(-1)!;
+      const [t0, y0] = d.samples.at(-2) ?? d.samples[0];
+      const v = e.timeStamp - t1 < 70 && t1 > t0 ? Math.max(-1.5, Math.min(1.5, (y1 - y0) / (t1 - t0))) : 0;
+      const low = this.offsets[0];
+      const track = this.s.realTrackHeight?.() ?? this.closedAt;
+      const aim = this.y + (Math.abs(this.y - d.from) > 18 ? v * 100 : 0);
+      if (this.cfg().dismissible && aim > (low + track) / 2) this.cfg().onDismiss();
+      else this.goTo(aim > low / 2 ? 0 : 1);
+      return;
+    }
 
     // speed over the last few moves, in px per ms (down is positive)
     const [t0, y0] = d.samples[0], [t1, y1] = d.samples[d.samples.length - 1];

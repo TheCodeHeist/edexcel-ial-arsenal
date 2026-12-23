@@ -7,7 +7,7 @@ const site=new URL(process.env.ARSENAL_URL||'http://127.0.0.1:4321');
 assert.ok(site.protocol==='http:'||site.protocol==='https:','ARSENAL_URL must be an HTTP(S) site origin');
 const origin=site.origin;
 const isSite=url=>new URL(url).origin===origin;
-const lab=origin+'/chemistry/d-block-colour-bench/';
+const lab=(layout)=>origin+(layout==='next'?'/next':'')+'/chemistry/d-block-colour-bench/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--disable-webgl']});
 const label=(s,v)=>s.getByRole('button',{name:v,exact:true});
 const box=loc=>loc.boundingBox();
@@ -21,6 +21,10 @@ async function page(width,height,layout,{desktop=false,motion='no-preference'}={
     if(r.status()>=400&&!/^\/_vercel\/(insights|speed-insights)\/script\.js$/.test(new URL(r.url()).pathname)&&isSite(r.url())&&['script','stylesheet'].includes(r.request().resourceType()))errors.push(`HTTP ${r.status()} ${r.url()}`);
   });
   await p.route('**/*',route=>isSite(route.request().url())?route.continue():route.abort());
+  await p.addInitScript(()=>{
+    const hideToolbar=()=>{const bar=document.querySelector('astro-dev-toolbar');if(bar)bar.style.display='none';};
+    const observer=new MutationObserver(hideToolbar); observer.observe(document,{childList:true,subtree:true});
+  });
   await p.addInitScript(layout=>localStorage.setItem('arsenal-layout',JSON.stringify(layout)),layout);
   return {p,errors};
 }
@@ -51,7 +55,7 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
   try{
     const cdp=await p.context().newCDPSession(p);
     if(insets)await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets});
-    await p.goto(lab+'#explore',{waitUntil:'domcontentloaded'});
+    await p.goto(lab('next')+'#explore',{waitUntil:'domcontentloaded'});
     const dock=p.locator('.dblock-bench-dock'), rail=dock.locator('.group-rail'), shell=dock.locator('.group-shell');
     const panes=dock.locator('.group-pane'), sheet=label(rail,'Stock'), notebook=label(rail,'Notebook');
     const stockBody=panes.first(), noteBody=panes.last(), notch=shell.locator('.ui-notch');
@@ -103,38 +107,71 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
       }));
     }
     near(height-dockBox.y-dockBox.height,8+(insets?.bottom??0),'dock safe bottom');
-    const compact=Math.round(measure[0]*.5)+4;
-    const expanded=Math.min(Math.round(measure[0]*.94),measure[0]-8-(insets?.bottom??0)-Math.max(16,(insets?.top??0)+4))+4;
+    const viewport=measure[0], short=viewport<480, clearance=8+(insets?.bottom??0);
+    const stockCompact=Math.round(Math.min(Math.max(short?195:280,viewport*.54),viewport*.67,500))-clearance+4;
+    const notebookCompact=Math.round(Math.min(Math.max(short?210:310,viewport*.60),viewport*.67,550))-clearance+4;
+    const expanded=Math.min(viewport*.97,viewport-Math.max(0,(insets?.top??0)+4))-clearance+4;
     await rest(p,dockBox.height);
+    if(motion==='no-preference'){
+      // A real exposed piece of the moving notch must be hit throughout
+      // motion. A mathematically clipped plane once clicked the real stage.
+      await p.evaluate(()=>{
+        window.__movingNotch=[];
+        window.addEventListener('pointerup',()=>{
+          const start=performance.now();
+          const frame=()=>{
+            const node=document.querySelector('.group-shell'), grip=node.querySelector('.ui-notch');
+            const r=grip.getBoundingClientRect(),b=node.getBoundingClientRect();
+            if(node.hasAttribute('data-moving') && b.height>90 && b.top+36<innerHeight){
+              const el=document.elementFromPoint(r.x+r.width/2,r.y+18);
+              window.__movingNotch.push([performance.now()-start,b.height,grip.contains(el),getComputedStyle(node).clipPath]);
+            }
+            if(performance.now()-start<550)requestAnimationFrame(frame);
+          };
+          requestAnimationFrame(frame);
+        },{capture:true,once:true});
+      });
+    }
     await sheet.tap();await rest(p,expanded);await sameStage();
+    if(motion==='no-preference'){
+      const samples=await p.evaluate(()=>window.__movingNotch);
+      assert.ok(samples.length>=4,'multiple live moving frames captured');
+      assert.ok(samples.every(x=>x[2]&&x[3]==='none'),JSON.stringify(samples));
+      assert.ok(samples.some((x,i)=>i&&x[1]>samples[i-1][1]+1),'actual box grew across moving frames');
+    }
     assert.equal(await state(p,'stock'),null,'opening never writes a preference');
-    await notebook.tap();await rest(p,compact);await sameStage();
+    await notebook.tap();await rest(p,notebookCompact);await sameStage();
     assert.equal(await state(p,'notebook'),null);
     await sheet.tap();await rest(p,expanded);
     const n=await box(notch), x=Math.round(n.x+n.width/2), y=Math.round(n.y+n.height/2);
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
     await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+23}]});
     await p.waitForFunction(()=>document.querySelector('.group-shell').hasAttribute('data-moving'));
-    const moving=()=>shell.evaluate(el=>[el.style.width,el.style.height,el.style.bottom]);
-    const fixedPlane=await moving();
-    for(const distance of [.23,.39,.54,.69,.84].map(f=>Math.round((expanded-compact)*f))){
+    const moving=()=>shell.evaluate(el=>[el.style.width,el.getBoundingClientRect().height,el.style.bottom,getComputedStyle(el).clipPath]);
+    const firstMoving=await moving();
+    for(const distance of [.23,.39,.54,.69,.84].map(f=>Math.round((expanded-stockCompact)*f))){
       // Deliberately slow pull to compact. The real engine correctly closes
       // a high-velocity downward flick rather than forcing a compact stop.
       await p.waitForTimeout(120);
-      const old=await shell.evaluate(el=>el.style.clipPath);
+      const old=(await moving())[1];
       await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+distance}]});
-      await p.waitForFunction(before=>document.querySelector('.group-shell').style.clipPath!==before,old);
-      assert.deepEqual(await moving(),fixedPlane);await sameStage();
+      await p.waitForFunction(before=>Math.abs(document.querySelector('.group-shell').getBoundingClientRect().height-before)>1,old);
+      const live=await moving();
+      assert.equal(live[0],firstMoving[0],'drag preserves full reading width');
+      assert.equal(live[2],firstMoving[2],'lower lip stays docked');
+      assert.equal(live[3],'none','real box, no clipped animation plane');
+      assert.ok(await nativeHit(notch),'real notch follows finger and owns touch target');
+      await sameStage();
     }
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-    await rest(p,compact);
+    await rest(p,stockCompact);
     assert.equal(await state(p,'stock'),'compact');
     assert.equal(await state(p,'notebook'),null);
     await stockBody.evaluate(el=>{el.scrollTop=56});
     const stockPlace=await scrollTop(stockBody);
     assert.ok(stockPlace>0);
-    await notebook.tap();await rest(p,compact);
-    await sheet.tap();await rest(p,compact);
+    await notebook.tap();await rest(p,notebookCompact);
+    await sheet.tap();await rest(p,stockCompact);
     assert.equal(await scrollTop(stockBody),stockPlace,'same Stock reading position returns');
     await stockBody.evaluate(el=>{el.scrollTop=el.scrollHeight});
     const zinc=stockBody.getByRole('button',{name:/zinc sulfate/i});
@@ -155,11 +192,11 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
       for(let i=0;i<10;i++){await air.tap();await p.waitForFunction(()=>!document.querySelector('.reagent[title="shake and leave to stand"]').disabled);}
     }
     await p.evaluate(()=>window.scrollTo(0,0));
-    await notebook.tap();await rest(p,compact);
+    await notebook.tap();await rest(p,notebookCompact);
     const reading=await noteBody.evaluate(el=>{el.scrollTop=72;return el.scrollTop});
     if(full)assert.equal(reading,72,'actual accumulated Notebook can scroll');
-    await sheet.tap();await rest(p,compact);
-    await notebook.tap();await rest(p,compact);
+    await sheet.tap();await rest(p,stockCompact);
+    await notebook.tap();await rest(p,notebookCompact);
     assert.equal(await scrollTop(noteBody),reading,'Notebook reading survives switching');
     await notch.focus();await notch.press('End');await rest(p,expanded);
     assert.equal(await state(p,'notebook'),'expanded');
@@ -186,7 +223,7 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
     assert.equal(returnMotion,motion==='reduce'?'none':'dblock-dock-return');
     await notebook.tap();await rest(p,expanded);
     assert.equal(await scrollTop(noteBody),visibleReading,'Atlas return preserves Notebook place');
-    await sheet.tap();await rest(p,compact);
+    await sheet.tap();await rest(p,stockCompact);
     await top.getByRole('tab',{name:'Colour atlas',exact:true}).tap();
     await rail.waitFor({state:'hidden'});
     assert.equal(await metal.getAttribute('open'),null,'Atlas remembers the closed metal group');
@@ -200,13 +237,13 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
     await exactFocus(notebook);
 
     if(full){
-      // Native tools are unchanged and stay above a nonmodal group.
-      await sheet.tap();await rest(p,compact);
+      // Quick Tools remains an anchored action popover above the nonmodal group; Settings and Search retain their own overlays.
+      await sheet.tap();await rest(p,stockCompact);
       const more=label(top,'Tools and settings');
       await more.tap();
-      let tools=p.getByRole('dialog',{name:'Tools and settings',exact:true});
+      let tools=p.locator('.app-quick-tools:popover-open');
       await tools.waitFor();
-      assert.ok(await tools.evaluate(el=>el.matches('dialog:modal')));
+      assert.ok(await tools.evaluate(el=>el.matches(':popover-open')));
       await tools.getByRole('button',{name:/Settings & Themes/}).tap();
       const settings=p.getByRole('dialog',{name:'Settings and accessibility',exact:true});
       await settings.waitFor();
@@ -217,7 +254,7 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
       await p.waitForFunction(()=>!document.querySelector('dialog:modal,.ui-popover:popover-open'));
       assert.equal(await sheet.getAttribute('aria-expanded'),'true');
       await more.tap();
-      await p.getByRole('dialog',{name:'Tools and settings',exact:true}).getByRole('button',{name:/Quick Search/}).tap();
+      await p.locator('.app-quick-tools:popover-open').getByRole('button',{name:/Quick Search/}).tap();
       const cmd=p.getByRole('dialog',{name:'Search and control centre',exact:true});
       await cmd.waitFor();assert.ok(await cmd.evaluate(el=>el.matches('dialog:modal')));
       const query=cmd.getByRole('combobox',{name:'Search, or type what you want to do',exact:true});
@@ -232,7 +269,7 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
     }
     await p.reload({waitUntil:'domcontentloaded'});
     await sheet.waitFor({timeout:25000});
-    await sheet.tap();await rest(p,compact);
+    await sheet.tap();await rest(p,stockCompact);
     await notebook.tap();await rest(p,expanded);
     assert.equal(await state(p,'stock'),'compact');
     assert.equal(await state(p,'notebook'),'expanded');
@@ -244,7 +281,7 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
 async function legacy(width,height,layout,desktop=false){
   const {p,errors}=await page(width,height,layout,{desktop,motion:'reduce'});
   try{
-    await p.goto(lab+'#explore',{waitUntil:'domcontentloaded'});
+    await p.goto(lab(layout)+'#explore',{waitUntil:'domcontentloaded'});
     const work=p.locator('main.layout:not([hidden])');
     await work.waitFor({timeout:25000});
     assert.equal(await work.getAttribute('data-app-workspace-manual'),null);

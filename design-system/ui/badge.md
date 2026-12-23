@@ -42,6 +42,8 @@ Anything else (`title`, `aria-*`, `data-*`, `style`) passes straight through.
 - A badge says what something is. If pressing it **does** something, it's a Button; if it switches something on or
   off, a Toggle. A link badge only goes to the thing it names.
 - Keep it short: a word, a code, a number. Its meaning in full goes in `title` (it shows as the site's tooltip).
+- A read-only scientific notebook label can opt in to the original filled mobile lab treatment with the
+  `lab-reading` class; this is a badge, not an Option Strip or Toggle. Its text and meaning stay unchanged.
 - Colour never carries meaning alone: `★ 7×`, `3/3` and `Beta` say it in words or symbols too.
 - Never write `class="chip"` by hand: the build fails on a new one. The labs still write it on their own buttons and
   keep their look until they move over.

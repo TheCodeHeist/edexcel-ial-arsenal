@@ -134,14 +134,25 @@
 
 /* The phone Beta bench owns its drawer; the stage stays a separate, stationary grid item. */
 .layout[data-app-workspace-manual]{
-  grid-template-columns:minmax(0,1fr);padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
+  grid-template-columns:minmax(0,1fr);
+}
+:root[data-surface="phone"][data-ui="flat"] body.sim[data-tool="d-block-colour-bench"]:has(.layout[data-app-workspace-manual]:not([hidden])){
+  padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
 }
 .dblock-bench-dock[hidden]{display:none}
 .dblock-bench-dock .panel{background:none;border:0;box-shadow:none}
 :root[data-surface="phone"] .dblock-bench-dock .shelf-list{
-  flex-direction:column;overflow:visible;scroll-snap-type:none;padding-bottom:12px;
+  flex-direction:column;overflow:visible;scroll-snap-type:none;padding-bottom:16px;
 }
-.dblock-bench-dock .nb .log{max-height:none;overflow:visible}
+:root[data-surface="phone"] .dblock-bench-dock .dblock-stock-choices .bottle{
+  min-height:44px;scroll-snap-align:none;
+}
+.dblock-bench-dock{--group-real-body-padding-bottom:28px}
+.dblock-bench-dock .dblock-notebook-reading .log{max-height:none;overflow:visible}
+@media(orientation:landscape) and (max-height:500px){
+  .dblock-bench-dock{--group-real-body-padding-bottom:max(4px,calc(20px - env(safe-area-inset-bottom,0px)))}
+  :root[data-surface="phone"] .dblock-bench-dock .shelf-list{padding-bottom:6px}
+}
 @media (prefers-reduced-motion:no-preference){
   :root:not([data-motion="reduced"]) .dblock-bench-dock:not([hidden]){
     animation:dblock-dock-return .26s var(--ease-out);

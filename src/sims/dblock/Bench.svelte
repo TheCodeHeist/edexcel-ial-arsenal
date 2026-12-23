@@ -24,6 +24,23 @@
   let drawer = $state<{ close: (restoreFocus?: boolean) => void }>();
   const readSnap = (value: Pane) => stops.readSnap(value) === 'expanded' ? 1 : 0;
   const onSnap = (value: Pane, index: number) => stops.saveSnap(value, index === 1 ? 'expanded' : 'compact');
+  // Keep the original phone browsing and reading stops separate.
+  function compactHeight(value: Pane, viewport: number): number {
+    const short = viewport < 480;
+    const wanted = value === 'stock'
+      ? Math.max(short ? 195 : 280, viewport * .54)
+      : Math.max(short ? 210 : 310, viewport * .60);
+    return Math.round(Math.min(wanted, viewport * .67, value === 'stock' ? 500 : 550));
+  }
+  type PaneSwitch = { card: string; lastEntry: Bench['entries'][number] | undefined };
+  let peerSwitch = $state.raw<PaneSwitch>();
+  const notebookCard = $derived(bench.cur + bench.hidden + bench.entries.length);
+  function setPane(next: Pane) {
+    if (next === pane) return;
+    peerSwitch = drawerOpen ? { card: notebookCard, lastEntry: bench.entries.at(-1) } : undefined;
+    pane = next;
+  }
+  $effect(() => { if (!drawerOpen) peerSwitch = undefined; });
 
   export function closeDrawer() { drawer?.close(false); }
   $effect(() => { if (!mobileDrawer) drawerOpen = false; });
@@ -61,9 +78,9 @@
   <Icon name="notebook" width="18" height="18" stroke-width="1.8" focusable="false" />
 {/snippet}
 
-{#snippet stockPanel()}
-  <section class="panel shelf" aria-label="Stock solutions">
-    <div class="ph"><h2>{bench.mode === 'unknown' ? 'Identify the unknown' : 'Stock solutions'}</h2></div>
+{#snippet stockPanel(inDrawer = false)}
+  <section class={inDrawer ? 'dblock-stock-choices' : 'panel shelf'} aria-label={bench.mode === 'unknown' ? 'Identify the unknown' : 'Stock solutions'}>
+    {#if !inDrawer}<div class="ph"><h2>{bench.mode === 'unknown' ? 'Identify the unknown' : 'Stock solutions'}</h2></div>{/if}
     {#if bench.mode !== 'unknown'}
       <div class="shelf-list">
         {#each SHELF as [id, ion, nm] (id)}
@@ -102,11 +119,11 @@
   </section>
 {/snippet}
 
-{#snippet notebookPanel()}
-  <section class="panel nb" aria-label="Lab notebook">
+{#snippet notebookPanel(inDrawer = false, switching?: PaneSwitch)}
+  <section class={inDrawer ? "dblock-notebook-reading" : "panel nb"} aria-label="Lab notebook">
     <div class="ph"><h2>In the tube</h2></div>
-    {#key bench.cur + H + bench.entries.length}
-      <div class="spcard swap">
+    {#key notebookCard}
+      <div class="spcard" class:swap={switching?.card !== notebookCard}>
         {#if H}
           <div class="sp-f">Unknown</div>
           <p class="sp-n">Formula, oxidation state and equations stay hidden until you identify the ion.</p>
@@ -115,10 +132,10 @@
           <div class="sp-f">{@html chem(S.f)}</div>
           <p class="sp-n">{S.n}</p>
           <p class="look"><Swatch {S} />{S.look}</p>
-          <div class="chips"><span class="chip">{METAL[S.m]} {ox(S.ox)}</span><span class="chip">[Ar]{d ? ' 3d' + supN(d) : ''}</span><span class="chip">{S.geo || 'octahedral · 6'}</span></div>
+          <div class="chips"><span class="chip" class:lab-reading={inDrawer}>{METAL[S.m]} {ox(S.ox)}</span><span class="chip" class:lab-reading={inDrawer}>[Ar]{d ? ' 3d' + supN(d) : ''}</span><span class="chip" class:lab-reading={inDrawer}>{S.geo || 'octahedral · 6'}</span></div>
           <div class="dline">
             <span class="orbs" aria-label="3d orbital diagram with {d} electrons">{#each [0, 1, 2, 3, 4] as i}<span class="orb">{d > i ? '↑' : ''}{d > i + 5 ? '↓' : ''}</span>{/each}</span>
-            <span class="chip">3d{supN(d)}</span>
+            <span class="chip" class:lab-reading={inDrawer}>3d{supN(d)}</span>
           </div>
           <p class="dnote">{dNote(S)}</p>
         {/if}
@@ -128,7 +145,7 @@
     <ol class="log" bind:this={log}>
       {#each newestFirst as { e, i } (i + ':' + e.kind + e.sp)}
         {@const ES = SP[e.sp]}
-        <li class="entry" class:fresh={i === bench.entries.length - 1}>
+        <li class="entry" class:fresh={i === bench.entries.length - 1 && e !== switching?.lastEntry}>
           <div class="e-head">
             <span class="e-n">{String(i + 1).padStart(2, '0')}</span>
             {#if e.kind === 'start'}
@@ -212,10 +229,10 @@
 
 {#if mobileDrawer}
   <div class="dblock-bench-dock" hidden={offscreen}>
-    <Drawer.PersistentGroup {panes} bind:this={drawer} bind:pane bind:open={drawerOpen}
+    <Drawer.PersistentGroup {panes} bind:this={drawer} bind:pane={() => pane, setPane} bind:open={drawerOpen} realMorph {compactHeight}
       label="Bench panels" {readSnap} {onSnap}>
       {#snippet content(key)}
-        {#if key === 'stock'}{@render stockPanel()}{:else}{@render notebookPanel()}{/if}
+        {#if key === 'stock'}{@render stockPanel(true)}{:else}{@render notebookPanel(true, peerSwitch)}{/if}
       {/snippet}
     </Drawer.PersistentGroup>
   </div>
