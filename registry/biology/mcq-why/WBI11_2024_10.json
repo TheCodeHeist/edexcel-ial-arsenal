@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2024_10",
+  "status": "checked",
+  "parts": {
+    "1(b)(i)": {
+      "key": "A",
+      "idea": "Surface area of a sphere is $4\\pi r^2$, where $r$ is the radius (half the diameter). Area uses square units (µm²).",
+      "right": "The diagram shows the diameter is 300 µm, so the radius is 300 ÷ 2 = 150 µm. Using $4\\pi r^2$ gives 4 × π × 150² = 90 000π µm², with square units for area.",
+      "wrong": {
+        "B": "The number 90 000π is correct, but µm³ is a unit of volume, not surface area. Area uses square units (µm²).",
+        "C": "This uses the diameter (300 µm) instead of the radius (150 µm) in $4\\pi r^2$, giving 4 × π × 300² = 360 000π.",
+        "D": "This uses the diameter (300 µm) instead of the radius (150 µm) to get 360 000π, and gives volume units (µm³) instead of area units (µm²)."
+      },
+      "checked": "machine"
+    },
+    "1(b)(ii)": {
+      "key": "C",
+      "idea": "A sphere has the smallest surface area for a given volume. Changing to an irregular shape increases surface area while keeping volume the same.",
+      "right": "The amoeba's mass stays the same, so its volume stays the same. A sphere has the smallest surface area for a given volume, so spreading out into irregular extensions in Shape 2 increases the surface area.",
+      "wrong": {
+        "A": "Neither column is right. Spreading out into Shape 2 increases the surface area rather than decreasing it, and the volume stays the same because the mass does not change.",
+        "B": "The surface area does increase, but the volume stays the same because the amoeba's mass does not change.",
+        "D": "The volume stays the same, but the surface area increases because Shape 2 has extensions instead of being a compact sphere."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "D",
+      "idea": "Haemoglobin is a soluble globular protein made of four polypeptide chains, each attached to a non-protein haem group.",
+      "right": "Statement 2 is correct because haemoglobin is made of four polypeptide chains, giving it a quaternary structure. Statement 3 is correct because each chain contains a non-protein haem group. Statement 1 is false because haemoglobin is globular, not fibrous, so 2 and 3 only are correct.",
+      "wrong": {
+        "A": "Statement 1 is false: haemoglobin is a globular protein, not a fibrous protein. This also misses statements 2 and 3, which are both true.",
+        "B": "Statement 3 is true, but statement 2 is also true because haemoglobin consists of four polypeptide chains arranged in a quaternary structure.",
+        "C": "Statement 2 is true, but statement 1 is false because haemoglobin is a globular protein rather than a fibrous one. It also misses statement 3, which is true."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "B",
+      "idea": "In recessive inheritance, an affected child (cc) must inherit one recessive allele (c) from each parent. An unaffected parent of an affected child must be heterozygous (Cc).",
+      "right": "Individual 4 has CMT, so his genotype is cc and he must have inherited a c allele from each parent. Individual 1 is unaffected, so he also has a dominant C allele. That makes his genotype Cc and his phenotype unaffected heterozygous.",
+      "wrong": {
+        "A": "If individual 1 were CC (unaffected homozygous), he could not pass on a c allele to his affected son (individual 4, who is cc).",
+        "C": "The genotype and phenotype columns are the wrong way round, and CC is wrong because individual 1 must carry a c allele to have an affected child.",
+        "D": "The genotype and phenotype columns are the wrong way round, and individual 1 is heterozygous rather than homozygous."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "D",
+      "idea": "Two heterozygous parents (Cc × Cc) can produce CC, Cc or cc offspring. An unaffected individual cannot have the homozygous recessive genotype (cc).",
+      "right": "Both parents (individuals 1 and 2) have the genotype Cc, so their children can inherit CC, Cc or cc. Individual 3 is unaffected, so he cannot be cc and must be either CC or Cc.",
+      "wrong": {
+        "A": "Individual 3 could be CC, but he could also be Cc because both parents carry a c allele and one dominant C allele is enough to be unaffected.",
+        "B": "A person with genotype cc would have CMT. Individual 3 is unaffected, so he cannot be cc.",
+        "C": "While CC is possible, cc is not because individual 3 is unaffected. The other unaffected genotype is Cc, not cc."
+      },
+      "checked": "machine"
+    },
+    "3(a)(iii)": {
+      "key": "C",
+      "idea": "Multiply the probabilities of two independent events: the chance of inheriting the condition and the chance of being female.",
+      "right": "From a Cc × Cc cross, the probability of a child inheriting cc (CMT) is 1 in 4. The probability of being female is 1 in 2. Multiplying these independent probabilities gives $\\frac{1}{4} \\times \\frac{1}{2} = \\frac{1}{8}$, or 1 in 8.",
+      "wrong": {
+        "A": "1 in 2 is only the probability that the child is female, not the probability that she also inherits CMT.",
+        "B": "1 in 4 is only the probability of a child having CMT (cc) from two Cc parents. It leaves out the 1 in 2 chance of being female.",
+        "D": "1 in 16 is too small because the chance of CMT is 1 in 4 and the chance of being female is 1 in 2, whose product is 1 in 8."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "D",
+      "idea": "Convert both diameters to the same unit first: 1 cm = 10 mm = 10 000 µm. Then divide the aorta diameter by the capillary diameter and round carefully.",
+      "right": "Convert 2.5 cm to µm: 2.5 × 10 × 1000 = 25 000 µm. Divide by the capillary lumen diameter: 25 000 ÷ 0.14 = 178 571. To three significant figures, this rounds up to 179 000.",
+      "wrong": {
+        "A": "This is ten times too small (using 1 cm = 1000 µm instead of 10 000 µm) and rounds 17 857 down instead of up.",
+        "B": "This is ten times too small. Since 2.5 cm equals 25 000 µm, not 2500 µm, dividing by 0.14 gives about 179 000, not 17 900.",
+        "C": "The unrounded answer is 178 571. Because the fourth digit is 5, it rounds up to 179 000, not down to 178 000."
+      },
+      "checked": "machine"
+    },
+    "8(b)(i)": {
+      "key": "A",
+      "idea": "To write a ratio of A to B in the form x : 1, divide the number for A by the number for B.",
+      "right": "The ratio of men to women is 41 701 : 68 786. Dividing both numbers by 68 786 gives 41 701 ÷ 68 786 = 0.606, which rounds to 0.6 : 1.",
+      "wrong": {
+        "B": "This puts the numbers the wrong way round, giving 1 man to 0.6 women. There are fewer men (41 701) than women (68 786), so the number for men must be less than 1.",
+        "C": "1 : 2 means there are twice as many women as men. In fact, 68 786 ÷ 41 701 is 1.65, and dividing by 68 786 gives 0.6 : 1.",
+        "D": "2 : 1 means twice as many men as women, which is both the wrong way round and inaccurate. There are fewer men than women, and 41 701 ÷ 68 786 gives 0.6 : 1."
+      },
+      "checked": "machine"
+    }
+  }
+}
