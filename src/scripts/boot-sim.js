@@ -4,6 +4,9 @@
   var m = g('mode', 'auto'); if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   var pal = g('palette', null); if (!pal) pal = matchMedia('(prefers-contrast: more)').matches ? 'hc' : 'catppuccin';
   r.setAttribute('data-palette', pal); r.setAttribute('data-mode', m);
+  // a lab that has moved into the redesign names its page there (Sim.astro, src/data/nextLabs.ts): go before the first paint
+  var nh = r.getAttribute('data-next-href');
+  if (nh && g('layout', null) === 'next') { try { r.style.visibility = 'hidden'; location.replace(nh + location.search + location.hash); return; } catch (e) { r.style.visibility = ''; } }
   if (g('layout', null) === 'next') r.setAttribute('data-lab-ui', 'flat');   // the redesign's look (src/styles/flat-lab.css)
   // the one surface rule (src/scripts/surface-rule.js), pasted in front of this script by src/lib/bootScript.ts
   var sr = arsenalSurface(g('surface', 'auto')), sf = sr.surface, dm = sr.desktopModeBypass;

@@ -1,0 +1,26 @@
+/* A lab on the redesign's shell (LabShell.astro): the labs' building blocks without the base global.css already
+   loaded, and the few rules that fit a lab into the canvas. Everything else is the shell's own look (flat.css). */
+@import "../components/blocks/practice-shell/practice-shell.css";
+@import "./sim-blocks.css";
+
+/* A lab wants the room: a wider column than a reading page, and no Classic page's full-height wrapper. */
+.flat.lab-page .sheet-in{max-width:1440px}
+.flat.lab-page .wrap{min-height:0;max-width:none;margin:0}
+body.flat.lab-page{padding-bottom:0}
+/* the page header, kept shorter than a hub page's: the lab is the point */
+.flat .lab-head{padding-top:clamp(16px,3vh,32px)}
+.flat .lab-head h1{font-size:calc(clamp(34px,4vw,52px)*var(--th))}
+.flat .lab-head .s-eyebrow{margin-top:18px}
+.flat .lab-head>.tabs{display:flex;width:max-content;max-width:100%;margin-top:22px}
+
+/* Phone: the lab's own app bar and bottom panels (SimHeader, SimWorkspace) fill the screen, as on Classic. The
+   shell's bar, ribbon, tab bar and footer step aside. The bar's search, booklet and settings stay mounted (the lab's
+   ⋯ menu opens them), so its box goes and its buttons hide rather than the whole bar. */
+:root[data-surface="phone"] .flat.lab-page :is(.bar,.bar-r,.perf-wrap){display:contents}
+:root[data-surface="phone"] .flat.lab-page :is(.bar-brand,.bar-nav,.bar-l,.bar-stats,.bar-kx,.cmd-trigger,.db-btn,.perf-wrap>button,.bloom){display:none}
+:root[data-surface="phone"] .flat.lab-page :is(.contrib-banner,.app-tabbar,.foot){display:none}
+:root[data-surface="phone"] .flat.lab-page{padding:0}
+:root[data-surface="phone"] .flat.lab-page .canvas{border:0;border-radius:0;min-height:100dvh}
+:root[data-surface="phone"] .flat.lab-page .sheet-in{padding-inline:0}
+/* the status line's counters at the size of the bar's own (--ctl is the bar's control height) */
+.flat.lab-page .statusbar{--ctl:30px}

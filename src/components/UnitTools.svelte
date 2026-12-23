@@ -72,7 +72,7 @@
 
 {#if shown.length}
   <div class="tools">
-    {#each shown as tool, i (tool.slug)}<ToolCard {tool} {i} />{/each}
+    {#each shown as tool, i (tool.slug)}<ToolCard {tool} {i} next />{/each}
   </div>
 {:else}
   <div class={emptyClass()}>

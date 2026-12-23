@@ -24,6 +24,7 @@ import ContributionDialog from '../components/contribute/ContributionDialog.astr
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
 import LayoutPrompt from '../components/ui/LayoutPrompt.svelte';
+import SimWorkspace from '../components/ui/SimWorkspace.svelte';
 import Logo from '../components/ui/Logo.astro';
 import { NEXT_SUBJECTS } from '../data/paperSubjects';
 import type { Subject as PaperSubjectId } from '../lib/papers/types';
@@ -44,8 +45,11 @@ interface Props {
   hardNav?: boolean;
   /** a page of plain reading (About and the like): its content keeps to a narrower column */
   prose?: boolean;
+  /** a lab (its slug in src/data/tools.ts): use LabShell.astro, which sets this. The page gets the labs' body class and
+      phone workspace, always loads normally, and the home page's Continue chip can show the lab's score. */
+  lab?: string;
 }
-const { title, description, tab, stats = [], masthead = false, hue, resume, hardNav = false, prose = false } = Astro.props;
+const { title, description, tab, stats = [], masthead = false, hue, resume, hardNav = false, prose = false, lab } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
@@ -93,7 +97,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
        appears half drawn. Chromium only; other browsers ignore it. #site-foot is the footer, right after <main>. -->
   <link rel="expect" href="#site-foot" blocking="render" />
 </head>
-<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue, 'no-ribbon': onContribute, 'prose-page': prose }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume} data-softnav={hardNav ? undefined : ''}>
+<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue, 'no-ribbon': onContribute, 'prose-page': prose, 'sim lab-page': lab }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume} data-tool={lab} data-softnav={hardNav || lab ? undefined : ''}>
   <a class="skip" href="#content">Skip to content</a>
   <div class="frame" aria-hidden="true"></div>
   <div class="nav-progress" aria-hidden="true"></div>
@@ -150,7 +154,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     )}
 
     <main id="content" class="sheet-in">
-      <slot />
+      {lab ? <div class="wrap"><slot /></div> : <slot />}
     </main>
 
     <footer class="foot sheet-in" id="site-foot">
@@ -175,6 +179,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
       </a>
     ))}
   </nav>
+  {lab && <SimWorkspace client:load />}
   <Kernel client:load />
   <ContributionDialog />
   <LayoutPrompt client:load />
@@ -217,8 +222,9 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     /* Every page, the first and each one swapped in after it. Listeners on window or document take the signal, so
        they go when the page does; listeners on the page's own elements go with the elements. */
     onPage(import.meta.url, (signal) => {
-      /* past papers: remember the exact question and scroll position (src/lib/resume.ts) */
-      if (document.body.dataset.resumeTitle) trackResume({ title: document.body.dataset.resumeTitle });
+      /* past papers and labs: remember the exact place (src/lib/resume.ts); a lab also names itself, for its score */
+      const { resumeTitle, tool } = document.body.dataset;
+      if (resumeTitle) trackResume({ title: resumeTitle, tool });
       /* the "help improve the site" ribbon: hidden for good on this device once closed */
       document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
         const el = document.querySelector<HTMLElement>('.contrib-banner')!;

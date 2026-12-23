@@ -1,0 +1,17 @@
+---
+/* A lab on the redesign: the same shell (frame, bar, Ask, footer) as every other redesigned page, with the labs'
+   building blocks and phone workspace. The lab's own header (SimHeader.svelte) sees the shell and draws the redesign's
+   page header instead of its Classic top bar; search, the booklet and settings are the bar's.
+   The labs move here one at a time; src/data/nextLabs.ts lists the ones that have. */
+import Shell from './Shell.astro';
+import { TOOLS } from '../data/tools';
+import '../styles/lab-next.css';
+
+interface Props { slug: string; description: string }
+const { slug, description } = Astro.props;
+const tool = TOOLS.find((t) => t.slug === slug);
+if (!tool) throw new Error(`LabShell: no tool "${slug}" in src/data/tools.ts`);
+---
+<Shell title={tool.title} {description} tab={tool.subject} resume={tool.title} lab={slug}>
+  <slot />
+</Shell>
