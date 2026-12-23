@@ -7,6 +7,7 @@
      (PerfPicker.svelte) lets them switch back and forth at any time. */
 
 import { store } from './util';
+import { nextLabPath } from '../data/nextLabs';
 
 export type LayoutChoice = 'classic' | 'next';
 
@@ -31,7 +32,7 @@ export function getLayout(): LayoutChoice {
   return 'classic';
 }
 
-/** Maps a pathname to its equivalent in the target layout, or returns null when already there or shared (simulations, JSON, 404). */
+/** Maps a pathname to its equivalent in the target layout, or returns null when already there or shared (labs not yet moved, JSON, 404). */
 export function mapPathToLayout(
   rawPathname: string,
   target: LayoutChoice,
@@ -53,6 +54,8 @@ export function mapPathToLayout(
     if (m) return { pathname: withSlash(`/next/${m[1]}/${m[2]}${m[3] || '/'}`) };
     m = /^\/papers\/(chemistry|physics|biology|maths)\/([^/]+)\/?$/.exec(p);
     if (m) return { pathname: `/next/${m[1]}/papers/${m[2]}/` };
+    const lab = nextLabPath(p);
+    if (lab) return { pathname: lab };
     return null;
   }
 
@@ -70,6 +73,9 @@ export function mapPathToLayout(
   if (m) return { pathname: `/papers/${m[1]}/${m[2]}/` };
   m = /^\/next\/(chemistry|physics|biology|maths)\/(topics|mock|bank|insights|resources)(\/.*)?$/.exec(p);
   if (m) return { pathname: withSlash(`/papers/${m[1]}/${m[2]}${m[3] || '/'}`) };
+  // a lab moved into the redesign (src/data/nextLabs.ts)
+  m = /^\/next\/(chemistry|physics|maths)\/([a-z0-9-]+)\/?$/.exec(p);
+  if (m) return { pathname: `/${m[1]}/${m[2]}/` };
   return null;
 }
 

@@ -17,5 +17,8 @@ title, one line saying what the page is for, and sometimes buttons.
 - The slot is the lede: one plain sentence, not a slogan.
 - `actions` holds buttons under the lede. `after` holds anything else that belongs to the header (a status line).
 
+`PageHeader.svelte` is the same block for pages a Svelte app draws: a lab on the redesign's shell uses it, with the
+mode tabs in its `after` snippet (`SimHeader.svelte`).
+
 Only the redesign has it; its CSS is loaded from `flat.css`. Paper and topic pages have their own head
 (`pq-head`), with facts and actions. `class="pp-head"` written by hand fails the build.

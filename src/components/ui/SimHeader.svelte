@@ -2,7 +2,10 @@
   /* The simulation top bar: title | tools | mode tabs (design book §2).
      On phone (data-surface="phone"), collapses into a native 48px app bar:
      [←] Title | [Mode ▾] (for 5+ mode labs, opens a 2-column native Mode Sheet) | [⋯] (opens native Tools Action Sheet).
-     On desktop & tablet, renders the standard header & mode strip untouched. */
+     On desktop & tablet, renders the standard header & mode strip untouched.
+     Inside the redesign's shell (a lab moved to /next/, LabShell.astro) the page already has the bar with search, the
+     booklet, settings and Ask, so on desktop and tablet this draws the redesign's page header (back pill to the
+     subject, eyebrow, title) with the mode tabs under it, and none of its own tools. A phone keeps the app bar. */
   import { tick, onMount } from 'svelte';
   import ThemePicker from './ThemePicker.svelte';
   import PerfPicker from './PerfPicker.svelte';
@@ -15,6 +18,8 @@
   import { kernel } from '../../lib/kernel/store.svelte';
   import AskElsewhere from '../kernel/AskElsewhere.svelte';
   import { askPrompt } from '../../lib/kernel/handoff';
+  import PageHeader from '../blocks/page-header/PageHeader.svelte';
+  import { SUBJECTS } from '../../data/subjects';
 
   type Overlay = 'modes' | 'tools';
   type Tool = 'cmd' | 'booklet' | 'ai' | 'settings';
@@ -28,12 +33,17 @@
   let tabEl = $state<HTMLElement>();
   let modeSheet = $state(false);
   let toolsSheet = $state(false);
-  let phone = $state(false);
+  let phone = $state(typeof window !== 'undefined' && getSurface().surface === 'phone');
   let activeOverlay: Overlay | null = null;
   let queuedTool: Tool | null = null;
   let ly = $state<LayoutChoice>('classic');
   const betaPhone = $derived(ly === 'next' && phone);
   const backHref = $derived(mapHrefToLayout(back.href, ly));
+  // The labs are client-only apps, so the shell is already in the document when this runs: no flash of the other header.
+  const inShell = typeof document !== 'undefined' && document.documentElement.dataset.ui === 'flat';
+  // In the shell the back pill names the subject page it goes to, as on every redesign page.
+  const backLabel = inShell ? (SUBJECTS.find((s) => back.href.replace(/\//g, '') === s.id)?.name ?? back.label) : back.label;
+  const shellHead = $derived(inShell && !phone);
 
   onMount(() => {
     initLayout();
@@ -112,14 +122,27 @@
   });
 </script>
 
+{#snippet modeTabs()}
+  <div class="tabs" bind:this={tabEl} data-count={tabs.length} role="tablist" aria-label="Mode" use:indicator>
+    {#each tabs as [v, long, short] (v)}
+      <button role="tab" type="button" aria-selected={value === v} aria-label={long} onclick={() => onselect(v)}>
+        {#if short}<span class="lg">{long}</span><span class="sm">{short}</span>{:else}{long}{/if}
+      </button>
+    {/each}
+  </div>
+{/snippet}
+
+{#if shellHead}
+  <PageHeader id="lab-h" class="lab-head" {title} {eyebrow} back={{ href: backHref, label: backLabel }} after={modeTabs} />
+{:else}
 <header class="top" class:many-tabs={manyTabs}>
   <div class="brand">
     <div class="sim-back-row">
-      <a class="home-link" href={backHref} aria-label={`Back to ${back.label}`}>
+      <a class="home-link" href={backHref} aria-label={`Back to ${backLabel}`}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
-        <span>{back.label}</span>
+        <span>{backLabel}</span>
       </a>
       <p class="eyebrow">{eyebrow}</p>
     </div>
@@ -153,21 +176,18 @@
         <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
       </svg>
     </button>
-    <div class="desktop-tools">
-      <CommandPalette />
-      <DataBooklet />
-      <ThemePicker />
-      <PerfPicker />
-    </div>
+    <!-- in the shell these are the bar's; a second copy would answer Ctrl+K twice -->
+    {#if !inShell}
+      <div class="desktop-tools">
+        <CommandPalette />
+        <DataBooklet />
+        <ThemePicker />
+        <PerfPicker />
+      </div>
+    {/if}
   </div>
 
-  <div class="tabs" bind:this={tabEl} data-count={tabs.length} role="tablist" aria-label="Mode" use:indicator>
-    {#each tabs as [v, long, short] (v)}
-      <button role="tab" type="button" aria-selected={value === v} aria-label={long} onclick={() => onselect(v)}>
-        {#if short}<span class="lg">{long}</span><span class="sm">{short}</span>{:else}{long}{/if}
-      </button>
-    {/each}
-  </div>
+  {@render modeTabs()}
 
   <Drawer.Root bind:open={modeSheet}>
     <Drawer.Content label={`Switch ${title} mode`}
@@ -215,3 +235,4 @@
     </Drawer.Content>
   </Drawer.Root>
 </header>
+{/if}
