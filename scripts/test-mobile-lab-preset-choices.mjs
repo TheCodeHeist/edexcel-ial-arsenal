@@ -29,9 +29,11 @@ async function openControls(p){
  });
 }
 async function testChoice(p,group,label,styled=true){
- const items=group.locator(':scope > button.chip[aria-pressed]:not([data-sim-toggle]):not(:disabled)');
- const old=await items.locator('xpath=self::*[@aria-pressed="true"]').first().elementHandle();
- const target=await items.locator('xpath=self::*[@aria-pressed="false"]').first().elementHandle();
+ const selected=group.locator(':scope > button.chip[aria-pressed="true"]:not([data-sim-toggle]):not(:disabled)').first();
+ const alternative=group.locator(':scope > button.chip[aria-pressed="false"]:not([data-sim-toggle]):not(:disabled)').first();
+ await alternative.waitFor();
+ const old=await selected.count()?await selected.elementHandle():null;
+ const target=await alternative.elementHandle();
  assert.ok(target,label+' has an available alternative');
  const audit=(e)=>e.evaluate(n=>{
    const swatch=document.createElement('span');
