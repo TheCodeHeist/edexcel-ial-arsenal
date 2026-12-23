@@ -26,6 +26,16 @@ body.flat.lab-page{padding-bottom:0}
 :root[data-surface="phone"] .flat.lab-page{padding:0}
 :root[data-surface="phone"] .flat.lab-page .canvas{border:0;border-radius:0;min-height:100dvh}
 :root[data-surface="phone"] .flat.lab-page .sheet-in{padding-inline:0}
+/* The legacy picker modifier is not the page shell. Keep its own layout, but
+   let the real stage or drawer show through instead of painting the shell frame. */
+:root[data-surface="phone"][data-ui="flat"] body.sim .picker.flat{background-color:transparent}
+/* Compact steps, values and graded units should remain one tap, not a swipe. */
+:root[data-surface="phone"][data-ui="flat"] body.sim .picker[data-lab-option-wrap]{
+  flex-wrap:wrap;overflow:visible;scroll-snap-type:none
+}
+:root[data-surface="phone"][data-ui="flat"] body.sim .picker[data-lab-option-wrap]>button{
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;scroll-snap-align:none
+}
 /* The shell already spans the viewport; only the padded Classic layout needs a negative header margin. */
 :root[data-surface="phone"] body.flat.lab-page .top{margin-inline:0}
 /* the status line's counters at the size of the bar's own (--ctl is the bar's control height) */

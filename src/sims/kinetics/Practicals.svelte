@@ -11,6 +11,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   import KineticsPanels from './KineticsPanels.svelte';
   /* Core practicals for Unit 4 kinetics: CP9a (the iodine–propanone reaction followed by titration, or by colorimetry),
      CP9b (an iodine clock, initial-rate method) and CP10 (the activation energy from the clock at several
@@ -276,14 +277,14 @@
               {#each VARY as v (v)}<button type="button" class="fchip" aria-pressed={prefs.vary === v} onclick={() => (prefs.vary = v)}>{name(v)}</button>{/each}
             </div></div>
           <div class="ctl"><span class="ctl-l">Volume of {name(prefs.vary)} (+ water to 10 cm³)</span>
-            <div class="picker flat" role="group" aria-label="Volume">
+            <div class="picker flat" role="group" aria-label="Volume" data-lab-option-wrap>
               {#each VOLS as v (v)}<button type="button" class="fchip" aria-pressed={prefs.vol === v} onclick={() => (prefs.vol = v)}>{v} cm³</button>{/each}
             </div></div>
         {:else}
           <div class="ctl"><span class="ctl-l">Water bath</span>
-            <div class="picker flat" role="group" aria-label="Bath temperature">
+            <Carousel newDesignPhoneLab noun="bath temperatures" listClass="picker flat" role="group" aria-label="Bath temperature">
               {#each TEMPS as T (T)}<button type="button" class="fchip" aria-pressed={prefs.T === T} onclick={() => (prefs.T = T)}>{T} °C</button>{/each}
-            </div></div>
+            </Carousel></div>
         {/if}
       {/if}
     </div>

@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import { Carousel } from '../../components/ui/carousel';
   import KineticsPanels from './KineticsPanels.svelte';
   /* Mechanisms: how a rate equation is evidence for a mechanism (spec 11.6–11.9). SN2 and SN1 in 3D with curly
      arrows, an energy profile and the rate equations; the acid-catalysed iodination of propanone from its
@@ -217,7 +218,7 @@
       </div>
     </div>
     <div class="steps">
-      <div class="picker flat" role="group" aria-label="Mechanism step">
+      <div class="picker flat" role="group" aria-label="Mechanism step" data-lab-option-wrap>
         {#each IOD_STEPS as s, i (i)}<button type="button" class="fchip" aria-pressed={prefs.step === i} onclick={() => (prefs.step = i)}>{i + 1}. {s.speed === 'slow' ? 'slow' : s.speed === 'fast ⇌' ? 'fast ⇌' : 'fast'}</button>{/each}
       </div>
       <div class="mechfig">
@@ -252,9 +253,9 @@
   <section class="panel full" aria-label="Rate equations and slow steps">
     <div class="ph"><h2>Rate equation ⇄ slow step</h2></div>
     <div class="exhead">
-      <div class="picker flat" role="group" aria-label="Reaction">
+      <Carousel newDesignPhoneLab noun="reactions" listClass="picker flat" role="group" aria-label="Reaction">
         {#each EXAMPLES as e (e.id)}<button type="button" class="fchip" aria-pressed={prefs.ex === e.id} onclick={() => (prefs.ex = e.id)}>{e.name}</button>{/each}
-      </div>
+      </Carousel>
       <Seg label="Direction" options={[['pick', 'Rate equation → mechanism', 'Pick'], ['write', 'Mechanism → rate equation', 'Write']]} bind:value={prefs.exMode} />
     </div>
     <div class="cols2">

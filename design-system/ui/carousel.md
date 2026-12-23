@@ -43,6 +43,9 @@ own scroll edge, centered vertically on the actual list rather than the wrapper 
 theme fill and there is no background fade on these strips. It never reserves a gutter. Show only Later at the start, only Earlier at the end, both when both directions overflow, and
 neither when the choices fit. Earlier/later follow the reading direction in LTR and RTL. Preserve rows that
 deliberately wrap, and do not convert compact control groups into carousels just to give them arrows.
+Actual text choices use compact monospace labels, a 38px minimum height and small rounded corners. The
+selected option uses the active palette's accent and contrasting text, while Seg remains neutral. Canvas
+and calculator actions, feedback, and themed-family controls retain their own styling.
 
 For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in a phone
 viewport with the new design, then switch to Classic and desktop. Verify the inactive arrow never blocks the
