@@ -56,11 +56,11 @@
 .en-cal .en-cal-actions button{min-height:44px;min-width:44px}
 .en-ent .en-phase-row,.en-hess .en-hess-route-row{display:flex;justify-content:center;margin:10px 8px 0}
 .en-bonds .en-bonds-stops{display:contents}
-:root[data-surface="phone"][data-lab-ui="flat"] .en-hess .en-hess-custom-row{justify-content:center}
-:root[data-surface="phone"][data-lab-ui="flat"] .en-bonds .en-bonds-progress{display:grid;grid-template-columns:minmax(0,1fr)}
-:root[data-surface="phone"][data-lab-ui="flat"] .en-bonds .en-bonds-progress .scrub{width:100%;min-width:0}
-:root[data-surface="phone"][data-lab-ui="flat"] .en-bonds .en-bonds-stops{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-:root[data-surface="phone"][data-lab-ui="flat"] .en-bh .en-steps{justify-content:center}
+:root[data-surface="phone"][data-ui="flat"] .en-hess .en-hess-custom-row{justify-content:center}
+:root[data-surface="phone"][data-ui="flat"] .en-bonds .en-bonds-progress{display:grid;grid-template-columns:minmax(0,1fr)}
+:root[data-surface="phone"][data-ui="flat"] .en-bonds .en-bonds-progress .scrub{width:100%;min-width:0}
+:root[data-surface="phone"][data-ui="flat"] .en-bonds .en-bonds-stops{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+:root[data-surface="phone"][data-ui="flat"] .en-bh .en-steps{justify-content:center}
 
 /* Keep the stage independently scrollable behind the mobile Controls launcher. */
 .en-hess[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}

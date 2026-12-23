@@ -10,7 +10,6 @@
     var lp = location.pathname.replace(/\/{2,}/g, '/'); if (lp.slice(-1) !== '/') lp += '/';
     try { r.style.visibility = 'hidden'; location.replace('/next' + lp + location.search + location.hash); return; } catch (e) { r.style.visibility = ''; }
   }
-  if (g('layout', null) === 'next') r.setAttribute('data-lab-ui', 'flat');   // the redesign's look (src/styles/flat-lab.css)
   // the one surface rule (src/scripts/surface-rule.js), pasted in front of this script by src/lib/bootScript.ts
   var sr = arsenalSurface(g('surface', 'auto')), sf = sr.surface, dm = sr.desktopModeBypass;
   r.setAttribute('data-surface', sf); if (dm) r.setAttribute('data-desktop-mode', '1');

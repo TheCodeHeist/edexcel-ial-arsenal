@@ -82,7 +82,7 @@ async function testRotation(browser, layout) {
       assert.equal(await drawer.getAttribute('aria-expanded'), 'false');
       assert.equal(await page.locator(stageTab).count(), 0, 'only the native drawer launch should be present');
     } else assert.equal(await page.locator(stageTab).first().getAttribute('aria-selected'), 'true');
-    assert.equal(await page.locator('html').getAttribute('data-lab-ui') === 'flat', layout === 'next');
+    assert.equal(await page.locator('html').getAttribute('data-ui') === 'flat', layout === 'next');
     assert(cold.stageScrollHeight > cold.stageHeight, 'short landscape stage needs vertical scroll');
     await enterExpression(page, 'A=(1,2,3)', '(1, 2, 3)', 'A');
     await page.waitForFunction(() =>

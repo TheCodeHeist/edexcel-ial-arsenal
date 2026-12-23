@@ -41,9 +41,9 @@
 .ac-str .acid-temperature-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ac-str .acid-temperature-head .btn{min-height:44px;min-width:54px;flex:none}
 .ac-str .acid-temperature-control>.slider{display:block;width:100%}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.ac-bur>.stage .seg[aria-label="Indicator"]{margin-inline:auto}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.ac-bur,.ac-buf)>.stage>.playbar{justify-content:center}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.ac-buf>.stage>.playbar>.scrub{flex:1 0 100%;min-width:0}
+:root[data-surface="phone"][data-ui="flat"] .layout.ac-bur>.stage .seg[aria-label="Indicator"]{margin-inline:auto}
+:root[data-surface="phone"][data-ui="flat"] .layout:is(.ac-bur,.ac-buf)>.stage>.playbar{justify-content:center}
+:root[data-surface="phone"][data-ui="flat"] .layout.ac-buf>.stage>.playbar>.scrub{flex:1 0 100%;min-width:0}
 
 /* Keep the stage independently scrollable behind the mobile Controls launcher. */
 .ac-tit[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}

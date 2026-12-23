@@ -115,6 +115,6 @@
 :root[data-surface="phone"] .nudge .btn{min-width:40px;min-height:40px;justify-content:center}
 
 /* Keep short playback and overlay controls centered without changing the plot. */
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.launch > .stage :is(.stage-tools,.playbar,.shows),
-:root[data-surface="phone"][data-lab-ui="flat"] body[data-tool="projectile-lab"] .scope{justify-content:center;flex-wrap:wrap}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.launch > .stage .stage-tools{flex:1 0 100%}
+:root[data-surface="phone"][data-ui="flat"] .layout.launch > .stage :is(.stage-tools,.playbar,.shows),
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="projectile-lab"] .scope{justify-content:center;flex-wrap:wrap}
+:root[data-surface="phone"][data-ui="flat"] .layout.launch > .stage .stage-tools{flex:1 0 100%}

@@ -174,18 +174,18 @@
 
 /* Compact history icons and centered actions are limited to the New Beta phone stage. */
 .circuit-history svg{display:none}
-:root[data-surface="phone"][data-lab-ui="flat"] body[data-tool="circuit-builder"] .scope,
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.build > .stage .stage-tools,
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.lab :is(.stage-tools,.graph-acts){justify-content:center}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.lab .stage-head{justify-content:center;text-align:center}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.build > .stage .stage-tools{flex:1 0 100%}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.build .circuit-history{display:grid;place-items:center;min-width:44px;width:44px;height:44px;padding:0}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.build .circuit-history span{display:none}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.build .circuit-history svg{display:block}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.build .board-foot .seg{
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="circuit-builder"] .scope,
+:root[data-surface="phone"][data-ui="flat"] .layout.build > .stage .stage-tools,
+:root[data-surface="phone"][data-ui="flat"] .layout.lab :is(.stage-tools,.graph-acts){justify-content:center}
+:root[data-surface="phone"][data-ui="flat"] .layout.lab .stage-head{justify-content:center;text-align:center}
+:root[data-surface="phone"][data-ui="flat"] .layout.build > .stage .stage-tools{flex:1 0 100%}
+:root[data-surface="phone"][data-ui="flat"] .layout.build .circuit-history{display:grid;place-items:center;min-width:44px;width:44px;height:44px;padding:0}
+:root[data-surface="phone"][data-ui="flat"] .layout.build .circuit-history span{display:none}
+:root[data-surface="phone"][data-ui="flat"] .layout.build .circuit-history svg{display:block}
+:root[data-surface="phone"][data-ui="flat"] .layout.build .board-foot .seg{
   width:fit-content;max-width:100%;margin-inline:auto;flex-wrap:wrap;justify-content:center
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.build .board-foot .seg button{flex:0 1 auto}
+:root[data-surface="phone"][data-ui="flat"] .layout.build .board-foot .seg button{flex:0 1 auto}
 
 /* The fixed New Beta rail overlays a live, unchanged Board viewport. The ordinary
    Classic tray/inspector and the other two modes retain their existing layout. */

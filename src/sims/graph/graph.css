@@ -189,7 +189,7 @@
 :root[data-surface="phone"] .gl-preset{padding:11px 12px}
 
 /* Match the existing full-width phone toolbar after adding the Carousel track. */
-:root[data-surface="phone"][data-lab-ui="flat"] .gl-two .stage-head>.car-track[data-carousel-lab]{width:100%}
+:root[data-surface="phone"][data-ui="flat"] .gl-two .stage-head>.car-track[data-carousel-lab]{width:100%}
 
 /* New Beta phones: the fixed launcher overlays a scrollable stage without
    changing the chart's dimensions as the equations panel opens or snaps. */

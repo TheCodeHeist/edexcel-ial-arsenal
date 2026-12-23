@@ -121,19 +121,19 @@
 :root[data-surface="phone"] body.sim .app-mode-pill svg{width:14px;height:14px;flex:none}
 /* Keep the phone bar and its tools in place. In the new design the badge ink
    is slimmer than the 44px hit area (which stays inside the app bar). */
-:root[data-surface="phone"]:is([data-ui="flat"],[data-lab-ui="flat"]) body.sim .app-mode-pill{
+:root[data-surface="phone"][data-ui="flat"] body.sim .app-mode-pill{
   position:relative;min-width:44px;padding-inline:8px;
   border-color:transparent;background:none;
 }
-:root[data-surface="phone"]:is([data-ui="flat"],[data-lab-ui="flat"]) body.sim .app-mode-pill::before{
+:root[data-surface="phone"][data-ui="flat"] body.sim .app-mode-pill::before{
   content:"";position:absolute;inset:1px -1px;pointer-events:none;
   border-radius:inherit;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
   background:var(--accent-soft);
 }
-:root[data-surface="phone"]:is([data-ui="flat"],[data-lab-ui="flat"]) body.sim .app-mode-pill::after{
+:root[data-surface="phone"][data-ui="flat"] body.sim .app-mode-pill::after{
   content:"";position:absolute;inset:-6px -1px;
 }
-:root[data-surface="phone"]:is([data-ui="flat"],[data-lab-ui="flat"]) body.sim .app-mode-pill :is(span,svg){position:relative}
+:root[data-surface="phone"][data-ui="flat"] body.sim .app-mode-pill :is(span,svg){position:relative}
 :root[data-surface="phone"] body.sim .app-more-btn{display:inline-flex}
 :root[data-surface="phone"] body.sim .top .tabs{
   height:34px;

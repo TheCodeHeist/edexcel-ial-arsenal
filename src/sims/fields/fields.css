@@ -33,7 +33,7 @@
 .flfig .ft.mid{text-anchor:middle}
 
 /* Keep wrapped stage actions centered on New Beta phones. */
-:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.fl-elec,.fl-grav,.fl-ind,.fl-lor,.fl-mag) > .stage :is(.playbar,.stage-tools){
+:root[data-surface="phone"][data-ui="flat"] .layout:is(.fl-elec,.fl-grav,.fl-ind,.fl-lor,.fl-mag) > .stage :is(.playbar,.stage-tools){
   justify-content:center;flex-wrap:wrap
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.fl-elec,.fl-grav,.fl-ind,.fl-lor,.fl-mag) > .stage .stage-tools{flex:1 0 100%;margin-inline:0}
+:root[data-surface="phone"][data-ui="flat"] .layout:is(.fl-elec,.fl-grav,.fl-ind,.fl-lor,.fl-mag) > .stage .stage-tools{flex:1 0 100%;margin-inline:0}
