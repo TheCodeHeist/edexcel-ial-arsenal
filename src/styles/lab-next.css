@@ -24,3 +24,7 @@ body.flat.lab-page{padding-bottom:0}
 :root[data-surface="phone"] .flat.lab-page .sheet-in{padding-inline:0}
 /* the status line's counters at the size of the bar's own (--ctl is the bar's control height) */
 .flat.lab-page .statusbar{--ctl:30px}
+/* With the booklet or Kernel docked beside the canvas the page is narrower than the window, so the window-width rule
+   in controls.css (short tab names under 1240px) doesn't catch it: a lab with 6 or more modes takes its short names. */
+:root[data-booklet-docked] .flat .lab-head .tabs:not([data-count="1"],[data-count="2"],[data-count="3"],[data-count="4"],[data-count="5"]) .lg{display:none}
+:root[data-booklet-docked] .flat .lab-head .tabs:not([data-count="1"],[data-count="2"],[data-count="3"],[data-count="4"],[data-count="5"]) .sm{display:inline}
