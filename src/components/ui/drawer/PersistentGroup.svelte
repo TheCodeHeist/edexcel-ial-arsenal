@@ -5,6 +5,7 @@
   import Notch from '../dialog/Notch.svelte';
   import { SHEET_SNAPS, SheetMotion, type SheetSurface } from '../dialog/sheet';
   import '../dialog/dialog.css';
+  import { modesDock } from './modesDock';
 
   type Pane = { id: P; label: string; icon?: Snippet };
 
@@ -174,6 +175,10 @@
   }
 
   $effect(() => {
+    if ($modesDock === 'hidden') untrack(() => close(false));
+  });
+
+  $effect(() => {
     if (!area || !shell || !rail || !panel) return;
     const box = shell;
     const instance = new SheetMotion(surface(box, panel, area, rail), () => ({
@@ -288,6 +293,7 @@
 <svelte:window onkeydown={escape} />
 
 <div class="ui-persistent-group" class:holding={!!holding} bind:this={area}
+  data-modes-dock={$modesDock} inert={$modesDock === 'hidden'}
   style:--group-keyboard="{keyboardInset}px" style:--group-rail-height="{railHeight}px">
   <div class="group-shell" class:rim aria-label={panes.find(item => item.id === pane)?.label ?? label}
     role="region" tabindex="-1" inert={!open} aria-hidden={!open} bind:this={shell}>
