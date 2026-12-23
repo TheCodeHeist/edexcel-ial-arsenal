@@ -109,3 +109,8 @@
 :where(.ab-shapes,.ab-orbitals,.ab-ie,.ab-lattices,.ab-imf,.ab-mass).layout[data-app-workspace-manual]{
   grid-template-columns:minmax(0,1fr);
 }
+
+/* Reserve enough scroll room for the last stage control to clear the fixed pill. */
+.ab-shapes[data-app-workspace-manual] .atoms-shapes-model-row{
+  padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px));
+}
