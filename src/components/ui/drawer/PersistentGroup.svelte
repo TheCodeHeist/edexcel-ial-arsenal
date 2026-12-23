@@ -18,6 +18,7 @@
     panes: readonly Pane[]; pane: P; open?: boolean; snap?: number; content: Snippet<[P]>;
     label?: string; readSnap?: (pane: P) => number;
     onSnap?: (pane: P, index: number) => void; dismissible?: boolean;
+    realMorph?: boolean; compactHeight?: (pane: P, viewport: number) => number;
   } = $props();
 
   const id = $props.id();
