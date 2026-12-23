@@ -91,6 +91,22 @@ export function snapPixels(points: readonly SnapPoint[] | undefined): number[] |
   return points.map((p) => (typeof p === 'number' ? p * vh : parseFloat(p)));
 }
 
+/**
+ * Measure a bounded sheet once before opening. Its box still sits below the screen here.
+ * Temporarily remove its fixed snap height to read the actual wrapped children, headers,
+ * and safe padding. The engine's off-screen lip does not count toward the visible height.
+ */
+export function fittingOpeningSnap(points: readonly SnapPoint[], box: HTMLElement): number {
+  const height = box.style.height;
+  box.style.height = 'auto';
+  const under = parseFloat(getComputedStyle(box).getPropertyValue('--ui-sheet-under')) || 0;
+  const content = Math.ceil(box.getBoundingClientRect().height - under);
+  box.style.height = height;
+  const heights = snapPixels(points) ?? [];
+  const index = heights.findIndex((h) => Math.round(h) >= content);
+  return index < 0 ? Math.max(0, heights.length - 1) : index;
+}
+
 /** The surface of a Dialog's or Drawer's sheet: it slides, and the backdrop fades out below the lowest snap point. */
 export function dialogSurface(dlg: HTMLElement, box: HTMLElement, syncScrim = false): SheetSurface {
   let low = 0, closed = 0;

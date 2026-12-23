@@ -11,12 +11,12 @@
   import { tick, untrack, type Snippet } from 'svelte';
   import { useDialog, lockScroll, sheetForm } from './context.svelte';
   import Notch from './Notch.svelte';
-  import { SheetMotion, dialogSurface, openingSnap, SHEET_SNAPS, type SnapPoint } from './sheet';
+  import { SheetMotion, dialogSurface, fittingOpeningSnap, openingSnap, SHEET_SNAPS, type SnapPoint } from './sheet';
   import type { HTMLDialogAttributes } from 'svelte/elements';
 
   let {
     label, size = 'md', align = 'top', kind = 'dialog', snapPoints, snap = $bindable(0), dismissible = true,
-    closeThreshold = 0.3, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
+    closeThreshold = 0.3, fitInitialSnap = false, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
   }: Omit<HTMLDialogAttributes, 'class' | 'children' | 'open'> & {
     /** what a screen reader announces, when the dialog has no <Dialog.Title> */
     label?: string;
@@ -31,6 +31,8 @@
     snapPoints?: readonly SnapPoint[];
     /** sheet form only: which snap point it opens at and is at (an index into snapPoints); bind it to follow it */
     snap?: number;
+    /** Opt-in for a short, bounded sheet: choose the lowest existing stop that shows its whole content. */
+    fitInitialSnap?: boolean;
     /** false: no closing by backdrop, Escape or swipe; only its own buttons close it */
     dismissible?: boolean;
     /** sheet form only: how far below the lowest snap point (0 to 1) a drag must go to close it */
@@ -99,12 +101,19 @@
       else dlg.style.removeProperty('--ui-scrim-o');
       dlg.showModal();
       unlock = lockScroll();
-      if (sheet) {
-        untrack(() => { snap = openingSnap(points, snap); });
-        engine = new SheetMotion(dialogSurface(dlg, b, syncSheetScrim), config);
-        engine.expandWhileTyping((n) => b.contains(n));
+      function prepareSheet(fit: boolean) {
+        untrack(() => { snap = fit ? fittingOpeningSnap(points, b!) : openingSnap(points, snap); });
+        engine = new SheetMotion(dialogSurface(dlg!, b!, syncSheetScrim), config);
+        engine.expandWhileTyping((n) => b!.contains(n));
       }
-      void tick().then(() => { focusFirst(b, sheet); engine?.enter(); });
+      if (sheet && !fitInitialSnap) prepareSheet(false);
+      void tick().then(() => {
+        if (!ctx.open || !dlg.open || closing) return;
+        // Opt-in measurements need the rendered content, before the first frame at a snap.
+        if (sheet && !engine && fitInitialSnap) prepareSheet(true);
+        focusFirst(b, sheet);
+        engine?.enter();
+      });
     } else if (dlg.open && !closing) {
       closing = true;
       void (engine ? engine.exit() : fadeOut(b)).then(finish);

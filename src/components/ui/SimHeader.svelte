@@ -190,7 +190,7 @@
   {@render modeTabs()}
 
   <Drawer.Root bind:open={modeSheet}>
-    <Drawer.Content label={`Switch ${title} mode`}
+    <Drawer.Content label={`Switch ${title} mode`} fitInitialSnap={betaPhone}
       syncSheetScrim={betaPhone} onClosed={() => overlayClosed('modes')}>
       <Drawer.Header title={`${title} · Modes`} />
       <Drawer.Body class="app-mode-grid">
