@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  import { Toggle } from '../../components/ui/toggle';
   import type { RMode } from './ripple';
   export interface RipplePrefs {
     mode: RMode;
@@ -201,11 +202,11 @@
     <div class="playbar">
       <button class="btn primary big playbtn" type="button" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
       <Seg label="Show" options={[['wave', 'Waves', 'Waves'], ['amp', 'Time-averaged', 'Average']]} bind:value={prefs.shade} />
-      <button type="button" class="fchip" aria-pressed={prefs.strobe} onclick={() => (prefs.strobe = !prefs.strobe)}>Stroboscope</button>
+      <Toggle pressed={prefs.strobe} onPressedChange={(value) => (prefs.strobe = value)}>Stroboscope</Toggle>
       {#if prefs.mode === 'two'}
-        <button type="button" class="fchip" aria-pressed={prefs.lines} onclick={() => (prefs.lines = !prefs.lines)}>Lines</button>
+        <button type="button" class="fchip" aria-pressed={prefs.lines} data-sim-toggle onclick={() => (prefs.lines = !prefs.lines)}>Lines</button>
       {:else if prefs.mode === 'gap'}
-        <button type="button" class="fchip" aria-pressed={prefs.huygens} onclick={() => (prefs.huygens = !prefs.huygens)}>Huygens</button>
+        <button type="button" class="fchip" aria-pressed={prefs.huygens} data-sim-toggle onclick={() => (prefs.huygens = !prefs.huygens)}>Huygens</button>
       {/if}
       <label class="ctl scrub"><span class="ctl-l">Time <b>{prefs.strobe ? 'frozen' : `× ${plain(scale, 2)}`}</b></span>
         <input class="slider" type="range" min="-2" max="0" step="0.05" bind:value={prefs.slow} aria-label="Time scale" disabled={prefs.strobe} /></label>

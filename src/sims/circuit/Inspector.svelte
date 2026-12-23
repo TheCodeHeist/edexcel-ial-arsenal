@@ -103,11 +103,11 @@
     <div class="pinrow" role="group" aria-label="Pin to the oscilloscope">
       {#if part.kind === 'ammeter' || part.kind === 'voltmeter'}
         {@const k = part.id + (part.kind === 'ammeter' ? ':i' : ':v')}
-        <button class="btn" class:primary={pins.includes(k)} type="button" aria-pressed={pins.includes(k)} onclick={() => pin(k)}>{pins.includes(k) ? 'Pinned to scope' : 'Pin to scope'}</button>
+        <button class="btn" class:primary={pins.includes(k)} type="button" aria-pressed={pins.includes(k)} data-sim-toggle onclick={() => pin(k)}>{pins.includes(k) ? 'Pinned to scope' : 'Pin to scope'}</button>
       {:else}
         {#each [['v', 'voltage'], ['i', 'current']] as const as [q, word] (q)}
           {@const k = part.id + ':' + q}
-          <button class="btn" class:primary={pins.includes(k)} type="button" aria-pressed={pins.includes(k)} onclick={() => pin(k)}
+          <button class="btn" class:primary={pins.includes(k)} type="button" aria-pressed={pins.includes(k)} data-sim-toggle onclick={() => pin(k)}
             title={pins.includes(k) ? `Unpin ${part.name}'s ${word}` : `Show ${part.name}'s ${word} on the oscilloscope`}>{pins.includes(k) ? `Pinned ${q.toUpperCase()}` : `Pin ${word}`}</button>
         {/each}
       {/if}

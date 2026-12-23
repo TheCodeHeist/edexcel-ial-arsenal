@@ -302,7 +302,7 @@
           <button class="btn" type="button" onclick={() => setV(Math.max(40, Math.round(Vcm / 2)))} disabled={Vcm <= 40}>Push in (halve V)</button>
           <button class="btn" type="button" onclick={() => setV(Math.min(100, Vcm * 2))} disabled={Vcm >= 100}>Pull out (double V)</button>
           <button class="btn" type="button" onclick={add}>Add {S.sp[S.add].f}</button>
-          <button class="btn" type="button" aria-pressed={cat} onclick={() => setCat(!cat)}>{cat ? 'Remove catalyst' : 'Add a catalyst'}</button>
+          <button class="btn" type="button" aria-pressed={cat} data-sim-toggle onclick={() => setCat(!cat)}>{cat ? 'Remove catalyst' : 'Add a catalyst'}</button>
           <button class="btn" type="button" onclick={resetGas}>Start again</button>
         </div>
         <dl class="reads pad nocase">
@@ -315,7 +315,7 @@
         </dl>
       {:else}
         <div class="btns">
-          <button class="btn primary" type="button" aria-pressed={U.flow} onclick={() => flow(!U.flow)}>{U.flow ? 'Stop the chlorine' : 'Pass in chlorine'}</button>
+          <button class="btn primary" type="button" aria-pressed={U.flow} data-sim-toggle onclick={() => flow(!U.flow)}>{U.flow ? 'Stop the chlorine' : 'Pass in chlorine'}</button>
           <button class="btn" type="button" onclick={vent}>Turn upside down (Cl₂ out)</button>
           <button class="btn" type="button" onclick={() => setT(Math.min(360, tube.Tset + 25))}>Warm +25 K</button>
           <button class="btn" type="button" onclick={() => setT(Math.max(273, tube.Tset - 25))}>Cool −25 K</button>

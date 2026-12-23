@@ -156,9 +156,9 @@
       </div>
       <div class="stage-tools">
         {#if activeMode === 'radial'}
-          <button type="button" class="chip" class:on={view2d} onclick={() => (prefs.view2d = !view2d)}>{view2d ? '2D Sandbox' : '3D View'}</button>
+          <button type="button" class="chip" class:on={view2d} aria-pressed={view2d} data-sim-toggle onclick={() => (prefs.view2d = !view2d)}>{view2d ? '2D Sandbox' : '3D View'}</button>
         {/if}
-        <button type="button" class="chip" class:on={prefs.showEquipot} onclick={() => (prefs.showEquipot = !prefs.showEquipot)}>Equipotentials</button>
+        <button type="button" class="chip" class:on={prefs.showEquipot} aria-pressed={prefs.showEquipot} data-sim-toggle onclick={() => (prefs.showEquipot = !prefs.showEquipot)}>Equipotentials</button>
         {#if activeMode === 'plates'}
           <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
         {/if}
