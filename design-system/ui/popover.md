@@ -74,3 +74,16 @@ The New Design phone lab **Quick Tools** button is an anchored exception: use
 Its trigger keeps the usual light dismiss and focus behavior. It is not a
 modal, so it does not use the phone Drawer's first snap or a dimmer. The
 actions open their own existing experiences after the popover closes.
+
+
+For the reviewed original phone-lab action card, use the shared
+`presentation="lab-quick"` with `sheet={false}`. The first opted-in consumer is
+d-Block. This presentation preserves the original solid panel, lighter
+shadow, safe visual-viewport anchor (7px under the trigger, room for the
+bottom dock), and the 150ms ease fade/4px slide in **and out**. The popover's
+top layer remains painted but inert through exit; a returning trigger focus
+must not wait for animation or steal focus from an outside action. Reduced
+motion closes immediately, and a rapid reopen cancels the old close. The
+`onClosed` callback is available to hand off to another tool only after the
+popover has released the top layer. Existing anchored popovers, phone sheets,
+Classic and wider designs keep their default presentation.

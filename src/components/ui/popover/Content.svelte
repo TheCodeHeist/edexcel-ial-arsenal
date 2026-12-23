@@ -5,9 +5,9 @@
   import { untrack, type Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { usePopover } from './context.svelte';
-  import { openPopover, type PopoverAlign, type PopoverHandle, type PopoverSide } from './popover';
+  import { openPopover, type PopoverAlign, type PopoverHandle, type PopoverSide, type PopoverPresentation } from './popover';
 
-  let { label, side = 'bottom', align = 'start', gap = 6, sheet = true, anchor, onOutside, class: cls = '', children, ...rest }:
+  let { label, side = 'bottom', align = 'start', gap = 6, sheet = true, anchor, onOutside, presentation, onClosed, class: cls = '', children, ...rest }:
     Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children'> & {
     /** what a screen reader announces for it */
     label: string;
@@ -22,6 +22,10 @@
     anchor?: HTMLElement | null;
     /** a press outside is about to close it: e.preventDefault() keeps the press from reaching the page */
     onOutside?: (e: PointerEvent) => void;
+    /** Optional shared lab Quick Tools presentation, only for anchored phone popovers. */
+    presentation?: PopoverPresentation;
+    /** Called once after the drawn exit completes, if the popover is still closed. */
+    onClosed?: () => void;
     class?: string;
     children: Snippet;
   } = $props();
@@ -30,6 +34,7 @@
   let el = $state<HTMLDivElement>();
   let shown = $state(false);
   let handle: PopoverHandle | null = null;
+  let generation = 0;
 
   $effect(() => { if (ctx.open) shown = true; });
 
@@ -40,16 +45,19 @@
       if (open && !handle) {
         const at = anchor ?? ctx.anchor;
         if (!at) return;
-        handle = openPopover(el!, at, { side, align, gap, sheet, onOutside, onDismiss: () => { ctx.open = false; } });
+        generation++;
+        handle = openPopover(el!, at, { side, align, gap, sheet, onOutside, presentation, onDismiss: () => { ctx.open = false; } });
       } else if (!open && handle) {
-        const h = handle;
+        const h = handle, ticket = ++generation;
         handle = null;
-        void h.close().then(() => { if (!ctx.open) shown = false; });
+        void h.close().then(() => {
+          if (ticket === generation && !ctx.open) { shown = false; onClosed?.(); }
+        });
       }
     });
   });
 
-  $effect(() => () => { void handle?.close(); handle = null; });
+  $effect(() => () => { generation++; void handle?.close(); handle = null; });
 </script>
 
 {#if shown}

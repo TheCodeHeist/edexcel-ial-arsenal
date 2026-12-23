@@ -27,10 +27,12 @@
   type Overlay = 'modes' | 'tools';
   type Tool = 'cmd' | 'booklet' | 'ai' | 'settings';
 
-  let { title, accent = 1, eyebrow, back, tabs, value, onselect, onPhoneOverlayChange }: {
+  let { title, accent = 1, eyebrow, back, tabs, value, onselect, onPhoneOverlayChange, phoneHeaderFidelity = false }: {
     title: string; accent?: number; eyebrow: string; back: { href: string; label: string };
     tabs: readonly (readonly [T, string, string?])[]; value: T; onselect: (v: T) => void;
     onPhoneOverlayChange?: (open: boolean, kind: Overlay) => void;
+    /** Roll the reviewed compact phone header/popup into one lab at a time. */
+    phoneHeaderFidelity?: boolean;
   } = $props();
 
   let tabEl = $state<HTMLElement>();
@@ -42,8 +44,10 @@
   let activeOverlay: Overlay | null = null;
   const modesOwner = {};
   let queuedTool: Tool | null = null;
+  let queuedQuickTool: Tool | null = null;
   let ly = $state<LayoutChoice>('classic');
   const betaPhone = $derived(ly === 'next' && phone);
+  const originalHeader = $derived(betaPhone && phoneHeaderFidelity);
   const backHref = $derived(mapHrefToLayout(back.href, ly));
   // The labs are client-only apps, so the shell is already in the document when this runs: no flash of the other header.
   const inShell = typeof document !== 'undefined' && document.documentElement.dataset.ui === 'flat';
@@ -107,6 +111,13 @@
 
   function runTool(which: Tool) {
     if (quickOpen) {
+      if (originalHeader) {
+        // The shared original exit remains visible and inert until its last frame.
+        // Launch the next experience only after the top layer is released.
+        queuedQuickTool = which;
+        quickOpen = false;
+        return;
+      }
       quickOpen = false;
       // Let the popover release its top layer and restore focus before handing off.
       void tick().then(() => launchTool(which, true));
@@ -119,6 +130,13 @@
     }
     toolsSheet = false;
     launchTool(which);
+  }
+
+  function quickClosed() {
+    if (!queuedQuickTool) return;
+    const which = queuedQuickTool;
+    queuedQuickTool = null;
+    launchTool(which, true);
   }
 
   function launchTool(which: Tool, fromQuick = false) {
@@ -174,7 +192,7 @@
 {#if shellHead}
   <PageHeader id="lab-h" class="lab-head" {title} {eyebrow} back={{ href: backHref, label: backLabel }} after={modeTabs} />
 {:else}
-<header class="top" class:many-tabs={manyTabs}>
+<header class="top" class:many-tabs={manyTabs} class:original-phone-header={originalHeader}>
   <div class="brand">
     <div class="sim-back-row">
       <a class="home-link" href={backHref} aria-label={`Back to ${backLabel}`}>
@@ -204,11 +222,12 @@
       </button>
     {/if}
     {#if betaPhone}
-      <Popover.Root bind:open={quickOpen}>
+      <Popover.Root bind:open={quickOpen} onOpenChange={(open) => { if (open) queuedQuickTool = null; }}>
         <Popover.Trigger class="perf-btn app-more-btn" aria-label="Tools and settings">
           {@render moreIcon()}
         </Popover.Trigger>
-        <Popover.Content label="Tools and settings" align="end" sheet={false} class="app-quick-tools">
+        <Popover.Content label="Tools and settings" align="end" sheet={false} class="app-quick-tools"
+          presentation={originalHeader ? 'lab-quick' : undefined} onClosed={quickClosed}>
           <h2>Tools &amp; Settings</h2>
           <div class="app-action-list">
             {@render toolActions()}
@@ -286,7 +305,7 @@
 
 {#snippet toolActions()}
   <div class="app-action-pair">
-    <button type="button" class="app-action-row" onclick={() => runTool('ai')}>
+    <button type="button" class="app-action-row" data-autofocus={originalHeader ? '' : undefined} onclick={() => runTool('ai')}>
       <span class="app-action-i accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg></span>
       <span class="app-action-txt"><b>Ask Kernel AI</b><small>Get step-by-step help on this lab</small></span>
     </button>

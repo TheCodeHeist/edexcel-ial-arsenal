@@ -13,10 +13,12 @@
   let {
     panes, pane = $bindable(), open = $bindable(false), snap = $bindable(0), content,
     label = 'Workspace panels', readSnap, onSnap, dismissible = true,
+    realMorph = false, compactHeight,
   }: {
     panes: readonly Pane[]; pane: P; open?: boolean; snap?: number; content: Snippet<[P]>;
     label?: string; readSnap?: (pane: P) => number;
     onSnap?: (pane: P, index: number) => void; dismissible?: boolean;
+    realMorph?: boolean; compactHeight?: (pane: P, viewport: number) => number;
   } = $props();
 
   const id = $props.id();
@@ -47,6 +49,79 @@
       const node = scrolls.get(value);
       if (ticket === restoring && open && pane === value && node) node.scrollTop = positions.get(value) ?? 0;
     });
+  }
+
+  /** The original mobile morph. Layout geometry and the clickable box move
+   * together, not as independently composited clip and child transform tracks.
+   * The shared SheetMotion engine still owns gestures, interruption, focus and
+   * reduced motion. Only this explicitly selected surface changes geometry. */
+  function realSurface(node: HTMLElement, root: HTMLElement, dock: HTMLElement): SheetSurface {
+    let high = 52, floor = 52, fullWidth = 160, pillWidth = 160, track = 52;
+    const closed = (y: number) => y >= high - floor - .01;
+    const frame = (y: number): Keyframe => {
+      const shut = closed(y) && !node.hasAttribute('data-dragging');
+      const lip = shut ? 0 : 4;
+      return {
+        height: `${Math.max(floor, high - y) + lip}px`,
+        width: `${shut ? pillWidth : fullWidth}px`,
+        bottom: `${-lip}px`,
+        borderRadius: shut ? `${floor / 2}px` : '24px',
+      };
+    };
+    const readFrame = (): Keyframe => {
+      const style = getComputedStyle(node);
+      return { height: style.height, width: style.width, bottom: style.bottom, borderRadius: style.borderRadius };
+    };
+    const place = (y: number) => {
+      const f = frame(y);
+      node.style.height = String(f.height);
+      node.style.width = String(f.width);
+      node.style.bottom = String(f.bottom);
+      node.style.borderRadius = String(f.borderRadius);
+      if (!open || node.hasAttribute('data-dragging') || closed(y)) delete node.dataset.realStop;
+      else node.dataset.realStop = y < .01 ? 'expanded' : 'compact';
+    };
+    return {
+      root: node, target: node, presented: () => open, returnsToDock: true, realMorph: true,
+      realTrackHeight: () => track,
+      measure() {
+        floor = dock.offsetHeight || 52;
+        railHeight = floor;
+        fullWidth = root.offsetWidth;
+        pillWidth = Math.min(fullWidth, dock.offsetWidth || 160);
+        const clearance = getComputedStyle(root);
+        const viewport = document.documentElement.clientHeight - keyboardInset;
+        const bottom = parseFloat(clearance.paddingBottom) || 0;
+        const safeTop = parseFloat(clearance.paddingTop) || 0;
+        // The expanded stop is the original 97% viewport stop, bounded by
+        // physical safe-area insets rather than an arbitrary desktop width cap.
+        track = Math.min(viewport * .97, viewport - safeTop);
+        high = Math.max(floor + 2, track - bottom);
+        const wish = compactHeight?.(pane, viewport) ?? viewport * .5;
+        const low = Math.max(floor + 1, Math.min(high, wish - bottom));
+        closedAt = high - floor;
+        return { offsets: [high - low, 0], closed: closedAt };
+      },
+      prepare() {
+        rim = false;
+        node.setAttribute('data-moving', '');
+      },
+      place, frame, readFrame,
+      readY() {
+        const style = getComputedStyle(node);
+        // The 4px lower lip is painted separately from the vertical travel.
+        return high - (parseFloat(style.height) + parseFloat(style.bottom));
+      },
+      held(on) {
+        node.toggleAttribute('data-dragging', on);
+        if (on) { dragVersion = version; rim = false; delete node.dataset.realStop; }
+      },
+      settled(y) {
+        place(y);
+        node.removeAttribute('data-moving');
+        if (!holding) rim = open && y < closedAt - 1;
+      },
+    };
   }
 
   function surface(node: HTMLElement, body: HTMLElement, root: HTMLElement, dock: HTMLElement): SheetSurface {
@@ -182,7 +257,7 @@
   $effect(() => {
     if (!area || !shell || !rail || !panel) return;
     const box = shell;
-    const instance = new SheetMotion(surface(box, panel, area, rail), () => ({
+    const instance = new SheetMotion(realMorph ? realSurface(box, area, rail) : surface(box, panel, area, rail), () => ({
       snapPoints: SHEET_SNAPS, snap, dismissible, closeThreshold: .3,
       onSnap(index, reason) {
         snap = index;
@@ -220,8 +295,11 @@
       } else if (before !== undefined && next !== before) {
         motion?.forgetTypingRestore();
         const nextSnap = savedStop(next, snap);
-        const changeHeight = snap !== nextSnap;
+        // A real-layout consumer may have a different compact stop per pane.
+        // Read the current painted geometry before moving to the new stop.
+        const changeHeight = snap !== nextSnap || realMorph;
         peer = true;
+        if (realMorph) motion?.measure();
         snap = nextSnap;
         if (changeHeight) {
           rim = false;
@@ -299,7 +377,7 @@
 
 <svelte:window onkeydown={escape} />
 
-<div class="ui-persistent-group" class:holding={!!holding} bind:this={area}
+<div class="ui-persistent-group" class:real-morph={realMorph} class:holding={!!holding} bind:this={area}
   data-modes-dock={$modesDock} inert={$modesDock === 'hidden'}
   style:--group-keyboard="{keyboardInset}px" style:--group-rail-height="{railHeight}px">
   <div class="group-shell" class:rim aria-label={panes.find(item => item.id === pane)?.label ?? label}
@@ -380,6 +458,53 @@
     background:none; color:var(--ink); font:inherit; font-weight:650; white-space:nowrap; cursor:pointer;
   }
   .group-rail button[aria-expanded="true"] { background:var(--accent); color:var(--accent-ink); }
+  /* Original phone rail and real-box geometry. Keep the painted notch on the
+     actual moving edge, the pane reading width fixed, and the pill stationary. */
+  .ui-persistent-group.real-morph {
+    --group-width:calc(100dvw - 2 * var(--group-safe));
+    padding-top:max(0px,calc(env(safe-area-inset-top,0px) + 4px));
+  }
+  .real-morph .group-shell:global([data-moving]) { contain:none; will-change:auto; }
+  .real-morph .group-shell:global([data-moving]) .group-panel { will-change:auto; }
+  .real-morph .group-panel { width:100%; bottom:calc(var(--group-rail-height) + 12px); }
+  .real-morph .group-pane {
+    align-self:center; width:calc(var(--group-width) - 2px); box-sizing:border-box;
+    padding:10px 0 var(--group-real-body-padding-bottom,18px); overflow-anchor:none; -webkit-overflow-scrolling:touch;
+  }
+  .real-morph .group-panel :global(.ui-grab[data-drag-handle] > .ui-notch) { padding:0; }
+  .real-morph .group-panel :global(.ui-notch i) {
+    width:42px; height:5px; border-radius:3px;
+    background:color-mix(in srgb,var(--ink) 24%,transparent); transition:none;
+  }
+  /* Like the original, the border waits 360ms from the snap itself and
+     then fades in, rather than waiting for a separate settled callback. */
+  .real-morph .group-shell::after { transition:none; opacity:0; }
+  .real-morph .group-shell:not([inert]):global([data-real-stop="compact"]:not([data-dragging]))::after {
+    animation:real-compact-outline .13s ease-out .36s both;
+  }
+  .real-morph .group-shell:not([inert]):global([data-real-stop="expanded"]:not([data-dragging]))::after {
+    animation:real-expanded-outline .13s ease-out .36s both;
+  }
+  @keyframes real-compact-outline { from { opacity:0 } to { opacity:1 } }
+  @keyframes real-expanded-outline { from { opacity:0 } to { opacity:1 } }
+  @media(prefers-reduced-motion:reduce) {
+    .real-morph .group-shell:not([inert]):global([data-real-stop])::after { animation:none; opacity:1; }
+  }
+  :global(:root[data-motion="reduced"]) .real-morph .group-shell:not([inert]):global([data-real-stop])::after {
+    animation:none; opacity:1;
+  }
+  .real-morph .group-rail { box-shadow:0 8px 28px -16px var(--shadow); }
+  .real-morph .group-rail button {
+    min-height:44px; height:44px; gap:8px; padding:0 16px;
+    font:700 14.5px var(--f-body);
+    transition:transform .3s var(--spring),background-color .25s,color .25s;
+  }
+  .real-morph .group-rail button:active { transform:scale(.95); }
+  @media(max-width:380px) {
+    .real-morph .group-rail button { padding:0 12px; font-size:13.5px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .real-morph .group-rail button { transition:none; } }
+  :global(:root[data-motion="reduced"]) .real-morph .group-rail button { transition:none; }
   .group-rail button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
   .holding :is(.group-shell,.group-rail) { opacity:0; }
   .holding :global(*) { pointer-events:none !important; }

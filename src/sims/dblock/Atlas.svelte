@@ -6,6 +6,7 @@
   import { chem, ox } from '../../lib/chem';
   import { enter, fadeIn } from '../../lib/motion';
   import { Collapsible } from '../../components/ui/collapsible';
+  import { Icon } from '../../components/ui/icon';
   import SubTabs from '../../components/ui/SubTabs.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import FilterRow from '../../components/ui/FilterRow.svelte';
@@ -96,7 +97,7 @@
         {/snippet}
         {#if collapsible}
           <Collapsible class="metal" bind:open={() => !collapsed[m], (open) => (collapsed[m] = !open)}>
-            {#snippet trigger()}{@render metalHeading()}{/snippet}
+            {#snippet trigger()}{@render metalHeading()}<Icon name="chevron-down" class="atlas-chevron" width="18" height="18" focusable="false" />{/snippet}
             {@render metalCards()}
           </Collapsible>
         {:else}

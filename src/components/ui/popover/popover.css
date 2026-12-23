@@ -15,6 +15,19 @@
 .ui-popover:not([data-sheet])[data-open]{animation:ui-pop-in .16s var(--sheet-ease)}
 @keyframes ui-pop-in{from{opacity:0;transform:translateY(-4px) scale(.98)}}
 .ui-popover[data-side="top"]:not([data-sheet])[data-open]{animation-name:ui-pop-in-up}
+/* Reviewed phone-lab Quick Tools card: the engine animates both ways so top-layer
+   dismissal never removes its exit frames. The shared default is unchanged. */
+.ui-popover[data-presentation="lab-quick"]:not([data-sheet])[data-open]{
+  animation:none;transform-origin:top right;
+  background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);
+  border-radius:var(--r-lg);box-shadow:0 10px 30px -14px var(--shadow);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  corner-shape:round;
+  width:min(19rem,var(--lab-quick-width,100vw),calc(100vw - max(8px,env(safe-area-inset-left,0px)) - max(8px,env(safe-area-inset-right,0px))));
+}
+.ui-popover[data-presentation="lab-quick"][data-closing]{pointer-events:none}
+:root[data-palette="hc"] .ui-popover[data-presentation="lab-quick"]{border:2px solid var(--line);box-shadow:none}
+
 @keyframes ui-pop-in-up{from{opacity:0;transform:translateY(4px) scale(.98)}}
 
 /* On a phone: the bottom sheet. Full width, the height comes from its snap points (--ui-sheet-h, sheet.ts), never
@@ -38,3 +51,9 @@
 :root[data-motion="reduced"] .ui-popover::backdrop{transition:none}
 @media (prefers-reduced-motion: reduce){ .ui-popover{animation:none!important} }
 @media print{ .ui-popover{display:none!important} }
+@media (prefers-contrast: more){
+  .ui-popover[data-presentation="lab-quick"]:not([data-sheet])[data-open]{border-color:var(--ink);box-shadow:none}
+}
+@media (forced-colors: active){
+  .ui-popover[data-presentation="lab-quick"]:not([data-sheet])[data-open]{background:Canvas;border-color:CanvasText;box-shadow:none}
+}

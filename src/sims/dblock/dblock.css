@@ -134,17 +134,102 @@
 
 /* The phone Beta bench owns its drawer; the stage stays a separate, stationary grid item. */
 .layout[data-app-workspace-manual]{
-  grid-template-columns:minmax(0,1fr);padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
+  grid-template-columns:minmax(0,1fr);
+}
+:root[data-surface="phone"][data-ui="flat"] body.sim[data-tool="d-block-colour-bench"]:has(.layout[data-app-workspace-manual]:not([hidden])){
+  padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
 }
 .dblock-bench-dock[hidden]{display:none}
 .dblock-bench-dock .panel{background:none;border:0;box-shadow:none}
 :root[data-surface="phone"] .dblock-bench-dock .shelf-list{
-  flex-direction:column;overflow:visible;scroll-snap-type:none;padding-bottom:12px;
+  flex-direction:column;overflow:visible;scroll-snap-type:none;padding-bottom:16px;
 }
-.dblock-bench-dock .nb .log{max-height:none;overflow:visible}
+:root[data-surface="phone"] .dblock-bench-dock .dblock-stock-choices .bottle{
+  min-height:44px;scroll-snap-align:none;
+}
+.dblock-bench-dock{--group-real-body-padding-bottom:28px}
+.dblock-bench-dock .dblock-notebook-reading .log{max-height:none;overflow:visible}
+@media(orientation:landscape) and (max-height:500px){
+  .dblock-bench-dock{--group-real-body-padding-bottom:max(4px,calc(20px - env(safe-area-inset-bottom,0px)))}
+  :root[data-surface="phone"] .dblock-bench-dock .shelf-list{padding-bottom:6px}
+}
 @media (prefers-reduced-motion:no-preference){
   :root:not([data-motion="reduced"]) .dblock-bench-dock:not([hidden]){
     animation:dblock-dock-return .26s var(--ease-out);
   }
   @keyframes dblock-dock-return{from{opacity:0}}
+}
+
+/* Mobile /next/ Colour Bench: retain the reviewed PR171 surface and rhythm
+   while using the current app shell and semantic shared primitives. The
+   gutter belongs to the page, not each panel; fixed drawers remain viewport
+   anchored. Desktop, tablet and Classic intentionally keep their own shell. */
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"]{
+  --panel:var(--surf);--raised:var(--surf);--solid:var(--panel);
+  --rim:color-mix(in srgb,var(--ink) 11%,transparent);
+  --hair:var(--rim);
+  --muted:var(--muted-0);
+  --bench-start:max(10px,env(safe-area-inset-left,0px));
+  --bench-end:max(10px,env(safe-area-inset-right,0px));
+  line-height:1.5;
+  background:
+    radial-gradient(60% 420px at 0 0,color-mix(in srgb,var(--b1) 16%,transparent),transparent 75%),
+    radial-gradient(55% 420px at 100% 0,color-mix(in srgb,var(--b2) 13%,transparent),transparent 75%),
+    color-mix(in srgb,var(--surf) 45%,var(--bg));
+  background-repeat:no-repeat;
+}
+:root[data-surface="phone"][data-ui="flat"][data-mode="dark"] body[data-tool="d-block-colour-bench"]{
+  --panel:color-mix(in srgb,var(--surf) 55%,var(--bg));
+  --raised:color-mix(in srgb,var(--surf) 72%,var(--bg));
+  background-color:var(--bg);
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .frame{display:none}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .canvas{background:transparent;box-shadow:none}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .sheet-in{
+  padding-left:var(--bench-start);padding-right:var(--bench-end);
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .top.original-phone-header{
+  margin-left:calc(-1 * var(--bench-start));margin-right:calc(-1 * var(--bench-end));
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .wrap{min-height:100dvh}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .statusbar .stat{
+  background:var(--raised);border-color:var(--rim);box-shadow:inset 0 1px 0 var(--hl);
+  padding:4px 9px;height:auto;align-items:baseline;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .statusbar .stat small{font-size:10.5px}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .statusbar .stat b{font-size:13px}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] :is(.stage,.at,.rx,.flow,.ask,.seg){
+  background:var(--panel);border-color:var(--rim);box-shadow:none;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] :is(.stage,.atlas-head,.rx,.at) .btn:not(.primary){
+  background:var(--raised);border-color:var(--rim);box-shadow:none;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] :is(.stage,.atlas-head,.rx,.at) .btn.primary{
+  background:var(--accent);border-color:transparent;color:var(--accent-ink);box-shadow:none;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .stage .label-chip>span{
+  min-width:0;overflow-wrap:anywhere;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .stage .tube-action-icon{stroke-width:1.8}
+/* Retain the compact face of the original Atlas selector and the current
+   invisible 44px target, rather than making the track itself taller. */
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .rxbar .seg{
+  margin-block:0;align-items:stretch;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .rxbar .seg>button{
+  font-family:var(--f-body);font-variant-ligatures:normal;min-height:0;line-height:1.5;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .metal>summary{
+  display:flex;width:100%;max-width:none;min-height:44px;padding:8px 0;margin-bottom:10px;
+  border-radius:0;align-items:flex-start;gap:10px;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .metal>summary h3{
+  margin:0;letter-spacing:normal;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .metal>summary::after{display:none}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .metal>summary .atlas-chevron{
+  color:var(--muted);margin-inline-start:auto;flex:none;align-self:center;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .metal:not([open])>summary .atlas-chevron{
+  transform:rotate(-90deg);
 }
