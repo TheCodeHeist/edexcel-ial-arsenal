@@ -8,7 +8,7 @@ export function outsideDrawerTap(
   if (surface !== 'phone' || ui !== 'flat') return () => {};
 
   const topLayer = () => !!document.querySelector('dialog[open]')
-    || (CSS.supports('selector(:popover-open)') && !!document.querySelector(':popover-open'));
+    || (CSS.supports('selector(:popover-open)') && !!document.querySelector(':popover-open:not([role=tooltip]):not(.ui-tooltip)'));
   let press: { id: number; x: number; y: number; ended: boolean } | undefined;
   let queued: ReturnType<typeof setTimeout> | undefined;
   const target = (e: Event) => e.composedPath().find((n): n is Element => n instanceof Element);
