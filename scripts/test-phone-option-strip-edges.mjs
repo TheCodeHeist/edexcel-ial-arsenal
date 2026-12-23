@@ -75,6 +75,7 @@ async function active([slug,route,label,constant],options={}){
   const overflow=(await measure(l)).max>2;assert.equal(overflow,!options.fit,slug+' overflow expectation');
   const a=await state(p,l,label,[false,overflow]);
   assert.ok(a.right<=(options.w||390)+1);
+  if(!overflow){assert.ok(await physicallyHits(first));assert.ok(await physicallyHits(last));}
   const save=async name=>{if(shots)await t.screenshot({path:join(shots,`candidate-${options.theme||'light'}-${slug}-${options.w||390}-${name}.png`),scale:'css'});};
   await save('start');
   if(overflow){
@@ -82,7 +83,7 @@ async function active([slug,route,label,constant],options={}){
    const tapPage=async forward=>{
     const b=t.getByRole('button',{name:forward?/^Later /:/^Earlier /});
     const r=await b.boundingBox(), before=await l.evaluate(e=>Math.abs(e.scrollLeft));
-    await p.touchscreen.tap(r.x+(forward!==!!options.rtl?37:7),r.y+r.height/2);
+    await p.touchscreen.tap(r.x+(forward!==!!options.rtl?7:37),r.y+r.height/2);
     await l.evaluate((e,{before,forward})=>new Promise((resolve,reject)=>{
      const started=performance.now();
      const check=()=>((Math.abs(e.scrollLeft)-before)*(forward?1:-1)>2)?resolve():performance.now()-started>2500?reject(new Error('No trusted arrow movement')):requestAnimationFrame(check);
@@ -130,10 +131,32 @@ async function scope(){
   assert.ok(d.rows>1);assert.equal(d.scroll,d.client);assert.equal(d.carousel,false);assert.deepEqual(errors,[]);
  }finally{await p.close();}
  console.log('Option scope PASS Classic phone, New Design desktop and tablet, and wrapped Shapes/Polarity');
+ const {p:home}=await start();
+ try{
+  await home.goto(origin+'/next/chemistry/',{waitUntil:'domcontentloaded'});
+  const generic=strip(home,'Show tools for one unit');await generic.waitFor();
+  const g=await generic.evaluate(el=>({lab:el.parentElement.hasAttribute('data-carousel-lab'),mask:getComputedStyle(el).maskImage,shape:getComputedStyle(el.parentElement.querySelector('.car-arrow')).borderRadius}));
+  assert.equal(g.lab,false);assert.match(g.mask,/linear-gradient/);assert.equal(g.shape,'50%');
+ }finally{await home.close();}
+ console.log('Option scope PASS ordinary UnitPicker keeps its round/fade treatment');
+}
+async function rotate(){
+ const {p,errors}=await start();
+ try{
+  const [,route,label]=cases[4];await p.goto(url(route),{waitUntil:'domcontentloaded'});
+  const l=strip(p,label);await l.waitFor();
+  await state(p,l,label,[false,true]);
+  await p.setViewportSize({width:667,height:375});
+  const fit=await state(p,l,label,[false,false]);assert.ok(fit.max<=2);assert.ok(fit.right<=668);
+  await p.setViewportSize({width:390,height:844});
+  const portrait=await state(p,l,label,[false,true]);assert.ok(portrait.max>2);assert.ok(portrait.right<=391);
+  assert.deepEqual(errors,[]);
+ }finally{await p.close();}
+ console.log('Option rotation PASS Particle arrows cleared and returned on the same page');
 }
 try{
  for(const theme of ['light','dark'])for(const c of cases)await active(c,{theme});
  await active(cases[2],{w:667,h:375,theme:'dark'});await active(cases[2],{rtl:true});
  await active(cases[4],{w:667,h:375,fit:true});
- await scope();
+ await scope();await rotate();
 }finally{await browser.close();}
