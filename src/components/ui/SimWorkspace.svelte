@@ -8,8 +8,8 @@
      flick, rubber band, a spring on the way up). Here the engine resizes the panel instead of sliding it, through
      --app-sheet-h (registered in app-shell.css so it can be animated). */
   import { onMount, tick } from 'svelte';
-  import * as Drawer from './drawer';
   import { outsideDrawerTap } from './drawer/outsideTap';
+  import * as Drawer from './drawer';
 
   type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'stock' | 'notebook';
   type PaneIcon = 'stage' | 'sliders' | 'book' | 'grid' | 'flask';
