@@ -1,0 +1,8 @@
+---
+import LabShell from '../../../layouts/LabShell.astro';
+import App from '../../../sims/carbon/App.svelte';
+import '../../../sims/carbon/carbon.css';
+---
+<LabShell slug="carbon-alchemy" description="Organic synthesis routes, identification tests and reactions as a drag-and-drop alchemy game, for Edexcel IAL Chemistry.">
+  <App client:only="svelte" />
+</LabShell>
