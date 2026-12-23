@@ -16,7 +16,7 @@
 
   let {
     label, size = 'md', align = 'top', kind = 'dialog', snapPoints, snap = $bindable(0), dismissible = true,
-    closeThreshold = 0.3, fitInitialSnap = false, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
+    closeThreshold = 0.3, fitInitialSnap = false, modalMotion, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
   }: Omit<HTMLDialogAttributes, 'class' | 'children' | 'open'> & {
     /** what a screen reader announces, when the dialog has no <Dialog.Title> */
     label?: string;
@@ -33,6 +33,8 @@
     snap?: number;
     /** Opt-in for a short, bounded sheet: use the natural content height as the lower stop when it fits. */
     fitInitialSnap?: boolean;
+    /** A non-overshooting enter/exit for the quick Modes picker; ordinary modals keep the default spring. */
+    modalMotion?: 'calm';
     /** false: no closing by backdrop, Escape or swipe; only its own buttons close it */
     dismissible?: boolean;
     /** sheet form only: how far below the lowest snap point (0 to 1) a drag must go to close it */
@@ -63,7 +65,7 @@
   const multi = $derived(points.length > 1);
 
   const config = () => ({
-    snapPoints: points, snap, dismissible, closeThreshold,
+    snapPoints: points, snap, dismissible, closeThreshold, modalMotion,
     onSnap: (i: number) => { snap = i; },
     onDismiss: () => { ctx.open = false; },
   });

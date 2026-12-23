@@ -35,6 +35,7 @@ export interface SheetConfig {
   snapPoints?: readonly SnapPoint[];
   /** which snap point it rests at, as an index into snapPoints */
   snap: number;
+  modalMotion?: 'calm';
   onSnap: (index: number, reason: 'user' | 'keyboard') => void;
   /** false: it can't be swiped or tapped away, only closed by its own buttons */
   dismissible: boolean;
@@ -77,8 +78,8 @@ const reduced = () =>
 const OPEN_EASE = 'cubic-bezier(.32,1.28,.5,1)';   // a small overshoot: the sheet lands, it doesn't stop dead
 const SETTLE_EASE = 'cubic-bezier(.2,.85,.25,1)';  // --sheet-ease
 const AWAY_EASE = 'cubic-bezier(.4,0,.8,.4)';
-const DOCK_EASE = 'cubic-bezier(.2,.8,.23,1)';
-const DOCK_MS = 360;
+const CALM_EASE = 'cubic-bezier(.2,.8,.23,1)';
+const CALM_MS = 360;
 const rubber = (over: number) => 36 * (1 - Math.exp(-over / 90));
 // the layout viewport: unlike visualViewport it doesn't shrink when a phone keyboard opens, so the sheet keeps its size
 const screenH = () => document.documentElement.clientHeight || innerHeight;
@@ -247,7 +248,9 @@ export class SheetMotion {
     this.measure();
     const show = () => {
       const to = this.offsets[this.index()];
-      return this.s.returnsToDock ? this.animateTo(to, DOCK_MS, DOCK_EASE) : this.animateTo(to, 420, OPEN_EASE);
+      return this.s.returnsToDock || this.cfg().modalMotion === 'calm'
+        ? this.animateTo(to, CALM_MS, CALM_EASE)
+        : this.animateTo(to, 420, OPEN_EASE);
     };
     // Don't collapse a still-clipped plane to pill size for a frame on reversal.
     if (this.s.returnsToDock && this.anim?.playState === 'running') {
@@ -264,8 +267,8 @@ export class SheetMotion {
 
   /** A modal slides away; a persistent sheet eases back into its visible launcher. */
   exit(): Promise<void> {
-    return this.s.returnsToDock
-      ? this.animateTo(this.closedAt, DOCK_MS, DOCK_EASE)
+    return this.s.returnsToDock || this.cfg().modalMotion === 'calm'
+      ? this.animateTo(this.closedAt, CALM_MS, CALM_EASE)
       : this.animateTo(this.closedAt, 220, AWAY_EASE);
   }
 
