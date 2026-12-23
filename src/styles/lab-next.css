@@ -26,6 +26,8 @@ body.flat.lab-page{padding-bottom:0}
 :root[data-surface="phone"] .flat.lab-page{padding:0}
 :root[data-surface="phone"] .flat.lab-page .canvas{border:0;border-radius:0;min-height:100dvh}
 :root[data-surface="phone"] .flat.lab-page .sheet-in{padding-inline:0}
+/* The shell already spans the viewport; only the padded Classic layout needs a negative header margin. */
+:root[data-surface="phone"] body.flat.lab-page .top{margin-inline:0}
 /* the status line's counters at the size of the bar's own (--ctl is the bar's control height) */
 .flat.lab-page .statusbar{--ctl:30px}
 /* With the booklet or Kernel docked beside the canvas the page is narrower than the window, so the window-width rule
