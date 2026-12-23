@@ -1,7 +1,7 @@
 /* The labs that have moved into the redesign (issue: the labs in the new design, one at a time).
    Each one has a second page at /next/<subject>/<slug>/ on the redesign's shell (src/layouts/LabShell.astro); its
    Classic page stays where it was. Students on the new design are sent to the /next/ page before the first paint
-   (boot-sim.js, through <html data-next-href> from Sim.astro), and links on the redesign's pages go straight there.
+   (boot-sim.js, through <html data-next-lab> from Sim.astro), and links on the redesign's pages go straight there.
    Add a lab here in the same PR that adds its /next/ page. When every lab is in, the list and the redirects go. */
 export const NEXT_LABS: readonly string[] = ['/chemistry/d-block-colour-bench/'];
 
