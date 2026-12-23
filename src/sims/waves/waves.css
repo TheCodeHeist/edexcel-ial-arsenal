@@ -13,8 +13,8 @@
 /* Eight tabs: header layout is shared in controls.css and tab-sizing rules are in particles.css. */
 
 /* These short action groups wrap; the selectors and result plots are unchanged. */
-:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.bench,.ripple,.wv-standing,.wv-light,.wv-grating,.wv-echo,.photon) > .stage :is(.stage-tools,.playbar){
+:root[data-surface="phone"][data-ui="flat"] .layout:is(.bench,.ripple,.wv-standing,.wv-light,.wv-grating,.wv-echo,.photon) > .stage :is(.stage-tools,.playbar){
   justify-content:center;flex-wrap:wrap
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.bench,.ripple,.wv-standing,.wv-light,.wv-grating,.wv-echo,.photon) > .stage .stage-tools{flex:1 0 100%}
-:root[data-surface="phone"][data-lab-ui="flat"] .ripple .rp-sup{display:flex;justify-content:center}
+:root[data-surface="phone"][data-ui="flat"] .layout:is(.bench,.ripple,.wv-standing,.wv-light,.wv-grating,.wv-echo,.photon) > .stage .stage-tools{flex:1 0 100%}
+:root[data-surface="phone"][data-ui="flat"] .ripple .rp-sup{display:flex;justify-content:center}

@@ -114,20 +114,20 @@
 
 /* Keep the stage actions in one small row on New Beta phones. */
 .tube-action-icon{display:none}
-:root[data-surface="phone"][data-lab-ui="flat"] .stage[aria-label="Test tube"] > .stage-head{
+:root[data-surface="phone"][data-ui="flat"] .stage[aria-label="Test tube"] > .stage-head{
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .stage[aria-label="Test tube"] .label-chip{
+:root[data-surface="phone"][data-ui="flat"] .stage[aria-label="Test tube"] .label-chip{
   min-width:0;justify-self:start;white-space:normal;overflow-wrap:anywhere;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .stage[aria-label="Test tube"] .stage-tools{
+:root[data-surface="phone"][data-ui="flat"] .stage[aria-label="Test tube"] .stage-tools{
   justify-content:flex-end;flex-wrap:nowrap;gap:6px;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .tube-action{
+:root[data-surface="phone"][data-ui="flat"] .tube-action{
   display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .tube-action-icon{display:block}
-:root[data-surface="phone"][data-lab-ui="flat"] .tube-action > span{
+:root[data-surface="phone"][data-ui="flat"] .tube-action-icon{display:block}
+:root[data-surface="phone"][data-ui="flat"] .tube-action > span{
   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
 }
 

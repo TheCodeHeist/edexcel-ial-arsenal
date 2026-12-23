@@ -20,7 +20,7 @@
       else if ((m = /^\/next\/(chemistry|physics|biology|maths)\/papers\/?$/.exec(p))) to = '/papers/' + m[1] + '/';
       else if ((m = /^\/next\/(chemistry|physics|biology|maths)\/papers\/([^/]+)\/?$/.exec(p))) to = '/papers/' + m[1] + '/' + m[2] + '/';
       else if ((m = /^\/next\/(chemistry|physics|biology|maths)\/(topics|mock|bank|insights|resources)(\/.*)?$/.exec(p))) to = ws('/papers/' + m[1] + '/' + m[2] + (m[3] || '/'));
-      else if ((m = /^\/next\/(chemistry|physics|maths)\/([a-z0-9-]+)\/?$/.exec(p))) to = '/' + m[1] + '/' + m[2] + '/';   // a lab (src/data/nextLabs.ts)
+      else if ((m = /^\/next\/(chemistry|physics|maths)\/([a-z0-9-]+)\/?$/.exec(p))) to = '/' + m[1] + '/' + m[2] + '/';   // a lab
     }
     if (to && to !== p) { try { r.style.visibility = 'hidden'; location.replace(to + location.search + (location.hash || fh)); return; } catch (e) { r.style.visibility = ''; } }
   }

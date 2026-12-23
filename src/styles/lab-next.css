@@ -12,6 +12,10 @@ body.flat.lab-page{padding-bottom:0}
 .flat .lab-head h1{font-size:calc(clamp(34px,4vw,52px)*var(--th))}
 .flat .lab-head .s-eyebrow{margin-top:18px}
 .flat .lab-head>.tabs{display:flex;width:max-content;max-width:100%;margin-top:22px}
+/* No blur in the labs either, as on every redesigned page (flat.css says why): the labels and buttons over a 3D
+   stage and the docks over the page lose their frosted glass, and what sits over content gets a solid fill. */
+.flat.lab-page :is(.hud,.zb,.dock,.board-selbar,.app-deck-bar,.app-tabbar){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.flat.lab-page :is(.dock,.app-deck-bar,.app-tabbar){background:var(--panel)}
 
 /* Phone: the lab's own app bar and bottom panels (SimHeader, SimWorkspace) fill the screen, as on Classic. The
    shell's bar, ribbon, tab bar and footer step aside. The bar's search, booklet and settings stay mounted (the lab's

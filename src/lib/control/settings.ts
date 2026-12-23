@@ -20,7 +20,7 @@ const one = (id: string, title: string, sub: string, keywords: string, on: () =>
 
 export function settings(): CmdItem[] {
   const d = document.documentElement.dataset;
-  const flat = d.ui === 'flat' || d.labUi === 'flat';
+  const flat = d.ui === 'flat';
   const mode = (m: Mode, title: string, sub: string, kw: string, off?: Mode) =>
     one(`mode-${m}`, title, sub, `${kw} theme appearance colours`, () => getTheme().mode === m, () => setTheme({ mode: m }), off && (() => setTheme({ mode: off })));
   const preset = (p: Exclude<PerfPreset, 'custom'>, title: string, sub: string, kw: string) =>
@@ -58,7 +58,7 @@ export function settings(): CmdItem[] {
     preset('eco', 'Eco mode', 'Plain backgrounds, simpler 3D, 30 fps. Saves battery', 'battery saver lag slow smooth fast low potato'),
     sw('motion', 'Reduce motion', 'Stops animations and spinning', 'reduced animation transitions still accessibility', () => getPerf().reducedMotion, (v) => setPerf({ reducedMotion: v })),
     ...(flat ? [] : [sw('glass', 'See-through panels', 'Blurred glass behind panels', 'transparency blur glass', () => getPerf().glass, (v) => setPerf({ glass: v }))]),
-    ...(d.labUi === 'flat' ? [] : [sw('glow', 'Background glow', 'Soft colour behind the page', 'aurora background bloom', () => getPerf().aurora, (v) => setPerf({ aurora: v }))]),
+    sw('glow', 'Background glow', 'Soft colour behind the page', 'aurora background bloom', () => getPerf().aurora, (v) => setPerf({ aurora: v })),
     sw('bloom', '3D glow', 'Glow on the 3D labs', 'bloom shine', () => getPerf().bloom, (v) => setPerf({ bloom: v })),
     sw('fps', 'FPS counter', 'Shows how smoothly the page is running', 'frames per second speed', () => getPerf().showFps, (v) => setPerf({ showFps: v })),
 

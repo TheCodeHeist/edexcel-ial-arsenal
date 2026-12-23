@@ -29,8 +29,7 @@
   // the redesign has no glass or blur, in its pages or its labs, so it needs no switch for them. Its glow holds still,
   // and its labs have none.
   let flat = $state(false);
-  let flatLab = $state(false);
-  onMount(() => { const d = document.documentElement.dataset; flat = d.ui === 'flat'; flatLab = d.labUi === 'flat'; });
+  onMount(() => { const d = document.documentElement.dataset; flat = d.ui === 'flat'; });
   let open = $state(false);
   let upd = $state<'' | 'busy' | 'new' | 'same' | 'offline'>('');
   let updDate = $state('');
@@ -294,7 +293,7 @@
         </span>
       </Switch>
 
-      {#if !flat && !flatLab}
+      {#if !flat}
         <Switch class="pp-row" checked={!p.glass} onCheckedChange={() => flip('glass')}>
           <span class="pp-txt">
             <span class="nm">Reduce transparency</span>
@@ -346,14 +345,12 @@
     </div>
 
     <div class="pp-list">
-      {#if !flatLab}
-        <Switch class="pp-row" checked={p.aurora} onCheckedChange={() => flip('aurora')}>
-          <span class="pp-txt">
-            <span class="nm">{flat ? 'Background glow' : 'Aurora glow'}</span>
-            <span class="vn">{flat ? (p.aurora ? 'Soft colour behind the page' : 'Plain background') : p.aurora ? 'Drifting ambient blobs' : 'Clean static background'}</span>
-          </span>
-        </Switch>
-      {/if}
+      <Switch class="pp-row" checked={p.aurora} onCheckedChange={() => flip('aurora')}>
+        <span class="pp-txt">
+          <span class="nm">{flat ? 'Background glow' : 'Aurora glow'}</span>
+          <span class="vn">{flat ? (p.aurora ? 'Soft colour behind the page' : 'Plain background') : p.aurora ? 'Drifting ambient blobs' : 'Clean static background'}</span>
+        </span>
+      </Switch>
 
       <Switch class="pp-row" checked={p.bloom} onCheckedChange={() => flip('bloom')}>
         <span class="pp-txt">

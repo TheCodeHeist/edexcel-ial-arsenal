@@ -11,57 +11,57 @@
 @import './practice.css';
 
 /* Center the actions directly below the stage without changing their styling. */
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-catalyst>.stage>.playbar{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-catalyst>.stage>.playbar{
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
 }
 .kn-catalyst .catalyst-action-row{display:contents}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.catalyst-action-row{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.catalyst-action-row{
   grid-column:1/-1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.stages{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.stages{
   grid-column:2;grid-row:2;justify-content:center;margin-inline:0;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.step{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.step{
   grid-row:2;justify-self:start;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.step[aria-label="Previous stage"]{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.step[aria-label="Previous stage"]{
   grid-column:1;justify-self:end;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.step[aria-label="Next stage"]{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-catalyst>.stage>.playbar>.step[aria-label="Next stage"]{
   grid-column:3;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp>.stage>.playbar,
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-measure>.stage>.playbar{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-cp>.stage>.playbar,
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-measure>.stage>.playbar{
   justify-content:center;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-measure>.stage>.playbar>.spd{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-measure>.stage>.playbar>.spd{
   flex:0 1 100%;justify-content:center;flex-wrap:wrap;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp>.stage>.playbar.practical-conditions{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-cp>.stage>.playbar.practical-conditions{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp>.stage>.playbar.practical-conditions>.playbtn{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-cp>.stage>.playbar.practical-conditions>.playbtn{
   grid-column:1/-1;justify-self:center;
 }
 
 /* Keep the Core Practicals selector in the stage header, centered on phones. */
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp>.stage>.stage-head{display:grid;grid-template-columns:minmax(0,1fr)}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp>.stage>.stage-head>.stage-tools{justify-self:center;margin-inline:0}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-cp>.stage>.stage-head{display:grid;grid-template-columns:minmax(0,1fr)}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-cp>.stage>.stage-head>.stage-tools{justify-self:center;margin-inline:0}
 
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-mech>.stage>.stage-head{display:grid;grid-template-columns:minmax(0,1fr)}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-mech>.stage>.stage-head>.stage-tools{justify-self:center;margin-inline:0}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-mech>.stage>.playbar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-mech>.stage>.playbar>.scrub{min-width:0}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-mech>.stage>.playbar>.seg{grid-column:1/-1;justify-self:center;width:fit-content;max-width:100%;justify-content:center}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-mech>.stage>.stage-head{display:grid;grid-template-columns:minmax(0,1fr)}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-mech>.stage>.stage-head>.stage-tools{justify-self:center;margin-inline:0}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-mech>.stage>.playbar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-mech>.stage>.playbar>.scrub{min-width:0}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-mech>.stage>.playbar>.seg{grid-column:1/-1;justify-self:center;width:fit-content;max-width:100%;justify-content:center}
 
-:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.kn-equil,.kn-k,.kn-industry)>.stage>.stage-head{display:grid;grid-template-columns:minmax(0,1fr)}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout:is(.kn-equil,.kn-k,.kn-industry)>.stage>.stage-head>.stage-tools{justify-self:center;margin-inline:0}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-k>.stage>.stage-head>.stage-tools:empty{display:none}
+:root[data-surface="phone"][data-ui="flat"] .layout:is(.kn-equil,.kn-k,.kn-industry)>.stage>.stage-head{display:grid;grid-template-columns:minmax(0,1fr)}
+:root[data-surface="phone"][data-ui="flat"] .layout:is(.kn-equil,.kn-k,.kn-industry)>.stage>.stage-head>.stage-tools{justify-self:center;margin-inline:0}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-k>.stage>.stage-head>.stage-tools:empty{display:none}
 
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-industry>.stage>.ctls.row{justify-content:center;align-items:flex-end}
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-industry>.stage>.ctls.row>.ctl{flex:0 1 auto;min-width:0;align-items:center}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-industry>.stage>.ctls.row{justify-content:center;align-items:flex-end}
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-industry>.stage>.ctls.row>.ctl{flex:0 1 auto;min-width:0;align-items:center}
 
 /* Kc/Kp's caption separates the selected reaction and temperature from its equation. */
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-k>.stage>.stage-head>.label-chip{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-k>.stage>.stage-head>.label-chip{
   flex-direction:column;align-items:flex-start;gap:5px;
 }

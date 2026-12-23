@@ -37,7 +37,7 @@ async function swipe(p, dialog, verify) {
 }
 try {
   const next = await pageFor('next');
-  await next.waitForFunction(() => document.documentElement.dataset.labUi === 'flat' && document.documentElement.dataset.surface === 'phone');
+  await next.waitForFunction(() => document.documentElement.dataset.ui === 'flat' && document.documentElement.dataset.surface === 'phone');
   const more = next.locator('header .app-more-btn');
   const tools = next.getByRole('dialog',{name:'Tools and settings'});
   await more.tap();

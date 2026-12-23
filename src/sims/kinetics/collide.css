@@ -20,10 +20,10 @@
 }
 
 /* Collision's actual Experiment selector lives with the playback controls. */
-:root[data-surface="phone"][data-lab-ui="flat"] .kn-collide .kn-experiment-row{
+:root[data-surface="phone"][data-ui="flat"] .kn-collide .kn-experiment-row{
   display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .kn-collide .kn-experiment-row .btn{
+:root[data-surface="phone"][data-ui="flat"] .kn-collide .kn-experiment-row .btn{
   min-height:44px;margin:0;white-space:nowrap;
 }
 .kn-experiment-row .scrub{flex:0 0 100%;min-width:0}

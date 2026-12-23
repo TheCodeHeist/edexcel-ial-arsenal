@@ -25,12 +25,12 @@
 }
 
 /* Phone Beta: every practical uses the same two-line heading structure. */
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp > .stage > .stage-head > .label-chip{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-cp > .stage > .stage-head > .label-chip{
   display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:5px;
 }
-:root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp > .stage > .stage-head > .label-chip span{
+:root[data-surface="phone"][data-ui="flat"] .layout.kn-cp > .stage > .stage-head > .label-chip span{
   min-width:0;overflow-wrap:anywhere;
 }
 @media(max-width:360px){
-  :root[data-surface="phone"][data-lab-ui="flat"] .layout.kn-cp > .stage > .stage-head > .label-chip span{min-block-size:2.4em}
+  :root[data-surface="phone"][data-ui="flat"] .layout.kn-cp > .stage > .stage-head > .label-chip span{min-block-size:2.4em}
 }
