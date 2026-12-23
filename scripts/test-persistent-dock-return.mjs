@@ -19,12 +19,15 @@ const finish = (page, selector, open) => page.waitForFunction(({selector,open}) 
   const el=document.querySelector(selector);
   return el && !el.hasAttribute('data-moving') && (el.getBoundingClientRect().height>100)===open;
 }, {selector,open});
-async function openCase(browser, test, width, height, reduced=false, layout='next') {
+async function openCase(browser, test, width, height, reduced=false, layout='next', preferences={}) {
   const [id,path,label,peer]=test, group=!!peer;
   const viewport={width,height};
   const c=await browser.newContext({...devices['iPhone 13'],viewport,screen:viewport,deviceScaleFactor:1,
     reducedMotion:reduced?'reduce':'no-preference', serviceWorkers:'block'});
-  await c.addInitScript(layout=>localStorage.setItem('arsenal-layout',JSON.stringify(layout)),layout);
+  await c.addInitScript(({layout,preferences})=>{
+    localStorage.setItem('arsenal-layout',JSON.stringify(layout));
+    for(const [name,value] of Object.entries(preferences)) localStorage.setItem(name,JSON.stringify(value));
+  }, {layout,preferences});
   const p=await c.newPage();
   p.setDefaultTimeout(11000);
   await p.goto(new URL(path,base).href,{waitUntil:'domcontentloaded',timeout:35000});
@@ -148,10 +151,10 @@ async function reverse(browser,test) {
   }finally{await c.close();}
 }
 async function swipeToPeer(browser) {
-  const {p,c,selector,button,switchTo}=await openCase(browser,cases[2],390,844);
+  const {p,c,selector,button,switchTo}=await openCase(browser,cases[2],390,844,false,'next',
+    {'arsenal-drawer-snap:d-block-colour-bench:stock':'compact'});
   try{
     await button.tap();await finish(p,selector,true);
-    await p.locator(selector+' .ui-notch').press('Home');
     await p.waitForFunction(s=>{
       const el=document.querySelector(s);
       return Math.abs(el.getBoundingClientRect().height-426)<1&&!el.hasAttribute('data-moving');
@@ -163,14 +166,28 @@ async function swipeToPeer(browser) {
     });
     await dispatch('touchStart');
     for(let i=1;i<=7;i++) { await dispatch('touchMove',i*28); await p.waitForTimeout(10); }
+    // End a deliberate drag, not a touch fling. Chromium can suppress its
+    // subsequent synthesized click after a fling, even on a different control.
+    await p.waitForTimeout(90);
     await dispatch('touchEnd');
     await p.waitForFunction(s=>{
       const el=document.querySelector(s);
-      return el.hasAttribute('data-moving')&&el.getAnimations().some(a=>a.effect?.getTiming().duration===360&&a.currentTime>=65);
+      return el.hasAttribute('data-moving')&&el.getAnimations().some(a=>a.effect?.getTiming().duration===360&&a.currentTime>=100);
     },selector);
     assert.equal(await button.getAttribute('aria-expanded'),'false','swipe commits closed before the animation ends');
     const peer=await switchTo.boundingBox();
-    await p.touchscreen.tap(peer.x+peer.width/2,peer.y+peer.height/2);
+    await switchTo.evaluate((target,s)=>{
+      target.addEventListener('click',e=>{
+        const el=document.querySelector(s);
+        const returning=el.getAnimations().some(a=>a.effect?.getTiming().duration===360&&a.playState==='running');
+        window.peerDuringReturn=e.isTrusted&&returning;
+      },{capture:true,once:true});
+    },selector);
+    const contact=[{x:peer.x+peer.width/2,y:peer.y+peer.height/2,id:2}];
+    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:contact});
+    await p.waitForTimeout(45);
+    await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await p.waitForFunction(()=>window.peerDuringReturn===true);
     assert.equal(await switchTo.getAttribute('aria-expanded'),'true');
     await p.waitForFunction(s=>{
       const el=document.querySelector(s);
