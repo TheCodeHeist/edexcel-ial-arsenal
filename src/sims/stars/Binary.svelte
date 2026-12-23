@@ -100,7 +100,7 @@
         <Seg label="View" options={[['free', 'Free view', 'Free'], ['earth', 'From the Earth', 'Earth']]} value={prefs.earth ? 'earth' : 'free'} onchange={(x) => (prefs.earth = x === 'earth')} />
       </div>
     </div>
-    <div class="systems" role="group" aria-label="Systems">
+    <div class="systems" role="group" aria-label="Systems" data-lab-presets>
       {#each SYSTEMS as x (x.id)}
         <button type="button" class="fchip" aria-pressed={prefs.sys === x.id} onclick={() => choose(x.id)}>{x.label}</button>
       {/each}
