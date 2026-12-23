@@ -117,20 +117,20 @@
           <input class="slider" type="range" min="1" max="36" step="1" bind:value={prefs.z} />
         </label>
 
-        <div class="ab-quick">
+        <div class="ab-quick" data-lab-presets>
           <span class="ab-lbl">Quick picks:</span>
           {#each [6, 7, 8, 24, 26, 29, 30] as qz (qz)}
             {@const qe = ELEMENTS[qz - 1]}
-            <button type="button" class="chip" class:on={prefs.z === qz} onclick={() => (prefs.z = qz)}>
+            <button type="button" class="chip" class:on={prefs.z === qz} aria-pressed={prefs.z === qz} onclick={() => (prefs.z = qz)}>
               {qe.sym}{qz === 24 || qz === 29 ? ' ★' : ''}
             </button>
           {/each}
         </div>
 
-        <div class="ab-quick">
+        <div class="ab-quick" data-lab-presets>
           <span class="ab-lbl">Charge:</span>
           {#each [-2, -1, 0, 1, 2, 3] as q (q)}
-            <button type="button" class="chip" class:on={prefs.charge === q}
+            <button type="button" class="chip" class:on={prefs.charge === q} aria-pressed={prefs.charge === q}
               disabled={q > el.z || (el.z === 1 && q < -1) || (el.group === 18 && q !== 0)}
               onclick={() => (prefs.charge = q)}>
               {q === 0 ? 'Atom (0)' : q > 0 ? `+${q}` : `${q}`}

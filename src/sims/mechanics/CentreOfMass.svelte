@@ -200,7 +200,7 @@
       </div>
     </div>
 
-    <div class="mc-presets">
+    <div class="mc-presets" data-lab-presets>
       <small>Presets</small>
       {#if prefs.mode === '2d'}
         {#each Object.entries(PRESETS_2D) as [id, p] (id)}
@@ -362,7 +362,7 @@
       {#if prefs.mode === '2d'}
         <div class="ctl">
           <span class="ctl-l">Suspension pivot P</span>
-          <div class="mc-presets" style="margin:0">
+          <div class="mc-presets" data-lab-presets style="margin:0">
             {#each pivotOpts as pv, idx (pv.label)}
               <button type="button" class="chip" aria-pressed={prefs.pivotIdx === idx} onclick={() => (prefs.pivotIdx = idx as 0 | 1 | 2)}>{pv.label}</button>
             {/each}

@@ -138,12 +138,12 @@
         </svg>
       </div>
 
-      <div class="playbar">
+      <div class="playbar" data-lab-presets>
         <button type="button" class="chip" class:on={prefs.showRadius} onclick={() => (prefs.showRadius = !prefs.showRadius)}>Overlay covalent radius</button>
-        <button type="button" class="chip" class:on={prefs.selectedZ === 5} onclick={() => (prefs.selectedZ = 5)}>Be → B dip</button>
-        <button type="button" class="chip" class:on={prefs.selectedZ === 8} onclick={() => (prefs.selectedZ = 8)}>N → O dip</button>
-        <button type="button" class="chip" class:on={prefs.selectedZ === 13} onclick={() => (prefs.selectedZ = 13)}>Mg → Al dip</button>
-        <button type="button" class="chip" class:on={prefs.selectedZ === 16} onclick={() => (prefs.selectedZ = 16)}>P → S dip</button>
+        <button type="button" class="chip" class:on={prefs.selectedZ === 5} aria-pressed={prefs.selectedZ === 5} onclick={() => (prefs.selectedZ = 5)}>Be → B dip</button>
+        <button type="button" class="chip" class:on={prefs.selectedZ === 8} aria-pressed={prefs.selectedZ === 8} onclick={() => (prefs.selectedZ = 8)}>N → O dip</button>
+        <button type="button" class="chip" class:on={prefs.selectedZ === 13} aria-pressed={prefs.selectedZ === 13} onclick={() => (prefs.selectedZ = 13)}>Mg → Al dip</button>
+        <button type="button" class="chip" class:on={prefs.selectedZ === 16} aria-pressed={prefs.selectedZ === 16} onclick={() => (prefs.selectedZ = 16)}>P → S dip</button>
       </div>
     {:else}
       <Carousel newDesignPhoneLab noun="elements" listClass="picker" role="group" aria-label="Choose an element for successive IEs">
