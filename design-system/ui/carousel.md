@@ -42,7 +42,8 @@ The New Design phone lab variant uses a flat, full-height 24px edge with a contr
 hit target. Its solid fill matches the local stage or drawer surface in each theme; for a custom non-flat surface,
 set `--car-option-edge-fill` to the intended solid token. No circle, border, shadow, gradient, or reserved gutter.
 At the start show only Later, in the middle both when both directions overflow, at the end only Earlier, and
-when all choices fit show neither. Earlier/later follow reading direction in LTR and RTL. Keep naturally wrapped
+when all choices fit show neither. Clamp the paint to the scrollport itself, including its exact top, bottom,
+and outside edges; never paint over its outer margins. Earlier/later follow reading direction in LTR and RTL. Keep naturally wrapped
 choices (including Shapes and Polarity) wrapped and leave non-lab carousels on the default treatment.
 
 For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in phone

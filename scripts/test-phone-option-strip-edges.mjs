@@ -18,6 +18,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
 async function start({w=390,h=844,theme='light',next=true,desktop=false,rtl=false}={}){
  const p=await browser.newPage({...(desktop?{}:devices['iPhone 13']),viewport:{width:w,height:h},screen:{width:w,height:h},colorScheme:theme,reducedMotion:'reduce',serviceWorkers:'block'});
  p.setDefaultTimeout(13000);
+ p.setDefaultNavigationTimeout(45000);
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  await p.addInitScript(({next,theme,rtl})=>{
@@ -43,9 +44,9 @@ async function measure(list){
    const rgb=color=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=color;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data];};
    const arrows=[...track.querySelectorAll('.car-arrow')].map(a=>{
     const b=a.getBoundingClientRect(), aa=getComputedStyle(a), pp=getComputedStyle(a,'::before');
-    return {vis:aa.visibility==='visible'&&aa.pointerEvents!=='none',hit:a.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),x:b.x,w:b.width,h:b.height,paintWidth:pp.width,paint:rgb(pp.backgroundColor),gradient:pp.backgroundImage,border:aa.borderTopWidth,radius:aa.borderRadius,shadow:aa.boxShadow,color:rgb(aa.color),tab:a.tabIndex,label:a.getAttribute('aria-label')};
+    return {vis:aa.visibility==='visible'&&aa.pointerEvents!=='none',hit:a.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),x:b.x,y:b.y,w:b.width,h:b.height,paintWidth:pp.width,paintHeight:pp.height,paint:rgb(pp.backgroundColor),gradient:pp.backgroundImage,border:aa.borderTopWidth,radius:aa.borderRadius,shadow:aa.boxShadow,color:rgb(aa.color),tab:a.tabIndex,label:a.getAttribute('aria-label')};
    });
-   return {arrows,background,mask:s.maskImage,scrollbar:s.scrollbarWidth,max:el.scrollWidth-el.clientWidth,left:el.scrollLeft,h:tr.height,right:tr.right,geometry:[lr.x,lr.width,lr.height,el.scrollWidth,s.paddingInlineStart,s.paddingInlineEnd]};
+   return {arrows,background,mask:s.maskImage,scrollbar:s.scrollbarWidth,max:el.scrollWidth-el.clientWidth,left:el.scrollLeft,h:tr.height,right:tr.right,rtl:s.direction==='rtl',scrollport:[lr.x,lr.y,lr.right,lr.height],geometry:[lr.x,lr.width,lr.height,el.scrollWidth,s.paddingInlineStart,s.paddingInlineEnd]};
  });
 }
 async function state(p,list,label,expected){
@@ -56,7 +57,14 @@ async function state(p,list,label,expected){
  const d=await measure(list);
  assert.equal(d.mask,'none');assert.equal(d.scrollbar,'none');assert.deepEqual(d.arrows.map(a=>a.vis),expected);
  for(const [i,a] of d.arrows.entries()){
-  assert.equal(a.w,44);assert.equal(a.h,d.h);assert.equal(a.paintWidth,'24px');
+  assert.equal(a.w,44);assert.equal(a.paintWidth,'24px');
+  if(a.vis){
+   const [left,top,right,height]=d.scrollport, alignsLeft=(i===0)!==d.rtl;
+   const near=(actual,expected,message)=>assert.ok(Math.abs(actual-expected)<.1,`${message}: ${actual} vs ${expected}`);
+   near(a.y,top,'arrow top meets the scrollport');near(a.h,height,'arrow ends at the scrollport bottom');
+   near(parseFloat(a.paintHeight),height,'paint covers the whole scrollport height');
+   near(a.x+(alignsLeft?0:a.w),alignsLeft?left:right,'paint reaches the outside scrollport edge');
+  }
   assert.equal(a.gradient,'none');assert.equal(a.radius,'0px');assert.equal(a.border,'0px');assert.equal(a.shadow,'none');
   assert.equal(a.tab,-1);assert.match(a.label,i===0?/^Earlier /:/^Later /);
   if(a.vis){assert.deepEqual(a.paint,d.background,'paint should match the solid stage or panel');assert.notDeepEqual(a.color,a.paint);}
@@ -76,7 +84,7 @@ async function active([slug,route,label,constant],options={}){
   const a=await state(p,l,label,[false,overflow]);
   assert.ok(a.right<=(options.w||390)+1);
   if(!overflow){assert.ok(await physicallyHits(first));assert.ok(await physicallyHits(last));}
-  const save=async name=>{if(shots)await t.screenshot({path:join(shots,`candidate-${options.theme||'light'}-${slug}-${options.w||390}-${name}.png`),scale:'css'});};
+  const save=async name=>{if(shots)await t.screenshot({path:join(shots,`candidate-${options.theme||'light'}-${slug}-${options.w||390}${options.rtl?'-rtl':''}-${name}.png`),scale:'css'});};
   await save('start');
   if(overflow){
    assert.ok(await physicallyHits(first));
@@ -99,6 +107,12 @@ async function active([slug,route,label,constant],options={}){
    if(options.rtl){assert.ok(a.arrows[1].x<a.arrows[0].x);assert.ok(end.left<0);}
    await tapPage(false);
    await to(0);const back=await state(p,l,label,[false,true]);assert.deepEqual(back.geometry,a.geometry);assert.ok(await physicallyHits(first));
+   if(slug==='energetics-heat'){
+    await to(1);await state(p,l,label,[true,false]);
+    await last.tap();assert.equal(await last.getAttribute('aria-pressed'),'true');
+    await to(0);await state(p,l,label,[false,true]);
+    await first.tap();assert.equal(await first.getAttribute('aria-pressed'),'true');
+   }
    if(slug==='acid-strength'&&options.theme==='light'){
     await p.evaluate(()=>document.documentElement.dataset.mode='dark');
     await p.waitForFunction(label=>{

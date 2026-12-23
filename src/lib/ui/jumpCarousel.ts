@@ -73,6 +73,15 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
     sign = sel.rtl && getComputedStyle(list).direction === 'rtl' ? -1 : 1;
     max = list.scrollWidth - list.clientWidth;
     if (labOptions && max > 2 && root.dataset.surface === 'phone' && root.dataset.ui === 'flat') {
+      // The list may have its own margins within the wrapper. Cover the actual
+      // scrollport, not those margins, and leave the options' layout alone.
+      const bounds = track.getBoundingClientRect(), viewport = list.getBoundingClientRect();
+      for (const [edge, offset] of Object.entries({
+        top: viewport.top - bounds.top,
+        right: bounds.right - viewport.right,
+        bottom: bounds.bottom - viewport.bottom,
+        left: viewport.left - bounds.left,
+      })) track.style.setProperty(`--car-option-inset-${edge}`, `${offset}px`);
       const fill = optionSurface(list);
       if (fill) track.style.setProperty('--car-option-local-fill', fill);
       else track.style.removeProperty('--car-option-local-fill');
@@ -122,7 +131,7 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
 
   const observed = new Set<Element>();
   const syncChoices = () => {
-    const current = new Set([list, ...list.children]);
+    const current = new Set([list, ...list.children, ...(labOptions ? [track] : [])]);
     for (const element of observed) {
       if (!current.has(element)) { unobserveResize(element); observed.delete(element); }
     }
