@@ -7,6 +7,10 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import MobileControls from './MobileControls.svelte';
+
   import { Carousel } from '../../components/ui/carousel';
   /* Conjugate Pairs & Salt Hydrolysis: Brønsted–Lowry proton transfer & why salts aren't always pH 7 (Spec 14.1–14.2). */
   import { CONJUGATES, SALTS } from './salts';
@@ -15,6 +19,11 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: SaltsPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let phone = $state(false), stage = $state<HTMLElement>();
+  const modal = $derived(phone && !off);
+  const modalId = 'acidbase-salts-controls';
+  onMount(() => watchNextPhone(active => { phone = active; }));
 
   const conj = $derived(CONJUGATES.find((c) => c.id === prefs.conjId) ?? CONJUGATES[0]);
   const salt = $derived(SALTS.find((s) => s.id === prefs.saltId) ?? SALTS[1]);
@@ -28,7 +37,7 @@
   });
 </script>
 
-<main class="layout ac-salts" hidden={off}>
+<main class="layout ac-salts" hidden={off} bind:this={stage} data-app-controls-modal={modal ? modalId : undefined}>
   <section class="panel stage" aria-label="Brønsted-Lowry conjugate pairs">
     <div class="ph"><h2>Brønsted–Lowry conjugate acid–base pairs</h2></div>
     <Carousel newDesignPhoneLab noun="a proton-transfer reaction" listClass="picker" role="group" aria-label="Choose a proton-transfer reaction">
@@ -68,7 +77,16 @@
     <p class="note pad">{salt.why}</p>
   </section>
 
-  <aside class="side">
+  {#if !modal}<aside class="side">{@render controls()}</aside>{/if}
+</main>
+
+{#if modal}
+  <MobileControls id={modalId} scope="acidbase:salts" labClass="ac-salts" host={stage}>
+    {@render controls()}
+  </MobileControls>
+{/if}
+
+{#snippet controls()}
     <section class="panel" aria-label="Definitions and exam rules">
       <div class="ph"><h2>Definitions &amp; exam rules</h2></div>
       <div class="facts pad">
@@ -83,5 +101,4 @@
         </ul>
       </div>
     </section>
-  </aside>
-</main>
+{/snippet}

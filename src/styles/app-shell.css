@@ -743,7 +743,7 @@
 :root[data-surface="phone"][data-app-workspace="1"] .app-deck-tab span{
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-:root[data-surface="phone"][data-app-workspace="1"] .app-deck-tab[aria-selected="true"]{
+:root[data-surface="phone"][data-app-workspace="1"] .app-deck-tab:is([aria-selected="true"],[aria-current="true"]){
   background:var(--accent-soft);
   border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
   color:var(--accent);
