@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2022_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "A negative ΔH means an exothermic reaction. Reacting an acid with an alkali to form 1 mol of water is neutralisation.",
+      "right": "ΔH is negative (−55.8 kJ mol⁻¹), so energy is released and the reaction is exothermic. Ethanoic acid reacts with potassium hydroxide to form salt and 1 mol of water, which is neutralisation.",
+      "wrong": {
+        "A": "A negative ΔH means exothermic, not endothermic, and reacting an acid with an alkali is neutralisation, not formation from elements.",
+        "B": "This spots neutralisation, but a negative ΔH (−55.8 kJ mol⁻¹) means energy is released (exothermic), not taken in (endothermic).",
+        "C": "Standard enthalpy of formation makes 1 mol of one compound from its elements. Here an acid and alkali react to make salt and water, which is neutralisation."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Standard enthalpy change of atomisation forms 1 mol of gaseous atoms from the element in its standard state.",
+      "right": "Cl₂(g) → 2Cl(g) forms 2 mol of gaseous chlorine atoms, not 1 mol. It shows the Cl—Cl bond enthalpy, which is twice the atomisation enthalpy.",
+      "wrong": {
+        "A": "Mg(s) → Mg(g) forms 1 mol of gaseous Mg atoms from solid magnesium in its standard state, so it is atomisation.",
+        "C": "½O₂(g) → O(g) forms 1 mol of gaseous O atoms from O₂(g) in its standard state, so it is atomisation.",
+        "D": "Hg(l) → Hg(g) forms 1 mol of gaseous Hg atoms from liquid mercury in its standard state, so it is atomisation."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Divide mass by Mr to get moles, then divide the energy change in kJ by moles. A temperature rise gives a negative ΔH.",
+      "right": "Moles of NaHCO₃ = 5.20 ÷ 84.0 = 0.0619 mol. Energy = 1030 J = 1.03 kJ. Because temperature rises, ΔH is negative: −1.03 ÷ 0.0619 = −16.6 kJ mol⁻¹.",
+      "wrong": {
+        "A": "This divides 1030 J by Mr (1030 ÷ 84.0 = 12.3), forgetting both the 5.20 g mass and the conversion from joules to kilojoules.",
+        "C": "This calculates (1030 ÷ 84.0) × 5.20 = 63.8 instead of converting to kJ and dividing by moles (5.20 ÷ 84.0).",
+        "D": "This leaves the energy in joules (−1030 ÷ 0.0619 = −16 600 J mol⁻¹) instead of converting joules to kilojoules."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Use ΔH = sum of bonds broken − sum of bonds formed, counting every single and double bond in the equation.",
+      "right": "Bonds broken = E(C=O) + 2(413) + 498 = E(C=O) + 1324. Bonds formed = 2(805) + 2(464) = 2538. Since E(C=O) + 1324 − 2538 = −591, E(C=O) = 623 kJ mol⁻¹.",
+      "wrong": {
+        "B": "This mixes up the bond totals and calculates 805 + 464 − 591 = 678 kJ mol⁻¹, missing the remaining C—H, O=O, C=O and O—H bonds.",
+        "C": "805 kJ mol⁻¹ is the value given in the table for C=O in CO₂, not the C=O bond enthalpy in methanal.",
+        "D": "This counts only one C—H bond in methanal instead of two, making the calculated C=O enthalpy 413 kJ mol⁻¹ too high (623 + 413 = 1036)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "More electrons give stronger London forces and higher boiling temperatures. Water also has hydrogen bonding, making its boiling temperature highest.",
+      "right": "CH₄ (10 electrons), Cl₂ (34 electrons) and Br₂ (70 electrons) only have London forces, so boiling temperature rises with electron number. H₂O forms strong hydrogen bonds, so it is highest: CH₄ < Cl₂ < Br₂ < H₂O.",
+      "wrong": {
+        "A": "This reverses the entire order from highest boiling temperature down to lowest, instead of increasing order.",
+        "B": "CH₄ has far fewer electrons than Br₂ (10 vs 70) and weaker London forces, so CH₄ boils much lower than Br₂.",
+        "C": "CH₄ has fewer electrons than Cl₂ so it boils lower, and H₂O has hydrogen bonding so it boils higher than Br₂."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "In ice, water molecules form an open hydrogen-bonded lattice where each molecule has four tetrahedral neighbours, altering both spacing and bond angle.",
+      "right": "The statement that the H—O—H bond angle is the same in ice and water is false. In ice's rigid tetrahedral hydrogen-bonded network, the H—O—H angle opens slightly compared with liquid water.",
+      "wrong": {
+        "A": "This is true: ice floats on water because its open hydrogen-bonded lattice has a lower density than liquid water.",
+        "B": "This is true: hydrogen bonds hold H₂O molecules in fixed positions further apart in ice than in liquid water.",
+        "D": "This is true: hydrogen bonds hold the H₂O molecules together in ice's crystal structure."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Every molecule has London forces. Polar molecules also have permanent dipole–permanent dipole forces, and —OH groups allow hydrogen bonding.",
+      "right": "The molecule has an —OH group, so it forms hydrogen bonds. Its polar C=O, C—O and O—H bonds create permanent dipole–permanent dipole forces, and all molecules have London forces.",
+      "wrong": {
+        "A": "This leaves out permanent dipole–permanent dipole forces, which are present because of the polar C=O and C—O bonds.",
+        "B": "This leaves out London forces, which exist between all molecules due to temporary shifting electron clouds.",
+        "C": "This leaves out hydrogen bonding, which occurs because the molecule has an —OH group."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "B",
+      "idea": "For straight-chain alkanes, longer carbon chains have more electrons and greater surface area, giving stronger London forces and higher boiling temperatures.",
+      "right": "Hexane has the longest chain (6 carbons) compared with pentane (5), butane (4) and propane (3). With the most electrons and largest surface contact, hexane has the strongest London forces and highest boiling temperature.",
+      "wrong": {
+        "A": "Butane only has 4 carbons, so it has fewer electrons and weaker London forces than hexane.",
+        "C": "Pentane has 5 carbons, fewer than hexane's 6 carbons, so its London forces are weaker.",
+        "D": "Propane only has 3 carbons, giving it the fewest electrons and weakest London forces of the four."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "A",
+      "idea": "Among structural isomers, more branching makes the molecule more compact, reducing surface contact and weakening London forces.",
+      "right": "All four structures are C₇H₁₆ isomers. A (2,4-dimethylpentane) has two branches, giving the smallest surface contact and weakest London forces, so it has the lowest boiling temperature.",
+      "wrong": {
+        "B": "3-methylhexane has only one branch, so its molecules pack closer together with stronger London forces than 2,4-dimethylpentane.",
+        "C": "2-methylhexane has only one branch, giving more surface contact and a higher boiling temperature than 2,4-dimethylpentane.",
+        "D": "Heptane is unbranched, giving the largest surface contact and the highest boiling temperature of the four isomers."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Non-polar solutes dissolve best in non-polar solvents because solute–solvent forces match the intermolecular forces broken.",
+      "right": "C₃₅H₇₂ is a large non-polar hydrocarbon with only London forces. Hexane is also a non-polar alkane with London forces, so it dissolves C₃₅H₇₂ best.",
+      "wrong": {
+        "A": "Butan-1-ol has a polar —OH group and strong hydrogen bonds, which do not mix easily with a long non-polar hydrocarbon.",
+        "B": "Ethanoic acid has polar bonds and strong hydrogen bonding between its molecules, so non-polar C₃₅H₇₂ dissolves poorly in it.",
+        "D": "Water is strongly polar and hydrogen-bonded; water molecules attract each other far more strongly than they attract non-polar C₃₅H₇₂."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Concentrated phosphoric acid dehydrates alcohols into alkenes by removing a water molecule.",
+      "right": "Heating an alcohol with concentrated phosphoric acid removes —OH and a neighbouring H as water, forming a C=C double bond.",
+      "wrong": {
+        "A": "Acidified potassium dichromate(VI) oxidises primary and secondary alcohols into aldehydes, carboxylic acids or ketones, not alkenes.",
+        "B": "Anhydrous calcium sulfate is a drying agent used to remove traces of water from organic liquids, not a dehydrating reagent to form alkenes.",
+        "D": "Ethanolic potassium hydroxide converts halogenoalkanes into alkenes by elimination, not alcohols."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "Find sulfur's oxidation number in SO₄²⁻ using −2 for each oxygen, then write it as a Roman numeral.",
+      "right": "Four oxygens total 4 × (−2) = −8. For the overall ion charge to be −2 (S − 8 = −2), sulfur must be +6, so the ion is sulfate(VI).",
+      "wrong": {
+        "A": "Sulfate(II) means sulfur is +2, which would give a 6− ion (2 − 8 = −6) rather than SO₄²⁻.",
+        "B": "Sulfate(IV) means sulfur is +4, which matches SO₃²⁻ (4 − 6 = −2), not SO₄²⁻.",
+        "D": "Sulfate(VIII) means sulfur is +8, which would make SO₄ neutral (8 − 8 = 0) instead of a 2− ion."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Use known oxidation numbers (Ca is +2, Mg is +2, Na is +1, O is −2) so the sum matches 0 for a neutral compound.",
+      "right": "In Ca(NO₃)₂, Ca is +2 so each NO₃⁻ ion has a −1 charge. With three oxygens at −2 each (N − 6 = −1), nitrogen is +5.",
+      "wrong": {
+        "B": "In Mg₃N₂, three Mg²⁺ ions give +6, so two nitrogen atoms must total −6, meaning nitrogen is −3.",
+        "C": "In N₂O₃, three oxygens give −6, so two nitrogens total +6, meaning nitrogen is +3.",
+        "D": "In NaNO₂, Na is +1 and two oxygens give −4, so +1 + N − 4 = 0 makes nitrogen +3."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "An oxidising agent takes electrons from another species, so its own oxidation number decreases.",
+      "right": "In Cu²⁺ + 2Ag → 2Ag⁺ + Cu, Cu²⁺ gains electrons and drops in oxidation number from +2 to 0 while oxidising Ag to Ag⁺. So Cu²⁺ acts as an oxidising agent.",
+      "wrong": {
+        "B": "In 2Cu⁺ + O²⁻ → Cu₂O, copper stays at +1 on both sides, so this is not a redox reaction.",
+        "C": "In 3Cu + O₂ → Cu₂O + CuO, copper goes from 0 to +1 and +2, so copper is oxidised and acts as a reducing agent.",
+        "D": "In Cu + Hg²⁺ → Hg + Cu²⁺, copper goes from 0 to +2, so copper is oxidised and acts as a reducing agent."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Multiply each half-equation so that electrons lost equal electrons gained, then add them together and cancel electrons.",
+      "right": "Cu loses 2e⁻ while NO₃⁻ gains 3e⁻. Multiply the copper equation by 3 (6e⁻) and the nitrate equation by 2 (6e⁻), then add to get 3Cu + 2NO₃⁻ + 8H⁺ → 3Cu²⁺ + 2NO + 4H₂O.",
+      "wrong": {
+        "A": "Adding the half-equations 1 : 1 leaves 2e⁻ lost and 3e⁻ gained unbalanced, giving +3 charge on the left and +2 on the right.",
+        "B": "Doubling the copper equation gives 4e⁻ lost against 3e⁻ gained, so charges and electrons do not balance.",
+        "D": "Using 6Cu gives 12e⁻ lost, while 2NO₃⁻ only takes 6e⁻, leaving the ionic charge unbalanced (+6 on the left vs +12 on the right)."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "A burette titre uses two readings (start and end), so the total uncertainty is 2 × ±0.05 cm³ = ±0.10 cm³.",
+      "right": "Total uncertainty = 2 × 0.05 = 0.10 cm³. Percentage uncertainty = (0.10 ÷ 13.25) × 100% = ±0.75%.",
+      "wrong": {
+        "A": "This uses only one reading's uncertainty (0.05 ÷ 13.25 × 100% = 0.38%), forgetting that a titre needs both initial and final readings.",
+        "C": "This doubles the uncertainty twice: (0.20 ÷ 13.25) × 100% = 1.5%.",
+        "D": "This multiplies by 1000 instead of 100 when turning the fraction into a percentage: (0.10 ÷ 13.25) × 1000 = 7.5%."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Split soluble aqueous substances into ions, keep insoluble solids and liquid water whole, and cancel only true spectator ions.",
+      "right": "Ba(OH)₂(aq) and H₂SO₄(aq) are dissolved, while BaSO₄(s) is an insoluble precipitate and H₂O(l) is covalent. Nothing stays unchanged in solution, so all four reacting ions stay in the ionic equation.",
+      "wrong": {
+        "B": "This leaves out the H⁺(aq) + OH⁻(aq) → H₂O(l) neutralisation part of the reaction.",
+        "C": "This leaves out the Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s) precipitation part of the reaction.",
+        "D": "This writes Ba²⁺(s) + SO₄²⁻(s) as separated ions on the right instead of the solid ionic lattice BaSO₄(s)."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "D",
+      "idea": "Ammonium chloride contains NH₄⁺ and Cl⁻ ions. Test NH₄⁺ with NaOH(aq) and indicator paper, and Cl⁻ with acidified silver nitrate.",
+      "right": "Test 3 (acidified AgNO₃) gives a white precipitate of AgCl for Cl⁻. Test 4 (warming with NaOH(aq)) releases NH₃ gas, turning damp red litmus blue for NH₄⁺.",
+      "wrong": {
+        "A": "A flame test gives no colour for NH₄⁺, and acidified barium nitrate tests for sulfate ions, not chloride ions.",
+        "B": "Test 3 identifies Cl⁻, but test 1 (flame test) does not identify ammonium ions.",
+        "C": "Test 4 identifies NH₄⁺, but test 2 (acidified barium nitrate) tests for sulfate ions and gives no precipitate with Cl⁻."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "B",
+      "idea": "Endothermic forward reactions are favoured by high temperature. Reactions forming more moles of gas are favoured by low pressure.",
+      "right": "ΔH is +176 kJ mol⁻¹ (endothermic), so high temperature shifts equilibrium right. The forward reaction makes 2 mol of gas from 0 mol of gas, so low pressure also shifts it right.",
+      "wrong": {
+        "A": "High temperature favours the endothermic forward reaction, but high pressure shifts equilibrium toward the side with fewer gas moles (the solid left side).",
+        "C": "Low temperature favours the exothermic reverse reaction, and high pressure favours the solid left side with 0 mol of gas.",
+        "D": "Low pressure helps form more gas, but low temperature favours the exothermic reverse reaction, lowering the yield."
+      },
+      "checked": "machine"
+    },
+    "19": {
+      "key": "C",
+      "idea": "Compressing the gas first raises the concentration of brown NO₂ (making it darker), then equilibrium shifts to fewer gas moles (N₂O₄), making it lighter.",
+      "right": "Compressing the syringe packs the same NO₂ molecules into a smaller volume, so the colour turns darker immediately. Equilibrium then shifts right to N₂O₄ (2 mol gas → 1 mol gas), turning it lighter.",
+      "wrong": {
+        "A": "The mixture turns darker right on compression because concentration rises, but it does not stay that dark because equilibrium shifts toward colourless N₂O₄.",
+        "B": "Equilibrium shifts toward colourless N₂O₄ to lighten the mixture, but you first see a sudden darkening when the volume shrinks.",
+        "D": "This reverses the sequence: compression raises NO₂ concentration first (darker), before equilibrium shifts to N₂O₄ (lighter)."
+      },
+      "checked": "machine"
+    }
+  }
+}

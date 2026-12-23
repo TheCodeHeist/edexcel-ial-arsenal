@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2020_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Enthalpy change of atomisation forms 1 mol of gaseous atoms from the element. Breaking bonds is endothermic (+).",
+      "right": "To make 1 mol of Cl(g) atoms, you break half a mole of Cl–Cl bonds: ½ Cl₂(g) → Cl(g). Breaking bonds takes in energy, so ΔH = +243.0 ÷ 2 = +121.5 kJ mol⁻¹.",
+      "wrong": {
+        "A": "+243.0 is the energy to break 1 mol of Cl₂ into 2 mol of Cl atoms. Atomisation is defined per mole of gaseous atoms formed, so divide by 2.",
+        "B": "This makes two mistakes: it uses 1 mol of Cl₂ (giving 2 mol of atoms) instead of ½ mol, and gives a negative sign even though bond breaking is endothermic.",
+        "D": "The size (121.5) is right, but bond breaking always absorbs energy. So the enthalpy change of atomisation must be positive, not negative."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "A negative enthalpy change (ΔH < 0) means the reaction is exothermic and releases heat into the solution.",
+      "right": "Since ΔH is −56 kJ mol⁻¹, energy is released to the surroundings. That makes the reaction exothermic, so the temperature of the solution increases.",
+      "wrong": {
+        "B": "Exothermic is right because ΔH is negative, but releasing heat into the solution makes the thermometer reading go up, not down.",
+        "C": "Temperature increases when heat is released, which happens in an exothermic reaction. A negative ΔH never means endothermic.",
+        "D": "Endothermic reactions have a positive ΔH and absorb heat, cooling the surroundings. Here ΔH is negative, so it is exothermic and warms up."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Hydrogen bonding holds ice in an open lattice, making ice less dense than liquid water. Water dissolves ionic compounds because its molecules are polar.",
+      "right": "Water dissolves ionic compounds because polar water molecules attract positive and negative ions (ion–dipole forces), not because of hydrogen bonds between water molecules.",
+      "wrong": {
+        "A": "In ice, hydrogen bonds hold molecules in a fixed open lattice. When ice melts, some hydrogen bonds break and molecules pack closer together.",
+        "B": "Ice floats because it is less dense than liquid water. That lower density comes from the open hydrogen-bonded lattice in ice.",
+        "C": "Freezing forms a rigid, open lattice held by hydrogen bonds, which takes up more space than liquid water. So volume expands because of hydrogen bonding."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Unbranched alkanes have a larger surface area of contact, stronger London forces and higher boiling temperatures than branched isomers.",
+      "right": "All three are C₆H₁₄ isomers with London forces only. Highly branched X (2,2-dimethylbutane) is most compact, singly branched Z (3-methylpentane) is in between, and straight-chain Y (hexane) has the largest surface area. Increasing order is X, Z, Y.",
+      "wrong": {
+        "A": "This puts straight-chain Y lowest and Z highest. Straight-chain Y has the most surface contact and strongest London forces, so Y has the highest boiling temperature.",
+        "B": "This correctly puts X lowest, but swaps Y and Z. Straight-chain Y has more surface contact than singly branched Z, so Y boils higher than Z.",
+        "C": "This reverses the order completely, listing decreasing boiling temperatures instead of increasing. Straight-chain Y is highest and compact X is lowest."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "B",
+      "idea": "Disproportionation happens when the same element is both oxidised and reduced in the same reaction.",
+      "right": "Oxygen in H₂O₂ has oxidation number −1. It drops to −2 in H₂O (reduction) and rises to 0 in O₂ (oxidation), so oxygen is both oxidised and reduced.",
+      "wrong": {
+        "A": "In a displacement reaction, a more reactive element pushes out a less reactive one from a compound. Nothing is displaced here.",
+        "C": "Elimination removes a small molecule from an organic molecule to form a double bond. Here inorganic H₂O₂ decomposes.",
+        "D": "Hydrolysis uses water as a reactant to split another molecule. Here water is a product, not a reactant."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "B",
+      "idea": "Convert gas volume from cm³ to dm³ (÷ 1000) to get moles of O₂ per second, then use the 2 : 1 equation ratio for H₂O₂.",
+      "right": "0.50 cm³ s⁻¹ = 5.0 × 10⁻⁴ dm³ s⁻¹ of O₂. Rate of O₂ = (5.0 × 10⁻⁴) ÷ 24 = 2.08 × 10⁻⁵ mol s⁻¹. Since 2 mol H₂O₂ form 1 mol O₂, multiply by 2: 4.2 × 10⁻⁵ mol s⁻¹.",
+      "wrong": {
+        "A": "This forgets to convert 0.50 cm³ to dm³, doing 0.50 ÷ 24 = 2.1 × 10⁻² (and also misses the × 2 ratio). Always match cm³ to 24 000 cm³ mol⁻¹.",
+        "C": "2.1 × 10⁻⁵ mol s⁻¹ is the rate of O₂ formation. Because 2 mol of H₂O₂ decompose for every 1 mol of O₂ formed, you must multiply by 2.",
+        "D": "This divides the O₂ rate (2.1 × 10⁻⁵) by 2 instead of multiplying by 2. Two moles of H₂O₂ break down for each mole of O₂, so H₂O₂ is used up twice as fast."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Balance oxygen atoms with H₂O, hydrogen atoms with H⁺, and total electric charge on both sides with electrons (e⁻).",
+      "right": "7 O atoms on the left need z = 7 H₂O on the right. That gives 14 H atoms, so x = 14 H⁺. Total charge on the right is +6, and left before electrons is (−2 + 14) = +12, so y = 6 e⁻.",
+      "wrong": {
+        "B": "Using 3 electrons comes from looking at one Cr (+6 to +3) instead of two Cr atoms. With 3 e⁻, the charges are +9 on the left and +6 on the right.",
+        "C": "Putting 3.5 H₂O only balances half the 7 oxygen atoms in Cr₂O₇²⁻, and 7 H⁺ gives an odd charge that cannot balance the right side.",
+        "D": "Both 7 H⁺ and 3.5 H₂O fail to balance the 7 oxygen atoms, and 3 e⁻ is for one Cr atom rather than two, leaving both atoms and charges unbalanced."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "Potassium is in Group 1 so its oxidation number is always +1. The sum of oxidation numbers in a neutral compound is 0.",
+      "right": "With K at +1 and each O at −½, one K⁺ balances two O atoms: (+1) + 2(−½) = 0. So the formula is KO₂ (potassium superoxide).",
+      "wrong": {
+        "A": "In K₂O, oxygen has its usual −2 oxidation number, because 2(+1) + (−2) = 0. If O were −½, potassium would have to be +¼.",
+        "B": "In K₂O₂ (a peroxide), oxygen has an oxidation number of −1, since 2(+1) + 2(−1) = 0. Here oxygen is −½, not −1.",
+        "C": "In K₂O₃, 2(+1) + 3(−½) = +½, which does not add up to zero. Potassium would need an impossible +¾ oxidation state."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "B",
+      "idea": "Group 2 nitrates and lithium nitrate decompose to give NO₂; other Group 1 nitrates only give O₂. Lithium gives a red flame test.",
+      "right": "Lithium is the only Group 1 metal whose nitrate decomposes like Group 2 nitrates to produce brown NO₂ gas, and lithium ions give a red flame test.",
+      "wrong": {
+        "A": "Barium nitrate produces NO₂ when heated, but barium gives a pale green flame, not red.",
+        "C": "Magnesium nitrate gives NO₂ when heated, but magnesium gives no colour in a Bunsen flame, not red.",
+        "D": "Rubidium gives a red-violet flame, but rubidium nitrate (like sodium and potassium nitrates) only decomposes to rubidium nitrite and oxygen, with no NO₂."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "A",
+      "idea": "Nitrogen dioxide (NO₂) is a brown, acidic gas that turns damp blue litmus paper red.",
+      "right": "NO₂ is a brown gas. When it dissolves in water on the damp paper, it forms an acidic solution, turning blue litmus red.",
+      "wrong": {
+        "B": "NO₂ is indeed brown, but it is an acidic gas, not alkaline. Alkaline gases like ammonia turn red litmus blue; acidic NO₂ has no effect on red litmus.",
+        "C": "NO₂ turns damp blue litmus red, but it is visibly brown, not colourless. (Nitrogen monoxide, NO, is colourless until it meets air.)",
+        "D": "This gets both facts wrong: NO₂ is brown, not colourless, and it is acidic (blue to red), not alkaline (red to blue)."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Fluoride ions are very weak reducing agents, so they cannot reduce concentrated H₂SO₄. Only an acid–base reaction occurs.",
+      "right": "Concentrated H₂SO₄ protonates F⁻ to make steamy fumes of HF(g). Because F⁻ is too weak a reducing agent to reduce H₂SO₄ (and H₂SO₄ cannot oxidise F⁻ to F₂), no redox reaction happens.",
+      "wrong": {
+        "B": "Concentrated H₂SO₄ is not a strong enough oxidising agent to oxidise F⁻ into F₂ gas, so no fluorine is formed.",
+        "C": "Bromide and iodide ions can reduce H₂SO₄ to SO₂, but F⁻ is a much weaker reducing agent and cannot reduce sulfur from +6 to +4.",
+        "D": "Neither redox step happens: F⁻ cannot reduce H₂SO₄ to SO₂, and H₂SO₄ cannot oxidise F⁻ to F₂. Only HF forms."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "Enthalpy change ΔH for R → P is the energy difference from reactant level R to product level P, pointing from R to P.",
+      "right": "For R → P, enthalpy goes up from R to P. Arrow v starts at the R line and points up to the P line, so v is ΔH for R → P.",
+      "wrong": {
+        "A": "Arrow u goes from R all the way up to the peak. That is the forward activation energy, not the enthalpy change.",
+        "C": "Arrow w goes from P up to the peak. That is the activation energy for the reverse reaction P → R.",
+        "D": "Arrow x goes from P down to R. That is the enthalpy change for the reverse reaction P → R, with the opposite sign."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "C",
+      "idea": "Activation energy is the minimum energy needed to reach the peak of the curve from the starting level of that reaction.",
+      "right": "For the reverse reaction P → R, the starting state is P. Arrow w goes from the P level up to the peak of the energy barrier, so w is its activation energy.",
+      "wrong": {
+        "A": "Arrow u goes from R up to the peak. That is the activation energy for the forward reaction R → P, not P → R.",
+        "B": "Arrow v goes from R to P, with no peak involved. That is the forward enthalpy change, not an activation energy.",
+        "D": "Arrow x goes from P down to R. That is the enthalpy change for P → R, not the energy needed to reach the peak."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "C",
+      "idea": "Treat arrows as directed energy changes: u (R to peak), v (R to P) and w (P to peak) point up (+). Arrow x (P to R) points down (−, so x = −v).",
+      "right": "To go from R to P via the peak, follow u upwards from R to the peak (+u) and go against w downwards to P (−w). That matches upward arrow v, so u − w = v.",
+      "wrong": {
+        "A": "Arrow v points up (R to P) and arrow x points down (P to R), so v + x = 0. Meanwhile u and w both point up, so u + w is positive and cannot equal zero.",
+        "B": "Arrow w points up (P to peak) while arrow x points down (P to R, so x = −v). Going from R to the peak via P goes against x (−x) then with w (+w), giving u = w − x, not w + x.",
+        "D": "Following u upwards (R to peak) and going against v downwards (−v) leaves the upward step from P to the peak, which is w. Arrow x points downwards from P to R, so u − v equals w, not x."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "B",
+      "idea": "Find moles of both reactants to spot which one runs out first, then use the mole ratio to find the gas volume.",
+      "right": "Moles of MgCO₃ = 8.43 ÷ 84.3 = 0.100 mol. Since 1 mol MgCO₃ needs 2 mol HCl, 0.100 mol HCl is limiting and only reacts with 0.0500 mol MgCO₃, making 0.0500 mol CO₂. Volume = 0.0500 × 24.0 = 1.20 dm³.",
+      "wrong": {
+        "A": "This assumes all 0.100 mol of MgCO₃ reacts (0.100 × 24.0 = 2.40 dm³). That would need 0.200 mol HCl, so HCl runs out first.",
+        "C": "Two mistakes: it forgets HCl is limiting (giving 0.100 mol CO₂ instead of 0.0500 mol) and converts 2.40 dm³ to 2400 cm³ while keeping the dm³ unit.",
+        "D": "1200 is the correct numerical volume in cm³, not dm³. Since 1 dm³ = 1000 cm³, 1200 cm³ equals 1.20 dm³."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "B",
+      "idea": "Product volume starts at zero, rises fastest at the start, then slows down and levels off when a reactant runs out.",
+      "right": "At t = 0 no CO₂ has formed yet, so the curve starts at the origin. As HCl is used up, the gradient (rate) gets shallower until the curve goes flat at 1.20 dm³.",
+      "wrong": {
+        "A": "This shows a quantity decreasing from a maximum down to zero, like reactant concentration. The volume of CO₂ gas produced must increase from zero, not decrease.",
+        "C": "This curve gets steeper over time, meaning the reaction speeds up. Here reactant concentrations fall, so the reaction slows down and the curve flattens.",
+        "D": "A straight line means a constant rate of gas formation. In reality, rate falls as HCl is used up, so the gradient decreases until the line goes flat."
+      },
+      "checked": "machine"
+    },
+    "11(c)": {
+      "key": "A",
+      "idea": "Reaction rate is fastest at t = 0 when reactant concentration is highest, then decreases toward zero as reactants are used up.",
+      "right": "The rate is highest at the start because HCl concentration and MgCO₃ surface area are at their maximum. As HCl is used up, collisions become less frequent and the rate drops toward zero.",
+      "wrong": {
+        "B": "This shows rate starting at zero and rising to a plateau, which matches the volume of gas graph, not the rate of reaction.",
+        "C": "A flat horizontal line means the rate stays constant. As HCl is consumed, fewer collisions happen each second, so the rate falls.",
+        "D": "This shows rate starting at zero and climbing steadily. Rate is fastest at the very beginning and falls over time as reactants run out."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "D",
+      "idea": "Number the 8-carbon chain from the end closest to the —OH group (higher priority than C=C), then check whether high-priority groups are on opposite sides (E) or the same side (Z).",
+      "right": "Numbering from the left gives the —OH group position 3 and the C=C bond position 5 (oct-5-en-3-ol). Around C5=C6, the carbon chains are on opposite sides of the double bond, so it is the E isomer: E-oct-5-en-3-ol.",
+      "wrong": {
+        "A": "Two mistakes: numbering consistently from the left puts —OH at C3 and C=C at C5, not C3 (3-en counts from the opposite end). Also the carbon chains are on opposite sides (E), not Z.",
+        "B": "The E label is right, but oct-3-en-3-ol puts C=C at C3 (counted from the right) while keeping —OH at C3 (counted from the left). Numbering from the left gives oct-5-en-3-ol.",
+        "C": "The numbering (oct-5-en-3-ol) is right, but the zig-zag skeletal drawing puts the two carbon chains on opposite sides of the C=C bond, making it E, not Z."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "A",
+      "idea": "Electrophilic addition of a halogen (Cl₂) adds two Cl atoms across a C=C double bond without reacting with an —OH group.",
+      "right": "Cl₂(g) undergoes electrophilic addition across the C=C bond in L, adding one Cl atom to each carbon of the double bond while leaving the —OH group untouched.",
+      "wrong": {
+        "B": "HCl(g) adds one H and one Cl across the C=C bond, so the product would have only one Cl atom instead of two.",
+        "C": "PCl₅(s) replaces the —OH group with —Cl and does not add across a C=C double bond, which would give compound N instead.",
+        "D": "KCl(aq) does not react with either the C=C double bond or the alcohol —OH group."
+      },
+      "checked": "machine"
+    },
+    "12(c)": {
+      "key": "C",
+      "idea": "Solid PCl₅ reacts with alcohols at room temperature to replace the —OH group with —Cl, leaving C=C bonds untouched.",
+      "right": "PCl₅(s) reacts with the alcohol —OH group to form a chloroalkane (plus POCl₃ and HCl fumes), leaving the C=C double bond intact to give compound N.",
+      "wrong": {
+        "A": "Cl₂(g) adds two Cl atoms across the C=C double bond (giving M) rather than replacing the —OH group.",
+        "B": "HCl(g) adds across the C=C double bond by electrophilic addition and does not readily substitute the —OH group of a secondary alcohol.",
+        "D": "KCl(aq) does not react with either the —OH group or the C=C double bond."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2023_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Finding a temperature change requires two thermometer readings, so double the single-reading uncertainty before dividing by ΔT.",
+      "right": "Two readings (initial and final) give a total uncertainty of 2 × 0.5 = 1.0 °C. Percentage uncertainty = (1.0 ÷ 16.0) × 100% = 6.3%.",
+      "wrong": {
+        "A": "1.6% halves the 0.5 °C reading uncertainty (0.25 ÷ 16.0 × 100%) instead of doubling it for two readings.",
+        "B": "3.1% uses only a single 0.5 °C uncertainty (0.5 ÷ 16.0 × 100%), forgetting that ΔT comes from subtracting two readings.",
+        "D": "12.5% doubles the uncertainty twice (2.0 ÷ 16.0 × 100%), using four times the single-reading error instead of twice."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "C",
+      "idea": "Heat released scales with fuel mass, while ΔT = q ÷ (mc) scales inversely with water mass.",
+      "right": "Increasing methanol from 0.20 g to 0.30 g releases 1.5× as much heat. Increasing water from 50.0 cm³ to 75.0 cm³ also multiplies the mass of water by 1.5×, so the two factors cancel and ΔT stays 16.0 °C.",
+      "wrong": {
+        "A": "7.1 °C comes from multiplying 16.0 °C by (2 ÷ 3) instead of (3 ÷ 2) for the increased fuel mass, giving 16.0 × (2 ÷ 3) × (2 ÷ 3).",
+        "B": "10.7 °C scales for the extra water (50.0 ÷ 75.0) while forgetting that burning 0.30 g instead of 0.20 g methanol releases 1.5× more heat.",
+        "D": "36.0 °C comes from multiplying 16.0 °C by (3 ÷ 2) for both fuel and water, forgetting that more water reduces ΔT."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "D",
+      "idea": "ΔcH = −(mcΔT) ÷ n. Anything that reduces calculated moles n makes |ΔcH| larger (more exothermic).",
+      "right": "Ethanol (46.0 g mol⁻¹) has a larger molar mass than methanol (32.0 g mol⁻¹). Dividing the burned mass by 46.0 instead of 32.0 gives fewer moles n, which makes −q ÷ n more exothermic.",
+      "wrong": {
+        "A": "Heat loss to the surroundings gives a smaller temperature rise ΔT, making the calculated enthalpy change less exothermic.",
+        "B": "Incomplete combustion releases less heat and gives a smaller ΔT, making the calculated value less exothermic.",
+        "C": "Evaporated methanol leaves the burner without warming the water, increasing the apparent mass burned and moles n, which makes ΔcH less exothermic."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "A",
+      "idea": "Standard enthalpy change of atomisation forms 1 mol of gaseous atoms from the element in its standard state (Br₂(l) for bromine).",
+      "right": "Bromine is a liquid at standard conditions, and atomisation forms 1 mol of Br(g) atoms. So the equation is ½Br₂(l) → Br(g).",
+      "wrong": {
+        "B": "This starts from gaseous Br₂(g), whereas bromine's standard state at 298 K and 100 kPa is liquid Br₂(l).",
+        "C": "This forms 2 mol of Br(g) atoms instead of 1 mol, which is double the enthalpy change of atomisation.",
+        "D": "This both uses the wrong state for bromine (gaseous instead of liquid) and forms 2 mol of Br(g) atoms instead of 1 mol."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "Using bond enthalpies, ΔrH = Σ(bond enthalpies of reactants broken) − Σ(bond enthalpies of products formed).",
+      "right": "The equation breaks ½ mol H–H and ½ mol Cl–Cl bonds, and forms 1 mol H–Cl bonds. So ΔrH = (0.5 × 436 + 0.5 × 242) − 431.",
+      "wrong": {
+        "B": "This subtracts reactants from products and scales the equation to form 2 mol HCl instead of 1 mol.",
+        "C": "This reverses the formula to products minus reactants, which flips the sign of ΔrH.",
+        "D": "This calculates ΔrH for forming 2 mol HCl(g) (H₂ + Cl₂ → 2HCl) rather than 1 mol HCl(g)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "A molecule has only London forces when it is non-polar—either all bonds are non-polar or symmetrical geometry cancels bond dipoles.",
+      "right": "CF₄ has polar C–F bonds, but its tetrahedral shape is completely symmetrical. All four dipoles cancel out, leaving only London forces between CF₄ molecules.",
+      "wrong": {
+        "A": "HF has a strongly polar H–F bond, so it has both permanent dipole–dipole forces and hydrogen bonding.",
+        "B": "OF₂ is bent (with two lone pairs on oxygen), so its polar O–F dipoles do not cancel and it has permanent dipole–dipole forces.",
+        "C": "PF₃ is trigonal pyramidal (with one lone pair on phosphorus), so its polar P–F dipoles do not cancel and it has permanent dipole–dipole forces."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Intermolecular hydrogen bonding requires a hydrogen atom bonded directly to N, O or F.",
+      "right": "(CH₃)₃COH is an alcohol with an –O–H group. Since H is bonded directly to oxygen, its molecules form hydrogen bonds with each other.",
+      "wrong": {
+        "A": "In (CH₃)₃N, nitrogen is bonded only to three carbons, with no N–H bond, so pure (CH₃)₃N cannot hydrogen bond.",
+        "B": "In (CH₃)₃CF, fluorine is bonded to carbon, not hydrogen, so there is no H–F bond for hydrogen bonding.",
+        "D": "In (CH₃)₃CCHO (an aldehyde), the oxygen is double-bonded to carbon (C=O), not to hydrogen, so there is no O–H bond."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "HF boils highest due to hydrogen bonding; among HCl, HBr and HI, boiling temperature rises as molecules gain electrons and stronger London forces.",
+      "right": "HF has intermolecular hydrogen bonding, giving it the highest boiling point. Going from HCl to HBr to HI, the halogens have more electrons and stronger London forces, so boiling temperature rises: HF > HI > HBr > HCl.",
+      "wrong": {
+        "A": "This assumes polarity controls the rest of the series (HCl > HBr > HI), ignoring that increasing electrons make London forces much stronger in HI than HCl.",
+        "C": "This forgets that HF's hydrogen bonding gives it a higher boiling point than HI, even though HI has more electrons.",
+        "D": "This places HF lowest by looking only at London forces and ignoring the strong hydrogen bonds between HF molecules."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Set the sum of oxidation numbers equal to the overall charge of the ion, using O = −2.",
+      "right": "In VO²⁺, V + (−2) = +2, which gives V = +4.",
+      "wrong": {
+        "B": "In VO₂⁺, V + 2(−2) = +1 gives V = +5, not +4.",
+        "C": "In VO₃⁻, V + 3(−2) = −1 gives V = +5, not +4.",
+        "D": "In VO₄³⁻, V + 4(−2) = −3 gives V = +5, not +4."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "In manganate(VI), manganese is +6. Balance the negative charge of the manganate ion with K⁺ (+1) ions.",
+      "right": "With Mn = +6 and four O²⁻ (−8), the manganate(VI) ion is MnO₄²⁻. Two K⁺ ions balance the 2− charge to give K₂MnO₄.",
+      "wrong": {
+        "A": "In KMnO₄, one K⁺ (+1) and four O²⁻ (−8) give Mn = +7 (manganate(VII)), not +6.",
+        "C": "In K₃MnO₄, three K⁺ (+3) and four O²⁻ (−8) give Mn = +5, not +6.",
+        "D": "K₆Mn₂O₆ is unsimplified and has 6(+1) + 2Mn + 6(−2) = 0, giving Mn = +3."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Match both tests: a red flame points to Li⁺, Sr²⁺ or Ca²⁺, while a white precipitate with sulfate ions points to Sr²⁺ or Ba²⁺.",
+      "right": "Strontium ions (Sr²⁺) give a crimson-red flame test and react with SO₄²⁻ to form an insoluble white precipitate of SrSO₄. So Q is Sr(NO₃)₂.",
+      "wrong": {
+        "A": "LiCl gives a red flame test, but lithium sulfate is soluble, so no precipitate forms with potassium sulfate.",
+        "B": "NaNO₃ gives a yellow flame test (not red) and sodium sulfate is soluble, so no precipitate forms.",
+        "D": "BaCl₂ forms a white precipitate of BaSO₄ with sulfate ions, but barium gives a pale green flame colour, not red."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Group 2 metals react with water to produce both a metal hydroxide and hydrogen gas.",
+      "right": "Strontium reacts with cold water: Sr + 2H₂O → Sr(OH)₂ + H₂, forming two products (strontium hydroxide and hydrogen gas).",
+      "wrong": {
+        "A": "Magnesium burns in oxygen to form magnesium oxide (MgO) as the single product.",
+        "B": "Calcium reacts with chlorine to form calcium chloride (CaCl₂) as the single product.",
+        "D": "Barium oxide reacts with water to form barium hydroxide (Ba(OH)₂) as the only product."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "Halogen reactivity as an oxidising agent decreases down Group 7: a less reactive halogen cannot displace a more reactive halide from solution.",
+      "right": "Astatine is at the bottom of Group 7 and is a far weaker oxidising agent than fluorine. So At₂ cannot oxidise F⁻ ions to F₂.",
+      "wrong": {
+        "A": "Iodine is above astatine in Group 7 and is the stronger oxidising agent, so I₂ can displace At₂ from At⁻.",
+        "B": "Chlorine is above bromine in Group 7, so Cl₂ readily oxidises Br⁻ to Br₂.",
+        "C": "Chlorine is above iodine in Group 7, so Cl₂ readily oxidises I⁻ to I₂."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Compare the moles of halide oxidised per 1 mol of H₂SO₄ in each balanced equation.",
+      "right": "In D, 9 mol H₂SO₄ oxidises 8 mol KI, so each mole of H₂SO₄ oxidises 8 ÷ 9 (0.89) mol of I⁻. That is more than the 2 ÷ 3 (0.67) mol in C, while A and B are not redox.",
+      "wrong": {
+        "A": "Fluoride ions are too weak a reducing agent to reduce H₂SO₄, so no halide is oxidised (0 mol); this is only an acid–base reaction.",
+        "B": "Chloride ions cannot reduce concentrated H₂SO₄, so no chloride is oxidised (0 mol); this is only an acid–base reaction.",
+        "C": "In C, 3 mol H₂SO₄ oxidises 2 mol KBr, which is only 2 ÷ 3 (0.67) mol of Br⁻ per mole of H₂SO₄, less than 8 ÷ 9 in D."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Both a weaker C–X bond (C–I weakest) and tertiary structure speed up halogenoalkane hydrolysis with aqueous silver nitrate.",
+      "right": "(CH₃)₃CI is both a tertiary halogenoalkane (fastest class to hydrolyse) and an iodoalkane (weakest C–I bond). So it hydrolyses fastest and precipitates AgI in the shortest time.",
+      "wrong": {
+        "B": "(CH₃)₃CCl is tertiary, but the C–Cl bond is much stronger than the C–I bond, so it hydrolyses slower than (CH₃)₃CI.",
+        "C": "CH₃CH₂CH₂CH₂I has a weak C–I bond, but it is a primary halogenoalkane, which hydrolyses slower than tertiary (CH₃)₃CI.",
+        "D": "CH₃CH₂CH₂CH₂Cl is both primary and has a strong C–Cl bond, making it the slowest of the four."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "Check both adjacent carbons where H can be eliminated alongside Br, then check whether each resulting alkene has E/Z stereoisomers.",
+      "right": "Eliminating H from C2 gives hex-2-ene, and eliminating H from C4 gives hex-3-ene. Both hex-2-ene and hex-3-ene have two different groups on each C=C carbon, so each forms E and Z isomers: 2 + 2 = 4 alkene products.",
+      "wrong": {
+        "A": "1 misses that H can be removed from either side of C3 (giving two structural isomers) and forgets E/Z stereoisomers.",
+        "B": "2 finds the two structural isomers (hex-2-ene and hex-3-ene) but forgets that each exists as E and Z stereoisomers.",
+        "C": "3 misses one of the E/Z pairs, since both hex-2-ene and hex-3-ene show geometric isomerism."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Look for a single C–C or C–X bond cleavage that leaves an ion of mass 43 (such as CH₃CO⁺ or C₃H₇⁺).",
+      "right": "CH₃CH₂NHCH₃ (Mr = 59) splits to give fragments like CH₃⁺ (15), CH₃CH₂⁺ (29), CH₂=NHCH₃⁺ (44) and CH₃CH₂NH⁺ (44), with no straightforward cleavage giving m/z = 43.",
+      "wrong": {
+        "A": "Butanone (CH₃COCH₂CH₃) easily loses a CH₃CH₂• radical to leave a prominent CH₃CO⁺ ion at m/z = 43.",
+        "C": "Methylpropane (CH₃CH(CH₃)₂) easily loses a CH₃• radical to leave a stable (CH₃)₂CH⁺ ion at m/z = 43.",
+        "D": "Butane (CH₃CH₂CH₂CH₃) easily loses a CH₃• radical to leave a propyl cation CH₃CH₂CH₂⁺ at m/z = 43."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "A",
+      "idea": "Match IR wavenumbers using the Data Booklet: ~3415 cm⁻¹ is an N–H (or free O–H) stretch, and 2250 cm⁻¹ is a C≡N nitrile triple bond stretch.",
+      "right": "H₂NCH₂CH₂C≡N has an amine –NH₂ group (N–H stretch around 3500–3300 cm⁻¹, matching 3415 cm⁻¹) and a nitrile –C≡N group (C≡N stretch at 2260–2215 cm⁻¹, matching 2250 cm⁻¹).",
+      "wrong": {
+        "B": "Butanoic acid has a broad carboxylic acid O–H peak (3300–2500 cm⁻¹) and a C=O peak (~1710 cm⁻¹), with no triple bond near 2250 cm⁻¹.",
+        "C": "ClCH₂CH₂C≡CH has a C≡C alkyne bond (around 2140–2100 cm⁻¹) and no O–H or N–H bond to give a peak at 3415 cm⁻¹.",
+        "D": "HOCH₂CH₂CH=CH₂ has an alcohol O–H stretch, but its C=C double bond absorbs near 1650 cm⁻¹, not at 2250 cm⁻¹."
+      },
+      "checked": "machine"
+    },
+    "17(a)": {
+      "key": "B",
+      "idea": "In a gas sample above absolute zero, zero molecules have literally zero kinetic energy.",
+      "right": "The curve passes through (0, 0) because every gas molecule possesses at least some kinetic energy, so the number of molecules with zero energy is zero.",
+      "wrong": {
+        "A": "If some molecules had zero energy, the curve would start above zero on the vertical axis rather than at (0, 0).",
+        "C": "The gas cannot be at 0 K (and at 0 K particles would have minimal energy, not a spread of energies).",
+        "D": "Having less than the activation energy Ea refers to the shaded tail region to the right of Ea, not why the curve starts at (0, 0)."
+      },
+      "checked": "machine"
+    },
+    "17(b)": {
+      "key": "B",
+      "idea": "Area under a Maxwell–Boltzmann curve equals total number of molecules; peak position moves left when cooled.",
+      "right": "Removing gas leaves fewer molecules, so the area under the curve decreases. Cooling lowers average molecular energy, shifting the peak to the left (lower energy).",
+      "wrong": {
+        "A": "Cooling shifts the peak left, which is right, but removing gas means fewer molecules are present so the total area must decrease.",
+        "C": "Removing gas decreases the area under the curve, and cooling moves the peak to lower energy (left), not higher energy (right).",
+        "D": "Removing gas decreases the area under the curve, but cooling gives molecules less average kinetic energy so the peak shifts left, not right."
+      },
+      "checked": "machine"
+    }
+  }
+}

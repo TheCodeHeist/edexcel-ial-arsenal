@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2019_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "Find moles of Li₂CO₃ (mass ÷ Mr), use the 1 : 1 ratio to get moles of CO₂, then multiply by 24.0 dm³ mol⁻¹.",
+      "right": "Moles of Li₂CO₃ = 3.69 ÷ 73.8 = 0.0500 mol. From the 1 : 1 equation ratio, 0.0500 mol of CO₂ forms. Volume = 0.0500 × 24.0 = 1.20 dm³.",
+      "wrong": {
+        "A": "24.0 dm³ is the volume of 1 mol of gas at r.t.p., without multiplying by 0.0500 mol of Li₂CO₃.",
+        "B": "12.0 dm³ is out by a factor of 10 (using 0.50 mol instead of 0.050 mol): 3.69 ÷ 73.8 = 0.050, not 0.50.",
+        "D": "0.83 comes from flipping the mole formula to 73.8 ÷ 3.69 = 20, then dividing by 24.0 (20 ÷ 24.0 = 0.83). Always do mass ÷ Mr, then multiply by 24.0."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "Count the distinct total masses possible from combining two chlorine isotopes (³⁵Cl and ³⁷Cl) in one molecule.",
+      "right": "Each molecule has two Cl atoms, which can be (³⁵Cl, ³⁵Cl) at m/z 98, (³⁵Cl, ³⁷Cl) at m/z 100, or (³⁷Cl, ³⁷Cl) at m/z 102. That gives 3 molecular ion peaks.",
+      "wrong": {
+        "A": "1 ignores the two chlorine isotopes (³⁵Cl and ³⁷Cl), treating all chlorine atoms as having the same mass.",
+        "B": "2 only counts the two individual chlorine isotopes (³⁵Cl and ³⁷Cl), rather than all combinations of two Cl atoms in CH₂ClCH₂Cl.",
+        "D": "4 counts ³⁵Cl/³⁷Cl and ³⁷Cl/³⁵Cl as separate peaks, but both combinations have the exact same molecular mass (m/z 100) and produce a single peak."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Standard enthalpy of formation makes 1 mol of compound from its elements; standard enthalpy of combustion requires complete combustion (to CO₂).",
+      "right": "The equation forms 2 mol of CO(g) from C(s) and O₂(g) in their standard states. Dividing by 2 gives ΔfH(CO) = −221 ÷ 2 = −110.5 kJ mol⁻¹.",
+      "wrong": {
+        "A": "Two errors: combustion of carbon must be complete (forming CO₂, not CO), and enthalpy of combustion is defined per 1 mol of carbon, not 2 mol.",
+        "B": "−221 kJ mol⁻¹ is for forming 2 mol of CO(g). Standard enthalpy of formation is defined per 1 mol of CO formed, so divide by 2.",
+        "C": "Although this divides by 2 for 1 mol of carbon, burning carbon to CO is incomplete combustion. Standard enthalpy of combustion of carbon requires forming CO₂(g)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Solid HI is a simple molecular substance. Between HI molecules, only dipole–dipole and London forces act; iodine is too weakly electronegative for hydrogen bonding.",
+      "right": "Covalent bonds hold H and I together inside each HI molecule, not between molecules. Because iodine has low electronegativity, HI cannot form hydrogen bonds, so London forces (along with weak dipole–dipole attractions) are the strongest intermolecular forces.",
+      "wrong": {
+        "A": "Covalent bonds are strong intramolecular bonds inside each HI molecule, not forces between separate HI molecules.",
+        "B": "Hydrogen bonding only occurs when H is bonded to very electronegative N, O or F atoms. Iodine is not electronegative enough to form hydrogen bonds.",
+        "C": "Solid HI is made of discrete covalent molecules, not ions, so there are no ionic bonds present."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "C",
+      "idea": "In disproportionation, one element in a single oxidation state is both oxidised and reduced in the same reaction.",
+      "right": "In Reaction 3, Cu⁺ (+1) is both reduced to Cu (0) and oxidised to Cu²⁺ (+2), so copper is both oxidised and reduced.",
+      "wrong": {
+        "A": "In Reaction 1, two different elements change oxidation state: copper is reduced (+2 to +1) while iodine is oxidised (−1 to 0).",
+        "B": "In Reaction 2, copper is oxidised (0 to +2) while nitrogen in HNO₃ is reduced (+5 to +4 in NO₂). Different elements are oxidised and reduced.",
+        "D": "In Reaction 4, no oxidation numbers change at all (Cu stays +2, H stays +1, O stays −2, S stays +6), so it is not even a redox reaction."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "D",
+      "idea": "An acid–base reaction transfers H⁺ ions (neutralising an acid with a base such as a metal oxide) without changing any oxidation numbers.",
+      "right": "In Reaction 4, basic copper(II) oxide (CuO) neutralises sulfuric acid (H₂SO₄) to form a salt (CuSO₄) and water, with no change in oxidation numbers.",
+      "wrong": {
+        "A": "Reaction 1 is a redox reaction where Cu²⁺ oxidises I⁻ to I₂; neither reactant acts as an acid or a base.",
+        "B": "Although nitric acid is a reactant, Reaction 2 is a redox reaction where Cu is oxidised to Cu²⁺ and nitrate is reduced to NO₂, not simple neutralisation.",
+        "C": "Reaction 3 is a redox disproportionation of Cu⁺ into Cu and Cu²⁺; neither an acid nor a base is involved."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Down Group 2 (Mg to Ba), carbonate stability, hydroxide solubility and reactivity with water all increase, while sulfate solubility decreases.",
+      "right": "Group 2 sulfate solubility decreases down the group. MgSO₄ is very soluble in water, whereas BaSO₄ is virtually insoluble.",
+      "wrong": {
+        "A": "Carbonate thermal stability increases down Group 2 because larger Ba²⁺ ions polarise the carbonate ion less than small Mg²⁺ ions. So BaCO₃ is more stable, not less.",
+        "B": "Group 2 hydroxide solubility increases down the group. Mg(OH)₂ is barely soluble, whereas Ba(OH)₂ is much more soluble.",
+        "D": "Reactivity with water increases down Group 2 because outer electrons are further from the nucleus and easier to remove. Barium reacts much faster than magnesium."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Halide reducing power increases down Group 7 (F⁻ < Cl⁻ < Br⁻ < I⁻) because larger ions lose their outer electron more easily.",
+      "right": "Because Br⁻ is larger than Cl⁻ with more shielding, Br⁻ loses an electron more easily than Cl⁻. So Br⁻ is a stronger reducing agent than Cl⁻, making statement C false.",
+      "wrong": {
+        "A": "Electronegativity decreases down Group 7 as atomic radius increases, so chlorine really is more electronegative than bromine (this statement is true).",
+        "B": "Reactivity of halogens (as oxidising agents) decreases down Group 7, so chlorine really is more reactive than bromine (this statement is true).",
+        "D": "Reducing power of halide ions increases down Group 7, so Cl⁻ really is a stronger reducing agent than F⁻ (this statement is true)."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "Strontium (Sr²⁺) and lithium (Li⁺) give red flame tests; bromide ions (Br⁻) give a cream AgBr precipitate that dissolves in concentrated ammonia.",
+      "right": "Strontium ions (Sr²⁺) produce a crimson-red flame, and bromide ions (Br⁻) react with AgNO₃ to give a cream AgBr precipitate soluble in concentrated ammonia. So X is SrBr₂.",
+      "wrong": {
+        "B": "Bromide gives the right cream precipitate, but sodium ions (Na⁺) produce a bright yellow flame test, not red.",
+        "C": "Lithium ions give a red flame test, but chloride ions (Cl⁻) form a white AgCl precipitate (soluble in dilute ammonia), not a cream precipitate.",
+        "D": "Barium ions give a pale green flame (not red), and iodide ions form a yellow AgI precipitate that is insoluble even in concentrated ammonia."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "B",
+      "idea": "Mixing two equal-volume solutions doubles the total volume, which halves the concentration. Use moles of Ba(NO₃)₂ divided by total volume in dm³.",
+      "right": "2HNO₃ + Ba(OH)₂ → Ba(NO₃)₂ + 2H₂O. Moles of Ba(OH)₂ = 1.00 × 0.0500 = 0.0500 mol, giving 0.0500 mol Ba(NO₃)₂. Total volume = 0.100 dm³, so concentration = 0.0500 ÷ 0.100 = 0.50 mol dm⁻³.",
+      "wrong": {
+        "A": "0.050 is the number of moles of Ba(NO₃)₂ formed, not the concentration. Divide 0.050 mol by the total volume (0.100 dm³).",
+        "C": "1.00 mol dm⁻³ is the initial concentration of Ba(OH)₂ before mixing. Adding 50.0 cm³ of acid doubles the volume to 100.0 cm³, halving the concentration.",
+        "D": "2.00 mol dm⁻³ is the initial concentration of HNO₃. Neither the 2 : 1 reaction stoichiometry nor the dilution to 100.0 cm³ has been applied."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "B",
+      "idea": "Measuring a volume with a burette needs two readings (start and end), so total uncertainty is 2 × 0.05 cm³. Percentage uncertainty = (total uncertainty ÷ volume) × 100%.",
+      "right": "Taking initial and final burette readings gives total uncertainty = 2 × (±0.05) = ±0.10 cm³. Percentage uncertainty = (0.10 ÷ 50.00) × 100% = ±0.20%.",
+      "wrong": {
+        "A": "±0.40% doubles the uncertainty again (4 × 0.05 = 0.20 cm³), as if including a second burette for the barium hydroxide when the question asks only about the nitric acid.",
+        "C": "±0.10% forgets to multiply the reading uncertainty by 2: (0.05 ÷ 50.00) × 100% = 0.10%. A burette volume is the difference between two readings.",
+        "D": "±0.05% just turns the single-reading uncertainty (±0.05 cm³) straight into a percentage without doubling it or dividing by 50.00 cm³."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "A",
+      "idea": "With cold, dilute NaOH(aq), chlorine disproportionates from 0 to −1 (chloride) and +1 (chlorate(I)).",
+      "right": "Cl₂ + 2NaOH → NaCl + NaClO + H₂O. Chlorine is reduced from 0 to −1 in NaCl and oxidised from 0 to +1 in NaClO.",
+      "wrong": {
+        "B": "Both NaClO (+1) and NaClO₃ (+5) are oxidised products of chlorine. Disproportionation requires one reduced product (NaCl, −1) as well.",
+        "C": "NaCl and NaClO₃ (+5) form when chlorine reacts with hot, concentrated NaOH, not cold, dilute NaOH.",
+        "D": "Both NaClO (+1) and NaClO₄ (+7) are oxidised forms of chlorine, with no reduced chloride (NaCl) product."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "Iodide is a very strong reducing agent, so it reduces concentrated H₂SO₄ (+6) down to SO₂ (+4), S (0) and H₂S (−2), while forming I₂.",
+      "right": "Concentrated H₂SO₄ (+6) is reduced by I⁻ to lower sulfur oxidation states (SO₂, S and H₂S), never converted into SO₃ (where sulfur is still +6).",
+      "wrong": {
+        "A": "H₂S (sulfur oxidation state −2) is formed because I⁻ is strong enough to reduce H₂SO₄ all the way to H₂S (smell of rotten eggs).",
+        "B": "I₂ is formed when iodide ions (I⁻) are oxidised by concentrated sulfuric acid.",
+        "C": "Solid yellow sulfur, S (oxidation state 0), is one of the reduction products formed alongside SO₂ and H₂S."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Increasing the time taken means slowing down the reaction rate, which happens when reactant particles collide less frequently.",
+      "right": "Decreasing the concentration of sodium thiosulfate puts fewer thiosulfate ions in the same volume. Successful collisions happen less often, so the reaction slows down and sulfur takes longer to appear.",
+      "wrong": {
+        "A": "Increasing HCl concentration puts more H⁺ ions per unit volume, increasing collision frequency so sulfur appears in less time, not more.",
+        "C": "Increasing temperature gives particles more kinetic energy and more collisions exceed the activation energy, speeding up the reaction and shortening the time.",
+        "D": "Adding a catalyst lowers the activation energy, increasing the rate of reaction so sulfur forms faster (less time)."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "A",
+      "idea": "Higher temperature always increases reaction rate; by Le Chatelier's principle, equilibrium shifts in the endothermic direction.",
+      "right": "Higher temperature gives molecules more energy, increasing the rate of both forward and reverse reactions. Since the forward reaction is exothermic (ΔH = −88 kJ mol⁻¹), equilibrium shifts left in the endothermic direction, decreasing PCl₅ yield.",
+      "wrong": {
+        "B": "Higher temperature shifts equilibrium to reduce PCl₅ yield, but it always increases reaction rate (more particles exceed the activation energy), never decreases it.",
+        "C": "Rate increases with temperature, but because the forward reaction is exothermic, heating pushes equilibrium to the left (endothermic direction), lowering the yield of PCl₅.",
+        "D": "Both effects are backwards: higher temperature increases reaction rate and shifts this exothermic equilibrium to the left, reducing PCl₅ yield."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "C",
+      "idea": "Higher gas pressure squeezes molecules closer together (faster rate) and shifts equilibrium to the side with fewer gas moles.",
+      "right": "Higher pressure packs gas molecules closer together, increasing collision frequency and reaction rate. There are 2 gas moles on the left and 1 gas mole on the right, so equilibrium shifts right to increase PCl₅ yield.",
+      "wrong": {
+        "A": "Higher pressure does increase the rate, but it shifts equilibrium toward fewer gas moles (right, 2 → 1), which increases PCl₅ yield rather than decreasing it.",
+        "B": "Higher pressure increases collision frequency (faster rate) and favours the side with fewer gas moles (higher PCl₅ yield), so both increase rather than decrease.",
+        "D": "Equilibrium shifts right to increase PCl₅ yield, and higher pressure also increases reaction rate by packing gas molecules closer together."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "Hydrolysis replaces —Cl with —OH. Only tertiary alcohols resist oxidation by acidified dichromate(VI), so the starting chloroalkane must be tertiary.",
+      "right": "Hydrolysing 2-chloro-2-methylpropane forms 2-methylpropan-2-ol, a tertiary alcohol. Tertiary alcohols have no H atom on the carbon bearing —OH, so they cannot be oxidised by acidified dichromate(VI) and the orange solution stays unchanged.",
+      "wrong": {
+        "A": "1-chlorobutane hydrolyses to butan-1-ol (a primary alcohol), which would be oxidised and turn the orange dichromate(VI) solution green.",
+        "C": "1-chloro-2-methylpropane has the —Cl on C1, so it hydrolyses to a primary alcohol (2-methylpropan-1-ol), which turns acidified dichromate(VI) green.",
+        "D": "2-chlorobutane hydrolyses to butan-2-ol (a secondary alcohol), which is oxidised to butanone and turns acidified dichromate(VI) green."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "B",
+      "idea": "Primary alcohols (propan-1-ol) oxidise to aldehydes (propanal), while secondary alcohols (propan-2-ol) oxidise to ketones (propanone).",
+      "right": "Propan-1-ol is a primary alcohol. Heating it with acidified dichromate(VI) and distilling off the product oxidises it to the aldehyde propanal.",
+      "wrong": {
+        "A": "Going from an alcohol (propan-1-ol) to an aldehyde (propanal) removes hydrogen (oxidation), not reduction.",
+        "C": "Propanal and propanone are structural isomers with the same oxidation level. Reducing propanal gives propan-1-ol, not propanone.",
+        "D": "Oxidising a primary alcohol like propan-1-ol gives an aldehyde (propanal) or carboxylic acid (propanoic acid), never a ketone like propanone."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "A",
+      "idea": "An m/z = 31 peak comes from the ⁺CH₂OH fragment ion (12 + 3 + 16 = 31), which forms when primary alcohols split next to the —CH₂OH group.",
+      "right": "Propan-1-ol (CH₃CH₂CH₂OH) can break the C1–C2 bond to lose a C₂H₅ radical and leave the ⁺CH₂OH ion at m/z = 31.",
+      "wrong": {
+        "B": "Propan-2-ol is CH₃CH(OH)CH₃; breaking a C–C bond removes a CH₃ group to give CH₃CHOH⁺ (m/z = 45), not ⁺CH₂OH (m/z = 31).",
+        "C": "Propanal (CH₃CH₂CHO) fragments to give CHO⁺ (m/z = 29) and C₂H₅⁺ (m/z = 29), not ⁺CH₂OH (m/z = 31).",
+        "D": "Propanone (CH₃COCH₃) fragments to give CH₃⁺ (m/z = 15) and CH₃CO⁺ (m/z = 43), and has no —CH₂OH group to give m/z = 31."
+      },
+      "checked": "machine"
+    },
+    "15(c)": {
+      "key": "C",
+      "idea": "A sharp peak near 1720–1740 cm⁻¹ shows a C=O bond, no broad trough at 3200–3750 cm⁻¹ rules out —OH, and C–H peaks near 2700–2820 cm⁻¹ point to an aldehyde (—CHO).",
+      "right": "The spectrum has no broad O–H absorption around 3200–3750 cm⁻¹, ruling out alcohols, and a strong C=O peak near 1730 cm⁻¹. The distinct C–H absorptions around 2720–2775 cm⁻¹ match an aldehyde C—H bond, identifying propanal.",
+      "wrong": {
+        "A": "Propan-1-ol has an —OH group, which would produce a wide, strong absorption trough around 3200–3750 cm⁻¹ and no C=O peak near 1730 cm⁻¹.",
+        "B": "Propan-2-ol is also an alcohol, so it would show a broad —OH absorption at 3200–3750 cm⁻¹ and no strong C=O peak around 1730 cm⁻¹.",
+        "D": "Propanone has a C=O peak (1700–1720 cm⁻¹) and no —OH peak, but ketones lack the characteristic aldehyde C—H stretches around 2700–2775 cm⁻¹ seen here."
+      },
+      "checked": "machine"
+    }
+  }
+}

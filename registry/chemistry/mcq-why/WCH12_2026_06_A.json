@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "In a neutral compound, all oxidation numbers add up to zero. Use Group 1 (+1), Group 2 (+2), H (+1) and O (−2) to find chlorine.",
+      "right": "In $\\ce{NaClO2}$, Na is +1 and each O is −2, so $+1 + \\text{Cl} + 2(-2) = 0$. Solving gives Cl = +3, which is written as (III).",
+      "wrong": {
+        "B": "In $\\ce{Ca(ClO)2}$, Ca is +2 and each O is −2. Each $\\ce{ClO-}$ ion has charge −1, so Cl is +1, or (I), not (III).",
+        "C": "In $\\ce{Mg(ClO3)2}$, each $\\ce{ClO3-}$ ion has charge −1 with three O atoms (−6 total). So Cl is +5, or (V), not (III).",
+        "D": "In $\\ce{HClO4}$, H is +1 and four O atoms give −8. So Cl is +7, or (VII), not (III)."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "A",
+      "idea": "Lithium is at the top of Group 1, so its small Li⁺ ion polarises nitrate like Group 2 nitrates do, giving nitrogen dioxide and oxygen.",
+      "right": "Lithium nitrate decomposes to $\\ce{Li2O}$, $\\ce{NO2}$ and $\\ce{O2}$: $4\\ce{LiNO3} \\rightarrow 2\\ce{Li2O} + 4\\ce{NO2} + \\ce{O2}$. Nitrogen dioxide is a brown gas, so brown fumes are seen.",
+      "wrong": {
+        "B": "The solid left behind is white lithium oxide ($\\ce{Li2O}$), not brown. The brown colour comes from $\\ce{NO2}$ gas.",
+        "C": "The brown gas $\\ce{NO2}$ is visibly brown, not colourless. Oxygen is also evolved as a colourless gas, but it is not a choking gas.",
+        "D": "Misty fumes are seen when hydrogen halides like $\\ce{HCl}$ dissolve in damp air. Heating a nitrate gives no hydrogen halide gas."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "B",
+      "idea": "Group 1 nitrates below lithium decompose less fully, forming the metal nitrite and oxygen gas only.",
+      "right": "Sodium nitrate decomposes to sodium nitrite and oxygen: $2\\ce{NaNO3} \\rightarrow 2\\ce{NaNO2} + \\ce{O2}$. Oxygen is the only gas evolved, and it relights a glowing splint.",
+      "wrong": {
+        "A": "A squeaky pop with a lighted splint tests for hydrogen gas. Heating sodium nitrate releases oxygen, not hydrogen.",
+        "C": "Turning damp universal indicator blue happens with an alkaline gas like ammonia. Oxygen is neutral and does not change the indicator.",
+        "D": "Turning damp universal indicator red happens with an acidic gas like $\\ce{NO2}$. Sodium nitrate does not form $\\ce{NO2}$, unlike lithium nitrate."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Metal ions give characteristic flame colours when excited electrons fall back to lower energy levels.",
+      "right": "Barium ions ($\\ce{Ba^{2+}}$) burn with a pale green flame, so barium nitrate gives a green firework.",
+      "wrong": {
+        "A": "A bright yellow flame is caused by sodium ions ($\\ce{Na^+}$), not barium ions.",
+        "B": "A red flame is caused by lithium ions ($\\ce{Li^+}$) or strontium ions ($\\ce{Sr^{2+}}$), not barium ions.",
+        "C": "A lilac flame is caused by potassium ions ($\\ce{K^+}$), not barium ions."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Find the simplest mole ratio by dividing each element's mass percentage by its relative atomic mass $A_r$.",
+      "right": "In 100 g, there is 79.9 g of I and $100 - 79.9 = 20.1\\text{ g}$ of O. Moles: $\\text{I} = 79.9 \\div 126.9 = 0.630$ and $\\text{O} = 20.1 \\div 16.0 = 1.26$. Dividing by 0.630 gives $1 : 2$, which matches $\\ce{I2O4}$.",
+      "wrong": {
+        "A": "$\\ce{I2O}$ has a $2 : 1$ ratio of I to O, which flips the actual $1 : 2$ mole ratio.",
+        "C": "$\\ce{I2O5}$ has a $2 : 5$ ratio of I to O, not the $1 : 2$ ratio from $0.630 : 1.26$.",
+        "D": "$\\ce{I2O6}$ has a $1 : 3$ ratio of I to O, which would contain less iodine (about 72.6% by mass) than 79.9%."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "B",
+      "idea": "Only count substances in the gas state (g) to find the change in gas moles, then multiply by 24.0 dm³.",
+      "right": "Propan-1-ol and water are liquids, so gas goes from 4.5 mol $\\ce{O2(g)}$ to 3 mol $\\ce{CO2(g)}$, a decrease of 1.5 mol per mole of alcohol. For 0.050 mol, change = $1.5 \\times 0.050 \\times 24.0 = 1.8\\text{ dm}^3$.",
+      "wrong": {
+        "A": "1.2 comes from $0.050 \\times 24.0$, using the moles of liquid propan-1-ol instead of the change in gas moles ($1.5 \\times 0.050$).",
+        "C": "3.6 comes from $3 \\times 0.050 \\times 24.0$, which is only the $\\ce{CO2}$ made and forgets the 4.5 mol of $\\ce{O2}$ gas used up.",
+        "D": "5.4 comes from $4.5 \\times 0.050 \\times 24.0$, which is only the $\\ce{O2}$ gas used up and forgets the 3 mol of $\\ce{CO2}$ gas formed."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "A",
+      "idea": "A catalyst lowers the activation energy from $E_a$ to $E_a(\\text{catalyst})$. The area under the curve beyond an activation energy shows how many molecules can react.",
+      "right": "Without a catalyst, only area Z has enough energy to react. With a catalyst, molecules with energy between $E_a(\\text{catalyst})$ and $E_a$ can also react, so the extra area is Y.",
+      "wrong": {
+        "B": "Y − Z subtracts the uncatalysed reacting molecules from the extra ones. The increase is just the new shaded strip Y.",
+        "C": "Y + Z is the total area past $E_a(\\text{catalyst})$, which is all reacting molecules with the catalyst, not the increase.",
+        "D": "Z is the area past $E_a$, which represents the molecules that already had enough energy to react without a catalyst."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "D",
+      "idea": "Halving the number of molecules at constant temperature halves the curve's height at every energy, leaving the peak energy position unchanged.",
+      "right": "With half as many molecules at the same temperature, the peak stays at the same energy on the horizontal axis, and the curve sits half as high everywhere. Diagram D shows this.",
+      "wrong": {
+        "A": "In A, the peak shifts to higher energy and flattens out, keeping the same total area. That shows an increase in temperature, not fewer molecules.",
+        "B": "In B, the peak shifts left to half the energy while staying almost the same height. That halves the average energy instead of halving the number of molecules.",
+        "C": "In C, the peak is taller and shifted to lower energy, keeping the same area. That shows a decrease in temperature, not fewer molecules."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "C",
+      "idea": "Atom economy = (total $M_r$ of desired product ÷ total $M_r$ of all products) × 100, including balancing numbers.",
+      "right": "The desired product is $3\\ce{H2}$, with mass $3 \\times 2.0 = 6.0$. All products ($\\ce{CO} + 3\\ce{H2}$) have mass $28.0 + 6.0 = 34.0$. Atom economy = $(6.0 \\div 34.0) \\times 100 = 17.6\\%$.",
+      "wrong": {
+        "A": "5.9% comes from $(2.0 \\div 34.0) \\times 100$, using only 1 mol of $\\ce{H2}$ instead of the 3 mol shown in the equation.",
+        "B": "8.8% comes from $(3.0 \\div 34.0) \\times 100$, taking the mass of 3 H atoms (3.0) instead of 3 $\\ce{H2}$ molecules (6.0).",
+        "D": "75.0% compares particle counts (6 H atoms out of 8 total atoms, or 3 out of 4 product molecules) instead of relative masses."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "C",
+      "idea": "By Le Chatelier's principle, raising temperature shifts equilibrium in the endothermic direction, while raising pressure favours fewer gas moles.",
+      "right": "The forward reaction is endothermic ($\\Delta H^\\ominus = +206\\text{ kJ mol}^{-1}$). Increasing temperature shifts the equilibrium to the right to absorb heat, making more hydrogen.",
+      "wrong": {
+        "A": "Adding carbon monoxide increases a product's concentration. Equilibrium shifts to the left to remove it, decreasing the yield of hydrogen.",
+        "B": "There are 2 gas moles on the left and 4 on the right. Increasing pressure shifts equilibrium to the side with fewer gas moles (left), lowering hydrogen yield.",
+        "D": "A catalyst speeds up both forward and reverse reactions equally. It helps reach equilibrium faster, without changing the yield."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Count how many carbon atoms are directly attached to the carbon holding each —OH group: 1 = primary, 2 = secondary, 3 = tertiary.",
+      "right": "The right-hand —OH sits on a cyclohexane ring carbon bonded to two other ring carbons, so it is secondary. The upper-left —OH sits on a side-chain carbon bonded to the ring and the lower-left carbon (two carbons), so it is also secondary. The bottom-left —OH sits on a carbon bonded to two methyl groups and the upper-left carbon (three carbons), so it is tertiary.",
+      "wrong": {
+        "A": "The right-hand and upper-left —OH groups are secondary, but the bottom-left —OH is attached to a carbon bonded to three other carbons, making it tertiary.",
+        "B": "The bottom-left alcohol is tertiary, but the right-hand and upper-left —OH groups are on carbons bonded to only two other carbons, so they are secondary.",
+        "C": "A primary alcohol carbon is bonded to only one other carbon (so it carries $\\ce{-CH2OH}$). None of the three —OH carbons here has only one carbon neighbour."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "B",
+      "idea": "In distillation, the still head must be sealed at the top around the thermometer so vapour flows into the condenser instead of escaping.",
+      "right": "Sealing the top of the still head around the thermometer stops hot vapour leaking out before it reaches the condenser. That is correct, so it is not a mistake.",
+      "wrong": {
+        "A": "This is a mistake. The thermometer bulb sits well below the side arm, so it will not measure the temperature of the vapour entering the condenser.",
+        "C": "This is a mistake. The condenser water inlet and outlet are drawn closed, which blocks cooling water from flowing through the jacket.",
+        "D": "This is a mistake. The receiving flask is completely sealed with no vent, so pressure will build up dangerously when heated."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "C",
+      "idea": "To confirm a product formed, pick an IR peak unique to its functional group using the Data Booklet ranges, not one shared with the reactant.",
+      "right": "In the Data Booklet, aldehyde C–H stretching absorbs at $2900\\text{–}2820\\text{ cm}^{-1}$ (and $2775\\text{–}2700\\text{ cm}^{-1}$). A peak at $2825\\text{ cm}^{-1}$ therefore confirms propanal has formed.",
+      "wrong": {
+        "A": "$3637\\text{ cm}^{-1}$ is an alcohol O–H stretch. Propanal has no O–H bond; this peak only shows unreacted propan-1-ol.",
+        "B": "$2960\\text{ cm}^{-1}$ is an alkane C–H stretch. Both propan-1-ol and propanal have alkyl C–H bonds, so this peak cannot prove propanal formed.",
+        "D": "$1710\\text{ cm}^{-1}$ falls in the range for a ketone or carboxylic acid C=O bond, not an aldehyde C=O bond ($1740\\text{–}1720\\text{ cm}^{-1}$)."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "D",
+      "idea": "Converting an alcohol to a bromoalkane needs HBr generated in situ from solid KBr and 50% sulfuric acid.",
+      "right": "50% $\\ce{H2SO4(aq)}$ reacts with solid $\\ce{KBr(s)}$ to make $\\ce{HBr}$, which then substitutes the —OH group of butan-1-ol to form 1-bromobutane.",
+      "wrong": {
+        "A": "Aqueous bromine ($\\ce{Br2(aq)}$) reacts with alkenes (decolourising them), not with alcohols to form bromoalkanes.",
+        "B": "Aqueous $\\ce{KBr(aq)}$ on its own provides $\\ce{Br-}$ without an acid to protonate the —OH group, so no substitution happens.",
+        "C": "Mixing $\\ce{Br2(aq)}$ and $\\ce{KBr(s)}$ does not generate HBr and cannot substitute the —OH group of an alcohol."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "C",
+      "idea": "Match each $m/z$ value to an alkyl cation ($\\ce{CH3+} = 15$, $\\ce{C2H5+} = 29$, $\\ce{C3H7+} = 43$, $\\ce{C4H9+} = 57$) and check which isomer can form it by breaking one bond.",
+      "right": "$m/z = 43$ corresponds to $\\ce{C3H7+}$. 1-bromobutane ($\\ce{CH3CH2CH2CH2Br}$) forms $\\ce{CH3CH2CH2+}$ by breaking the $\\ce{C1-C2}$ bond, whereas 2-bromobutane cannot break a single bond to leave a $\\ce{C3H7+}$ fragment without Br.",
+      "wrong": {
+        "A": "$m/z = 15$ is $\\ce{CH3+}$. Both 1-bromobutane and 2-bromobutane have terminal $\\ce{-CH3}$ groups and can produce this peak.",
+        "B": "$m/z = 29$ is $\\ce{C2H5+}$. Both isomers have a $\\ce{CH3CH2-}$ group at one end, so both produce this peak.",
+        "D": "$m/z = 57$ is $\\ce{C4H9+}$, formed when the C–Br bond breaks and Br leaves. Both isomers produce this peak."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "Divide the actual moles by the percentage yield to get theoretical moles, then follow the stoichiometry ($1\\text{ P} \\rightarrow 1\\text{ PI}_3 \\rightarrow 3\\text{ C}_2\\text{H}_5\\text{I}$).",
+      "right": "Theoretical moles of $\\ce{C2H5I} = 0.0750 \\div 0.450 = 0.1667\\text{ mol}$. Since 1 mol P makes 1 mol $\\ce{PI3}$, which makes 3 mol $\\ce{C2H5I}$, moles of P $= 0.1667 \\div 3 = 0.0556\\text{ mol}$. Mass $= 0.0556 \\times 31.0 = 1.72\\text{ g}$.",
+      "wrong": {
+        "A": "5.17 g uses $0.1667 \\times 31.0$. It accounts for the 45.0% yield, but forgets that 1 mol of P makes 3 mol of iodoethane, not 1.",
+        "B": "2.33 g uses $0.0750 \\times 31.0$. That forgets both the 1 : 3 molar ratio and the 45.0% yield.",
+        "D": "0.775 g uses $(0.0750 \\div 3) \\times 31.0$. That uses the 1 : 3 ratio, but assumes 100% yield instead of dividing by 0.450."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "By Hess's Law with enthalpies of formation, $\\Delta_r H^\\ominus = \\Sigma\\Delta_f H^\\ominus(\\text{products}) - \\Sigma\\Delta_f H^\\ominus(\\text{reactants})$, multiplied by the balancing numbers.",
+      "right": "$\\ce{O2(g)}$ is an element, so its $\\Delta_f H^\\ominus = 0$. Multiply each value by 2 for the balanced equation: $\\Delta_r H^\\ominus = 2(-286) - 2(-188) = -572 + 376 = -196\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "A": "−384 comes from $2(-286) - (-188)$, multiplying $\\ce{H2O}$ by 2 but using only 1 mol of $\\ce{H2O2}$ instead of 2.",
+        "C": "−98 comes from $-286 - (-188)$, forgetting to double both values for the 2 moles in the equation.",
+        "D": "+90 comes from $-286 - 2(-188)$, multiplying $\\ce{H2O2}$ by 2 but using only 1 mol of $\\ce{H2O}$ instead of 2."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "Standard enthalpy change of atomisation is the enthalpy change when 1 mole of gaseous atoms is formed from the element in its standard state.",
+      "right": "Atomisation of ozone ($\\ce{O3}$) must produce exactly 1 mol of $\\ce{O(g)}$ atoms on the right-hand side. Balancing for 1 mol $\\ce{O(g)}$ gives $\\frac{1}{3}\\ce{O3(g)} \\rightarrow \\ce{O(g)}$.",
+      "wrong": {
+        "A": "$\\ce{O3(g)} \\rightarrow 3\\ce{O(g)}$ forms 3 moles of gaseous oxygen atoms, not 1 mole as required by the definition.",
+        "B": "$\\ce{O3(g)} \\rightarrow \\ce{O2(g)} + \\ce{O(g)}$ produces $\\ce{O2}$ molecules alongside an oxygen atom, instead of forming gaseous atoms only.",
+        "C": "$\\ce{O3(g)} \\rightarrow 1\\frac{1}{2}\\ce{O2(g)}$ turns ozone into oxygen molecules, not gaseous atoms."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "Activation energy is the minimum energy needed for reactants to react, shown by an upward arrow from the reactants' enthalpy level to the peak.",
+      "right": "The decomposition starts from $\\ce{CaCO3(s)}$. Arrow L points upwards from the $\\ce{CaCO3(s)}$ level to the top of the curve, showing the activation energy.",
+      "wrong": {
+        "A": "Arrow J points downwards from the products to the reactants, which is the enthalpy change for the reverse reaction.",
+        "B": "Arrow K points downwards from the peak to the reactants, which is the negative of the activation energy instead of energy put in.",
+        "D": "Arrow M points upwards from the reactants to the products, which is the overall enthalpy change ($\\Delta H$) of the decomposition, not the activation energy."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "Initial rate is the magnitude of the tangent's gradient at $t = 0$: $\\Delta\\text{concentration} \\div \\Delta\\text{time}$, converting minutes to seconds ($\\times 60$).",
+      "right": "Reading the tangent from $(0, 0.098)$ to $(400, 0.002)$, the concentration falls by $0.096\\text{ mol dm}^{-3}$ in $400\\text{ min}$, so the gradient is $0.096 \\div 400 = 2.4 \\times 10^{-4}\\text{ mol dm}^{-3}\\text{ min}^{-1}$. Divide by 60 to convert minutes to seconds: $2.4 \\times 10^{-4} \\div 60 = 4.0 \\times 10^{-6}\\text{ mol dm}^{-3}\\text{ s}^{-1}$.",
+      "wrong": {
+        "B": "$2.4 \\times 10^{-4}$ is the gradient in $\\text{mol dm}^{-3}\\text{ min}^{-1}$. You must divide by 60 to convert minutes into seconds.",
+        "C": "$4.0 \\times 10^{3}$ is far too large for a rate here — it is close to the inverted gradient ($\\Delta t \\div \\Delta c$) in minutes instead of $\\Delta c \\div \\Delta t$ in seconds.",
+        "D": "$2.4 \\times 10^{5}$ is far too large for a rate here — it is close to the inverted gradient ($\\Delta t \\div \\Delta c$) in seconds instead of $\\Delta c \\div \\Delta t$."
+      },
+      "checked": "machine"
+    }
+  }
+}

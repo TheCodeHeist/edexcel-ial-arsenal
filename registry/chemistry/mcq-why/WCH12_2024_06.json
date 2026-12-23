@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2024_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "The enthalpy change ΔH of a reaction is the vertical energy difference between the reactants and the products, regardless of any intermediate.",
+      "right": "Arrow A shows the vertical gap between the reactants line and the products line, which is the overall enthalpy change for the reaction.",
+      "wrong": {
+        "B": "Arrow B goes from the reactants up to the first transition-state peak, which is the activation energy of the first step, not ΔH.",
+        "C": "Arrow C goes from the reactants level up to the intermediate level, showing only the enthalpy change to form the intermediate.",
+        "D": "Arrow D goes between the products level and the intermediate level, not between reactants and products."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "NaCl dissociates into Na⁺ and Cl⁻ ions, which attract the δ− oxygen and δ+ hydrogen ends of polar water molecules.",
+      "right": "Sodium chloride consists of Na⁺ and Cl⁻ ions, and water molecules have a permanent dipole. The attraction between the ions and polar water molecules is an ion–dipole interaction.",
+      "wrong": {
+        "A": "Dipole–dipole forces act between two neutral polar molecules; Na⁺ and Cl⁻ are charged ions, not dipoles.",
+        "B": "Hydrogen bonds form between an H attached to N, O, or F and a lone pair on N, O, or F; Na⁺ and Cl⁻ ions cannot form hydrogen bonds.",
+        "D": "London forces are weak instantaneous dipole attractions between all molecules; dissolving an ionic solid relies on much stronger ion–dipole attractions."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "Mean bond enthalpy is the enthalpy change to break 1 mol of a specific bond in the gas phase.",
+      "right": "CCl₄ has four C—Cl bonds, so breaking all four in CCl₄(g) → C(g) + 4Cl(g) equals 4 times the mean bond enthalpy. Dividing by 4 gives ¼CCl₄(g) → ¼C(g) + Cl(g) for breaking 1 mol of C—Cl bonds.",
+      "wrong": {
+        "A": "CCl₄(g) → C(g) + 4Cl(g) breaks 4 mol of C—Cl bonds, so its enthalpy change is four times the mean bond enthalpy.",
+        "C": "C(g) + 4Cl(g) → CCl₄(g) forms 4 mol of C—Cl bonds instead of breaking 1 mol, giving −4 times the mean bond enthalpy.",
+        "D": "¼C(g) + Cl(g) → ¼CCl₄(g) forms 1 mol of C—Cl bonds (exothermic), whereas bond enthalpy is defined for bond breaking (endothermic)."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "A",
+      "idea": "More branching makes a molecule more compact, reducing surface contact area and weakening London forces.",
+      "right": "All four isomers are C₆H₁₄ with the same number of electrons. Structure A is straight-chain hexane with no branches, giving the largest surface contact area, strongest London forces, and highest boiling temperature.",
+      "wrong": {
+        "B": "Structure B is 2-methylpentane, which has one methyl branch that reduces surface contact area and lowers boiling temperature below hexane.",
+        "C": "Structure C is 3-methylpentane, which also has one methyl branch and weaker London forces than unbranched hexane.",
+        "D": "Structure D is 2,2-dimethylbutane, which has two methyl branches and the smallest surface contact area, giving the lowest boiling temperature here."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "D",
+      "idea": "Hydrogen bonding is much stronger than London forces, and having two −OH groups lets a molecule form more hydrogen bonds per molecule.",
+      "right": "Butane-1,4-diol has two −OH groups per molecule, so it forms extensive hydrogen bonding between molecules (more than butan-1-ol), giving it the highest boiling temperature.",
+      "wrong": {
+        "A": "Pentane is a non-polar alkane with only weak London forces between molecules, so it boils much lower than alcohols.",
+        "B": "Cyclopentane is also a non-polar hydrocarbon held together only by London forces, with no hydrogen bonding.",
+        "C": "Butan-1-ol forms hydrogen bonds, but it has only one −OH group per molecule compared with two −OH groups in butane-1,4-diol."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Heated magnesium reacts rapidly with steam to form magnesium oxide (MgO) and hydrogen gas.",
+      "right": "Passing steam over hot magnesium gives magnesium oxide and hydrogen: Mg + H₂O → MgO + H₂. Mg²⁺ and O²⁻ form MgO.",
+      "wrong": {
+        "B": "Magnesium hydroxide forms very slowly in cold water; with steam at high temperature, magnesium oxide (MgO) forms instead.",
+        "C": "Magnesium forms Mg²⁺ ions and oxygen forms O²⁻ ions, so magnesium oxide has the formula MgO, not Mg₂O.",
+        "D": "Heating magnesium in steam forms magnesium oxide (MgO), not hydroxide, and magnesium hydroxide's formula is Mg(OH)₂, not MgOH."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Small, highly polarising cations (Li⁺ and Group 2 ions like Ca²⁺) decompose nitrates into the metal oxide, brown NO₂ gas, and O₂.",
+      "right": "Because Li⁺ is very small (diagonal relationship with Mg²⁺) and Ca²⁺ has a 2+ charge, both strongly polarise the nitrate ion. Both lithium nitrate and calcium nitrate decompose to the metal oxide, nitrogen dioxide, and oxygen.",
+      "wrong": {
+        "A": "Other Group 1 nitrates (Na to Cs) form the metal nitrite and oxygen, but LiNO₃ and Group 2 nitrates decompose further to the oxide, NO₂, and O₂.",
+        "B": "Calcium nitrate is right, but lithium nitrate behaves like Group 2 nitrates because Li⁺ is very small, forming Li₂O, NO₂, and O₂ instead of LiNO₂.",
+        "C": "Lithium nitrate is right, but calcium nitrate is a Group 2 nitrate and decomposes to CaO, NO₂, and O₂, never calcium nitrite."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Flame colours come from photons emitted when excited electrons drop between energy levels; each cation has unique energy-level spacing.",
+      "right": "Each metal ion has a different nuclear charge and electron arrangement, giving different energy gaps between its electronic energy levels. Different energy gaps emit different wavelengths (colours) of visible light.",
+      "wrong": {
+        "B": "Ionic radius changes down the group, but colour depends on the energy difference between orbitals, not directly on ion size.",
+        "C": "Ionisation energy measures full removal of an electron to infinity; flame colours come from electrons jumping between bound energy levels, not ionisation.",
+        "D": "Having different numbers of electrons alone does not set the wavelength; it is the size of the energy gaps between levels that determines the colour."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "With silver nitrate, Cl⁻ gives a white precipitate, Br⁻ gives cream, and I⁻ gives yellow. Strontium gives a red flame test.",
+      "right": "A white precipitate with silver nitrate indicates chloride ions (AgCl), and a red flame indicates strontium ions (Sr²⁺). So the unknown compound is strontium chloride.",
+      "wrong": {
+        "A": "Calcium gives a brick-red flame, but iodide ions form a yellow precipitate (AgI) with silver nitrate, not white.",
+        "B": "Lithium gives a red flame, but bromide ions form a cream precipitate (AgBr) with silver nitrate, not white.",
+        "C": "Potassium ions give a lilac flame test, not a red flame."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Write the balanced complete combustion equation to CO₂ and H₂O for 1 mol of each formula, then count the O₂ molecules needed.",
+      "right": "Burning 1 mol of C₆H₁₄O gives 6CO₂ + 7H₂O, needing (6 × 2) + 7 = 19 oxygen atoms in total. Since C₆H₁₄O already supplies 1 oxygen atom, it needs 18 ÷ 2 = 9 mol of O₂.",
+      "wrong": {
+        "A": "C₅H₁₂ + 8O₂ → 5CO₂ + 6H₂O needs 8 mol of O₂, not 9.",
+        "B": "C₆H₁₂O + 8½O₂ → 6CO₂ + 6H₂O needs 8.5 mol of O₂, not 9.",
+        "C": "C₆H₁₄ + 9½O₂ → 6CO₂ + 7H₂O needs 9.5 mol of O₂, because it has no oxygen atom in the fuel."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Check whether either Ba²⁺ or Cl⁻ forms an insoluble salt with the added ions. BaSO₄ and AgCl are both insoluble white solids.",
+      "right": "Mixing BaCl₂(aq) with NaNO₃(aq) keeps Na⁺, Ba²⁺, Cl⁻, and NO₃⁻ in solution because all nitrates and both chlorides are soluble, so no precipitate forms and the solution stays clear.",
+      "wrong": {
+        "A": "Sulfuric acid supplies SO₄²⁻ ions, which react with Ba²⁺ to form an insoluble white precipitate of barium sulfate (BaSO₄).",
+        "B": "Silver nitrate supplies Ag⁺ ions, which react with Cl⁻ ions from BaCl₂ to form an insoluble white precipitate of silver chloride (AgCl).",
+        "D": "Sodium sulfate supplies SO₄²⁻ ions, which react with Ba²⁺ to form an insoluble white precipitate of barium sulfate (BaSO₄)."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "B",
+      "idea": "Methyl orange is red in acid, orange at the end-point, and yellow in alkali. Identify which solution starts in the conical flask.",
+      "right": "The conical flask starts with sulfuric acid, so methyl orange is red. As potassium hydroxide neutralises the acid, the indicator turns from red to orange at the end-point.",
+      "wrong": {
+        "A": "Orange to red happens when acid is added to an alkali just past neutral, not when alkali is added to acid in the flask.",
+        "C": "Orange to yellow happens when adding extra alkali past the end-point, starting from neutral rather than from sulfuric acid.",
+        "D": "Yellow to orange occurs when acid is added from the burette into an alkali in the flask, which is the reverse of this setup."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "C",
+      "idea": "Find moles of K₂SO₄ formed from H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O, then divide by the total combined volume in dm³.",
+      "right": "Moles of H₂SO₄ = 0.0100 × 1.00 = 0.0100 mol, which forms 0.0100 mol of K₂SO₄. Total volume = 10.00 + 25.00 = 35.00 cm³ = 0.0350 dm³. Concentration = 0.0100 ÷ 0.0350 = 0.29 mol dm⁻³.",
+      "wrong": {
+        "A": "0.010 is the number of moles of K₂SO₄ formed; you must divide by the total solution volume (0.0350 dm³) to get concentration.",
+        "B": "0.020 is the number of moles of KOH used (or K⁺ ions formed), without dividing by the total volume.",
+        "D": "0.57 divides 0.0200 mol by 0.0350 dm³, which gives the concentration of K⁺ ions (or uses the wrong 1 : 1 ratio) instead of K₂SO₄."
+      },
+      "checked": "machine"
+    },
+    "11(c)": {
+      "key": "C",
+      "idea": "A pipette gives 1 reading uncertainty, while a burette titre gives 2 reading uncertainties. Add both percentage uncertainties for the total.",
+      "right": "Pipette % uncertainty = (0.04 ÷ 10.00) × 100% = 0.4%. Burette % uncertainty uses two readings = (2 × 0.05 ÷ 25.00) × 100% = 0.4%. Total percentage uncertainty = 0.4% + 0.4% = 0.8%.",
+      "wrong": {
+        "A": "Both percentage uncertainties are equal at 0.4% (0.04 ÷ 10.00 = 0.4% and 0.10 ÷ 25.00 = 0.4%), so sulfuric acid's is not higher.",
+        "B": "0.8% doubles the pipette uncertainty (2 × 0.04 ÷ 10.00), but a pipette measures a single fixed volume with only one reading (0.4%).",
+        "D": "0.2% uses only one burette reading (0.05 ÷ 25.00 = 0.2%). Measuring a titre subtracts two readings, so the error is ±0.10 cm³ (0.4%)."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Halogen molecules (F₂ to I₂) are non-polar, so their boiling temperatures depend on the strength of London forces, which increases with total electrons.",
+      "right": "Down Group 7, each halogen molecule has more electrons, increasing the strength of instantaneous dipole–induced dipole (London) forces between molecules. More energy is needed to separate them, so boiling temperature rises.",
+      "wrong": {
+        "A": "Halogen molecules (X₂) consist of two identical atoms, so their bonds are completely non-polar.",
+        "B": "Boiling separates molecules from each other rather than breaking covalent X—X bonds (and X—X bond strength generally decreases down the group anyway).",
+        "C": "Electronegativity decreases down Group 7, and electronegativity does not cause London forces between identical X₂ molecules."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Isotopes of the same element have identical electron shells and chemical properties. Across elements, smaller atoms with less shielding have higher ionisation energies.",
+      "right": "Chlorine (³⁷Cl) is above bromine (⁷⁹Br) in Group 7, so its outer electron is closer to the nucleus with less shielding and needs more energy to remove. Thus ³⁷Cl has a greater first ionisation energy than ⁷⁹Br.",
+      "wrong": {
+        "A": "⁸¹Br and ⁷⁹Br are isotopes with the same proton number and electron shells, so their atomic radii are the same.",
+        "B": "³⁵Cl and ³⁷Cl are isotopes with the same nuclear charge and electron shells, so their electronegativities are the same.",
+        "D": "CH₂BrCl can combine ⁷⁹Br/⁸¹Br with ³⁵Cl/³⁷Cl to give masses of 128, 130 (from two combinations), and 132, so it shows three molecular ion peaks, not two."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "The less dense liquid forms the upper layer. Iodine prefers non-polar cyclohexane (purple), leaving only a little in the aqueous layer (yellow).",
+      "right": "Aqueous iodine has density > 1.0 g cm⁻³, so it sinks to form the lower layer, tinted yellow by a small amount of dissolved iodine. Less dense cyclohexane (0.78 g cm⁻³) floats as the upper layer and extracts most iodine to turn purple.",
+      "wrong": {
+        "A": "Even if the lower aqueous layer were concentrated enough to look brown, the upper cyclohexane layer with dissolved iodine is purple, not yellow.",
+        "C": "Iodine in cyclohexane is purple, not brown; brown is the colour of concentrated aqueous iodine.",
+        "D": "This puts the less dense purple cyclohexane layer on the bottom instead of floating on top of the denser aqueous layer."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "C",
+      "idea": "Increasing temperature shifts the Maxwell–Boltzmann distribution to higher energy (raising Emode and Emean), without changing activation energy Ea.",
+      "right": "At higher temperature, molecules move faster on average, so both the most probable energy (Emode) and mean energy (Emean) increase. Activation energy Ea depends only on the reaction pathway, so Ea does not change.",
+      "wrong": {
+        "A": "Changing temperature does not change the activation energy barrier Ea; it changes the kinetic energies of the molecules instead.",
+        "B": "Increasing temperature shifts the whole energy distribution right, increasing both Emode and Emean, not just Emode.",
+        "D": "Emode and Emean both increase with temperature, but activation energy Ea stays fixed unless a catalyst is added."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "D",
+      "idea": "At the same temperature and container volume, lower pressure means fewer gas molecules, reducing the particle count at every energy.",
+      "right": "Lower pressure at constant temperature and volume means fewer gas particles in total. Because the whole distribution curve shrinks vertically in proportion, the number of particles at Ea, Emode, and Emean all decrease.",
+      "wrong": {
+        "A": "Reducing the total number of particles reduces the height of the curve everywhere, so the number of particles at Emode and Emean also changes, not just at Ea.",
+        "B": "With fewer molecules in the container, the particle count drops across the entire energy curve, including at Emean and Ea.",
+        "C": "The particle count drops at Emode and Emean, and it also drops at Ea because the whole curve scales down."
+      },
+      "checked": "machine"
+    },
+    "15(c)": {
+      "key": "A",
+      "idea": "A catalyst lowers activation energy Ea without changing temperature, so molecular energies Emode and Emean stay unchanged.",
+      "right": "The catalysed container walls provide an alternative pathway with a lower activation energy, so Ea changes (decreases). Because temperature is unchanged, the energy distribution and both Emode and Emean stay the same.",
+      "wrong": {
+        "B": "Temperature is unchanged, so the most probable molecular energy Emode stays the same while Ea decreases.",
+        "C": "Since temperature is the same as Container 1, neither Emode nor Emean changes; only the activation energy Ea changes.",
+        "D": "A catalyst only lowers the activation energy Ea; it does not heat the gas, so Emode and Emean remain unchanged."
+      },
+      "checked": "machine"
+    }
+  }
+}

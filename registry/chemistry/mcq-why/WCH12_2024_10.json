@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2024_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Raising temperature spreads particle energies out. Since total particles (area under the curve) stay constant, the peak drops and shifts right.",
+      "right": "At a higher temperature, particles have a wider range of energies and a higher average energy. Because the total area under the curve stays the same, the peak becomes lower and moves further to the right.",
+      "wrong": {
+        "A": "The peak shifts to higher energy (right), but it cannot become higher because the total area under the curve must remain constant.",
+        "B": "Increasing temperature gives particles more energy, not less, so the peak shifts right and drops lower rather than rising and shifting left.",
+        "D": "The peak does get lower, but higher temperature increases average molecular energy, shifting the peak to the right instead of the left."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "C",
+      "idea": "A catalyst provides an alternative pathway with a lower activation energy, without changing the kinetic energy of the molecules.",
+      "right": "Adding a catalyst lowers the activation energy, so the vertical activation-energy line moves to the left. Temperature is unchanged, so the Maxwell–Boltzmann curve and its peak stay the same.",
+      "wrong": {
+        "A": "A catalyst lowers the activation energy rather than raising it, so the activation-energy line moves to the left, not the right.",
+        "B": "The activation energy moves left, but adding a catalyst does not heat the particles, so the curve peak does not shift.",
+        "D": "A catalyst changes the activation energy (moving it left) and leaves the molecular energy distribution curve unchanged, not the other way around."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "D",
+      "idea": "Lower temperature always slows reaction rate. For an endothermic forward reaction (ΔH > 0), cooling shifts equilibrium left and lowers product yield.",
+      "right": "At lower temperature, fewer particles have enough energy to react, so the rate decreases. Because ΔH = +206 kJ mol⁻¹ is endothermic, cooling shifts equilibrium in the exothermic reverse direction, decreasing the yield of products.",
+      "wrong": {
+        "A": "Lowering temperature decreases kinetic energy and collision frequency, so rate decreases, and cooling shifts an endothermic equilibrium left, lowering yield.",
+        "B": "Cooling lowers the yield of this endothermic reaction, but lower temperature always slows down the reaction rate too.",
+        "C": "Lower temperature slows the rate, and because the forward reaction is endothermic (+206 kJ mol⁻¹), cooling shifts equilibrium left and lowers yield."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "B",
+      "idea": "Higher pressure increases gas concentration and reaction rate, and shifts equilibrium toward the side with fewer moles of gas.",
+      "right": "Higher pressure pushes gas particles closer together, increasing collision frequency and rate. There are 2 mol of gas on the left and 4 mol on the right, so higher pressure shifts equilibrium left, decreasing product yield.",
+      "wrong": {
+        "A": "The rate increases, but equilibrium shifts toward the side with fewer moles of gas (2 mol on the left vs 4 mol on the right), so yield decreases.",
+        "C": "Higher pressure increases collision frequency so rate increases, and equilibrium shifts to the 2-mol left side so yield decreases.",
+        "D": "Yield decreases because equilibrium shifts left to the side with fewer gas moles, but higher pressure increases the rate."
+      },
+      "checked": "machine"
+    },
+    "2(c)": {
+      "key": "C",
+      "idea": "ΔH = sum of bonds broken − sum of bonds formed. Use ΔH = +206 kJ mol⁻¹ and count 4 C—H, 2 O—H, 1 C≡O, and 3 H—H bonds.",
+      "right": "Bonds broken = 4(C—H) + 2(464) = 4(C—H) + 928. Bonds formed = 1077 + 3(436) = 2385. Since +206 = 4(C—H) + 928 − 2385, 4(C—H) = 1663, so C—H = 416 kJ mol⁻¹.",
+      "wrong": {
+        "A": "198 includes only 1 H₂ molecule on the product side instead of 3H₂: (206 + 1077 + 436 − 928) ÷ 4 = 198.",
+        "B": "313 uses −206 kJ mol⁻¹ instead of +206 kJ mol⁻¹ for ΔH: (−206 + 2385 − 928) ÷ 4 = 313.",
+        "D": "532 breaks only one O—H bond instead of both O—H bonds in H₂O: (206 + 2385 − 464) ÷ 4 = 532."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "Standard enthalpy change of formation forms 1 mol of compound from its elements in their standard states under standard conditions.",
+      "right": "Under standard conditions, copper and carbon are solids, Cu(s) and C(s), and oxygen is diatomic O₂(g). Forming 1 mol of CuCO₃(s) needs 1½O₂(g), giving Cu(s) + C(s) + 1½O₂(g) → CuCO₃(s).",
+      "wrong": {
+        "A": "Oxygen's standard state is diatomic O₂(g) molecules, not free gaseous atoms 3O(g).",
+        "B": "This forms 2 mol of CuCO₃(s). Standard enthalpy of formation is defined per 1 mol of compound formed.",
+        "C": "Copper and carbon are solids in their standard states at 298 K and 100 kPa, not gases Cu(g) and C(g)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Down Group 2, first ionisation energy decreases, hydroxide solubility increases, and carbonates become more thermally stable.",
+      "right": "Magnesium sits above calcium in Group 2, so its outer electrons are closer to the nucleus with less shielding. More energy is needed to remove an outer electron, so magnesium has a higher first ionisation energy than calcium.",
+      "wrong": {
+        "A": "Group 2 hydroxide solubility increases down the group, so calcium hydroxide is more soluble than magnesium hydroxide, not less.",
+        "B": "Beryllium and magnesium do not give a characteristic visible flame test colour in a Bunsen burner flame.",
+        "C": "Magnesium carbonate is the least thermally stable Group 2 carbonate and decomposes easily on heating to MgO and CO₂."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "Group 2 carbonates decompose to give colourless acidic CO₂ gas, whereas nitrates give off brown NO₂ gas.",
+      "right": "Calcium ions give a red (brick-red) flame test, and calcium carbonate is a white solid that thermally decomposes to CaO and CO₂, a colourless acidic gas.",
+      "wrong": {
+        "B": "Calcium nitrate gives a red flame test, but nitrates decompose on heating to release brown NO₂ gas as well as oxygen.",
+        "C": "Sodium carbonate gives a yellow flame test, not red, and does not decompose at Bunsen burner temperatures.",
+        "D": "Strontium nitrate gives a red flame test, but decomposing a Group 2 nitrate produces brown NO₂ gas rather than only a colourless gas."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Flame colours are emission spectra produced when excited electrons fall back down to lower energy levels.",
+      "right": "Heat excites electrons to higher energy levels. As they drop back down to lower energy levels, they emit photons of specific wavelengths, producing the flame colour.",
+      "wrong": {
+        "A": "Electrons absorb energy when jumping up to higher levels, which removes light rather than emitting the coloured glow we see.",
+        "B": "Jumping up to a higher energy level requires absorbing energy, never emitting energy.",
+        "C": "Dropping to a lower energy level releases energy as light; electrons cannot absorb energy while falling down."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "Find moles of NaOH, divide by 2 using the 1 H₂SO₄ : 2 NaOH ratio, then check which volume × concentration gives those moles.",
+      "right": "Moles of NaOH = 0.020 × 0.5 = 0.010 mol. From 1 H₂SO₄ : 2 NaOH, we need 0.010 ÷ 2 = 0.005 mol of H₂SO₄. Using 20 cm³ (0.020 dm³) of 0.25 mol dm⁻³ gives 0.020 × 0.25 = 0.005 mol.",
+      "wrong": {
+        "B": "20 cm³ of 0.5 mol dm⁻³ gives 0.010 mol of H₂SO₄, which is twice as much acid as needed because it forgets the 1 : 2 ratio.",
+        "C": "40 cm³ of 0.5 mol dm⁻³ gives 0.020 mol of H₂SO₄, four times the amount needed (treating the ratio as 2 : 1 the wrong way).",
+        "D": "10 cm³ of 1.0 mol dm⁻³ gives 0.010 mol of H₂SO₄, twice the 0.005 mol needed."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Find moles of Fe₂(SO₄)₃, multiply by 3 for the 3 SO₄²⁻ ions per formula unit, then multiply by Avogadro's constant.",
+      "right": "Moles of Fe₂(SO₄)₃ = 20 ÷ 400 = 0.050 mol. Each formula unit contains 3 sulfate ions, giving 0.050 × 3 = 0.15 mol of SO₄²⁻. Ions = 0.15 × 6.0 × 10²³ = 9 × 10²².",
+      "wrong": {
+        "A": "3 × 10²² is 0.050 × 6.0 × 10²³, which counts formula units of Fe₂(SO₄)₃ and forgets to multiply by 3 for the three sulfate ions in each unit.",
+        "C": "1.2 × 10²³ multiplies moles by 4 instead of 3 (0.20 × 6.0 × 10²³). The formula has 3 SO₄²⁻ ions.",
+        "D": "1.5 × 10²³ multiplies moles by 5 (0.25 × 6.0 × 10²³), counting all 5 ions (2 Fe³⁺ + 3 SO₄²⁻) instead of just sulfate ions."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Chloride ions are weak reducing agents, so concentrated sulfuric acid only protonates KCl in an acid–base reaction without redox.",
+      "right": "Concentrated sulfuric acid reacts with solid KCl to form misty HCl fumes and potassium hydrogensulfate: KCl + H₂SO₄ → KHSO₄ + HCl. No redox occurs.",
+      "wrong": {
+        "A": "Chloride ions are not strong enough reducing agents to reduce concentrated sulfuric acid, so Cl₂ is not formed.",
+        "B": "Elemental sulfur forms with stronger reducing agents such as iodide ions, not with chloride ions.",
+        "C": "Hydrogen sulfide forms when iodide ions reduce concentrated sulfuric acid, not when chloride ions react."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Iodine dissolves in non-polar hydrocarbon solvents like cyclohexane as intact I₂ molecules, giving a purple solution.",
+      "right": "Cyclohexane is a non-polar organic solvent, so iodine dissolves as discrete I₂ molecules and produces a purple solution.",
+      "wrong": {
+        "A": "Blue-black is the colour of iodine–starch complex in aqueous tests, not iodine in cyclohexane.",
+        "B": "Grey is the appearance of solid iodine crystals, not a cyclohexane solution.",
+        "D": "Yellow is the colour of a very dilute aqueous iodine solution, not iodine dissolved in cyclohexane."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "More electrons and less branching give a larger surface contact area and stronger London forces, raising boiling temperature.",
+      "right": "Hexane (C₆H₁₄) has more electrons than pentane (C₅H₁₂), and as an unbranched straight chain it has more surface contact area than its branched C₆H₁₄ isomers. That gives the strongest London forces and highest boiling temperature.",
+      "wrong": {
+        "B": "Pentane has only 5 carbons, so it has fewer electrons and weaker London forces than the 6-carbon hexane.",
+        "C": "2-methylpentane has 6 carbons like hexane, but its branch reduces surface contact area and weakens London forces.",
+        "D": "2,3-dimethylbutane has two branches on a 4-carbon chain, giving the smallest surface area and lowest boiling temperature of the C₆H₁₄ isomers."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Find the longest carbon chain containing the −OH group, then number from the end that gives −OH the lowest number.",
+      "right": "The longest carbon chain has 6 carbons (hexane). Numbering from the left gives −OH on C3 and the methyl branch on C4, so the name is 4-methylhexan-3-ol.",
+      "wrong": {
+        "A": "This uses a 4-carbon chain (butan-3-ol) instead of continuing through the two-carbon group to find the longest 6-carbon chain.",
+        "C": "This places the methyl group on C3, the same carbon as the −OH group. In the skeletal drawing, the methyl branch is on the neighbouring C4 carbon.",
+        "D": "This picks a 5-carbon chain with an ethyl branch (2-ethylpentan-3-ol). Including that ethyl group in the main chain gives a longer 6-carbon chain."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "B",
+      "idea": "In aqueous hydrolysis of a halogenoalkane to an alcohol, OH⁻ donates a lone pair to the δ+ carbon and replaces the halide.",
+      "right": "The hydroxide ion uses a lone pair on oxygen to attack the δ+ carbon attached to chlorine, substituting for Cl⁻ to form ethanol. An electron-pair donor attacking δ+ carbon is a nucleophile.",
+      "wrong": {
+        "A": "No oxidation numbers change when −OH replaces −Cl, so OH⁻ is not acting as a reducing agent.",
+        "C": "An electrophile accepts an electron pair from an electron-rich region; OH⁻ is negatively charged and donates an electron pair.",
+        "D": "OH⁻ acts as a base when it removes H⁺ in elimination (typically in hot ethanol) to make an alkene, not in aqueous substitution to make an alcohol."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "C",
+      "idea": "Curly arrows show the movement of an electron pair: one from the lone pair on :OH⁻ to the C—Cl carbon, and one from the C—Cl bond onto Cl.",
+      "right": "The first curly arrow starts at the lone pair on :OH⁻ and points to the δ+ carbon bonded to Cl. At the same time, the second arrow moves the C—Cl bonding electron pair onto Cl to form Cl⁻.",
+      "wrong": {
+        "A": "Here :OH⁻ attacks a hydrogen atom on the CH₃ carbon instead of the δ+ carbon bonded to chlorine. Nucleophilic substitution requires :OH⁻ to attack the carbon bonded to Cl.",
+        "B": "Here :OH⁻ attacks the CH₃ carbon instead of the δ+ carbon bonded to chlorine, and breaks a C—H bond unnecessarily.",
+        "D": "Here :OH⁻ attacks a hydrogen atom on the C—Cl carbon and shifts the C—H bond electrons instead of attacking the δ+ carbon directly."
+      },
+      "checked": "machine"
+    },
+    "14(a)": {
+      "key": "D",
+      "idea": "Acidified potassium dichromate(VI) oxidises primary alcohols, secondary alcohols, and aldehydes (turning orange to green), but not ketones.",
+      "right": "Propanone is a ketone, which cannot be oxidised further by acidified potassium dichromate(VI). The solution stays orange with no colour change.",
+      "wrong": {
+        "A": "Propan-1-ol is a primary alcohol and is oxidised to propanal and propanoic acid, turning the orange solution green.",
+        "B": "Propan-2-ol is a secondary alcohol and is oxidised to propanone, turning the orange solution green.",
+        "C": "Propanal is an aldehyde and is oxidised to propanoic acid, turning the orange solution green."
+      },
+      "checked": "machine"
+    },
+    "14(b)": {
+      "key": "A",
+      "idea": "A peak at m/z = 60 gives the molecular mass Mr, and a peak at m/z = 31 comes from the [CH₂OH]⁺ fragment of a primary alcohol.",
+      "right": "Propan-1-ol (CH₃CH₂CH₂OH) has Mr = 60, giving a molecular ion peak at m/z = 60. Cleaving the C1—C2 bond produces [CH₂OH]⁺ at m/z = 31.",
+      "wrong": {
+        "B": "Propan-2-ol has Mr = 60, but it has no −CH₂OH group; losing a CH₃• radical gives [CH₃CHOH]⁺ at m/z = 45 instead of 31.",
+        "C": "Propanal (C₃H₆O) has Mr = 58, not 60, and breaks to give m/z = 29 rather than 31.",
+        "D": "Propanone (C₃H₆O) has Mr = 58, not 60, and breaks to give [CH₃CO]⁺ at m/z = 43 rather than 31."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "C",
+      "idea": "Match the main IR peaks to the Data Booklet: a very broad O—H peak around 2500–3300 cm⁻¹ plus a sharp C=O peak near 1700 cm⁻¹ means a carboxylic acid.",
+      "right": "The spectrum has both a very broad O—H absorption centred around 3000 cm⁻¹ (2500–3300 cm⁻¹) and a strong, sharp C=O peak near 1700 cm⁻¹. Together, those identify a carboxylic acid.",
+      "wrong": {
+        "A": "An aldehyde has the sharp C=O peak near 1700 cm⁻¹, but it does not have the broad O—H absorption around 2500–3300 cm⁻¹.",
+        "B": "An alcohol has an O—H absorption above 3200 cm⁻¹, but it lacks the strong, sharp C=O peak around 1700 cm⁻¹.",
+        "D": "A ketone shows the sharp C=O peak near 1700 cm⁻¹, but it has no broad O—H peak around 2500–3300 cm⁻¹."
+      },
+      "checked": "machine"
+    }
+  }
+}

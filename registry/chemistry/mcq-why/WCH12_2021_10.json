@@ -1,0 +1,226 @@
+{
+  "paper": "WCH12_2021_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Match key IR peaks to functional groups: O—H gives a broad peak around 3200–3750 cm⁻¹ (or 2500–3300 cm⁻¹ in acids) and C=O gives a sharp peak near 1700 cm⁻¹.",
+      "right": "The spectrum shows only C—H peaks near 2900 cm⁻¹ and 1450 cm⁻¹. There is no C=O peak near 1700 cm⁻¹ and no broad O—H peak above 3000 cm⁻¹, so the compound is hexane.",
+      "wrong": {
+        "A": "Hexanal is an aldehyde, so it would show a sharp C=O absorption around 1740–1720 cm⁻¹, which is missing here.",
+        "C": "Hexanoic acid would show both a sharp C=O peak around 1725–1700 cm⁻¹ and a very broad O—H peak across 3300–2500 cm⁻¹, neither of which is present.",
+        "D": "Hexan-1-ol is an alcohol, so it would show a broad O—H peak at 3750–3200 cm⁻¹, which is absent."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Acidified potassium dichromate(VI) oxidises primary alcohols, secondary alcohols and aldehydes, but not ketones or tertiary alcohols.",
+      "right": "CH₃COCH₃ (propanone) is a ketone. Its carbonyl carbon has no hydrogen attached, so it resists further oxidation by acidified potassium dichromate(VI).",
+      "wrong": {
+        "A": "CH₃CH₂OH (ethanol) is a primary alcohol, so acidified potassium dichromate(VI) oxidises it to ethanal and then ethanoic acid.",
+        "B": "CH₃CHOHCH₃ (propan-2-ol) is a secondary alcohol, so acidified potassium dichromate(VI) oxidises it to propanone.",
+        "C": "CH₃CH₂CHO (propanal) is an aldehyde, so acidified potassium dichromate(VI) oxidises it to propanoic acid."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "A",
+      "idea": "A tertiary alcohol has the —OH group bonded to a carbon atom that is attached to three other carbon atoms.",
+      "right": "In 2-methylpropan-2-ol, (CH₃)₃COH, C2 holds the —OH group and is bonded to three methyl carbons and no hydrogens, making it a tertiary alcohol.",
+      "wrong": {
+        "B": "In 3-methylbutan-2-ol, C2 has the —OH group plus one H atom and two carbons (C1 and C3), so it is a secondary alcohol.",
+        "C": "In 2,2-dimethylpropan-1-ol, the —OH group is on C1 (a —CH₂OH group), bonded to only one other carbon (C2), so it is a primary alcohol.",
+        "D": "In 3,3-dimethylbutan-2-ol, C2 holds the —OH group, one H atom and two carbons (C1 and C3), so it is a secondary alcohol."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "The molecular ion (M⁺) is the unfragmented ionised molecule, so it has the largest mass among all ions formed from the molecule.",
+      "right": "Since fragment ions are smaller pieces of the molecule and nearly all ions carry a +1 charge, the intact molecular ion always has the highest mass/charge (m/z) ratio (ignoring tiny isotope peaks).",
+      "wrong": {
+        "A": "The tallest peak (base peak) is the most abundant fragment ion, which is often smaller than the molecular ion if the molecule breaks up easily.",
+        "B": "Smaller carbocation fragments are frequently more stable than the molecular ion itself.",
+        "C": "The molecular ion usually has a +1 charge, just like fragment ions, not a higher charge."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Fragmentation often breaks the bond next to the —OH carbon, producing different alkyl cations depending on the chain structure.",
+      "right": "Butan-1-ol (CH₃CH₂CH₂CH₂OH) splits between C1 and C2 to lose •CH₂OH (mass 31) and form a strong propyl cation [C₃H₇]⁺ at m/z = 43. Butan-2-ol has no —C₃H₇ group attached to its —CH(OH)— carbon.",
+      "wrong": {
+        "A": "m/z = 15 is the methyl cation [CH₃]⁺, which both butan-1-ol and butan-2-ol can form.",
+        "B": "m/z = 29 is the ethyl cation [C₂H₅]⁺, which can form from both isomers.",
+        "D": "m/z = 57 is the butyl cation [C₄H₉]⁺ formed by losing •OH (74 − 17 = 57), which both isomers can produce."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Straight-chain alkanes have a larger surface area of contact between molecules than branched isomers, giving stronger London forces and higher boiling temperatures.",
+      "right": "All four structures are C₆H₁₄ isomers. A is unbranched hexane, so its molecules pack closely with the greatest surface contact and strongest London forces, giving the highest boiling temperature.",
+      "wrong": {
+        "B": "2-methylpentane is branched, so its molecules cannot pack as closely as straight-chain hexane, giving weaker London forces.",
+        "C": "3-methylpentane has a methyl branch, reducing surface contact between molecules and lowering its boiling temperature below hexane.",
+        "D": "2,3-dimethylbutane has two branches and is more compact, giving the smallest surface contact and weakest London forces."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "A",
+      "idea": "An alkene reacts to turn its C=C double bond into a C—C single bond by adding atoms across the double bond.",
+      "right": "Propene (with a C=C double bond) becomes propane (a saturated alkane) as two hydrogen atoms add across the double bond, so this is an addition reaction.",
+      "wrong": {
+        "B": "Adding hydrogen across a double bond lowers carbon's oxidation state (reduction), rather than being oxidation.",
+        "C": "Polymerisation joins many alkene monomers into a long polymer chain, whereas here one propene molecule forms one propane molecule.",
+        "D": "Substitution swaps one atom or group for another without removing a double bond; here atoms are added across the C=C bond."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "B",
+      "idea": "Converting a secondary alcohol (—CHOH—) into a ketone (—CO—) removes two hydrogen atoms, which is oxidation.",
+      "right": "Propan-2-ol loses two hydrogens to form propanone with a C=O bond, increasing the oxidation state of the carbon atom, so this is oxidation.",
+      "wrong": {
+        "A": "Nothing is added across a multiple bond; instead, atoms are removed to form a C=O double bond.",
+        "C": "Reduction would turn a ketone back into an alcohol by adding hydrogen, the reverse of this change.",
+        "D": "Substitution replaces one atom or group with another on a saturated carbon, rather than turning —CH(OH)— into C=O."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Small, highly charged cations polarise the nitrate ion strongly and make it decompose easily. Large +1 cations give the greatest thermal stability.",
+      "right": "Thermal stability is highest when the cation has the lowest charge density (smallest charge and largest radius). Z has a +1 charge and the largest radius (0.149 nm), so it polarises NO₃⁻ least.",
+      "wrong": {
+        "A": "W has a +2 charge and the smallest radius (0.100 nm), giving it the highest charge density and lowest nitrate stability.",
+        "B": "X has a +1 charge, but its radius (0.138 nm) is smaller than Z (0.149 nm), so X polarises the nitrate ion slightly more.",
+        "C": "Y has a +2 charge and a smaller radius (0.113 nm) than Z, so it distorts the nitrate ion much more strongly."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Use the 1 : 3 mole ratio from the equation to find moles of CO₂, then multiply by the molar mass of CO₂ (44.0 g mol⁻¹).",
+      "right": "From 1 C₃H₇OH : 3 CO₂, moles of CO₂ = 3 × 2.00 × 10⁻³ = 6.00 × 10⁻³ mol. Mass of CO₂ = 6.00 × 10⁻³ × 44.0 = 0.264 g.",
+      "wrong": {
+        "A": "This uses the mole ratio backwards (3 : 1 instead of 1 : 3), dividing moles by 3: (2.00 × 10⁻³ ÷ 3) × 44.0 = 0.0293 g.",
+        "B": "This uses a 1 : 1 ratio instead of 1 : 3: 2.00 × 10⁻³ × 44.0 = 0.0880 g.",
+        "C": "This uses atomic numbers instead of relative atomic masses for CO₂ (6 + 8 + 8 = 22 instead of 44.0): 6.00 × 10⁻³ × 22 = 0.132 g."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "C",
+      "idea": "Balance carbon first using 10CO₂, then potassium and sulfate ions, and finally hydrogen atoms to find z.",
+      "right": "10 CO₂ needs 5 H₂C₂O₄ (x = 5). Two KMnO₄ give two MnSO₄ and one K₂SO₄, needing 3 sulfate ions from 3 H₂SO₄ (y = 3). Total H on the left is 10 + 6 = 16, giving 8 H₂O (z = 8).",
+      "wrong": {
+        "A": "y = 6 gives 6 sulfate ions on the left, but the products (2MnSO₄ + K₂SO₄) only contain 3 sulfate ions.",
+        "B": "x = 10 gives 20 carbon atoms on the left against 10 CO₂ on the right, and z = 4 does not balance hydrogen or oxygen.",
+        "D": "x = 10 doubles carbon, y = 6 doubles sulfate, and z = 4 leaves hydrogen and oxygen unbalanced."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "B",
+      "idea": "A reducing agent donates electrons and is itself oxidised, so its oxidation number increases.",
+      "right": "In C₂O₄²⁻, carbon has an oxidation number of +3, which increases to +4 in CO₂. Because C₂O₄²⁻ is oxidised while reducing MnO₄⁻, C₂O₄²⁻ is the reducing agent.",
+      "wrong": {
+        "A": "Hydrogen stays at +1 on both sides of the equation, so H⁺ is neither oxidised nor reduced.",
+        "C": "Mn in MnO₄⁻ goes from +7 down to +2 in Mn²⁺, so MnO₄⁻ is reduced and acts as the oxidising agent.",
+        "D": "Sulfur (+6) and oxygen (−2) in SO₄²⁻ do not change oxidation number during the reaction."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "The sum of oxidation numbers in an ion equals the ion's charge. Oxygen is −2.",
+      "right": "In PO₄³⁻, four oxygens total 4 × (−2) = −8. Setting P − 8 = −3 gives phosphorus an oxidation number of +5.",
+      "wrong": {
+        "A": "−3 is the overall charge of the phosphate ion, not the oxidation number of phosphorus.",
+        "B": "+3 is the oxidation number of phosphorus in PO₃³⁻; in PO₄³⁻, +3 with four oxygens at −2 would give a charge of −5 instead of −3.",
+        "D": "If phosphorus were +7, four oxygens at −2 would give a total charge of +7 − 8 = −1 instead of −3 (and Group 5 phosphorus cannot exceed +5)."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "In a redox reaction, at least one element changes oxidation number. Acid–base neutralisations are not redox reactions.",
+      "right": "In 2HCl + Ba(OH)₂ → BaCl₂ + 2H₂O, H stays +1, Cl stays −1, Ba stays +2 and O stays −2. No oxidation numbers change, so it is neutralisation, not redox.",
+      "wrong": {
+        "A": "Chlorine goes from +5 in KClO₃ to both +7 in KClO₄ and −1 in KCl, so this is disproportionation (a redox reaction).",
+        "C": "Zinc is oxidised from 0 to +2 and copper is reduced from +2 to 0, so this is a redox reaction.",
+        "D": "Chlorine goes from 0 in Cl₂ to −1 in HCl and +1 in HClO, so this is disproportionation (a redox reaction)."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Use c₁V₁ = c₂V₂ to find the final total volume, then subtract the starting volume of acid to get the volume of water to add.",
+      "right": "Total final volume = (1.00 × 25.0) ÷ 0.0500 = 500 cm³. Since you already have 25.0 cm³ of acid, add 500 − 25.0 = 475 cm³ of distilled water.",
+      "wrong": {
+        "A": "Adding 25.0 cm³ of water doubles the volume to 50.0 cm³, which only halves the concentration to 0.500 mol dm⁻³.",
+        "B": "50.0 cm³ is the total volume needed to dilute 25.0 cm³ of 1.00 mol dm⁻³ acid to 0.500 mol dm⁻³, not 0.0500 mol dm⁻³.",
+        "D": "500 cm³ is the final total volume of the diluted solution. Subtract the initial 25.0 cm³ of acid to find the water added."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "Down Group 7, atoms get larger with more shielding, so they attract an extra electron less strongly and reactivity decreases.",
+      "right": "Saying reactivity increases down Group 7 is false. Halogens react by gaining an electron, which gets harder down the group as atomic radius and shielding increase.",
+      "wrong": {
+        "A": "This is true: more electrons down the group create stronger London forces, so boiling temperature increases.",
+        "C": "This is true: larger radius and more shielding down the group make the outer electron easier to remove, so first ionisation energy decreases.",
+        "D": "This is true: larger atoms with more shielding attract bonding electrons less strongly, so electronegativity decreases."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "A",
+      "idea": "In a non-polar organic solvent (such as cyclohexane or hexane), dissolved iodine forms a purple solution.",
+      "right": "Non-polar iodine molecules dissolve in a non-polar organic solvent to give a purple (violet) solution.",
+      "wrong": {
+        "B": "Orange is the colour of bromine dissolved in water or an organic solvent, not iodine.",
+        "C": "Iodine absorbs visible light, so its solution is strongly coloured (purple), not colourless.",
+        "D": "Iodine looks brown in aqueous solution (such as KI(aq)), not in a non-polar organic solvent."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "C",
+      "idea": "From HCl to HI, more electrons give stronger London forces and higher boiling temperatures. HF is highest because it forms hydrogen bonds.",
+      "right": "HCl, HBr and HI have permanent dipole–dipole and London forces, so boiling temperature rises with electron number (HCl < HBr < HI). HF forms strong hydrogen bonds, making it highest of all.",
+      "wrong": {
+        "A": "This puts HF lowest instead of highest, ignoring the strong hydrogen bonding between HF molecules.",
+        "B": "This reverses the trend for HCl, HBr and HI, even though HI has the most electrons and strongest London forces of those three.",
+        "D": "This puts HF lowest and reverses HCl, HBr and HI, getting both the hydrogen bonding and London force trends backwards."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "C",
+      "idea": "Bromide ions reduce concentrated sulfuric acid to sulfur dioxide (SO₂), forming HBr and Br₂, but are too weak to reduce it to hydrogen sulfide (H₂S).",
+      "right": "Concentrated H₂SO₄ protonates KBr to form HBr, and Br⁻ reduces H₂SO₄ from +6 to +4 (SO₂) while forming Br₂. Only stronger reducing agents like I⁻ can reduce sulfur down to −2 in H₂S.",
+      "wrong": {
+        "A": "Bromine (Br₂) is formed when bromide ions are oxidised by concentrated sulfuric acid.",
+        "B": "Hydrogen bromide (HBr) gas is formed initially in the acid–base reaction between KBr and H₂SO₄.",
+        "D": "Sulfur dioxide (SO₂) is formed as the reduction product when Br⁻ reduces concentrated sulfuric acid."
+      },
+      "checked": "machine"
+    },
+    "18": {
+      "key": "B",
+      "idea": "Subtract the molar mass of 7H₂O from MgSO₄·7H₂O to get the molar mass of anhydrous MgSO₄, then find its mass fraction of 10.00 g.",
+      "right": "Molar mass of 7H₂O = 7 × 18.0 = 126.0 g mol⁻¹, so MgSO₄ has molar mass 246.4 − 126.0 = 120.4 g mol⁻¹. Mass of MgSO₄ = 10.00 × (120.4 ÷ 246.4) = 4.89 g.",
+      "wrong": {
+        "A": "This finds the mass of water lost using atomic numbers for H₂O (1 + 1 + 8 = 10 instead of 18.0): 10.00 × (70 ÷ 246.4) = 2.84 g.",
+        "C": "5.11 g is the mass of water driven off (10.00 × 126.0 ÷ 246.4), not the mass of anhydrous MgSO₄ left behind.",
+        "D": "This uses atomic numbers for H₂O (10 instead of 18.0) and subtracts 2.84 g from 10.00 g to get 7.16 g."
+      },
+      "checked": "machine"
+    }
+  }
+}
