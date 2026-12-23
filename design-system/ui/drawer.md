@@ -160,7 +160,8 @@ and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root
   not temporary expansion while typing.
 - Moving uses a rounded clip and translation, so text is never stretched and hit testing follows the visible
   panel. The real width and height change only once setup finishes and once the panel reaches its stop.
-- Single and grouped persistent sheets ease back into the visible pill in 360ms, instead of using a modal's fast exit.
+- Single and grouped persistent sheets grow out of and return to the visible pill in 360ms with the same
+  ease-out curve. They do not overshoot the selected height; modal opening and closing are unchanged.
   Reopening during the return continues from the painted outline. Reduced motion settles immediately.
 - The surrounding stage remains in the normal tab and pointer order. Escape from within the panel and drag-down
   dismiss it (unless `dismissible={false}`, which leaves the launcher’s Done action available); clicking the stage is not intercepted. Use the modal Drawer if an outside tap must close instead.

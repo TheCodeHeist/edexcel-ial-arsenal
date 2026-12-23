@@ -77,7 +77,8 @@ const reduced = () =>
 const OPEN_EASE = 'cubic-bezier(.32,1.28,.5,1)';   // a small overshoot: the sheet lands, it doesn't stop dead
 const SETTLE_EASE = 'cubic-bezier(.2,.85,.25,1)';  // --sheet-ease
 const AWAY_EASE = 'cubic-bezier(.4,0,.8,.4)';
-const DOCK_RETURN_EASE = 'cubic-bezier(.2,.8,.23,1)';
+const DOCK_EASE = 'cubic-bezier(.2,.8,.23,1)';
+const DOCK_MS = 360;
 const rubber = (over: number) => 36 * (1 - Math.exp(-over / 90));
 // the layout viewport: unlike visualViewport it doesn't shrink when a phone keyboard opens, so the sheet keeps its size
 const screenH = () => document.documentElement.clientHeight || innerHeight;
@@ -220,17 +221,21 @@ export class SheetMotion {
     return this.anim?.playState === 'running' ? (this.s.readY?.() ?? this.y) : this.y;
   }
 
-  /** Brings the sheet up from out of sight to its snap point. */
+  /** A modal springs up; a persistent panel grows straight out of its pill. */
   enter() {
     this.measure();
+    const show = () => {
+      const to = this.offsets[this.index()];
+      return this.s.returnsToDock ? this.animateTo(to, DOCK_MS, DOCK_EASE) : this.animateTo(to, 420, OPEN_EASE);
+    };
     // Don't collapse a still-clipped plane to pill size for a frame on reversal.
     if (this.s.returnsToDock && this.anim?.playState === 'running') {
-      void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE);
+      void show();
       return;
     }
     this.set(this.closedAt);
     if (this.s.prepare) this.s.settled?.(this.y);
-    requestAnimationFrame(() => { if (!this.gone && this.s.presented?.() !== false) void this.animateTo(this.offsets[this.index()], 420, OPEN_EASE); });
+    requestAnimationFrame(() => { if (!this.gone && this.s.presented?.() !== false) void show(); });
   }
 
   /** Measure and place a persistent surface closed without starting an animation. */
@@ -239,7 +244,7 @@ export class SheetMotion {
   /** A modal slides away; a persistent sheet eases back into its visible launcher. */
   exit(): Promise<void> {
     return this.s.returnsToDock
-      ? this.animateTo(this.closedAt, 360, DOCK_RETURN_EASE)
+      ? this.animateTo(this.closedAt, DOCK_MS, DOCK_EASE)
       : this.animateTo(this.closedAt, 220, AWAY_EASE);
   }
 
