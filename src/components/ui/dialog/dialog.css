@@ -15,6 +15,8 @@ html.ui-locked{overflow:hidden}
 /* the dimmed backdrop: its own layer so it can fade with a sheet being dragged (--ui-scrim-o, sheet.ts) */
 .ui-dialog::before{content:"";position:fixed;inset:0;background:var(--scrim);opacity:var(--ui-scrim-o,1);transition:opacity .25s;pointer-events:none}
 .ui-dialog[data-dragging]::before{transition:none}
+/* An opt-in for native sheets where a dim backdrop and a calmer rise fit the surrounding lab. */
+.ui-dialog[data-sheet-preset="calm-dim"]::before{background:var(--sheet-calm-dim)}
 .ui-dialog[data-size="sm"]{--ui-dialog-w:540px}
 .ui-dialog[data-size="lg"]{--ui-dialog-w:860px}
 

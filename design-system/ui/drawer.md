@@ -42,6 +42,12 @@ in view.
 - A snap point is a height the sheet can rest at: a share of the screen (`0.5`) or pixels (`'320px'`), lowest
   first. Heights come from the layout viewport, so a phone keyboard opening doesn't shrink the sheet.
 - It opens at `openingSnap()`: the top on a phone, half-way elsewhere. Bind `snap` to follow it.
+- The New Design phone lab **Modes** picker is a bounded exception: `fitInitialSnap` measures the actual
+  rendered options and uses that natural height as its lower stop, with the full stop still available.
+  If the content is too tall to fit, the existing stops stay in place and it opens fully with scroll.
+  Modes opts into the reusable `sheetPreset="calm-dim"`: a 360ms non-overshooting enter and exit
+  with a dark dimmer that follows the sheet. Default drawers keep their current scrim, motion and stop policy.
+  Quick Tools still opens fully on phones with its ordinary motion.
 - The sheet is as tall as the highest snap point. At lower points, the rest of it is below the screen's edge.
 - `snapPoints` exists for the rare sheet that needs other heights (the lab workspace below uses its own). Leave it
   out otherwise.
