@@ -1,15 +1,17 @@
 <script lang="ts">
   import { onMount, untrack, type Snippet } from 'svelte';
+  import { Icon } from '../icon';
+  import type { IconName } from '../icon/icons';
   import Notch from '../dialog/Notch.svelte';
   import { SHEET_SNAPS, SheetMotion, type SheetSurface } from '../dialog/sheet';
   import '../dialog/dialog.css';
 
   let {
     open = $bindable(false), snap = $bindable(0),
-    title, children, launcher, initialSnap, onSnap, dismissible = true,
+    title, children, launcher, launcherIcon, initialSnap, onSnap, dismissible = true,
   }: {
     open?: boolean; snap?: number; title: string;
-    children: Snippet; launcher?: Snippet<[open: boolean]>; initialSnap?: () => number;
+    children: Snippet; launcher?: Snippet<[open: boolean]>; launcherIcon?: IconName; initialSnap?: () => number;
     onSnap?: (index: number) => void; dismissible?: boolean;
   } = $props();
 
@@ -153,16 +155,21 @@
   }
 </script>
 
+{#snippet launcherContent(shown: boolean)}
+  {#if !shown && launcherIcon}<Icon name={launcherIcon} width="18" height="18" stroke-width="1.8" focusable="false" />{/if}
+  {#if launcher}{@render launcher(shown)}{:else}{shown ? 'Done' : title}{/if}
+{/snippet}
+
 <svelte:window onkeydown={escape} />
 
 <div class="ui-persistent-area" style:--persistent-keyboard={`${keyboardInset}px`}>
   <div class="ui-persistent" class:open bind:this={shell}>
-    <span class="ui-persistent-caption" aria-hidden="true" inert bind:this={caption}>
-      {#if launcher}{@render launcher(false)}{:else}{title}{/if}
+    <span class="ui-persistent-caption" class:icon-label={!!launcherIcon} aria-hidden="true" inert bind:this={caption}>
+      {@render launcherContent(false)}
     </span>
     <button type="button" class="ui-persistent-launcher" bind:this={button} aria-controls={id}
       aria-expanded={open} onclick={() => { open = !open; }}>
-      <span>{#if launcher}{@render launcher(open)}{:else}{open ? 'Done' : title}{/if}</span>
+      <span class:icon-label={!open && !!launcherIcon}>{@render launcherContent(open)}</span>
     </button>
     <section class="ui-persistent-panel" {id} aria-label={title} inert={!open} bind:this={panel}>
       <Notch engine={() => engine} steps />
@@ -202,6 +209,7 @@
     color:var(--ink); font:inherit; font-weight:650; cursor:pointer;
   }
   .ui-persistent-launcher span { display:inline-block; white-space:nowrap; }
+  .ui-persistent .icon-label { display:inline-flex; align-items:center; gap:6px; vertical-align:middle; }
   .ui-persistent-launcher:focus-visible { outline:2px solid var(--accent); outline-offset:-4px; }
   .ui-persistent-panel { grid-row:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
   .ui-persistent-panel :global(.ui-grab) { display:flex; justify-content:center; flex:none; padding-top:6px; touch-action:none; }

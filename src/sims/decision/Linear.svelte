@@ -123,7 +123,7 @@
 </main>
 
 {#if manualWorkspace}
-  <Persistent title="Controls"
+  <Persistent title="Controls" launcherIcon="sliders"
     initialSnap={() => heightPreference.readSnap('controls') === 'expanded' ? 1 : 0}
     onSnap={(index) => heightPreference.saveSnap('controls', index === 1 ? 'expanded' : 'compact')}>
     <div class="dec-two decision-linear-controls">{@render controls()}</div>
