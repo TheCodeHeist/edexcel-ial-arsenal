@@ -67,3 +67,10 @@ The card needs the class `ui-popover`; `openPopover` adds the popover attribute 
 
 The surface is the overlay tokens (`--overlay-bg`, `--overlay-border`, `--overlay-shadow`), like a Dialog's, so it
 follows the redesign, glass off and high contrast without rules of its own. It fades in from just under the button.
+
+
+The New Design phone lab **Quick Tools** button is an anchored exception: use
+`<Popover.Content sheet={false} align="end">` for this compact action list.
+Its trigger keeps the usual light dismiss and focus behavior. It is not a
+modal, so it does not use the phone Drawer's first snap or a dimmer. The
+actions open their own existing experiences after the popover closes.

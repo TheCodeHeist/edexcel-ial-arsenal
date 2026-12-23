@@ -135,7 +135,7 @@
     <div class="stage-head">
       <div class="label-chip"><small>{FATE_NAME[tr.fate]} · {short(prefs.M, 2)} M☉</small><span>{now.stage.name}</span></div>
       <div class="stage-tools">
-        <button type="button" class="fchip" aria-pressed={prefs.spin} onclick={() => (prefs.spin = !prefs.spin)}>Turn slowly</button>
+        <button type="button" class="fchip" aria-pressed={prefs.spin} data-sim-toggle onclick={() => (prefs.spin = !prefs.spin)}>Turn slowly</button>
       </div>
     </div>
     <div class="spacebox">

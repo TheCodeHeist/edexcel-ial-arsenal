@@ -123,10 +123,13 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
     (box.querySelector<HTMLElement>('[data-autofocus]') ?? box).focus({ preventScroll: true });
   }
 
+  // A nested popover (such as the copy card inside Quick Tools) is above its parent.
+  // Give its own outside/Escape handlers first use without collapsing both layers.
+  const hasOpenChild = () => box.querySelector('.ui-popover[data-open]') !== null;
   // capture: a press outside closes it before anything under the press reacts
   const onPress = (e: PointerEvent) => {
     const t = e.target as Node;
-    if (box.contains(t) || anchor.contains(t)) return;
+    if (box.contains(t) || anchor.contains(t) || hasOpenChild()) return;
     // a dialog opened from inside it (an Alert Dialog asking about a choice made here) or a toast is above it, not
     // outside it: presses there are theirs, and the popover waits underneath
     if ((t as Element).closest?.('dialog[open], .ui-toaster')) return;
@@ -138,7 +141,7 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
     dismiss();
   };
   const onKey = (e: KeyboardEvent) => {
-    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    if (e.key !== 'Escape' || e.defaultPrevented || hasOpenChild()) return;
     e.preventDefault();
     dismiss();
   };
