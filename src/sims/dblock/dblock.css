@@ -188,7 +188,7 @@
 :root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .sheet-in{
   padding-left:var(--bench-start);padding-right:var(--bench-end);
 }
-:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .top{
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .top.original-phone-header{
   margin-left:calc(-1 * var(--bench-start));margin-right:calc(-1 * var(--bench-end));
 }
 :root[data-surface="phone"][data-ui="flat"] body[data-tool="d-block-colour-bench"] .wrap{min-height:100dvh}
