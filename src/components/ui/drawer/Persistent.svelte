@@ -40,7 +40,7 @@
       root: node, target: node, presented: () => open, returnsToDock: true,
       measure(pixels) {
         const area = node.parentElement!;
-        maxLip = document.documentElement.dataset.surface === 'phone' ? 4 : 0;
+        maxLip = document.documentElement.dataset.surface === 'phone' && document.documentElement.dataset.ui === 'flat' ? 4 : 0;
         const inset = parseFloat(getComputedStyle(area).paddingBottom) || 0;
         const viewport = document.documentElement.clientHeight;
         const maximum = Math.max(minHeight + 2, viewport - inset - 16);
@@ -229,18 +229,18 @@
   .ui-persistent.open .ui-persistent-launcher { border-block-start:1px solid var(--rim); }
   /* The original phone sheet paints its solid lip, not an extra shadow.
      Keep the outer edge in one plane and fade its rim in after the snap. */
-  :global(:root[data-surface="phone"]) .ui-persistent { border-width:0; box-shadow:none; }
-  :global(:root[data-surface="phone"]) .ui-persistent::after {
+  :global(:root[data-surface="phone"][data-ui="flat"]) .ui-persistent { border-width:0; box-shadow:none; }
+  :global(:root[data-surface="phone"][data-ui="flat"]) .ui-persistent::after {
     content:""; position:absolute; inset:0; border:1px solid var(--rim); border-radius:inherit;
     pointer-events:none; opacity:1; transition:opacity .13s ease-out;
   }
-  :global(:root[data-surface="phone"]) .ui-persistent:global([data-moving])::after { opacity:0; transition:none; }
-  :global(:root[data-surface="phone"]) .ui-persistent.open .ui-persistent-launcher { border-block-start-color:transparent; }
-  :global(:root[data-surface="phone"]) .ui-persistent.open:global([data-rim]) .ui-persistent-launcher {
+  :global(:root[data-surface="phone"][data-ui="flat"]) .ui-persistent:global([data-moving])::after { opacity:0; transition:none; }
+  :global(:root[data-surface="phone"][data-ui="flat"]) .ui-persistent.open .ui-persistent-launcher { border-block-start-color:transparent; }
+  :global(:root[data-surface="phone"][data-ui="flat"]) .ui-persistent.open:global([data-rim]) .ui-persistent-launcher {
     border-block-start-color:var(--rim); transition:border-color .13s ease-out;
   }
   @media (prefers-reduced-motion:reduce) {
-    :global(:root[data-surface="phone"]) .ui-persistent::after,
-    :global(:root[data-surface="phone"]) .ui-persistent.open:global([data-rim]) .ui-persistent-launcher { transition:none; }
+    :global(:root[data-surface="phone"][data-ui="flat"]) .ui-persistent::after,
+    :global(:root[data-surface="phone"][data-ui="flat"]) .ui-persistent.open:global([data-rim]) .ui-persistent-launcher { transition:none; }
   }
 </style>
