@@ -147,7 +147,7 @@
 
 {#snippet apparatusActions()}
   {#if rxn.mode === 'cup'}
-    <button type="button" class={phoneBeta ? "fchip" : "chip"} class:on={prefs.lid} aria-pressed={prefs.lid} onclick={() => (prefs.lid = !prefs.lid)}>Insulating lid</button>
+    <button type="button" class={phoneBeta ? "fchip" : "chip"} class:on={prefs.lid} aria-pressed={prefs.lid} data-sim-toggle onclick={() => (prefs.lid = !prefs.lid)}>Insulating lid</button>
     <button type="button" class="btn" onclick={replay}>Replay mixing</button>
   {/if}
   <button type="button" class="btn" class:primary={phoneBeta} onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>

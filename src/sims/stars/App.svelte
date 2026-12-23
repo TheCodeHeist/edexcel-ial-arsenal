@@ -413,8 +413,9 @@
 {/if}
 
 <div bind:this={views.life}><Life {phoneDrawer} bind:this={lifeRef} prefs={life} hidden={mode !== 'life'} /></div>
-<div bind:this={views.hr}><HRView bind:this={hrRef} prefs={hr} hidden={mode !== 'hr'} /></div>
-<div bind:this={views.binary}><Binary bind:this={binRef} prefs={bin} hidden={mode !== 'binary'} /></div>
+<!-- Keep live plots and working in the page in these readout-based modes. -->
+<div bind:this={views.hr}><HRView phoneInline={phoneDrawer} bind:this={hrRef} prefs={hr} hidden={mode !== 'hr'} /></div>
+<div bind:this={views.binary}><Binary phoneInline={phoneDrawer} bind:this={binRef} prefs={bin} hidden={mode !== 'binary'} /></div>
 <div bind:this={views.distance}>
   <div>
     <Parallax bind:this={pxRef} prefs={px} hidden={mode !== 'distance' || sub !== 'parallax'} />
