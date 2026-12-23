@@ -93,19 +93,24 @@ export function snapPixels(points: readonly SnapPoint[] | undefined): number[] |
 }
 
 /**
- * Measure a bounded sheet once before opening. Its box still sits below the screen here.
- * Temporarily remove its fixed snap height to read the actual wrapped children, headers,
- * and safe padding. The engine's off-screen lip does not count toward the visible height.
+ * A bounded sheet can use its own measured content height as its lower stop.
+ * The full stop stays available; if the content is too tall, retain the normal
+ * stops and open at the full one so the body can scroll.
  */
-export function fittingOpeningSnap(points: readonly SnapPoint[], box: HTMLElement): number {
-  const height = box.style.height;
+export function contentOpeningPlan(points: readonly SnapPoint[], box: HTMLElement): {
+  points: readonly SnapPoint[]; snap: number;
+} {
+  const oldHeight = box.style.height;
   box.style.height = 'auto';
   const under = parseFloat(getComputedStyle(box).getPropertyValue('--ui-sheet-under')) || 0;
   const content = Math.ceil(box.getBoundingClientRect().height - under);
-  box.style.height = height;
-  const heights = snapPixels(points) ?? [];
-  const index = heights.findIndex((h) => Math.round(h) >= content);
-  return index < 0 ? Math.max(0, heights.length - 1) : index;
+  box.style.height = oldHeight;
+  const highest = points.at(-1);
+  const available = snapPixels(points)?.at(-1);
+  if (highest === undefined || available === undefined || content <= 0 || content >= Math.round(available)) {
+    return { points, snap: Math.max(0, points.length - 1) };
+  }
+  return { points: [`${content}px`, highest], snap: 0 };
 }
 
 /** The surface of a Dialog's or Drawer's sheet: it slides, and the backdrop fades out below the lowest snap point. */

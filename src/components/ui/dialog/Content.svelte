@@ -11,7 +11,7 @@
   import { tick, untrack, type Snippet } from 'svelte';
   import { useDialog, lockScroll, sheetForm } from './context.svelte';
   import Notch from './Notch.svelte';
-  import { SheetMotion, dialogSurface, fittingOpeningSnap, openingSnap, SHEET_SNAPS, type SnapPoint } from './sheet';
+  import { SheetMotion, dialogSurface, contentOpeningPlan, openingSnap, SHEET_SNAPS, type SnapPoint } from './sheet';
   import type { HTMLDialogAttributes } from 'svelte/elements';
 
   let {
@@ -31,7 +31,7 @@
     snapPoints?: readonly SnapPoint[];
     /** sheet form only: which snap point it opens at and is at (an index into snapPoints); bind it to follow it */
     snap?: number;
-    /** Opt-in for a short, bounded sheet: choose the lowest existing stop that shows its whole content. */
+    /** Opt-in for a short, bounded sheet: use the natural content height as the lower stop when it fits. */
     fitInitialSnap?: boolean;
     /** false: no closing by backdrop, Escape or swipe; only its own buttons close it */
     dismissible?: boolean;
@@ -56,7 +56,10 @@
   let back: HTMLElement | null = null;
   let closing = false;
   let downOnBackdrop = false;
-  const points = $derived(snapPoints ?? SHEET_SNAPS);
+  let fitPoints = $state<readonly SnapPoint[]>();
+  let releaseFit: (() => void) | undefined;
+  const defaultPoints = $derived(snapPoints ?? SHEET_SNAPS);
+  const points = $derived(fitPoints ?? defaultPoints);
   const multi = $derived(points.length > 1);
 
   const config = () => ({
@@ -71,6 +74,9 @@
   function finish() {
     engine?.destroy();
     engine = null;
+    releaseFit?.();
+    releaseFit = undefined;
+    fitPoints = undefined;
     shown = false;
     closing = false;
     unlock?.();
@@ -102,7 +108,19 @@
       dlg.showModal();
       unlock = lockScroll();
       function prepareSheet(fit: boolean) {
-        untrack(() => { snap = fit ? fittingOpeningSnap(points, b!) : openingSnap(points, snap); });
+        if (fit) {
+          const updateFit = (opening: boolean) => untrack(() => {
+            const keepFull = !opening && snap === points.length - 1;
+            const plan = contentOpeningPlan(defaultPoints, b!);
+            fitPoints = plan.points;
+            snap = keepFull ? plan.points.length - 1 : plan.snap;
+          });
+          updateFit(true);
+          // Update the geometry before the engine's resize listener reads the stops.
+          const resize = () => { if (!closing) updateFit(false); };
+          window.addEventListener('resize', resize);
+          releaseFit = () => window.removeEventListener('resize', resize);
+        } else untrack(() => { snap = openingSnap(points, snap); });
         engine = new SheetMotion(dialogSurface(dlg!, b!, syncSheetScrim), config);
         engine.expandWhileTyping((n) => b!.contains(n));
       }
@@ -121,7 +139,7 @@
   });
 
   // if the page swaps (soft navigation) while it's open, let the page scroll again
-  $effect(() => () => { engine?.destroy(); unlock?.(); });
+  $effect(() => () => { engine?.destroy(); releaseFit?.(); unlock?.(); });
 
   /* showModal() picks its focus before the content has rendered, so it lands on the notch or on nothing. Once the
      content is there, focus what asked for it (data-autofocus: the attribute, not autofocus, so the browser doesn't act

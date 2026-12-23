@@ -43,8 +43,9 @@ in view.
   first. Heights come from the layout viewport, so a phone keyboard opening doesn't shrink the sheet.
 - It opens at `openingSnap()`: the top on a phone, half-way elsewhere. Bind `snap` to follow it.
 - The New Design phone lab **Modes** picker is a bounded exception: `fitInitialSnap` measures the actual
-  rendered options and opens at the first existing stop that shows all of them; otherwise it opens fully.
-  Manual snapping and dismissal are unchanged. Quick Tools still opens fully on phones.
+  rendered options and uses that natural height as its lower stop, with the full stop still available.
+  If the content is too tall to fit, the existing stops stay in place and it opens fully with scroll.
+  Quick Tools still opens fully on phones.
 - The sheet is as tall as the highest snap point. At lower points, the rest of it is below the screen's edge.
 - `snapPoints` exists for the rare sheet that needs other heights (the lab workspace below uses its own). Leave it
   out otherwise.
