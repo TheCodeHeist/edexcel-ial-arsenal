@@ -1,6 +1,6 @@
 /* The question jumper's carousel (paper and mock pages): arrows at each end of a sideways-scrolling strip.
    Hover an arrow and the strip glides that way, faster the longer you stay; click it for a page's worth.
-   Each end fades out while there's more beyond it, and its arrow only shows then.
+   Each arrow shows only while there's more beyond its edge; ordinary carousels also fade that edge.
 
    Markup: .q-jump-track > button.q-jump-arrow[data-dir="-1"], .q-jump-list, button.q-jump-arrow[data-dir="1"]
    Any other row of sideways pills uses it too, with its own class names passed in (the owner's rule: a pill row that
@@ -24,11 +24,43 @@ function unobserveResize(element: Element) {
   resizeCallbacks.delete(element);
 }
 
+let fillPixel: CanvasRenderingContext2D | null | undefined;
+
+/** Match the painted stage or drawer without duplicating its theme tokens.
+ *  Real option surfaces are flat; a caller with non-flat paint can set
+ *  --car-option-edge-fill explicitly. No geometry or color reads on scroll. */
+function optionSurface(list: HTMLElement) {
+  const colors: string[] = [];
+  for (let node: HTMLElement | null = list; node; node = node.parentElement) {
+    const color = getComputedStyle(node).backgroundColor;
+    if (color === 'transparent' || color === 'rgba(0, 0, 0, 0)') continue;
+    colors.push(color);
+    if (!color.startsWith('rgba(') && !color.includes('/')) break;
+  }
+  if (colors.length <= 1) return colors[0];
+  if (fillPixel === undefined) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    fillPixel = canvas.getContext('2d', { willReadFrequently: true });
+  }
+  if (!fillPixel) return colors[0];
+  fillPixel.clearRect(0, 0, 1, 1);
+  fillPixel.globalCompositeOperation = 'destination-over';
+  for (const color of colors) {
+    fillPixel.fillStyle = color;
+    fillPixel.fillRect(0, 0, 1, 1);
+  }
+  const [r, g, b, a] = fillPixel.getImageData(0, 0, 1, 1).data;
+  return a === 255 ? `rgb(${r}, ${g}, ${b})` : colors[0];
+}
+
 export function carousel(track: HTMLElement, sel: { list: string; arrow: string; rtl?: boolean } = { list: '.q-jump-list', arrow: '.q-jump-arrow' }): { destroy(): void } {
   const list = track.querySelector<HTMLElement>(sel.list);
   const arrows = [...track.querySelectorAll<HTMLButtonElement>(sel.arrow)];
   if (!list) return { destroy() {} };
 
+  const labOptions = track.hasAttribute('data-carousel-lab');
+  const root = document.documentElement;
   let sign = 1, max = 0, measured = false;
   const update = () => {
     if (!measured) return;
@@ -40,6 +72,11 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
     measured = true;
     sign = sel.rtl && getComputedStyle(list).direction === 'rtl' ? -1 : 1;
     max = list.scrollWidth - list.clientWidth;
+    if (labOptions && max > 2 && root.dataset.surface === 'phone' && root.dataset.ui === 'flat') {
+      const fill = optionSurface(list);
+      if (fill) track.style.setProperty('--car-option-local-fill', fill);
+      else track.style.removeProperty('--car-option-local-fill');
+    }
     update();
   };
 
@@ -98,7 +135,8 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
     if (measured) measure();
   });
   mo.observe(list, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class', 'dir'] });
-  if (sel.rtl) mo.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+  const rootChanges = [...(sel.rtl ? ['dir'] : []), ...(labOptions ? ['data-mode', 'data-palette', 'data-surface', 'data-ui'] : [])];
+  if (rootChanges.length) mo.observe(root, { attributes: true, attributeFilter: rootChanges });
   syncChoices();
 
   return { destroy() {
