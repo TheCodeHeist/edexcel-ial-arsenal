@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "D",
+      "idea": "A first-order rate equation, $\\text{rate} = k[\\text{RBr}]$, points to an $\\text{S}_\\text{N}1$ mechanism, which tertiary halogenoalkanes favour.",
+      "right": "The rate depends only on $[\\text{RBr}]$, so the mechanism is $\\text{S}_\\text{N}1$ via a carbocation. Tertiary carbocations are the most stable. Only 2-bromo-2-methylbutane has the bromine on a carbon bonded to three other carbons, so it is tertiary.",
+      "wrong": {
+        "A": "1-bromopentane is a primary bromoalkane. Primary bromoalkanes hydrolyse by an $\\text{S}_\\text{N}2$ mechanism, which is second order overall.",
+        "B": "1-bromo-2-methylbutane has bromine on a CH₂ carbon, so it is still a primary bromoalkane. It reacts by $\\text{S}_\\text{N}2$, not first-order $\\text{S}_\\text{N}1$.",
+        "C": "2-bromo-3-methylbutane has bromine on a CH carbon bonded to two carbons, so it is secondary. It is less likely to react by $\\text{S}_\\text{N}1$ than a tertiary isomer."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "A precipitate of AgBr forms faster when hydrolysis is faster or when Ag⁺ ions are readily available. Slower reactions take longer.",
+      "right": "Silver nitrate provides the Ag⁺ ions needed to form the AgBr precipitate. Lowering the concentration of aqueous AgNO₃ slows precipitate formation, so the first appearance takes longer.",
+      "wrong": {
+        "B": "Increasing $[\\text{RBr}]$ increases the rate of hydrolysis, since $\\text{rate} = k[\\text{RBr}]$. Faster hydrolysis means Br⁻ forms sooner, so the precipitate appears in less time.",
+        "C": "Raising the temperature increases the rate constant $k$, making hydrolysis much faster. The precipitate appears sooner, not later.",
+        "D": "The C—I bond is weaker than the C—Br bond, so iodoalkanes hydrolyse faster than bromoalkanes. AgI would appear in less time."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "A carrier gas in gas chromatography must be inert so it does not react with the sample or the stationary phase.",
+      "right": "Nitrogen is unreactive because of its strong N≡N triple bond. It carries the vaporised sample through the column without reacting with it.",
+      "wrong": {
+        "A": "Chlorine is a reactive halogen and would react with many organic samples in the heated column.",
+        "B": "Hydrogen is more reactive than nitrogen and can react with heated unsaturated compounds or functional groups.",
+        "D": "Oxygen is a reactive oxidising agent and would oxidise hot organic compounds inside the column."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "In reversed-phase HPLC with a non-polar stationary phase and a polar mobile phase, polar molecules travel fastest and have the shortest retention time.",
+      "right": "Methanol–water is polar, so polar molecules dissolve best in the mobile phase and elute first. Hexan-1-ol can hydrogen bond (most polar, shortest time). Hexanal is moderately polar, while non-polar hexane sticks to the stationary phase longest.",
+      "wrong": {
+        "A": "This reverses the order, putting non-polar hexane as fastest. With a non-polar stationary phase, hexane sticks strongly to the column and takes the longest time.",
+        "B": "This puts hexanal before hexan-1-ol. Hexan-1-ol has an O—H group that hydrogen bonds with methanol–water, so it is more polar and elutes before hexanal.",
+        "D": "This swaps hexane and hexanal. Non-polar hexane interacts least with the polar mobile phase and most with the non-polar stationary phase, so it elutes last."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "A",
+      "idea": "Lattice energy is more exothermic when ions have higher charges and smaller ionic radii, because electrostatic attraction is stronger.",
+      "right": "All four compounds have 2+ and 2− ions. Comparing ion sizes, Mg²⁺ is smaller than Ca²⁺ and O²⁻ is smaller than S²⁻. Smaller ions pack closer together, giving MgO the strongest attraction and most exothermic lattice energy.",
+      "wrong": {
+        "B": "MgS has Mg²⁺, which is small, but S²⁻ is much larger than O²⁻. Larger ions are further apart, so attraction is weaker than in MgO.",
+        "C": "CaO has small O²⁻ ions, but Ca²⁺ is larger than Mg²⁺. The larger cation weakens the attraction compared with MgO.",
+        "D": "CaS combines the larger Ca²⁺ ion with the larger S²⁻ ion. Having the largest separation between ions gives it the least exothermic lattice energy here."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "B",
+      "idea": "Theoretical lattice energy assumes purely ionic spheres. Covalent character from ion polarisation causes the biggest gap between experimental and theoretical values.",
+      "right": "Polarisation is greatest with a small, high-charge-density positive ion and a large, easily distorted negative ion. Li⁺ is smaller than Na⁺, and I⁻ is larger than F⁻. So LiI has the most covalent character and the largest difference.",
+      "wrong": {
+        "A": "Li⁺ is small and strongly polarising, which helps. However, F⁻ is very small and holds its electrons tightly, so LiF is close to purely ionic.",
+        "C": "Na⁺ is larger than Li⁺ (less polarising) and F⁻ is smaller than I⁻ (less polarisable). NaF has the least covalent character and smallest difference here.",
+        "D": "I⁻ is large and easily distorted, which helps. However, Na⁺ is larger and less polarising than Li⁺, so NaI has less covalent character than LiI."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "First electron affinity releases energy when an electron is attracted to a neutral atom (exothermic). Breaking bonds or overcoming repulsion is endothermic.",
+      "right": "When a neutral oxygen atom gains its first electron, the nucleus attracts the incoming electron and energy is released. So the first electron affinity of oxygen is negative.",
+      "wrong": {
+        "A": "Atomising solid sodium breaks metallic bonds to form gaseous atoms, which requires energy. So it has a positive value.",
+        "B": "Removing an outer electron from a sodium atom overcomes nuclear attraction, so energy must be put in (positive).",
+        "D": "Adding a second electron to an O⁻ ion must overcome electrostatic repulsion between two negative charges. Energy is absorbed, so the second electron affinity is positive."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "D",
+      "idea": "Number of half-lives $n = \\text{time} \\div t_{1/2}$. After $n$ half-lives, the fraction of reactant left is $(1/2)^n$. Use the equation ratio to find moles of product.",
+      "right": "Number of half-lives = $207 \\div 69 = 3$. Moles of P remaining = $1.00 \\times (1/2)^3 = 0.125\\text{ mol}$. So $1.00 - 0.125 = 0.875\\text{ mol}$ of P reacted. Since $\\text{P} \\rightarrow 2\\text{Q}$, moles of Q = $2 \\times 0.875 = 1.75\\text{ mol}$.",
+      "wrong": {
+        "A": "0.125 mol is the amount of P still remaining after 3 half-lives, not the amount of Q produced.",
+        "B": "0.250 mol doubles the 0.125 mol of P left over instead of doubling the 0.875 mol of P that reacted.",
+        "C": "0.875 mol is the amount of P that reacted. Because the equation gives 2 Q from each P, you must multiply 0.875 by 2."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "A",
+      "idea": "A first-order reaction has a constant half-life, so the amount of reactant decreases as an exponential decay curve.",
+      "right": "P is a reactant in a first-order reaction, so its amount falls exponentially from its initial value and flattens towards zero as it is used up. Graph A shows this exponential decay.",
+      "wrong": {
+        "B": "This S-shaped curve drops slowly at first and then speeds up, which is typical of an autocatalysed reaction rather than a first-order decay.",
+        "C": "A straight downward line shows a constant rate of decrease, which belongs to a zero-order reaction rather than a first-order reaction.",
+        "D": "A horizontal line shows the value staying constant, which matches a rate-against-concentration graph for zero order, not amount against time."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "D",
+      "idea": "Increasing pressure shifts equilibrium toward fewer gas moles. Equilibrium constants $K_p$ and $K_c$ depend only on temperature.",
+      "right": "There are 2 gas moles on the left ($\\text{CO} + \\text{Cl}_2$) and 1 gas mole on the right ($\\text{COCl}_2$). Doubling the pressure shifts equilibrium to the right to reduce gas moles. Pressure does not change temperature, so $K_p$ stays unchanged.",
+      "wrong": {
+        "A": "Equilibrium does shift right, but $K_p$ depends only on temperature. Changing pressure does not change $K_p$.",
+        "B": "Equilibrium shifts toward fewer gas moles (right, not left), and $K_p$ does not halve because temperature is unchanged.",
+        "C": "$K_p$ is unchanged, but the two sides have unequal gas moles (2 vs 1), so doubling pressure shifts the position of equilibrium to the right."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "C",
+      "idea": "Partial pressure $p = \\text{mole fraction} \\times \\text{total pressure}$. For $\\text{CO} + \\text{Cl}_2 \\rightleftharpoons \\text{COCl}_2$, $K_p = p(\\text{COCl}_2) \\div (p(\\text{CO}) \\times p(\\text{Cl}_2))$.",
+      "right": "Total moles = $7 + 3 + 5 = 15\\text{ mol}$. At 1 atm, partial pressures equal mole fractions: $p(\\text{CO}) = 7/15$, $p(\\text{Cl}_2) = 3/15$, $p(\\text{COCl}_2) = 5/15$. So $K_p = (5/15) \\div ((7/15) \\times (3/15)) = 75 \\div 21 \\approx 3.6$.",
+      "wrong": {
+        "A": "0.24 comes from using equilibrium moles directly instead of partial pressures: $5 \\div (7 \\times 3) = 0.24$. Divide each mole value by total moles (15) first.",
+        "B": "0.28 is $1 \\div 3.6$, caused by inverting the $K_p$ expression and putting reactants over products.",
+        "D": "4.2 comes from both inverting the $K_p$ expression and using moles instead of mole fractions: $(7 \\times 3) \\div 5 = 4.2$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "$\\text{pH} = -\\log[\\text{H}^+]$, so lower pH means higher $[\\text{H}^+]$. Raising temperature shifts an endothermic equilibrium forward.",
+      "right": "A drop in pH from 7.0 to 6.1 means $[\\text{H}^+]$ is higher at 90 °C. Because heating shifts $\\text{H}_2\\text{O} \\rightleftharpoons \\text{H}^+ + \\text{OH}^-$ to the right to make more $\\text{H}^+$, the forward dissociation must be endothermic.",
+      "wrong": {
+        "A": "Since $\\text{pH} = -\\log[\\text{H}^+]$, a smaller pH of 6.1 means a higher $[\\text{H}^+]$ ($10^{-6.1}\\text{ mol dm}^{-3}$), not a lower one.",
+        "C": "If dissociation were exothermic, heating would shift equilibrium left, lowering $[\\text{H}^+]$ and raising pH above 7.0.",
+        "D": "Higher $[\\text{H}^+]$ at 90 °C is right, but an exothermic dissociation would move left when heated, reducing $[\\text{H}^+]$ instead."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "D",
+      "idea": "Tollens' reagent oxidises aldehydes to carboxylic acids, forming a silver mirror. Ketones, carboxylic acids and esters do not react.",
+      "right": "Looking at the structures, P is a keto-acid, Q is a carboxylic acid, R is an unsaturated ester and S is an unsaturated aldehyde. Only aldehyde S reacts with Tollens' reagent.",
+      "wrong": {
+        "A": "Compound P contains a ketone group and a carboxylic acid group. Neither group is oxidised by Tollens' reagent.",
+        "B": "Compound Q is a carboxylic acid. It cannot be oxidised further by Tollens' reagent.",
+        "C": "Compound R contains an alkene and an ester group. Neither reacts with Tollens' reagent."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "C",
+      "idea": "Esters are hydrolysed by water (with acid or alkali) into a carboxylic acid (or carboxylate salt) and an alcohol.",
+      "right": "Compound R is an ester (methyl but-2-enoate), which breaks apart into a carboxylic acid and methanol upon hydrolysis. Compounds P, Q and S have no hydrolysable group.",
+      "wrong": {
+        "A": "Compound P has ketone and carboxylic acid groups, neither of which can be hydrolysed.",
+        "B": "Compound Q is a carboxylic acid, which cannot be broken down by hydrolysis.",
+        "D": "Compound S has alkene and aldehyde groups, neither of which undergoes hydrolysis."
+      },
+      "checked": "machine"
+    },
+    "9(c)": {
+      "key": "A",
+      "idea": "$\\text{LiAlH}_4$ reduces ketones to secondary alcohols, while aldehydes, carboxylic acids and esters reduce to primary alcohols.",
+      "right": "Compound P has a ketone carbonyl ($\\text{C=O}$ bonded to two carbons) as well as a carboxylic acid group. $\\text{LiAlH}_4$ reduces that ketone group to a secondary alcohol ($\\text{CH(OH)}$).",
+      "wrong": {
+        "B": "Compound Q is a carboxylic acid. $\\text{LiAlH}_4$ reduces carboxylic acids to primary alcohols, not secondary alcohols.",
+        "C": "Compound R is an ester. $\\text{LiAlH}_4$ splits and reduces esters into primary alcohols only.",
+        "D": "Compound S is an aldehyde. $\\text{LiAlH}_4$ reduces aldehydes to primary alcohols, not secondary alcohols."
+      },
+      "checked": "machine"
+    },
+    "9(d)": {
+      "key": "A",
+      "idea": "Boiling temperature rises with stronger intermolecular forces. Hydrogen bonding is strongest, and extra polar groups plus more electrons increase attraction further.",
+      "right": "Both P and Q have a carboxylic acid ($-\\text{COOH}$) group for hydrogen bonding, unlike ester R and aldehyde S. P also has a polar ketone group and more electrons, giving it stronger intermolecular forces and the highest boiling temperature.",
+      "wrong": {
+        "B": "Q can hydrogen bond via its $-\\text{COOH}$ group, but it lacks P's extra polar $\\text{C=O}$ group and has fewer electrons, so its intermolecular forces are weaker.",
+        "C": "Ester R has a similar number of electrons to P, but it has no O—H group to form hydrogen bonds between its molecules.",
+        "D": "Aldehyde S has fewer electrons than P and no O—H group for hydrogen bonding, so its intermolecular forces are much weaker."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "Count the chemically distinct carbon environments in the molecule. Equivalent carbons (such as identical methyl groups on the same carbon) share one $^{13}\\text{C}$ NMR peak.",
+      "right": "In 1-chloro-2-methylpropane, $\\text{ClCH}_2\\text{CH(CH}_3)_2$, the two $-\\text{CH}_3$ groups on C2 are in identical environments and give one peak. Add the $\\text{CH}_2\\text{Cl}$ carbon and the CH carbon for 3 peaks in total.",
+      "wrong": {
+        "A": "In 1-chlorobutane ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{Cl}$), all four carbons are at different distances from Cl, giving 4 peaks.",
+        "B": "In 2-chlorobutane ($\\text{CH}_3\\text{CH(Cl)CH}_2\\text{CH}_3$), all four carbons have different environments, giving 4 peaks.",
+        "D": "In 2-chloro-2-methylpropane, $(\\text{CH}_3)_3\\text{CCl}$, all three methyl carbons are equivalent, giving only 2 peaks in total."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Break each ketone beside its $\\text{C=O}$ group to find its acylium ($\\text{RCO}^+$) and alkyl ($\\text{R}^+$) fragment ions.",
+      "right": "Pentan-2-one ($\\text{CH}_3\\text{COCH}_2\\text{CH}_2\\text{CH}_3$) cleaves next to $\\text{C=O}$ to give $\\text{CH}_3\\text{CO}^+$ and $\\text{C}_3\\text{H}_7^+$, both at $m/z = 43$. Pentan-3-one ($\\text{CH}_3\\text{CH}_2\\text{COCH}_2\\text{CH}_3$) cannot form either mass-43 fragment, so $m/z = 43$ appears in only one spectrum.",
+      "wrong": {
+        "A": "Both ketones can form an ethyl ion $\\text{CH}_3\\text{CH}_2^+$ at $m/z = 29$, so this peak appears in both spectra.",
+        "C": "Pentan-2-one forms $\\text{CH}_3\\text{COCH}_2^+$ and pentan-3-one forms $\\text{CH}_3\\text{CH}_2\\text{CO}^+$, both at $m/z = 57$, so it appears in both spectra.",
+        "D": "Losing a $\\text{CH}_3$ radical ($86 - 15 = 71$) happens in both isomers: pentan-2-one gives $\\text{CH}_3\\text{COCH}_2\\text{CH}_2^+$ and pentan-3-one gives $\\text{CH}_3\\text{CH}_2\\text{COCH}_2^+$, both at $m/z = 71$."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "A chiral centre is a tetrahedral carbon bonded to four different groups. Remember to include implicit H atoms on skeletal ring carbons.",
+      "right": "Count the tetrahedral carbons with four different groups: the C—OH carbon (1) and five saturated ring-junction carbons (three CH and two C—CH₃, skipping the C=C junction). Add the five-membered ring CH attached to the side chain and the side-chain CH(CH₃) carbon to get 8.",
+      "wrong": {
+        "A": "2 only counts the two methyl-bearing ring-junction carbons where all four bonds are drawn, missing the six chiral CH carbons.",
+        "B": "5 misses three of the chiral CH carbons in the molecule.",
+        "D": "9 mistakenly counts the side-chain $-\\text{CH(CH}_3)_2$ carbon. It has two identical methyl groups, so it is not chiral."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Match IR peaks to functional groups: no broad O—H peak above $3000\\text{ cm}^{-1}$ rules out alcohols and acids, while the $\\text{C=O}$ wavenumber separates esters from acyl chlorides.",
+      "right": "There is no broad O—H trough above $2500\\text{ cm}^{-1}$, ruling out alcohol and acid. The sharp C—H peaks lie just below $3000\\text{ cm}^{-1}$, and the strong $\\text{C=O}$ peak is at about $1740\\text{ cm}^{-1}$ ($1750–1735\\text{ cm}^{-1}$ for esters), matching propyl propanoate.",
+      "wrong": {
+        "A": "Propan-1-ol would show a broad O—H absorption at $3750–3200\\text{ cm}^{-1}$ and no $\\text{C=O}$ peak near $1740\\text{ cm}^{-1}$.",
+        "B": "Propanoyl chloride is an acyl chloride, whose $\\text{C=O}$ peak sits higher at around $1795\\text{ cm}^{-1}$, not near $1740\\text{ cm}^{-1}$.",
+        "D": "Propanoic acid would show a very broad O—H trough across $3300–2500\\text{ cm}^{-1}$ overlapping the C—H peaks, and its $\\text{C=O}$ peak is slightly lower ($1725–1700\\text{ cm}^{-1}$)."
+      },
+      "checked": "machine"
+    }
+  }
+}

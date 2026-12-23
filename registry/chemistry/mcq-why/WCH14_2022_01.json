@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2022_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "B",
+      "idea": "Standard enthalpy change of atomisation forms 1 mole of gaseous atoms from the element in its standard state.",
+      "right": "At room temperature and pressure, iodine is a solid, I₂(s). Atomisation forms 1 mole of gaseous I(g) atoms, so the equation is ½I₂(s) → I(g).",
+      "wrong": {
+        "A": "½I₂(g) → I(g) starts from gaseous iodine instead of iodine's standard state, which is solid I₂(s).",
+        "C": "I₂(g) → 2I(g) starts from gaseous iodine and forms 2 moles of gaseous atoms instead of 1 mole (that is bond enthalpy).",
+        "D": "I₂(s) → 2I(g) forms 2 moles of gaseous atoms. Atomisation is defined per 1 mole of gaseous atoms formed."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "By Hess's law, the sum of all steps around the Born-Haber cycle equals the enthalpy change of formation.",
+      "right": "Going clockwise from Li(s) + ½I₂(s) to LiI(s): $+160 + 107 + 520 + EA - 759 = -270$. Simplifying gives $28 + EA = -270$, so $EA = -270 - 28 = -298\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "B": "-242 comes from adding 28 to -270 (-270 + 28 = -242) instead of subtracting 28.",
+        "C": "+242 adds 28 to -270 and also uses the wrong sign. First electron affinity of a halogen is exothermic (negative).",
+        "D": "+298 has the right size (298) but the wrong sign. Adding an electron to a neutral iodine atom releases energy, so it is negative."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "$\\Delta H_{\\text{solution}} = -\\Delta H_{\\text{lattice}} + \\Delta H_{\\text{hyd}}(\\text{cation}) + \\Sigma\\Delta H_{\\text{hyd}}(\\text{anions})$.",
+      "right": "Breaking the CaCl₂ lattice requires $+2258\\text{ kJ mol}^{-1}$ and there are two Cl⁻ ions. So $-120 = +2258 + \\Delta H_{\\text{hyd}}(\\text{Ca}^{2+}) + 2(-364) = 1530 + \\Delta H_{\\text{hyd}}(\\text{Ca}^{2+})$, giving $\\Delta H_{\\text{hyd}}(\\text{Ca}^{2+}) = -1650\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "A": "-1410 uses +120 instead of -120 for the enthalpy change of solution (+120 - 1530 = -1410).",
+        "C": "-2014 only includes one mole of Cl⁻ ions instead of two: -120 - 2258 + 364 = -2014.",
+        "D": "-3106 subtracts 728 instead of adding it when rearranging for $\\Delta H_{\\text{hyd}}(\\text{Ca}^{2+})$: $-120 - 2258 - 728 = -3106$, rather than $-120 - 2258 + 728 = -1650$."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "A",
+      "idea": "Lowering temperature shifts a reversible reaction in the exothermic direction and changes $K_p$ accordingly.",
+      "right": "Since the forward reaction is endothermic, the reverse reaction is exothermic. Lowering temperature shifts equilibrium to the left, producing more CO₂(g) and increasing its mole fraction.",
+      "wrong": {
+        "B": "Shifting left uses up CO(g), so the partial pressure of carbon monoxide decreases.",
+        "C": "Lowering temperature slows down particles, so the rates of both the forward and backward reactions decrease.",
+        "D": "Because the equilibrium shifts left towards reactants when cooled, $K_p$ for the forward reaction decreases."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "C",
+      "idea": "Partial pressure = mole fraction × total pressure, and gas mole fractions sum to 1.",
+      "right": "Carbon is a solid, so only CO and CO₂ contribute to gas pressure. Mole fraction of CO₂ = 1 - 0.526 = 0.474. At 1 atm total pressure, partial pressure of CO₂ = 0.474 × 1 = 0.474 atm.",
+      "wrong": {
+        "A": "0.237 divides the mole fraction of CO₂ (0.474) by 2, mistakenly using the coefficient 2 from 2CO in the equation.",
+        "B": "0.263 divides the mole fraction of CO (0.526) by 2.",
+        "D": "0.526 is the partial pressure of carbon monoxide (CO), not carbon dioxide (CO₂)."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Omit pure solids from $K_c$, then substitute $\\text{mol dm}^{-3}$ for each concentration term.",
+      "right": "Since PbCl₂(s) is a solid, $K_c = 1 / ([\\text{Pb}^{2+}][\\text{Cl}^-]^2)$. Substituting units gives $1 / (\\text{mol dm}^{-3} \\times (\\text{mol dm}^{-3})^2) = 1 / (\\text{mol}^3\\text{ dm}^{-9}) = \\text{dm}^9\\text{ mol}^{-3}$.",
+      "wrong": {
+        "B": "dm⁶ mol⁻² forgets to square [Cl⁻] in the denominator, giving concentration to the power -2 instead of -3.",
+        "C": "mol² dm⁻⁶ puts [Pb²⁺][Cl⁻] in the numerator instead of the denominator and misses the power of 2 on [Cl⁻].",
+        "D": "mol³ dm⁻⁹ puts [Pb²⁺][Cl⁻]² in the numerator instead of the denominator."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Choose an indicator whose pH colour-change range lies inside the steep vertical section of the target equivalence point.",
+      "right": "The proton with $\\text{p}K_a = 6.33$ corresponds to the second buffer region (around pH 6.3) and the second steep vertical section (just past 50 cm³), which runs from pH 8 to 11. Phenolphthalein changes between pH 8.2 and 10.0, fitting inside this section.",
+      "wrong": {
+        "A": "Bromocresol green changes over pH 3.8–5.4, which is near the first equivalence point, not the second vertical section between pH 8 and 11.",
+        "B": "Bromothymol blue changes over pH 6.0–7.6, which falls in the buffer region before the second vertical section (pH 8 to 11).",
+        "C": "Litmus changes over pH 5.0–8.0, which finishes changing before the steep vertical section between pH 8 and 11."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Lower pH means higher $[H^+]$. If $[H^+]$ rises with temperature, raising temperature shifts equilibrium right (endothermic).",
+      "right": "At 100 °C, pH = 6.14 means $[H^+] = 10^{-6.14} = 7.24 \\times 10^{-7}\\text{ mol dm}^{-3}$, which is higher than $1.00 \\times 10^{-7}$ at 25 °C. Because heating shifts dissociation right, dissociation of water is endothermic.",
+      "wrong": {
+        "B": "Lower pH (6.14 vs 7.00) means a higher concentration of H⁺ ions at 100 °C, not lower.",
+        "C": "Raising temperature increases $[H^+]$, so it shifts the equilibrium forward. That means dissociation is endothermic, not exothermic.",
+        "D": "This gets both parts backwards: lower pH means higher $[H^+]$, and an increase in $[H^+]$ on heating means the reaction is endothermic."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "Count carbons at every skeletal vertex and end, then add hydrogens so every carbon makes 4 bonds.",
+      "right": "Counting carbons gives 6 + 6 (two benzene rings) + 1 (ketone C=O) + 3 (CH₃–CH–COOH) = 16 carbons. Counting hydrogens gives 5 (right ring) + 4 (middle ring) + 4 (CH₃ and CH) + 1 (COOH) = 14 hydrogens, plus 3 oxygens: C₁₆H₁₄O₃.",
+      "wrong": {
+        "A": "C₁₅H₁₂O₃ counts only 15 carbons instead of 16, missing one carbon (such as the methyl or C=O carbon).",
+        "B": "C₁₆H₁₃O₃ has one hydrogen too few, such as forgetting the H on the OH group or on the CH group.",
+        "D": "C₁₆H₁₇O₃ assumes every carbon on both benzene rings carries a hydrogen, forgetting that three ring carbons are joined to other groups."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "A chiral centre is a carbon bonded to four different atoms or groups of atoms.",
+      "right": "The three substituted carbons on the cyclohexane ring (bonded to CH₃, OH, and CH(CH₃)₂) each bond to four different groups because the two paths around the ring are different. That gives 3 chiral centres.",
+      "wrong": {
+        "A": "1 misses two of the substituted ring carbons. All three substituted carbons on the ring have four different groups around them.",
+        "B": "2 misses one of the three substituted ring carbons because the ring paths look similar, even though they are non-identical.",
+        "D": "4 counts the three chiral ring carbons plus the CH carbon of the isopropyl group, which is not chiral because it has two identical CH₃ groups."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "A racemic mixture forms only when a reaction creates a new chiral centre in equal amounts of both enantiomers.",
+      "right": "Propanone ((CH₃)₂C=O) reacts with HCN to form (CH₃)₂C(OH)CN. Because the central carbon is bonded to two identical CH₃ groups, it is not chiral and cannot form a racemic mixture.",
+      "wrong": {
+        "A": "But-2-ene + HCl forms 2-chlorobutane, which has a chiral carbon and forms equally from both sides of the double bond, giving a racemic mixture.",
+        "B": "But-1-ene + HCl forms 2-chlorobutane as the major product via a planar carbocation, giving a racemic mixture.",
+        "C": "Propanal + HCN forms 2-hydroxybutanenitrile, CH₃CH₂CH(OH)CN, which has a chiral carbon and forms as a racemic mixture."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "C",
+      "idea": "An SN1 reaction goes through a planar carbocation intermediate, allowing attack from either side to form a racemic mixture.",
+      "right": "2-iodobutane reacts via a carbocation intermediate, which is trigonal planar. Hydroxide ions can attack equally from both faces, producing a 50:50 mixture of enantiomers.",
+      "wrong": {
+        "A": "While it is a nucleophilic substitution, that alone does not explain racemisation, since SN2 substitution gives only one inverted enantiomer.",
+        "B": "A negatively charged transition state (SN2) leads to complete inversion of configuration, producing a single enantiomer rather than a mixture.",
+        "D": "The rate depending on [2-iodobutane] is true for both SN1 and SN2 mechanisms, so it does not explain why a mixture of enantiomers forms."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "C",
+      "idea": "Only aldehydes react with Tollens' reagent, so count all aldehyde structural isomers with formula C₅H₁₀O.",
+      "right": "An aldehyde has formula C₄H₉CHO. There are four C₄H₉ structural isomers: pentanal, 2-methylbutanal, 3-methylbutanal and 2,2-dimethylpropanal. So 4 structural isomers react with Tollens' reagent.",
+      "wrong": {
+        "A": "2 misses two of the branched-chain aldehydes (such as 3-methylbutanal and 2,2-dimethylpropanal).",
+        "B": "3 misses one of the four aldehyde isomers (such as 2,2-dimethylpropanal), or counts the three ketone isomers instead of the aldehydes.",
+        "D": "5 includes an extra structure that is either a duplicate (like 4-methylbutanal) or a ketone (ketones do not react with Tollens' reagent)."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "D",
+      "idea": "Propanone undergoes monosubstitution with iodine in acid, and the iodoform cleavage reaction to CHI₃ in alkali.",
+      "right": "In acidic conditions, one hydrogen on a methyl group is replaced to form CH₃COCH₂I. In alkaline conditions, the triiodomethane (iodoform) reaction breaks the C—C bond to give yellow CHI₃ and ethanoate ions.",
+      "wrong": {
+        "A": "CH₃I is not formed in acidic conditions; acid-catalysed iodination substitutes an H on propanone to form CH₃COCH₂I.",
+        "B": "CH₃COCI₃ is not formed in acidic conditions; acid-catalysed iodination stops at monosubstitution to form CH₃COCH₂I.",
+        "C": "Alkaline conditions produce triiodomethane (CHI₃) in the iodoform reaction, not CH₃I."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "C",
+      "idea": "With first-order dependence on $[H^+]$, dividing the rate by 3 divides $[H^+]$ by 3, which adds $\\log_{10}(3)$ to the pH.",
+      "right": "At pH 2.0, $[H^+] = 1.0 \\times 10^{-2}\\text{ mol dm}^{-3}$. Dividing rate by 3 makes $[H^+] = (1.0 \\times 10^{-2}) \\div 3 = 3.33 \\times 10^{-3}\\text{ mol dm}^{-3}$, so $\\text{pH} = -\\log_{10}(3.33 \\times 10^{-3}) = 2.48 \\approx 2.5$.",
+      "wrong": {
+        "A": "0.7 comes from dividing the pH directly by 3 (2.0 ÷ 3). Lower pH means higher $[H^+]$, which would speed the reaction up.",
+        "B": "1.5 comes from multiplying $[H^+]$ by 3 ($2.0 - \\log_{10} 3 = 1.52$). A slower rate needs lower $[H^+]$ and a higher pH.",
+        "D": "2.7 adds 1/3 of 2.0 onto 2.0 (2.0 + 0.67). Because pH is a log scale, dividing $[H^+]$ by 3 adds $\\log_{10}(3) = 0.48$, not 0.67."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "D",
+      "idea": "Steam with acid hydrates an alkene to an alcohol; hot acidified dichromate(VI) oxidises alcohols to carbonyls and carboxylic acids.",
+      "right": "In Step 1, steam adds H and OH across the C=C bond of but-2-ene-1,4-diol to form the triol HOCH₂CH(OH)CH₂CH₂OH. In Step 2, hot acidified K₂Cr₂O₇ oxidises both primary OH groups to CO₂H and the secondary OH to C=O.",
+      "wrong": {
+        "A": "Compound W is right, but LiAlH₄ in dry ether is a reducing agent, not an oxidising agent.",
+        "B": "HOOCH₂CH=CHCOOH cannot form by hydrating an alkene, and LiAlH₄ is a reducing agent rather than an oxidising agent.",
+        "C": "Hot acidified K₂Cr₂O₇ is the right oxidising agent, but adding steam across the C=C bond gives the saturated triol HOCH₂CH(OH)CH₂CH₂OH, not a dialdehyde."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "C",
+      "idea": "A 4-carbon alcohol oxidises to a 4-carbon carboxylic acid, which reacts with ethanol to form an ethyl ester with a 4-carbon acyl group.",
+      "right": "X (C₄H₁₀O) oxidises to a 4-carbon carboxylic acid Y, which reacts with ethanol (CH₃CH₂OH) to give an ethyl ester of a C₄ acid: C₃H₇COOCH₂CH₃. Only (CH₃)₂CHCOOCH₂CH₃ has a 4-carbon acid part and an ethyl alcohol part.",
+      "wrong": {
+        "A": "CH₃COOC(CH₃)₃ is made from ethanoic acid (2 carbons) and 2-methylpropan-2-ol (4 carbons), not from a C₄ acid and ethanol.",
+        "B": "CH₃CH₂COO(CH₂)₃CH₃ is made from propanoic acid (3 carbons) and butan-1-ol (4 carbons), not from a C₄ acid and ethanol.",
+        "D": "CH₃CH₂COOCH₂CH(CH₃)₂ is made from propanoic acid (3 carbons) and 2-methylpropan-1-ol (4 carbons), not from a C₄ acid and ethanol."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Alkaline hydrolysis of an ester RCOOR' splits it into a carboxylate salt RCOO⁻Na⁺ and an alcohol R'OH.",
+      "right": "Hydrolysing CH₃COOC₃H₇ with aqueous NaOH splits the ester at the C(=O)—O bond to form sodium ethanoate (CH₃COO⁻Na⁺) and propanol (C₃H₇OH).",
+      "wrong": {
+        "A": "CH₃OH puts the OH group on the CH₃ part of the acyl group instead of on the C₃H₇O alcohol part.",
+        "C": "C₃H₇COOH swaps the alkyl groups and gives a free carboxylic acid, which cannot remain unneutralised in hot aqueous NaOH.",
+        "D": "C₃H₇COO⁻Na⁺ puts the C₃H₇ group on the carboxylate salt instead of CH₃. The salt formed is CH₃COO⁻Na⁺."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "B",
+      "idea": "Chromatography separates a mixture because components interact differently with the stationary and mobile phases.",
+      "right": "In gas-liquid chromatography, components dissolve or bind to the liquid stationary phase to different extents. Those with stronger forces of attraction to the liquid spend longer in it and travel more slowly.",
+      "wrong": {
+        "A": "Boiling temperatures matter in fractional distillation, but separation in a gas chromatography column depends primarily on attraction to the liquid stationary phase.",
+        "C": "Relative molecular mass does not directly control how fast a component passes through the stationary phase; polarity and attraction to the liquid do.",
+        "D": "Volatility helps get components into the gas phase, but the main cause of separation along the column is differing forces of attraction to the liquid."
+      },
+      "checked": "machine"
+    },
+    "17": {
+      "key": "D",
+      "idea": "HPLC uses a liquid solvent pumped through a column packed with a solid stationary phase.",
+      "right": "In high performance liquid chromatography (HPLC), the mobile phase is a liquid (a solvent or solvent mixture) and the stationary phase is a finely divided solid (such as silica).",
+      "wrong": {
+        "A": "A gas mobile phase and liquid stationary phase describes gas-liquid chromatography (GLC), not HPLC.",
+        "B": "A gas mobile phase and solid stationary phase describes gas-solid chromatography, not HPLC.",
+        "C": "HPLC pumps a liquid mobile phase through a solid stationary phase; the stationary phase is never a gas."
+      },
+      "checked": "machine"
+    }
+  }
+}

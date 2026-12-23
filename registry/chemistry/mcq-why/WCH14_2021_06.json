@@ -1,0 +1,226 @@
+{
+ "paper": "WCH14_2021_06",
+ "status": "checked",
+ "parts": {
+  "1": {
+   "key": "D",
+   "idea": "Among gases, standard molar entropy increases with molecular complexity and number of electrons (and molar mass).",
+   "right": "SO₂ has 3 atoms and 32 electrons (molar mass 64), giving more ways to store rotational, vibrational and translational energy than NH₃, H₂ or N₂. So SO₂ has the greatest standard molar entropy.",
+   "wrong": {
+    "A": "Although NH₃ has 4 atoms, it has only 10 electrons (molar mass 17), much fewer than SO₂'s 32 electrons.",
+    "B": "H₂ is a small diatomic molecule with only 2 atoms and 2 electrons, giving it the lowest molar entropy here.",
+    "C": "N₂ is a diatomic molecule with only 2 atoms and 14 electrons, fewer than SO₂'s 32 electrons."
+   },
+   "checked": "machine"
+  },
+  "2": {
+   "key": "A",
+   "idea": "$\\Delta S_{\\text{system}}^\\ominus = \\Sigma S^\\ominus(\\text{products}) - \\Sigma S^\\ominus(\\text{reactants})$, multiplying each value by its balancing number.",
+   "right": "$\\Delta S_{\\text{system}}^\\ominus = 2(192.3) - [191.6 + 3(130.6)] = 384.6 - (191.6 + 391.8) = 384.6 - 583.4 = -198.8\\text{ J K}^{-1}\\text{ mol}^{-1}$.",
+   "wrong": {
+    "B": "-129.9 forgets the mole numbers for H₂ (3) and NH₃ (2): $192.3 - (191.6 + 130.6) = -129.9$.",
+    "C": "+129.9 ignores the mole numbers (3 H₂ and 2 NH₃) and also reverses the formula to reactants minus products.",
+    "D": "+198.8 subtracts products from reactants ($583.4 - 384.6$) instead of reactants from products."
+   },
+   "checked": "machine"
+  },
+  "3": {
+   "key": "C",
+   "idea": "$\\Delta H_{\\text{solution}} = -\\Delta H_{\\text{lattice}} + \\Sigma\\Delta H_{\\text{hydration}}(\\text{ions})$.",
+   "right": "To find $\\Delta H_{\\text{solution}}$ of Na₂SO₄, you only need the lattice energy of Na₂SO₄ and the hydration enthalpies of Na⁺ and SO₄²⁻. The enthalpy change of formation of Na₂SO₄ is not needed.",
+   "wrong": {
+    "A": "The lattice energy of Na₂SO₄ is needed to find the energy required to separate the solid lattice into gaseous ions.",
+    "B": "The enthalpy change of hydration of Na⁺ is needed (multiplied by 2) for dissolving the gaseous Na⁺ ions.",
+    "D": "The enthalpy change of hydration of SO₄²⁻ is needed for dissolving the gaseous SO₄²⁻ ions."
+   },
+   "checked": "machine"
+  },
+  "4(a)": {
+   "key": "C",
+   "idea": "Match the final pH in excess acid and the sharpness of the curve to identify strong vs weak acid and its concentration.",
+   "right": "The curve flattens out just above pH 1 (around pH 1.3), showing a strong acid at $0.1\\text{ mol dm}^{-3}$. Since $0.1\\text{ mol dm}^{-3}$ HCl has pH 1.0 before dilution, this matches $0.1\\text{ mol dm}^{-3}$ HCl.",
+   "wrong": {
+    "A": "CH₃COOH is a weak acid, so even in excess its pH would stay above 2 rather than falling near pH 1.",
+    "B": "$1.0\\text{ mol dm}^{-3}$ CH₃COOH is still a weak acid, so its final pH would remain above 2 (near pH 2.4).",
+    "D": "$1.0\\text{ mol dm}^{-3}$ HCl has pH 0, so excess acid would push the final pH below 1 rather than just above 1."
+   },
+   "checked": "machine"
+  },
+  "4(b)": {
+   "key": "A",
+   "idea": "A weak base starts around pH 11 and shows a buffer region around pH 9 before the vertical drop.",
+   "right": "The curve starts near pH 11, flattens into a buffer region around pH 9, and drops steeply between pH 7 and 3. That shape belongs to a weak base, which is NH₃.",
+   "wrong": {
+    "B": "LiOH is a strong base, so the curve would start near pH 13 without a buffer region and have a higher vertical drop.",
+    "C": "Ba(OH)₂ is a strong base, so it would start above pH 13 with no buffer region and drop from a higher pH.",
+    "D": "NaOH is a strong base, so it would start near pH 13 with no buffer region and a vertical drop centred at pH 7."
+   },
+   "checked": "machine"
+  },
+  "4(c)": {
+   "key": "C",
+   "idea": "Count how many indicators have their entire colour-change pH range inside the steep vertical section (roughly pH 2.5 to 7.5).",
+   "right": "The steep vertical drop spans roughly pH 7.5 down to 2.5. From the Data Booklet, methyl orange (3.2–4.4), bromophenol blue (2.8–4.6) and bromocresol green (3.8–5.4) all change within this drop, whereas thymol blue (1.2–2.8; 8.0–9.6) and phenolphthalein (8.2–10.0) do not. That gives 3 suitable indicators.",
+   "wrong": {
+    "A": "5 wrongly includes thymol blue (1.2–2.8; 8.0–9.6) and phenolphthalein (8.2–10.0), whose ranges lie outside the vertical section.",
+    "B": "4 includes either phenolphthalein (8.2–10.0) or thymol blue (1.2–2.8; 8.0–9.6), neither of which changes entirely inside the vertical section.",
+    "D": "2 misses one of the three suitable indicators: methyl orange (3.2–4.4), bromophenol blue (2.8–4.6) and bromocresol green (3.8–5.4) all fit the vertical section."
+   },
+   "checked": "machine"
+  },
+  "5": {
+   "key": "D",
+   "idea": "Tertiary halogenoalkanes react via the two-step SN1 mechanism through a carbocation intermediate.",
+   "right": "2-bromo-2-methylbutane is a tertiary halogenoalkane, which is too crowded for SN2 backside attack and forms a stable tertiary carbocation. So it reacts by SN1 in two steps: C—Br bond breaking, then OH⁻ attack.",
+   "wrong": {
+    "A": "Tertiary halogenoalkanes react by SN1 rather than one-step SN2 because the three alkyl groups block backside attack.",
+    "B": "SN2 is a single-step mechanism, and a tertiary halogenoalkane reacts via the two-step SN1 mechanism.",
+    "C": "SN1 is right for a tertiary halogenoalkane, but SN1 takes two steps (forming the carbocation, then nucleophilic attack), not one."
+   },
+   "checked": "machine"
+  },
+  "6": {
+   "key": "D",
+   "idea": "The slowest step is the rate-determining step (RDS), and the overall order counts all reactant molecules entering up to and including the RDS.",
+   "right": "Step 2 is marked slow, so Step 2 is the rate-determining step ($\\text{rate} = k'[\\text{N}_2\\text{O}_2][\\text{H}_2]$). Since $\\text{N}_2\\text{O}_2$ comes from 2 NO in Step 1, $\\text{rate} = k[\\text{NO}]^2[\\text{H}_2]$, giving overall order $2 + 1 = 3$.",
+   "wrong": {
+    "A": "Step 3 is fast, so it cannot be the rate-determining step, and the overall order is 3 rather than 2.",
+    "B": "Step 3 is fast, not rate-determining; overall order 4 wrongly adds all coefficients from the overall equation ($2 + 2 = 4$).",
+    "C": "Step 2 is the slow step, but overall order 2 treats $\\text{N}_2\\text{O}_2$ as a single reactant instead of substituting $\\text{N}_2\\text{O}_2$ from 2 NO."
+   },
+   "checked": "machine"
+  },
+  "7": {
+   "key": "C",
+   "idea": "Compare $\\ln k = -(E_a / R)(1/T) + \\text{constant}$ with $y = mx + c$, so $\\text{gradient} = -E_a / R$.",
+   "right": "Because the gradient $m$ equals $-E_a / R$, multiplying both sides by $-R$ gives $E_a = -\\text{gradient} \\times R$.",
+   "wrong": {
+    "A": "$-\\text{gradient} \\div R$ divides by $R$ instead of multiplying by $R$ when rearranging $\\text{gradient} = -E_a / R$.",
+    "B": "$+\\text{gradient} \\div R$ divides by $R$ instead of multiplying, and drops the minus sign (which would make $E_a$ negative since the gradient is negative).",
+    "D": "$+\\text{gradient} \\times R$ omits the minus sign. Because the line slopes downwards (negative gradient), $+\\text{gradient} \\times R$ gives a negative activation energy."
+   },
+   "checked": "machine"
+  },
+  "8(a)": {
+   "key": "C",
+   "idea": "A chiral centre is a carbon atom attached to four different groups.",
+   "right": "Three ring carbons are chiral: the unlabelled top carbon (bonded to CH₃), carbon Q (bonded to OH), and carbon R (bonded to CH(CH₃)₂). Each also bonds to H and two different paths around the ring. Carbon P is a CH₂ group and carbon S has two identical CH₃ groups, so neither is chiral. That gives 3 chiral centres.",
+   "wrong": {
+    "A": "1 misses two of the three chiral ring carbons (the top CH₃-bearing carbon, Q and R).",
+    "B": "2 misses one of the three chiral ring carbons, each of which is bonded to four different groups.",
+    "D": "4 is too many because only the three substituted ring carbons are chiral; carbon P is a CH₂ group and carbon S is bonded to two identical CH₃ groups."
+   },
+   "checked": "machine"
+  },
+  "8(b)": {
+   "key": "B",
+   "idea": "In $^{13}\\text{C}$ NMR, a carbon bonded to oxygen (C—O) appears around 50–90 ppm, whereas C—C/C—H carbons appear below 60 ppm.",
+   "right": "Carbon Q is directly bonded to the OH oxygen (C—OH), which shifts its $^{13}\\text{C}$ NMR peak downfield into the 50–90 ppm region at 72 ppm.",
+   "wrong": {
+    "A": "Carbon P is bonded only to carbons and hydrogen, so its peak falls in the alkane region between 0 and 60 ppm.",
+    "C": "Carbon R is bonded only to carbons and hydrogen, so its peak falls in the alkane region between 0 and 60 ppm.",
+    "D": "Carbon S is bonded only to carbons and hydrogen, so its peak falls in the alkane region between 0 and 60 ppm."
+   },
+   "checked": "machine"
+  },
+  "8(c)": {
+   "key": "B",
+   "idea": "Oxidising a secondary alcohol gives a ketone, which reacts with 2,4-DNPH, fails Fehling's test, and has no OH group to react with PCl₅.",
+   "right": "Menthol is a secondary alcohol, so warm acidified dichromate(VI) oxidises it to a ketone. A ketone gives a precipitate with 2,4-dinitrophenylhydrazine (✓), does not reduce Fehling's solution (✗), and lacks an OH group for PCl₅ (✗), matching Group Two.",
+   "wrong": {
+    "A": "Group One expects a positive PCl₅ test (✓), but the ketone product has no OH group left to react with PCl₅.",
+    "C": "Group Three expects a positive Fehling's test (✓), which happens with aldehydes, not with the ketone formed from menthol.",
+    "D": "Group Four gets both 2,4-DNPH and PCl₅ wrong: a ketone reacts with 2,4-DNPH (✓) and does not react with PCl₅ (✗)."
+   },
+   "checked": "machine"
+  },
+  "9(a)": {
+   "key": "B",
+   "idea": "Form the polyester repeat unit by removing H from each monomer's OH group and OH from each monomer's COOH group.",
+   "right": "Condensing 3-hydroxybutanoic acid and 3-hydroxypentanoic acid removes H from each alcohol OH and OH from each COOH. That leaves $-\\text{O}-\\text{CH}(\\text{CH}_3)-\\text{CH}_2-\\text{CO}-\\text{O}-\\text{CH}(\\text{C}_2\\text{H}_5)-\\text{CH}_2-\\text{CO}-$, which is structure B.",
+   "wrong": {
+    "A": "Structure A puts an oxygen atom at both ends of the repeat unit, giving one oxygen too many.",
+    "C": "Structure C has an extra carbon at the left-hand end of the repeat unit instead of starting with the ester oxygen.",
+    "D": "Structure D has an extra oxygen and arranges the carbonyl and oxygen groups in the wrong positions."
+   },
+   "checked": "machine"
+  },
+  "9(b)": {
+   "key": "B",
+   "idea": "Polyesters break back down into their hydroxy-acid monomers when water splits the ester links (hydrolysis).",
+   "right": "Biodegradation reverses condensation by breaking each ester C(=O)—O bond with water to regenerate the —OH and —COOH groups of the monomers. This reaction is hydrolysis.",
+   "wrong": {
+    "A": "Condensation is the polymerisation reaction that builds PHBV by removing water, not the breakdown back to monomers.",
+    "C": "Hydration adds water across a C=C double bond, whereas PHBV breaks ester links rather than double bonds.",
+    "D": "Hydrogenation adds H₂ across a multiple bond (reduction), rather than cleaving ester links with water."
+   },
+   "checked": "machine"
+  },
+  "10": {
+   "key": "D",
+   "idea": "Acyl chlorides react rapidly with amines at room temperature to form N-substituted amides.",
+   "right": "Ethanoyl chloride (CH₃COCl) reacts vigorously at room temperature with methylamine (CH₃NH₂) via nucleophilic addition–elimination to form N-methylethanamide (CH₃CONHCH₃) and HCl.",
+   "wrong": {
+    "A": "Propanone (CH₃COCH₃) is a ketone and cannot react with methylamine to form an amide.",
+    "B": "Ethanoic acid (CH₃COOH) reacts with methylamine at room temperature to form an ionic salt; making an amide from it requires strong heating and is too slow at room temperature.",
+    "C": "Methyl ethanoate (CH₃COOCH₃) is an ester, and its reaction with methylamine is far too slow at room temperature."
+   },
+   "checked": "machine"
+  },
+  "11(a)": {
+   "key": "B",
+   "idea": "$R_f = \\text{distance moved by spot} \\div \\text{distance moved by solvent}$, so $\\text{solvent distance} = \\text{spot distance} \\div R_f$.",
+   "right": "Rearranging gives solvent distance $= 42\\text{ mm} \\div 0.62 = 67.7\\text{ mm} \\approx 68\\text{ mm}$.",
+   "wrong": {
+    "A": "680 mm is 10 times too large, from a decimal-place error when dividing 42 by 0.62.",
+    "C": "42 mm is just the distance moved by the amino acid spot, without dividing by $R_f$.",
+    "D": "26 mm comes from multiplying $42 \\times 0.62$ instead of dividing. The solvent must travel further than the 42 mm spot."
+   },
+   "checked": "machine"
+  },
+  "11(b)": {
+   "key": "A",
+   "idea": "A GC carrier gas must be unreactive (inert) so it does not react with the sample or stationary phase.",
+   "right": "Argon is a noble gas and is completely unreactive under GC conditions, so it carries the vaporised mixture safely through the column without reacting.",
+   "wrong": {
+    "B": "Hydrogen is flammable and reactive at raised column temperatures rather than chemically inert.",
+    "C": "Methane is flammable and can react or interfere with flame detection, so it is not an inert carrier gas.",
+    "D": "Oxygen is a reactive oxidising gas that would react with hot organic samples in the column instead of carrying them unchanged."
+   },
+   "checked": "machine"
+  },
+  "12": {
+   "key": "C",
+   "idea": "Calculate exact molecular masses to 4 decimal places from the given accurate $A_r$ values.",
+   "right": "Propane ($\\text{C}_3\\text{H}_8$, structure C) has exact mass $3(12.0000) + 8(1.0079) = 36.0000 + 8.0632 = 44.0632$, matching the $m/z$ peak.",
+   "wrong": {
+    "A": "Ethanal ($\\text{C}_2\\text{H}_4\\text{O}$) has exact mass $2(12.0000) + 4(1.0079) + 15.9949 = 44.0265$, not 44.0632.",
+    "B": "Ethenol ($\\text{C}_2\\text{H}_4\\text{O}$) also has formula $\\text{C}_2\\text{H}_4\\text{O}$, giving exact mass 44.0265 rather than 44.0632.",
+    "D": "Carbon dioxide ($\\text{CO}_2$) has exact mass $12.0000 + 2(15.9949) = 43.9898$, not 44.0632."
+   },
+   "checked": "machine"
+  },
+  "13": {
+   "key": "D",
+   "idea": "With $n$ non-identical chiral centres, the number of optical isomers is $2^n$.",
+   "right": "The three carbons bonded to Cl, OH and Br (C2, C3 and C5, numbering from the end nearest OH) each have four different groups, and the molecule has no plane of symmetry. With $n = 3$ chiral centres, there are $2^3 = 8$ optical isomers.",
+   "wrong": {
+    "A": "2 assumes only 1 chiral centre ($2^1 = 2$), missing two of the three chiral carbons.",
+    "B": "3 just counts the number of chiral centres ($n = 3$) instead of calculating $2^n$.",
+    "C": "6 multiplies $2 \\times 3$ instead of raising 2 to the power of 3 ($2^3 = 8$)."
+   },
+   "checked": "machine"
+  },
+  "14": {
+   "key": "D",
+   "idea": "Two 3D tetrahedral drawings show the same enantiomer if rotating one in 3D maps every group onto the matching group of the other. Swapping any two groups gives the mirror image.",
+   "right": "Compare A and D, which both have OH at the top and CH₃ coming towards you (wedge). Going Cl → OH → CH₂CH₃ runs clockwise in A but anticlockwise in D. So D is the mirror image of A, not the same molecule.",
+   "wrong": {
+    "A": "A is the same molecule as B and C, so it is not the odd one out.",
+    "B": "Turn B upside down (180° about a horizontal axis). OH goes to the top, CH₃ comes forward (wedge), CH₂CH₃ goes back (dashed) and Cl stays on the left, exactly as in A.",
+    "C": "C is the same molecule as A and B, just drawn from a different angle, so it is not the odd one out."
+   },
+   "checked": "machine"
+  }
+ }
+}

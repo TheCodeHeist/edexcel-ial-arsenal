@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2023_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "B",
+      "idea": "Choose a continuous rate method that tracks a property that actually changes during the reaction.",
+      "right": "$2$ moles of gas react to form $1$ mole of gas, so the total gas volume decreases at constant pressure (or pressure drops at constant volume), making volume change ideal to follow.",
+      "wrong": {
+        "A": "None of the gases in this reaction is coloured, so colorimetry cannot track any change in light absorbance.",
+        "C": "All reactants and products remain in a sealed gas container, so no gas escapes and the total mass stays constant.",
+        "D": "Quenching and acid titration measures an aqueous alkali or base, whereas this is a gas-phase reaction with no base present."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "D",
+      "idea": "When an aqueous alkali ($\\ce{NaOH}$) is consumed over time, quench samples and titrate against standard acid.",
+      "right": "Sodium hydroxide is used up as the ester hydrolyses, so stopping samples with ice-cold water (quenching) and titrating the remaining $\\ce{OH-}$ with acid tracks the concentration change.",
+      "wrong": {
+        "A": "All reactants and products are colourless solutions, so colorimetry cannot detect a change.",
+        "B": "Everything is in aqueous solution with no gas produced, so the total volume does not change measurably.",
+        "C": "No gas escapes from the flask, so the total mass stays constant throughout the reaction."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Multiply the rate factor from each reactant, raising each concentration multiplier to its order in the rate equation.",
+      "right": "Doubling $[\\ce{BrO3-}]$ multiplies rate by $2^1 = 2$, doubling $[\\ce{Br-}]$ by $2^1 = 2$, and doubling $[\\ce{H+}]$ by $2^2 = 4$. Total factor = $2 \\times 2 \\times 4 = 16$.",
+      "wrong": {
+        "A": "$2$ only accounts for doubling one first-order reactant, ignoring the other two reactants in the rate equation.",
+        "B": "$4$ ignores the $[\\ce{H+}]^2$ term (only doing $2 \\times 2$) or counts $[\\ce{H+}]^2 = 4$ alone.",
+        "C": "$8$ treats $[\\ce{H+}]$ as first order instead of second order ($2 \\times 2 \\times 2 = 8$)."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "A",
+      "idea": "In a zero-order reaction, the rate is constant and independent of $[Q]$, so $[Q]$ falls at a steady linear rate over time.",
+      "right": "Graph A plots $[Q]$ against time as a straight line sloping downwards, showing a constant gradient (constant rate) as $[Q]$ decreases, which means zero order.",
+      "wrong": {
+        "B": "Graph B plots rate against $[Q]$ sloping downwards, meaning rate falls as $[Q]$ rises, which is not a zero-order relationship.",
+        "C": "Graph C plots $[Q]$ against time as a horizontal line, showing $[Q]$ staying constant (no reaction). A flat line only means zero order when rate is plotted against $[Q]$.",
+        "D": "Graph D shows rate increasing linearly with $[Q]$ (proportional to $[Q]$), which is a first-order reaction, not zero order."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "B",
+      "idea": "A first-order reaction has a constant half-life that does not depend on the initial concentration or pressure.",
+      "right": "Because the reaction is first order, its half-life is constant regardless of the starting pressure of A. So doubling the initial pressure from $2\\text{ atm}$ to $4\\text{ atm}$ still gives $t_{1/2} = 20\\text{ s}$.",
+      "wrong": {
+        "A": "$10\\text{ s}$ halves the half-life when pressure doubles, which applies to a second-order reaction ($t_{1/2} \\propto 1/p_0$), not a first-order one.",
+        "C": "$40\\text{ s}$ doubles the half-life when pressure doubles, which applies to a zero-order reaction ($t_{1/2} \\propto p_0$), not a first-order one.",
+        "D": "$400\\text{ s}$ squares $20\\text{ s}$ instead of keeping it constant. First-order half-life does not change with initial pressure."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Match the Arrhenius equation to $y = mx + c$ to identify the gradient, then rearrange for $E_a$.",
+      "right": "Comparing $\\ln k = \\left(-\\frac{E_a}{R}\\right)\\frac{1}{T} + c$ with $y = mx + c$ gives $\\text{gradient} = -\\frac{E_a}{R}$. Multiplying both sides by $-R$ gives $E_a = (-\\text{gradient}) \\times R$.",
+      "wrong": {
+        "A": "$\\frac{-\\text{gradient}}{R}$ divides by $R$ instead of multiplying by $R$ when rearranging $\\text{gradient} = -E_a / R$.",
+        "B": "$\\frac{-\\text{gradient}}{RT}$ both divides by $R$ and wrongly keeps $T$, which is already part of the $x$-axis variable $1/T$.",
+        "D": "$(-\\text{gradient}) \\times RT$ wrongly includes $T$ in the rearrangement; $1/T$ is the $x$-axis, so $T$ is not part of the gradient."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "B",
+      "idea": "$\\Delta_{\\text{hyd}}H(\\ce{Ca^{2+}}) + 2\\Delta_{\\text{hyd}}H(\\ce{Cl-}) = \\text{LE} + \\Delta_{\\text{sol}}H$, because forming the lattice from gaseous ions and then dissolving it gives the same aqueous ions as hydrating the gaseous ions directly.",
+      "right": "Going from gaseous ions via solid $\\ce{CaCl2}$ to aqueous ions gives $-2258 + (-120) = -2378\\text{ kJ mol}^{-1}$. Subtracting $\\ce{Ca^{2+}}$ hydration leaves $2\\Delta_{\\text{hyd}}H(\\ce{Cl-}) = -2378 - (-1650) = -728$, so one $\\ce{Cl-}$ is $-728 \\div 2 = -364\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "A": "$-728$ is the hydration enthalpy for two moles of $\\ce{Cl-}$ ions. Divide by $2$ to get the value per mole of $\\ce{Cl-}$.",
+        "C": "$+364$ reverses the signs: hydration is always exothermic (negative) because ion–dipole attractions form between ions and water.",
+        "D": "$+728$ makes two mistakes: it gets the sign backwards (positive instead of negative) and forgets to divide by $2$ for the two $\\ce{Cl-}$ ions."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "C",
+      "idea": "Smaller ions with the same charge have higher charge density, so they attract polar water molecules more strongly.",
+      "right": "$\\ce{Mg^{2+}}$ and $\\ce{Ca^{2+}}$ both have a $2+$ charge, but $\\ce{Mg^{2+}}$ has a smaller ionic radius and therefore a higher charge density. It attracts water molecules more strongly, releasing more energy on hydration.",
+      "wrong": {
+        "A": "Magnesium is above calcium in Group 2, so $\\ce{Mg^{2+}}$ has fewer electron shells and a smaller radius, not a larger one.",
+        "B": "Hydration involves ion–dipole attractions to water molecules, not ionic bonds between oppositely charged ions in a lattice.",
+        "D": "Ionisation energies describe forming gaseous ions from atoms, whereas hydration enthalpy starts with ions that are already gaseous."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Only gases enter a $K_p$ expression, and each partial pressure is raised to the power of its equation coefficient.",
+      "right": "$\\ce{Cu(NO3)2}$ and $\\ce{CuO}$ are solids, so they are omitted. Only the gaseous products $\\ce{NO2}$ and $\\ce{O2}$ remain, raised to their balancing powers: $K_p = (p_{\\ce{NO2}})^4 \\times (p_{\\ce{O2}})$.",
+      "wrong": {
+        "A": "This makes two mistakes: it includes the solids $\\ce{CuO}$ and $\\ce{Cu(NO3)2}$, and multiplies partial pressures by coefficients instead of raising them to powers.",
+        "B": "This raises partial pressures to the right powers, but wrongly includes the solids $\\ce{CuO}$ and $\\ce{Cu(NO3)2}$ in the expression.",
+        "C": "This correctly omits the solids, but multiplies $p_{\\ce{NO2}}$ by $4$ instead of raising it to the power of $4$."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "An acid donates a proton ($\\ce{H+}$) to become its conjugate base. A conjugate pair differs by one $\\ce{H+}$.",
+      "right": "In the forward reaction, $\\ce{HCl}$ donates $\\ce{H+}$ to form its conjugate base $\\ce{Cl-}$. In the reverse reaction, $\\ce{HCOOH2+}$ donates $\\ce{H+}$ to form its conjugate base $\\ce{HCOOH}$.",
+      "wrong": {
+        "A": "This swaps the conjugate bases: $\\ce{HCOOH}$ does not differ from $\\ce{HCl}$ by $\\ce{H+}$, and $\\ce{Cl-}$ is the conjugate base of $\\ce{HCl}$, not $\\ce{HCOOH2+}$.",
+        "B": "$\\ce{HCOOH2+}$ is the conjugate acid of $\\ce{HCOOH}$, not the conjugate base of $\\ce{HCl}$, and $\\ce{HCOOH}$ acts as a base here, not an acid.",
+        "C": "$\\ce{HCOOH}$ accepts $\\ce{H+}$ to form $\\ce{HCOOH2+}$, so $\\ce{HCOOH2+}$ is the acid (Acid 2) and $\\ce{HCOOH}$ is its conjugate base, not the reverse."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Breaking $\\text{O}-\\text{H}$ bonds when water dissociates ($\\ce{H2O <=> H+ + OH-}$) is endothermic, so heating shifts equilibrium right.",
+      "right": "Dissociation of water absorbs heat (endothermic), so raising the temperature to $100\\text{ °C}$ shifts the equilibrium towards $\\ce{H+}$ and $\\ce{OH-}$. Higher $[\\ce{H+}]$ gives a lower pH ($6$ instead of $7$).",
+      "wrong": {
+        "A": "A lower pH ($6$ vs $7$) means $[\\ce{H+}]$ is higher ($10^{-6}$ vs $10^{-7}\\text{ mol dm}^{-3}$), not lower.",
+        "B": "Dissociation breaks bonds so it is endothermic, not exothermic, and pH $6$ means a higher $[\\ce{H+}]$ than pH $7$.",
+        "D": "$[\\ce{H+}]$ is higher at $100\\text{ °C}$, which requires the equilibrium to shift right on heating, proving the dissociation is endothermic, not exothermic."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "D",
+      "idea": "Higher $[\\ce{OH-}]$ gives a higher pH. Strong bases dissociate fully while weak bases ($\\ce{NH3}$) dissociate only slightly.",
+      "right": "$[\\ce{OH-}]$ is highest in Beaker 4 ($2 \\times 0.1 = 0.2\\text{ mol dm}^{-3}$), then Beaker 3 ($0.1$), then Beaker 1 ($0.01$), and lowest in Beaker 2 (weak base $\\ce{NH3}$ at $0.01$). So decreasing pH order is 4, 3, 1, 2.",
+      "wrong": {
+        "A": "This puts Beaker 4 last instead of first; even as an increasing-pH list it is wrong because weak $\\ce{NH3}$ (Beaker 2) has a lower pH than $\\ce{NaOH}$ (Beaker 1).",
+        "B": "This lists increasing pH (lowest to highest: 2, 1, 3, 4) instead of decreasing pH (highest to lowest).",
+        "C": "This puts Beaker 3 ($0.1\\text{ mol dm}^{-3}$ $\\ce{NaOH}$) above Beaker 4 ($0.1\\text{ mol dm}^{-3}$ $\\ce{Ba(OH)2}$), forgetting that $\\ce{Ba(OH)2}$ gives two $\\ce{OH-}$ ions per formula unit."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "D",
+      "idea": "Converting a carboxylic acid ($-\\ce{COOH}$) to a primary alcohol ($-\\ce{CH2OH}$) is reduction and needs $\\ce{LiAlH4}$.",
+      "right": "Lithium tetrahydridoaluminate(III) ($\\ce{LiAlH4}$) in dry ether is strong enough to reduce 2-methylpropanoic acid to 2-methylpropan-1-ol.",
+      "wrong": {
+        "A": "Acidified potassium dichromate(VI) is an oxidising agent that drives the reverse reaction (alcohol to carboxylic acid), not reduction.",
+        "B": "Concentrated sulfuric acid acts as a catalyst or dehydrating agent, not a reducing agent for carboxylic acids.",
+        "C": "Hydrogen with a nickel catalyst reduces $\\text{C=C}$ and $\\text{C=O}$ in aldehydes or ketones, not carboxylic acids under normal conditions."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "D",
+      "idea": "Find the moles of product formed, divide by the percentage yield ($0.90$) to get the starting moles of acid needed, then multiply by $M_r$.",
+      "right": "Moles of 2-methylpropan-1-ol = $6.66 \\div 74 = 0.0900\\text{ mol}$. With a $90\\%$ yield, moles of acid needed = $0.0900 \\div 0.90 = 0.100\\text{ mol}$. Mass = $0.100 \\times 88 = 8.80\\text{ g}$.",
+      "wrong": {
+        "A": "$6.22\\text{ g}$ swaps the $M_r$ values ($6.66 \\div 88 \\div 0.90 \\times 74 = 6.22\\text{ g}$).",
+        "B": "$7.13\\text{ g}$ multiplies $7.92\\text{ g}$ by $0.90$ ($0.0900 \\times 88 \\times 0.90$) instead of dividing by $0.90$. You need more acid to cover the $10\\%$ loss.",
+        "C": "$7.92\\text{ g}$ assumes a $100\\%$ yield ($0.0900 \\times 88 = 7.92\\text{ g}$), forgetting to adjust for the $90\\%$ yield."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "B",
+      "idea": "Both $\\ce{PCl5}$ and the acyl chloride product react vigorously with water, so all apparatus and reagents must be dry (anhydrous).",
+      "right": "Phosphorus(V) chloride ($\\ce{PCl5}$) and 2-methylpropanoyl chloride both hydrolyse immediately on contact with water, so anhydrous conditions are essential.",
+      "wrong": {
+        "A": "No acid catalyst is needed for $\\ce{PCl5}$ to react with a carboxylic acid.",
+        "C": "The reaction with $\\ce{PCl5}$ happens rapidly at room temperature and does not need a high temperature.",
+        "D": "Dry ether solvent is required for Reaction 1 ($\\ce{LiAlH4}$), not for Reaction 2 with $\\ce{PCl5}$."
+      },
+      "checked": "machine"
+    },
+    "10(d)": {
+      "key": "A",
+      "idea": "Acyl chlorides are much more reactive than carboxylic acids, reacting rapidly and completely at room temperature with no catalyst.",
+      "right": "Reaction 4 uses an acyl chloride, which reacts quickly to completion with the alcohol at room temperature, whereas Reaction 3 needs heating under reflux with an acid catalyst and gives an equilibrium mixture.",
+      "wrong": {
+        "B": "Reaction 4 does not need a catalyst (unlike Reaction 3, which needs an acid catalyst), and needing a catalyst would not be an advantage anyway.",
+        "C": "Reaction 4 produces $\\ce{HCl}$ ($M_r = 36.5$) as waste rather than $\\ce{H2O}$ ($M_r = 18$), so its atom economy is actually lower than Reaction 3.",
+        "D": "Hydrogen chloride is a toxic, corrosive gas, making it a disadvantage rather than an advantage."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "A polyester repeat unit joins $-\\ce{OCH2CH2CH2O}-$ from the diol to $-\\ce{COC6H4CO}-$ from the dicarboxylic acid. Two repeat units repeat this pair twice.",
+      "right": "Diagram D alternates the diol unit ($-\\ce{OCH2CH2CH2O}-$) and the benzene dicarbonyl unit ($-\\ce{COC6H4CO}-$) twice, forming two complete ester-linked repeat units.",
+      "wrong": {
+        "A": "Diagram A only shows one repeat unit (one diol block and one dicarboxylic acid block), whereas the question asks for two repeat units.",
+        "B": "Diagram B adds a second diol block without its matching benzene dicarbonyl block, so it shows $1.5$ repeat units instead of $2$.",
+        "C": "Diagram C swaps the functional groups, putting the $\\text{C=O}$ groups on the $3$-carbon chain and the $-\\ce{O}-$ atoms on the benzene ring."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Sum the accurate atomic masses using the exact molecular formula: propane is $\\ce{C3H8}$ and carbon dioxide is $\\ce{CO2}$.",
+      "right": "Propane ($\\ce{C3H8}$) has $M_r = (3 \\times 12.0000) + (8 \\times 1.0079) = 44.0632$. Carbon dioxide ($\\ce{CO2}$) has $M_r = 12.0000 + (2 \\times 15.9949) = 43.9898$.",
+      "wrong": {
+        "A": "$29.0395$ is $\\ce{C2H5}$ and $27.9949$ is $\\ce{CO}$, using the wrong formulas instead of $\\ce{C3H8}$ and $\\ce{CO2}$.",
+        "B": "This swaps the values from A and still uses the wrong formulas ($\\ce{CO} = 27.9949$ and $\\ce{C2H5} = 29.0395$).",
+        "C": "This gets the two accurate masses right, but swaps the columns, putting $\\ce{CO2}$ ($43.9898$) under propane and $\\ce{C3H8}$ ($44.0632$) under carbon dioxide."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "B",
+      "idea": "$R_f = \\text{distance moved by spot from baseline} \\div \\text{distance moved by solvent front from baseline}$.",
+      "right": "Measuring from the baseline to the centre of spot X and dividing by the distance from the baseline to the solvent front gives $R_f = 0.38$.",
+      "wrong": {
+        "A": "$0.33$ divides the spot's distance by the distance from the baseline to the top edge of the TLC plate instead of the solvent front.",
+        "C": "$0.60$ is the ratio of the distance travelled by X compared with spot Y, rather than compared with the solvent front.",
+        "D": "$0.62$ is $1 - 0.38$ (measuring from the solvent front down to X instead of from the baseline up to X)."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "C",
+      "idea": "A spot travels further when it dissolves better in the mobile phase and sticks less strongly to the stationary phase.",
+      "right": "Y travelled further up the plate than X, so Y spends more time in the mobile phase. Its attraction to the stationary phase is weaker than X's, and its attraction to the mobile phase is stronger than X's.",
+      "wrong": {
+        "A": "A stronger attraction to the stationary phase would hold Y back and make it travel more slowly than X, not further.",
+        "B": "Stronger attraction to the stationary phase and weaker attraction to the mobile phase would make Y stay near the baseline, moving less far than X.",
+        "D": "A weaker attraction to the mobile phase would make Y dissolve less in the moving solvent and travel less far than X."
+      },
+      "checked": "machine"
+    }
+  }
+}

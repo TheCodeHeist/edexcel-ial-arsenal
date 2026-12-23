@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2024_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "B",
+      "idea": "For a collision to form products, particles must collide with at least the activation energy ($E_a$).",
+      "right": "Most collisions lack enough energy to reach or exceed the activation energy, so no reaction happens when those molecules hit.",
+      "wrong": {
+        "A": "Low concentration lowers the total collision frequency per second, not the fraction of collisions that have enough energy to react.",
+        "C": "At equilibrium, both forward and reverse reactions still happen at equal rates. That does not stop individual collisions from reacting.",
+        "D": "Molecules do not have to collide in the whole-equation mole ratio at once. Reactions usually occur in simpler steps."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "Only gases appear in a $K_p$ expression. Solids are left out.",
+      "right": "Since C is a solid, $K_p = \\frac{p(\\text{D})^4}{p(\\text{A}) \\times p(\\text{B})^2}$. The units are $\\frac{\\text{atm}^4}{\\text{atm} \\times \\text{atm}^2} = \\text{atm}$.",
+      "wrong": {
+        "B": "$\\text{atm}^{-1}$ comes from inverting the $K_p$ expression as reactants over products instead of products over reactants.",
+        "C": "$\\text{atm}^4$ wrongly includes solid C in the numerator: $\\frac{\\text{atm}^3 \\times \\text{atm}^4}{\\text{atm}^3} = \\text{atm}^4$. Solids are omitted.",
+        "D": "$\\text{atm}^{-4}$ makes two mistakes: it includes solid C and flips the $K_p$ expression upside down."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "In a first-order reaction, the concentration halves after every half-life ($t_{1/2}$).",
+      "right": "$4200 \\div 1400 = 3$ half-lives. Halving $1.0\\text{ mol dm}^{-3}$ three times gives $1.0 \\to 0.500 \\to 0.250 \\to 0.125\\text{ mol dm}^{-3}$.",
+      "wrong": {
+        "A": "$0.875$ is the amount that decomposed ($1.0 - 0.125$), not the concentration remaining.",
+        "B": "$0.500$ is the concentration after just $1$ half-life ($1400\\text{ s}$), not $3$ half-lives ($4200\\text{ s}$).",
+        "C": "$0.250$ is the concentration after $2$ half-lives ($2800\\text{ s}$), not $3$ half-lives ($4200\\text{ s}$)."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "C",
+      "idea": "A catalyst speeds up a reaction by providing a lower-energy route, without changing $\\Delta H$ or $K$.",
+      "right": "Enthalpy change ($\\Delta H$) depends only on the energy of the reactants and products. A catalyst lowers the activation energy barrier between them, so $\\Delta H$ stays unchanged.",
+      "wrong": {
+        "A": "This statement is true: a catalyst provides an alternative pathway with a lower activation energy.",
+        "B": "This statement is true: a catalyst speeds up both forward and reverse reactions equally, leaving the equilibrium constant unchanged.",
+        "D": "This statement is true: lowering the activation energy lets the reaction run at a lower temperature, reducing energy costs."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "B",
+      "idea": "Lower temperature favours the exothermic direction. Higher pressure favours the side with fewer moles of gas.",
+      "right": "The forward reaction is exothermic ($\\Delta H = -92\\text{ kJ mol}^{-1}$), so a lower temperature shifts equilibrium right: $400\\text{ K}$ ($127\\text{ °C}$) is cooler than $400\\text{ °C}$. Higher pressure ($200\\text{ atm}$, not $200\\text{ kPa} \\approx 2\\text{ atm}$) shifts the $4$ gas moles towards $2$ gas moles.",
+      "wrong": {
+        "A": "$400\\text{ K}$ is good, but $200\\text{ kPa}$ ($\\approx 2\\text{ atm}$) is much lower than $200\\text{ atm}$. Lower pressure favours the side with $4$ gas moles instead of $2$.",
+        "C": "$400\\text{ °C}$ ($673\\text{ K}$) is hotter than $400\\text{ K}$, pushing the exothermic reaction backwards, and $200\\text{ kPa}$ is much lower pressure than $200\\text{ atm}$.",
+        "D": "$200\\text{ atm}$ is high pressure, which helps, but $400\\text{ °C}$ ($673\\text{ K}$) is much hotter than $400\\text{ K}$, shifting the exothermic forward reaction left."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Gases have much higher entropy than solids or liquids. Compare the change in moles of gas ($\\Delta n_{\\text{gas}}$).",
+      "right": "K loses $3$ moles of gas to form a liquid, giving the most negative $\\Delta S^\\ominus_{\\text{system}}$. J loses $2$ moles of gas, so it is less negative than K. L gains $1$ mole of gas ($1 \\to 2$), so $\\Delta S^\\ominus_{\\text{system}}$ is positive. Increasing order is K, J, L.",
+      "wrong": {
+        "A": "This puts J before K. J only decreases gas moles by $2$ ($4 \\to 2$), while K decreases gas moles by $3$ ($3 \\to 0$) and forms a liquid, so K is more negative.",
+        "B": "This puts J highest. L increases gas moles ($1 \\to 2$) so L has a positive $\\Delta S^\\ominus_{\\text{system}}$, whereas J decreases gas moles ($4 \\to 2$).",
+        "D": "This puts L lowest and J highest. L gains gas moles so it has the largest $\\Delta S^\\ominus_{\\text{system}}$, not the smallest."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "$\\Delta S^\\ominus_{\\text{system}} = \\sum S^\\ominus(\\text{products}) - \\sum S^\\ominus(\\text{reactants})$, multiplied by equation balancing numbers.",
+      "right": "Products = $214 + (4 \\times 131) = 738\\text{ J K}^{-1}\\text{ mol}^{-1}$. Reactants = $186 + (2 \\times 189) = 564\\text{ J K}^{-1}\\text{ mol}^{-1}$. $\\Delta S^\\ominus_{\\text{system}} = 738 - 564 = +174\\text{ J K}^{-1}\\text{ mol}^{-1}$.",
+      "wrong": {
+        "A": "$-174$ subtracts products from reactants ($564 - 738$) instead of products minus reactants.",
+        "B": "$-30$ ignores the balancing numbers in the equation: $(214 + 131) - (186 + 189) = -30$. Always multiply each $S^\\ominus$ by its coefficient.",
+        "C": "$+30$ ignores the balancing numbers and also flips the subtraction: $(186 + 189) - (214 + 131) = +30$."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "C",
+      "idea": "Liquids are more ordered than gases ($\\Delta S_{\\text{system}} < 0$), and $\\Delta S_{\\text{surroundings}} = -\\Delta H / T$.",
+      "right": "Condensation turns a gas into a liquid, reducing disorder, so $\\Delta S_{\\text{system}}$ is negative. Forming intermolecular bonds releases heat to the surroundings (exothermic, $\\Delta H < 0$), so $\\Delta S_{\\text{surroundings}} = -\\Delta H / T$ is positive.",
+      "wrong": {
+        "A": "This makes $\\Delta S_{\\text{system}}$ positive, which applies to boiling (liquid to gas), not condensation (gas to liquid).",
+        "B": "This gets both signs backwards: condensing to a liquid decreases disorder ($\\Delta S_{\\text{system}} < 0$), and the heat released increases the surroundings' entropy ($\\Delta S_{\\text{surroundings}} > 0$).",
+        "D": "This makes $\\Delta S_{\\text{surroundings}}$ negative, forgetting that condensation is exothermic ($\\Delta H < 0$), so heat flows out into the surroundings."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Pure water is always neutral because $[\\text{H}^+] = [\\text{OH}^-]$. From $K_w = [\\text{H}^+]^2$, find $[\\text{H}^+]$ and $\\text{pH} = -\\log_{10}[\\text{H}^+]$.",
+      "right": "In pure water, $[\\text{H}^+] = [\\text{OH}^-]$, so the water is neutral and $[\\text{H}^+] = \\sqrt{5.5 \\times 10^{-14}} = 2.35 \\times 10^{-7}\\text{ mol dm}^{-3}$. $\\text{pH} = -\\log_{10}(2.35 \\times 10^{-7}) = 6.6$.",
+      "wrong": {
+        "A": "$7.0$ is the pH of pure water only at $25\\text{ °C}$ ($K_w = 1.0 \\times 10^{-14}$). $K_w$ increases with temperature, so neutral pH drops below $7.0$.",
+        "C": "A pH below $7$ does not mean acidic here. Water is only acidic when $[\\text{H}^+] > [\\text{OH}^-]$, whereas pure water always has $[\\text{H}^+] = [\\text{OH}^-]$.",
+        "D": "This assumes water is alkaline or miscalculates the pH as $14 - 6.6 = 7.4$. Pure water is neutral and its pH is $6.6$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "Electronegative halogen atoms pull electron density away from the $\\text{O}-\\text{H}$ bond, weakening it and making the acid stronger (lower pH).",
+      "right": "Chlorine has the highest electronegativity ($3.0$) of H ($2.1$), Cl ($3.0$), Br ($2.8$) and I ($2.5$). It withdraws electrons most strongly, weakening the $\\text{O}-\\text{H}$ bond and stabilising the anion, so $\\ce{CH2ClCOOH}$ dissociates most and has the lowest pH.",
+      "wrong": {
+        "A": "$\\ce{CH3COOH}$ has no electronegative halogen attached, so it withdraws the least electron density, dissociates least, and has the highest pH.",
+        "C": "Bromine ($2.8$) is less electronegative than chlorine ($3.0$), so it pulls electron density more weakly and $\\ce{CH2BrCOOH}$ is a weaker acid than $\\ce{CH2ClCOOH}$.",
+        "D": "Iodine ($2.5$) is less electronegative than chlorine ($3.0$) and bromine ($2.8$), so it weakens the $\\text{O}-\\text{H}$ bond less and gives a higher pH."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "A Brønsted–Lowry conjugate acid is formed when a base gains one proton ($\\ce{H+}$).",
+      "right": "Adding one $\\ce{H+}$ to $\\ce{HPO4^{2-}}$ increases both the hydrogen count and the charge by $+1$, giving $\\ce{H2PO4-}$. In the second equilibrium, $\\ce{H2PO4-}$ acts as the acid that donates $\\ce{H+}$ to form $\\ce{HPO4^{2-}}$.",
+      "wrong": {
+        "A": "$\\ce{H3PO4}$ has gained two $\\ce{H+}$ ions from $\\ce{HPO4^{2-}}$. It is the conjugate acid of $\\ce{H2PO4-}$, not $\\ce{HPO4^{2-}}$.",
+        "B": "$\\ce{H3O+}$ is the conjugate acid of $\\ce{H2O}$, not $\\ce{HPO4^{2-}}$.",
+        "D": "$\\ce{PO4^{3-}}$ is formed when $\\ce{HPO4^{2-}}$ loses a proton, making it the conjugate base of $\\ce{HPO4^{2-}}$, not the conjugate acid."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Strong dibasic bases give two $\\ce{OH-}$ ions per formula unit. Find $[\\ce{H+}] = K_w / [\\ce{OH-}]$, then $\\text{pH} = -\\log_{10}[\\ce{H+}]$.",
+      "right": "$[\\ce{OH-}] = 2 \\times 0.200 = 0.400\\text{ mol dm}^{-3}$. Then $[\\ce{H+}] = \\frac{1.00 \\times 10^{-14}}{0.400} = 2.50 \\times 10^{-14}\\text{ mol dm}^{-3}$, so $\\text{pH} = -\\log_{10}(2.50 \\times 10^{-14}) = 13.6$.",
+      "wrong": {
+        "A": "$14.0$ uses $K_w$ alone ($-\\log_{10}(1.00 \\times 10^{-14})$) or assumes $[\\ce{OH-}] = 1.0\\text{ mol dm}^{-3}$, ignoring the actual $0.400\\text{ mol dm}^{-3}$ concentration.",
+        "C": "$13.3$ uses $[\\ce{OH-}] = 0.200\\text{ mol dm}^{-3}$, forgetting that each $\\ce{Sr(OH)2}$ releases two $\\ce{OH-}$ ions.",
+        "D": "$12.6$ squares $[\\ce{OH-}]$ ($0.200^2 = 0.0400$) instead of doubling it ($2 \\times 0.200 = 0.400$)."
+      },
+      "checked": "machine"
+    },
+    "11(a)": {
+      "key": "C",
+      "idea": "Optical isomerism needs a chiral carbon with four different groups. E/Z isomerism needs a $\\text{C=C}$ bond with two different groups on each carbon.",
+      "right": "The ring carbon bonded to $-\\text{C(=CH}_2)\\text{CH}_3$ has four different groups (including the two unequal paths around the ring), giving optical isomerism. The side-chain $=\\text{CH}_2$ has two H atoms and the ring $\\text{C=C}$ is locked, so neither gives geometric isomerism.",
+      "wrong": {
+        "A": "Carvone has a chiral carbon, so it shows optical isomerism, but neither $\\text{C=C}$ bond gives geometric isomerism (one has $=\\text{CH}_2$, and the ring $\\text{C=C}$ cannot twist).",
+        "B": "The side-chain $\\text{C=C}$ ends in $=\\text{CH}_2$ (two identical H atoms) and the ring $\\text{C=C}$ is fixed, so there is no geometric isomerism, while the chiral carbon gives optical isomerism.",
+        "D": "Look at the ring carbon joined to the side chain: the two paths around the ring differ because of the $\\text{C=O}$ and ring $\\text{C=C}$, making it a chiral centre with four different groups."
+      },
+      "checked": "machine"
+    },
+    "11(b)": {
+      "key": "D",
+      "idea": "2,4-dinitrophenylhydrazine (2,4-DNP) tests for aldehydes and ketones (the $\\text{C=O}$ carbonyl group).",
+      "right": "Carvone contains a ketone $\\text{C=O}$ group, so adding 2,4-dinitrophenylhydrazine gives a yellow or orange precipitate.",
+      "wrong": {
+        "A": "Tollens' reagent only gives a silver mirror with aldehydes, not with ketones or $\\text{C=C}$ bonds.",
+        "B": "Aqueous sodium carbonate only fizzes with carboxylic acids, not with ketones or alkenes.",
+        "C": "Iodine in alkali only gives a yellow precipitate with $\\text{CH}_3\\text{CO}-$ methyl ketones (or $\\text{CH}_3\\text{CH(OH)}-$). Carvone's ketone is inside the ring, not a $\\text{CH}_3\\text{CO}-$ group."
+      },
+      "checked": "machine"
+    },
+    "11(c)": {
+      "key": "A",
+      "idea": "Each chemically distinct carbon environment gives one peak in a $^{13}\\text{C}$ NMR spectrum.",
+      "right": "Carvone has $10$ carbon atoms: $6$ in the ring, $1$ methyl group on the ring $\\text{C=C}$, and $3$ in the side chain. Because the molecule has no symmetry, no two carbons share the same environment, giving $10$ peaks.",
+      "wrong": {
+        "B": "$9$ assumes two carbons are equivalent, for example treating two carbons in the ring as symmetrical, which the ring $\\text{C=C}$ prevents.",
+        "C": "$8$ assumes pairs of ring carbons or methyl groups are equivalent, ignoring the asymmetry of the ring.",
+        "D": "$7$ assumes even more carbons are equivalent, whereas every carbon in carvone has a unique environment."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "In an ester $\\text{RCOOR}'$, the $\\text{RCOO}-$ part comes from the carboxylic acid (or acyl chloride) and the $-\\text{OR}'$ part comes from the alcohol.",
+      "right": "$\\ce{CH3(CH2)2COO}-$ has $4$ carbons (including the $\\text{C=O}$), so it comes from butanoic acid. $-\\ce{(CH2)4CH3}$ has $5$ carbons, so it comes from pentan-1-ol.",
+      "wrong": {
+        "B": "Butanoyl chloride gives the $4$-carbon acyl part, but butan-1-ol only has $4$ carbons. The $-\\ce{O(CH2)4CH3}$ chain needs $5$ carbons (pentan-1-ol).",
+        "C": "Aldehydes like butanal do not react with alcohols to form esters; you need a carboxylic acid or an acyl chloride.",
+        "D": "This swaps the carbon counts: pentanoic acid ($5$ carbons) with butan-1-ol ($4$ carbons) would make $\\ce{CH3(CH2)3COO(CH2)3CH3}$ instead."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "$\\ce{LiAlH4}$ is a strong reducing agent that reduces carboxylic acids to primary alcohols.",
+      "right": "Lithium tetrahydridoaluminate(III) ($\\ce{LiAlH4}$) reduces ethanoic acid ($\\ce{CH3COOH}$) to ethanol ($\\ce{CH3CH2OH}$), removing oxygen and adding hydrogen, so it is a reduction.",
+      "wrong": {
+        "A": "Elimination removes a small molecule to form a double bond. Here $\\ce{LiAlH4}$ supplies hydride ($\\ce{H-}$) to reduce $-\\ce{COOH}$ to $-\\ce{CH2OH}$.",
+        "B": "Oxidation adds oxygen or removes hydrogen; $\\ce{LiAlH4}$ is a reducing agent, not an oxidising agent, and ethanoic acid is already oxidised.",
+        "D": "Although hydride ions attack the carbonyl carbon, the overall conversion of $-\\ce{COOH}$ to $-\\ce{CH2OH}$ is classified as reduction, not substitution."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Water solubility depends on how strongly a substance interacts with water via ionic hydration or hydrogen bonding.",
+      "right": "Propanal can only accept hydrogen bonds from water at its $\\text{C=O}$ oxygen; it has no $-\\text{OH}$ group to donate hydrogen bonds to water. So it interacts more weakly with water and is the least soluble.",
+      "wrong": {
+        "B": "Propan-1-ol has an $-\\text{OH}$ group that can both donate and accept hydrogen bonds with water, making it very soluble.",
+        "C": "Propanoic acid forms strong hydrogen bonds through its $-\\text{COOH}$ group and partially ionises in water, making it completely miscible.",
+        "D": "Sodium propanoate is an ionic salt that dissociates into $\\ce{Na+}$ and $\\ce{CH3CH2COO-}$ ions, forming strong ion–dipole attractions with water."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "A",
+      "idea": "Find the $M_r$ of each compound and look for a plausible fragment ion of mass $59$ formed by breaking one bond.",
+      "right": "2-methylpropan-2-ol, $\\ce{(CH3)3COH}$, has $M_r = 74$. Losing a methyl radical ($\\cdot\\ce{CH3}$, mass $15$) leaves the stable carbocation $\\ce{[(CH3)2COH]+}$ at $m/z = 74 - 15 = 59$.",
+      "wrong": {
+        "B": "Pentane has $M_r = 72$. Losing a $\\cdot\\ce{CH3}$ radical gives $m/z = 57$ ($72 - 15$), not $59$, and no bond cleavage gives $59$.",
+        "C": "Propanal has $M_r = 58$. No fragment ion can have a larger $m/z$ ($59$) than the molecular ion ($58$).",
+        "D": "Propanone has $M_r = 58$. Its molecular ion is at $m/z = 58$, so fragmentation cannot produce a major peak at $m/z = 59$."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "D",
+      "idea": "Acidified dichromate oxidises aldehydes and primary/secondary alcohols, but not ketones, tertiary alcohols, or alkanes. Use the IR spectrum to distinguish those three.",
+      "right": "Neither propanone, 2-methylpropan-2-ol, nor pentane reacts with acidified dichromate. The IR spectrum has a strong sharp $\\text{C=O}$ peak around $1715\\text{ cm}^{-1}$ and no broad $\\text{O}-\\text{H}$ peak around $3200\\text{–}3750\\text{ cm}^{-1}$, so Y is propanone.",
+      "wrong": {
+        "A": "2-methylpropan-2-ol does not react with dichromate either, but it would show a broad $\\text{O}-\\text{H}$ peak around $3200\\text{–}3750\\text{ cm}^{-1}$ and no $\\text{C=O}$ peak around $1715\\text{ cm}^{-1}$.",
+        "B": "Pentane does not react with dichromate, but it has no $\\text{C=O}$ bond, so it cannot produce the strong peak near $1715\\text{ cm}^{-1}$.",
+        "C": "Propanal has a $\\text{C=O}$ peak, but aldehydes are easily oxidised by acidified aqueous sodium dichromate (turning orange to green), whereas Y does not react."
+      },
+      "checked": "machine"
+    }
+  }
+}

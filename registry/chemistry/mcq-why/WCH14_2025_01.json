@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2025_01",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "D",
+      "idea": "Carboxylic acids need a strong reducing agent, lithium tetrahydridoaluminate(III) in dry ether, to reduce to primary alcohols.",
+      "right": "Lithium tetrahydridoaluminate(III) (LiAlH₄) in dry ether is strong enough to reduce a carboxylic acid (−COOH) all the way to a primary alcohol (−CH₂OH).",
+      "wrong": {
+        "A": "Acidified potassium dichromate(VI) is an oxidising agent, not a reducing agent.",
+        "B": "Concentrated sulfuric acid is an acid catalyst used in esterification, not a reducing agent.",
+        "C": "Hydrogen gas with a nickel catalyst reduces C=C double bonds in alkenes, not carboxylic acids."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "A polyester repeat unit joins −C(=O)−R−C(=O)− from the diacid to −O−R'−O− from the diol after losing water.",
+      "right": "Pentanedioic acid (HOOC−(CH₂)₃−COOH) loses −OH from each end to give −C(=O)−(CH₂)₃−C(=O)−, and pentane-1,5-diol loses H from each end to give −O−(CH₂)₅−O−. Joining them gives repeat unit C.",
+      "wrong": {
+        "A": "This includes an extra oxygen atom at the left carbonyl end of the repeat unit, which would give an O−O bond when units join.",
+        "B": "This adds an extra oxygen atom at the left end and uses −(CH₂)₅− (heptanedioic acid) instead of −(CH₂)₃− (pentanedioic acid).",
+        "D": "This uses −(CH₂)₅− between the carbonyl carbons (7 carbons, heptanedioic acid) instead of −(CH₂)₃− (5 carbons, pentanedioic acid)."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "A Brønsted–Lowry acid donates a proton (H⁺). Check both the forward and reverse reactions of the equilibrium.",
+      "right": "In the forward reaction, H₂O donates H⁺ to NH₃. In the reverse reaction, NH₄⁺ donates H⁺ to OH⁻. So both NH₄⁺ and H₂O act as Brønsted–Lowry acids.",
+      "wrong": {
+        "A": "H₂O acts as an acid in the forward reaction, but NH₄⁺ also donates H⁺ in the reverse reaction.",
+        "B": "NH₃ and OH⁻ both accept H⁺ in this equilibrium, so they act as Brønsted–Lowry bases, not acids.",
+        "C": "NH₄⁺ acts as an acid in the reverse reaction, but H₂O also donates H⁺ in the forward reaction."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Calculate the new pH using pH = −log₁₀[H⁺], then subtract it from the initial pH of 2.0.",
+      "right": "At 0.0110 mol dm⁻³, pH = −log₁₀(0.0110) = 1.96. The decrease in pH is 2.00 − 1.96 = 0.04.",
+      "wrong": {
+        "A": "0.001 is the increase in concentration (0.0110 − 0.0100), not the decrease in pH.",
+        "C": "1.04 is the pH decrease if the concentration rose to 0.110 mol dm⁻³ (pH 0.96) instead of 0.0110 mol dm⁻³.",
+        "D": "1.96 is the new pH of the 0.0110 mol dm⁻³ solution, not the decrease from 2.00."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "A",
+      "idea": "Halving every coefficient in an equilibrium equation takes the square root of the equilibrium constant Kp.",
+      "right": "Equation 2 is half of Equation 1, so Kp(2) = √Kp(1) = √(4.0 × 10²⁴) = 2.0 × 10¹².",
+      "wrong": {
+        "B": "2.0 × 10²² divides 4.0 by 2 and subtracts 2 from the exponent 24, instead of halving the exponent to 12 when taking the square root.",
+        "C": "2.0 × 10²⁴ takes the square root of 4.0 but leaves the power 10²⁴ unchanged instead of halving 24 to 12.",
+        "D": "4.0 × 10²⁴ leaves the Equation 1 value unchanged instead of taking its square root."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "D",
+      "idea": "Convert °C to kelvin (298 K) and count Δn = moles of gaseous products − moles of gaseous reactants for Equation 1.",
+      "right": "For Equation 1, Δn = 2 − 3 = −1, and T = 25 + 273 = 298 K. So Kc = Kp ÷ (0.082 × 298)⁻¹ = 4.0 × 10²⁴ × 0.082 × 298 = 9.77 × 10²⁵.",
+      "wrong": {
+        "A": "1.64 × 10²³ uses Δn = +1 instead of −1, dividing Kp by (0.082 × 298) instead of multiplying.",
+        "B": "1.95 × 10²⁴ makes two errors: it uses Δn = +1 instead of −1, and uses T = 25 °C instead of 298 K.",
+        "C": "8.20 × 10²⁴ uses Δn = −1 correctly, but substitutes T = 25 °C instead of converting to 298 K."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Standard enthalpy of atomisation forms 1 mole of gaseous atoms from the element in its standard state.",
+      "right": "Iodine is a solid (I₂(s)) under standard conditions. Forming 1 mole of gaseous iodine atoms gives ½I₂(s) → I(g).",
+      "wrong": {
+        "B": "This starts with gaseous I₂(g), whereas iodine's standard state at 298 K is solid I₂(s).",
+        "C": "This forms 2 moles of gaseous iodine atoms instead of 1 mole.",
+        "D": "This starts from gaseous I₂(g) instead of solid I₂(s) and forms 2 moles of I(g) instead of 1 mole."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "The second electron affinity adds 1 mole of electrons to 1 mole of gaseous 1− ions to form 2− ions.",
+      "right": "Adding a second electron to an already negative O⁻(g) ion gives O⁻(g) + e⁻ → O²⁻(g).",
+      "wrong": {
+        "B": "O(g) + 2e⁻ → O²⁻(g) combines both the first and second electron affinities into one equation.",
+        "C": "O⁺(g) → O²⁺(g) + e⁻ removes an electron, which is the second ionisation energy of oxygen.",
+        "D": "O(g) → O²⁺(g) + 2e⁻ removes two electrons, which is the sum of the first and second ionisation energies."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "D",
+      "idea": "Covalent character is greatest when a small, strongly polarising cation distorts a large, easily polarisable anion.",
+      "right": "Both Mg²⁺ and Ca²⁺ have a 2+ charge, but Mg²⁺ is smaller and more polarising. I⁻ is larger than Br⁻, so its electron cloud distorts more easily. Together, MgI₂ has the greatest covalent character.",
+      "wrong": {
+        "A": "Ca²⁺ is larger and less polarising than Mg²⁺, and Br⁻ is smaller and less polarisable than I⁻.",
+        "B": "I⁻ is strongly polarisable, but Ca²⁺ is larger than Mg²⁺, so it polarises the anion less strongly.",
+        "C": "Mg²⁺ is strongly polarising, but Br⁻ is smaller than I⁻ and holds its outer electrons more tightly."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "A reaction is thermodynamically feasible at all temperatures when ΔSsystem is positive and ΔH is negative, making ΔG = ΔH − TΔSsystem always negative.",
+      "right": "With positive ΔSsystem and negative ΔH, both ΔH and −TΔSsystem are negative at every temperature, so ΔG is always negative and ΔStotal is always positive.",
+      "wrong": {
+        "A": "With negative ΔSsystem and positive ΔH, ΔG is positive at every temperature, so the reaction is never feasible.",
+        "B": "With negative ΔSsystem and negative ΔH, the reaction is feasible only at low temperatures where ΔH outweighs TΔSsystem.",
+        "D": "With positive ΔSsystem and positive ΔH, the reaction is feasible only at high temperatures where TΔSsystem outweighs ΔH."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "Equal gas moles on both sides means pressure does not shift equilibrium, but compressing the gas increases the concentration of purple I₂(g).",
+      "right": "Both sides have 2 moles of gas, so the equilibrium position stays unchanged. However, higher pressure packs the purple I₂(g) molecules closer together, making the mixture a deeper purple.",
+      "wrong": {
+        "A": "Although the equilibrium position does not shift, higher pressure increases the concentration of I₂(g) per unit volume, deepening the purple colour.",
+        "C": "Iodine vapour is purple, not brown.",
+        "D": "Iodine vapour is purple, not brown, and compressing it makes its colour deeper rather than lighter."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "B",
+      "idea": "Only temperature changes Kp. For an exothermic forward reaction, lowering temperature increases Kp.",
+      "right": "The forward reaction is exothermic (ΔH = −92.2 kJ mol⁻¹). Decreasing the temperature shifts the equilibrium to the right, increasing Kp.",
+      "wrong": {
+        "A": "Changing pressure shifts the equilibrium position, but it has no effect on the value of Kp.",
+        "C": "Pressure does not affect Kp, and increasing temperature shifts an exothermic equilibrium left, which decreases Kp.",
+        "D": "Temperature does change Kp because ΔH is non-zero."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "A",
+      "idea": "Kp puts products over reactants, so an increase in Kp means the equilibrium shifted toward products.",
+      "right": "Since Kp = (pNO₂)² ÷ pN₂O₄, a rise from 0.115 to 3.89 means a higher ratio of NO₂ to N₂O₄ at equilibrium, so the position shifted towards the products.",
+      "wrong": {
+        "B": "A larger Kp means a greater proportion of products, not a shift towards the reactants.",
+        "C": "A change in Kp means the equilibrium ratio of products to reactants has changed, not stayed the same.",
+        "D": "Kp = 3.89 is still moderate, so plenty of reactant remains rather than almost complete conversion."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Use pH = pKw − pOH with the pKw given at 283 K, not 14.00.",
+      "right": "Since [OH⁻] = 0.100 mol dm⁻³, pOH = −log₁₀(0.100) = 1.00. At 283 K, pKw = 14.53, so pH = 14.53 − 1.00 = 13.53.",
+      "wrong": {
+        "A": "13.00 uses pKw = 14.00 (the value at 298 K) instead of the given 14.53 at 283 K.",
+        "C": "14.43 subtracts the concentration (0.100) directly from pKw (14.53) instead of subtracting pOH (1.00).",
+        "D": "14.53 is the value of pKw itself without subtracting pOH."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "D",
+      "idea": "Weak-acid Ka calculations assume very little acid dissociates, so [HA]eq ≈ [HA]initial, [H⁺] ≈ [A⁻], and water ionisation is tiny.",
+      "right": "A weak carboxylic acid dissociates only slightly in water, not almost completely. Assuming almost complete dissociation applies to a strong acid, not a weak one.",
+      "wrong": {
+        "A": "Ignoring H⁺ from water is a standard valid assumption unless the acid is extremely dilute.",
+        "B": "Assuming [HA] hardly drops at equilibrium is valid because dissociation of a weak acid is very small.",
+        "C": "Assuming [H⁺] = [RCOO⁻] is valid because nearly all H⁺ comes from the acid rather than water."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "C",
+      "idea": "Substitute pKa = −log₁₀(Ka) and [salt] ÷ [acid] into pH = pKa + log₁₀([salt] ÷ [acid]).",
+      "right": "Here pKa = −log₁₀(1.7 × 10⁻⁵) = 4.77. Then pH = 4.77 + log₁₀(0.200 ÷ 0.100) = 4.77 + 0.30 = 5.07.",
+      "wrong": {
+        "A": "4.47 swaps the ratio to [acid] ÷ [salt] (0.100 ÷ 0.200), subtracting 0.30 instead of adding it.",
+        "B": "4.77 is just pKa, ignoring that [salt] is twice [acid].",
+        "D": "5.46 uses the natural log ln(2) = 0.69 instead of base-10 log₁₀(2) = 0.30."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "C",
+      "idea": "Buffers keep food pH in a range that slows down spoilage by fungi and bacteria.",
+      "right": "Controlling pH with a buffer stops fungi and microorganisms from growing easily, preventing food deterioration.",
+      "wrong": {
+        "A": "Buffers preserve existing taste by stopping spoilage, rather than improving taste.",
+        "B": "Food buffers are used to preserve food, not to aid digestion.",
+        "D": "Buffers help keep colour from spoiling over time, rather than enhancing appearance."
+      },
+      "checked": "machine"
+    },
+    "13(c)": {
+      "key": "C",
+      "idea": "Increased exercise makes more CO₂, pushing the buffer equilibria to the right and raising [H⁺].",
+      "right": "Extra CO₂ from respiration shifts both equilibria to the right, forming more H⁺(aq) ions and lowering the blood pH slightly.",
+      "wrong": {
+        "A": "Exercise releases extra CO₂ into the blood, which directly disturbs the equilibria.",
+        "B": "Adding CO₂ on the left pushes the equilibria to the right, not the left.",
+        "D": "A buffer resists large pH swings, so blood pH still drops slightly rather than staying completely fixed."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "Gases have much greater molar entropy than liquids, and more complex gas molecules have higher entropy than simpler ones.",
+      "right": "NO(g) and NO₂(g) are gases, so they have far more disorder than liquid Hg(l) or H₂O(l). Because NO₂ has more atoms per molecule than NO, it has more ways to store energy and the greatest molar entropy.",
+      "wrong": {
+        "A": "Hg(l) is a liquid metal with much less freedom of movement and lower entropy than gases.",
+        "B": "H₂O(l) is a hydrogen-bonded liquid, giving it much more order and lower entropy than gases.",
+        "C": "NO(g) is a gas, but as a simpler two-atom molecule it has lower molar entropy than three-atom NO₂(g)."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Half-life is the time taken for the concentration of Q to fall to half its starting value.",
+      "right": "At t = 0, [Q] = 9.0 × 10⁻³ mol dm⁻³, so half is 4.5 × 10⁻³ mol dm⁻³. Each small square on the time axis is 6 minutes, and the curve hits 4.5 at 2 squares past 120, giving 132 minutes.",
+      "wrong": {
+        "A": "93 minutes is when [Q] reaches 5.5 × 10⁻³ mol dm⁻³, halfway between 9.0 and the final plotted point 2.0 rather than half of 9.0.",
+        "C": "146 minutes simply halves the end time of the graph (291 ÷ 2) instead of reading when concentration halves.",
+        "D": "291 minutes is the end time of the plotted data, not the half-life."
+      },
+      "checked": "machine"
+    }
+  }
+}

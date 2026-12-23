@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2026_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "C",
+      "idea": "A conjugate base forms when an acid donates one proton ($\\text{H}^+$), lowering its charge by 1.",
+      "right": "When $\\text{HPO}_4^{2-}$ acts as an acid and loses one $\\text{H}^+$ ion, one hydrogen is removed and the charge drops from $2-$ to $3-$, giving $\\text{PO}_4^{3-}$.",
+      "wrong": {
+        "A": "$\\text{H}_3\\text{PO}_4$ has gained two $\\text{H}^+$ ions from $\\text{HPO}_4^{2-}$. It is the conjugate acid of $\\text{H}_2\\text{PO}_4^-$, not the conjugate base of $\\text{HPO}_4^{2-}$.",
+        "B": "$\\text{H}_2\\text{PO}_4^-$ forms when $\\text{HPO}_4^{2-}$ gains a proton, making it the conjugate acid of $\\text{HPO}_4^{2-}$ rather than its conjugate base.",
+        "D": "$\\text{PO}_3^-$ has lost an oxygen atom as well as a proton. Losing $\\text{H}^+$ leaves all four oxygens unchanged to give $\\text{PO}_4^{3-}$."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "C",
+      "idea": "For a strong monoprotic acid, $[\\text{H}^+]$ equals the acid concentration and $\\text{pH} = -\\log[\\text{H}^+]$. Mixing equal concentrations keeps $[\\text{H}^+]$ unchanged.",
+      "right": "Both HCl and $\\text{HNO}_3$ are strong acids at $0.010\\text{ mol dm}^{-3}$. Mixing $50\\text{ cm}^3$ of each gives $0.0010\\text{ mol}$ of $\\text{H}^+$ in $100\\text{ cm}^3$, so $[\\text{H}^+] = 0.010\\text{ mol dm}^{-3}$ and $\\text{pH} = -\\log(0.010) = 2.0$.",
+      "wrong": {
+        "A": "1.0 is $-\\log(0.10)$. That uses $[\\text{H}^+] = 0.10\\text{ mol dm}^{-3}$ instead of $0.010\\text{ mol dm}^{-3}$.",
+        "B": "1.7 is $-\\log(0.020)$, which adds the two $0.010\\text{ mol dm}^{-3}$ concentrations without dividing by the doubled total volume of $100\\text{ cm}^3$.",
+        "D": "2.3 is $-\\log(0.0050)$, which halves the concentration as if you diluted one acid with water rather than another $0.010\\text{ mol dm}^{-3}$ acid."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "B",
+      "idea": "For a weak acid, $K_a = [\\text{H}^+]^2 \\div [\\text{HA}]$ (assuming minimal dissociation), so $[\\text{H}^+] = \\sqrt{K_a \\times [\\text{HA}]}$.",
+      "right": "Using $[\\text{H}^+] = \\sqrt{K_a \\times [\\text{CH}_3\\text{COOH}]}$ gives $\\sqrt{1.8 \\times 10^{-5} \\times 0.15} = \\sqrt{2.7 \\times 10^{-6}} \\approx 1.6 \\times 10^{-3}\\text{ mol dm}^{-3}$.",
+      "wrong": {
+        "A": "$2.7 \\times 10^{-6}$ is $K_a \\times [\\text{CH}_3\\text{COOH}]$, which equals $[\\text{H}^+]^2$. You forgot to take the square root.",
+        "C": "$0.15\\text{ mol dm}^{-3}$ assumes ethanoic acid dissociates completely like a strong acid. It is a weak acid, so only a tiny fraction ionises.",
+        "D": "2.8 is the pH ($-\\log(1.6 \\times 10^{-3})$), not the hydrogen ion concentration $[\\text{H}^+]$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "D",
+      "idea": "Each $\\text{Ba(OH)}_2$ gives two $\\text{OH}^-$ ions. Use $[\\text{H}^+] = K_w \\div [\\text{OH}^-]$ (with $K_w = 1.0 \\times 10^{-14}$) and $\\text{pH} = -\\log[\\text{H}^+]$.",
+      "right": "Because $\\text{Ba(OH)}_2$ releases $2\\text{ OH}^-$ per unit, $[\\text{OH}^-] = 2 \\times 0.075 = 0.15\\text{ mol dm}^{-3}$. Then $[\\text{H}^+] = (1.0 \\times 10^{-14}) \\div 0.15 = 6.67 \\times 10^{-14}\\text{ mol dm}^{-3}$, so $\\text{pH} = 13.18$.",
+      "wrong": {
+        "A": "0.82 is $\\text{pOH} = -\\log(0.15)$. Subtract it from 14 to get the pH ($14 - 0.82 = 13.18$).",
+        "B": "1.12 has two errors: it omits multiplying by 2 for $\\text{Ba(OH)}_2$ ($-\\log(0.075) = 1.12$) and leaves the answer as $\\text{pOH}$ instead of pH.",
+        "C": "12.88 treats $\\text{Ba(OH)}_2$ as giving only one $\\text{OH}^-$ ion ($14 + \\log(0.075) = 12.88$). You must double $0.075$ to get $[\\text{OH}^-]$."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "A neutral solution has $[\\text{H}^+] = [\\text{OH}^-]$, regardless of whether its pH is 7.0 or another value.",
+      "right": "Pure water only ever splits into equal numbers of $\\text{H}^+$ and $\\text{OH}^-$ ions, so $[\\text{H}^+] = [\\text{OH}^-]$ at 50 °C. It is still neutral even though its pH is 6.6, so saying it is acidic is false.",
+      "wrong": {
+        "B": "In pure water, every $\\text{H}_2\\text{O}$ molecule that dissociates makes one $\\text{H}^+$ and one $\\text{OH}^-$, so $[\\text{H}^+] = [\\text{OH}^-]$ is always true.",
+        "C": "Since $\\text{pH} = -\\log[\\text{H}^+]$, a lower pH of 6.6 at 50 °C means $[\\text{H}^+]$ is higher ($10^{-6.6}$) than at 25 °C ($10^{-7.0}$), so this is true.",
+        "D": "Because $[\\text{H}^+]$ and $[\\text{OH}^-]$ are both higher at 50 °C, $K_w = [\\text{H}^+][\\text{OH}^-]$ is larger at 50 °C than at 25 °C, so this is true."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "An acidic buffer needs significant amounts of both a weak acid ($\\text{CH}_3\\text{COOH}$) and its conjugate base ($\\text{CH}_3\\text{COO}^-$) left in solution.",
+      "right": "One mole of $\\text{Mg(OH)}_2$ supplies two moles of $\\text{OH}^-$. So $0.1\\text{ mol}$ of $\\text{Mg(OH)}_2$ gives $0.2\\text{ mol}$ of $\\text{OH}^-$, which neutralises all $0.2\\text{ mol}$ of $\\text{CH}_3\\text{COOH}$, leaving no weak acid for a buffer.",
+      "wrong": {
+        "A": "Mixing $0.1\\text{ mol}$ of weak acid $\\text{CH}_3\\text{COOH}$ with $0.1\\text{ mol}$ of its salt $\\text{CH}_3\\text{COOK}$ directly provides both buffer components.",
+        "B": "Each mole of $(\\text{CH}_3\\text{COO})_2\\text{Mg}$ gives $2\\text{ mol}$ of $\\text{CH}_3\\text{COO}^-$ ($0.1\\text{ mol}$ total), which mixes with $0.1\\text{ mol}$ of $\\text{CH}_3\\text{COOH}$ to form a buffer.",
+        "C": "$0.1\\text{ mol}$ of $\\text{NaOH}$ neutralises half of the $0.2\\text{ mol}$ of $\\text{CH}_3\\text{COOH}$, leaving $0.1\\text{ mol}$ of $\\text{CH}_3\\text{COOH}$ and $0.1\\text{ mol}$ of $\\text{CH}_3\\text{COO}^-$ as a buffer."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "For a weak acid buffer, $\\text{pH} = \\text{p}K_a + \\log([\\text{A}^-] \\div [\\text{HA}])$. When $\\text{pH} < \\text{p}K_a$, the acid concentration exceeds the conjugate base.",
+      "right": "Here $\\text{pH} = 4.40$ is lower than $\\text{p}K_a = 4.88$, so the buffer is more acidic than the half-neutralisation point. That means there is more weak acid than conjugate base: $[\\text{CH}_3\\text{CH}_2\\text{COOH}] > [\\text{CH}_3\\text{CH}_2\\text{COO}^-]$.",
+      "wrong": {
+        "A": "$[\\text{H}^+] = K_a$ only when $\\text{pH} = \\text{p}K_a$, whereas here $4.40 \\neq 4.88$.",
+        "B": "Equal concentrations of acid and conjugate base would make $\\text{pH} = \\text{p}K_a = 4.88$, not 4.40.",
+        "C": "Because $\\text{pH} = 4.40 < \\text{p}K_a = 4.88$, taking $10^{-\\text{pH}}$ gives $[\\text{H}^+] > K_a$, not $[\\text{H}^+] < K_a$."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "D",
+      "idea": "An indicator works when its pH colour-change range falls inside the steep vertical section of the titration curve.",
+      "right": "The vertical equivalence section on the graph runs from about pH 5.5 to 11. Phenol red is the only option whose colour-change range sits inside that vertical section.",
+      "wrong": {
+        "A": "Bromophenol blue changes colour in the acidic region, which lies in the flat buffer part of the curve outside the vertical section.",
+        "B": "Bromocresol green changes colour in the acidic region, below the vertical equivalence section of this curve.",
+        "C": "Methyl orange changes colour in the acidic region, which falls in the buffer region before the vertical equivalence rise."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "A",
+      "idea": "At the equivalence point of a 1:1 reaction, $c_{\\text{acid}} \\times V_{\\text{acid}} = c_{\\text{base}} \\times V_{\\text{base}}$.",
+      "right": "The steep equivalence rise is at $30.0\\text{ cm}^3$ of $0.040\\text{ mol dm}^{-3}$ KOH. Moles of KOH = $0.040 \\times 30.0 \\div 1000 = 1.2 \\times 10^{-3}\\text{ mol}$, so moles of HCOOH = $1.2 \\times 10^{-3}\\text{ mol}$. Volume = $(1.2 \\times 10^{-3} \\div 0.100) \\times 1000 = 12.0\\text{ cm}^3$.",
+      "wrong": {
+        "B": "15.0 cm³ uses the half-equivalence volume ($15\\text{ cm}^3$) or assumes HCOOH is twice as concentrated as KOH instead of 2.5 times.",
+        "C": "30.0 cm³ is the volume of KOH added at equivalence. Since HCOOH is 2.5 times more concentrated ($0.100$ vs $0.040$), a smaller volume of acid is needed.",
+        "D": "75.0 cm³ flips the concentration ratio: $30.0 \\times (0.100 \\div 0.040) = 75.0\\text{ cm}^3$. The more concentrated acid needs a smaller volume, not a larger one."
+      },
+      "checked": "machine"
+    },
+    "8(c)": {
+      "key": "B",
+      "idea": "At the half-equivalence point of a weak acid titration, $[\\text{HA}] = [\\text{A}^-]$, so $\\text{pH} = \\text{p}K_a$.",
+      "right": "Equivalence is at $30\\text{ cm}^3$ of KOH, so half-equivalence is at $15\\text{ cm}^3$, which is Key point 2. Here half the methanoic acid has become methanoate ions, so $[\\text{HCOOH}] = [\\text{HCOO}^-]$ and $\\text{pH} = \\text{p}K_a$.",
+      "wrong": {
+        "A": "Key point 1 is at $0\\text{ cm}^3$ of KOH added, showing the starting pH of the pure methanoic acid solution.",
+        "C": "Key point 3 is at $30\\text{ cm}^3$ of KOH added, which is the equivalence point where all the acid has been neutralised.",
+        "D": "Key point 4 is at $50\\text{ cm}^3$ of KOH added, where excess strong base dominates the pH."
+      },
+      "checked": "machine"
+    },
+    "8(d)": {
+      "key": "C",
+      "idea": "Adding strong base to an acidic solution dilutes the excess $\\text{OH}^-$ into a larger total volume, so $[\\text{OH}^-]$ is lower than the stock KOH concentration.",
+      "right": "The stock KOH solution is $0.040\\text{ mol dm}^{-3}$. At Key point 4 ($50\\text{ cm}^3$ added), $30\\text{ cm}^3$ of KOH has been neutralised and the remaining $20\\text{ cm}^3$ is diluted into $62\\text{ cm}^3$ total volume, so $[\\text{OH}^-] < 0.040\\text{ mol dm}^{-3}$.",
+      "wrong": {
+        "A": "The KOH is mixed with the $12.0\\text{ cm}^3$ acid solution and some $\\text{OH}^-$ is neutralised, so $[\\text{OH}^-]$ cannot stay at $0.040\\text{ mol dm}^{-3}$.",
+        "B": "Mixing and neutralising the KOH can only lower its concentration, never raise $[\\text{OH}^-]$ above the $0.040\\text{ mol dm}^{-3}$ stock concentration.",
+        "D": "At Key point 4 the pH is 12.4, so $10^{-12.4}\\text{ mol dm}^{-3}$ is $[\\text{H}^+]$, not $[\\text{OH}^-]$."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "B",
+      "idea": "When one reactant is in huge excess, its concentration stays almost constant and gets absorbed into the rate constant $k'$.",
+      "right": "Because $[\\text{I}^-] \\gg [\\text{Fe}^{3+}]$, $[\\text{I}^-]$ barely changes as the reaction proceeds. So $k[\\text{I}^-]^2$ acts like a constant $k'$, simplifying $\\text{rate} = k[\\text{Fe}^{3+}][\\text{I}^-]^2$ to $\\text{rate} = k'[\\text{Fe}^{3+}]$. The observed overall order is first.",
+      "wrong": {
+        "A": "Zero order would mean $[\\text{Fe}^{3+}]$ also does not affect the rate, which is false because $\\text{Fe}^{3+}$ is the limiting reactant and appears to power 1.",
+        "C": "Second order ignores that $\\text{I}^-$ is in huge excess; its second-order term $[\\text{I}^-]^2$ stays nearly constant and drops out of the observed order.",
+        "D": "Third order is the true overall order ($1 + 2 = 3$) when neither reactant is in huge excess, not the observed order when $[\\text{I}^-] \\gg [\\text{Fe}^{3+}]$."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "B",
+      "idea": "The step with the highest activation energy is the slowest (rate-determining) step. Species up to and including that step determine the rate equation.",
+      "right": "The rate equation is $\\text{rate} = k[\\text{Fe}^{3+}][\\text{I}^-]^2$, so the rate-determining step involves one $\\text{Fe}^{3+}$ and two $\\text{I}^-$ ions overall. Step 1 uses one $\\text{Fe}^{3+}$ and one $\\text{I}^-$ to make $\\text{FeI}^{2+}$, and Step 2 adds the second $\\text{I}^-$. So Step 2 is slowest and has the highest activation energy.",
+      "wrong": {
+        "A": "If Step 1 were the slowest step, the rate equation would only involve one $\\text{Fe}^{3+}$ and one $\\text{I}^-$ ($\\text{rate} = k[\\text{Fe}^{3+}][\\text{I}^-]$), which is second order overall.",
+        "C": "If Step 3 were the slowest step, all species from Steps 1, 2 and 3 would count, giving two $\\text{Fe}^{3+}$ and two $\\text{I}^-$ ions (fourth order overall).",
+        "D": "Steps in a multi-step mechanism do not have to share the same activation energy, and if Step 3 were equally rate-limiting the rate equation would be fourth order."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Aldehydes give a silver mirror with Tollens' reagent, a brick-red precipitate with Fehling's solution, and an orange precipitate with 2,4-DNP.",
+      "right": "Propanal ($\\text{CH}_3\\text{CH}_2\\text{CHO}$) is an aldehyde, so it reduces Tollens' reagent to form a silver mirror (statement 2 is true). Fehling's gives a brick-red precipitate (not blue) and 2,4-DNP gives an orange precipitate (not a green solution), so only 2 is correct.",
+      "wrong": {
+        "A": "Statement 1 is wrong because Fehling's solution forms a brick-red precipitate, and 3 is wrong because 2,4-DNP forms an orange precipitate.",
+        "B": "Statement 1 is wrong: Fehling's solution is a blue solution that forms a brick-red $\\text{Cu}_2\\text{O}$ precipitate when warmed with propanal, not a blue precipitate.",
+        "C": "Both 1 and 3 are wrong: Fehling's gives a brick-red precipitate and 2,4-DNP gives an orange precipitate, whereas 2 is true."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Refluxing with excess $\\text{NaOH(aq)}$ hydrolyses a nitrile ($-\\text{CN}$) to a sodium carboxylate ($-\\text{COONa}$) and substitutes a haloalkane ($-\\text{Cl}$) with $-\\text{OH}$.",
+      "right": "Excess hot $\\text{NaOH(aq)}$ hydrolyses the $-\\text{CN}$ group to the carboxylate salt $-\\text{COONa}$ (since the solution is alkaline) and also replaces the $-\\text{Cl}$ atom on C2 by nucleophilic substitution with $\\text{OH}^-$, giving $\\text{CH}_3\\text{CHOHCOONa}$.",
+      "wrong": {
+        "B": "This misses both alkaline effects: it leaves $-\\text{Cl}$ un-substituted and shows the free acid $-\\text{COOH}$ instead of the sodium salt $-\\text{COONa}$.",
+        "C": "In excess $\\text{NaOH(aq)}$, any carboxylic acid group is neutralised immediately to the sodium carboxylate salt $-\\text{COONa}$, not $-\\text{COOH}$.",
+        "D": "This hydrolyses $-\\text{CN}$ to $-\\text{COONa}$, but forgets that hot aqueous $\\text{NaOH}$ also substitutes $-\\text{Cl}$ for an $-\\text{OH}$ group."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Acyl chlorides produce $\\text{HCl(g)}$ with water, amines and ammonia. Excess ammonia or amine reacts with that $\\text{HCl(g)}$ to form a solid ionic chloride salt (white smoke).",
+      "right": "With excess $\\text{CH}_3\\text{NH}_2$ (2) or $\\text{NH}_3$ (3), the $\\text{HCl}$ gas formed reacts immediately with the excess base to make solid $\\text{CH}_3\\text{NH}_3^+\\text{Cl}^-$ or $\\text{NH}_4\\text{Cl}$, seen as white smoke. Water (1) gives misty $\\text{HCl}$ fumes, not white smoke.",
+      "wrong": {
+        "A": "Reaction 1 with water gives misty acidic fumes of $\\text{HCl(g)}$ rather than a solid white smoke.",
+        "B": "This includes water (1), which gives misty $\\text{HCl}$ fumes rather than white smoke, and misses excess $\\text{NH}_3$ (3), which forms white $\\text{NH}_4\\text{Cl}$ smoke.",
+        "D": "Excess $\\text{NH}_3$ (3) forms white $\\text{NH}_4\\text{Cl}$ smoke, but excess $\\text{CH}_3\\text{NH}_2$ (2) also reacts with $\\text{HCl}$ to form white $\\text{CH}_3\\text{NH}_3^+\\text{Cl}^-$ smoke."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Acyl chloride + primary amine forms an $N$-substituted amide: the acyl group ($\\text{RCO}-$) bonds to the amine nitrogen ($-\\text{NHR}'$).",
+      "right": "Propanoyl chloride supplies the 3-carbon acyl group $\\text{CH}_3\\text{CH}_2\\text{CO}-$, and ethylamine supplies $-\\text{NHCH}_2\\text{CH}_3$. Joining them gives the amide $\\text{CH}_3\\text{CH}_2\\text{CONHCH}_2\\text{CH}_3$.",
+      "wrong": {
+        "A": "$\\text{CH}_3\\text{CONHCH}_2\\text{CH}_2\\text{CH}_3$ has a 2-carbon acyl group and a 3-carbon chain on nitrogen (from ethanoyl chloride and propylamine).",
+        "B": "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NHCOCH}_3$ is the same amide written backwards, with a 2-carbon acyl group and a 3-carbon amine chain instead of 3 and 2.",
+        "D": "$\\text{CH}_3\\text{NHCOCH}_2\\text{CH}_2\\text{CH}_3$ has a 4-carbon acyl group and a methyl group on nitrogen (from butanoyl chloride and methylamine)."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "Hydrolyse an ester by splitting the $\\text{C}-\\text{O}$ single bond next to $\\text{C=O}$: the alkyl name gives the alcohol, and the '-oate' part gives the acid.",
+      "right": "In ethyl propanoate ($\\text{CH}_3\\text{CH}_2\\text{COOCH}_2\\text{CH}_3$), the 'ethyl' part forms ethanol ($\\text{CH}_3\\text{CH}_2\\text{OH}$) and the 'propanoate' part forms propanoic acid ($\\text{CH}_3\\text{CH}_2\\text{COOH}$).",
+      "wrong": {
+        "B": "$\\text{CH}_3\\text{COOH}$ and $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{OH}$ are ethanoic acid and propan-1-ol, which come from propyl ethanoate rather than ethyl propanoate.",
+        "C": "$\\text{CH}_3\\text{CH}_2\\text{COOH}$ and $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{OH}$ are propanoic acid and propan-1-ol, which come from propyl propanoate.",
+        "D": "$\\text{CH}_3\\text{CH}_2\\text{OH}$ and $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COOH}$ are ethanol and butanoic acid, which come from ethyl butanoate."
+      },
+      "checked": "machine"
+    },
+    "15(a)": {
+      "key": "C",
+      "idea": "$R_f = \\text{distance moved by spot} \\div \\text{distance moved by solvent front}$, measured from the baseline.",
+      "right": "There are 10 grid intervals between the baseline and the solvent front, so each grid line is $0.1$ in $R_f$. Spots E (about $0.15$), G (about $0.21$) and F (about $0.28$) lie between $0.1$ and $0.3$, while K, H, J and I are all above $0.4$. So 3 compounds match.",
+      "wrong": {
+        "A": "E, F and G all sit between the 1st and 3rd grid lines above the baseline, giving $R_f$ values between $0.1$ and $0.3$.",
+        "B": "Three compounds lie in this band: E, F and G all have $R_f$ values between $0.1$ and $0.3$.",
+        "D": "Only E, F and G lie below the 3rd grid line ($R_f = 0.3$). The next lowest spot, K, sits above the 4th grid line ($R_f > 0.4$)."
+      },
+      "checked": "machine"
+    },
+    "15(b)": {
+      "key": "B",
+      "idea": "A mixture separates into spots with the same $R_f$ values (heights) as its individual components on the same plate.",
+      "right": "Mixture L has two spots. The lower spot matches F (just below the 3rd grid line) and the upper spot matches J (between the 5th and 6th grid lines), so L contains F and J.",
+      "wrong": {
+        "A": "The lower spot matches F, but H sits lower (on the 5th grid line) than the upper spot of L.",
+        "C": "Neither spot in L matches G (just above the 2nd grid line) or H (on the 5th grid line).",
+        "D": "The upper spot matches J, but G sits lower (just above the 2nd grid line) than the lower spot of L."
+      },
+      "checked": "machine"
+    }
+  }
+}

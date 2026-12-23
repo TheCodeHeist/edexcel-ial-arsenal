@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2021_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "A",
+      "idea": "In a zero-order reaction, rate is independent of reactant concentration, so the concentration term drops out ($[\\text{NH}_3]^0 = 1$).",
+      "right": "Since the decomposition of ammonia has zero-order kinetics, changing [NH₃] does not change the rate. So the rate equation is simply rate = k.",
+      "wrong": {
+        "B": "rate = k[NH₃] represents a first-order reaction, where rate is directly proportional to [NH₃].",
+        "C": "rate = k[NH₃]² represents a second-order reaction, wrongly taking the balancing number 2 from 2NH₃ as the order.",
+        "D": "rate = k[N₂][H₂]³ uses the products instead of the reactant and gives an overall order of 4 rather than zero."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "C",
+      "idea": "For a zero-order reaction, rate = k, so k has the same units as rate ($\\text{mol dm}^{-3}\\text{ s}^{-1}$).",
+      "right": "Because rate = k for a zero-order reaction, the units of k match the units of rate directly: $\\text{mol dm}^{-3}\\text{ s}^{-1}$.",
+      "wrong": {
+        "A": "Rate constants only lack units if concentration and rate units cancel, which never happens here because rate always includes $\\text{s}^{-1}$.",
+        "B": "$\\text{s}^{-1}$ gives the units of a first-order rate constant, found by dividing rate ($\\text{mol dm}^{-3}\\text{ s}^{-1}$) by one concentration term.",
+        "D": "$\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$ gives the units of a second-order rate constant, dividing rate by concentration squared."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "A",
+      "idea": "For a zero-order reaction, rate stays constant as concentration changes, giving a horizontal line on a rate–concentration graph.",
+      "right": "Graph A plots rate against [NH₃] as a horizontal straight line, showing that rate stays constant regardless of ammonia concentration.",
+      "wrong": {
+        "B": "Graph B shows rate increasing linearly with [NH₃], which represents a first-order reaction.",
+        "C": "Graph C plots [NH₃] against time as a curve with a constant half-life, which represents a first-order reaction (zero-order is a straight downward line).",
+        "D": "Graph D shows [NH₃] staying constant over time, which means no reaction is taking place."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Higher temperature raises particles' average kinetic energy, while activation energy depends only on the reaction pathway.",
+      "right": "Heating gives particles more kinetic energy, so their average energy increases. Activation energy is the minimum energy barrier for the reaction pathway, so temperature leaves it unchanged.",
+      "wrong": {
+        "A": "Average particle energy rises when heated (not unchanged), and activation energy is unaffected by temperature (not decreased).",
+        "B": "Increasing temperature increases the average kinetic energy of particles, so average energy cannot stay unchanged.",
+        "C": "Higher temperature gives more particles energy above the activation energy, without lowering the activation energy barrier itself."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "An endothermic dissolution happens spontaneously when the system's entropy increase ($\\Delta S_{\\text{system}} > 0$) outweighs the positive $\\Delta H$.",
+      "right": "Dissolving solid NH₄NO₃ breaks up an ordered crystal lattice into freely moving aqueous ions, so $\\Delta S_{\\text{system}}$ is positive. This large entropy gain makes dissolving favourable despite $\\Delta H$ being endothermic.",
+      "wrong": {
+        "A": "Saying all ammonium salts are soluble is just a factual rule, not a chemical explanation of why an endothermic dissolving process occurs.",
+        "B": "Activation energy controls how fast dissolving happens, not whether the final dissolved state is thermodynamically favoured.",
+        "C": "If hydration enthalpies were exothermic enough to outweigh the lattice energy, the overall enthalpy change would be exothermic, not $+25.8\\text{ kJ mol}^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Forming gas from a solid increases disorder ($\\Delta S_{\\text{system}} > 0$), while an endothermic change cools the surroundings ($\\Delta S_{\\text{surroundings}} = -\\Delta H/T < 0$).",
+      "right": "1 mole of solid makes 1 mole of solid plus 1 mole of gas, so disorder rises and $\\Delta S_{\\text{system}}$ is positive. Since $\\Delta H = +178\\text{ kJ mol}^{-1}$ (endothermic), heat leaves the surroundings and $\\Delta S_{\\text{surroundings}} = -\\Delta H/T$ is negative.",
+      "wrong": {
+        "A": "Endothermic reactions absorb heat from the surroundings, which decreases their entropy, so $\\Delta S_{\\text{surroundings}}$ is negative, not positive.",
+        "C": "Both signs are reversed: forming CO₂(g) from solid CaCO₃ makes $\\Delta S_{\\text{system}}$ positive, and taking in heat makes $\\Delta S_{\\text{surroundings}}$ negative.",
+        "D": "Producing a gas (CO₂) from a solid reactant increases disorder, so $\\Delta S_{\\text{system}}$ is positive, not negative."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "Standard molar entropy $S^\\ominus$ increases whenever particle motion or disorder grows, both with rising temperature and across state changes.",
+      "right": "Raising temperature increases particle kinetic energy and energy dispersal, and melting or boiling greatly increases positional disorder. So $S^\\ominus$ changes with both temperature and state.",
+      "wrong": {
+        "A": "Entropy rises with temperature and jumps sharply on melting or boiling, so it changes in both cases.",
+        "B": "This misses changes of state: gases have much higher entropy than liquids, which have higher entropy than solids.",
+        "C": "This misses temperature changes: even without changing state, heating a substance increases particle motion and raises $S^\\ominus$."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "C",
+      "idea": "In a heterogeneous equilibrium, include gases and aqueous species in $K_c$, and omit pure solids.",
+      "right": "Carbon is a solid, C(s), so it is left out of $K_c$. Putting the gaseous products over the gaseous reactant gives $K_c = [\\text{CO}][\\text{H}_2] / [\\text{H}_2\\text{O}]$.",
+      "wrong": {
+        "A": "This omits $[\\text{H}_2\\text{O}]$ from the denominator, even though $\\text{H}_2\\text{O}(g)$ is a gas and must stay in $K_c$.",
+        "B": "This leaves out gaseous $[\\text{H}_2\\text{O}]$ and wrongly puts solid carbon, $[\\text{C}]$, into the denominator.",
+        "D": "This includes $[\\text{C}]$ in the denominator. Pure solids have constant concentration and are omitted from $K_c$."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "B",
+      "idea": "Raising temperature increases $K_c$ for an endothermic direction and decreases $K_c$ for an exothermic direction.",
+      "right": "The forward reaction is endothermic ($\\Delta H^\\ominus = +131.2\\text{ kJ mol}^{-1}$), so heating shifts equilibrium right and increases forward $K_c$. Because $K_c(\\text{reverse}) = 1 / K_c(\\text{forward})$, reverse $K_c$ decreases.",
+      "wrong": {
+        "A": "The reverse reaction is exothermic, so raising temperature lowers $K_c$ for the reverse reaction; both cannot increase together.",
+        "C": "Both directions are flipped: heating favours the endothermic forward reaction (increasing forward $K_c$) and disfavours the exothermic reverse reaction.",
+        "D": "Because the forward reaction is endothermic, raising temperature shifts equilibrium right and increases forward $K_c$ rather than decreasing it."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "B",
+      "idea": "First electron affinity is the enthalpy change when 1 mole of gaseous atoms each gain 1 electron to form 1 mole of gaseous $1-$ ions.",
+      "right": "Arrow $y$ turns 2 moles of $\\text{Cl}(g)$ into 2 moles of $\\text{Cl}^-(g)$, so $y$ equals twice the electron affinity of chlorine. Dividing by 2 gives $y/2$ for 1 mole.",
+      "wrong": {
+        "A": "$y$ corresponds to adding electrons to 2 moles of $\\text{Cl}(g)$ atoms, so it is double the electron affinity.",
+        "C": "$(w + y)$ adds the enthalpy of atomisation of 2 moles of chlorine ($w$) onto twice the electron affinity ($y$).",
+        "D": "$(w + y)/2$ includes the enthalpy of atomisation of chlorine ($w/2$) as well as the electron affinity."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "A",
+      "idea": "By Hess's law, follow the cycle from $\\text{Mg}(s) + \\text{Cl}_2(g)$ to $\\text{MgCl}_2(s)$ along both routes and equate them.",
+      "right": "Direct formation is $u$, while the stepwise path to $\\text{MgCl}_2(s)$ is $v + w + x + y + \\text{LE}$. Equating gives $u = v + w + x + y + \\text{LE}$, so $\\text{LE} = u - (v + w + x + y)$.",
+      "wrong": {
+        "B": "$v + w + x + y - u$ has every sign flipped, so it equals $-\\text{LE}$ instead of $\\text{LE}$.",
+        "C": "$y - u - (v + w + x)$ gets the signs of $u$ and $y$ wrong when rearranging the Hess's law equation.",
+        "D": "$v + w + x - y + u$ flips only $y$ instead of subtracting $(v + w + x + y)$ from $u$."
+      },
+      "checked": "machine"
+    },
+    "7(c)": {
+      "key": "C",
+      "idea": "Ionisation energy removes electrons one by one from gaseous atoms; going from $\\text{Mg}(g)$ to $\\text{Mg}^{2+}(g)$ combines the 1st and 2nd ionisation energies.",
+      "right": "Arrow $x$ goes directly from neutral $\\text{Mg}(g)$ to $\\text{Mg}^{2+}(g) + 2e^-$, so it represents the sum of the first and second ionisation energies of magnesium.",
+      "wrong": {
+        "A": "The first ionisation energy only forms $\\text{Mg}^+(g)$, whereas arrow $x$ goes all the way to $\\text{Mg}^{2+}(g)$.",
+        "B": "The second ionisation energy starts from $\\text{Mg}^+(g)$, whereas arrow $x$ starts from $\\text{Mg}(g)$ and includes the first ionisation too.",
+        "D": "The atomisation of magnesium, $\\text{Mg}(s) \\to \\text{Mg}(g)$, is already represented separately by arrow $v$ below $x$."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "A Brønsted-Lowry acid is a proton ($\\text{H}^+$) donor in the forward or reverse reaction.",
+      "right": "In the forward step, $\\text{CH}_2\\text{ClCOOH}$ donates $\\text{H}^+$ to $\\text{CH}_3\\text{COOH}$. In the reverse step, $\\text{CH}_3\\text{COOH}_2^+$ donates $\\text{H}^+$ back to $\\text{CH}_2\\text{ClCOO}^-$. So the two acids are $\\text{CH}_2\\text{ClCOOH}$ and $\\text{CH}_3\\text{COOH}_2^+$.",
+      "wrong": {
+        "A": "$\\text{CH}_3\\text{COOH}$ acts as a base here because it accepts a proton from the stronger chloroethanoic acid to form $\\text{CH}_3\\text{COOH}_2^+$.",
+        "B": "This picks the conjugate pair $\\text{CH}_3\\text{COOH}$ and $\\text{CH}_3\\text{COOH}_2^+$, missing that $\\text{CH}_3\\text{COOH}$ is the proton acceptor (base) here.",
+        "D": "$\\text{CH}_2\\text{ClCOO}^-$ accepts a proton in the reverse reaction, making it a Brønsted-Lowry base, not an acid."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "C",
+      "idea": "Each $\\text{Ca(OH)}_2$ gives two $\\text{OH}^-$ ions, so $[\\text{OH}^-] = 2 \\times c$. Then use $[\\text{H}^+] = K_w / [\\text{OH}^-]$.",
+      "right": "$[\\text{OH}^-] = 2 \\times 0.010 = 0.020\\text{ mol dm}^{-3}$. With $K_w = 10^{-14}$, $[\\text{H}^+] = 10^{-14} \\div 0.020 = 5.0 \\times 10^{-13}\\text{ mol dm}^{-3}$, giving $\\text{pH} = -\\log_{10}(5.0 \\times 10^{-13}) = 12.3$.",
+      "wrong": {
+        "A": "11.7 comes from halving the concentration to $0.0050\\text{ mol dm}^{-3}$ instead of doubling it for the two $\\text{OH}^-$ ions.",
+        "B": "12.0 takes $[\\text{OH}^-] = 0.010\\text{ mol dm}^{-3}$, forgetting that each $\\text{Ca(OH)}_2$ formula unit releases two $\\text{OH}^-$ ions.",
+        "D": "13.3 uses $0.10\\text{ mol dm}^{-3}$ instead of $0.010\\text{ mol dm}^{-3}$ for the calcium hydroxide concentration."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Optical isomerism needs a chiral carbon (4 different groups); geometric isomerism needs a C=C bond where each C has two different groups.",
+      "right": "The branched CH carbon in citronellol bonds to H, CH₃, CH₂CH₂OH and CH₂CH₂CH=C(CH₃)₂, so it is chiral (optical isomerism). The bottom C=C carbon carries two identical CH₃ groups, so there is no geometric isomerism.",
+      "wrong": {
+        "A": "The C=C bond cannot show geometric isomerism because one of its carbons has two identical CH₃ groups attached.",
+        "C": "This misses the chiral carbon at the methyl branch and wrongly assumes the C=C bond can form E/Z isomers despite having two identical CH₃ groups on one end.",
+        "D": "This misses the chiral centre at the methyl-branched carbon, which is bonded to four different groups."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "D",
+      "idea": "Pure ethanal lacks an O—H bond so it cannot hydrogen-bond to itself, but its C=O oxygen can accept hydrogen bonds from water.",
+      "right": "Pure ethanal has permanent dipole–dipole forces between polar C=O groups (raising its boiling point above non-polar propane), but no hydrogen bonds. When mixed with water, ethanal's C=O oxygen forms hydrogen bonds with water's O—H hydrogens.",
+      "wrong": {
+        "A": "Pure ethanal has no H attached to O, N or F, so ethanal molecules cannot form hydrogen bonds with one another.",
+        "B": "While ethanal has permanent dipole forces, its complete miscibility with water is driven mainly by hydrogen bonding to water molecules.",
+        "C": "This swaps the two effects: pure ethanal cannot hydrogen-bond to itself, whereas hydrogen bonding with water explains its high solubility."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "2,4-dinitrophenylhydrazine reacts with aldehydes and ketones to give crystalline precipitates whose melting temperatures identify the exact compound.",
+      "right": "2,4-dinitrophenylhydrazine forms a solid orange-yellow hydrazone precipitate specific to the aldehyde used. Measuring the purified precipitate's melting temperature and comparing it with known data identifies the aldehyde.",
+      "wrong": {
+        "B": "Fehling's solution forms the same brick-red copper(I) oxide precipitate for all aliphatic aldehydes, so it cannot identify which aldehyde is present.",
+        "C": "Acidified potassium dichromate oxidises aldehydes in solution (orange to green) without forming a precipitate.",
+        "D": "Tollens' reagent forms the same silver precipitate for every aldehyde, so a melting point test cannot distinguish between them."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Acid hydrolysis of an ester $\\text{RCOOR}'$ breaks it into carboxylic acid $\\text{RCOOH}$ and alcohol $\\text{R}'\\text{OH}$.",
+      "right": "Ethyl butanoate ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COOCH}_2\\text{CH}_3$) hydrolyses in aqueous acid to give butanoic acid and ethanol.",
+      "wrong": {
+        "A": "Butyl ethanoate has a 2-carbon acyl group and 4-carbon alcohol group, so hydrolysis gives ethanoic acid and butan-1-ol.",
+        "B": "Hydrolysis of 1-chlorobutane replaces Cl with OH to form an alcohol (butan-1-ol), not a carboxylic acid.",
+        "D": "Propanenitrile ($\\text{CH}_3\\text{CH}_2\\text{CN}$) has only 3 carbons, so acid hydrolysis gives propanoic acid; butanenitrile would be needed for butanoic acid."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "A",
+      "idea": "A polyester repeat unit joins the dicarboxylic acid ($-\\text{CO}-$ring$-\\text{CO}-$) to the diol ($-\\text{O}-\\text{CH}_2\\text{CH}_2-\\text{O}-$) by ester links.",
+      "right": "Losing OH from terephthalic acid and H from ethane-1,2-diol forms ester links with O attached to the benzene-1,4-dicarbonyl carbons and one $-\\text{CH}_2\\text{CH}_2-$ chain on the right, matching structure A.",
+      "wrong": {
+        "B": "Structure B shows a $-\\text{C}_2\\text{H}_4-$ group at both ends of the repeat unit instead of once per unit.",
+        "C": "Structure C has $-\\text{C}_2\\text{H}_4-$ groups at both ends and reverses the ester links, attaching the oxygens directly to the benzene ring instead of the C=O carbons.",
+        "D": "Structure D reverses the ester groups, attaching the ester oxygens directly to the benzene ring instead of the carbonyl carbons."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "Esterification is catalysed only by acids, whereas ester hydrolysis is sped up by both acids and bases.",
+      "right": "Acid catalysts protonate the carbonyl oxygen to speed up esterification, while bases would just neutralise the carboxylic acid. For hydrolysis, both acids (catalysts) and bases (which react to form a carboxylate salt) speed up the reaction.",
+      "wrong": {
+        "A": "Hydrolysis is sped up by bases (such as aqueous NaOH) as well as by acids, not acids only.",
+        "C": "Bases cannot catalyse esterification because they react with the carboxylic acid to form an unreactive salt, and acids also speed up hydrolysis.",
+        "D": "Bases do not speed up esterification because they neutralise the carboxylic acid instead of protonating it."
+      },
+      "checked": "machine"
+    }
+  }
+}

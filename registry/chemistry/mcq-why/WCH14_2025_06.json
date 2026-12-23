@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2025_06",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "CN⁻ acts as a nucleophile and adds across the polar C=O double bond of a carbonyl compound.",
+      "right": "In propanone, the carbonyl carbon is δ+ because oxygen is more electronegative. The CN⁻ nucleophile attacks this carbon and adds across the C=O bond with H⁺, so the reaction is nucleophilic addition.",
+      "wrong": {
+        "A": "The attacking species is CN⁻, a nucleophile with a lone pair and negative charge, not an electrophile.",
+        "B": "CN⁻ is a nucleophile, not an electrophile, and atoms add across the C=O bond rather than replacing a group.",
+        "D": "Nothing is replaced on propanone. The C=O π bond opens as CN⁻ and H⁺ add onto the molecule."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "The CN⁻ ion uses the lone pair on its carbon atom to attack the δ+ carbonyl carbon.",
+      "right": "Propanone has a polar Cδ+=Oδ− bond. In the first step, the lone pair on the carbon atom of the CN⁻ nucleophile attacks the carbonyl Cδ+ to form a new C−C bond.",
+      "wrong": {
+        "B": "In CN⁻, the reactive lone pair and negative charge used to form the new C−C bond are on the carbon atom, not the nitrogen atom.",
+        "C": "The carbonyl oxygen is δ− and does not start the reaction by attacking HCN. Nucleophilic attack by CN⁻ on Cδ+ happens first.",
+        "D": "In this KCN-catalysed mechanism, CN⁻ attacks Cδ+ first to form an O⁻ intermediate, which only takes H⁺ from HCN in the second step."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "D",
+      "idea": "Adding HCN to propanone makes a hydroxynitrile. Include the nitrile carbon when counting the longest chain.",
+      "right": "Adding HCN across propanone gives CH₃C(OH)(CN)CH₃. The longest chain containing the −CN carbon has 3 carbons (propanenitrile), with both an −OH and a −CH₃ group on carbon 2: 2-hydroxy-2-methylpropanenitrile.",
+      "wrong": {
+        "A": "The −C≡N group is a nitrile, not an amine (−NH₂), so the suffix is -nitrile rather than -amine.",
+        "B": "The product contains a nitrile (−C≡N) group rather than an amine, and the longest chain is 3 carbons, not 2.",
+        "C": "This forgets to count the carbon of the −CN group in the main chain. Including it gives 3 carbons (propanenitrile), not 2 (ethanenitrile)."
+      },
+      "checked": "machine"
+    },
+    "1(d)": {
+      "key": "A",
+      "idea": "Warming with iodine and sodium hydroxide gives pale yellow crystals only if a compound contains a CH₃CO− group (or CH₃CH(OH)−).",
+      "right": "Butanone (CH₃COCH₂CH₃) has a CH₃CO− group, so it reacts with iodine and sodium hydroxide to form pale yellow triiodomethane crystals.",
+      "wrong": {
+        "B": "Butanal (CH₃CH₂CH₂CHO) has an H atom on the carbonyl carbon instead of a CH₃ group, so it does not give a positive iodoform test.",
+        "C": "Pentan-3-one (CH₃CH₂COCH₂CH₃) has ethyl groups on both sides of C=O, so it has no CH₃CO− group.",
+        "D": "2-Methylpropanal ((CH₃)₂CHCHO) has an H atom next to the C=O, so it lacks the CH₃CO− group needed."
+      },
+      "checked": "machine"
+    },
+    "1(e)": {
+      "key": "B",
+      "idea": "The iodoform test produces pale yellow crystals of triiodomethane, CHI₃.",
+      "right": "Cleaving the CH₃CO− group with iodine in aqueous sodium hydroxide forms triiodomethane, CHI₃, which precipitates as pale yellow crystals.",
+      "wrong": {
+        "A": "CI₄ is tetraiodomethane, not the pale yellow crystals formed in the iodoform test.",
+        "C": "CH₂I₂ is diiodomethane, not the pale yellow triiodomethane crystals formed here.",
+        "D": "CH₃I is iodomethane, not the pale yellow triiodomethane crystals formed in this test."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "Ethanoyl chloride reacts exothermically with ammonia to form ethanamide, misty HCl fumes and white NH₄Cl smoke.",
+      "right": "Ethanoyl chloride reacts with ammonia to make ethanamide (CH₃CONH₂) and HCl, which reacts with excess ammonia to form white NH₄Cl smoke. No alkaline gas is produced that turns damp red litmus blue.",
+      "wrong": {
+        "A": "Ethanamide (an amide) is indeed formed in this reaction, and the question asks for the statement that is not correct.",
+        "B": "Acyl chloride reactions with ammonia are strongly exothermic, so this statement is correct.",
+        "C": "HCl causes misty fumes and reacts with ammonia to make white smoke of NH₄Cl, so this statement is correct."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "D",
+      "idea": "For solids of similar type, standard molar entropy increases as the formula unit becomes more complex with more ions.",
+      "right": "All four compounds are solid iron salts. FeCl₃ has four ions per formula unit (one Fe³⁺ and three Cl⁻), making it more complex with more ways to arrange energy than FeO, FeS or FeCl₂.",
+      "wrong": {
+        "A": "FeO has only two ions per formula unit, making it simpler and lower in entropy than FeCl₃.",
+        "B": "FeS has only two ions per formula unit, making it simpler and lower in entropy than FeCl₃.",
+        "C": "FeCl₂ has three ions per formula unit, fewer than the four ions in FeCl₃, so its entropy is lower."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "B",
+      "idea": "Hydrochloric acid is a strong acid, so [H⁺] equals its concentration and pH = −log₁₀[H⁺].",
+      "right": "HCl dissociates completely, so [H⁺] = 1.25 mol dm⁻³. Taking −log₁₀(1.25) gives pH = −0.097.",
+      "wrong": {
+        "A": "−1.25 simply puts a minus sign in front of the concentration instead of taking −log₁₀(1.25).",
+        "C": "0.097 is +log₁₀(1.25), forgetting the minus sign in pH = −log₁₀[H⁺].",
+        "D": "1.25 is just the acid concentration in mol dm⁻³, not the pH."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Pure water always has [H⁺] = [OH⁻]. Since its dissociation is endothermic, heating shifts equilibrium right and lowers pH.",
+      "right": "A lower pH at 75 °C means [H⁺] is higher than at 25 °C. Because raising the temperature shifts the equilibrium in the endothermic direction, water's dissociation must be endothermic.",
+      "wrong": {
+        "A": "Dissociating H₂O always makes equal numbers of H⁺ and OH⁻ ions, so [H⁺] = [OH⁻] in pure water at every temperature.",
+        "B": "A lower pH (6.4 instead of 7.0) means a higher concentration of H⁺ ions at 75 °C, not a lower one.",
+        "D": "If dissociation were exothermic, heating would shift equilibrium back to H₂O, lowering [H⁺] and raising the pH."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "A",
+      "idea": "Diluting a strong alkali by 100 divides [OH⁻] by 100, which lowers pH by log₁₀(100) = 2 units.",
+      "right": "At pH 12, [H⁺] = 10⁻¹² and [OH⁻] = 10⁻² mol dm⁻³. Diluting by 100 reduces [OH⁻] to 10⁻⁴ mol dm⁻³, so [H⁺] rises to 10⁻¹⁰ mol dm⁻³ and pH drops by 2 to 10.",
+      "wrong": {
+        "B": "11 is the pH after diluting by a factor of 10, not 100.",
+        "C": "13 is the pH after increasing the concentration by a factor of 10 instead of diluting it.",
+        "D": "14 is the pH after increasing the concentration by a factor of 100 instead of diluting it."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "Sum the accurate atomic masses given to four decimal places to match m/z = 60.0210.",
+      "right": "CH₃COOH has formula C₂H₄O₂. Its exact mass is (2 × 12.0000) + (4 × 1.0078) + (2 × 15.9949) = 60.0210, matching the peak.",
+      "wrong": {
+        "A": "CH₃CH₂CH₂OH (C₃H₈O) gives (3 × 12.0000) + (8 × 1.0078) + 15.9949 = 60.0573, which is too high.",
+        "C": "CO(NH₂)₂ (CH₄N₂O) gives 12.0000 + (4 × 1.0078) + (2 × 14.0031) + 15.9949 = 60.0323, which does not match 60.0210.",
+        "D": "(CH₃)₃N (C₃H₉N) gives (3 × 12.0000) + (9 × 1.0078) + 14.0031 = 59.0733, which is near 59, not 60."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "Rf = (distance from starting point to sample) ÷ (distance from starting point to solvent front).",
+      "right": "Measuring from the starting point line, the spot moved about 73% of the way to the solvent front, giving Rf = 0.73.",
+      "wrong": {
+        "A": "0.27 is (1 − 0.73), which divides the remaining distance from the sample to the solvent front by the solvent distance.",
+        "B": "0.69 comes from measuring from the bottom edge of the plate and dividing by the whole plate height instead of using the starting point and solvent front.",
+        "D": "1.37 is 1 ÷ 0.73, the reciprocal of Rf. Since the spot never passes the solvent front, Rf must be less than 1."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Choose a method that tracks a changing property in the reaction. Titrating with an acid cannot measure a reaction that produces H⁺.",
+      "right": "The reaction produces H⁺ ions, so you would titrate samples with an alkali (not an acid) to measure rising acidity, or titrate the leftover bromine. Quenching and titrating with an acid is unsuitable.",
+      "wrong": {
+        "B": "CO₂ gas escapes from the flask, so measuring the decrease in mass over time tracks the reaction rate.",
+        "C": "Brown Br₂(aq) is used up to form colourless products, so colorimetry tracks the fading colour.",
+        "D": "CO₂ gas is produced, so collecting it in a gas syringe tracks the reaction rate."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "For rate = k[NO]²[O₂], multiply the rate by (factor for [NO])² × (factor for [O₂]).",
+      "right": "The reaction is second order in NO and first order in O₂, so rate = k[NO]²[O₂]. Doubling [NO] multiplies the rate by 2² = 4, and tripling [O₂] multiplies it by 3, giving 4 × 3 = 12.",
+      "wrong": {
+        "A": "6 multiplies 2 × 3, treating NO as first order instead of squaring 2 for second order.",
+        "C": "18 calculates 2 × 3², swapping the orders so O₂ is squared instead of NO (or tripling [NO] and doubling [O₂]).",
+        "D": "27 calculates 3² × 3, treating [NO] as tripled instead of doubled."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Rate = k[RCl] shows an SN1 mechanism, which is favoured by tertiary halogenoalkanes because they form stable carbocations.",
+      "right": "Since OH⁻ is not in the rate equation, hydrolysis proceeds via a carbocation intermediate (SN1). Only (CH₃)₃CCl is a tertiary chloroalkane, forming a stable tertiary carbocation.",
+      "wrong": {
+        "A": "CH₃CH₂Cl is a primary chloroalkane, which reacts by SN2 with rate = k[RCl][OH⁻].",
+        "C": "CH₃CHClCH₃ is a secondary chloroalkane, which reacts slowly and usually involves SN2 as well, unlike tertiary (CH₃)₃CCl.",
+        "D": "(CH₃)₃CCH₂Cl has the Cl on a −CH₂− carbon, so it is still a primary chloroalkane and reacts by SN2."
+      },
+      "checked": "machine"
+    },
+    "12(a)": {
+      "key": "C",
+      "idea": "Adding a weak base (NH₃) to a strong acid (HCl) starts at a low pH (~1) and levels off around pH 9–10.",
+      "right": "Hydrochloric acid starts near pH 1 and is neutralised at 25 cm³. Because ammonia is a weak base, the pH rises steeply through an acidic equivalence point and flattens around pH 9–10, which is Curve 3.",
+      "wrong": {
+        "A": "Curve 1 starts near pH 1 and rises past pH 13, which shows a strong base added to a strong acid.",
+        "B": "Curve 2 starts near pH 13 and drops to pH 1, which shows a strong acid added to a strong base.",
+        "D": "Curve 4 starts near pH 13 and finishes around pH 4–5, which shows a weak acid added to a strong base."
+      },
+      "checked": "machine"
+    },
+    "12(b)": {
+      "key": "C",
+      "idea": "A suitable indicator must have its colour-change pH range completely within the vertical section of the titration curve.",
+      "right": "Curve 4 shows a weak acid added to a strong base, with its vertical drop between about pH 7 and pH 10.5. Thymol blue (base) changes colour over pH 8.0–9.6, which sits inside this vertical drop.",
+      "wrong": {
+        "A": "Congo red (pH 3.0–5.0) changes colour well below the vertical section of Curve 4 (pH 7–10.5).",
+        "B": "Bromocresol purple (pH 5.2–6.8) changes colour just below the vertical drop of Curve 4.",
+        "D": "Alizarin yellow R (pH 10.1–13.0) changes colour near the top plateau before the vertical drop."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "C",
+      "idea": "Kp puts product partial pressures over reactant partial pressures, each raised to the power of its balancing number.",
+      "right": "For 2SO₂(g) + O₂(g) ⇌ 2SO₃(g), Kp uses partial pressures (p) rather than concentrations: (pSO₃)² ÷ ((pSO₂)² × pO₂).",
+      "wrong": {
+        "A": "This multiplies partial pressures by 2 instead of squaring them.",
+        "B": "This uses square brackets for concentrations, which is the expression for Kc rather than Kp.",
+        "D": "This inverts the expression, putting the reactants on top and the product on the bottom."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "B",
+      "idea": "Lower pressure favours the side with more gas moles. Neither pressure nor a catalyst changes Kp.",
+      "right": "There are 3 moles of gas on the left and 2 moles on the right. Decreasing the pressure shifts equilibrium to the left (more gas moles), so the yield of SO₃ decreases.",
+      "wrong": {
+        "A": "Equilibrium constants like Kp change only when temperature changes, not when pressure changes.",
+        "C": "A catalyst speeds up the forward and reverse reactions equally, so it does not change the equilibrium yield.",
+        "D": "A catalyst helps equilibrium be reached faster, but it has no effect on Kp."
+      },
+      "checked": "machine"
+    },
+    "13(c)": {
+      "key": "A",
+      "idea": "Total entropy change is linked to the equilibrium constant by ΔStotal = R ln K.",
+      "right": "From thermodynamics, ΔG = −RT ln K and ΔG = −TΔStotal, which combine to give ΔStotal = R ln K.",
+      "wrong": {
+        "B": "This puts the natural logarithm on ΔStotal instead of on the equilibrium constant K.",
+        "C": "This uses base-10 log K instead of the natural logarithm ln K.",
+        "D": "This uses base-10 log instead of ln, and puts it on ΔStotal instead of K."
+      },
+      "checked": "machine"
+    }
+  }
+}

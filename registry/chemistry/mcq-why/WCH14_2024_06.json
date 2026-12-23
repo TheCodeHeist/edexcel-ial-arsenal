@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2024_06",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "A",
+      "idea": "Continuous monitoring measures a property that changes steadily without stopping the reaction. Orange-brown Br₂ forms from colourless reactants.",
+      "right": "As orange-brown Br₂(aq) forms from colourless reactants, a colorimeter continuously measures the increasing absorbance of the mixture without taking samples.",
+      "wrong": {
+        "B": "No gas escapes from the flask, so the total mass of the reaction mixture stays constant.",
+        "C": "Titrating with sodium thiosulfate requires removing and quenching samples at intervals, so it is not continuous monitoring.",
+        "D": "All reactants and products (Br₂ and H₂O) stay in solution or liquid form, so no gas is evolved."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "D",
+      "idea": "Rearrange rate = k[BrO₃⁻][Br⁻][H⁺]² to k = rate ÷ (concentration)⁴ and cancel units.",
+      "right": "The overall order is 1 + 1 + 2 = 4. Dividing rate (mol dm⁻³ s⁻¹) by (mol dm⁻³)⁴ gives k units of dm⁹ mol⁻³ s⁻¹.",
+      "wrong": {
+        "A": "mol dm⁻³ s⁻¹ are the units of reaction rate (or of k for a zero-order reaction), not a fourth-order rate constant.",
+        "B": "dm³ mol⁻¹ s⁻¹ are the units of k for an overall second-order reaction.",
+        "C": "dm⁶ mol⁻² s⁻¹ are the units of k for an overall third-order reaction."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "D",
+      "idea": "When every concentration is halved, multiply the rate by (½) raised to the overall order.",
+      "right": "With rate = k[BrO₃⁻][Br⁻][H⁺]², the overall order is 1 + 1 + 2 = 4. Halving all three concentrations multiplies the rate by (½)¹ × (½)¹ × (½)² = 1/16.",
+      "wrong": {
+        "A": "A factor of 1/2 happens only for an overall first-order reaction.",
+        "B": "A factor of 1/4 happens only for an overall second-order reaction.",
+        "C": "A factor of 1/8 happens only for an overall third-order reaction."
+      },
+      "checked": "machine"
+    },
+    "1(d)": {
+      "key": "C",
+      "idea": "The species in the rate equation (1 BrO₃⁻, 1 Br⁻ and 2 H⁺) must match everything reacting up to and including the rate-determining step.",
+      "right": "Steps 1 and 2 together consume 1 BrO₃⁻ and 2 H⁺ to make BrO₃H₂⁺, and Step 3 brings in 1 Br⁻. Together, Steps 1 to 3 match the rate equation [BrO₃⁻][Br⁻][H⁺]², making Step 3 the rate-determining step.",
+      "wrong": {
+        "A": "Step 1 uses only 1 BrO₃⁻ and 1 H⁺, which would omit the second H⁺ and Br⁻ from the rate equation.",
+        "B": "Steps 1 and 2 together still do not involve Br⁻, so Br⁻ would not appear in the rate equation.",
+        "D": "Step 4 uses a second Br⁻ ion, which would make the reaction second order in Br⁻ rather than first order."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Greater covalent character makes the experimental lattice energy noticeably more exothermic than the purely ionic theoretical value.",
+      "right": "Comparing experimental and theoretical lattice energies gives differences of 18 (NaI), 75 (AgBr), 40 (Rb₂S) and 15 kJ mol⁻¹ (Li₂O). AgBr has the largest gap (75 kJ mol⁻¹), showing the greatest degree of covalency.",
+      "wrong": {
+        "A": "NaI has a difference of only 18 kJ mol⁻¹ between experimental and theoretical values, much smaller than AgBr's 75 kJ mol⁻¹.",
+        "C": "Rb₂S has a difference of 40 kJ mol⁻¹, which is smaller than AgBr's 75 kJ mol⁻¹.",
+        "D": "Li₂O has a difference of only 15 kJ mol⁻¹, the smallest gap in the table."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "C",
+      "idea": "Read the arrows in the cycle carefully: ΔhydH(Pb²⁺) is −1485 kJ mol⁻¹, and ΔhydH for 2 NO₃⁻ is −628 kJ mol⁻¹.",
+      "right": "In the cycle, hydrating 1 mol of Pb²⁺ releases 1485 kJ, whereas hydrating 2 mol of NO₃⁻ releases 628 kJ (−314 kJ mol⁻¹ each). So ΔhydH(Pb²⁺) is much more exothermic than ΔhydH(NO₃⁻).",
+      "wrong": {
+        "A": "−2151 kJ mol⁻¹ goes from gaseous Pb²⁺ and NO₃⁻ ions to solid Pb(NO₃)₂, which is the lattice energy, not the enthalpy of formation.",
+        "B": "The enthalpy of solution arrow points upwards from solid to aqueous (+38 kJ mol⁻¹), so dissolving is endothermic, not exothermic.",
+        "D": "Because ΔsolH is positive (+38 kJ mol⁻¹), heat is absorbed from the surroundings, making ΔSsurroundings negative."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "D",
+      "idea": "Apply Hess's law around the cycle: ΔLEH + ΔsolH = ΔhydH(Pb²⁺) + 2 × ΔhydH(NO₃⁻). Remember to divide by 2 for one nitrate ion.",
+      "right": "From the cycle, −2151 + 38 = −1485 + 2 × ΔhydH(NO₃⁻), so 2 × ΔhydH(NO₃⁻) = −628 kJ mol⁻¹. Dividing by 2 gives ΔhydH(NO₃⁻) = −314 kJ mol⁻¹.",
+      "wrong": {
+        "A": "−3598 subtracts 1485 instead of adding it when rearranging (−2113 − 1485) and forgets to divide by 2 for one nitrate ion.",
+        "B": "−1799 divides by 2 correctly, but subtracts 1485 instead of adding 1485 when rearranging (−2113 − 1485 = −3598).",
+        "C": "−628 is the enthalpy change of hydration for 2 moles of NO₃⁻ ions, forgetting to divide by 2."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "C",
+      "idea": "Use the 1 : 3 : 2 equation ratio to subtract reacted N₂ and H₂ from the starting moles, then sum all gases at equilibrium.",
+      "right": "Making 8.0 mol NH₃ uses 4.0 mol N₂ and 12.0 mol H₂. That leaves 6.0 mol N₂ and 18.0 mol H₂ alongside 8.0 mol NH₃, giving 6.0 + 18.0 + 8.0 = 32 mol of gas.",
+      "wrong": {
+        "A": "8.0 mol counts only the NH₃ formed and ignores the unreacted N₂ and H₂ still in the container.",
+        "B": "20 mol assumes the reaction goes to completion (forming 20 mol NH₃ with no reactants left), rather than stopping at 8.0 mol NH₃.",
+        "D": "48 mol adds 8.0 mol NH₃ onto the initial 40 mol of reactants without subtracting the 4.0 mol N₂ and 12.0 mol H₂ that reacted."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "C",
+      "idea": "Kp puts product partial pressures over reactant partial pressures multiplied together, each raised to its balancing coefficient.",
+      "right": "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), Kp multiplies partial pressures with coefficients as powers: p(NH₃)² ÷ (p(N₂) × p(H₂)³).",
+      "wrong": {
+        "A": "This adds the reactant partial pressures instead of multiplying them, and puts reactants on top of products.",
+        "B": "This adds p(N₂) and p(H₂)³ in the denominator instead of multiplying them.",
+        "D": "This inverts the expression, putting reactants in the numerator and the product in the denominator."
+      },
+      "checked": "machine"
+    },
+    "4(c)": {
+      "key": "A",
+      "idea": "Only temperature changes Kp. Lowering temperature shifts an exothermic forward reaction to the right and raises Kp.",
+      "right": "Since ΔH = −92 kJ mol⁻¹ (exothermic forward), decreasing the temperature shifts the equilibrium towards NH₃, which increases Kp.",
+      "wrong": {
+        "B": "Changing a catalyst or its surface area speeds up reaching equilibrium, but never changes Kp.",
+        "C": "Increasing total pressure increases the equilibrium yield of NH₃, but pressure has no effect on Kp.",
+        "D": "Adding more hydrogen shifts equilibrium right, but changing concentration never changes Kp."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "A",
+      "idea": "From ΔStotal = R ln K, a negative ΔStotal means ln K < 0, which happens when 0 < K < 1.",
+      "right": "Since R is positive, negative ΔStotal makes ln K negative, so K must lie between 0 and 1 (less than 1).",
+      "wrong": {
+        "B": "If K were greater than 1, ln K would be positive and ΔStotal would be positive, not negative.",
+        "C": "Equilibrium constants are ratios of positive pressures or concentrations (and ln K is undefined for negative K), so K is always positive.",
+        "D": "With K < 1, reactants dominate over products, so the equilibrium position lies to the left, not the right."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "Use the Henderson–Hasselbalch equation: pH = pKa + log₁₀([salt] ÷ [acid]).",
+      "right": "Here pKa = −log₁₀(1.7 × 10⁻⁵) = 4.77, and [salt] ÷ [acid] = 4 ÷ 1 = 4. So pH = 4.77 + log₁₀(4) = 4.77 + 0.60 = 5.4.",
+      "wrong": {
+        "A": "2.4 is the pH of a 1 mol dm⁻³ solution of CH₃COOH alone, ignoring the ethanoate salt in the buffer.",
+        "B": "4.2 inverts the ratio to 1 ÷ 4, calculating 4.77 + log₁₀(0.25) = 4.2.",
+        "C": "4.8 is pKa, which is the pH only when the acid and salt are in a 1 : 1 ratio rather than 1 : 4."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "B",
+      "idea": "To buffer a fall in pH (extra H⁺ ions), the conjugate base HCO₃⁻ removes added H⁺ ions.",
+      "right": "In the blood carbonic acid/hydrogencarbonate buffer, excess H⁺ ions react with hydrogencarbonate ions: HCO₃⁻ + H⁺ → H₂CO₃, stopping a sharp drop in pH.",
+      "wrong": {
+        "A": "H₂CO₃ → H⁺ + HCO₃⁻ releases H⁺ ions, which buffers an increase in pH (added OH⁻), not a decrease.",
+        "C": "HCO₃⁻ → H⁺ + CO₃²⁻ produces extra H⁺ ions, which would lower the pH even further.",
+        "D": "CO₃²⁻ is not present at significant concentrations in blood or cells; the buffer pair is H₂CO₃ and HCO₃⁻."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "A chiral centre is a tetrahedral carbon atom bonded to four different groups. Skip every CH₂, CH₃, C=C and C=O carbon.",
+      "right": "Going left to right, five ring-junction carbons are chiral: the top junction between rings 1 and 2, both junctions between rings 2 and 3, and both between rings 3 and 4. Two of those junctions carry methyl groups and three are CH carbons, while the bottom junction between rings 1 and 2 is in C=C and is not chiral. Adding the CH carbon carrying −COCH₃ on the five-membered ring gives 6 chiral centres in total.",
+      "wrong": {
+        "A": "There are 6 chiral centres, not 4: five ring-junction carbons plus the CH carbon attached to −COCH₃.",
+        "B": "There are 6 chiral centres, not 5: five ring-junction carbons plus the CH carbon attached to −COCH₃.",
+        "D": "There are 6 chiral centres, not 7. Every other carbon is a CH₂, CH₃, C=C or C=O carbon."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Rate = k[RX] means the slow step involves only RX, which is an SN1 mechanism via a carbocation intermediate.",
+      "right": "Because OH⁻ does not appear in rate = k[RX], the C−X bond breaks first in the slow step to form a carbocation intermediate (SN1).",
+      "wrong": {
+        "B": "An SN2 mechanism is concerted and depends on both reactants, giving rate = k[RX][OH⁻].",
+        "C": "1-Bromobutane is a primary halogenoalkane, which reacts by SN2 rather than SN1 because primary carbocations are too unstable.",
+        "D": "In aqueous alkali, the much stronger OH⁻ ion is the main nucleophile, not H₂O."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "Propanone is symmetric, so adding HCN across its C=O bond makes a product with two identical CH₃ groups and no chiral centre.",
+      "right": "The product, CH₃C(OH)(CN)CH₃, has two identical methyl groups on carbon 2, so it is not chiral and cannot form a racemic mixture of enantiomers. Statement B is therefore incorrect.",
+      "wrong": {
+        "A": "CN⁻ really does act as the nucleophile attacking the carbonyl carbon, and the question asks for the incorrect statement.",
+        "C": "Because the product has no chiral carbon, it is not optically active, so this statement is true.",
+        "D": "The product really is named 2-hydroxy-2-methylpropanenitrile, so this statement is true."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Acyl chlorides react with ammonia, primary amines and secondary amines (all have an N−H bond) to form amides, but not with tertiary amines.",
+      "right": "Primary amine CH₃NH₂ and secondary amine (CH₃)₂NH each have an N−H hydrogen to lose as HCl, forming the amides in 1 and 2. Tertiary amine (CH₃)₃N has no N−H bond, so 3 cannot form.",
+      "wrong": {
+        "A": "Tertiary amines like (CH₃)₃N have no hydrogen on nitrogen to eliminate HCl, so statement 3 is false.",
+        "C": "Statement 1 (with primary amine CH₃NH₂) is true, while statement 3 (with tertiary amine (CH₃)₃N) is false.",
+        "D": "Statement 2 is also true because secondary amines like (CH₃)₂NH still have one N−H bond and react with acyl chlorides to form amides."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "A",
+      "idea": "Acid hydrolysis of a diester gives a dicarboxylic acid and two alcohol molecules. Match the carbon counts of each fragment.",
+      "right": "Propanedioic acid has 3 carbons (HOOC−CH₂−COOH) and ethanol has 2 carbons (CH₃CH₂OH). Joining two ethyl groups to propanedioate gives structure A (diethyl propanedioate).",
+      "wrong": {
+        "B": "Structure B is propyl ethanoate, which hydrolyses to ethanoic acid and propan-1-ol.",
+        "C": "Structure C is ethyl propanoate, which hydrolyses to propanoic acid and ethanol (no dicarboxylic acid).",
+        "D": "Structure D is a diester of ethane-1,2-diol and propanoic acid, which hydrolyses to propanoic acid and ethane-1,2-diol."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "B",
+      "idea": "Count the number of chemically different carbon environments in each molecule by checking its symmetry.",
+      "right": "Butanone (CH₃COCH₂CH₃) has no plane of symmetry, so all four carbons are in different environments, giving 4 peaks in its ¹³C NMR spectrum.",
+      "wrong": {
+        "A": "Propanone (CH₃COCH₃) is symmetric, with two equivalent CH₃ carbons and one C=O carbon, giving only 2 peaks.",
+        "C": "Pentan-3-one (CH₃CH₂COCH₂CH₃) is symmetric around C=O, giving only 3 peaks.",
+        "D": "Hexane-2,5-dione (CH₃COCH₂CH₂COCH₃) is symmetric across its central C−C bond, giving only 3 peaks."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "D",
+      "idea": "In ¹H NMR of an ester, −O−CH₂− appears near δ 4 ppm, while −C(CH₃)₃ gives a 9H singlet near δ 1.2 ppm.",
+      "right": "The 2H quartet at δ 4.1 ppm and 3H triplet at δ 1.15 ppm come from an −O−CH₂CH₃ group attached to oxygen. The 9H singlet at δ 1.25 ppm comes from a (CH₃)₃C− group attached to C=O, matching ester D.",
+      "wrong": {
+        "A": "Ethyl ethanoate has a CH₃−C=O group, which would give a 3H singlet around δ 2.1 ppm instead of a 9H singlet.",
+        "B": "Methyl propanoate would show a 3H singlet near δ 3.7 ppm for −O−CH₃ and a 2H quartet near δ 2.3 ppm for −CH₂−C=O.",
+        "C": "tert-Butyl propanoate has −CH₂− bonded to C=O rather than oxygen, so its 2H quartet would appear near δ 2.3 ppm instead of 4.1 ppm."
+      },
+      "checked": "machine"
+    }
+  }
+}

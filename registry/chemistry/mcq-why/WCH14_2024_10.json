@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2024_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "Split an ester at the C(=O)−O bond: the C=O half comes from the acid or acyl chloride, and the −O− half comes from the alcohol.",
+      "right": "Counting carbons in the skeletal structure gives a 4-carbon acyl chain (CH₃CH₂CH₂C=O) and a straight 3-carbon alkoxy chain (−OCH₂CH₂CH₃). That is propyl butanoate, which forms from butanoyl chloride and propan-1-ol.",
+      "wrong": {
+        "A": "Propan-2-ol is branched and would give 1-methylethyl butanoate, whereas the ester shown has an unbranched propyl chain.",
+        "C": "Propanoic acid and butan-1-ol swap the two chain lengths, forming butyl propanoate (3-carbon acyl, 4-carbon alkoxy).",
+        "D": "Propanoyl chloride and butan-2-ol swap the chain lengths and branch the alcohol side, forming 1-methylpropyl propanoate."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "D",
+      "idea": "With similar numbers of electrons, a molecule that forms hydrogen bonds has a much higher boiling temperature than ones with only dipole or London forces.",
+      "right": "All four molecules have similar numbers of electrons, so their London forces are comparable. Only propanoic acid (CH₃CH₂COOH) has an −OH group to form strong intermolecular hydrogen bonds, giving it the highest boiling temperature.",
+      "wrong": {
+        "A": "Pentane (CH₃CH₂CH₂CH₂CH₃) is non-polar and has only weak London forces, with no hydrogen bonding.",
+        "B": "Butanal (CH₃CH₂CH₂CHO) has permanent dipole–dipole and London forces, but no O−H bond so it cannot form hydrogen bonds between its molecules.",
+        "C": "Butanone (CH₃COCH₂CH₃) has permanent dipole–dipole and London forces, but no O−H bond for hydrogen bonding."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "A",
+      "idea": "A chiral centre is a tetrahedral carbon atom bonded to four different groups. Skip every CH₂ carbon and every C=C or C=O carbon.",
+      "right": "Going left to right, five ring-junction carbons are chiral: the top carbon between rings 1 and 2, both between rings 2 and 3, and both between rings 3 and 4. The bottom carbon between rings 1 and 2 is in C=C, so skip it. Adding the CH−OH carbon on the five-membered ring gives six.",
+      "wrong": {
+        "B": "There are only six chiral centres, not seven. Every other carbon is a CH₂ group, part of the C=C double bond, or the C=O carbon.",
+        "C": "There are only six chiral centres, not eight. All CH₂, C=C and C=O carbons have fewer than four different groups.",
+        "D": "There are only six chiral centres, not nine. Only five ring-junction carbons and the CH−OH carbon have four different groups."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "B",
+      "idea": "Converting C=O to CH−OH adds hydrogen (reduction). Converting C=C to C−C adds atoms across the double bond (addition).",
+      "right": "At position 1, the ketone C=O is reduced to a secondary alcohol (−OH) by gaining hydrogen. At position 2, the alkene C=C double bond becomes a single bond by addition.",
+      "wrong": {
+        "A": "Turning C=C into C−C adds atoms across the double bond without replacing any group, so position 2 is addition, not substitution.",
+        "C": "Turning C=O into C−OH gains hydrogen (reduction, not oxidation), and turning C=C into C−C is addition, not substitution.",
+        "D": "Turning C=O into C−OH is a reduction (addition of hydrogen), not an oxidation."
+      },
+      "checked": "machine"
+    },
+    "3(c)": {
+      "key": "D",
+      "idea": "At the same gas chromatography conditions, the same compound keeps the same retention time, while doubling its concentration doubles the peak area.",
+      "right": "Because the second sample is still nandrolone under the same conditions, its retention time stays at about 2.2 min. Doubling the concentration from 2 to 4 × 10⁻⁹ g cm⁻³ doubles the peak size, matching D.",
+      "wrong": {
+        "A": "This doubles the retention time to ~4.8 min and leaves the peak height unchanged, both of which are wrong for a doubled concentration of the same compound.",
+        "B": "This correctly doubles the peak height, but wrongly doubles the retention time to ~4.8 min.",
+        "C": "This keeps the retention time at ~2.2 min, but leaves the peak size unchanged instead of doubling it."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "C",
+      "idea": "Each vertical rise on a titration curve shows an equivalence point. Count the rises to find how many acidic H⁺ ions the acid can donate.",
+      "right": "The titration curve shows two steep vertical rises, meaning two equivalence points as protons are removed one by one. So the acid is diprotic with formula H₂X.",
+      "wrong": {
+        "A": "A monoprotic acid HX would give only one vertical rise (one equivalence point), not two.",
+        "B": "Hydrogen can only form one covalent bond per atom, so HX₂ is not a diprotic acid formula.",
+        "D": "A triprotic acid H₃X would have three vertical equivalence rises, not two (the three flatter regions are not equivalence points)."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "The stronger acid (larger Ka) donates H⁺ to become its conjugate base.",
+      "right": "Ethanoic acid (Ka = 1.7 × 10⁻⁵) is a stronger acid than HSO₃⁻ (Ka = 6.2 × 10⁻⁸), so CH₃COOH donates H⁺ to HSO₃⁻. Thus CH₃COOH (acid) and CH₃CO₂⁻ (conjugate base) form a correct pair.",
+      "wrong": {
+        "A": "Because ethanoic acid has the larger Ka, HSO₃⁻ acts as a base accepting H⁺ in this reaction, so SO₃²⁻ is not formed.",
+        "B": "H₂SO₃ is formed when HSO₃⁻ accepts a proton, making H₂SO₃ the conjugate acid of HSO₃⁻, not its conjugate base.",
+        "D": "CH₃COOH acts as an acid and loses H⁺ to form CH₃CO₂⁻; it does not accept H⁺ to form CH₃COOH₂⁺."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "D",
+      "idea": "A strong acid (HCl) titrated with a weak base (NH₃) has its vertical pH drop in the acidic region, so pick an indicator that changes below pH 7.",
+      "right": "The equivalence point of HCl with NH₃ lies below pH 7 in the acidic vertical drop (roughly pH 3–7). Methyl orange changes colour in pH 3.1–4.4, inside this sharp drop.",
+      "wrong": {
+        "A": "Universal indicator changes colour gradually across many pH values instead of giving a sharp end-point.",
+        "B": "Phenolphthalein changes around pH 8.3–10.0, which is above the acidic vertical section for HCl and NH₃.",
+        "C": "Phenol red changes around pH 6.8–8.4, mostly outside the acidic vertical drop of this titration."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "D",
+      "idea": "An indicator that is a weak acid (HIn) donates H⁺ ions as pH rises, forming its differently coloured conjugate-base anion (In⁻).",
+      "right": "In acidic solution, phenolphthalein stays in its colourless acid form. At the alkaline end-point, it donates H⁺ ions and turns into its pink anion.",
+      "wrong": {
+        "A": "As a weak acid, phenolphthalein donates H⁺ ions rather than accepting OH⁻ ions, and losing H⁺ forms an anion, not a cation.",
+        "B": "Phenolphthalein is a Brønsted–Lowry acid, so it reacts by donating H⁺ ions rather than accepting OH⁻ ions.",
+        "C": "When a neutral weak acid donates H⁺ ions, it loses positive charge and becomes a negative anion, not a cation."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "C",
+      "idea": "In pure water, [H⁺] = [OH⁻], so [H⁺] = √Kw and pH = −log₁₀(√Kw).",
+      "right": "At 313 K, [H⁺]² = Kw = 2.92 × 10⁻¹⁴, so [H⁺] = √(2.92 × 10⁻¹⁴) = 1.71 × 10⁻⁷ mol dm⁻³. Taking −log₁₀ gives pH = 6.8.",
+      "wrong": {
+        "A": "7.8 is above 7. Heating shifts the endothermic dissociation to the right, increasing [H⁺] and lowering the pH below 7.0.",
+        "B": "7.0 is the pH of pure water at 298 K (Kw = 1.0 × 10⁻¹⁴), not at 313 K.",
+        "D": "5.8 would require [H⁺] ≈ 1.6 × 10⁻⁶ mol dm⁻³, meaning Kw would have to be around 2.5 × 10⁻¹² rather than 2.92 × 10⁻¹⁴."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "Include only gases in Kp, raising each partial pressure to its stoichiometric coefficient. Omit all solids.",
+      "right": "Mg(NO₃)₂(s) and MgO(s) are solids, so they are omitted from Kp. Only the gaseous products NO₂(g) and O₂(g) remain, giving Kp = p(NO₂)² p(O₂)½.",
+      "wrong": {
+        "B": "This doubles the powers from 2 and ½ to 4 and 1, as if the balanced equation had been multiplied by 2.",
+        "C": "This wrongly includes the solid species MgO(s) and Mg(NO₃)₂(s) in the Kp expression.",
+        "D": "This makes two errors: it includes the solid species and doubles all the powers in the equation."
+      },
+      "checked": "machine"
+    },
+    "10(a)": {
+      "key": "B",
+      "idea": "Carboxylic acids react with sodium carbonate to release CO₂ bubbles; alcohols do not.",
+      "right": "The first structure is butan-1-ol (alcohol) and the second is butanoic acid (carboxylic acid). Adding sodium carbonate solution produces fizzing (CO₂) only with butanoic acid.",
+      "wrong": {
+        "A": "Neither an alcohol nor a carboxylic acid reduces Tollens' reagent, so both show no reaction.",
+        "C": "Neither compound contains a CH₃CO− or CH₃CH(OH)− group, so neither reacts in the iodoform test.",
+        "D": "Both alcohols and carboxylic acids contain −OH groups that react with PCl₅ to give misty fumes of HCl."
+      },
+      "checked": "machine"
+    },
+    "10(b)": {
+      "key": "C",
+      "idea": "The iodoform test (iodine with alkali) gives pale yellow crystals with alcohols containing a CH₃CH(OH)− group.",
+      "right": "The first structure is butan-1-ol and the second is butan-2-ol. Only butan-2-ol has a CH₃CH(OH)− group, so warming with iodine under alkaline conditions gives pale yellow CHI₃ crystals only with butan-2-ol.",
+      "wrong": {
+        "A": "Neither butan-1-ol nor butan-2-ol reacts with Tollens' reagent.",
+        "B": "Alcohols are not acidic enough to react with sodium carbonate solution.",
+        "D": "Both alcohols contain an −OH group, so both react with phosphorus(V) chloride to give misty fumes."
+      },
+      "checked": "machine"
+    },
+    "10(c)": {
+      "key": "A",
+      "idea": "Tollens' reagent oxidises aldehydes to give a silver mirror, while ketones do not react.",
+      "right": "The first structure is pentan-3-one (a ketone) and the second is butanal (an aldehyde). Warming with Tollens' reagent gives a silver mirror with butanal and no reaction with pentan-3-one.",
+      "wrong": {
+        "B": "Neither a ketone nor an aldehyde reacts with sodium carbonate solution.",
+        "C": "Neither pentan-3-one nor butanal has a CH₃CO− group, so neither gives pale yellow crystals with iodine and alkali.",
+        "D": "Neither a ketone nor an aldehyde has an −OH group, so neither reacts with PCl₅."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "A reaction is feasible when ΔG = ΔH − TΔSsystem < 0 (or ΔStotal > 0).",
+      "right": "For W, ΔH is negative and larger in magnitude than negative TΔSsystem, so ΔH − TΔSsystem is negative (feasible). For X, negative ΔH minus positive TΔSsystem is always negative (feasible). Y and Z both give ΔG > 0.",
+      "wrong": {
+        "A": "X is feasible, but W is also feasible because its negative ΔH outweighs its negative TΔSsystem term.",
+        "C": "In Y, positive ΔH is larger than positive TΔSsystem, so ΔH − TΔSsystem is positive and Y is not feasible.",
+        "D": "W is feasible, but in Z positive ΔH minus negative TΔSsystem is always positive, so Z is not feasible."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "C",
+      "idea": "Count the number of chemically different carbon environments by checking symmetry in each C₆H₁₄ isomer.",
+      "right": "2-Methylpentane (C) has five distinct carbon environments: the two equivalent methyl carbons on C2, plus C2, C3, C4 and C5 along the chain, giving 5 peaks.",
+      "wrong": {
+        "A": "2,3-Dimethylbutane is symmetric, with four equivalent CH₃ carbons and two equivalent CH carbons, giving only 2 peaks.",
+        "B": "2,2-Dimethylbutane has three equivalent CH₃ carbons on C2, plus three distinct carbons (C2, C3, C4), giving 4 peaks.",
+        "D": "Hexane is symmetric across its middle bond (C1=C6, C2=C5, C3=C4), giving only 3 peaks."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "A",
+      "idea": "Curly arrows always start at a lone pair or bond pair of electrons and point to where the electrons move.",
+      "right": "In diagram A, the lone pair on O⁻ moves to reform C=O, and the C−Cl bond pair moves onto Cl to kick out Cl⁻. At the same time, an N−H bond pair moves onto N⁺ to restore its lone pair.",
+      "wrong": {
+        "B": "The arrow on C−Cl starts at Cl and points towards C, moving electrons away from electronegative chlorine instead of onto Cl.",
+        "C": "The bottom arrow starts on the positively charged N⁺ and points towards the N−H bond, even though N⁺ has no lone pair to push.",
+        "D": "The top arrow goes from the C−O bond onto the O⁻ lone pair instead of from the O⁻ lone pair to form the C=O double bond."
+      },
+      "checked": "machine"
+    },
+    "14(a)": {
+      "key": "B",
+      "idea": "LiAlH₄ reacts violently with water or alcohols and reduces esters, so it must be used in dry ether.",
+      "right": "Ether (ethoxyethane) is aprotic and unreactive towards LiAlH₄, making it the standard solvent for LiAlH₄ reductions.",
+      "wrong": {
+        "A": "LiAlH₄ reacts rapidly with the −OH group of ethanol, accepting a proton to release hydrogen gas.",
+        "C": "Ethyl ethanoate is an ester, and LiAlH₄ would reduce the solvent instead of the carboxylic acid.",
+        "D": "LiAlH₄ reacts violently with water, accepting protons to produce hydrogen gas."
+      },
+      "checked": "machine"
+    },
+    "14(b)": {
+      "key": "D",
+      "idea": "LiAlH₄ reduces carboxylic acids (−COOH) all the way to primary alcohols (−CH₂OH), but does not reduce C=C double bonds.",
+      "right": "Excess LiAlH₄ converts the −COOH group of pent-4-enoic acid into a −CH₂OH primary alcohol group while leaving the non-polar C=C double bond untouched, giving pent-4-en-1-ol (D).",
+      "wrong": {
+        "A": "Excess LiAlH₄ does not stop at the aldehyde; it reduces the carboxylic acid all the way to a primary alcohol.",
+        "B": "LiAlH₄ does not reduce non-polar C=C double bonds, so the alkene group remains intact.",
+        "C": "This gets both groups wrong: it leaves the acid partially reduced as an aldehyde while wrongly reducing the C=C bond."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "B",
+      "idea": "A single monomer can self-condense only if it has two different functional groups that react together while eliminating a small molecule.",
+      "right": "HO(CH₂)₄COCl has both an alcohol (−OH) and an acyl chloride (−COCl) group. The −OH on one molecule reacts with the −COCl on the next, eliminating HCl to build a polyester.",
+      "wrong": {
+        "A": "HO(CH₂)₄OH has identical −OH groups at both ends, which cannot condense with each other without a diacid or diacyl chloride.",
+        "C": "HO(CH₂)₄CH=CH₂ polymerises through its C=C bond to form an addition polymer, not a condensation polymer.",
+        "D": "HO(CH₂)₄CH₂Cl has an alcohol and a chloroalkane group, which do not react together to form a condensation polymer."
+      },
+      "checked": "machine"
+    }
+  }
+}

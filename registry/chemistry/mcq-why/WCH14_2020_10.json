@@ -1,0 +1,226 @@
+{
+ "paper": "WCH14_2020_10",
+ "status": "checked",
+ "parts": {
+  "1": {
+   "key": "C",
+   "idea": "To follow a reaction rate, measure a property that changes clearly as reactants are used up or products form.",
+   "right": "The reaction makes $\\ce{H+}$ ions, so the mixture becomes more acidic over time. You could quench and titrate with alkali to measure acid formed, whereas titrating with acid adds more $\\ce{H+}$ and cannot track the reaction.",
+   "wrong": {
+    "A": "Red-brown bromine is used up to form colourless products. Absorbance decreases steadily, so colorimetry is suitable.",
+    "B": "Neutral reactants form $\\ce{H+}$ and $\\ce{Br-}$ ions. Total ion concentration rises during the reaction, so electrical conductivity increases and can be measured.",
+    "D": "Carbon dioxide gas is produced. Collecting it in a gas syringe lets you track gas volume over time."
+   },
+   "checked": "machine"
+  },
+  "2": {
+   "key": "B",
+   "idea": "Compare two experiments where only one reactant concentration changes to find its order: rate $\\propto [\\text{reactant}]^n$.",
+   "right": "From experiments 2 to 3, [Z] stays at $0.48\\text{ mol dm}^{-3}$ while [Y] halves, and the rate stays $3.20 \\times 10^{-2}$. So the order with respect to Y is 0. From experiments 1 to 2, [Y] stays at 0.64 while [Z] doubles and the rate quadruples ($4 = 2^2$), so the order with respect to Z is 2.",
+   "wrong": {
+    "A": "Order 0 for Y is right. From experiment 1 to 2, doubling [Z] raises the rate from $8.00 \\times 10^{-3}$ to $3.20 \\times 10^{-2}$, which is 4 times, not 2 times, so Z is order 2.",
+    "C": "Halving [Y] from experiment 2 to 3 does not change the rate, so Y is order 0, not 1. Doubling [Z] from experiment 1 to 2 quadruples the rate, so Z is order 2, not 1.",
+    "D": "Order 2 for Z is right. From experiment 2 to 3, halving [Y] from 0.64 to 0.32 leaves the rate unchanged at $3.20 \\times 10^{-2}$, so Y is order 0, not 1."
+   },
+   "checked": "machine"
+  },
+  "3": {
+   "key": "B",
+   "idea": "Half-life is the time taken for the reactant concentration to fall to half its starting value.",
+   "right": "At $t = 0$ the concentration is $20 \\times 10^{-3}\\text{ mol dm}^{-3}$, so half of it is $10 \\times 10^{-3}\\text{ mol dm}^{-3}$. Read across from 10 to the curve and down to the time axis: the curve crosses 10 at about $460\\text{ min}$.",
+   "wrong": {
+    "A": "At $430\\text{ min}$ the curve is still above $10 \\times 10^{-3}\\text{ mol dm}^{-3}$, so less than half of the cis-platin has been used up. Read the crossing point carefully from the grid.",
+    "C": "At $590\\text{ min}$ the concentration has fallen to about $8.3 \\times 10^{-3}\\text{ mol dm}^{-3}$, which comes from halving the drop $(20 - 3.5) \\div 2 = 8.25$ instead of halving the starting concentration of $20$ to get $10$.",
+    "D": "600 min is half of the $1200\\text{ min}$ time axis, not the half-life. At $600\\text{ min}$ the concentration is about $8.2 \\times 10^{-3}\\text{ mol dm}^{-3}$, well below $10$."
+   },
+   "checked": "machine"
+  },
+  "4(a)": {
+   "key": "A",
+   "idea": "Overall order is the sum of the powers in the rate equation. Rearrange $\\text{rate} = k[\\text{A}][\\text{B}]$ to find the units of $k$.",
+   "right": "The rate equation is order 1 in propanone and order 1 in $\\ce{H+}$, so the overall order is 2. Rearranging gives $k = \\text{rate} \\div ([\\ce{CH3COCH3}][\\ce{H+}])$, with units $(\\text{mol dm}^{-3}\\text{ s}^{-1}) \\div (\\text{mol}^2\\text{ dm}^{-6}) = \\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$.",
+   "wrong": {
+    "B": "Adding the powers gives $1 + 1 = 2$, so the reaction is second order overall, not first order.",
+    "C": "Rate always has units of concentration per second, $\\text{mol dm}^{-3}\\text{ s}^{-1}$. $\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$ are the units of the rate constant $k$, not the rate.",
+    "D": "Iodine is not in the rate equation, so it is zero order. Doubling both propanone and iodine only doubles the rate, rather than quadrupling it."
+   },
+   "checked": "machine"
+  },
+  "4(b)": {
+   "key": "D",
+   "idea": "Raising temperature increases $k$ and rate. Any species in the rate equation changes the rate when its concentration changes.",
+   "right": "Hydrogen ions are first order in $\\text{rate} = k[\\ce{CH3COCH3}][\\ce{H+}]$. Doubling $[\\ce{H+}]$ doubles the rate, so saying the rate is unchanged is false.",
+   "wrong": {
+    "A": "Higher temperature gives more particles energy equal to or above the activation energy, so the reaction rate increases. That statement is true.",
+    "B": "By the Arrhenius equation, the rate constant $k$ increases when temperature increases. That statement is true.",
+    "C": "Adding sodium hydroxide neutralises some $\\ce{H+}$ catalyst and lowers $[\\ce{H+}]$. Since $\\ce{H+}$ is in the rate equation, the rate decreases. That statement is true."
+   },
+   "checked": "machine"
+  },
+  "5": {
+   "key": "D",
+   "idea": "A rate equation with only $[\\text{RBr}]$ shows a first-order $\\mathrm{S_N1}$ mechanism, favoured by tertiary bromoalkanes that form stable carbocations.",
+   "right": "2-bromo-2-methylpropane is a tertiary bromoalkane. It forms a stable tertiary carbocation in the slow first step, so only $[\\text{RBr}]$ appears in the rate equation ($\\mathrm{S_N1}$).",
+   "wrong": {
+    "A": "Bromomethane is a primary bromoalkane (methyl). It reacts via $\\mathrm{S_N2}$, so $[\\ce{OH-}]$ would also appear in the rate equation.",
+    "B": "2-bromopropane is a secondary bromoalkane. Tertiary bromoalkanes form much more stable carbocations and are far more likely to follow a pure $\\mathrm{S_N1}$ rate equation.",
+    "C": "1-bromo-2-methylpropane has the bromine on a primary carbon ($\\ce{-CH2Br}$). As a primary bromoalkane, it reacts via $\\mathrm{S_N2}$, not $\\mathrm{S_N1}$."
+   },
+   "checked": "machine"
+  },
+  "6": {
+   "key": "B",
+   "idea": "For an exothermic reaction, $\\Delta H < 0$ and $\\Delta S_{\\text{surroundings}} = -\\Delta H / T > 0$. Producing gas increases $\\Delta S_{\\text{system}}$.",
+   "right": "The reaction is exothermic, so $\\Delta H$ is negative and heat transfers to the surroundings. From $\\Delta S_{\\text{surroundings}} = -\\Delta H / T$, a negative $\\Delta H$ makes $\\Delta S_{\\text{surroundings}}$ positive.",
+   "wrong": {
+    "A": "An exothermic reaction releases heat to the surroundings, so $\\Delta H$ is negative, not positive.",
+    "C": "A solid and aqueous acid react to produce $\\ce{H2}$ gas. Gas particles are much more disordered, so $\\Delta S_{\\text{system}}$ is positive, not negative.",
+    "D": "Both $\\Delta S_{\\text{system}}$ and $\\Delta S_{\\text{surroundings}}$ are positive, so $\\Delta S_{\\text{total}} = \\Delta S_{\\text{system}} + \\Delta S_{\\text{surroundings}}$ must be positive, not negative."
+   },
+   "checked": "machine"
+  },
+  "7": {
+   "key": "A",
+   "idea": "When a chemical equation is multiplied by a factor $n$, its equilibrium constant is raised to the power $n$.",
+   "right": "$K_c = \\frac{[\\ce{H2}][\\ce{I2}]}{[\\ce{HI}]^2}$ and $K_c' = \\frac{[\\ce{H2}]^{1/2}[\\ce{I2}]^{1/2}}{[\\ce{HI}]}$. Squaring $K_c'$ gives $\\frac{[\\ce{H2}][\\ce{I2}]}{[\\ce{HI}]^2}$, which equals $K_c$. So $K_c = (K_c')^2$.",
+   "wrong": {
+    "B": "Stoichiometric coefficients become powers in the $K_c$ expression, so halving the equation changes the powers and changes the value of $K_c$.",
+    "C": "Doubling an equation squares its equilibrium constant rather than multiplying it by 2, because coefficients act as exponents, not multipliers.",
+    "D": "This is backwards: $K_c' = \\sqrt{K_c}$ because the second equation has half the coefficients of the first. Solving for $K_c$ gives $(K_c')^2$."
+   },
+   "checked": "machine"
+  },
+  "8": {
+   "key": "B",
+   "idea": "For an acidic buffer, $K_a = \\frac{[\\ce{H+}][\\ce{A-}]}{[\\ce{HA}]}$, so $[\\ce{H+}] = K_a \\times \\frac{[\\ce{HA}]}{[\\ce{A-}]}$ and $\\text{pH} = -\\log_{10}[\\ce{H+}]$.",
+   "right": "$[\\ce{H+}] = 1.7 \\times 10^{-5} \\times (0.10 \\div 0.050) = 3.4 \\times 10^{-5}\\text{ mol dm}^{-3}$. Taking $-\\log_{10}(3.4 \\times 10^{-5})$ gives $\\text{pH} = 4.47$.",
+   "wrong": {
+    "A": "2.88 comes from $[\\ce{H+}] = \\sqrt{K_a[\\ce{HA}]}$, which is for ethanoic acid alone. A buffer contains added ethanoate ions, so $[\\ce{H+}] \\neq [\\ce{CH3COO-}]$.",
+    "C": "4.77 is just $\\text{p}K_a = -\\log_{10}(1.7 \\times 10^{-5})$. That only applies when $[\\text{acid}] = [\\text{salt}]$; here there is twice as much acid as salt.",
+    "D": "5.07 flips the concentration ratio upside down, multiplying $K_a$ by $0.050 \\div 0.10$ instead of $0.10 \\div 0.050$. With more acid than salt, pH must be below $\\text{p}K_a$ (4.77)."
+   },
+   "checked": "machine"
+  },
+  "9(a)": {
+   "key": "D",
+   "idea": "A $0.1\\text{ mol dm}^{-3}$ weak acid like ethanoic acid has a pH around 3, whereas a $0.1\\text{ mol dm}^{-3}$ strong acid has a pH of 1.",
+   "right": "Ethanoic acid is a weak acid, so a $0.1\\text{ mol dm}^{-3}$ solution has pH around 3, not 1. Graph 4 starts at pH 13 (strong base) and finishes near pH 3 after excess acid is added, with an alkaline equivalence point.",
+   "wrong": {
+    "A": "Graph 1 starts at pH 1 and finishes near pH 13, showing a strong acid titrated with a strong base.",
+    "B": "Graph 2 starts at pH 13 and finishes at pH 1, showing a strong base titrated with excess strong acid.",
+    "C": "Graph 3 starts at pH 1, so the acid is a strong acid. It finishes around pH 9.5, showing a weak base like ammonia was added instead."
+   },
+   "checked": "machine"
+  },
+  "9(b)": {
+   "key": "C",
+   "idea": "The pH at the end-point (equivalence point) is the midpoint of the steep vertical section on the titration curve.",
+   "right": "In Graph 3, the vertical section runs from about pH 3 to pH 7.5, so its midpoint (equivalence point) is around pH 5, which is acidic. This occurs when a weak base is added to a strong acid.",
+   "wrong": {
+    "A": "In Graph 1, the vertical section runs symmetrically from pH 3 to 11, so the equivalence point is neutral at pH 7.",
+    "B": "In Graph 2, the vertical section drops symmetrically from pH 11 to 3, so the equivalence point is neutral at pH 7.",
+    "D": "In Graph 4, the vertical drop lies between about pH 11 and 6.5, giving an alkaline equivalence point above pH 7 (around pH 8.5)."
+   },
+   "checked": "machine"
+  },
+  "9(c)": {
+   "key": "A",
+   "idea": "An indicator is suitable when its entire pH colour-change range lies inside the steep vertical section of the titration curve.",
+   "right": "Graph 3 has its steep vertical rise from about pH 3 to pH 7.5. From the Data Booklet, bromocresol green changes colour over pH 3.8–5.4, which fits cleanly inside that vertical section.",
+   "wrong": {
+    "B": "Bromothymol blue changes colour over pH 6.0–7.6, which extends above the top of Graph 3's vertical section (around pH 7.5) into the flatter buffer region.",
+    "C": "Phenol red changes colour over pH 6.8–8.4, mostly above Graph 3's vertical section, so it would change colour too late.",
+    "D": "Thymol blue (acid) changes colour over pH 1.2–2.8, which is below Graph 3's vertical section, so it would change colour before the end-point."
+   },
+   "checked": "machine"
+  },
+  "10": {
+   "key": "A",
+   "idea": "Curly arrows show electron-pair movement: from the nucleophile's lone pair to the $\\delta+$ carbon, and from the C=O bond onto the $\\delta-$ oxygen.",
+   "right": "In C=O, carbon is $\\delta+$ and oxygen is $\\delta-$. One arrow goes from the lone pair on $\\text{:CN}^-$ to the $\\delta+$ carbon, and the second goes from the C=O bond onto the $\\delta-$ oxygen.",
+   "wrong": {
+    "B": "The second arrow goes from the C=O bond onto the carbon atom instead of onto the more electronegative oxygen atom.",
+    "C": "The dipole on the C=O bond is reversed. Oxygen is more electronegative than carbon, so oxygen must be $\\delta-$ and carbon $\\delta+$.",
+    "D": "The first arrow is backwards: it points from the carbon atom to $\\text{:CN}^-$. Arrows must start at the electron-pair source ($\\text{:CN}^-$) and point to the electrophilic carbon."
+   },
+   "checked": "machine"
+  },
+  "11": {
+   "key": "B",
+   "idea": "Compounds with a $\\ce{CH3CO-}$ group give a pale yellow precipitate of triiodomethane ($\\ce{CHI3}$) when warmed with iodine and aqueous sodium hydroxide.",
+   "right": "Propanone has a $\\ce{CH3CO-}$ group, so the iodoform reaction cleaves the C—C bond to form ethanoate ions and the pale yellow precipitate triiodomethane, $\\ce{CHI3}$.",
+   "wrong": {
+    "A": "$\\ce{CH3I}$ (iodomethane) has only one iodine atom. All three hydrogens on the methyl group are replaced by iodine before C—C cleavage, forming $\\ce{CHI3}$.",
+    "C": "$\\ce{CH3COCH2I}$ forms when propanone reacts with iodine in acidic conditions, not alkaline $\\ce{NaOH}$, and it is not the precipitate formed here.",
+    "D": "$\\ce{CH3COCI3}$ is an intermediate formed before $\\ce{OH-}$ breaks the C—C bond. It reacts further with $\\ce{OH-}$ to precipitate $\\ce{CHI3}$."
+   },
+   "checked": "machine"
+  },
+  "12": {
+   "key": "C",
+   "idea": "Acyl chlorides react with primary amines ($\\ce{RNH2}$) to form an N-substituted amide and $\\ce{HCl}$, which reacts with excess amine to make an ammonium salt.",
+   "right": "Methylamine ($\\ce{CH3NH2}$) replaces the Cl atom with $\\ce{-NHCH3}$ to form N-methylethanamide ($\\ce{CH3CONHCH3}$). Making ethanamide ($\\ce{CH3CONH2}$) would require ammonia ($\\ce{NH3}$), not methylamine.",
+   "wrong": {
+    "A": "$\\ce{HCl}$ is formed directly as a co-product when ethanoyl chloride reacts with methylamine.",
+    "B": "$\\ce{HCl}$ formed in the reaction immediately reacts with excess methylamine ($\\ce{CH3NH2}$) to make methylammonium chloride, $\\ce{CH3NH3+Cl-}$.",
+    "D": "$\\ce{CH3CONHCH3}$ (N-methylethanamide) is the main organic amide product formed from ethanoyl chloride and methylamine."
+   },
+   "checked": "machine"
+  },
+  "13": {
+   "key": "C",
+   "idea": "Percentage by mass of carbon $= (\\text{total mass of carbon} \\div M_r) \\times 100$.",
+   "right": "Ethyl ethanoate ($\\ce{C4H8O2}$) has $M_r = (4 \\times 12.0) + (8 \\times 1.0) + (2 \\times 16.0) = 88.0$. Carbon's percentage by mass is $(48.0 \\div 88.0) \\times 100 = 54.5\\%$.",
+   "wrong": {
+    "A": "Methyl methanoate ($\\ce{C2H4O2}$) has $M_r = 60.0$, giving $(24.0 \\div 60.0) \\times 100 = 40.0\\%$ carbon, not 54.5%.",
+    "B": "Methyl ethanoate ($\\ce{C3H6O2}$) has $M_r = 74.0$, giving $(36.0 \\div 74.0) \\times 100 = 48.6\\%$ carbon. It also has the same formula as D, so neither can be the unique answer.",
+    "D": "Ethyl methanoate ($\\ce{C3H6O2}$) is an isomer of B with $M_r = 74.0$, giving $(36.0 \\div 74.0) \\times 100 = 48.6\\%$ carbon."
+   },
+   "checked": "machine"
+  },
+  "14": {
+   "key": "B",
+   "idea": "$\\ce{LiAlH4}$ reduces carbonyls and carboxylic acids. Magnesium reacts with acidic $\\ce{-OH}$ groups (like carboxylic acids) to release $\\ce{H2}$ gas.",
+   "right": "A carboxylic acid is reduced to a primary alcohol by $\\ce{LiAlH4}$, and its acidic $\\ce{-COOH}$ group reacts with magnesium to form a salt and hydrogen gas.",
+   "wrong": {
+    "A": "Aldehydes are reduced by $\\ce{LiAlH4}$ to primary alcohols, but they are not acidic and do not react with magnesium.",
+    "C": "Ketones are reduced by $\\ce{LiAlH4}$ to secondary alcohols, but they have no acidic hydrogen and do not react with magnesium.",
+    "D": "Tertiary alcohols cannot be reduced by $\\ce{LiAlH4}$ and are too weakly acidic to react with magnesium."
+   },
+   "checked": "machine"
+  },
+  "15(a)": {
+   "key": "C",
+   "idea": "2,4-Dinitrophenylhydrazine (Brady's reagent) gives an orange-yellow precipitate with aldehydes and ketones, but not with alcohols.",
+   "right": "Butanone is a ketone, so adding 2,4-DNPH forms an orange precipitate. 2-methylpropan-2-ol is an alcohol and gives no precipitate, so test C distinguishes them.",
+   "wrong": {
+    "A": "Fehling's or Benedict's solution only oxidises aldehydes, not ketones or alcohols. Neither butanone nor 2-methylpropan-2-ol reacts.",
+    "B": "Acidified dichromate(VI) oxidises primary and secondary alcohols or aldehydes, not ketones or tertiary alcohols. Neither compound reacts, so both stay orange.",
+    "D": "Neither compound reacts with water, and when only a few drops are added both dissolve (both form hydrogen bonds with water), so there is no visible difference between them."
+   },
+   "checked": "machine"
+  },
+  "15(b)": {
+   "key": "B",
+   "idea": "Acidified potassium dichromate(VI) oxidises primary and secondary alcohols (orange to green), whereas tertiary alcohols cannot be oxidised.",
+   "right": "Butan-1-ol is a primary alcohol, so warming with acidified $\\ce{K2Cr2O7}$ turns the orange solution green. 2-methylpropan-2-ol is a tertiary alcohol and stays orange, so test B distinguishes them.",
+   "wrong": {
+    "A": "Fehling's or Benedict's solution only reacts with aldehydes. Neither alcohol reacts.",
+    "C": "2,4-DNPH only reacts with carbonyl compounds (aldehydes and ketones), not alcohols. Neither gives a precipitate.",
+    "D": "Neither alcohol reacts with water, and when only a few drops are added both dissolve (by hydrogen bonding with water) to form a colourless solution, so there is no visible difference."
+   },
+   "checked": "machine"
+  },
+  "15(c)": {
+   "key": "D",
+   "idea": "Both compounds form hydrogen bonds with water and do not react with it, whereas Fehling's, dichromate(VI) and 2,4-DNPH tests all react only with the aldehyde.",
+   "right": "Neither compound reacts with water, and when only a few drops are added both dissolve (through hydrogen bonding with water) to give a colourless solution, so test D cannot distinguish them.",
+   "wrong": {
+    "A": "Butanal is an aldehyde, so it reduces Fehling's or Benedict's solution to a brick-red precipitate, while 2-methylpropan-2-ol does not react. So A distinguishes them.",
+    "B": "Acidified dichromate(VI) oxidises butanal to butanoic acid (orange to green), while the tertiary alcohol does not react. So B distinguishes them.",
+    "C": "Butanal has a carbonyl group and forms an orange precipitate with 2,4-DNPH, while 2-methylpropan-2-ol does not react. So C distinguishes them."
+   },
+   "checked": "machine"
+  }
+ }
+}

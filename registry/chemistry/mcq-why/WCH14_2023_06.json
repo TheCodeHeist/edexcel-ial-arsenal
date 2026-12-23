@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2023_06",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "B",
+      "idea": "$K_c$ has product concentrations on top and reactant concentrations underneath, each raised to the power of its equation coefficient.",
+      "right": "Products Y and Z go in the numerator, and reactants W and X go in the denominator. Since Y has a coefficient of $2$, $[\\text{Y}]$ is squared: $K_c = \\frac{[\\text{Y}]^2[\\text{Z}]}{[\\text{W}][\\text{X}]}$.",
+      "wrong": {
+        "A": "This multiplies $[\\text{Y}]$ by $2$ instead of raising $[\\text{Y}]$ to the power of $2$.",
+        "C": "This makes two mistakes: it puts reactants on top (inverted) and multiplies $[\\text{Y}]$ by $2$ instead of squaring it.",
+        "D": "This writes reactants over products (inverted), whereas $K_c$ is always products over reactants."
+      },
+      "checked": "machine"
+    },
+    "2": {
+      "key": "B",
+      "idea": "Homogeneous equilibria have all species in the same state (here all gases at $360\\text{ °C}$). Heating shifts an exothermic equilibrium left, lowering $K_c$.",
+      "right": "At $360\\text{ °C}$ and $1\\text{ atm}$, $\\ce{H2O}$ is steam, so every species is a gas (homogeneous). Because the forward reaction is exothermic ($\\Delta H < 0$), raising the temperature decreases $K_c$.",
+      "wrong": {
+        "A": "At $360\\text{ °C}$ water is a gas (steam), not a liquid, so all species are in the gas phase (homogeneous, not heterogeneous).",
+        "C": "Water is steam at $360\\text{ °C}$ (homogeneous), and raising temperature shifts an exothermic reaction left, so $K_c$ decreases rather than increases.",
+        "D": "Because $\\Delta H = -41.2\\text{ kJ mol}^{-1}$ is exothermic, increasing temperature lowers $K_c$ instead of raising it."
+      },
+      "checked": "machine"
+    },
+    "3": {
+      "key": "C",
+      "idea": "Substitute atm for each partial pressure in $K_p = \\frac{(p_{\\ce{NH3}})^2}{p_{\\ce{N2}}(p_{\\ce{H2}})^3}$ and cancel powers.",
+      "right": "$K_p = \\frac{(p_{\\ce{NH3}})^2}{p_{\\ce{N2}}(p_{\\ce{H2}})^3}$, so the units are $\\frac{\\text{atm}^2}{\\text{atm} \\times \\text{atm}^3} = \\frac{\\text{atm}^2}{\\text{atm}^4} = \\text{atm}^{-2}$.",
+      "wrong": {
+        "A": "$\\text{atm}^{-1}$ ignores the coefficients ($2$ and $3$) in the $K_p$ expression, computing $\\frac{\\text{atm}}{\\text{atm} \\times \\text{atm}} = \\text{atm}^{-1}$.",
+        "B": "$\\text{atm}$ both ignores the coefficients and inverts the expression ($\\frac{\\text{atm} \\times \\text{atm}}{\\text{atm}}$).",
+        "D": "$\\text{atm}^2$ comes from inverting the $K_p$ expression (putting reactants over products: $\\frac{\\text{atm}^4}{\\text{atm}^2}$)."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "D",
+      "idea": "An HPLC chromatogram plots detector response (absorption) against retention time.",
+      "right": "In HPLC, components exit the column at different times and pass through a detector, so the horizontal $x$-axis is time and the vertical $y$-axis is absorption.",
+      "wrong": {
+        "A": "This swaps the axes: time is always plotted along the horizontal $x$-axis and detector absorption on the vertical $y$-axis.",
+        "B": "$R_f$ values belong to paper or thin-layer chromatography, not HPLC, and absorption belongs on the $y$-axis.",
+        "C": "HPLC uses retention time on the $x$-axis and detector absorption on the $y$-axis; $R_f$ is used in TLC and paper chromatography, not HPLC."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "D",
+      "idea": "Stronger attraction to the stationary phase slows a component down (longer retention time). Peak area shows abundance.",
+      "right": "G takes the longest time to leave the column ($\\approx 7.5\\text{ min}$), so it is most strongly attracted to the stationary phase. F has by far the largest peak area, so F is the most abundant component.",
+      "wrong": {
+        "A": "E exits first ($\\approx 3.3\\text{ min}$), so it is the least attracted to the stationary phase, not the most, and F has a much larger peak than E.",
+        "B": "G is indeed most attracted to the stationary phase, but F has a much larger peak than E, so F is the most abundant.",
+        "C": "F is the most abundant, but E exits first so E is the least attracted to the stationary phase; G exits last so G is most attracted."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "D",
+      "idea": "A racemic mixture needs equal amounts of two non-superimposable mirror-image enantiomers of the same chiral molecule.",
+      "right": "Both molecules in D have a chiral carbon bonded to $-\\text{H}$, $-\\text{OH}$, $-\\ce{CH2OH}$ and $-\\ce{C2H5}$, and the right structure is the exact mirror image of the left one.",
+      "wrong": {
+        "A": "The right molecule has two identical $-\\ce{CH2OH}$ groups on the central carbon (and $-\\ce{CH3}$ instead of $-\\ce{C2H5}$), so it is neither chiral nor an isomer of the left molecule.",
+        "B": "Both diagrams in B show the exact same enantiomer drawn identically twice, so mixing them gives a single enantiomer, not a racemic mixture.",
+        "C": "The right molecule has two $-\\ce{CH3}$ groups on the central carbon, so it is not chiral, and its formula differs from the left molecule anyway."
+      },
+      "checked": "machine"
+    },
+    "6": {
+      "key": "B",
+      "idea": "A chiral centre is a carbon atom bonded to four different atoms or groups.",
+      "right": "Only the $-\\ce{CH(OH)}-$ carbon is attached to four different groups: $-\\text{H}$, $-\\text{OH}$, $-\\ce{CH2OAr}$, and $-\\ce{CH2NHCH(CH3)2}$. So there is $1$ chiral centre.",
+      "wrong": {
+        "A": "The $-\\ce{CH(OH)}-$ carbon has four different groups around it, so the molecule is chiral ($1$ centre, not $0$).",
+        "C": "The $-\\ce{CH(CH3)2}$ carbon is attached to two identical $-\\ce{CH3}$ groups, so it is not chiral; only the $-\\ce{CH(OH)}-$ carbon is chiral.",
+        "D": "Neither the $-\\ce{CH(CH3)2}$ carbon (two $-\\ce{CH3}$ groups) nor the benzene or $-\\ce{CH2}-$ carbons have four different groups; only $1$ carbon is chiral."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "A",
+      "idea": "The rate equation is set by the slow step, with any intermediate replaced by the reactants that form it in earlier fast steps.",
+      "right": "Slow Step 2 needs $\\ce{H2O2}$ and intermediate $\\ce{IO-}$. Fast Step 1 makes $\\ce{IO-}$ from one $\\ce{H2O2}$ and one $\\ce{I-}$, so replacing $\\ce{IO-}$ gives two $\\ce{H2O2}$ and one $\\ce{I-}$ overall: $\\text{rate} = k[\\ce{H2O2}]^2[\\ce{I-}]$.",
+      "wrong": {
+        "B": "$\\text{rate} = k[\\ce{H2O2}][\\ce{I-}]$ only counts Step 1 (the fast step). Step 2 is slow and uses a second $\\ce{H2O2}$ molecule, making it second order in $\\ce{H2O2}$.",
+        "C": "$\\text{rate} = k[\\ce{H2O2}]^2[\\ce{I-}][\\ce{IO-}]$ includes the intermediate $\\ce{IO-}$ alongside the reactants that formed it, double-counting it. Intermediates must not appear in a rate equation.",
+        "D": "$\\text{rate} = k[\\ce{H2O2}][\\ce{IO-}]$ leaves the intermediate $\\ce{IO-}$ in the rate equation. Intermediates are short-lived and must be replaced using Step 1."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "A",
+      "idea": "A diol ($\\text{HO}-\\text{R}-\\text{OH}$) and a dicarboxylic acid ($\\text{HOOC}-\\text{R}'-\\text{COOH}$) condense, losing $\\ce{H2O}$ to leave two ester links ($-\\text{O}-\\text{C(=O)}-$) per repeat unit.",
+      "right": "Monomer 1 loses both $-\\text{H}$ atoms from its $-\\text{OH}$ groups and Monomer 2 loses both $-\\text{OH}$ groups from its $-\\text{COOH}$ groups, joining cleanly with two ester ($-\\text{O}-\\text{C(=O)}-$) links in A.",
+      "wrong": {
+        "B": "Diagram B includes an extra $-\\text{OH}$ group attached to the alcohol fragment that is not present in the polyester chain.",
+        "C": "Diagram C replaces one $\\text{C=O}$ group from the dicarboxylic acid with a methyl-like branch, forming an ether ($-\\text{O}-\\text{C}-$) link instead of an ester link.",
+        "D": "Diagram D replaces one of the $\\text{C=O}$ groups with a $-\\ce{CH2}-$ group, turning one ester linkage into an ether linkage."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "C",
+      "idea": "Count every electron-pair movement across all steps of the addition–elimination mechanism: attack, C=O break, C=O reform with Cl loss, and deprotonation.",
+      "right": "Step 1 needs $2$ arrows (N lone pair to $\\text{C}^{\\delta+}$, and $\\text{C=O}$ bond to O). Step 2 needs $2$ arrows ($\\text{O}^-$ lone pair reforming $\\text{C=O}$, and $\\text{C}-\\text{Cl}$ bond breaking to Cl). Step 3 needs $2$ arrows (second $\\ce{NH3}$ taking $\\ce{H+}$, and $\\text{N}-\\text{H}$ bond moving to N), making $6$ in total.",
+      "wrong": {
+        "A": "$4$ misses one full two-arrow stage, such as the final deprotonation of $-\\ce{NH3+}$ by a second ammonia molecule.",
+        "B": "$5$ misses one curly arrow, often forgetting either the $\\text{C=O}$ $\\pi$-bond breaking in Step 1 or the $\\text{N}-\\text{H}$ bond breaking onto N in Step 3.",
+        "D": "$8$ overcounts by adding unnecessary arrows, since each of the three steps uses only $2$ curly arrows ($3 \\times 2 = 6$)."
+      },
+      "checked": "machine"
+    },
+    "9(b)": {
+      "key": "B",
+      "idea": "An amide with a $2$-carbon chain ($\\ce{CH3CONH2}$) is named by replacing -oic acid with -amide.",
+      "right": "The product $\\ce{CH3CONH2}$ has $2$ carbons and an amide ($-\\ce{CONH2}$) functional group, so its IUPAC name is ethanamide.",
+      "wrong": {
+        "A": "Amino ethanone wrongly treats the $-\\ce{CONH2}$ group as a ketone plus an amino substituent instead of an amide.",
+        "C": "Ethanoyl amine is not a valid IUPAC name; it mixes the acyl prefix (ethanoyl) with amine instead of using the -amide suffix.",
+        "D": "Methanamide only has $1$ carbon ($\\ce{HCONH2}$), whereas ethanoyl chloride gives a $2$-carbon chain ($\\ce{CH3CONH2}$)."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "D",
+      "idea": "Butanoic acid forms strong hydrogen bonds with itself and with water; hexane only forms weak London forces.",
+      "right": "Hydrogen bonding between butanoic acid molecules requires more energy to break than London forces in hexane, giving a higher boiling temperature. Its $-\\text{COOH}$ group also hydrogen-bonds with water, making it much more soluble than non-polar hexane.",
+      "wrong": {
+        "A": "Both are backwards: hydrogen bonding makes butanoic acid's boiling point and water solubility higher than hexane's, not lower.",
+        "B": "Boiling temperature is higher, not lower, because hydrogen bonds between butanoic acid molecules are much stronger than London forces in hexane.",
+        "C": "Water solubility is higher, not lower, because $-\\text{COOH}$ forms hydrogen bonds with water whereas non-polar hexane is insoluble."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "B",
+      "idea": "Hydrolysing a nitrile ($-\\text{C}\\equiv\\text{N}$) turns $-\\text{CN}$ into $-\\text{COOH}$ (carbon 1). Number the longest chain starting from $-\\text{COOH}$.",
+      "right": "Hydrolysis converts $-\\text{CN}$ to $-\\text{COOH}$ (carbon 1), giving $\\ce{CH3CH(OH)CH(CH3)COOH}$. The longest chain has $4$ carbons (butanoic acid), with a methyl group on C2 and an $-\\text{OH}$ on C3: 3-hydroxy-2-methylbutanoic acid.",
+      "wrong": {
+        "A": "2-hydroxy-3-methylbutanoic acid swaps the positions of the substituents, putting $-\\text{OH}$ on C2 instead of C3 and $-\\ce{CH3}$ on C3 instead of C2.",
+        "C": "3-hydroxy-2,3-dimethylpropanoic acid treats the end $-\\ce{CH3}$ as a branch on C3 instead of part of the continuous $4$-carbon chain.",
+        "D": "4-hydroxypentanoic acid counts the methyl branch as part of a straight $5$-carbon chain instead of a $4$-carbon chain with a 2-methyl branch."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Alkaline hydrolysis of a polyester breaks the ester links to form the diol and the sodium salt of the dicarboxylic acid (not the free acid).",
+      "right": "Breaking the ester $\\text{C}-\\text{O}$ bonds with excess $\\ce{NaOH}$ gives the diol $\\ce{HOCH2CH2OH}$ (ethane-1,2-diol) and sodium benzene-1,4-dicarboxylate.",
+      "wrong": {
+        "A": "Because excess $\\ce{NaOH}$ is present, the carboxylic acid groups are neutralised to form the disodium salt, not free benzene-1,4-dicarboxylic acid.",
+        "C": "The diacid monomer here is benzene-1,4-dicarboxylic acid, not ethanedioic acid; the two-carbon $-\\ce{CH2CH2}-$ unit comes from ethane-1,2-diol, so no sodium ethanedioate forms.",
+        "D": "Water is a reactant consumed during hydrolysis, not a product of alkaline ester hydrolysis."
+      },
+      "checked": "machine"
+    },
+    "13(a)": {
+      "key": "B",
+      "idea": "An indicator only works if its entire colour-change pH range lies inside the vertical steep section of the titration curve.",
+      "right": "The vertical section runs from roughly pH $6$ to $10.5$. In the Data Booklet, bromothymol blue ($6.0\\text{–}7.6$), phenol red ($6.8\\text{–}8.4$) and phenolphthalein ($8.2\\text{–}10.0$) all change colour cleanly inside this range.",
+      "wrong": {
+        "A": "Bromocresol green ($3.8\\text{–}5.4$) and methyl red ($4.2\\text{–}6.3$) change colour too low, inside the sloping buffer region before the vertical jump.",
+        "C": "Methyl red ($4.2\\text{–}6.3$) starts changing below pH $6$ in the sloping buffer region, before the sharp vertical rise.",
+        "D": "Screened methyl orange ($3.2\\text{–}4.4$) and bromophenol blue ($3.0\\text{–}4.6$) change colour far below the vertical section of this weak-acid/strong-base curve."
+      },
+      "checked": "machine"
+    },
+    "13(b)": {
+      "key": "A",
+      "idea": "Match the starting pH, buffer slope, equivalence pH, and final pH to the strengths of the acid and base.",
+      "right": "The curve starts near pH $2.9$ with a sloping buffer region up to $10\\text{ cm}^3$, which shows a weak acid ($\\ce{CH3COOH}$). It jumps vertically up to pH $10.5$ and levels off near pH $12$, which shows a strong base ($\\ce{NaOH}$).",
+      "wrong": {
+        "B": "Ammonia ($\\ce{NH3}$) is a weak base, so adding it to $\\ce{CH3COOH}$ would give a short, sloped equivalence region around pH $7$ and level off well below pH $12$.",
+        "C": "$\\ce{HCl}$ is a strong acid, so it would start near pH $1$ with no sloping buffer region, and the vertical rise would run from pH $3$ to $11$.",
+        "D": "$\\ce{HCl}$ is a strong acid (starting near pH $1$) and $\\ce{NH3}$ is a weak base (ending below pH $11$), neither of which matches this curve."
+      },
+      "checked": "machine"
+    },
+    "14(a)": {
+      "key": "A",
+      "idea": "Adding $\\ce{NaOH}$ to a diprotic acid starts at low pH and shows two distinct vertical jumps as each $\\ce{H+}$ is neutralised in turn.",
+      "right": "Maleic acid has two $-\\text{COOH}$ groups (diprotic). Adding $\\ce{NaOH}$ raises the pH from low to high with two equivalence jumps — one for each proton removed — as shown in graph A.",
+      "wrong": {
+        "B": "Graph B starts at high pH and falls, which shows acid being added to base rather than $\\ce{NaOH}$ added to maleic acid.",
+        "C": "Graph C only has one vertical jump, which belongs to a monoprotic acid rather than a diprotic acid like maleic acid.",
+        "D": "Graph D has three vertical jumps, which belongs to a triprotic acid rather than a diprotic acid with two $-\\text{COOH}$ groups."
+      },
+      "checked": "machine"
+    },
+    "14(b)": {
+      "key": "B",
+      "idea": "Count the carbons in the longest chain including both $-\\text{COOH}$ groups ($4$ carbons = butenedioic acid), then check whether the higher-priority groups are on the same ($Z$) or opposite ($E$) sides.",
+      "right": "The longest chain through both $-\\text{COOH}$ groups has $4$ carbons, giving but-2-enedioic acid. On each $\\text{C=C}$ carbon, $-\\text{COOH}$ beats $-\\text{H}$, and both $-\\text{COOH}$ groups are on the same side, so it is (Z)-but-2-enedioic acid.",
+      "wrong": {
+        "A": "(E) means the two $-\\text{COOH}$ groups are on opposite sides of the $\\text{C=C}$ bond, whereas in maleic acid both $-\\text{COOH}$ groups are on the same side ($Z$).",
+        "C": "This makes two errors: the main chain has $4$ carbons (but-2-enedioic acid), not $2$ carbons (ethenedioic acid), and the groups are on the same side ($Z$), not opposite ($E$).",
+        "D": "This gets $Z$ right, but forgets to include the two $-\\text{COOH}$ carbons in the parent chain: $4$ carbons gives but-2-enedioic acid, not 1,2-ethenedioic acid."
+      },
+      "checked": "machine"
+    },
+    "15": {
+      "key": "C",
+      "idea": "A conjugate acid–base pair differs by exactly one proton ($\\ce{H+}$).",
+      "right": "$\\ce{H2CO3}$ and $\\ce{CO3^{2-}}$ differ by two protons ($2\\ce{H+}$), not one. Losing one $\\ce{H+}$ from $\\ce{H2CO3}$ gives $\\ce{HCO3-}$, so $\\ce{H2CO3}/\\ce{CO3^{2-}}$ is not a conjugate pair.",
+      "wrong": {
+        "A": "$\\ce{NH3}$ and $\\ce{NH2-}$ differ by one $\\ce{H+}$ ($\\ce{NH3 <=> NH2- + H+}$), so they are a conjugate pair.",
+        "B": "$\\ce{NH4+}$ and $\\ce{NH3}$ differ by one $\\ce{H+}$ ($\\ce{NH4+ <=> NH3 + H+}$), so they are a conjugate pair.",
+        "D": "$\\ce{H2CO3}$ and $\\ce{HCO3-}$ differ by one $\\ce{H+}$ ($\\ce{H2CO3 <=> HCO3- + H+}$), so they are a conjugate pair."
+      },
+      "checked": "machine"
+    },
+    "16": {
+      "key": "D",
+      "idea": "Convert mass to moles, divide by volume in $\\text{dm}^3$, double to get $[\\ce{OH-}]$ (since $\\ce{Ba(OH)2}$ gives two $\\ce{OH-}$ ions), then use $K_w$ to find pH.",
+      "right": "Moles of $\\ce{Ba(OH)2} = 2.15 \\div 171.3 = 0.01255\\text{ mol}$. In $0.200\\text{ dm}^3$, $[\\ce{Ba(OH)2}] = 0.0628\\text{ mol dm}^{-3}$, so $[\\ce{OH-}] = 2 \\times 0.0628 = 0.1255\\text{ mol dm}^{-3}$. Using $[\\ce{H+}] = 1.00 \\times 10^{-14} \\div 0.1255 = 7.97 \\times 10^{-14}$, $\\text{pH} = 13.1$.",
+      "wrong": {
+        "A": "$10.1$ divides by $200\\text{ cm}^3$ instead of converting to $0.200\\text{ dm}^3$, making $[\\ce{OH-}]$ $1000$ times too small and dropping pH by $3$.",
+        "B": "$12.1$ plugs the moles of $\\ce{Ba(OH)2}$ ($0.01255$) straight into the pH formula, forgetting both to divide by $0.200\\text{ dm}^3$ and to multiply by $2$.",
+        "C": "$12.8$ uses $[\\ce{Ba(OH)2}] = 0.0628\\text{ mol dm}^{-3}$ as $[\\ce{OH-}]$, forgetting that each $\\ce{Ba(OH)2}$ releases two $\\ce{OH-}$ ions."
+      },
+      "checked": "machine"
+    }
+  }
+}

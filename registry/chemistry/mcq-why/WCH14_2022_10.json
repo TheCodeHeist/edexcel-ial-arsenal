@@ -1,0 +1,226 @@
+{
+  "paper": "WCH14_2022_10",
+  "status": "checked",
+  "parts": {
+    "1": {
+      "key": "A",
+      "idea": "Choose a continuous monitoring method that tracks a physical property changing smoothly during the reaction.",
+      "right": "Neutral covalent molecules form mobile $\\ce{H+}$ and $\\ce{Cl-}$ ions in solution, so electrical conductivity rises steadily and can be measured continuously with a conductivity probe.",
+      "wrong": {
+        "B": "All reactants and products are colourless, so colorimetry cannot detect any change.",
+        "C": "No gas is produced or lost from the flask, so the total mass stays constant.",
+        "D": "Titrating samples with alkali requires removing and quenching samples at intervals, so it is not continuous monitoring."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "D",
+      "idea": "Multiply the rate factor from each reactant, raising each concentration multiplier to its order in the rate equation.",
+      "right": "Tripling $[\\ce{NO}]$ multiplies rate by $3^2 = 9$, and tripling $[\\ce{H2}]$ multiplies rate by $3^1 = 3$. Overall, the rate increases by $9 \\times 3 = 27$.",
+      "wrong": {
+        "A": "$3$ treats the reaction as first order overall instead of third order ($2 + 1 = 3$).",
+        "B": "$9$ only accounts for $[\\ce{NO}]^2$ ($3^2 = 9$) and forgets to multiply by the $3\\times$ factor from $[\\ce{H2}]$.",
+        "C": "$18$ wrongly multiplies $3^2 = 9$ by $2$ (from the equation coefficient of $\\ce{H2}$) instead of $3$ (the concentration multiplier)."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "D",
+      "idea": "Since $\\text{rate} = k[\\ce{NO}]^2[\\ce{H2}]$, the reaction is second order in $\\ce{NO}$ ($\\text{rate} \\propto [\\ce{NO}]^2$) and first order in $\\ce{H2}$ ($\\text{rate} \\propto [\\ce{H2}]$).",
+      "right": "Because $\\text{rate} \\propto [\\ce{NO}]^2$, plotting rate against $[\\ce{NO}]^2$ gives a straight line through the origin with a positive slope, as shown in graph D.",
+      "wrong": {
+        "A": "Graph A shows $[\\ce{H2}]$ dropping linearly with time, which happens for a zero-order reactant, whereas the reaction is first order in $\\ce{H2}$.",
+        "B": "Graph B shows rate staying constant as $[\\ce{H2}]$ changes, which means zero order in $\\ce{H2}$, whereas it is first order in $\\ce{H2}$.",
+        "C": "Graph C shows $[\\ce{NO}]$ increasing over time, which is impossible because $\\ce{NO}$ is a reactant being used up."
+      },
+      "checked": "machine"
+    },
+    "2(c)": {
+      "key": "B",
+      "idea": "Count all reactant molecules used up to and including the rate-determining (slow) step, matching their powers in the rate equation.",
+      "right": "The rate equation needs $2$ molecules of $\\ce{NO}$ and $1$ molecule of $\\ce{H2}$. Step 1 uses $2\\ce{NO}$ to make intermediate $\\ce{N2O2}$, and Step 2 adds $1\\ce{H2}$ to $\\ce{N2O2}$, matching $2\\ce{NO} + 1\\ce{H2}$ overall. So Step 2 is rate-determining.",
+      "wrong": {
+        "A": "Step 1 only involves $\\ce{NO}$ and no $\\ce{H2}$; if Step 1 were slow, $\\ce{H2}$ would not appear in the rate equation.",
+        "C": "Step 3 uses a second $\\ce{H2}$ molecule, so if Step 3 were slow, the rate equation would contain $[\\ce{H2}]^2$ instead of $[\\ce{H2}]$.",
+        "D": "The rate equation and mechanism together match uniquely: only Step 2 gives two $\\ce{NO}$ and one $\\ce{H2}$ in the rate equation."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "C",
+      "idea": "Read each arrow's start and end states on the Born–Haber cycle carefully, and check whether an arrow covers one mole or two moles, or one step or two combined steps.",
+      "right": "The $+1614\\text{ kJ mol}^{-1}$ arrow converts neutral $\\ce{Sr(g)}$ all the way into $\\ce{Sr^{2+}(g)} + 2\\ce{e-}$, so it is the sum of the first and second ionisation energies of strontium, not the second ionisation energy alone.",
+      "wrong": {
+        "A": "This statement is true: forming an ionic lattice from gaseous ions releases energy, and the cycle shows $-1963\\text{ kJ mol}^{-1}$.",
+        "B": "This statement is true: $-590\\text{ kJ mol}^{-1}$ is for $2\\text{ mol}$ of $\\ce{I(g)}$ atoms gaining electrons, so the first electron affinity of iodine is $-590 \\div 2 = -295\\text{ kJ mol}^{-1}$.",
+        "D": "This statement is true: the arrow from $\\ce{Sr(s)}$ to $\\ce{Sr(g)}$ for $1\\text{ mol}$ of Sr is labelled $+164\\text{ kJ mol}^{-1}$."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "D",
+      "idea": "Use Hess's law around the Born–Haber cycle to find the enthalpy change for $\\ce{I2(s)} \\to 2\\ce{I(g)}$, then divide by $2$ because atomisation is per mole of gaseous atoms formed.",
+      "right": "By Hess's law, $-561 = 164 + 2\\Delta_{\\text{at}}H(\\text{I}) + 1614 - 590 - 1963$. Rearranging gives $2\\Delta_{\\text{at}}H(\\text{I}) = -561 + 1963 + 590 - 1614 - 164 = +214\\text{ kJ mol}^{-1}$. Dividing by $2$ gives $+107\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "A": "$+542$ adds $+164$ instead of subtracting it when rearranging ($-561 + 1963 + 590 - 1614 + 164 = +542$) and also forgets to divide by $2$.",
+        "B": "$+271$ divides $+542$ by $2$, but still added $+164$ instead of subtracting it during the rearrangement.",
+        "C": "$+214$ is the enthalpy change to form $2\\text{ mol}$ of $\\ce{I(g)}$ atoms. Standard enthalpy of atomisation is per $1\\text{ mol}$ of $\\ce{I(g)}$, so divide by $2$."
+      },
+      "checked": "machine"
+    },
+    "3(c)": {
+      "key": "B",
+      "idea": "Polarisation of large $\\ce{I-}$ ions gives $\\ce{SrI2}$ covalent character, making the experimental Born–Haber value more exothermic than the purely ionic theoretical value.",
+      "right": "Because the Born–Haber lattice energy ($-1963\\text{ kJ mol}^{-1}$) includes extra covalent character, the purely ionic theoretical value must be slightly less exothermic (less negative) than $-1963\\text{ kJ mol}^{-1}$, which is $-1937\\text{ kJ mol}^{-1}$.",
+      "wrong": {
+        "A": "$-561\\text{ kJ mol}^{-1}$ is the enthalpy change of formation of $\\ce{SrI2}$, far too small in magnitude for a lattice energy.",
+        "C": "$-1963\\text{ kJ mol}^{-1}$ is the experimental Born–Haber lattice energy itself, which includes covalent character rather than being purely ionic.",
+        "D": "$-1989\\text{ kJ mol}^{-1}$ is more exothermic than the experimental value ($-1963$), whereas covalent character always makes the experimental value more exothermic than the theoretical one."
+      },
+      "checked": "machine"
+    },
+    "4": {
+      "key": "A",
+      "idea": "Hydration forms ion–dipole attractions between gaseous ions and water (always exothermic, $\\Delta H < 0$). Dissolving balances lattice breaking against hydration and entropy.",
+      "right": "Forming ion–dipole attractions between gaseous ions and polar water molecules always releases energy, so the enthalpy change of hydration of any ion is always negative.",
+      "wrong": {
+        "B": "$\\Delta_{\\text{sol}}H = -\\text{LE} + \\sum\\Delta_{\\text{hyd}}H$. If breaking the lattice costs more energy than hydration releases, $\\Delta_{\\text{sol}}H$ is positive (endothermic), as in ammonium nitrate.",
+        "C": "Endothermic compounds can still dissolve if the entropy increase ($\\Delta S_{\\text{system}}$) is large enough to make $\\Delta G < 0$.",
+        "D": "A more exothermic (stronger) lattice energy takes more energy to break apart, which tends to make a compound less soluble, not more soluble, unless hydration is even stronger."
+      },
+      "checked": "machine"
+    },
+    "5": {
+      "key": "C",
+      "idea": "Standard entropy increases from solid to liquid to gas. Among gases, larger, more complex molecules with more atoms and electrons have higher entropy.",
+      "right": "Solid $\\ce{Os(s)}$ is most ordered, followed by liquid $\\ce{Hg(l)}$, then gases. Diatomic $\\ce{O2(g)}$ has more atoms and ways to store energy (vibrational and rotational) than monatomic $\\ce{He(g)}$, so $\\ce{Os(s)} < \\ce{Hg(l)} < \\ce{He(g)} < \\ce{O2(g)}$.",
+      "wrong": {
+        "A": "This puts gases as having lower entropy than a liquid and a solid, whereas gases have much higher entropy than liquids and solids.",
+        "B": "This lists the elements in decreasing order of standard entropy (highest to lowest) instead of increasing order.",
+        "D": "This puts $\\ce{He(g)}$ above $\\ce{O2(g)}$, forgetting that diatomic $\\ce{O2}$ has rotational and vibrational motion and more electrons, giving it higher entropy than monatomic $\\ce{He}$."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "D",
+      "idea": "Low temperature favours the exothermic forward reaction. Low pressure favours the side with more moles of gas.",
+      "right": "The forward reaction is exothermic ($\\Delta H = -905\\text{ kJ mol}^{-1}$), so low temperature shifts equilibrium right. There are $9$ gas moles on the left and $10$ gas moles on the right, so low pressure shifts equilibrium towards the $10$ gas moles on the right.",
+      "wrong": {
+        "A": "High temperature pushes the exothermic reaction backwards, and high pressure favours the $9$ gas moles on the left over the $10$ gas moles on the right.",
+        "B": "Low pressure helps (favouring $10$ gas moles over $9$), but high temperature shifts the exothermic forward reaction to the left.",
+        "C": "Low temperature helps (favouring the exothermic direction), but high pressure shifts equilibrium towards the side with fewer gas moles ($9$ on the left)."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "D",
+      "idea": "Once started, a strongly exothermic reaction ($\\Delta H = -905\\text{ kJ mol}^{-1}$) releases enough heat to keep the catalyst bed at $800\\text{ °C}$.",
+      "right": "Because $\\Delta H = -905\\text{ kJ mol}^{-1}$ is highly exothermic, the heat released by the reaction itself maintains the high temperature ($800\\text{ °C}$) once the process is running.",
+      "wrong": {
+        "A": "A catalyst speeds up the rate of reaching equilibrium, but it never increases the equilibrium yield.",
+        "B": "Lowering the activation energy speeds up the reaction, but does not supply the heat needed to keep the reactor at $800\\text{ °C}$; the exothermic reaction heat does that.",
+        "C": "Thermodynamic feasibility tells you a reaction can happen, not whether it releases heat to keep itself hot (an endothermic feasible reaction would still need continuous heating)."
+      },
+      "checked": "machine"
+    },
+    "6(c)": {
+      "key": "B",
+      "idea": "$K_p = \\frac{(p_{\\ce{NO}})^4(p_{\\ce{H2O}})^6}{(p_{\\ce{NH3}})^4(p_{\\ce{O2}})^5}$. Count total gas powers in numerator ($10$) minus denominator ($9$).",
+      "right": "The numerator has $4 + 6 = 10$ partial-pressure terms and the denominator has $4 + 5 = 9$, so the units are $\\frac{\\text{atm}^{10}}{\\text{atm}^9} = \\text{atm}$.",
+      "wrong": {
+        "A": "$\\text{atm}^{-1}$ comes from inverting the $K_p$ expression (reactants over products: $\\frac{\\text{atm}^9}{\\text{atm}^{10}}$).",
+        "C": "$\\text{dm}^3\\text{ mol}^{-1}$ are inverted concentration units for $K_c$, not pressure units for $K_p$.",
+        "D": "$\\text{mol dm}^{-3}$ are concentration units for $K_c$, whereas $K_p$ uses partial-pressure units ($\\text{atm}$)."
+      },
+      "checked": "machine"
+    },
+    "7": {
+      "key": "C",
+      "idea": "A Brønsted–Lowry acid is a proton ($\\ce{H+}$) donor, turning into $\\ce{OH-}$ when $\\ce{H2O}$ donates $\\ce{H+}$.",
+      "right": "In $\\ce{NH3 + H2O -> NH4+ + OH-}$, every $\\ce{H2O}$ molecule donates an $\\ce{H+}$ ion to $\\ce{NH3}$ to form $\\ce{OH-}$, so water acts only as a Brønsted–Lowry acid.",
+      "wrong": {
+        "A": "Here $\\ce{H2O}$ accepts an $\\ce{H+}$ ion from $\\ce{CH3COOH}$ to form $\\ce{H3O+}$, so water is acting as a Brønsted–Lowry base.",
+        "B": "Here $\\ce{H2O}$ accepts an $\\ce{H+}$ ion from $\\ce{NH4+}$ to form $\\ce{H3O+}$, so water is acting as a Brønsted–Lowry base.",
+        "D": "In autoionisation ($2\\ce{H2O -> H3O+ + OH-}$), one water molecule donates $\\ce{H+}$ (acid) and the other accepts $\\ce{H+}$ (base), so water acts as both, not only an acid."
+      },
+      "checked": "machine"
+    },
+    "8": {
+      "key": "B",
+      "idea": "$\\ce{Ba(OH)2}$ gives two $\\ce{OH-}$ ions per formula unit, so double its concentration to get $[\\ce{OH-}]$, then use $K_w = 1.00 \\times 10^{-14}$.",
+      "right": "$[\\ce{OH-}] = 2 \\times 0.050 = 0.10\\text{ mol dm}^{-3}$. Using $K_w = 1.00 \\times 10^{-14}$, $[\\ce{H+}] = \\frac{1.00 \\times 10^{-14}}{0.10} = 1.0 \\times 10^{-13}\\text{ mol dm}^{-3}$, so $\\text{pH} = 13.0$.",
+      "wrong": {
+        "A": "$13.3$ uses $[\\ce{OH-}] = 0.20\\text{ mol dm}^{-3}$ (multiplying $0.050$ by $4$ instead of $2$).",
+        "C": "$12.7$ uses $[\\ce{OH-}] = 0.050\\text{ mol dm}^{-3}$, forgetting that each $\\ce{Ba(OH)2}$ releases two $\\ce{OH-}$ ions.",
+        "D": "$12.4$ halves the concentration ($[\\ce{OH-}] = 0.025\\text{ mol dm}^{-3}$) instead of doubling it."
+      },
+      "checked": "machine"
+    },
+    "9": {
+      "key": "A",
+      "idea": "For an acidic buffer, $\\text{pH} = \\text{p}K_a + \\log_{10}\\left(\\frac{[\\text{salt}]}{[\\text{acid}]}\\right)$.",
+      "right": "Putting $[\\text{salt}] = 0.200$ and $[\\text{acid}] = 0.100$ into $\\text{pH} = \\text{p}K_a + \\log_{10}\\left(\\frac{[\\text{salt}]}{[\\text{acid}]}\\right)$ gives $\\text{pH} = 4.76 + \\log_{10}(2) = 4.76 + 0.30 = 5.06$.",
+      "wrong": {
+        "B": "$4.76$ equals $\\text{p}K_a$, which only happens when $[\\text{acid}] = [\\text{salt}]$. Here there is twice as much salt as acid, so pH is higher than $\\text{p}K_a$.",
+        "C": "$4.46$ flips the ratio in the formula ($4.76 + \\log_{10}(0.100/0.200) = 4.76 - 0.30 = 4.46$).",
+        "D": "$2.88$ is the pH of $0.100\\text{ mol dm}^{-3}$ $\\ce{CH3COOH}$ alone (using $[\\ce{H+}] = \\sqrt{K_a \\times 0.100}$), ignoring the $\\ce{CH3COONa}$ salt present."
+      },
+      "checked": "machine"
+    },
+    "10": {
+      "key": "B",
+      "idea": "A weak-base / strong-acid titration has its vertical pH jump on the acidic side (roughly pH $3\\text{–}7$), so pick an indicator whose $\\text{p}K_{\\text{in}}$ lies inside that range.",
+      "right": "Titrating weak base $\\ce{NH3}$ with strong acid $\\ce{HCl}$ puts the steep vertical drop around pH $3\\text{–}7$ (equivalence below $7$). Bromocresol green ($\\text{p}K_{\\text{in}} = 4.7$) changes colour right inside this acidic jump.",
+      "wrong": {
+        "A": "Methyl violet ($\\text{p}K_{\\text{in}} = 0.8$) changes colour too low (below the vertical drop), well after the equivalence point in excess strong acid.",
+        "C": "Thymol blue ($\\text{p}K_{\\text{in}} = 8.9$) changes colour in the alkaline buffer region before the vertical drop begins.",
+        "D": "Alizarin yellow ($\\text{p}K_{\\text{in}} = 12.5$) changes colour far above the entire titration curve, since $\\ce{NH3}$ starts around pH $11$."
+      },
+      "checked": "machine"
+    },
+    "11": {
+      "key": "A",
+      "idea": "Hydrogen bonding between $-\\text{COOH}$ groups raises boiling point above $100\\text{ °C}$ and makes small carboxylic acids completely miscible with water.",
+      "right": "Ethanoic acid ($\\ce{CH3COOH}$) forms strong hydrogen bonds both with water (making it completely miscible) and with other $\\ce{CH3COOH}$ molecules as dimers (giving a boiling temperature of $118\\text{ °C}$, above water's $100\\text{ °C}$).",
+      "wrong": {
+        "B": "Propanone ($\\ce{CH3COCH3}$) is miscible with water, but has no $\\text{O}-\\text{H}$ bond to hydrogen-bond with itself, so it boils below water ($56\\text{ °C}$).",
+        "C": "Butanal ($\\ce{CH3CH2CH2CHO}$) has a $4$-carbon chain that limits its water solubility, and without self-hydrogen-bonding it boils below $100\\text{ °C}$.",
+        "D": "Ethyl propanoate ($\\ce{CH3CH2COOCH2CH3}$) is an ester with no $\\text{O}-\\text{H}$ bond, so it is only slightly soluble in water and boils below $100\\text{ °C}$."
+      },
+      "checked": "machine"
+    },
+    "12": {
+      "key": "B",
+      "idea": "Fehling's/Benedict's gives a brick-red precipitate only with aldehydes. Iodine in alkali gives a yellow precipitate only with a $\\ce{CH3CO}-$ group.",
+      "right": "Ethanal ($\\ce{CH3CHO}$) is an aldehyde, so it reduces Fehling's or Benedict's solution to a brick-red precipitate. It also has a $\\ce{CH3CO}-$ group, so it gives a pale yellow precipitate of $\\ce{CHI3}$ with iodine in alkali.",
+      "wrong": {
+        "A": "Methanal ($\\ce{HCHO}$) is an aldehyde (positive with Fehling's/Benedict's), but it lacks a $\\ce{CH3CO}-$ group, so it gives no precipitate with iodine in alkali.",
+        "C": "Propanone ($\\ce{CH3COCH3}$) has a $\\ce{CH3CO}-$ group (positive iodoform test), but it is a ketone, so it does not react with Fehling's or Benedict's solution.",
+        "D": "Butanone ($\\ce{CH3COCH2CH3}$) has a $\\ce{CH3CO}-$ group (positive iodoform test), but it is a ketone, so it gives no precipitate with Fehling's or Benedict's solution."
+      },
+      "checked": "machine"
+    },
+    "13": {
+      "key": "C",
+      "idea": "Reducing a ketone with $\\ce{LiAlH4}$ always gives a secondary alcohol ($-\\ce{CH(OH)}-$), never a tertiary alcohol.",
+      "right": "$\\ce{(CH3)3CCOC(CH3)3}$ is a ketone. Reducing a $\\text{C=O}$ ketone with $\\ce{LiAlH4}$ adds $\\text{H}$ to the carbonyl carbon to form $\\ce{(CH3)3CCH(OH)C(CH3)3}$, which is a secondary alcohol, not a tertiary one.",
+      "wrong": {
+        "A": "Adding $\\ce{H2O}$ across $\\ce{(CH3)2C=CH2}$ goes via the tertiary carbocation to produce 2-methylpropan-2-ol, $\\ce{(CH3)3COH}$, a tertiary alcohol.",
+        "B": "Hydrolysing the tertiary halogenoalkane $\\ce{(CH3)3CBr}$ with water substitutes $-\\text{Br}$ for $-\\text{OH}$, forming 2-methylpropan-2-ol, a tertiary alcohol.",
+        "D": "Alkaline hydrolysis of $\\ce{(CH3)3CCOOC(CH3)3}$ cleaves the ester to give the sodium salt and 2-methylpropan-2-ol, $\\ce{(CH3)3COH}$, a tertiary alcohol."
+      },
+      "checked": "machine"
+    },
+    "14": {
+      "key": "B",
+      "idea": "Retention time decreases when the sample moves faster through the column — either pushed faster by the carrier gas or spending less time dissolved in the stationary phase.",
+      "right": "Increasing the carrier gas flow rate sweeps the gaseous sample through the column more quickly, decreasing its retention time.",
+      "wrong": {
+        "A": "Lowering the column temperature reduces sample volatility, so molecules spend longer in the stationary phase and retention time increases.",
+        "C": "Changing the amount of sample injected changes peak size (area), not how fast each component travels through the column (retention time stays the same).",
+        "D": "A longer column gives the sample a longer distance to travel, which increases the retention time instead of decreasing it."
+      },
+      "checked": "machine"
+    }
+  }
+}
