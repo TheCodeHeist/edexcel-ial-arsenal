@@ -242,9 +242,9 @@
         <small>S1 · S3</small>
       </div>
       <div class="stage-tools">
-        <button type="button" class="btn sm" aria-pressed={prefs.showLine} onclick={() => (prefs.showLine = !prefs.showLine)}>Regression</button>
-        <button type="button" class="btn sm" aria-pressed={prefs.showResiduals} onclick={() => (prefs.showResiduals = !prefs.showResiduals)}>Residuals</button>
-        <button type="button" class="btn sm" aria-pressed={prefs.clickToAdd} onclick={() => (prefs.clickToAdd = !prefs.clickToAdd)}>Click adds</button>
+        <button type="button" class="btn sm" aria-pressed={prefs.showLine} data-sim-toggle onclick={() => (prefs.showLine = !prefs.showLine)}>Regression</button>
+        <button type="button" class="btn sm" aria-pressed={prefs.showResiduals} data-sim-toggle onclick={() => (prefs.showResiduals = !prefs.showResiduals)}>Residuals</button>
+        <button type="button" class="btn sm" aria-pressed={prefs.clickToAdd} data-sim-toggle onclick={() => (prefs.clickToAdd = !prefs.clickToAdd)}>Click adds</button>
         <button type="button" class="btn sm" onclick={addRandomPoint}>+ Point</button>
       </div>
     </div>

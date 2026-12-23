@@ -152,7 +152,7 @@
         {#each FEAS_PRESETS as p (p.id)}
           <button type="button" class="chip" class:on={!prefs.custom && prefs.preset === p.id} onclick={() => pickPreset(p.id)}>{p.name}</button>
         {/each}
-        <button type="button" class="chip" class:on={prefs.custom} onclick={() => (prefs.custom = !prefs.custom)}>Custom ΔH / ΔS</button>
+        <button type="button" class="chip" class:on={prefs.custom} aria-pressed={prefs.custom} data-sim-toggle onclick={() => (prefs.custom = !prefs.custom)}>Custom ΔH / ΔS</button>
       </div>
 
       {#if prefs.custom}

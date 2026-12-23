@@ -60,7 +60,7 @@
 </script>
 
 {#snippet axesToggle()}
-  <button type="button" class={phoneBeta ? "fchip" : "chip"} class:on={prefs.showAxes} aria-pressed={prefs.showAxes}
+  <button type="button" class={phoneBeta ? "fchip" : "chip"} class:on={prefs.showAxes} aria-pressed={prefs.showAxes} data-sim-toggle
     onclick={() => (prefs.showAxes = !prefs.showAxes)}>Axes</button>
 {/snippet}
 
@@ -144,7 +144,7 @@
       <div class="ph">
         <h2>{ionLabel} configuration</h2>
         <div class="ab-headtools">
-          <button type="button" class="chip" class:on={prefs.shorthand} onclick={() => (prefs.shorthand = !prefs.shorthand)}>Noble gas</button>
+          <button type="button" class="chip" class:on={prefs.shorthand} aria-pressed={prefs.shorthand} data-sim-toggle onclick={() => (prefs.shorthand = !prefs.shorthand)}>Noble gas</button>
           <CopyButton text={`${ionLabel}: ${shownStr}`} />
         </div>
       </div>

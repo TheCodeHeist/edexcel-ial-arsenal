@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  import { Toggle } from '../../components/ui/toggle';
   export interface HRPrefs { sel: string; vs: string; regions: boolean; radii: boolean; tracks: boolean; labels: boolean; norm: boolean }
 </script>
 
@@ -52,10 +53,10 @@
     {/if}
     <div class="shows" role="group" aria-label="Show">
       <b>Show</b>
-      <button type="button" class="fchip" aria-pressed={prefs.regions} onclick={() => (prefs.regions = !prefs.regions)}>Regions</button>
-      <button type="button" class="fchip" aria-pressed={prefs.radii} onclick={() => (prefs.radii = !prefs.radii)}>Lines of equal radius</button>
-      <button type="button" class="fchip" aria-pressed={prefs.tracks} onclick={() => (prefs.tracks = !prefs.tracks)}>Life tracks</button>
-      <button type="button" class="fchip" aria-pressed={prefs.labels} onclick={() => (prefs.labels = !prefs.labels)}>Names</button>
+      <button type="button" class="fchip" aria-pressed={prefs.regions} data-sim-toggle onclick={() => (prefs.regions = !prefs.regions)}>Regions</button>
+      <button type="button" class="fchip" aria-pressed={prefs.radii} data-sim-toggle onclick={() => (prefs.radii = !prefs.radii)}>Lines of equal radius</button>
+      <button type="button" class="fchip" aria-pressed={prefs.tracks} data-sim-toggle onclick={() => (prefs.tracks = !prefs.tracks)}>Life tracks</button>
+      <Toggle pressed={prefs.labels} onPressedChange={(value) => (prefs.labels = value)}>Names</Toggle>
     </div>
     <p class="board-note">Hotter stars are on the left; both scales are logarithmic. {prefs.radii ? 'Along a dashed line every star has the same radius, because L = σ4πr²T⁴: going up at the same temperature means bigger.' : 'A star above another at the same temperature must be bigger, because L = σ4πr²T⁴.'}</p>
   </section>

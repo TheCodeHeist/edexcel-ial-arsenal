@@ -147,7 +147,7 @@
         <input class="slider" type="range" min="0.1" max="3" step="0.05" bind:value={prefs.omega} /></label>
       <label class="ctl"><span class="ctl-l">H₀ <b>{prefs.H0} km s⁻¹ Mpc⁻¹</b></span>
         <input class="slider" type="range" min="60" max="80" step="1" bind:value={prefs.H0} /></label>
-      <button type="button" class="fchip" aria-pressed={prefs.lambda} onclick={() => (prefs.lambda = !prefs.lambda)}>Add dark energy</button>
+      <button type="button" class="fchip" aria-pressed={prefs.lambda} data-sim-toggle onclick={() => (prefs.lambda = !prefs.lambda)}>Add dark energy</button>
     </div>
     <dl class="reads three">
       <div><dt>1/H₀</dt><dd>{plain(hub)} billion yr</dd></div>
