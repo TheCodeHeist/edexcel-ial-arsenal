@@ -1,7 +1,7 @@
 # Carousel
 
 `src/components/ui/carousel/`. A sideways row of pills or tabs that may be wider than its space. It never shows a
-scrollbar (the owner's rule). By default, the end with more beyond it fades and shows a round arrow. Hover an arrow and the row
+scrollbar (the owner's rule). The end with more beyond it fades and shows a round arrow. Hover an arrow and the row
 glides; click it and it moves a page. The behaviour is `src/lib/ui/jumpCarousel.ts`.
 
 ```svelte
@@ -38,25 +38,15 @@ With `bare`, give the child row the `car-list` class as usual.
 </Carousel>
 ```
 
-The New Design phone lab variant uses a flat, full-height 24px edge with a contrasting chevron and a 44px-wide
-hit target. Its solid fill matches the local stage or drawer surface in each theme; for a custom non-flat surface,
-set `--car-option-edge-fill` to the intended solid token. No circle, border, shadow, gradient, or reserved gutter.
-At the start show only Later, in the middle both when both directions overflow, at the end only Earlier, and
-when all choices fit show neither. Clamp the paint to the scrollport itself, including its exact top, bottom,
-and outside edges; never paint over its outer margins. Earlier/later follow reading direction in LTR and RTL. Keep naturally wrapped
-choices (including Shapes and Polarity) wrapped and leave non-lab carousels on the default treatment.
+New Design phone labs use the shared 32px circular arrow inside a 44px touch target. Each arrow overlays its
+own scroll edge, centered vertically on the actual list rather than the wrapper margins. It has a solid
+theme fill and there is no background fade on these strips. It never reserves a gutter. Show only Later at the start, only Earlier at the end, both when both directions overflow, and
+neither when the choices fit. Earlier/later follow the reading direction in LTR and RTL. Preserve rows that
+deliberately wrap, and do not convert compact control groups into carousels just to give them arrows.
 
-For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in phone
-portrait and landscape in the New Design, then switch to Classic and desktop. Verify the first and last
-options keep their padding and hit targets, the flat edge matches the local surface in light and dark, and
-earlier/later reverse in RTL.
+For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in a phone
+viewport with the new design, then switch to Classic and desktop. Verify the inactive arrow never blocks the
+first or last option, the solid circles work in light and dark without a fade, and earlier/later reverse in RTL.
+Ordinary non-lab Carousels still use the standard edge fade.
 For optional automation, install Playwright in a scratch project with `pnpm add -D playwright` and
-`pnpm exec playwright install chromium`. Playwright is not needed for the app build. Run the actual-route
-regression against your local dev or preview server:
-
-```sh
-ARSENAL_URL=http://127.0.0.1:4321 PLAYWRIGHT_MODULE=/path/to/scratch/node_modules/playwright \
-  node scripts/test-phone-option-strip-edges.mjs
-```
-
-Optionally set `CHROMIUM_EXECUTABLE` for a local browser build and `ARSENAL_EVIDENCE_DIR` to save strip crops.
+`pnpm exec playwright install chromium`. Playwright is not needed for the app build.

@@ -892,7 +892,7 @@
 :root[data-surface="phone"] .flat .s-head .lede{margin-top:12px;font-size:15.5px}
 :root[data-surface="phone"] .flat .unit-track{margin-inline:-18px}
 :root[data-surface="phone"] .flat .unit-rail{padding-inline:18px;scroll-padding-inline:18px}
-/* Floating arrows on regular Carousels stay inset; lab option edges align to their own scrollport. */
+/* The ordinary Carousel keeps its outer inset; lab circles use the actual list edges. */
 :root[data-surface="phone"] .flat :where(.car-track:not([data-carousel-lab]))>.car-arrow[data-dir="-1"]{left:8px}
 :root[data-surface="phone"] .flat :where(.car-track:not([data-carousel-lab]))>.car-arrow[data-dir="1"]{right:8px}
 :root[data-surface="phone"] .flat .u-detail :is(h2,h3){font-size:17px}
