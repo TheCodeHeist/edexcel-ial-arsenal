@@ -1,9 +1,11 @@
 <script lang="ts" generics="P extends string">
+  import { persistentHeadroom } from './persistentHeadroom';
   /* A single nonmodal surface for workspace controls whose launchers and panes stay mounted. */
   import { onMount, tick, untrack, type Snippet } from 'svelte';
   import Notch from '../dialog/Notch.svelte';
   import { SHEET_SNAPS, SheetMotion, type SheetSurface } from '../dialog/sheet';
   import '../dialog/dialog.css';
+  import { modesDock } from './modesDock';
 
   type Pane = { id: P; label: string; icon?: Snippet };
 
@@ -76,8 +78,11 @@
         endWidth = root.offsetWidth;
         startWidth = Math.min(endWidth, dock.offsetWidth || 160);
         const clearance = getComputedStyle(root);
-        const maximum = Math.max(floor + 2, document.documentElement.clientHeight - keyboardInset
-          - parseFloat(clearance.paddingBottom) - parseFloat(clearance.paddingTop));
+        const visibleBottom = document.documentElement.clientHeight - keyboardInset - parseFloat(clearance.paddingBottom);
+        const fallbackTop = parseFloat(clearance.paddingTop);
+        const requestedHeight = pixels ? Math.max(...pixels) : visibleBottom;
+        const top = persistentHeadroom(root, fallbackTop, Math.max(fallbackTop, visibleBottom - requestedHeight), endWidth);
+        const maximum = Math.max(floor + 2, visibleBottom - top);
         const heights = (pixels ?? [maximum]).map(h => Math.min(maximum, Math.max(floor + 1, Math.round(h))));
         high = Math.max(...heights);
         low = heights[0];
@@ -168,6 +173,10 @@
     const desired = readSnap?.(value) ?? fallback;
     return Math.min(Math.max(0, Number.isInteger(desired) ? desired : 0), SHEET_SNAPS.length - 1);
   }
+
+  $effect(() => {
+    if ($modesDock === 'hidden') untrack(() => close(false));
+  });
 
   $effect(() => {
     if (!area || !shell || !rail || !panel) return;
@@ -284,6 +293,7 @@
 <svelte:window onkeydown={escape} />
 
 <div class="ui-persistent-group" class:holding={!!holding} bind:this={area}
+  data-modes-dock={$modesDock} inert={$modesDock === 'hidden'}
   style:--group-keyboard="{keyboardInset}px" style:--group-rail-height="{railHeight}px">
   <div class="group-shell" class:rim aria-label={panes.find(item => item.id === pane)?.label ?? label}
     role="region" tabindex="-1" inert={!open} aria-hidden={!open} bind:this={shell}>

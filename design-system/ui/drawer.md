@@ -42,6 +42,12 @@ in view.
 - A snap point is a height the sheet can rest at: a share of the screen (`0.5`) or pixels (`'320px'`), lowest
   first. Heights come from the layout viewport, so a phone keyboard opening doesn't shrink the sheet.
 - It opens at `openingSnap()`: the top on a phone, half-way elsewhere. Bind `snap` to follow it.
+- The New Design phone lab **Modes** picker is a bounded exception: `fitInitialSnap` measures the actual
+  rendered options and uses that natural height as its lower stop, with the full stop still available.
+  If the content is too tall to fit, the existing stops stay in place and it opens fully with scroll.
+  Modes opts into the reusable `sheetPreset="calm-dim"`: a 360ms non-overshooting enter and exit
+  with a dark dimmer that follows the sheet. Default drawers keep their current scrim, motion and stop policy.
+  Quick Tools still opens fully on phones with its ordinary motion.
 - The sheet is as tall as the highest snap point. At lower points, the rest of it is below the screen's edge.
 - `snapPoints` exists for the rare sheet that needs other heights (the lab workspace below uses its own). Leave it
   out otherwise.
@@ -166,6 +172,9 @@ and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root
 - The surrounding stage remains in the normal tab and pointer order. Escape from within the panel and drag-down
   dismiss it (unless `dismissible={false}`, which leaves the launcher’s Done action available); clicking the stage is not intercepted. Use the modal Drawer if an outside tap must close instead.
 - Reserve room below important stage content for the launcher in the calling workspace, not in the primitive.
+- The mobile lab's native Modes picker closes and temporarily hides the persistent workspace drawer. On dismissal,
+  the closed launcher rises back into place (instantly with reduced motion), without changing saved pane heights.
+  The native modal owns pointer and keyboard focus throughout.
 
 Local smoke test: start the dev server, install Playwright and Chromium in a throwaway workspace, then set
 `ARSENAL_URL` to the local server origin and `PLAYWRIGHT_MODULE` to the installed Playwright package before running
@@ -179,7 +188,13 @@ not a replacement for typing on an actual iPhone.
 
 Use `Drawer.PersistentGroup` only for a workspace with several persistent launchers
 for one sheet. It uses the same Notch and SheetMotion as the single-pane drawer. The
-stage remains in the document's normal focus order and does not resize.
+stage remains in the document's normal focus order and does not resize. Both single and grouped drawers cap their
+highest phone stop below the measured sticky lab header only when it would block an actual header control
+(such as in short landscape or with a tall safe area). Lower stops remain unchanged if they fit; native modal
+stops are unaffected.
+
+The expanded and compact positions and touch behavior can be verified with
+`node scripts/test-persistent-header-headroom.mjs "$ARSENAL_URL"`.
 
 ```svelte
 <Drawer.PersistentGroup {panes} bind:pane bind:open bind:snap

@@ -13,6 +13,8 @@
   import DataBooklet from './DataBooklet.svelte';
   import { indicator } from '../../lib/motion';
   import * as Drawer from './drawer';
+  import { coverModesDock, resetModesDock, revealModesDock } from './drawer/modesDock';
+  import { buttonClass } from './button';
   import { initLayout, getLayout, onLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
   import { getSurface, onSurface } from '../../lib/surface';
   import { kernel } from '../../lib/kernel/store.svelte';
@@ -35,6 +37,7 @@
   let toolsSheet = $state(false);
   let phone = $state(typeof window !== 'undefined' && getSurface().surface === 'phone');
   let activeOverlay: Overlay | null = null;
+  const modesOwner = {};
   let queuedTool: Tool | null = null;
   let ly = $state<LayoutChoice>('classic');
   const betaPhone = $derived(ly === 'next' && phone);
@@ -53,6 +56,7 @@
     const offSurface = onSurface((s) => (phone = s.surface === 'phone'));
     return () => {
       offLayout(); offSurface();
+      resetModesDock(modesOwner);
       if (activeOverlay) onPhoneOverlayChange?.(false, activeOverlay);
     };
   });
@@ -66,16 +70,26 @@
     onselect(v);
   }
 
-  function toggleOverlay(kind: Overlay) {
+  function toggleOverlay(kind: Overlay, trigger?: HTMLButtonElement) {
     const opening = !(kind === 'modes' ? modeSheet : toolsSheet);
     if (betaPhone && opening) {
       if (activeOverlay) return;
       activeOverlay = kind;
+      if (kind === 'modes') {
+        // Preserve the native dialog's return target even when a phone does not focus the tapped button.
+        trigger?.focus({ preventScroll: true });
+        coverModesDock(modesOwner);
+      }
       onPhoneOverlayChange?.(true, kind);
     }
     modeSheet = kind === 'modes' && opening;
     toolsSheet = kind === 'tools' && opening;
   }
+
+  $effect(() => {
+    if (!betaPhone) resetModesDock(modesOwner);
+    else if (!modeSheet && activeOverlay === 'modes') revealModesDock(modesOwner);
+  });
 
   function overlayClosed(kind: Overlay) {
     if (activeOverlay !== kind) return;
@@ -156,7 +170,7 @@
         class="app-mode-pill"
         aria-haspopup="dialog"
         aria-expanded={modeSheet}
-        onclick={() => toggleOverlay('modes')}
+        onclick={(event) => toggleOverlay('modes', event.currentTarget)}
       >
         <span>{activeLabel}</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -190,9 +204,15 @@
   {@render modeTabs()}
 
   <Drawer.Root bind:open={modeSheet}>
-    <Drawer.Content label={`Switch ${title} mode`}
+    <Drawer.Content label={`Switch ${title} mode`} class={betaPhone ? 'app-mode-sheet' : ''} fitInitialSnap={betaPhone} sheetPreset={betaPhone ? 'calm-dim' : undefined}
       syncSheetScrim={betaPhone} onClosed={() => overlayClosed('modes')}>
-      <Drawer.Header title={`${title} · Modes`} />
+      <Drawer.Header title={`${title} · Modes`} close={!betaPhone}>
+        {#snippet actions()}
+          {#if betaPhone}
+            <Drawer.Close class={buttonClass({ class: 'app-mode-done' })}>Done</Drawer.Close>
+          {/if}
+        {/snippet}
+      </Drawer.Header>
       <Drawer.Body class="app-mode-grid">
         {#each tabs as [v, long] (v)}
           <button type="button" class="app-mode-item" aria-pressed={value === v} onclick={() => pickMode(v)}>

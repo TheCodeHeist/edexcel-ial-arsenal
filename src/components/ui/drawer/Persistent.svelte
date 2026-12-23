@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { persistentHeadroom } from './persistentHeadroom';
   import { onMount, untrack, type Snippet } from 'svelte';
   import { Icon } from '../icon';
   import type { IconName } from '../icon/icons';
   import Notch from '../dialog/Notch.svelte';
   import { SHEET_SNAPS, SheetMotion, type SheetSurface } from '../dialog/sheet';
   import '../dialog/dialog.css';
+  import { modesDock } from './modesDock';
 
   let {
     open = $bindable(false), snap = $bindable(0),
@@ -43,11 +45,15 @@
         maxLip = document.documentElement.dataset.surface === 'phone' && document.documentElement.dataset.ui === 'flat' ? 4 : 0;
         const inset = parseFloat(getComputedStyle(area).paddingBottom) || 0;
         const viewport = document.documentElement.clientHeight;
-        const maximum = Math.max(minHeight + 2, viewport - inset - 16);
-        const heights = (pixels ?? [maximum]).map((h) => Math.min(maximum, Math.max(minHeight + 1, Math.round(h))));
-        high = Math.max(...heights); low = heights[0];
         const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
         fullWidth = Math.min(area.clientWidth, (rem || 16) * 34);
+        const fallbackTop = 16;
+        const requestedHeight = pixels ? Math.max(...pixels) : viewport;
+        const top = persistentHeadroom(area, fallbackTop, Math.max(fallbackTop, viewport - inset - requestedHeight), fullWidth);
+        node.style.setProperty('--persistent-headroom', `${top}px`);
+        const maximum = Math.max(minHeight + 2, viewport - inset - top);
+        const heights = (pixels ?? [maximum]).map((h) => Math.min(maximum, Math.max(minHeight + 1, Math.round(h))));
+        high = Math.max(...heights); low = heights[0];
         pillWidth = Math.min(fullWidth, Math.max(112, (caption?.offsetWidth ?? 64) + 44));
         return { offsets: heights.map((h) => high - h), closed: high - minHeight };
       },
@@ -89,6 +95,10 @@
     };
   }
 
+  $effect(() => {
+    if ($modesDock === 'hidden') open = false;
+  });
+
   // This lifecycle intentionally tracks only presentation and element identity.
   // Geometry and snap updates, including keyboard resize, cannot re-enter it or refocus.
   $effect(() => {
@@ -118,7 +128,7 @@
       } else {
         // A queued focusout must not restore the typing stop over the closed pill.
         engine?.forgetTypingRestore();
-        if (panel?.contains(document.activeElement)) button?.focus({ preventScroll: true });
+        if ($modesDock !== 'hidden' && panel?.contains(document.activeElement)) button?.focus({ preventScroll: true });
         engine?.measure();
         void engine?.exit();
       }
@@ -171,7 +181,8 @@
 
 <svelte:window onkeydown={escape} />
 
-<div class="ui-persistent-area" style:--persistent-keyboard={`${keyboardInset}px`}>
+<div class="ui-persistent-area" data-modes-dock={$modesDock} inert={$modesDock === 'hidden'}
+  style:--persistent-keyboard={`${keyboardInset}px`}>
   <div class="ui-persistent" class:open bind:this={shell}>
     <span class="ui-persistent-caption" class:icon-label={!!launcherIcon} aria-hidden="true" inert bind:this={caption}>
       {@render launcherContent(false)}
@@ -201,7 +212,7 @@
     pointer-events:none;
   }
   .ui-persistent {
-    --persistent-limit:max(52px, calc(100dvh - var(--persistent-keyboard, 0px) - env(safe-area-inset-bottom, 0px) - 24px));
+    --persistent-limit:max(52px, calc(100dvh - var(--persistent-keyboard, 0px) - env(safe-area-inset-bottom, 0px) - var(--persistent-gap) - var(--persistent-headroom, 16px)));
     position:relative; box-sizing:border-box; height:52px; min-height:52px; max-height:calc(var(--persistent-limit) + var(--persistent-lip,0px));
     padding-block-end:var(--persistent-lip,0px); translate:0 var(--persistent-lip,0px);
     width:max-content; max-width:min(100%, 34rem); display:grid; grid-template-rows:minmax(0, 1fr) 52px;
