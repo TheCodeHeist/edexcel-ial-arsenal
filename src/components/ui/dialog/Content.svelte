@@ -11,7 +11,7 @@
   import { tick, untrack, type Snippet } from 'svelte';
   import { useDialog, lockScroll, sheetForm } from './context.svelte';
   import Notch from './Notch.svelte';
-  import { SheetMotion, dialogSurface, contentOpeningPlan, openingSnap, SHEET_SNAPS, type SnapPoint } from './sheet';
+  import { SheetMotion, dialogSurface, calmPhoneDrawers, contentOpeningPlan, openingSnap, SHEET_SNAPS, type SnapPoint } from './sheet';
   import type { HTMLDialogAttributes } from 'svelte/elements';
 
   let {
@@ -63,10 +63,12 @@
   const defaultPoints = $derived(snapPoints ?? SHEET_SNAPS);
   const points = $derived(fitPoints ?? defaultPoints);
   const multi = $derived(points.length > 1);
-  const syncScrim = $derived(syncSheetScrim || sheetPreset === 'calm-dim');
+  let phoneDrawerMotion = $state(false);
+  const calmMotion = $derived(phoneDrawerMotion || sheetPreset === 'calm-dim');
+  const syncScrim = $derived(syncSheetScrim || calmMotion);
 
   const config = () => ({
-    snapPoints: points, snap, dismissible, closeThreshold, modalMotion: sheetPreset === 'calm-dim' ? 'calm' as const : undefined,
+    snapPoints: points, snap, dismissible, closeThreshold, modalMotion: calmMotion ? 'calm' as const : undefined,
     onSnap: (i: number) => { snap = i; },
     onDismiss: () => { ctx.open = false; },
   });
@@ -105,6 +107,7 @@
       back = document.activeElement as HTMLElement | null;
       shown = true;
       const sheet = sheetForm(kind);
+      phoneDrawerMotion = kind === 'drawer' && calmPhoneDrawers();
       if (sheet) b.style.transform = 'translateY(110%)';
       if (sheet && syncScrim) dlg.style.setProperty('--ui-scrim-o', '0');
       else dlg.style.removeProperty('--ui-scrim-o');
@@ -174,7 +177,7 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-<dialog bind:this={el} class="ui-dialog" data-kind={kind} data-size={size} data-align={align} data-sync-sheet-scrim={syncScrim ? '' : undefined} data-sheet-preset={sheetPreset} {...rest}
+<dialog bind:this={el} class="ui-dialog" data-kind={kind} data-size={size} data-align={align} data-sync-sheet-scrim={syncScrim ? '' : undefined} data-sheet-preset={sheetPreset ?? (phoneDrawerMotion ? 'calm-dim' : undefined)} {...rest}
   aria-label={label}
   aria-labelledby={label || !ctx.hasTitle ? undefined : ctx.titleId}
   aria-describedby={ctx.hasDescription ? ctx.descriptionId : undefined}

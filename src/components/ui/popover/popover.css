@@ -25,7 +25,7 @@
   padding:0 16px calc(var(--ui-sheet-under) + 16px + env(safe-area-inset-bottom,0px));
   border-radius:var(--sheet-r);border-bottom:0;box-shadow:var(--sheet-shadow);will-change:transform}
 .ui-popover[data-sheet]::backdrop{background:var(--scrim);opacity:var(--ui-scrim-o,1);transition:opacity .25s}
-.ui-popover[data-sheet][data-dragging]::backdrop{transition:none}
+.ui-popover[data-sheet]:is([data-dragging],[data-sync-sheet-scrim])::backdrop{transition:none}
 .ui-popover[data-sheet] > .ui-grab{display:flex;justify-content:center;position:sticky;top:0;z-index:1;margin:0 -16px 4px;
   padding:6px 0 4px;background:inherit;border-radius:inherit}
 .ui-popover[data-sheet] [data-drag-handle]{touch-action:none;cursor:grab}

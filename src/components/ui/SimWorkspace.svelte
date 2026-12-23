@@ -10,6 +10,7 @@
   import { onMount, tick } from 'svelte';
   import { outsideDrawerTap } from './drawer/outsideTap';
   import * as Drawer from './drawer';
+  import { calmPhoneDrawers } from './dialog/sheet';
 
   type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'stock' | 'notebook';
   type PaneIcon = 'stage' | 'sliders' | 'book' | 'grid' | 'flask';
@@ -99,6 +100,7 @@
     stopEngine();
     engine = new Drawer.SheetMotion(surface(cap), () => ({
       snapPoints: SNAPS, snap, dismissible: true, closeThreshold: 0.3,
+      modalMotion: calmPhoneDrawers() ? 'calm' : undefined,
       onSnap: (i) => { snap = i; },
       onDismiss: closed,
     }));

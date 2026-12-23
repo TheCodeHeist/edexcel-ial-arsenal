@@ -7,7 +7,7 @@
    Notch.svelte draws (NOTCH_HTML): <div class="ui-grab" data-drag-handle><button type="button" class="ui-notch" …><i></i></button></div>.
    Anything else marked data-drag-handle (a header) drags it too. The CSS for the dialog's sheet form keys off
    [data-sheet], which this sets while it is in charge. */
-import { SheetMotion, dialogSurface, openingSnap, SHEET_SNAPS } from './sheet';
+import { SheetMotion, dialogSurface, calmPhoneDrawers, openingSnap, SHEET_SNAPS } from './sheet';
 
 /** The notch, for markup written as a string. Notch.svelte draws the same. */
 export const NOTCH_HTML = '<div class="ui-grab" data-drag-handle><button type="button" class="ui-notch" '
@@ -26,8 +26,14 @@ export interface NativeSheet {
 export function nativeSheet(dlg: HTMLElement, box: HTMLElement, onDismiss: () => void): NativeSheet {
   let snap = 0;
   dlg.dataset.sheet = '';
-  const engine = new SheetMotion(dialogSurface(dlg, box), () => ({
+  const calm = calmPhoneDrawers();
+  if (calm) {
+    dlg.dataset.syncSheetScrim = '';
+    dlg.style.setProperty('--ui-scrim-o', '0');
+  }
+  const engine = new SheetMotion(dialogSurface(dlg, box, calm), () => ({
     snapPoints: SHEET_SNAPS, snap, dismissible: true, closeThreshold: 0.3,
+    modalMotion: calm ? 'calm' : undefined,
     onSnap: (i) => { snap = i; },
     onDismiss,
   }));
@@ -53,6 +59,7 @@ export function nativeSheet(dlg: HTMLElement, box: HTMLElement, onDismiss: () =>
       box.removeEventListener('click', tap);
       box.removeEventListener('keydown', keys);
       delete dlg.dataset.sheet;
+      if (calm) delete dlg.dataset.syncSheetScrim;
     },
   };
 }
