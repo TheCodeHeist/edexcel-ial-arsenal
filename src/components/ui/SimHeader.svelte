@@ -33,6 +33,8 @@
   let tabEl = $state<HTMLElement>();
   let modeSheet = $state(false);
   let toolsSheet = $state(false);
+  // Separate first-open defaults; subsequent notch changes stay in this mounted header.
+  let betaToolsSnap = $state(1), classicToolsSnap = $state(0);
   let phone = $state(typeof window !== 'undefined' && getSurface().surface === 'phone');
   let activeOverlay: Overlay | null = null;
   let queuedTool: Tool | null = null;
@@ -209,7 +211,10 @@
   </Drawer.Root>
 
   <Drawer.Root bind:open={toolsSheet}>
-    <Drawer.Content label="Tools and settings" onClosed={() => overlayClosed('tools')}>
+    <Drawer.Content label="Tools and settings"
+      bind:snap={() => betaPhone ? betaToolsSnap : classicToolsSnap,
+        (snap) => { if (betaPhone) betaToolsSnap = snap; else classicToolsSnap = snap; }}
+      onClosed={() => overlayClosed('tools')}>
       <Drawer.Header title="Tools & Settings" />
       <Drawer.Body class="app-action-list">
         <div class="app-action-pair">
