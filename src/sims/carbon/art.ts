@@ -6,12 +6,14 @@ import { TESTS, type TestResult } from './data';
 
 const D2R = Math.PI / 180;
 
-export const SIGIL = `<svg class="sigil" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="currentColor">
-  <g class="s1"><circle cx="200" cy="200" r="190" stroke-width="1"/><circle cx="200" cy="200" r="178" stroke-width="5" stroke-dasharray="1 9.33" opacity=".8"/>
-  ${Array.from({ length: 12 }, (_, i) => { const a = i * 30 * D2R; return `<circle cx="${(200 + 184 * Math.cos(a)).toFixed(1)}" cy="${(200 + 184 * Math.sin(a)).toFixed(1)}" r="3.2" fill="currentColor" stroke="none"/>`; }).join('')}</g>
-  <g class="s2"><circle cx="200" cy="200" r="150" stroke-width="1" stroke-dasharray="3 6"/><path d="M200 50 L330 275 L70 275Z M200 350 L70 125 L330 125Z" stroke-width="1" opacity=".55"/></g>
-  <g class="s3"><path d="M200 82 L302 141 L302 259 L200 318 L98 259 L98 141Z" stroke-width="1.6"/><circle cx="200" cy="200" r="70" stroke-width="1.2"/>
-  ${Array.from({ length: 6 }, (_, i) => { const a = (i * 60 - 90) * D2R; return `<circle cx="${(200 + 118 * Math.cos(a)).toFixed(1)}" cy="${(200 + 118 * Math.sin(a)).toFixed(1)}" r="5" fill="currentColor" stroke="none"/>`; }).join('')}</g></svg>`;
+// Identical drawings in independent SVG layers: animate each outer layer
+// about its centre instead of moving SVG group geometry every frame.
+export const SIGIL = `<div class="sigil" aria-hidden="true">
+  <svg class="s1" viewBox="0 0 400 400" fill="none" stroke="currentColor"><circle cx="200" cy="200" r="190" stroke-width="1"/><circle cx="200" cy="200" r="178" stroke-width="5" stroke-dasharray="1 9.33" opacity=".8"/>
+  ${Array.from({ length: 12 }, (_, i) => { const a = i * 30 * D2R; return `<circle cx="${(200 + 184 * Math.cos(a)).toFixed(1)}" cy="${(200 + 184 * Math.sin(a)).toFixed(1)}" r="3.2" fill="currentColor" stroke="none"/>`; }).join('')}</svg>
+  <svg class="s2" viewBox="0 0 400 400" fill="none" stroke="currentColor"><circle cx="200" cy="200" r="150" stroke-width="1" stroke-dasharray="3 6"/><path d="M200 50 L330 275 L70 275Z M200 350 L70 125 L330 125Z" stroke-width="1" opacity=".55"/></svg>
+  <svg class="s3" viewBox="0 0 400 400" fill="none" stroke="currentColor"><path d="M200 82 L302 141 L302 259 L200 318 L98 259 L98 141Z" stroke-width="1.6"/><circle cx="200" cy="200" r="70" stroke-width="1.2"/>
+  ${Array.from({ length: 6 }, (_, i) => { const a = (i * 60 - 90) * D2R; return `<circle cx="${(200 + 118 * Math.cos(a)).toFixed(1)}" cy="${(200 + 118 * Math.sin(a)).toFixed(1)}" r="5" fill="currentColor" stroke="none"/>`; }).join('')}</svg></div>`;
 export function bottleSVG() {
   return `<svg width="44" height="70" viewBox="0 0 44 70" aria-hidden="true"><path d="M16 4h12v14l10 12v34a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V30l10-12z" fill="#e9eef0" stroke="#33424a" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 40h29v24a2.5 2.5 0 0 1-2.5 2.5H10a2.5 2.5 0 0 1-2.5-2.5z" fill="#cfd9de"/><rect x="11" y="34" width="22" height="14" rx="2" fill="#fff" stroke="#33424a" stroke-width="1"/><text x="22" y="44" text-anchor="middle" font-family="PT Serif,serif" font-weight="700" font-size="11" fill="#33424a">?</text></svg>`;
 }

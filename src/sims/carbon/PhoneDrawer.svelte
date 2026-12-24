@@ -13,6 +13,10 @@
   } = $props();
 
   let group = $state<{ close: (restoreFocus?: boolean) => void; suspendForItemDrag: () => boolean; finishItemDrag: (placed: boolean) => void }>();
+  // Do not build the material inventories before the student opens them.
+  // Keep visited panes mounted to retain search, scroll and drag handoff state.
+  let mounted = $state<Record<P, boolean>>({ c: false, r: false });
+  $effect(() => { if (modern && open && !mounted[pane]) mounted[pane] = true; });
   const stops = drawerSnapMemory<P>('carbon-alchemy', () => 'expanded');
   const readSnap = (value: P) => stops.readSnap(value) === 'expanded' ? 1 : 0;
   const onSnap = (value: P, index: number) => stops.saveSnap(value, index === 1 ? 'expanded' : 'compact');
@@ -47,7 +51,7 @@
       {#snippet content(key)}
         <div class="cb-drawer carbon-materials">
           {#if tip}<p class="carbon-drawer-tip">{tip}</p>{/if}
-          {@render renderPane(key)}
+          {#if mounted[key] || (open && pane === key)}{@render renderPane(key)}{/if}
         </div>
       {/snippet}
     </Drawer.PersistentGroup>

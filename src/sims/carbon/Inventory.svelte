@@ -22,7 +22,7 @@
       .filter((id) => (!g || g.includes(CP[id].cls)) && (!s || CP[id].n.toLowerCase().includes(s) || CP[id].st.toLowerCase().includes(s) || CLASSN[CP[id].cls].toLowerCase().includes(s)));
   });
   const left = $derived(LABSET.size - app.labFound);
-  async function redraw() { await tick(); enter(grid, '.cc', '--i', 14); }
+  async function redraw() { await tick(); enter(grid); }
   // new discoveries pop into the grid
   $effect(() => { if (app.freshIds.length) redraw(); });
 
@@ -39,7 +39,7 @@
   </div>
 </div>
 <div class="inv-grid" bind:this={grid}>
-  {#each list as id (id)}<CompoundCard {id} fresh={app.freshIds.includes(id)} />{/each}
+  {#each list as id, i (id)}<CompoundCard {id} {i} fresh={app.freshIds.includes(id)} />{/each}
   {#if !list.length}<p class="lockmsg">Nothing here yet{q ? ` matching “${q}”` : ''}. {app.prefs.free ? '' : 'React compounds to discover more.'}</p>{/if}
   {#if !app.prefs.free && !q && group === 'all' && left > 0}<div class="cc cc-ghost">{left} more<br />to discover</div>{/if}
 </div>

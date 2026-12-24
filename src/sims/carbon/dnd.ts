@@ -6,11 +6,11 @@
 import type { Circle } from './circle.svelte';
 
 interface DragState { card: HTMLElement; x: number; y: number; id: number; type: string; started: boolean; moved?: boolean; item: string;
-  heldDrawer?: boolean; lp?: ReturnType<typeof setTimeout>; ghost?: HTMLElement; gw?: number; gh?: number }
+  heldDrawer?: boolean; lp?: ReturnType<typeof setTimeout>; ghost?: HTMLElement; gw?: number; gh?: number;
+  vessel?: HTMLElement; slotCache?: HTMLElement[]; over?: HTMLElement | null; frame?: number; px?: number; py?: number }
 
 export function installDnd(o: { active: () => Circle | null; closeDrawer: (restoreFocus?: boolean) => void; suspendDrawer: () => boolean; finishDrawer: (placed: boolean) => void }) {
   let drag: DragState | null = null, suppressClick = false;
-  const slots = () => (o.active()?.vessel?.querySelectorAll<HTMLElement>('.slot') ?? []) as Iterable<HTMLElement>;
   const slotAt = (x: number, y: number) => document.elementFromPoint(x, y)?.closest<HTMLElement>('.slot') ?? null;
 
   function start(st: DragState, x: number, y: number) {
@@ -23,22 +23,42 @@ export function installDnd(o: { active: () => Circle | null; closeDrawer: (resto
     const g = st.card.cloneNode(true) as HTMLElement; g.classList.add('ghost'); g.classList.remove('dragging', 'fresh', 'in-slot');
     g.style.width = Math.min(170, st.card.offsetWidth) + 'px';
     document.body.appendChild(g); st.ghost = g; st.gw = g.offsetWidth; st.gh = g.offsetHeight;
-    for (const s of slots()) s.classList.add('can');
-    move(st, x, y);
+    st.vessel = C.vessel ?? undefined;
+    st.slotCache = [...(st.vessel?.querySelectorAll<HTMLElement>('.slot') ?? [])];
+    for (const s of st.slotCache) s.classList.add('can');
+    moveNow(st, x, y);
+  }
+  function moveNow(st: DragState, x: number, y: number) {
+    // Hit-test before writing style, against the actual active circle only.
+    // The ghost doesn't catch pointer events. Avoid scanning the document
+    // or rewriting classes when the pointer is still over the same slot.
+    const hit = slotAt(x, y);
+    const over = hit && st.vessel?.contains(hit) ? hit : null;
+    st.ghost!.style.transform = `translate3d(${x - st.gw! / 2}px,${y - st.gh! / 2}px,0)`;
+    if (st.over !== over) {
+      st.over?.classList.remove('over');
+      over?.classList.add('over');
+      st.over = over;
+    }
   }
   function move(st: DragState, x: number, y: number) {
-    st.ghost!.style.transform = `translate(${x - st.gw! / 2}px,${y - st.gh! / 2}px)`;
-    const s = slotAt(x, y);
-    document.querySelectorAll('.slot.over').forEach((el) => el !== s && el.classList.remove('over'));
-    s?.classList.add('over');
+    st.px = x; st.py = y;
+    if (st.frame !== undefined) return;
+    st.frame = requestAnimationFrame(() => {
+      st.frame = undefined;
+      if (drag === st && st.ghost) moveNow(st, st.px!, st.py!);
+    });
   }
   function end(st: DragState, x: number, y: number, cancel = false) {
+    if (st.frame !== undefined) cancelAnimationFrame(st.frame);
+    st.frame = undefined;
     st.card.classList.remove('dragging'); document.body.classList.remove('dragging-on');
     st.ghost?.remove();
-    document.querySelectorAll('.slot').forEach((s) => s.classList.remove('can', 'over'));
+    for (const s of st.slotCache ?? []) s.classList.remove('can', 'over');
+    st.over?.classList.remove('over');
     let placed = false;
     const C = o.active();
-    if (!cancel && C?.vessel) {
+    if (!cancel && C?.vessel && C.vessel === st.vessel) {
       const already = C.slots.includes(st.item);
       const s = slotAt(x, y);
       if (s && C.vessel.contains(s)) C.add(st.item, Number(s.dataset.slot));

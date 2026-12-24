@@ -1185,11 +1185,26 @@ export function nextStep(bench: string[], target: string) {
 }
 
 /* ---------- identification ---------- */
-const sig = (id: string) => TESTS.map((t) => testResult(id, t.id).obs).join('|');
+// Immutable compound/test data: compute each signature and formula on demand,
+// then reuse them on subsequent identification challenges.
+const signatures = new Map<string, string>(), formulae = new Map<string, string>();
+function sig(id: string) {
+  let value = signatures.get(id);
+  if (value === undefined) {
+    value = TESTS.map((t) => testResult(id, t.id).obs).join('|');
+    signatures.set(id, value);
+  }
+  return value;
+}
+function formula(id: string) {
+  let value = formulae.get(id);
+  if (value === undefined) { value = molFormula(CP[id].smi); formulae.set(id, value); }
+  return value;
+}
 export function makeOpts(cid: string): string[] {
-  const f = molFormula(CP[cid].smi), s = sig(cid), ORDER = Object.keys(CP);
+  const f = formula(cid), s = sig(cid), ORDER = Object.keys(CP);
   const pool = ORDER.filter((id) => id !== cid && !(['salt', 'grignard', 'polymer', 'diazonium'] as ClassId[]).includes(CP[id].cls) && sig(id) !== s);
-  const iso = shuffle(pool.filter((id) => molFormula(CP[id].smi) === f));
+  const iso = shuffle(pool.filter((id) => formula(id) === f));
   const fam = GROUPS.find((g) => g[2] && g[2].includes(CP[cid].cls));
   const near = shuffle(pool.filter((id) => !iso.includes(id) && UNKNOWNS.includes(id) && fam && fam[2]!.includes(CP[id].cls)));
   const rest = shuffle(pool.filter((id) => !iso.includes(id) && !near.includes(id) && UNKNOWNS.includes(id)));
