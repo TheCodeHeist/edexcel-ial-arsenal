@@ -15,6 +15,7 @@
   import RxCard from './RxCard.svelte';
   import TestCard from './TestCard.svelte';
   import ProcCard from './ProcCard.svelte';
+  import type { QuizSession } from './nearCard';
 
   let { hidden = false }: { hidden?: boolean } = $props();
   const app = useCarbon();
@@ -24,10 +25,22 @@
   let grid = $state<HTMLElement>(), flows = $state<HTMLElement>(), tgrid = $state<HTMLElement>(), prepEl = $state<HTMLElement>();
   let rxEl = $state<HTMLElement>(), testsEl = $state<HTMLElement>(), cardsEl = $state<HTMLElement>(), flowEl = $state<HTMLElement>();
 
+  // The source is immutable after data generation. Build each searchable
+  // string once, and only if the student actually performs a search.
+  const searchText = new Map<number, string>();
+  function searchable(r: typeof CORE[number]) {
+    let text = searchText.get(r.id);
+    if (text === undefined) {
+      text = [CP[r.a].n, CP[r.b] ? CP[r.b].n : RG[r.b].f + ' ' + RG[r.b].n,
+        ...r.p.map((p) => CP[p].n), r.mech, CLASSN[CP[r.a].cls]].join(' ').toLowerCase();
+      searchText.set(r.id, text);
+    }
+    return text;
+  }
   const list = $derived.by(() => {
     const s = q.trim().toLowerCase();
     return CORE.filter((r) => (fFam === 'all' || r.fam === fFam) && (fUnit === 'all' || r.unit === fUnit) &&
-      (!s || [CP[r.a].n, CP[r.b] ? CP[r.b].n : RG[r.b].f + ' ' + RG[r.b].n, ...r.p.map((p) => CP[p].n), r.mech, CLASSN[CP[r.a].cls]].join(' ').toLowerCase().includes(s)));
+      (!s || searchable(r).includes(s)));
   });
   const famOpts = [['all', 'All types', ''] as const, ...(Object.keys(FAM) as Fam[]).map((k) => [k, FAM[k][0], 't-' + k] as const)];
   const unitOpts = [['all', 'All'], ['AS', UNIT.AS], ['A2', UNIT.A2]] as const;
@@ -41,7 +54,8 @@
 
   async function stagger() {
     await tick();
-    if (cx.sub === 'reactions') { if (cx.layout === 'cards') enter(grid, '.rxc'); else enter(flows, '.flow', '--i', 4); }
+    if (hidden) return;
+    if (cx.sub === 'reactions') { if (cx.layout === 'cards') enter(grid); else enter(flows, '.flow', '--i', 4); }
     else if (cx.sub === 'tests') enter(tgrid, '.tcx');
     else enter(prepEl, '.tech,.proc');
   }
@@ -54,10 +68,15 @@
   const flowNodes = (F: Flow) => Object.fromEntries(Object.entries(F.nodes).map(([k, n]) => [k, [n[0], n[1]] as const]));
   const flowEdges = (F: Flow): FlowEdge[] => F.edges.map(([from, to, l1, l2, fam]) => ({ from, to, color: FAM[fam][1], title: FAM[fam][0], label: `<span class="lt">${chem(l1)}</span>`, sub: l2 ? chem(l2) : undefined }));
   let shownLabels = $state<Record<string, boolean>>({});
-  $effect(() => { void cx.epoch; shownLabels = {}; });
+  // Keep answers and filter values when an inactive view releases its DOM.
+  // The existing quiz epoch still resets the exercises and route labels.
+  let rxSessions = $state<Record<number, QuizSession>>({});
+  let testSessions = $state<Record<string, QuizSession>>({});
+  $effect(() => { void cx.epoch; shownLabels = {}; rxSessions = {}; testSessions = {}; });
 </script>
 
 <main class:quiz2={cx.quiz} {hidden}>
+  {#if !hidden}
   <SubTabs label="Codex section" options={[['reactions', 'Reactions', CORE.length], ['tests', 'Tests', TESTS.length], ['preparation', 'Preparation', TECH.length + PREPS.length]]} bind:value={app.cx.sub} />
   <div class="cx-head">
     <p>{INTRO[cx.sub][cx.quiz ? 1 : 0]}</p>
@@ -68,7 +87,8 @@
   </div>
 
   {#key cx.epoch}
-    <div hidden={cx.sub !== 'reactions'} bind:this={rxEl}>
+    {#if cx.sub === 'reactions'}
+    <div bind:this={rxEl}>
       <div class="filters">
         <FilterRow label="Type" options={famOpts} bind:value={fFam} onchange={stagger} />
         <FilterRow label="Level" options={unitOpts} bind:value={fUnit} onchange={stagger} />
@@ -81,10 +101,12 @@
           <Seg label="Layout" options={[['cards', 'Cards'], ['flow', 'Flowchart']]} bind:value={app.cx.layout} />
         </div>
       </div>
-      <div hidden={cx.layout !== 'cards'} bind:this={cardsEl}>
-        <div class="rxgrid2" bind:this={grid}>{#each list as r, i (r.id)}<RxCard {r} {i} />{:else}<p class="empty">No reactions match those filters.</p>{/each}</div>
+      {#if cx.layout === 'cards'}
+      <div bind:this={cardsEl}>
+        <div class="rxgrid2" bind:this={grid}>{#each list as r, i (r.id)}<RxCard {r} {i} session={rxSessions[r.id]} save={(s) => rxSessions[r.id] = s} />{:else}<p class="empty">No reactions match those filters.</p>{/each}</div>
       </div>
-      <div hidden={cx.layout !== 'flow'} bind:this={flowEl}>
+      {:else}
+      <div bind:this={flowEl}>
         <div class="legend">
           <span><i style="--lc:var(--redox)"></i>Redox</span><span><i style="--lc:var(--ligand)"></i>Substitution</span><span><i style="--lc:var(--accent)"></i>Addition</span>
           <span><i style="--lc:var(--amph)"></i>Elimination</span><span><i style="--lc:var(--cond)"></i>Condensation / hydrolysis</span>
@@ -106,13 +128,16 @@
           {/each}
         </div>
       </div>
+      {/if}
     </div>
 
-    <div hidden={cx.sub !== 'tests'} bind:this={testsEl}>
-      <div class="tgrid" bind:this={tgrid}>{#each TESTS as t, i (t.id)}<TestCard {t} {i} />{/each}</div>
+    {:else if cx.sub === 'tests'}
+    <div bind:this={testsEl}>
+      <div class="tgrid" bind:this={tgrid}>{#each TESTS as t, i (t.id)}<TestCard {t} {i} session={testSessions[t.id]} save={(s) => testSessions[t.id] = s} />{/each}</div>
     </div>
 
-    <div hidden={cx.sub !== 'preparation'} bind:this={prepEl}>
+    {:else}
+    <div bind:this={prepEl}>
       <h3 class="prep-sec">Techniques</h3>
       <div class="techgrid">
         {#each TECH as t, i (t.id)}
@@ -125,5 +150,7 @@
       <h3 class="prep-sec">Procedures{cx.quiz ? ' — put the steps in order' : ''}</h3>
       <div class="procs">{#each PREPS as p, i (p.id)}<ProcCard {p} {i} />{/each}</div>
     </div>
+    {/if}
   {/key}
+  {/if}
 </main>
