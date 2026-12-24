@@ -6,9 +6,9 @@
 import type { Circle } from './circle.svelte';
 
 interface DragState { card: HTMLElement; x: number; y: number; id: number; type: string; started: boolean; moved?: boolean; item: string;
-  lp?: ReturnType<typeof setTimeout>; ghost?: HTMLElement; gw?: number; gh?: number }
+  heldDrawer?: boolean; lp?: ReturnType<typeof setTimeout>; ghost?: HTMLElement; gw?: number; gh?: number }
 
-export function installDnd(o: { active: () => Circle | null; closeDrawer: () => void }) {
+export function installDnd(o: { active: () => Circle | null; closeDrawer: (restoreFocus?: boolean) => void; suspendDrawer: () => boolean; finishDrawer: (placed: boolean) => void }) {
   let drag: DragState | null = null, suppressClick = false;
   const slots = () => (o.active()?.vessel?.querySelectorAll<HTMLElement>('.slot') ?? []) as Iterable<HTMLElement>;
   const slotAt = (x: number, y: number) => document.elementFromPoint(x, y)?.closest<HTMLElement>('.slot') ?? null;
@@ -17,7 +17,8 @@ export function installDnd(o: { active: () => Circle | null; closeDrawer: () => 
     const C = o.active(); if (!C || C.busy) { drag = null; return; }
     st.started = true; st.card.classList.add('dragging');
     try { getSelection()?.removeAllRanges(); } catch { /* ignore */ }
-    if (st.card.closest('.ui-dialog')) o.closeDrawer();
+    const inDrawer = st.card.closest('.ui-dialog, .carbon-dock');
+    if (inDrawer) st.heldDrawer = o.suspendDrawer();
     document.body.classList.add('dragging-on');
     const g = st.card.cloneNode(true) as HTMLElement; g.classList.add('ghost'); g.classList.remove('dragging', 'fresh', 'in-slot');
     g.style.width = Math.min(170, st.card.offsetWidth) + 'px';
@@ -35,11 +36,16 @@ export function installDnd(o: { active: () => Circle | null; closeDrawer: () => 
     st.card.classList.remove('dragging'); document.body.classList.remove('dragging-on');
     st.ghost?.remove();
     document.querySelectorAll('.slot').forEach((s) => s.classList.remove('can', 'over'));
-    if (cancel) return;
-    const C = o.active(); if (!C?.vessel) return;
-    const s = slotAt(x, y);
-    if (s && C.vessel.contains(s)) C.add(st.item, Number(s.dataset.slot));
-    else { const el = document.elementFromPoint(x, y); if (el && C.vessel.contains(el)) C.add(st.item); }
+    let placed = false;
+    const C = o.active();
+    if (!cancel && C?.vessel) {
+      const already = C.slots.includes(st.item);
+      const s = slotAt(x, y);
+      if (s && C.vessel.contains(s)) C.add(st.item, Number(s.dataset.slot));
+      else { const el = document.elementFromPoint(x, y); if (el && C.vessel.contains(el)) C.add(st.item); }
+      placed = !already && C.slots.includes(st.item);
+    }
+    if (st.heldDrawer) o.finishDrawer(placed);
   }
 
   const onDown = (e: PointerEvent) => {
@@ -73,7 +79,7 @@ export function installDnd(o: { active: () => Circle | null; closeDrawer: () => 
     if (!card || card.closest('.slot') || suppressClick) return;
     const C = o.active(); if (!C) return;
     C.add(card.dataset.item!);
-    if (card.closest('.ui-dialog')) o.closeDrawer();
+    if (card.closest('.ui-dialog, .carbon-dock')) o.closeDrawer(e.detail === 0);
   };
 
   document.addEventListener('pointerdown', onDown);
@@ -84,6 +90,7 @@ export function installDnd(o: { active: () => Circle | null; closeDrawer: () => 
   document.addEventListener('contextmenu', onMenu);
   document.addEventListener('click', onClick);
   return () => {
+    onCancel();
     document.removeEventListener('pointerdown', onDown);
     document.removeEventListener('pointermove', onMove);
     document.removeEventListener('pointerup', onUp);

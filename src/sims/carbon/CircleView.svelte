@@ -3,6 +3,7 @@
      result, toast, particles), the bench conditions and, unless the phone drawer holds it, the reagent rack. */
   import { chem, esc } from '../../lib/chem';
   import Seg from '../../components/ui/Seg.svelte';
+  import { Toggle } from '../../components/ui/toggle';
   import CopyButton from '../../components/ui/CopyButton.svelte';
   import { CP, RG, CLASSN, FAM, UNIT, TEMPS, CATS, rxPlain, needText, type Reaction } from './data';
   import { SIGIL } from './art';
@@ -107,16 +108,16 @@
   <div class="bench-row">
     <span class="bench-k">Catalyst</span>
     <div class="chiprow bench-chips" role="group" aria-label="Catalyst">
-      <button class="fchip" type="button" aria-pressed={!B.cat} onclick={() => (circle.bench.cat = null)}>None</button>
-      {#each CATS as [c, f] (c)}<button class="fchip" type="button" aria-pressed={B.cat === c} onclick={() => (circle.bench.cat = B.cat === c ? null : c)}>{@html chem(f)}</button>{/each}
+      <Toggle class="carbon-condition-toggle" pressed={!B.cat} onclick={() => (circle.bench.cat = null)}>None</Toggle>
+      {#each CATS as [c, f] (c)}<Toggle class="carbon-condition-toggle" pressed={B.cat === c} onclick={() => (circle.bench.cat = B.cat === c ? null : c)}>{@html chem(f)}</Toggle>{/each}
     </div>
   </div>
   <div class="bench-row">
     <span class="bench-k">Also</span>
     <div class="chiprow bench-chips" role="group" aria-label="Other conditions">
-      <button class="fchip" type="button" aria-pressed={B.uv} onclick={() => (circle.bench.uv = !B.uv)}>UV light</button>
-      <button class="fchip" type="button" aria-pressed={B.dry} onclick={() => (circle.bench.dry = !B.dry)}>Dry (anhydrous)</button>
-      <button class="btn bench-reset" type="button" disabled={!benchSet} onclick={() => circle.resetBench()}>Reset conditions</button>
+      <Toggle class="carbon-condition-toggle" pressed={B.uv} onclick={() => (circle.bench.uv = !B.uv)}>UV light</Toggle>
+      <Toggle class="carbon-condition-toggle" pressed={B.dry} onclick={() => (circle.bench.dry = !B.dry)}>Dry (anhydrous)</Toggle>
+      <span class="bench-reset-slot"><button class="btn bench-reset" type="button" disabled={!benchSet} onclick={() => circle.resetBench()}>Reset conditions</button></span>
     </div>
   </div>
   <p class="bench-note">Conditions are mandatory for every reaction. Choose the temperature, catalyst, UV light or dryness above, then press <b>React</b>.</p>

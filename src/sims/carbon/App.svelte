@@ -2,6 +2,7 @@
   /* Carbon Alchemy. Four modes with hash routes: #lab #synthesis #identify #codex, and #reactions / #flowchart /
      #tests / #preparation for the codex sections. */
   import { watchSurface } from '../../lib/surface';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { onMount, tick } from 'svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -31,8 +32,11 @@
   };
   const views: Record<Tab, HTMLElement | undefined> = $state({ lab: undefined, synthesis: undefined, identify: undefined, codex: undefined });
 
+  let nextPhone = $state(false);
+  let drawer = $state<{ close: (restoreFocus?: boolean) => void; suspendForItemDrag: () => boolean; finishItemDrag: (placed: boolean) => void }>();
   function setTab(t: Tab) {
     const prev = app.tab;
+    if (prev !== t && drawer && nextPhone) drawer.close(false);
     app.tab = t;
     if (t === 'synthesis' && !app.syn.target) app.newSyn();
     if (t === 'identify' && !app.id.cid) app.newUnknown();
@@ -63,11 +67,12 @@
 
   onMount(() => {
     const offSurface = watchSurface((s) => (phone = s.surface === 'phone'));
+    const offNextPhone = watchNextPhone(active => { nextPhone = active; });
     addEventListener('hashchange', fromHash);
     glint('.cc,.rgc,.rxc,.tcx,.tech,.proc,.flow,.tp-row,.opt,.tbtn');
-    const off = installDnd({ active: () => app.active, closeDrawer: () => { drawerOpen = false; } });
+    const off = installDnd({ active: () => app.active, closeDrawer: (restoreFocus) => drawer?.close(restoreFocus), suspendDrawer: () => drawer?.suspendForItemDrag() ?? false, finishDrawer: (placed) => drawer?.finishItemDrag(placed) });
     const offKernel = provideCarbonTools(app, setTab);   // Kernel, the site's AI tutor, can drive the lab while it is open
-    return () => { offSurface(); removeEventListener('hashchange', fromHash); off(); offKernel(); document.documentElement.classList.remove('docked'); };
+    return () => { offSurface(); offNextPhone(); removeEventListener('hashchange', fromHash); off(); offKernel(); document.documentElement.classList.remove('docked'); };
   });
 </script>
 
@@ -81,7 +86,7 @@
 <div bind:this={views.codex}><Codex hidden={app.tab !== 'codex'} /></div>
 
 {#if app.docked}
-  <PhoneDrawer bind:open={drawerOpen} bind:pane tip="Tap to add · hold to drag" nudge={app.active?.needs ?? null}
+  <PhoneDrawer bind:this={drawer} modern={nextPhone} bind:open={drawerOpen} bind:pane tip="Tap to add · hold to drag" nudge={app.active?.needs ?? null}
     panes={[['c', 'Compounds', ICON_C, count || undefined], ['r', 'Reagents', ICON_R]]}>
     {#snippet content(p)}
       {#if p === 'c'}{#if app.tab === 'lab'}<Inventory />{:else}<SynItems />{/if}{:else}<ReagentRack />{/if}

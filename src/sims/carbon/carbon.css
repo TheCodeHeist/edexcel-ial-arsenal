@@ -459,3 +459,60 @@
 .quiz2 .rxc:not(.show) .eq,.quiz2 .rxc:not(.show) .why,.quiz2 .rxc:not(.show) .pname,.quiz2 .tcx:not(.show) .posfor{-webkit-user-select:none;user-select:none}
 .rxc-top .badge{margin-left:auto}
 .quiz2 .rxc:not(.show) .cpy{visibility:hidden}
+
+/* New Design phones use the original lab rail and the shared persistent
+   drawer. The canvas owns the bottom reserve so the fixed rail is never
+   clipped by the scroll container at the last scroll stop (as in d-Block). */
+:root[data-surface="phone"][data-ui="flat"].docked body.sim[data-tool="carbon-alchemy"]{
+  padding-bottom:0;
+}
+:root[data-surface="phone"][data-ui="flat"].docked body.sim[data-tool="carbon-alchemy"] .canvas{
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow:visible;
+}
+.carbon-dock{--group-real-body-padding-bottom:28px}
+.carbon-drawer-tip{margin:0 14px 10px;color:var(--muted);font-size:12px;text-align:center}
+@media(orientation:landscape) and (max-height:500px){
+  .carbon-dock{--group-real-body-padding-bottom:max(4px,calc(20px - env(safe-area-inset-bottom,0px)))}
+}
+/* Display the neutral shared segments independently of the chemistry
+   conditions; compact binary switches keep their visible active state. */
+.bench-reset-slot{display:contents}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .stage-tools{
+  flex:1 1 100%;justify-content:center;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .bench-row{
+  justify-content:center;gap:8px 10px;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .bench-k{
+  width:100%;text-align:center;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .bench .tempseg{
+  margin-inline:auto;max-width:100%;overflow:visible;flex-wrap:wrap;justify-content:center;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .bench .bench-chips{
+  justify-content:center;flex:1 1 100%;row-gap:20px;padding-block:10px;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .bench .carbon-condition-toggle{
+  position:relative;min-height:23.5px;min-width:44px;padding:4px 8px;
+  border-radius:999px;box-shadow:none;font:600 11.5px/1.2 var(--f-mono);
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .bench .carbon-condition-toggle[aria-pressed="false"]{
+  background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:transparent;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .bench .carbon-condition-toggle::after{
+  content:"";position:absolute;inset-inline:0;inset-block-start:50%;block-size:44px;translate:0 -50%;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .bench-reset-slot{
+  display:flex;flex:1 1 100%;justify-content:center;
+}
+:root[data-surface="phone"][data-ui="flat"] body[data-tool="carbon-alchemy"] .stage2 .bench-reset{
+  margin-left:0;
+}
+
+/* Long Codex grids keep their semantic content and card boxes, but skip
+   layout/paint for offscreen card internals. The normal intrinsic height is
+   remembered once measured. The first and approaching cards keep full detail. */
+@supports (content-visibility:auto) {
+  .rxgrid2 .rxc { content-visibility:auto; contain-intrinsic-block-size:auto 228px }
+}
+.enter .rxc:not(.painted) { animation:none }
