@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2020_10",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "A",
+      "idea": "Amyloplasts are membrane-bound organelles in plant cells specialised for storing starch grains.",
+      "right": "An amyloplast is a non-pigmented plastid in plant cells that synthesises and stores starch grains.",
+      "wrong": {
+        "B": "The middle lamella is a layer of pectin (calcium pectate) that cements adjacent plant cell walls together, not a starch store.",
+        "C": "Plasmodesmata are narrow cytoplasmic channels through plant cell walls that allow transport and communication between neighbouring cells.",
+        "D": "The tonoplast is the selectively permeable membrane surrounding the central vacuole, not a starch-storing organelle."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "A",
+      "idea": "Starch is a compact polysaccharide made of $\\alpha$-glucose monomers joined by 1,4- and 1,6-glycosidic bonds.",
+      "right": "Only statement 1 is correct: starch has a compact shape because amylose coils into a helix and amylopectin is branched. Statements 2, 3 and 4 are false: starch contains both 1,4- and 1,6-glycosidic bonds, is made of $\\alpha$-glucose, and is a polysaccharide rather than a polypeptide.",
+      "wrong": {
+        "B": "Only one statement is correct. Starch is made of $\\alpha$-glucose joined by both 1,4- and 1,6-glycosidic bonds, and it is a polysaccharide, not a polypeptide.",
+        "C": "Three of the statements are false: starch does not have 1,6-glycosidic bonds only, is not made of $\\beta$-glucose, and is not a polypeptide.",
+        "D": "Statements 2, 3 and 4 are all false: starch has 1,4- as well as 1,6-glycosidic bonds, is made of $\\alpha$-glucose, and is a polysaccharide rather than a polypeptide."
+      },
+      "checked": "machine"
+    },
+    "1(a)(iii)": {
+      "key": "C",
+      "idea": "Plant tissues such as phloem, sclerenchyma and xylem are made of cells with cellulose cell walls, whereas a vacuole is an internal sac without a cell wall.",
+      "right": "Three of them contain cellulose: phloem, sclerenchyma and xylem all have cell walls containing cellulose (even where sclerenchyma and xylem also have lignin). A vacuole is a fluid-filled sac enclosed by a membrane (tonoplast) and contains no cellulose.",
+      "wrong": {
+        "A": "More than one contains cellulose: phloem, sclerenchyma and xylem all have cellulose in their cell walls.",
+        "B": "Three structures contain cellulose, not two: phloem, sclerenchyma and xylem all have primary cellulose cell walls.",
+        "D": "The vacuole does not contain cellulose because it is bounded by a lipid bilayer membrane (the tonoplast) rather than a cell wall."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "D",
+      "idea": "All living cells—animal, plant and prokaryotic—have a cell surface membrane to enclose the cytoplasm and control what enters and leaves.",
+      "right": "Every cell needs a cell surface membrane (phospholipid bilayer) to separate its cytoplasm from the outside environment and regulate transport, so it is present in animal, plant and prokaryotic cells.",
+      "wrong": {
+        "A": "Plant and prokaryotic cells also have a cell surface membrane inside their cell walls.",
+        "B": "Prokaryotic cells also have a cell surface membrane inside their peptidoglycan cell wall, not just eukaryotic cells.",
+        "C": "Animal cells also have a cell surface membrane; unlike plant and prokaryotic cells, it is their outermost layer because they lack a cell wall."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "C",
+      "idea": "Plant cells have cellulose cell walls and prokaryotic cells have peptidoglycan cell walls, whereas animal cells do not have cell walls.",
+      "right": "Plant cells have cell walls made of cellulose and prokaryotic (bacterial) cells have cell walls made of peptidoglycan. Animal cells have no cell wall, only a cell surface membrane.",
+      "wrong": {
+        "A": "Prokaryotic cells also have a cell wall (made of peptidoglycan), so cell walls are not found only in plant cells.",
+        "B": "Animal cells do not have a cell wall, whereas prokaryotic cells do have one.",
+        "D": "Animal cells have no cell wall; only a flexible cell surface membrane surrounds an animal cell."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "C",
+      "idea": "Mitosis progresses from interphase (C) through prophase (chromosomes condense), metaphase (line up at the equator), anaphase (chromatids separate) to telophase/cytokinesis (two cells).",
+      "right": "C shows an uncondensed nucleus in interphase (1st). D shows condensed, scattered chromosomes in prophase (2nd). B shows chromosomes lined up across the equator in metaphase (3rd). E shows chromatids pulled to opposite poles in anaphase (4th). A shows two new nuclei and a dividing cell wall in telophase/cytokinesis (5th), giving C D B E A.",
+      "wrong": {
+        "A": "This is the sequence completely backwards: A shows two daughter cells already separated by a new cell wall at the end of division, and C is the starting nucleus.",
+        "B": "This starts with A (two separated daughter cells after division) and puts C (the uncondensed interphase nucleus) in the middle instead of first.",
+        "D": "This puts metaphase (B) and anaphase (E) before prophase (D). Chromosomes must condense in prophase (D) before lining up at the equator in metaphase (B) and separating in anaphase (E)."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "A",
+      "idea": "Independent assortment happens when homologous pairs of chromosomes line up randomly at the cell equator during metaphase I.",
+      "right": "During metaphase I, homologous chromosome pairs (bivalents) arrange themselves randomly along the cell equator, so maternal and paternal chromosomes can face either pole independently.",
+      "wrong": {
+        "B": "In metaphase II, individual chromosomes (not homologous pairs) line up at the equator before sister chromatids separate.",
+        "C": "In telophase I, the homologous chromosomes have already separated and arrived at the poles, so random alignment has already happened.",
+        "D": "In telophase II, separated chromatids have reached the poles and nuclear envelopes reform; chromosomes are no longer lining up at the equator."
+      },
+      "checked": "machine"
+    },
+    "7(a)(ii)": {
+      "key": "C",
+      "idea": "Crossing over happens during prophase I when homologous chromosomes pair up closely and exchange segments of chromatids.",
+      "right": "During prophase I, homologous chromosomes pair up to form bivalents and non-sister chromatids cross over at chiasmata, exchanging genetic material.",
+      "wrong": {
+        "A": "In metaphase I, bivalents are already formed and line up at the equator after crossing over has taken place.",
+        "B": "In metaphase II, single chromosomes (with no homologous partner left in the cell) line up at the equator, so homologous crossing over cannot happen.",
+        "D": "In prophase II, each cell is already haploid with no homologous chromosome pairs to cross over."
+      },
+      "checked": "machine"
+    }
+  }
+}
