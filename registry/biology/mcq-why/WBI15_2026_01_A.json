@@ -1,0 +1,83 @@
+{
+  "paper": "WBI15_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "3(a)(i)": {
+      "key": "B",
+      "idea": "In a spinal reflex arc, the sensory neurone carries impulses into the dorsal root, the relay neurone lies inside the grey matter, and the motor neurone leaves via the ventral root.",
+      "right": "Follow the direction arrows on the diagram: neurone K carries impulses into the spinal cord, so it is the sensory neurone. Neurone L lies inside the central grey matter linking the two, so it is the relay neurone. Neurone J carries impulses out of the spinal cord, so it is the motor neurone.",
+      "wrong": {
+        "A": "This swaps K and L. Neurone K enters from outside the spinal cord, so it is sensory. Neurone L sits inside the grey matter as the relay neurone.",
+        "C": "This swaps J and L. Neurone J exits the spinal cord towards the effector, making it the motor neurone, while L stays inside the grey matter as the relay neurone.",
+        "D": "This gets relay neurone L right, but swaps J and K. Follow the arrows: impulses enter the spinal cord along sensory neurone K and leave along motor neurone J."
+      },
+      "checked": "human"
+    },
+    "3(a)(iii)": {
+      "key": "B",
+      "idea": "In a cross-section of the spinal cord, the grey matter forms the inner H-shaped or butterfly-shaped core surrounded by outer white matter.",
+      "right": "Region Q points to the butterfly-shaped core inside the spinal cord, which is the grey matter containing neurone cell bodies and synapses.",
+      "wrong": {
+        "A": "Region P points to the outer layer of the spinal cord, which is the white matter made mostly of myelinated axons.",
+        "C": "Region R points to the tiny central canal running down the middle of the spinal cord, not the surrounding grey matter.",
+        "D": "Region S points to the space outside the spinal cord between the nerve roots, not to spinal cord tissue."
+      },
+      "checked": "machine"
+    },
+    "3(b)(i)": {
+      "key": "A",
+      "idea": "Depolarisation arriving at a presynaptic knob opens voltage-gated calcium ion channels so $\\text{Ca}^{2+}$ ions flood in and trigger exocytosis of vesicles.",
+      "right": "When an action potential reaches the presynaptic membrane, voltage-gated calcium ion channels open. Calcium ions diffuse into the presynaptic knob and cause vesicles of neurotransmitter to fuse with the membrane and release their contents.",
+      "wrong": {
+        "B": "Chloride ion channels can open on a postsynaptic membrane to inhibit it, not at the presynaptic membrane to trigger neurotransmitter release.",
+        "C": "Sodium ion channels open along the axon and on an excitatory postsynaptic membrane, whereas calcium ion channels trigger vesicle fusion at the presynaptic knob.",
+        "D": "Potassium ion channels open during repolarisation to let $\\text{K}^+$ leave the neurone, rather than triggering neurotransmitter release at the synapse."
+      },
+      "checked": "machine"
+    },
+    "3(b)(ii)": {
+      "key": "B",
+      "idea": "Neurotransmitters such as acetylcholine, dopamine, serotonin, adrenaline and noradrenaline carry signals across synapses.",
+      "right": "Both adrenaline and acetylcholine are neurotransmitters released at synapses to stimulate target neurones or effectors.",
+      "wrong": {
+        "A": "Acetylcholine is a neurotransmitter, but guanine is a nitrogenous base found in DNA, RNA and GTP.",
+        "C": "Adrenaline can act as a neurotransmitter (and hormone), but galactose is a monosaccharide sugar, not a neurotransmitter.",
+        "D": "Neither molecule is a neurotransmitter: guanine is a nucleic acid base and galactose is a simple sugar."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "C",
+      "idea": "Glucose is filtered out of the blood into Bowman's capsule and then selectively reabsorbed in the proximal convoluted tubule (PCT).",
+      "right": "L points to Bowman's capsule, where high blood pressure forces glucose from the glomerulus into the filtrate by ultrafiltration. K points to the proximal convoluted tubule, where all that glucose is selectively reabsorbed back into the blood.",
+      "wrong": {
+        "A": "K is the proximal convoluted tubule (where glucose is reabsorbed, not filtered) and J is the loop of Henle (which concentrates urine rather than reabsorbing glucose).",
+        "B": "This swaps the two sites: filtration happens at Bowman's capsule (L) and glucose reabsorption happens in the proximal convoluted tubule (K).",
+        "D": "Filtration happens in Bowman's capsule (L), but M is the collecting duct, which adjusts water reabsorption after glucose has already been reabsorbed in K."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "C",
+      "idea": "Cardiac output is the total volume of blood pumped by one ventricle each minute: $\\text{cardiac output} = \\text{stroke volume} \\times \\text{heart rate}$.",
+      "right": "Stroke volume is the volume pumped per beat, and heart rate is the number of beats per minute. Multiplying them gives the total volume pumped per minute: $\\text{CO} = \\text{SV} \\times \\text{HR}$.",
+      "wrong": {
+        "A": "Dividing heart rate by stroke volume gives the wrong units and does not measure the volume of blood pumped per minute.",
+        "B": "Dividing stroke volume by heart rate divides volume per beat by beats per minute instead of multiplying them, so it cannot give total volume pumped per minute.",
+        "D": "You cannot subtract heart rate (in beats per minute) from stroke volume (in $\\text{cm}^3$), as their units do not even match."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "A",
+      "idea": "Slow twitch fibres are adapted for aerobic endurance, with lots of myoglobin and mitochondria and high resistance to fatigue.",
+      "right": "Slow twitch fibres rely on aerobic respiration for sustained activity, so they store plenty of myoglobin to hold oxygen (statement 1). They have more mitochondria, not fewer, and fatigue slowly, not faster, so only statement 1 is correct.",
+      "wrong": {
+        "B": "Statement 2 is false because slow twitch fibres have more mitochondria than fast twitch fibres so they can supply ATP aerobically.",
+        "C": "Statement 1 is true, but statement 3 is false because slow twitch fibres produce ATP aerobically without lactate build-up, so they fatigue much more slowly.",
+        "D": "Only statement 1 is true; slow twitch fibres have more mitochondria (making statement 2 false) and resist fatigue longer (making statement 3 false)."
+      },
+      "checked": "machine"
+    }
+  }
+}
