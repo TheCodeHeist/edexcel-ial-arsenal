@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2020_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "In chloroplasts, light-dependent reactions happen on the thylakoid membranes and light-independent reactions happen in the stroma.",
+      "right": "Chlorophyll and electron carriers sit in the thylakoid membranes, where the light-dependent reactions take place. The enzymes for the Calvin cycle (light-independent reactions), including RuBisCO, are in the stroma.",
+      "wrong": {
+        "A": "Light-independent reactions take place in the stroma, but light-dependent reactions take place on the thylakoid membranes, not in the stroma.",
+        "B": "This swaps the two sites: light-dependent reactions occur on the thylakoid membranes, and light-independent reactions occur in the stroma.",
+        "D": "Light-dependent reactions take place on the thylakoid membranes, but light-independent reactions occur in the stroma, not on the thylakoid membranes."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "B",
+      "idea": "Chlorophyll looks green because chloroplasts reflect green light and absorb very little of it, while strongly absorbing blue and red light.",
+      "right": "520 nm is green light. Chloroplasts reflect most green wavelengths instead of absorbing them, so 520 nm is absorbed the least.",
+      "wrong": {
+        "A": "460 nm is blue light, which chlorophyll absorbs strongly rather than least.",
+        "C": "600 nm is yellow light, whereas green light (520 nm) is reflected the most by chlorophyll and absorbed the least.",
+        "D": "680 nm is red light, which chlorophyll absorbs strongly rather than least."
+      },
+      "checked": "machine"
+    },
+    "1(e)(i)": {
+      "key": "A",
+      "idea": "Chromatography separates dissolved pigments because different pigments travel at different speeds with the solvent.",
+      "right": "Chromatography separates chloroplast pigments based on their different solubilities in the solvent and different attractions to the stationary phase.",
+      "wrong": {
+        "B": "Dendrochronology is the study of tree growth rings to estimate age or past climate, not a method for separating pigments.",
+        "C": "Osmosis is the net movement of water molecules down a water potential gradient across a partially permeable membrane, not pigment separation.",
+        "D": "PCR (polymerase chain reaction) amplifies DNA sequences rather than separating chloroplast pigments."
+      },
+      "checked": "machine"
+    },
+    "1(e)(ii)": {
+      "key": "B",
+      "idea": "$R_f$ = distance moved by pigment from origin ÷ distance moved by solvent front from origin.",
+      "right": "From the origin, pigment J moved $3.5 + 2.5 = 6.0\\text{ cm}$. The solvent front moved $3.5 + 2.5 + 1.5 = 7.5\\text{ cm}$ from the origin. So $R_f = 6.0 \\div 7.5 = 0.800$.",
+      "wrong": {
+        "A": "0.625 does not match the distances from the origin: dividing 6.0 cm (distance moved by J) by 7.5 cm (distance moved by the solvent front) gives 0.800.",
+        "C": "0.830 does not match the ratio of distances from the origin: J moved 6.0 cm and the solvent front moved 7.5 cm, which gives 0.800.",
+        "D": "1.714 is greater than 1 (for example from dividing 6.0 by 3.5), which is impossible because a pigment cannot move further than the solvent front."
+      },
+      "checked": "machine"
+    },
+    "3(b)(ii)": {
+      "key": "C",
+      "idea": "Glucose is synthesised in the light-independent reactions (Calvin cycle), which take place in the chloroplast stroma.",
+      "right": "The bonds in glucose are formed during the Calvin cycle, where enzymes in the stroma convert GP and GALP into hexose sugars.",
+      "wrong": {
+        "A": "The cytoplasm surrounds the chloroplast outside its envelope; glucose synthesis in photosynthesis happens inside the chloroplast stroma.",
+        "B": "The matrix is the inner fluid of a mitochondrion, not a region inside a chloroplast.",
+        "D": "The thylakoid membrane carries out the light-dependent reactions, whereas glucose is formed in the stroma."
+      },
+      "checked": "machine"
+    },
+    "3(c)(i)": {
+      "key": "A",
+      "idea": "Two amino acids join by a peptide bond between carbon and nitrogen in a condensation reaction that releases water.",
+      "right": "The carboxyl carbon of one amino acid bonds to the amine nitrogen of the next, forming a C−N peptide bond and releasing a water molecule in a condensation reaction.",
+      "wrong": {
+        "B": "The peptide bond is between carbon and nitrogen, but joining amino acids is a condensation reaction that removes water; hydrolysis breaks bonds by adding water.",
+        "C": "Condensation is correct, but the peptide bond forms between the carboxyl carbon and amine nitrogen (C−N), not between oxygen and nitrogen.",
+        "D": "Both columns are wrong: a peptide bond joins carbon to nitrogen, not oxygen to nitrogen, and it forms by condensation rather than hydrolysis."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "C",
+      "idea": "Viruses that infect bacteria are called bacteriophages (phages), such as lambda phage.",
+      "right": "Lambda phage ($\\lambda$ phage) is a bacteriophage, a virus that specifically infects bacterial cells.",
+      "wrong": {
+        "A": "Ebola virus infects humans and other mammals, not bacteria.",
+        "B": "HIV (human immunodeficiency virus) infects human immune cells, not bacteria.",
+        "D": "Tobacco mosaic virus (TMV) infects plant cells, not bacteria."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "B",
+      "idea": "In eukaryotic cells such as fungi, nuclei, mitochondria and the Golgi apparatus are membrane-bound organelles.",
+      "right": "Of the eight labelled structures, three are membrane-bound organelles: nuclei, mitochondria and the Golgi apparatus.",
+      "wrong": {
+        "A": "Only 1 misses two of the three membrane-bound organelles labelled in the diagram: nuclei, mitochondria and the Golgi apparatus.",
+        "C": "5 counts two labelled structures that are not membrane-bound organelles, such as ribosomes, glycogen granules, cytoplasm, cell wall or cell membrane.",
+        "D": "7 counts non-membrane structures and cell regions too; ribosomes, glycogen granules, cell wall and cytoplasm have no membrane, and the cell membrane encloses the whole cell."
+      },
+      "checked": "machine"
+    },
+    "8(a)(i)": {
+      "key": "D",
+      "idea": "Blood type O red blood cells have neither A nor B antigens, so recipient antibodies will not agglutinate them.",
+      "right": "Because blood type O red blood cells have no A or B antigens on their membrane, anti-A or anti-B antibodies in any ABO recipient's plasma will not bind to them.",
+      "wrong": {
+        "A": "Blood type A red blood cells carry antigen A, so anti-A antibodies in blood type B or O recipients would agglutinate them.",
+        "B": "Blood type B red blood cells carry antigen B, so anti-B antibodies in blood type A or O recipients would agglutinate them.",
+        "C": "Blood type AB red blood cells carry both A and B antigens, so they would be agglutinated in recipients with blood type A, B or O."
+      },
+      "checked": "machine"
+    }
+  }
+}
