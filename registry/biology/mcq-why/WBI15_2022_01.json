@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2022_01",
+  "status": "checked",
+  "parts": {
+    "2(a)(i)": {
+      "key": "B",
+      "idea": "Ligaments join bone to bone across a joint, whereas tendons join muscle to bone.",
+      "right": "Ligaments are strong, slightly elastic bands of connective tissue that attach one bone to another and hold a flexible joint stable.",
+      "wrong": {
+        "A": "Actin is a protein filament inside muscle fibres that slides over myosin during contraction; it does not connect bones.",
+        "C": "A synapse is a junction between neurones (or a neurone and an effector) where impulses pass chemically, not a joint structure.",
+        "D": "Tendons are tough, inelastic bands that join skeletal muscle to bone, not bone to bone."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "B",
+      "idea": "Skeletal muscles work in antagonistic pairs under nervous control, and tendons are inelastic so they pull bones cleanly.",
+      "right": "Only the first statement is correct, so the answer is 1. Muscles can only pull, so antagonistic pairs move bones in opposite directions. Skeletal muscles are controlled by nerves, not myogenic, and tendons are less elastic than ligaments.",
+      "wrong": {
+        "A": "The first statement is true: because muscles only shorten when they contract, they work in antagonistic pairs to move bones both ways.",
+        "C": "Only one statement is true. You may have thought skeletal muscles are myogenic (that is cardiac muscle in the heart) or that tendons are more elastic (they are much less elastic than ligaments).",
+        "D": "Two of the three statements are false. Only cardiac muscle is myogenic, and tendons are inelastic so force is not wasted stretching them, making them less elastic than ligaments."
+      },
+      "checked": "machine"
+    },
+    "2(b)(i)": {
+      "key": "D",
+      "idea": "Myoglobin is a red respiratory pigment in slow-twitch muscle fibres that binds and stores oxygen for aerobic respiration.",
+      "right": "Myoglobin has a higher affinity for oxygen than haemoglobin, so it takes oxygen from the blood and stores it in muscle fibres to supply aerobic respiration.",
+      "wrong": {
+        "A": "Myoglobin is a globular oxygen-binding protein, not an enzyme. ATPase on the myosin head is the enzyme that hydrolyses ATP during contraction.",
+        "B": "The sarcolemma is the cell surface membrane of a muscle fibre, and calcium ions are released from the sarcoplasmic reticulum, not by myoglobin.",
+        "C": "ATP (with creatine phosphate regenerating it) is the immediate energy source for muscle contraction; myoglobin supplies oxygen, not energy directly."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "B",
+      "idea": "Habituation is a simple learned behaviour where an animal stops responding after repeated exposure to a harmless stimulus.",
+      "right": "Only the third statement is correct, so the answer is 1. Habituation requires repeated exposure to the same non-harmful stimulus. It is a behavioural response, not anatomical, and it occurs across many animal groups, not just mammals.",
+      "wrong": {
+        "A": "The third statement is correct: habituation happens only after an animal encounters the same harmless stimulus repeatedly.",
+        "C": "Only one statement is correct. Habituation is a behavioural response rather than an anatomical structure, and invertebrates like snails and sea slugs show it too.",
+        "D": "Only the third statement is true. Anatomical adaptations are physical body features, and habituation is well known in invertebrates as well as mammals."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "B",
+      "idea": "In a spinal reflex arc, the relay neurone lies in the grey matter, and the sensory neurone's cell body sits off to the side along its axon.",
+      "right": "Relay neurones and synapses are located in the central grey matter of the spinal cord. A sensory neurone has its cell body in the dorsal root ganglion, partway along (in the middle of) the fibre between dendron and axon.",
+      "wrong": {
+        "A": "The relay neurone is in the grey matter, but having the cell body at one end of the axon describes a motor neurone, not a sensory neurone.",
+        "C": "This gets both wrong: relay neurones are in the grey matter (not the outer white matter), and a sensory neurone's cell body is along the fibre, not at the end.",
+        "D": "The sensory neurone's cell body position is right, but relay neurones lie in the grey matter of the spinal cord, while white matter mainly holds myelinated axons."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "D",
+      "idea": "Selective reabsorption of glucose and amino acids happens in the proximal convoluted tubule by active transport and co-transport.",
+      "right": "All glucose and most amino acids filtered into the Bowman's capsule are selectively reabsorbed back into the blood in the proximal convoluted tubule.",
+      "wrong": {
+        "A": "The collecting duct adjusts the final water content of urine under ADH control; amino acids were already reabsorbed much earlier.",
+        "B": "The distal tubule fine-tunes salt, water and pH balance; it does not reabsorb most amino acids.",
+        "C": "The loop of Henle creates a water potential gradient in the medulla using sodium and chloride ions, not amino acid reabsorption."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iii)": {
+      "key": "B",
+      "idea": "Water enters the nephron from the glomerulus and then passes through the proximal tubule, distal tubule and finally the collecting duct.",
+      "right": "Water is first filtered out of the blood at the glomerulus into the Bowman's capsule, then flows along the proximal tubule, through the distal tubule, and into the collecting duct.",
+      "wrong": {
+        "A": "This swaps the start and end: filtrate starts at the glomerulus and finishes in the collecting duct, not the other way round.",
+        "C": "The glomerulus is the right start, but filtrate flows through the proximal tubule before the distal tubule, and reaches the collecting duct last.",
+        "D": "Blood is filtered at the glomerulus before entering the proximal tubule, so the glomerulus must come first."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "C",
+      "idea": "Photoreceptor cells (rods and cones) sit in the light-sensitive retina at the back of the eye.",
+      "right": "The retina is the inner light-sensitive layer at the back of the eye that contains rod and cone cells to detect light.",
+      "wrong": {
+        "A": "The iris is the coloured ring of circular and radial muscles that controls pupil size; it has no photoreceptors.",
+        "B": "The pupil is just the opening in the centre of the iris that lets light into the eye, not a layer of cells.",
+        "D": "The spinal cord is part of the central nervous system in the backbone, not in the eye."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "A",
+      "idea": "A neurotransmitter carries an impulse across a synapse from one neurone to the next; acetylcholine is a common neurotransmitter.",
+      "right": "Acetylcholine is a neurotransmitter released from the presynaptic neurone into the synaptic cleft, where it binds to receptors on the next neurone to trigger a new impulse.",
+      "wrong": {
+        "B": "ADP is a nucleotide formed when ATP loses a phosphate group during energy release, not a neurotransmitter.",
+        "C": "Cholesterol is a lipid found in cell membranes that helps regulate fluidity; it does not carry impulses across synapses.",
+        "D": "NADP is a hydrogen-carrier coenzyme used in photosynthesis inside chloroplasts, not in animal synapses."
+      },
+      "checked": "machine"
+    }
+  }
+}
