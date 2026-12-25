@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2020_10",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "B",
+      "idea": "Anaerobic respiration begins with glycolysis, where hexose sugars are phosphorylated using ATP before splitting into triose phosphate.",
+      "right": "Anaerobic respiration starts with glycolysis in the cytoplasm. In the first steps of glycolysis, ATP donates phosphate groups to phosphorylate hexose sugars (glucose and fructose) so they can split into triose phosphate.",
+      "wrong": {
+        "A": "Pyruvate is reduced to lactate during anaerobic respiration in mammals; lactate is not decarboxylated.",
+        "C": "In anaerobic respiration, pyruvate is reduced to lactate (in animals) or converted to ethanol and carbon dioxide (in yeast and plants); pyruvate oxidation happens in the aerobic link reaction.",
+        "D": "Glucose has phosphate groups added to it (phosphorylation) at the start of glycolysis, rather than having them removed."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "C",
+      "idea": "Anaerobic respiration produces lactic acid, which raises blood lactate concentration and lowers blood pH.",
+      "right": "During anaerobic respiration, pyruvate is converted into lactate so NAD can be regenerated. Lactate builds up in the blood and releases hydrogen ions (as lactic acid), making the blood more acidic so blood pH decreases.",
+      "wrong": {
+        "A": "Lactate is being produced, not removed, during anaerobic respiration, so its concentration increases rather than decreases.",
+        "B": "Lactate builds up during anaerobic respiration, and more lactic acid lowers the pH rather than raising it.",
+        "D": "Lactate concentration does increase, but lactic acid releases hydrogen ions that make blood more acidic, causing blood pH to decrease, not increase."
+      },
+      "checked": "machine"
+    },
+    "1(b)(i)": {
+      "key": "A",
+      "idea": "The link reaction converts 3-carbon pyruvate into a 2-carbon acetyl group (carried as acetyl CoA) that enters the Krebs cycle.",
+      "right": "Pyruvate (3 carbons) from glycolysis undergoes decarboxylation and dehydrogenation in the link reaction to form a 2-carbon acetyl group on acetyl CoA. That 2-carbon molecule then enters the Krebs cycle by joining a 4-carbon compound.",
+      "wrong": {
+        "B": "Pyruvate has 3 carbons before the link reaction, but loses one carbon as carbon dioxide during the link reaction, so a 2-carbon molecule enters the Krebs cycle.",
+        "C": "RuBisCO is the carbon-fixation enzyme in the Calvin cycle of photosynthesis, not in respiration; the link reaction makes the 2-carbon acetyl group.",
+        "D": "RuBisCO works in photosynthesis, not respiration, and the link reaction produces a 2-carbon acetyl group rather than a 3-carbon molecule."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "A",
+      "idea": "Bowman's capsule, the glomerulus, and both convoluted tubules sit in the outer cortex of the kidney, while the loop of Henle dips into the medulla.",
+      "right": "W is Bowman's capsule (with the glomerulus) and X is the proximal convoluted tubule. Both of these structures are located in the renal cortex, the outer region of the kidney.",
+      "wrong": {
+        "B": "The inner medulla contains the deeper loops of Henle and collecting ducts, not Bowman's capsule (W) or the proximal convoluted tubule (X).",
+        "C": "The outer medulla contains parts of the loop of Henle and collecting ducts, whereas W and X sit above it in the cortex.",
+        "D": "The renal pelvis is the central funnel that collects urine from the collecting ducts into the ureter, not where nephron capsules and convoluted tubules sit."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "A",
+      "idea": "Ultrafiltration occurs at the glomerulus and Bowman's capsule, where high blood pressure forces small molecules into the nephron.",
+      "right": "W points to Bowman's capsule and the glomerulus inside it. High hydrostatic pressure in the glomerular capillaries forces water, glucose, urea and ions through the basement membrane into Bowman's capsule—this is ultrafiltration.",
+      "wrong": {
+        "B": "X is the proximal convoluted tubule, where selective reabsorption of glucose, amino acids and water happens after ultrafiltration.",
+        "C": "Y is the descending limb of the loop of Henle, which concentrates the filtrate by losing water by osmosis, not by ultrafiltration.",
+        "D": "Z is the collecting duct, where final water reabsorption is controlled by ADH before urine leaves the kidney."
+      },
+      "checked": "machine"
+    },
+    "2(a)(iii)": {
+      "key": "C",
+      "idea": "The loop of Henle is the hairpin-shaped loop (descending and ascending limbs) between the proximal and distal convoluted tubules.",
+      "right": "Y points to the descending limb of the hairpin loop, so Y is part of the loop of Henle. X is the proximal convoluted tubule before the loop, and Z is the collecting duct after the distal convoluted tubule.",
+      "wrong": {
+        "A": "X is the proximal convoluted tubule right after Bowman's capsule, not part of the loop of Henle.",
+        "B": "Y is part of the loop of Henle, but X is the proximal convoluted tubule that leads into it.",
+        "D": "Y is part of the loop of Henle, but Z is the collecting duct, which receives filtrate after the distal convoluted tubule."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "C",
+      "idea": "Schwann cells wrap around peripheral axons in layers to form the insulating myelin sheath.",
+      "right": "In peripheral nerves, Schwann cells wrap tightly around the axon many times, creating a lipid-rich myelin sheath that insulates the axon membrane.",
+      "wrong": {
+        "A": "The neurone is the nerve cell whose axon is wrapped, rather than the cell that makes the myelin sheath.",
+        "B": "Rod cells are light-sensitive photoreceptor cells in the retina of the eye, not myelin-forming cells.",
+        "D": "Lymphocytes are white blood cells involved in the specific immune response, not nerve insulation."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "A",
+      "idea": "Myelin insulates the axon between nodes of Ranvier, so depolarisation only happens at the nodes and the impulse jumps faster (saltatory conduction).",
+      "right": "The myelin sheath prevents ions crossing the axon membrane between nodes, so depolarisation only happens at the exposed nodes of Ranvier. Local currents jump from node to node (saltatory conduction), making conduction faster than in a non-myelinated neurone.",
+      "wrong": {
+        "B": "Conduction is faster, but myelin blocks ion movement between the nodes of Ranvier, so depolarisation cannot occur there; it happens only at the nodes.",
+        "C": "Depolarisation does occur only at the nodes of Ranvier, and jumping between nodes makes conduction much faster, not slower.",
+        "D": "Myelination speeds up conduction rather than slowing it, and depolarisation occurs at the exposed nodes of Ranvier rather than under the myelin between them."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "B",
+      "idea": "Dopamine cannot cross the blood-brain barrier, whereas its precursor L-DOPA can enter the brain and is converted into dopamine there.",
+      "right": "Patients with Parkinson's lack dopamine-producing neurones in the brain, and giving dopamine directly fails because it cannot cross the blood-brain barrier. L-DOPA crosses the blood-brain barrier and is then converted to dopamine inside the brain.",
+      "wrong": {
+        "A": "L-DOPA is a precursor converted into dopamine, which then binds to normal dopamine receptors rather than acting on a different receptor itself.",
+        "C": "If L-DOPA were converted to dopamine in the blood first, that dopamine would be unable to cross the blood-brain barrier into the brain.",
+        "D": "L-DOPA is a chemical precursor to dopamine, not identical to it; that structural difference is what lets L-DOPA cross the blood-brain barrier."
+      },
+      "checked": "machine"
+    }
+  }
+}
