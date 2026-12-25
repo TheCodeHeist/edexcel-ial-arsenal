@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2024_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "B",
+      "idea": "Aerobic respiration oxidises glucose in order: glycolysis in the cytoplasm, then the link reaction and Krebs cycle in the mitochondria.",
+      "right": "Glycolysis splits glucose into pyruvate first. Pyruvate then enters the link reaction to form acetyl CoA, which feeds into the Krebs cycle. So the correct order is row B.",
+      "wrong": {
+        "A": "This puts the Krebs cycle before the link reaction. The link reaction must happen first to convert pyruvate into acetyl CoA for the Krebs cycle.",
+        "C": "This puts glycolysis last. Glycolysis must happen first in the cytoplasm to break glucose down into pyruvate before mitochondrial stages begin.",
+        "D": "This starts with the Krebs cycle and puts glycolysis in the middle. Glucose cannot enter the Krebs cycle directly; it must go through glycolysis and the link reaction first."
+      },
+      "checked": "machine"
+    },
+    "1(c)(i)": {
+      "key": "B",
+      "idea": "Respiratory quotient (RQ) = moles of $\\text{CO}_2$ produced ÷ moles of $\\text{O}_2$ used.",
+      "right": "From the balanced equation, $36\\text{ CO}_2$ are produced and $51\\text{ O}_2$ are used. So $\\text{RQ} = \\frac{36}{51} = 0.706$, which rounds to 0.71.",
+      "wrong": {
+        "A": "This comes from $\\frac{34}{51} = 0.67$, which uses the 34 moles of $\\text{H}_2\\text{O}$ instead of the 36 moles of $\\text{CO}_2$. RQ uses $\\text{CO}_2$ produced over $\\text{O}_2$ used.",
+        "C": "This comes from $\\frac{36}{34} = 1.06$, dividing $\\text{CO}_2$ by $\\text{H}_2\\text{O}$. The denominator in the RQ formula must be moles of $\\text{O}_2$ used (51).",
+        "D": "This is $\\frac{51}{36} = 1.42$, which turns the RQ fraction upside down. Put $\\text{CO}_2$ on top and $\\text{O}_2$ underneath; lipids have an RQ of about 0.7."
+      },
+      "checked": "human"
+    },
+    "2(a)(i)": {
+      "key": "D",
+      "idea": "During depolarisation, voltage-gated sodium channels open so $\\text{Na}^+$ ions diffuse into the neurone, making the inside less negative.",
+      "right": "When a stimulus reaches threshold, voltage-gated sodium channels open and $\\text{Na}^+$ ions flood into the axon. This raises the membrane potential from about $-70\\text{ mV}$ towards $+40\\text{ mV}$, so it is increasing.",
+      "wrong": {
+        "A": "Sodium channels must be open during depolarisation, not closed, and $\\text{Na}^+$ entry makes the membrane potential increase rather than decrease.",
+        "B": "The membrane potential does increase during depolarisation, but only because sodium channels are open to let $\\text{Na}^+$ ions enter.",
+        "C": "Sodium channels are open during depolarisation, but the influx of positive $\\text{Na}^+$ ions makes the membrane potential increase, not decrease. It decreases later during repolarisation."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "D",
+      "idea": "Different sensory receptors are specialised to detect specific stimuli: photoreceptors detect light.",
+      "right": "Photoreceptors (such as rods and cones in eyes, or light-sensitive cells) detect changes in light intensity and trigger action potentials in sensory neurones.",
+      "wrong": {
+        "A": "Baroreceptors detect changes in pressure, such as blood pressure in artery walls, not light intensity.",
+        "B": "Chemoreceptors detect changes in chemical concentrations, such as carbon dioxide or pH, not light.",
+        "C": "Osmoreceptors detect changes in blood osmolarity (solute concentration), not light intensity."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "D",
+      "idea": "Read both y-values carefully at $48\\text{ }^\\circ\\text{C}$, divide the nociceptor rate by the thermoreceptor rate, and round accurately.",
+      "right": "At $48\\text{ }^\\circ\\text{C}$, nociceptors produce 27 action potentials per second and thermoreceptors produce 13. Dividing gives $\\frac{27}{13} = 2.077$, which rounds to $2.1 : 1$.",
+      "wrong": {
+        "A": "At $48\\text{ }^\\circ\\text{C}$, nociceptors fire faster than thermoreceptors (27 vs 13 per second), so the ratio must be greater than 1, not $0.40 : 1$.",
+        "B": "$27 \\div 13 = 2.077$, which rounds up to 2.1 to two significant figures, not down to 2.0.",
+        "C": "$27 \\div 13 = 2.0769...$, which rounds to 2.08 to two decimal places, not 2.07. Cutting off digits after 2.07 ignores the next digit (6)."
+      },
+      "checked": "machine"
+    },
+    "5(b)(i)": {
+      "key": "C",
+      "idea": "Histones are positively charged proteins around which negatively charged DNA wraps to pack neatly into chromatin inside the nucleus.",
+      "right": "DNA coils around histone proteins to form nucleosomes, giving structural support and keeping long DNA molecules organised in the nucleus.",
+      "wrong": {
+        "A": "Transcription factors are separate proteins that bind to DNA promoter regions to switch transcription on or off; histones provide structural packaging.",
+        "B": "Nuclear pores are formed by nuclear pore complexes in the nuclear envelope, not by histones.",
+        "D": "RNA polymerase is an enzyme made by translation at ribosomes, not produced by histones."
+      },
+      "checked": "machine"
+    },
+    "5(b)(ii)": {
+      "key": "B",
+      "idea": "On this course, regulating gene expression means controlling whether a gene is transcribed (switched on or off), which epigenetic changes do without altering the DNA base sequence.",
+      "right": "Epigenetic changes (such as DNA methylation and histone modification) alter how tightly DNA is wound around histones, controlling whether RNA polymerase can access and transcribe a gene.",
+      "wrong": {
+        "A": "Crossing over exchanges alleles between homologous chromosomes during meiosis to create genetic variation; it does not regulate gene expression.",
+        "C": "Post-transcriptional changes, such as RNA splicing, happen after a gene has already been transcribed. They can affect which protein is made, but the answer expected here is epigenetic changes, which control whether a gene is transcribed at all.",
+        "D": "Post-translational changes modify a polypeptide (such as folding or adding chemical groups) after translation has finished, rather than controlling whether a gene is transcribed."
+      },
+      "checked": "human"
+    },
+    "6(a)(iii)": {
+      "key": "B",
+      "idea": "Long-distance runners rely on slow-twitch muscle fibres adapted for sustained aerobic respiration, with many capillaries, many mitochondria and lots of myoglobin.",
+      "right": "Statement 2 is correct: slow-twitch fibres have many mitochondria to supply ATP aerobically over long races. Statements 1 and 3 describe fast-twitch fibres instead, so only 2 is correct.",
+      "wrong": {
+        "A": "Long-distance runners need a rich blood capillary network to deliver oxygen continuously for aerobic respiration, not a reduced one. Fast-twitch fibres have fewer capillaries.",
+        "C": "Both 1 and 3 are features of fast-twitch fibres (for sprinters), not slow-twitch endurance fibres, which have dense capillaries and high myoglobin.",
+        "D": "Statement 2 is true, but statement 3 is false: slow-twitch fibres contain a high concentration of myoglobin to store oxygen for aerobic respiration."
+      },
+      "checked": "machine"
+    },
+    "6(a)(iv)": {
+      "key": "D",
+      "idea": "Muscle contraction happens when thin actin filaments slide past thick myosin filaments, known as the sliding filament model.",
+      "right": "The sliding filament model explains how myosin heads bind to actin and pull the thin filaments towards the centre of the sarcomere, shortening the muscle fibre.",
+      "wrong": {
+        "A": "Fick's law describes the rate of diffusion across an exchange surface based on surface area, concentration gradient and diffusion distance.",
+        "B": "The fluid mosaic model describes the structure of cell surface membranes made of a phospholipid bilayer with embedded proteins.",
+        "C": "The lock and key hypothesis explains how an enzyme's active site has a specific shape complementary to its substrate."
+      },
+      "checked": "machine"
+    }
+  }
+}
