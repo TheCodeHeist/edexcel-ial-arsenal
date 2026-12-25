@@ -1,0 +1,72 @@
+{
+  "paper": "WBI14_2021_10",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "D",
+      "idea": "In a chloroplast diagram, ribosomes appear as tiny dots, starch grains as large oval granules, and chloroplast DNA as a circular loop.",
+      "right": "P points to a tiny dot, which is a ribosome. Q points to a large oval granule, which is a starch grain. V points to a looped strand in the stroma, which is circular chloroplast DNA.",
+      "wrong": {
+        "A": "P is not DNA and V is not a ribosome. P points to a tiny dot (a ribosome), whereas V points to the looped circular DNA strand.",
+        "B": "None of the three match. P is the tiny ribosome dot, Q is the large oval starch grain, and V is the looped DNA.",
+        "C": "P is not a starch grain and Q is not a ribosome. P is much smaller than Q: P is a ribosome and Q is a starch grain."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "B",
+      "idea": "GALP is produced in the light-independent reactions (Calvin cycle), which take place in the chloroplast stroma.",
+      "right": "R points to the fluid stroma of the chloroplast. The Calvin cycle enzymes are in the stroma, so GALP is formed and found in R.",
+      "wrong": {
+        "A": "Q is a starch grain, which stores insoluble starch rather than holding GALP.",
+        "C": "U is the outer membrane of the chloroplast envelope, not the stroma where the Calvin cycle produces GALP.",
+        "D": "V is the circular chloroplast DNA, not the stroma where GALP is made and found."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "A",
+      "idea": "Among the viruses on the specification, Ebola virus and HIV have a lipid envelope, whereas TMV and $\\lambda$ phage do not.",
+      "right": "Both Ebola virus and HIV are surrounded by a lipid envelope with glycoproteins, so both have an envelope.",
+      "wrong": {
+        "B": "HIV has an envelope, but tobacco mosaic virus (TMV) has a bare helical protein capsid with no lipid envelope.",
+        "C": "Ebola virus has an envelope, but $\\lambda$ phage has an exposed protein head-and-tail capsid with no lipid envelope.",
+        "D": "Neither TMV nor $\\lambda$ phage has a lipid envelope; both have only a protein capsid around their nucleic acid."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "C",
+      "idea": "Virus capsids are classified as helical, polyhedral or complex. Bacteriophages such as $\\lambda$ phage have a complex head-and-tail capsid.",
+      "right": "$\\lambda$ phage has a polyhedral head joined to a protein tail and tail fibres. This multi-part shape is a complex capsid structure.",
+      "wrong": {
+        "A": "Ebola virus has a filamentous helical capsid inside its envelope, not a complex capsid.",
+        "B": "HIV has a polyhedral capsid core inside its envelope, not a complex capsid.",
+        "D": "Tobacco mosaic virus (TMV) has a rod-shaped helical capsid, not a complex capsid."
+      },
+      "checked": "machine"
+    },
+    "2(a)(iii)": {
+      "key": "C",
+      "idea": "Ebola virus, HIV and TMV all use RNA as their genetic material, whereas $\\lambda$ phage uses DNA.",
+      "right": "Ebola virus, HIV and TMV are all RNA viruses. Only $\\lambda$ phage contains DNA. That makes 3 RNA viruses.",
+      "wrong": {
+        "A": "More than one is an RNA virus. Ebola virus, HIV and TMV all have RNA genomes.",
+        "B": "Three of the four are RNA viruses, not two: Ebola virus, HIV and TMV all contain RNA, while only $\\lambda$ phage contains DNA.",
+        "D": "Not all four are RNA viruses. $\\lambda$ phage has DNA as its genetic material, whereas the other three use RNA."
+      },
+      "checked": "machine"
+    },
+    "4(b)(i)": {
+      "key": "B",
+      "idea": "Trees add a new growth ring each year at the outside of the trunk under the bark, so the newest rings are at the outer edge and the oldest rings are at the centre.",
+      "right": "P is at the left-hand outer edge of the trunk, where the most recent rings form, so P is the newest ring. S is at the centre of the trunk, where the tree first grew, so S is the oldest ring.",
+      "wrong": {
+        "A": "P is the newest ring, but Q is only the inner end of the lowest core sample, not the centre of the trunk. The oldest ring is S at the centre.",
+        "C": "Both parts are wrong. S is at the centre of the trunk (the oldest ring, not the newest), and R is part-way across the trunk rather than the oldest ring.",
+        "D": "This swaps newest and oldest. S is at the centre of the trunk, so it is the oldest ring, while P at the outer edge of the trunk is the newest ring."
+      },
+      "checked": "machine"
+    }
+  }
+}
