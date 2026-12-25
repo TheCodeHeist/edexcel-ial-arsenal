@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2021_06",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "B",
+      "idea": "Glucose is a six-carbon monosaccharide ring with a $\\text{CH}_2\\text{OH}$ group. In $\\beta$-glucose, the $\\text{OH}$ group on carbon 1 points upwards.",
+      "right": "The diagram shows a single six-membered ring with a $\\text{CH}_2\\text{OH}$ group at carbon 5. On carbon 1 (to the right of the ring oxygen), the $\\text{OH}$ group is above the ring and the $\\text{H}$ is below, which identifies $\\beta$-glucose.",
+      "wrong": {
+        "A": "In $\\alpha$-glucose, the $\\text{OH}$ group on carbon 1 points downwards below the ring and the $\\text{H}$ points up. Here the $\\text{OH}$ on carbon 1 points up.",
+        "C": "Starch is a polysaccharide made of many $\\alpha$-glucose molecules joined by glycosidic bonds, whereas the diagram shows a single monosaccharide molecule.",
+        "D": "Sucrose is a disaccharide made of one glucose ring joined to one fructose ring by a glycosidic bond, not a single monosaccharide ring."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "C",
+      "idea": "Cellulose is an insoluble polymer of $\\beta$-glucose whose straight chains pack together via hydrogen bonds to form microfibrils.",
+      "right": "Cellulose consists of straight, unbranched chains of $\\beta$-glucose. Many chains lie parallel and cross-link with hydrogen bonds to form strong microfibrils.",
+      "wrong": {
+        "A": "Peptide bonds link amino acids in proteins, not glucose monomers in cellulose. Cellulose contains $\\beta$-1,4-glycosidic bonds.",
+        "B": "Cellulose is made of $\\beta$-glucose molecules, not $\\alpha$-glucose. Polysaccharides made of $\\alpha$-glucose include starch and glycogen.",
+        "D": "Cellulose molecules are large polymers held together in insoluble bundles by many hydrogen bonds, so they do not dissolve in water."
+      },
+      "checked": "machine"
+    },
+    "1(a)(iii)": {
+      "key": "B",
+      "idea": "Plants need magnesium ions ($\\text{Mg}^{2+}$) to make the green pigment chlorophyll.",
+      "right": "Each chlorophyll molecule has a magnesium ion ($\\text{Mg}^{2+}$) at the centre of its ring structure, so plants require magnesium ions to make chlorophyll.",
+      "wrong": {
+        "A": "Calcium pectate is found in the plant middle lamella and contains calcium ions ($\\text{Ca}^{2+}$), not magnesium ions.",
+        "C": "DNA is made of nucleotides containing carbon, hydrogen, oxygen, nitrogen and phosphorus, with no magnesium ions in its structure.",
+        "D": "Starch is a polysaccharide made only of glucose monomers, so it contains only carbon, hydrogen and oxygen and no magnesium ions."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "C",
+      "idea": "A homologous pair consists of one maternal and one paternal chromosome carrying genes at matching loci. Mitosis separates sister chromatids, not homologous pairs.",
+      "right": "Two statements are correct. There are three gene loci shown (A/a, b/b and E/e), and in a homologous pair one chromosome comes from the mother and one from the father. However, mitosis separates sister chromatids so both daughter cells keep the pair.",
+      "wrong": {
+        "A": "Not all statements are false: the diagram shows three distinct gene loci along the chromosomes, and a homologous pair has one maternal and one paternal chromosome.",
+        "B": "More than one statement is correct: both the statement about three gene loci and the statement about maternal and paternal chromosomes are true.",
+        "D": "The second statement is false: homologous chromosomes are separated into different cells during meiosis, whereas mitosis keeps both chromosomes of the pair in each daughter cell."
+      },
+      "checked": "machine"
+    },
+    "3(b)(ii)": {
+      "key": "C",
+      "idea": "Crossing over exchanges alleles between non-sister chromatids, while two chromatids keep their parental combinations. Only alleles already on the chromosomes can appear.",
+      "right": "Three combinations can occur. Both chromosomes carry allele b, so ABe (which needs B) is impossible. A single crossover between A/a and E/e produces recombinant chromatids AbE and abe, while the non-crossover chromatids keep parental combinations including abE.",
+      "wrong": {
+        "A": "More than one combination is possible. A single crossover between two non-sister chromatids forms AbE and abe, and the non-crossover chromatid still has abE.",
+        "B": "Three combinations are possible, not two. Both AbE and abe form on the recombinant chromatids, and abE remains on the unchanged chromatid of the right chromosome.",
+        "D": "One combination cannot form: ABe requires a B allele, but both chromosomes in the diagram carry only the recessive b allele at that locus."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "C",
+      "idea": "The Golgi apparatus modifies proteins and packages them into vesicles, such as for secreting extracellular enzymes. Peptide bonds are formed at ribosomes.",
+      "right": "Two statements are functions of the Golgi apparatus: it modifies proteins (for example, adding carbohydrates) and packages extracellular enzymes into vesicles for secretion. Peptide bonds are formed by condensation reactions at ribosomes, not in the Golgi.",
+      "wrong": {
+        "A": "The Golgi apparatus does carry out two of the listed roles: it modifies proteins and packages extracellular enzymes into secretory vesicles.",
+        "B": "More than one statement is a function of the Golgi apparatus: it both modifies proteins and packages extracellular enzymes for release from the cell.",
+        "D": "Peptide bonds form between amino acids during translation at ribosomes, not in the Golgi apparatus, so only two of the three statements are correct."
+      },
+      "checked": "machine"
+    },
+    "5(a)(iii)": {
+      "key": "D",
+      "idea": "Protein synthesis happens at ribosomes, so radioactive amino acids are incorporated there first before moving to other organelles.",
+      "right": "Ribosomes are the site of translation, where amino acids are joined into polypeptide chains. Radioactive amino acids are used here first, before any newly made proteins reach the Golgi apparatus or lysosomes.",
+      "wrong": {
+        "A": "Centrioles are made of microtubules involved in cell division and do not synthesise proteins from amino acids.",
+        "B": "The Golgi apparatus receives proteins after they are made at ribosomes and moved through the rough endoplasmic reticulum, so it becomes radioactive later.",
+        "C": "Lysosomes are vesicles containing hydrolytic enzymes packaged by the Golgi apparatus, so radioactive amino acids appear there after ribosomes and the Golgi."
+      },
+      "checked": "machine"
+    },
+    "5(b)(ii)": {
+      "key": "B",
+      "idea": "During interphase, a cell grows and copies its DNA and organelles before mitosis begins.",
+      "right": "Interphase is the growth phase between cell divisions when the cell synthesises proteins, replicates its DNA and increases the number and size of its organelles, including the Golgi apparatus.",
+      "wrong": {
+        "A": "Anaphase is a stage of mitosis when sister chromatids are pulled to opposite poles of the cell, not when organelles grow and multiply.",
+        "C": "Prophase is the first stage of mitosis, when chromosomes condense and the nuclear envelope breaks down rather than organelles multiplying.",
+        "D": "Telophase is the final stage of mitosis, when new nuclear envelopes form around separated chromosomes before cytokinesis."
+      },
+      "checked": "machine"
+    }
+  }
+}
