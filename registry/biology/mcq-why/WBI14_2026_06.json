@@ -1,0 +1,72 @@
+{
+  "paper": "WBI14_2026_06",
+  "status": "checked",
+  "parts": {
+    "4(b)(ii)": {
+      "key": "A",
+      "idea": "A rate measures the change in a quantity (such as mass of biomass) per unit time.",
+      "right": "Rate of photosynthesis is the mass of biomass produced per unit time. Micrograms (µg) is a unit of mass, and per hour is written as hour⁻¹, giving µg biomass hour⁻¹.",
+      "wrong": {
+        "B": "hour⁻² means per hour squared, whereas a rate of biomass production is per hour (hour⁻¹).",
+        "C": "Micrometres (µm) is a unit of length, not mass, so it cannot measure the mass of biomass produced.",
+        "D": "Micrometres (µm) measures length rather than mass, and hour⁻² is per hour squared rather than per hour (hour⁻¹)."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "B",
+      "idea": "Dendrochronology is the study and dating of tree growth rings to find a tree's age and past climate conditions.",
+      "right": "Each year a tree usually forms one new growth ring, and counting and analysing these rings to determine the tree's age is called dendrochronology.",
+      "wrong": {
+        "A": "Colonisation is when organisms arrive and establish themselves in an area where they did not live before, not dating tree rings.",
+        "C": "Entomology is the scientific study of insects, not the use of tree rings.",
+        "D": "Extrapolation is estimating a value beyond a measured data range by continuing a trend, not counting tree rings."
+      },
+      "checked": "machine"
+    },
+    "7(b)(i)": {
+      "key": "B",
+      "idea": "In a woody stem cross-section, the concentric growth rings are made of xylem, with pith at the centre and phloem and bark on the outside.",
+      "right": "Pointer K ends in the main region of concentric growth rings (secondary xylem) that makes up the wood of the stem.",
+      "wrong": {
+        "A": "Pointer J stops in the rough outermost layer, which is the bark rather than the xylem.",
+        "C": "Pointer L ends in the narrow band just beneath the bark, which is the phloem rather than the xylem.",
+        "D": "Pointer M goes right into the small circle at the centre of the stem, which is the pith rather than the xylem."
+      },
+      "checked": "machine"
+    },
+    "7(b)(ii)": {
+      "key": "A",
+      "idea": "Usually one new xylem ring forms each year, so counting the concentric growth rings (excluding bark and phloem) gives the tree's age.",
+      "right": "Counting along one radius from the central pith outwards to the edge of the wood gives 10 growth rings. One ring per year means the tree is 10 years old.",
+      "wrong": {
+        "B": "There are 10 xylem growth rings, not 11. Counting the outer bark or phloem layer adds an extra layer that is not a growth ring.",
+        "C": "Each ring should be counted once on one side of the centre, not twice (such as counting across the full diameter), which doubles 10 to 20.",
+        "D": "There are 10 growth rings, not 22. This comes from counting the outer bark layer as well as counting each ring twice."
+      },
+      "checked": "machine"
+    },
+    "7(b)(iii)": {
+      "key": "B",
+      "idea": "The oldest wood in a tree is at the base of the trunk, so only a section there contains every year's growth ring.",
+      "right": "A tree grows taller from the tip, so only the bottom of the trunk has been growing since the tree's first year and contains all the annual rings.",
+      "wrong": {
+        "A": "A branch starts growing only after the trunk has already grown for years, so a section at the bottom of the first branch misses the earliest rings.",
+        "C": "The narrowest part of the trunk is higher up and younger than the base, so it misses the oldest rings from the tree's early years.",
+        "D": "The top of the first branch is much younger growth near the tip and has far fewer rings than the base of the trunk."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "D",
+      "idea": "Barriers to infection (such as skin and stomach acid) stop or kill pathogens before they enter body tissues, whereas responses like inflammation and interferon follow infection.",
+      "right": "The skin acts as a physical barrier covering the body, and stomach acid kills ingested pathogens before they can enter tissues.",
+      "wrong": {
+        "A": "Interferon is produced by host cells after they have already been infected by a virus, rather than acting as a barrier that stops pathogens entering tissues.",
+        "B": "Skin is a barrier, but inflammation is a tissue response that occurs after pathogens have entered or damaged tissues.",
+        "C": "Lysozyme helps destroy bacteria in secretions, but inflammation is a response after infection or tissue damage, not a barrier preventing entry."
+      },
+      "checked": "machine"
+    }
+  }
+}
