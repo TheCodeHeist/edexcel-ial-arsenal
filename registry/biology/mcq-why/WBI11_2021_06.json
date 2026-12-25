@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2021_06",
+  "status": "checked",
+  "parts": {
+    "2(a)": {
+      "key": "C",
+      "idea": "Animals store excess glucose as glycogen in liver and muscle cells. Plants store starch (amylose and amylopectin) and build cell walls from cellulose.",
+      "right": "The liver converts excess glucose into glycogen, which is the storage polysaccharide in animals. Its branched structure lets enzymes add or release glucose quickly.",
+      "wrong": {
+        "A": "Amylopectin is part of starch, which is a storage polysaccharide found in plants, not in the human liver.",
+        "B": "Cellulose is a structural polysaccharide found in plant cell walls, not a storage molecule in animal cells.",
+        "D": "Starch is the energy storage polysaccharide made and stored in plants, not in the human liver."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "D",
+      "idea": "Only disaccharides and polysaccharides are digested by hydrolysis to release monosaccharides. Glucose, fructose and galactose are already monosaccharides.",
+      "right": "Lactose is digested into glucose and galactose, and sucrose is digested into glucose and fructose. Both are disaccharides containing a glucose unit, so digesting either one releases glucose.",
+      "wrong": {
+        "A": "Sucrose is digested to release glucose and fructose, but fructose is already a monosaccharide, so it is not digested.",
+        "B": "Both fructose and galactose are monosaccharides, so neither is digested and neither releases glucose.",
+        "C": "Lactose is digested to release glucose and galactose, but galactose is already a monosaccharide, so it is not digested."
+      },
+      "checked": "machine"
+    },
+    "3(b)(iii)": {
+      "key": "D",
+      "idea": "In the blood clotting cascade, thromboplastin and thrombin are active enzymes. Prothrombin is the inactive precursor converted into thrombin.",
+      "right": "Thromboplastin acts as an active enzyme that catalyses the conversion of prothrombin to thrombin. Thrombin is then the active enzyme that converts soluble fibrinogen into insoluble fibrin.",
+      "wrong": {
+        "A": "Thromboplastin is an active enzyme, but prothrombin is an inactive protein until thromboplastin converts it into thrombin.",
+        "B": "Thrombin is an active enzyme, but prothrombin is its inactive precursor and has no enzyme activity itself.",
+        "C": "Thrombin and thromboplastin are active enzymes, but prothrombin is an inactive precursor."
+      },
+      "checked": "machine"
+    },
+    "3(b)(iv)": {
+      "key": "C",
+      "idea": "In blood clotting, fibrinogen and thromboplastin are soluble in plasma. Fibrin is an insoluble protein that forms the clot mesh.",
+      "right": "Fibrinogen is a soluble globular protein dissolved in blood plasma, and thromboplastin is also soluble in plasma. Both take part in the clotting cascade in solution before insoluble fibrin forms.",
+      "wrong": {
+        "A": "Fibrinogen is soluble in blood plasma, but fibrin is an insoluble fibrous protein that forms the mesh of a clot.",
+        "B": "Thromboplastin is soluble in plasma, but fibrin is insoluble so it can form a solid mesh to trap blood cells.",
+        "D": "Fibrinogen is soluble in blood plasma, but it is not the only soluble component listed because thromboplastin is also soluble."
+      },
+      "checked": "machine"
+    },
+    "5(c)(i)": {
+      "key": "C",
+      "idea": "Read the chloride ion concentration at 100% and 18% CFTR function from the graph, then find the difference between them.",
+      "right": "Each small square on the horizontal axis represents 2%, so 18% is one small square to the left of 20%, where the plotted point is at $60\\text{ mmol dm}^{-3}$. At 100% CFTR function, the chloride ion concentration is $20\\text{ mmol dm}^{-3}$. The change is $60 - 20 = 40\\text{ mmol dm}^{-3}$.",
+      "wrong": {
+        "A": "$15\\text{ mmol dm}^{-3}$ is too small: as CFTR function falls from 100% to 18%, the chloride ion concentration rises from $20$ to $60\\text{ mmol dm}^{-3}$, a change of $40\\text{ mmol dm}^{-3}$.",
+        "B": "$35\\text{ mmol dm}^{-3}$ is the change from 50% function ($25\\text{ mmol dm}^{-3}$) to 18% function ($60\\text{ mmol dm}^{-3}$), rather than from 100% function ($20\\text{ mmol dm}^{-3}$).",
+        "D": "$80\\text{ mmol dm}^{-3}$ is the difference between 100% function ($20\\text{ mmol dm}^{-3}$) and the highest plotted point at 3% function ($100\\text{ mmol dm}^{-3}$), not 18%."
+      },
+      "checked": "machine"
+    },
+    "8(a)(i)": {
+      "key": "D",
+      "idea": "Use $\\text{image size} = \\text{actual size} \\times \\text{magnification}$ to check which unit gives a sensible diagram size, and match it to the scale of a cell membrane.",
+      "right": "A cell membrane bilayer is around $7\\text{ nm}$ thick, so one phospholipid molecule (T, half the bilayer) is a few nanometres long. Multiplying $2\\text{ nm}$ ($2 \\times 10^{-9}\\text{ m}$) by the magnification $1 \\times 10^7$ gives a diagram length of $2 \\times 10^{-2}\\text{ m} = 2\\text{ cm}$, the only unit that fits on a page.",
+      "wrong": {
+        "A": "$2\\text{ cm}$ is macroscopic, far too large for a single phospholipid molecule, and at $1 \\times 10^7$ magnification the diagram of T would be $200\\text{ km}$ long.",
+        "B": "$2\\text{ mm}$ is visible to the naked eye, far too large for a phospholipid molecule, and at $1 \\times 10^7$ magnification the diagram of T would be $20\\text{ km}$ long.",
+        "C": "$2\\,\\mu\\text{m}$ is about the length of a whole bacterium, roughly a thousand times too large for a phospholipid, and at $1 \\times 10^7$ magnification the diagram of T would be $20\\text{ m}$ long."
+      },
+      "checked": "machine"
+    },
+    "8(a)(ii)": {
+      "key": "B",
+      "idea": "Each phospholipid (T) has a phosphate-containing hydrophilic head (Q) and fatty acid tails (R). Cholesterol (S) has no phosphate group.",
+      "right": "Q is the hydrophilic head of a phospholipid, which contains the phosphate group. T brackets a whole phospholipid molecule, so it includes Q and therefore also contains a phosphate group.",
+      "wrong": {
+        "A": "Q contains a phosphate group, but R is a fatty acid tail made only of carbon, hydrogen and oxygen.",
+        "C": "Neither R (a fatty acid tail) nor S (cholesterol) contains a phosphate group; both contain only carbon, hydrogen and oxygen.",
+        "D": "T is a whole phospholipid so it contains a phosphate group, but S is cholesterol, which has no phosphate group."
+      },
+      "checked": "machine"
+    },
+    "8(a)(iii)": {
+      "key": "D",
+      "idea": "Cholesterol (S) sits between the phospholipids (T) in the bilayer, so the ratio of cholesterol to phospholipid (S : T) affects membrane fluidity.",
+      "right": "S is cholesterol and T is a phospholipid molecule. Changing the ratio of cholesterol to phospholipids (S : T) changes how closely the tails pack together and therefore affects membrane fluidity.",
+      "wrong": {
+        "A": "Q is one phospholipid head and T is one phospholipid molecule, so Q : T is always 1 : 1 and cannot vary to change fluidity.",
+        "B": "R is a fatty acid tail and Q is a phospholipid head, so R : Q is fixed at 2 : 1 in every phospholipid.",
+        "C": "R is a fatty acid tail and T is a whole phospholipid, so R : T is fixed at 2 : 1 in every phospholipid and does not regulate fluidity."
+      },
+      "checked": "machine"
+    }
+  }
+}
