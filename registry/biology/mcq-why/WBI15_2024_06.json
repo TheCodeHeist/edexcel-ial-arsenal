@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2024_06",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "A",
+      "idea": "Ligaments are tough, elastic bands of connective tissue that join bone to bone across a joint.",
+      "right": "Ligaments hold bones together and stabilise joints. In the knee joint, the anterior cruciate ligament connects the femur to the tibia, so it attaches to bone.",
+      "wrong": {
+        "B": "Cartilage covers the ends of bones to reduce friction and absorb shock. Ligaments do not attach directly to cartilage.",
+        "C": "Muscles attach to bones via tendons, not ligaments. Ligaments join bone to bone.",
+        "D": "Tendons are separate tough cords that join muscle to bone. Ligaments attach straight to bone, not to tendons."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "A",
+      "idea": "The medulla oblongata controls automatic vital functions such as heart rate and breathing rate.",
+      "right": "P points to the medulla oblongata at the base of the brain. It contains the cardiovascular control centre, which regulates heart rate and blood pressure.",
+      "wrong": {
+        "B": "Q is the pituitary gland, which releases hormones such as ADH. It does not contain the cardiovascular control centre.",
+        "C": "R is the hypothalamus, which regulates body temperature and water balance. It does not control heartbeat directly.",
+        "D": "S is the cerebrum (cerebral cortex), which handles conscious thought, memory and voluntary movement, not involuntary heart rate control."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "D",
+      "idea": "The cerebellum coordinates smooth, accurate movements and maintains posture and balance.",
+      "right": "T points to the folded cerebellum at the back of the brain. It processes information about body position to coordinate movement and keep balance.",
+      "wrong": {
+        "A": "P is the medulla oblongata, which controls involuntary actions like breathing and heart rate, not balance or coordinated movement.",
+        "B": "Q is the pituitary gland, an endocrine gland that secretes hormones rather than coordinating movement.",
+        "C": "R is the hypothalamus, which controls homeostasis such as temperature and osmoregulation, not balance."
+      },
+      "checked": "machine"
+    },
+    "2(a)(iii)": {
+      "key": "B",
+      "idea": "Osmoreceptors in the hypothalamus detect blood solute concentration, and the pituitary gland releases ADH to adjust water reabsorption.",
+      "right": "R is the hypothalamus, which detects rises in blood solute concentration. Q is the pituitary gland, which releases ADH to make the kidney collecting ducts more permeable to water. So Q and R work together.",
+      "wrong": {
+        "A": "Q (pituitary gland) is involved, but P is the medulla oblongata, which controls breathing and heart rate rather than blood solute concentration.",
+        "C": "R (hypothalamus) detects blood solute concentration, but P is the medulla oblongata, which has no role in ADH release.",
+        "D": "S is the cerebrum and T is the cerebellum. Neither of these controls ADH secretion or blood solute concentration."
+      },
+      "checked": "machine"
+    },
+    "2(b)(i)": {
+      "key": "B",
+      "idea": "Dopamine is a neurotransmitter released across synapses in the brain, and low levels are linked to Parkinson's disease.",
+      "right": "Dopamine is a chemical messenger (neurotransmitter) released from presynaptic neurones across synapses in the brain to stimulate postsynaptic neurones.",
+      "wrong": {
+        "A": "Dopamine cannot cross the blood-brain barrier from the bloodstream into brain neurones, which is why L-dopa is given instead to treat Parkinson's disease.",
+        "C": "Depression is linked to low levels of serotonin, whereas Parkinson's disease is linked to low levels of dopamine.",
+        "D": "Low dopamine levels cause the movement symptoms of Parkinson's disease, not myelin breakdown. Myelin breakdown happens in conditions such as multiple sclerosis."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "C",
+      "idea": "During muscle contraction, thin actin filaments slide over thick myosin filaments, pulling the Z lines closer together. This narrows the I band and H zone.",
+      "right": "P is part of the I band (thin filaments only) and R is the H zone (thick filaments only). As thin filaments slide towards the centre of the sarcomere, both P and R shorten while Q (the overlap zone) gets wider.",
+      "wrong": {
+        "A": "P shortens as the Z line moves closer to the thick filaments, but R (the H zone) also shortens as the thin filaments slide towards the centre.",
+        "B": "R (the H zone) shortens as thin filaments move inward, but P (part of the I band) also shortens for the same reason.",
+        "D": "R shortens, but Q is the zone where thick and thin filaments overlap. As the filaments slide past each other, the overlap zone Q gets longer, not shorter."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "A",
+      "idea": "After exercise, lactate is oxidised back into pyruvate by transferring hydrogen to oxidised NAD, forming reduced NAD.",
+      "right": "Lactate is converted into pyruvate (Molecule Z). Because lactate is oxidised, it loses hydrogen to oxidised NAD (Molecule W), producing reduced NAD (Molecule Y). That matches row A.",
+      "wrong": {
+        "B": "Row B swaps Molecule Y and Molecule Z. Pyruvate is the 3-carbon product formed directly from lactate (Z), while reduced NAD is the coenzyme product (Y).",
+        "C": "Row C reverses the NAD coenzymes. Lactate is oxidised to pyruvate, so oxidised NAD must enter to accept hydrogen (W) and leave as reduced NAD (Y).",
+        "D": "Row D puts reduced NAD as W and oxidised NAD as Z. Lactate is converted to pyruvate (Z), and oxidised NAD (W) is needed to accept hydrogen."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "A",
+      "idea": "Blood flows from the renal artery into the afferent arteriole, glomerulus, efferent arteriole, capillaries around the nephron, and then out to the renal vein.",
+      "right": "Q points to the capillary vessel around the loop of Henle that leads directly to the outgoing vessel carrying blood to the renal vein.",
+      "wrong": {
+        "B": "R is the afferent arteriole, shown by the arrow entering the glomerulus. It brings blood from the renal artery into the nephron, not out to the renal vein.",
+        "C": "S is part of the nephron up near the glomerulus. It carries filtrate, not blood to the renal vein.",
+        "D": "U is the collecting duct. It carries filtrate (urine) towards the renal pelvis, not blood."
+      },
+      "checked": "human"
+    },
+    "7(a)(ii)": {
+      "key": "A",
+      "idea": "The renal cortex contains the glomerulus, Bowman's capsule and convoluted tubules. The medulla contains the loop of Henle, its surrounding capillaries and the collecting duct.",
+      "right": "P is the loop of Henle, Q is the capillary network around it, and U is the collecting duct. All three extend into the medulla, so row A is correct.",
+      "wrong": {
+        "B": "P and Q are in the medulla, but R is the vessel bringing blood to the glomerulus, which lies in the cortex.",
+        "C": "R, S and T are all up near the glomerulus in the cortex, not down in the medulla.",
+        "D": "U (collecting duct) does reach the medulla, but S and T are up near the glomerulus in the cortex."
+      },
+      "checked": "human"
+    }
+  }
+}
