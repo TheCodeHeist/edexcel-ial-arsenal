@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2019_06",
+  "status": "checked",
+  "parts": {
+    "1(b)(ii)": {
+      "key": "B",
+      "idea": "Read both solubilities from the graph at 30 °C, then divide salt G's solubility by salt H's solubility.",
+      "right": "At 30 °C, salt G has a solubility of 50 g per 100 g water and salt H has a solubility of 30 g per 100 g water. Dividing 50 by 30 gives 1.67.",
+      "wrong": {
+        "A": "15.00 is far too large. At 30 °C the solubilities are 50 and 30 g per 100 g water, and 50 ÷ 30 is 1.67, not 15.00.",
+        "C": "1.50 is too low. At 30 °C salt G has a solubility of 50 g per 100 g water and salt H is 30, so 50 ÷ 30 = 1.67.",
+        "D": "0.60 is 30 ÷ 50, which is salt H's solubility divided by salt G's. Salt G is more soluble than salt H, so the ratio must be above 1."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "B",
+      "idea": "A triglyceride molecule is made from one glycerol molecule joined to three fatty acid molecules.",
+      "right": "Each triglyceride contains 1 glycerol and 3 fatty acids. Written in the order glycerol : fatty acid, the ratio is 1:3.",
+      "wrong": {
+        "A": "1:1 describes one glycerol to one fatty acid, which is a monoglyceride rather than a triglyceride.",
+        "C": "3:1 puts the numbers the wrong way round: three glycerols to one fatty acid instead of one glycerol to three fatty acids.",
+        "D": "3:3 means equal numbers of each (1:1), with three glycerol molecules instead of one."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "C",
+      "idea": "A glycerol molecule and a fatty acid join by an ester bond, which has an oxygen atom linking a carbon to a C=O group.",
+      "right": "Glycerol joins to each fatty acid by an ester bond, —C—O—C(=O)—. Diagram C shows the oxygen atom linking two carbons, with a C=O double bond on the right carbon.",
+      "wrong": {
+        "A": "Diagram A shows a nitrogen atom next to the C=O group, which is a peptide bond between amino acids, not an ester bond.",
+        "B": "Diagram B has a nitrogen atom and an —OH group instead of a C=O double bond. An ester bond contains no nitrogen.",
+        "D": "Diagram D has an —OH group on the right carbon instead of a C=O double bond, so it is not an ester bond."
+      },
+      "checked": "machine"
+    },
+    "3(d)": {
+      "key": "B",
+      "idea": "The question treats the DNA triplet in the table as the template strand. Complementary base pairing gives the mRNA codon (DNA T with A, DNA A with U, and C with G), and pairing again gives the tRNA anticodon. RNA uses U instead of T.",
+      "right": "Treating the table's DNA triplet TGG as the template strand, pairing T with A and G with C gives the mRNA sequence ACC. Pairing ACC again in RNA (A with U, C with G) gives the tRNA anticodon UGG. In the standard genetic code, tryptophan's mRNA codon is UGG (with TGG on the coding strand), but this question treats the table entry as the template strand.",
+      "wrong": {
+        "A": "Under the question's template-strand pairing, ACC matches DNA TGG, but RNA contains uracil (U) instead of thymine (T), so the tRNA anticodon cannot be TGG.",
+        "C": "Treating DNA TGG as the template pairs T with A (not U) to give mRNA ACC rather than UCC, and the tRNA anticodon complementary to ACC is UGG, not AGG.",
+        "D": "DNA T pairs with A on mRNA (not U), so template TGG gives ACC rather than UCC, and tRNA uses U instead of T, so the anticodon cannot be TGG."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "C",
+      "idea": "Monosaccharides are single sugar units such as glucose and fructose. Disaccharides are two monosaccharides joined together, such as sucrose.",
+      "right": "Fructose and glucose are both single-unit monosaccharides. Sucrose is a disaccharide formed from one glucose and one fructose molecule.",
+      "wrong": {
+        "A": "Glucose is a monosaccharide, not a disaccharide.",
+        "B": "Fructose is a monosaccharide, not a disaccharide.",
+        "D": "Sucrose is a disaccharide (made of glucose and fructose), not a monosaccharide, while fructose is a monosaccharide."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "B",
+      "idea": "Two monosaccharides join together in a condensation reaction to form a glycosidic bond.",
+      "right": "Two monosaccharides link via a glycosidic bond when a water molecule is removed in a condensation reaction.",
+      "wrong": {
+        "A": "An ester bond joins glycerol to fatty acids in lipids, not monosaccharides.",
+        "C": "A peptide bond joins amino acids together in a polypeptide or protein, not monosaccharides.",
+        "D": "A phosphodiester bond joins mononucleotides together in DNA and RNA, not monosaccharides."
+      },
+      "checked": "machine"
+    },
+    "6(b)(ii)": {
+      "key": "A",
+      "idea": "Compare how each ingredient's percentage changes between milk and dark chocolate with the jump in flavonoid mass from 70 mg to 170 mg.",
+      "right": "Dark chocolate has more than twice as many flavonoids as milk chocolate (170 vs 70 mg per 100 g). Cocoa mass is the only ingredient with a matching jump, rising from 16% to 40%.",
+      "wrong": {
+        "B": "Milk fat is 0% to 3% in both milk and dark chocolate, so it cannot explain why dark chocolate has more than twice as many flavonoids.",
+        "C": "Sugar rises only from 40% to 50% between milk and dark chocolate, which is too small a change to explain flavonoids more than doubling from 70 to 170 mg.",
+        "D": "Whole milk powder is 20% in milk chocolate and 0% in dark chocolate, so dark chocolate contains none despite having more flavonoids."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "B",
+      "idea": "Every amino acid has a central carbon joined to an amine group (—NH₂), a carboxyl group (—COOH), a hydrogen atom (—H), and one variable R group.",
+      "right": "Removing the central carbon and its —NH₂, —COOH, and —H groups leaves the R group of AzPhe: the —CH₂ group attached to the ring with N₃ at the top.",
+      "wrong": {
+        "A": "Diagram A includes the central carbon atom at the bottom, which is part of the amino acid backbone rather than the R group.",
+        "C": "Diagram C leaves out the —CH₂ group that forms part of the R group between the ring and the central carbon.",
+        "D": "Diagram D includes the central carbon and its hydrogen atom from the backbone, and leaves out the ring and N₃ group from the R group."
+      },
+      "checked": "machine"
+    }
+  }
+}
