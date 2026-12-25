@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2023_06",
+  "status": "checked",
+  "parts": {
+    "1(b)(i)": {
+      "key": "A",
+      "idea": "Adrenaline is the hormone released during the fight or flight response, preparing the body for quick action.",
+      "right": "Adrenaline is secreted by the adrenal glands when you sense danger or stress. It increases heart rate, widens pupils and directs blood to muscles for fight or flight.",
+      "wrong": {
+        "B": "Antidiuretic hormone (ADH) controls how much water the kidneys reabsorb into the blood. It does not trigger the fight or flight response.",
+        "C": "Thromboplastin is an enzyme-like clotting factor released from damaged tissue and platelets to start blood clotting, not a fight or flight hormone.",
+        "D": "Uracil is one of the four nitrogenous bases found in RNA. It is not a hormone."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "B",
+      "idea": "In aerobic respiration, oxidative phosphorylation and the electron transport chain take place on the inner mitochondrial membrane.",
+      "right": "The electron transport chain and ATP synthase sit on the inner mitochondrial membrane, which is folded into cristae to give a large surface area for making ATP.",
+      "wrong": {
+        "A": "The cytoplasm is where glycolysis happens. Once pyruvate enters the mitochondrion, later stages take place inside it, not in the cytoplasm.",
+        "C": "The mitochondrial matrix is the site of the link reaction and the Krebs cycle. The electron transport chain sits on the membrane around the matrix, not free in it.",
+        "D": "The outer mitochondrial membrane encloses the organelle and lets small molecules pass through. It does not hold the electron transport chain proteins."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "D",
+      "idea": "Enzymes in respiration are biological catalysts made of globular proteins.",
+      "right": "ATP synthase and the other enzymes involved in ATP production are proteins (at this level, enzymes are taught as globular proteins). Their specific 3D shape creates an active site that catalyses the reaction.",
+      "wrong": {
+        "A": "Carbohydrates such as glucose and glycogen are energy stores or structural molecules like cellulose. They do not act as enzymes.",
+        "B": "Lipids are used for energy storage, insulation and membranes, not as biological catalysts.",
+        "C": "Phospholipids form the bilayer of cell and mitochondrial membranes, giving the electron transport chain a surface to sit in, rather than acting as enzymes."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "B",
+      "idea": "Tendons are tough, inelastic bands of collagen that attach muscles to bones. They cannot contract on their own.",
+      "right": "Statement 1 is false: muscles, not tendons, act as extensors or flexors because muscles contract. Statement 2 is false: cardiac muscle is myogenic, not tendons. Statement 3 is true: tendons join muscles to bones. So 1 statement is correct.",
+      "wrong": {
+        "A": "One of the three statements is true. Tendons really do connect skeletal muscles to bones so a contracting muscle can pull on the bone.",
+        "C": "Only one statement is true, not two. Tendons cannot contract, so they are neither extensors nor myogenic.",
+        "D": "Two of the statements describe muscles, not tendons. Extensors are muscles that straighten a joint, and cardiac muscle is myogenic."
+      },
+      "checked": "machine"
+    },
+    "4(b)(i)": {
+      "key": "B",
+      "idea": "One sarcomere is the repeating contractile unit of a myofibril, running from one dark Z-line to the next Z-line.",
+      "right": "P and U both line up with the dark vertical Z lines. A sarcomere runs from one Z line to the next, so P to U is one sarcomere.",
+      "wrong": {
+        "A": "P is on a Z line, but T is not. P to T stops short of the next Z line at U, so it is less than one sarcomere.",
+        "C": "Neither Q nor T lines up with a Z line, so Q to T is only part of a sarcomere.",
+        "D": "R to S is only a short distance in the middle of the sarcomere, not from one Z line to the next."
+      },
+      "checked": "human"
+    },
+    "5(a)(i)": {
+      "key": "B",
+      "idea": "Ultrafiltration in the Bowman's capsule filters out small dissolved molecules like glucose and urea, while keeping large plasma proteins in the blood.",
+      "right": "Glucose and urea are small, soluble molecules dissolved in blood plasma, so high pressure forces them through the filter into the Bowman's capsule.",
+      "wrong": {
+        "A": "Glucose is filtered, but prothrombin is a large soluble plasma protein involved in blood clotting. It is too large to pass through the basement membrane.",
+        "C": "Urea is filtered, but glycogen is a large insoluble polysaccharide stored inside liver and muscle cells. It is not dissolved in blood plasma.",
+        "D": "Urea is filtered, but prothrombin is a large plasma protein that stays behind in the blood capillaries."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "A",
+      "idea": "The basement membrane acts as a molecular sieve during ultrafiltration, blocking large plasma proteins from entering the filtrate.",
+      "right": "Water and small solutes pass through gaps between capillary endothelial cells and podocyte foot processes. The basement membrane in between has a fine meshwork that stops large plasma proteins from passing through.",
+      "wrong": {
+        "B": "Glomerular capillaries are tiny blood vessels whose walls are one endothelial cell thick. They do not have smooth muscle layers.",
+        "C": "The collecting duct is near the end of the nephron and adjusts water reabsorption under ADH control. It is nowhere near the Bowman's capsule.",
+        "D": "The loop of Henle lies further along the nephron after the proximal tubule and concentrates salts in the medulla. It does not filter blood."
+      },
+      "checked": "machine"
+    },
+    "5(a)(iii)": {
+      "key": "D",
+      "idea": "Glucose is reabsorbed into proximal tubule cells by co-transport with sodium ions down the sodium concentration gradient.",
+      "right": "Sodium ions are actively pumped out of the tubule cell into the blood, keeping sodium low inside the cell. Sodium ions then diffuse back in from the filtrate through carrier proteins, bringing glucose with them by sodium co-transport.",
+      "wrong": {
+        "A": "Endocytosis engulfs large particles or droplets in vesicles. Proximal tubule cells use specific membrane carrier proteins to take up small glucose molecules.",
+        "B": "Exocytosis moves substances out of a cell in vesicles, not into it from the tubule lumen.",
+        "C": "Osmosis is only the net movement of water molecules across a partially permeable membrane, not the movement of dissolved glucose."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "B",
+      "idea": "Serotonin is a neurotransmitter made and released by presynaptic neurones, whereas L-dopa is the precursor of dopamine.",
+      "right": "Statement 1 is false: L-dopa is converted into dopamine, not serotonin. Statement 2 is true: serotonin is a neurotransmitter. Statement 3 is false: neurotransmitters are made in presynaptic neurones, not post-synaptic ones. So 1 statement is correct.",
+      "wrong": {
+        "A": "One statement is correct. Serotonin acts as a neurotransmitter across synapses in the brain.",
+        "C": "Only one statement is correct, not two. L-dopa makes dopamine rather than serotonin, and post-synaptic neurones receive serotonin rather than making it.",
+        "D": "Two statements are false. L-dopa forms dopamine, not serotonin, and serotonin is released from presynaptic neurones."
+      },
+      "checked": "machine"
+    }
+  }
+}
