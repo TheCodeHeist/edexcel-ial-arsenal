@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2024_10",
+  "status": "checked",
+  "parts": {
+    "1(b)(i)": {
+      "key": "B",
+      "idea": "The resting potential is the steady, flat baseline membrane potential when no action potential is occurring.",
+      "right": "Before the spike and again after about 4 ms, the curve sits flat along the −70 mV grid line. That steady level is the resting potential.",
+      "wrong": {
+        "A": "−90 mV is the lowest dip at 3 ms (hyperpolarisation) after the spike, not the flat resting baseline.",
+        "C": "+48 mV is close to the +50 mV peak of the action potential (depolarisation), not the resting potential.",
+        "D": "This has the right number (70) but the wrong sign. Inside an axon at rest is negatively charged relative to the outside (−70 mV)."
+      },
+      "checked": "human"
+    },
+    "1(b)(ii)": {
+      "key": "C",
+      "idea": "A neurone is hyperpolarised when its membrane potential becomes more negative than its resting potential.",
+      "right": "At W (at 3 ms), the membrane potential reaches −90 mV, which is 20 mV more negative than the −70 mV resting potential.",
+      "wrong": {
+        "A": "At U, the curve has just started rising above −70 mV as the membrane begins to depolarise, so it is less negative than resting potential.",
+        "B": "At V, the membrane potential is at its +50 mV peak, so the neurone is fully depolarised rather than hyperpolarised.",
+        "D": "At X, the membrane potential has returned to the flat −70 mV resting level, so hyperpolarisation has already ended."
+      },
+      "checked": "machine"
+    },
+    "1(b)(iii)": {
+      "key": "D",
+      "idea": "Subtract the lower potential from the higher potential, taking care with the minus sign: difference = $V - W$.",
+      "right": "Point V is on the +50 mV grid line and point W is on the −90 mV grid line. The difference between them is $50 - (-90) = 50 + 90 = 140$ mV.",
+      "wrong": {
+        "A": "40 mV is too small. V is at +50 mV and W is at −90 mV, so the gap crosses 0 mV: $50 + 90 = 140$ mV.",
+        "B": "50 mV is just the membrane potential at point V (+50 mV), which forgets the 90 mV below zero down to point W.",
+        "C": "90 mV is just the size of the membrane potential at point W (−90 mV), which leaves out the 50 mV above zero up to point V."
+      },
+      "checked": "human"
+    },
+    "2(a)(i)": {
+      "key": "D",
+      "idea": "Gibberellins act as plant growth regulators by stimulating the transcription of genes (such as the gene for amylase in germinating seeds).",
+      "right": "Gibberellins cause breakdown of DELLA repressor proteins, allowing transcription factors to switch on transcription of target genes (such as amylase during germination).",
+      "wrong": {
+        "A": "Amylase is the enzyme that hydrolyses starch into maltose (which is then broken down to glucose); gibberellins trigger transcription of the amylase gene rather than hydrolysing starch themselves.",
+        "B": "Gibberellins promote stem elongation by stimulating cell elongation and division, rather than inhibiting it.",
+        "C": "DNA is transcribed into mRNA, not translated directly, and gibberellins control gene expression at the transcription stage."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "B",
+      "idea": "Adrenaline is the hormone released by the adrenal medulla to prepare an animal for fight or flight.",
+      "right": "In a fight or flight response, the adrenal medulla secretes adrenaline, which increases heart rate, cardiac output and blood glucose supply to muscles.",
+      "wrong": {
+        "A": "Adenine is a nitrogenous base found in DNA, RNA and ATP, not a hormone.",
+        "C": "Amylopectin is a branched storage polysaccharide in plant starch, not an animal hormone.",
+        "D": "An antihypertensive is a medication used to lower high blood pressure, not a natural fight or flight hormone."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "B",
+      "idea": "Sustained fast running needs lots of aerobic respiration in muscles, which slow twitch muscle fibres are adapted to supply without fatiguing quickly.",
+      "right": "Slow twitch muscle fibres contain many mitochondria, lots of myoglobin and a dense capillary network for aerobic respiration, allowing prolonged contraction without rapid fatigue.",
+      "wrong": {
+        "A": "Lowering glomerular filtration rate in the kidneys does not supply more oxygen or ATP to leg muscles during endurance running.",
+        "C": "Narrower airways would increase resistance and restrict airflow to the lungs, reducing the oxygen available for aerobic respiration.",
+        "D": "A smaller cardiac output would pump less oxygenated blood to working muscles per minute, reducing stamina and speed."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "C",
+      "idea": "Osmoreceptors in the hypothalamus detect changes in blood plasma solute concentration (water potential) to control ADH release.",
+      "right": "Osmoreceptors in the hypothalamus shrink or swell as the solute concentration (water potential) of blood plasma changes, triggering changes in ADH secretion from the posterior pituitary.",
+      "wrong": {
+        "A": "Baroreceptors detect changes in blood pressure in blood vessel walls (such as the aorta and carotid artery), not solute concentration.",
+        "B": "Chemoreceptors detect changes in blood pH (from carbon dioxide) and oxygen levels, not overall plasma solute concentration.",
+        "D": "Thermoreceptors detect changes in temperature, not plasma solute concentration."
+      },
+      "checked": "machine"
+    },
+    "6(d)(i)": {
+      "key": "A",
+      "idea": "Glucose is selectively reabsorbed in the proximal convoluted tubule by secondary active transport: co-transport with sodium ions.",
+      "right": "Sodium ions are actively pumped out of the tubule epithelial cells into the blood, creating a gradient. Sodium ions then diffuse back in from the filtrate through co-transporter proteins, carrying glucose with them.",
+      "wrong": {
+        "B": "Endocytosis engulfs large particles or macromolecules in vesicles; glucose is a small soluble molecule moved through membrane carrier proteins.",
+        "C": "Exocytosis releases substances out of a cell using vesicles, not selective reabsorption of glucose from the kidney filtrate.",
+        "D": "Osmosis is the net movement of water molecules across a partially permeable membrane, not the movement of glucose."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "B",
+      "idea": "A genetically modified (GM) organism has had its genome altered, typically by introducing DNA from another organism or species.",
+      "right": "A GM organism contains recombinant DNA — genetic material taken from another species and inserted into its genome so it expresses a new gene.",
+      "wrong": {
+        "A": "An amplified sequence of nucleic acid is DNA copied by PCR, not a whole living genetically modified organism.",
+        "C": "Many natural viruses have a DNA genome; having viral DNA does not make a virus a GM organism.",
+        "D": "A mutation is a change in a DNA base sequence, not necessarily the deliberate addition of foreign genes to make a GM organism."
+      },
+      "checked": "machine"
+    }
+  }
+}
