@@ -1,0 +1,61 @@
+{
+  "paper": "WBI14_2021_06",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "D",
+      "idea": "Biotic factors are influences from living organisms, including human activities and competition between plants. Abiotic factors are non-living physical or chemical conditions.",
+      "right": "Cutting the field regularly is a human activity, and humans are living organisms, so it is a biotic factor. Competition with trees for water is an interaction between living plants, so it is also a biotic factor.",
+      "wrong": {
+        "A": "Neither factor is abiotic. Cutting the field is done by humans (living organisms), and competition with trees is an interaction between living plants.",
+        "B": "Competition with trees is biotic, but cutting the field regularly is also a biotic factor because it is a human activity.",
+        "C": "Cutting the field is biotic, and competition with trees for water is also biotic because it is competition between living plants rather than a non-living water level alone."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "C",
+      "idea": "Percentage increase = $\\frac{\\text{new value} - \\text{original value}}{\\text{original value}} \\times 100$.",
+      "right": "From the black bars, the mean number of moss species is 0.3 in fields cut regularly and 1.0 in fields not cut. The increase is $1.0 - 0.3 = 0.7$. Dividing by the original value gives $\\frac{0.7}{0.3} \\times 100 = 233.3\\%$.",
+      "wrong": {
+        "A": "This is 23.3, ten times too small because $\\frac{0.7}{0.3}$ was multiplied by 10 instead of 100 (or divided by 3 instead of 0.3).",
+        "B": "This divides the increase ($0.7$) by the new value ($1.0$) instead of the original value ($0.3$): $\\frac{0.7}{1.0} \\times 100 = 70.0\\%$.",
+        "D": "This divides the new value ($1.0$) by the original value ($0.3$) to give $333.3\\%$, instead of dividing the increase ($1.0 - 0.3 = 0.7$) by $0.3$."
+      },
+      "checked": "machine"
+    },
+    "1(b)(i)": {
+      "key": "D",
+      "idea": "A histogram has touching bars for continuous data, and the tallest bar shows the mode (the most frequent value).",
+      "right": "The bars touch with no gaps because genome size is continuous, making this a histogram. P marks the tallest bar with the highest frequency (9), which is the mode genome size.",
+      "wrong": {
+        "A": "P is not the maximum genome size (which is at the far right of the horizontal axis), and the touching bars show a histogram rather than a bar chart.",
+        "B": "The graph is a histogram, but P shows the highest frequency (the mode), not the maximum genome size on the far right of the axis.",
+        "C": "P does show the mode genome size, but the touching bars for continuous data make this a histogram, not a bar chart."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "C",
+      "idea": "Forensic entomology uses the life cycle and growth of insects, such as blowfly larvae, on a body to estimate time of death.",
+      "right": "Entomology is the study of insects. Measuring the length and developmental stage of insect larvae on a dead body to estimate time of death is forensic entomology.",
+      "wrong": {
+        "A": "Dendrochronology is dating trees and past climates by measuring annual tree rings, not studying insect larvae.",
+        "B": "Epigenetics is the study of heritable changes in gene expression without altering the DNA base sequence, not using insect larvae.",
+        "D": "Species diversity is a measure of the number of different species and their relative abundances in a habitat, not a method for estimating time of death."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "D",
+      "idea": "Each increase of 1 pH unit means a 10-fold decrease in hydrogen ion concentration ($[\\text{H}^+] = 10^{-\\text{pH}}$).",
+      "right": "The fore dune has pH 8.5 and the grey dune has pH 6.5, a difference of 2 pH units. Because pH is a base-10 log scale and higher pH means lower hydrogen ion concentration, the fore dune has $10^2 = 100$ times fewer hydrogen ions than the grey dune.",
+      "wrong": {
+        "A": "The pH difference is 2 units, not a factor of 2, and a higher pH (8.5 vs 6.5) means fewer hydrogen ions rather than more.",
+        "B": "A higher pH does mean fewer hydrogen ions, but because pH is a base-10 log scale, a difference of 2 units is $10^2 = 100$ times fewer, not 2 times fewer.",
+        "C": "The 100-fold factor is right ($10^2 = 100$), but the direction is reversed: pH 8.5 is more alkaline than pH 6.5, so the fore dune has fewer hydrogen ions, not more."
+      },
+      "checked": "machine"
+    }
+  }
+}
