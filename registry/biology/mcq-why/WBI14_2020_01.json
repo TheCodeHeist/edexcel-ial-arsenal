@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2020_01",
+  "status": "checked",
+  "parts": {
+    "1(b)(ii)": {
+      "key": "D",
+      "idea": "Net primary productivity (NPP) measures energy stored in biomass per unit area per year: $\\text{kJ m}^{-2}\\text{ yr}^{-1}$.",
+      "right": "NPP is an energy rate per unit area: energy is in $\\text{kJ}$, area is $\\text{m}^{-2}$, and time is per year ($\\text{yr}^{-1}$), giving $\\text{kJ m}^{-2}\\text{ yr}^{-1}$.",
+      "wrong": {
+        "A": "$\\text{kg}$ measures mass rather than energy ($\\text{kJ}$), and $\\text{m}^{-1}$ is per unit length instead of per unit area ($\\text{m}^{-2}$).",
+        "B": "$\\text{kg}$ measures mass rather than energy ($\\text{kJ}$), and $\\text{yr}^{-2}$ is per year squared instead of per year ($\\text{yr}^{-1}$).",
+        "C": "$\\text{kJ}$ and $\\text{yr}^{-1}$ are right, but productivity is measured per unit area ($\\text{m}^{-2}$), not per unit length ($\\text{m}^{-1}$)."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "D",
+      "idea": "Breaking polymers or ester bonds into smaller molecules by adding water is hydrolysis; condensation builds larger molecules and removes water.",
+      "right": "Reaction 1 breaks the polymer PET down into MET, and Reaction 2 breaks MET down into ethylene glycol and terephthalic acid. Both steps break covalent bonds by adding water, so both are hydrolysis.",
+      "wrong": {
+        "A": "Condensation joins smaller molecules together while removing water, whereas both Reaction 1 and Reaction 2 break larger molecules apart.",
+        "B": "Reaction 2 is hydrolysis, but Reaction 1 also breaks the PET polymer down into MET monomers, so it is hydrolysis rather than condensation.",
+        "C": "Reaction 1 is hydrolysis, but Reaction 2 also breaks MET down into ethylene glycol and terephthalic acid, so it is hydrolysis rather than condensation."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "A",
+      "idea": "Rising global mean temperature is driven by greenhouse gases such as carbon dioxide and methane.",
+      "right": "Carbon dioxide and methane are greenhouse gases that absorb outgoing infrared radiation and trap heat in the atmosphere, causing warming.",
+      "wrong": {
+        "B": "Carbon dioxide is a greenhouse gas, but oxygen is not a greenhouse gas.",
+        "C": "Carbon dioxide and methane are greenhouse gases, but oxygen is not a greenhouse gas.",
+        "D": "Methane is a greenhouse gas, but oxygen is not a greenhouse gas."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "B",
+      "idea": "Estimate a future value from a fluctuating time series by continuing the overall trend line, not a single peak or trough.",
+      "right": "The line goes up and down from year to year, but its overall trend is a steady rise. A straight line of best fit drawn through the middle of the ups and downs, continued on to 2030, reaches about 1.1 °C.",
+      "wrong": {
+        "A": "1.3 °C is too high because it extrapolates from the upper peaks rather than following the overall average trend.",
+        "C": "0.8 °C is too low because it follows the lower troughs rather than the overall average trend.",
+        "D": "0.2 °C would mean a sharp drop in temperature, whereas the overall trend is steadily increasing."
+      },
+      "checked": "human"
+    },
+    "3(c)": {
+      "key": "B",
+      "idea": "In the greenhouse effect model, short-wavelength radiation passes through greenhouse gases, whereas outgoing infrared radiation is absorbed.",
+      "right": "In this course's greenhouse effect model, greenhouse gases let shorter-wavelength radiation such as UV pass through (though stratospheric ozone absorbs most UV higher up). Longer-wavelength infrared radiation reflected from Earth is absorbed instead.",
+      "wrong": {
+        "A": "Infrared radiation reflected or emitted from Earth is absorbed by greenhouse gases rather than passing freely through the atmosphere.",
+        "C": "This swaps the two columns: greenhouse gases let short-wavelength UV pass through and absorb longer-wavelength infrared radiation.",
+        "D": "Greenhouse gases do not trap short-wavelength UV radiation in the way they absorb outgoing infrared radiation."
+      },
+      "checked": "machine"
+    },
+    "3(d)(i)": {
+      "key": "A",
+      "idea": "Dendrochronology is the study of tree growth rings to date events and infer past climate.",
+      "right": "Dendrochronology measures the width of annual tree rings; wider rings generally form in warmer or wetter years, giving evidence of past climate.",
+      "wrong": {
+        "B": "Entomology is the scientific study of insects, not tree rings.",
+        "C": "Epigenetics is the study of heritable changes in gene expression that do not change the DNA base sequence.",
+        "D": "Proteomics is the large-scale study of proteins produced by an organism or cell, not tree rings."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "A",
+      "idea": "A seaweed's colour depends on which wavelengths its pigments reflect: chlorophylls reflect green, while carotenoids absorb blue-green and leave red or brown.",
+      "right": "U. fasciata has the most chlorophyll a (24 mg g⁻¹) and chlorophyll b (10 mg g⁻¹) and very little carotenoid (2 mg g⁻¹), so it reflects green light and looks green. C. officinalis has the most carotenoid (4 mg g⁻¹) and no chlorophyll b bar at all, so it looks red. S. linifolium has less chlorophyll (12 and 6 mg g⁻¹) with some carotenoid (2.5 mg g⁻¹), and looks brown.",
+      "wrong": {
+        "B": "C. officinalis is not green. It has the most carotenoid (4 mg g⁻¹) and no chlorophyll b, so it looks red. S. linifolium is brown, not red.",
+        "C": "U. fasciata has high levels of chlorophylls a and b and low carotenoids (2 mg g⁻¹), so it reflects green light rather than red.",
+        "D": "U. fasciata has the most chlorophyll a and b, so it is green, not red. C. officinalis has the most carotenoid and no chlorophyll b, so it is red, not green."
+      },
+      "checked": "human"
+    },
+    "8(a)": {
+      "key": "C",
+      "idea": "Macrophages present antigens to activate T helper cells, whereas host-infected (or abnormal) cells present antigens to T killer cells.",
+      "right": "Macrophages engulf pathogens or abnormal material and display antigens on their surface to activate T helper cells. Host-infected cells present antigens on their surface membrane so T killer cells recognise and destroy them.",
+      "wrong": {
+        "A": "Host-infected cells present antigens to T killer cells, but macrophages present antigens to T helper cells.",
+        "B": "This swaps the two columns: macrophages present antigens to T helper cells, and host-infected cells present antigens to T killer cells.",
+        "D": "Macrophages present antigens to T helper cells, whereas T killer cells recognise antigens displayed on host-infected cells."
+      },
+      "checked": "machine"
+    },
+    "8(b)(i)": {
+      "key": "B",
+      "idea": "A viral vector for modifying T cells must naturally infect human T cells and insert its genes into their DNA.",
+      "right": "HIV (human immunodeficiency virus) naturally infects human T helper cells and inserts its genetic material into the host cell's genome, so a modified non-pathogenic HIV can deliver the CAR gene into T cells.",
+      "wrong": {
+        "A": "Ebola virus infects human endothelial and liver cells rather than targeting T cells for gene delivery here.",
+        "C": "Lambda phage ($\\lambda$ phage) is a bacteriophage that infects bacteria, so it cannot infect human T cells.",
+        "D": "Tobacco mosaic virus (TMV) infects plant cells, so it cannot infect human T cells."
+      },
+      "checked": "machine"
+    }
+  }
+}
