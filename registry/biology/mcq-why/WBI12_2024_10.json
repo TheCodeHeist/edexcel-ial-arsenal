@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2024_10",
+  "status": "checked",
+  "parts": {
+    "3(b)(i)": {
+      "key": "B",
+      "idea": "Since 100 eyepiece graticule divisions equal 0.1 mm (100 µm), each division represents 1 µm. Count the divisions across the pollen grain.",
+      "right": "The pollen grain runs from 28 to 51 on the eyepiece graticule, which is $51 - 28 = 23$ divisions. Because 100 divisions = $0.1\\text{ mm} = 100\\text{ }\\mu\\text{m}$, 1 division is $1\\text{ }\\mu\\text{m}$, so the length is $23\\text{ }\\mu\\text{m}$.",
+      "wrong": {
+        "A": "2.3 mm is 2 300 µm, which is 100 times too large; the entire 100-division scale is only 0.1 mm.",
+        "C": "230 µm is 10 times too large; 100 divisions equal 100 µm, so each division is 1 µm, not 10 µm.",
+        "D": "2 300 nm equals 2.3 µm, which is 10 times too small; 23 µm is 23 000 nm."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "D",
+      "idea": "Sperm cells are haploid gametes with a streamlined shape to reduce resistance and mitochondria that supply energy to rotate the flagellum.",
+      "right": "Only statement 2 is correct: ATP from mitochondria provides energy for the flagellum to rotate. Sperm cells are haploid gametes (so 1 is false), and a streamlined shape decreases fluid resistance rather than increasing it (so 3 is false).",
+      "wrong": {
+        "A": "Both 1 and 3 are false: sperm cells are haploid rather than diploid, and their streamlined shape decreases resistance rather than increasing it.",
+        "B": "Statement 1 is false: sperm cells are gametes produced by meiosis, so they are haploid, not diploid.",
+        "C": "Statement 3 is false: a streamlined shape reduces resistance as the sperm swims, rather than increasing resistance."
+      },
+      "checked": "machine"
+    },
+    "5(b)(ii)": {
+      "key": "A",
+      "idea": "Xylem only transports water upwards from roots to leaves, whereas phloem transports organic solutes dissolved in water both up and down the stem.",
+      "right": "Phloem carries dissolved organic solutes in water by mass flow from sources (such as leaves) to sinks (such as roots), so it transports water down the stem.",
+      "wrong": {
+        "B": "Sclerenchyma consists of dead, lignified support fibres and does not transport water.",
+        "C": "A vacuole is a fluid-filled sac inside a plant cell for storage and turgor, not a tissue that transports water down the stem.",
+        "D": "Xylem vessels only transport water and mineral ions upwards from the roots to the leaves, not down the stem."
+      },
+      "checked": "machine"
+    },
+    "6(b)(ii)": {
+      "key": "C",
+      "idea": "A zygote is totipotent (able to form all body and extra-embryonic cells), whereas blastocyst inner cell mass cells are pluripotent (able to form all body cells, not extra-embryonic tissues).",
+      "right": "The zygote can give rise to every cell type of the embryo and extra-embryonic tissues such as the placenta, so it is totipotent. Inner cell mass cells of the blastocyst can form any body cell type but not extra-embryonic tissues, so they are pluripotent.",
+      "wrong": {
+        "A": "This wrongly calls the zygote pluripotent; a zygote can also form extra-embryonic tissues, so it is totipotent.",
+        "B": "This swaps the two terms: the zygote is totipotent, whereas cells in the blastocyst inner mass are pluripotent.",
+        "D": "This wrongly calls blastocyst inner mass cells totipotent; by the blastocyst stage they have lost the ability to form extra-embryonic tissues, so they are pluripotent."
+      },
+      "checked": "machine"
+    },
+    "7(a)(iii)": {
+      "key": "D",
+      "idea": "All bacterial (prokaryotic) cells contain a cell membrane, a cell wall and 70S ribosomes.",
+      "right": "All three structures are found in bacterial cells: a cell membrane (1) encloses the cytoplasm, a cell wall (2) surrounds the cell membrane, and ribosomes (3) carry out protein synthesis.",
+      "wrong": {
+        "A": "This leaves out ribosomes (3), which bacterial cells need to synthesise proteins.",
+        "B": "This leaves out the cell wall (2), which surrounds the cell membrane in bacteria.",
+        "C": "This leaves out the cell membrane (1), which encloses the cytoplasm in all cells, including bacteria."
+      },
+      "checked": "machine"
+    },
+    "7(b)(ii)": {
+      "key": "A",
+      "idea": "Standard deviation measures how widely individual replicate values are spread around the mean.",
+      "right": "Standard deviation shows how far the measured zone diameters ($x$) vary from the mean diameter ($\\bar{x}$), using the $(x - \\bar{x})^2$ deviations from the mean.",
+      "wrong": {
+        "B": "Testing whether observed results differ significantly from expected results is the purpose of a chi-squared test, not standard deviation.",
+        "C": "Correlation tests check relationships between two variables, and all three discs here had the same concentration of flucloxacillin.",
+        "D": "The most frequently occurring value in a data set is the mode, not the standard deviation."
+      },
+      "checked": "machine"
+    },
+    "7(c)(i)": {
+      "key": "A",
+      "idea": "To find the percentage of the initial group placed in group B, divide the number in group B by the total initial group (2 444) and multiply by 100.",
+      "right": "Out of the initial group of 2 444 patients, 203 were placed in group B. The percentage is $\\frac{203}{2444} \\times 100\\% = 8.31\\%$, which rounds to 8.3%.",
+      "wrong": {
+        "B": "8.5% is the percentage of the initial group placed in group A ($\\frac{207}{2444} \\times 100\\%$), not group B.",
+        "C": "49.5% is the percentage of the 410 selected patients placed in group B ($\\frac{203}{410} \\times 100\\%$), not of the 2 444 initial patients.",
+        "D": "50.5% is the percentage of the 410 selected patients placed in group A ($\\frac{207}{410} \\times 100\\%$), not group B out of the initial group."
+      },
+      "checked": "machine"
+    },
+    "8(b)": {
+      "key": "B",
+      "idea": "The number of heterozygotes equals the heterozygosity index multiplied by the total population size.",
+      "right": "Multiplying the heterozygosity index by the total number of horses gives $0.661 \\times 5457 = 3607.08$, which rounds to 3 607 heterozygotes.",
+      "wrong": {
+        "A": "1 850 is the number of homozygotes ($(1 - 0.661) \\times 5457 \\approx 1850$), not the number of heterozygotes.",
+        "C": "5 457 is the total population of horses, which would mean every horse is a heterozygote (heterozygosity index 1.0).",
+        "D": "8 255 comes from dividing 5 457 by 0.661 instead of multiplying, and exceeds the total population of 5 457 horses."
+      },
+      "checked": "machine"
+    }
+  }
+}
