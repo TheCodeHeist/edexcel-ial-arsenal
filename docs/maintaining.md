@@ -76,7 +76,7 @@ Pilot files (one per subject; `draft` will not overwrite one without `--force`):
 `registry/chemistry/mcq-why/WCH11_2023_06.json`, `registry/biology/mcq-why/WBI11_2023_06.json`.
 This is a mission of its own, not an intake step. It runs unit by unit through `pipeline/mcq_why.py`
 (order: **Physics** `WPH11`, `WPH12`, `WPH14`, `WPH15` done; **Chemistry** `WCH11`, `WCH12`, `WCH14`, `WCH15` done; now **Biology**
-`WBI11` and `WBI12` done, then `WBI14`, `WBI15`; every paper is drafted, blind-checked and reviewed against its images before commit. WBI11 went one paper at a time; for WBI12 the owner allowed drafting and checking in parallel batches (`briefs <stage> <unit> --papers 3`)):
+`WBI11`, `WBI12` and `WBI14` done, then `WBI15`; every paper is drafted, blind-checked and reviewed against its images before commit. WBI11 went one paper at a time; for WBI12 onwards the owner allowed drafting and checking in parallel batches (`briefs <stage> <unit> --papers 3`)):
 
 1. Check progress: `python3 pipeline/mcq_why.py status [unit]`.
 2. Pass 1 (drafting, newest series first): `python3 pipeline/mcq_why.py briefs draft <unit> [--papers N]`.
