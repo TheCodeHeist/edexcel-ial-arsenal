@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "C",
+      "idea": "Net primary productivity (NPP) is gross primary productivity (GPP) minus respiratory losses (R): NPP = GPP − R.",
+      "right": "Subtracting respiration from gross primary productivity gives NPP = 20 810 − 11 977 = 8 833 kJ m⁻² year⁻¹.",
+      "wrong": {
+        "A": "0.58 comes from dividing R by GPP (11 977 ÷ 20 810), instead of subtracting R from GPP.",
+        "B": "1.74 comes from dividing GPP by R (20 810 ÷ 11 977), instead of subtracting R from GPP.",
+        "D": "32 787 comes from adding GPP and R (20 810 + 11 977), whereas energy lost in respiration must be subtracted from GPP."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "A",
+      "idea": "Gross and net primary productivity (GPP and NPP) measure energy fixed by producers, which are at trophic level 1.",
+      "right": "Primary productivity applies only to autotrophs (producers such as plants) that fix energy, so this relationship applies only to trophic level 1.",
+      "wrong": {
+        "B": "Organisms at trophic level 2 are primary consumers, which feed on producers rather than carrying out primary productivity.",
+        "C": "The highest trophic level consists of top predators (consumers), which do not carry out primary productivity.",
+        "D": "Consumers at trophic level 2 and above do not carry out primary productivity, so GPP and NPP do not apply to all trophic levels."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "D",
+      "idea": "The temperature coefficient $Q_{10}$ compares the rate at $(t + 10)$ °C to the rate at $t$ °C: $Q_{10} = \\frac{R_{t+10}}{R_t}$.",
+      "right": "Each grid square on the y-axis represents 2 a.u. At 20 °C, the rate ($R_t$) is 22 a.u., and at 30 °C, the rate ($R_{t+10}$) is 34 a.u. Dividing gives $Q_{10} = \\frac{34}{22} = 1.545...$, which rounds to 1.55.",
+      "wrong": {
+        "A": "0.65 comes from turning the fraction upside down (22 ÷ 34 = 0.647...), putting the rate at 20 °C on top instead of the rate at 30 °C.",
+        "B": "0.67 is below 1, which would mean the rate fell between 20 °C and 30 °C. Reading the graph gives 34 ÷ 22 = 1.55.",
+        "C": "0.69 is also below 1, whereas the rate rises from 22 a.u. at 20 °C to 34 a.u. at 30 °C, giving 34 ÷ 22 = 1.55."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "A",
+      "idea": "Greenhouse gases (such as methane and water vapour) absorb infrared radiation in the atmosphere, whereas nitrogen and oxygen do not.",
+      "right": "Both methane and water vapour absorb infrared radiation radiated from Earth's surface, so both are greenhouse gases.",
+      "wrong": {
+        "B": "Methane is a greenhouse gas, but nitrogen does not absorb infrared radiation and is not a greenhouse gas.",
+        "C": "Neither nitrogen nor oxygen is a greenhouse gas because neither absorbs infrared radiation in the atmosphere.",
+        "D": "Water vapour is a greenhouse gas, but oxygen does not absorb infrared radiation and is not a greenhouse gas."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "D",
+      "idea": "Adjacent mononucleotides along a single DNA strand are joined by covalent phosphodiester bonds in the sugar-phosphate backbone.",
+      "right": "PCV has single-stranded DNA, so the circular ring is held together by phosphodiester bonds joining adjacent mononucleotides along the strand.",
+      "wrong": {
+        "A": "Hydrogen bonds between complementary base pairs hold two DNA strands together in a double helix, not a single circular strand.",
+        "B": "Adjacent mononucleotides along a DNA strand are joined by covalent phosphodiester bonds, not hydrogen bonds.",
+        "C": "Phosphodiester bonds link the sugar and phosphate groups of adjacent mononucleotides along a strand, not complementary base pairs."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "B",
+      "idea": "Viruses have different capsid shapes: helical (such as Ebola and TMV), complex (such as lambda phage), or icosahedral (how HIV is grouped in this course).",
+      "right": "In this course, human immunodeficiency virus (HIV) is grouped as having an icosahedral capsid inside its lipid envelope (a simplification, as its inner core is conical).",
+      "wrong": {
+        "A": "Ebola virus has a helical (filamentous) capsid, not an icosahedral capsid.",
+        "C": "Lambda phage has a complex capsid (a head attached to a tail), rather than a simple icosahedral capsid.",
+        "D": "Tobacco mosaic virus (TMV) has a helical (rod-shaped) capsid, not an icosahedral capsid."
+      },
+      "checked": "machine"
+    },
+    "6(a)(iii)": {
+      "key": "C",
+      "idea": "Some viruses (such as HIV and Ebola) have an outer lipid envelope, while others (such as lambda phage and TMV) are non-enveloped.",
+      "right": "Neither lambda phage nor tobacco mosaic virus (TMV) has an outer lipid envelope around its protein capsid.",
+      "wrong": {
+        "A": "Both Ebola virus and HIV are enveloped viruses surrounded by an outer lipid envelope.",
+        "B": "Lambda phage has no envelope, but HIV does have an outer lipid envelope.",
+        "D": "TMV has no envelope, but Ebola virus does have an outer lipid envelope."
+      },
+      "checked": "machine"
+    },
+    "8(c)(i)": {
+      "key": "A",
+      "idea": "Take the number of species for each region, keep the order Antarctic : Arctic, and divide both sides by the Arctic value.",
+      "right": "The table lists 43 seabird species in the Antarctic and 64 in the Arctic. Dividing both by 64 gives 43 ÷ 64 : 1 = 0.6718... : 1, which rounds to 0.67 : 1.",
+      "wrong": {
+        "B": "1 : 0.67 puts the two sides the wrong way round, giving Arctic : Antarctic instead of Antarctic : Arctic.",
+        "C": "1 : 2.02 uses the number of birds sampled (756 and 374, giving 2.02) instead of the number of species, and reverses the ratio.",
+        "D": "2.02 : 1 is the ratio of the number of birds sampled (756 ÷ 374 = 2.02), not the number of seabird species (43 and 64)."
+      },
+      "checked": "machine"
+    },
+    "8(c)(ii)": {
+      "key": "D",
+      "idea": "Percentage = (Antarctic birds with at least one piece of MP ÷ total Antarctic birds sampled) × 100.",
+      "right": "In the Antarctic, 733 out of 756 sampled birds had at least one piece of MP. Calculating $\\frac{733}{756} \\times 100 = 96.96\\%$, which rounds to 97 %.",
+      "wrong": {
+        "A": "46 % is far too low because 733 out of 756 is nearly all the sampled birds, giving 97 % rather than less than half.",
+        "B": "49 % is far too low for 733 out of 756 sampled birds, which equals 97 %.",
+        "C": "57 % is much lower than the actual proportion of Antarctic birds with MP (733 out of 756, which is 97 %)."
+      },
+      "checked": "machine"
+    }
+  }
+}
