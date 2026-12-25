@@ -1,0 +1,50 @@
+{
+  "paper": "WBI12_2021_10",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "B",
+      "idea": "Rough endoplasmic reticulum (rER) is studded with eukaryotic 80S (large) ribosomes that synthesise polypeptides to be packaged into transport vesicles.",
+      "right": "Eukaryotic rough endoplasmic reticulum has 80S (large) ribosomes attached to its outer surface. These ribosomes make polypeptides that pass into the rER and leave inside vesicles.",
+      "wrong": {
+        "A": "70S (small) ribosomes are found in prokaryotic cells, mitochondria and chloroplasts, not on eukaryotic rough endoplasmic reticulum.",
+        "C": "Vesicles budding from rough endoplasmic reticulum transport polypeptides (proteins), not phospholipids only.",
+        "D": "Vesicles budding from rough endoplasmic reticulum transport polypeptides (proteins), not polysaccharides only."
+      },
+      "checked": "machine"
+    },
+    "4(b)(i)": {
+      "key": "D",
+      "idea": "William Withering carried out early clinical trials using foxglove extract (digitalis soup) to find a safe, effective dose for treating oedema (dropsy).",
+      "right": "William Withering tested different concentrations of foxglove extract, known as digitalis soup, on patients to find the dose that worked without causing severe side effects.",
+      "wrong": {
+        "A": "Adolf Fick formulated Fick's law of diffusion across membranes, rather than testing digitalis soup.",
+        "B": "Matthew Meselson and Franklin Stahl proved semi-conservative DNA replication using heavy nitrogen isotopes, rather than testing digitalis soup.",
+        "C": "Godfrey Hardy and Wilhelm Weinberg developed the Hardy-Weinberg equation for population allele frequencies, rather than testing digitalis soup."
+      },
+      "checked": "machine"
+    },
+    "5(b)(iii)": {
+      "key": "C",
+      "idea": "Mature sclerenchyma fibres are dead cells with lignified cellulose walls containing pits, and they have no cytoplasm.",
+      "right": "Statements 1 and 2 are true because mature sclerenchyma cell walls contain cellulose microfibrils and pits. Statement 3 is false because mature sclerenchyma fibres are dead cells with hollow lumens and no cytoplasm. So two statements are correct.",
+      "wrong": {
+        "A": "Statements 1 and 2 are both true: mature sclerenchyma fibre cell walls contain cellulose microfibrils and have pits.",
+        "B": "Two statements are true, not one. Both the presence of cellulose microfibrils and the presence of pits are correct for mature sclerenchyma fibres.",
+        "D": "Statement 3 is false. Mature sclerenchyma fibres are dead cells and do not contain cytoplasm."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "D",
+      "idea": "Read both bars from the y-axis scale (each small square is 20 million tonnes year$^{-1}$), then calculate $(\\text{African} \\div \\text{World}) \\times 100\\%$.",
+      "right": "For cassava, the African bar reaches 160 million tonnes year$^{-1}$ and the World bar reaches 240 million tonnes year$^{-1}$. The percentage grown in Africa is $(160 \\div 240) \\times 100\\% = 66.67\\%$, which rounds to 67%.",
+      "wrong": {
+        "A": "33% is $100\\% - 67\\%$, which represents the rest of the world's share of cassava production rather than Africa's share.",
+        "B": "34% is the rest of the world's share if Africa's share were rounded down to 66%, rather than Africa's own share of 67%.",
+        "C": "Dividing 160 by 240 gives $66.67\\%$, which rounds up to 67% rather than down to 66%."
+      },
+      "checked": "machine"
+    }
+  }
+}

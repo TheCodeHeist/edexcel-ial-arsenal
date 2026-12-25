@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2022_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Woese's three-domain system consists of Bacteria, Archaea and Eukarya, and two of these domains contain prokaryotic organisms.",
+      "right": "The three domains are Bacteria, Archaea and Eukarya. Both Bacteria and Archaea contain prokaryotic organisms without a nucleus, whereas Eukarya contains eukaryotic organisms. So two domains contain prokaryotes.",
+      "wrong": {
+        "A": "Both Bacteria and Archaea contain prokaryotic organisms, so the number is two, not none.",
+        "B": "Both Bacteria and Archaea are prokaryotic domains, not just one of them.",
+        "D": "Eukarya contains eukaryotic organisms with membrane-bound nuclei and organelles, so only two of the three domains are prokaryotic."
+      },
+      "checked": "machine"
+    },
+    "1(c)(ii)": {
+      "key": "B",
+      "idea": "Eukaryotic cells have ribosomes on rough endoplasmic reticulum and inside mitochondria and chloroplasts, and ribosomes carry out translation.",
+      "right": "Only the second statement is correct: chloroplasts and mitochondria contain ribosomes inside them. Ribosomes sit on rough ER but not smooth ER, and they carry out translation rather than transcription. So one statement is correct.",
+      "wrong": {
+        "A": "One statement is correct because both chloroplasts and mitochondria contain ribosomes inside them.",
+        "C": "Only one statement is correct: smooth ER lacks ribosomes on its surface, and ribosomes carry out translation rather than transcription.",
+        "D": "Two of the statements are false because smooth ER has no ribosomes and ribosomes perform translation, not transcription."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "A",
+      "idea": "Convert diameter to radius (half the diameter) and express lengths in metres before using $\\pi r^2$.",
+      "right": "A diameter of 305 cm is 3.05 m, so the radius is $3.05 \\div 2 = 1.525$ m. Using $\\pi r^2$ gives $\\pi \\times 1.525^2 = 7.31\\text{ m}^2$, which is $7.3\\text{ m}^2$.",
+      "wrong": {
+        "B": "$29.22\\text{ m}^2$ is $\\pi \\times 3.05^2$, which uses the full diameter (3.05 m) instead of the radius (1.525 m) in $\\pi r^2$.",
+        "C": "In $\\text{cm}^2$, $\\pi \\times 152.5^2 = 73\\,062\\text{ cm}^2$ because $1\\text{ m}^2 = 10\\,000\\text{ cm}^2$, so $730.6\\text{ cm}^2$ is 100 times too small.",
+        "D": "$2922.5\\text{ cm}^2$ uses the diameter instead of the radius and is also 100 times too small in $\\text{cm}^2$ ($29.22\\text{ m}^2 = 292\\,200\\text{ cm}^2$)."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "C",
+      "idea": "Both xylem and phloem carry dissolved substances; xylem transports one way with lignified cellulose walls, while phloem transports both ways with unlignified walls.",
+      "right": "Statements 1 and 3 are correct: both xylem and phloem carry dissolved substances (mineral ions in xylem, sugars and amino acids in phloem), and only xylem walls contain lignin alongside cellulose. Phloem transports solutes in both directions, so two statements are correct.",
+      "wrong": {
+        "A": "Statements 1 and 3 are both true about xylem and phloem, so the number of correct statements is two, not none.",
+        "B": "Both statement 1 (transporting dissolved substances) and statement 3 (cellulose and lignin only in xylem walls) are true, so two are correct rather than one.",
+        "D": "The second statement is false because phloem transports dissolved organic solutes in both directions (from source to sink), whereas xylem transports water and ions upwards only."
+      },
+      "checked": "machine"
+    },
+    "3(b)(i)": {
+      "key": "D",
+      "idea": "Percentage increase $= \\frac{\\text{new} - \\text{original}}{\\text{original}} \\times 100\\%$.",
+      "right": "The control firmness is $4.03\\text{ N cm}^{-2}$, and three treatments with $3\\,800\\text{ mg dm}^{-3}$ give $4.61\\text{ N cm}^{-2}$. The percentage increase is $\\frac{4.61 - 4.03}{4.03} \\times 100 = 14.39\\%$.",
+      "wrong": {
+        "A": "3.72% is the percentage increase after 1 treatment with the higher concentration ($4.18$ compared with $4.03$), not 3 treatments.",
+        "B": "3.97% is the percentage increase after 3 treatments with the lower concentration of $950\\text{ mg dm}^{-3}$ ($4.19$ compared with $4.03$), not the higher concentration.",
+        "C": "6.20% is the percentage increase after 2 treatments with the higher concentration ($4.28$ compared with $4.03$), not 3 treatments."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "A",
+      "idea": "Being Rhesus negative for a gene requires two recessive alleles (homozygous recessive) at that locus.",
+      "right": "Because each Rhesus antigen is coded by a dominant allele (C, D or E), a person who is Rhesus negative for all three genes must have two recessive alleles for every gene: ccddee.",
+      "wrong": {
+        "B": "ccddEe contains one dominant E allele, so this person would be Rhesus E positive rather than negative for all three genes.",
+        "C": "CcDdEe contains a dominant allele for each of C, D and E, so this person would be Rhesus positive for all three genes.",
+        "D": "CCDDEE is homozygous dominant for all three genes, so this person would be Rhesus positive for all three genes."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "A",
+      "idea": "The acrosome at the tip of the sperm head contains digestive enzymes that break down the zona pellucida.",
+      "right": "W points to the acrosome cap at the tip of the sperm head, which releases digestive enzymes to break down the zona pellucida during fertilisation.",
+      "wrong": {
+        "B": "X points to the haploid nucleus inside the sperm head, which holds the genetic material rather than digestive enzymes.",
+        "C": "Y points to the midpiece behind the sperm head, which supplies energy for movement rather than releasing enzymes onto the zona pellucida.",
+        "D": "Z points to the flagellum (tail) that propels the sperm cell, not the acrosome at the tip of the head."
+      },
+      "checked": "machine"
+    },
+    "6(c)(ii)": {
+      "key": "D",
+      "idea": "Blastocyst pluripotent cells are embryonic stem cells that can become almost any body cell type, excluding totipotent cells.",
+      "right": "Stem cells inside the blastocyst are embryonic stem cells. Being pluripotent means they can differentiate into most cell types in the body, but they cannot give rise to totipotent cells or extra-embryonic tissues.",
+      "wrong": {
+        "A": "Blastocyst stem cells are embryonic rather than adult stem cells, and pluripotent cells cannot give rise to totipotent cells.",
+        "B": "Blastocyst stem cells are embryonic stem cells, not adult stem cells.",
+        "C": "Pluripotent stem cells can become most body cell types, but they cannot produce totipotent cells."
+      },
+      "checked": "machine"
+    }
+  }
+}

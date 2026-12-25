@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2025_10_A",
+  "status": "checked",
+  "parts": {
+    "1(b)(ii)": {
+      "key": "B",
+      "idea": "Mitotic index = (number of cells in mitosis ÷ total number of cells observed) × 100%.",
+      "right": "The cells in mitosis (prophase, metaphase, anaphase and telophase) total 12 + 5 + 3 + 8 = 28. The total number of cells observed is 100 + 28 = 128. So mitotic index = $\\frac{28}{128} \\times 100\\%$ = 21.9%.",
+      "wrong": {
+        "A": "3.6% comes from dividing interphase cells by mitotic cells ($\\frac{100}{28}$ ≈ 3.6) instead of dividing mitotic cells by the 128 total cells as a percentage.",
+        "C": "28.0% comes from $\\frac{28}{100} \\times 100\\%$, which divides by the 100 interphase cells instead of the total 128 cells.",
+        "D": "35.7% is far too high. Only 28 of the 128 cells are in mitosis, which is under a quarter of the cells, so the mitotic index must be about 22%."
+      },
+      "checked": "human"
+    },
+    "2(a)(i)": {
+      "key": "B",
+      "idea": "Amyloplasts store starch long-term, chloroplasts store starch temporarily from photosynthesis, and vacuoles store cell sap.",
+      "right": "Amyloplasts are specialised for long-term starch storage, and chloroplasts also store starch grains formed during photosynthesis. Vacuoles do not store starch.",
+      "wrong": {
+        "A": "Chloroplasts also store starch grains made during photosynthesis, so starch is not stored in amyloplasts only.",
+        "C": "Chloroplasts store starch temporarily, whereas the plant vacuole stores cell sap (water, ions and dissolved sugars) rather than starch.",
+        "D": "The vacuole stores cell sap containing water and dissolved solutes, not insoluble starch."
+      },
+      "checked": "machine"
+    },
+    "2(b)(ii)": {
+      "key": "B",
+      "idea": "Convert both diameters to the same unit first (1 µm = 1000 nm), then divide the ribosome diameter by the lysosome diameter.",
+      "right": "A lysosome diameter of 0.2 µm equals 0.2 × 1000 = 200 nm. Comparing 20 nm to 200 nm gives $\\frac{20}{200}$ = 0.1, so the ratio is 0.1 : 1.",
+      "wrong": {
+        "A": "20 ÷ 200 is 0.1, not 0.01; this is ten times too small (as if 0.2 µm were 2000 nm).",
+        "C": "10 : 1 is 200 ÷ 20, which gives the ratio of lysosome diameter to ribosome diameter (the wrong way round).",
+        "D": "100 : 1 divides 20 nm directly by 0.2 µm without converting micrometres to nanometres first."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "C",
+      "idea": "In flowering plants, the generative nucleus divides by mitosis into two male nuclei; one male nucleus fuses with the egg cell nucleus to form the embryo.",
+      "right": "A male nucleus from the pollen tube fuses with the egg cell nucleus to form a diploid zygote, which divides by mitosis to form the embryo.",
+      "wrong": {
+        "A": "The generative nucleus divides by mitosis to produce two male nuclei first, so it is a male nucleus rather than the generative nucleus itself that fuses with the egg cell nucleus.",
+        "B": "The generative nucleus divides into two male nuclei before fertilisation, and fusion with polar nuclei forms the endosperm rather than the embryo.",
+        "D": "When a male nucleus fuses with the two polar nuclei, it produces the triploid endosperm nucleus (a food store), not the embryo."
+      },
+      "checked": "machine"
+    },
+    "8(a)(i)": {
+      "key": "C",
+      "idea": "The Golgi apparatus modifies proteins and packages them into secretory vesicles that fuse with the cell membrane for exocytosis.",
+      "right": "Organelle R is the Golgi apparatus. It modifies enzymes like maltase and packages them into secretory vesicles that fuse with the cell membrane.",
+      "wrong": {
+        "A": "Organelle P is the rough endoplasmic reticulum, which makes proteins and sends them to the Golgi apparatus in transport vesicles rather than releasing secretory vesicles to the cell membrane.",
+        "B": "Organelle Q is the smooth endoplasmic reticulum, which synthesises lipids and does not package extracellular enzymes for secretion.",
+        "D": "Organelle S is the nucleus, which stores DNA and makes mRNA and ribosomes; it does not form secretory vesicles."
+      },
+      "checked": "machine"
+    },
+    "8(a)(ii)": {
+      "key": "B",
+      "idea": "Rough endoplasmic reticulum (P) has ribosomes attached to its membrane, and the nucleus (S) produces ribosomes in its nucleolus.",
+      "right": "Organelle P is the rough endoplasmic reticulum, which is studded with ribosomes. Organelle S is the nucleus, whose nucleolus produces ribosomal subunits. Neither smooth ER (Q) nor the Golgi apparatus (R) has or makes ribosomes.",
+      "wrong": {
+        "A": "This ticks R (the Golgi apparatus) instead of S (the nucleus). The Golgi apparatus does not have or make ribosomes, whereas the nucleus produces them in its nucleolus.",
+        "C": "This ticks Q (smooth ER) and R (Golgi apparatus) instead of P (rough ER) and S (nucleus). Neither smooth ER nor the Golgi apparatus has or makes ribosomes.",
+        "D": "This ticks Q (smooth ER) instead of P (rough ER). Smooth ER has no ribosomes, whereas rough ER is covered in them."
+      },
+      "checked": "machine"
+    },
+    "8(a)(iii)": {
+      "key": "D",
+      "idea": "Mitochondria are the site of aerobic respiration in eukaryotic cells.",
+      "right": "Mitochondria carry out the aerobic stages of respiration (the Krebs cycle and oxidative phosphorylation) to generate ATP using products from glucose.",
+      "wrong": {
+        "A": "Centrioles organise microtubules to form spindle fibres during cell division, not respiration.",
+        "B": "Chloroplasts carry out photosynthesis in plant cells (and are not present in animal small intestine cells), not respiration.",
+        "C": "The endoplasmic reticulum synthesises and transports proteins or lipids rather than carrying out respiration."
+      },
+      "checked": "machine"
+    },
+    "8(c)": {
+      "key": "B",
+      "idea": "A correlation coefficient close to +1 indicates a strong positive correlation; close to −1 indicates a strong negative correlation; close to 0 indicates a weak correlation.",
+      "right": "The correlation coefficient is +0.77, which is positive and fairly close to 1. This shows a strong positive correlation: more copies of AMY1 generally go with higher amylase concentration.",
+      "wrong": {
+        "A": "A negative correlation has a negative coefficient (below 0) and a downward trend, whereas +0.77 is positive and the trend line slopes upwards.",
+        "C": "+0.77 is positive (not negative) and closer to 1 than to 0, so it is strong rather than weak.",
+        "D": "A weak positive correlation has a coefficient near 0, whereas +0.77 is close to 1 and shows a strong positive correlation."
+      },
+      "checked": "machine"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2019_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Starch and cellulose are large carbohydrate polymers built from many glucose monomers joined together, so they are polysaccharides.",
+      "right": "Both starch (made of α-glucose) and cellulose (made of β-glucose) are polymers made of many monosaccharide units. That makes them polysaccharides.",
+      "wrong": {
+        "A": "Phospholipids are lipids made from glycerol, two fatty acids and a phosphate group, not chains of glucose.",
+        "B": "Polypeptides are polymers made of amino acid monomers joined by peptide bonds, not glucose monomers.",
+        "D": "Triglycerides are lipids made from one glycerol molecule and three fatty acids, not carbohydrate polymers."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "A",
+      "idea": "Amyloplasts are membrane-bound organelles in plant cells that synthesise and store starch grains.",
+      "right": "An amyloplast is a plant cell organelle specialised to store starch grains, so A is correct.",
+      "wrong": {
+        "B": "A mitochondrion carries out aerobic respiration to release ATP, rather than storing starch.",
+        "C": "The tonoplast is the membrane surrounding a plant vacuole that controls movement in and out, not a starch store.",
+        "D": "The vacuole stores cell sap (water, dissolved ions and sugars) to maintain turgor, rather than storing starch granules."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "D",
+      "idea": "Standard form writes a number as $a \\times 10^n$, where $1 \\le a < 10$ and $n$ is the number of places the decimal point shifts.",
+      "right": "The table gives the egg cell diameter as 1600 µm. Moving the decimal point 3 places to the left gives 1.6, so $1600 = 1.6 \\times 10^3$ µm.",
+      "wrong": {
+        "A": "$1.6 \\times 10^{-2}$ µm equals 0.016 µm, which shifts the decimal point the wrong way for a number larger than 1.",
+        "B": "$1.6 \\times 10^2$ µm equals 160 µm, which is ten times too small because 1600 has three digits after the 1, not two.",
+        "C": "$1.6 \\times 10^{-3}$ µm equals 0.0016 µm, using a negative power of 10 instead of a positive power for a number greater than 1."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "C",
+      "idea": "Plant cells have a cellulose cell wall and prokaryotic cells have a peptidoglycan cell wall, whereas animal cells have no cell wall.",
+      "right": "Both plant cells and prokaryotic cells have a cell wall outside the cell surface membrane, while animal cells do not.",
+      "wrong": {
+        "A": "Plant cells do have a cellulose cell wall, but this misses prokaryotic cells, which also have a cell wall made of peptidoglycan.",
+        "B": "Prokaryotic cells have a cell wall, but animal cells never have a cell wall; they only have a cell surface membrane.",
+        "D": "Plant cells and prokaryotic cells have cell walls, but animal cells do not have a cell wall."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "C",
+      "idea": "Carl Woese's three domains are Bacteria, Archaea and Eukarya; all plants, animals, fungi and protoctists belong to Eukarya.",
+      "right": "Flowering plants have eukaryotic cells containing a nucleus and membrane-bound organelles, so this plant belongs to the domain Eukarya.",
+      "wrong": {
+        "A": "Archaea is a domain of single-celled prokaryotic organisms without a nucleus, not plants.",
+        "B": "Bacteria is a domain of prokaryotic organisms, whereas plants are eukaryotic.",
+        "D": "Prokaryota is not one of Woese's three domains, and refers to prokaryotic organisms rather than eukaryotic plants."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "B",
+      "idea": "A species is endemic if it is native to and found naturally only in one specific geographical area.",
+      "right": "Endemic means a species occurs naturally only in one defined region and nowhere else in the world, which describes a frog found only in those three countries.",
+      "wrong": {
+        "A": "Diversity refers to the variety of species or alleles in a habitat, not whether a species is restricted to one place.",
+        "C": "Polygenic describes a characteristic controlled by alleles at more than one gene locus, not geographical distribution.",
+        "D": "Specific describes belonging to one species or binding a single target (such as an enzyme and substrate), not being found in only one region."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "C",
+      "idea": "Lignin strengthens and waterproofs plant cell walls (not cell membranes) and can be deposited in spiral or ring patterns in xylem.",
+      "right": "Statements 2 and 3 are true: lignin waterproofs walls and can form spiral patterns. Statement 1 is false because lignin strengthens cell walls, not cell membranes. So two statements are correct.",
+      "wrong": {
+        "A": "Two of the statements are true, not none: lignin gives waterproofing properties and can form spiral shapes.",
+        "B": "Both waterproofing and forming spiral shapes are true of lignin, so two statements are correct rather than one.",
+        "D": "Statement 1 is false because lignin strengthens the cell wall, not the cell membrane."
+      },
+      "checked": "machine"
+    },
+    "8(a)": {
+      "key": "C",
+      "idea": "The genetic information (DNA) that codes for proteins, including acrosomal enzymes, is stored in the nucleus inside the sperm head.",
+      "right": "Y points to the nucleus in the sperm head, which holds the DNA containing the genes used to synthesise acrosomal enzymes.",
+      "wrong": {
+        "A": "W points to the cytoplasm at the front tip of the sperm head, which does not store the nuclear DNA that codes for acrosomal enzymes.",
+        "B": "X points to the acrosome, the cap-like sac around the front of the nucleus. It stores and releases the digestive enzymes, rather than holding the genetic information that codes for them.",
+        "D": "Z points to the mitochondria in the midpiece. Mitochondria supply ATP for movement, while the DNA coding for acrosomal enzymes is in the nucleus."
+      },
+      "checked": "machine"
+    }
+  }
+}

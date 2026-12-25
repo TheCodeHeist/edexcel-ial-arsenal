@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2023_01",
+  "status": "checked",
+  "parts": {
+    "1(a)(ii)": {
+      "key": "D",
+      "idea": "Phloem sieve tube elements link to companion cells by plasmodesmata and carry water and organic solutes by translocation.",
+      "right": "All three statements describe phloem: plasmodesmata connect sieve tube elements to companion cells, phloem sap contains water and organic solutes, and mass transport in phloem is called translocation. So three statements are correct.",
+      "wrong": {
+        "A": "All three statements about phloem are true, so the number of correct statements is not none.",
+        "B": "Phloem connects via plasmodesmata, transports water with dissolved organic solutes, and uses translocation, so all three are correct rather than one.",
+        "C": "All three statements are correct, including that phloem transports water alongside dissolved organic solutes."
+      },
+      "checked": "machine"
+    },
+    "2(b)(i)": {
+      "key": "A",
+      "idea": "Inside a flower's ovary, the ovule encloses the embryo sac containing the egg cell and polar nuclei.",
+      "right": "P points to the oval ovule inside the ovary, which surrounds the embryo sac.",
+      "wrong": {
+        "B": "Q points to an anther at the top of a stamen, not an ovule.",
+        "C": "S points to one of the polar nuclei inside the embryo sac, not the whole ovule.",
+        "D": "T points to the egg cell (female gamete) inside the embryo sac, not the whole ovule."
+      },
+      "checked": "machine"
+    },
+    "2(b)(ii)": {
+      "key": "C",
+      "idea": "The egg cell (female gamete) sits at the micropyle end of the embryo sac, where the pollen tube enters.",
+      "right": "T points to the egg cell at the lower (micropyle) end of the embryo sac, where a male nucleus enters to fertilise it.",
+      "wrong": {
+        "A": "P points to the outer wall of the ovule, not the egg cell inside the embryo sac.",
+        "B": "S points to a polar nucleus in the centre of the embryo sac, not the egg cell.",
+        "D": "U points to a male nucleus inside the pollen tube, not the female egg cell."
+      },
+      "checked": "machine"
+    },
+    "2(b)(iii)": {
+      "key": "D",
+      "idea": "Two male nuclei travel down the pollen tube towards the ovule to carry out double fertilisation.",
+      "right": "U points to one of the two male nuclei moving near the tip of the pollen tube towards the embryo sac.",
+      "wrong": {
+        "A": "R points to a pollen grain released from the anther, not a male nucleus inside the pollen tube.",
+        "B": "S points to a polar nucleus in the centre of the embryo sac, not a male nucleus.",
+        "C": "T points to the egg cell (female gamete) inside the embryo sac, not a male nucleus."
+      },
+      "checked": "machine"
+    },
+    "2(b)(iv)": {
+      "key": "B",
+      "idea": "Two polar nuclei sit in the centre of the embryo sac and fuse with one male nucleus to form the endosperm nucleus.",
+      "right": "S points to one of the two polar nuclei in the middle of the embryo sac.",
+      "wrong": {
+        "A": "R points to a pollen grain released from the anther, not a polar nucleus inside the embryo sac.",
+        "C": "T points to the egg cell at the micropyle end of the embryo sac, not a polar nucleus.",
+        "D": "U points to a male nucleus inside the pollen tube, not a polar nucleus."
+      },
+      "checked": "machine"
+    },
+    "3(b)(iii)": {
+      "key": "A",
+      "idea": "Amyloplasts are plant cell organelles that synthesise and store starch grains.",
+      "right": "Like chloroplasts, amyloplasts store starch grains in plant cells, especially in storage organs such as roots and tubers.",
+      "wrong": {
+        "B": "Plasmodesmata are cytoplasmic channels through plant cell walls that connect adjacent cells, not starch storage organelles.",
+        "C": "The tonoplast is the membrane enclosing the central vacuole, not a starch-storing organelle.",
+        "D": "The vacuole contains cell sap (water, ions and dissolved solutes), not starch grains."
+      },
+      "checked": "machine"
+    },
+    "4(b)(i)": {
+      "key": "B",
+      "idea": "In metaphase of mitosis, condensed chromosomes line up along the equator of the cell attached to spindle fibres.",
+      "right": "The micrograph shows dark condensed chromosomes lined up along the middle (equator) of the cell with spindle fibres reaching opposite poles, which is metaphase.",
+      "wrong": {
+        "A": "Cytokinesis is the division of the cytoplasm into two separate cells after mitosis, whereas here the chromosomes are still lined up on one spindle.",
+        "C": "In prophase, chromosomes condense but are not yet aligned in a single line across the cell's equator.",
+        "D": "In telophase, separated chromosomes are clustered at two opposite poles to form new nuclei rather than lined up at the equator."
+      },
+      "checked": "machine"
+    },
+    "7(b)(i)": {
+      "key": "C",
+      "idea": "Match each variety's Disease Index (DI) against the DI threshold in the resistance category table.",
+      "right": "The susceptible category requires a DI greater than 50. Only variety B (DI 61.3) and variety C (DI 89.2) have a DI above 50, so two varieties are susceptible.",
+      "wrong": {
+        "A": "Both variety B (61.3) and variety C (89.2) have DI values above 50, so it is not none.",
+        "B": "Two varieties have a DI greater than 50 (B at 61.3 and C at 89.2), not just one.",
+        "D": "Variety A has a DI of 45.8, which falls into moderately susceptible (>40–50) rather than susceptible (>50), and D (9.2) is resistant, so only two are susceptible."
+      },
+      "checked": "machine"
+    }
+  }
+}

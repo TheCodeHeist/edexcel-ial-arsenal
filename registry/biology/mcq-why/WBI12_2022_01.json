@@ -1,0 +1,50 @@
+{
+  "paper": "WBI12_2022_01",
+  "status": "checked",
+  "parts": {
+    "4(a)(i)": {
+      "key": "B",
+      "idea": "During DNA replication (S phase), the DNA content of a cell doubles. On a DNA-against-time graph, this appears as an upward slope.",
+      "right": "Section K rises steadily from 2 a.u. to 4 a.u., starting just after 6 hours and ending at 10 hours. This doubling of DNA content shows that DNA is being replicated at K.",
+      "wrong": {
+        "A": "At J the DNA content stays flat at 2 a.u., which is G1 phase before DNA replication has started.",
+        "C": "At L the DNA content stays flat at 4 a.u., meaning DNA replication has already finished.",
+        "D": "At M the DNA content drops sharply from 4 a.u. back to 2 a.u., which shows cell division (cytokinesis), not replication."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "B",
+      "idea": "Chromosome condensation happens during prophase of mitosis, after DNA replication has doubled the DNA content to 4 a.u. and before the cell divides.",
+      "right": "After DNA doubles along K, the cell remains at 4 a.u. during section L (G2 and mitosis up to division). Chromosome condensation happens in prophase and finishes during L before cell division at M.",
+      "wrong": {
+        "A": "J is at 2 a.u. before DNA replication (G1 phase), when DNA is uncondensed and mitosis has not begun.",
+        "C": "M is the sharp drop at 15 hours where cytokinesis splits the cell into two 2 a.u. daughter cells; condensation finishes earlier, during L.",
+        "D": "N is at 2 a.u. after cell division has finished, when chromosomes decondense back into chromatin in the new G1 phase."
+      },
+      "checked": "machine"
+    },
+    "5(c)(i)": {
+      "key": "C",
+      "idea": "In a disc-diffusion test, a smaller zone of inhibition means the antimicrobial chemical prevented less bacterial growth, so the bacteria were less affected.",
+      "right": "L. monocytogenes has the smallest mean diameter of the zone of inhibition at 6.0 mm. Because fucoxanthin cleared the smallest area around the disc, L. monocytogenes was the least affected.",
+      "wrong": {
+        "A": "E. coli has a mean zone of inhibition of 10.2 mm, which is much larger than 6.0 mm, so it was strongly affected.",
+        "B": "S. aureus has the largest mean zone of inhibition (11.1 mm), so it was the most affected by fucoxanthin, not the least.",
+        "D": "P. aeruginosa has a mean zone of inhibition of 7.5 mm, which is larger than the 6.0 mm zone for L. monocytogenes."
+      },
+      "checked": "machine"
+    },
+    "9(a)": {
+      "key": "B",
+      "idea": "An endemic species is one that occurs naturally in only one restricted geographical area.",
+      "right": "The Hood Island giant tortoise is found naturally only on one of the Galapagos Islands. Being restricted to a single geographical location is called being endemic.",
+      "wrong": {
+        "A": "Diversity describes the variety of species or alleles in a habitat, not a species restricted to one place.",
+        "C": "Isolation describes populations separated by a physical or reproductive barrier, not the distribution term for living in only one area.",
+        "D": "Linkage is a genetics term for genes located on the same chromosome, not a species distribution."
+      },
+      "checked": "machine"
+    }
+  }
+}

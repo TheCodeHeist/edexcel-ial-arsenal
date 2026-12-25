@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2024_06",
+  "status": "checked",
+  "parts": {
+    "1(b)(i)": {
+      "key": "B",
+      "idea": "The endoplasmic reticulum appears as long, flattened membrane sheets (cisternae) surrounding the nucleus.",
+      "right": "X brackets parallel layers of flattened membranes wrapped closely around the outside of the nuclear envelope, which is the endoplasmic reticulum.",
+      "wrong": {
+        "A": "Chloroplasts are oval organelles containing stacked thylakoid membranes (grana), not thin flattened sheets wrapping around the nucleus.",
+        "C": "The Golgi apparatus forms a separate stack of curved cisternae with budding vesicles, rather than long parallel sheets wrapping directly around the nuclear envelope.",
+        "D": "Plasmodesmata are narrow cytoplasmic channels passing through cell walls between neighbouring cells, whereas X points to internal membranes beside the nucleus."
+      },
+      "checked": "machine"
+    },
+    "1(b)(iii)": {
+      "key": "B",
+      "idea": "The nucleolus synthesises ribosomal RNA (rRNA) and assembles ribosome subunits, while DNA replication takes place in the wider nucleoplasm.",
+      "right": "Statement 1 is true because the nucleolus produces ribosomes, and statement 3 is true because it synthesises rRNA. Statement 2 is false because DNA is synthesised in the nucleoplasm, not inside the nucleolus. So only 1 and 3 are correct.",
+      "wrong": {
+        "A": "This includes statement 2 and leaves out statement 3. The nucleolus does not synthesise DNA, and it does synthesise ribosomal RNA.",
+        "C": "This leaves out statement 1 and includes statement 2. The nucleolus produces ribosomes, whereas DNA synthesis happens in the nucleoplasm.",
+        "D": "This includes statement 2. The nucleolus synthesises rRNA and assembles ribosomes, not DNA."
+      },
+      "checked": "machine"
+    },
+    "1(c)(i)": {
+      "key": "A",
+      "idea": "Amyloplasts are specialised plant organelles that synthesise and store starch grains in non-photosynthetic storage organs such as tubers.",
+      "right": "Potato tubers grow below ground and store starch molecules inside membrane-bound organelles called amyloplasts.",
+      "wrong": {
+        "B": "Chloroplasts carry out photosynthesis and are not found in potato tuber cells growing underground in the dark.",
+        "C": "The middle lamella is a pectin-rich layer that cements adjacent plant cell walls together; it does not store starch.",
+        "D": "The vacuole stores cell sap (water, ions and dissolved solutes) and maintains turgor, rather than storing starch grains."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "D",
+      "idea": "Interphase prepares the cell for division through cell growth, organelle synthesis and DNA replication.",
+      "right": "All three processes take place during interphase: the cell grows and synthesises new organelles in $G_1$ and $G_2$, and replicates its DNA in S phase. So 1, 2 and 3 are all correct.",
+      "wrong": {
+        "A": "Statements 2 and 3 also occur during interphase. A cell must replicate its DNA and make new organelles before mitosis can begin.",
+        "B": "Statement 3 also occurs during interphase. The cell synthesises new organelles during $G_1$ and $G_2$ so both daughter cells have enough.",
+        "C": "Statement 1 also occurs during interphase. The cell grows during $G_1$ and $G_2$ before dividing."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "C",
+      "idea": "Mitosis follows interphase in the order prophase, metaphase, anaphase and telophase.",
+      "right": "V is interphase (clear round nucleus) and Z is prophase (chromosomes condensing). X is metaphase (chromosomes at the equator) and Y is anaphase (chromatids moving to opposite poles). W is telophase (two nuclei reforming with a cell plate). So the sequence is V Z X Y W.",
+      "wrong": {
+        "A": "This puts metaphase (X), telophase (W) and anaphase (Y) before prophase (Z). Prophase (Z) follows interphase (V), and telophase (W) is last.",
+        "B": "This puts metaphase (X) and anaphase (Y) before prophase (Z). Chromosomes condense in prophase (Z) before lining up at the equator in metaphase (X).",
+        "D": "This places telophase (W) right after prophase (Z), before metaphase (X) and anaphase (Y). Telophase (W) happens last, after chromatids separate."
+      },
+      "checked": "machine"
+    },
+    "4(c)": {
+      "key": "A",
+      "idea": "Early embryonic cells divide by mitosis to form a solid morula and then a hollow blastocyst whose inner cell mass contains pluripotent stem cells.",
+      "right": "Statement 1 is true because a blastocyst contains pluripotent stem cells. Statement 2 is true because a blastocyst is a hollow ball of cells whereas a morula is solid. Statement 3 is false because cells in both structures divide by mitosis, not meiosis.",
+      "wrong": {
+        "B": "This includes statement 3 and misses statement 2. A blastocyst is a hollow ball unlike the solid morula, and embryonic cells divide by mitosis rather than meiosis.",
+        "C": "This includes statement 3 and misses statement 1. A blastocyst contains pluripotent stem cells, and cells in both structures divide by mitosis, not meiosis.",
+        "D": "This includes statement 3. Cells in a morula and a blastocyst divide by mitosis to form genetically identical cells, not meiosis."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "B",
+      "idea": "Percentage change = $\\frac{\\text{new value} - \\text{original value}}{\\text{original value}} \\times 100$.",
+      "right": "Each small grid division is 0.1 mg dm⁻³, so chlorophyll content drops from 3.2 to 1.7 mg dm⁻³ with water stress. Percentage change = $\\frac{1.7 - 3.2}{3.2} \\times 100 = -46.9\\%$.",
+      "wrong": {
+        "A": "This has the wrong sign. Chlorophyll content falls from 3.2 to 1.7 mg dm⁻³, so the percentage change must be negative, not positive.",
+        "C": "This divides the decrease (−1.5) by the final value (1.7) instead of the original value (3.2), giving −88.2%.",
+        "D": "This divides the difference (1.5) by the final value (1.7) instead of the original value (3.2), and gives a positive sign despite the decrease."
+      },
+      "checked": "machine"
+    },
+    "7(b)(i)": {
+      "key": "A",
+      "idea": "Heterozygosity index measures genetic diversity within a single species as the proportion of individuals in the population that are heterozygous.",
+      "right": "Heterozygosity index equals the number of heterozygotes divided by the total number of individuals in the population, giving a proportion between 0 and 1.",
+      "wrong": {
+        "B": "This divides by the number of species in the habitat instead of the number of individuals in the population. Heterozygosity index measures diversity within one species, not species richness.",
+        "C": "This fraction is upside down. Dividing total individuals by heterozygotes gives a number of 1 or more rather than the proportion of heterozygotes.",
+        "D": "This fraction is upside down and uses the number of species in the habitat instead of the number of individuals in the population."
+      },
+      "checked": "machine"
+    }
+  }
+}

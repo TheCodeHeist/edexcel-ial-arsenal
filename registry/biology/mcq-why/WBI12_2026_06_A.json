@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Species richness is a count of how many different species live in a given area.",
+      "right": "Species richness is the number of different species in a given area. It does not measure how many individuals each species has, or variation inside one species.",
+      "wrong": {
+        "A": "A change in genetic diversity within a species is not species richness. Species richness counts different species, not changes in alleles over time.",
+        "B": "Genetic diversity within a species describes allele variety inside one species, not the number of different species in an area.",
+        "D": "Relative abundance of different species describes species evenness, not species richness."
+      },
+      "checked": "machine"
+    },
+    "2(c)(ii)": {
+      "key": "B",
+      "idea": "A prokaryotic capsule is a slimy outer layer outside the cell wall. It helps the bacterium stick to surfaces and hides surface markers.",
+      "right": "The capsule can cover surface markers such as membrane glycoproteins, helping the cell evade the host's immune system. It also helps the cell adhere to surfaces. Row B has ticks for both.",
+      "wrong": {
+        "A": "This row gives a cross for helping the cell adhere to surfaces, which is wrong because the sticky capsule helps bacteria attach to surfaces.",
+        "C": "This row puts crosses in both columns, but a capsule both covers surface glycoproteins and helps the cell adhere to surfaces.",
+        "D": "This row gives a cross for covering membrane glycoproteins, which is wrong because the outer capsule can cover surface glycoproteins."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "D",
+      "idea": "A niche is the role an organism plays in its environment, including how it feeds and interacts with other species.",
+      "right": "An organism's niche is its full role in its environment, such as how it gets food and interacts with other organisms. Only option D describes that role.",
+      "wrong": {
+        "A": "The bacteria inside the esca are another species living in an adaptation of the fish, not the niche of the angler fish itself.",
+        "B": "The part of the ocean where the angler fish lives is its habitat, not its niche.",
+        "C": "The prey of the angler fish is only its food source. A niche is the organism's whole role in its environment, not just what it eats."
+      },
+      "checked": "machine"
+    },
+    "3(b)(i)": {
+      "key": "D",
+      "idea": "To find a length ratio, convert both measurements to the same unit first, then divide the first value by the second.",
+      "right": "Convert 119 m to centimetres: 119 × 100 = 11 900 cm. Now divide by 89 cm: 11 900 ÷ 89 = 133.7, which rounds to 134 : 1.",
+      "wrong": {
+        "A": "This is 89 ÷ 11 900 (about 0.007), which puts the ratio the wrong way round as jellyfish : siphonophore instead of siphonophore : jellyfish.",
+        "B": "This is 89 ÷ 119 (about 0.75), which puts the jellyfish first and does not convert 119 m into centimetres.",
+        "C": "This is 119 ÷ 89 (about 1.34), which divides metres directly by centimetres without converting 119 m to 11 900 cm first."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "C",
+      "idea": "William Withering extracted digitalis from foxglove plants and tested it in drug trials to treat dropsy (fluid build-up caused by heart failure).",
+      "right": "Digitalis is the active heart drug found in foxglove leaves. Withering tested different doses of foxglove extract containing digitalis on patients.",
+      "wrong": {
+        "A": "Antibiotics kill or inhibit bacteria and come from microorganisms such as fungi or other bacteria, not from foxglove plants.",
+        "B": "Cytoplasm is the jelly-like fluid inside all cells, not an active drug extracted from foxgloves.",
+        "D": "A lysosome is a membrane-bound organelle containing digestive enzymes inside eukaryotic cells, not a plant drug."
+      },
+      "checked": "machine"
+    },
+    "5(b)(i)": {
+      "key": "D",
+      "idea": "A placebo contains no active drug and must be given in the same way as the real treatment.",
+      "right": "Only statement 3 works as a placebo here. Saline solution has no active drug, and giving it by intravenous drip matches how the test drug is delivered.",
+      "wrong": {
+        "A": "Statement 1 uses another active antimicrobial drug, so it is not a placebo. Statement 2 is a sugar pill, which does not match an intravenous drip.",
+        "B": "Statement 3 is a valid placebo, but statement 1 is wrong because a different antimicrobial drug is an active treatment, not an inactive placebo.",
+        "C": "A sugar pill contains no active drug, so it works for oral trials, but here the drug is given by intravenous drip so the placebo must also be a drip."
+      },
+      "checked": "machine"
+    },
+    "8(a)(i)": {
+      "key": "D",
+      "idea": "Fertilisation is the fusion of the haploid male and female gamete nuclei to form a diploid zygote.",
+      "right": "Fertilisation happens when the haploid nucleus of the sperm cell fuses with the haploid nucleus of the egg cell, restoring the diploid chromosome number.",
+      "wrong": {
+        "A": "Entry into the egg cell happens before fertilisation (only the sperm nucleus enters once the membranes fuse), and is not fertilisation itself.",
+        "B": "A sperm cell does not enter the egg cell nucleus; only the sperm nucleus enters the egg cytoplasm and then fuses with the egg nucleus.",
+        "C": "The fusion of the sperm and egg cell surface membranes lets the sperm nucleus enter the egg, which happens before the two nuclei fuse."
+      },
+      "checked": "machine"
+    },
+    "8(c)": {
+      "key": "D",
+      "idea": "Polygenic inheritance means a characteristic is influenced by more than one gene, at multiple loci.",
+      "right": "Polygenic means many genes. Height is influenced by genes at multiple loci, each adding a small effect to produce continuous variation.",
+      "wrong": {
+        "A": "An allele is one version of a single gene at one locus, so this does not describe a polygenic characteristic.",
+        "B": "More than one allele at a single locus describes multiple alleles of one gene, not polygenic inheritance.",
+        "C": "One gene at one locus describes monogenic inheritance, whereas polygenic means many genes."
+      },
+      "checked": "machine"
+    }
+  }
+}

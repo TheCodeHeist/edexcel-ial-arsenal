@@ -1,0 +1,105 @@
+{
+  "paper": "WBI12_2023_06",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "D",
+      "idea": "Xylem vessels transport water and dissolved solutes up the stem from the beaker, so xylem tissue takes up the stain.",
+      "right": "The stain moves up the stem inside xylem vessels. In each vascular bundle, the xylem is on the inner side, towards the middle of the stem. That part is labelled Z, so Z is stained.",
+      "wrong": {
+        "A": "W points to a collenchyma bundle near the outer edge, which gives support and does not transport water up the stem.",
+        "B": "X points to the outer epidermis of the stem, which is a protective surface layer and does not carry stain up from the beaker.",
+        "C": "Y points to the phloem on the outer side of the vascular bundle, which transports dissolved sugars rather than carrying water and stain up from the beaker."
+      },
+      "checked": "human"
+    },
+    "1(b)(ii)": {
+      "key": "C",
+      "idea": "Starch consists of amylose (unbranched α-glucose chains with 1,4-glycosidic bonds) and amylopectin (branched α-glucose chains with 1,4- and 1,6-glycosidic bonds).",
+      "right": "The top diagram shows an unbranched chain of α-glucose units in the same orientation, which is amylose. The bottom diagram shows a branched α-glucose chain with a 1,6-glycosidic bond, which is amylopectin. Both are forms of starch, so two diagrams show part of a starch molecule.",
+      "wrong": {
+        "A": "Two of the diagrams show part of a starch molecule: the top one is amylose and the bottom one is amylopectin.",
+        "B": "Both the top diagram (amylose) and the bottom diagram (amylopectin) are forms of starch, so there are two, not one.",
+        "D": "The middle diagram shows a β-glucose chain with every second monomer inverted, which is cellulose rather than starch."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "A",
+      "idea": "Different versions of the same gene are called alleles.",
+      "right": "An allele is an alternative version of a gene found at a specific locus on a chromosome.",
+      "wrong": {
+        "B": "A locus is the specific position of a gene on a chromosome, not a version of the gene.",
+        "C": "A phenotype is the observable characteristics of an organism, not a version of a gene.",
+        "D": "Polygenic describes a characteristic controlled by many genes at different loci, not a version of a single gene."
+      },
+      "checked": "machine"
+    },
+    "3(c)(i)": {
+      "key": "D",
+      "idea": "Both plant cells and bacterial cells have a cell wall, DNA and ribosomes.",
+      "right": "Both eukaryotic plant cells and prokaryotic bacterial cells have a cell wall (made of different polymers), DNA and ribosomes, so all three structures are present in both.",
+      "wrong": {
+        "A": "Plant cells have a cellulose cell wall, whereas bacterial cell walls are made of peptidoglycan rather than cellulose.",
+        "B": "Bacterial cells can have pili on their surface, whereas plant cells do not have pili.",
+        "C": "Some bacterial cells have an outer capsule, whereas plant cells do not have a capsule."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "B",
+      "idea": "A species found naturally only in one geographical area is endemic to that area.",
+      "right": "Because this cichlid species lives only in Lake Tanganyika and nowhere else, it is described as endemic to that lake.",
+      "wrong": {
+        "A": "Diversity refers to the variety of species or alleles in an area, not a species being restricted to one location.",
+        "C": "Homozygous describes having two identical alleles for a gene, not where a species lives.",
+        "D": "Specific relates to a species or a particular feature, not the term for being native to only one place."
+      },
+      "checked": "machine"
+    },
+    "5(b)(ii)": {
+      "key": "B",
+      "idea": "A correlation coefficient measures the strength and direction of the relationship between two continuous variables.",
+      "right": "Mean sperm length and mean swimming speed are two continuous variables plotted on a scatter graph. A correlation coefficient tests the strength of the relationship between them.",
+      "wrong": {
+        "A": "A chi-squared test compares observed and expected frequencies for categorical data, not the relationship between two continuous variables.",
+        "C": "An index of diversity measures species diversity in a habitat, not the relationship between two variables.",
+        "D": "A Student's t-test compares the means of two separate groups for a significant difference, not the strength of a relationship between two variables."
+      },
+      "checked": "machine"
+    },
+    "5(c)(i)": {
+      "key": "A",
+      "idea": "The acrosome is a cap-like organelle at the front tip of the sperm head containing digestive enzymes.",
+      "right": "W points to the cap-like sac at the very front tip of the sperm head in front of the nucleus, which is the acrosome.",
+      "wrong": {
+        "B": "X points to the cell surface membrane surrounding the sperm head, not the acrosome.",
+        "C": "Y points to the large haploid nucleus in the sperm head, not the acrosome.",
+        "D": "Z points to the spiral mitochondrion in the midpiece, not the acrosome."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "B",
+      "idea": "Mitosis involves one division that halves the prophase DNA mass per daughter cell, while meiosis involves two divisions that quarter it.",
+      "right": "Both cells have 12 pg of replicated DNA in prophase. Mitosis has one division, giving $12 \\div 2 = 6$ pg in each daughter cell. Meiosis has two divisions, giving $12 \\div 4 = 3$ pg in each daughter cell.",
+      "wrong": {
+        "A": "This swaps the two processes: 3 pg is the DNA mass after meiosis, while 6 pg is the DNA mass after mitosis.",
+        "C": "6 pg after mitosis is right, but meiosis includes a second division that halves 6 pg again to 3 pg rather than leaving 12 pg.",
+        "D": "12 pg is the replicated DNA mass before division and 6 pg is after one division, so both values are double the true DNA masses."
+      },
+      "checked": "machine"
+    },
+    "7(a)": {
+      "key": "D",
+      "idea": "Convert both flower diameters to the same unit before dividing to find the ratio.",
+      "right": "100 cm equals 1 m, which is 1 000 000 μm. Dividing by 50 μm gives $1\\,000\\,000 \\div 50 = 20\\,000$, so the ratio is 20 000 : 1.",
+      "wrong": {
+        "A": "20 : 1 is 1 000 times too small because 100 cm is 1 000 000 μm, not 1 000 μm.",
+        "B": "200 : 1 is 100 times too small because 100 cm is 1 000 000 μm, not 10 000 μm.",
+        "C": "2 000 : 1 is 10 times too small because 100 cm is 1 000 000 μm, not 100 000 μm."
+      },
+      "checked": "machine"
+    }
+  }
+}

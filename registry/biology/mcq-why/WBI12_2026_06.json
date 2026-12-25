@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2026_06",
+  "status": "checked",
+  "parts": {
+    "1(a)(iii)": {
+      "key": "A",
+      "idea": "Amyloplasts are plant cell organelles specialised for synthesising and storing starch granules.",
+      "right": "The photograph shows a chloroplast, which also stores starch. Amyloplasts are the other membrane-bound plant cell organelles that store starch as starch granules.",
+      "wrong": {
+        "B": "The cell membrane is a phospholipid bilayer with embedded proteins. It controls what enters and leaves the cell and does not store starch.",
+        "C": "A plant cell wall is built from cellulose microfibrils held in a matrix of pectins and hemicelluloses, not starch.",
+        "D": "The tonoplast is the single membrane surrounding the plant vacuole. Like other membranes, it is a phospholipid bilayer and does not contain starch."
+      },
+      "checked": "machine"
+    },
+    "1(a)(iv)": {
+      "key": "C",
+      "idea": "Starch is made of α-glucose monomers and contains two polymers: unbranched amylose and branched amylopectin.",
+      "right": "Starch is composed of α-glucose molecules, so the second column is a tick. Amylose has 1,4-glycosidic bonds while amylopectin has both 1,4- and 1,6-glycosidic bonds, so starch contains two types of glycosidic bond and the first column is a cross.",
+      "wrong": {
+        "A": "Both columns are wrong here. Starch contains two types of glycosidic bond (1,4 and 1,6), and it is made of α-glucose molecules rather than β-glucose.",
+        "B": "The second column is right, but the first is wrong. Only unbranched amylose has 1,4-glycosidic bonds alone; amylopectin also has 1,6-glycosidic bonds at its branches.",
+        "D": "The first column is right, but the second is wrong. Starch is a polymer of α-glucose molecules, whereas cellulose is made of β-glucose."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "D",
+      "idea": "In cellulose microfibrils, β-glucose units within each chain are joined by glycosidic bonds, while adjacent chains are held together by hydrogen bonds.",
+      "right": "Many hydrogen bonds form between OH groups on parallel cellulose chains to hold them into microfibrils, giving a tick in the first column. Glycosidic bonds join glucose monomers within each chain, not between separate cellulose molecules, giving a cross in the second column.",
+      "wrong": {
+        "A": "Hydrogen bonds do hold cellulose chains together, but glycosidic bonds do not link separate cellulose molecules. Glycosidic bonds only join β-glucose monomers along each individual chain.",
+        "B": "The second column is right, but the first is wrong. Parallel cellulose chains are held together by many hydrogen bonds to form strong microfibrils.",
+        "C": "Both columns are reversed here. Cellulose microfibrils are held together by hydrogen bonds between chains, not by glycosidic bonds between chains."
+      },
+      "checked": "machine"
+    },
+    "3(b)(i)": {
+      "key": "B",
+      "idea": "Adaptations fall into three main types: anatomical (body structure), physiological (internal body processes) and behavioural (actions an organism carries out).",
+      "right": "Collecting blue objects to decorate a bower and attract a female is an action carried out by the male bird, so it is a behavioural adaptation.",
+      "wrong": {
+        "A": "An anatomical adaptation is a physical feature of the organism's body structure, such as beak shape or plumage colour, rather than an action like collecting objects.",
+        "C": "Epigenetic refers to heritable changes in gene expression without altering the DNA base sequence, not a type of adaptation shown by an animal's behaviour.",
+        "D": "A physiological adaptation is an internal chemical or metabolic process inside the body, such as making concentrated urine or enzymes, not an outward behaviour."
+      },
+      "checked": "machine"
+    },
+    "3(b)(ii)": {
+      "key": "B",
+      "idea": "Endemism describes a species that lives naturally in only one defined geographical location and nowhere else.",
+      "right": "Because the satin bowerbird is found naturally only in Australia and nowhere else in the world, this is called endemism.",
+      "wrong": {
+        "A": "Biodiversity is the variety of different species and genetic diversity within an ecosystem or area, not a species being restricted to one place.",
+        "C": "Sustainability means managing and using resources so they are not used up and remain available in the future, not where a species lives.",
+        "D": "Variation refers to differences in characteristics between individuals of a species, not a species' restricted geographical range."
+      },
+      "checked": "machine"
+    },
+    "5(a)(iii)": {
+      "key": "B",
+      "idea": "Eukaryotic cells have cytoplasm and membrane-bound organelles such as mitochondria, whereas pili are surface structures found on prokaryotic cells.",
+      "right": "Cells in the domain Eukarya have cytoplasm and membrane-bound mitochondria, giving ticks in the first and third columns. Pili are prokaryotic structures used for attachment or DNA transfer, so they are absent in Eukarya, giving a cross in the middle column.",
+      "wrong": {
+        "A": "This swaps pili and mitochondria. Eukaryotic cells contain mitochondria for aerobic respiration and do not have prokaryotic pili.",
+        "C": "This leaves out cytoplasm and includes pili. All eukaryotic cells contain cytoplasm and lack prokaryotic pili.",
+        "D": "This states that none of these structures are present. Eukaryotic cells always have cytoplasm and typically contain mitochondria."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "C",
+      "idea": "Read the percentage loss due to plant uptake for each ion from the light grey bars, then divide all three values by the smallest to simplify the ratio.",
+      "right": "From the light grey bars, plant uptake causes 70% of nitrate loss, 90% of phosphate loss and 50% of potassium ion loss. Dividing 70 : 90 : 50 by 50 gives 1.4 : 1.8 : 1.0 (comparing the percentage values read from each bar).",
+      "wrong": {
+        "A": "This puts the values in ascending order (potassium ions : nitrates : phosphates) instead of matching nitrates : phosphates : potassium ions.",
+        "B": "This swaps nitrates and potassium ions. Potassium ions have the lowest plant uptake percentage at 50% (1.0), whereas nitrates are at 70% (1.4).",
+        "D": "This swaps nitrates and phosphates and puts the values in descending order. Phosphates have the highest plant uptake percentage at 90% (1.8), not nitrates (70%, or 1.4)."
+      },
+      "checked": "machine"
+    },
+    "8(b)(i)": {
+      "key": "D",
+      "idea": "The specific position of a gene on a chromosome is called its locus.",
+      "right": "A locus is the fixed position where a particular gene is found on a chromosome.",
+      "wrong": {
+        "A": "A centriole is a microtubule-based organelle in animal cells that organises spindle fibres during cell division, not a position on a chromosome.",
+        "B": "Genotype is the alleles an organism carries for one or more genes, not the physical location of a gene on a chromosome.",
+        "C": "Linkage describes genes located on the same chromosome that tend to be inherited together, rather than the position of a single gene."
+      },
+      "checked": "machine"
+    }
+  }
+}

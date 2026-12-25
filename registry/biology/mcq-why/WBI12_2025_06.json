@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2025_06",
+  "status": "checked",
+  "parts": {
+    "2(a)": {
+      "key": "A",
+      "idea": "Woese's three domains are Archaea, Bacteria and Eukarya. Both Archaea and Bacteria contain prokaryotic organisms, whereas Eukarya contains eukaryotic organisms.",
+      "right": "Organisms in Archaea (1) and Bacteria (2) have prokaryotic cells with no membrane-bound nucleus. Organisms in Eukarya (3) have eukaryotic cells. Therefore only 1 and 2 contain prokaryotic organisms.",
+      "wrong": {
+        "B": "This includes Eukarya (3), which contains eukaryotic organisms, and leaves out Bacteria (2), which is prokaryotic.",
+        "C": "This includes Eukarya (3), which contains eukaryotic organisms, and leaves out Archaea (1), which is also prokaryotic.",
+        "D": "This includes Eukarya (3), which contains eukaryotic organisms with a nucleus rather than prokaryotic organisms."
+      },
+      "checked": "machine"
+    },
+    "2(b)(i)": {
+      "key": "D",
+      "idea": "In a prokaryotic cell, the innermost layer surrounding the cytoplasm is the cell membrane, which regulates what enters and leaves the cell.",
+      "right": "Structure Z is the innermost boundary inside the cell wall, which is the cell membrane. Its function is to control what enters and leaves the cell.",
+      "wrong": {
+        "A": "This names the capsule (a layer outside the cell wall, not the innermost layer Z inside it), and gives adhesion to surfaces instead of controlling entry and exit.",
+        "B": "This names the capsule (a layer outside the cell wall, not the innermost layer Z inside it), and describes preventing water loss instead of controlling entry and exit.",
+        "C": "This identifies Z as the cell membrane, but protein synthesis is carried out by ribosomes, not by the cell membrane."
+      },
+      "checked": "machine"
+    },
+    "2(b)(iii)": {
+      "key": "D",
+      "idea": "Prokaryotic cells lack a nucleus and membrane-bound organelles and have circular DNA, but they contain 70S ribosomes for protein synthesis.",
+      "right": "Prokaryotic cells carry out protein synthesis, so they contain ribosomes in their cytoplasm.",
+      "wrong": {
+        "A": "Chloroplasts are membrane-bound organelles found only in eukaryotic plant and algal cells, not in prokaryotic cells.",
+        "B": "Prokaryotic cells have circular DNA (a loop of DNA and plasmids), not linear DNA.",
+        "C": "A nucleolus is found inside a membrane-bound nucleus in eukaryotic cells, and prokaryotic cells have no nucleus."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "B",
+      "idea": "In flowering plants, double fertilisation uses two haploid male nuclei: one fuses with the egg cell nucleus to form the embryo, and the other fuses with two polar nuclei to form the endosperm.",
+      "right": "During double fertilisation, one haploid male nucleus fuses with the haploid egg cell nucleus to form a diploid zygote, which develops into the embryo.",
+      "wrong": {
+        "A": "The tube nucleus controls growth of the pollen tube; the male nuclei formed from the generative nucleus take part in fertilisation.",
+        "C": "Male nuclei are gametes produced by haploid pollen, so they are haploid, not diploid.",
+        "D": "One male nucleus fuses with two polar nuclei to form the triploid endosperm, rather than two male nuclei fusing with one polar nucleus."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "C",
+      "idea": "Plasmodesmata are narrow cytoplasmic channels that pass through pits in plant cell walls, linking the cytoplasm of adjacent cells.",
+      "right": "X points to small pores passing through the plant cell wall. These channels are plasmodesmata, which connect the cytoplasm of neighbouring plant cells.",
+      "wrong": {
+        "A": "Amyloplasts are starch-storing organelles inside the cytoplasm, not pores passing through the cell wall.",
+        "B": "Chloroplasts are photosynthetic organelles inside the cytoplasm, not channels through the cell wall.",
+        "D": "The tonoplast is the membrane surrounding the vacuole inside the cell, not a pore in the cell wall."
+      },
+      "checked": "machine"
+    },
+    "4(c)(i)": {
+      "key": "B",
+      "idea": "Xylem vessels transport water and dissolved inorganic mineral ions up to the leaves, and their lignified walls give support to the plant.",
+      "right": "Xylem vessels have lignified walls that support the plant (1) and carry inorganic ions (3) and water molecules (4) up to the leaves. Translocation of organic solutes (2) happens in phloem.",
+      "wrong": {
+        "A": "This includes translocation of organic solutes (2), which is a function of phloem, and leaves out water transport (4).",
+        "C": "This leaves out transport of water molecules to the leaves (4), which is a main function of xylem vessels.",
+        "D": "This leaves out transport of inorganic ions to the leaves (3), which are dissolved in the water carried by xylem."
+      },
+      "checked": "machine"
+    },
+    "5(c)(ii)": {
+      "key": "D",
+      "idea": "Percentage change = $\\frac{\\text{change}}{\\text{starting value}} \\times 100\\%$, using the initial cell number at 0.0 µg cm⁻³ as the denominator.",
+      "right": "At 0.0 µg cm⁻³, the cell number is $2 \\times 10^6\\text{ cm}^{-3}$. At 1.0 µg cm⁻³, it rises to $16 \\times 10^6\\text{ cm}^{-3}$. The change is $+14 \\times 10^6$, so percentage change = $\\frac{14}{2} \\times 100\\% = +700\\%$.",
+      "wrong": {
+        "A": "The cell number increases from $2 \\times 10^6$ to $16 \\times 10^6$, so the percentage change is positive, not negative.",
+        "B": "This has the wrong sign because the cell number increases, and it divides the change (14) by the final value (16) instead of the starting value (2).",
+        "C": "This divides the change (14) by the final value (16) instead of the starting value (2), giving 87.5% instead of 700%."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "C",
+      "idea": "In a pie chart, each sector's mass is proportional to its angle: $\\text{mass of S} = \\text{mass of Q} \\times \\frac{\\text{angle of S}}{\\text{angle of Q}}$.",
+      "right": "Continent Q has $24.9^\\circ$ for 634 288 000 kg, giving $\\frac{634\\,288\\,000}{24.9} \\approx 25\\,473\\,414\\text{ kg}$ per degree. Continent S has $85.7^\\circ$, so its mass is $634\\,288\\,000 \\times \\frac{85.7}{24.9} = 2\\,183\\,071\\,550\\text{ kg}$.",
+      "wrong": {
+        "A": "This is the mass for continent P ($2.4^\\circ$), calculated using $\\frac{2.4}{24.9}$, not continent S ($85.7^\\circ$).",
+        "B": "This value is far too small: continent S's angle ($85.7^\\circ$) is over three times Q's angle ($24.9^\\circ$), so S's mass must be over three times Q's mass.",
+        "D": "This is the mass for continent T ($177.9^\\circ$), calculated using $\\frac{177.9}{24.9}$, not continent S ($85.7^\\circ$)."
+      },
+      "checked": "machine"
+    }
+  }
+}
