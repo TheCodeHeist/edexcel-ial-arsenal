@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2026_01_A",
+  "status": "checked",
+  "parts": {
+    "1(b)": {
+      "key": "C",
+      "idea": "Woese's classification splits life into three domains: Archaea, Bacteria and Eukarya. Only eukaryotic cells contain membrane-bound organelles such as mitochondria and chloroplasts.",
+      "right": "The table shows eukaryotic organelles, including a centriole, a mitochondrion and a chloroplast. Organisms with these organelles belong to the domain Eukarya.",
+      "wrong": {
+        "A": "Archaea are prokaryotes. Their cells do not have membrane-bound organelles such as mitochondria and chloroplasts, or centrioles.",
+        "B": "Bacteria are prokaryotes. Their cells do not have membrane-bound organelles such as mitochondria and chloroplasts, or centrioles.",
+        "D": "Prokarya is not a recognised domain in the three-domain system. Prokaryotic cells are in Archaea and Bacteria, and they lack these organelles."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "D",
+      "idea": "Pollen grains travel to the stigma and grow pollen tubes down to the ovule. Inside the embryo sac, the two polar nuclei sit in the centre and the egg cell sits near the micropyle.",
+      "right": "R points to a pollen grain near the stigma. S points to one of the two nuclei in the centre of the embryo sac, which is a polar nucleus. T points to the egg cell near the micropyle where the pollen tube enters.",
+      "wrong": {
+        "A": "R is a pollen grain near the stigma, not the ovule (which is the structure enclosing the embryo sac inside the ovary). S and T are also swapped: S is a polar nucleus in the centre, and T is the egg cell near the micropyle.",
+        "B": "S (polar nucleus) and T (egg cell) are right, but R points to a pollen grain near the stigma, not the ovule inside the ovary.",
+        "C": "R is correctly identified as a pollen grain, but S and T are swapped. S points to one of the two polar nuclei in the centre of the embryo sac, while T points to the egg cell near the micropyle."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "C",
+      "idea": "Plant cell walls are made of cellulose microfibrils that give the cell strength and support.",
+      "right": "Cellulose forms long, strong microfibrils in the plant cell wall, so the cell wall contains cellulose.",
+      "wrong": {
+        "A": "An amyloplast stores starch grains (amylose and amylopectin), not cellulose.",
+        "B": "The cell membrane is made of a phospholipid bilayer with proteins, not cellulose.",
+        "D": "The tonoplast is the membrane surrounding the vacuole. Like other membranes, it is a phospholipid bilayer with proteins, not cellulose."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iii)": {
+      "key": "B",
+      "idea": "Cellulose consists of unbranched β-glucose chains linked by 1,4-glycosidic bonds. Parallel chains are held together by hydrogen bonds to form microfibrils.",
+      "right": "β-glucose units join by 1,4-glycosidic bonds to form straight, unbranched chains, so there are no 1,6-glycosidic bonds. Many hydrogen bonds form between neighbouring chains to build a microfibril.",
+      "wrong": {
+        "A": "A cellulose microfibril has no 1,6-glycosidic bonds because cellulose chains are unbranched. It also has hydrogen bonds holding the parallel chains together, not none.",
+        "C": "Cellulose chains are unbranched, so they contain 1,4-glycosidic bonds rather than 1,6-glycosidic bonds.",
+        "D": "This shows none of the bonds. A cellulose microfibril has 1,4-glycosidic bonds along each chain and hydrogen bonds between parallel chains."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "A",
+      "idea": "Egg cells contain cortical granules to prevent polyspermy after fertilisation. Both egg cells and sperm cells contain mitochondria to supply ATP.",
+      "right": "Only egg cells have cortical granules, which release enzymes during the cortical reaction to stop more than one sperm entering. Both gametes need ATP from respiration, so both egg cells and sperm cells contain mitochondria.",
+      "wrong": {
+        "B": "This misses mitochondria in sperm cells. Sperm cells have many mitochondria in their middle piece to provide ATP for swimming.",
+        "C": "Sperm cells do not have cortical granules; they have an acrosome containing digestive enzymes instead.",
+        "D": "Both columns are wrong. Sperm cells do not contain cortical granules, and they do contain mitochondria in their middle piece to provide ATP for movement."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "D",
+      "idea": "To write the ratio of alfalfa to soybean in the form $n : 1$, read both protein percentages from the table and divide both by the soybean value.",
+      "right": "From the table, alfalfa has 53.5% protein and soybean has 46.0% protein. Dividing both by 46.0 gives $53.5 \\div 46.0 \\approx 1.163$, which rounds to $1.16 : 1$.",
+      "wrong": {
+        "A": "This writes the ratio in the wrong format ($1 : n$ instead of $n : 1$). Even dividing soybean protein by alfalfa protein gives $46.0 \\div 53.5 \\approx 0.8598$, which rounds to 0.86, not 0.85.",
+        "B": "This writes the ratio in the wrong format ($1 : n$ instead of $n : 1$) and does not match the protein values. Even dividing soybean fibre by alfalfa fibre gives $5.5 \\div 6.0 \\approx 0.917$, which rounds to 0.92, not 0.91.",
+        "C": "This is the ratio for fibre content rather than protein: $6.0 \\div 5.5 \\approx 1.091$, which rounds to $1.09 : 1$."
+      },
+      "checked": "machine"
+    },
+    "6(b)(ii)": {
+      "key": "C",
+      "idea": "Read the percentage of fat for alfalfa from the table, then multiply 300 g by that percentage (divide by 100).",
+      "right": "Alfalfa feed is 11.3% fat. So in 300 g of alfalfa feed, the mass of fat is $\\frac{11.3}{100} \\times 300 = 33.9$ g.",
+      "wrong": {
+        "A": "6.0 g is the mass of fat in 300 g of soybean feed ($\\frac{2.0}{100} \\times 300$), not alfalfa feed.",
+        "B": "18.0 g is the mass of fibre in 300 g of alfalfa feed ($\\frac{6.0}{100} \\times 300$), not fat.",
+        "D": "160.5 g is the mass of protein in 300 g of alfalfa feed ($\\frac{53.5}{100} \\times 300$), not fat."
+      },
+      "checked": "machine"
+    },
+    "8(a)(i)": {
+      "key": "A",
+      "idea": "Adaptations fall into three types: anatomical (body structures), physiological (internal body processes) and behavioural (actions).",
+      "right": "An enlarged bone acting as an extra thumb is a physical structure in the skeleton, so it is an anatomical adaptation.",
+      "wrong": {
+        "B": "Behavioural adaptations are actions an organism carries out, such as holding bamboo or foraging, not a physical bone structure.",
+        "C": "Physiological adaptations are internal chemical or cellular processes, such as enzyme activity or metabolism, not a skeletal structure.",
+        "D": "Seasonal is not one of the three types of adaptation (anatomical, physiological and behavioural)."
+      },
+      "checked": "machine"
+    }
+  }
+}
