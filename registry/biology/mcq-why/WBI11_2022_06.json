@@ -1,0 +1,105 @@
+{
+  "paper": "WBI11_2022_06",
+  "status": "checked",
+  "parts": {
+    "2(a)": {
+      "key": "C",
+      "idea": "During blood clotting, soluble fibrinogen is converted into insoluble fibrin fibres, which form a mesh that traps blood cells.",
+      "right": "Thrombin converts soluble fibrinogen into insoluble fibrin. Fibrin molecules link into a mesh of fibres over the wound, trapping red blood cells and platelets to form a blood clot.",
+      "wrong": {
+        "A": "Cholesterol is a lipid found in cell membranes and blood lipoproteins, not part of a clotting mesh. It does not trap blood cells at a wound.",
+        "B": "Collagen is a structural protein in connective tissue and blood vessel walls. Exposed collagen helps trigger platelet activation, rather than forming the mesh that traps blood cells.",
+        "D": "Fibrinogen is the soluble plasma protein present before clotting happens. It must be converted into insoluble fibrin before it can form a mesh to trap blood cells."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "A",
+      "idea": "Only an inactive enzyme precursor is converted into an active enzyme during blood clotting.",
+      "right": "Only prothrombin is converted into an active enzyme, when thromboplastin converts it into thrombin. Thrombin is already the active enzyme, while fibrinogen and fibrin are structural proteins, not enzymes. So the count is 1.",
+      "wrong": {
+        "B": "Only prothrombin is an inactive enzyme precursor. Fibrinogen is converted into fibrin, which is an insoluble fibrous protein rather than an enzyme.",
+        "C": "Only prothrombin is converted into an active enzyme. Thrombin is already active, and neither fibrinogen nor fibrin is an enzyme.",
+        "D": "Only one molecule on the list, prothrombin, becomes an active enzyme. Thrombin is already active, and fibrinogen and fibrin are non-enzyme clotting proteins."
+      },
+      "checked": "machine"
+    },
+    "2(c)": {
+      "key": "C",
+      "idea": "Plasma clotting proteins and enzymes are soluble in blood plasma, whereas fibrin is insoluble so it can form a solid clot.",
+      "right": "Fibrinogen, prothrombin and thrombin are all soluble proteins in blood plasma. Only fibrin is insoluble, allowing it to form solid fibres that trap blood cells. So 3 are soluble.",
+      "wrong": {
+        "A": "Three of the molecules are soluble, not one. Fibrinogen, prothrombin and thrombin all dissolve in blood plasma, and only fibrin is insoluble.",
+        "B": "Three of the molecules are soluble, not two. Both prothrombin and thrombin are soluble proteins alongside fibrinogen, leaving fibrin as the only insoluble one.",
+        "D": "Fibrin cannot be soluble in plasma because it must form solid fibres to trap blood cells and seal a wound. The other three are soluble, giving 3."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "C",
+      "idea": "Enzymes are biological catalysts made of protein.",
+      "right": "Pectinase is an enzyme, and enzymes are globular proteins made of folded polypeptide chains.",
+      "wrong": {
+        "A": "A disaccharide is a carbohydrate made of two sugar units, such as maltose or sucrose. Enzymes like pectinase are proteins, not carbohydrates.",
+        "B": "A polysaccharide is a large carbohydrate made of many sugar units, such as starch or cellulose. Enzymes like pectinase are proteins, not carbohydrates.",
+        "D": "A triglyceride is a lipid made from glycerol and three fatty acids. Enzymes like pectinase are proteins, not lipids."
+      },
+      "checked": "machine"
+    },
+    "4(d)(i)": {
+      "key": "A",
+      "idea": "A large artery wall contains an endothelial cell layer, elastic fibres, smooth muscle and collagen fibres, with a high proportion of elastic fibres.",
+      "right": "Diagram A shows all four components of a large artery wall: an endothelial cell layer, smooth muscle, collagen fibres, and the largest bar for elastic fibres. Elastic fibres let the artery stretch and recoil under high blood pressure.",
+      "wrong": {
+        "B": "This diagram shows only a very small proportion of elastic fibres and smooth muscle, which does not match a large artery. Large arteries need a high proportion of elastic fibres to stretch and recoil under high blood pressure.",
+        "C": "This diagram leaves out the endothelial cell layer at the top. All blood vessels, including large arteries, have an inner endothelial lining.",
+        "D": "This diagram leaves out the collagen fibres at the bottom. Large artery walls contain collagen fibres to provide strength and prevent bursting under high pressure."
+      },
+      "checked": "machine"
+    },
+    "6(b)(iii)": {
+      "key": "D",
+      "idea": "In this risk score, the treatable risk factors are blood cholesterol and blood pressure. Statins lower cholesterol and antihypertensives lower blood pressure.",
+      "right": "Table 1 scores total cholesterol and systolic blood pressure. Statins lower blood cholesterol levels, and antihypertensives lower blood pressure, so taking both lowers her 10-year risk score.",
+      "wrong": {
+        "A": "Statins lower blood cholesterol, but anticoagulants reduce blood clotting rather than lowering blood pressure or blood cholesterol.",
+        "B": "Antihypertensives lower blood pressure, but anticoagulants reduce blood clotting rather than lowering blood cholesterol or blood pressure.",
+        "C": "Antihypertensives lower blood pressure, but platelet inhibitors reduce platelet clumping and clotting rather than lowering blood cholesterol or blood pressure."
+      },
+      "checked": "machine"
+    },
+    "7(a)(ii)": {
+      "key": "C",
+      "idea": "An ester bond links a carbon atom through an oxygen atom to a carbonyl group, forming -C-O-C(=O)-.",
+      "right": "Diagram C shows an ester bond: a carbon atom single-bonded to an oxygen atom, which is bonded to a carbonyl carbon (C=O). In a phospholipid, this joins a fatty acid to glycerol.",
+      "wrong": {
+        "A": "Diagram A has a nitrogen atom bonded to a C=O group (-NH-C(=O)-). That is a peptide bond found between amino acids in proteins, not an ester bond.",
+        "B": "Diagram B shows two C=O groups joined directly together (-C(=O)-C(=O)-) with no oxygen atom bridging between the carbons. An ester bond needs an -O- link between the carbons.",
+        "D": "Diagram D has a nitrogen atom (-NH-) instead of a carbon atom attached to the oxygen. An ester bond is formed between carbon and oxygen atoms only, with no nitrogen."
+      },
+      "checked": "machine"
+    },
+    "7(b)(ii)": {
+      "key": "C",
+      "idea": "An unsaturated fatty acid has one or more C=C double bonds, so it holds fewer hydrogen atoms than a saturated fatty acid of the same chain length.",
+      "right": "Unsaturated fatty acids contain at least one C=C double bond between carbon atoms, so the first column is yes. Each double bond uses carbon bonds that would otherwise hold hydrogen, so there are fewer hydrogens than in a saturated fatty acid.",
+      "wrong": {
+        "A": "The number of hydrogens is right, but an unsaturated fatty acid does have double bonds between carbons. A fatty acid with no C=C double bonds is saturated.",
+        "B": "Both columns are wrong. An unsaturated fatty acid has C=C double bonds, and because of them it has fewer hydrogens than a saturated fatty acid, not more.",
+        "D": "The double bonds column is right, but each C=C double bond leaves two fewer bonding sites for hydrogen. So an unsaturated fatty acid has fewer hydrogens, not more."
+      },
+      "checked": "machine"
+    },
+    "8(c)(i)": {
+      "key": "B",
+      "idea": "PKU is autosomal recessive, so two unaffected carrier parents have a 0.25 chance of an affected child. Multiply by 0.5 for the chance of being male.",
+      "right": "Unaffected parents 1 and 2 have affected children (3 and 4), so both must be heterozygous carriers. A cross between two carriers gives a 0.25 (1 in 4) chance of a child with PKU. There is a 0.5 (1 in 2) chance of a boy, so the combined probability is $0.25 \\times 0.5 = 0.125$.",
+      "wrong": {
+        "A": "0.000 would mean a male with PKU is impossible. Because both unaffected parents are carriers, each pregnancy still has a 0.25 chance of PKU and a 0.5 chance of a boy.",
+        "C": "0.250 is only the probability of having a child with PKU (1 in 4). You must also multiply by 0.5 for the probability that the child is male.",
+        "D": "0.500 is only the probability of the fourth child being male (1 in 2). It ignores the 0.25 probability that the child inherits two recessive alleles for PKU."
+      },
+      "checked": "machine"
+    }
+  }
+}
