@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2021_01",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "B",
+      "idea": "Starch is a polymer of $\\alpha$-glucose made of amylose and amylopectin, and it is stored in amyloplasts.",
+      "right": "Only one statement is correct: starch contains amylose and amylopectin. It contains only $\\alpha$-glucose (not $\\beta$-glucose) and is stored in amyloplasts, whereas the tonoplast is the membrane around a plant cell's vacuole.",
+      "wrong": {
+        "A": "One statement is correct: starch is made up of two $\\alpha$-glucose polymers, amylose and amylopectin.",
+        "C": "Only one statement is correct. Starch does not contain $\\beta$-glucose (that forms cellulose), and it is stored in amyloplasts rather than in the tonoplast.",
+        "D": "Two statements are false: starch contains only $\\alpha$-glucose (not $\\beta$-glucose) and is stored in amyloplasts, not in the vacuole membrane (tonoplast)."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "C",
+      "idea": "Cellulose is an unbranched polymer of $\\beta$-glucose units linked by 1,4-glycosidic bonds, with hydrogen bonds linking parallel chains.",
+      "right": "Two statements are correct: a cellulose molecule contains 1,4-glycosidic bonds and forms hydrogen bonds with neighbouring cellulose molecules. However, it contains only $\\beta$-glucose, not $\\alpha$-glucose.",
+      "wrong": {
+        "A": "Two statements are true: cellulose chains are held together by 1,4-glycosidic bonds and cross-linked to other chains by hydrogen bonds.",
+        "B": "Both the second and third statements are true: cellulose has 1,4-glycosidic bonds along its chains and forms hydrogen bonds between neighbouring chains.",
+        "D": "The first statement is false: cellulose is made solely from $\\beta$-glucose monomers and contains no $\\alpha$-glucose."
+      },
+      "checked": "machine"
+    },
+    "4(b)(i)": {
+      "key": "B",
+      "idea": "Convert the radius from micrometres to millimetres ($1\\text{ mm} = 1000\\text{ }\\mu\\text{m}$) before cubing it in $V = \\frac{4}{3}\\pi r^3$.",
+      "right": "First convert $88\\text{ }\\mu\\text{m}$ to millimetres: $88 \\div 1000 = 0.088\\text{ mm}$. Then $V = \\frac{4}{3}\\pi \\times (0.088)^3 = 2.85 \\times 10^{-3}\\text{ mm}^3$.",
+      "wrong": {
+        "A": "This is the volume in $\\text{cm}^3$ ($r = 0.0088\\text{ cm}$ cubed), which is 1000 times too small for $\\text{mm}^3$.",
+        "C": "This divides the volume in $\\mu\\text{m}^3$ ($2.85 \\times 10^6$) by $10^3$ instead of $10^9$. Because volume is cubed, $1\\text{ mm}^3 = 1000^3\\text{ }\\mu\\text{m}^3 = 10^9\\text{ }\\mu\\text{m}^3$.",
+        "D": "This is the volume in $\\mu\\text{m}^3$ using $r = 88\\text{ }\\mu\\text{m}$ directly without converting to millimetres."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "A",
+      "idea": "In a stem vascular bundle, sclerenchyma fibres form a cap of small, thick-walled cells on the outer side of the bundle.",
+      "right": "W points to the cap of small, densely packed cells with thick lignified walls on the outside of the vascular bundle, which is sclerenchyma.",
+      "wrong": {
+        "B": "X points to the smaller cells lying between the sclerenchyma cap and the xylem vessels, which is the phloem.",
+        "C": "Y points to the large, wide-lumened cells with thick walls on the inner side of the bundle, which are xylem vessels.",
+        "D": "Z points to the large, thin-walled packing cells in the pith of the stem, which is parenchyma."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "B",
+      "idea": "Phloem transports organic solutes such as sucrose in both directions (up and down the stem) from sources to sinks.",
+      "right": "X is the phloem, located between the outer sclerenchyma cap (W) and the inner xylem (Y). Phloem sieve tubes carry assimilates such as sucrose both up and down the stem.",
+      "wrong": {
+        "A": "W is the sclerenchyma cap, whose lignified fibres provide mechanical support rather than transporting substances.",
+        "C": "Y is the xylem, which transports water and mineral ions upwards only from the roots to the leaves.",
+        "D": "Z is parenchyma packing tissue in the pith, not vascular tissue for long-distance transport."
+      },
+      "checked": "machine"
+    },
+    "5(a)(iii)": {
+      "key": "D",
+      "idea": "Mineral ions such as calcium ions are dissolved in water and carried upwards from roots and stem to leaves in the xylem.",
+      "right": "Y points to the large, thick-walled xylem vessels on the inner side of the vascular bundle. Xylem transports water and dissolved mineral ions, including calcium ions, upwards to the leaves.",
+      "wrong": {
+        "A": "V points to thin-walled parenchyma cells in the cortex outside the vascular bundle, which are not vascular transport vessels.",
+        "B": "W points to the sclerenchyma cap, which supports the stem mechanically and does not transport water or mineral ions.",
+        "C": "X points to the phloem, which transports organic solutes like sucrose and amino acids rather than supplying mineral ions from the roots."
+      },
+      "checked": "machine"
+    },
+    "5(a)(iv)": {
+      "key": "D",
+      "idea": "Both xylem vessels and sclerenchyma fibres develop secondary cell walls thickened with lignin for strength and support.",
+      "right": "Both xylem vessels and sclerenchyma fibres lay down a secondary cell wall impregnated with lignin on the inside of the primary cell wall, making them strong and rigid.",
+      "wrong": {
+        "A": "Phloem sieve tubes stay alive with cellulose primary cell walls and do not have lignified secondary thickening.",
+        "B": "Sclerenchyma fibres do have secondary thickening, but phloem sieve tubes only have primary cellulose walls.",
+        "C": "Xylem vessels do have secondary thickening with lignin, but sclerenchyma fibres also have lignified secondary cell walls."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "B",
+      "idea": "Percentage who died = $\\frac{\\text{number who died}}{\\text{total infected}} \\times 100\\%$.",
+      "right": "Convert both counts to the same units: $219\\text{ million} = 219\\,000\\,000$. Then $\\frac{435\\,000}{219\\,000\\,000} \\times 100\\% = 0.1986\\%$, which rounds to $0.20\\%$.",
+      "wrong": {
+        "A": "This is ten times too small because of a place-value error when converting $219\\text{ million}$ or multiplying the fraction by $100$.",
+        "C": "This is $100\\% - 0.20\\%$, which is the percentage of infected people who survived rather than the percentage who died.",
+        "D": "This is $100\\% - 0.02\\%$, combining a 10-fold place-value slip with finding the survival percentage instead of the death percentage."
+      },
+      "checked": "machine"
+    }
+  }
+}
