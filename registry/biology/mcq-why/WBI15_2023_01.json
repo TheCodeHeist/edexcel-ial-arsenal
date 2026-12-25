@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2023_01",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "C",
+      "idea": "Actin and myosin are the contractile protein filaments arranged inside muscle fibres.",
+      "right": "Muscle fibres contain repeating sarcomeres built from overlapping actin (thin) and myosin (thick) protein filaments, which slide past each other to contract the muscle.",
+      "wrong": {
+        "A": "Bone is rigid connective tissue made mainly of calcium salts and collagen fibres. It does not contract or contain actin and myosin filaments.",
+        "B": "Ligaments are elastic connective bands made mainly of collagen and elastin that hold bones together at a joint. They do not contract.",
+        "D": "Tendons are inelastic collagen cords that attach muscles to bones. They pull passively when the muscle contracts and do not contain actin and myosin."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "A",
+      "idea": "An extensor muscle contracts to straighten a joint. The triceps at the back of the upper arm straightens the elbow.",
+      "right": "W points to the muscle on the back of the upper arm (the triceps). When it contracts, it straightens the arm at the elbow, so it acts as an extensor.",
+      "wrong": {
+        "B": "A flexor muscle contracts to bend a joint. At the elbow, the biceps on the front of the humerus acts as the flexor, whereas W is on the back.",
+        "C": "A ligament joins bone to bone across a joint. The diagram shows a separate ligament at the joint, while W is a muscle attached by a tendon.",
+        "D": "A tendon is the narrow cord joining the muscle to the bone. The label line W points to the thick belly of the muscle itself, not the tendon."
+      },
+      "checked": "human"
+    },
+    "2(a)": {
+      "key": "C",
+      "idea": "Functional magnetic resonance imaging (fMRI) tracks blood flow and oxygen uptake in active brain regions in real time.",
+      "right": "fMRI detects changes in oxygenated blood flow to active parts of the brain while a person performs a task, allowing researchers to study brain function as it happens.",
+      "wrong": {
+        "A": "CT scans take X-ray cross-sections to show the physical structure of the brain, such as tumours or bleeding, rather than real-time brain activity.",
+        "B": "An electrocardiogram (ECG) records electrical activity in the heart muscle, not the brain.",
+        "D": "Polymerase chain reaction (PCR) is a lab technique used to make many copies of a DNA sample, not a brain scan."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "C",
+      "idea": "An action potential begins with depolarisation, when voltage-gated sodium ion channels open and $\\ce{Na+}$ ions rush into the axon.",
+      "right": "When a stimulus reaches threshold, voltage-gated sodium ion channels open. $\\ce{Na+}$ ions diffuse rapidly into the axon down their electrochemical gradient, reversing the membrane potential and generating an action potential.",
+      "wrong": {
+        "A": "$\\ce{K+}$ ions are more concentrated inside the axon than outside, so they do not rush in to trigger depolarisation.",
+        "B": "$\\ce{K+}$ ions moving out of the axon makes the inside more negative again, which causes repolarisation rather than starting an action potential.",
+        "D": "$\\ce{Na+}$ ions are pumped out slowly by the sodium-potassium pump to maintain the resting potential, not to trigger an action potential."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "A",
+      "idea": "During repolarisation, sodium ion channels close and potassium ion channels open, so $\\ce{K+}$ ions leave and the membrane potential falls.",
+      "right": "At the peak of the action potential, voltage-gated sodium ion channels close so no more $\\ce{Na+}$ enters. Voltage-gated potassium ion channels open, letting $\\ce{K+}$ diffuse out so the membrane potential decreases back towards resting potential.",
+      "wrong": {
+        "B": "The membrane potential does decrease during repolarisation, but sodium ion channels must be closed so $\\ce{Na+}$ stops flooding in.",
+        "C": "Open sodium ion channels and an increasing membrane potential describe depolarisation, which happens before repolarisation.",
+        "D": "During repolarisation the membrane potential decreases back towards −70 mV, rather than increasing."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "C",
+      "idea": "Epigenetic modifications alter gene expression and phenotype using DNA methylation or histone modification without changing the DNA base sequence.",
+      "right": "Statement 1 is false: epigenetic changes do not alter the DNA base sequence. Statements 2, 3 and 4 are true: both histone modification and DNA methylation can switch genes on or off and change the phenotype. So 3 statements are correct.",
+      "wrong": {
+        "A": "Three statements are true, not one. Histone modification and DNA methylation are both epigenetic changes, and both can alter the phenotype.",
+        "B": "Three statements are true, not two. Both DNA methylation and histone modification affect gene expression and can change the phenotype.",
+        "D": "Epigenetic modification does not change the DNA base sequence; that would be a gene mutation. So only 3 statements are correct."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "B",
+      "idea": "At the end of the electron transport chain, oxygen acts as the final electron acceptor and combines with hydrogen ions to form water.",
+      "right": "Oxygen accepts electrons from the end of the electron transport chain along with $\\ce{H+}$ ions, forming water ($\\ce{H2O}$). Gaining electrons is reduction, so water is formed by the reduction of oxygen.",
+      "wrong": {
+        "A": "Carbon in glucose is oxidised to carbon dioxide during the link reaction and Krebs cycle, not reduced to form water.",
+        "C": "Phosphorylation of ADP makes ATP (and any water released in that condensation reaction is used back up when ATP is hydrolysed). The metabolic water of aerobic respiration comes from reducing oxygen at the end of the electron transport chain.",
+        "D": "Phosphorylation of glucose uses ATP in glycolysis to make phosphorylated glucose. It does not produce water."
+      },
+      "checked": "machine"
+    },
+    "5(b)(i)": {
+      "key": "B",
+      "idea": "Respiratory quotient is $RQ = \\frac{\\text{rate of } \\ce{CO2} \\text{ production}}{\\text{rate of } \\ce{O2} \\text{ uptake}}$, so $\\ce{CO2}$ production = $RQ \\times \\ce{O2}$ uptake.",
+      "right": "From the graph at 60 minutes, the respiratory quotient is 0.88. Multiply this by the oxygen uptake rate: $0.88 \\times 2.20 = 1.936$, which rounds to 1.94 dm³ min⁻¹.",
+      "wrong": {
+        "A": "This is much lower than $0.88 \\times 2.20$. Check the graph at 60 minutes (RQ = 0.88) and multiply 0.88 by 2.20 to get 1.94 dm³ min⁻¹.",
+        "C": "This comes from dividing oxygen uptake by RQ ($2.20 \\div 0.88 = 2.50$). Rearrange the RQ formula by multiplying, not dividing.",
+        "D": "This comes from adding RQ and oxygen uptake ($2.20 + 0.88 = 3.08$). Since RQ is a ratio, multiply 2.20 by 0.88 instead."
+      },
+      "checked": "machine"
+    },
+    "6(c)(ii)": {
+      "key": "B",
+      "idea": "Use the given formula: $\\text{cardiac index} = \\frac{\\text{stroke volume} \\times \\text{heart rate}}{\\text{body surface area}}$.",
+      "right": "Read patient B's row in the table: stroke volume is 0.075 dm³, heart rate is 79 bpm, and body surface area is 2.39 m². Putting these in gives $\\frac{0.075 \\times 79}{2.39} = \\frac{5.925}{2.39} = 2.48$.",
+      "wrong": {
+        "A": "1.24 is half of the correct answer 2.48. Double-check the table values: $0.075 \\times 79 \\div 2.39$ gives 2.48.",
+        "C": "2.92 is patient A's cardiac index from the question text. Patient B has a larger stroke volume and body surface area, giving 2.48.",
+        "D": "5.21 is far above the cardiac index for patient B. Multiply stroke volume by heart rate ($0.075 \\times 79 = 5.925$), then divide by body surface area (2.39) to get 2.48."
+      },
+      "checked": "machine"
+    }
+  }
+}
