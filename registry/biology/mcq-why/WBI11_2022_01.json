@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2022_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Starch is an insoluble storage polysaccharide made of a mixture of amylose and amylopectin, joined by 1–4 and 1–6 glycosidic bonds.",
+      "right": "Statement 1 is correct: starch is a mixture of two polysaccharides, amylose and amylopectin. Statement 2 is false: amylose has 1–4 glycosidic bonds, and amylopectin has both 1–4 and 1–6 bonds. Statement 3 is correct: starch is insoluble in water. So two statements are correct.",
+      "wrong": {
+        "A": "Two of the three statements are correct. Starch is a mixture of two polysaccharides (amylose and amylopectin) and is insoluble in water.",
+        "B": "Two statements are correct, not one. Both the mixture of two polysaccharides (amylose and amylopectin) and being insoluble in water are true for starch.",
+        "D": "Only two statements are correct. Starch does not contain only 1–6 bonds; it mainly has 1–4 glycosidic bonds, with 1–6 bonds only at the branches of amylopectin."
+      },
+      "checked": "machine"
+    },
+    "1(b)(iii)": {
+      "key": "C",
+      "idea": "Two monosaccharides join by a condensation reaction to form a disaccharide, removing one molecule of water.",
+      "right": "Gentiobiose is a disaccharide, so two monosaccharides of mass 180 join together in a condensation reaction. Their combined mass is $180 + 180 = 360$. One water molecule ($\\text{H}_2\\text{O}$) is removed, with mass $(2 \\times 1) + 16 = 18$. So the molecular mass of gentiobiose is $360 - 18 = 342$.",
+      "wrong": {
+        "A": "144 is less than one monosaccharide (180), so it cannot be a disaccharide made of two. It is only the mass of the 12 carbon atoms in gentiobiose ($12 \\times 12$), leaving out hydrogen and oxygen.",
+        "B": "162 comes from $180 - 18 = 162$, which subtracts the water molecule from only one monosaccharide. Gentiobiose is a disaccharide, so two monosaccharides (total mass 360) join before subtracting 18.",
+        "D": "360 comes from $180 + 180 = 360$, which adds the two monosaccharides without removing the water molecule formed during condensation. Subtracting 18 for water gives 342."
+      },
+      "checked": "human"
+    },
+    "2(a)(i)": {
+      "key": "B",
+      "idea": "The pulmonary artery carries deoxygenated blood out of the right ventricle to the lungs. Its branches run under the arch of the aorta.",
+      "right": "G labels the vessel that runs under the arch of the aorta. This is a branch of the pulmonary artery, which carries blood from the right ventricle to the lungs.",
+      "wrong": {
+        "A": "The aorta is the large arch at the top of the heart, with branches going upwards. G points to the vessel running underneath that arch.",
+        "C": "The pulmonary veins bring oxygenated blood from the lungs into the left atrium. G is a vessel leaving the heart towards a lung, not entering it.",
+        "D": "The vena cava brings deoxygenated blood from the body into the right atrium. G is a vessel running under the aortic arch towards a lung."
+      },
+      "checked": "human"
+    },
+    "2(a)(ii)": {
+      "key": "A",
+      "idea": "The cardiac cycle repeats in the order: atrial systole, then ventricular systole, then cardiac diastole.",
+      "right": "Stage F is ventricular systole, when the ventricles contract and push blood into the arteries. The cycle runs atrial systole, then ventricular systole, then cardiac diastole. So atrial systole comes before F and cardiac diastole comes after.",
+      "wrong": {
+        "B": "Ventricular systole cannot come after stage F, because stage F is ventricular systole. Cardiac diastole comes next.",
+        "C": "This has the order backwards. Atrial systole comes before ventricular systole (stage F), not after it.",
+        "D": "Cardiac diastole after stage F is right, but ventricular systole is stage F itself. The stage before it is atrial systole."
+      },
+      "checked": "human"
+    },
+    "6(a)(i)": {
+      "key": "D",
+      "idea": "Simple diffusion crosses the phospholipid bilayer directly without proteins, whereas facilitated diffusion and active transport both use membrane proteins.",
+      "right": "Channel or carrier proteins are needed for facilitated diffusion, and carrier proteins are needed for active transport. Simple diffusion does not use proteins. So the statement belongs in the overlap between active transport and facilitated diffusion only, which is Part VII.",
+      "wrong": {
+        "A": "Part II is the overlap between diffusion and active transport. Simple diffusion moves molecules directly across the phospholipid bilayer and does not use proteins.",
+        "B": "Part III is the overlap between diffusion and facilitated diffusion. Simple diffusion does not use membrane proteins, whereas active transport does.",
+        "C": "Part IV is the centre where all three processes overlap. Simple diffusion does not use membrane proteins, so this statement does not apply to all three."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "B",
+      "idea": "Simple diffusion and facilitated diffusion are passive processes, whereas active transport needs energy from ATP.",
+      "right": "Active transport uses energy from ATP to pump solutes across the membrane. Neither simple diffusion nor facilitated diffusion needs ATP. So the statement belongs only in the active transport circle, which is Part V.",
+      "wrong": {
+        "A": "Part II overlaps diffusion and active transport. Simple diffusion is a passive process and does not need energy from ATP.",
+        "C": "Part VI is facilitated diffusion only. Facilitated diffusion is passive and does not need energy from ATP.",
+        "D": "Part VII overlaps active transport and facilitated diffusion. Facilitated diffusion is passive and does not need energy from ATP."
+      },
+      "checked": "machine"
+    },
+    "6(a)(iii)": {
+      "key": "B",
+      "idea": "Diffusion and facilitated diffusion are passive and only move solutes down a concentration gradient. Active transport can move solutes against a concentration gradient.",
+      "right": "Both simple diffusion and facilitated diffusion only move solutes down a concentration gradient, from higher to lower concentration. Active transport can move solutes against a concentration gradient. So the statement belongs in the overlap between diffusion and facilitated diffusion only, which is Part III.",
+      "wrong": {
+        "A": "Part II overlaps diffusion and active transport. In active transport, solutes can move against a concentration gradient, not only down one.",
+        "C": "Part V is active transport only. Active transport can move solutes against a concentration gradient, rather than only down it.",
+        "D": "Part VII overlaps active transport and facilitated diffusion. Active transport can move solutes against a concentration gradient, so this statement does not apply to it."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "A",
+      "idea": "The question splits CVD risk factors into lifestyle factors that a person can change and non-lifestyle factors that cannot be changed.",
+      "right": "Body mass index (BMI) can be changed through lifestyle changes such as diet and exercise, so it fits the lifestyle column. Age cannot be changed, so it is a non-lifestyle factor.",
+      "wrong": {
+        "B": "High alcohol intake can be reduced by changing behaviour, so it is a lifestyle factor, not a non-lifestyle factor. Gender is also in the wrong column, as it is not a lifestyle choice.",
+        "C": "Genetics cannot be changed, so it is a non-lifestyle factor rather than a lifestyle factor. High blood pressure can be lowered through lifestyle changes (such as diet and exercise) or medication, so it does not belong in the non-lifestyle column.",
+        "D": "Inactivity is a lifestyle factor because a person can change how active they are, so it does not belong in the non-lifestyle column. Although blood cholesterol is influenced by both diet and genetics, putting inactivity in the non-lifestyle column makes this row wrong."
+      },
+      "checked": "machine"
+    }
+  }
+}
