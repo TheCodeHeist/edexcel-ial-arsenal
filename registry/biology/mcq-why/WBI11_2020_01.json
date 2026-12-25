@@ -1,0 +1,61 @@
+{
+  "paper": "WBI11_2020_01",
+  "status": "checked",
+  "parts": {
+    "2(a)": {
+      "key": "A",
+      "idea": "The vena cava brings deoxygenated blood from the body into the right atrium of the heart.",
+      "right": "In standard heart diagrams, the right side of the heart is on the left. Diagram A shows an arrow pointing into the superior vena cava, carrying blood down into the right atrium.",
+      "wrong": {
+        "B": "This arrow points into a pulmonary vein, bringing blood into the left atrium rather than into the right atrium through the vena cava.",
+        "C": "This arrow is on the inferior vena cava, but it points downwards away from the heart instead of carrying blood into the right atrium.",
+        "D": "This arrow points outwards from the pulmonary artery, showing blood leaving the right ventricle towards the lungs rather than entering through the vena cava."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "A",
+      "idea": "Arteries carry blood away from the heart and veins carry blood towards it. Pulmonary vessels connect the heart to the lungs, reversing the usual oxygenation.",
+      "right": "The pulmonary artery carries deoxygenated blood away from the right ventricle to the lungs. The pulmonary vein carries oxygenated blood back from the lungs towards the left atrium. Row A matches both.",
+      "wrong": {
+        "B": "This has the directions backwards. The pulmonary artery carries blood away from the heart to the lungs, and the pulmonary vein carries blood back towards the heart.",
+        "C": "This swaps the oxygenation of the two vessels. Pulmonary artery blood is deoxygenated on its way to the lungs, while pulmonary vein blood is oxygenated after leaving the lungs.",
+        "D": "Both the oxygenation and the flow directions are wrong. The pulmonary artery carries deoxygenated blood away from the heart, and the pulmonary vein returns oxygenated blood towards it."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "B",
+      "idea": "In enzyme-catalysed hydrolysis, a disaccharide substrate binds to the enzyme's active site and is broken into two separate monosaccharides.",
+      "right": "Diagram B starts with lactose (the two joined hexagons) approaching lactase, shows lactose bound in the active site, and ends with two separate monosaccharides leaving the unchanged enzyme.",
+      "wrong": {
+        "A": "The hexagons are still joined by a bond at the end, so lactose leaves unchanged instead of being hydrolysed into two separate monosaccharides.",
+        "C": "This runs the reaction in reverse: it starts with two separate monosaccharides and ends with joined lactose, showing condensation rather than hydrolysis.",
+        "D": "This starts and ends with two separate monosaccharides instead of starting with lactose, so no hydrolysis of a disaccharide is shown."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "B",
+      "idea": "Lactose is a disaccharide made from two monosaccharides: galactose and glucose.",
+      "right": "Hydrolysis of lactose splits its glycosidic bond to release one molecule of galactose and one molecule of glucose, so B is correct.",
+      "wrong": {
+        "A": "Sucrose is a disaccharide, not a monosaccharide, and neither sucrose nor fructose is found in lactose.",
+        "C": "Glucose and fructose are the two monosaccharides that make up sucrose, not lactose.",
+        "D": "Sucrose is a disaccharide made of glucose and fructose, not a monosaccharide present in lactose."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "C",
+      "idea": "An enzyme lowers the activation energy of a reaction by providing an alternative pathway, without changing the energy of the reactants or products.",
+      "right": "Line P has the higher energy peak, so it shows the reaction without enzyme. The lower curve is the reaction with lactase. Arrow Q lies between the two peaks, showing the decrease in activation energy.",
+      "wrong": {
+        "A": "Arrow Q is right, but line P has the higher activation energy peak, so it is the reaction without the enzyme rather than with it.",
+        "B": "Both columns are wrong. Line P is the higher-energy uncatalysed reaction, and arrow R goes from the reactants to the catalysed peak, showing the lowered activation energy itself rather than the decrease.",
+        "D": "Line P is right, but arrow R shows the activation energy of the enzyme-catalysed reaction (from reactants to the lower peak), not the decrease caused by lactase."
+      },
+      "checked": "machine"
+    }
+  }
+}
