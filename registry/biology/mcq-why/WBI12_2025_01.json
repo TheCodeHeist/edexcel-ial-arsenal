@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2025_01",
+  "status": "checked",
+  "parts": {
+    "2(a)(i)": {
+      "key": "C",
+      "idea": "In the Hardy-Weinberg equations, $p + q = 1$ and $p^2 + 2pq + q^2 = 1$, where $2pq$ is the proportion of heterozygotes.",
+      "right": "Given $p^2 = 0.36$, taking the square root gives $p = 0.6$. Since $p + q = 1$, $q = 1 - 0.6 = 0.4$. Therefore $2pq = 2 \\times 0.6 \\times 0.4 = 0.48$.",
+      "wrong": {
+        "A": "0.06 is one-tenth of $p = 0.6$, not the value of $2pq$.",
+        "B": "0.16 is $q^2 = 0.4^2$ (the proportion of homozygous recessive individuals), not $2pq$.",
+        "D": "0.64 is $1 - p^2 = 2pq + q^2$ (all individuals with at least one recessive allele), not $2pq$ alone."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "B",
+      "idea": "The electron micrograph shows a centriole in longitudinal and cross section (nine triplets of microtubules), which organises microtubules.",
+      "right": "The organelle shown is a centriole, recognised by its ring of nine microtubule triplets in cross section. Centrioles are involved in the formation of microtubules, such as spindle fibres during cell division.",
+      "wrong": {
+        "A": "Lysosomes are formed by the Golgi apparatus pinching off enzyme-filled vesicles, not by centrioles.",
+        "C": "Ribosomal RNA is produced in the nucleolus inside the nucleus, not by centrioles.",
+        "D": "Vesicles are formed by the Golgi apparatus, endoplasmic reticulum or cell surface membrane, not by centrioles."
+      },
+      "checked": "machine"
+    },
+    "5(d)(i)": {
+      "key": "A",
+      "idea": "The heterozygosity index is the proportion of individuals that are heterozygous for that gene: $\\text{heterozygotes} = \\text{heterozygosity index} \\times \\text{population size}$.",
+      "right": "For gene PS105, the heterozygosity index is 0.036 and there are 418 plants in total. Multiplying gives $0.036 \\times 418 = 15.048$, which rounds to 15 heterozygous plants.",
+      "wrong": {
+        "B": "60 is far too high: 60 out of 418 plants would mean a heterozygosity index of about 0.144, not 0.036.",
+        "C": "340 is close to the number of heterozygotes for gene PS103 ($0.810 \\times 418 \\approx 339$), not gene PS105.",
+        "D": "350 is close to the number of heterozygotes for gene PS147 ($0.834 \\times 418 \\approx 349$), not gene PS105."
+      },
+      "checked": "machine"
+    },
+    "5(d)(ii)": {
+      "key": "C",
+      "idea": "Polygenic inheritance means a characteristic is controlled by alleles of several genes, usually producing continuous variation.",
+      "right": "Because leaf width is polygenic, one gene does not determine it (✗), and it is controlled by multiple alleles across several genes (✓). This results in continuous variation across a range of widths (✓).",
+      "wrong": {
+        "A": "This wrongly states that one gene determines leaf width and that it does not show continuous variation.",
+        "B": "This wrongly states that one gene determines leaf width and that it is not controlled by several genes.",
+        "D": "This wrongly states that leaf width is not controlled by several genes and does not show continuous variation."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "C",
+      "idea": "In a stem vascular bundle, xylem vessels are the large, thick-walled hollow circular cells on the inner side of the bundle.",
+      "right": "Label Y points to one of the large, thick-walled hollow cells on the inner side of the vascular bundle, which is a xylem vessel.",
+      "wrong": {
+        "A": "W points to the phloem tissue between the sclerenchyma cap and the cambium, not a xylem vessel.",
+        "B": "X points to the band of flattened cambium cells between the phloem and xylem, not a xylem vessel.",
+        "D": "Z points to thin-walled parenchyma cells below the xylem, not a xylem vessel. Xylem vessels are the wide cells with thick walls at Y."
+      },
+      "checked": "human"
+    },
+    "6(a)(ii)": {
+      "key": "B",
+      "idea": "Sieve plates are perforated end walls found in phloem sieve tube elements, which lie between the sclerenchyma cap and the cambium.",
+      "right": "Phloem sieve tube elements contain sieve plates. Label W points to the phloem tissue lying between the outer sclerenchyma cap (V) and the cambium (X).",
+      "wrong": {
+        "A": "V points to the thick-walled sclerenchyma fibres on the outside of the bundle, which do not have sieve plates.",
+        "C": "X points to the cambium layer between the phloem and xylem, which does not contain sieve plates.",
+        "D": "Y points to a xylem vessel, which has open ends without sieve plates."
+      },
+      "checked": "machine"
+    },
+    "7(b)(i)": {
+      "key": "C",
+      "idea": "Structure Y is a ribosome (with a large and small subunit). In eukaryotic cells, ribosomes sit free in the cytoplasm or on the surface of rough endoplasmic reticulum.",
+      "right": "Structure Y is a ribosome carrying out translation. Ribosomes are attached to the outer surface of the rough endoplasmic reticulum, giving it its rough appearance.",
+      "wrong": {
+        "A": "The Golgi apparatus consists of smooth membrane stacks and does not have ribosomes attached to its surface.",
+        "B": "Mitochondria contain 70S ribosomes inside their matrix, not ribosomes attached to their outer surface.",
+        "D": "Smooth endoplasmic reticulum has no ribosomes on its surface, which is why it appears smooth."
+      },
+      "checked": "machine"
+    },
+    "7(b)(iii)": {
+      "key": "B",
+      "idea": "At a ribosome during translation, an RNA strand (mRNA) is read to join amino acids into a polypeptide chain.",
+      "right": "Molecule X is the growing chain of amino acids leaving the ribosome, so it is a polypeptide. Molecule Z is the single strand passing between the subunits as the template, which is an RNA strand (mRNA).",
+      "wrong": {
+        "A": "X is a polypeptide, but Z is an RNA strand; DNA stays in the nucleus and is not translated directly at cytoplasmic ribosomes.",
+        "C": "X is a polypeptide made of amino acids rather than a polysaccharide of sugars, and Z is an RNA strand rather than DNA.",
+        "D": "Z is an RNA strand, but X is a polypeptide built from amino acids, not a polysaccharide."
+      },
+      "checked": "machine"
+    }
+  }
+}
