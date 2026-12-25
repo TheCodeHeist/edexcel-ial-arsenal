@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2022_06",
+  "status": "checked",
+  "parts": {
+    "2(a)(ii)": {
+      "key": "B",
+      "idea": "Ultrafiltration in the Bowman's capsule lets small dissolved molecules and ions pass from blood into the nephron, while large plasma proteins stay in the blood.",
+      "right": "Glucose and sodium chloride (sodium and chloride ions) are both small enough to pass through the basement membrane during ultrafiltration, and both are normally present in blood plasma.",
+      "wrong": {
+        "A": "Glucose is filtered, but amylose is a large starch polysaccharide from plants and is not normally found in human blood.",
+        "C": "Potassium ions are small enough to be filtered, but haemoglobin is a huge protein packed inside red blood cells and cannot pass through.",
+        "D": "Urea is small and filtered out, but prothrombin is a large plasma protein involved in blood clotting, so it is too big to pass into the capsule."
+      },
+      "checked": "machine"
+    },
+    "2(a)(iii)": {
+      "key": "D",
+      "idea": "Filtrate flows along the nephron in order: Bowman's capsule, proximal convoluted tubule, loop of Henle, distal convoluted tubule, then collecting duct.",
+      "right": "After leaving the Bowman's capsule, water passes first through the proximal tubule, down and up the loop of Henle, along the distal tubule, and finally into the collecting duct.",
+      "wrong": {
+        "A": "The collecting duct is at the very end of the nephron, not the start, and the loop of Henle comes before the distal tubule.",
+        "B": "Filtrate enters the proximal tubule before the loop of Henle, and it reaches the distal tubule before emptying into the collecting duct.",
+        "C": "This swaps the middle two sections: filtrate travels through the loop of Henle before reaching the distal convoluted tubule."
+      },
+      "checked": "machine"
+    },
+    "2(c)": {
+      "key": "C",
+      "idea": "Excess amino acids cannot be stored, so the liver deaminates them to form ammonia and converts that into urea in the ornithine cycle.",
+      "right": "Hepatocytes in the liver remove the amine group from excess amino acids (deamination) and convert it into less toxic urea, which enters the blood.",
+      "wrong": {
+        "A": "Urea comes from excess amino acids, but the kidneys only filter urea out of the blood; they do not make it.",
+        "B": "The kidneys excrete urea rather than making it, and glycogen is a carbohydrate with no nitrogen to form urea.",
+        "D": "The liver makes urea, but not from glycogen. Glycogen is a polymer of glucose containing only carbon, hydrogen and oxygen, whereas urea needs nitrogen from amino acids."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "B",
+      "idea": "Antidiuretic hormone (ADH) is made in the hypothalamus and then transported along neurones to the posterior pituitary gland to be stored and released.",
+      "right": "Neurosecretory cells in the hypothalamus synthesise ADH. When blood water potential falls, impulses trigger its release from the posterior pituitary gland.",
+      "wrong": {
+        "A": "The adrenal glands produce hormones such as adrenaline, not ADH.",
+        "C": "The medulla oblongata controls automatic functions like breathing and heart rate, not ADH production.",
+        "D": "This is a common trap: the posterior pituitary gland stores and secretes ADH into the blood, but it does not produce it."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "B",
+      "idea": "ADH binds to receptors on the walls of the collecting ducts, increasing their permeability to water so more water is reabsorbed.",
+      "right": "ADH acts on the collecting ducts (and distal convoluted tubules). It causes vesicles carrying aquaporins to fuse with the cell membranes, letting more water return to the blood.",
+      "wrong": {
+        "A": "Capillaries carry blood around the nephron and take up reabsorbed water, but ADH does not change capillary permeability.",
+        "C": "Most water and all glucose are reabsorbed in the proximal tubules regardless of ADH levels.",
+        "D": "Ureters simply carry urine from the kidneys to the bladder; they do not reabsorb water or respond to ADH."
+      },
+      "checked": "machine"
+    },
+    "3(a)(iii)": {
+      "key": "C",
+      "idea": "Negative feedback detects a change away from a set point and triggers a response that reverses the change back towards normal.",
+      "right": "If plasma becomes too concentrated, ADH release increases water reabsorption to dilute it back to normal; if too dilute, less ADH is released. That reversal is negative feedback.",
+      "wrong": {
+        "A": "The countercurrent multiplier is the mechanism in the loop of Henle that builds a high salt concentration in the medulla, not the whole control loop.",
+        "B": "Habituation is a learned behavioural response where an animal stops reacting to a harmless repeated stimulus.",
+        "D": "Positive feedback amplifies a change further away from normal instead of bringing plasma concentration and blood volume back to a set point."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "D",
+      "idea": "Neurones do not touch at a synapse; they are separated by a tiny fluid-filled gap called the synaptic cleft.",
+      "right": "The space between the presynaptic sensory neurone and the postsynaptic relay neurone is the synaptic cleft, across which neurotransmitter molecules diffuse.",
+      "wrong": {
+        "A": "An axon is a long extension of a neurone that carries electrical impulses along the cell, not a gap between two neurones.",
+        "B": "The cell body is the part of a neurone containing the nucleus and most organelles, not the space between cells.",
+        "C": "The postsynaptic membrane is the cell surface membrane of the receiving relay neurone, not the gap in front of it."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "B",
+      "idea": "Adrenaline prepares the body for action by increasing blood flow and glucose supply to skeletal muscles while slowing non-urgent processes like digestion.",
+      "right": "Only one statement is correct: the rate of food digestion decreases, because blood is diverted away from the gut. Arterioles in skeletal muscles dilate rather than constrict, and the liver releases glucose, not glycogen.",
+      "wrong": {
+        "A": "The third statement is correct: during fight or flight, blood flow to the gut drops, so the rate of food digestion decreases.",
+        "C": "Only one statement is true. Either you thought muscle arterioles constrict (they actually dilate to bring more oxygen) or that glycogen leaves the liver (it is converted to glucose first).",
+        "D": "Only the third statement is true. Muscle arterioles dilate rather than constrict, and the liver releases glucose into the blood, not intact glycogen."
+      },
+      "checked": "human"
+    },
+    "7(b)(i)": {
+      "key": "C",
+      "idea": "To find the rate per minute, divide the 20-minute value by 20. Use negative indices when dividing by mg and min.",
+      "right": "Sample 1 produces 62.6 nmol per mg in 20 minutes. Dividing by 20 gives 62.6 ÷ 20 = 3.13, which is about 3. Since you divide by both mg and min, the unit is nmol mg⁻¹ min⁻¹.",
+      "wrong": {
+        "A": "The value 3 is right, but the unit nmol mg min means multiplied by mg and min instead of divided by them. Per mg per min needs negative indices: mg⁻¹ min⁻¹.",
+        "B": "Both the number and the unit are wrong. 62.6 ÷ 20 is only about 3, not 180, and the unit needs negative indices (mg⁻¹ min⁻¹).",
+        "D": "The unit is right, but 180 is far too large. Dividing the 20-minute total of 62.6 by 20 gives only about 3."
+      },
+      "checked": "human"
+    }
+  }
+}
