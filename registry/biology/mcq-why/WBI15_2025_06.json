@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2025_06",
+  "status": "checked",
+  "parts": {
+    "2(a)(ii)": {
+      "key": "B",
+      "idea": "The inner mitochondrial membrane holds the electron transport chain and ATP synthase, which make ATP by oxidative phosphorylation.",
+      "right": "ATP synthase sits in the inner mitochondrial membrane. As hydrogen ions diffuse through it down their gradient, it phosphorylates ADP by adding an inorganic phosphate group to make ATP.",
+      "wrong": {
+        "A": "Converting glucose to pyruvate is glycolysis, which happens in the cytoplasm rather than inside the mitochondrion.",
+        "C": "Making glucose from carbon dioxide happens in the stroma of chloroplasts during the light-independent stage of photosynthesis, not in mitochondria.",
+        "D": "Trapping light is the job of chlorophyll and other pigments on thylakoid membranes in chloroplasts, not mitochondria."
+      },
+      "checked": "machine"
+    },
+    "2(c)(i)": {
+      "key": "A",
+      "idea": "Oxygen is the final electron acceptor at the end of the mitochondrial electron transport chain, forming water.",
+      "right": "At the end of the electron transport chain, oxygen accepts the electrons together with hydrogen ions from the matrix to form water. This keeps electrons flowing along the chain.",
+      "wrong": {
+        "B": "Reduced NAD and reduced FAD donate electrons to the chain. Oxygen acts at the very end to accept electrons, not give them away.",
+        "C": "Reduced NAD and reduced FAD supply the hydrogen ions and electrons. Oxygen accepts hydrogen ions and electrons to form water rather than donating them.",
+        "D": "Carbon dioxide is released during the link reaction and Krebs cycle by decarboxylation. Oxygen combines with hydrogen ions and electrons to form water, not carbon dioxide."
+      },
+      "checked": "machine"
+    },
+    "2(c)(ii)": {
+      "key": "A",
+      "idea": "The electron transport chain is embedded in the folded inner mitochondrial membrane (cristae).",
+      "right": "Electron carrier proteins and ATP synthase are built into the inner mitochondrial membrane. Its folds (cristae) give a large surface area for the electron transport chain.",
+      "wrong": {
+        "B": "The mitochondrial matrix contains enzymes for the link reaction and Krebs cycle, not the electron transport chain.",
+        "C": "The outer mitochondrial membrane surrounds the organelle and lets small molecules pass through, but it does not hold the electron transport chain.",
+        "D": "Mitochondrial ribosomes synthesise proteins inside the matrix; they are not the site of the electron transport chain."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "A",
+      "idea": "Lidocaine is a local anaesthetic that blocks sodium ion channels in neurone membranes so action potentials cannot fire.",
+      "right": "Lidocaine blocks and closes sodium ion channels in the neurone membrane. Sodium ions cannot enter the axon, so the membrane cannot depolarise to start an action potential.",
+      "wrong": {
+        "B": "Lidocaine is a local anaesthetic that stops pain impulses reaching the brain. Blocking sodium channels prevents action potentials rather than making more of them.",
+        "C": "Potassium ion channels open during repolarisation. Lidocaine acts by blocking sodium ion channels instead.",
+        "D": "Opening sodium ion channels would let sodium ions flood in and trigger depolarisation. Lidocaine does the opposite by blocking them shut."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "D",
+      "idea": "MDMA (ecstasy) acts at synapses by increasing the release of neurotransmitters such as serotonin and inhibiting their reuptake.",
+      "right": "MDMA triggers presynaptic neurones to release more neurotransmitters (especially serotonin) into the synaptic cleft and blocks their reuptake, increasing postsynaptic stimulation.",
+      "wrong": {
+        "A": "MDMA changes neurotransmitter levels at synapses; it does not break down the fatty myelin sheath around axons.",
+        "B": "MDMA causes extra neurotransmitter release into the synaptic cleft, raising concentration there rather than lowering it.",
+        "C": "MDMA acts across synapses rather than slowing conduction along the myelinated axon itself."
+      },
+      "checked": "machine"
+    },
+    "4(b)": {
+      "key": "A",
+      "idea": "The medulla oblongata at the base of the brain controls automatic (involuntary) functions, including heart rate and breathing rate.",
+      "right": "The cardiovascular control centre in the medulla oblongata sends impulses along autonomic nerves to the sinoatrial node to speed up or slow down the heart rate.",
+      "wrong": {
+        "B": "Memory and conscious thought are functions of the cerebral hemispheres (cerebrum), not the medulla oblongata.",
+        "C": "ADH is made in the hypothalamus and released from the posterior pituitary gland, not the medulla oblongata.",
+        "D": "Voluntary movement is initiated by the motor area of the cerebral hemispheres and coordinated by the cerebellum, whereas the medulla controls involuntary responses."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "B",
+      "idea": "Phytochrome is the photoreceptor pigment in plants that detects red and far-red light to control responses such as seed germination.",
+      "right": "Seeds detect light using phytochrome, which switches between $P_r$ and $P_{fr}$ forms when it absorbs red or far-red light, triggering transcription of genes needed for germination.",
+      "wrong": {
+        "A": "Chlorophyll absorbs light for photosynthesis in leaves and green stems, not to trigger light-sensitive seed germination.",
+        "C": "Retinal is the light-absorbing molecule bound to opsin inside rod cells of the mammalian eye, not in plant seeds.",
+        "D": "Rhodopsin is the light-sensitive pigment found in rod cells of the mammalian retina, not in plants."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "A",
+      "idea": "The pituitary gland is a small rounded gland hanging just beneath the hypothalamus at the base of the brain.",
+      "right": "Label J points to the small rounded gland tucked beneath the base of the brain in front of the brainstem, which is the pituitary gland.",
+      "wrong": {
+        "B": "Label K points to the large folded outer region at the top of the brain, which is the cerebral hemisphere (cerebrum).",
+        "C": "Label L points to the brainstem (medulla oblongata region) leading down towards the spinal cord, not the pituitary gland.",
+        "D": "Label M points to the tightly folded structure at the lower back of the brain, which is the cerebellum."
+      },
+      "checked": "machine"
+    },
+    "7(c)": {
+      "key": "A",
+      "idea": "Adrenaline is secreted by the adrenal medulla during stress to trigger the fight or flight response.",
+      "right": "The adrenal medulla secretes adrenaline, which raises heart rate, breathing rate and blood glucose to prepare the body for fight or flight.",
+      "wrong": {
+        "B": "Amylopectin is a branched polysaccharide found in plant starch, not an animal hormone.",
+        "C": "Cholesterol is a steroid lipid used in cell membranes and to make steroid hormones, not the fight or flight hormone itself.",
+        "D": "A statin is a drug taken to lower blood cholesterol levels, not a hormone made by the body."
+      },
+      "checked": "machine"
+    }
+  }
+}
