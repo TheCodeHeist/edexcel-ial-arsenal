@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2023_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Photolysis splits water molecules using light energy on the thylakoid membranes during the light-dependent reactions.",
+      "right": "T points to a thylakoid membrane, where the photosystems and enzymes for photolysis are located. Water is split here during the light-dependent reactions.",
+      "wrong": {
+        "A": "P points to a ribosome, which is the site of protein synthesis rather than photolysis.",
+        "B": "R points to the stroma, which is the fluid where the light-independent reactions take place rather than photolysis.",
+        "D": "V points to the circular chloroplast DNA, which stores genetic information rather than carrying out photolysis."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "D",
+      "idea": "Genes are lengths of DNA, so a gene coding for an enzyme like RUBISCO is found in the chloroplast DNA.",
+      "right": "V points to the loop of circular DNA inside the chloroplast. DNA carries genes, including the gene for the large subunit of RUBISCO.",
+      "wrong": {
+        "A": "P points to a ribosome, which translates mRNA to build proteins rather than storing genes in DNA.",
+        "B": "Q points to a starch grain, which is a carbohydrate store and contains no DNA or genes.",
+        "C": "S points inside a thylakoid (the thylakoid space), which is involved in the light-dependent reactions rather than storing genes."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "C",
+      "idea": "During the light-dependent reactions, hydrogen ions accumulate inside the thylakoid space so they can flow out through ATP synthase.",
+      "right": "S points inside a thylakoid (the thylakoid space). Hydrogen ions accumulate here during photolysis and electron transport to build an electrochemical gradient for ATP synthesis.",
+      "wrong": {
+        "A": "Q points to a starch grain, which stores glucose and does not accumulate hydrogen ions for photosynthesis.",
+        "B": "R points to the stroma, where hydrogen ions are pumped out from and return through ATP synthase, rather than where they accumulate.",
+        "D": "V points to the circular chloroplast DNA, not a membrane-bound space that holds hydrogen ions."
+      },
+      "checked": "machine"
+    },
+    "1(d)(i)": {
+      "key": "C",
+      "idea": "Cell and organelle membranes are made of a phospholipid bilayer, whereas ribosomes are made of RNA and protein with no membrane.",
+      "right": "Three of the labelled structures are membranes made of phospholipids: T is a thylakoid membrane, U is the inner membrane, and W is the outer membrane. P is a ribosome, which has no membrane.",
+      "wrong": {
+        "A": "There are three membranes listed, not just one. T (thylakoid membrane), U (inner membrane), and W (outer membrane) are all made of phospholipids.",
+        "B": "This misses one of the three membranes. The thylakoid membrane (T), inner membrane (U), and outer membrane (W) are all made of phospholipids.",
+        "D": "P is a ribosome, which is made of RNA and protein and has no phospholipid membrane. Only T, U, and W are made of phospholipids."
+      },
+      "checked": "machine"
+    },
+    "1(d)(ii)": {
+      "key": "A",
+      "idea": "A phospholipid consists of one glycerol molecule joined to two fatty acid chains and one phosphate group.",
+      "right": "Glycerol has three attachment sites: two bond to fatty acid chains and the third bonds to a single phosphate group.",
+      "wrong": {
+        "B": "A phospholipid has only one phosphate group attached to the glycerol, not two.",
+        "C": "A triglyceride has three fatty acids attached to glycerol and no phosphate group. A phospholipid has two fatty acids and one phosphate group.",
+        "D": "A phospholipid has two fatty acids and one phosphate group on the glycerol, not three fatty acids and two phosphates."
+      },
+      "checked": "machine"
+    },
+    "5(b)(i)": {
+      "key": "A",
+      "idea": "Atoms inside a single water molecule ($\\ce{H2O}$) are held together by strong covalent bonds between oxygen and hydrogen.",
+      "right": "Splitting a water molecule during photolysis breaks the strong covalent O–H bonds holding the hydrogen and oxygen atoms together.",
+      "wrong": {
+        "B": "Glycosidic bonds join monosaccharides together in carbohydrates like maltose or starch, not atoms inside water.",
+        "C": "Hydrogen bonds are weak attractions between separate water molecules, not the strong bonds inside a single water molecule.",
+        "D": "Water is a covalent molecule formed by sharing electrons, so it does not contain ionic bonds."
+      },
+      "checked": "machine"
+    },
+    "5(b)(ii)": {
+      "key": "B",
+      "idea": "Plants and seaweeds combine hydrogen from water with carbon dioxide during photosynthesis to make glucose, storing chemical energy.",
+      "right": "Glucose ($\\ce{C6H12O6}$) is the carbohydrate fuel produced by photosynthesis that stores hydrogen and energy in plants and seaweeds.",
+      "wrong": {
+        "A": "ATP is an immediate energy-transfer molecule used inside cells, not a fuel molecule that stores hydrogen from photosynthesis.",
+        "C": "Glycogen is the storage polysaccharide found in animals and fungi, whereas plants and seaweeds do not store glycogen.",
+        "D": "RUBISCO is the enzyme that catalyses carbon fixation in the Calvin cycle, not a fuel molecule."
+      },
+      "checked": "machine"
+    },
+    "5(b)(iii)": {
+      "key": "C",
+      "idea": "The light-dependent reactions split water and release oxygen, while the light-independent reactions combine hydrogen with carbon dioxide.",
+      "right": "Oxygen is released during the light-dependent reactions when water is split by photolysis. Hydrogen carried by reduced NADP is then combined with carbon dioxide during the light-independent reactions.",
+      "wrong": {
+        "A": "Oxygen is released in the light-dependent reactions, but combining hydrogen with carbon dioxide happens in the light-independent reactions.",
+        "B": "This swaps the two stages. Photolysis releases oxygen in the light-dependent reactions, while carbon dioxide is reduced in the light-independent reactions.",
+        "D": "Combining hydrogen with carbon dioxide happens in the light-independent reactions, but oxygen is released in the light-dependent reactions from splitting water."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "C",
+      "idea": "In a DNA mononucleotide, the phosphate group and the base are each joined directly to the deoxyribose sugar, at different corners of the ring that are not next to each other.",
+      "right": "Both the phosphate group and the base are bonded directly to the sugar pentagon, and there is one corner of the ring between them.",
+      "wrong": {
+        "A": "This shows the base bonded to the phosphate group instead of the sugar. Both the phosphate group and the base must attach directly to the sugar.",
+        "B": "This shows the phosphate group bonded to the base instead of the sugar. Both the phosphate group and the base must attach directly to the sugar.",
+        "D": "Both groups are joined to the sugar, but on two corners of the pentagon that are next to each other. In a DNA nucleotide they are not on adjacent carbons."
+      },
+      "checked": "human"
+    }
+  }
+}

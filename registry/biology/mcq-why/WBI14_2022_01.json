@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2022_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "D",
+      "idea": "Anatomical adaptations are physical body features, behavioural adaptations are actions an organism takes, and physiological adaptations are internal body processes.",
+      "right": "A thick fur coat is an anatomical feature of the body. Hunting by sitting on ice is an action, so it is behavioural. Producing metabolic water from fat is an internal chemical process, so it is physiological.",
+      "wrong": {
+        "A": "This puts producing metabolic water under anatomical and thick fur coat under physiological. Fur is a physical body feature, while metabolic water comes from an internal process.",
+        "B": "This swaps anatomical and behavioural. Sitting on ice to hunt is a behaviour, while a thick fur coat is a physical body structure.",
+        "C": "This swaps behavioural and physiological. Producing metabolic water is an internal chemical process, whereas sitting on ice to hunt is a behaviour."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "C",
+      "idea": "A species' niche is its ecological role in its habitat, including what it feeds on and how it affects other organisms.",
+      "right": "Polar bears feed on seals, which helps control the seal population size. That describes the polar bear's ecological role in the ecosystem, which is its niche.",
+      "wrong": {
+        "A": "Producing metabolic water is a physiological adaptation, not an ecological role in the ecosystem.",
+        "B": "The Arctic Circle is the polar bear's habitat, the place where it lives, rather than its ecological role.",
+        "D": "Using a fat layer under the skin for insulation and water is an adaptation of the bear, not its role in the ecosystem."
+      },
+      "checked": "machine"
+    },
+    "2(b)(i)": {
+      "key": "A",
+      "idea": "Amino acids join by condensation reactions to form peptide bonds between the amino group of one and the carboxyl group of the next.",
+      "right": "In a protein, adjacent amino acids are linked by peptide bonds. Each peptide bond forms between the amino group of one amino acid and the carboxyl group of the next.",
+      "wrong": {
+        "B": "The bond name is peptide, but it does not join the carboxyl group to the R group. R groups interact in tertiary structure, not in the main peptide backbone.",
+        "C": "The groups are right, but phosphodiester bonds link nucleotides in DNA and RNA, not amino acids in a protein.",
+        "D": "Both parts are wrong. Phosphodiester bonds link nucleotides in nucleic acids, and peptide bonds form between amino and carboxyl groups rather than R groups."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "D",
+      "idea": "Bacteriophages such as $\\lambda$ phage are DNA viruses with a complex head-and-tail capsid. Their DNA codes for viral proteins needed to infect the host.",
+      "right": "All three statements are correct. $\\lambda$ phage contains DNA as its genetic material, has a complex capsid structure with head and tail, and its DNA codes for the J protein used to attach to E. coli maltoporins. So 3 statements are correct.",
+      "wrong": {
+        "A": "None of the statements are false. $\\lambda$ phage has DNA, a complex capsid, and genes coding for its attachment J protein.",
+        "B": "More than one statement is correct. All three features listed apply to $\\lambda$ phage.",
+        "C": "All three statements are correct, not just two. Its DNA genome, its complex capsid, and the viral gene for the J protein are all true for $\\lambda$ phage."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "B",
+      "idea": "RUBISCO catalyses carbon fixation in the Calvin cycle (light-independent reactions), which takes place in the stroma of the chloroplast.",
+      "right": "The table describes Q as the colourless site of light-independent reactions, which is the stroma. RUBISCO fixes carbon dioxide in the Calvin cycle, so it is active in Q.",
+      "wrong": {
+        "A": "P carries out protein synthesis and is about 20 nm across, so P is a ribosome rather than the stroma.",
+        "C": "R accumulates hydrogen ions, so R is the thylakoid space where light-dependent reactions happen, not where RUBISCO acts.",
+        "D": "S is a storage granule (a starch grain), not the stroma where the Calvin cycle enzymes are active."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "C",
+      "idea": "In chloroplasts, excess glucose from photosynthesis is condensed into insoluble starch and stored in starch grains.",
+      "right": "S is a chloroplast storage granule measuring $1$ to $35\\text{ }\\mu\\text{m}$. Chloroplasts store carbohydrate as insoluble starch grains, so starch is stored in S.",
+      "wrong": {
+        "A": "GALP is a soluble 3-carbon sugar intermediate made in the Calvin cycle, not what is stored in chloroplast storage granules.",
+        "B": "Lipid droplets in chloroplasts are much smaller than $1$ to $35\\text{ }\\mu\\text{m}$; large chloroplast storage granules hold starch.",
+        "D": "Sucrose is a soluble sugar exported out of the leaf in phloem, rather than stored in chloroplast granules."
+      },
+      "checked": "machine"
+    },
+    "6(a)(iii)": {
+      "key": "B",
+      "idea": "Glycerate 3-phosphate (GP) is formed when RUBISCO fixes carbon dioxide to RuBP during the light-independent reactions in the stroma.",
+      "right": "GP is formed during the light-independent reactions (Calvin cycle) when carbon dioxide combines with RuBP. Q is the stroma, the site of the light-independent reactions, so GP is formed in Q.",
+      "wrong": {
+        "A": "P is a chloroplast ribosome where proteins are synthesised, not where GP is made in the Calvin cycle.",
+        "C": "R is the thylakoid compartment for light-dependent reactions and hydrogen ion accumulation, not where GP is formed.",
+        "D": "S is a starch storage granule, not the stroma where the Calvin cycle produces GP."
+      },
+      "checked": "machine"
+    },
+    "6(a)(iv)": {
+      "key": "A",
+      "idea": "Convert all sizes to the same unit, such as micrometres ($\\mu\\text{m}$), before comparing: $1\\text{ mm} = 1000\\text{ }\\mu\\text{m}$ and $1\\text{ }\\mu\\text{m} = 1000\\text{ nm}$.",
+      "right": "Converting to $\\mu\\text{m}$: P is $20\\text{ nm} = 0.02\\text{ }\\mu\\text{m}$, R is $4.35 \\times 10^{-4}\\text{ mm} = 0.435\\text{ }\\mu\\text{m}$, and S is $1$ to $35\\text{ }\\mu\\text{m}$. So from smallest to largest the order is P, R, S.",
+      "wrong": {
+        "B": "This puts S before R, which treats $4.35 \\times 10^{-4}\\text{ mm}$ as larger than $1$ to $35\\text{ }\\mu\\text{m}$. In fact $4.35 \\times 10^{-4}\\text{ mm}$ is $0.435\\text{ }\\mu\\text{m}$, smaller than S.",
+        "C": "This puts P last as the largest, even though 20 nm ($0.02\\text{ }\\mu\\text{m}$) is much smaller than both R ($0.435\\text{ }\\mu\\text{m}$) and S ($1$ to $35\\text{ }\\mu\\text{m}$).",
+        "D": "This order is largest to smallest (S, R, P), the reverse of what the question asks."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "C",
+      "idea": "Photosynthesis uses carbon dioxide, and rate is measured per unit leaf area ($\\text{mm}^{-2}$) per unit time ($\\text{hr}^{-1}$).",
+      "right": "Photosynthesis takes in and uses carbon dioxide rather than producing it. Expressing the rate per unit leaf area and per unit time gives mass of $\\text{CO}_2$ used per $\\text{mm}^2$ per hour, written as $\\text{mg CO}_2\\text{ used mm}^{-2}\\text{ hr}^{-1}$.",
+      "wrong": {
+        "A": "The area ($\\text{mm}^{-2}$) and time ($\\text{hr}^{-1}$) units are right, but photosynthesis uses carbon dioxide rather than producing it.",
+        "B": "Photosynthesis uses carbon dioxide rather than producing it, and leaf area is $\\text{mm}^{-2}$ (not $\\text{mm}^{-1}$) while per hour is $\\text{hr}^{-1}$ (not $\\text{hr}^{-2}$).",
+        "D": "Carbon dioxide is used, but $\\text{mm}^{-1}\\text{ hr}^{-2}$ has the wrong powers: area is $\\text{mm}^{-2}$ and rate per hour is $\\text{hr}^{-1}$."
+      },
+      "checked": "machine"
+    }
+  }
+}

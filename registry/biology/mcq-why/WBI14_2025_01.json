@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2025_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "Gross primary productivity (GPP) is the total chemical energy fixed by photosynthesis, and net primary productivity (NPP) is the biomass energy left after respiration (R): NPP = GPP − R.",
+      "right": "Energy enters from photosynthesis into Box J, so Box J is GPP. Some of this energy leaves the pathway as respiration (Box K is R). The remaining energy goes into biomass distribution as NPP, so Box L is NPP.",
+      "wrong": {
+        "A": "Box J receives energy directly from photosynthesis, so it is GPP, not NPP. Box L feeds into biomass distribution, so it is NPP, not GPP.",
+        "B": "Box K branches off as energy lost from the pathway, so it is respiration (R), not NPP. Box L supplies biomass distribution, so it is NPP, not R.",
+        "D": "Box J receives energy directly from photosynthesis, so it is GPP, not R. Box K leaves the pathway as respiration, so it is R, not GPP."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "D",
+      "idea": "Net primary productivity (NPP) is a rate of energy transfer per unit area per unit time, such as $\\text{kJ m}^{-2}\\text{ yr}^{-1}$.",
+      "right": "Productivity measures energy (kJ) per unit area ($\\text{m}^{-2}$) per unit time ($\\text{yr}^{-1}$). Combining these gives $\\text{kJ m}^{-2}\\text{ yr}^{-1}$.",
+      "wrong": {
+        "A": "Here $\\text{m}$ means multiplied by metres rather than per square metre ($\\text{m}^{-2}$), because area has two dimensions.",
+        "B": "Here $\\text{m}^{-1}$ is per metre instead of per square metre ($\\text{m}^{-2}$), and $\\text{yr}^{-2}$ is per year squared instead of per year ($\\text{yr}^{-1}$).",
+        "C": "Here $\\text{yr}^{2}$ multiplies by years squared instead of dividing by time ($\\text{yr}^{-1}$)."
+      },
+      "checked": "machine"
+    },
+    "1(c)(ii)": {
+      "key": "C",
+      "idea": "Tree leaves contain chlorophyll for photosynthesis and store starch, while roots contain starch and proteins but no chlorophyll.",
+      "right": "Leaves carry out photosynthesis, so they contain chlorophyll and store starch. Roots grow underground without light, so they lack chlorophyll, but they store starch and contain proteins.",
+      "wrong": {
+        "A": "Roots grow underground in the dark and do not photosynthesise, so they do not contain chlorophyll.",
+        "B": "Glycogen is the storage carbohydrate in animals and fungi, not in plants. Tree leaves store starch instead of glycogen.",
+        "D": "Plant leaves store starch rather than glycogen, and they also contain chlorophyll for photosynthesis."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "D",
+      "idea": "Forensic entomology uses the species and developmental stages of insects on a body to estimate time of death.",
+      "right": "Entomology is the study of insects, so forensic entomology uses the numbers, species and life-cycle stages of insects on a dead body to estimate how long it has been dead.",
+      "wrong": {
+        "A": "Chromatography is a laboratory technique that separates dissolved solutes, such as pigments or amino acids, not a method based on insects.",
+        "B": "Dendrochronology estimates the age of wood or past climate by counting and measuring tree growth rings, not insects.",
+        "C": "Evolution is the change in allele frequencies and formation of new species over many generations, not a method for timing a recent death."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "C",
+      "idea": "In a chloroplast, the light-dependent reactions happen on the thylakoid membranes, and the light-independent reactions (Calvin cycle) happen in the stroma.",
+      "right": "T points to a thylakoid membrane, where chlorophyll, electron carriers and ATP synthase carry out the light-dependent reactions. R points to the stroma, the fluid containing the enzymes for the light-independent reactions.",
+      "wrong": {
+        "A": "R is the stroma (site of the light-independent reactions, not light-dependent), and S is the space inside a thylakoid disc rather than the stroma.",
+        "B": "S is the space inside the thylakoid disc, and T is the thylakoid membrane. The light-independent reactions happen in the stroma (R), not on the thylakoid membrane.",
+        "D": "T correctly shows the thylakoid membrane for the light-dependent reactions, but S is the space inside a thylakoid rather than the stroma (R)."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "C",
+      "idea": "During the light-dependent reactions, hydrogen ions ($\\text{H}^+$) accumulate inside the thylakoid space to create a proton gradient for ATP synthesis.",
+      "right": "Photolysis of water releases $\\text{H}^+$ ions directly into the thylakoid space (S), and electron transport drives active pumping of more $\\text{H}^+$ ions from the stroma into S. They accumulate there before diffusing back into the stroma through ATP synthase.",
+      "wrong": {
+        "A": "Q is a starch grain, which stores glucose as starch and does not accumulate protons for ATP synthesis.",
+        "B": "R is the stroma, where the $\\text{H}^+$ concentration stays lower because protons are pumped out of the stroma into the thylakoid space.",
+        "D": "W points to the space between the two membranes of the chloroplast envelope, not the thylakoid space inside the grana where protons accumulate."
+      },
+      "checked": "machine"
+    },
+    "4(b)(i)": {
+      "key": "D",
+      "idea": "ATP is synthesised from ADP and inorganic phosphate by phosphorylation, a reaction that requires an input of energy.",
+      "right": "Adding a phosphate group to ADP to form ATP is called phosphorylation. Making ATP in this reaction requires an input of energy, supplied by the proton gradient across the thylakoid membrane.",
+      "wrong": {
+        "A": "Hydrolysis breaks ATP down into ADP and inorganic phosphate while releasing energy; it does not synthesise ATP from ADP.",
+        "B": "Hydrolysis splits a molecule using water and breaks ATP down into ADP, rather than building ATP from ADP.",
+        "C": "Phosphorylation of ADP is right, but synthesising ATP from ADP requires energy rather than releasing it."
+      },
+      "checked": "machine"
+    },
+    "5(b)(i)": {
+      "key": "B",
+      "idea": "Read the maximum and minimum mean temperature bars for May using the left-hand axis, where 10 small grid squares span 10 °C (1 °C per square).",
+      "right": "On the left axis, each small square represents 1 °C. In May, the medium-grey maximum temperature bar reaches 16 °C (6 squares above 10 °C) and the pale-grey minimum temperature bar reaches 8 °C (2 squares below 10 °C). The difference is 16 − 8 = 8 °C.",
+      "wrong": {
+        "A": "5 °C is too small. In May the maximum temperature bar reaches 16 °C and the minimum bar reaches 8 °C, so the difference is 8 °C.",
+        "C": "10 °C does not match the difference between the May maximum (16 °C) and minimum (8 °C) temperature bars.",
+        "D": "16 °C is the maximum mean temperature in May on its own, without subtracting the minimum temperature of 8 °C."
+      },
+      "checked": "human"
+    },
+    "6(b)": {
+      "key": "C",
+      "idea": "Percentage increase = $\\frac{\\text{change}}{\\text{original value}} \\times 100\\%$.",
+      "right": "The increase is $10 - 1.27 = 8.73$ million deaths. Dividing by the 2019 original figure gives $\\frac{8.73}{1.27} \\times 100\\% = 687.4\\%$, which rounds to 687%.",
+      "wrong": {
+        "A": "13% comes from $\\frac{1.27}{10} \\times 100\\%$, which is the 2019 value as a percentage of the 2050 value rather than the percentage increase.",
+        "B": "87% comes from dividing the 8.73 million increase by the final value (10) instead of the original 2019 value (1.27).",
+        "D": "787% comes from $\\frac{10}{1.27} \\times 100\\%$, which is the 2050 total as a percentage of the 2019 total rather than the increase above 100%."
+      },
+      "checked": "machine"
+    }
+  }
+}

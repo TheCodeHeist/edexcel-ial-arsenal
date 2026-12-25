@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2022_06",
+  "status": "checked",
+  "parts": {
+    "2(a)": {
+      "key": "A",
+      "idea": "Dilution plating dilutes a liquid sample, spreads it onto agar, and counts the bacterial colonies that grow.",
+      "right": "Adding the sample to fresh medium dilutes it, and spreading the mixture onto agar to grow countable colonies is dilution plating.",
+      "wrong": {
+        "B": "Latency is not a method for counting bacteria. It describes a delay period rather than a sampling technique.",
+        "C": "The mass method measures bacterial growth by weighing cells, whereas here a diluted sample is spread onto agar.",
+        "D": "The optical method (turbidity) measures how cloudy a liquid culture is using light, rather than spreading samples onto agar plates."
+      },
+      "checked": "machine"
+    },
+    "2(c)(i)": {
+      "key": "C",
+      "idea": "A bacterial growth curve runs in order: lag (adapting), exponential (rapid division), stationary (birth rate equals death rate), and death.",
+      "right": "Bacteria first adapt in the lag phase (0 to 4 hours) and then divide rapidly in the exponential phase (4 to 10 hours). They level off in the stationary phase (10 to 18 hours) and decline in the death phase (18 to 20 hours).",
+      "wrong": {
+        "A": "This puts exponential before lag and death before stationary. Bacteria adapt in the lag phase first, and the death phase comes last.",
+        "B": "This puts stationary and death before exponential. The exponential phase occurs right after the lag phase, before resources run out.",
+        "D": "This starts with stationary and puts lag third. Growth begins with the lag phase, followed by exponential growth before reaching stationary."
+      },
+      "checked": "machine"
+    },
+    "2(c)(ii)": {
+      "key": "D",
+      "idea": "Because the starting pH and temperature could be either above or below the optimum, raising or lowering either factor could speed up growth.",
+      "right": "We are only told the bacteria were not growing at their fastest rate, not whether pH or temperature was too high or too low. Decreasing or increasing pH, and decreasing or increasing temperature, could each move conditions closer to the optimum, so all 4 changes could work.",
+      "wrong": {
+        "A": "1 is too few because either pH or temperature could have been above or below the optimum, so all four listed changes could move conditions closer to the optimum.",
+        "B": "2 counts only one direction for pH and one for temperature, whereas either factor could have been too high or too low.",
+        "C": "3 leaves out one valid change, because both an increase and a decrease in either pH or temperature could move conditions closer to the optimum."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "C",
+      "idea": "Energy flow (productivity) in a habitat is measured as energy per unit area per unit time.",
+      "right": "Energy is measured in kJ, habitat area is two-dimensional ($\\text{m}^2$, so per unit area is $\\text{m}^{-2}$), and time is one-dimensional (per year is $\\text{year}^{-1}$), giving $\\text{kJ m}^{-2}\\text{ year}^{-1}$.",
+      "wrong": {
+        "A": "$\\text{m}^{-1}$ is per unit length rather than per unit area. Because area is two-dimensional, the unit needs $\\text{m}^{-2}$.",
+        "B": "Both powers are wrong: per unit area is $\\text{m}^{-2}$ rather than $\\text{m}^{-1}$, and per year is $\\text{year}^{-1}$ rather than $\\text{year}^{-2}$.",
+        "D": "$\\text{m}^{-2}$ is correct for area, but per unit time is $\\text{year}^{-1}$ rather than $\\text{year}^{-2}$."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "B",
+      "idea": "Net primary productivity (NPP) is the energy left in plant biomass after subtracting respiratory losses (R) from gross primary productivity (GPP).",
+      "right": "Plants fix total energy as GPP and use some of it for respiration (R), so the energy remaining in biomass is $\\text{NPP} = \\text{GPP} - \\text{R}$.",
+      "wrong": {
+        "A": "Adding R would make NPP larger than GPP, whereas respiration uses up energy and leaves less for biomass.",
+        "C": "Multiplying GPP by R does not give remaining energy and would give the wrong units.",
+        "D": "Dividing GPP by R gives a ratio instead of subtracting the energy lost through respiration."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "D",
+      "idea": "HIV stores its genetic material as two single strands of RNA inside its central protein capsid.",
+      "right": "T points to one of the two wavy strands inside the central capsid, which are the HIV RNA.",
+      "wrong": {
+        "A": "R points to a glycoprotein spike on the outer envelope, not the RNA.",
+        "B": "Q points to an enzyme molecule inside the capsid, not the RNA strand.",
+        "C": "S points to the protein capsid enclosing the genetic material, rather than the RNA itself."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "D",
+      "idea": "Viral enzymes, surface glycoproteins, and the viral capsid are all made of protein (or protein attached to carbohydrate).",
+      "right": "Q is an enzyme (such as reverse transcriptase), R is a glycoprotein spike, and S is the protein capsid. All 3 structures contain protein.",
+      "wrong": {
+        "A": "All three labelled structures contain protein, so 0 is wrong.",
+        "B": "1 counts only one structure, whereas Q (enzyme), R (glycoprotein), and S (capsid) all contain protein.",
+        "C": "2 misses one structure, because Q (enzyme), R (glycoprotein), and S (capsid) all contain protein."
+      },
+      "checked": "machine"
+    },
+    "6(a)(iii)": {
+      "key": "A",
+      "idea": "Structure P is the outer lipid envelope. Both Ebola virus and TMV contain RNA, but only Ebola virus has a lipid envelope.",
+      "right": "P points to the viral lipid envelope. Ebola virus is an RNA virus with a lipid envelope, whereas TMV is an RNA virus without an envelope, so only Ebola virus matches.",
+      "wrong": {
+        "B": "TMV contains RNA, but it has no lipid envelope (structure P) around its protein capsid.",
+        "C": "TMV has RNA but lacks a lipid envelope (structure P), whereas Ebola virus has both RNA and a lipid envelope.",
+        "D": "Ebola virus has both a lipid envelope (structure P) and RNA, so it cannot be ruled out."
+      },
+      "checked": "machine"
+    },
+    "6(a)(iv)": {
+      "key": "D",
+      "idea": "Use image size = magnification × actual size to see how wide a 120 nm virus would appear at each magnification, then pick the only size that matches a drawing several centimetres across.",
+      "right": "At $\\times 500\\,000$, a 120 nm virus is drawn at $500\\,000 \\times 120\\text{ nm} = 60\\,000\\,000\\text{ nm} = 60\\text{ mm}$ (6 cm). This is the only option that produces a drawing several centimetres across rather than a few millimetres or less.",
+      "wrong": {
+        "A": "$\\times 500$ is far too small: at that magnification, a 120 nm virus would be drawn only $500 \\times 120\\text{ nm} = 60\\,000\\text{ nm} = 0.06\\text{ mm}$ wide, barely visible to the naked eye.",
+        "B": "$\\times 5\\,000$ is far too small: at that magnification, a 120 nm virus would be drawn only $5\\,000 \\times 120\\text{ nm} = 0.6\\text{ mm}$ wide, less than a millimetre across.",
+        "C": "$\\times 50\\,000$ is ten times too small: at that magnification, a 120 nm virus would be drawn only $50\\,000 \\times 120\\text{ nm} = 6\\text{ mm}$ (0.6 cm) wide, far smaller than a drawing spanning several centimetres."
+      },
+      "checked": "machine"
+    }
+  }
+}

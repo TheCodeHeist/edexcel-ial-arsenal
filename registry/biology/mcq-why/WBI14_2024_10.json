@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2024_10",
+  "status": "checked",
+  "parts": {
+    "2(b)(i)": {
+      "key": "B",
+      "idea": "Restriction enzymes cut DNA at specific recognition base sequences to produce DNA fragments.",
+      "right": "Restriction enzymes recognise specific short base sequences and hydrolyse the phosphodiester bonds in DNA, cutting it into fragments for gel electrophoresis.",
+      "wrong": {
+        "A": "Integrase is a viral enzyme that inserts viral DNA into a host cell's DNA, rather than cutting DNA into fragments.",
+        "C": "Reverse transcriptase synthesises a complementary DNA strand from an RNA template, rather than cutting DNA into fragments.",
+        "D": "RuBisCO is the enzyme that fixes carbon dioxide to RuBP in the Calvin cycle of photosynthesis, not a DNA-cutting enzyme."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "C",
+      "idea": "Forensic entomology is the study of insects on a body to estimate time and place of death.",
+      "right": "Entomology is the study of insects, so using insect species and life stages on a mammal corpse to determine time and place of death is forensic entomology.",
+      "wrong": {
+        "A": "Chromatography is a laboratory separation technique for dissolved mixtures, not the study of insects on a corpse.",
+        "B": "Dendrochronology estimates age and past conditions from tree growth rings, not from insects.",
+        "D": "Heterozygosity is a measure of genetic diversity in a population, not a forensic insect method."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "D",
+      "idea": "Time of death can be estimated using insect succession (species present) and the growth and life-cycle stages of larvae such as maggots.",
+      "right": "All three give time information: insect species arrive in a predictable succession, larvae (maggots) grow larger over time, and each developmental stage (egg, larva, pupa, adult) takes a known time.",
+      "wrong": {
+        "A": "This leaves out 2 and 3, even though both larval size and developmental stage change predictably with time since the eggs were laid.",
+        "B": "This leaves out 2, even though the size of larvae (maggots) increases steadily as they grow after hatching.",
+        "C": "This leaves out 1, even though different insect species colonise a body in a known sequence (succession) over time."
+      },
+      "checked": "machine"
+    },
+    "4(b)(i)": {
+      "key": "B",
+      "idea": "Core body temperature is needed to estimate time of death accurately because surface areas cool unevenly with air movement and clothing.",
+      "right": "Pushing a temperature probe into the liver measures core internal temperature, which cools steadily and predictably without being directly altered by air temperature at the skin.",
+      "wrong": {
+        "A": "A strip on the forehead only measures skin temperature, which is strongly affected by air temperature and draughts rather than core temperature.",
+        "C": "The mouth is not deep inside the core of the body and cools faster due to contact with outside air.",
+        "D": "The armpit is an external fold rather than deep core tissue, so its temperature reflects surface cooling more than core temperature."
+      },
+      "checked": "machine"
+    },
+    "4(b)(ii)": {
+      "key": "A",
+      "idea": "Insulation from clothing and a higher ambient temperature both slow heat loss, so a body takes longer to cool by a given amount.",
+      "right": "When estimating time since death from a given fall in temperature, more clothing insulates the corpse and slows cooling. A higher ambient temperature reduces the temperature gradient to the air, which also slows cooling. Because cooling is slower, reaching that temperature takes longer, so the estimated time since death increases.",
+      "wrong": {
+        "B": "More clothing correctly increases the estimate, but a higher ambient temperature also slows cooling and therefore increases, rather than decreases, the time needed for the temperature to fall.",
+        "C": "A higher ambient temperature correctly increases the estimate, but more clothing also traps heat and slows cooling, so it increases the time estimate too.",
+        "D": "Both more clothing and a higher ambient temperature slow heat loss from the corpse, so the body takes longer to cool by a given amount, increasing both estimates rather than decreasing them."
+      },
+      "checked": "machine"
+    },
+    "5(b)": {
+      "key": "B",
+      "idea": "A habitat is the place where an organism lives, providing the environmental conditions it needs to survive.",
+      "right": "A habitat is the physical place or environment where an organism lives that meets its needs for survival, such as food, shelter and suitable abiotic conditions.",
+      "wrong": {
+        "A": "A group of interacting organisms of different species in the same area describes a community, not a habitat.",
+        "C": "The number of individuals of one species in a particular place describes a population, not a habitat.",
+        "D": "A niche is the functional role of an organism within its ecosystem, not the physical place where it lives."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "A",
+      "idea": "Read the total height of the hospital bar and the darker under-6-months section, then divide the subgroup by the total.",
+      "right": "Each small square on the y-axis is $0.1 \\times 10^6$. Children under five in hospital total $3.3 \\times 10^6$, and the darker under-6-months section runs from $1.8$ to $3.3$, which is $1.5 \\times 10^6$. The proportion is $\\frac{1.5}{3.3} = \\frac{5}{11}$.",
+      "wrong": {
+        "B": "$\\frac{6}{11}$ equals $\\frac{1.8}{3.3}$, which is the proportion of hospitalised children aged 6 months to under 5 years, not those under 6 months.",
+        "C": "$\\frac{5}{6}$ equals $\\frac{1.5}{1.8}$, which divides the under-6-months group by the older group ($1.8$) instead of the total ($3.3$).",
+        "D": "$\\frac{6}{5}$ equals $\\frac{1.8}{1.5}$, which puts the older group over the under-6-months group and gives a value above 1, which cannot be a proportion of the total."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "B",
+      "idea": "A logarithmic scale lets very large values and much smaller values be seen clearly on the same graph.",
+      "right": "Hospital admissions are in the millions while deaths are far fewer, so the death bars sit very close to the baseline. A logarithmic y-axis spreads out small numbers and compresses large ones, showing both ranges clearly.",
+      "wrong": {
+        "A": "The graph already uses a linear scale, which squashes the much smaller death numbers near zero so their range cannot be seen clearly.",
+        "C": "Standard deviation is a statistical measure of spread around a mean, not a type of graph axis scale.",
+        "D": "Standard form is a notation for writing numbers ($a \\times 10^n$), not an axis scale."
+      },
+      "checked": "machine"
+    },
+    "9(b)(i)": {
+      "key": "D",
+      "idea": "A positive control provides the normal condition that produces the expected response (full photosynthesis) for comparison.",
+      "right": "Sunlight contains the full natural spectrum of visible wavelengths that plants normally use for photosynthesis, giving a valid baseline for normal photosynthesis and growth.",
+      "wrong": {
+        "A": "Chlorophyll reflects green light and absorbs very little of it, so green light gives minimal photosynthesis and would act like a negative control rather than a positive one.",
+        "B": "A mixture of only green, blue and red light omits other wavelengths (such as amber, which was tested in the study), unlike full-spectrum sunlight.",
+        "C": "Ultraviolet light is outside the visible spectrum used by photosynthetic pigments, so plants cannot use it for normal photosynthesis."
+      },
+      "checked": "machine"
+    }
+  }
+}

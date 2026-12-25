@@ -1,0 +1,39 @@
+{
+  "paper": "WBI14_2022_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "A",
+      "idea": "Dilution plating counts only living cells (showing a death phase), and a $\\log_{10}$ scale turns exponential growth into a straight line.",
+      "right": "Dilution plating counts only living bacterial cells able to form colonies, which explains why the curve drops in the death phase. The straight-line exponential phase shows the y-axis uses a $\\log_{10}$ scale.",
+      "wrong": {
+        "B": "The total number of bacterial cells includes dead cells as well as living ones, so the curve would stay flat instead of falling in the death phase.",
+        "C": "On a linear scale without $\\log_{10}$, exponential growth curves steeply upwards instead of forming a straight line.",
+        "D": "A linear scale would curve during exponential growth rather than forming a straight line, and counting total cells includes dead cells so no death phase would show."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "B",
+      "idea": "Light-dependent reactions phosphorylate ADP to ATP (requiring energy), and light-independent reactions hydrolyse ATP (releasing energy).",
+      "right": "In the light-dependent reactions, energy from light drives the phosphorylation of ADP to ATP, which requires energy. In the light-independent reactions, ATP is hydrolysed to ADP and phosphate, releasing energy.",
+      "wrong": {
+        "A": "Both energy changes are reversed. Phosphorylating ADP to ATP requires energy rather than releasing it, and hydrolysing ATP releases energy rather than requiring it.",
+        "C": "The two stages are swapped. ADP is phosphorylated in the light-dependent reactions, and ATP is hydrolysed in the light-independent reactions.",
+        "D": "Both the reactions and the energy changes are wrong. The light-dependent reactions phosphorylate ADP (requiring energy), while the light-independent reactions hydrolyse ATP (releasing energy)."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "A",
+      "idea": "Convert the dimensions to centimetres, halve the diameter to get the radius, and then apply $V = \\pi r^2 l$.",
+      "right": "The radius is half of 80 mm, so $r = 40$ mm $= 4$ cm, and $l = 900$ mm $= 90$ cm. Using $\\pi = 3.142$ gives $V = 3.142 \\times 4^2 \\times 90 = 4524.48$ cm³, which rounds to 4524 cm³.",
+      "wrong": {
+        "B": "4525 cm³ rounds 4524.48 cm³ up instead of down. Because the first decimal digit is 4, it rounds to 4524 cm³.",
+        "C": "18 097 cm³ is four times too large because the diameter (8 cm) was used instead of the radius (4 cm), and 18 097.92 was also rounded down.",
+        "D": "18 098 cm³ is four times too large because the diameter (8 cm) was used in place of the radius (4 cm) in $V = \\pi r^2 l$."
+      },
+      "checked": "machine"
+    }
+  }
+}

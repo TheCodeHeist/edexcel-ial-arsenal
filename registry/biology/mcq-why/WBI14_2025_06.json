@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2025_06",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "D",
+      "idea": "Ecological succession is the process by which communities of species colonise bare rock and gradually change an area into a diverse habitat.",
+      "right": "Starting from bare rock on an extinct volcano, pioneer species colonise first and alter the environment so other species can establish over time. This gradual change in community and habitat is succession.",
+      "wrong": {
+        "A": "Entomology is the scientific study of insects, not the development of a habitat over time.",
+        "B": "Evolution is the change in allele frequencies and traits of populations over generations, not the colonisation of bare rock by a sequence of communities.",
+        "C": "Speciation is the formation of new species from existing ones, not the process that turns bare rock into a habitat."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "B",
+      "idea": "An endemic species is one that lives naturally in only one specific geographical area and nowhere else.",
+      "right": "Because these lizard species are found naturally only on the island of Redonda and nowhere else in the world, they are described as endemic to Redonda.",
+      "wrong": {
+        "A": "Archaea is a taxonomic domain of single-celled prokaryotic organisms, not a term for a species restricted to one place.",
+        "C": "Epigenetic refers to changes in gene expression that do not change the DNA base sequence, not where a species lives.",
+        "D": "Sustainable describes using resources at a rate that allows them to last long term, not a species unique to one island."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "B",
+      "idea": "Forensic time of death is estimated from body temperature, degree of muscle contraction (rigor mortis), extent of decomposition and forensic entomology.",
+      "right": "The degree of muscle contraction (rigor mortis) sets in and later fades over predictable hours after death, and the extent of decomposition follows a known sequence over time. Both help estimate time of death.",
+      "wrong": {
+        "A": "Dendrochronology dates wood and trees using annual growth rings, so it cannot determine when a mammal died.",
+        "C": "Polymerase chain reaction (PCR) copies DNA fragments for analysis or identification, rather than measuring how long ago death happened.",
+        "D": "Neither method measures time of death in a mammal: PCR amplifies DNA, and dendrochronology dates trees from growth rings."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "C",
+      "idea": "First subtract Bengal tigers from the total tiger population to find the number of other tigers, then divide both by the number of other tigers.",
+      "right": "In 2023 there were 5 574 tigers in total and 3 100 Bengal tigers, leaving $5\\,574 - 3\\,100 = 2\\,474$ other tigers. The ratio of Bengal to other tigers is $3\\,100 : 2\\,474$. Dividing both sides by 2 474 gives $1.253 : 1$.",
+      "wrong": {
+        "A": "0.556 : 1 compares Bengal tigers to the total of 5 574 tigers ($3\\,100 \\div 5\\,574 = 0.556$), instead of comparing them to the 2 474 other tigers.",
+        "B": "0.798 : 1 puts the ratio the wrong way round: it divides other tigers by Bengal tigers ($2\\,474 \\div 3\\,100 = 0.798$).",
+        "D": "1 : 1.798 compares Bengal tigers to all 5 574 tigers ($5\\,574 \\div 3\\,100 = 1.798$), rather than to the 2 474 other tigers."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "A",
+      "idea": "Only active immunity stimulates the body's own B cells to make antibodies; passive immunity supplies ready-made antibodies from outside.",
+      "right": "In both natural active immunity (after infection) and artificial active immunity (after vaccination), the person's immune system meets an antigen and produces its own antibodies.",
+      "wrong": {
+        "B": "Natural passive immunity transfers ready-made antibodies across the placenta or in breast milk, so the baby does not make those antibodies itself.",
+        "C": "Artificial passive immunity injects pre-formed antibodies directly into the body, so the person's own immune system does not produce them.",
+        "D": "Both natural passive and artificial passive immunity provide ready-made antibodies from another source rather than stimulating the person to make antibodies."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "C",
+      "idea": "Chloroplast circular DNA is suspended in the stroma, the fluid inside the chloroplast envelope.",
+      "right": "The stroma is the fluid-filled space around the thylakoids inside a chloroplast. It contains the chloroplast's circular DNA, ribosomes and Calvin cycle enzymes.",
+      "wrong": {
+        "A": "The intergranal membrane is a thylakoid membrane linking grana for light-dependent reactions, not where chloroplast DNA is stored.",
+        "B": "The matrix is the fluid-filled space inside a mitochondrion, not a part of a chloroplast.",
+        "D": "The thylakoid space is the lumen inside thylakoid discs where protons build up during photophosphorylation, not where DNA is located."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "B",
+      "idea": "In plant cells, DNA is located in the nucleus, mitochondria and chloroplasts.",
+      "right": "Besides chloroplasts, DNA is found in the nucleus (linear chromosomes) and in mitochondria (circular DNA). So mitochondria and nucleus is correct.",
+      "wrong": {
+        "A": "Amyloplasts store starch and this option omits the nucleus. Although plastids can contain small amounts of DNA, A-level Biology treats only the nucleus, mitochondria and chloroplasts as DNA-containing.",
+        "C": "The vacuole is a membrane-bound sac of cell sap and does not contain DNA.",
+        "D": "Vacuoles contain cell sap and no DNA. Amyloplasts store starch; although plastids can hold traces of DNA, A-level Biology groups only the nucleus, mitochondria and chloroplasts as DNA-containing."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "D",
+      "idea": "Divide the total number of base pairs by the number of coding regions, remembering each base pair contributes one base to the template strand.",
+      "right": "Each base pair has one base on the template strand and one on the complementary strand. So 150 000 base pairs means 150 000 bases on the template strand. Dividing by 105 coding regions gives $150\\,000 \\div 105 = 1\\,428.57$, which rounds to 1 429.",
+      "wrong": {
+        "A": "239 is far too small for the mean number of bases per region, which is $150\\,000 \\div 105 = 1\\,429$.",
+        "B": "476 is one third of 1 429, which would give the mean number of codons or amino acids rather than the number of bases.",
+        "C": "714 is half of 1 429. Because each base pair already provides one base on the template strand, you do not divide 150 000 by 2."
+      },
+      "checked": "machine"
+    },
+    "7(b)(i)": {
+      "key": "B",
+      "idea": "$R_f = \\text{distance moved by pigment} \\div \\text{distance moved by solvent front}$, measured from the origin, and is always between 0 and 1.",
+      "right": "Measure two distances from the origin line in the same units: from the origin to the centre of the beta-carotene spot, and from the origin to the solvent front. Dividing the spot distance by the solvent-front distance gives $R_f = 0.87$, matching a spot nearly nine-tenths of the way from the origin to the solvent front.",
+      "wrong": {
+        "A": "0.75 puts the spot only three-quarters of the way from the origin to the solvent front, whereas the beta-carotene spot is noticeably closer to the solvent front.",
+        "C": "1.16 is greater than 1, which is impossible because a pigment cannot travel further than the solvent front. It comes from inverting the $R_f$ formula (dividing the solvent-front distance by the spot distance).",
+        "D": "1.33 is greater than 1, which is impossible for an $R_f$ value because the pigment cannot move ahead of the solvent front."
+      },
+      "checked": "machine"
+    }
+  }
+}
