@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2023_01",
+  "status": "checked",
+  "parts": {
+    "1(b)": {
+      "key": "C",
+      "idea": "Convert both antibiotic masses to the same unit before dividing, using 1 mg = 1000 μg.",
+      "right": "Part B3 has 0.5 mg of antibiotic B, which is $0.5 \\times 1000 = 500$ μg. Part B2 has 10 μg. Dividing gives $\\frac{500}{10} = 50.0$ times more antibiotic in B3.",
+      "wrong": {
+        "A": "0.5 times would mean B3 has less antibiotic than B2, whereas 0.5 mg (500 μg) is much more than 10 μg.",
+        "B": "5.0 times is ten times too small. 0.5 mg equals 500 μg, which is 50.0 times 10 μg rather than 5.0 times.",
+        "D": "500.0 times is ten times too large. Dividing 500 μg by 10 μg gives 50.0, not 500.0."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "C",
+      "idea": "Genes are made of DNA. In bacteria, the genes are carried on a circular loop of DNA free in the cytoplasm.",
+      "right": "R points to the circular DNA loop in the cytoplasm, where the bacterial genes are located. Bacteria do not have a nucleus or chloroplasts.",
+      "wrong": {
+        "A": "P points to a ribosome, which translates mRNA to make proteins rather than storing genes.",
+        "B": "Q points to the outer cell wall, which supports the bacterium and does not contain DNA.",
+        "D": "T points to the cell surface membrane, which encloses the cytoplasm and does not hold the genes."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "C",
+      "idea": "In photosynthetic bacteria, chlorophyll and electron carriers sit on infoldings of the cell membrane, so the light-dependent reactions happen there.",
+      "right": "T points to the cell surface membrane and its infoldings. Because bacteria lack chloroplasts, the light-dependent reactions take place on these membranes.",
+      "wrong": {
+        "A": "Q points to the outer cell wall, which gives structural support and has no photosynthetic membranes.",
+        "B": "S points to the cytoplasm, where the light-independent reactions take place rather than the light-dependent reactions.",
+        "D": "U points to the flagellum, which moves the bacterium and is not involved in photosynthesis."
+      },
+      "checked": "machine"
+    },
+    "2(a)(iii)": {
+      "key": "B",
+      "idea": "In photosynthetic bacteria, enzymes for the light-independent reactions (Calvin cycle) are dissolved in the cytoplasm.",
+      "right": "S points to the cytoplasm inside the bacterium. Without chloroplasts or a stroma, the light-independent reactions take place in the cytoplasm.",
+      "wrong": {
+        "A": "Q points to the cell wall, which lies outside the membrane and does not carry out photosynthesis.",
+        "C": "T points to the cell surface membrane, where the light-dependent reactions happen rather than the light-independent reactions.",
+        "D": "U points to the flagellum, which is used for movement rather than photosynthesis."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "D",
+      "idea": "Tobacco mosaic virus (TMV) has single-stranded RNA inside a helical protein capsid, with no lipid envelope.",
+      "right": "TMV is a plant virus with an RNA genome enclosed in a protein coat (capsid). It has no outer lipid envelope, so it is an RNA virus without an envelope.",
+      "wrong": {
+        "A": "TMV does not contain DNA and has no lipid envelope. Its genetic material is RNA inside a bare protein capsid.",
+        "B": "TMV has no envelope, which is correct, but its genetic material is RNA rather than DNA.",
+        "C": "TMV is an RNA virus, but it does not have a lipid envelope around its protein capsid."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "C",
+      "idea": "Enzymes are biological catalysts made of protein, so they are organic substances that decrease the activation energy of reactions.",
+      "right": "Enzymes are proteins, which are carbon-containing organic molecules. As catalysts, they provide an alternative reaction pathway that decreases the activation energy.",
+      "wrong": {
+        "A": "Enzymes do decrease activation energy, but they are proteins, so they are organic substances rather than inorganic.",
+        "B": "Enzymes are organic proteins, not inorganic substances, and they decrease activation energy rather than increasing it.",
+        "D": "Enzymes are organic substances, but catalysts speed up reactions by decreasing activation energy rather than increasing it."
+      },
+      "checked": "machine"
+    },
+    "6(b)(ii)": {
+      "key": "C",
+      "idea": "Biotic factors are living or biological factors (such as predators and pathogens), while abiotic factors are non-living physical or chemical conditions.",
+      "right": "Predators and pathogens are both biotic factors (living organisms or infectious agents) that can kill the fish even at suitable temperatures.",
+      "wrong": {
+        "A": "Neither factor is biotic. Both salt level in the water and wave action are non-living abiotic factors.",
+        "B": "Pathogens are a biotic factor, but wave action is a physical, non-living abiotic factor.",
+        "D": "Predators are a biotic factor, but the level of salt in the water is a chemical, non-living abiotic factor."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "B",
+      "idea": "Hydrogen bonds hold complementary base pairs together across the two strands, while covalent bonds link atoms within each nucleotide.",
+      "right": "Q points to the dashed lines between the two bases, which are hydrogen bonds. R points to the solid bond joining the deoxyribose sugar to the base, which is a covalent bond.",
+      "wrong": {
+        "A": "Both bonds are swapped. Q points to the hydrogen bonds between bases, while R points to the covalent bond joining a sugar to a base.",
+        "C": "Bond Q is a hydrogen bond, but Bond R is wrong. R joins a deoxyribose sugar to a base, whereas phosphodiester bonds link sugars and phosphate groups along the backbone.",
+        "D": "Bond R is a covalent bond, but Bond Q is wrong. Q points to the hydrogen bonds between complementary bases, whereas phosphodiester bonds link nucleotides along each strand."
+      },
+      "checked": "machine"
+    },
+    "7(a)(ii)": {
+      "key": "C",
+      "idea": "Phosphate groups in DNA carry a negative charge, giving the DNA backbone an overall negative charge.",
+      "right": "S points to a phosphate group, which carries a negative charge in DNA.",
+      "wrong": {
+        "A": "P points to a deoxyribose sugar, which is uncharged rather than negatively charged.",
+        "B": "R points to the covalent bond between a sugar and a base, which is not a negatively charged group.",
+        "D": "T points to a nitrogenous base, which does not carry a negative charge in DNA."
+      },
+      "checked": "machine"
+    }
+  }
+}
