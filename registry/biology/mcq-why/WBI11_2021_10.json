@@ -1,0 +1,61 @@
+{
+  "paper": "WBI11_2021_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "C",
+      "idea": "A mutation is a random change in the sequence of bases in DNA.",
+      "right": "DNA is made of nucleotides containing bases, not amino acids. A mutation is a change in the base sequence of DNA (for example, when a base is substituted, deleted or inserted).",
+      "wrong": {
+        "A": "DNA does not contain amino acids. DNA is built from nucleotides with bases, while amino acids are the building blocks of proteins.",
+        "B": "A mutation happens in DNA, not directly in the protein. A change in DNA bases may alter the amino acid sequence of a protein, but the mutation itself is the DNA change.",
+        "D": "Proteins do not contain bases. Proteins are chains of amino acids, whereas bases are found in nucleic acids such as DNA and RNA."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "A",
+      "idea": "Anticoagulants reduce the formation of blood clots by interfering with the clotting cascade.",
+      "right": "Warfarin is an anticoagulant. It reduces the production of active clotting factors, which slows clot formation and stops existing clots from growing.",
+      "wrong": {
+        "B": "Antihypertensives are drugs used to lower high blood pressure. Warfarin treats blood clots rather than lowering blood pressure.",
+        "C": "Platelet inhibitors, such as aspirin, stop platelets sticking together. Warfarin interferes with clotting factors in the clotting cascade instead, so it is an anticoagulant.",
+        "D": "Statins are used to lower blood cholesterol levels, especially LDL cholesterol. Warfarin acts on blood clotting, not cholesterol."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "B",
+      "idea": "A glycosidic bond joins two monosaccharides to form a disaccharide (or more to form a polysaccharide). Single monosaccharides do not have glycosidic bonds.",
+      "right": "Sucrose is a disaccharide made from glucose and fructose joined by a glycosidic bond. Glucose and fructose are single monosaccharides, so neither contains a glycosidic bond.",
+      "wrong": {
+        "A": "Fructose is a single monosaccharide, so it has no glycosidic bonds. Sucrose is the disaccharide that contains a glycosidic bond.",
+        "C": "Both fructose and glucose are monosaccharides. Neither is made of joined sugar units, so neither contains a glycosidic bond.",
+        "D": "Sucrose contains a glycosidic bond, but fructose does not because fructose is a single monosaccharide."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "C",
+      "idea": "Amino acids join together by peptide bonds formed in condensation reactions, releasing a molecule of water each time.",
+      "right": "A peptide bond forms between the amino group of one amino acid and the carboxyl group of the next. Joining monomers together releases water, so the reaction is a condensation reaction.",
+      "wrong": {
+        "A": "Condensation is the right type of reaction, but ester bonds join fatty acids to glycerol in lipids. Amino acids are joined by peptide bonds.",
+        "B": "Both columns are wrong for making a protein. Ester bonds are found in lipids, and hydrolysis splits bonds by adding water rather than joining amino acids.",
+        "D": "Peptide bonds are the right bonds between amino acids, but hydrolysis breaks bonds using water. Joining amino acids together is a condensation reaction."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iii)": {
+      "key": "B",
+      "idea": "A saturated fatty acid has no C=C double bonds, so its carbon chain holds as many hydrogen atoms as possible.",
+      "right": "In a saturated lipid, carbon-carbon double bonds are absent. Because the chain holds more hydrogen atoms for the same number of carbon atoms, its carbon : hydrogen ratio is lower than in an unsaturated fatty acid chain.",
+      "wrong": {
+        "A": "Double bonds are indeed absent, so the chain holds more hydrogens for the same number of carbons. That gives a lower carbon : hydrogen ratio, not a higher one.",
+        "C": "Both columns describe an unsaturated fatty acid, not a saturated one. Saturated lipids have no carbon-carbon double bonds, and their extra hydrogens give a lower carbon : hydrogen ratio.",
+        "D": "The lower carbon : hydrogen ratio is right, because the chain holds more hydrogens. However, carbon-carbon double bonds are absent in a saturated lipid, not present."
+      },
+      "checked": "machine"
+    }
+  }
+}
