@@ -1,0 +1,72 @@
+{
+  "paper": "WBI11_2020_10",
+  "status": "checked",
+  "parts": {
+    "3(a)(i)": {
+      "key": "B",
+      "idea": "Systole means contraction and diastole means relaxation. During atrial systole, the atria contract while the ventricles remain relaxed to receive blood.",
+      "right": "During atrial systole, the atria are contracted to push blood into the ventricles. On the diagram, the atrial systole sector lines up with ventricular diastole, meaning the ventricles are relaxed. So the row is contracted for atria and relaxed for ventricles.",
+      "wrong": {
+        "A": "During atrial systole, the ventricles are relaxed in diastole, not contracted. The atria and ventricles do not contract at the same time.",
+        "C": "This describes ventricular systole, when the atria are relaxed and the ventricles are contracted.",
+        "D": "This describes when both the atria and ventricles are relaxed in diastole. During atrial systole, the atria are contracted."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "D",
+      "idea": "In a DNA double helix, phosphodiester bonds link nucleotides along each backbone, covalent bonds join bases to deoxyribose sugars, and hydrogen bonds hold complementary bases together.",
+      "right": "Label S points to the bond between a phosphate group and a deoxyribose sugar along the backbone, which is a phosphodiester bond. Label T points to the covalent bond joining a base to deoxyribose. Label U points to the dashed lines between complementary bases, which are hydrogen bonds.",
+      "wrong": {
+        "A": "This mixes up all three bonds. S is in the sugar-phosphate backbone (phosphodiester), T joins a base to a sugar (covalent), and U is between the two bases (hydrogen).",
+        "B": "This gets T right, but swaps S and U. S joins a sugar to a phosphate in the backbone, so it is a phosphodiester bond, while U holds the complementary bases together with hydrogen bonds.",
+        "C": "This gets S right, but swaps T and U. T joins the base to the deoxyribose sugar with a covalent bond, while U represents hydrogen bonds between the complementary bases."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iii)": {
+      "key": "C",
+      "idea": "In DNA, complementary base pairing joins adenine to thymine (by two hydrogen bonds) and cytosine to guanine (by three hydrogen bonds).",
+      "right": "P is adenine, and Q is the base paired directly opposite P across two hydrogen bonds (two dashed lines). In DNA, adenine only pairs with thymine, so Q must be thymine.",
+      "wrong": {
+        "A": "Cytosine does not pair with adenine. In DNA, cytosine pairs with guanine using three hydrogen bonds.",
+        "B": "Guanine does not pair with adenine. In DNA, guanine pairs with cytosine using three hydrogen bonds.",
+        "D": "Uracil pairs with adenine in RNA, not in DNA. The diagram shows a DNA molecule, where thymine pairs with adenine."
+      },
+      "checked": "machine"
+    },
+    "4(b)(ii)": {
+      "key": "B",
+      "idea": "Denser DNA sinks lower in the gradient. Molecules with different mixes of $\\text{N}^{15}$ and $\\text{N}^{14}$ have different densities, so they form separate bands.",
+      "right": "Count the blocks in the Stage 2 drawing. The left molecule has 3 heavy ($\\text{N}^{15}$) blocks and 2 light ones; the right molecule has 2 heavy and 3 light. So the left one is slightly denser and sits just below the middle line, and the right one sits just above it. That gives the two bands in B.",
+      "wrong": {
+        "A": "A puts one band on the top line (all $\\text{N}^{14}$) and one on the bottom line (all $\\text{N}^{15}$). Both Stage 2 molecules are a mix of heavy and light, so neither band can be at a pure position.",
+        "C": "Like A, C puts its bands at the pure $\\text{N}^{14}$ and pure $\\text{N}^{15}$ positions, and the bands are also wider than the Stage 1 band. Both Stage 2 molecules are mixtures.",
+        "D": "D shows one band on the middle line, which would need both molecules to have exactly the same density. In this drawing they do not: one has 3 heavy blocks and the other has 2. In Meselson and Stahl's real experiment, one generation does give a single middle band; this question is about the drawing given."
+      },
+      "checked": "human"
+    },
+    "5(b)(i)": {
+      "key": "B",
+      "idea": "In branched polysaccharides like amylopectin, 1-4 glycosidic bonds join monomers along straight chains, while 1-6 glycosidic bonds create the branches.",
+      "right": "The question states that glucomannan is similar in structure to amylopectin. In amylopectin, 1-4 glycosidic bonds form the straight chains and 1-6 glycosidic bonds form the branch points. Therefore only 1-6 bonds are responsible for the branching.",
+      "wrong": {
+        "A": "1-4 glycosidic bonds link monomers along the straight, unbranched chains, not at the branch points.",
+        "C": "Both 1-4 and 1-6 bonds are present in the molecule, but 1-4 bonds only form the straight chains. Only 1-6 bonds form the branches.",
+        "D": "1-6 glycosidic bonds are what form the branches in amylopectin-like polysaccharides, so 'neither 1-4 nor 1-6' is wrong."
+      },
+      "checked": "machine"
+    },
+    "7(b)": {
+      "key": "A",
+      "idea": "An anticoagulant reduces blood clotting. Warfarin inhibits prothrombin synthesis, preventing prothrombin from being converted into thrombin to form a clot.",
+      "right": "Prothrombin is a clotting factor needed for blood coagulation. Because warfarin inhibits the synthesis of prothrombin, less thrombin forms and blood clots less easily. That makes warfarin an anticoagulant.",
+      "wrong": {
+        "B": "Antihypertensives lower high blood pressure. They do not act by inhibiting prothrombin synthesis to reduce blood clotting.",
+        "C": "Platelet inhibitors stop platelets clumping together. Warfarin does not inhibit platelets; it inhibits prothrombin synthesis in the liver.",
+        "D": "Statins lower blood cholesterol levels. They do not stop blood clotting by inhibiting prothrombin synthesis."
+      },
+      "checked": "machine"
+    }
+  }
+}

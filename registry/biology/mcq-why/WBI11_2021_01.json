@@ -1,0 +1,61 @@
+{
+  "paper": "WBI11_2021_01",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "B",
+      "idea": "A mononucleotide is one sugar with a phosphate on one side and a base on the other. In these drawings the pentagon points up: the phosphate joins the corner just left of the top point, and the base joins the corner just right of it.",
+      "right": "B joins the phosphate circle to the upper-left corner of the pentagon and the wide base rectangle to the upper-right corner. This simplified drawing leaves out the side chain that links the phosphate to that corner in the full structure.",
+      "wrong": {
+        "A": "The phosphate circle is on the top corner of the pentagon and the base rectangle is on the upper-left corner. The phosphate should be on the upper-left and the base on the upper-right.",
+        "C": "The phosphate circle is on the upper-left corner, but the wide base rectangle is joined to the bottom-left corner rather than the upper-right corner.",
+        "D": "Both groups sit on the bottom two corners: the wide base rectangle on the bottom-left and the phosphate circle on the bottom-right. They should be on the upper-right and upper-left corners."
+      },
+      "checked": "human"
+    },
+    "1(a)(ii)": {
+      "key": "B",
+      "idea": "In a polynucleotide, phosphodiester bonds are covalent bonds that link phosphate groups to pentose sugars to form the sugar-phosphate backbone.",
+      "right": "B is the only diagram showing a sugar (pentagon) joined to a phosphate group (circle) by a covalent bond (solid line). This is a simplified sketch of one sugar-to-phosphate link (drawn at the bottom-right corner); in a full polynucleotide, one phosphate bridges two sugars.",
+      "wrong": {
+        "A": "This shows a sugar pentagon joined by a covalent bond to a wide base rectangle (adenine or guanine), not to a phosphate group. A phosphodiester bond links a sugar to a phosphate, not a sugar to a base.",
+        "C": "This shows two phosphate circles joined to each other by a covalent bond, with no sugar present. A phosphodiester bond links a phosphate group to a sugar, not two phosphates together.",
+        "D": "This shows a wide base rectangle (adenine or guanine) joined directly to a phosphate circle, with no sugar. In a polynucleotide, the phosphate group joins to the sugar, not to the base."
+      },
+      "checked": "machine"
+    },
+    "1(a)(iii)": {
+      "key": "C",
+      "idea": "Complementary base pairing joins one larger purine (A or G) to one smaller pyrimidine (C or T) using hydrogen bonds (dashed lines).",
+      "right": "C shows one small square (cytosine or thymine) joined by dashed lines (hydrogen bonds) to one wide rectangle (adenine or guanine). Complementary pairs are always one small base and one large base held by hydrogen bonds.",
+      "wrong": {
+        "A": "The base sizes match (one small square and one wide rectangle), but they are joined by solid lines. Solid lines represent covalent bonds, whereas complementary base pairs are held together by hydrogen bonds (dashed lines).",
+        "B": "This shows two small squares (two pyrimidines: cytosine or thymine) joined by solid lines (covalent bonds). Complementary pairing needs one small base and one large base joined by hydrogen bonds (dashed lines).",
+        "D": "Although the dashed lines correctly show hydrogen bonds, both bases are wide rectangles (two purines: adenine or guanine). Complementary pairing always joins one large base with one small base."
+      },
+      "checked": "human"
+    },
+    "3(a)(i)": {
+      "key": "A",
+      "idea": "Glycogen is a polysaccharide made of α-glucose monomers joined by glycosidic bonds in condensation reactions.",
+      "right": "Glycogen is formed when many α-glucose molecules join together by condensation reactions, releasing a water molecule as each glycosidic bond forms.",
+      "wrong": {
+        "B": "Glycogen is made from α-glucose, but joining monomers together is a condensation reaction, not hydrolysis. Hydrolysis uses water to break glycosidic bonds apart, such as when glycogen is broken down.",
+        "C": "Condensation is the right reaction, but glycogen is built from α-glucose, not β-glucose. Polymers of β-glucose form cellulose instead.",
+        "D": "Both parts are wrong for glycogen: it is made from α-glucose rather than β-glucose, and the molecules join by condensation reactions, not hydrolysis."
+      },
+      "checked": "machine"
+    },
+    "8(a)(i)": {
+      "key": "C",
+      "idea": "Lactose is a disaccharide made of one galactose molecule and one glucose molecule; lactase hydrolyses it into those two monosaccharides.",
+      "right": "Digesting lactose breaks the glycosidic bond between its two monosaccharide units, releasing galactose and glucose.",
+      "wrong": {
+        "A": "Lactose contains galactose, not fructose. No common dietary disaccharide is made of fructose and galactose.",
+        "B": "Fructose and glucose are the products of digesting sucrose (table sugar), not lactose.",
+        "D": "Two glucose molecules are the products of digesting maltose (or starch via maltose), not lactose."
+      },
+      "checked": "machine"
+    }
+  }
+}

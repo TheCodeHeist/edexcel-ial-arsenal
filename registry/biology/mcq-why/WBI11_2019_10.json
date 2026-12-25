@@ -1,0 +1,61 @@
+{
+  "paper": "WBI11_2019_10",
+  "status": "checked",
+  "parts": {
+    "1(b)": {
+      "key": "C",
+      "idea": "To find a total from a percentage, divide the given number by the percentage and multiply by 100. Keep 1 million as $10^6$.",
+      "right": "17.7 million is $17.7 \\times 10^6$, which is 31% of all deaths. Dividing by 31 gives 1% ($0.571 \\times 10^6$), and multiplying by 100 gives 100%: $\\frac{17.7}{31} \\times 100 \\times 10^6 = 57.1 \\times 10^6$.",
+      "wrong": {
+        "A": "This is 100 times too small ($17.7 \\times 10^6 \\div 31$ without multiplying by 100). Total deaths cannot be smaller than the $17.7 \\times 10^6$ CVD deaths alone.",
+        "B": "This is 10 times too small. Total deaths must be greater than the $17.7 \\times 10^6$ CVD deaths, since CVD is only 31% of all deaths.",
+        "D": "This is 10 times too large. Since 31% is just under a third, total deaths are just over three times $17.7 \\times 10^6$, not more than thirty times."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "B",
+      "idea": "Glucose and fructose are single-sugar units (monosaccharides). Lactose, maltose and sucrose are each made of two sugar units (disaccharides).",
+      "right": "The graph shows five sugars: lactose, maltose, glucose, sucrose and fructose. Two of these are monosaccharides (glucose and fructose). The other three (lactose, maltose and sucrose) are disaccharides, so the counts are 2 and 3.",
+      "wrong": {
+        "A": "This states only 1 monosaccharide and 4 disaccharides. In fact, two of the sugars shown (glucose and fructose) are monosaccharides, leaving three disaccharides.",
+        "C": "This swaps the two counts. There are 2 monosaccharides (glucose and fructose) and 3 disaccharides (lactose, maltose and sucrose), not 3 and 2.",
+        "D": "This gives 4 monosaccharides and 1 disaccharide, but only two of the five sugars (glucose and fructose) are monosaccharides; lactose, maltose and sucrose are all disaccharides."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "B",
+      "idea": "Two monosaccharides join in a condensation reaction to form a disaccharide linked by a glycosidic bond.",
+      "right": "When two monosaccharides react together, water is removed and a covalent glycosidic bond forms between them to make a disaccharide.",
+      "wrong": {
+        "A": "Ester bonds join fatty acids to glycerol in lipids (organic acids to alcohols), not two monosaccharides.",
+        "C": "Hydrogen bonds are weak attractions between polar molecules, such as water molecules or DNA base pairs, not the covalent bond linking two monosaccharides.",
+        "D": "Phosphodiester bonds join nucleotides together in nucleic acids such as DNA and RNA, not monosaccharides."
+      },
+      "checked": "machine"
+    },
+    "7(b)(i)": {
+      "key": "D",
+      "idea": "Equate the two formulas for blood flow, cancel $\\Delta P$, and rearrange to make resistance the subject.",
+      "right": "Setting the two blood flow formulas equal gives $\\frac{\\Delta P}{\\text{resistance}} = \\frac{\\pi \\Delta P r^4}{8\\eta\\lambda}$. Dividing both sides by $\\Delta P$ cancels $\\Delta P$, leaving $\\frac{1}{\\text{resistance}} = \\frac{\\pi r^4}{8\\eta\\lambda}$. Inverting both sides gives $\\text{resistance} = \\frac{8\\eta\\lambda}{\\pi r^4}$.",
+      "wrong": {
+        "A": "This equals $\\frac{1}{\\text{blood flow}}$, not resistance. When the two blood flow formulas are set equal, $\\Delta P$ cancels out and should not appear in the resistance formula.",
+        "B": "This is the original formula for blood flow, not resistance. Resistance equals $\\frac{\\Delta P}{\\text{blood flow}}$, so $\\Delta P$ cancels and the fraction flips.",
+        "C": "This is $\\frac{1}{\\text{resistance}}$, the reciprocal of the correct formula. The fraction needs to be turned upside down to give resistance."
+      },
+      "checked": "machine"
+    },
+    "7(b)(ii)": {
+      "key": "C",
+      "idea": "In $\\text{resistance} = \\frac{8\\eta\\lambda}{\\pi r^4}$, lumen radius $r$ is raised to the fourth power, so changing $r$ has by far the largest effect.",
+      "right": "Resistance is inversely proportional to $r^4$. Because lumen radius $r$ is raised to the power of 4, changing $r$ alters resistance far more than the same percentage change in length $\\lambda$. For example, halving $r$ increases resistance by $2^4 = 16$ times.",
+      "wrong": {
+        "A": "Blood pressure difference $\\Delta P$ cancels out of the resistance formula, so changing blood pressure does not change resistance in this equation.",
+        "B": "Vessel length $\\lambda$ is only to the power of 1 in the resistance formula, whereas lumen radius $r$ is raised to the power of 4 (and blood vessels cannot rapidly change their length).",
+        "D": "The thickness of the blood vessel wall does not appear in the resistance formula, which depends on lumen radius $r$, length $\\lambda$ and viscosity $\\eta$."
+      },
+      "checked": "machine"
+    }
+  }
+}

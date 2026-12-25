@@ -1,0 +1,94 @@
+{
+  "paper": "WBI11_2019_01",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "B",
+      "idea": "Monosaccharides have the general formula $\\mathrm{C}_n\\mathrm{H}_{2n}\\mathrm{O}_n$, with twice as many hydrogen atoms as carbon or oxygen atoms.",
+      "right": "In a typical monosaccharide, carbon, hydrogen and oxygen are in a 1:2:1 ratio, giving $\\mathrm{C}_n\\mathrm{H}_{2n}\\mathrm{O}_n$. For example, glucose ($n=6$) has the formula $\\mathrm{C}_6\\mathrm{H}_{12}\\mathrm{O}_6$.",
+      "wrong": {
+        "A": "$\\mathrm{C}_n\\mathrm{H}_n\\mathrm{O}_{2n}$ gives twice as many oxygen atoms as carbon or hydrogen atoms. A monosaccharide has twice as many hydrogen atoms instead.",
+        "C": "$\\mathrm{C}_{2n}\\mathrm{H}_n\\mathrm{O}_n$ gives twice as many carbon atoms as hydrogen or oxygen atoms. A monosaccharide has twice as many hydrogen atoms instead.",
+        "D": "$\\mathrm{C}_{2n}\\mathrm{H}_{2n}\\mathrm{O}_n$ gives equal numbers of carbon and hydrogen atoms, both double the oxygen count. A monosaccharide has equal carbon and oxygen, and double the hydrogen."
+      },
+      "checked": "machine"
+    },
+    "1(b)(i)": {
+      "key": "C",
+      "idea": "The branch shows disaccharides. Lactose is the disaccharide sugar naturally present in cow's milk.",
+      "right": "Lactose is a disaccharide made of one glucose unit and one galactose unit joined by a glycosidic bond. It is the main sugar found in cow's milk.",
+      "wrong": {
+        "A": "Amylose is a polysaccharide made of many glucose units and is found in plants, not in cow's milk.",
+        "B": "Galactose is a monosaccharide, not a disaccharide. On its own, it is one of the two monomers that join with glucose to make lactose.",
+        "D": "Sucrose is a disaccharide found in plants, not in cow's milk. It is made of glucose and fructose."
+      },
+      "checked": "machine"
+    },
+    "1(b)(ii)": {
+      "key": "C",
+      "idea": "The branch shows disaccharides. Maltose is a disaccharide made of two alpha-glucose subunits joined together.",
+      "right": "Maltose is a disaccharide formed when two glucose molecules join by a condensation reaction. So it is both a disaccharide and made only of glucose subunits.",
+      "wrong": {
+        "A": "Amylopectin is made only of glucose subunits, but it is a polysaccharide, not a disaccharide as required by this branch.",
+        "B": "Galactose is a single sugar unit, so it is a monosaccharide rather than a disaccharide, and it is not made of glucose.",
+        "D": "Sucrose is a disaccharide, but it is made of one glucose subunit and one fructose subunit, not glucose alone."
+      },
+      "checked": "machine"
+    },
+    "1(b)(iii)": {
+      "key": "C",
+      "idea": "The branch shows polysaccharides. Glycogen is the branched glucose polysaccharide used to store energy in animals.",
+      "right": "Glycogen is a polysaccharide made of many alpha-glucose units with 1,4 and 1,6 glycosidic bonds. Animals store it in liver and muscle cells as an energy reserve.",
+      "wrong": {
+        "A": "Amylose is a polysaccharide, but it is part of starch and acts as an energy store in plants, not animals.",
+        "B": "Fructose is a monosaccharide found mainly in plants, not a polysaccharide energy store in animals.",
+        "D": "Sucrose is a disaccharide transported in plants, not a polysaccharide energy store in animals."
+      },
+      "checked": "machine"
+    },
+    "1(b)(iv)": {
+      "key": "B",
+      "idea": "The branch shows polysaccharides. 1,6 glycosidic bonds form the side branches in branched polysaccharides such as amylopectin.",
+      "right": "Amylopectin is a branched polysaccharide found in starch. Its main chains have 1,4 glycosidic bonds, and 1,6 glycosidic bonds form the side branches.",
+      "wrong": {
+        "A": "Amylose is a polysaccharide, but it forms an unbranched helix with only 1,4 glycosidic bonds and no 1,6 glycosidic bonds.",
+        "C": "Fructose is a monosaccharide, so it is a single sugar unit with no glycosidic bonds at all.",
+        "D": "Maltose is a disaccharide made of two glucose units joined by a single 1,4 glycosidic bond, not a branched polysaccharide."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "B",
+      "idea": "High blood pressure is called hypertension, so medicines that lower and control blood pressure are called antihypertensives.",
+      "right": "Antihypertensives lower blood pressure by reducing heart rate, lowering blood volume or relaxing blood vessels. This reduces strain on artery walls.",
+      "wrong": {
+        "A": "Anticoagulants reduce blood clotting by interfering with clotting factors, rather than lowering blood pressure.",
+        "C": "Platelet inhibitors stop platelets sticking together to reduce blood clotting, rather than lowering blood pressure.",
+        "D": "Statins lower blood cholesterol levels by reducing cholesterol synthesis in the liver, rather than controlling blood pressure."
+      },
+      "checked": "machine"
+    },
+    "5(b)(i)": {
+      "key": "B",
+      "idea": "Liposomes are simple phospholipid bilayers with no proteins or ATP, so small uncharged molecules like glycerol cross by diffusion.",
+      "right": "Glycerol is a small molecule that moves passively down its concentration gradient across the phospholipid bilayer by diffusion. This needs no membrane proteins and no ATP.",
+      "wrong": {
+        "A": "Active transport needs carrier proteins and ATP to move substances against a concentration gradient. A liposome has no proteins and cannot generate ATP.",
+        "C": "Endocytosis is an active process where a living cell wraps part of its membrane around material, which simple liposomes cannot do.",
+        "D": "Osmosis is specifically the net movement of water molecules across a partially permeable membrane, not the movement of glycerol."
+      },
+      "checked": "machine"
+    },
+    "7(b)(i)": {
+      "key": "B",
+      "idea": "Non-polar solvents dissolve non-polar R groups best and charged or polar R groups least.",
+      "right": "Alanine has a non-polar $\\mathrm{CH}_3$ group, so it is most soluble in a non-polar solvent. Tryptophan has a large, mostly non-polar ring structure with one polar N-H group, so it is intermediate. Aspartate has a charged carboxylate group, making it most polar and least soluble.",
+      "wrong": {
+        "A": "This puts aspartate as more soluble than tryptophan. Aspartate has a charged, polar R group, so it dissolves less well in a non-polar solvent than tryptophan's mostly non-polar rings.",
+        "C": "This puts aspartate as most soluble and alanine below it. Aspartate's charged R group dissolves least in a non-polar solvent, while alanine's non-polar $\\mathrm{CH}_3$ group dissolves best.",
+        "D": "This puts the order backwards, from most polar to least polar. A non-polar solvent dissolves non-polar alanine best and charged aspartate least."
+      },
+      "checked": "machine"
+    }
+  }
+}
