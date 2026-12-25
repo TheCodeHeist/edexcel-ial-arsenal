@@ -1,0 +1,72 @@
+{
+  "paper": "WBI14_2021_01",
+  "status": "checked",
+  "parts": {
+    "1(b)(ii)": {
+      "key": "C",
+      "idea": "If turmeric is 3% curcumin, divide the required mass of curcumin by 0.03 to find the mass of turmeric needed.",
+      "right": "3% of the turmeric mass is 1 g of curcumin. So mass of turmeric = 1 ÷ 0.03 = 33.333... g, which rounds to 33.3 g.",
+      "wrong": {
+        "A": "0.03 g is 3% of 1 g (0.03 × 1), which would supply only 0.0009 g of curcumin rather than 1 g.",
+        "B": "3.33 g is 1 ÷ 0.3, which treats turmeric as 30% curcumin instead of 3% and gives only 0.1 g of curcumin.",
+        "D": "33.4 g rounds 33.333... g up instead of down to three significant figures."
+      },
+      "checked": "machine"
+    },
+    "2(b)": {
+      "key": "B",
+      "idea": "Bactericidal antibiotics kill bacteria so cell numbers fall, whereas bacteriostatic antibiotics stop reproduction so numbers stay constant.",
+      "right": "For drug J, bacterial numbers keep rising, so J is not an antibiotic. For drug K, numbers level off and stay constant, so K is bacteriostatic. For drug L, numbers fall sharply, so L is bactericidal.",
+      "wrong": {
+        "A": "This swaps K and L. A bactericidal antibiotic lowers the number of bacteria (drug L), whereas a bacteriostatic antibiotic keeps the number constant (drug K).",
+        "C": "With drug J, the number of bacteria keeps rising, so J is not bactericidal. Drug K stops growth rather than failing as an antibiotic, and drug L kills bacteria.",
+        "D": "With drug J, bacterial numbers keep rising, so J is not bacteriostatic. With drug K, bacterial numbers level off rather than showing no antibiotic effect."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "B",
+      "idea": "Greenhouse gases such as carbon dioxide, methane and water vapour absorb infrared radiation; oxygen does not.",
+      "right": "Methane and water vapour both absorb long-wavelength infrared radiation and trap heat in the atmosphere, so both are greenhouse gases.",
+      "wrong": {
+        "A": "Carbon dioxide is a greenhouse gas, but oxygen is not.",
+        "C": "Carbon dioxide and water vapour are greenhouse gases, but oxygen is not.",
+        "D": "Methane and carbon dioxide are greenhouse gases, but oxygen is not."
+      },
+      "checked": "machine"
+    },
+    "5(b)(i)": {
+      "key": "D",
+      "idea": "Non-cyclic photophosphorylation produces ATP and reduced NADP, which are used in the light-independent reactions.",
+      "right": "In the light-dependent reactions, non-cyclic photophosphorylation makes both ATP and reduced NADP. Both are used in the light-independent reactions (Calvin cycle) to reduce GP to GALP and regenerate RuBP.",
+      "wrong": {
+        "A": "Oxidised NADP is formed in the Calvin cycle rather than being a product of the light-dependent reactions, and this course treats non-cyclic rather than cyclic photophosphorylation as supplying the ATP for the light-independent reactions.",
+        "B": "Reduced NADP is correct, and cyclic photophosphorylation does make ATP, but this course treats non-cyclic photophosphorylation as the pathway that supplies the ATP and reduced NADP used in the light-independent reactions.",
+        "C": "Non-cyclic photophosphorylation is correct, but the light-independent reactions use reduced NADP (NADPH), not oxidised NADP."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "C",
+      "idea": "Restriction enzymes (restriction endonucleases) cut DNA at specific base sequences to produce fragments.",
+      "right": "A restriction enzyme recognises a specific short base sequence and breaks the phosphodiester bonds, cutting the DNA into fragments for gel electrophoresis.",
+      "wrong": {
+        "A": "DNA polymerase joins nucleotides to synthesise a new DNA strand rather than cutting DNA.",
+        "B": "Integrase inserts viral DNA into a host cell's DNA rather than cutting DNA into fragments.",
+        "D": "Reverse transcriptase synthesises DNA from an RNA template rather than cutting DNA."
+      },
+      "checked": "machine"
+    },
+    "8(b)(ii)": {
+      "key": "D",
+      "idea": "The median is the middle value when all concentrations are put in order, and the mode is the value that appears most often.",
+      "right": "In order, the nine concentrations are 8.3, 8.3, 9.5, 12.4, 57.0, 94.0, 121.1, 308.3 and 817.2. The middle (fifth) value is 57.0, which is sucrose. The value 8.3 appears twice (inositol and raffinose), so raffinose has the modal concentration.",
+      "wrong": {
+        "A": "Raffinose has the modal concentration (8.3), not the median, and fructose has the highest concentration (817.2), not the mode.",
+        "B": "This swaps the median and mode. Sucrose (57.0) is the middle value, whereas raffinose (8.3) is one of the two carbohydrates with the modal concentration.",
+        "C": "Sucrose is the median, but fructose has the highest concentration (817.2) rather than the most frequent value, which is 8.3."
+      },
+      "checked": "machine"
+    }
+  }
+}
