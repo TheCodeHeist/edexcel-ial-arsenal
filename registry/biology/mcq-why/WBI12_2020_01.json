@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2020_01",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "B",
+      "idea": "A plasmid is a small, circular loop of DNA found free in the cytoplasm of a prokaryotic cell, separate from the main chromosomal DNA.",
+      "right": "X points to one of the small circular loops of DNA in the cytoplasm, which is a plasmid.",
+      "wrong": {
+        "A": "W points to the large tangled mass of chromosomal DNA in the nucleoid, not a small circular plasmid.",
+        "C": "Y points to a pilus on the outside of the cell, not a loop of DNA inside the cytoplasm.",
+        "D": "Z points to the cell wall around the outside of the bacterium, not a plasmid."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "C",
+      "idea": "Pili are thin hair-like projections on the outside of some bacteria that attach to other bacterial cells during conjugation.",
+      "right": "Y points to one of the hair-like pili sticking out from the cell surface. Pili let the bacterium adhere to another cell during conjugation.",
+      "wrong": {
+        "A": "V points to a ribosome in the cytoplasm. Ribosomes make proteins and cannot attach the cell to another bacterium.",
+        "B": "X points to a plasmid inside the cytoplasm. Plasmids are DNA loops that may be transferred, not the outer structure that holds the cells together.",
+        "D": "Z points to the cell wall, which supports and shapes the cell rather than adhering to another bacterium for conjugation."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "B",
+      "idea": "Polygenic inheritance causes continuous variation, where most individuals have values near the middle and form a bell-shaped normal distribution.",
+      "right": "Bean mass is a polygenic trait showing continuous variation. Graph B is a bell-shaped histogram with most beans near the middle mass and fewer very light or very heavy beans, which is a normal distribution.",
+      "wrong": {
+        "A": "Graph A is a straight line sloping downwards, which would mean the lightest beans are the most common. Polygenic traits peak near the middle, not at one extreme.",
+        "C": "Graph C is U-shaped with peaks at both extremes and very few beans in the middle. Polygenic inheritance gives the opposite pattern, with most beans having a middle mass.",
+        "D": "Graph D is an S-shaped curve rising to a plateau, like a cumulative graph rather than a distribution showing how many beans have each mass."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "C",
+      "idea": "In metaphase of mitosis, the condensed chromosomes line up along the middle (equator) of the cell.",
+      "right": "In cell R, the dark chromosomes are lined up along the equator across the middle of the cell, which is the metaphase stage of mitosis.",
+      "wrong": {
+        "A": "In cell P, the chromosomes have reached opposite poles and formed two separate groups, which is telophase.",
+        "B": "In cell Q, the chromosomes are condensing inside one nucleus and are not yet lined up across the middle, which is prophase.",
+        "D": "In cell S, the chromatids have separated and are being pulled towards opposite poles of the cell, which is anaphase."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "A",
+      "idea": "Xylem transports water and mineral ions upwards through hollow dead vessels, while phloem transports sucrose and amino acids in both directions through sieve tubes.",
+      "right": "Only statement 1 is correct: both xylem and phloem are transport tissues. Statements 2, 3 and 4 are all false, because sieve plates are in phloem, phloem transports soluble sucrose rather than polysaccharides, and xylem only transports upwards. So 1 statement is correct.",
+      "wrong": {
+        "B": "Only one statement is true, not two. Statement 2 mixes up xylem with phloem, statement 3 names polysaccharides instead of sucrose, and statement 4 gives phloem's two-way transport to xylem.",
+        "C": "Three statements are false, not one. Xylem has no sieve plates and moves water only upwards, while phloem transports soluble sucrose rather than polysaccharides.",
+        "D": "Statements 2, 3 and 4 are all false. Sieve plates belong to phloem, phloem carries sucrose rather than polysaccharides, and xylem transports only upwards from roots to leaves."
+      },
+      "checked": "machine"
+    },
+    "6(c)": {
+      "key": "B",
+      "idea": "Cellulose is an unbranched polymer of β-glucose molecules joined by 1,4-glycosidic bonds, with every alternate glucose unit inverted by 180°.",
+      "right": "B shows a single unbranched chain of β-glucose monomers joined by 1,4-glycosidic bonds. Each alternate ring is inverted so its $\\ce{CH2OH}$ group alternates between top and bottom, forming straight cellulose chains.",
+      "wrong": {
+        "A": "A shows a chain of α-glucose monomers, not β-glucose. All the rings face the same way up instead of every second ring being inverted, which gives amylose rather than cellulose.",
+        "C": "C shows a branched chain made of α-glucose monomers, not β-glucose. All the rings face the same way up and there is a 1,6 branch link, like amylopectin or glycogen rather than unbranched cellulose.",
+        "D": "D shows two chains joined together by a covalent glycosidic branch. Cellulose is unbranched: its β-glucose monomers are only joined by 1,4-glycosidic bonds in single chains, with hydrogen bonds between chains."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "C",
+      "idea": "The nucleolus is the dense dark region inside the nucleus where ribosomal RNA is made and assembled into ribosomes.",
+      "right": "R points to the nucleolus, the dark dense area inside the nucleus. The nucleolus makes ribosomal RNA and assembles ribosome subunits.",
+      "wrong": {
+        "A": "P points to the cytoplasm. Ribosomes carry out translation in the cytoplasm, but they are assembled inside the nucleus in the nucleolus, not in the cytoplasm.",
+        "B": "Q points to the rough endoplasmic reticulum. Ribosomes attach to its outer surface to make proteins, but the rough ER does not produce the ribosomes themselves.",
+        "D": "S points to the nuclear membrane. It surrounds the nucleus and controls what enters and leaves through pores, rather than making ribosomes."
+      },
+      "checked": "machine"
+    },
+    "8(a)(i)": {
+      "key": "D",
+      "idea": "Species richness is the total number of different species in a habitat or area.",
+      "right": "Species richness counts every different species present in the habitat, including plants, animals, fungi and microbes. So it is simply the number of species in the park.",
+      "wrong": {
+        "A": "This counts only animal species, leaving out plants and other organisms. Species richness includes all types of species in the area.",
+        "B": "This counts only plant species, leaving out animals and other organisms. Species richness covers all species present, not just plants.",
+        "C": "The number of individuals in each species describes species evenness or population size, not species richness."
+      },
+      "checked": "machine"
+    }
+  }
+}
