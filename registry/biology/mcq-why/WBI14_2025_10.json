@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2025_10",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "A",
+      "idea": "A pathogen is any microorganism or virus that causes disease, and it can infect cells and tissues throughout the body.",
+      "right": "Statement 1 is true because pathogens cause disease. Statements 2 and 3 are false because pathogens include viruses, fungi and protoctists as well as bacteria, and they are found in cells and tissues as well as blood. So only 1 is correct.",
+      "wrong": {
+        "B": "This includes statement 2, which is false. Pathogens are not only bacteria; viruses, fungi and protoctists also cause disease.",
+        "C": "This leaves out statement 1 and includes two false statements. Pathogens are not only bacteria, and they can infect cells and tissues rather than staying in the blood only.",
+        "D": "This includes statements 2 and 3, which are both false. Pathogens include viruses, fungi and protoctists as well as bacteria, and they occur in cells and tissues as well as blood."
+      },
+      "checked": "machine"
+    },
+    "1(b)(iii)": {
+      "key": "C",
+      "idea": "To find a percentage from a pie chart angle, divide the angle by 360° and multiply by 100.",
+      "right": "The poultry section has an angle of 104° out of 360°. So the percentage is $(104 \\div 360) \\times 100 = 28.888...\\%$. Rounding to three significant figures gives 28.9%.",
+      "wrong": {
+        "A": "28.0% is too low and does not match $(104 \\div 360) \\times 100 = 28.888...\\%$.",
+        "B": "28.8% truncates 28.888...% instead of rounding up. The fourth digit is 8, so the third significant figure rounds up from 8 to 9.",
+        "D": "29% is rounded to two significant figures rather than three significant figures."
+      },
+      "checked": "machine"
+    },
+    "2(a)": {
+      "key": "C",
+      "idea": "Chloroplasts are only present in photosynthetic cells, and their stroma contains circular DNA and ribosomes.",
+      "right": "Statement 2 is true because the stroma contains circular DNA. Statement 3 is true because chloroplasts contain ribosomes to make proteins. Statement 1 is false because many cells, such as root cells, phloem cells and animal cells, have no chloroplasts.",
+      "wrong": {
+        "A": "This includes statement 1 and leaves out statement 3. Not every cell has chloroplasts, whereas chloroplasts do contain ribosomes.",
+        "B": "This includes statement 1 and leaves out statement 2. Non-photosynthetic cells such as root cells have no chloroplasts, whereas DNA is present inside the stroma.",
+        "D": "This includes statement 1, which is false. Chloroplasts are absent from animal cells and from non-photosynthetic plant cells such as root and phloem cells."
+      },
+      "checked": "machine"
+    },
+    "2(b)(ii)": {
+      "key": "A",
+      "idea": "Chlorophyll and ATP synthase sit in the thylakoid membranes for the light-dependent reactions, whereas RUBISCO is dissolved in the stroma.",
+      "right": "Chlorophyll absorbs light in the thylakoid membranes, and ATP synthase spans these membranes to make ATP during the light-dependent stage. RUBISCO catalyses carbon fixation in the stroma, not in the membranes.",
+      "wrong": {
+        "B": "This includes RUBISCO and leaves out chlorophyll. RUBISCO is a soluble enzyme in the stroma, whereas chlorophyll is embedded in the thylakoid membranes.",
+        "C": "This includes RUBISCO, which is found in the stroma for the Calvin cycle rather than in chloroplast membranes.",
+        "D": "This includes RUBISCO and leaves out ATP synthase. ATP synthase is embedded in the thylakoid membranes, whereas RUBISCO is located in the stroma."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "C",
+      "idea": "Productivity and energy content of a trophic level are measured as energy per unit area per unit time.",
+      "right": "Energy is measured in kJ. To compare habitats fairly, it is divided by surface area in square metres ($\\text{m}^{-2}$) and by time in years ($\\text{year}^{-1}$). This gives $\\text{kJ m}^{-2}\\text{ year}^{-1}$.",
+      "wrong": {
+        "A": "This uses per metre ($\\text{m}^{-1}$) instead of per square metre ($\\text{m}^{-2}$). Energy content in a habitat is measured over an area, not along a line.",
+        "B": "This uses per metre ($\\text{m}^{-1}$) instead of per square metre ($\\text{m}^{-2}$), and per year squared ($\\text{year}^{-2}$) instead of per year ($\\text{year}^{-1}$).",
+        "D": "This uses per year squared ($\\text{year}^{-2}$) instead of per year ($\\text{year}^{-1}$). Energy transfer is measured per year, not per year squared."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "A",
+      "idea": "Net primary productivity is the energy left after plants use some of their gross primary productivity in respiration: $\\text{NPP} = \\text{GPP} - \\text{R}$.",
+      "right": "Plants fix total energy as GPP and lose some as heat during respiration (R), leaving NPP as new biomass. Rearranging $\\text{NPP} = \\text{GPP} - \\text{R}$ gives $\\text{GPP} = \\text{NPP} + \\text{R}$.",
+      "wrong": {
+        "B": "This subtracts respiration from NPP, which would make GPP smaller than NPP. Total energy fixed (GPP) must be larger than the energy left over (NPP).",
+        "C": "This subtracts NPP from respiration, which does not represent total energy fixed and can even give a negative value.",
+        "D": "This multiplies respiration by NPP. Energy lost and energy stored add together to give total energy fixed; they are not multiplied."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iii)": {
+      "key": "C",
+      "idea": "Percentage energy lost = $(\\text{energy lost} \\div \\text{initial energy}) \\times 100$, where energy lost is the difference between trophic levels.",
+      "right": "Trophic level 1 has 69 565 units and trophic level 2 has 6 590 units. The energy lost is $69\\,565 - 6\\,590 = 62\\,975$ units. Dividing by the starting energy gives $(62\\,975 \\div 69\\,565) \\times 100 = 90.5\\%$.",
+      "wrong": {
+        "A": "9.5% is the percentage of energy transferred to trophic level 2 ($(6\\,590 \\div 69\\,565) \\times 100$), not the percentage lost.",
+        "B": "10.6% is far too small for the energy lost, because 62 975 out of 69 565 units did not reach trophic level 2.",
+        "D": "95.6% is too high; only 90.5% is lost between level 1 and level 2, leaving 9.5% transferred."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "A",
+      "idea": "Sucrose is a disaccharide made from glucose and fructose joined by a condensation reaction, and contains only C, H and O.",
+      "right": "Statement 1 is true because carbohydrates contain only carbon, hydrogen and oxygen. Statement 2 is false because sucrose is made from glucose and fructose, not galactose. Statement 3 is false because monosaccharides join by condensation, not hydrolysis.",
+      "wrong": {
+        "B": "Statement 2 is false because glucose and galactose form lactose, whereas sucrose is made from glucose and fructose.",
+        "C": "This includes statement 3, which is false. Monosaccharides are joined by condensation reactions that release water, whereas hydrolysis breaks disaccharides apart.",
+        "D": "Both statements 2 and 3 are false. Sucrose is made from glucose and fructose, and they join by condensation rather than hydrolysis."
+      },
+      "checked": "machine"
+    },
+    "8(a)(i)": {
+      "key": "C",
+      "idea": "HIV surface glycoproteins attach specifically to CD4 receptors on the surface of T helper cells.",
+      "right": "HIV uses its envelope glycoprotein (gp120) to bind to CD4 receptor proteins. T helper cells carry CD4 receptors on their cell surface membrane, so HIV enters and replicates inside T helper cells.",
+      "wrong": {
+        "A": "B cells produce antibodies and do not carry the CD4 receptor protein that HIV binds to.",
+        "B": "Macrophages are phagocytic cells that engulf pathogens; they are not the primary CD4-bearing lymphocytes targeted and destroyed by HIV.",
+        "D": "T killer cells destroy infected body cells and do not carry the CD4 receptor protein needed for HIV attachment."
+      },
+      "checked": "machine"
+    }
+  }
+}
