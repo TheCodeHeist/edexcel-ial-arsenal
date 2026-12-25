@@ -1,0 +1,105 @@
+{
+  "paper": "WBI14_2024_06",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "A",
+      "idea": "Chromatography separates soluble chloroplast pigments based on differences in their solubility in the solvent and attraction to the stationary phase.",
+      "right": "Paper or thin-layer chromatography carries chloroplast pigments along a stationary phase at different speeds depending on their solubility in the solvent, separating them into distinct spots.",
+      "wrong": {
+        "B": "Dendrochronology estimates the age of wood or past climate by counting tree growth rings, rather than separating pigments.",
+        "C": "Gel electrophoresis separates charged molecules such as DNA fragments or proteins by size and charge in an electric field, not pigments by solubility.",
+        "D": "Polymerase chain reaction (PCR) amplifies specific DNA sequences, rather than separating chloroplast pigments."
+      },
+      "checked": "machine"
+    },
+    "1(c)(i)": {
+      "key": "C",
+      "idea": "Green seaweed looks green because its chlorophyll reflects green light and absorbs red and blue light for photosynthesis.",
+      "right": "Green seaweed grows in shallow water where red light reaches. Its chlorophyll absorbs red light (and blue light) for photosynthesis, while reflecting green light rather than absorbing it.",
+      "wrong": {
+        "A": "Green seaweed appears green because its pigments reflect green light rather than absorbing it.",
+        "B": "Green seaweed reflects green light instead of absorbing it, and it does absorb red light for photosynthesis.",
+        "D": "Green seaweed can absorb red light using chlorophyll; it only fails to absorb green light strongly."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "B",
+      "idea": "Anthropogenic describes environmental changes or effects caused by human activity.",
+      "right": "Anthropo- refers to humans and -genic means produced by, so anthropogenic describes effects on the environment caused by human activities such as textile production and waste disposal.",
+      "wrong": {
+        "A": "Antigenic describes a molecule (an antigen) that triggers an immune response, not human impact on the environment.",
+        "C": "Epigenetic refers to heritable changes in gene expression without altering the DNA base sequence, not human environmental impact.",
+        "D": "Polygenic describes a characteristic controlled by many genes at different loci, not human impact on the environment."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "C",
+      "idea": "Cellulose is an unbranched polysaccharide made of $\\beta$-glucose monomers joined by 1–4 glycosidic bonds.",
+      "right": "Cellulose is built from $\\beta$-glucose molecules (with alternate monomers inverted) linked by 1–4 glycosidic bonds, forming straight chains that hydrogen-bond into microfibrils.",
+      "wrong": {
+        "A": "$\\alpha$-glucose joined by 1–4 glycosidic bonds forms amylose (in starch), not cellulose.",
+        "B": "$\\alpha$-glucose with 1–6 glycosidic bonds forms branches in amylopectin and glycogen, whereas cellulose uses $\\beta$-glucose and 1–4 bonds only.",
+        "D": "Cellulose is an unbranched chain of $\\beta$-glucose with 1–4 glycosidic bonds only; 1–6 bonds form branches, which cellulose does not have."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "A",
+      "idea": "Both bacteria and fungi synthesise enzymes on ribosomes, but bacteria lack a nucleus and endocytosis moves substances into cells rather than releasing enzymes.",
+      "right": "Statement 1 is true for both: bacteria (70S ribosomes) and fungi (80S ribosomes) both synthesise enzymes on ribosomes. Statement 2 is false because bacteria are prokaryotes and have no nucleus. Statement 3 is false because endocytosis takes substances into a cell rather than releasing enzymes (fungi release enzymes by exocytosis, and bacteria secrete them across their cell membrane).",
+      "wrong": {
+        "B": "Statement 2 is false because bacteria are prokaryotes and do not have a nucleus; their DNA is free in the cytoplasm.",
+        "C": "Statement 1 is true for both bacteria and fungi, while statement 2 is false because bacteria have no nucleus.",
+        "D": "Statement 2 is false because bacteria lack a nucleus, and statement 3 is false because endocytosis brings substances into a cell rather than releasing enzymes out of it (fungi use exocytosis)."
+      },
+      "checked": "machine"
+    },
+    "5(b)(i)": {
+      "key": "C",
+      "idea": "Herpes simplex is an enveloped DNA virus, whereas Ebola is an enveloped RNA virus; both Ebola and HIV have envelope proteins.",
+      "right": "The diagram shows herpes simplex virus has DNA, whereas Ebola virus contains RNA, so statement 1 is false. Both Ebola and HIV have envelope proteins (statement 2 is true). Statement 3 reflects a course simplification treating HIV as having an icosahedral capsid (mature HIV actually has a conical capsid), and ruling out statement 1 already leaves C as the only possible option.",
+      "wrong": {
+        "A": "Statement 1 is false because Ebola virus contains RNA as its genetic material, whereas herpes simplex virus contains DNA.",
+        "B": "Statement 1 is false because Ebola virus has RNA rather than DNA, so it does not share the same type of genetic material as herpes simplex virus.",
+        "D": "Statement 1 is false because Ebola virus is an RNA virus while herpes simplex virus is a DNA virus."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "A",
+      "idea": "Subtract the treated ponds from the total to find the untreated ponds, then divide by the total and multiply by 100.",
+      "right": "There are $120 - 74 = 46$ untreated ponds out of 120. As a percentage, $\\frac{46}{120} \\times 100\\% = 38.3\\%$, which rounds to 38%.",
+      "wrong": {
+        "B": "61% comes from $\\frac{74}{120} \\times 100\\% = 61.7\\%$ rounded down, which is the percentage of treated ponds rather than untreated ponds.",
+        "C": "62% is $\\frac{74}{120} \\times 100\\% = 61.7\\%$ rounded to the nearest whole number, which is the percentage of treated ponds instead of untreated ponds.",
+        "D": "163% is greater than 100%, which is impossible for part of the 120 ponds; the untreated proportion is $\\frac{46}{120}$, giving 38%."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "C",
+      "idea": "Convert both concentrations to the same unit ($1\\text{ mg} = 1000\\text{ }\\mu\\text{g}$), then divide the highest by the lowest.",
+      "right": "Converting $3.2\\text{ mg cm}^{-3}$ into micrograms gives $3.2 \\times 1000 = 3200\\text{ }\\mu\\text{g cm}^{-3}$. Dividing by the lowest concentration gives $\\frac{3200}{6.25} = 512$ times.",
+      "wrong": {
+        "A": "5.12 is 100 times too small, as if $1\\text{ mg}$ were $10\\text{ }\\mu\\text{g}$ instead of $1000\\text{ }\\mu\\text{g}$.",
+        "B": "51.2 is 10 times too small, as if $1\\text{ mg}$ were $100\\text{ }\\mu\\text{g}$ instead of $1000\\text{ }\\mu\\text{g}$.",
+        "D": "5120 is 10 times too large, as if $1\\text{ mg}$ were $10\\,000\\text{ }\\mu\\text{g}$ instead of $1000\\text{ }\\mu\\text{g}$."
+      },
+      "checked": "machine"
+    },
+    "8(b)(i)": {
+      "key": "B",
+      "idea": "The median is the middle value when a set of data is arranged in order of size.",
+      "right": "On a box plot, the bold horizontal line inside each box marks the median, which is the middle value of the ordered spleen volume measurements.",
+      "wrong": {
+        "A": "The mean is the sum of all values divided by the number of values, rather than the middle value of an ordered set.",
+        "C": "The mode is the most frequently occurring value in a data set, not necessarily the middle value.",
+        "D": "Standard deviation is a measure of how spread out the data are around the mean, not a middle value."
+      },
+      "checked": "machine"
+    }
+  }
+}
