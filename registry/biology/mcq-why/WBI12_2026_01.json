@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2026_01",
+  "status": "checked",
+  "parts": {
+    "1(b)": {
+      "key": "C",
+      "idea": "Only eukaryotic cells contain membrane-bound organelles such as mitochondria and chloroplasts, as well as centrioles. Organisms with these cells belong to the domain Eukarya.",
+      "right": "The diagram shows a centriole, a mitochondrion and a chloroplast. Animal and plant cells contain these organelles and belong to the domain Eukarya.",
+      "wrong": {
+        "A": "Archaea are prokaryotic organisms. Their cells do not have membrane-bound organelles such as mitochondria or chloroplasts.",
+        "B": "Bacteria are prokaryotic organisms. Their cells lack membrane-bound organelles such as mitochondria and chloroplasts.",
+        "D": "Prokarya is not one of the three domains (which are Archaea, Bacteria and Eukarya), and prokaryotes lack these organelles."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "D",
+      "idea": "Pollen grains are released from the anther, while inside the ovule the embryo sac contains two polar nuclei in the centre and an egg cell near the micropyle.",
+      "right": "R points to the pollen grains released from the anther. S points to the two polar nuclei in the centre of the embryo sac. T points to the egg cell near the micropyle where the pollen tube enters.",
+      "wrong": {
+        "A": "R is a pollen grain released from the anther, not an ovule, and S and T are the wrong way round.",
+        "B": "R is a pollen grain released from the anther, not an ovule (the ovule is the structure inside the ovary that holds the embryo sac).",
+        "C": "S and T are swapped: S points to the polar nuclei in the centre of the embryo sac, whereas T points to the egg cell near the micropyle."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "C",
+      "idea": "Plant cell walls are made of cellulose microfibrils, whereas membranes are phospholipid bilayers and amyloplasts store starch.",
+      "right": "The plant cell wall is built from layers of cellulose microfibrils, so it contains cellulose.",
+      "wrong": {
+        "A": "An amyloplast is an organelle that stores starch grains (amylose and amylopectin), not cellulose.",
+        "B": "The cell membrane is made mainly of phospholipids and proteins, not cellulose.",
+        "D": "The tonoplast is the membrane around the plant vacuole. Like other membranes, it is made of phospholipids and proteins, not cellulose."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iii)": {
+      "key": "B",
+      "idea": "Cellulose consists of unbranched chains of β-glucose linked by 1,4-glycosidic bonds, with hydrogen bonds holding parallel chains together in a microfibril.",
+      "right": "Each cellulose chain is unbranched and joined by 1,4-glycosidic bonds, so there are no 1,6-glycosidic bonds. Hydrogen bonds form between parallel chains to build a microfibril.",
+      "wrong": {
+        "A": "Cellulose is unbranched, so it has no 1,6-glycosidic bonds (those occur in starch and glycogen), and it does contain hydrogen bonds between chains.",
+        "C": "Cellulose chains are joined by 1,4-glycosidic bonds, not 1,6-glycosidic bonds (which only form branches in molecules like amylopectin and glycogen).",
+        "D": "A cellulose microfibril contains both 1,4-glycosidic bonds along each glucose chain and hydrogen bonds linking parallel chains together."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "A",
+      "idea": "Cortical granules are unique to egg cells to prevent polyspermy, while both egg and sperm cells contain mitochondria for aerobic respiration.",
+      "right": "Only egg cells have cortical granules, which release enzymes to harden the zona pellucida after fertilisation. Both egg cells and sperm cells have mitochondria to supply ATP.",
+      "wrong": {
+        "B": "Sperm cells also contain mitochondria in their midpiece to produce ATP for swimming, so mitochondria are not found in egg cells only.",
+        "C": "Sperm cells do not contain cortical granules; they have an acrosome in the head instead.",
+        "D": "Both columns are wrong: sperm cells do not have cortical granules, and sperm cells do contain mitochondria to provide energy for swimming."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "D",
+      "idea": "Write the ratio in the order asked (alfalfa : soybean) and divide both values by the smaller value (soybean) to give the ratio in the form n : 1.",
+      "right": "Alfalfa protein is 53.5% and soybean protein is 46.0%. Dividing both by 46.0 gives $\\frac{53.5}{46.0} \\approx 1.16$, so the ratio is 1.16 : 1.",
+      "wrong": {
+        "A": "This puts 1 on the alfalfa side instead of using the standard n : 1 format, and $\\frac{46.0}{53.5} \\approx 0.86$ rather than 0.85.",
+        "B": "This puts 1 on the alfalfa side instead of using the standard n : 1 format, and 0.91 does not match the protein values ($\\frac{53.5}{46.0} \\approx 1.16$ and $\\frac{46.0}{53.5} \\approx 0.86$).",
+        "C": "This is the ratio of fibre content ($\\frac{6.0}{5.5} \\approx 1.09$, giving 1.09 : 1), not the ratio of protein content."
+      },
+      "checked": "machine"
+    },
+    "6(b)(ii)": {
+      "key": "C",
+      "idea": "Multiply the total mass of feed by the percentage of fat in alfalfa.",
+      "right": "Alfalfa feed is 11.3% fat. In 300 g of alfalfa feed, the mass of fat is $\\frac{11.3}{100} \\times 300$ = 33.9 g.",
+      "wrong": {
+        "A": "6.0 g is 2.0% of 300 g, which is the mass of fat in 300 g of soybean feed rather than alfalfa feed.",
+        "B": "18.0 g is 6.0% of 300 g, which is the mass of fibre in 300 g of alfalfa feed rather than fat.",
+        "D": "160.5 g is 53.5% of 300 g, which is the mass of protein in 300 g of alfalfa feed rather than fat."
+      },
+      "checked": "machine"
+    },
+    "8(a)(i)": {
+      "key": "A",
+      "idea": "Adaptations can be anatomical (physical structures), behavioural (actions) or physiological (internal body processes).",
+      "right": "An enlarged bone acting as a thumb is a physical feature of the skeleton, so it is an anatomical adaptation.",
+      "wrong": {
+        "B": "A behavioural adaptation is a pattern of actions or behaviour an organism carries out, not a physical bone structure.",
+        "C": "A physiological adaptation is an internal metabolic or chemical process, not a structural feature such as a bone.",
+        "D": "Seasonal is not one of the three categories of adaptation (anatomical, behavioural and physiological)."
+      },
+      "checked": "machine"
+    }
+  }
+}
