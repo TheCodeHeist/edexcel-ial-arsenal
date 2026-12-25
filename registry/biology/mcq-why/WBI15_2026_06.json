@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2026_06",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "B",
+      "idea": "DNA nucleotides contain deoxyribose sugar and the bases A, T, C or G. RNA nucleotides contain ribose sugar and replace thymine with uracil.",
+      "right": "Every DNA mononucleotide has a phosphate group, the pentose sugar deoxyribose, and one nitrogenous base from adenine, thymine, cytosine or guanine. So deoxyribose sugar and thymine belong in DNA.",
+      "wrong": {
+        "A": "Deoxyribose is the DNA sugar, but uracil is only found in RNA; DNA uses thymine instead.",
+        "C": "Ribose sugar and uracil are both found in RNA mononucleotides, not in DNA.",
+        "D": "Thymine is a DNA base, but ribose is the sugar in RNA; DNA has deoxyribose, which has one fewer oxygen atom."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "D",
+      "idea": "Phosphodiester bonds link the sugar of one nucleotide to the phosphate group of the next to build the sugar-phosphate backbone.",
+      "right": "Condensation reactions join the phosphate group on carbon 5 of one mononucleotide to the hydroxyl group on carbon 3 of the next sugar. This forms a strong covalent phosphodiester bond along a single strand.",
+      "wrong": {
+        "A": "Glycosidic bonds join monosaccharides together in carbohydrates like starch and cellulose, not nucleotides.",
+        "B": "Hydrogen bonds form between complementary bases across two opposite DNA strands, rather than joining nucleotides along one chain.",
+        "C": "Peptide bonds link amino acids together to form polypeptides, not mononucleotides."
+      },
+      "checked": "machine"
+    },
+    "2(b)(i)": {
+      "key": "B",
+      "idea": "Mitochondria release energy as ATP by aerobic respiration, and in a rod cell they are packed into the inner segment.",
+      "right": "Label K points to the mitochondria in the inner segment of the rod cell. These organelles carry out aerobic respiration to supply ATP for processes such as sodium-potassium pumping and rhodopsin resynthesis.",
+      "wrong": {
+        "A": "J is not where the mitochondria are. The small dots at K are the mitochondria, which release energy by aerobic respiration.",
+        "C": "L points to the nucleus in the cell body, which stores genetic material rather than releasing energy.",
+        "D": "M points to the synaptic region at the base of the rod cell where neurotransmitter is released onto a bipolar neurone."
+      },
+      "checked": "human"
+    },
+    "3(a)(i)": {
+      "key": "C",
+      "idea": "Selective reabsorption of useful solutes like glucose and amino acids happens in the proximal convoluted tubule (PCT).",
+      "right": "T points to the proximal convoluted tubule, the coiled section right after Bowman's capsule. Its epithelial cells have microvilli and many mitochondria to actively reabsorb all glucose and amino acids back into the blood.",
+      "wrong": {
+        "A": "Q points to the loop of Henle, which sets up a water potential gradient in the medulla for osmoregulation rather than selective reabsorption of glucose.",
+        "B": "S points to the arteriole bringing blood into the glomerulus for ultrafiltration, not a tubule where reabsorption happens.",
+        "D": "V points to the collecting duct, where water reabsorption is controlled for osmoregulation after useful solutes have already been reabsorbed."
+      },
+      "checked": "machine"
+    },
+    "4(b)(i)": {
+      "key": "D",
+      "idea": "Coiling a polypeptide chain into an alpha-helix stabilised by hydrogen bonds forms a secondary protein structure.",
+      "right": "K brackets a regular coiled section of the polypeptide chain, which is an alpha-helix. Alpha-helices and beta-pleated sheets are secondary structures held together by hydrogen bonds.",
+      "wrong": {
+        "A": "Globular describes the overall compact 3D shape of a whole folded protein like an enzyme, not a single alpha-helix coil.",
+        "B": "Microfibrils are bundles of cellulose polysaccharide chains in plant cell walls, not parts of a peptide hormone.",
+        "C": "Primary structure is just the linear sequence of amino acids joined by peptide bonds, before the chain coils into a helix."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "A",
+      "idea": "An extensor muscle contracts to straighten a joint. At the knee, the quadriceps on the front of the thigh extends the lower leg.",
+      "right": "J points to the quadriceps muscle on the front of the thigh. When it contracts, it pulls on the shin bone across the knee to straighten the leg, making it an extensor muscle.",
+      "wrong": {
+        "B": "K points to the hamstrings at the back of the thigh, which act as a flexor muscle by contracting to bend the knee.",
+        "C": "L points to the calf muscle (gastrocnemius) at the back of the lower leg, which bends the foot downwards rather than extending the knee.",
+        "D": "M points to the foot, not to an extensor muscle that straightens the leg at the knee."
+      },
+      "checked": "human"
+    },
+    "5(a)(ii)": {
+      "key": "B",
+      "idea": "During muscle contraction, actin slides over myosin towards the centre of the sarcomere, shortening the sarcomere and narrowing both the I band and H band.",
+      "right": "As actin filaments slide inwards over myosin, the Z lines are pulled closer together (statement 3), so each sarcomere shortens (statement 1). Statement 2 is wrong because the H band gets narrower, not wider.",
+      "wrong": {
+        "A": "Statement 1 is true, but statement 2 is false because the H band becomes narrower, not wider, as actin slides into the centre of the sarcomere.",
+        "C": "Statement 3 is true, but statement 2 is false: overlapping increases during contraction, so the H band shrinks rather than widening.",
+        "D": "Statements 1 and 3 are true, but statement 2 is false because both the I band and the H band become narrower when a muscle contracts."
+      },
+      "checked": "human"
+    },
+    "7(a)(i)": {
+      "key": "A",
+      "idea": "Pr absorbs red light (660 nm) to convert into active Pfr, while Pfr slowly breaks down back into Pr in the dark.",
+      "right": "Pfr is the active but less stable form, so it slowly breaks down into Pr in the dark. Pr (P660) absorbs red light around 660 nm, converting into Pfr. So row A is correct.",
+      "wrong": {
+        "B": "Pfr breaks down in the dark, but it absorbs far-red light (730 nm), not red light.",
+        "C": "This swaps the two forms: Pr is stable in the dark and absorbs red light, whereas Pfr breaks down in the dark and absorbs far-red light.",
+        "D": "Pr absorbs red light, but it is stable in the dark; it is Pfr that slowly converts back to Pr in darkness."
+      },
+      "checked": "machine"
+    },
+    "7(a)(ii)": {
+      "key": "A",
+      "idea": "The final light exposure decides whether seeds end up with Pfr (after red light) or Pr (after far-red light).",
+      "right": "Groups 2 and 4 have red light as their final light treatment and show high germination (88% and 98%). Red light converts Pr to Pfr, showing that Pfr causes germination (statement 2 only).",
+      "wrong": {
+        "B": "Groups 3 and 5 have far-red light as their final light treatment, converting Pfr back into Pr, and only 2% and 4% germinate. So Pr does not cause germination.",
+        "C": "Statement 2 is true, but statement 1 is false: groups 2, 3, 4 and 5 all start with red light yet only germinate well when red light is the final light treatment.",
+        "D": "Both statements 1 and 3 are false: the last light treatment (not the first) controls germination, and finishing light exposure with red light (producing Pfr, not Pr) triggers it."
+      },
+      "checked": "machine"
+    }
+  }
+}
