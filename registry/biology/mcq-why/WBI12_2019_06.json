@@ -1,0 +1,94 @@
+{
+  "paper": "WBI12_2019_06",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "D",
+      "idea": "In a plant stem vascular bundle, xylem vessels sit towards the inside of the stem and appear as large, thick-walled, hollow cells.",
+      "right": "Z points to one of the large, wide, thick-walled cells on the inner side of the vascular bundle, which is a xylem vessel.",
+      "wrong": {
+        "A": "W points to thin-walled parenchyma cells in the cortex near the outside of the stem, not a xylem vessel.",
+        "B": "X points to the outer epidermis layer at the edge of the stem, not a xylem vessel.",
+        "C": "Y points to the phloem tissue (smaller, thinner-walled cells in the middle of the vascular bundle), not a xylem vessel."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "B",
+      "idea": "In a stem vascular bundle, sclerenchyma fibres form a dense cap of small, thick-walled cells on the outer side of the bundle.",
+      "right": "V points to the dark cap of small, thick-walled cells on the outer side of the vascular bundle, which are sclerenchyma fibres.",
+      "wrong": {
+        "A": "U points to a large, thin-walled parenchyma cell in the pith towards the centre of the stem, not a sclerenchyma fibre.",
+        "C": "W points to thin-walled cortex cells beneath the epidermis, not the thick-walled sclerenchyma cap.",
+        "D": "Z points to a large, hollow xylem vessel on the inner side of the vascular bundle, not a sclerenchyma fibre."
+      },
+      "checked": "machine"
+    },
+    "3(b)(i)": {
+      "key": "B",
+      "idea": "In prophase of mitosis, chromosomes condense into visible threads inside the nucleus before lining up across the cell equator.",
+      "right": "In cell Q, the chromosomes have condensed into a dark mass inside the rounded nuclear area and have not yet lined up across the middle, so Q is in prophase.",
+      "wrong": {
+        "A": "In cell P, the chromosomes are lined up along the middle (equator) of the cell, which is metaphase.",
+        "C": "In cell R, the chromatids have separated into two groups moving towards opposite poles, which is anaphase.",
+        "D": "In cell S, two new nuclei have formed at opposite ends of the cell, which is telophase."
+      },
+      "checked": "machine"
+    },
+    "3(c)(i)": {
+      "key": "A",
+      "idea": "Spindle fibres shorten (contract) during anaphase to pull sister chromatids apart towards opposite poles of the cell.",
+      "right": "During anaphase, spindle fibres contract and shorten, pulling the separated chromatids towards opposite poles of the cell.",
+      "wrong": {
+        "B": "In metaphase, spindle fibres hold the chromosomes lined up along the equator rather than shortening to pull them apart.",
+        "C": "In prophase, chromosomes condense and the spindle starts to assemble; spindle fibres do not contract yet.",
+        "D": "In telophase, the chromatids have already reached the poles and the spindle breaks down as new nuclei form."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "B",
+      "idea": "The Golgi apparatus consists of a stack of flattened, curved membrane-bound sacs (cisternae) of decreasing size.",
+      "right": "The Golgi apparatus is made of a stack of curved, flattened membrane-bound sacs of decreasing size, matching the student's description.",
+      "wrong": {
+        "A": "Centrioles are cylindrical structures made of microtubules, not membrane-bound sacs.",
+        "C": "Rough endoplasmic reticulum forms a continuous network of flattened sheets studded with ribosomes, rather than curved sacs of decreasing size.",
+        "D": "Smooth endoplasmic reticulum is a branching network of tubular membranes without ribosomes, not curved sacs of decreasing size."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "A",
+      "idea": "Amyloplasts are organelles in plant cells that synthesise and store starch grains.",
+      "right": "An amyloplast is the plant cell organelle specialised to store starch grains.",
+      "wrong": {
+        "B": "The middle lamella is a pectin-rich layer that cements adjacent plant cell walls together, not a starch store.",
+        "C": "Plasmodesmata are narrow cytoplasmic channels through plant cell walls that connect neighbouring cells, not starch stores.",
+        "D": "The tonoplast is the membrane surrounding the vacuole, not a starch-storing organelle."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "B",
+      "idea": "Genetic diversity within a species is measured using the heterozygosity index, which finds the proportion of heterozygotes at a gene locus.",
+      "right": "The heterozygosity index calculates the proportion of individuals in a population that are heterozygous at a gene locus, which measures genetic diversity.",
+      "wrong": {
+        "A": "The Hardy–Weinberg equation estimates allele and genotype frequencies in a population, rather than measuring genetic diversity directly.",
+        "C": "The index of diversity measures species biodiversity in a habitat using species numbers, not genetic diversity within a species.",
+        "D": "The mitotic index is the proportion of cells undergoing mitosis, measuring cell division rather than genetic diversity."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "B",
+      "idea": "In animal cells such as sperm, DNA is found in the nucleus and also inside mitochondria, which have their own circular DNA.",
+      "right": "Two labelled structures contain DNA: Y is the nucleus (containing chromosomal DNA) and Z is a mitochondrion (containing mitochondrial DNA). W (cytoplasm at the tip of the head) and X (acrosome) do not contain DNA.",
+      "wrong": {
+        "A": "Both the nucleus (Y) and the mitochondria (Z) contain DNA, not just the nucleus alone, so the count is 2 rather than 1.",
+        "C": "Neither the cytoplasm at the tip (W) nor the acrosome (X) contains DNA, so only 2 labelled structures contain DNA, not 3.",
+        "D": "Only the nucleus (Y) and mitochondria (Z) contain DNA; the cytoplasm at the tip (W) has no DNA and the acrosome (X) holds digestive enzymes."
+      },
+      "checked": "machine"
+    }
+  }
+}
