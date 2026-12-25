@@ -1,0 +1,61 @@
+{
+  "paper": "WBI14_2024_01",
+  "status": "checked",
+  "parts": {
+    "1(a)": {
+      "key": "D",
+      "idea": "Skin is a physical barrier and stomach acid is a chemical barrier that both protect the body from bacterial infection.",
+      "right": "Skin forms a tough physical outer barrier that stops bacteria entering the body. Stomach acid has a low pH that kills bacteria swallowed in food or drink, acting as a chemical barrier.",
+      "wrong": {
+        "A": "Stomach acid is a chemical barrier, but antigens are molecules on cell surfaces that trigger an immune response rather than acting as a barrier.",
+        "B": "Neither acts as a barrier against bacteria. Antigens are molecules that trigger an immune response, and interferons are proteins that defend against viruses.",
+        "C": "Skin is a physical barrier, but interferons are antiviral proteins produced by infected cells and do not act as a barrier against bacteria."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "D",
+      "idea": "Non-cyclic photophosphorylation produces both ATP and reduced NADP in the light-dependent reactions for use in the light-independent reactions.",
+      "right": "Non-cyclic photophosphorylation makes both ATP and reduced NADP, which are used in the light-independent reactions to convert GP into GALP. Oxidised NADP is what returns to the light-dependent reactions after hydrogen is removed.",
+      "wrong": {
+        "A": "Cyclic photophosphorylation only makes ATP and not reduced NADP. Also, oxidised NADP is a reactant in the light-dependent reactions rather than a product sent to the Calvin cycle.",
+        "B": "Cyclic photophosphorylation produces ATP only and cannot form reduced NADP. Non-cyclic photophosphorylation is needed to supply both products.",
+        "C": "Non-cyclic photophosphorylation is right, but it produces reduced NADP rather than oxidised NADP. Reduced NADP supplies the hydrogen needed in the light-independent reactions."
+      },
+      "checked": "machine"
+    },
+    "3(b)": {
+      "key": "D",
+      "idea": "Sympatric speciation forms a new species while both populations remain in the same geographical area without physical separation.",
+      "right": "In this row, the light grey population forms inside the original dark grey area rather than moving apart. Both stay in the same place while becoming reproductively isolated, shown by the dashed border around the new species.",
+      "wrong": {
+        "A": "Here the original population is split into two separate parts, so the two groups are cut off from each other. That is allopatric speciation, not sympatric.",
+        "B": "This shows part of the original population moving outwards into an adjacent area rather than staying within the original range, so it does not represent sympatric speciation.",
+        "C": "This shows part of the original population moving outwards and becoming completely separated from the original population, which represents geographical separation rather than sympatric speciation."
+      },
+      "checked": "human"
+    },
+    "4(b)": {
+      "key": "B",
+      "idea": "Pioneer species are the first organisms to colonise newly exposed, bare ground immediately in front of a retreating glacier.",
+      "right": "Q points to the most recently exposed bare ground right at the glacier's current front edge. Only pioneer species have had time to colonise this newly exposed ground.",
+      "wrong": {
+        "A": "P points to the ice of the glacier itself, behind its current front edge. Pioneer species cannot colonise bare ground until the ice retreats.",
+        "C": "R is further from the glacier's current front edge than Q, so that ground has been exposed for longer and later species have had time to colonise as well.",
+        "D": "S is the furthest of the labelled points from the glacier's current front edge, close to the 1980 edge. That ground has been exposed the longest and supports later stages of succession rather than pioneer species only."
+      },
+      "checked": "machine"
+    },
+    "4(c)(i)": {
+      "key": "D",
+      "idea": "Succession is the gradual change in abiotic soil conditions and the community of organisms in an area over time.",
+      "right": "As organisms colonise bare ground, they change soil depth and nutrient levels, allowing new species to establish. This directional change in both soil conditions and organisms over time is succession.",
+      "wrong": {
+        "A": "Anthropogenic means caused or influenced by human activity, not the natural change in soil and communities over time.",
+        "B": "Evolution is the change in allele frequencies and heritable characteristics in a population over generations, not changes in soil conditions and communities.",
+        "C": "Speciation is the formation of new species from an existing species, not the changing sequence of soil and organisms in a habitat."
+      },
+      "checked": "machine"
+    }
+  }
+}
