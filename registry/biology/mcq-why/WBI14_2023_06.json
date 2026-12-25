@@ -1,0 +1,72 @@
+{
+  "paper": "WBI14_2023_06",
+  "status": "checked",
+  "parts": {
+    "2(b)(i)": {
+      "key": "D",
+      "idea": "DNA samples are amplified using PCR to make many copies, then separated by fragment size using gel electrophoresis.",
+      "right": "PCR copies the small DNA samples from the crime scenes so there is enough to test, and gel electrophoresis separates the fragments by size to compare DNA profiles.",
+      "wrong": {
+        "A": "Electron microscopy views tiny cell structures at high magnification and cannot analyse DNA sequences or profiles.",
+        "B": "Entomology studies insects to help estimate time of death, and electron microscopy views ultrastructure; neither analyses DNA.",
+        "C": "Gel electrophoresis analyses DNA fragments, but entomology is the study of insects rather than a DNA analysis procedure."
+      },
+      "checked": "machine"
+    },
+    "3(b)(ii)": {
+      "key": "B",
+      "idea": "The $R_f$ value is the distance moved by the spot divided by the distance moved by the solvent front from the origin.",
+      "right": "The spot has moved about three-quarters of the way from the origin to the solvent front, giving an $R_f$ value near 0.75. In the table, 0.75 matches tetracycline using method 2.",
+      "wrong": {
+        "A": "Tetracycline using method 1 has an $R_f$ of 0.51, which would place the spot halfway between the origin and the solvent front rather than three-quarters of the way up.",
+        "C": "Vancomycin using method 1 has an $R_f$ of 0.09, which would leave the spot very close to the origin line.",
+        "D": "Vancomycin using method 2 has an $R_f$ of 0.29, which would place the spot less than a third of the way up from the origin."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "C",
+      "idea": "Cellulose is an unbranched polymer of $\\beta$-glucose monomers joined by $\\beta$-1,4 glycosidic bonds.",
+      "right": "Cellulose consists of straight chains of $\\beta$-glucose linked by $\\beta$ 1-4 glycosidic bonds, so digesting cellulose breaks $\\beta$ 1-4 glycosidic bonds.",
+      "wrong": {
+        "A": "$\\alpha$ 1-4 glycosidic bonds join $\\alpha$-glucose monomers in starch (amylose and amylopectin) and glycogen, not cellulose.",
+        "B": "$\\alpha$ 1-6 glycosidic bonds form the side branches in amylopectin and glycogen, not the chains in cellulose.",
+        "D": "Cellulose is an unbranched straight-chain polymer of $\\beta$-glucose, so it does not contain 1-6 branching bonds."
+      },
+      "checked": "machine"
+    },
+    "4(c)(i)": {
+      "key": "D",
+      "idea": "Follow the panda's development from cubs to young adults to adults and match each stage to the bacterium that peaks at that stage.",
+      "right": "Streptococcus has its highest bar in cubs and then decreases, Escherichia and Shigella peaks in young adults, and Clostridium rises across all three stages to peak in adults. From cubs to adults, the sequence is Streptococcus, then Escherichia and Shigella, then Clostridium.",
+      "wrong": {
+        "A": "Clostridium peaks in adults rather than cubs, and Streptococcus peaks in cubs rather than young adults.",
+        "B": "Escherichia and Shigella peaks in young adults rather than cubs, and Streptococcus peaks in cubs rather than adults.",
+        "C": "Streptococcus peaks first in cubs and Escherichia and Shigella peaks later in young adults, so Streptococcus comes before Escherichia and Shigella."
+      },
+      "checked": "machine"
+    },
+    "6(b)(i)": {
+      "key": "B",
+      "idea": "Divide the total number of cases by the number of deaths to express the death rate as 1 in $N$.",
+      "right": "There were $229 \\times 10^6$ cases and $4.09 \\times 10^5$ deaths. Dividing $\\frac{229 \\times 10^6}{4.09 \\times 10^5} = 560$, which rounds to approximately 1 death in 600 cases.",
+      "wrong": {
+        "A": "1 in 180 is over three times higher than the real rate; $\\frac{229 \\times 10^6}{4.09 \\times 10^5}$ is about 560, not 180.",
+        "C": "1 in 1800 is three times lower than the real rate; dividing $229 \\times 10^6$ by $4.09 \\times 10^5$ gives about 560, not 1800.",
+        "D": "1 in 6000 is ten times lower than the real rate, being out by a factor of ten when handling $10^6$ and $10^5$."
+      },
+      "checked": "machine"
+    },
+    "6(b)(ii)": {
+      "key": "D",
+      "idea": "Subtract the young children's deaths from the total to get the deaths in other age groups, then write the ratio with the second number as 1.0.",
+      "right": "Total deaths are $4.09 \\times 10^5 = 409\\,000$, so deaths in other age groups are $409\\,000 - 274\\,000 = 135\\,000$. Dividing both by $135\\,000$ gives $2.03 : 1.0$, which rounds to $2.0 : 1.0$.",
+      "wrong": {
+        "A": "This compares young child deaths to total deaths ($274\\,000 : 409\\,000 \\approx 0.7 : 1.0$) instead of subtracting to get the $135\\,000$ deaths in other age groups.",
+        "B": "Be careful: $1.0 : 0.5$ is really the same ratio as $2.0 : 1.0$, because $135\\,000 \\div 274\\,000 \\approx 0.5$. The mark scheme still accepts only D, which writes the ratio with the second number as 1.0, so use that form.",
+        "C": "This compares young child deaths to total deaths ($274\\,000 : 409\\,000 \\approx 1.0 : 1.5$) rather than comparing them to the $135\\,000$ deaths in other age groups."
+      },
+      "checked": "human"
+    }
+  }
+}
