@@ -1,0 +1,94 @@
+{
+  "paper": "WBI14_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "C",
+      "idea": "In the carbon cycle, plants release carbon dioxide to the atmosphere by respiration, and dead plant matter enters the soil through decomposition.",
+      "right": "Arrow Q goes from plants to the atmosphere, so Q is respiration releasing carbon dioxide into the air. Arrow R goes from plants to the soil, so R is decomposition breaking down dead plant material.",
+      "wrong": {
+        "A": "Arrow Q goes from plants to the atmosphere, which is respiration. Photosynthesis moves carbon dioxide the opposite way, from the atmosphere into plants.",
+        "B": "Arrow Q goes from plants to the atmosphere (respiration, not photosynthesis), and arrow R goes from plants to the soil (decomposition, not respiration).",
+        "D": "Arrow R goes from plants to the soil, which is decomposition. Photosynthesis takes carbon dioxide from the atmosphere into plants."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "C",
+      "idea": "Carbon dioxide moves from the atmosphere into the oceans by dissolving in the surface water.",
+      "right": "Process S is the arrow from the atmosphere into the oceans. Carbon dioxide gas enters ocean water passively by dissolving.",
+      "wrong": {
+        "A": "Active transport uses ATP to move molecules or ions across a cell membrane against a concentration gradient, not carbon dioxide entering ocean water.",
+        "B": "Condensation is a gas turning into a liquid (such as water vapour forming liquid water), not carbon dioxide gas dissolving into existing ocean water.",
+        "D": "Osmosis is the net movement of water molecules across a partially permeable membrane down a water potential gradient, not carbon dioxide entering ocean water."
+      },
+      "checked": "machine"
+    },
+    "1(b)": {
+      "key": "B",
+      "idea": "Animals store carbohydrates as glycogen, whereas plants store carbohydrates as starch and build cell walls from cellulose.",
+      "right": "Animal biomass stores carbohydrate as glycogen and does not contain starch or cellulose. Plant biomass contains both cellulose (in cell walls) and starch (for energy storage).",
+      "wrong": {
+        "A": "Animals do not make or contain cellulose, which is a plant cell wall polysaccharide, and plants store starch as well as having cellulose.",
+        "C": "Animals store glycogen, not starch. Starch is a storage polysaccharide found in plants, not animals.",
+        "D": "This swaps the storage polysaccharides: animals store glycogen rather than starch, and plants contain starch and cellulose rather than glycogen."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "C",
+      "idea": "In the light-dependent reactions, photolysis of water happens inside the thylakoid space, and ATP synthase makes ATP in the stroma.",
+      "right": "Process R breaks down water (H₂O), which takes place inside the thylakoid space, so side Q is inside the thylakoid. Process S makes ATP as hydrogen ions pass out through ATP synthase into the stroma, so side P is the stroma.",
+      "wrong": {
+        "A": "This puts the inside of the thylakoid on side P instead of side Q, and puts cytoplasm on side Q even though the thylakoid membrane is inside a chloroplast.",
+        "B": "This swaps the two sides: photolysis of water (process R) happens inside the thylakoid on side Q, while ATP is made in the stroma on side P.",
+        "D": "Side P is the stroma, but side Q is inside the thylakoid, not cytoplasm. The thylakoid membrane is inside a chloroplast rather than next to the cytoplasm."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "A",
+      "idea": "Anthropogenic means caused by human activity.",
+      "right": "Environmental changes brought about by human activities, such as logging rainforests, are described as anthropogenic.",
+      "wrong": {
+        "B": "Endemic describes a species that occurs naturally in only one limited geographical area, not human-caused environmental change.",
+        "C": "Forensic refers to using scientific methods to investigate crimes or legal questions, not human-caused environmental change.",
+        "D": "Myogenic means originating within muscle tissue itself (such as heart muscle contracting without nerve impulses), not human-caused environmental change."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "D",
+      "idea": "An environment is all the physical (abiotic) and biological (biotic) conditions in the region where organisms live.",
+      "right": "Environment includes both the physical conditions (such as temperature and rainfall) and the biological conditions (such as other organisms) in a region where organisms live.",
+      "wrong": {
+        "A": "The place where organisms live is the definition of a habitat, not the environment.",
+        "B": "Interactions between living organisms in a food web describe only biotic feeding relationships, leaving out the physical conditions.",
+        "C": "Climatic conditions such as rainfall and temperature are only abiotic factors and leave out the biological conditions."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "C",
+      "idea": "Lactose is a disaccharide made of one glucose molecule and one galactose molecule joined by a glycosidic bond.",
+      "right": "Digestion hydrolyses the glycosidic bond in lactose, releasing its two monosaccharide monomers: glucose and galactose.",
+      "wrong": {
+        "A": "Sucrose is itself a disaccharide rather than a product of lactose digestion, and fructose is not part of lactose.",
+        "B": "Galactose is one product, but lactose contains glucose as its other monomer, not fructose.",
+        "D": "Glucose is one product, but sucrose is a disaccharide (made of glucose and fructose) rather than the galactose found in lactose."
+      },
+      "checked": "machine"
+    },
+    "6(c)(i)": {
+      "key": "D",
+      "idea": "Read the highest point of each elephant from the height axis, then divide the savannah elephant's height by the forest elephant's height.",
+      "right": "Each metre on the height axis is split into 10 small divisions, so each one is 0.1 m. The highest point of the savannah elephant is 3.4 m and the highest point of the forest elephant is 2.7 m. $\\frac{3.4}{2.7} = 1.259...$, which rounds to 1.26.",
+      "wrong": {
+        "A": "1.18 is too low. Using the highest points, $\\frac{3.4}{2.7} = 1.26$.",
+        "B": "1.19 is too low. Using the highest points, $\\frac{3.4}{2.7} = 1.26$.",
+        "C": "$\\frac{3.4}{2.7} = 1.259...$, which rounds up to 1.26 to two decimal places rather than 1.25."
+      },
+      "checked": "human"
+    }
+  }
+}
