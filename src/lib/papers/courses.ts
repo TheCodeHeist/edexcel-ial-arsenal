@@ -12,26 +12,34 @@
        "from": "quick-p1",                                         (optional) the course of the same unit it began as a copy of
        "sections": [
          { "title": "Algebra and functions", "lessons": [
-           { "id": "indices-video", "type": "resource", "title": "Laws of indices", "resource": "r42", "points": ["P1.1.1"], "minutes": 9 },
-           { "id": "indices", "type": "article", "title": "Indices in one page", "points": ["P1.1.1"], "text": "Markdown with $LaTeX$",
-             "source": "student", "by": { "name": "…" } },
-           { "id": "indices-quiz", "type": "quiz", "title": "Check: indices", "points": ["P1.1.1"], "source": "ai", "checked": true,
-             "questions": [{ "q": "…", "options": ["…", "…"], "answer": 0, "why": "…" }] },
-           { "id": "indices-lab", "type": "lab", "title": "See it on a graph", "slug": "graph-lab", "tab": "…", "text": "What to try.", "points": [] },
-           { "id": "indices-practice", "type": "practice", "title": "Past-paper questions", "points": ["P1.1.1", "P1.1.2"] }
+           { "id": "indices", "title": "Laws of indices", "points": ["P1.1.1"], "minutes": 12,
+             "source": "student", "by": { "name": "…" },
+             "blocks": [
+               { "type": "heading", "level": 2, "text": "Multiplying powers" },
+               { "type": "text", "text": "Markdown with $LaTeX$" },
+               { "type": "resource", "resource": "r42" },
+               { "type": "table", "rows": [["Rule", "Example"], ["$a^m a^n = a^{m+n}$", "$2^3 \\times 2^2 = 2^5$"]] },
+               { "type": "heading", "level": 3, "text": "Check" },
+               { "type": "quiz", "questions": [{ "q": "…", "options": ["…", "…"], "answer": 0, "why": "…" }] },
+               { "type": "lab", "slug": "graph-lab", "tab": "…" },
+               { "type": "practice", "points": ["P1.1.1", "P1.1.2"] }
+             ] }
          ] }
        ]
      }
 
-   Lesson types: `resource` is a video or notes from resources.json (so it's credited, reviewed and link-checked like
-   any other resource, and a YouTube video plays on the page); `article` is words written for the course; `quiz` is
-   a short check with a reason for every answer; `lab` opens one of our labs; `practice` is the real past-paper
-   questions on its spec points, with a mock made only of them.
+   Everything in a course has a place in one tree, in order: course, sections, lessons, then each lesson's blocks,
+   where a heading holds what follows it (courseRules.ts). Blocks: `heading` (level 2 or 3) and `text` (Markdown and
+   maths) and `table` are written for the course; `resource` is a video or notes from resources.json (so it's
+   credited, reviewed and link-checked like any other resource, and a YouTube video plays on the page); `quiz` is a
+   short check with a reason for every answer; `lab` opens one of our labs; `practice` is the real past-paper
+   questions on its spec points, with a mock made only of them. A lesson's icon is what it mostly is (lessonKind()).
 
-   Who wrote what is never hidden. Every article and quiz says where it came from: `source` is "student",
-   "maintainer" or "ai". AI drafts are made only on a maintainer's call, are labelled on the page, and show only once
-   a maintainer has read them (`checked: true`); a student who rewrites one replaces it, with their own credit.
-   A quiz is a revision check written for the course, never a mark scheme: nothing in it is presented as Pearson's.
+   Who wrote what is never hidden. Every lesson with words or a quiz in it says where it came from: `source` is
+   "student", "maintainer" or "ai". AI drafts are made only on a maintainer's call, are labelled on the page, and show
+   only once a maintainer has read them (`checked: true`); a student who rewrites one replaces it, with their own
+   credit. A quiz is a revision check written for the course, never a mark scheme: nothing in it is presented as
+   Pearson's.
 
    Which course a unit recommends is a maintainer's choice, not a maker's, so it lives in its own file,
    registry/<subject>/courses/recommended.json ({ "WMA11": "<course id>" }). The others follow it, the ones covering
@@ -49,7 +57,7 @@ import { renderLessonText, renderLessonLine } from './lessonText';
 /** Subjects with courses. Maths first (owner, 2026-12-27); the others follow one at a time. */
 export const COURSE_SUBJECTS: Subject[] = ['maths'];
 
-import { courseProblems, type CourseFile, type LessonFile, type Source } from './courseRules';
+import { courseProblems, lessonKind, type Block, type CourseFile, type LessonFile, type LessonKind, type Source } from './courseRules';
 export type { CourseFile, LessonFile, Source };
 
 const COURSE_FILES = import.meta.glob<CourseFile>('/registry/*/courses/*/*.json', { eager: true, import: 'default' });
@@ -57,24 +65,33 @@ const RECOMMENDED = import.meta.glob<Record<string, string>>('/registry/*/course
 const recommendedFor = (subject: Subject, unit: string) => RECOMMENDED[`/registry/${subject}/courses/recommended.json`]?.[unit];
 
 /* What a page needs, ready to draw. */
-export type LessonType = LessonFile['type'];
+export type LessonType = LessonKind;
 export interface Origin { source: Source; by?: Credit }
+/** A quiz's questions and options as HTML (they hold maths), with the words alone for screen readers. */
+export type QuizView = { q: string; options: { html: string; text: string }[]; answer: number; why?: string }[];
+/** One block of a lesson, ready to draw. */
+export type BlockView =
+  | { type: 'heading'; level: 2 | 3; html: string; anchor: string }
+  | { type: 'text'; html: string }
+  | { type: 'table'; head: string[]; rows: string[][] }
+  | { type: 'resource'; resource?: Resource }
+  | { type: 'quiz'; quiz: QuizView }
+  | { type: 'lab'; title: string; href: string }
+  | { type: 'practice'; points: { id: string; short: string; parts: number }[]; mockHref: string };
 export interface Lesson {
   id: string;
   /** progress key: '<unit>/<course>/<lesson>' */
   key: string;
+  /** what it mostly is, for its icon and label */
   type: LessonType;
   title: string;
   href: string;
   minutes?: number;
   points: { id: string; short: string; parts: number }[];
+  blocks: BlockView[];
+  /** the one video or notes, when that's what the lesson is (its label says Video or Reading) */
   resource?: Resource;
-  html?: string;
   origin?: Origin;
-  /** questions and options as HTML (they hold maths), with the words alone for screen readers */
-  quiz?: { q: string; options: { html: string; text: string }[]; answer: number; why?: string }[];
-  lab?: { title: string; href: string };
-  mockHref?: string;
 }
 export interface Course {
   subject: Subject;
@@ -135,7 +152,8 @@ const mockHref = (subject: Subject, unit: string, topics: string[] = []) =>
 /* About 200 words a minute; LaTeX and Markdown marks don't count. */
 const readMinutes = (text: string) => Math.max(1, Math.round(text.replace(/\$[^$]*\$/g, ' x ').split(/\s+/).filter(Boolean).length / 200));
 /* AI drafts show only once a maintainer has read them. */
-const shown = (l: LessonFile) => !('source' in l) || l.source !== 'ai' || l.checked === true;
+const shown = (l: LessonFile) => l.source !== 'ai' || l.checked === true;
+const slugOf = (text: string) => text.toLowerCase().replace(/\$[^$]*\$/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'part';
 
 /** A unit's courses: the recommended one first, then the ones covering most of the spec. Empty if nobody has built one. */
 export function coursesFor(subject: Subject, unit: string): Course[] {
@@ -154,30 +172,37 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
   const base = `${unitHref}${id}/`;
   const point = (id: string) => ({ id, short: all.find((p) => p.id === id)?.short ?? id, parts: parts.get(id)?.length ?? 0 });
 
+  const resources = resourcesFor(subject);
+  const view = (b: Block, i: number): BlockView => {
+    switch (b.type) {
+      case 'heading': return { type: 'heading', level: b.level, html: renderLessonLine(b.text), anchor: `${slugOf(b.text)}-${i + 1}` };
+      case 'text': return { type: 'text', html: renderLessonText(b.text) };
+      case 'table': return { type: 'table', head: b.rows[0].map(renderLessonLine), rows: b.rows.slice(1).map((r) => r.map(renderLessonLine)) };
+      case 'resource': return { type: 'resource', resource: resources.find((r) => r.id === b.resource) };
+      case 'quiz': return { type: 'quiz', quiz: b.questions.map((x) => ({ q: renderLessonText(x.q), answer: x.answer, why: x.why && renderLessonText(x.why),
+        options: x.options.map((o) => ({ html: renderLessonLine(o), text: o.replace(/\$/g, '') })) })) };
+      case 'lab': { const t = TOOLS.find((x) => x.slug === b.slug)!; return { type: 'lab', title: t.title, href: `/next/${t.subject}/${t.slug}/${b.tab ? `#${b.tab}` : ''}` }; }
+      case 'practice': return { type: 'practice', points: b.points.map(point), mockHref: mockHref(subject, unit, b.points) };
+    }
+  };
   const sections = file.sections.map((sec) => ({
     title: sec.title,
     lessons: sec.lessons.filter(shown).map((l): Lesson => {
-      const out: Lesson = { id: l.id, key: `${unit}/${id}/${l.id}`, type: l.type, title: l.title, href: `${base}${l.id}/`,
-                            minutes: l.minutes, points: (l.points ?? []).map(point) };
-      if (l.type === 'resource') out.resource = resourcesFor(subject).find((r) => r.id === l.resource);
-      if (l.type === 'article') { out.html = renderLessonText(l.text); out.minutes ??= readMinutes(l.text); }
-      if (l.type === 'lab') {
-        const t = TOOLS.find((x) => x.slug === l.slug)!;
-        out.lab = { title: t.title, href: `/next/${t.subject}/${t.slug}/${l.tab ? `#${l.tab}` : ''}` };
-        if (l.text) out.html = renderLessonText(l.text);
-      }
-      if (l.type === 'quiz') {
-        out.quiz = l.questions.map((x) => ({ q: renderLessonText(x.q), answer: x.answer, why: x.why && renderLessonText(x.why),
-          options: x.options.map((o) => ({ html: renderLessonLine(o), text: o.replace(/\$/g, '') })) }));
-        out.minutes ??= Math.max(1, Math.round(l.questions.length * 0.75));
-      }
-      if (l.type === 'practice') out.mockHref = mockHref(subject, unit, l.points ?? []);
-      if ('source' in l) out.origin = { source: l.source, by: l.by };
-      return out;
+      const blocks = l.blocks.map(view);
+      const type = lessonKind(l.blocks);
+      // without a time given: reading at about 200 words a minute, plus a little for each quiz question
+      const words = l.blocks.flatMap((b) => (b.type === 'text' ? [b.text] : b.type === 'table' ? b.rows.flat() : [])).join(' ');
+      const questions = l.blocks.reduce((n, b) => n + (b.type === 'quiz' ? b.questions.length : 0), 0);
+      const guess = words.trim() || questions ? (words.trim() ? readMinutes(words) : 0) + Math.round(questions * 0.75) : undefined;
+      const one = type === 'resource' ? blocks.find((b) => b.type === 'resource') : undefined;
+      return { id: l.id, key: `${unit}/${id}/${l.id}`, type, title: l.title, href: `${base}${l.id}/`,
+               minutes: l.minutes ?? (guess || undefined), points: (l.points ?? []).map(point), blocks,
+               ...(one?.type === 'resource' && one.resource ? { resource: one.resource } : {}),
+               ...(l.source ? { origin: { source: l.source, by: l.by } } : {}) };
     }),
   })).filter((s) => s.lessons.length);
   const lessons = sections.flatMap((s) => s.lessons);
-  const covered = new Set(lessons.flatMap((l) => l.points.map((p) => p.id)));
+  const covered = new Set(lessons.flatMap((l) => [...l.points, ...l.blocks.flatMap((b) => (b.type === 'practice' ? b.points : []))].map((p) => p.id)));
   const from = file.from ? filesFor(subject, unit).find(([x]) => x === file.from) : undefined;
   return {
     subject, unit, id, title: file.title, unitTitle: u.title, intro: file.intro, by: file.by ?? [], sections, lessons,

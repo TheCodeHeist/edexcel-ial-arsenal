@@ -7,12 +7,14 @@
   import { Button } from '../ui/button';
   import { setDone } from './progress.svelte';
 
-  let { subject, lesson, questions, preview = false }: {
+  let { subject, lesson, questions, preview = false, finish = true }: {
     subject: string;
     lesson: string;
     questions: { q: string; options: { html: string; text: string }[]; answer: number; why?: string }[];
     /** the course builder's preview: works the same, but finishing it doesn't tick the lesson */
     preview?: boolean;
+    /** answering it all finishes the lesson: only when it's the lesson's one quiz */
+    finish?: boolean;
   } = $props();
 
   const L = 'ABCDE';
@@ -24,7 +26,7 @@
   function pick(i: number, o: number) {
     if (picks[i] !== undefined) return;
     picks[i] = o;
-    if (!preview && Object.keys(picks).length === questions.length) setDone(subject, lesson, true);
+    if (!preview && finish && Object.keys(picks).length === questions.length) setDone(subject, lesson, true);
   }
   function again() { picks = {}; round++; }
 </script>

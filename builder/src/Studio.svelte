@@ -119,14 +119,15 @@
   });
 </script>
 
-<div class="cms">
+<!-- in a course, the menu shrinks to its icons, to make room for the Layers panel -->
+<div class={['cms', route.page === 'course' && draft && 'rail']}>
   <nav class="cms-nav" aria-label="Course Studio">
-    <a class="cms-brand" href="/"><b>Course Studio</b><span>{subjectTitle}</span></a>
+    <a class="cms-brand" href="/" title="Course Studio"><b>Course Studio</b><i aria-hidden="true">CS</i><span>{subjectTitle}</span></a>
     <ul>
       {#each NAV as n (n.page)}
         <li><a href={`#/${n.page}`} aria-current={here === n.page ? 'page' : undefined}
-          onclick={(e) => { e.preventDefault(); go({ page: n.page }); }}>
-          <Icon name={n.icon} width="16" height="16" aria-hidden="true" /> {n.label}
+          onclick={(e) => { e.preventDefault(); go({ page: n.page }); }} title={n.label}>
+          <Icon name={n.icon} width="16" height="16" aria-hidden="true" /> <span class="cms-l">{n.label}</span>
         </a></li>
       {/each}
     </ul>
@@ -168,6 +169,16 @@
   .cms-end{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0 4px}
   .cms-site{font-size:13px;color:var(--muted)}
   .cms-page{overflow-y:auto;min-width:0}
+  .cms-brand i{display:none;font:700 15px/1 var(--f-display);font-style:normal}
+  @media (min-width:761px){
+    :root:not([data-surface="phone"]) .cms.rail{grid-template-columns:60px minmax(0,1fr)}
+    .rail .cms-nav{padding:16px 8px;align-items:center}
+    .rail .cms-brand{padding:6px 0}
+    .rail .cms-brand b,.rail .cms-brand span,.rail .cms-end{display:none}
+    .rail .cms-brand i{display:block}
+    .rail .cms-nav li a{justify-content:center;padding:10px}
+    .rail .cms-l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  }
   .cms-wait{margin:20vh auto;text-align:center;color:var(--muted)}
 
   /* a phone or a narrow window: the menu becomes a bar along the top, and the page scrolls as usual */

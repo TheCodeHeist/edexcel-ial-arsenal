@@ -276,14 +276,18 @@ def test_course():
     unit = json.loads((tmp / "registry/maths/topics.json").read_text())["units"][0]
     p1, p2 = [p["id"] for p in unit["groups"][0]["points"][:2]]
     lab = sorted(contribute.lab_slugs())[0]
+    link = {"url": "https://example.org/indices", "title": "Indices explained", "creator": "Some channel", "kind": "video"}
     outline = {"title": "Indices, fast", "intro": "A quick run.", "sections": [{"title": "Indices", "lessons": [
-        {"id": "watch", "type": "resource", "title": "Watch: indices", "points": [p1],
-         "link": {"url": "https://example.org/indices", "title": "Indices explained", "creator": "Some channel", "kind": "video"}},
-        {"id": "laws", "type": "article", "title": "Laws of indices", "points": [p1, p2], "minutes": 10,
-         "text": "Multiply by adding: $a^m a^n = a^{m+n}$.\n\nA second paragraph.", "by": {"name": "Someone else"}, "source": "maintainer"},
-        {"id": "check", "type": "quiz", "title": "Check", "questions": [{"q": "What is $2^3$?", "options": ["6", "8"], "answer": 1, "why": "2 x 2 x 2."}]},
-        {"id": "try", "type": "lab", "title": "Try it", "slug": lab},
-        {"id": "practise", "type": "practice", "title": "Practise", "points": [p1]}]}]}
+        {"id": "watch", "title": "Watch: indices", "points": [p1], "blocks": [{"type": "resource", "link": link}]},
+        {"id": "laws", "title": "Laws of indices", "points": [p1, p2], "minutes": 10, "by": {"name": "Someone else"}, "source": "maintainer",
+         "blocks": [{"type": "heading", "level": 2, "text": "Multiplying"},
+                    {"type": "text", "text": "Multiply by adding: $a^m a^n = a^{m+n}$.\n\nA second paragraph."},
+                    {"type": "table", "rows": [["Rule", "Example"], ["$a^m a^n$", "$2^5$"]]},
+                    {"type": "heading", "level": 3, "text": "Check"},
+                    {"type": "quiz", "questions": [{"q": "What is $2^2 2^3$?", "options": ["$2^5$", "$2^6$"], "answer": 0}]}]},
+        {"id": "check", "title": "Check", "blocks": [{"type": "quiz", "questions": [{"q": "What is $2^3$?", "options": ["6", "8"], "answer": 1, "why": "2 x 2 x 2."}]}]},
+        {"id": "try", "title": "Try it", "blocks": [{"type": "lab", "slug": lab}]},
+        {"id": "practise", "title": "Practise", "blocks": [{"type": "practice", "points": [p1]}]}]}]}
     out = contribute.check("course", course_post(outline), 7, "")
     assert out["ok"], out["comment"]
     assert "New lessons" in out["comment"] and "example.org/indices" in out["comment"]
@@ -294,11 +298,13 @@ def test_course():
     assert course["by"] == [{"name": "Kai"}]
     # who wrote a lesson comes from the Credit answer, never from the post
     assert lessons["laws"]["source"] == "student" and lessons["laws"]["by"] == {"name": "Kai"} and lessons["laws"]["issue"] == 7
-    assert "\n\n" in lessons["laws"]["text"]
+    assert "\n\n" in lessons["laws"]["blocks"][1]["text"] and lessons["laws"]["blocks"][2]["rows"][1] == ["$a^m a^n$", "$2^5$"]
+    # only lessons with something written in them say who wrote them
+    assert "source" not in lessons["try"] and lessons["check"]["source"] == "student"
     # the pasted link is now a resource, credited to its maker
     res = json.loads((tmp / "registry/maths/resources.json").read_text())["resources"]
     assert res[0]["id"] == "r7-1" and res[0]["creator"] == "Some channel" and res[0]["points"] == [p1]
-    assert lessons["watch"] == {"id": "watch", "type": "resource", "title": "Watch: indices", "points": [p1], "resource": "r7-1"}
+    assert lessons["watch"] == {"id": "watch", "title": "Watch: indices", "points": [p1], "blocks": [{"type": "resource", "resource": "r7-1"}]}
 
     # changes: an unchanged lesson goes as its id and keeps its writer; a changed one becomes the new writer's
     course["by"] = [{"name": "Kai", "github": "kai-maths"}]
@@ -327,9 +333,13 @@ def test_course():
         (course_post(outline, course="other", credit="The name below", name="")
          .replace("indices-fast", "other"), "Name to show"),
         (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][1], "points": ["P9.9.9"]}]}]}, course="x1"), "isn't a WMA11 spec point"),
-        (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][2], "questions": [{"q": "Q?", "options": ["a", "b"], "answer": 2}]}]}]}, course="x2"), "mark which option is right"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][2], "blocks": [{"type": "quiz", "questions": [{"q": "Q?", "options": ["a", "b"], "answer": 2}]}]}]}]}, course="x2"), "mark which option is right"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{"id": "h", "title": "H", "blocks": [{"type": "heading", "level": 3, "text": "Small first"}]}]}]}, course="x6"), "needs a big one above it"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{"id": "h", "title": "H", "blocks": [{"type": "text", "text": "## A heading in text"}]}]}]}, course="x7"), "their own heading block"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{"id": "h", "title": "H", "blocks": [{"type": "table", "rows": [["a", "b"], ["c"]]}]}]}]}, course="x8"), "same number of cells"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{"id": "h", "title": "H", "blocks": []}]}]}, course="x9"), "1 to 60 blocks"),
         (course_post({**outline, "sections": [{"title": "S", "lessons": ["laws"]}]}, course="x3"), "isn't in the course it's based on"),
-        (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][0], "link": {**outline["sections"][0]["lessons"][0]["link"], "url": "javascript:alert(1)"}}]}]}, course="x4"), "Lesson"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][0], "blocks": [{"type": "resource", "link": {**link, "url": "javascript:alert(1)"}}]}]}]}, course="x4"), "block 1"),
         (course_post(changed, "Changes to this course", details=""), "Tell us more"),
         (course_post(outline, course="x5").replace("Maths", "Physics", 1), "only be sent for Maths"),
     ]
