@@ -18,6 +18,10 @@ export const ICONS = {
   flask: 'M9 3h6m-5 0v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9',
   notebook: 'M5 4h14v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 0v16m3-12h6m-6 4h6m-6 4h4',
   redo: 'm16 5 5 5-5 5M21 10H10a5 5 0 0 0 0 10h2',
+  // a course's lesson types (src/lib/papers/courses.ts): a video, a quiz, past-paper practice
+  play: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-2 6.5v7l6-3.5Z',
+  quiz: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.6-2.9 4M12 17.5h.01',
+  pencil: 'M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z',
 } as const;
 
 export type IconName = keyof typeof ICONS;

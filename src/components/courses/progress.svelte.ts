@@ -1,9 +1,10 @@
-/* A student's progress through the revision courses: which spec points they have ticked as done, per subject, saved in
-   the browser as arsenal-course-<subject> (so the backup file in Settings carries it to another device). It is kept
-   by spec point, never by step or section, so a course that is edited or reordered keeps every tick.
+/* A student's progress through the revision courses: which lessons they have finished, per subject, saved in the
+   browser as arsenal-course-<subject> (so the backup file in Settings carries it to another device). It is kept by
+   lesson key ('<unit>/<lesson id>'), and a lesson's id never changes once published, so a course that is edited or
+   reordered keeps every finished lesson.
 
-   One shared state per page: every tick and every meter on the page is its own small island, and they all read this
-   module, so ticking a point moves its section's meter and the unit's at once. Another tab's ticks arrive through the
+   One shared state per page: every control and meter on the page is its own small island, and they all read this
+   module, so finishing a lesson moves the contents list and the meters at once. Another tab's ticks arrive through the
    storage event. */
 import { store } from '../../lib/util';
 

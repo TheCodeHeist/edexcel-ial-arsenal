@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* How much of a course, or one section of it, the student has ticked: a bar and "3 of 12 points". */
+  /* How much of a course the student has finished: a bar and "3 of 12 lessons". `ids` are lesson keys. */
   import { Progress } from '../ui/progress';
   import { doneOf } from './progress.svelte';
 
@@ -9,7 +9,7 @@
 
 <span class="cm">
   <Progress value={ids.length ? n / ids.length : 0} label={label} tone={n === ids.length && n > 0 ? 'good' : undefined} />
-  <span class="cm-n">{n} of {ids.length} {ids.length === 1 ? 'point' : 'points'}</span>
+  <span class="cm-n">{n} of {ids.length} {ids.length === 1 ? 'lesson' : 'lessons'}</span>
 </span>
 
 <style>

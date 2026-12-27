@@ -1,141 +1,231 @@
-/* Revision courses (issue #11): a step-by-step route through one unit, so a student who has been taught it can revise
-   all of it without missing anything.
+/* Revision courses (issue #11): a course per unit, laid out like any online course (sections of lessons, a player,
+   progress), for students who have been taught the unit and want to revise all of it.
 
-   Why a course is mostly built, not written: the spec's own list (registry/<subject>/topics.json) already gives every
-   section and every point in order, and the past papers already give practice for nearly every point. So every unit
-   of a subject in COURSE_SUBJECTS has a course from day one. What people add lives in one optional file per unit,
-   registry/<subject>/courses/<unit>.json, and holds only what can't be built:
+   Everything in a course is written by the community or drafted by AI on a maintainer's call: the course itself, its
+   lessons, its quizzes. The site only puts it together. One file per unit, registry/<subject>/courses/<unit>.json:
 
      {
        "unit": "WMA11",
-       "intro": "One or two sentences for the top of the course.",        (optional)
-       "sections": {                                                      (optional; keyed by the spec's group id)
-         "P1.1": {
-           "recap": { "text": "Markdown with $LaTeX$", "source": "student", "by": { "name": "…", "github": "…" }, "issue": 301 },
-           "steps": [
-             { "type": "resource", "id": "r42" },                         a video or notes from resources.json
-             { "type": "lab", "slug": "graph-lab", "tab": "transform", "why": "Drag a, b and c and watch the curve move." }
-           ]
-         }
-       }
+       "intro": "What this course is and who it's for.",
+       "by": [{ "name": "…", "github": "…" }],                    who put the course together (optional)
+       "sections": [
+         { "title": "Algebra and functions", "lessons": [
+           { "id": "indices-video", "type": "resource", "title": "Laws of indices", "resource": "r42", "points": ["P1.1.1"], "minutes": 9 },
+           { "id": "indices", "type": "article", "title": "Indices in one page", "points": ["P1.1.1"], "text": "Markdown with $LaTeX$",
+             "source": "student", "by": { "name": "…" } },
+           { "id": "indices-quiz", "type": "quiz", "title": "Check: indices", "points": ["P1.1.1"], "source": "ai", "checked": true,
+             "questions": [{ "q": "…", "options": ["…", "…"], "answer": 0, "why": "…" }] },
+           { "id": "indices-lab", "type": "lab", "title": "See it on a graph", "slug": "graph-lab", "tab": "…", "text": "What to try.", "points": [] },
+           { "id": "indices-practice", "type": "practice", "title": "Past-paper questions", "points": ["P1.1.1", "P1.1.2"] }
+         ] }
+       ]
      }
 
-   Rules the build enforces (it throws, so a bad file never ships):
-   - the unit and every section id must be the spec's own; the course always covers every spec point of its unit,
-     because sections come from topics.json, not from the file;
-   - a step points at something that exists on the site: a resource in resources.json, a lab in tools.ts. External
-     links go through resources, so they are credited, reviewed and link-checked like any other;
-   - a recap says where it came from. `source: "ai"` is a draft written by an AI on a maintainer's call; it is shown,
-     labelled, only with `checked: true` (a maintainer read it against the spec). A student's recap can replace an AI
-     one: it then becomes `source: "student"` with its writer's credit. Nothing a recap says is a mark-scheme answer.
+   Lesson types: `resource` is a video or notes from resources.json (so it's credited, reviewed and link-checked like
+   any other resource, and a YouTube video plays on the page); `article` is words written for the course; `quiz` is
+   a short check with a reason for every answer; `lab` opens one of our labs; `practice` is the real past-paper
+   questions on its spec points, with a mock made only of them.
 
-   A student's progress is kept per spec point, not per step (CourseView.svelte), so editing a course never loses it. */
-import type { Subject, TopicPoint } from './types';
+   Who wrote what is never hidden. Every article and quiz says where it came from: `source` is "student",
+   "maintainer" or "ai". AI drafts are made only on a maintainer's call, are labelled on the page, and show only once
+   a maintainer has read them (`checked: true`); a student who rewrites one replaces it, with their own credit.
+   A quiz is a revision check written for the course, never a mark scheme: nothing in it is presented as Pearson's.
+
+   The build fails on a file that points at nothing or breaks a rule (the checks at the bottom). A lesson's `id`
+   never changes once published, because the student's progress is kept by it (progress.svelte.ts). */
+import type { Subject } from './types';
 import type { Credit } from '../contribute';
 import { topicList, partsByTopic, resourcesFor, type Resource } from './registry';
 import { TOOLS } from '../../data/tools';
-import { renderRecap } from './recap';
+import { renderLessonText, renderLessonLine } from './lessonText';
 
-/** Subjects whose units have courses. Maths first (owner, 2026-12-27); the others follow one at a time. */
+/** Subjects with courses. Maths first (owner, 2026-12-27); the others follow one at a time. */
 export const COURSE_SUBJECTS: Subject[] = ['maths'];
 
-export type RecapSource = 'ai' | 'student' | 'maintainer';
-export interface Recap { text: string; source: RecapSource; by?: Credit; issue?: number; checked?: boolean }
-export type Step =
-  | { type: 'resource'; id: string }
-  | { type: 'lab'; slug: string; tab?: string; why?: string };
+export type Source = 'ai' | 'student' | 'maintainer';
+type Written = { source: Source; by?: Credit; checked?: boolean; issue?: number };
+type Base = { id: string; title: string; points?: string[]; minutes?: number };
+export type LessonFile = Base & (
+  | { type: 'resource'; resource: string }
+  | ({ type: 'article'; text: string } & Written)
+  | ({ type: 'quiz'; questions: { q: string; options: string[]; answer: number; why?: string }[] } & Written)
+  | { type: 'lab'; slug: string; tab?: string; text?: string }
+  | { type: 'practice' });
 export interface CourseFile {
   $comment?: string;
   unit: string;
   intro?: string;
-  sections?: Record<string, { recap?: Recap; steps?: Step[] }>;
+  by?: Credit[];
+  sections: { title: string; lessons: LessonFile[] }[];
 }
 
 const COURSE_FILES = import.meta.glob<CourseFile>('/registry/*/courses/*.json', { eager: true, import: 'default' });
 
 /* What a page needs, ready to draw. */
-export interface CoursePoint { id: string; short: string; text: string; parts: number; marks: number }
-export type CourseStep =
-  | { type: 'resource'; resource: Resource }
-  | { type: 'lab'; title: string; href: string; why?: string };
-export interface CourseSection {
+export type LessonType = LessonFile['type'];
+export interface Origin { source: Source; by?: Credit }
+export interface Lesson {
   id: string;
+  /** progress key: '<unit>/<id>' */
+  key: string;
+  type: LessonType;
   title: string;
-  points: CoursePoint[];
-  recap?: { html: string; source: RecapSource; by?: Credit };
-  steps: CourseStep[];
-  /** a mock made only of this section's points */
-  practiceHref: string;
+  href: string;
+  minutes?: number;
+  points: { id: string; short: string; parts: number }[];
+  resource?: Resource;
+  html?: string;
+  origin?: Origin;
+  /** questions and options as HTML (they hold maths), with the words alone for screen readers */
+  quiz?: { q: string; options: { html: string; text: string }[]; answer: number; why?: string }[];
+  lab?: { title: string; href: string };
+  mockHref?: string;
 }
 export interface Course {
   subject: Subject;
   unit: string;
   title: string;
   intro?: string;
-  sections: CourseSection[];
-  /** the whole unit as a mock, for the end of the course */
+  by: Credit[];
+  sections: { title: string; lessons: Lesson[] }[];
+  lessons: Lesson[];
+  /** the unit's spec points no lesson covers yet */
+  gaps: { id: string; short: string }[];
+  points: number;
+  minutes: number;
+  /** the whole unit as a mock, for the end */
   mockHref: string;
+  href: string;
 }
 
-const fileFor = (subject: Subject, unit: string) => COURSE_FILES[`/registry/${subject}/courses/${unit}.json`];
+/** What a lesson type is called on the page, and its icon. */
+export const LESSON_TYPES: Record<LessonType, { label: string; icon: 'play' | 'notebook' | 'quiz' | 'flask' | 'pencil' }> = {
+  resource: { label: 'Video', icon: 'play' },
+  article: { label: 'Lesson', icon: 'notebook' },
+  quiz: { label: 'Quiz', icon: 'quiz' },
+  lab: { label: 'Lab', icon: 'flask' },
+  practice: { label: 'Practice', icon: 'pencil' },
+};
+/** A resource lesson is called what its resource is. */
+export const lessonLabel = (l: Lesson) =>
+  l.type === 'resource' && l.resource && l.resource.type !== 'video' && l.resource.type !== 'lecture' ? 'Reading' : LESSON_TYPES[l.type].label;
+export const lessonIcon = (l: Lesson) => (lessonLabel(l) === 'Reading' ? 'notebook' : LESSON_TYPES[l.type].icon);
 
-/** The units of a subject that have a course: every unit in its topic list without practical-skill tags only. */
-export function courseUnits(subject: Subject): { code: string; title: string; points: number; sections: number }[] {
+/** Origins, in words: "Written by a student", "AI draft, checked by a maintainer". */
+export const ORIGIN_WORDS: Record<Source, string> = {
+  student: 'Written by a student', maintainer: 'Written by a maintainer', ai: 'AI draft, checked by a maintainer',
+};
+
+/** The units of a subject that can have a course: content units only (no practical-skills units). */
+export function courseUnits(subject: Subject): { code: string; title: string; points: number }[] {
   if (!COURSE_SUBJECTS.includes(subject)) return [];
   return (topicList(subject)?.units ?? [])
     .filter((u) => !u.groups.some((g) => g.points.some((p) => p.skill)))
-    .map((u) => ({ code: u.code, title: u.title, points: u.groups.reduce((n, g) => n + g.points.length, 0), sections: u.groups.length }));
+    .map((u) => ({ code: u.code, title: u.title, points: u.groups.reduce((n, g) => n + g.points.length, 0) }));
 }
 
+const fileFor = (subject: Subject, unit: string) => COURSE_FILES[`/registry/${subject}/courses/${unit}.json`];
 const mockHref = (subject: Subject, unit: string, topics: string[] = []) =>
   `/next/${subject}/mock/?${new URLSearchParams({ unit, ...(topics.length ? { topics: topics.join(',') } : {}) })}`;
+/* About 200 words a minute; LaTeX and Markdown marks don't count. */
+const readMinutes = (text: string) => Math.max(1, Math.round(text.replace(/\$[^$]*\$/g, ' x ').split(/\s+/).filter(Boolean).length / 200));
+/* AI drafts show only once a maintainer has read them. */
+const shown = (l: LessonFile) => !('source' in l) || l.source !== 'ai' || l.checked === true;
 
+/** The unit's course, or undefined if nobody has built it yet. */
 export function courseFor(subject: Subject, unit: string): Course | undefined {
-  const u = topicList(subject)?.units.find((x) => x.code === unit);
-  if (!u || !courseUnits(subject).some((x) => x.code === unit)) return undefined;
   const file = fileFor(subject, unit);
+  const u = topicList(subject)?.units.find((x) => x.code === unit);
+  if (!file || !u) return undefined;
+  const all = u.groups.flatMap((g) => g.points);
   const parts = partsByTopic(subject);
-  const point = (p: TopicPoint): CoursePoint => {
-    const got = parts.get(p.id) ?? [];
-    return { id: p.id, short: p.short, text: p.text, parts: got.length, marks: got.reduce((n, x) => n + x.part.marks, 0) };
+  const base = `/next/${subject}/courses/${unit.toLowerCase()}/`;
+  const point = (id: string) => ({ id, short: all.find((p) => p.id === id)?.short ?? id, parts: parts.get(id)?.length ?? 0 });
+
+  const sections = file.sections.map((sec) => ({
+    title: sec.title,
+    lessons: sec.lessons.filter(shown).map((l): Lesson => {
+      const out: Lesson = { id: l.id, key: `${unit}/${l.id}`, type: l.type, title: l.title, href: `${base}${l.id}/`,
+                            minutes: l.minutes, points: (l.points ?? []).map(point) };
+      if (l.type === 'resource') out.resource = resourcesFor(subject).find((r) => r.id === l.resource);
+      if (l.type === 'article') { out.html = renderLessonText(l.text); out.minutes ??= readMinutes(l.text); }
+      if (l.type === 'lab') {
+        const t = TOOLS.find((x) => x.slug === l.slug)!;
+        out.lab = { title: t.title, href: `/next/${t.subject}/${t.slug}/${l.tab ? `#${l.tab}` : ''}` };
+        if (l.text) out.html = renderLessonText(l.text);
+      }
+      if (l.type === 'quiz') {
+        out.quiz = l.questions.map((x) => ({ q: renderLessonText(x.q), answer: x.answer, why: x.why && renderLessonText(x.why),
+          options: x.options.map((o) => ({ html: renderLessonLine(o), text: o.replace(/\$/g, '') })) }));
+        out.minutes ??= Math.max(1, Math.round(l.questions.length * 0.75));
+      }
+      if (l.type === 'practice') out.mockHref = mockHref(subject, unit, l.points ?? []);
+      if ('source' in l) out.origin = { source: l.source, by: l.by };
+      return out;
+    }),
+  })).filter((s) => s.lessons.length);
+  const lessons = sections.flatMap((s) => s.lessons);
+  const covered = new Set(lessons.flatMap((l) => l.points.map((p) => p.id)));
+  return {
+    subject, unit, title: u.title, intro: file.intro, by: file.by ?? [], sections, lessons,
+    gaps: all.filter((p) => !covered.has(p.id)).map((p) => ({ id: p.id, short: p.short })),
+    points: all.length, minutes: lessons.reduce((n, l) => n + (l.minutes ?? 0), 0),
+    mockHref: mockHref(subject, unit), href: base,
   };
-  const sections = u.groups.map((g): CourseSection => {
-    const own = file?.sections?.[g.id];
-    const recap = own?.recap && (own.recap.source !== 'ai' || own.recap.checked)
-      ? { html: renderRecap(own.recap.text), source: own.recap.source, by: own.recap.by } : undefined;
-    const steps = (own?.steps ?? []).map((s): CourseStep => {
-      if (s.type === 'resource') return { type: 'resource', resource: resourcesFor(subject).find((r) => r.id === s.id)! };
-      const tool = TOOLS.find((t) => t.slug === s.slug)!;
-      return { type: 'lab', title: tool.title, href: `/next/${tool.subject}/${tool.slug}/${s.tab ? `#${s.tab}` : ''}`, why: s.why };
-    });
-    return { id: g.id, title: g.title, points: g.points.map(point), recap, steps, practiceHref: mockHref(subject, unit, g.points.map((p) => p.id)) };
-  });
-  return { subject, unit, title: u.title, intro: file?.intro, sections, mockHref: mockHref(subject, unit) };
 }
 
-/* Checked once at build time: a hand-edited course file that points at nothing fails the build instead of shipping a
-   step that leads nowhere. */
+/** Everyone credited anywhere in a course, once each: its builders, then each lesson's writer. */
+export function courseCredits(c: Course): Credit[] {
+  const all = [...c.by, ...c.lessons.flatMap((l) => (l.origin?.by ? [l.origin.by] : [])), ...c.lessons.flatMap((l) => (l.resource?.by ? [l.resource.by] : []))];
+  return [...new Map(all.map((x) => [x.github ?? x.name, x])).values()];
+}
+
+/* Checked once at build time: a course file that points at nothing, or breaks a rule above, fails the build. */
+const SOURCES: Source[] = ['ai', 'student', 'maintainer'];
 for (const [path, file] of Object.entries(COURSE_FILES)) {
   const m = /^\/registry\/([^/]+)\/courses\/([^/]+)\.json$/.exec(path);
   const subject = m?.[1] as Subject;
-  const fail = (why: string) => { throw new Error(`${path}: ${why}`); };
+  const fail = (why: string): never => { throw new Error(`${path}: ${why}`); };
   if (!m || !COURSE_SUBJECTS.includes(subject)) fail(`courses are not on for ${m?.[1]} (COURSE_SUBJECTS in src/lib/papers/courses.ts)`);
   if (file.unit !== m![2]) fail(`"unit" must be ${m![2]}, the file's own name`);
-  const unit = topicList(subject)?.units.find((u) => u.code === file.unit);
-  if (!unit || !courseUnits(subject).some((u) => u.code === file.unit)) fail(`${file.unit} has no course`);
-  const resources = new Set(resourcesFor(subject).map((r) => r.id));
-  for (const [id, sec] of Object.entries(file.sections ?? {})) {
-    if (!unit!.groups.some((g) => g.id === id)) fail(`section ${id} is not one of ${file.unit}'s spec sections`);
-    const r = sec.recap;
-    if (r) {
-      if (!['ai', 'student', 'maintainer'].includes(r.source)) fail(`section ${id}: recap "source" must be ai, student or maintainer`);
-      if (r.source === 'student' && !r.by) fail(`section ${id}: a student's recap needs "by", so its writer is credited`);
-      if (typeof r.text !== 'string' || !r.text.trim()) fail(`section ${id}: the recap is empty`);
-    }
-    for (const s of sec.steps ?? []) {
-      if (s.type === 'resource') { if (!resources.has(s.id)) fail(`section ${id}: no resource ${s.id} in ${subject}/resources.json`); }
-      else if (s.type === 'lab') { if (!TOOLS.some((t) => t.slug === s.slug)) fail(`section ${id}: no lab called ${s.slug} in src/data/tools.ts`); }
-      else fail(`section ${id}: a step's "type" must be resource or lab`);
+  if (!courseUnits(subject).some((u) => u.code === file.unit)) fail(`${file.unit} can't have a course`);
+  const points = new Set(topicList(subject)!.units.find((u) => u.code === file.unit)!.groups.flatMap((g) => g.points.map((p) => p.id)));
+  const resources = new Map(resourcesFor(subject).map((r) => [r.id, r]));
+  if (!Array.isArray(file.sections) || !file.sections.length) fail('a course needs at least one section');
+  const ids = new Set<string>();
+  for (const sec of file.sections) {
+    if (!sec.title?.trim()) fail('every section needs a title');
+    if (!Array.isArray(sec.lessons) || !sec.lessons.length) fail(`section "${sec.title}" has no lessons`);
+    for (const l of sec.lessons) {
+      const at = `lesson "${l.id}"`;
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(l.id ?? '')) fail(`${at}: an id is lower-case words joined by hyphens`);
+      if (ids.has(l.id)) fail(`${at}: two lessons have this id`);
+      ids.add(l.id);
+      if (!l.title?.trim()) fail(`${at} needs a title`);
+      for (const p of l.points ?? []) if (!points.has(p)) fail(`${at}: ${p} is not a ${file.unit} spec point`);
+      if (l.minutes !== undefined && !(l.minutes > 0 && l.minutes < 600)) fail(`${at}: "minutes" must be a positive number`);
+      // read as plain values: a lesson's type decides whether it must say who wrote it
+      const kind: string = l.type;
+      const { source, by } = l as { source?: string; by?: Credit };
+      if (source !== undefined || kind === 'article' || kind === 'quiz') {
+        if (!SOURCES.includes(source as Source)) fail(`${at}: "source" must be ai, student or maintainer`);
+        if (source === 'student' && !by?.name) fail(`${at}: a student's lesson needs "by", so its writer is credited`);
+      }
+      switch (l.type) {
+        case 'resource': if (!resources.has(l.resource)) fail(`${at}: no resource ${l.resource} in ${subject}/resources.json`); break;
+        case 'article': if (!l.text?.trim()) fail(`${at}: the article is empty`); break;
+        case 'lab': if (!TOOLS.some((t) => t.slug === l.slug)) fail(`${at}: no lab called ${l.slug} in src/data/tools.ts`); break;
+        case 'practice': if (!l.points?.length) fail(`${at}: practice needs the spec points to practise`); break;
+        case 'quiz':
+          if (!l.questions?.length) fail(`${at}: the quiz has no questions`);
+          l.questions.forEach((x, i) => {
+            if (!x.q?.trim()) fail(`${at}, question ${i + 1}: no question`);
+            if (!Array.isArray(x.options) || x.options.length < 2 || x.options.length > 5) fail(`${at}, question ${i + 1}: give 2 to 5 options`);
+            if (!Number.isInteger(x.answer) || x.answer < 0 || x.answer >= x.options.length) fail(`${at}, question ${i + 1}: "answer" must be the index of one option`);
+          });
+          break;
+        default: fail(`${at}: "type" must be resource, article, quiz, lab or practice`);
+      }
     }
   }
 }

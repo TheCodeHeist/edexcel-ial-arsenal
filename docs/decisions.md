@@ -288,14 +288,15 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **Recall questions are written by people, not drafted by AI.** They sit under a resource as a quick self-check,
   labelled "written by students, checked by a maintainer", and come in only through the `recall` form and its PR.
   Nothing a student answers is saved: it's a check, not a score.
-- **Revision courses are built from the spec, not written from scratch** (#11, owner 2026-12-27). Sections and spec
-  points come from `topics.json` and practice from the tagged past papers, so every unit has a working course at once
-  and the course always covers every spec point. A course file (`registry/<subject>/courses/<unit>.json`) only adds
-  recaps and steps. Progress is kept per spec point, so an edited course keeps every tick. Maths first, as anyone can
-  check its recaps; courses are on the redesign only, since it will replace Classic.
-- **Course recaps can be written by AI, on the owner's call only**, and say so on the page. An AI recap shows only
-  once a maintainer has checked it (`checked: true`). A student who wants to write that section's recap can replace
-  it. Steps point to resources and labs, never to bare links, so every outside page is credited and link-checked.
+- **Revision courses look like any online course** (#11, owner 2026-12-28: "like Khan Academy or Udemy"): sections of
+  lessons, a player, progress. Everything in them (the course itself, its lessons, videos, quizzes) is written by the
+  community or drafted by AI on the owner's call; the site only puts it together. A unit has a course only once
+  someone writes it (`registry/<subject>/courses/<unit>.json`). The course page lists the spec points no lesson covers
+  yet, so a student knows what to revise elsewhere. Progress is kept per lesson id, and an id never changes once
+  published. Maths first, as anyone can check it; redesign only, since it will replace Classic.
+- **AI-drafted lessons and quizzes are on the owner's call only**, are labelled on the page, and show only once a
+  maintainer has checked them (`checked: true`). A student who rewrites one replaces it, with their own credit.
+  Outside pages go in as resources, never as bare links, so they are credited and link-checked.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
 ## Issue #8 — one route for every suggestion (2026-12-17)
