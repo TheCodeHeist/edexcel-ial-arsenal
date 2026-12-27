@@ -263,6 +263,81 @@ def test_account_free_author():
             raise AssertionError("Accepted an invalid account-free identity or credit.")
 
 
+def course_post(outline, change="A new course", course="indices-fast", details="", credit="The name below", name="Kai"):
+    return body({"Subject": "Maths", "Unit": "WMA11", "Course": course, "Change": change,
+                 "Course file": "```json\n" + json.dumps(outline, indent=1) + "\n```", "Tell us more": details,
+                 "Checks": "- [x] I wrote this myself.", "Credit": credit, "Name to show": name if credit == "The name below" else ""})
+
+
+def test_course():
+    tmp = sandbox()
+    (tmp / "registry/maths").mkdir(parents=True, exist_ok=True)
+    shutil.copy(REAL / "registry/maths/topics.json", tmp / "registry/maths/topics.json")
+    unit = json.loads((tmp / "registry/maths/topics.json").read_text())["units"][0]
+    p1, p2 = [p["id"] for p in unit["groups"][0]["points"][:2]]
+    lab = sorted(contribute.lab_slugs())[0]
+    outline = {"title": "Indices, fast", "intro": "A quick run.", "sections": [{"title": "Indices", "lessons": [
+        {"id": "watch", "type": "resource", "title": "Watch: indices", "points": [p1],
+         "link": {"url": "https://example.org/indices", "title": "Indices explained", "creator": "Some channel", "kind": "video"}},
+        {"id": "laws", "type": "article", "title": "Laws of indices", "points": [p1, p2], "minutes": 10,
+         "text": "Multiply by adding: $a^m a^n = a^{m+n}$.\n\nA second paragraph.", "by": {"name": "Someone else"}, "source": "maintainer"},
+        {"id": "check", "type": "quiz", "title": "Check", "questions": [{"q": "What is $2^3$?", "options": ["6", "8"], "answer": 1, "why": "2 x 2 x 2."}]},
+        {"id": "try", "type": "lab", "title": "Try it", "slug": lab},
+        {"id": "practise", "type": "practice", "title": "Practise", "points": [p1]}]}]}
+    out = contribute.check("course", course_post(outline), 7, "")
+    assert out["ok"], out["comment"]
+    assert "New lessons" in out["comment"] and "example.org/indices" in out["comment"]
+    contribute.apply("course", course_post(outline), 7, "")
+    f = tmp / "registry/maths/courses/WMA11/indices-fast.json"
+    course = json.loads(f.read_text())
+    lessons = {l["id"]: l for l in course["sections"][0]["lessons"]}
+    assert course["by"] == [{"name": "Kai"}]
+    # who wrote a lesson comes from the Credit answer, never from the post
+    assert lessons["laws"]["source"] == "student" and lessons["laws"]["by"] == {"name": "Kai"} and lessons["laws"]["issue"] == 7
+    assert "\n\n" in lessons["laws"]["text"]
+    # the pasted link is now a resource, credited to its maker
+    res = json.loads((tmp / "registry/maths/resources.json").read_text())["resources"]
+    assert res[0]["id"] == "r7-1" and res[0]["creator"] == "Some channel" and res[0]["points"] == [p1]
+    assert lessons["watch"] == {"id": "watch", "type": "resource", "title": "Watch: indices", "points": [p1], "resource": "r7-1"}
+
+    # changes: an unchanged lesson goes as its id and keeps its writer; a changed one becomes the new writer's
+    course["by"] = [{"name": "Kai", "github": "kai-maths"}]
+    lessons["laws"]["source"], lessons["laws"]["checked"] = "ai", True
+    f.write_text(json.dumps(course, indent=1))
+    changed = {"title": "Indices, fast", "intro": "A quick run.", "sections": [{"title": "Indices", "lessons": [
+        "watch", "laws", {**outline["sections"][0]["lessons"][2], "title": "Check yourself"}, "practise"]}]}
+    post = course_post(changed, "Changes to this course", details="Renamed the quiz and took out the lab.", name="Ana")
+    out = contribute.check("course", post, 8, "")
+    assert out["ok"], out["comment"]
+    assert "@kai-maths" in out["comment"] and "Removed lessons: “Try it”" in out["comment"]
+    contribute.apply("course", post, 8, "")
+    after = json.loads(f.read_text())
+    got = {l["id"]: l for l in after["sections"][0]["lessons"]}
+    assert got["laws"]["source"] == "ai" and got["laws"]["checked"] is True       # kept exactly
+    assert got["check"]["by"] == {"name": "Ana"} and got["check"]["title"] == "Check yourself"
+    assert "try" not in got and [c["name"] for c in after["by"]] == ["Kai", "Ana"]
+
+    # a lesson sent whole but unchanged keeps its writer too
+    same = {**changed, "sections": [{"title": "Indices", "lessons": ["watch", {k: v for k, v in got["laws"].items() if k not in ("source", "by", "checked", "issue")}, "check", "practise"]}]}
+    out = contribute.check("course", course_post(same, "Changes to this course", details="Nothing really changed."), 9, "")
+    assert not out["ok"] and "doesn't change anything" in out["comment"]
+
+    bad = [
+        (course_post(outline), "already has a course"),                                   # the id is taken now
+        (course_post(outline, course="other", credit="The name below", name="")
+         .replace("indices-fast", "other"), "Name to show"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][1], "points": ["P9.9.9"]}]}]}, course="x1"), "isn't a WMA11 spec point"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][2], "questions": [{"q": "Q?", "options": ["a", "b"], "answer": 2}]}]}]}, course="x2"), "mark which option is right"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": ["laws"]}]}, course="x3"), "isn't in the course it's based on"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][0], "link": {**outline["sections"][0]["lessons"][0]["link"], "url": "javascript:alert(1)"}}]}]}, course="x4"), "Lesson"),
+        (course_post(changed, "Changes to this course", details=""), "Tell us more"),
+        (course_post(outline, course="x5").replace("Maths", "Physics", 1), "only be sent for Maths"),
+    ]
+    for post, says in bad:
+        out = contribute.check("course", post, 10, "")
+        assert not out["ok"] and says in out["comment"], (says, out["comment"])
+
+
 if __name__ == "__main__":
     tests = [(k, v) for k, v in dict(globals()).items() if k.startswith("test_")]
     for name, fn in tests:

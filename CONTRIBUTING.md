@@ -38,6 +38,7 @@ site "Suggest" button
 | Share a video or notes | `contribution`, `resource` | A video, lecture, notes or worked examples for spec points (#6) |
 | Write recall questions | `contribution`, `recall` | Quick self-check questions for a resource already on the site |
 | Idea or problem | `feedback` | Bugs and ideas. Never applied automatically: a normal issue |
+| *(Send for review, in the course builder)* | `contribution`, `course` | A new revision course, or changes to one (#11). Sent as an outline: unchanged lessons as their ids, new and changed ones in full. The course's makers are tagged |
 
 Every "Suggest" button links to `/contribute/?do=<kind>&…`
 (`suggestUrl()` in `src/lib/contribute.ts`), and a click opens the one form both layouts share,
@@ -66,6 +67,7 @@ Every change goes into a layer the pipeline already treats as human-owned, so re
 | MCQ explanation | `registry/<subject>/mcq-why/<id>.json` → `parts[label]` | Only for MCQs on papers with a published mark scheme. Carries `by` (credit) and `issue` |
 | Resource | `registry/<subject>/resources.json` | `points` are spec point ids, or unit codes (`WPH14`) for something that covers a whole unit, like a revision guide. A form may give up to 6 points, or any number from one topic (notes on a whole topic); a range like `1.1-1.12` is expanded. Shown in the "Learn it" box on each of its spec points' topic pages, on the subject's Resources page (`/papers/<subject>/resources/`), and to Kernel. A weekly workflow (`resource-links.yml` → `pipeline/check_links.py`) keeps a `dead-links` issue open for any link that has stopped working |
 | Recall questions | `registry/<subject>/recall.json` → `resources[<resource id>]` | Up to 10 per suggestion, 30 per resource: flashcards (`Q:`/`A:`) or multiple choice (`*` right, `-` wrong, optional `Why:`). Shown as "Check yourself" under the resource |
+| Revision course | `registry/<subject>/courses/<unit>/<course>.json` | Rebuilt from the outline and checked with the build's rules. New and changed lessons are credited from the post's Credit answer; unchanged ones keep their writer. A pasted link becomes a resource (`r<issue>-<n>`) in `resources.json` |
 | Credit | `registry/contributors.json` | Only when the contributor chose to be credited. Listed on `/contribute/` |
 
 Crops, mark-scheme mismatches and "something else" need a person with the pipeline. The bot labels those
@@ -134,7 +136,7 @@ python3 pipeline/contribute.py credit --kind correction --body /tmp/body.md --is
 
 ### One-time repo setup
 
-- Labels: `contribution`, `correction`, `resource`, `mcq-explanation`, `feedback`, `needs-review`,
+- Labels: `contribution`, `correction`, `resource`, `mcq-explanation`, `course`, `feedback`, `needs-review`,
   `recall`, `needs-changes`, `manual-fix`, `approved`, `pr-open`. The workflow creates a missing `contribution`, kind or `feedback` label itself.
 - Settings → Actions → General → Workflow permissions: allow **"GitHub Actions to create and approve pull requests"**.
 

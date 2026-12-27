@@ -317,6 +317,15 @@ usually after the alternative was tried. Add a short entry when you make a new d
   A lesson id from a live course is locked in the builder, because students' progress is kept by it.
 - **Editing an AI lesson in the builder makes it the writer's** (the owner's rule above): the first change to its words
   or questions sets it to `source: student`, credited to the writer, and it goes through review like any student lesson.
+- **A course is sent as an outline, not a whole file** (#11): unchanged lessons go as their ids and only new or changed
+  ones in full, so a post stays under the bot's 20,000 characters, and a change shows what it changes. What doesn't fit
+  waits in the draft for the next send. The bot never takes who wrote a lesson from the post: a new or changed lesson is
+  credited from the Credit answer, and an unchanged one keeps its writer, even one sent in full or copied into someone's
+  own version. A pasted link becomes a resource, credited to its maker, when the course is approved.
+- **The course builder becomes its own static app on Cloudflare Pages** (owner, 2026-12-28), at a `*.pages.dev`
+  address, so it can look like an editor without weighing on the site. It is hosting, not a server: no Worker code, no
+  keys. The owner's rule: exceptions to "client-side only" exist only to free up contributions, and only while
+  everything stays free of cost.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
 ## Issue #8 — one route for every suggestion (2026-12-17)

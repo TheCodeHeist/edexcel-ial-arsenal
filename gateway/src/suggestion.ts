@@ -1,7 +1,8 @@
 /* Turns what the form sent into the post for the queue. It runs the form's own code (src/lib/), so the gateway and the
    site can't disagree about what's allowed, and the post is the same one a student with a GitHub account would make.
    pipeline/contribute.py still checks every fact against the registry later. */
-import { CONTRIBUTIONS, contributionPost, type ContributionKind } from '../../src/lib/contribute.ts';
+import { SENDABLE_KINDS, contributionPost, type ContributionKind } from '../../src/lib/contribute.ts';
+import { makeCourseDraft } from '../../src/lib/courseDraft.ts';
 import { makeCorrectionDraft } from '../../src/lib/correctionDraft.ts';
 import { makeSuggestionDraft, type RecallQuestion } from '../../src/lib/suggestionDraft.ts';
 
@@ -30,7 +31,7 @@ function text(value: unknown): string {
 export function readSuggestion(data: unknown): Suggestion {
   const bad = () => new Invalid('Something in the form is missing. Reload the page and try again.');
   if (!isObject(data) || !isObject(data.fields)) throw bad();
-  const kind = CONTRIBUTIONS.find((c) => c.kind === data.kind)?.kind;
+  const kind = SENDABLE_KINDS.find((k) => k === data.kind);
   const { receipt, token, questions = [] } = data;
   if (!kind || typeof receipt !== 'string' || !RECEIPT.test(receipt) || typeof token !== 'string' || !token || token.length > 2048) throw bad();
   if (!Array.isArray(questions) || questions.length > 10 || Object.keys(data.fields).length > 30) throw bad();
@@ -56,6 +57,7 @@ export function writePost({ kind, receipt, fields, questions }: Suggestion) {
     const f = (name: string) => fields[name] ?? '';
     draft = kind === 'correction'
       ? makeCorrectionDraft({ paper: f('paper'), part: f('part'), what: f('what'), answer: f('answer'), topics: f('topics'), details: f('details'), credit: f('credit'), name: f('name') })
+      : kind === 'course' ? makeCourseDraft(fields)
       : makeSuggestionDraft(kind, fields, questions);
   } catch (error) {
     throw new Invalid(error instanceof Error ? error.message : 'Check your answers.');

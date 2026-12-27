@@ -25,6 +25,7 @@ const WHERE: Record<ContributionKind, [string, string?]> = {
   resource: ['On a topic page: ', 'Share a video or notes'],
   recall: ['Under a video or notes: ', 'Write recall questions'],
   feedback: ['Any time'],
+  course: ['On a revision course: ', 'Suggest changes'],
 };
 ---
   <article class:list={['prose', 'contrib', flat ? 'contrib-flat' : 'panel']}>

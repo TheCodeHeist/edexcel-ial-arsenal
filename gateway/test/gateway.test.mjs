@@ -220,18 +220,21 @@ test('a copy that was cut off is found, not repeated; a post that is not ours is
   assert.match(comments.at(-1)[1], /^Not copied/);
 });
 
-test('every kind passes the public repo\'s own checks', async () => {
+test('every kind passes the public repo\'s own checks, a course too', async () => {
   const credit = { credit: 'The name below', name: 'Sam', checks: 'yes' };
   const key = JSON.parse(readFileSync(ROOT + 'registry/physics/papers/WPH11_2019_01.json', 'utf8')).questions.flatMap((q) => q.parts).find((p) => p.label === '3').answer;
   const wrong = Object.fromEntries(['A', 'B', 'C', 'D'].map((l) => ['wrong_' + l, l === key ? '' : 'It gives the wrong size for the force here.']));
   const resource = JSON.parse(readFileSync(ROOT + 'registry/chemistry/resources.json', 'utf8'));
   const first = (Array.isArray(resource) ? resource : resource.resources)[0];
+  const maths = JSON.parse(readFileSync(ROOT + 'registry/maths/topics.json', 'utf8')).units[0];
   const all = [
     suggestion({ fields: { ...FIX, answer: key === 'B' ? 'C' : 'B' } }),
     suggestion({ kind: 'resource', fields: { subject: 'Physics', points: '1', url: 'https://www.youtube.com/watch?v=abcdefghijk', title: 'SUVAT', type: 'Video', creator: '@physics', why: 'Clear worked examples.', ...credit } }),
     suggestion({ kind: 'mcq-explanation', fields: { paper: 'WPH11_2019_01', part: '3', right: 'The forces on it balance, so it stays still.', ...wrong, ...credit } }),
     suggestion({ kind: 'recall', fields: { resource: first.id, ...credit }, questions: [{ kind: 'card', q: 'What is an isotope?', answer: 'Same protons, different neutrons', options: [], correct: -1, why: '' }] }),
     suggestion({ kind: 'feedback', fields: { kind: 'An idea', details: 'A dark mode for the booklet.', page: '' } }),
+    suggestion({ kind: 'course', fields: { subject: 'Maths', unit: maths.code, course: 'gateway-course', change: 'A new course', details: '', ...credit,
+      outline: JSON.stringify({ title: 'A course', sections: [{ title: 'Practice', lessons: [{ id: 'practise', type: 'practice', title: 'Practise', points: [maths.groups[0].points[0].id] }] }] }) } }),
   ];
   const dir = mkdtempSync(join(tmpdir(), 'gateway-'));
   for (const s of all) {

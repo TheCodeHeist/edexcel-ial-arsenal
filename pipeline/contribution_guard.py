@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 
-KINDS = frozenset(("correction", "resource", "mcq-explanation", "recall"))
+KINDS = frozenset(("correction", "resource", "mcq-explanation", "recall", "course"))
 
 
 # The site's posts are ordinary issues, which a student can't label, so their first line says which kind they are

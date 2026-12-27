@@ -44,7 +44,7 @@ public test keys for this.
 
 ```js
 {
-  kind: 'correction',              // or mcq-explanation, resource, recall, feedback
+  kind: 'correction',              // or mcq-explanation, resource, recall, feedback, course (from the course builder)
   receipt: crypto.randomUUID(),    // one per suggestion: keep it when trying again, make a new one if the answers change
   token: '…',                      // from Turnstile
   fields: { paper: '…', … },       // the form's fields by name, as FormData gives them

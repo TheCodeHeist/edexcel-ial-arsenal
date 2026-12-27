@@ -76,7 +76,7 @@ const by = lesson.origin?.by;
           <Badge tone={lesson.origin.source === 'ai' ? 'warn' : 'neutral'}>{lesson.origin.source === 'ai' ? 'AI draft' : 'Community'}</Badge>
           {ORIGIN_WORDS[lesson.origin.source]}{by && <>: {by.github ? <a href={`https://github.com/${by.github}`} rel="noopener">{by.name}</a> : by.name}</>}.
           {lesson.origin.source === 'ai' && ' Spotted a mistake, or want to write it yourself? '}
-          {lesson.origin.source === 'ai' && <a href="/next/contribute/">Tell us</a>}
+          {lesson.origin.source === 'ai' && <a href={`/next/${course.subject}/courses/build/?unit=${course.unit}&edit=${course.id}`}>Rewrite it</a>}
         </p>
       )}
 

@@ -10,6 +10,8 @@ const PATHS: Record<Props['kind'], string> = {
   resource: '<path d="M12 7c-2.5-2.5-5-3-9-3v15c4 0 6.5.5 9 2 2.5-1.5 5-2 9-2V4c-4 0-6.5.5-9 3Zm0 0v14"/>',
   recall: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
   feedback: '<path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4A8.5 8.5 0 1 1 20 11.5Z"/>',
+  // a graduation cap: a revision course
+  course: '<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
   track: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17v-5a5 5 0 0 0-5-5h-1m3-3-3 3 3 3"/>',
 };
 const { kind } = Astro.props;
