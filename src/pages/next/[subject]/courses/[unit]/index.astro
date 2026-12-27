@@ -12,6 +12,7 @@ import CourseMeter from '../../../../../components/courses/CourseMeter.svelte';
 import { emptyClass } from '../../../../../components/ui/empty/variants';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../../data/paperSubjects';
 import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits } from '../../../../../lib/papers/courses';
+import { studioUrl } from '../../../../../lib/contribute';
 import { hours } from '../../../../../lib/papers/courseTime';
 
 export function getStaticPaths() {
@@ -55,14 +56,14 @@ const courses = coursesFor(s.id, unit.code);
           );
         })}
       </ul>
-      <p class="cs-help">Want to make a different {unit.code} course? <Button size="sm" href={`/next/${s.id}/courses/build/?unit=${unit.code}`}>Build a course</Button></p>
+      <p class="cs-help">Want to make a different {unit.code} course? <Button size="sm" href={studioUrl(s.id, { unit: unit.code })}>Build a course</Button></p>
     ) : (
       <div class={emptyClass()}>
         <h2>No course yet</h2>
         <p>Nobody has made a {unit.code} course yet. Until then, practise it by topic.</p>
         <p class="cs-acts">
           <Button href={`/next/${s.id}/topics/#${unit.code}`}>Practise {unit.code} by topic</Button>
-          <Button href={`/next/${s.id}/courses/build/?unit=${unit.code}`}>Build the first course</Button>
+          <Button href={studioUrl(s.id, { unit: unit.code })}>Build the first course</Button>
         </p>
       </div>
     )}

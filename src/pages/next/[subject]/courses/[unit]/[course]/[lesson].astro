@@ -18,6 +18,7 @@ import LessonDone from '../../../../../../components/courses/LessonDone.svelte';
 import CourseMeter from '../../../../../../components/courses/CourseMeter.svelte';
 import { NEXT_SUBJECTS } from '../../../../../../data/paperSubjects';
 import { COURSE_SUBJECTS, coursesFor, courseUnits, lessonLabel, lessonIcon, ORIGIN_WORDS, type Course, type Lesson } from '../../../../../../lib/papers/courses';
+import { studioUrl } from '../../../../../../lib/contribute';
 import '../../../../../../styles/papers.css';
 import 'katex/dist/katex.min.css';
 
@@ -76,7 +77,7 @@ const by = lesson.origin?.by;
           <Badge tone={lesson.origin.source === 'ai' ? 'warn' : 'neutral'}>{lesson.origin.source === 'ai' ? 'AI draft' : 'Community'}</Badge>
           {ORIGIN_WORDS[lesson.origin.source]}{by && <>: {by.github ? <a href={`https://github.com/${by.github}`} rel="noopener">{by.name}</a> : by.name}</>}.
           {lesson.origin.source === 'ai' && ' Spotted a mistake, or want to write it yourself? '}
-          {lesson.origin.source === 'ai' && <a href={`/next/${course.subject}/courses/build/?unit=${course.unit}&edit=${course.id}`}>Rewrite it</a>}
+          {lesson.origin.source === 'ai' && <a href={studioUrl(course.subject, { unit: course.unit, edit: course.id })}>Rewrite it</a>}
         </p>
       )}
 

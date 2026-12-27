@@ -7,8 +7,14 @@
 export const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 export const SITE = 'https://ial-arsenal.thecodeheist.is-a.dev';
 
+/** Course Studio, the course builder (builder/), served on its own by Cloudflare Pages. */
+export const STUDIO = 'https://arsenal-studio.pages.dev';
+/** Where a course is built, edited or copied in Course Studio: `studioUrl('maths', { unit: 'WMA11', edit: 'id' })` */
+export const studioUrl = (subject: string, q: Record<string, string> = {}) =>
+  `${STUDIO}/${subject}/${Object.keys(q).length ? `?${new URLSearchParams(q)}` : ''}`;
+
 export const isContributionProduction = (origin: string) =>
-  origin === SITE || origin === 'https://edexcel-ial-arsenal.vercel.app';
+  origin === SITE || origin === 'https://edexcel-ial-arsenal.vercel.app' || origin === STUDIO;
 
 export type ContributionKind = 'correction' | 'mcq-explanation' | 'resource' | 'recall' | 'feedback' | 'course';
 

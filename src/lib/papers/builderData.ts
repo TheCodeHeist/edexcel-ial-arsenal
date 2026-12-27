@@ -1,7 +1,6 @@
 /* What the course builder needs to know about a subject, as plain data built at build time: its units and their spec
-   points, its videos and notes, its labs, and its live course files. Both places the builder runs (the site's
-   /next/<subject>/courses/build/ page and the standalone app in builder/) hand it this, so the browser never loads the
-   registry itself. */
+   points, its videos and notes, its labs, and its live course files. Course Studio (builder/) builds a page per
+   subject with this inside, so the browser never loads the registry itself. */
 import type { Subject } from './types';
 import type { BuilderData } from '../../components/courses/builder/draft.svelte';
 import { topicList, resourcesFor } from './registry';
