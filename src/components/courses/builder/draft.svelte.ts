@@ -4,33 +4,43 @@
    (arsenal-course-drafts-<subject>, so the Settings backup file carries it too), in a draft file the writer saves
    and opens on another device, and, once sent and approved, as the live course itself.
 
-   While it's being written a lesson is one flat record holding every field any lesson type can have, so switching a
-   lesson's type never throws away what was typed. toFile() turns the draft into a clean course file, keeping only
-   each lesson's own fields; that is what the rules check (courseRules.ts) and what will be sent. */
+   A lesson is a list of blocks (courseRules.ts). While it's being written each block is one flat record holding every
+   field any block can have, so the editor can bind to them all; toFile() turns the draft into a clean course file,
+   keeping only each block's own fields. That is what the rules check and what will be sent. */
 import { store } from '../../../lib/util';
-import { slugify, type CourseFile, type LessonFile, type NewLink, type QuizQuestion, type Source } from '../../../lib/papers/courseRules';
+import { slugify, WRITTEN_BLOCKS, type Block, type BlockType, type CourseFile, type LessonFile, type NewLink, type QuizQuestion, type Source } from '../../../lib/papers/courseRules';
 import type { Credit } from '../../../lib/contribute';
 
-export type LessonType = LessonFile['type'];
+export type { BlockType };
+export interface EditBlock {
+  /** this block's place in the editor, stable while it's open */
+  uid: string;
+  type: BlockType;
+  /** a heading's, or a text block's, words */
+  text: string;
+  level: 2 | 3;
+  rows: string[][];
+  resource?: string;
+  link?: NewLink;
+  questions: QuizQuestion[];
+  slug: string;
+  tab: string;
+  /** a practice block's spec points */
+  points: string[];
+}
 export interface EditLesson {
   /** this lesson's place in the editor, stable while it's open */
   uid: string;
   id: string;
   /** the id was in the live course, so it can't change (students' progress is kept by it) */
   locked: boolean;
-  type: LessonType;
   title: string;
   points: string[];
   minutes?: number;
-  resource?: string;
-  link?: NewLink;
-  text: string;
   source?: Source;
   by?: Credit;
   checked?: boolean;
-  questions: QuizQuestion[];
-  slug: string;
-  tab: string;
+  blocks: EditBlock[];
 }
 export interface EditSection { uid: string; title: string; lessons: EditLesson[] }
 export interface Draft {
@@ -57,12 +67,43 @@ export interface Draft {
 let n = 0;
 export const uid = () => `${Date.now().toString(36)}-${(n++).toString(36)}`;
 
-export function blankLesson(type: LessonType, title = ''): EditLesson {
-  // who wrote it is filled in from the writer's name when the file is made (toFile), so a name typed later still counts
-  return { uid: uid(), id: '', locked: false, type, title, points: [], text: '', questions: type === 'quiz' ? [blankQuestion()] : [], slug: '', tab: '',
-           ...(type === 'article' || type === 'quiz' ? { source: 'student' as const } : {}) };
+export function blankBlock(type: BlockType): EditBlock {
+  return { uid: uid(), type, text: '', level: 2, rows: type === 'table' ? [['', ''], ['', '']] : [], questions: type === 'quiz' ? [blankQuestion()] : [],
+           slug: '', tab: '', points: [] };
 }
 export const blankQuestion = (): QuizQuestion => ({ q: '', options: ['', ''], answer: -1, why: '' });
+/** A new lesson, starting with one block. Who wrote it is filled in from the writer's name when the file is made
+    (toFile), so a name typed later still counts. */
+export function blankLesson(first: BlockType = 'text', title = ''): EditLesson {
+  return { uid: uid(), id: '', locked: false, title, points: [], blocks: [blankBlock(first)] };
+}
+const editBlock = (b: Block): EditBlock => {
+  const x = b as Partial<Record<string, unknown>>;
+  return { ...blankBlock(b.type), questions: [], rows: [],
+           ...(b.type === 'heading' ? { text: b.text, level: b.level } : {}),
+           ...(b.type === 'text' ? { text: b.text } : {}),
+           ...(b.type === 'table' ? { rows: b.rows.map((r) => [...r]) } : {}),
+           ...(b.type === 'resource' ? { resource: b.resource, link: b.link && { ...b.link } } : {}),
+           ...(b.type === 'quiz' ? { questions: b.questions.map((q) => ({ ...q, options: [...q.options], why: q.why ?? '' })) } : {}),
+           ...(b.type === 'lab' ? { slug: b.slug, tab: (x.tab as string) ?? '' } : {}),
+           ...(b.type === 'practice' ? { points: [...b.points] } : {}) };
+};
+
+/** A lesson saved before lessons were made of blocks (one type each), as blocks. Drafts kept in a browser or a file
+    from then still open. */
+function upgrade(l: EditLesson & { type?: string; text?: string; questions?: QuizQuestion[]; resource?: string; link?: NewLink; slug?: string; tab?: string }): EditLesson {
+  if (Array.isArray(l.blocks)) return l;
+  const b = blankBlock('text');
+  const blocks: EditBlock[] =
+    l.type === 'resource' ? [{ ...b, type: 'resource', resource: l.resource, link: l.link }]
+    : l.type === 'quiz' ? [{ ...b, type: 'quiz', questions: l.questions ?? [] }]
+    : l.type === 'lab' ? [{ ...b, type: 'lab', slug: l.slug ?? '', tab: l.tab ?? '' }, ...(l.text?.trim() ? [{ ...blankBlock('text'), text: l.text }] : [])]
+    : l.type === 'practice' ? [{ ...b, type: 'practice', points: [...(l.points ?? [])] }]
+    : [{ ...b, text: l.text ?? '' }];
+  const { type: _t, text: _x, questions: _q, resource: _r, link: _l, slug: _s, tab: _b, ...rest } = l;
+  return { ...rest, blocks };
+}
+const upgradeDraft = (d: Draft): Draft => ({ ...d, sections: d.sections.map((s) => ({ ...s, lessons: s.lessons.map(upgrade) })) });
 
 /** A live course file, opened to suggest changes to it, or copied to start someone's own version of it. A copy is a
     new course: new key, no id yet (it comes from the title), no makers but the writer, and "based on" the original. */
@@ -71,12 +112,10 @@ export function fromFile(subject: string, unit: string, id: string, file: Course
     key: copy ? `${unit}/new-${Date.now().toString(36)}` : `${unit}/${id}`, subject, unit, base: copy ? undefined : id, id: copy ? '' : id,
     title: copy ? `${file.title} (my version)` : file.title, intro: file.intro ?? '', from: copy ? id : file.from,
     by: copy ? [] : [...(file.by ?? [])], you, updated: Date.now(),
-    sections: file.sections.map((s) => ({ uid: uid(), title: s.title, lessons: s.lessons.map((l): EditLesson => {
-      const x = l as LessonFile & Partial<{ resource: string; link: NewLink; text: string; source: Source; by: Credit; checked: boolean; questions: QuizQuestion[]; slug: string; tab: string }>;
-      return { uid: uid(), id: l.id, locked: !copy, type: l.type, title: l.title, points: [...(l.points ?? [])], minutes: l.minutes,
-               resource: x.resource, link: x.link, text: x.text ?? '', source: x.source, by: x.by, checked: x.checked,
-               questions: (x.questions ?? []).map((q) => ({ ...q, options: [...q.options], why: q.why ?? '' })), slug: x.slug ?? '', tab: x.tab ?? '' };
-    }) })),
+    sections: file.sections.map((s) => ({ uid: uid(), title: s.title, lessons: s.lessons.map((l): EditLesson => ({
+      uid: uid(), id: l.id, locked: !copy, title: l.title, points: [...(l.points ?? [])], minutes: l.minutes,
+      source: l.source, by: l.by, checked: l.checked, blocks: l.blocks.map(editBlock),
+    })) })),
   };
 }
 
@@ -92,7 +131,7 @@ export const draftId = (d: Draft) => d.id || slugify(d.title || 'my-course');
 export function lessonId(d: Draft, l: EditLesson): string {
   if (l.id) return l.id;
   const taken = new Set(d.sections.flatMap((s) => s.lessons).filter((x) => x !== l).map((x) => x.id || slugify(x.title)));
-  const base = slugify(l.title || l.type);
+  const base = slugify(l.title || 'lesson');
   let id = base;
   for (let i = 2; taken.has(id); i++) id = `${base}-${i}`;
   return id;
@@ -112,19 +151,29 @@ export function toFile(d: Draft): CourseFile {
     ...(d.from ? { from: d.from } : {}),
     ...(by.length ? { by } : {}),
     sections: d.sections.map((s) => ({ title: s.title.trim(), lessons: s.lessons.map((l): LessonFile => {
-      const base = { id: lessonId(d, l), title: l.title.trim(), ...(l.points.length ? { points: [...l.points] } : {}), ...(l.minutes ? { minutes: l.minutes } : {}) };
+      const written = l.blocks.some((b) => WRITTEN_BLOCKS.includes(b.type));
       const source = l.source ?? 'student';
       const writer = l.by?.name?.trim() ? clean(l.by) : source === 'student' ? you : undefined;
-      const written = { source, ...(writer ? { by: writer } : {}), ...(l.checked ? { checked: true } : {}) };
-      switch (l.type) {
-        case 'resource': return { ...base, type: 'resource', ...(l.resource ? { resource: l.resource } : l.link ? { link: { ...l.link } } : {}) };
-        case 'article': return { ...base, type: 'article', text: l.text, ...written };
-        case 'quiz': return { ...base, type: 'quiz', ...written, questions: l.questions.map((q) => ({ q: q.q, options: [...q.options], answer: q.answer, ...(q.why?.trim() ? { why: q.why } : {}) })) };
-        case 'lab': return { ...base, type: 'lab', slug: l.slug, ...(l.tab.trim() ? { tab: l.tab.trim() } : {}), ...(l.text.trim() ? { text: l.text } : {}) };
-        default: return { ...base, type: 'practice' };
-      }
+      return {
+        id: lessonId(d, l), title: l.title.trim(), ...(l.points.length ? { points: [...l.points] } : {}), ...(l.minutes ? { minutes: l.minutes } : {}),
+        ...(written || (l.source && l.source !== 'student') ? { source, ...(writer ? { by: writer } : {}), ...(l.checked ? { checked: true } : {}) } : {}),
+        blocks: l.blocks.map(fileBlock),
+      };
     }) })),
   };
+}
+
+/** One block as it goes in the course file: only its own fields. */
+export function fileBlock(b: EditBlock): Block {
+  switch (b.type) {
+    case 'heading': return { type: 'heading', level: b.level, text: b.text.trim() };
+    case 'text': return { type: 'text', text: b.text };
+    case 'table': return { type: 'table', rows: b.rows.map((r) => r.map((c) => c.trim())) };
+    case 'resource': return { type: 'resource', ...(b.resource ? { resource: b.resource } : b.link ? { link: { ...b.link } } : {}) };
+    case 'quiz': return { type: 'quiz', questions: b.questions.map((q) => ({ q: q.q, options: [...q.options], answer: q.answer, ...(q.why?.trim() ? { why: q.why } : {}) })) };
+    case 'lab': return { type: 'lab', slug: b.slug, ...(b.tab.trim() ? { tab: b.tab.trim() } : {}) };
+    case 'practice': return { type: 'practice', points: [...b.points] };
+  }
 }
 
 /** What the builder page hands the builder: plain data, so the browser never loads the registry itself. */
@@ -139,7 +188,8 @@ export interface BuilderData {
 /* ---- kept in this browser ---- */
 
 const keyFor = (subject: string) => `course-drafts-${subject}`;
-export const loadDrafts = (subject: string) => store.get<Record<string, Draft>>(keyFor(subject), {});
+export const loadDrafts = (subject: string) =>
+  Object.fromEntries(Object.entries(store.get<Record<string, Draft>>(keyFor(subject), {})).map(([k, d]) => [k, upgradeDraft(d)]));
 export function saveDraft(d: Draft) {
   const all = loadDrafts(d.subject);
   all[d.key] = { ...d, updated: Date.now() };
@@ -163,6 +213,6 @@ export function readDraftFile(text: string, subject: string): Draft | string {
     const x = JSON.parse(text);
     if (x?.app !== APP || x?.kind !== 'course-draft' || !x.draft?.sections) return "That isn't a course draft file from this site.";
     if (x.draft.subject !== subject) return `That draft is for ${x.draft.subject}, not this subject. Open it from its own subject's builder.`;
-    return x.draft as Draft;
+    return upgradeDraft(x.draft as Draft);
   } catch { return "That file couldn't be read."; }
 }

@@ -57,11 +57,12 @@ try {
     assert.ok(!out.manual, kind);
   }
 
-  // A course, as the course builder sends it: a new Maths course made of past-paper practice (no network needed).
+  // A course, as the course builder sends it: a new Maths course of practice and a written lesson (no network needed).
   const maths = JSON.parse(readFileSync(path.join(root, 'registry/maths/topics.json'), 'utf8')).units[0];
   const outline = JSON.stringify({ title: 'Synthetic course', sections: [{ title: 'Synthetic section', lessons: [
-    { id: 'practise', type: 'practice', title: 'Practise', points: [maths.groups[0].points[0].id] },
-    { id: 'notes', type: 'article', title: 'Notes', text: 'Synthetic.\n\n### Not a heading of the post\n$x^2$' }] }] }, null, 1);
+    { id: 'practise', title: 'Practise', blocks: [{ type: 'practice', points: [maths.groups[0].points[0].id] }] },
+    { id: 'notes', title: 'Notes', blocks: [{ type: 'heading', level: 2, text: 'Synthetic' }, { type: 'text', text: 'Synthetic.\n\n$x^2$' },
+      { type: 'table', rows: [['### Not a heading of the post', 'b'], ['$x^2$', 'd']] }] }] }] }, null, 1);
   const courseFields = { subject: 'Maths', unit: maths.code, course: 'synthetic-course', change: 'A new course', outline, details: '', checks: 'yes', ...credit };
   const coursePost = contributionPost('course', makeCourseDraft(courseFields));
   assert.deepEqual(formKind([], coursePost.body), ['course', ['contribution', 'course']]);

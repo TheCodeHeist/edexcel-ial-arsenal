@@ -16,6 +16,9 @@ export const ICONS = {
   'parts-grid': 'M4.5 3h4A1.5 1.5 0 0 1 10 4.5v4A1.5 1.5 0 0 1 8.5 10h-4A1.5 1.5 0 0 1 3 8.5v-4A1.5 1.5 0 0 1 4.5 3ZM15.5 3h4A1.5 1.5 0 0 1 21 4.5v4A1.5 1.5 0 0 1 19.5 10h-4A1.5 1.5 0 0 1 14 8.5v-4A1.5 1.5 0 0 1 15.5 3ZM4.5 14h4A1.5 1.5 0 0 1 10 15.5v4A1.5 1.5 0 0 1 8.5 21h-4A1.5 1.5 0 0 1 3 19.5v-4A1.5 1.5 0 0 1 4.5 14ZM15.5 14h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5Z',
   inspect: 'M16.5 10.5a6 6 0 1 1-12 0 6 6 0 1 1 12 0M15 15l5 5m-9.5-12v2.5m0 3h.01',
   flask: 'M9 3h6m-5 0v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9',
+  heading: 'M6 4v16M18 4v16M6 12h12',
+  text: 'M4 6h16M4 10h16M4 14h16M4 18h10',
+  table: 'M4 4h16v16H4ZM4 10h16M4 15h16M10 4v16',
   notebook: 'M5 4h14v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 0v16m3-12h6m-6 4h6m-6 4h4',
   redo: 'm16 5 5 5-5 5M21 10H10a5 5 0 0 0 0 10h2',
   // a course's lesson types (src/lib/papers/courses.ts): a video, a quiz, past-paper practice

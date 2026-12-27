@@ -650,51 +650,92 @@ def course_lesson(x, n, ctx):
     lid = x.get("id")
     if not isinstance(lid, str) or not SLUG_RE.fullmatch(lid) or len(lid) > 60:
         raise Invalid(f"{at}: its id should be lower-case words joined by hyphens.")
-    kind = x.get("type")
-    if kind not in ("resource", "article", "quiz", "lab", "practice"):
-        raise Invalid(f"{at}: its type should be resource, article, quiz, lab or practice.")
     points = x.get("points") or []
     if not isinstance(points, list) or len(points) > 20 or any(p not in ctx["points"] for p in points):
         bad = [p for p in points if p not in ctx["points"]] if isinstance(points, list) else []
         raise Invalid(f"{at}: " + (f"{', '.join(f'`{b}`' for b in bad[:5])} isn't a {ctx['unit']} spec point."
                                    if bad else "give at most 20 spec points."))
-    out = {"id": lid, "type": kind, "title": title, **({"points": list(dict.fromkeys(points))} if points else {})}
+    out = {"id": lid, "title": title, **({"points": list(dict.fromkeys(points))} if points else {})}
     minutes = x.get("minutes")
     if minutes is not None:
         if not isinstance(minutes, int) or isinstance(minutes, bool) or not 0 < minutes < 600:
             raise Invalid(f"{at}: minutes should be a whole number above 0.")
         out["minutes"] = minutes
+    blocks = x.get("blocks")
+    if not isinstance(blocks, list) or not 1 <= len(blocks) <= 60:
+        raise Invalid(f"{at}: give it 1 to 60 blocks.")
+    out["blocks"] = []
+    level = 1
+    for k, b in enumerate(blocks, 1):
+        bw = f"{at}, block {k}"
+        if not isinstance(b, dict):
+            raise Invalid(f"{bw} couldn't be read.")
+        out["blocks"].append(course_block(b, bw, ctx))
+        if b["type"] == "heading":
+            if b["level"] > level + 1:
+                raise Invalid(f"{bw}: a small heading needs a big one above it.")
+            level = b["level"]
+    return out
+
+
+BLOCK_TYPES = ("heading", "text", "table", "resource", "quiz", "lab", "practice")
+WRITTEN_BLOCKS = ("heading", "text", "table", "quiz")     # WRITTEN_BLOCKS in courseRules.ts
+
+
+def course_block(b, bw, ctx):
+    """One block of a lesson (courseRules.ts says what each holds)."""
+    kind = b.get("type")
+    if kind not in BLOCK_TYPES:
+        raise Invalid(f"{bw}: its type should be one of {', '.join(BLOCK_TYPES)}.")
+    if kind == "heading":
+        if b.get("level") not in (2, 3):
+            raise Invalid(f"{bw}: a heading is level 2 or 3.")
+        return {"type": kind, "level": b["level"], "text": plain(b.get("text"), 120, f"{bw}: the heading", required=True)}
+    if kind == "text":
+        text = text_block(b.get("text"), 8000, bw, required=True)
+        if re.search(r"^\s{0,3}#{1,6}\s", text, re.M):
+            raise Invalid(f"{bw}: put headings in their own heading block.")
+        return {"type": kind, "text": text}
+    if kind == "table":
+        rows = b.get("rows")
+        if not isinstance(rows, list) or not 2 <= len(rows) <= 40 or not all(isinstance(r, list) for r in rows):
+            raise Invalid(f"{bw}: a table has a heading row and 1 to 39 more.")
+        cols = len(rows[0])
+        if not 1 <= cols <= 8 or any(len(r) != cols for r in rows):
+            raise Invalid(f"{bw}: every row needs the same number of cells, 1 to 8.")
+        rows = [[plain(c, 200, f"{bw}: a cell") for c in r] for r in rows]
+        if not any(c for r in rows for c in r):
+            raise Invalid(f"{bw}: the table is empty.")
+        return {"type": kind, "rows": rows}
     if kind == "resource":
-        if x.get("resource") is not None:
-            if x["resource"] not in ctx["resources"]:
-                raise Invalid(f"{at}: there's no video or notes on the site called `{x['resource']}`.")
-            out["resource"] = x["resource"]
-        elif isinstance(x.get("link"), dict):
-            link = x["link"]
+        if b.get("resource") is not None:
+            if b["resource"] not in ctx["resources"]:
+                raise Invalid(f"{bw}: there's no video or notes on the site called `{b['resource']}`.")
+            return {"type": kind, "resource": b["resource"]}
+        if isinstance(b.get("link"), dict):
+            link = b["link"]
             url = (link.get("url") or "").strip() if isinstance(link.get("url"), str) else ""
             try:
                 validate_url(url)
             except UnsafeResourceURL as e:
-                raise Invalid(f"{at}: {e}") from None
+                raise Invalid(f"{bw}: {e}") from None
             known = ctx["urls"].get(url.rstrip("/"))
             if known:
-                raise Invalid(f"{at}: that link is already on the site, as “{known}”. Pick it from the list instead.")
+                raise Invalid(f"{bw}: that link is already on the site, as “{known}”. Pick it from the list instead.")
             kind_of = link.get("kind")
             if kind_of not in LINK_KINDS:
-                raise Invalid(f"{at}: say what the link is (a video, notes…).")
-            out["link"] = {"url": url, "title": plain(link.get("title"), 120, f"{at}: the link's title", required=True),
-                           "creator": plain(link.get("creator"), 80, f"{at}: who made it", required=True), "kind": kind_of}
-        else:
-            raise Invalid(f"{at}: pick a video or notes, or paste a link.")
-    elif kind == "article":
-        out["text"] = text_block(x.get("text"), 8000, at, required=True)
-    elif kind == "quiz":
-        qs = x.get("questions")
+                raise Invalid(f"{bw}: say what the link is (a video, notes…).")
+            return {"type": kind, "link": {"url": url, "title": plain(link.get("title"), 120, f"{bw}: the link's title", required=True),
+                                           "creator": plain(link.get("creator"), 80, f"{bw}: who made it", required=True),
+                                           "kind": kind_of}}
+        raise Invalid(f"{bw}: pick a video or notes, or paste a link.")
+    if kind == "quiz":
+        qs = b.get("questions")
         if not isinstance(qs, list) or not 1 <= len(qs) <= 15:
-            raise Invalid(f"{at}: give 1 to 15 questions.")
-        out["questions"] = []
+            raise Invalid(f"{bw}: give 1 to 15 questions.")
+        out = []
         for i, q in enumerate(qs, 1):
-            qa = f"{at}, question {i}"
+            qa = f"{bw}, question {i}"
             if not isinstance(q, dict):
                 raise Invalid(f"{qa} couldn't be read.")
             opts = q.get("options")
@@ -707,18 +748,20 @@ def course_lesson(x, n, ctx):
             if not isinstance(answer, int) or isinstance(answer, bool) or not 0 <= answer < len(opts):
                 raise Invalid(f"{qa}: mark which option is right.")
             why = plain(q.get("why"), 600, f"{qa}: the reason")
-            out["questions"].append({"q": plain(q.get("q"), 500, qa, required=True), "options": opts, "answer": answer,
-                                     **({"why": why} if why else {})})
-    elif kind == "lab":
-        if x.get("slug") not in ctx["labs"]:
-            raise Invalid(f"{at}: pick one of the site's labs.")
-        out["slug"] = x["slug"]
-        tab = plain(x.get("tab"), 40, f"{at}: the tab")
-        text = text_block(x.get("text"), 2000, at)
-        out.update({**({"tab": tab} if tab else {}), **({"text": text} if text else {})})
-    elif not points:
-        raise Invalid(f"{at}: pick the spec points to practise.")
-    return out
+            out.append({"q": plain(q.get("q"), 500, qa, required=True), "options": opts, "answer": answer, **({"why": why} if why else {})})
+        return {"type": kind, "questions": out}
+    if kind == "lab":
+        if b.get("slug") not in ctx["labs"]:
+            raise Invalid(f"{bw}: pick one of the site's labs.")
+        tab = plain(b.get("tab"), 40, f"{bw}: the tab")
+        return {"type": kind, "slug": b["slug"], **({"tab": tab} if tab else {})}
+    points = b.get("points")
+    if not isinstance(points, list) or not 1 <= len(points) <= 20:
+        raise Invalid(f"{bw}: pick 1 to 20 spec points to practise.")
+    bad = [p for p in points if p not in ctx["points"]]
+    if bad:
+        raise Invalid(f"{bw}: {', '.join(f'`{p}`' for p in bad[:5])} isn't a {ctx['unit']} spec point.")
+    return {"type": kind, "points": list(dict.fromkeys(points))}
 
 
 WHO = ("source", "by", "checked", "issue")
@@ -798,11 +841,10 @@ def plan_course(form, issue, author):
                     lesson = was
                     kept.append(lesson["title"])
                 else:
-                    if lesson["type"] in ("article", "quiz"):
+                    if any(b["type"] in WRITTEN_BLOCKS for b in lesson["blocks"]):
                         lesson = {**lesson, "source": "student", **({"by": credit} if credit else {}), "issue": issue}
                     (changed if was else added).append(lesson["title"])
-                    if "link" in lesson:
-                        links.append(lesson)
+                    links += [(lesson, b) for b in lesson["blocks"] if "link" in b]
             if lesson["id"] in seen:
                 raise Invalid(f"Two lessons have the id `{lesson['id']}`.")
             seen.add(lesson["id"])
@@ -834,7 +876,7 @@ def plan_course(form, issue, author):
             summary.append(f"{what}: " + ", ".join(f"“{t}”" for t in names[:30]) + (" and more" if len(names) > 30 else ""))
     if links:
         summary.append("New links, which become videos and notes on the site, credited to their makers: "
-                       + ", ".join(f"<{l['link']['url']}> ({l['link']['creator']})" for l in links))
+                       + ", ".join(f"<{b['link']['url']}> ({b['link']['creator']})" for _, b in links))
     if removed:
         summary.append("Removing a lesson resets it for students who had done it.")
     if details:
@@ -849,14 +891,14 @@ def plan_course(form, issue, author):
         if links:
             f_res = REG / subject / "resources.json"
             data = json.loads(f_res.read_text()) if f_res.exists() else {"resources": []}
-            for k, lesson in enumerate(links, 1):
-                link = lesson.pop("link")
+            for k, (lesson, block) in enumerate(links, 1):
+                link = block.pop("link")
                 rid = f"r{issue}-{k}"
                 data["resources"].append({"id": rid, "title": link["title"], "url": link["url"], "type": link["kind"],
                                           "creator": link["creator"], "points": lesson.get("points") or [unit],
                                           "why": f"Part of the revision course “{title}”.", "issue": issue,
                                           "added": date.today().isoformat(), **({"by": credit} if credit else {})})
-                lesson["resource"] = rid
+                block["resource"] = rid
             write_json(f_res, data)
         write_json(f, course)
     return {"summary": summary, "manual": False, "credit": credit, "do": do,

@@ -1,8 +1,10 @@
 <script lang="ts">
-  /* One course, opened in the studio as an entry: a breadcrumb and status at the top; its details and its contents
-     (sections, each a list of lessons) in the middle; and a Publish panel on the right with where it stands, what
+  /* One course, opened in the studio as an entry: the Layers panel on the left (the whole course as a tree, down to
+     each lesson's blocks); a breadcrumb and status at the top; its details and its contents (sections, each a list
+     of lessons) in the middle; and a Publish panel on the right with where it stands, what
      still needs fixing, how much of the spec it covers, and Save to a file and Send for review. A lesson opens as its
-     own page under the course (#/course/<draft>/<lesson>), with how it looks to students in the panel.
+     own page under the course (#/course/<draft>/<lesson>), its blocks one after another, with how it looks to
+     students in the panel.
 
      Problems are the build's own rules (courseRules.ts), each linked to what it's about. Lesson ids from a live
      course never change here, because students' progress is kept by them. */
@@ -17,12 +19,13 @@
   import { Collapsible } from '../../src/components/ui/collapsible';
   import * as ToggleGroup from '../../src/components/ui/toggle-group';
   import { toast } from '../../src/components/ui/toast';
-  import { courseProblems, type CourseFile } from '../../src/lib/papers/courseRules';
+  import { courseProblems, lessonKind, type BlockType, type CourseFile } from '../../src/lib/papers/courseRules';
+  import Layers from './Layers.svelte';
   import LessonEditor from '../../src/components/courses/builder/LessonEditor.svelte';
   import CoursePreview from '../../src/components/courses/builder/CoursePreview.svelte';
   import SendCourse from '../../src/components/courses/builder/SendCourse.svelte';
-  import { TYPE_WORDS } from '../../src/components/courses/builder/words';
-  import { blankLesson, draftFile, draftId, lessonId, toFile, uid, type BuilderData, type Draft, type LessonType } from '../../src/components/courses/builder/draft.svelte';
+  import { BLOCK_WORDS, LESSON_WORDS } from '../../src/components/courses/builder/words';
+  import { blankLesson, draftFile, draftId, lessonId, toFile, uid, type BuilderData, type Draft } from '../../src/components/courses/builder/draft.svelte';
 
   let { draft = $bindable(), data, subjectTitle, saved, lesson, onlesson, oncourse, onback }: {
     draft: Draft;
@@ -59,9 +62,9 @@
     toast(`Removed the section “${gone.title || 'Untitled'}”${gone.lessons.length ? ` and its ${gone.lessons.length} lessons` : ''}.`,
       { action: { label: 'Undo', run: () => draft.sections.splice(i, 0, gone) } });
   }
-  let adding = $state<Record<string, LessonType>>({});
+  let adding = $state<Record<string, BlockType>>({});
   function addLesson(si: number) {
-    const l = blankLesson(adding[draft.sections[si].uid] ?? 'article');
+    const l = blankLesson(adding[draft.sections[si].uid] ?? 'text');
     draft.sections[si].lessons.push(l);
     onlesson(l.uid);
   }
@@ -92,7 +95,7 @@
     resources: new Set(data.resources.map((r) => r.id)),
     labs: new Set(data.labs.map((l) => l.slug)),
   });
-  type Problem = { text: string; lesson?: string };
+  type Problem = { text: string; lesson?: string; block?: string };
   const problems = $derived.by((): Problem[] => {
     const out: Problem[] = [];
     if (!draft.base && siblings.has(id)) out.push({ text: `${draft.unit} already has a course called “${id}”. Give yours a different title.` });
@@ -100,13 +103,24 @@
     // each lesson checked on its own, so its problems link to it
     draft.sections.forEach((s, si) => s.lessons.forEach((l, li) => {
       const one: CourseFile = { title: 'x', sections: [{ title: 'x', lessons: [file.sections[si].lessons[li]] }] };
-      for (const p of courseProblems(one, { ...context, id: 'x' })) if (p.startsWith('Lesson ')) out.push({ text: p, lesson: l.uid });
+      for (const p of courseProblems(one, { ...context, id: 'x' })) {
+        if (!p.startsWith('Lesson ')) continue;
+        const n = /, block (\d+)/.exec(p);
+        out.push({ text: p, lesson: l.uid, block: n ? l.blocks[Number(n[1]) - 1]?.uid : undefined });
+      }
     }));
     return out;
   });
-  const hurt = $derived(new Set(problems.flatMap((p) => (p.lesson ? [p.lesson] : []))));
+  const hurt = $derived(new Set(problems.flatMap((p) => [p.lesson, p.block].filter((x): x is string => !!x))));
+  let focus = $state<string>();
+  function pick(at: { lesson?: string; block?: string }) {
+    if (!at.lesson) { oncourse(); return; }
+    if (at.lesson !== lesson) onlesson(at.lesson);
+    focus = undefined;
+    if (at.block) queueMicrotask(() => (focus = at.block));
+  }
   const allPoints = $derived(unitInfo?.groups.flatMap((g) => g.points) ?? []);
-  const covered = $derived(new Set(file.sections.flatMap((s) => s.lessons.flatMap((l) => l.points ?? []))));
+  const covered = $derived(new Set(file.sections.flatMap((s) => s.lessons.flatMap((l) => [...(l.points ?? []), ...l.blocks.flatMap((b) => (b.type === 'practice' ? b.points : []))]))));
   const gaps = $derived(allPoints.filter((p) => !covered.has(p.id)));
   const count = $derived(file.sections.reduce((n, s) => n + s.lessons.length, 0));
   const minutes = $derived(file.sections.flatMap((s) => s.lessons).reduce((n, l) => n + (l.minutes ?? 0), 0));
@@ -144,13 +158,15 @@
   </header>
 
   <div class="ce-grid">
+    <aside class="ce-layers"><Layers bind:draft {lesson} block={focus} {hurt} onpick={pick} /></aside>
     <main class="ce-main">
       {#if at}
         {@const l = draft.sections[at.si].lessons[at.li]}
         <Card class="ce-card">
           <p class="ce-eye">Section {at.si + 1}: {draft.sections[at.si].title || 'Untitled'} · lesson {at.li + 1} · id {l.locked ? l.id : lessonId(draft, l)}</p>
           {#key l.uid}
-            <LessonEditor bind:lesson={draft.sections[at.si].lessons[at.li]} groups={unitInfo?.groups ?? []} {data} unit={draft.unit} />
+            <LessonEditor bind:lesson={draft.sections[at.si].lessons[at.li]} groups={unitInfo?.groups ?? []} {data} unit={draft.unit}
+              problems={hurt} bind:focus />
           {/key}
         </Card>
         <div class="ce-acts">
@@ -182,13 +198,14 @@
               </div>
               <ul class="ce-lessons">
                 {#each sec.lessons as l, li (l.uid)}
+                  {@const w = LESSON_WORDS[lessonKind(file.sections[si]?.lessons[li]?.blocks ?? [])]}
                   <li>
                     <button type="button" class="ce-lesson" onclick={() => onlesson(l.uid)}>
-                      <Icon name={TYPE_WORDS[l.type].icon} width="15" height="15" aria-hidden="true" />
+                      <Icon name={w.icon} width="15" height="15" aria-hidden="true" />
                       <span class="ce-lt">{l.title || 'Untitled lesson'}</span>
                       {#if hurt.has(l.uid)}<span class="ce-dot" title="Needs fixing"></span><span class="sr">needs fixing</span>{/if}
                       {#if l.source === 'ai'}<Badge tone="warn">AI</Badge>{/if}
-                      <span class="ce-lm">{TYPE_WORDS[l.type].label}{l.minutes ? ` · ${l.minutes} min` : ''}</span>
+                      <span class="ce-lm">{w.label} · {l.blocks.length} block{l.blocks.length === 1 ? '' : 's'}{l.minutes ? ` · ${l.minutes} min` : ''}</span>
                     </button>
                     <span class="ce-move">
                       <Button size="sm" disabled={si === 0 && li === 0} aria-label={`Move “${l.title || 'lesson'}” up`} onclick={() => moveLesson(si, li, -1)}><Icon name="chevron-down" class="ce-up" width="13" height="13" aria-hidden="true" /></Button>
@@ -198,9 +215,9 @@
                 {/each}
               </ul>
               <div class="ce-add">
-                <NativeSelect size="sm" aria-label={`Type of the new lesson in section ${si + 1}`} value={adding[sec.uid] ?? 'article'}
-                  onchange={(e) => (adding[sec.uid] = e.currentTarget.value as LessonType)} class="ce-type">
-                  {#each Object.entries(TYPE_WORDS) as [t, w] (t)}<option value={t}>{w.label}</option>{/each}
+                <NativeSelect size="sm" aria-label={`What the new lesson in section ${si + 1} starts with`} value={adding[sec.uid] ?? 'text'}
+                  onchange={(e) => (adding[sec.uid] = e.currentTarget.value as BlockType)} class="ce-type">
+                  {#each Object.entries(BLOCK_WORDS) as [t, w] (t)}<option value={t}>Starts with: {w.label}</option>{/each}
                 </NativeSelect>
                 <Button size="sm" onclick={() => addLesson(si)}><Icon name="plus" width="14" height="14" aria-hidden="true" /> Add lesson</Button>
               </div>
@@ -236,7 +253,7 @@
         {#if problems.length}
           <ul class="ce-probs">
             {#each problems as p, i (i)}
-              <li>{#if p.lesson}<button type="button" onclick={() => onlesson(p.lesson!)}>{p.text}</button>{:else}{p.text}{/if}</li>
+              <li>{#if p.lesson}<button type="button" onclick={() => pick({ lesson: p.lesson, block: p.block })}>{p.text}</button>{:else}{p.text}{/if}</li>
             {/each}
           </ul>
         {:else}
@@ -270,7 +287,8 @@
   .ce-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
   .ce-title h1{margin:0;font-family:var(--f-display);font-size:28px;line-height:1.2;overflow-wrap:anywhere}
   .ce-title :global(.ce-view){margin-left:auto}
-  .ce-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+  .ce-grid{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:18px;align-items:start}
+  .ce-layers{position:sticky;top:0;max-height:calc(100dvh - 120px);overflow-y:auto;padding:12px 10px;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--card)}
   .ce-main{display:flex;flex-direction:column;gap:14px;min-width:0}
   .ce-side{position:sticky;top:0;display:flex;flex-direction:column;gap:12px}
   .ce :global(.ce-card){display:flex;flex-direction:column;gap:12px;padding:16px 18px}
@@ -312,9 +330,14 @@
   .ce-gaps span{font:600 11.5px/1 var(--f-mono);color:var(--muted)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-  @media (max-width:1100px){
+  @media (max-width:1280px){
+    .ce-grid{grid-template-columns:230px minmax(0,1fr)}
+    .ce-side{position:static;grid-column:2}
+  }
+  @media (max-width:900px){
     .ce-grid{grid-template-columns:minmax(0,1fr)}
-    .ce-side{position:static}
+    .ce-side{grid-column:auto}
+    .ce-layers{position:static;max-height:50vh}
   }
   @media (max-width:760px){
     .ce{padding:14px 14px 40px}

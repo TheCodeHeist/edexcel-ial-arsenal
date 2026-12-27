@@ -234,7 +234,7 @@ test('every kind passes the public repo\'s own checks, a course too', async () =
     suggestion({ kind: 'recall', fields: { resource: first.id, ...credit }, questions: [{ kind: 'card', q: 'What is an isotope?', answer: 'Same protons, different neutrons', options: [], correct: -1, why: '' }] }),
     suggestion({ kind: 'feedback', fields: { kind: 'An idea', details: 'A dark mode for the booklet.', page: '' } }),
     suggestion({ kind: 'course', fields: { subject: 'Maths', unit: maths.code, course: 'gateway-course', change: 'A new course', details: '', ...credit,
-      outline: JSON.stringify({ title: 'A course', sections: [{ title: 'Practice', lessons: [{ id: 'practise', type: 'practice', title: 'Practise', points: [maths.groups[0].points[0].id] }] }] }) } }),
+      outline: JSON.stringify({ title: 'A course', sections: [{ title: 'Practice', lessons: [{ id: 'practise', title: 'Practise', blocks: [{ type: 'practice', points: [maths.groups[0].points[0].id] }] }] }] }) } }),
   ];
   const dir = mkdtempSync(join(tmpdir(), 'gateway-'));
   for (const s of all) {

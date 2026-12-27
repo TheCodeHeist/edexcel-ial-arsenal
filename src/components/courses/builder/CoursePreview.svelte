@@ -1,15 +1,15 @@
 <script lang="ts">
   /* The course builder's preview: the draft as students will meet it, section by section, each lesson opening to
-     what it shows (the video or notes, the words with their maths drawn, the quiz to try). It's drawn in the browser
+     its blocks in order (headings, the words with their maths drawn, tables, the video or notes, the quiz to try). It's drawn in the browser
      with the same renderer the course pages use at build time (lessonText.ts), loaded when the preview first opens.
      Trying the quiz here doesn't tick anything in the writer's own progress. */
   import { Collapsible } from '../../ui/collapsible';
   import { Icon } from '../../ui/icon';
   import { Badge } from '../../ui/badge';
   import CourseQuiz from '../CourseQuiz.svelte';
-  import { TYPE_WORDS } from './words';
+  import { LESSON_WORDS } from './words';
   import type { BuilderData } from './draft.svelte';
-  import type { CourseFile, LessonFile } from '../../../lib/papers/courseRules';
+  import { lessonKind, type Block, type CourseFile } from '../../../lib/papers/courseRules';
 
   let { file, data, unit, only }: {
     file: CourseFile;
@@ -24,7 +24,7 @@
 
   const short = $derived(new Map(data.units.find((u) => u.code === unit)?.groups.flatMap((g) => g.points.map((p) => [p.id, p.short] as const)) ?? []));
   const minutes = $derived(file.sections.flatMap((s) => s.lessons).reduce((n, l) => n + (l.minutes ?? 0), 0));
-  const quiz = (l: LessonFile & { type: 'quiz' }) => lib ? l.questions.map((x) => ({
+  const quiz = (l: Block & { type: 'quiz' }) => lib ? l.questions.map((x) => ({
     q: lib!.renderLessonText(x.q), answer: x.answer, why: x.why ? lib!.renderLessonText(x.why) : undefined,
     options: x.options.map((o) => ({ html: lib!.renderLessonLine(o), text: o })),
   })) : [];
@@ -45,29 +45,41 @@
       {#each sec.lessons.filter((l) => !only || l.id === only) as l (l.id)}
         <Collapsible variant="box" class="cp-l" open={!!only}>
           {#snippet trigger()}
-            <Icon name={TYPE_WORDS[l.type].icon} width="16" height="16" aria-hidden="true" />
+            {@const w = LESSON_WORDS[lessonKind(l.blocks)]}
+            <Icon name={w.icon} width="16" height="16" aria-hidden="true" />
             <span class="cp-lt">{l.title || 'Untitled lesson'}</span>
-            <span class="cp-lm">{TYPE_WORDS[l.type].label}{l.minutes ? ` · ${l.minutes} min` : ''}</span>
+            <span class="cp-lm">{w.label}{l.minutes ? ` · ${l.minutes} min` : ''}</span>
           {/snippet}
           <div class="cp-body">
-            {#if l.type === 'resource'}
-              {@const r = l.resource ? data.resources.find((x) => x.id === l.resource) : undefined}
-              {#if r}<p><b>{r.title}</b>, by {r.creator}</p>
-              {:else if l.link}<p><b>{l.link.title || 'Your link'}</b>{l.link.creator ? `, by ${l.link.creator}` : ''}</p><p class="cp-note">{l.link.url}</p>
-              {:else}<p class="cp-note">No video or notes picked yet.</p>{/if}
-            {:else if l.type === 'article'}
-              {#if 'source' in l && l.source === 'ai'}<Badge tone="warn">AI draft</Badge>{/if}
-              {#if lib && l.text.trim()}<div class="cp-md">{@html lib.renderLessonText(l.text)}</div>
-              {:else}<p class="cp-note">No words yet.</p>{/if}
-            {:else if l.type === 'quiz'}
-              {#if lib}{#key JSON.stringify(l.questions)}<CourseQuiz subject={data.subject} lesson="preview" questions={quiz(l)} preview />{/key}{/if}
-            {:else if l.type === 'lab'}
-              {@const t = data.labs.find((x) => x.slug === l.slug)}
-              <p>{t ? `Opens ${t.title}${l.tab ? `, on the ${l.tab} tab` : ''}.` : 'No lab picked yet.'}</p>
-              {#if lib && l.text?.trim()}<div class="cp-md">{@html lib.renderLessonText(l.text)}</div>{/if}
-            {:else}
-              <p>Past-paper questions and a mock on the spec points below.</p>
-            {/if}
+            {#if l.source === 'ai'}<Badge tone="warn">AI draft</Badge>{/if}
+            {#each l.blocks as b, bi (bi)}
+              {#if b.type === 'heading'}
+                {#if lib && b.text.trim()}<svelte:element this={b.level === 3 ? 'h5' : 'h4'} class="cp-h">{@html lib.renderLessonLine(b.text)}</svelte:element>
+                {:else}<p class="cp-note">An empty heading.</p>{/if}
+              {:else if b.type === 'text'}
+                {#if lib && b.text.trim()}<div class="cp-md">{@html lib.renderLessonText(b.text)}</div>
+                {:else}<p class="cp-note">No words yet.</p>{/if}
+              {:else if b.type === 'table'}
+                {#if lib && b.rows.length}
+                  <div class="ui-table-wrap"><table class="ui-table">
+                    <thead><tr>{#each b.rows[0] as c, k (k)}<th scope="col">{@html lib.renderLessonLine(c)}</th>{/each}</tr></thead>
+                    <tbody>{#each b.rows.slice(1) as r, ri (ri)}<tr>{#each r as c, k (k)}<td>{@html lib.renderLessonLine(c)}</td>{/each}</tr>{/each}</tbody>
+                  </table></div>
+                {/if}
+              {:else if b.type === 'resource'}
+                {@const r = b.resource ? data.resources.find((x) => x.id === b.resource) : undefined}
+                {#if r}<p><b>{r.title}</b>, by {r.creator}</p>
+                {:else if b.link}<p><b>{b.link.title || 'Your link'}</b>{b.link.creator ? `, by ${b.link.creator}` : ''}</p><p class="cp-note">{b.link.url}</p>
+                {:else}<p class="cp-note">No video or notes picked yet.</p>{/if}
+              {:else if b.type === 'quiz'}
+                {#if lib}{#key JSON.stringify(b.questions)}<CourseQuiz subject={data.subject} lesson="preview" questions={quiz(b)} preview />{/key}{/if}
+              {:else if b.type === 'lab'}
+                {@const t = data.labs.find((x) => x.slug === b.slug)}
+                <p>{t ? `Opens ${t.title}${b.tab ? `, on the ${b.tab} tab` : ''}.` : 'No lab picked yet.'}</p>
+              {:else}
+                <p>Past-paper questions and a mock on {b.points.length ? b.points.join(', ') : 'the spec points you pick'}.</p>
+              {/if}
+            {/each}
             {#if l.points?.length}
               <p class="cp-pts">{#each l.points as p (p)}<Badge>{p} {short.get(p) ?? ''}</Badge>{/each}</p>
             {/if}
@@ -92,6 +104,8 @@
   .cp-body{display:flex;flex-direction:column;gap:10px;padding:12px 14px;font-size:14.5px;line-height:1.6}
   .cp-body p{margin:0}
   .cp-md{overflow-x:auto}
+  .cp-h{margin:6px 0 0;font-size:16px;line-height:1.3}
+  h5.cp-h{font-size:14.5px}
   .cp-md :global(p){margin:0 0 .7em}
   .cp-pts{display:flex;flex-wrap:wrap;gap:6px}
 </style>

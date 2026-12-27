@@ -330,9 +330,13 @@ usually after the alternative was tried. Add a short entry when you make a new d
   notes, and Settings; courses as a table of entries; a course entry with a Publish panel beside it. Its routes live
   in the address's `#` part, so the whole app is one static page per subject and the back button works.
 - **Everything in a course follows a hierarchy and an order** (owner, 2026-12-28, "like how Figma stores all its
-  objects", or Obsidian and Trilium): a lesson will become an ordered tree of blocks (heading, text, table, maths,
-  video, quiz, lab …), so one lesson can mix them, and the studio gets a Layers panel to move and nest them. This is
-  its own PR, since the lesson page, `courseRules.ts` and `contribute.py` all move to the new shape.
+  objects", or Obsidian and Trilium): a lesson is an ordered list of blocks (heading, text, table, video or notes,
+  quiz, lab, practice), so one lesson can mix them, and Course Studio has a Layers panel to see and move the whole
+  tree. The tree is kept flat in the file, the way an outline is: a heading (level 2 or 3) holds what follows it up to
+  the next heading as big as it. So a heading can't lose its children, it moves with them, and the file still reads
+  top to bottom like the page. Headings go in heading blocks, never inside text, so the outline is always complete.
+  Maths stays inside text (`$$…$$` on its own line), not a block of its own. Who wrote a lesson is still kept per
+  lesson, needed when it has anything written in it (a heading, text, a table or a quiz).
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
 ## Issue #8 — one route for every suggestion (2026-12-17)
