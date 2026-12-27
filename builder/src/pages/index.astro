@@ -1,0 +1,35 @@
+---
+/* The course studio's front door: which subject to write a course for. Only subjects with revision courses
+   (COURSE_SUBJECTS) are here; Maths first. */
+import App from '../layouts/App.astro';
+import { NEXT_SUBJECTS } from '../../../src/data/paperSubjects';
+import { COURSE_SUBJECTS } from '../../../src/lib/papers/courses';
+import { SITE } from '../../../src/lib/contribute';
+
+const subjects = NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id));
+---
+<App title="Course Studio · Edexcel IAL Arsenal" description="Write revision courses for Edexcel IAL Arsenal.">
+  <main class="front">
+    <p class="eyebrow">Edexcel IAL Arsenal</p>
+    <h1>Course Studio</h1>
+    <p>Write a revision course, change one that's on the site, or start your own version of one. Your work saves itself
+      in this browser, and a maintainer checks everything before it goes on the site.</p>
+    <ul>
+      {subjects.map((s) => <li><a class="go" href={`/${s.id}/`}>{s.name}</a></li>)}
+    </ul>
+    <p class="back"><a href={`${SITE}/next/`}>Back to Edexcel IAL Arsenal</a></p>
+  </main>
+</App>
+
+<style>
+  .front{max-width:560px;margin:12vh auto 0;padding:0 20px;display:flex;flex-direction:column;gap:14px;font-size:15.5px;line-height:1.55}
+  .front h1{margin:0;font-family:var(--f-display);font-size:44px;line-height:1.1}
+  .front p{margin:0}
+  .eyebrow{font:600 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  ul{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0;padding:0;list-style:none}
+  .go{display:inline-flex;padding:12px 20px;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
+  .go:hover{border-color:var(--accent)}
+  .go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .back{font-size:13.5px;color:var(--muted)}
+  .back a{color:inherit}
+</style>

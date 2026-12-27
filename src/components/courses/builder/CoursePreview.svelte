@@ -11,7 +11,13 @@
   import type { BuilderData } from './draft.svelte';
   import type { CourseFile, LessonFile } from '../../../lib/papers/courseRules';
 
-  let { file, data, unit }: { file: CourseFile; data: BuilderData; unit: string } = $props();
+  let { file, data, unit, only }: {
+    file: CourseFile;
+    data: BuilderData;
+    unit: string;
+    /** one lesson's id: show just that lesson, open (the course studio's side pane) */
+    only?: string;
+  } = $props();
 
   let lib = $state<typeof import('../../../lib/papers/lessonText') | null>(null);
   $effect(() => { import('../../../lib/papers/lessonText').then((m) => (lib = m)); });
@@ -25,16 +31,19 @@
 </script>
 
 <article class="cp">
+  {#if !only}
   <p class="cp-eye">{unit} · Revision course · preview</p>
   <h2 class="cp-t">{file.title || 'Untitled course'}</h2>
   {#if file.intro}<p class="cp-intro">{file.intro}</p>{/if}
   <p class="cp-facts">{file.sections.reduce((n, s) => n + s.lessons.length, 0)} lessons{minutes ? ` · about ${minutes} minutes` : ''}{file.by?.length ? ` · by ${file.by.map((c) => c.name).join(', ')}` : ''}</p>
+  {/if}
 
   {#each file.sections as sec, si (si)}
+    {#if !only || sec.lessons.some((l) => l.id === only)}
     <section class="cp-sec" aria-label={sec.title || `Section ${si + 1}`}>
-      <h3>{si + 1}. {sec.title || 'Untitled section'}</h3>
-      {#each sec.lessons as l (l.id)}
-        <Collapsible variant="box" class="cp-l">
+      {#if !only}<h3>{si + 1}. {sec.title || 'Untitled section'}</h3>{/if}
+      {#each sec.lessons.filter((l) => !only || l.id === only) as l (l.id)}
+        <Collapsible variant="box" class="cp-l" open={!!only}>
           {#snippet trigger()}
             <Icon name={TYPE_WORDS[l.type].icon} width="16" height="16" aria-hidden="true" />
             <span class="cp-lt">{l.title || 'Untitled lesson'}</span>
@@ -66,6 +75,7 @@
         </Collapsible>
       {/each}
     </section>
+    {/if}
   {/each}
 </article>
 
