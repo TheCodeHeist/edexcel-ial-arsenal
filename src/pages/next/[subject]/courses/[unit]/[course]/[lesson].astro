@@ -3,30 +3,28 @@
    course's contents beside it (under it on a phone and tablet), and at the foot the lesson before and "Done, next
    lesson". A lesson is a video or notes (from the resources, credited to their makers), a short written lesson, a
    quiz, a lab, or past-paper practice on its spec points. Written lessons and quizzes always say who wrote them. */
-import Shell from '../../../../../layouts/Shell.astro';
-import CreditNote from '../../../../../components/blocks/credit-note/CreditNote.astro';
-import Sources from '../../../../../components/blocks/credit-note/Sources.astro';
-import Button from '../../../../../components/ui/button/Button.astro';
-import Badge from '../../../../../components/ui/badge/Badge.astro';
-import Card from '../../../../../components/ui/card/Card.astro';
-import Icon from '../../../../../components/ui/icon/Icon.astro';
-import Collapsible from '../../../../../components/ui/collapsible/Collapsible.astro';
-import ResourceList from '../../../../../components/papers/ResourceList.astro';
-import Curriculum from '../../../../../components/courses/Curriculum.svelte';
-import CourseQuiz from '../../../../../components/courses/CourseQuiz.svelte';
-import LessonDone from '../../../../../components/courses/LessonDone.svelte';
-import CourseMeter from '../../../../../components/courses/CourseMeter.svelte';
-import { NEXT_SUBJECTS } from '../../../../../data/paperSubjects';
-import { COURSE_SUBJECTS, courseFor, courseUnits, lessonLabel, lessonIcon, ORIGIN_WORDS, type Course, type Lesson } from '../../../../../lib/papers/courses';
-import '../../../../../styles/papers.css';
+import Shell from '../../../../../../layouts/Shell.astro';
+import CreditNote from '../../../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../../../components/blocks/credit-note/Sources.astro';
+import Button from '../../../../../../components/ui/button/Button.astro';
+import Badge from '../../../../../../components/ui/badge/Badge.astro';
+import Card from '../../../../../../components/ui/card/Card.astro';
+import Icon from '../../../../../../components/ui/icon/Icon.astro';
+import Collapsible from '../../../../../../components/ui/collapsible/Collapsible.astro';
+import ResourceList from '../../../../../../components/papers/ResourceList.astro';
+import Curriculum from '../../../../../../components/courses/Curriculum.svelte';
+import CourseQuiz from '../../../../../../components/courses/CourseQuiz.svelte';
+import LessonDone from '../../../../../../components/courses/LessonDone.svelte';
+import CourseMeter from '../../../../../../components/courses/CourseMeter.svelte';
+import { NEXT_SUBJECTS } from '../../../../../../data/paperSubjects';
+import { COURSE_SUBJECTS, coursesFor, courseUnits, lessonLabel, lessonIcon, ORIGIN_WORDS, type Course, type Lesson } from '../../../../../../lib/papers/courses';
+import '../../../../../../styles/papers.css';
 import 'katex/dist/katex.min.css';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).flatMap((s) =>
-    courseUnits(s.id).flatMap((u) => {
-      const course = courseFor(s.id, u.code);
-      return (course?.lessons ?? []).map((lesson, i) => ({ params: { subject: s.id, unit: u.code.toLowerCase(), lesson: lesson.id }, props: { course, lesson, i } }));
-    }));
+    courseUnits(s.id).flatMap((u) => coursesFor(s.id, u.code).flatMap((course) =>
+      course.lessons.map((lesson, i) => ({ params: { subject: s.id, unit: u.code.toLowerCase(), course: course.id, lesson: lesson.id }, props: { course, lesson, i } })))));
 }
 const { course, lesson, i } = Astro.props as { course: Course; lesson: Lesson; i: number };
 const s = NEXT_SUBJECTS.find((x) => x.id === course.subject)!;
@@ -36,14 +34,14 @@ const near = (l?: Lesson) => l && { href: l.href, title: l.title };
 const by = lesson.origin?.by;
 ---
 <Shell
-  title={`${lesson.title} · ${course.unit} revision course`}
-  description={`${lessonLabel(lesson)} from the ${course.unit} ${course.title} revision course.`}
+  title={`${lesson.title} · ${course.title}`}
+  description={`${lessonLabel(lesson)} from “${course.title}”, a revision course for ${course.unit} ${course.unitTitle}.`}
   tab={s.id}
   hue={s.hue}
 >
   <div class="ls-cols">
     <article class="ls-main" aria-labelledby="ls-h">
-      <a class="pp-back" href={course.href}><span aria-hidden="true">←</span> {course.unit} course</a>
+      <a class="pp-back" href={course.href}><span aria-hidden="true">←</span> {course.title}</a>
       <p class="s-eyebrow">Section {secIndex + 1} · {course.sections[secIndex].title}</p>
       <h1 id="ls-h">{lesson.title}</h1>
       <p class="ls-meta">

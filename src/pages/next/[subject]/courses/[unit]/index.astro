@@ -1,127 +1,79 @@
 ---
-/* A course's own page (issue #11), at /next/<subject>/courses/<unit>/, laid out like any online course's: what it is,
-   who made it and how long it takes, a Start or Continue button, then its contents section by section. Beside the
-   contents: the spec points it covers, and the ones no lesson covers yet, so a student knows what to revise
-   elsewhere. It ends with a mock of the whole unit. Only units someone has built a course for have this page. */
+/* A unit's revision courses (issue #11), at /next/<subject>/courses/<unit>/. Several people can each make a course
+   for the same unit; they are listed with the one maintainers recommend first, then the ones covering most of the
+   spec. Each card says who made it, how long it is, how much of the spec it covers and how far the student is.
+   Units with no course yet get this page too, saying so, so a link to any unit's courses always works. */
 import Shell from '../../../../../layouts/Shell.astro';
 import PageHeader from '../../../../../components/blocks/page-header/PageHeader.astro';
-import CreditNote from '../../../../../components/blocks/credit-note/CreditNote.astro';
-import Sources from '../../../../../components/blocks/credit-note/Sources.astro';
-import SectionHeader from '../../../../../components/blocks/section-header/SectionHeader.astro';
-import Button from '../../../../../components/ui/button/Button.astro';
 import Card from '../../../../../components/ui/card/Card.astro';
-import Icon from '../../../../../components/ui/icon/Icon.astro';
+import Badge from '../../../../../components/ui/badge/Badge.astro';
+import Button from '../../../../../components/ui/button/Button.astro';
 import CourseMeter from '../../../../../components/courses/CourseMeter.svelte';
-import CourseStart from '../../../../../components/courses/CourseStart.svelte';
-import Curriculum from '../../../../../components/courses/Curriculum.svelte';
-import { NEXT_SUBJECTS } from '../../../../../data/paperSubjects';
-import { COURSE_SUBJECTS, courseFor, courseUnits, courseCredits, lessonLabel, lessonIcon, type Course } from '../../../../../lib/papers/courses';
-import { topicList } from '../../../../../lib/papers/registry';
+import { emptyClass } from '../../../../../components/ui/empty/variants';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../../data/paperSubjects';
+import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits } from '../../../../../lib/papers/courses';
 import { hours } from '../../../../../lib/papers/courseTime';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).flatMap((s) =>
-    courseUnits(s.id).flatMap((u) => { const course = courseFor(s.id, u.code); return course ? [{ params: { subject: s.id, unit: u.code.toLowerCase() }, props: { course } }] : []; }));
+    courseUnits(s.id).map((u) => ({ params: { subject: s.id, unit: u.code.toLowerCase() }, props: { s, unit: u } })));
 }
-const { course } = Astro.props as { course: Course };
-const s = NEXT_SUBJECTS.find((x) => x.id === course.subject)!;
-const credits = courseCredits(course);
-const sections = course.sections.map((sec) => ({ title: sec.title, lessons: sec.lessons.map((l) => ({ key: l.key, title: l.title, href: l.href, label: lessonLabel(l), icon: lessonIcon(l), minutes: l.minutes })) }));
-const kinds = (['Video', 'Reading', 'Lesson', 'Quiz', 'Lab', 'Practice'] as const)
-  .map((k) => [k, course.lessons.filter((l) => lessonLabel(l) === k).length] as const).filter(([, n]) => n > 0);
-const covered = new Set(course.lessons.flatMap((l) => l.points.map((p) => p.id)));
-const groups = topicList(course.subject)!.units.find((u) => u.code === course.unit)!.groups;
+const { s, unit } = Astro.props as { s: PaperSubject; unit: { code: string; title: string; points: number } };
+const courses = coursesFor(s.id, unit.code);
 ---
 <Shell
-  title={`${course.unit} ${course.title} · revision course`}
-  description={course.intro ?? `A revision course for Edexcel IAL ${course.unit} ${course.title}, made by students.`}
+  title={`${unit.code} ${unit.title} · revision courses`}
+  description={`Revision courses for Edexcel IAL ${unit.code} ${unit.title}, made by students.`}
   tab={s.id}
   hue={s.hue}
 >
-  <PageHeader id="cu-h" title={course.title} eyebrow={`${course.unit} · Revision course`} back={{ href: `/next/${s.id}/courses/`, label: 'Revision courses' }}>
-    {course.intro ?? `Revise ${course.unit} section by section: watch, read, check yourself, then practise real past-paper questions.`}
-    <div slot="after" class="cu-top">
-      <p class="cu-facts">
-        <span>{course.sections.length} sections</span>
-        <span>{course.lessons.length} lessons</span>
-        {course.minutes > 0 && <span>{hours(course.minutes)}</span>}
-        {kinds.map(([k, n]) => <span>{n} {k === 'Quiz' ? (n === 1 ? 'quiz' : 'quizzes') : `${k.toLowerCase()}${n === 1 || k === 'Practice' || k === 'Reading' ? '' : 's'}`}</span>)}
-      </p>
-      {credits.length > 0 && (
-        <p class="cu-by">Made by {credits.map((c, i) => <>{i > 0 && (i === credits.length - 1 ? ' and ' : ', ')}{c.github ? <a href={`https://github.com/${c.github}`} rel="noopener">{c.name}</a> : c.name}</>)}</p>
-      )}
-      <div class="cu-go">
-        <CourseStart client:idle subject={s.id} lessons={course.lessons.map((l) => ({ key: l.key, title: l.title, href: l.href }))} />
-        <CourseMeter client:idle subject={s.id} ids={course.lessons.map((l) => l.key)} label={`${course.unit} progress`} />
-      </div>
-    </div>
+  <PageHeader id="cs-h" title={unit.title} eyebrow={`${unit.code} · Revision courses`} back={{ href: `/next/${s.id}/courses/`, label: 'Revision courses' }}>
+    {courses.length === 0 ? `No course for ${unit.code} yet.`
+      : courses.length === 1 ? 'One course so far, made by students.'
+      : `${courses.length} courses, made by different students. Pick the one that suits how much time you have.`}
   </PageHeader>
 
-  <div class="cu-cols">
-    <section class="cu-main" aria-labelledby="cc-h">
-      <SectionHeader id="cc-h" title="Course content">{course.lessons.length} lessons in {course.sections.length} sections. Your progress stays in this browser.</SectionHeader>
-      <Card class="cu-card"><Curriculum client:idle subject={s.id} sections={sections} open /></Card>
-      <Card as="section" class="cu-final" aria-labelledby="cu-final-h">
-        <h3 id="cu-final-h">Final check</h3>
-        <p>When you've finished, try a mock of the whole of {course.unit} made from real past-paper questions. Then go back to the sections where you lost marks.</p>
-        <Button href={course.mockHref}><Icon name="pencil" />Make a {course.unit} mock</Button>
-      </Card>
-    </section>
-
-    <aside class="cu-side" aria-labelledby="cv-h">
-      <Card class="cu-card">
-        <h2 id="cv-h" class="cu-h">What it covers</h2>
-        <p class="cu-note">{course.points - course.gaps.length} of {course.points} spec points.{course.gaps.length > 0 && ' The rest are listed so you can revise them another way.'}</p>
-        {groups.map((g) => (
-          <div class="cv-g">
-            <p class="cv-gt">{g.title}</p>
-            <ul class="cv-pts">
-              {g.points.map((p) => (
-                <li class:list={['cv-p', { gap: !covered.has(p.id) }]}>
-                  <span class="cv-i" aria-hidden="true">{covered.has(p.id) ? <Icon name="check" /> : '–'}</span>
-                  <a href={`/next/${s.id}/topics/${encodeURIComponent(p.id)}/`}><span class="cv-id">{p.id}</span> {p.short}</a>
-                  {!covered.has(p.id) && <span class="sr-only">(not in this course yet)</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </Card>
-    </aside>
-  </div>
-
-  <CreditNote variant="line">
-    Lessons are written by students, or drafted by AI and checked by a maintainer, and each says which. Videos and notes
-    link to their makers. Past-paper questions © Pearson Education Ltd, shared for free by{' '}<Sources />.
-  </CreditNote>
+  <section class="sec" aria-label={`${unit.code} courses`}>
+    {courses.length > 0 ? (
+      <ul class="cs-list">
+        {courses.map((c) => {
+          const credits = courseCredits(c);
+          return (
+            <Card as="li" variant="inset" class="cs-card">
+              <p class="cs-tags">
+                {c.recommended && <Badge tone="accent">Recommended</Badge>}
+                <span>{c.lessons.length} lessons{c.minutes > 0 && ` · ${hours(c.minutes)}`} · covers {c.points - c.gaps.length} of {c.points} spec points</span>
+              </p>
+              <a class="cs-link" href={c.href}><b>{c.title}</b></a>
+              {c.intro && <p class="cs-intro">{c.intro}</p>}
+              <p class="cs-by">
+                {credits.length > 0 && <span>by {credits.slice(0, 3).map((x) => x.name).join(', ')}{credits.length > 3 && ' and others'}</span>}
+                {c.from && <span>Based on “{c.from.title}”</span>}
+              </p>
+              <CourseMeter client:idle subject={s.id} ids={c.lessons.map((l) => l.key)} label={`${c.title} progress`} />
+            </Card>
+          );
+        })}
+      </ul>
+    ) : (
+      <div class={emptyClass()}>
+        <h2>No course yet</h2>
+        <p>Nobody has made a {unit.code} course yet. Until then, practise it by topic.</p>
+        <Button href={`/next/${s.id}/topics/#${unit.code}`}>Practise {unit.code} by topic</Button>
+      </div>
+    )}
+  </section>
 </Shell>
 
 <style>
-  .cu-top{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-  .cu-facts{display:flex;flex-wrap:wrap;gap:4px 0;margin:0;font-size:14px;color:var(--muted)}
-  .cu-facts span+span::before{content:"·";margin:0 8px}
-  .cu-by{margin:0;font-size:14px;color:var(--muted)}
-  .cu-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-  .cu-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:22px;align-items:start;margin:clamp(24px,4vh,44px) 0 20px}
-  :global(.flat) .cu-cols :global(.cu-card){padding:6px 16px}
-  :global(.flat) .cu-side :global(.cu-card){padding:16px}
-  :global(.flat) :global(.cu-final){margin-top:14px;padding:18px}
-  :global(.cu-final) h3{margin:0 0 6px;font-size:17px}
-  :global(.cu-final) p{margin:0 0 12px;color:var(--muted);font-size:14px}
-  .cu-side{position:sticky;top:84px}
-  .cu-h{margin:0 0 4px;font-size:17px}
-  .cu-note{margin:0 0 12px;font-size:13px;color:var(--muted)}
-  .cv-g+.cv-g{margin-top:12px}
-  .cv-gt{margin:0 0 4px;font:600 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .cv-pts{margin:0;padding:0;list-style:none}
-  .cv-p{display:flex;align-items:flex-start;gap:8px;padding:3px 0;font-size:13.5px;line-height:1.4}
-  .cv-p a{color:var(--ink);text-decoration:none}
-  .cv-p a:hover{color:var(--hue-ink);text-decoration:underline}
-  .cv-p.gap a{color:var(--muted)}
-  .cv-i{flex:none;display:grid;place-items:center;width:16px;height:18px;color:var(--good)}
-  .cv-p.gap .cv-i{color:var(--muted)}
-  .cv-i :global(svg){width:14px;height:14px}
-  .cv-id{font:600 11.5px/1 var(--f-mono);color:var(--muted)}
-  :global(:root:not([data-surface="desktop"])) .cu-cols{grid-template-columns:1fr}
-  :global(:root:not([data-surface="desktop"])) .cu-side{position:static}
+  .cs-list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+  :global(.flat) .cs-list :global(.cs-card){position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px}
+  .cs-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:13px;color:var(--muted)}
+  .cs-link{color:var(--ink);text-decoration:none;font-size:17px;line-height:1.3}
+  .cs-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+  .cs-link:focus-visible{outline:none}
+  .cs-card:has(.cs-link:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+  .cs-intro{margin:0;max-width:70ch;font-size:14px;line-height:1.5;color:var(--ink)}
+  .cs-by{display:flex;flex-wrap:wrap;gap:2px 12px;margin:0;font-size:13px;color:var(--muted)}
+  @media (hover:hover){ .cs-card:hover{border-color:color-mix(in srgb,var(--hue) 45%,var(--hair))} .cs-card:hover .cs-link b{color:var(--hue-ink)} }
 </style>

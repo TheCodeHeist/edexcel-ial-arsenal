@@ -294,6 +294,17 @@ usually after the alternative was tried. Add a short entry when you make a new d
   someone writes it (`registry/<subject>/courses/<unit>.json`). The course page lists the spec points no lesson covers
   yet, so a student knows what to revise elsewhere. Progress is kept per lesson id, and an id never changes once
   published. Maths first, as anyone can check it; redesign only, since it will replace Classic.
+- **A unit can have several courses, by different people** (owner, 2026-12-28): a quick run-through and a full revision
+  can both exist. Each course is its own file, `registry/<subject>/courses/<unit>/<course>.json`. Maintainers pick one
+  per unit as **Recommended** in `recommended.json`, kept apart from the courses because it's their call, not a
+  maker's. The rest follow, the ones covering most of the spec first (there are no votes: that would need a server).
+  A course can start as a copy of another of the same unit, and then says "Based on" it.
+- **Fixes to a course are suggestions like any other** (owner, 2026-12-28). The course's makers are tagged so they can
+  say what they think, and a maintainer decides; makers get no rights on the repo. A maker who sent through the
+  gateway can't be tagged, as nothing proves who they are.
+- **Course writers keep unfinished work in their browser, in a draft file, or by sending it.** With no accounts or
+  server, the builder saves drafts as they type, can save and open a draft file (and the Settings backup carries
+  drafts), and lets a writer send a few lessons at a time, after which the live course is the saved copy.
 - **AI-drafted lessons and quizzes are on the owner's call only**, are labelled on the page, and show only once a
   maintainer has checked them (`checked: true`). A student who rewrites one replaces it, with their own credit.
   Outside pages go in as resources, never as bare links, so they are credited and link-checked.
