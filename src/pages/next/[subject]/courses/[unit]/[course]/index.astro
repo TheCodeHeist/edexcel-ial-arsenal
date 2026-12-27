@@ -97,6 +97,12 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
     </aside>
   </div>
 
+  <p class="cu-help">
+    Spotted a mistake, or know a better video?
+    <Button size="sm" href={`/next/${course.subject}/courses/build/?unit=${course.unit}&edit=${course.id}`}>Suggest changes</Button>
+    <Button size="sm" href={`/next/${course.subject}/courses/build/?unit=${course.unit}&copy=${course.id}`}>Make your own version</Button>
+  </p>
+
   <CreditNote variant="line">
     Lessons are written by students, or drafted by AI and checked by a maintainer, and each says which. Videos and notes
     link to their makers. Past-paper questions © Pearson Education Ltd, shared for free by{' '}<Sources />.
@@ -104,6 +110,7 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
 </Shell>
 
 <style>
+  .cu-help{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:24px 0 0;color:var(--muted);font-size:14px}
   .cu-top{display:flex;flex-direction:column;gap:12px;margin-top:16px}
   .cu-facts{display:flex;flex-wrap:wrap;gap:4px 0;margin:0;font-size:14px;color:var(--muted)}
   .cu-facts span+span::before{content:"·";margin:0 8px}

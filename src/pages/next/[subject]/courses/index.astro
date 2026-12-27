@@ -44,11 +44,10 @@ const built = units.filter((u) => u.courses.length).length;
         </Card>
       ))}
     </ul>
-    {built < units.length && (
-      <p class="co-help">
-        Want to build a course, or one lesson of it? <Button size="sm" href="/next/contribute/">How to help</Button>
-      </p>
-    )}
+    <p class="co-help">
+      {built < units.length ? 'Want to build a course, or make one better?' : 'Want to make a course better, or build your own?'}
+      <Button size="sm" variant="primary" href={`/next/${s.id}/courses/build/`}>Build a course</Button>
+    </p>
   </section>
 </Shell>
 

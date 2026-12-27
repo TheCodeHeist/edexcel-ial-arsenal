@@ -49,23 +49,8 @@ import { renderLessonText, renderLessonLine } from './lessonText';
 /** Subjects with courses. Maths first (owner, 2026-12-27); the others follow one at a time. */
 export const COURSE_SUBJECTS: Subject[] = ['maths'];
 
-export type Source = 'ai' | 'student' | 'maintainer';
-type Written = { source: Source; by?: Credit; checked?: boolean; issue?: number };
-type Base = { id: string; title: string; points?: string[]; minutes?: number };
-export type LessonFile = Base & (
-  | { type: 'resource'; resource: string }
-  | ({ type: 'article'; text: string } & Written)
-  | ({ type: 'quiz'; questions: { q: string; options: string[]; answer: number; why?: string }[] } & Written)
-  | { type: 'lab'; slug: string; tab?: string; text?: string }
-  | { type: 'practice' });
-export interface CourseFile {
-  $comment?: string;
-  title: string;
-  intro?: string;
-  from?: string;
-  by?: Credit[];
-  sections: { title: string; lessons: LessonFile[] }[];
-}
+import { courseProblems, type CourseFile, type LessonFile, type Source } from './courseRules';
+export type { CourseFile, LessonFile, Source };
 
 const COURSE_FILES = import.meta.glob<CourseFile>('/registry/*/courses/*/*.json', { eager: true, import: 'default' });
 const RECOMMENDED = import.meta.glob<Record<string, string>>('/registry/*/courses/recommended.json', { eager: true, import: 'default' });
@@ -204,14 +189,33 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
   };
 }
 
+/** What the rules need to know about a unit (courseRules.ts), for the build and for the builder page. */
+export function ruleContext(subject: Subject, unit: string, id: string) {
+  return {
+    unit, id,
+    points: new Set(topicList(subject)?.units.find((u) => u.code === unit)?.groups.flatMap((g) => g.points.map((p) => p.id)) ?? []),
+    resources: new Set(resourcesFor(subject).map((r) => r.id)),
+    labs: new Set(TOOLS.map((t) => t.slug)),
+    siblings: new Set(filesFor(subject, unit).map(([x]) => x).filter((x) => x !== id)),
+  };
+}
+
+/** A subject's course files as written, for the builder to open: [unit, id, file]. */
+export function courseFiles(subject: Subject): { unit: string; id: string; file: CourseFile }[] {
+  return Object.entries(COURSE_FILES).flatMap(([path, file]) => {
+    const m = /^\/registry\/([^/]+)\/courses\/([^/]+)\/([^/]+)\.json$/.exec(path);
+    return m && m[1] === subject ? [{ unit: m[2], id: m[3], file }] : [];
+  });
+}
+
 /** Everyone credited anywhere in a course, once each: its builders, then each lesson's writer. */
 export function courseCredits(c: Course): Credit[] {
   const all = [...c.by, ...c.lessons.flatMap((l) => (l.origin?.by ? [l.origin.by] : [])), ...c.lessons.flatMap((l) => (l.resource?.by ? [l.resource.by] : []))];
   return [...new Map(all.map((x) => [x.github ?? x.name, x])).values()];
 }
 
-/* Checked once at build time: a course file that points at nothing, or breaks a rule above, fails the build. */
-const SOURCES: Source[] = ['ai', 'student', 'maintainer'];
+/* Checked once at build time with the same rules the course builder uses (courseRules.ts): a course file that points
+   at nothing, or breaks a rule, fails the build. */
 for (const [path, file] of Object.entries(COURSE_FILES)) {
   const m = /^\/registry\/([^/]+)\/courses\/([^/]+)\/([^/]+)\.json$/.exec(path);
   const subject = m?.[1] as Subject;
@@ -219,48 +223,8 @@ for (const [path, file] of Object.entries(COURSE_FILES)) {
   const fail = (why: string): never => { throw new Error(`${path}: ${why}`); };
   if (!m || !COURSE_SUBJECTS.includes(subject)) fail(`courses are not on for ${m?.[1]} (COURSE_SUBJECTS in src/lib/papers/courses.ts)`);
   if (!courseUnits(subject).some((u) => u.code === unit)) fail(`${unit} is not a unit that can have a course (the folder must be its code, e.g. WMA11)`);
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(m![3])) fail('a course file is named with lower-case words joined by hyphens');
-  if (!file.title?.trim()) fail('a course needs a "title"');
-  if (file.from !== undefined && (file.from === m![3] || !filesFor(subject, unit).some(([x]) => x === file.from))) fail(`"from": no other ${unit} course called ${file.from}`);
-  const points = new Set(topicList(subject)!.units.find((u) => u.code === unit)!.groups.flatMap((g) => g.points.map((p) => p.id)));
-  const resources = new Map(resourcesFor(subject).map((r) => [r.id, r]));
-  if (!Array.isArray(file.sections) || !file.sections.length) fail('a course needs at least one section');
-  const ids = new Set<string>();
-  for (const sec of file.sections) {
-    if (!sec.title?.trim()) fail('every section needs a title');
-    if (!Array.isArray(sec.lessons) || !sec.lessons.length) fail(`section "${sec.title}" has no lessons`);
-    for (const l of sec.lessons) {
-      const at = `lesson "${l.id}"`;
-      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(l.id ?? '')) fail(`${at}: an id is lower-case words joined by hyphens`);
-      if (ids.has(l.id)) fail(`${at}: two lessons have this id`);
-      ids.add(l.id);
-      if (!l.title?.trim()) fail(`${at} needs a title`);
-      for (const p of l.points ?? []) if (!points.has(p)) fail(`${at}: ${p} is not a ${unit} spec point`);
-      if (l.minutes !== undefined && !(l.minutes > 0 && l.minutes < 600)) fail(`${at}: "minutes" must be a positive number`);
-      // read as plain values: a lesson's type decides whether it must say who wrote it
-      const kind: string = l.type;
-      const { source, by } = l as { source?: string; by?: Credit };
-      if (source !== undefined || kind === 'article' || kind === 'quiz') {
-        if (!SOURCES.includes(source as Source)) fail(`${at}: "source" must be ai, student or maintainer`);
-        if (source === 'student' && !by?.name) fail(`${at}: a student's lesson needs "by", so its writer is credited`);
-      }
-      switch (l.type) {
-        case 'resource': if (!resources.has(l.resource)) fail(`${at}: no resource ${l.resource} in ${subject}/resources.json`); break;
-        case 'article': if (!l.text?.trim()) fail(`${at}: the article is empty`); break;
-        case 'lab': if (!TOOLS.some((t) => t.slug === l.slug)) fail(`${at}: no lab called ${l.slug} in src/data/tools.ts`); break;
-        case 'practice': if (!l.points?.length) fail(`${at}: practice needs the spec points to practise`); break;
-        case 'quiz':
-          if (!l.questions?.length) fail(`${at}: the quiz has no questions`);
-          l.questions.forEach((x, i) => {
-            if (!x.q?.trim()) fail(`${at}, question ${i + 1}: no question`);
-            if (!Array.isArray(x.options) || x.options.length < 2 || x.options.length > 5) fail(`${at}, question ${i + 1}: give 2 to 5 options`);
-            if (!Number.isInteger(x.answer) || x.answer < 0 || x.answer >= x.options.length) fail(`${at}, question ${i + 1}: "answer" must be the index of one option`);
-          });
-          break;
-        default: fail(`${at}: "type" must be resource, article, quiz, lab or practice`);
-      }
-    }
-  }
+  const problems = courseProblems(file, ruleContext(subject, unit, m![3]));
+  if (problems.length) fail(problems.join('; '));
 }
 for (const [path, rec] of Object.entries(RECOMMENDED)) {
   const subject = /^\/registry\/([^/]+)\//.exec(path)![1] as Subject;

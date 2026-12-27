@@ -311,6 +311,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **AI-drafted lessons and quizzes are on the owner's call only**, are labelled on the page, and show only once a
   maintainer has checked them (`checked: true`). A student who rewrites one replaces it, with their own credit.
   Outside pages go in as resources, never as bare links, so they are credited and link-checked.
+- **The course builder checks a draft with the build's own rules** (`courseRules.ts`, shared by `courses.ts` and the
+  builder), so a writer sees what's wrong while writing, not after sending. Only a draft may hold a pasted link; it
+  becomes a resource on approval. The builder gets plain data from its page and never loads the registry in the browser.
+  A lesson id from a live course is locked in the builder, because students' progress is kept by it.
+- **Editing an AI lesson in the builder makes it the writer's** (the owner's rule above): the first change to its words
+  or questions sets it to `source: student`, credited to the writer, and it goes through review like any student lesson.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
 ## Issue #8 — one route for every suggestion (2026-12-17)
