@@ -28,10 +28,12 @@ export function getStaticPaths() {
 const { course } = Astro.props as { course: Course };
 const s = NEXT_SUBJECTS.find((x) => x.id === course.subject)!;
 const credits = courseCredits(course);
+// whoever made the videos and notes in it, named apart from who put the course together
+const makers = [...new Set(course.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'resource' && b.resource ? [b.resource.creator] : []))))];
 const sections = course.sections.map((sec) => ({ title: sec.title, lessons: sec.lessons.map((l) => ({ key: l.key, title: l.title, href: l.href, label: lessonLabel(l), icon: lessonIcon(l), minutes: l.minutes })) }));
 const kinds = (['Video', 'Reading', 'Lesson', 'Quiz', 'Lab', 'Practice'] as const)
   .map((k) => [k, course.lessons.filter((l) => lessonLabel(l) === k).length] as const).filter(([, n]) => n > 0);
-const covered = new Set(course.lessons.flatMap((l) => l.points.map((p) => p.id)));
+const covered = new Set(course.lessons.flatMap((l) => [...l.points, ...l.blocks.flatMap((b) => (b.type === 'practice' ? b.points : []))].map((p) => p.id)));
 const groups = topicList(course.subject)!.units.find((u) => u.code === course.unit)!.groups;
 ---
 <Shell
@@ -58,6 +60,7 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
       {credits.length > 0 && (
         <p class="cu-by">Made by {credits.map((c, i) => <>{i > 0 && (i === credits.length - 1 ? ' and ' : ', ')}{c.github ? <a href={`https://github.com/${c.github}`} rel="noopener">{c.name}</a> : c.name}</>)}</p>
       )}
+      {makers.length > 0 && <p class="cu-by">Videos and notes by {makers.slice(0, -1).join(', ')}{makers.length > 1 && ' and '}{makers.at(-1)}</p>}
       <div class="cu-go">
         <CourseStart client:idle subject={s.id} lessons={course.lessons.map((l) => ({ key: l.key, title: l.title, href: l.href }))} />
         <CourseMeter client:idle subject={s.id} ids={course.lessons.map((l) => l.key)} label={`${course.unit} progress`} />
