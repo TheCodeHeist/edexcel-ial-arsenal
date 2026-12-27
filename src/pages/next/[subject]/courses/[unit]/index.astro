@@ -55,17 +55,23 @@ const courses = coursesFor(s.id, unit.code);
           );
         })}
       </ul>
+      <p class="cs-help">Want to make a different {unit.code} course? <Button size="sm" href={`/next/${s.id}/courses/build/?unit=${unit.code}`}>Build a course</Button></p>
     ) : (
       <div class={emptyClass()}>
         <h2>No course yet</h2>
         <p>Nobody has made a {unit.code} course yet. Until then, practise it by topic.</p>
-        <Button href={`/next/${s.id}/topics/#${unit.code}`}>Practise {unit.code} by topic</Button>
+        <p class="cs-acts">
+          <Button href={`/next/${s.id}/topics/#${unit.code}`}>Practise {unit.code} by topic</Button>
+          <Button href={`/next/${s.id}/courses/build/?unit=${unit.code}`}>Build the first course</Button>
+        </p>
       </div>
     )}
   </section>
 </Shell>
 
 <style>
+  .cs-help{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 0;color:var(--muted);font-size:14px}
+  .cs-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0}
   .cs-list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
   :global(.flat) .cs-list :global(.cs-card){position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px}
   .cs-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:13px;color:var(--muted)}

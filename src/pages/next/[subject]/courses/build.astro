@@ -1,0 +1,52 @@
+---
+/* The course builder (issue #11), at /next/<subject>/courses/build/: where anyone writes a revision course, suggests
+   changes to one, or makes their own version of one. The page hands the builder plain data (the units and their spec
+   points, the subject's videos and notes, its labs, and the live course files), so the browser never loads the
+   registry. The builder itself runs only in the browser: it's all about drafts kept there. */
+import Shell from '../../../../layouts/Shell.astro';
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
+import CourseBuilder from '../../../../components/courses/builder/CourseBuilder.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { COURSE_SUBJECTS, courseFiles } from '../../../../lib/papers/courses';
+import { topicList, resourcesFor } from '../../../../lib/papers/registry';
+import { TOOLS } from '../../../../data/tools';
+import type { BuilderData } from '../../../../components/courses/builder/draft.svelte';
+import 'katex/dist/katex.min.css';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+const data: BuilderData = {
+  subject: s.id,
+  units: (topicList(s.id)?.units ?? []).map((u) => ({
+    code: u.code, title: u.title,
+    groups: u.groups.map((g) => ({ id: g.id, title: g.title, points: g.points.map((p) => ({ id: p.id, short: p.short })) })),
+  })),
+  resources: resourcesFor(s.id).map((r) => ({ id: r.id, title: r.title, type: r.type, creator: r.creator, points: r.points })),
+  labs: TOOLS.filter((t) => t.subject === s.id).map((t) => ({ slug: t.slug, title: t.title, units: t.units })),
+  courses: courseFiles(s.id),
+};
+---
+<Shell
+  title={`Build a ${s.name} revision course`}
+  description={`Write a revision course for Edexcel IAL ${s.name}, or suggest changes to one.`}
+  tab={s.id}
+  hue={s.hue}
+>
+  <PageHeader id="cb-h" title="Build a course" eyebrow={`${s.name} · Revision courses`} back={{ href: `/next/${s.id}/courses/`, label: 'Revision courses' }}>
+    Write a course for a unit, change one that's already here, or start your own version of one. Use videos and notes
+    from the site, write short lessons and quizzes, and pick the past-paper questions to practise.
+  </PageHeader>
+
+  <section class="sec" aria-label="Course builder">
+    <CourseBuilder client:only="svelte" {data} subjectTitle={s.name}>
+      <p slot="fallback" class="cb-wait">Opening the builder…</p>
+    </CourseBuilder>
+    <noscript><p class="cb-wait">The builder needs JavaScript, because your drafts are kept in this browser.</p></noscript>
+  </section>
+</Shell>
+
+<style>
+  .cb-wait{color:var(--muted);font-size:14px}
+</style>
