@@ -1,0 +1,780 @@
+{
+ "id": "WST02_2026_10",
+ "subject": "maths",
+ "unit": "WST02",
+ "series": "2026-10",
+ "totalMarks": 75,
+ "durationMin": 90,
+ "source": {
+  "qp": {
+   "url": "https://archive.paperlords.org/library/IAL/Maths/Oct 2026/IAL_MATHS_2026_Oct_S2_QP_1797930763457.pdf",
+   "via": {
+    "name": "PaperLords",
+    "url": "https://www.paperlords.org/ial",
+    "credit": "Collected and kept up to date by the PaperLords team, free for students everywhere."
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "WST02_2026_10_q1",
+   "number": 1,
+   "marks": 10,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10/q1_stem.webp",
+     "w": 1090,
+     "h": 75,
+     "region": {
+      "page": 2,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 92.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "1(a)",
+     "marks": 1,
+     "kind": "calc",
+     "topics": [
+      "S2.1.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q1_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 95.2,
+        "x1": 559,
+        "y1": 130.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the value of λ (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.1.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q1_b.webp",
+       "w": 1090,
+       "h": 175,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 133.2,
+        "x1": 559,
+        "y1": 216.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find the probability that the company receives (i) at least 5 telephone calls in a given 8-hour period, (ii) exactly 2 telephone calls in a given 4-hour period. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(c)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S2.4.3",
+      "S2.4.5",
+      "S2.4.6"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q1_c.webp",
+       "w": 1090,
+       "h": 241,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 219.1,
+        "x1": 559,
+        "y1": 334.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The company puts an advert on social media to advertise its services. In a randomly selected 8-hour period after the advert is released, the number of telephone calls received is 14 (c) Test, at the 10 % level of significance, whether or not this is evidence that the mean rate of telephone calls received has increased. State your hypotheses clearly. (5)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_q2",
+   "number": 2,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10/q2_stem.webp",
+     "w": 1090,
+     "h": 145,
+     "region": {
+      "page": 6,
+      "x0": 36,
+      "y0": 60.1,
+      "x1": 559,
+      "y1": 129.5
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "2(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S2.1.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q2_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 132.3,
+        "x1": 559,
+        "y1": 167.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) find the possible values of p (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.1.3",
+      "S2.1.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q2_b.webp",
+       "w": 1090,
+       "h": 275,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 170.2,
+        "x1": 559,
+        "y1": 301.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The random variable R has a binomial distribution R n ~ B ( , . 0 01 ) The random variable S has a Poisson distribution S ~ Po(λ) The random variable R is approximated by the random variable S Given that P S = = S = ( 8 ) P ( 9 ) (b) find the value of n (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_q3",
+   "number": 3,
+   "marks": 13,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10/q3_stem.webp",
+     "w": 1090,
+     "h": 125,
+     "region": {
+      "page": 8,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 116.3
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "3(a)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.1.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q3_a.webp",
+       "w": 1090,
+       "h": 174,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 119.2,
+        "x1": 559,
+        "y1": 202.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the probability that the sample contains (i) fewer than 3 defective hooks, (ii) at least 5 defective hooks. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(b)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S2.3.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q3_b.webp",
+       "w": 1090,
+       "h": 283,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 205.1,
+        "x1": 559,
+        "y1": 340.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "A random sample of 330 hooks produced by the factory is now selected. The random variable D represents the number of defective hooks found in this sample. (b) Using a normal approximation and standardisation, find the maximum number of hooks, r, such that P (D - r) - 0.10 where D ~ B (330, 0.15) (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(c)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.4.3",
+      "S2.4.5",
+      "S2.4.6"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q3_c.webp",
+       "w": 1090,
+       "h": 212,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 343.0,
+        "x1": 559,
+        "y1": 444.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The manager of the factory claims that, following a change to the production process, the proportion of defective hooks has decreased. A random sample of 50 hooks, taken after the change to the production process, contains 2 defective hooks. (c) Use a suitable test at the 5 % level of significance to assess the manager’s claim. State your hypotheses clearly. (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_q4",
+   "number": 4,
+   "marks": 12,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10/q4_stem.webp",
+     "w": 1090,
+     "h": 276,
+     "region": {
+      "page": 12,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 188.7
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "4(a)",
+     "marks": 1,
+     "kind": "calc",
+     "topics": [
+      "S2.2.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q4_a.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 191.5,
+        "x1": 559,
+        "y1": 227.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Show that b = 4 (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(b)",
+     "marks": 1,
+     "kind": "calc",
+     "topics": [
+      "S2.2.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q4_b.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 229.5,
+        "x1": 559,
+        "y1": 264.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find P (X = 1) (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(c)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S2.2.4",
+      "S2.2.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q4_c.webp",
+       "w": 1090,
+       "h": 154,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 267.5,
+        "x1": 559,
+        "y1": 340.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that E (X ) = 3 (c) find Var(5 – 2X ) You must show your working. (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(d)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S2.2.5"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q4_d.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 343.5,
+        "x1": 559,
+        "y1": 378.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(d) Write down the mode of X (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "4(e)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S2.2.5",
+      "S1.2.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q4_e.webp",
+       "w": 1090,
+       "h": 95,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 381.4,
+        "x1": 559,
+        "y1": 426.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(e) Describe the skewness of the distribution of X Give a reason for your answer. (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "4(f)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S2.2.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q4_f.webp",
+       "w": 1090,
+       "h": 148,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 426.5,
+        "x1": 559,
+        "y1": 497.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "4 Given that 0 < k < 3 (f) find the value of k such that P (2k < X < 3k) = 0.513 (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_q5",
+   "number": 5,
+   "marks": 10,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10/q5_stem.webp",
+     "w": 1090,
+     "h": 140,
+     "region": {
+      "page": 16,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 123.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "5(a)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S2.3.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q5_a.webp",
+       "w": 1090,
+       "h": 65,
+       "region": {
+        "page": 16,
+        "x0": 36,
+        "y0": 123.4,
+        "x1": 559,
+        "y1": 154.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) show that β = 11 (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.3.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q5_b.webp",
+       "w": 1090,
+       "h": 148,
+       "region": {
+        "page": 16,
+        "x0": 36,
+        "y0": 154.4,
+        "x1": 559,
+        "y1": 224.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "1 ( ) = Given that P X c 3 where c is a constant < 2 (b) find P (c < X < 9) (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(c)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.3.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q5_c.webp",
+       "w": 1090,
+       "h": 184,
+       "region": {
+        "page": 16,
+        "x0": 36,
+        "y0": 227.5,
+        "x1": 559,
+        "y1": 314.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "A rectangle has a perimeter of 400 cm. The length, L cm, of one side of this rectangle is uniformly distributed between 60 cm and 160 cm. (c) Find the probability that the length of the shorter side of the rectangle is less than 90 cm. (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_q6",
+   "number": 6,
+   "marks": 14,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10/q6_stem.webp",
+     "w": 1090,
+     "h": 340,
+     "region": {
+      "page": 18,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 219.7
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "6(a)",
+     "marks": 2,
+     "kind": "draw",
+     "topics": [
+      "S2.2.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q6_a.webp",
+       "w": 1090,
+       "h": 63,
+       "region": {
+        "page": 18,
+        "x0": 36,
+        "y0": 222.5,
+        "x1": 559,
+        "y1": 252.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Sketch the graph of f (x) (2)",
+     "kindGuessed": "draw"
+    },
+    {
+     "label": "6(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S2.2.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q6_b.webp",
+       "w": 1090,
+       "h": 92,
+       "region": {
+        "page": 18,
+        "x0": 36,
+        "y0": 252.4,
+        "x1": 559,
+        "y1": 295.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Show that k = 1 6 (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(c)",
+     "marks": 7,
+     "kind": "calc",
+     "topics": [
+      "S2.2.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q6_c.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 18,
+        "x0": 36,
+        "y0": 298.5,
+        "x1": 559,
+        "y1": 333.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Define fully the cumulative distribution function F(x) (7)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(d)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S2.2.2",
+      "S2.2.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q6_d.webp",
+       "w": 1090,
+       "h": 79,
+       "region": {
+        "page": 18,
+        "x0": 36,
+        "y0": 334.1,
+        "x1": 559,
+        "y1": 371.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "( ) (d) Find P E( X < X < ) 8 (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_q7",
+   "number": 7,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10/q7_stem.webp",
+     "w": 1090,
+     "h": 296,
+     "region": {
+      "page": 22,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 198.2
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "7(a)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S2.4.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q7_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 22,
+        "x0": 36,
+        "y0": 201.1,
+        "x1": 559,
+        "y1": 236.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the sampling distribution of M (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.4.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10/q7_b.webp",
+       "w": 1090,
+       "h": 154,
+       "region": {
+        "page": 22,
+        "x0": 36,
+        "y0": 239.0,
+        "x1": 559,
+        "y1": 312.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The random variable V represents the variance of the numbers on the 2 selected counters. (b) Find the sampling distribution of V (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  }
+ ]
+}

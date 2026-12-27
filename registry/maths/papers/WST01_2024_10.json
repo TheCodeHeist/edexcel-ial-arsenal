@@ -560,7 +560,7 @@
      "tagStatus": "audited",
      "qp": [
       {
-       "src": "maths/WST01_2024_10/q3_a.webp",
+       "src": "maths/WST01_2024_10/q3_a_1.webp",
        "w": 1090,
        "h": 75,
        "region": {
@@ -569,6 +569,18 @@
         "y0": 217.2,
         "x1": 559,
         "y1": 252.6
+       }
+      },
+      {
+       "src": "maths/WST01_2024_10/q3_a_2.webp",
+       "w": 1090,
+       "h": 520,
+       "region": {
+        "page": 11,
+        "x0": 36,
+        "y0": 83.3,
+        "x1": 559,
+        "y1": 332.2
        }
       }
      ],
@@ -586,7 +598,7 @@
        }
       }
      ],
-     "text": "(a) Using this information, complete the Venn diagram on page 11 (3)",
+     "text": "(a) Using this information, complete the Venn diagram on page 11 (3) Cooking Travel Sport",
      "kindGuessed": "draw"
     },
     {
@@ -763,6 +775,7 @@
    ],
    "check": "human",
    "risks": [
+    "3(a): runs across pages",
     "3(c): text after the marks",
     "3(c): runs across pages"
    ]

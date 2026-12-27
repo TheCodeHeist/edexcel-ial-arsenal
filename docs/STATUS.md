@@ -17,12 +17,15 @@ mission, not an intake step (see the MCQ row below).
 |---|---|---|
 | Physics | WPH11–16 (current spec) | All questions checked (machine or human, 0 pending). Tag audit complete. Answer Book crops for 'A' papers done. |
 | Chemistry | WCH11–16 (current spec) | All six units complete: cut, read, reviewed, tag-audited (5,539/5,539 parts). |
-| Maths | WMA, WFM, WME, WST, WDM | 267 papers, all questions checked (0 pending). Tag audit complete (6,115/6,115). Answer Book regions hand-listed in `registry/maths/answer-book.json`. |
+| Maths | WMA, WFM, WME, WST, WDM | 283 papers, all questions checked (0 pending). Tag audit complete (6,495/6,495). Answer Book regions hand-listed in `registry/maths/answer-book.json`. |
 | Biology | WBI11–16 (current spec) | **Complete** ([#18](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/18)), unit by unit (U5, U4, U6, U1, then U2 and U3). All 145 papers cut (MCQ keys from the mark schemes; WBI15's pre-released article shown beside its question) and crops published. Every question checked by the AI reader or the owner, every part's tags audited: WBI15 (178 questions), WBI14 (194), WBI16 (89), WBI11 (219, 986 parts), **WBI12** (2026-12-14: 193 questions, 900 parts) and **WBI13** (2026-12-14: 78 questions, 496 parts). Only checked questions reach the site. **Repeat audit done for all six units** and every group checked by a second AI reader: WBI11 144, WBI12 123, WBI13 62, WBI14 111, WBI15 115, WBI16 59 groups. WBI14_2026_06 exists only as a scan: cut from an OCR copy (`ocr.py`, 2026-12-14), every question checked by the owner, with a note for students. Gaps: WBI14_2019_10 is old-spec; WBI15_2020_10's PDF lacks its article. The reviewed papers the clip fix tightens were re-cut, re-read and re-checked (2026-12-14). MCQ explanations: **WBI11 complete** (25 papers, 167 MCQs) and **WBI12 complete** (24 papers, 181 MCQs) and **WBI14 complete** (21 papers, 162 MCQs), all 2026-12-25; WBI15 next. |
 | All | | Repeat audit done for all 28 Physics, Chemistry and Maths units (powers "Asked N times" and Insights); Biology's is done too (all six units, 2026-12-14). |
 
-**Waiting on Pearson:** October 2026 Physics and Chemistry papers are live from their question papers only
-("No mark scheme yet"). When the mark schemes appear: `intake.py prepare` again → re-read → re-audit tags.
+**Waiting on Pearson:** October 2026 Physics, Chemistry and Maths papers are live from their question papers only
+("No mark scheme yet"; Maths: P1–P4, M1, M2, S1, S2 and their A papers, 16, added 2026-12-27). `WST01_2026_10_A`'s
+PDF lacks its Answer Book, so 3(d) and 4(a) miss their figure (a note says so); swap in a full copy if one appears.
+`WME02_2026_10_A` Q3 prints (i) and (ii) under one 7-mark total, so it is one part for now: split it into 3(i) and 3(ii)
+with the marks Pearson's mark scheme gives, once it is out (owner, 2026-12-27). When the mark schemes appear: `intake.py prepare` again → re-read → re-audit tags.
 `WST02_2020_10` has no mark scheme anywhere (a recorded limitation, not a job). WCH12/13 June 2024 `_R` papers
 are QP-only and not cut.
 

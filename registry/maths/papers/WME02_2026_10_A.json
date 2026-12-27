@@ -1,0 +1,640 @@
+{
+ "id": "WME02_2026_10_A",
+ "subject": "maths",
+ "unit": "WME02",
+ "series": "2026-10",
+ "variant": "A",
+ "totalMarks": 75,
+ "durationMin": 90,
+ "source": {
+  "qp": {
+   "url": "https://archive.paperlords.org/library/IAL/Maths/Oct 2026/IAL_MATHS_2026_Oct_M2A_QP_1797930750645.pdf",
+   "via": {
+    "name": "PaperLords",
+    "url": "https://www.paperlords.org/ial",
+    "credit": "Collected and kept up to date by the PaperLords team, free for students everywhere."
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "WME02_2026_10_A_q1",
+   "number": 1,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "maths/WME02_2026_10_A/q1_stem.webp",
+     "w": 1090,
+     "h": 679,
+     "region": {
+      "page": 2,
+      "x0": 36,
+      "y0": 45.5,
+      "x1": 559,
+      "y1": 370.7
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "1(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "M2.2.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q1_a.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 373.5,
+        "x1": 559,
+        "y1": 408.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Show that the centre of mass of the framework is 4.5a from DA. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "M2.5.1",
+      "M2.5.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q1_b.webp",
+       "w": 1090,
+       "h": 412,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 411.4,
+        "x1": 559,
+        "y1": 608.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The framework is suspended by two light inextensible vertical strings. One string is attached to the framework at D and the other string is attached to the framework at C. The framework has weight W. A particle of weight 3W is attached to the framework at the point on AB that is a distance x from A. The framework, with the particle attached, hangs freely in equilibrium with AB horizontal. The tension in the string attached at C is 4 times the tension in the string attached at D. (b) Find x in terms of a. (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WME02_2026_10_A_q2",
+   "number": 2,
+   "marks": 12,
+   "stem": [
+    {
+     "src": "maths/WME02_2026_10_A/q2_stem.webp",
+     "w": 1090,
+     "h": 389,
+     "region": {
+      "page": 3,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 231.9
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "2(a)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "M2.3.1",
+      "M1.4.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q2_a.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 234.8,
+        "x1": 559,
+        "y1": 270.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the rate at which the cyclist is working at this instant. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "M2.3.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q2_b.webp",
+       "w": 1090,
+       "h": 155,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 272.5,
+        "x1": 559,
+        "y1": 346.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Later on, the cyclist is moving up the road at a constant speed V m s−1 whilst working at a constant rate of 300 W. (b) Find the value of V. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(c)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "M2.3.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q2_c.webp",
+       "w": 1090,
+       "h": 283,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 348.7,
+        "x1": 559,
+        "y1": 484.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The cyclist continues moving up the road and is no longer working at a rate of 300 W. The cyclist passes a point A with speed 10 m s−1 and then passes a point B with speed 7 m s−1 The distance between A and B is 50 m. (c) Find the total work done by the cyclist as they move directly up the road from A to B. (5)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WME02_2026_10_A_q3",
+   "number": 3,
+   "marks": 7,
+   "stem": [],
+   "parts": [
+    {
+     "label": "3",
+     "marks": 7,
+     "kind": "calc",
+     "topics": [
+      "M2.4.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q3.webp",
+       "w": 1090,
+       "h": 681,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 45.5,
+        "x1": 559,
+        "y1": 371.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "3. 5 Ns P (0.2 kg) θ α 4 m s–1 Figure 2 A particle P of mass 0.2 kg is moving in a straight line on a smooth horizontal surface with speed 4 m s−1 when it receives a horizontal impulse of magnitude 5 Ns. The angle between the original direction of motion of P and the impulse direction is θ, where 0 ≤ θ ≤ 90° As a result of the impulse, the direction of motion of P is turned through an acute angle α, as shown in Figure 2. Given that tanθ = 7 24 (i) find the exact value of tan α (ii) find the exact speed of P immediately after it receives the impulse.",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "human",
+   "risks": [
+    "3: text after the marks"
+   ]
+  },
+  {
+   "id": "WME02_2026_10_A_q4",
+   "number": 4,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WME02_2026_10_A/q4_stem.webp",
+     "w": 1090,
+     "h": 907,
+     "region": {
+      "page": 5,
+      "x0": 36,
+      "y0": 45.5,
+      "x1": 559,
+      "y1": 480.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "4(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "M2.5.1",
+      "M2.5.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q4_a.webp",
+       "w": 1090,
+       "h": 89,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 480.7,
+        "x1": 559,
+        "y1": 522.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "= 7 (a) Show that X W cosθ 3 (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(b)",
+     "marks": 6,
+     "kind": "calc",
+     "topics": [
+      "M2.5.2",
+      "M1.5.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q4_b.webp",
+       "w": 1090,
+       "h": 225,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 525.4,
+        "x1": 559,
+        "y1": 632.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The coefficient of friction between the rod and each of the pegs is μ (b) Show that μ = k tan θ where k is a rational constant to be found. (6)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WME02_2026_10_A_q5",
+   "number": 5,
+   "marks": 11,
+   "stem": [
+    {
+     "src": "maths/WME02_2026_10_A/q5_stem.webp",
+     "w": 1090,
+     "h": 298,
+     "region": {
+      "page": 6,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 188.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "5(a)",
+     "marks": 7,
+     "kind": "calc",
+     "topics": [
+      "M2.1.4",
+      "P3.4.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q5_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 191.0,
+        "x1": 559,
+        "y1": 226.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the time when the particles P and Q are moving in the same direction. (7)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "M2.1.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q5_b.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 229.0,
+        "x1": 559,
+        "y1": 264.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find the time when P is due west of Q. (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WME02_2026_10_A_q6",
+   "number": 6,
+   "marks": 14,
+   "stem": [
+    {
+     "src": "maths/WME02_2026_10_A/q6_stem.webp",
+     "w": 1090,
+     "h": 245,
+     "region": {
+      "page": 7,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 162.9
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "6(a)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "M2.1.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q6_a.webp",
+       "w": 1090,
+       "h": 171,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 165.8,
+        "x1": 559,
+        "y1": 247.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Show, with clear reasoning, that 2 49 x y x = 3 − 2 u (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "M2.1.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q6_b.webp",
+       "w": 1090,
+       "h": 124,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 250.1,
+        "x1": 559,
+        "y1": 309.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The ball hits the ground for the first time at the point A, where OA = 48 m. (b) Show that u = 28 (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(c)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "M2.1.2",
+      "M2.3.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q6_c.webp",
+       "w": 1090,
+       "h": 124,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 312.1,
+        "x1": 559,
+        "y1": 371.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The ball has mass 0.3 kg. (c) Find the minimum kinetic energy of the ball as it moves from O to A. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(d)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "M2.1.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q6_d.webp",
+       "w": 1090,
+       "h": 154,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 374.0,
+        "x1": 559,
+        "y1": 447.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "At time t = T seconds, the ball is moving in a direction that is perpendicular to its initial direction of motion. (d) Find the value of T. (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WME02_2026_10_A_q7",
+   "number": 7,
+   "marks": 15,
+   "stem": [
+    {
+     "src": "maths/WME02_2026_10_A/q7_stem.webp",
+     "w": 1090,
+     "h": 678,
+     "region": {
+      "page": 8,
+      "x0": 36,
+      "y0": 45.5,
+      "x1": 559,
+      "y1": 370.5
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "7(a)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "M2.4.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q7_a.webp",
+       "w": 1090,
+       "h": 84,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 370.5,
+        "x1": 559,
+        "y1": 410.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Show that the speed of B immediately after the collision is 1 u + e . ( 4 9 ) 5 (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "M2.4.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q7_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 412.5,
+        "x1": 559,
+        "y1": 447.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find the full range of possible values of e. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(c)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "M2.4.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q7_c.webp",
+       "w": 1090,
+       "h": 263,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 450.5,
+        "x1": 559,
+        "y1": 576.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "After the collision between A and B, the particle B collides at right angles with a fixed vertical wall. The coefficient of restitution between B and the wall is f, where f < 2 3 Given that there is a second collision between A and B, f + 4 ( 1 ) (c) show that e < − f 3 2 ( 3 ) (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(d)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "M2.4.2",
+      "M2.3.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WME02_2026_10_A/q7_d.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 578.6,
+        "x1": 559,
+        "y1": 638.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that B loses 96% of its kinetic energy as a result of its collision with the wall, (d) find the value of f. (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  }
+ ]
+}

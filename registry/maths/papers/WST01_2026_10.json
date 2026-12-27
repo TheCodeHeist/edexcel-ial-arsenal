@@ -1,0 +1,1122 @@
+{
+ "id": "WST01_2026_10",
+ "subject": "maths",
+ "unit": "WST01",
+ "series": "2026-10",
+ "totalMarks": 75,
+ "durationMin": 90,
+ "source": {
+  "qp": {
+   "url": "https://archive.paperlords.org/library/IAL/Maths/Oct 2026/IAL_MATHS_2026_Oct_S1_QP_1797930760850.pdf",
+   "via": {
+    "name": "PaperLords",
+    "url": "https://www.paperlords.org/ial",
+    "credit": "Collected and kept up to date by the PaperLords team, free for students everywhere."
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "WST01_2026_10_q1",
+   "number": 1,
+   "marks": 4,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10/q1_stem.webp",
+     "w": 1090,
+     "h": 230,
+     "region": {
+      "page": 2,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 166.8
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "1(a)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.5.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q1_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 176.6,
+        "x1": 559,
+        "y1": 212.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Write down the name of this distribution. (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "1(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.3.3",
+      "S1.3.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q1_b.webp",
+       "w": 1090,
+       "h": 124,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 214.6,
+        "x1": 559,
+        "y1": 274.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The die is rolled 2 times. (b) Find the probability that both scores are odd. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(c)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.5.4",
+      "S1.5.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q1_c.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 276.5,
+        "x1": 559,
+        "y1": 311.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Write down the value of the mean of X (1)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST01_2026_10_q2",
+   "number": 2,
+   "marks": 10,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10/q2_stem.webp",
+     "w": 1090,
+     "h": 782,
+     "region": {
+      "page": 4,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 431.6
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "2(a)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.2.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q2_a.webp",
+       "w": 1090,
+       "h": 313,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 438.1,
+        "x1": 559,
+        "y1": 587.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Use the histogram to complete the frequency table for the amount of electricity used by each of the 200 households on this day. Electricity used 0 ≤ x ≤ 5 5 < x ≤ 8 8 < x ≤ 10 10 < x ≤ 12 12 < x ≤ 16 16 < x ≤ 20 (x kWh) Frequency 25 27 30 16 ( f ) (1)",
+     "kindGuessed": "draw"
+    },
+    {
+     "label": "2(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.2.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q2_b.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 590.4,
+        "x1": 559,
+        "y1": 639.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Show that an estimate for the number of households that used less than 7 kWh of electricity on this day is 43 (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(c)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.2.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q2_c.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 642.4,
+        "x1": 559,
+        "y1": 677.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Estimate the mean amount of electricity used by the 200 households on this day. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(d)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.2.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q2_d.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 680.4,
+        "x1": 559,
+        "y1": 729.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(d) Use linear interpolation to estimate the median amount of electricity used by the 200 households on this day. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(e)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.2.3",
+      "S1.2.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q2_e.webp",
+       "w": 1090,
+       "h": 121,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 732.3,
+        "x1": 559,
+        "y1": 790
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that an estimate of the 5th percentile is 2 kWh, (e) find an estimate for the 5th to 95th interpercentile range for these data. (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST01_2026_10_q3",
+   "number": 3,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10/q3_stem.webp",
+     "w": 1090,
+     "h": 205,
+     "region": {
+      "page": 8,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 154.7
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "3(a)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.5.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q3_a.webp",
+       "w": 1090,
+       "h": 107,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 158.0,
+        "x1": 559,
+        "y1": 209.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Show that k = 1 15 (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.5.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q3_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 211.5,
+        "x1": 559,
+        "y1": 246.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find P(2X + 3 < 14) (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(c)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.5.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q3_c.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 249.5,
+        "x1": 559,
+        "y1": 284.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Find E(X ) (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(d)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.5.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q3_d.webp",
+       "w": 1090,
+       "h": 130,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 285.1,
+        "x1": 559,
+        "y1": 346.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that E(X 2) = 295 (d) find Var (2 – 3X ) (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST01_2026_10_q4",
+   "number": 4,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10/q4_stem.webp",
+     "w": 1090,
+     "h": 204,
+     "region": {
+      "page": 12,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 154.3
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "4(a)",
+     "marks": 2,
+     "kind": "draw",
+     "topics": [
+      "S1.3.1",
+      "S1.3.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q4_a_1.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 157.1,
+        "x1": 559,
+        "y1": 206.6
+       }
+      },
+      {
+       "src": "maths/WST01_2026_10/q4_a_2.webp",
+       "w": 1090,
+       "h": 689,
+       "region": {
+        "page": 13,
+        "x0": 36,
+        "y0": 76.2,
+        "x1": 559,
+        "y1": 406.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Complete the tree diagram on page 13, giving the probabilities in terms of q where appropriate. (2) Drink Snack pastry ..................... tea q fruit ..................... pastry 0.6 q coffee fruit ..................... 0.2 pastry ..................... water 0.3 fruit",
+     "kindGuessed": "draw"
+    },
+    {
+     "label": "4(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.3.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q4_b.webp",
+       "w": 1090,
+       "h": 205,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 209.1,
+        "x1": 559,
+        "y1": 306.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that the probability that a randomly selected customer chooses a piece of fruit is 0.41 (b) show that 20q2 – 24q + 7 = 0 (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(c)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.3.4",
+      "P1.1.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q4_c.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 309.5,
+        "x1": 559,
+        "y1": 368.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Water is the least popular choice of the three drinks. (c) Find the value of q (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(d)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.3.2",
+      "S1.3.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q4_d.webp",
+       "w": 1090,
+       "h": 183,
+       "region": {
+        "page": 12,
+        "x0": 36,
+        "y0": 371.4,
+        "x1": 559,
+        "y1": 458.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The cafe owner claims that for a customer who chooses a pastry as their snack, the most likely choice of drink is coffee. (d) State, showing your working clearly, whether or not the cafe owner’s claim is correct. (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "human",
+   "risks": [
+    "4(a): runs across pages"
+   ]
+  },
+  {
+   "id": "WST01_2026_10_q5",
+   "number": 5,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10/q5_stem.webp",
+     "w": 1090,
+     "h": 141,
+     "region": {
+      "page": 16,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 124.3
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "5(a)",
+     "marks": 1,
+     "kind": "calc",
+     "topics": [
+      "S1.2.2"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q5_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 16,
+        "x0": 36,
+        "y0": 125.6,
+        "x1": 559,
+        "y1": 161.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the mean height of these eagles. (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.2.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q5_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 16,
+        "x0": 36,
+        "y0": 163.5,
+        "x1": 559,
+        "y1": 199.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find the standard deviation of the heights of these eagles. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(c)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.2.4",
+      "S1.2.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q5_c_1.webp",
+       "w": 1090,
+       "h": 355,
+       "region": {
+        "page": 16,
+        "x0": 36,
+        "y0": 201.3,
+        "x1": 559,
+        "y1": 371.2
+       }
+      },
+      {
+       "src": "maths/WST01_2026_10/q5_c_2.webp",
+       "w": 1090,
+       "h": 225,
+       "region": {
+        "page": 17,
+        "x0": 36,
+        "y0": 79.6,
+        "x1": 559,
+        "y1": 186.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The wingspan, w cm, of each of the 75 eagles is recorded to the nearest cm. The recorded results for the 75 eagles are summarised in the partially completed box plot on page 17 The three longest wingspans of the 75 eagles are 268 cm, 285 cm and 300 cm. For these data an upper outlier is defined as a value that is more than 1.5 × IQR above the upper quartile (c) Determine whether there are any upper outliers. (3) 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 Wingspan (cm)",
+     "kindGuessed": "draw"
+    },
+    {
+     "label": "5(d)",
+     "marks": 3,
+     "kind": "draw",
+     "topics": [
+      "S1.2.1",
+      "S1.2.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q5_d_1.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 16,
+        "x0": 36,
+        "y0": 373.8,
+        "x1": 559,
+        "y1": 433.2
+       }
+      },
+      {
+       "src": "maths/WST01_2026_10/q5_d_2.webp",
+       "w": 1090,
+       "h": 276,
+       "region": {
+        "page": 17,
+        "x0": 36,
+        "y0": 79.6,
+        "x1": 559,
+        "y1": 211.4
+       }
+      },
+      {
+       "src": "maths/WST01_2026_10/q5_d_3.webp",
+       "w": 1090,
+       "h": 270,
+       "region": {
+        "page": 19,
+        "x0": 36,
+        "y0": 617.7,
+        "x1": 559,
+        "y1": 746.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The minimum wingspan of the 75 eagles is 160 cm. (d) Given that there are no lower outliers, complete the box plot on page 17 (3) 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 Wingspan (cm) Turn over for spare grid if you need to redraw your boxplot. Only use this grid if you need to redraw your boxplot. 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 Wingspan (cm)",
+     "kindGuessed": "draw"
+    }
+   ],
+   "check": "human",
+   "risks": [
+    "5(c): runs across pages",
+    "5(d): runs across pages"
+   ]
+  },
+  {
+   "id": "WST01_2026_10_q6",
+   "number": 6,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10/q6_stem.webp",
+     "w": 1090,
+     "h": 97,
+     "region": {
+      "page": 20,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 102.8
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "6(a)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.3.2",
+      "S1.3.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q6_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 20,
+        "x0": 36,
+        "y0": 106.0,
+        "x1": 559,
+        "y1": 141.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Show that P(A ∩ B) = 0.05 (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(b)",
+     "marks": 5,
+     "kind": "draw",
+     "topics": [
+      "S1.3.1",
+      "S1.3.3",
+      "S1.3.4"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q6_b.webp",
+       "w": 1090,
+       "h": 309,
+       "region": {
+        "page": 20,
+        "x0": 36,
+        "y0": 144.3,
+        "x1": 559,
+        "y1": 292.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The event C is such that P(C) = 0.4 Given that • events A and C are mutually exclusive • events B and C are independent • P(B ∪ C) = 0.76 (b) draw a Venn diagram to show events A, B and C, indicating clearly the probability associated with each region. (5)",
+     "kindGuessed": "draw"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST01_2026_10_q7",
+   "number": 7,
+   "marks": 13,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10/q7_stem.webp",
+     "w": 1090,
+     "h": 225,
+     "region": {
+      "page": 24,
+      "x0": 36,
+      "y0": 56.8,
+      "x1": 559,
+      "y1": 164.5
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "7(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.6.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q7_a.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 24,
+        "x0": 36,
+        "y0": 167.3,
+        "x1": 559,
+        "y1": 216.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Use standardisation to find the probability that the weight of this lemon is more than 130 grams but less than 140 grams. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.6.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q7_b.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 24,
+        "x0": 36,
+        "y0": 219.3,
+        "x1": 559,
+        "y1": 278.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that P(L > d) = 0.1379 (b) use standardisation to find the value of d (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(c)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.6.1",
+      "S1.3.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q7_c.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 24,
+        "x0": 36,
+        "y0": 281.1,
+        "x1": 559,
+        "y1": 330.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Find the probability that the weights of two randomly selected lemons are both less than d grams. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(d)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S1.6.1",
+      "P1.1.6"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q7_d.webp",
+       "w": 1090,
+       "h": 285,
+       "region": {
+        "page": 24,
+        "x0": 36,
+        "y0": 333.1,
+        "x1": 559,
+        "y1": 469.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The weights, W grams, of oranges are normally distributed with W ~ N(μ, σ 2) Given that 1% of oranges weigh less than 124 grams, and the proportion of oranges that weigh more than 180 grams is 0.1151 to 4 decimal places, (d) calculate the mean and standard deviation of the weights of oranges. You must show each stage of your working. (5)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST01_2026_10_q8",
+   "number": 8,
+   "marks": 14,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10/q8_stem.webp",
+     "w": 1090,
+     "h": 271,
+     "region": {
+      "page": 28,
+      "x0": 36,
+      "y0": 57.0,
+      "x1": 559,
+      "y1": 186.3
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "8(a)",
+     "marks": 1,
+     "kind": "calc",
+     "topics": [
+      "S1.4.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q8_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 28,
+        "x0": 36,
+        "y0": 187.9,
+        "x1": 559,
+        "y1": 223.3
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Show that Shh = 36.4 (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "8(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.4.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q8_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 28,
+        "x0": 36,
+        "y0": 226.3,
+        "x1": 559,
+        "y1": 261.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find Spp (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "8(c)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.4.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q8_c.webp",
+       "w": 1090,
+       "h": 175,
+       "region": {
+        "page": 28,
+        "x0": 36,
+        "y0": 264.3,
+        "x1": 559,
+        "y1": 347.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Find the product moment correlation coefficient between (i) h and p (ii) h and t (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "8(d)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.4.3"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q8_d.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 28,
+        "x0": 36,
+        "y0": 350.2,
+        "x1": 559,
+        "y1": 385.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(d) Give an interpretation of your answer to part (c)(ii) (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "8(e)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S1.4.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q8_e.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 28,
+        "x0": 36,
+        "y0": 388.2,
+        "x1": 559,
+        "y1": 437.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(e) Calculate the equation of the regression line of t on h, in the form t = a + bh Give the value of a and the value of b to 3 significant figures. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "8(f)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.4.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q8_f.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 28,
+        "x0": 36,
+        "y0": 440.2,
+        "x1": 559,
+        "y1": 475.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(f) Give an interpretation of the value of b (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "8(g)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.4.1"
+     ],
+     "tagStatus": "audited",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10/q8_g.webp",
+       "w": 1090,
+       "h": 154,
+       "region": {
+        "page": 28,
+        "x0": 36,
+        "y0": 478.2,
+        "x1": 559,
+        "y1": 551.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Using the answer to part (e), (g) estimate the reaction time to respond to the visual stimulus in the test for an adult with a haemoglobin level of 16.4 g/dL (2)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  }
+ ]
+}

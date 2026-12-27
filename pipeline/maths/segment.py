@@ -26,6 +26,10 @@ Mark scheme: a table 'Question Number | Scheme | Marks'. Labels sit in the first
 '(b)', '(ii) (a)'), part totals '(4)' and question totals '(7 marks)' in the last. Parts of a question share
 one bordered box, so rows are split where each label starts. Free-text notes and alternative methods follow
 each question's table; they are kept as the question's `msNotes`.
+
+A paper can go out before Pearson's mark scheme does, as in Physics and Chemistry: with no `<id>_ms.pdf` it is cut
+from the question paper alone, its parts get no mark-scheme crops and its source no "ms" (the site says so and
+keeps it out of mocks). When the mark scheme is out, intake.py shows the paper as ready to cut again.
 """
 
 import io
@@ -204,7 +208,8 @@ def read_lines(doc, skip_cover=True, top=COL_Y0, ms=False, read=lambda span: spa
                 x0, y0, x1, y1 = l["bbox"]
                 if x1 < x_left or x0 > x_right or y0 < top or y0 > y_bot:
                     continue
-                text = " ".join("".join(unshift(read(s)) for s in l["spans"]).split())
+                # U+FFFC (an embedded object's placeholder) can sit before a mark: '\ufffc(2)' (P1 Oct 2026 10(a))
+                text = " ".join("".join(unshift(read(s)) for s in l["spans"]).replace("\ufffc", " ").split())
                 if STAMP.search(text):
                     continue                    # a stamp added by whoever first shared the paper, not Pearson's
                 if ms and text == "PMT" and y0 < 20 and x0 > page.rect.width - 50:
@@ -307,8 +312,10 @@ def outline(lines, items):
             if t[1] and int(t[1]) != q.number:
                 q.problems.append(f"total line for question {t[1]} inside question {q.number}")
             q.total, q.total_line = int(t[2]), l
-            if not q.parts and not pending:
-                # no part marks at all, only the total (a one-part D1 question): the whole question is the part
+            if not q.parts and all(len(path) == 1 for path, _ in pending):
+                # no part marks at all, only the total (a one-part D1 question), even with sibling labels ('(i) …
+                # (ii) …' then only the total, M2 Oct 2026 A Q3): the whole question is the part, as when one mark
+                # covers sibling labels
                 q.nodes.append(Node("part", label_of(q.number, ()), (q.line.page, cut_above(q.line, items)),
                                     int(t[2]), ()))
             continue
@@ -2038,6 +2045,9 @@ def mark_bottom(doc, pno, y):
     return None
 
 
+FIGURE_CAPTION = re.compile(r"^(?:Figure|Diagram) \d+$")
+
+
 def gap_cut(doc, pno, y, lab, lines=()):
     """Where a part's crop should start, given the line carrying its label ('(a) ...') and a current edge y:
     the middle of the widest blank strip between the last full-width row of text above the label and the
@@ -2070,6 +2080,11 @@ def gap_cut(doc, pno, y, lab, lines=()):
         if spread(r) > 0.4:
             lo = r
             break
+    # a figure's caption ('Figure 4') under it, just above the label, is the figure's: cut below it, not in the
+    # gap between the drawing and its caption (P4 Oct 2026 9: the stem's Figure 4, then '(a) Express …')
+    for l in lines:
+        if l.page == pno and FIGURE_CAPTION.match(l.text) and lab.y0 - 30 < l.y0 < lab.y0 - 2:
+            lo = max(lo, int(l.y1 * k))
     best, run, start = (0, None), 0, None
     # a text line's middle is ink even where a thin glyph renders too pale to count (the pi of a limit over
     # the integral sign on the label's line: P4 Jun 2021 6(a))
@@ -2268,7 +2283,25 @@ def move_diagram_pages(questions, lines):
                         target.bands.append(band)
                         target.bands.sort()
 
+        # a part that reads a figure 'on page 17' which only a later sibling's crops hold (S1 Oct 2026 5(c) reads
+        # the partly drawn box plot that 5(d) completes): it gets a copy, down to any 'Turn over for spare grid'
+        for n in parts:
+            for pg in {int(m) - 1 for m in ON_PAGE.findall(text_in(n.bands, lines))}:
+                if any(b[0] == pg for b in n.bands):
+                    continue
+                band = next((b for m in parts if m is not n for b in m.bands[1:] if b[0] == pg), None)
+                if band is None or any(LABEL.match(l.text) and l.x0 < 100 for l in lines
+                                       if l.page == pg and band[1] <= l.y0 <= band[2]):
+                    continue
+                stop = min((l.y0 - PAD for l in lines if l.page == pg and band[1] < l.y0 <= band[2]
+                            and (SPARE_CAPTION.search(l.text) or RULED.match(l.text) or re.match(r"^Turn over for", l.text))),
+                           default=band[2])
+                if stop > band[1] + 20:
+                    n.bands.append((pg, band[1], stop))
+                    n.bands.sort()
 
+
+ON_PAGE = re.compile(r"\b(?:box plot|boxplot|diagram|graph|grid|table|tree diagram|histogram)\s+on\s+page\s+(\d+)", re.I)
 ANSWER_BOOK_FILE = ROOT / "registry" / SUBJECT / "answer-book.json"
 REFERS_TO_BOOK = re.compile(r"answer\s*book", re.I)
 
@@ -2330,11 +2363,12 @@ def export(paper_id, doc, questions, lines, ms_doc, rows, notes, ms_lines, ms_it
                 "qp": render_bands(doc, n.bands, slug(n.label), crops, paper_id) + (
                     # what the part needs from the A paper's separate Answer Book (registry/maths/answer-book.json)
                     render_bands(doc, book[n.label], slug(n.label, "_ab"), crops, paper_id) if n.label in book else []),
-                "ms": render_bands(ms_doc, ms_crop_bands, slug(n.label, "_ms"), crops, paper_id, *ms_x_range(ms_doc)),
+                "ms": render_bands(ms_doc, ms_crop_bands, slug(n.label, "_ms"), crops, paper_id,
+                               *ms_x_range(ms_doc)) if ms_doc else [],
                 "text": text,
             })
         note = []
-        app = APPENDIX_NOTES.get(ms_doc.name, {}).get(q.number)
+        app = APPENDIX_NOTES.get(ms_doc.name, {}).get(q.number) if ms_doc else None
         if q.number in notes or app:
             nb = ms_bands(*notes[q.number], ms_items, ms_lines, ms_doc) if q.number in notes else []
             nb += ms_bands(*app, ms_items, ms_lines, ms_doc) if app else []
@@ -2427,7 +2461,8 @@ def write_registry(paper_id, doc, ms_doc, out_dir, problems):
         **({"variant": entry["variant"]} if entry.get("variant") else {}),
         "totalMarks": sum(q["marks"] or 0 for q in seg["questions"]),
         "durationMin": duration_min(doc),
-        "source": {"qp": source("qp"), "ms": source("ms")},
+        # no "ms" until the mark scheme is out: the site says so, and keeps the paper out of mocks
+        "source": {"qp": source("qp"), **({"ms": source("ms")} if ms_doc and entry.get("ms") else {})},
         "questions": seg["questions"],
     }
     pages = risks.Pages(doc)
@@ -2470,9 +2505,14 @@ def main():
         # a warning, not a problem: some PDFs have no Answer Book bound in (P2 Jun 2026 A)
         print(f"  ?? {label} points to the Answer Book: list its region in {ANSWER_BOOK_FILE.relative_to(ROOT)}")
 
-    ms_doc = open_pdf(PDF / f"{paper_id}_ms.pdf")
+    ms_path = PDF / f"{paper_id}_ms.pdf"
+    ms_doc = open_pdf(ms_path) if ms_path.exists() else None
     entry = next((p for p in json.loads(units.SOURCES.read_text())["papers"] if p["id"] == paper_id), {})
-    if entry.get("ms", {}).get("check", {}).get("status", "ok") != "ok":
+    if ms_doc is None:
+        # Pearson hasn't published it yet: cut the question paper alone (the docstring at the top says how)
+        print("note: no mark scheme yet: cutting the question paper alone")
+        rows, notes, ms_lines, ms_items, matched, ms_problems, pair_problems = [], {}, [], [], {}, [], []
+    elif entry.get("ms", {}).get("check", {}).get("status", "ok") != "ok":
         # a mark scheme known to be the wrong one (registry/maths/sources.json notes why): show none, and hold
         # every question for a person (the paper's note for students says so)
         rows, notes, ms_lines, ms_items, matched, pair_problems = [], {}, [], [], {}, []
