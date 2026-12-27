@@ -12,7 +12,7 @@
   "keep_vars": true,
   "vars": {
     // The addresses the form may send from, separated by spaces. The Turnstile widget needs the same hostnames.
-    "ORIGINS": "https://ial-arsenal.thecodeheist.is-a.dev https://edexcel-ial-arsenal.vercel.app",
+    "ORIGINS": "https://ial-arsenal.thecodeheist.is-a.dev https://edexcel-ial-arsenal.vercel.app https://arsenal-studio.pages.dev",
     "QUEUE_REPO": "TheCodeHeist/arsenal-suggestions-queue",
     "PUBLIC_REPO": "TheCodeHeist/edexcel-ial-arsenal",
     "GITHUB_APP_ID": "6267597",

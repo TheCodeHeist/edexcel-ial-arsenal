@@ -5,7 +5,7 @@
      panel to save it or send it for review.
 
      The address keeps the place (#/courses, #/course/<draft>/<lesson>), so Back works and a reload stays put. The
-     drafts, rules and posts are the same as the builder's on the site (src/components/courses/builder/): a draft saves
+     lesson editor, rules and posts are shared with the site (src/components/courses/builder/): a draft saves
      itself in this browser, can be saved to a file, and is sent with only what changed. */
   import { onMount } from 'svelte';
   import { Icon } from '../../src/components/ui/icon';

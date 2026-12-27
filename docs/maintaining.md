@@ -40,7 +40,7 @@ These need accounts or permissions only the owner has. Ask in an issue instead o
 - Starting bulk AI jobs that spend the owner's quota (MCQ explanation scale-up, big reading rounds).
 - Closing #1 and #8.
 - The suggestion gateway: its Cloudflare account, secrets and deploys ([gateway/README.md](../gateway/README.md)).
-- Course Studio's Cloudflare Pages project: build command `pnpm run build:builder`, output folder `dist-builder`, Node
+- Course Studio's Cloudflare Pages project (`arsenal-studio`, https://arsenal-studio.pages.dev, deploys from `main`): build command `pnpm run build:builder`, output folder `dist-builder`, Node
   as for the site. Its address must be in the gateway's allowed origins and in Turnstile's hostnames, or Send fails.
 
 ## Reviewing a PR

@@ -17,6 +17,7 @@ import CourseStart from '../../../../../../components/courses/CourseStart.svelte
 import Curriculum from '../../../../../../components/courses/Curriculum.svelte';
 import { NEXT_SUBJECTS } from '../../../../../../data/paperSubjects';
 import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits, lessonLabel, lessonIcon, type Course } from '../../../../../../lib/papers/courses';
+import { studioUrl } from '../../../../../../lib/contribute';
 import { topicList } from '../../../../../../lib/papers/registry';
 import { hours } from '../../../../../../lib/papers/courseTime';
 
@@ -99,8 +100,8 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
 
   <p class="cu-help">
     Spotted a mistake, or know a better video?
-    <Button size="sm" href={`/next/${course.subject}/courses/build/?unit=${course.unit}&edit=${course.id}`}>Suggest changes</Button>
-    <Button size="sm" href={`/next/${course.subject}/courses/build/?unit=${course.unit}&copy=${course.id}`}>Make your own version</Button>
+    <Button size="sm" href={studioUrl(course.subject, { unit: course.unit, edit: course.id })}>Suggest changes</Button>
+    <Button size="sm" href={studioUrl(course.subject, { unit: course.unit, copy: course.id })}>Make your own version</Button>
   </p>
 
   <CreditNote variant="line">

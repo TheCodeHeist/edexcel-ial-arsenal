@@ -10,6 +10,7 @@ import Button from '../../../../components/ui/button/Button.astro';
 import CourseMeter from '../../../../components/courses/CourseMeter.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { COURSE_SUBJECTS, coursesFor, courseUnits } from '../../../../lib/papers/courses';
+import { studioUrl } from '../../../../lib/contribute';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -46,7 +47,7 @@ const built = units.filter((u) => u.courses.length).length;
     </ul>
     <p class="co-help">
       {built < units.length ? 'Want to build a course, or make one better?' : 'Want to make a course better, or build your own?'}
-      <Button size="sm" variant="primary" href={`/next/${s.id}/courses/build/`}>Build a course</Button>
+      <Button size="sm" variant="primary" href={studioUrl(s.id)}>Build a course</Button>
     </p>
   </section>
 </Shell>

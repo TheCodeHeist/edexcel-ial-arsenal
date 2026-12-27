@@ -38,7 +38,7 @@ site "Suggest" button
 | Share a video or notes | `contribution`, `resource` | A video, lecture, notes or worked examples for spec points (#6) |
 | Write recall questions | `contribution`, `recall` | Quick self-check questions for a resource already on the site |
 | Idea or problem | `feedback` | Bugs and ideas. Never applied automatically: a normal issue |
-| *(Send for review, in the course builder)* | `contribution`, `course` | A new revision course, or changes to one (#11). Sent as an outline: unchanged lessons as their ids, new and changed ones in full. The course's makers are tagged |
+| *(Send for review, in [Course Studio](https://arsenal-studio.pages.dev))* | `contribution`, `course` | A new revision course, or changes to one (#11). Sent as an outline: unchanged lessons as their ids, new and changed ones in full. The course's makers are tagged |
 
 Every "Suggest" button links to `/contribute/?do=<kind>&…`
 (`suggestUrl()` in `src/lib/contribute.ts`), and a click opens the one form both layouts share,
