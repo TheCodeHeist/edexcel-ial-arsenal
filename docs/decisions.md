@@ -227,6 +227,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   2012–2018 would mean hundreds more papers. Students who want them are pointed to Physics & Maths Tutor.
 - **Missing data is a limitation, not a hunt.** If no mark scheme exists, record it (`notes.json`, shown with a
   "!") and move on. A paper with no mark scheme yet goes live on its question paper and stays out of mocks.
+  Maths too (2026-12-27): `maths/segment.py` cuts a paper with no `_ms.pdf` from its question paper alone. An A
+  paper whose only PDF lacks the separate Answer Book goes live the same way, with a question note on each part
+  that needs the book (WST01 Oct 2026 A 3(d), 4(a)).
 - **Generated vs human-owned files.** `registry/<s>/papers/*.json` is rebuilt by the pipeline; anything a person or
   reviewer decides goes in the human layers (`reviews/`, `tags/`, `ai/`, `mcq-why/`, `notes.json`,
   `resources.json`), which `reviews.apply()` merges in. Verdicts are fingerprinted, so a re-cut question comes back

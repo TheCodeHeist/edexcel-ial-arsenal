@@ -1,0 +1,1000 @@
+{
+ "id": "WST01_2026_10_A",
+ "subject": "maths",
+ "unit": "WST01",
+ "series": "2026-10",
+ "variant": "A",
+ "totalMarks": 75,
+ "durationMin": 90,
+ "source": {
+  "qp": {
+   "url": "https://archive.paperlords.org/library/IAL/Maths/Oct 2026/IAL_MATHS_2026_Oct_S1A_QP_1797930762594.pdf",
+   "via": {
+    "name": "PaperLords",
+    "url": "https://www.paperlords.org/ial",
+    "credit": "Collected and kept up to date by the PaperLords team, free for students everywhere."
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "WST01_2026_10_A_q1",
+   "number": 1,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10_A/q1_stem.webp",
+     "w": 1090,
+     "h": 451,
+     "region": {
+      "page": 2,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 261.9
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "1(a)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.2.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q1_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 264.9,
+        "x1": 559,
+        "y1": 300.3
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Use linear interpolation to estimate the median number of hours spent flying. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.2.2",
+      "S1.2.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q1_b.webp",
+       "w": 1090,
+       "h": 124,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 302.9,
+        "x1": 559,
+        "y1": 362.3
+       }
+      }
+     ],
+     "ms": [],
+     "text": "∑ ∑ For these data fx = 1722 5. and fx2 = 43 493 75 . (b) Calculate estimates of the mean and standard deviation of these data. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(c)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.2.2",
+      "S1.2.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q1_c.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 364.8,
+        "x1": 559,
+        "y1": 400.3
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Explain why the answers to part (b) are estimates. (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "1(d)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.2.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q1_d.webp",
+       "w": 1090,
+       "h": 244,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 403.2,
+        "x1": 559,
+        "y1": 520.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "One measure of skewness is found using − 3( mean median ) standard deviation (d) Evaluate this measure and describe the skewness for the number of hours spent flying by these pilots. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(e)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.2.2",
+      "S1.2.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q1_e.webp",
+       "w": 1090,
+       "h": 154,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 522.6,
+        "x1": 559,
+        "y1": 596.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Suji wants to use these data to select a measure of location to make comparisons with the number of hours spent flying by these pilots in other weeks. (e) State what Suji should consider when making this selection. (1)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST01_2026_10_A_q2",
+   "number": 2,
+   "marks": 11,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10_A/q2_stem.webp",
+     "w": 1090,
+     "h": 315,
+     "region": {
+      "page": 3,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 196.6
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "2(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.4.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q2_a.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 210.8,
+        "x1": 559,
+        "y1": 270.3
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) (i) Show that Sww = 2526 4. (ii) Calculate the product moment correlation coefficient for these data. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(b)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.4.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q2_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 272.8,
+        "x1": 559,
+        "y1": 308.3
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Interpret your value of the product moment correlation coefficient. (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "2(c)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.4.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q2_c.webp",
+       "w": 1090,
+       "h": 180,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 310.8,
+        "x1": 559,
+        "y1": 396.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Show that the equation of the regression line of w on h can be written as w h = 1 74 . − 32 1 . where the values of the intercept and the gradient are given to 3 significant figures. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(d)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.4.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q2_d.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 399.1,
+        "x1": 559,
+        "y1": 434.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(d) Give an interpretation of the gradient of the regression line. (1)",
+     "kindGuessed": "short"
+    },
+    {
+     "label": "2(e)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.4.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q2_e.webp",
+       "w": 1090,
+       "h": 204,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 437.1,
+        "x1": 559,
+        "y1": 534.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(e) Using the equation of the regression line in part (c) estimate the weight of a goat with a height of (i) 60 cm (ii) 90 cm (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(f)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S1.4.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q2_f.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 537.1,
+        "x1": 559,
+        "y1": 586.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(f) State, giving a reason, which of the two estimates found in part (e) would give the more reliable estimate. (1)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST01_2026_10_A_q3",
+   "number": 3,
+   "marks": 12,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10_A/q3_stem.webp",
+     "w": 1090,
+     "h": 548,
+     "region": {
+      "page": 4,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 308.6
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "3(a)",
+     "marks": 1,
+     "kind": "calc",
+     "topics": [
+      "S1.2.3",
+      "S1.2.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q3_a.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 319.3,
+        "x1": 559,
+        "y1": 354.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the range of the marks achieved by class A (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.2.2",
+      "S1.2.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q3_b.webp",
+       "w": 1090,
+       "h": 360,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 357.3,
+        "x1": 559,
+        "y1": 529.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Some of the quartiles for these two distributions are shown in the table. Class A Class B Lower quartile 69 a Median 77 b Upper quartile 87 c (b) Find the value of a, the value of b and the value of c (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(c)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.2.4",
+      "S1.2.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q3_c.webp",
+       "w": 1090,
+       "h": 225,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 532.2,
+        "x1": 559,
+        "y1": 639.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "An outlier is a mark that is either more than 1.5 × interquartile range above the upper quartile or more than 1.5 × interquartile range below the lower quartile (c) Show that the only outlier for class A is 40 (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(d)",
+     "marks": 3,
+     "kind": "draw",
+     "topics": [
+      "S1.2.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q3_d.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 642.1,
+        "x1": 559,
+        "y1": 701.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Figure 1 in the Answer Book shows a box plot for the marks achieved for class A (d) On the same grid, draw a box plot for the marks achieved for class B (3)",
+     "kindGuessed": "draw"
+    },
+    {
+     "label": "3(e)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "S1.2.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q3_e.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 704.1,
+        "x1": 559,
+        "y1": 753.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(e) Describe the skewness of the mark distribution for class A Give a reason for your answer. (2)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "human"
+  },
+  {
+   "id": "WST01_2026_10_A_q4",
+   "number": 4,
+   "marks": 11,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10_A/q4_stem.webp",
+     "w": 1090,
+     "h": 196,
+     "region": {
+      "page": 5,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 139.2
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "4(a)",
+     "marks": 2,
+     "kind": "draw",
+     "topics": [
+      "S1.3.1",
+      "S1.3.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q4_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 141.8,
+        "x1": 559,
+        "y1": 177.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Use this information to complete the tree diagram shown in the Answer Book. (2)",
+     "kindGuessed": "draw"
+    },
+    {
+     "label": "4(b)(i)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.3.4",
+      "S1.3.2"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "maths/WST01_2026_10_A/q4_b_intro.webp",
+       "w": 1090,
+       "h": 95,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 179.7,
+        "x1": 559,
+        "y1": 224.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q4_b_i.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 227.7,
+        "x1": 559,
+        "y1": 263.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(i) both Jas and Tina watch this game, (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(b)(ii)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.3.4",
+      "S1.3.2"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "maths/WST01_2026_10_A/q4_b_intro.webp",
+       "w": 1090,
+       "h": 95,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 179.7,
+        "x1": 559,
+        "y1": 224.9
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q4_b_ii.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 265.7,
+        "x1": 559,
+        "y1": 301.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(ii) neither Jas nor Tina watch this game. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(c)(i)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.3.3",
+      "S1.3.4"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "maths/WST01_2026_10_A/q4_c_intro.webp",
+       "w": 1090,
+       "h": 224,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 303.7,
+        "x1": 559,
+        "y1": 410.8
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q4_c_i.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 413.6,
+        "x1": 559,
+        "y1": 449.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(i) Jas, Tina and Scott all watch this game, (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(c)(ii)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.3.3",
+      "S1.3.4"
+     ],
+     "tagStatus": "suggested",
+     "intro": [
+      {
+       "src": "maths/WST01_2026_10_A/q4_c_intro.webp",
+       "w": 1090,
+       "h": 224,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 303.7,
+        "x1": 559,
+        "y1": 410.8
+       }
+      }
+     ],
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q4_c_ii.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 451.5,
+        "x1": 559,
+        "y1": 487.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(ii) exactly 2 of Jas, Tina and Scott watch this game. (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "human"
+  },
+  {
+   "id": "WST01_2026_10_A_q5",
+   "number": 5,
+   "marks": 13,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10_A/q5_stem.webp",
+     "w": 1090,
+     "h": 238,
+     "region": {
+      "page": 6,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 159.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "5(a)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S1.6.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q5_a.webp",
+       "w": 1090,
+       "h": 175,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 162.2,
+        "x1": 559,
+        "y1": 245.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find, using standardisation, the probability that the weight of this banana is (i) less than 115 grams, (ii) between 125 grams and 139 grams. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S1.6.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q5_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 248.1,
+        "x1": 559,
+        "y1": 283.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find the value of a such that P( < X < a = 101 ) 0 8276 . (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(c)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S1.6.1",
+      "P1.1.6"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q5_c.webp",
+       "w": 1090,
+       "h": 253,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 286.1,
+        "x1": 559,
+        "y1": 407.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The weights, Y grams, of mangoes are normally distributed with Y ~ N(µ, σ2) Given that 2.5 % of mangoes are heavier than 250 grams and 1 % are lighter than 144 grams, (c) calculate the mean and standard deviation of their weights. (5)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST01_2026_10_A_q6",
+   "number": 6,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10_A/q6_stem.webp",
+     "w": 1090,
+     "h": 505,
+     "region": {
+      "page": 7,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 287.7
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "6(a)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.3.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q6_a.webp",
+       "w": 1090,
+       "h": 175,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 300.2,
+        "x1": 559,
+        "y1": 383.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find ( ) (i) P B ∩ A ′ (ii) P( A ∪ C ) (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(b)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S1.3.3",
+      "S1.3.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q6_b.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 386.1,
+        "x1": 559,
+        "y1": 445.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that the events B and C are independent, (b) find the value of x and the value of w (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(c)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S1.3.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q6_c.webp",
+       "w": 1090,
+       "h": 80,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 445.6,
+        "x1": 559,
+        "y1": 483.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "( ) (c) Hence find the value of P B A ∩ C | (2)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST01_2026_10_A_q7",
+   "number": 7,
+   "marks": 10,
+   "stem": [
+    {
+     "src": "maths/WST01_2026_10_A/q7_stem.webp",
+     "w": 1090,
+     "h": 265,
+     "region": {
+      "page": 8,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 172.7
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "7(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S1.5.1",
+      "S1.5.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q7_a.webp",
+       "w": 1090,
+       "h": 133,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 175.5,
+        "x1": 559,
+        "y1": 239.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Show that ( ) ( ) = a + b + X a + b 2 1 E 5 (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(b)",
+     "marks": 7,
+     "kind": "calc",
+     "topics": [
+      "S1.5.3",
+      "P1.1.6"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST01_2026_10_A/q7_b.webp",
+       "w": 1090,
+       "h": 189,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 239.0,
+        "x1": 559,
+        "y1": 329.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": ") = 23 ) = 131 ( ( Given that E X 12 and Var X 144 (b) find the value of a, the value of b and the value of k You must show clear algebraic working. (7)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  }
+ ]
+}

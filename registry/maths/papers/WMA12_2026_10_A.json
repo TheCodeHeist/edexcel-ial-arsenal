@@ -1,0 +1,798 @@
+{
+ "id": "WMA12_2026_10_A",
+ "subject": "maths",
+ "unit": "WMA12",
+ "series": "2026-10",
+ "variant": "A",
+ "totalMarks": 75,
+ "durationMin": 90,
+ "source": {
+  "qp": {
+   "url": "https://archive.paperlords.org/library/IAL/Maths/Oct 2026/IAL_MATHS_2026_Oct_P2A_QP_1797930755364.pdf",
+   "via": {
+    "name": "PaperLords",
+    "url": "https://www.paperlords.org/ial",
+    "credit": "Collected and kept up to date by the PaperLords team, free for students everywhere."
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "WMA12_2026_10_A_q1",
+   "number": 1,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "maths/WMA12_2026_10_A/q1_stem.webp",
+     "w": 1090,
+     "h": 129,
+     "region": {
+      "page": 2,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 107.2
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "1(a)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "P2.7.1",
+      "P1.4.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q1_a.webp",
+       "w": 1090,
+       "h": 151,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 107.2,
+        "x1": 559,
+        "y1": 179.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) (i) Find d y d x (ii) Hence find the coordinates of the stationary point of C (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "P2.7.1",
+      "P1.4.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q1_b.webp",
+       "w": 1090,
+       "h": 189,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 179.2,
+        "x1": 559,
+        "y1": 269.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "2 y (b) (i) Find d x 2 d (ii) Hence determine the nature of the stationary point of C, giving a reason for your answer. (2)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA12_2026_10_A_q2",
+   "number": 2,
+   "marks": 5,
+   "stem": [],
+   "parts": [
+    {
+     "label": "2(i)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "P2.1.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q2_i.webp",
+       "w": 1090,
+       "h": 217,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 305.9,
+        "x1": 559,
+        "y1": 409.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "2. (i) Find a counter-example to show that the statement p + is also a prime number.” “When p is a prime number, 2 3 is not always true. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(ii)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P2.1.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q2_ii.webp",
+       "w": 1090,
+       "h": 105,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 411.8,
+        "x1": 559,
+        "y1": 461.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(ii) Given that s is a square number and 10 < s < , prove by exhaustion that s can be 40 written as the sum of exactly three different prime numbers. (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA12_2026_10_A_q3",
+   "number": 3,
+   "marks": 6,
+   "stem": [
+    {
+     "src": "maths/WMA12_2026_10_A/q3_stem.webp",
+     "w": 1090,
+     "h": 196,
+     "region": {
+      "page": 2,
+      "x0": 36,
+      "y0": 497.8,
+      "x1": 559,
+      "y1": 591.2
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "3(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P2.5.3",
+      "P2.5.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q3_a.webp",
+       "w": 1090,
+       "h": 105,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 593.7,
+        "x1": 559,
+        "y1": 643.3
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Using algebra, find the x coordinate of the point of intersection of C1 and l, giving the answer in the form log3 p where p is an integer. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P2.5.3",
+      "P1.1.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q3_b.webp",
+       "w": 1090,
+       "h": 175,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 645.8,
+        "x1": 559,
+        "y1": 729.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The curve C2 has equation y = × 2 x + 51 3 81 (b) Using algebra, find the x coordinate of the point of intersection of C1 and C2, giving the answer as a rational number. (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA12_2026_10_A_q4",
+   "number": 4,
+   "marks": 12,
+   "stem": [
+    {
+     "src": "maths/WMA12_2026_10_A/q4_stem.webp",
+     "w": 1090,
+     "h": 297,
+     "region": {
+      "page": 3,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 187.7
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "4(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P2.4.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q4_a.webp",
+       "w": 1090,
+       "h": 187,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 189.5,
+        "x1": 559,
+        "y1": 278.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "( ) (a) Show that u 4 = A f k where ( ) = f k k 3 k 2 k 3 − − − 1 and A is a constant to be found. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(b)",
+     "marks": 1,
+     "kind": "calc",
+     "topics": [
+      "P2.2.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q4_b.webp",
+       "w": 1090,
+       "h": 80,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 280.1,
+        "x1": 559,
+        "y1": 317.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "( 1 is a factor of f k( ) ) (b) Use the factor theorem to show that k − (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(c)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "P2.2.1",
+      "P1.1.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q4_c.webp",
+       "w": 1090,
+       "h": 80,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 319.3,
+        "x1": 559,
+        "y1": 357.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Hence show that the only solution to the equation f k( ) = 0 is k = 1 (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(d)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "P2.4.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q4_d.webp",
+       "w": 1090,
+       "h": 193,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 360.2,
+        "x1": 559,
+        "y1": 452.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(d) Given that u4 , find the value of = 0 (i) u25 50 r =∑ (ii) ur (4) 1",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA12_2026_10_A_q5",
+   "number": 5,
+   "marks": 6,
+   "stem": [],
+   "parts": [
+    {
+     "label": "5",
+     "marks": 6,
+     "kind": "calc",
+     "topics": [
+      "P2.8.2",
+      "P2.8.1",
+      "P1.5.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q5.webp",
+       "w": 1090,
+       "h": 950,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 45.5,
+        "x1": 559,
+        "y1": 501.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "5. y C R O 9 25 x Figure 1 In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. The curve C has equation 5 y = 6 x − + k x > 0 x 3 where k is a constant. The finite region R, shown shaded in Figure 1, is bounded by C, the line with equation x = 9, the line with equation x = 25 and the x-axis. Given that the area of R is 324, use algebraic integration to find the exact value of k. (6)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA12_2026_10_A_q6",
+   "number": 6,
+   "marks": 8,
+   "stem": [
+    {
+     "src": "maths/WMA12_2026_10_A/q6_stem.webp",
+     "w": 1090,
+     "h": 275,
+     "region": {
+      "page": 5,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 177.2
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "6(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P2.4.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q6_a.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 179.6,
+        "x1": 559,
+        "y1": 229.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find, according to the model, the total time taken by the student to complete their first 12 races. Give the answer to the nearest minute. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(b)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "P2.4.4",
+      "P2.5.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q6_b.webp",
+       "w": 1090,
+       "h": 363,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 231.7,
+        "x1": 559,
+        "y1": 405.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The student wants to complete a race in under 60 minutes. According to the model, the student does this for the first time in their N th race. (b) (i) Show that P log N > + 1 Q log where P and Q are fully simplified rational numbers to be found. (ii) Hence find the value of N. (5)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA12_2026_10_A_q7",
+   "number": 7,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "maths/WMA12_2026_10_A/q7_stem.webp",
+     "w": 1090,
+     "h": 275,
+     "region": {
+      "page": 5,
+      "x0": 36,
+      "y0": 441.5,
+      "x1": 559,
+      "y1": 572.8
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "7(a)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "P2.4.5"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q7_a.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 575.6,
+        "x1": 559,
+        "y1": 611.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the value of n and the value of p. (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "P2.4.5"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q7_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 613.6,
+        "x1": 559,
+        "y1": 649.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Hence find the value of q. (2)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA12_2026_10_A_q8",
+   "number": 8,
+   "marks": 10,
+   "stem": [
+    {
+     "src": "maths/WMA12_2026_10_A/q8_stem.webp",
+     "w": 1090,
+     "h": 75,
+     "region": {
+      "page": 6,
+      "x0": 36,
+      "y0": 45.5,
+      "x1": 559,
+      "y1": 81.1
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "8(a)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "P2.6.2",
+      "P1.3.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q8_a.webp",
+       "w": 1090,
+       "h": 250,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 93.9,
+        "x1": 559,
+        "y1": 213.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "π π (a) Solve, for − < x < 2 2 π ( 7 ) 2 3 − 4 sin 2 x − = 0 10 giving each answer in the form kπ where k is a rational number. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "8(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P2.8.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q8_b.webp",
+       "w": 1090,
+       "h": 655,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 215.8,
+        "x1": 559,
+        "y1": 529.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The table shows corresponding values of x and y for the equation 7 π ( ) y 2 x = 3 − 4 sin 2 − 10 with the values of y given to 3 decimal places. π π 5 π π x 4 3 2 12 y 1.618 2.956 2.338 0.382 (b) Use the trapezium rule with all the values of y in the table to find, to 2 decimal places, an estimate for π ∫ 2 ( 7 π ) ( ) 3 − 4 sin 2 2 x − d x 10 π 4 (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "8(c)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P2.6.1",
+      "P2.8.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q8_c.webp",
+       "w": 1090,
+       "h": 288,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 532.0,
+        "x1": 559,
+        "y1": 670.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Using your answer to part (b) and making your method clear, find an estimate for π ∫ π 2 ( 7 ) cos2 2 x − d x 10 π 4 giving the answer to 2 decimal places. (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA12_2026_10_A_q9",
+   "number": 9,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "maths/WMA12_2026_10_A/q9_stem.webp",
+     "w": 1090,
+     "h": 170,
+     "region": {
+      "page": 7,
+      "x0": 36,
+      "y0": 45.5,
+      "x1": 559,
+      "y1": 126.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "9(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P2.3.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q9_a.webp",
+       "w": 1090,
+       "h": 175,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 129.1,
+        "x1": 559,
+        "y1": 213.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find (i) the coordinates of the centre of C1 (ii) the radius of C1 (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "9(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "P2.3.1",
+      "P1.1.9"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q9_b.webp",
+       "w": 1090,
+       "h": 265,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 215.9,
+        "x1": 559,
+        "y1": 342.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The circle C2 has equation ( ) + ( ) = 2 2 x y k 2 − 8 + 2 where k is a positive constant. (b) Find the range of values of k for which C1 and C2 intersect at two distinct points. You must make your method clear. (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA12_2026_10_A_q10",
+   "number": 10,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "maths/WMA12_2026_10_A/q10_stem.webp",
+     "w": 1090,
+     "h": 1048,
+     "region": {
+      "page": 8,
+      "x0": 36,
+      "y0": 45.5,
+      "x1": 559,
+      "y1": 547.8
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "10(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P2.5.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q10_a.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 550.3,
+        "x1": 559,
+        "y1": 599.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find, according to the models, the value of t when the two populations are again equal in size. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "10(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "P2.5.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA12_2026_10_A/q10_b.webp",
+       "w": 1090,
+       "h": 154,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 602.3,
+        "x1": 559,
+        "y1": 675.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "When t , the number of frogs on island A exceeds the number of frogs on = T island B by 250 frogs. (b) Find, according to the models, the possible values of T (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  }
+ ]
+}

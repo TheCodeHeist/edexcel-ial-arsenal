@@ -1,0 +1,754 @@
+{
+ "id": "WMA14_2026_10_A",
+ "subject": "maths",
+ "unit": "WMA14",
+ "series": "2026-10",
+ "variant": "A",
+ "totalMarks": 75,
+ "durationMin": 90,
+ "source": {
+  "qp": {
+   "url": "https://archive.paperlords.org/library/IAL/Maths/Oct 2026/IAL_MATHS_2026_Oct_P4A_QP_1797930759887.pdf",
+   "via": {
+    "name": "PaperLords",
+    "url": "https://www.paperlords.org/ial",
+    "credit": "Collected and kept up to date by the PaperLords team, free for students everywhere."
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "WMA14_2026_10_A_q1",
+   "number": 1,
+   "marks": 8,
+   "stem": [
+    {
+     "src": "maths/WMA14_2026_10_A/q1_stem.webp",
+     "w": 1090,
+     "h": 311,
+     "region": {
+      "page": 2,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 194.7
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "1(a)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "P4.5.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q1_a.webp",
+       "w": 1090,
+       "h": 160,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 201.4,
+        "x1": 559,
+        "y1": 277.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) use implicit differentiation to show that, at P and Q, = −1 y x 2 (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P4.5.1",
+      "P1.1.6"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q1_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 280.4,
+        "x1": 559,
+        "y1": 315.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Hence find the coordinates of P and Q. (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA14_2026_10_A_q2",
+   "number": 2,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "maths/WMA14_2026_10_A/q2_stem.webp",
+     "w": 1090,
+     "h": 81,
+     "region": {
+      "page": 2,
+      "x0": 36,
+      "y0": 344.9,
+      "x1": 559,
+      "y1": 383.1
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "2(a)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "P4.4.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q2_a.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 386.3,
+        "x1": 559,
+        "y1": 435.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the first 4 terms, in ascending powers of x, in the binomial expansion of f( ) x . Give each term in simplest form. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(b)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "P4.4.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q2_b.webp",
+       "w": 1090,
+       "h": 124,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 438.3,
+        "x1": 559,
+        "y1": 497.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that this expansion is valid for x , where k is a constant, < k (b) state the largest possible value of k. (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(c)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "P4.4.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q2_c.webp",
+       "w": 1090,
+       "h": 217,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 500.0,
+        "x1": 559,
+        "y1": 603.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "By substituting x = 1 into f( ) x and into the answer for part (a), (c) find an approximation to 5 Give the answer in the form a b where a and b are integers to be found. (2)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA14_2026_10_A_q3",
+   "number": 3,
+   "marks": 10,
+   "stem": [
+    {
+     "src": "maths/WMA14_2026_10_A/q3_stem.webp",
+     "w": 1090,
+     "h": 75,
+     "region": {
+      "page": 3,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 81.3
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "3(a)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "P4.6.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q3_a.webp",
+       "w": 1090,
+       "h": 265,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 93.8,
+        "x1": 559,
+        "y1": 220.7
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Use the substitution u = 2 + sin 2 x to show that π q ∫ ∫ 12 cot x r 2 x u d = d ( ) ( ) 3 + 2 sin 2 x 2 u − 1 u − 2 π p 4 where p, q and r are constants to be found. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(b)",
+     "marks": 6,
+     "kind": "calc",
+     "topics": [
+      "P4.6.3",
+      "P2.8.1",
+      "P2.5.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q3_b.webp",
+       "w": 1090,
+       "h": 253,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 223.2,
+        "x1": 559,
+        "y1": 344.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Hence, using algebraic integration, show that π ∫ x 12 cot 2 d x = ln A 2 3 + 2 sin x π 4 where A is a rational number to be found. (6)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA14_2026_10_A_q4",
+   "number": 4,
+   "marks": 7,
+   "stem": [
+    {
+     "src": "maths/WMA14_2026_10_A/q4_stem.webp",
+     "w": 1090,
+     "h": 1024,
+     "region": {
+      "page": 4,
+      "x0": 36,
+      "y0": 45.5,
+      "x1": 559,
+      "y1": 536.6
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "4(a)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P1.1.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q4_a.webp",
+       "w": 1090,
+       "h": 76,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 538.9,
+        "x1": 559,
+        "y1": 574.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) the height of the water in the bowl when t = 8 (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "P4.5.2",
+      "P3.4.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q4_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 577.3,
+        "x1": 559,
+        "y1": 612.8
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) the rate of change of the height of the water in the bowl, in cm s−1, when t = 8 (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA14_2026_10_A_q5",
+   "number": 5,
+   "marks": 10,
+   "stem": [
+    {
+     "src": "maths/WMA14_2026_10_A/q5_stem.webp",
+     "w": 1090,
+     "h": 295,
+     "region": {
+      "page": 5,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 187.1
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "5(a)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "P4.7.2",
+      "P4.7.5"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q5_a.webp",
+       "w": 1090,
+       "h": 106,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 194.5,
+        "x1": 559,
+        "y1": 245.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find giving the answer as a simplified surd. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P4.7.7"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q5_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 247.7,
+        "x1": 559,
+        "y1": 283.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find the size of angle ABC, in radians, to 3 decimal places. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(c)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "P4.7.3",
+      "P4.7.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q5_c.webp",
+       "w": 1090,
+       "h": 274,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 285.6,
+        "x1": 559,
+        "y1": 417.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that there is a point D such that • DC is parallel to AB • DC is twice the length of AB • ABCD is a trapezium (c) find the position vector of the point D (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(d)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P4.7.3",
+      "P4.7.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q5_d.webp",
+       "w": 1090,
+       "h": 124,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 419.5,
+        "x1": 559,
+        "y1": 478.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(d) find the area of trapezium ABCD giving the answer to one decimal place. You must make your method clear. (3)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA14_2026_10_A_q6",
+   "number": 6,
+   "marks": 7,
+   "stem": [],
+   "parts": [
+    {
+     "label": "6",
+     "marks": 7,
+     "kind": "calc",
+     "topics": [
+      "P4.6.1",
+      "P4.6.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q6.webp",
+       "w": 1090,
+       "h": 948,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 45.5,
+        "x1": 559,
+        "y1": 500.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "6. y C R O x e2 Figure 2 In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. Figure 2 shows a sketch of the curve C with equation y = x ln x x > 0 The region R, shown shaded in Figure 2, is bounded by C, the x-axis and the line with equation x = e2 The region R is rotated through 2π radians about the x-axis to form a solid of revolution. Using integration by parts, find the exact volume of this solid. Give the answer in simplest form.",
+     "kindGuessed": "draw"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA14_2026_10_A_q7",
+   "number": 7,
+   "marks": 13,
+   "stem": [
+    {
+     "src": "maths/WMA14_2026_10_A/q7_stem.webp",
+     "w": 1090,
+     "h": 774,
+     "region": {
+      "page": 7,
+      "x0": 36,
+      "y0": 45.5,
+      "x1": 559,
+      "y1": 416.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "7(a)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "P4.5.1",
+      "P1.4.3",
+      "P1.2.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q7_a.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 419.2,
+        "x1": 559,
+        "y1": 468.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Use calculus to find an equation for l in the form ax by c = 0 where a, b + + and c are integers. (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "P4.3.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q7_b.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 471.2,
+        "x1": 559,
+        "y1": 530.6
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The line l meets C again at the point Q (b) Verify that t = −1 at Q (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "7(c)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "P4.6.5"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q7_c.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 7,
+        "x0": 36,
+        "y0": 533.1,
+        "x1": 559,
+        "y1": 592.5
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The finite region R, shown shaded in Figure 3, is bounded by C and l (c) Using algebraic integration, find the exact area of R (5)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA14_2026_10_A_q8",
+   "number": 8,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WMA14_2026_10_A/q8_stem.webp",
+     "w": 1090,
+     "h": 274,
+     "region": {
+      "page": 8,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 176.9
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "8(a)",
+     "marks": 6,
+     "kind": "calc",
+     "topics": [
+      "P4.5.2",
+      "P4.6.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q8_a.webp",
+       "w": 1090,
+       "h": 176,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 179.7,
+        "x1": 559,
+        "y1": 263.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) form and solve a differential equation to show that an equation of the model is m = x a bt + where m, a and b are constants to be found. (6)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "8(b)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "P4.6.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q8_b.webp",
+       "w": 1090,
+       "h": 124,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 266.5,
+        "x1": 559,
+        "y1": 325.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Given that T weeks after monitoring began, there are 100 bats in the cave, (b) use the model to find the value of T. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "8(c)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "P4.6.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q8_c.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 328.5,
+        "x1": 559,
+        "y1": 363.9
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) State a limitation on the value of t. (1)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WMA14_2026_10_A_q9",
+   "number": 9,
+   "marks": 4,
+   "stem": [],
+   "parts": [
+    {
+     "label": "9",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "P4.1.1",
+      "P2.5.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WMA14_2026_10_A/q9.webp",
+       "w": 1090,
+       "h": 51,
+       "region": {
+        "page": 8,
+        "x0": 36,
+        "y0": 418.3,
+        "x1": 559,
+        "y1": 442.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "9. Use proof by contradiction to show that log2 3 is irrational.",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "human",
+   "risks": [
+    "9: text after the marks"
+   ]
+  }
+ ]
+}

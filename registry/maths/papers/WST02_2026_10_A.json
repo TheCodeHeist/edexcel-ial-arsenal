@@ -1,0 +1,734 @@
+{
+ "id": "WST02_2026_10_A",
+ "subject": "maths",
+ "unit": "WST02",
+ "series": "2026-10",
+ "variant": "A",
+ "totalMarks": 75,
+ "durationMin": 90,
+ "source": {
+  "qp": {
+   "url": "https://archive.paperlords.org/library/IAL/Maths/Oct 2026/IAL_MATHS_2026_Oct_S2A_QP_1797930765005.pdf",
+   "via": {
+    "name": "PaperLords",
+    "url": "https://www.paperlords.org/ial",
+    "credit": "Collected and kept up to date by the PaperLords team, free for students everywhere."
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "WST02_2026_10_A_q1",
+   "number": 1,
+   "marks": 14,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10_A/q1_stem.webp",
+     "w": 1090,
+     "h": 153,
+     "region": {
+      "page": 2,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 119.0
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "1(a)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.1.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q1_a.webp",
+       "w": 1090,
+       "h": 204,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 121.8,
+        "x1": 559,
+        "y1": 219.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) find the probability that on a given 0.8 km stretch of road in England in 2023 there were (i) exactly 2 potholes, (ii) more than 1 but fewer than 4 potholes. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.3.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q1_b.webp",
+       "w": 1090,
+       "h": 133,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 221.8,
+        "x1": 559,
+        "y1": 285.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Use a suitable approximation to find the probability that there were more than 135 potholes on a 32 km stretch of road in England in 2023 You must show your working. (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(c)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S2.4.3",
+      "S2.4.5"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q1_c.webp",
+       "w": 1090,
+       "h": 233,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 287.7,
+        "x1": 559,
+        "y1": 399.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Rhodri lives in Wales. The main road that runs through his village is 2.4 km long. Rhodri wishes to test, at the 5% significance level, whether the number of potholes per 1.6 km in his village is more than that claimed by the RAC. He notes the number of potholes on the main road that runs through his village. (c) Write down suitable null and alternative hypotheses for Rhodri’s test. (1)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(d)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S2.4.4",
+      "S2.4.6"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q1_d.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 401.7,
+        "x1": 559,
+        "y1": 437.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(d) Find the critical region for the test. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(e)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "S2.4.3",
+      "S2.4.6"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q1_e.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 439.7,
+        "x1": 559,
+        "y1": 499.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Rhodri found there were exactly 13 potholes on the main road through his village. (e) Comment on this finding in light of your critical region found in part (d) (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "1(f)",
+     "marks": 1,
+     "kind": "short",
+     "topics": [
+      "S2.1.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q1_f.webp",
+       "w": 1090,
+       "h": 133,
+       "region": {
+        "page": 2,
+        "x0": 36,
+        "y0": 501.6,
+        "x1": 559,
+        "y1": 565.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(f) Comment on the assumption that the number of potholes per km on roads in England and in Wales can be modelled by a Poisson distribution. Give a reason for your answer. (1)",
+     "kindGuessed": "short"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_A_q2",
+   "number": 2,
+   "marks": 12,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10_A/q2_stem.webp",
+     "w": 1090,
+     "h": 395,
+     "region": {
+      "page": 3,
+      "x0": 36,
+      "y0": 45.5,
+      "x1": 559,
+      "y1": 234.4
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "2(a)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.2.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q2_a.webp",
+       "w": 1090,
+       "h": 125,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 238.0,
+        "x1": 559,
+        "y1": 297.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) (i) show that a = 8 (ii) find the value of k (4)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S2.2.5"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q2_b.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 300.0,
+        "x1": 559,
+        "y1": 335.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find the value of the median of X (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(c)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S2.2.3",
+      "S2.2.5"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q2_c.webp",
+       "w": 1090,
+       "h": 74,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 338.0,
+        "x1": 559,
+        "y1": 373.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Find the value of the mode of X (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "2(d)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "S2.2.5",
+      "S1.2.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q2_d.webp",
+       "w": 1090,
+       "h": 148,
+       "region": {
+        "page": 3,
+        "x0": 36,
+        "y0": 378.9,
+        "x1": 559,
+        "y1": 449.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "= 16 Given that E( X ) 15 (d) state, giving a reason, the skewness of the distribution. (2)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_A_q3",
+   "number": 3,
+   "marks": 14,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10_A/q3_stem.webp",
+     "w": 1090,
+     "h": 95,
+     "region": {
+      "page": 4,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 91.0
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "3(a)",
+     "marks": 2,
+     "kind": "short",
+     "topics": [
+      "S2.1.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q3_a.webp",
+       "w": 1090,
+       "h": 204,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 93.8,
+        "x1": 559,
+        "y1": 191.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Records show that 10% of the electrical components produced are faulty. (i) Write down a suitable distribution to model the number of electrical components that are faulty in a batch of 20 (ii) State a necessary assumption for the model in part (a)(i) to be valid. (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(b)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S2.1.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q3_b.webp",
+       "w": 1090,
+       "h": 175,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 193.8,
+        "x1": 559,
+        "y1": 277.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Find the probability that in a randomly selected batch of 20 there will be (i) no faulty electrical components, (ii) more than 5 faulty electrical components. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(c)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S2.1.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q3_c.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 279.5,
+        "x1": 559,
+        "y1": 329.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(c) Find the mean and the variance of the number of faulty electrical components in a batch of 20 (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(d)",
+     "marks": 3,
+     "kind": "calc",
+     "topics": [
+      "S2.1.1",
+      "S2.1.3"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q3_d.webp",
+       "w": 1090,
+       "h": 134,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 331.7,
+        "x1": 559,
+        "y1": 395.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(d) Using a Poisson approximation, find the probability that in a random sample of 4 batches of 20, a total of more than 1 but fewer than 6 faulty electrical components are found. (3)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "3(e)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.4.3",
+      "S2.4.5",
+      "S2.4.6"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q3_e.webp",
+       "w": 1090,
+       "h": 291,
+       "region": {
+        "page": 4,
+        "x0": 36,
+        "y0": 397.7,
+        "x1": 559,
+        "y1": 537.0
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Changes to the production process are made in an attempt to reduce the proportion of electrical components which are faulty. Following the changes, a random sample of 2 batches of 20 was taken and a total of 2 electrical components were found to be faulty. (e) Test, at the 10% level of significance, whether there is evidence that the proportion of faulty electrical components has been reduced. State your hypotheses clearly. (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_A_q4",
+   "number": 4,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10_A/q4_stem.webp",
+     "w": 1090,
+     "h": 245,
+     "region": {
+      "page": 5,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 162.9
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "4(a)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S2.4.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q4_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 165.7,
+        "x1": 559,
+        "y1": 201.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the sampling distribution of M (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "4(b)",
+     "marks": 4,
+     "kind": "calc",
+     "topics": [
+      "S2.4.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q4_b.webp",
+       "w": 1090,
+       "h": 154,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 203.7,
+        "x1": 559,
+        "y1": 277.1
+       }
+      }
+     ],
+     "ms": [],
+     "text": "The random variable S represents the standard deviation of the numbers on the 3 selected counters. (b) Find the sampling distribution of S (4)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_A_q5",
+   "number": 5,
+   "marks": 17,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10_A/q5_stem.webp",
+     "w": 1090,
+     "h": 404,
+     "region": {
+      "page": 5,
+      "x0": 36,
+      "y0": 313.5,
+      "x1": 559,
+      "y1": 507.1
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "5(a)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S2.2.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q5_a.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 509.9,
+        "x1": 559,
+        "y1": 559.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Show that k = 2 You must make your method clear. (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(b)",
+     "marks": 5,
+     "kind": "calc",
+     "topics": [
+      "S2.2.2"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q5_b.webp",
+       "w": 1090,
+       "h": 104,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 561.9,
+        "x1": 559,
+        "y1": 611.4
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(b) Specify fully the cumulative distribution function F(x) of X You must make your method clear. (5)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "5(c)",
+     "marks": 7,
+     "kind": "calc",
+     "topics": [
+      "S2.2.4"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q5_c.webp",
+       "w": 1090,
+       "h": 183,
+       "region": {
+        "page": 5,
+        "x0": 36,
+        "y0": 616.9,
+        "x1": 559,
+        "y1": 704.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "33 Given that E( X 2 = ) 5 (c) find the value of Var( − X 9 5 ) You must make your method clear. (7)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  },
+  {
+   "id": "WST02_2026_10_A_q6",
+   "number": 6,
+   "marks": 9,
+   "stem": [
+    {
+     "src": "maths/WST02_2026_10_A/q6_stem.webp",
+     "w": 1090,
+     "h": 145,
+     "region": {
+      "page": 6,
+      "x0": 36,
+      "y0": 45.7,
+      "x1": 559,
+      "y1": 115.0
+     }
+    }
+   ],
+   "parts": [
+    {
+     "label": "6(a)",
+     "marks": 2,
+     "kind": "calc",
+     "topics": [
+      "S2.3.1"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q6_a.webp",
+       "w": 1090,
+       "h": 75,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 117.8,
+        "x1": 559,
+        "y1": 153.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "(a) Find the probability that the length of the piece of wire AP is more than 12 cm (2)",
+     "kindGuessed": "calc"
+    },
+    {
+     "label": "6(b)",
+     "marks": 7,
+     "kind": "calc",
+     "topics": [
+      "S2.3.1",
+      "P1.1.9"
+     ],
+     "tagStatus": "suggested",
+     "qp": [
+      {
+       "src": "maths/WST02_2026_10_A/q6_b.webp",
+       "w": 1090,
+       "h": 233,
+       "region": {
+        "page": 6,
+        "x0": 36,
+        "y0": 155.6,
+        "x1": 559,
+        "y1": 267.2
+       }
+      }
+     ],
+     "ms": [],
+     "text": "Wire AP is formed into the circumference of a circle. Wire BP is formed into the perimeter of an equilateral triangle. (b) Find the probability that the area of the circle is less than the area of the equilateral triangle. You should make your method clear and give your answer to 3 significant figures. (7)",
+     "kindGuessed": "calc"
+    }
+   ],
+   "check": "machine"
+  }
+ ]
+}
