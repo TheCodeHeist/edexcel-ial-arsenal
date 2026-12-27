@@ -161,6 +161,7 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 | `src/sims/<name>/` | One folder per simulation: `data.ts` (pure science data), state (`*.svelte.ts`), Svelte views, its own CSS, and usually a `kernel.ts` with the tools it lends Kernel |
 | `src/pages/` | Routes: `/`, `/[subject]/`, `/about/`, `/contribute/`, `/papers/…`, one page per tool under `/chemistry/`, `/physics/` and `/maths/`, and the static `/kernel/*.json` files Kernel reads |
 | `registry/` | The past-paper registry: sources, topics, and per-paper question data, plus community data (`<subject>/resources.json`, `<subject>/mcq-why/`, `contributors.json`) |
+| `builder/` | Course Studio: the course builder as its own static app (Cloudflare Pages), built with `astro.builder.config.mjs`. It reuses the site's components, styles and rules |
 | `gateway/` | The suggestion gateway: a small Cloudflare Worker for sending suggestions without a GitHub account. Separate from the site |
 | `.github/`, `src/lib/contribute.ts` | Community contributions: the site's one form and its links, the workflow that checks posts and opens PRs (via `pipeline/contribute.py`). See [CONTRIBUTING.md](CONTRIBUTING.md) |
 | `pipeline/` | Offline Python tools that build the registry from PDFs |

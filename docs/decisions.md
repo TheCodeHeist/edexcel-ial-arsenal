@@ -326,6 +326,13 @@ usually after the alternative was tried. Add a short entry when you make a new d
   address, so it can look like an editor without weighing on the site. It is hosting, not a server: no Worker code, no
   keys. The owner's rule: exceptions to "client-side only" exist only to free up contributions, and only while
   everything stays free of cost.
+- **Course Studio is laid out like a CMS** (owner, 2026-12-28: "make it like a CMS"): a nav of Courses, Videos and
+  notes, and Settings; courses as a table of entries; a course entry with a Publish panel beside it. Its routes live
+  in the address's `#` part, so the whole app is one static page per subject and the back button works.
+- **Everything in a course follows a hierarchy and an order** (owner, 2026-12-28, "like how Figma stores all its
+  objects", or Obsidian and Trilium): a lesson will become an ordered tree of blocks (heading, text, table, maths,
+  video, quiz, lab …), so one lesson can mix them, and the studio gets a Layers panel to move and nest them. This is
+  its own PR, since the lesson page, `courseRules.ts` and `contribute.py` all move to the new shape.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
 ## Issue #8 — one route for every suggestion (2026-12-17)

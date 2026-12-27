@@ -1,0 +1,25 @@
+---
+/* The course studio for one subject (issue #11): the whole app is Studio.svelte, run in the browser, because
+   everything it works on (drafts) is kept there. This page only hands it the subject's data, built at build time, so
+   the studio is rebuilt with every update to the site's registry. */
+import App from '../../layouts/App.astro';
+import Studio from '../../Studio.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../src/data/paperSubjects';
+import { COURSE_SUBJECTS } from '../../../../src/lib/papers/courses';
+import { builderData } from '../../../../src/lib/papers/builderData';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+---
+<App title={`${s.name} · Course Studio`} description={`Write a revision course for Edexcel IAL ${s.name}.`}>
+  <Studio client:only="svelte" data={builderData(s.id)} subjectTitle={s.name}>
+    <p slot="fallback" class="wait">Opening the studio…</p>
+  </Studio>
+  <noscript><p class="wait">The studio needs JavaScript, because your drafts are kept in this browser.</p></noscript>
+</App>
+
+<style>
+  .wait{margin:20vh auto;text-align:center;color:var(--muted)}
+</style>

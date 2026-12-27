@@ -7,26 +7,15 @@ import Shell from '../../../../layouts/Shell.astro';
 import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
 import CourseBuilder from '../../../../components/courses/builder/CourseBuilder.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
-import { COURSE_SUBJECTS, courseFiles } from '../../../../lib/papers/courses';
-import { topicList, resourcesFor } from '../../../../lib/papers/registry';
-import { TOOLS } from '../../../../data/tools';
-import type { BuilderData } from '../../../../components/courses/builder/draft.svelte';
+import { COURSE_SUBJECTS } from '../../../../lib/papers/courses';
+import { builderData } from '../../../../lib/papers/builderData';
 import 'katex/dist/katex.min.css';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).map((s) => ({ params: { subject: s.id }, props: { s } }));
 }
 const { s } = Astro.props as { s: PaperSubject };
-const data: BuilderData = {
-  subject: s.id,
-  units: (topicList(s.id)?.units ?? []).map((u) => ({
-    code: u.code, title: u.title,
-    groups: u.groups.map((g) => ({ id: g.id, title: g.title, points: g.points.map((p) => ({ id: p.id, short: p.short })) })),
-  })),
-  resources: resourcesFor(s.id).map((r) => ({ id: r.id, title: r.title, type: r.type, creator: r.creator, points: r.points })),
-  labs: TOOLS.filter((t) => t.subject === s.id).map((t) => ({ slug: t.slug, title: t.title, units: t.units })),
-  courses: courseFiles(s.id),
-};
+const data = builderData(s.id);
 ---
 <Shell
   title={`Build a ${s.name} revision course`}
