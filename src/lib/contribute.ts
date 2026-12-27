@@ -10,7 +10,7 @@ export const SITE = 'https://ial-arsenal.thecodeheist.is-a.dev';
 export const isContributionProduction = (origin: string) =>
   origin === SITE || origin === 'https://edexcel-ial-arsenal.vercel.app';
 
-export type ContributionKind = 'correction' | 'mcq-explanation' | 'resource' | 'recall' | 'feedback';
+export type ContributionKind = 'correction' | 'mcq-explanation' | 'resource' | 'recall' | 'feedback' | 'course';
 
 /** The choices, in the order and words students see everywhere: the Contribute page's cards and the form's own list. */
 export const CONTRIBUTIONS: { kind: ContributionKind; label: string; hint: string }[] = [
@@ -20,6 +20,10 @@ export const CONTRIBUTIONS: { kind: ContributionKind; label: string; hint: strin
   { kind: 'recall', label: 'Write recall questions', hint: 'A few quick questions to go with a video or notes already on the site.' },
   { kind: 'feedback', label: 'Idea or problem', hint: "Something broken or confusing, or something you'd like the site to do." },
 ];
+
+/** Every kind that can be posted or sent. A course isn't one of the form's choices above: it's sent from the course
+ *  builder, which writes the whole post itself (courseDraft.ts). */
+export const SENDABLE_KINDS: ContributionKind[] = [...CONTRIBUTIONS.map((c) => c.kind), 'course'];
 
 export function suggestUrl(kind: ContributionKind, fields: Record<string, string | undefined> = {}): string {
   const q = new URLSearchParams({ do: kind });

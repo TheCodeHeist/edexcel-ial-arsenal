@@ -29,6 +29,7 @@
   import { courseProblems, slugify } from '../../../lib/papers/courseRules';
   import LessonEditor from './LessonEditor.svelte';
   import CoursePreview from './CoursePreview.svelte';
+  import SendCourse from './SendCourse.svelte';
   import { TYPE_WORDS } from './words';
   import {
     blankLesson, draftFile, draftId, dropDraft, fromFile, loadDrafts, newDraft, readDraftFile, saveDraft, toFile, uid,
@@ -56,6 +57,7 @@
   let view = $state<'edit' | 'preview'>('edit');
   let opened = '';
   let saved = $state(true);
+  let sending = $state(false);
 
   function open(d: Draft) {
     d.you = { ...you };
@@ -164,7 +166,6 @@
       labs: new Set(data.labs.map((l) => l.slug)),
     });
     if (!draft.base && siblings.has(id)) out.unshift(`Course: ${draft.unit} already has a course called “${id}”. Give yours a different title.`);
-    if (!you.name.trim()) out.unshift('You: write your name at the top, so you get the credit.');
     return out;
   });
   const allPoints = $derived(unitInfo?.groups.flatMap((g) => g.points) ?? []);
@@ -201,7 +202,7 @@
           <Card as="li" variant="inset" class="cb-draft">
             <div class="cb-dt">
               <b>{d.title || 'Untitled course'}</b>
-              <span>{d.unit} · {d.base ? 'changes to a live course' : d.from ? 'your own version' : 'new course'} · saved {ago(d.updated)}</span>
+              <span>{d.unit} · {d.base ? 'changes to a live course' : d.from ? 'your own version' : 'new course'} · saved {ago(d.updated)}{d.sent ? ` · sent ${ago(d.sent)}` : ''}</span>
             </div>
             <div class="cb-acts">
               <Button size="sm" variant="primary" onclick={() => open(d)}>Open</Button>
@@ -332,10 +333,23 @@
           <Button size="sm" onclick={saveFile}>Save to a file</Button>
           <CopyButton look="default" size="sm" label="Copy the course file" text={() => JSON.stringify(file, null, 1)} />
         </div>
-        <p class="cb-hint">Sending a course for review is coming soon. Your draft stays here until then.</p>
+      </Card>
+      <Card class="cb-card">
+        <h2 class="cb-h">Send it</h2>
+        <p class="cb-hint">{draft.sent ? `Sent for review ${ago(draft.sent)}. Changes since then can be sent too.`
+          : 'A maintainer checks it before it goes on the site. Only what you changed is sent.'}</p>
+        <div class="cb-acts">
+          <Button variant="primary" disabled={problems.length > 0} onclick={() => (sending = true)}>Send for review</Button>
+        </div>
+        {#if problems.length}<p class="cb-hint">Fix the things in the list first.</p>{/if}
       </Card>
     </aside>
   </div>
+{/if}
+
+{#if draft}
+  <SendCourse bind:open={sending} {draft} base={live.find((c) => c.id === (draft?.base ?? draft?.from))?.file} {subjectTitle}
+    onsent={() => { if (draft) draft.sent = Date.now(); }} />
 {/if}
 
 <p class="cb-foot">Writing for {subjectTitle}. Questions you write go to students only after a maintainer has checked them.</p>

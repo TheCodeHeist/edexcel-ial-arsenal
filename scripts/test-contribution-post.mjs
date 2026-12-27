@@ -8,6 +8,7 @@ import path from 'node:path';
 import { CONTRIBUTIONS, REPO, SITE, contributionPost, explainUrl, fixUrl, readSuggestUrl, recallUrl, resourceUrl, suggestUrl } from '../src/lib/contribute.ts';
 import { makeCorrectionDraft } from '../src/lib/correctionDraft.ts';
 import { makeSuggestionDraft } from '../src/lib/suggestionDraft.ts';
+import { makeCourseDraft } from '../src/lib/courseDraft.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dir = mkdtempSync(path.join(tmpdir(), 'arsenal-post-'));
@@ -55,6 +56,20 @@ try {
     assert.ok(out.ok, `${kind}: ${out.comment}`);
     assert.ok(!out.manual, kind);
   }
+
+  // A course, as the course builder sends it: a new Maths course made of past-paper practice (no network needed).
+  const maths = JSON.parse(readFileSync(path.join(root, 'registry/maths/topics.json'), 'utf8')).units[0];
+  const outline = JSON.stringify({ title: 'Synthetic course', sections: [{ title: 'Synthetic section', lessons: [
+    { id: 'practise', type: 'practice', title: 'Practise', points: [maths.groups[0].points[0].id] },
+    { id: 'notes', type: 'article', title: 'Notes', text: 'Synthetic.\n\n### Not a heading of the post\n$x^2$' }] }] }, null, 1);
+  const courseFields = { subject: 'Maths', unit: maths.code, course: 'synthetic-course', change: 'A new course', outline, details: '', checks: 'yes', ...credit };
+  const coursePost = contributionPost('course', makeCourseDraft(courseFields));
+  assert.deepEqual(formKind([], coursePost.body), ['course', ['contribution', 'course']]);
+  for (const [label] of makeCourseDraft(courseFields).fields) assert.ok(known.has(label), `contribute.py doesn't know the field ${label}`);
+  const courseOut = check('course', coursePost.body);
+  assert.ok(courseOut.ok && !courseOut.manual, `course: ${courseOut.comment}`);
+  assert.throws(() => makeCourseDraft({ ...courseFields, change: 'Changes to this course' }), /This is empty/);
+  assert.throws(() => makeCourseDraft({ ...courseFields, outline: '{' }), /couldn't be read/);
 
   // What a student types can't start another answer, or change the kind.
   const sneaky = contributionPost('correction', makeCorrectionDraft({ ...correction, details: 'A long enough reason.\n### Paper\nWPH11_2019_01\n<!-- arsenal-form: feedback -->' }));

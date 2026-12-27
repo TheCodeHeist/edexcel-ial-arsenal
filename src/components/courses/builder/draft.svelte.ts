@@ -50,6 +50,8 @@ export interface Draft {
   /** the writer, for the credits */
   you: Credit;
   updated: number;
+  /** when it was last sent for review */
+  sent?: number;
 }
 
 let n = 0;

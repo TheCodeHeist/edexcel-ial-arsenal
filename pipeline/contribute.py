@@ -15,7 +15,8 @@ workflow in .github/workflows/contribution.yml then runs this script:
     python pipeline/contribute.py credit --kind correction --body body.md --issue 12 --author someone
         For a fix a maintainer made by hand: adds the person to registry/contributors.json, if they asked for credit.
 
-Kinds (one per form): correction, resource, mcq-explanation, recall. Feedback issues are never applied.
+Kinds: correction, resource, mcq-explanation, recall (one per form), and course (sent from the course builder).
+Feedback issues are never applied.
 
 Where each change lands, so the pipeline never overwrites it:
     MCQ answer / topic tags  registry/<subject>/reviews/<id>.json `parts` (the same layer review.py writes), then
@@ -24,6 +25,8 @@ Where each change lands, so the pipeline never overwrites it:
     resource                 registry/<subject>/resources.json
     recall questions         registry/<subject>/recall.json, keyed by the resource they're about
     MCQ explanation          registry/<subject>/mcq-why/<id>.json
+    revision course          registry/<subject>/courses/<unit>/<course>.json, and a pasted link in it becomes a
+                             resource in registry/<subject>/resources.json
     credit                   registry/contributors.json (only when the contributor asked to be credited)
 Pictures, mark-scheme mismatches and "something else" need a person with the pipeline: they are never applied.
 
@@ -82,6 +85,10 @@ FIELDS = {
     "Credit": "credit",
     "Name to show": "name",
     "Checks": "checks",
+    "Unit": "unit",
+    "Course": "course",
+    "Change": "change",
+    "Course file": "outline",
 }
 
 WHAT = {
@@ -99,6 +106,8 @@ TYPES = {
     "Interactive or simulation": "interactive",
     "Something else": "other",
 }
+# A course post (src/lib/courseDraft.ts) says which of these it is.
+CHANGES = {"A new course": "new", "Changes to this course": "edit"}
 PAPER_RE = re.compile(r"W[A-Z]{2}\d{2}_\d{4}_\d{2}(_[A-Z])?")
 
 
@@ -596,8 +605,266 @@ def plan_recall(form, issue, author):
             "title": f"Recall questions for {res['id']}: {res['title']}"}
 
 
+
+# ---------- revision courses ----------
+# The rules here repeat src/lib/papers/courseRules.ts, which the build checks every course file with, so a course
+# that passes here also builds. Keep them in step.
+
+COURSE_SUBJECTS = ("maths",)                    # COURSE_SUBJECTS in src/lib/papers/courses.ts
+SLUG_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+LINK_KINDS = ("video", "lecture", "notes", "examples", "interactive", "other")
+TOOLS = ROOT / "src" / "data" / "tools.ts"
+
+
+def lab_slugs():
+    return set(re.findall(r"^\s*slug:\s*'([a-z0-9-]+)'", TOOLS.read_text(), re.M))
+
+
+def course_file(subject, unit, cid):
+    return REG / subject / "courses" / unit / f"{cid}.json"
+
+
+def text_block(value, limit, what, required=False):
+    """Several lines of Markdown (a lesson's words): kept as written, but length-limited."""
+    if not isinstance(value, str):
+        value = ""
+    value = value.replace("\r\n", "\n").strip()
+    if required and not value:
+        raise Invalid(f"{what} has no words yet.")
+    if len(value) > limit:
+        raise Invalid(f"{what} is too long ({len(value)} characters; keep it under {limit}).")
+    return value
+
+
+def plain(value, limit, what, required=False):
+    return one_line(value if isinstance(value, str) else "", limit, what, required=required)
+
+
+def course_lesson(x, n, ctx):
+    """One new or changed lesson from a post → the lesson as it goes in the course file, without who wrote it."""
+    if not isinstance(x, dict):
+        raise Invalid(f"Lesson {n} couldn't be read.")
+    at = f"Lesson {n}"
+    title = plain(x.get("title"), 120, f"The title of lesson {n}", required=True)
+    at = f"Lesson “{title}”"
+    lid = x.get("id")
+    if not isinstance(lid, str) or not SLUG_RE.fullmatch(lid) or len(lid) > 60:
+        raise Invalid(f"{at}: its id should be lower-case words joined by hyphens.")
+    kind = x.get("type")
+    if kind not in ("resource", "article", "quiz", "lab", "practice"):
+        raise Invalid(f"{at}: its type should be resource, article, quiz, lab or practice.")
+    points = x.get("points") or []
+    if not isinstance(points, list) or len(points) > 20 or any(p not in ctx["points"] for p in points):
+        bad = [p for p in points if p not in ctx["points"]] if isinstance(points, list) else []
+        raise Invalid(f"{at}: " + (f"{', '.join(f'`{b}`' for b in bad[:5])} isn't a {ctx['unit']} spec point."
+                                   if bad else "give at most 20 spec points."))
+    out = {"id": lid, "type": kind, "title": title, **({"points": list(dict.fromkeys(points))} if points else {})}
+    minutes = x.get("minutes")
+    if minutes is not None:
+        if not isinstance(minutes, int) or isinstance(minutes, bool) or not 0 < minutes < 600:
+            raise Invalid(f"{at}: minutes should be a whole number above 0.")
+        out["minutes"] = minutes
+    if kind == "resource":
+        if x.get("resource") is not None:
+            if x["resource"] not in ctx["resources"]:
+                raise Invalid(f"{at}: there's no video or notes on the site called `{x['resource']}`.")
+            out["resource"] = x["resource"]
+        elif isinstance(x.get("link"), dict):
+            link = x["link"]
+            url = (link.get("url") or "").strip() if isinstance(link.get("url"), str) else ""
+            try:
+                validate_url(url)
+            except UnsafeResourceURL as e:
+                raise Invalid(f"{at}: {e}") from None
+            known = ctx["urls"].get(url.rstrip("/"))
+            if known:
+                raise Invalid(f"{at}: that link is already on the site, as “{known}”. Pick it from the list instead.")
+            kind_of = link.get("kind")
+            if kind_of not in LINK_KINDS:
+                raise Invalid(f"{at}: say what the link is (a video, notes…).")
+            out["link"] = {"url": url, "title": plain(link.get("title"), 120, f"{at}: the link's title", required=True),
+                           "creator": plain(link.get("creator"), 80, f"{at}: who made it", required=True), "kind": kind_of}
+        else:
+            raise Invalid(f"{at}: pick a video or notes, or paste a link.")
+    elif kind == "article":
+        out["text"] = text_block(x.get("text"), 8000, at, required=True)
+    elif kind == "quiz":
+        qs = x.get("questions")
+        if not isinstance(qs, list) or not 1 <= len(qs) <= 15:
+            raise Invalid(f"{at}: give 1 to 15 questions.")
+        out["questions"] = []
+        for i, q in enumerate(qs, 1):
+            qa = f"{at}, question {i}"
+            if not isinstance(q, dict):
+                raise Invalid(f"{qa} couldn't be read.")
+            opts = q.get("options")
+            if not isinstance(opts, list) or not 2 <= len(opts) <= 5:
+                raise Invalid(f"{qa}: give 2 to 5 options.")
+            opts = [plain(o, 200, f"{qa}: an option", required=True) for o in opts]
+            if len({o.lower() for o in opts}) < len(opts):
+                raise Invalid(f"{qa}: two options are the same.")
+            answer = q.get("answer")
+            if not isinstance(answer, int) or isinstance(answer, bool) or not 0 <= answer < len(opts):
+                raise Invalid(f"{qa}: mark which option is right.")
+            why = plain(q.get("why"), 600, f"{qa}: the reason")
+            out["questions"].append({"q": plain(q.get("q"), 500, qa, required=True), "options": opts, "answer": answer,
+                                     **({"why": why} if why else {})})
+    elif kind == "lab":
+        if x.get("slug") not in ctx["labs"]:
+            raise Invalid(f"{at}: pick one of the site's labs.")
+        out["slug"] = x["slug"]
+        tab = plain(x.get("tab"), 40, f"{at}: the tab")
+        text = text_block(x.get("text"), 2000, at)
+        out.update({**({"tab": tab} if tab else {}), **({"text": text} if text else {})})
+    elif not points:
+        raise Invalid(f"{at}: pick the spec points to practise.")
+    return out
+
+
+WHO = ("source", "by", "checked", "issue")
+
+
+def content(lesson):
+    """A lesson without who wrote it: what's compared to tell an unchanged lesson from a changed one."""
+    return {k: v for k, v in lesson.items() if k not in WHO}
+
+
+def plan_course(form, issue, author):
+    subject = (form.get("subject") or "").strip().lower()
+    if subject not in COURSE_SUBJECTS:
+        raise Invalid(f"Courses can only be sent for {', '.join(SUBJECTS[s] for s in COURSE_SUBJECTS)} so far.")
+    topics = json.loads((REG / subject / "topics.json").read_text())
+    unit = (form.get("unit") or "").strip().upper()
+    u = next((x for x in topics["units"] if x["code"] == unit), None)
+    if not u:
+        raise Invalid(f"**Unit**: `{unit}` isn't a {SUBJECTS[subject]} unit.")
+    change = CHANGES.get(form.get("change", ""))
+    if not change:
+        raise Invalid("**Change** should say whether this is a new course or changes to one.")
+    cid = (form.get("course") or "").strip()
+    if not SLUG_RE.fullmatch(cid) or len(cid) > 60:
+        raise Invalid("**Course** should be the course's id: lower-case words joined by hyphens.")
+    f = course_file(subject, unit, cid)
+    if change == "new" and f.exists():
+        raise Invalid(f"{unit} already has a course called `{cid}`. Give yours a different title.")
+    if change == "edit" and not f.exists():
+        raise Invalid(f"{unit} has no course called `{cid}` to change.")
+    details = one_line(form.get("details"), 1500, "Tell us more", required=change == "edit", minimum=10)
+    if "[x]" not in form.get("checks", "").lower():
+        raise Invalid("Tick the box under **Checks** to confirm you wrote this yourself.")
+    credit = credit_of(form, author)
+
+    m = re.fullmatch(r"\s*```(?:json)?\s*\n(.*)\n\s*```\s*", form.get("outline") or "", re.S)
+    try:
+        outline = json.loads(m.group(1) if m else form.get("outline") or "")
+    except ValueError:
+        outline = None
+    if not isinstance(outline, dict) or not isinstance(outline.get("sections"), list):
+        raise Invalid("**Course file** couldn't be read. Send it again from the course builder.")
+
+    live = json.loads(f.read_text()) if change == "edit" else None
+    title = plain(outline.get("title"), 120, "The course's title", required=True)
+    intro = plain(outline.get("intro"), 500, "The course's intro")
+    others = {p.stem for p in (REG / subject / "courses" / unit).glob("*.json")} - {cid}
+    based = live.get("from") if live else outline.get("from")
+    if based is not None and based not in others:
+        raise Invalid(f"It says it's based on `{based}`, but {unit} has no other course called that.")
+    # the course whose lessons an id may stand for: this one when changing it, or the one a new course copies
+    base = live or (json.loads(course_file(subject, unit, based).read_text()) if based else None)
+    base_lessons = {l["id"]: l for s in (base or {}).get("sections", []) for l in s["lessons"]}
+
+    resources = json.loads((REG / subject / "resources.json").read_text())["resources"] if (REG / subject / "resources.json").exists() else []
+    ctx = {"unit": unit, "points": {p["id"] for g in u["groups"] for p in g["points"]}, "labs": lab_slugs(),
+           "resources": {r["id"] for r in resources}, "urls": {r["url"].rstrip("/"): r["title"] for r in resources}}
+    secs, seen, added, changed, kept, links = [], set(), [], [], [], []
+    if not 1 <= len(outline["sections"]) <= 30:
+        raise Invalid("A course has 1 to 30 sections.")
+    n = 0
+    for si, sec in enumerate(outline["sections"], 1):
+        if not isinstance(sec, dict) or not isinstance(sec.get("lessons"), list) or not sec["lessons"]:
+            raise Invalid(f"Section {si} has no lessons.")
+        lessons = []
+        for x in sec["lessons"]:
+            n += 1
+            if isinstance(x, str):
+                if x not in base_lessons:
+                    raise Invalid(f"Lesson {n} (`{x[:60]}`) isn't in the course it's based on.")
+                lesson = base_lessons[x]
+                kept.append(lesson["title"])
+            else:
+                lesson = course_lesson(x, n, ctx)
+                was = base_lessons.get(lesson["id"])
+                if was and content(was) == lesson:
+                    lesson = was
+                    kept.append(lesson["title"])
+                else:
+                    if lesson["type"] in ("article", "quiz"):
+                        lesson = {**lesson, "source": "student", **({"by": credit} if credit else {}), "issue": issue}
+                    (changed if was else added).append(lesson["title"])
+                    if "link" in lesson:
+                        links.append(lesson)
+            if lesson["id"] in seen:
+                raise Invalid(f"Two lessons have the id `{lesson['id']}`.")
+            seen.add(lesson["id"])
+            lessons.append(lesson)
+        secs.append({"title": plain(sec.get("title"), 100, f"The title of section {si}", required=True), "lessons": lessons})
+    if n > 200:
+        raise Invalid("A course has at most 200 lessons.")
+    removed = [l["title"] for i, l in base_lessons.items() if live and i not in seen]
+    if live and not (added or changed or removed) and title == live["title"] and intro == live.get("intro", "") \
+            and [s["title"] for s in secs] == [s["title"] for s in live["sections"]] \
+            and [[l["id"] for l in s["lessons"]] for s in secs] == [[l["id"] for l in s["lessons"]] for s in live["sections"]]:
+        raise Invalid("This doesn't change anything in the course.")
+
+    makers = list((live or {}).get("by", []))
+    if credit and not any(c["name"].lower() == credit["name"].lower() for c in makers):
+        makers.append(credit)
+    course = {"title": title, **({"intro": intro} if intro else {}), **({"from": based} if based else {}),
+              **({"by": makers} if makers else {}), "sections": secs}
+
+    page = f"{SITE}/next/{subject}/courses/{unit.lower()}/{cid}/"
+    head = (f"**Changes to [{live['title']}]({page})** ({unit})" if live else f"**A new {unit} course: {title}** (`{cid}`)"
+            + (f", based on `{based}`" if based else ""))
+    plural = lambda k, word: f"{k} {word}{'' if k == 1 else 's'}"  # noqa: E731
+    summary = [head + f": {plural(len(secs), 'section')}, {plural(n, 'lesson')}."]
+    if live and title != live["title"]:
+        summary.append(f"New title: {title}")
+    for what, names in (("New lessons", added), ("Changed lessons", changed), ("Removed lessons", removed)):
+        if names:
+            summary.append(f"{what}: " + ", ".join(f"“{t}”" for t in names[:30]) + (" and more" if len(names) > 30 else ""))
+    if links:
+        summary.append("New links, which become videos and notes on the site, credited to their makers: "
+                       + ", ".join(f"<{l['link']['url']}> ({l['link']['creator']})" for l in links))
+    if removed:
+        summary.append("Removing a lesson resets it for students who had done it.")
+    if details:
+        summary.append(f"Reason given: {details}")
+    tag = [c["github"] for c in (live or {}).get("by", [])
+           if c.get("github") and re.fullmatch(r"[A-Za-z0-9-]{1,39}", c["github"]) and c["github"].lower() != (author or "").lower()]
+    if tag:
+        summary.append("Made by " + ", ".join(f"@{g}" for g in tag) + ": you're tagged so you can say what you think of "
+                       "these changes. A maintainer decides.")
+
+    def do():
+        if links:
+            f_res = REG / subject / "resources.json"
+            data = json.loads(f_res.read_text()) if f_res.exists() else {"resources": []}
+            for k, lesson in enumerate(links, 1):
+                link = lesson.pop("link")
+                rid = f"r{issue}-{k}"
+                data["resources"].append({"id": rid, "title": link["title"], "url": link["url"], "type": link["kind"],
+                                          "creator": link["creator"], "points": lesson.get("points") or [unit],
+                                          "why": f"Part of the revision course “{title}”.", "issue": issue,
+                                          "added": date.today().isoformat(), **({"by": credit} if credit else {})})
+                lesson["resource"] = rid
+            write_json(f_res, data)
+        write_json(f, course)
+    return {"summary": summary, "manual": False, "credit": credit, "do": do,
+            "title": (f"Course changes: {live['title']}" if live else f"New course: {title}") + f" ({unit})"}
+
+
 PLANS = {"correction": plan_correction, "resource": plan_resource, "mcq-explanation": plan_explanation,
-         "recall": plan_recall}
+         "recall": plan_recall, "course": plan_course}
 
 
 def add_credit(kind, issue, credit):

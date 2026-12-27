@@ -83,8 +83,9 @@ export function courseProblems(file: CourseFile, c: RuleContext): string[] {
       const kind: string = l.type;
       const { source, by } = l as { source?: string; by?: Credit };
       if (source !== undefined || kind === 'article' || kind === 'quiz') {
+        // a student who asked not to be credited has no name here: the page then says "Written by a student"
         if (!SOURCES.includes(source as Source)) say(at, 'say who wrote it (source: student, maintainer or ai)');
-        else if (source === 'student' && !by?.name) say(at, "add the writer's name, so they get the credit");
+        else if (by !== undefined && !by?.name?.trim()) say(at, "the writer's credit has no name");
       }
       switch (l.type) {
         case 'resource':
