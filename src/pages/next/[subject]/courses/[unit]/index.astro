@@ -1,0 +1,79 @@
+---
+/* A unit's revision courses (issue #11), at /next/<subject>/courses/<unit>/. Several people can each make a course
+   for the same unit; they are listed with the one maintainers recommend first, then the ones covering most of the
+   spec. Each card says who made it, how long it is, how much of the spec it covers and how far the student is.
+   Units with no course yet get this page too, saying so, so a link to any unit's courses always works. */
+import Shell from '../../../../../layouts/Shell.astro';
+import PageHeader from '../../../../../components/blocks/page-header/PageHeader.astro';
+import Card from '../../../../../components/ui/card/Card.astro';
+import Badge from '../../../../../components/ui/badge/Badge.astro';
+import Button from '../../../../../components/ui/button/Button.astro';
+import CourseMeter from '../../../../../components/courses/CourseMeter.svelte';
+import { emptyClass } from '../../../../../components/ui/empty/variants';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../../data/paperSubjects';
+import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits } from '../../../../../lib/papers/courses';
+import { hours } from '../../../../../lib/papers/courseTime';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).flatMap((s) =>
+    courseUnits(s.id).map((u) => ({ params: { subject: s.id, unit: u.code.toLowerCase() }, props: { s, unit: u } })));
+}
+const { s, unit } = Astro.props as { s: PaperSubject; unit: { code: string; title: string; points: number } };
+const courses = coursesFor(s.id, unit.code);
+---
+<Shell
+  title={`${unit.code} ${unit.title} · revision courses`}
+  description={`Revision courses for Edexcel IAL ${unit.code} ${unit.title}, made by students.`}
+  tab={s.id}
+  hue={s.hue}
+>
+  <PageHeader id="cs-h" title={unit.title} eyebrow={`${unit.code} · Revision courses`} back={{ href: `/next/${s.id}/courses/`, label: 'Revision courses' }}>
+    {courses.length === 0 ? `No course for ${unit.code} yet.`
+      : courses.length === 1 ? 'One course so far, made by students.'
+      : `${courses.length} courses, made by different students. Pick the one that suits how much time you have.`}
+  </PageHeader>
+
+  <section class="sec" aria-label={`${unit.code} courses`}>
+    {courses.length > 0 ? (
+      <ul class="cs-list">
+        {courses.map((c) => {
+          const credits = courseCredits(c);
+          return (
+            <Card as="li" variant="inset" class="cs-card">
+              <p class="cs-tags">
+                {c.recommended && <Badge tone="accent">Recommended</Badge>}
+                <span>{c.lessons.length} lessons{c.minutes > 0 && ` · ${hours(c.minutes)}`} · covers {c.points - c.gaps.length} of {c.points} spec points</span>
+              </p>
+              <a class="cs-link" href={c.href}><b>{c.title}</b></a>
+              {c.intro && <p class="cs-intro">{c.intro}</p>}
+              <p class="cs-by">
+                {credits.length > 0 && <span>by {credits.slice(0, 3).map((x) => x.name).join(', ')}{credits.length > 3 && ' and others'}</span>}
+                {c.from && <span>Based on “{c.from.title}”</span>}
+              </p>
+              <CourseMeter client:idle subject={s.id} ids={c.lessons.map((l) => l.key)} label={`${c.title} progress`} />
+            </Card>
+          );
+        })}
+      </ul>
+    ) : (
+      <div class={emptyClass()}>
+        <h2>No course yet</h2>
+        <p>Nobody has made a {unit.code} course yet. Until then, practise it by topic.</p>
+        <Button href={`/next/${s.id}/topics/#${unit.code}`}>Practise {unit.code} by topic</Button>
+      </div>
+    )}
+  </section>
+</Shell>
+
+<style>
+  .cs-list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+  :global(.flat) .cs-list :global(.cs-card){position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px}
+  .cs-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:13px;color:var(--muted)}
+  .cs-link{color:var(--ink);text-decoration:none;font-size:17px;line-height:1.3}
+  .cs-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+  .cs-link:focus-visible{outline:none}
+  .cs-card:has(.cs-link:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+  .cs-intro{margin:0;max-width:70ch;font-size:14px;line-height:1.5;color:var(--ink)}
+  .cs-by{display:flex;flex-wrap:wrap;gap:2px 12px;margin:0;font-size:13px;color:var(--muted)}
+  @media (hover:hover){ .cs-card:hover{border-color:color-mix(in srgb,var(--hue) 45%,var(--hair))} .cs-card:hover .cs-link b{color:var(--hue-ink)} }
+</style>

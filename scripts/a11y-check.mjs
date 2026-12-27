@@ -90,6 +90,8 @@ async function checkPages() {
     path.join(dist, 'accessibility/index.html'),
     path.join(dist, 'contribute/index.html'),
     path.join(dist, 'next/contribute/index.html'),
+    path.join(dist, 'next/maths/courses/index.html'),
+    path.join(dist, 'next/maths/courses/wma11/index.html'),
   ];
   const samplePaper = findSamplePaper();
   if (samplePaper) {

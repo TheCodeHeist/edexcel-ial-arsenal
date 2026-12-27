@@ -13,6 +13,7 @@ import { subjectById } from '../../../data/subjects';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
 import { toolsFor } from '../../../data/tools';
 import { papersFor, papersForUnit } from '../../../lib/papers/registry';
+import { COURSE_SUBJECTS } from '../../../lib/papers/courses';
 import { emptyClass } from '../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
@@ -32,6 +33,8 @@ const perUnit = Object.fromEntries(units.map((u) => [u.code, papersForUnit(s.id,
 const study = [
   { href: `/next/${s.id}/papers/`, name: 'Past papers', hint: 'Every paper, question by question, with mark schemes', n: all,
     icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>' },
+  ...(COURSE_SUBJECTS.includes(s.id) ? [{ href: `/next/${s.id}/courses/`, name: 'Revision courses', hint: 'Every unit, section by section, so nothing is missed',
+    icon: '<path d="M4 5h11M4 12h11M4 19h11"/><path d="m17 5 1.5 1.5L21 4M17 12l1.5 1.5L21 11"/>' }] : []),
   { href: `/next/${s.id}/topics/`, name: 'Practice by topic', hint: 'Questions sorted by spec point',
     icon: '<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/>' },
   { href: `/next/${s.id}/mock/`, name: 'Mock paper', hint: 'Real questions, your units, a timer',
