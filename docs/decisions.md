@@ -363,8 +363,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   question; a wrong match goes in its `EXCLUDE`. A series' "(R)" paper is never matched to our A paper.
 - **One maker per course** (owner, 2026-12-28: "don't mix and match people's content, students must be able to
   choose from whom they would learn"). A course's videos and notes all come from one maker; a second channel's
-  videos for the same unit become that channel's own course, side by side in the unit's list. The site's own parts
-  (past-paper practice, the written lessons a maintainer asked for) aren't anyone's content and can sit in any course.
+  videos for the same unit become that channel's own course, side by side in the unit's list. Past-paper practice is
+  the site's own and can sit in any course. AI-drafted written lessons are only fillers for what the course's channel
+  hasn't covered on YouTube (owner, 2026-12-28), never a stand-in for the maker's own videos.
   Per-question walkthrough links on paper and topic pages aren't courses, so they stay.
 - **A whole past paper is its own lesson block, `paper`** (2026-12-28, the owner's "both": walkthroughs on each
   question and whole papers as course lessons; by the rule above, Mr Hassaan's papers are his own course per unit). The block names one of the unit's papers
