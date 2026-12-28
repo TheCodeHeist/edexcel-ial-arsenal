@@ -17,7 +17,7 @@ import CourseMeter from '../../../../../../components/courses/CourseMeter.svelte
 import CourseStart from '../../../../../../components/courses/CourseStart.svelte';
 import Curriculum from '../../../../../../components/courses/Curriculum.svelte';
 import { NEXT_SUBJECTS } from '../../../../../../data/paperSubjects';
-import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits, lessonLabel, lessonIcon, type Course } from '../../../../../../lib/papers/courses';
+import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits, styleWords, lessonLabel, lessonIcon, type Course } from '../../../../../../lib/papers/courses';
 import { studioUrl } from '../../../../../../lib/contribute';
 import { topicList } from '../../../../../../lib/papers/registry';
 import { hours } from '../../../../../../lib/papers/courseTime';
@@ -61,6 +61,7 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
         <span>{course.sections.length} sections</span>
         <span>{course.lessons.length} lessons</span>
         {course.minutes > 0 && <span>{hours(course.minutes)}</span>}
+        <span>{styleWords(course)}</span>
         {kinds.map(([k, n]) => <span>{n} {k === 'Quiz' ? (n === 1 ? 'quiz' : 'quizzes') : `${k.toLowerCase()}${n === 1 || k === 'Practice' || k === 'Reading' ? '' : 's'}`}</span>)}
       </p>
       {(course.recommended || course.from) && (

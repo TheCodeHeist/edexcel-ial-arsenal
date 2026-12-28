@@ -120,6 +120,9 @@ export interface Course {
   /** whose videos the course is made of, the one with most videos first: the course's teachers, as students see it.
       `by` is who put the course together. */
   teachers: Teacher[];
+  /** how it teaches, for comparing a unit's courses at a glance: its video lessons' usual length, and how many past
+      papers it works through whole */
+  style: { videoMinutes?: number; papers: number };
   sections: { title: string; lessons: Lesson[] }[];
   lessons: Lesson[];
   /** the unit's spec points no lesson covers yet */
@@ -144,6 +147,13 @@ export const LESSON_TYPES: Record<LessonType, { label: string; icon: 'play' | 'n
 export const lessonLabel = (l: Lesson) =>
   l.type === 'resource' && l.resource && l.resource.type !== 'video' && l.resource.type !== 'lecture' ? 'Reading' : LESSON_TYPES[l.type].label;
 export const lessonIcon = (l: Lesson) => (lessonLabel(l) === 'Reading' ? 'notebook' : LESSON_TYPES[l.type].icon);
+
+/** A course's teaching style in a few words, from its videos' usual length: "Short videos, about 9 min". */
+export function styleWords(c: Course): string {
+  const m = c.style.videoMinutes;
+  if (m === undefined) return c.style.papers ? 'Past papers only' : 'Written lessons';
+  return m <= 15 ? `Short videos, about ${m} min` : m >= 30 ? `Long lessons, about ${m} min` : `Videos about ${m} min`;
+}
 
 /** Origins, in words: "Written by a student", "AI draft, checked by a maintainer". */
 export const ORIGIN_WORDS: Record<Source, string> = {
@@ -282,9 +292,13 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
   const teachers = [...new Set([...vids.keys(), ...pprs.keys()])]
     .map((name) => ({ name, url: teacherUrl(name) ?? links.get(name), videos: vids.get(name)?.size ?? 0, papers: pprs.get(name)?.size ?? 0 }))
     .sort((a, b) => b.videos + b.papers - a.videos - a.papers || a.name.localeCompare(b.name));
+  // the middle length of its video lessons (not the mean: one long review video would pull it up)
+  const lengths2 = lessons.filter((l) => l.type === 'resource' && lessonLabel(l) === 'Video' && l.minutes).map((l) => l.minutes!).sort((a, b) => a - b);
+  const style = { videoMinutes: lengths2.length ? lengths2[Math.floor(lengths2.length / 2)] : undefined,
+    papers: lessons.reduce((n, l) => n + l.blocks.filter((b) => b.type === 'paper').length, 0) };
   const from = file.from ? filesFor(subject, unit).find(([x]) => x === file.from) : undefined;
   return {
-    subject, unit, id, title: file.title, unitTitle: u.title, intro: file.intro, by: file.by ?? [], teachers, sections, lessons,
+    subject, unit, id, title: file.title, unitTitle: u.title, intro: file.intro, by: file.by ?? [], teachers, style, sections, lessons,
     recommended: recommendedFor(subject, unit) === id,
     from: from && { title: from[1].title, href: `${unitHref}${from[0]}/` },
     gaps: all.filter((p) => !covered.has(p.id)).map((p) => ({ id: p.id, short: p.short })),
