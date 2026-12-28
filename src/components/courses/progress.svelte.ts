@@ -38,3 +38,31 @@ export function setDone(subject: string, id: string, on: boolean) {
 }
 
 export const doneOf = (subject: string, ids: string[]) => { const t = load(subject); return ids.filter((id) => t[id]).length; };
+
+/* The courses a student has open, for the "Continue" cards on the subject and course pages (ContinueCourses.svelte):
+   every lesson page records itself as its course's place to come back to, so the cards need nothing from the build.
+   Kept for every subject together, newest first, as arsenal-course-recent. A course's progress is counted from the
+   ticks, by its key prefix ('<unit>/<course>/'). */
+export interface RecentCourse {
+  subject: string;
+  /** '<unit>/<course>/': the start of every lesson key in the course */
+  prefix: string;
+  title: string;
+  href: string;
+  lesson: { title: string; href: string };
+  total: number;
+  at: number;
+}
+const RECENT = 'course-recent';
+const MAX_RECENT = 12;
+
+export function visit(c: Omit<RecentCourse, 'at'>) {
+  const list = store.get<RecentCourse[]>(RECENT, []).filter((x) => x.prefix !== c.prefix || x.subject !== c.subject);
+  store.set(RECENT, [{ ...c, at: Date.now() }, ...list].slice(0, MAX_RECENT));
+}
+
+export const readRecent = (subject?: string) =>
+  store.get<RecentCourse[]>(RECENT, []).filter((x) => !subject || x.subject === subject);
+
+/** How many of a course's lessons are ticked, from its key prefix. */
+export const doneIn = (subject: string, prefix: string) => Object.keys(load(subject)).filter((k) => k.startsWith(prefix)).length;

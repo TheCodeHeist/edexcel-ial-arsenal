@@ -1,17 +1,27 @@
 <script lang="ts">
   /* The foot of a lesson: the lesson before, and "Done, next lesson", which marks this lesson finished and moves on.
-     Once finished it can be taken back ("Mark as not done"). The last lesson's button leads back to the course page. */
+     Once finished it can be taken back ("Mark as not done"). Opening a lesson makes it the course's place to come back to
+     (visit, for the Continue cards). The last lesson's button leads back to the course page. */
   import { Button } from '../ui/button';
   import { Icon } from '../ui/icon';
-  import { isDone, setDone } from './progress.svelte';
+  import { onMount } from 'svelte';
+  import { isDone, setDone, visit } from './progress.svelte';
 
-  let { subject, lesson, prev, next, course }: {
+  let { subject, lesson, prev, next, course, title, courseTitle, total }: {
     subject: string;
     lesson: string;
     prev?: { href: string; title: string };
     next?: { href: string; title: string };
     course: string;
+    /** this lesson's and its course's titles, and how many lessons the course has, for the Continue cards */
+    title: string;
+    courseTitle: string;
+    total: number;
   } = $props();
+
+  // this lesson is now where the student left off in its course
+  onMount(() => visit({ subject, prefix: lesson.slice(0, lesson.lastIndexOf('/') + 1), title: courseTitle, href: course,
+    lesson: { title, href: location.pathname }, total }));
   const done = $derived(isDone(subject, lesson));
 
   function finish() {

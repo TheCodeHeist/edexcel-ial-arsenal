@@ -8,6 +8,7 @@ import PageHeader from '../../../../components/blocks/page-header/PageHeader.ast
 import Card from '../../../../components/ui/card/Card.astro';
 import Button from '../../../../components/ui/button/Button.astro';
 import CourseMeter from '../../../../components/courses/CourseMeter.svelte';
+import ContinueCourses from '../../../../components/courses/ContinueCourses.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { COURSE_SUBJECTS, coursesFor, courseUnits } from '../../../../lib/papers/courses';
 import { studioUrl } from '../../../../lib/contribute';
@@ -29,6 +30,8 @@ const built = units.filter((u) => u.courses.length).length;
     A course for each unit: videos, short lessons, quizzes and past-paper practice, section by section. For revising
     what you've been taught. Every course is made by students.
   </PageHeader>
+
+  <ContinueCourses client:load subject={s.id} />
 
   <section class="sec" aria-label="Courses by unit">
     <ul class="co-units">
