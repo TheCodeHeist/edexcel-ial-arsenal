@@ -56,10 +56,11 @@ These need accounts or permissions only the owner has. Ask in an issue instead o
 
 ### A new exam series
 
-[pipeline/README.md → A new series](../pipeline/README.md#a-new-series) has the six steps. After the tag audit,
-also run the repeat audit (`repeat_audit.py todo <unit>` → `record`, then `verify-todo` → `verify-record`). That is
-the end of intake: MCQ explanations are not part of it (see below). Maths 'A' papers need their Answer Book regions
-added to `registry/maths/answer-book.json` by hand.
+[pipeline/README.md → A new series](../pipeline/README.md#a-new-series) has the seven steps. After the tag audit,
+also run the repeat audit (`repeat_audit.py todo <unit>` → `record`, then `verify-todo` → `verify-record`), then
+the MCQ explanations for the new papers (see below; the owner made them part of intake on 2026-12-28, once every
+existing paper had them). Maths 'A' papers need their Answer Book regions added to
+`registry/maths/answer-book.json` by hand.
 
 ### After a segmenter change
 
@@ -76,7 +77,7 @@ Commit a person's review verdicts on their own, as theirs, before your fixes. A 
 
 Pilot files (one per subject; `draft` will not overwrite one without `--force`): `registry/physics/mcq-why/WPH11_2023_06.json`,
 `registry/chemistry/mcq-why/WCH11_2023_06.json`, `registry/biology/mcq-why/WBI11_2023_06.json`.
-This is a mission of its own, not an intake step. It runs unit by unit through `pipeline/mcq_why.py`
+Every Physics, Chemistry and Biology MCQ with a mark-scheme key has one, so this is now an intake step for each new series (`intake.py status` lists what's owed). It ran unit by unit through `pipeline/mcq_why.py`
 (order: **Physics** `WPH11`, `WPH12`, `WPH14`, `WPH15` done; **Chemistry** `WCH11`, `WCH12`, `WCH14`, `WCH15` done; now **Biology**
 `WBI11`, `WBI12`, `WBI14` and `WBI15` all done; every paper is drafted, blind-checked and reviewed against its images before commit. WBI11 went one paper at a time; for WBI12 onwards the owner allowed drafting and checking in parallel batches (`briefs <stage> <unit> --papers 3`)):
 

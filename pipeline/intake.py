@@ -15,7 +15,9 @@ The routine for a new series (README.md, "A new series") strings these together:
     4. fix       whatever the readers raise; re-cut, re-read the changed questions (recut.py, ai_read carry)
     5. review    the user reviews what needs a person (review.py)
     6. tags      AI auditors check the tags spec point by spec point  (briefs tags)
-    7. push      commit, full build in a clean worktree, push (crops first, then the registry)
+    7. mcq-why   explain every MCQ that has a mark-scheme key: draft, blind check, review against the crops
+                 (mcq_why.py briefs draft|verify <unit>; Physics, Chemistry and Biology only)
+    8. push      commit, full build in a clean worktree, push (crops first, then the registry)
 
 `status` reads only what is on disk (manifests, PDF cache, registry, data repo), so it is safe to run any time.
 Briefs are written to pipeline/cache/briefs/ from the templates in pipeline/briefs/; each agent gets the line
@@ -31,6 +33,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mcq_why  # noqa: E402
 import reviews  # noqa: E402
 from ai_read import DRAWS_ON  # noqa: E402
 
@@ -190,7 +193,33 @@ def standing(subject, entry):
         return "reviewed", f"tag audit ({unaudited} parts)", n
     if not paper["source"].get("ms"):
         return "no-ms", "live without a mark scheme: ./get-papers.sh picks it up when it's out", n
+    why = mcq_why_step(paper)
+    if why:
+        return "audited", why, n
     return "done", "", n
+
+
+def mcq_why_step(paper):
+    """The MCQ-explanation step still owed by a tag-audited paper, or "" when it has none left.
+
+    Only MCQs with a mark-scheme key count (mcq_why.paper_mcqs), so Maths and the papers without MCQs pass
+    straight through. recompute_status() also catches a checked file whose key no longer matches the paper,
+    which happens when a mark-scheme fix changes a key after the explanation was written."""
+    mcqs = mcq_why.paper_mcqs(paper)
+    if not mcqs:
+        return ""
+    data = mcq_why.load_why(paper)
+    unit = paper["unit"]
+    if data is None:
+        return f"MCQ explanations: draft {len(mcqs)} (mcq_why.py briefs draft {unit})"
+    if data.get("status") == "pilot" or mcq_why.recompute_status(paper, data) == "checked":
+        return ""
+    parts = data.get("parts", {})
+    if any(part["label"] not in parts or parts[part["label"]].get("key") != part["answer"] for _, part in mcqs):
+        return f"MCQ explanations: draft the missing or changed parts (mcq_why.py briefs draft {unit})"
+    if any(parts[part["label"]].get("concern") for _, part in mcqs):
+        return "MCQ explanations: person reviews the checker's concerns (review.py, /mcq-why)"
+    return f"MCQ explanations: blind check (mcq_why.py briefs verify {unit}), then review against the crops"
 
 
 def cmd_status(args):

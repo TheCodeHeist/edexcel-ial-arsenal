@@ -10,8 +10,8 @@ _Last updated: 2026-12-27._
 ## Past papers
 
 Every paper goes through the same steps: cut → AI read → human review of the risky ones → topic-tag audit →
-repeat audit. `pipeline/intake.py status` shows each paper's stage from disk. MCQ explanations are a separate
-mission, not an intake step (see the MCQ row below).
+repeat audit → MCQ explanations (Physics, Chemistry and Biology; part of intake since 2026-12-28, see the MCQ row
+below). `pipeline/intake.py status` shows each paper's stage from disk.
 
 | Subject | Units | State |
 |---|---|---|
