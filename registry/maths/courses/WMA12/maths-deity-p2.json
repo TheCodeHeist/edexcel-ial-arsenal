@@ -1,0 +1,849 @@
+{
+ "title": "P2 with Maths Deity",
+ "intro": "The whole of P2, taught on video by Maths Deity, section by section in the order of the Pearson P2 textbook. Each chapter ends with real past-paper questions on it. Then four full P2 papers worked through, and the hardest P2 questions.",
+ "sections": [
+  {
+   "title": "Algebraic methods",
+   "lessons": [
+    {
+     "id": "algebraic-fractions",
+     "title": "Algebraic fractions",
+     "points": [
+      "P2.2.1"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-52"
+      }
+     ]
+    },
+    {
+     "id": "dividing-polynomials",
+     "title": "Dividing polynomials",
+     "points": [
+      "P2.2.1"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-53"
+      }
+     ]
+    },
+    {
+     "id": "the-factor-theorem",
+     "title": "The factor theorem",
+     "points": [
+      "P2.2.1"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-54"
+      }
+     ]
+    },
+    {
+     "id": "the-remainder-theorem",
+     "title": "The remainder theorem",
+     "points": [
+      "P2.2.1"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-55"
+      }
+     ]
+    },
+    {
+     "id": "mathematical-proof",
+     "title": "Mathematical proof",
+     "points": [
+      "P2.1.1"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-56"
+      }
+     ]
+    },
+    {
+     "id": "methods-of-proof",
+     "title": "Methods of proof",
+     "points": [
+      "P2.1.1",
+      "P2.1.2",
+      "P2.1.3"
+     ],
+     "minutes": 24,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-57"
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: algebraic methods",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P2.2.1",
+        "P2.1.1",
+        "P2.1.2",
+        "P2.1.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Coordinate geometry in the (x, y) plane",
+   "lessons": [
+    {
+     "id": "midpoints-and-perpendicular-bisectors",
+     "title": "Midpoints and perpendicular bisectors",
+     "points": [
+      "P2.3.1"
+     ],
+     "minutes": 15,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-58"
+      }
+     ]
+    },
+    {
+     "id": "the-equation-of-a-circle",
+     "title": "The equation of a circle",
+     "points": [
+      "P2.3.1"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-59"
+      }
+     ]
+    },
+    {
+     "id": "where-lines-and-circles-meet",
+     "title": "Where lines and circles meet",
+     "points": [
+      "P2.3.1"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-60"
+      }
+     ]
+    },
+    {
+     "id": "tangent-and-chord-properties",
+     "title": "Tangent and chord properties",
+     "points": [
+      "P2.3.1"
+     ],
+     "minutes": 20,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-61"
+      }
+     ]
+    },
+    {
+     "id": "circles-and-triangles",
+     "title": "Circles and triangles",
+     "points": [
+      "P2.3.1"
+     ],
+     "minutes": 24,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-62"
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: coordinate geometry in the (x, y) plane",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P2.3.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exponentials and logarithms",
+   "lessons": [
+    {
+     "id": "exponential-functions",
+     "title": "Exponential functions",
+     "points": [
+      "P2.5.1"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-63"
+      }
+     ]
+    },
+    {
+     "id": "logarithms",
+     "title": "Logarithms",
+     "points": [
+      "P2.5.2"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-64"
+      }
+     ]
+    },
+    {
+     "id": "laws-of-logarithms",
+     "title": "Laws of logarithms",
+     "points": [
+      "P2.5.2"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-65"
+      }
+     ]
+    },
+    {
+     "id": "solving-equations-with-logarithms",
+     "title": "Solving equations with logarithms",
+     "points": [
+      "P2.5.3"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-66"
+      }
+     ]
+    },
+    {
+     "id": "changing-the-base-of-a-logarithm",
+     "title": "Changing the base of a logarithm",
+     "points": [
+      "P2.5.2"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-67"
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: exponentials and logarithms",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P2.5.1",
+        "P2.5.2",
+        "P2.5.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The binomial expansion",
+   "lessons": [
+    {
+     "id": "pascal-s-triangle",
+     "title": "Pascal's triangle",
+     "points": [
+      "P2.4.5"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-68"
+      }
+     ]
+    },
+    {
+     "id": "factorial-notation",
+     "title": "Factorial notation",
+     "points": [
+      "P2.4.5"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-69"
+      }
+     ]
+    },
+    {
+     "id": "the-binomial-expansion",
+     "title": "The binomial expansion",
+     "points": [
+      "P2.4.5"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-70"
+      }
+     ]
+    },
+    {
+     "id": "solving-binomial-problems",
+     "title": "Solving binomial problems",
+     "points": [
+      "P2.4.5"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-71"
+      }
+     ]
+    },
+    {
+     "id": "binomial-estimation",
+     "title": "Binomial estimation",
+     "points": [
+      "P2.4.5"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-72"
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: the binomial expansion",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P2.4.5"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sequences and series",
+   "lessons": [
+    {
+     "id": "arithmetic-sequences",
+     "title": "Arithmetic sequences",
+     "points": [
+      "P2.4.2"
+     ],
+     "minutes": 15,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-73"
+      }
+     ]
+    },
+    {
+     "id": "arithmetic-series",
+     "title": "Arithmetic series",
+     "points": [
+      "P2.4.2"
+     ],
+     "minutes": 23,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-74"
+      }
+     ]
+    },
+    {
+     "id": "geometric-sequences",
+     "title": "Geometric sequences",
+     "points": [
+      "P2.4.4"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-75"
+      }
+     ]
+    },
+    {
+     "id": "geometric-series",
+     "title": "Geometric series",
+     "points": [
+      "P2.4.4"
+     ],
+     "minutes": 22,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-76"
+      }
+     ]
+    },
+    {
+     "id": "sum-to-infinity",
+     "title": "Sum to infinity",
+     "points": [
+      "P2.4.4"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-77"
+      }
+     ]
+    },
+    {
+     "id": "sigma-notation",
+     "title": "Sigma notation",
+     "points": [
+      "P2.4.2",
+      "P2.4.4"
+     ],
+     "minutes": 30,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-78"
+      }
+     ]
+    },
+    {
+     "id": "recurrence-relations",
+     "title": "Recurrence relations",
+     "points": [
+      "P2.4.1",
+      "P2.4.3"
+     ],
+     "minutes": 20,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-79"
+      }
+     ]
+    },
+    {
+     "id": "modelling-with-series",
+     "title": "Modelling with series",
+     "points": [
+      "P2.4.2",
+      "P2.4.4"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-80"
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: sequences and series",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P2.4.2",
+        "P2.4.4",
+        "P2.4.1",
+        "P2.4.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Trigonometric identities and equations",
+   "lessons": [
+    {
+     "id": "angles-in-all-four-quadrants",
+     "title": "Angles in all four quadrants",
+     "points": [
+      "P2.6.2"
+     ],
+     "minutes": 28,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-81"
+      }
+     ]
+    },
+    {
+     "id": "exact-values-of-trigonometric-ratios",
+     "title": "Exact values of trigonometric ratios",
+     "points": [
+      "P2.6.2"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-82"
+      }
+     ]
+    },
+    {
+     "id": "trigonometric-identities",
+     "title": "Trigonometric identities",
+     "points": [
+      "P2.6.1"
+     ],
+     "minutes": 25,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-83"
+      }
+     ]
+    },
+    {
+     "id": "simple-trigonometric-equations",
+     "title": "Simple trigonometric equations",
+     "points": [
+      "P2.6.2"
+     ],
+     "minutes": 36,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-84"
+      }
+     ]
+    },
+    {
+     "id": "harder-trigonometric-equations",
+     "title": "Harder trigonometric equations",
+     "points": [
+      "P2.6.2"
+     ],
+     "minutes": 33,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-85"
+      }
+     ]
+    },
+    {
+     "id": "equations-and-identities",
+     "title": "Equations and identities",
+     "points": [
+      "P2.6.1",
+      "P2.6.2"
+     ],
+     "minutes": 22,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-86"
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: trigonometric identities and equations",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P2.6.2",
+        "P2.6.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Differentiation",
+   "lessons": [
+    {
+     "id": "increasing-and-decreasing-functions",
+     "title": "Increasing and decreasing functions",
+     "points": [
+      "P2.7.1"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-87"
+      }
+     ]
+    },
+    {
+     "id": "stationary-points",
+     "title": "Stationary points",
+     "points": [
+      "P2.7.1"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-88"
+      }
+     ]
+    },
+    {
+     "id": "sketching-gradient-functions",
+     "title": "Sketching gradient functions",
+     "points": [
+      "P2.7.1"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-89"
+      }
+     ]
+    },
+    {
+     "id": "modelling-with-differentiation",
+     "title": "Modelling with differentiation",
+     "points": [
+      "P2.7.1"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-90"
+      }
+     ]
+    },
+    {
+     "id": "practice-7",
+     "title": "Past-paper questions: differentiation",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P2.7.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Integration",
+   "lessons": [
+    {
+     "id": "definite-integrals",
+     "title": "Definite integrals",
+     "points": [
+      "P2.8.1"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-91"
+      }
+     ]
+    },
+    {
+     "id": "areas-under-curves",
+     "title": "Areas under curves",
+     "points": [
+      "P2.8.2"
+     ],
+     "minutes": 6,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-92"
+      }
+     ]
+    },
+    {
+     "id": "areas-under-the-x-axis",
+     "title": "Areas under the x-axis",
+     "points": [
+      "P2.8.2"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-93"
+      }
+     ]
+    },
+    {
+     "id": "areas-between-curves-and-lines",
+     "title": "Areas between curves and lines",
+     "points": [
+      "P2.8.2"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-94"
+      }
+     ]
+    },
+    {
+     "id": "areas-between-two-curves",
+     "title": "Areas between two curves",
+     "points": [
+      "P2.8.2"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-95"
+      }
+     ]
+    },
+    {
+     "id": "the-trapezium-rule",
+     "title": "The trapezium rule",
+     "points": [
+      "P2.8.3"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-96"
+      }
+     ]
+    },
+    {
+     "id": "practice-8",
+     "title": "Past-paper questions: integration",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P2.8.1",
+        "P2.8.2",
+        "P2.8.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam practice",
+   "lessons": [
+    {
+     "id": "january-2020",
+     "title": "January 2020 paper, worked through",
+     "minutes": 80,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-97"
+      }
+     ]
+    },
+    {
+     "id": "october-2021",
+     "title": "October 2021 paper, worked through",
+     "minutes": 63,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-98"
+      }
+     ]
+    },
+    {
+     "id": "january-2023",
+     "title": "January 2023 paper, worked through",
+     "minutes": 89,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-99"
+      }
+     ]
+    },
+    {
+     "id": "may-2023",
+     "title": "May 2023 paper, worked through",
+     "minutes": 73,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-100"
+      }
+     ]
+    },
+    {
+     "id": "hardest-2022",
+     "title": "The hardest P2 questions (2022)",
+     "minutes": 73,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-101"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

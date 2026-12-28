@@ -77,7 +77,7 @@ export const blankQuestion = (): QuizQuestion => ({ q: '', options: ['', ''], an
 export function blankLesson(first: BlockType = 'text', title = ''): EditLesson {
   return { uid: uid(), id: '', locked: false, title, points: [], blocks: [blankBlock(first)] };
 }
-const editBlock = (b: Block): EditBlock => {
+export const editBlock = (b: Block): EditBlock => {
   const x = b as Partial<Record<string, unknown>>;
   return { ...blankBlock(b.type), questions: [], rows: [],
            ...(b.type === 'heading' ? { text: b.text, level: b.level } : {}),
