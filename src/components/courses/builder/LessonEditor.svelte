@@ -4,7 +4,10 @@
      the same outline as the Layers panel and the lesson page.
 
      An AI-written lesson is a starting point anyone may improve (docs/decisions.md): the first change a writer
-     makes to its words or questions makes it theirs, so it's credited to them and no longer marked as AI. */
+     makes to its words or questions makes it theirs, so it's credited to them and no longer marked as AI.
+
+     The blocks can also be written as Markdown (LessonMarkdown.svelte), the same lesson as text; which way a writer
+     likes is remembered in this browser. */
   import { tick } from 'svelte';
   import { Input } from '../../ui/input';
   import { Button } from '../../ui/button';
@@ -13,6 +16,9 @@
   import PointPicker from './PointPicker.svelte';
   import BlockEditor from './BlockEditor.svelte';
   import AddBlock from './AddBlock.svelte';
+  import LessonMarkdown from './LessonMarkdown.svelte';
+  import * as ToggleGroup from '../../ui/toggle-group';
+  import { store } from '../../../lib/util';
   import { blankBlock, type BlockType, type BuilderData, type EditLesson } from './draft.svelte';
   import { blockDepths, blockSpan, headingLevel, moveBlock } from './tree';
   import { BLOCK_WORDS } from './words';
@@ -29,6 +35,11 @@
   } = $props();
 
   const depth = $derived(blockDepths(lesson.blocks));
+  let view = $state<'blocks' | 'markdown'>(store.get<string>('course-lesson-view', 'blocks') === 'markdown' ? 'markdown' : 'blocks');
+  function setView(v: string | undefined) {
+    view = v === 'markdown' ? 'markdown' : 'blocks';
+    store.set('course-lesson-view', view);
+  }
 
   $effect(() => {
     if (!focus) return;
@@ -85,6 +96,13 @@
     <p class="le-ai">An AI wrote this lesson first{lesson.checked ? ', and a maintainer checked it' : ''}. Change anything and it becomes yours, credited to you.</p>
   {/if}
 
+  <div class="le-view">
+    <ToggleGroup.Root label="Write the lesson as" value={view} onValueChange={setView} options={[['blocks', 'Blocks'], ['markdown', 'Markdown']]} />
+  </div>
+
+  {#if view === 'markdown'}
+    <LessonMarkdown bind:lesson {data} onchange={claim} />
+  {:else}
   <div class="le-blocks" oninput={claim} onclick={claimClick} role="presentation">
     {#each lesson.blocks as b, i (b.uid)}
       <div class="le-gap"><AddBlock compact label={`Add a block before block ${i + 1}`} onadd={(t) => add(i, t)} /></div>
@@ -105,6 +123,7 @@
     {/each}
     <div class="le-end"><AddBlock onadd={(t) => add(lesson.blocks.length, t)} /></div>
   </div>
+  {/if}
 </div>
 
 <style>
@@ -113,6 +132,7 @@
   .le-f{display:flex;flex-direction:column;gap:6px;min-width:0}
   .le-f>span{font-size:13px;font-weight:600}
   .le-ai{margin:0;padding:9px 12px;border-radius:var(--r-md);background:var(--accent-soft);font-size:13.5px;line-height:1.45}
+  .le-view{display:flex;justify-content:flex-end;margin-top:4px}
   .le-blocks{display:flex;flex-direction:column;margin-top:6px}
   .le-b{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--card);scroll-margin-top:16px}
   .le-b.is-h{border-color:color-mix(in srgb,var(--accent) 35%,var(--hair))}

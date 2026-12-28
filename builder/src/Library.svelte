@@ -34,7 +34,7 @@
         <thead><tr><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Made by</th><th scope="col">Spec points</th></tr></thead>
         <tbody>
           {#each rows as r (r.id)}
-            <tr><th scope="row">{r.title}</th><td>{TYPES[r.type] ?? r.type}</td><td>{r.creator}</td><td class="mono">{r.points.join(', ')}</td></tr>
+            <tr><th scope="row">{r.title} <span class="mono id" title="Its id, for writing a lesson in Markdown">![[{r.id}]]</span></th><td>{TYPES[r.type] ?? r.type}</td><td>{r.creator}</td><td class="mono">{r.points.join(', ')}</td></tr>
           {/each}
         </tbody>
       </table>
@@ -56,5 +56,6 @@
   table{width:100%}
   th[scope="row"]{text-align:left;font-weight:600}
   .mono{font:500 12px/1.4 var(--f-mono);color:var(--muted)}
+  .id{display:block;font-weight:400;margin-top:2px}
   @media (max-width:760px){ .cms-body{padding:18px 14px 40px} }
 </style>
