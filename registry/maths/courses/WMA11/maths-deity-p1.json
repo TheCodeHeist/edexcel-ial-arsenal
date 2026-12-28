@@ -661,6 +661,173 @@
    "title": "Differentiation",
    "lessons": [
     {
+     "id": "gradients-of-curves",
+     "title": "Gradients of curves",
+     "points": [
+      "P1.4.1"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "A straight line has the same gradient everywhere. A curve doesn't: it gets steeper or flatter as you move along it.\n\nThe **gradient of a curve at a point** is the gradient of the **tangent** there: the straight line that just touches the curve at that point."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Chords closing in on the tangent"
+      },
+      {
+       "type": "text",
+       "text": "You can't find a tangent's gradient from one point, because a gradient needs two. So take a second point on the curve, join the two with a straight line (a **chord**), and slide the second point closer.\n\nOn $y = x^2$, take the point $(2, 4)$. The chord from $(2, 4)$ to $(x, x^2)$ has gradient\n\n$$\\frac{x^2 - 4}{x - 2}$$"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Second point",
+         "Gradient of the chord"
+        ],
+        [
+         "$(3, 9)$",
+         "$\\frac{9 - 4}{3 - 2} = 5$"
+        ],
+        [
+         "$(2.5, 6.25)$",
+         "$\\frac{6.25 - 4}{2.5 - 2} = 4.5$"
+        ],
+        [
+         "$(2.1, 4.41)$",
+         "$\\frac{4.41 - 4}{2.1 - 2} = 4.1$"
+        ],
+        [
+         "$(2.01, 4.0401)$",
+         "$\\frac{4.0401 - 4}{2.01 - 2} = 4.01$"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "As the second point gets closer to $(2, 4)$, the chord's gradient gets closer to $4$. So the gradient of $y = x^2$ at $(2, 4)$ is $4$.\n\nThe gradient of the tangent is the **limit** of the chords' gradients. The next lesson turns this into algebra that works at every point at once."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Gradient as a rate of change"
+      },
+      {
+       "type": "text",
+       "text": "A gradient tells you how fast $y$ changes compared with $x$. If $y$ is a distance in metres and $x$ a time in seconds, the gradient at a point is the speed, in m s⁻¹, at that moment."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "On $y = x^2$, what is the gradient of the chord from $(1, 1)$ to $(3, 9)$?",
+         "options": [
+          "$2$",
+          "$8$",
+          "$4$",
+          "$5$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{9 - 1}{3 - 1} = \\frac{8}{2} = 4$."
+        },
+        {
+         "q": "Chords from a point P on a curve have gradients $3.5$, $3.1$, $3.01$ and $3.001$ as the other end moves towards P. What is the gradient of the curve at P?",
+         "options": [
+          "$3$",
+          "$3.001$",
+          "$3.5$",
+          "You can't tell"
+         ],
+         "answer": 0,
+         "why": "The chords' gradients close in on $3$, so the tangent's gradient is the limit, $3$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "differentiating-from-first-principles",
+     "title": "Differentiating from first principles",
+     "points": [
+      "P1.4.1"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Instead of trying numbers, use a letter for the gap between the two points. Take the point $(x, f(x))$ and a second point $h$ further along, $(x + h, f(x + h))$. The chord between them has gradient\n\n$$\\frac{f(x + h) - f(x)}{h}$$\n\nLetting $h$ shrink towards $0$ gives the gradient of the tangent. This is the **derivative**, written $f'(x)$ or $\\frac{dy}{dx}$:\n\n$$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}$$\n\nFinding a derivative this way is called differentiating **from first principles**."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Example: $f(x) = x^2$"
+      },
+      {
+       "type": "text",
+       "text": "$$\\frac{f(x + h) - f(x)}{h} = \\frac{(x + h)^2 - x^2}{h} = \\frac{x^2 + 2xh + h^2 - x^2}{h} = \\frac{2xh + h^2}{h} = 2x + h$$\n\nAs $h \\to 0$, $2x + h \\to 2x$. So $f'(x) = 2x$.\n\nCheck it against the last lesson: at $x = 2$ this gives $4$, the gradient found from chords."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Example: $f(x) = x^3$"
+      },
+      {
+       "type": "text",
+       "text": "Expand $(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$. Then\n\n$$\\frac{(x + h)^3 - x^3}{h} = \\frac{3x^2h + 3xh^2 + h^3}{h} = 3x^2 + 3xh + h^2$$\n\nAs $h \\to 0$, the terms with $h$ in them go to $0$, so $f'(x) = 3x^2$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Writing it in the exam"
+      },
+      {
+       "type": "text",
+       "text": "- Start from $\\frac{f(x + h) - f(x)}{h}$ written out with the function in it.\n- Expand the brackets and cancel the terms without $h$.\n- Divide every term by $h$ **before** letting $h$ go to $0$. You can't put $h = 0$ in while $h$ is still on the bottom.\n- Say what happens: \"as $h \\to 0$, … $\\to$ …\", then give $f'(x)$.\n\nA question that says \"from first principles\" gets no marks for just using the rule from the next lessons."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "For $f(x) = x^2$, what is the gradient of the chord from $x = 3$ to $x = 3 + h$?",
+         "options": [
+          "$6$",
+          "$6 + h$",
+          "$9 + h$",
+          "$3 + h$"
+         ],
+         "answer": 1,
+         "why": "$\\frac{(3 + h)^2 - 9}{h} = \\frac{6h + h^2}{h} = 6 + h$."
+        },
+        {
+         "q": "For $f(x) = 2x^2$, $\\frac{f(x + h) - f(x)}{h}$ simplifies to $4x + 2h$. What is $f'(x)$?",
+         "options": [
+          "$4x + 2h$",
+          "$2x$",
+          "$4x^2$",
+          "$4x$"
+         ],
+         "answer": 3,
+         "why": "As $h \\to 0$, $2h \\to 0$, so $f'(x) = 4x$."
+        },
+        {
+         "q": "Differentiate $f(x) = 5x$ from first principles. What is $f'(x)$?",
+         "options": [
+          "$5$",
+          "$5x$",
+          "$0$",
+          "$5 + h$"
+         ],
+         "answer": 0,
+         "why": "$\\frac{5(x + h) - 5x}{h} = \\frac{5h}{h} = 5$, which doesn't depend on $h$."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "differentiating-x-n",
      "title": "Differentiating xⁿ",
      "points": [
