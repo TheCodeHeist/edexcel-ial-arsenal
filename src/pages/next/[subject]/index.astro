@@ -15,6 +15,7 @@ import { toolsFor } from '../../../data/tools';
 import { papersFor, papersForUnit } from '../../../lib/papers/registry';
 import { COURSE_SUBJECTS } from '../../../lib/papers/courses';
 import { emptyClass } from '../../../components/ui/empty/variants';
+import ContinueCourses from '../../../components/courses/ContinueCourses.svelte';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -72,6 +73,8 @@ const study = [
       </nav>
     )}
   </section>
+
+  {COURSE_SUBJECTS.includes(s.id) && <ContinueCourses client:load subject={s.id} />}
 
   {subj ? (
     <section class="sec" aria-labelledby="tools-h">

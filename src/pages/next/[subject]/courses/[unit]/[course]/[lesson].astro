@@ -46,6 +46,7 @@ const practice = lesson.blocks.some((b) => b.type === 'practice' || b.type === '
   description={`${lessonLabel(lesson)} from “${course.title}”, a revision course for ${course.unit} ${course.unitTitle}.`}
   tab={s.id}
   hue={s.hue}
+  resume={`${course.unit} · ${lesson.title}`}
 >
   <div class="ls-cols">
     <article class="ls-main" aria-labelledby="ls-h">
@@ -103,7 +104,8 @@ const practice = lesson.blocks.some((b) => b.type === 'practice' || b.type === '
       )}
 
       <div class="ls-foot">
-        <LessonDone client:idle subject={s.id} lesson={lesson.key} prev={near(course.lessons[i - 1])} next={near(course.lessons[i + 1])} course={course.href} />
+        <LessonDone client:idle subject={s.id} lesson={lesson.key} prev={near(course.lessons[i - 1])} next={near(course.lessons[i + 1])} course={course.href}
+          title={lesson.title} courseTitle={course.title} total={course.lessons.length} />
       </div>
     </article>
 
