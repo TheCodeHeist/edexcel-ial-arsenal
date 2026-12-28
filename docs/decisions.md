@@ -337,6 +337,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
   top to bottom like the page. Headings go in heading blocks, never inside text, so the outline is always complete.
   Maths stays inside text (`$$…$$` on its own line), not a block of its own. Who wrote a lesson is still kept per
   lesson, needed when it has anything written in it (a heading, text, a table or a quiz).
+- **Every block has its own Markdown** (owner, 2026-12-28), so a lesson can be written as text in Course Studio
+  (Blocks | Markdown). The Markdown is only a way of writing: the course file stays JSON blocks, and Markdown to
+  blocks and back loses nothing (`src/lib/papers/courseMarkdown.ts`, tested on every course by
+  `scripts/test-course-markdown.mjs`). Headings are `##`/`###`; text is ordinary Markdown, with `+++` between two text
+  blocks in a row; tables are pipe tables; a video or notes, a lab and practice are Obsidian-style embeds
+  (`![[r11-5]]`, `![[https://…|title|maker|kind]]`, `![[lab:slug#tab]]`, `![[practice:P1.4.1]]`); a quiz is a
+  ```` ```quiz ```` fence with `?` questions, `- [ ]`/`- [x]` options and `>` reasons. Embeds were picked over links
+  and images because the lesson renderer shows links and images as plain text on purpose.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
 ## Issue #8 — one route for every suggestion (2026-12-17)
