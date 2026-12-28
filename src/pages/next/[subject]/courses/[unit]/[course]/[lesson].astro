@@ -57,7 +57,8 @@ const practice = lesson.blocks.some((b) => b.type === 'practice');
       </p>
 
       {outline.length > 1 && (
-        <nav class="ls-toc" aria-label="In this lesson">
+        <nav class="ls-toc" aria-labelledby="ls-toc-h">
+          <p class="ls-toc-h" id="ls-toc-h">Contents</p>
           <ol>{outline.map((h) => <li class={`lv${h.level}`}><a href={`#${h.anchor}`} set:html={h.html} /></li>)}</ol>
         </nav>
       )}
@@ -141,6 +142,7 @@ const practice = lesson.blocks.some((b) => b.type === 'practice');
   .ls-tw{max-width:70ch}
   .ls-table :global(.katex){font-size:1em}
   .ls-toc{margin:0 0 22px;padding:12px 16px;border:1px solid var(--hair);border-radius:var(--r-md);max-width:70ch}
+  .ls-toc-h{margin:0 0 8px;font:600 11px/1.45 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .ls-toc ol{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none;font-size:14px}
   .ls-toc li.lv3{padding-left:16px}
   .ls-toc a{color:var(--ink);text-decoration:none}
