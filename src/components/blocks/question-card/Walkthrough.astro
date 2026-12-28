@@ -1,0 +1,24 @@
+---
+/* Videos that work one past-paper question through (registry walkthroughsFor), credited to the channel that made
+   them. One link per video, opening YouTube in a new tab; when a question is split over several videos, each link
+   names the parts it covers. A line under the question's head, so it never covers the question itself. */
+import Icon from '../../ui/icon/Icon.astro';
+import type { Walkthrough as Video } from '../../../lib/papers/registry';
+
+interface Props { videos: Video[] }
+const { videos } = Astro.props;
+const makers = [...new Map(videos.map((v) => [v.maker.url, v.maker])).values()];
+// A second video on the same part (or on the whole question) is the same work done another way.
+const label = (v: Video, i: number) =>
+  videos.slice(0, i).some((u) => u.part === v.part) ? (v.part ? `${v.part} another way` : 'Another way')
+  : videos.length === 1 || !v.part ? 'Watch it worked through' : `Watch ${v.part} worked through`;
+---
+{videos.length > 0 && (
+  <p class="walkthrough">
+    <Icon name="play" />
+    <span class="wt-links">
+      {videos.map((v, i) => <><a href={v.url} target="_blank" rel="noopener">{label(v, i)}</a>{i < videos.length - 1 && <span class="wt-sep" aria-hidden="true"> · </span>}</>)}
+    </span>
+    <span class="wt-by">by {makers.map((m, i) => <>{i > 0 && ', '}<a href={m.url} target="_blank" rel="noopener">{m.name}</a></>)}</span>
+  </p>
+)}

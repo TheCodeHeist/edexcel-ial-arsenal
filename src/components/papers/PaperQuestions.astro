@@ -9,7 +9,8 @@ import type { Crop, Paper, Question } from '../../lib/papers/types';
 import type { PaperSubject, PaperUnit } from '../../data/paperSubjects';
 import { cropUrl, ownCrops } from '../../lib/papers/crops';
 import { questionContext, partKContext } from '../../lib/kernel/context';
-import { isPublished, topicIndex, safeUrl, questionNote, mcqWhy } from '../../lib/papers/registry';
+import { isPublished, topicIndex, safeUrl, questionNote, mcqWhy, walkthroughsFor } from '../../lib/papers/registry';
+import Walkthrough from '../blocks/question-card/Walkthrough.astro';
 import { seenElsewhere, type Peek } from '../../lib/papers/insightsData';
 import { fixUrl } from '../../lib/contribute';
 import { kindsOf } from '../../lib/papers/paperView';
@@ -36,8 +37,10 @@ interface Props {
   articleInPanel?: boolean;
   /** the question-size buttons in each question's header (the redesigned page; see cropSize.ts) */
   sizer?: boolean;
+  /** a link to a video working each question through, where one is known (walkthroughs.json; the redesigned page) */
+  walkthroughs?: boolean;
 }
-const { p, s, unit, papersBase, topicsBase = `/papers/${s.id}/topics`, jump = true, articleInPanel = false, sizer = false } = Astro.props;
+const { p, s, unit, papersBase, topicsBase = `/papers/${s.id}/topics`, jump = true, articleInPanel = false, sizer = false, walkthroughs = false } = Astro.props;
 const insightsBase = papersBase.startsWith('/next/') ? `/next/${s.id}/insights` : `/papers/${s.id}/insights`;   // each design links to its own
 const topics = topicIndex(p.subject);
 const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
@@ -88,6 +91,7 @@ const peekData = (pk: Peek | undefined, how: 'same' | 'alike' | 'part') => pk &&
           {isPublished(q) && <AskPair kernel={questionContext(p, q, s.id, unit?.title)} />}
           {isPublished(q) && <Button class="suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number))} target="_blank" rel="noopener" title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></Button>}
         </QuestionHead>
+        {walkthroughs && isPublished(q) && <Walkthrough videos={walkthroughsFor(p, q)} />}
         {questionNote(p, q) && <Alert class="paper-note" title="Note">{questionNote(p, q)}</Alert>}
         {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return x.alike < 2 ? (
           <p class="seen-twin">The same question is on this series' other paper:{' '}

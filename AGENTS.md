@@ -55,6 +55,7 @@ same PR. Put progress notes in the GitHub issue, not only in your own memory.
    - `ai/<id>.json`: the AI reader's output
    - `mcq-why/<id>.json`: MCQ explanations
    - `notes.json`: notes shown to students
+   - `walkthroughs.json`: videos that work one question through (`pipeline/walkthroughs.py`)
    - `resources.json`, `../contributors.json`: community data
 
    After changing a reviews file, re-apply it as `review.py` does (`reviews.apply(paper, rv)`, then write the
