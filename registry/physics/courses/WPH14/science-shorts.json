@@ -1,0 +1,616 @@
+{
+ "title": "WPH14 with Science Shorts",
+ "intro": "Unit 4 of IAL Physics (further mechanics, fields and particles) in 22 short, quick videos by Science Shorts: one idea per video, his practical videos, and his \"All of ...\" summaries to recap each topic. He made them for UK A levels, so now and then he mentions something the IAL doesn't ask for. One short written lesson, drafted by an AI, covers what his videos don't. Each topic ends with real past-paper questions on it, and the course ends with his whole-unit review.",
+ "sections": [
+  {
+   "title": "Momentum",
+   "lessons": [
+    {
+     "id": "momentum",
+     "title": "Momentum",
+     "points": [
+      "81",
+      "85"
+     ],
+     "minutes": 21,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-54"
+      }
+     ]
+    },
+    {
+     "id": "kinetic-energy-from-momentum-and-core-practicals-9-and-10",
+     "title": "Kinetic energy from momentum, and core practicals 9 and 10",
+     "points": [
+      "82",
+      "84",
+      "86"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Science Shorts' momentum video covers impulse and collisions. This short written lesson adds one equation and the two Unit 4 momentum practicals."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Ek = p²/2m"
+      },
+      {
+       "type": "text",
+       "text": "Since p = mv, v = p/m, so Ek = ½mv² = ½m(p/m)² = **p²/2m**. **Example:** a 2.0 kg mass with momentum 6.0 kg m s⁻¹ has Ek = 6.0² ÷ (2 × 2.0) = 9.0 J (check: v = 3.0 m s⁻¹ and ½ × 2.0 × 3.0² = 9.0 J)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP9: force and change of momentum"
+      },
+      {
+       "type": "text",
+       "text": "A trolley is pulled along a bench by a string over a pulley to a hanging mass, which provides the force F. Measure how long the force acts (t) and the trolley's final velocity v with a light gate. Since FΔt = Δp, the impulse should equal the change in momentum mv. Repeat with different forces or times and compare FΔt with mΔv, or plot one against the other: a straight line through the origin with gradient 1 confirms it."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP10: analysing collisions with ICT"
+      },
+      {
+       "type": "text",
+       "text": "Film a collision between two small spheres (ball bearings or marbles on a flat table top) from directly above, with a ruler in view for scale. Step through the video frame by frame: the frame rate gives the time between frames, so the positions give each sphere's velocity before and after. Resolve each velocity into components along two perpendicular directions and check that momentum is conserved in each. Then compare the total kinetic energy before and after: the same means elastic, less means inelastic."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A 0.50 kg ball has momentum 2.0 kg m s⁻¹. What is its kinetic energy?",
+         "options": [
+          "1.0 J",
+          "2.0 J",
+          "4.0 J",
+          "8.0 J"
+         ],
+         "answer": 2,
+         "why": "Ek = p²/2m = 4.0 ÷ 1.0 = 4.0 J."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: momentum",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Circular motion",
+   "lessons": [
+    {
+     "id": "circular-motion",
+     "title": "Circular motion",
+     "points": [
+      "87",
+      "88",
+      "89",
+      "90",
+      "91"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-81"
+      }
+     ]
+    },
+    {
+     "id": "all-of-periodic-motion-in-10-minutes",
+     "title": "All of periodic motion in 10 minutes",
+     "points": [
+      "87",
+      "88",
+      "89",
+      "90",
+      "91"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-82"
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: circular motion",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "87",
+        "88",
+        "89",
+        "90",
+        "91"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Electric fields",
+   "lessons": [
+    {
+     "id": "gravitational-and-electric-fields",
+     "title": "Gravitational and electric fields",
+     "points": [
+      "92",
+      "93",
+      "94",
+      "95",
+      "96",
+      "97",
+      "98",
+      "99"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-83"
+      }
+     ]
+    },
+    {
+     "id": "all-of-gravitational-and-electric-fields-in-12-minutes",
+     "title": "All of gravitational and electric fields in 12 minutes",
+     "points": [
+      "92",
+      "93",
+      "94",
+      "95",
+      "96",
+      "97",
+      "98",
+      "99"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-84"
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: electric fields",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Capacitors",
+   "lessons": [
+    {
+     "id": "capacitors",
+     "title": "Capacitors",
+     "points": [
+      "100",
+      "101",
+      "102",
+      "104"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-85"
+      }
+     ]
+    },
+    {
+     "id": "core-practical-charging-and-discharging-a-capacitor",
+     "title": "Core practical: charging and discharging a capacitor",
+     "points": [
+      "103"
+     ],
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-86"
+      }
+     ]
+    },
+    {
+     "id": "core-practical-the-capacitor-discharge-log-graph",
+     "title": "Core practical: the capacitor discharge log graph",
+     "points": [
+      "103",
+      "104"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-87"
+      }
+     ]
+    },
+    {
+     "id": "all-of-capacitors-in-5-minutes",
+     "title": "All of capacitors in 5 minutes",
+     "points": [
+      "100",
+      "101",
+      "102",
+      "103",
+      "104"
+     ],
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-88"
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: capacitors",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "100",
+        "101",
+        "102",
+        "103",
+        "104"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Magnetic fields and induction",
+   "lessons": [
+    {
+     "id": "magnetic-fields-flux-density-and-the-motor-effect",
+     "title": "Magnetic fields, flux density and the motor effect",
+     "points": [
+      "105",
+      "107"
+     ],
+     "minutes": 20,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-89"
+      }
+     ]
+    },
+    {
+     "id": "charges-in-magnetic-fields",
+     "title": "Charges in magnetic fields",
+     "points": [
+      "106",
+      "114",
+      "115",
+      "116"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-90"
+      }
+     ]
+    },
+    {
+     "id": "induction-the-dynamo-effect-and-lenzs-law",
+     "title": "Induction, the dynamo effect and Lenz's law",
+     "points": [
+      "108",
+      "110"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-91"
+      }
+     ]
+    },
+    {
+     "id": "induced-emf-and-faradays-law",
+     "title": "Induced e.m.f. and Faraday's law",
+     "points": [
+      "105",
+      "108",
+      "110"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-92"
+      }
+     ]
+    },
+    {
+     "id": "ac-generation-and-back-emf",
+     "title": "AC generation and back e.m.f.",
+     "points": [
+      "108"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-93"
+      }
+     ]
+    },
+    {
+     "id": "transformers",
+     "title": "Transformers",
+     "points": [
+      "109"
+     ],
+     "minutes": 6,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-94"
+      }
+     ]
+    },
+    {
+     "id": "all-of-magnetic-fields-in-15-minutes",
+     "title": "All of magnetic fields in 15 minutes",
+     "points": [
+      "105",
+      "106",
+      "107",
+      "108",
+      "109",
+      "110"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-95"
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: magnetic fields and induction",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nuclear and particle physics",
+   "lessons": [
+    {
+     "id": "atomic-structure",
+     "title": "Atomic structure",
+     "points": [
+      "111"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-96"
+      }
+     ]
+    },
+    {
+     "id": "nuclear-radius-and-alpha-scattering",
+     "title": "Nuclear radius and alpha scattering",
+     "points": [
+      "112"
+     ],
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-97"
+      }
+     ]
+    },
+    {
+     "id": "electron-diffraction",
+     "title": "Electron diffraction",
+     "points": [
+      "113"
+     ],
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-68"
+      }
+     ]
+    },
+    {
+     "id": "particle-physics",
+     "title": "Particle physics",
+     "points": [
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121",
+      "122",
+      "123",
+      "124"
+     ],
+     "minutes": 34,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-98"
+      }
+     ]
+    },
+    {
+     "id": "all-of-particles-and-quantum-in-15-minutes",
+     "title": "All of particles and quantum in 15 minutes",
+     "points": [
+      "118",
+      "119",
+      "120",
+      "121",
+      "122",
+      "123",
+      "124"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-72"
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: nuclear and particle physics",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Unit review",
+   "lessons": [
+    {
+     "id": "review-all-of-edexcel-a-level-physics-in-two-hours",
+     "title": "Review: all of Edexcel A level Physics in two hours",
+     "points": [
+      "81",
+      "83",
+      "85",
+      "87",
+      "88",
+      "89",
+      "90",
+      "91",
+      "92",
+      "93",
+      "94",
+      "95",
+      "96",
+      "97",
+      "98",
+      "99",
+      "100",
+      "101",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106",
+      "107",
+      "108",
+      "109",
+      "110",
+      "111",
+      "112",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121",
+      "122",
+      "123",
+      "124"
+     ],
+     "minutes": 125,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-99"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

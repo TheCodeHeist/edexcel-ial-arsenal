@@ -1,0 +1,682 @@
+{
+ "title": "WPH12 with Science Shorts",
+ "intro": "Unit 2 of IAL Physics (waves and electricity) in 20 short, quick videos by Science Shorts: one idea per video, his practical videos, and his \"All of ...\" summaries to recap each topic. He made them for UK A levels, so now and then he mentions something the IAL doesn't ask for. Three short written lessons, drafted by an AI, cover what his videos don't. Each topic ends with real past-paper questions on it, and the course ends with his whole-unit review.",
+ "sections": [
+  {
+   "title": "Waves",
+   "lessons": [
+    {
+     "id": "waves",
+     "title": "Waves",
+     "points": [
+      "33",
+      "34",
+      "35",
+      "36",
+      "37"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-62"
+      }
+     ]
+    },
+    {
+     "id": "stationary-waves-and-phase",
+     "title": "Stationary waves and phase",
+     "points": [
+      "37",
+      "39",
+      "40",
+      "41",
+      "42"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-63"
+      }
+     ]
+    },
+    {
+     "id": "core-practical-stationary-waves-on-a-string",
+     "title": "Core practical: stationary waves on a string",
+     "points": [
+      "42",
+      "43"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-64"
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: waves",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Refraction, polarisation and diffraction",
+   "lessons": [
+    {
+     "id": "refraction-and-total-internal-reflection",
+     "title": "Refraction and total internal reflection",
+     "points": [
+      "45",
+      "46",
+      "47",
+      "55"
+     ],
+     "minutes": 20,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-65"
+      }
+     ]
+    },
+    {
+     "id": "diffraction-youngs-double-slit-and-gratings",
+     "title": "Diffraction: Young's double slit and gratings",
+     "points": [
+      "39",
+      "40",
+      "50",
+      "51"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-66"
+      }
+     ]
+    },
+    {
+     "id": "practical-youngs-double-slit",
+     "title": "Practical: Young's double slit",
+     "points": [
+      "39",
+      "40"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-67"
+      }
+     ]
+    },
+    {
+     "id": "electron-diffraction",
+     "title": "Electron diffraction",
+     "points": [
+      "53",
+      "54"
+     ],
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-68"
+      }
+     ]
+    },
+    {
+     "id": "core-practicals-4-and-6-and-refractive-index",
+     "title": "Core practicals 4 and 6, and measuring refractive index",
+     "points": [
+      "38",
+      "48",
+      "52"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Science Shorts' videos teach the wave physics behind these measurements. This short written lesson covers how each one is done."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP4: the speed of sound in air"
+      },
+      {
+       "type": "text",
+       "text": "Connect a signal generator to a loudspeaker and to one channel of a two-beam oscilloscope. Put a microphone in front of the speaker and connect it to the other channel. Move the microphone away from the speaker until the two traces are back in phase: it has moved one wavelength λ. Measure the distance for several wavelengths and divide, to reduce the uncertainty. Read the frequency f from the signal generator (or from the period on the oscilloscope, f = 1/T), then **v = fλ**."
+      },
+      {
+       "type": "text",
+       "text": "**Example:** at 2000 Hz the traces come back into phase every 0.17 m, so v = 2000 × 0.17 = 340 m s⁻¹."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Measuring the refractive index of a glass block"
+      },
+      {
+       "type": "text",
+       "text": "Put a glass block on paper and draw round it. Shine a ray from a ray box into one side at a measured angle of incidence i, mark where it leaves, and join the points to draw the ray inside the block. Measure the angle of refraction r with a protractor. Repeat for several angles. Going from air into glass, n = sin i ÷ sin r, so a graph of sin i against sin r is a straight line through the origin with **gradient n**."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP6: the wavelength of laser light with a diffraction grating"
+      },
+      {
+       "type": "text",
+       "text": "Shine a laser through a diffraction grating onto a screen a measured distance D away. Measure the distance between the two first-order bright spots and halve it to get x, then θ = tan⁻¹(x/D). The grating spacing d = 1 ÷ (lines per metre). Then **λ = d sin θ ÷ n**, with n = 1 for the first order. Using higher orders as well gives more readings. Never look into the laser beam."
+      },
+      {
+       "type": "text",
+       "text": "**Example:** a grating with 300 lines per mm has d = 1 ÷ 300 000 = 3.33 × 10⁻⁶ m. If the first order is at 11.0°, λ = 3.33 × 10⁻⁶ × sin 11.0° = 6.36 × 10⁻⁷ m (636 nm)."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "In CP4 the traces come back into phase each time the microphone moves 0.25 m, at 1360 Hz. What is the speed of sound?",
+         "options": [
+          "170 m s⁻¹",
+          "340 m s⁻¹",
+          "544 m s⁻¹",
+          "5440 m s⁻¹"
+         ],
+         "answer": 1,
+         "why": "λ = 0.25 m, so v = fλ = 1360 × 0.25 = 340 m s⁻¹."
+        },
+        {
+         "q": "A graph of sin i against sin r for a block has gradient 1.50. What does this give?",
+         "options": [
+          "The critical angle",
+          "The refractive index of the block",
+          "The speed of light in the block",
+          "The angle of incidence"
+         ],
+         "answer": 1,
+         "why": "n = sin i ÷ sin r, so the gradient is the refractive index, 1.50."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pulse-echo",
+     "title": "Pulse-echo",
+     "points": [
+      "56"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Science Shorts' waves videos cover reflection and transmission at a boundary. This short written lesson covers how echoes of a pulse are used to find where things are."
+      },
+      {
+       "type": "text",
+       "text": "A short pulse of waves (ultrasound in medical scans, sound in sonar, radio waves in radar) is sent out. Part of it reflects at each boundary between two media, and the time t for each echo to return is measured. The pulse travels there and back, so the **distance to the boundary = vt ÷ 2**, where v is the wave speed in the medium."
+      },
+      {
+       "type": "text",
+       "text": "**Example:** ultrasound travels at about 1500 m s⁻¹ in soft tissue. An echo returns after 40 μs, so the boundary is 1500 × 40 × 10⁻⁶ ÷ 2 = 0.030 m (3.0 cm) deep."
+      },
+      {
+       "type": "text",
+       "text": "How much detail you get is limited by:\n\n- **the wavelength:** details smaller than about a wavelength can't be resolved, so shorter wavelengths (higher frequencies) show finer detail\n- **the pulse duration:** two boundaries close together give echoes that overlap if the pulse is long, so shorter pulses separate them better"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A sonar pulse in water (speed 1500 m s⁻¹) returns from the sea bed after 0.20 s. How deep is the water?",
+         "options": [
+          "75 m",
+          "150 m",
+          "300 m",
+          "600 m"
+         ],
+         "answer": 1,
+         "why": "Distance = vt ÷ 2 = 1500 × 0.20 ÷ 2 = 150 m."
+        },
+        {
+         "q": "Why do shorter pulses give more detail?",
+         "options": [
+          "They travel faster",
+          "Echoes from boundaries close together don't overlap",
+          "They have a longer wavelength",
+          "They carry more energy"
+         ],
+         "answer": 1,
+         "why": "A long pulse is still being sent while the echo from a nearby boundary returns, so the echoes run into each other."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "all-of-waves-in-15-minutes",
+     "title": "All of waves in 15 minutes",
+     "points": [
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "39",
+      "40",
+      "41",
+      "42",
+      "44",
+      "45",
+      "46",
+      "47",
+      "49",
+      "50",
+      "51",
+      "53",
+      "54",
+      "55"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-69"
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: refraction, polarisation and diffraction",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Quantum",
+   "lessons": [
+    {
+     "id": "the-photoelectric-effect",
+     "title": "The photoelectric effect",
+     "points": [
+      "57",
+      "58",
+      "59",
+      "60",
+      "62"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-70"
+      }
+     ]
+    },
+    {
+     "id": "energy-levels-and-emission-spectra",
+     "title": "Energy levels and emission spectra",
+     "points": [
+      "61",
+      "63"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-71"
+      }
+     ]
+    },
+    {
+     "id": "all-of-particles-and-quantum-in-15-minutes",
+     "title": "All of particles and quantum in 15 minutes",
+     "points": [
+      "53",
+      "54",
+      "57",
+      "58",
+      "59",
+      "60",
+      "61",
+      "62",
+      "63"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-72"
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: quantum",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Electric circuits",
+   "lessons": [
+    {
+     "id": "charge-current-potential-difference-and-resistance",
+     "title": "Charge, current, potential difference and resistance",
+     "points": [
+      "64",
+      "65",
+      "66",
+      "70",
+      "80"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-73"
+      }
+     ]
+    },
+    {
+     "id": "kirchhoffs-laws",
+     "title": "Kirchhoff's laws",
+     "points": [
+      "67"
+     ],
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-74"
+      }
+     ]
+    },
+    {
+     "id": "series-parallel-and-potential-dividers",
+     "title": "Series, parallel and potential dividers",
+     "points": [
+      "67",
+      "68",
+      "75",
+      "76"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-75"
+      }
+     ]
+    },
+    {
+     "id": "resistivity",
+     "title": "Resistivity",
+     "points": [
+      "71"
+     ],
+     "minutes": 3,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-76"
+      }
+     ]
+    },
+    {
+     "id": "core-practical-resistivity",
+     "title": "Core practical: resistivity",
+     "points": [
+      "72"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-77"
+      }
+     ]
+    },
+    {
+     "id": "emf-and-internal-resistance",
+     "title": "E.m.f. and internal resistance",
+     "points": [
+      "77"
+     ],
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-78"
+      }
+     ]
+    },
+    {
+     "id": "core-practical-emf-and-internal-resistance",
+     "title": "Core practical: e.m.f. and internal resistance",
+     "points": [
+      "78"
+     ],
+     "minutes": 4,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-79"
+      }
+     ]
+    },
+    {
+     "id": "potential-along-a-uniform-wire",
+     "title": "Potential along a uniform wire",
+     "points": [
+      "74"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "This short written lesson covers one point Science Shorts' electricity videos don't spell out."
+      },
+      {
+       "type": "text",
+       "text": "A uniform wire has the same resistance per unit length all along it. With a current through it, the p.d. across any length is I × R, and R is proportional to the length, so **the potential falls steadily (linearly) along the wire**. A graph of potential against distance from one end is a straight line."
+      },
+      {
+       "type": "text",
+       "text": "**Example:** a 1.00 m uniform wire has 3.0 V across it. A point 0.25 m from the 0 V end is at 3.0 × 0.25 ÷ 1.00 = 0.75 V. A sliding contact on such a wire gives any p.d. from 0 to 3.0 V: this is how a potentiometer works."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A uniform 2.0 m wire has 6.0 V across it. What is the p.d. between two points 0.50 m apart on it?",
+         "options": [
+          "0.50 V",
+          "1.5 V",
+          "3.0 V",
+          "6.0 V"
+         ],
+         "answer": 1,
+         "why": "The potential falls 3.0 V per metre, so 0.50 m has 1.5 V across it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "all-of-electricity-in-15-minutes",
+     "title": "All of electricity in 15 minutes",
+     "points": [
+      "64",
+      "65",
+      "66",
+      "67",
+      "68",
+      "69",
+      "70",
+      "71",
+      "73",
+      "75",
+      "76",
+      "77",
+      "79",
+      "80"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-80"
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: electric circuits",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Unit review",
+   "lessons": [
+    {
+     "id": "review-all-of-edexcel-as-physics-in-an-hour",
+     "title": "Review: all of Edexcel AS Physics in an hour",
+     "points": [
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "39",
+      "40",
+      "41",
+      "42",
+      "44",
+      "45",
+      "46",
+      "47",
+      "49",
+      "50",
+      "51",
+      "53",
+      "54",
+      "55",
+      "57",
+      "58",
+      "59",
+      "60",
+      "61",
+      "62",
+      "63",
+      "64",
+      "65",
+      "66",
+      "67",
+      "68",
+      "69",
+      "70",
+      "71",
+      "73",
+      "75",
+      "76",
+      "77",
+      "79",
+      "80"
+     ],
+     "minutes": 60,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-61"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
