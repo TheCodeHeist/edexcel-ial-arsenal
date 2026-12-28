@@ -90,6 +90,115 @@
      ]
     },
     {
+     "id": "key-points-1",
+     "title": "Key points: algebraic expressions",
+     "points": [
+      "P1.1.1",
+      "P1.1.10",
+      "P1.1.2"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Indices"
+      },
+      {
+       "type": "text",
+       "text": "- $a^m \\times a^n = a^{m+n}$ and $a^m \\div a^n = a^{m-n}$\n- $(a^m)^n = a^{mn}$ and $(ab)^n = a^n b^n$\n- $a^0 = 1$, $a^{-m} = \\frac{1}{a^m}$, $a^{\\frac{1}{n}} = \\sqrt[n]{a}$ and $a^{\\frac{m}{n}} = \\left(\\sqrt[n]{a}\\right)^m$\n\nWith a fractional power, take the root first: the numbers stay small."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Brackets and factorising"
+      },
+      {
+       "type": "text",
+       "text": "- Multiply every term in one bracket by every term in the other.\n- Take out the highest common factor first, then look for a quadratic to factorise.\n- The difference of two squares: $x^2 - y^2 = (x + y)(x - y)$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Surds"
+      },
+      {
+       "type": "text",
+       "text": "- $\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$ and $\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$\n- Simplify a surd by taking out the biggest square factor: $\\sqrt{50} = \\sqrt{25}\\sqrt{2} = 5\\sqrt{2}$.\n- To rationalise $\\frac{1}{\\sqrt{a}}$, multiply top and bottom by $\\sqrt{a}$. To rationalise $\\frac{1}{a + \\sqrt{b}}$, multiply top and bottom by $a - \\sqrt{b}$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Work out $8^{\\frac{2}{3}}$.",
+         "options": [
+          "$\\frac{16}{3}$",
+          "$4$",
+          "$2$",
+          "$\\frac{1}{4}$"
+         ],
+         "answer": 1,
+         "why": "The cube root of $8$ is $2$, and $2^2 = 4$."
+        },
+        {
+         "q": "Simplify $x^3 \\times x^{-5}$.",
+         "options": [
+          "$x^{-15}$",
+          "$x^{8}$",
+          "$x^{-2}$",
+          "$x^{2}$"
+         ],
+         "answer": 2,
+         "why": "Add the powers: $3 + (-5) = -2$."
+        },
+        {
+         "q": "Write $\\sqrt{50}$ in its simplest form.",
+         "options": [
+          "$5\\sqrt{2}$",
+          "$25\\sqrt{2}$",
+          "$2\\sqrt{5}$",
+          "$10\\sqrt{5}$"
+         ],
+         "answer": 0,
+         "why": "$50 = 25 \\times 2$, and $\\sqrt{25} = 5$."
+        },
+        {
+         "q": "Rationalise the denominator of $\\frac{1}{\\sqrt{3} - 1}$.",
+         "options": [
+          "$\\frac{\\sqrt{3} - 1}{2}$",
+          "$\\sqrt{3} + 1$",
+          "$\\frac{\\sqrt{3} + 1}{4}$",
+          "$\\frac{\\sqrt{3} + 1}{2}$"
+         ],
+         "answer": 3,
+         "why": "Multiply top and bottom by $\\sqrt{3} + 1$. The bottom becomes $(\\sqrt{3})^2 - 1^2 = 2$."
+        },
+        {
+         "q": "Factorise $x^2 - 9$.",
+         "options": [
+          "$(x - 3)^2$",
+          "$(x + 3)(x - 3)$",
+          "$(x + 9)(x - 1)$",
+          "$(x + 3)^2$"
+         ],
+         "answer": 1,
+         "why": "It's a difference of two squares: $x^2 - 3^2$."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-1",
      "title": "Past-paper questions: algebraic expressions",
      "blocks": [
@@ -179,6 +288,129 @@
       {
        "type": "resource",
        "resource": "r11-12"
+      }
+     ]
+    },
+    {
+     "id": "key-points-2",
+     "title": "Key points: quadratic functions",
+     "points": [
+      "P1.1.5",
+      "P1.1.3",
+      "P1.1.4"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Solving quadratic equations"
+      },
+      {
+       "type": "text",
+       "text": "- Factorise when you can, and set each bracket equal to $0$.\n- Otherwise use the formula: $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ for $ax^2 + bx + c = 0$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Completing the square"
+      },
+      {
+       "type": "text",
+       "text": "- $x^2 + bx = \\left(x + \\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2$\n- For $ax^2 + bx + c$, take out $a$ from the first two terms first.\n- $y = a(x + p)^2 + q$ has its turning point at $(-p, q)$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Functions and their graphs"
+      },
+      {
+       "type": "text",
+       "text": "- A function's roots are the values of $x$ where $f(x) = 0$: where its graph meets the $x$-axis.\n- A quadratic graph with a positive $x^2$ term is a ∪ shape; with a negative one, a ∩ shape."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "The discriminant"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "$b^2 - 4ac$",
+         "Roots of $ax^2 + bx + c = 0$"
+        ],
+        [
+         "$> 0$",
+         "two different real roots"
+        ],
+        [
+         "$= 0$",
+         "one repeated root"
+        ],
+        [
+         "$< 0$",
+         "no real roots"
+        ]
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Write $x^2 + 6x + 2$ in the form $(x + p)^2 + q$.",
+         "options": [
+          "$(x + 3)^2 + 2$",
+          "$(x + 6)^2 - 34$",
+          "$(x + 3)^2 - 7$",
+          "$(x + 3)^2 - 11$"
+         ],
+         "answer": 2,
+         "why": "$x^2 + 6x = (x + 3)^2 - 9$, and $-9 + 2 = -7$."
+        },
+        {
+         "q": "Where is the turning point of $y = (x - 2)^2 + 5$?",
+         "options": [
+          "$(2, 5)$",
+          "$(-2, 5)$",
+          "$(2, -5)$",
+          "$(5, 2)$"
+         ],
+         "answer": 0,
+         "why": "The smallest value of $(x - 2)^2$ is $0$, when $x = 2$, which makes $y = 5$."
+        },
+        {
+         "q": "$x^2 + 4x + k = 0$ has equal roots. What is $k$?",
+         "options": [
+          "$-4$",
+          "$16$",
+          "$2$",
+          "$4$"
+         ],
+         "answer": 3,
+         "why": "Equal roots means $b^2 - 4ac = 0$: $16 - 4k = 0$, so $k = 4$."
+        },
+        {
+         "q": "How many real roots does $2x^2 - 3x + 5 = 0$ have?",
+         "options": [
+          "Two different real roots",
+          "One repeated root",
+          "No real roots"
+         ],
+         "answer": 2,
+         "why": "$b^2 - 4ac = 9 - 40 = -31$, which is negative."
+        }
+       ]
       }
      ]
     },
@@ -301,6 +533,104 @@
      ]
     },
     {
+     "id": "key-points-3",
+     "title": "Key points: equations and inequalities",
+     "points": [
+      "P1.1.6",
+      "P1.1.11",
+      "P1.1.9",
+      "P1.1.7",
+      "P1.1.8"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Simultaneous equations"
+      },
+      {
+       "type": "text",
+       "text": "- Two linear equations: eliminate one letter (add or subtract), or substitute.\n- One linear and one quadratic: rearrange the linear one for $x$ or $y$, and substitute it into the quadratic.\n- The solutions are where the two graphs cross. If substituting gives a quadratic, its discriminant says whether the line crosses the curve twice ($> 0$), touches it ($= 0$, a tangent) or misses it ($< 0$)."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Inequalities"
+      },
+      {
+       "type": "text",
+       "text": "- Solve a linear inequality like an equation, but turn the sign round when you multiply or divide by a negative number.\n- For a quadratic inequality, find the critical values (where it equals $0$) and sketch the graph.\n- With a positive $x^2$ term, the quadratic is below $0$ between the critical values and above $0$ outside them.\n- Answers can be written in set notation, like $\\{x : x < 2\\} \\cup \\{x : x > 3\\}$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Inequalities on graphs"
+      },
+      {
+       "type": "text",
+       "text": "- $f(x) > g(x)$ where the graph of $f$ is above the graph of $g$.\n- To show a region, draw $<$ and $>$ boundaries as dashed lines and $\\le$ and $\\ge$ boundaries as solid lines."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Solve $x^2 - 5x + 6 < 0$.",
+         "options": [
+          "$2 < x < 3$",
+          "$x < 2$ or $x > 3$",
+          "$-3 < x < -2$",
+          "$x < -3$ or $x > -2$"
+         ],
+         "answer": 0,
+         "why": "$x^2 - 5x + 6 = (x - 2)(x - 3)$. The ∪-shaped graph is below the $x$-axis between $2$ and $3$."
+        },
+        {
+         "q": "Solve $-2x > 6$.",
+         "options": [
+          "$x > -3$",
+          "$x < -3$",
+          "$x < 3$",
+          "$x > 3$"
+         ],
+         "answer": 1,
+         "why": "Dividing by $-2$ turns the sign round."
+        },
+        {
+         "q": "The line $y = x + k$ is a tangent to $y = x^2$. What is $k$?",
+         "options": [
+          "$\\frac{1}{4}$",
+          "$-4$",
+          "$0$",
+          "$-\\frac{1}{4}$"
+         ],
+         "answer": 3,
+         "why": "$x^2 = x + k$ gives $x^2 - x - k = 0$. A tangent means $b^2 - 4ac = 0$: $1 + 4k = 0$."
+        },
+        {
+         "q": "When you shade the region $y < 2x + 1$, how do you draw the line $y = 2x + 1$?",
+         "options": [
+          "As a solid line",
+          "As a dashed line"
+         ],
+         "answer": 1,
+         "why": "The points on the line aren't in the region, because the inequality is strict ($<$)."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-3",
      "title": "Past-paper questions: equations and inequalities",
      "blocks": [
@@ -406,6 +736,135 @@
      ]
     },
     {
+     "id": "key-points-4",
+     "title": "Key points: graphs and transformations",
+     "points": [
+      "P1.1.11",
+      "P1.1.12"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Cubic and reciprocal graphs"
+      },
+      {
+       "type": "text",
+       "text": "- $y = (x - a)(x - b)(x - c)$ crosses the $x$-axis at $a$, $b$ and $c$, and meets the $y$-axis where $x = 0$.\n- A repeated root, like the $x^2$ in $y = x^2(x - 3)$, is where the graph touches the $x$-axis without crossing it.\n- With a positive $x^3$ term the graph goes from bottom left to top right; with a negative one, from top left to bottom right.\n- $y = \\frac{k}{x}$ and $y = \\frac{k}{x^2}$ have asymptotes $x = 0$ and $y = 0$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Points of intersection"
+      },
+      {
+       "type": "text",
+       "text": "- The number of solutions of $f(x) = g(x)$ is the number of times the two graphs cross."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Transformations"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Equation",
+         "What happens to $y = f(x)$"
+        ],
+        [
+         "$y = f(x) + a$",
+         "moves up by $a$"
+        ],
+        [
+         "$y = f(x + a)$",
+         "moves left by $a$"
+        ],
+        [
+         "$y = af(x)$",
+         "stretches vertically, scale factor $a$"
+        ],
+        [
+         "$y = f(ax)$",
+         "stretches horizontally, scale factor $\\frac{1}{a}$"
+        ],
+        [
+         "$y = -f(x)$",
+         "reflects in the $x$-axis"
+        ],
+        [
+         "$y = f(-x)$",
+         "reflects in the $y$-axis"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "A change inside the bracket acts on $x$, and does the opposite of what it looks like."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "How does $y = f(x + 3)$ move the graph of $y = f(x)$?",
+         "options": [
+          "3 to the right",
+          "3 up",
+          "3 to the left",
+          "3 down"
+         ],
+         "answer": 2,
+         "why": "A change inside the bracket acts on $x$ the opposite way: $+3$ moves it left."
+        },
+        {
+         "q": "Which transformation turns $y = f(x)$ into $y = f(2x)$?",
+         "options": [
+          "A horizontal stretch, scale factor $2$",
+          "A horizontal stretch, scale factor $\\frac{1}{2}$",
+          "A vertical stretch, scale factor $2$",
+          "A vertical stretch, scale factor $\\frac{1}{2}$"
+         ],
+         "answer": 1,
+         "why": "Inside the bracket, multiplying $x$ by $2$ squashes the graph to half its width."
+        },
+        {
+         "q": "What does the graph of $y = x^2(x - 3)$ do at $x = 0$?",
+         "options": [
+          "It touches the $x$-axis",
+          "It crosses the $x$-axis",
+          "It has an asymptote"
+         ],
+         "answer": 0,
+         "why": "$x = 0$ is a repeated root, from the $x^2$."
+        },
+        {
+         "q": "The point $(4, 6)$ is on $y = f(x)$. Which point is on $y = 3f(x)$?",
+         "options": [
+          "$(12, 6)$",
+          "$(\\frac{4}{3}, 6)$",
+          "$(4, 9)$",
+          "$(4, 18)$"
+         ],
+         "answer": 3,
+         "why": "A vertical stretch, scale factor $3$, multiplies the $y$-coordinate by $3$."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-4",
      "title": "Past-paper questions: graphs and transformations",
      "blocks": [
@@ -476,6 +935,114 @@
       {
        "type": "resource",
        "resource": "r11-29"
+      }
+     ]
+    },
+    {
+     "id": "key-points-5",
+     "title": "Key points: straight-line graphs",
+     "points": [
+      "P1.2.1",
+      "P1.2.2"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Lines"
+      },
+      {
+       "type": "text",
+       "text": "- The gradient between $(x_1, y_1)$ and $(x_2, y_2)$ is $m = \\frac{y_2 - y_1}{x_2 - x_1}$.\n- A line can be written $y = mx + c$, where $c$ is where it crosses the $y$-axis, or $y - y_1 = m(x - x_1)$ through a point $(x_1, y_1)$.\n- $ax + by + c = 0$ is the same line, with $a$, $b$ and $c$ whole numbers. To find its gradient, rearrange it to $y = mx + c$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Parallel and perpendicular lines"
+      },
+      {
+       "type": "text",
+       "text": "- Parallel lines have the same gradient.\n- Perpendicular lines have gradients that multiply to $-1$: the perpendicular gradient to $m$ is $-\\frac{1}{m}$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Length and area"
+      },
+      {
+       "type": "text",
+       "text": "- The distance between $(x_1, y_1)$ and $(x_2, y_2)$ is $\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.\n- For the area of a triangle on a grid, look for a base and a perpendicular height."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is the gradient of the line through $(1, 2)$ and $(3, 8)$?",
+         "options": [
+          "$\\frac{1}{3}$",
+          "$3$",
+          "$6$",
+          "$2$"
+         ],
+         "answer": 1,
+         "why": "$\\frac{8 - 2}{3 - 1} = \\frac{6}{2} = 3$."
+        },
+        {
+         "q": "A line is perpendicular to $y = 2x + 1$. What is its gradient?",
+         "options": [
+          "$2$",
+          "$-2$",
+          "$-\\frac{1}{2}$",
+          "$\\frac{1}{2}$"
+         ],
+         "answer": 2,
+         "why": "$2 \\times \\left(-\\frac{1}{2}\\right) = -1$."
+        },
+        {
+         "q": "What is the equation of the line through $(2, 3)$ with gradient $4$?",
+         "options": [
+          "$y = 4x - 5$",
+          "$y = 4x + 3$",
+          "$y = 4x - 11$",
+          "$y = 4x + 5$"
+         ],
+         "answer": 0,
+         "why": "$y - 3 = 4(x - 2)$, so $y = 4x - 5$."
+        },
+        {
+         "q": "What is the gradient of $2x + 3y - 6 = 0$?",
+         "options": [
+          "$\\frac{2}{3}$",
+          "$-\\frac{3}{2}$",
+          "$2$",
+          "$-\\frac{2}{3}$"
+         ],
+         "answer": 3,
+         "why": "Rearranged: $y = -\\frac{2}{3}x + 2$."
+        },
+        {
+         "q": "How far is $(3, 4)$ from the origin?",
+         "options": [
+          "$7$",
+          "$5$",
+          "$25$",
+          "$\\sqrt{7}$"
+         ],
+         "answer": 1,
+         "why": "$\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$."
+        }
+       ]
       }
      ]
     },
@@ -583,6 +1150,104 @@
      ]
     },
     {
+     "id": "key-points-6",
+     "title": "Key points: trigonometric ratios",
+     "points": [
+      "P1.3.1",
+      "P1.3.3",
+      "P1.1.12"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Triangles"
+      },
+      {
+       "type": "text",
+       "text": "- The cosine rule: $a^2 = b^2 + c^2 - 2bc\\cos A$. Use it with three sides, or two sides and the angle between them.\n- The sine rule: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$. Use it with a side and the angle opposite it.\n- Area $= \\frac{1}{2}ab\\sin C$, with $C$ the angle between sides $a$ and $b$.\n- Finding an angle with the sine rule can give two answers, $\\theta$ and $180° - \\theta$, because $\\sin\\theta = \\sin(180° - \\theta)$. Check whether both fit the triangle."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Graphs of sine, cosine and tangent"
+      },
+      {
+       "type": "text",
+       "text": "- $y = \\sin x$ and $y = \\cos x$ repeat every $360°$ and stay between $-1$ and $1$.\n- $y = \\tan x$ repeats every $180°$, with asymptotes at $x = 90°, 270°, \\ldots$\n- They transform like any graph: $y = \\sin 2x$ repeats every $180°$, and $y = \\sin(x + 90°)$ is $y = \\sin x$ moved $90°$ left."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A triangle has sides $5$ cm and $8$ cm, with $30°$ between them. What is its area?",
+         "options": [
+          "$10$ cm²",
+          "$20$ cm²",
+          "$40$ cm²",
+          "$10\\sqrt{3}$ cm²"
+         ],
+         "answer": 0,
+         "why": "$\\frac{1}{2} \\times 5 \\times 8 \\times \\sin 30° = 20 \\times \\frac{1}{2} = 10$."
+        },
+        {
+         "q": "Solve $\\sin x = 0.5$ for $0° \\le x \\le 180°$.",
+         "options": [
+          "$30°$ only",
+          "$60°$ and $120°$",
+          "$30°$ and $150°$",
+          "$30°$ and $210°$"
+         ],
+         "answer": 2,
+         "why": "$\\sin(180° - 30°) = \\sin 30°$, so $150°$ works too."
+        },
+        {
+         "q": "You know all three sides of a triangle. Which rule finds an angle?",
+         "options": [
+          "The sine rule",
+          "The cosine rule",
+          "Area $= \\frac{1}{2}ab\\sin C$"
+         ],
+         "answer": 1,
+         "why": "The sine rule needs an angle and the side opposite it; with only sides, use the cosine rule."
+        },
+        {
+         "q": "How often does $y = \\tan x$ repeat?",
+         "options": [
+          "Every $360°$",
+          "Every $90°$",
+          "Every $180°$"
+         ],
+         "answer": 2,
+         "why": "Its period is $180°$, half that of sine and cosine."
+        },
+        {
+         "q": "How often does $y = \\sin 2x$ repeat?",
+         "options": [
+          "Every $180°$",
+          "Every $720°$",
+          "Every $360°$",
+          "Every $90°$"
+         ],
+         "answer": 0,
+         "why": "Multiplying $x$ by $2$ is a horizontal stretch, scale factor $\\frac{1}{2}$, so the $360°$ period halves."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-6",
      "title": "Past-paper questions: trigonometric ratios",
      "blocks": [
@@ -640,6 +1305,104 @@
       {
        "type": "resource",
        "resource": "r11-38"
+      }
+     ]
+    },
+    {
+     "id": "key-points-7",
+     "title": "Key points: radian measure",
+     "points": [
+      "P1.3.2"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- $\\pi$ radians $= 180°$. To turn degrees into radians, multiply by $\\frac{\\pi}{180}$.\n- Useful ones: $30° = \\frac{\\pi}{6}$, $45° = \\frac{\\pi}{4}$, $60° = \\frac{\\pi}{3}$, $90° = \\frac{\\pi}{2}$.\n- With $\\theta$ in radians, in a circle of radius $r$:"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "What",
+         "Formula"
+        ],
+        [
+         "Arc length",
+         "$s = r\\theta$"
+        ],
+        [
+         "Area of a sector",
+         "$A = \\frac{1}{2}r^2\\theta$"
+        ],
+        [
+         "Area of a segment",
+         "$A = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "These formulae only work with $\\theta$ in radians, so put your calculator in radian mode."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is $60°$ in radians?",
+         "options": [
+          "$\\frac{\\pi}{6}$",
+          "$\\frac{\\pi}{3}$",
+          "$\\frac{2\\pi}{3}$",
+          "$\\frac{\\pi}{4}$"
+         ],
+         "answer": 1,
+         "why": "$60 \\times \\frac{\\pi}{180} = \\frac{\\pi}{3}$."
+        },
+        {
+         "q": "An arc has radius $5$ cm and angle $0.8$ radians. How long is it?",
+         "options": [
+          "$10$ cm",
+          "$20$ cm",
+          "$4$ cm",
+          "$3.2$ cm"
+         ],
+         "answer": 2,
+         "why": "$s = r\\theta = 5 \\times 0.8 = 4$."
+        },
+        {
+         "q": "What is the area of a sector with radius $6$ cm and angle $\\frac{\\pi}{3}$?",
+         "options": [
+          "$6\\pi$ cm²",
+          "$2\\pi$ cm²",
+          "$12\\pi$ cm²",
+          "$3\\pi$ cm²"
+         ],
+         "answer": 0,
+         "why": "$\\frac{1}{2} \\times 36 \\times \\frac{\\pi}{3} = 6\\pi$."
+        },
+        {
+         "q": "Which formula gives the area of a segment?",
+         "options": [
+          "$\\frac{1}{2}r^2\\theta$",
+          "$\\frac{1}{2}r^2\\sin\\theta$",
+          "$r\\theta - \\sin\\theta$",
+          "$\\frac{1}{2}r^2(\\theta - \\sin\\theta)$"
+         ],
+         "answer": 3,
+         "why": "It's the sector, $\\frac{1}{2}r^2\\theta$, take away the triangle, $\\frac{1}{2}r^2\\sin\\theta$."
+        }
+       ]
       }
      ]
     },
@@ -898,6 +1661,115 @@
      ]
     },
     {
+     "id": "key-points-8",
+     "title": "Key points: differentiation",
+     "points": [
+      "P1.4.2",
+      "P1.4.3",
+      "P1.4.1"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Differentiating"
+      },
+      {
+       "type": "text",
+       "text": "- If $y = x^n$, then $\\frac{dy}{dx} = nx^{n-1}$. If $y = ax^n$, then $\\frac{dy}{dx} = anx^{n-1}$.\n- A number on its own differentiates to $0$.\n- Differentiate a sum or difference one term at a time.\n- Write roots and fractions as powers first: $\\sqrt{x} = x^{\\frac{1}{2}}$ and $\\frac{1}{x^2} = x^{-2}$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Gradients, tangents and normals"
+      },
+      {
+       "type": "text",
+       "text": "- The gradient of a curve at a point is $\\frac{dy}{dx}$ worked out there.\n- The tangent at $(x_1, y_1)$ is $y - y_1 = m(x - x_1)$, with $m$ the gradient there.\n- The normal is perpendicular to the tangent, so its gradient is $-\\frac{1}{m}$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Second derivatives"
+      },
+      {
+       "type": "text",
+       "text": "- Differentiating $\\frac{dy}{dx}$ again gives the second derivative, $\\frac{d^2y}{dx^2}$ or $f''(x)$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Differentiate $3x^4$.",
+         "options": [
+          "$12x^4$",
+          "$3x^3$",
+          "$12x^3$",
+          "$4x^3$"
+         ],
+         "answer": 2,
+         "why": "Multiply by the power, then take $1$ off it: $3 \\times 4x^3$."
+        },
+        {
+         "q": "$y = \\sqrt{x}$. What is $\\frac{dy}{dx}$?",
+         "options": [
+          "$\\frac{1}{2\\sqrt{x}}$",
+          "$2\\sqrt{x}$",
+          "$\\frac{1}{2}\\sqrt{x}$",
+          "$\\frac{3}{2}x^{\\frac{3}{2}}$"
+         ],
+         "answer": 0,
+         "why": "$y = x^{\\frac{1}{2}}$, so $\\frac{dy}{dx} = \\frac{1}{2}x^{-\\frac{1}{2}} = \\frac{1}{2\\sqrt{x}}$."
+        },
+        {
+         "q": "What is the gradient of $y = x^2 - 3x$ at $x = 2$?",
+         "options": [
+          "$-2$",
+          "$1$",
+          "$4$",
+          "$7$"
+         ],
+         "answer": 1,
+         "why": "$\\frac{dy}{dx} = 2x - 3$, which is $1$ at $x = 2$."
+        },
+        {
+         "q": "The tangent to a curve at P has gradient $4$. What is the gradient of the normal at P?",
+         "options": [
+          "$-4$",
+          "$\\frac{1}{4}$",
+          "$4$",
+          "$-\\frac{1}{4}$"
+         ],
+         "answer": 3,
+         "why": "The normal is perpendicular to the tangent: $4 \\times \\left(-\\frac{1}{4}\\right) = -1$."
+        },
+        {
+         "q": "$y = x^3$. What is $\\frac{d^2y}{dx^2}$?",
+         "options": [
+          "$3x^2$",
+          "$6x$",
+          "$6$",
+          "$x$"
+         ],
+         "answer": 1,
+         "why": "$\\frac{dy}{dx} = 3x^2$, and differentiating again gives $6x$."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-8",
      "title": "Past-paper questions: differentiation",
      "blocks": [
@@ -956,6 +1828,79 @@
       {
        "type": "resource",
        "resource": "r11-46"
+      }
+     ]
+    },
+    {
+     "id": "key-points-9",
+     "title": "Key points: integration",
+     "points": [
+      "P1.5.2",
+      "P1.5.1"
+     ],
+     "source": "ai",
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- Integrating is differentiating backwards: $\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + c$, for any $n$ except $-1$.\n- Add $1$ to the power, then divide by the new power. Integrate a sum one term at a time.\n- Always add $+ c$: differentiating any number gives $0$, so you can't tell which number was there.\n- Write roots and fractions as powers first, as for differentiating.\n- If you know a point on the curve, put it in to find $c$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Work out $\\int 6x^2 \\, dx$.",
+         "options": [
+          "$12x + c$",
+          "$2x^3 + c$",
+          "$6x^3 + c$",
+          "$3x^3 + c$"
+         ],
+         "answer": 1,
+         "why": "$\\frac{6x^3}{3} = 2x^3$."
+        },
+        {
+         "q": "$f'(x) = 2x$ and $f(1) = 4$. What is $f(x)$?",
+         "options": [
+          "$x^2 + 4$",
+          "$x^2 + 1$",
+          "$x^2 + 3$",
+          "$2x^2 + 2$"
+         ],
+         "answer": 2,
+         "why": "$f(x) = x^2 + c$, and $1 + c = 4$, so $c = 3$."
+        },
+        {
+         "q": "Work out $\\int x^{-2} \\, dx$.",
+         "options": [
+          "$-\\frac{1}{x} + c$",
+          "$\\frac{1}{x} + c$",
+          "$-\\frac{2}{x^3} + c$",
+          "$-\\frac{1}{3x^3} + c$"
+         ],
+         "answer": 0,
+         "why": "$\\frac{x^{-1}}{-1} = -x^{-1} = -\\frac{1}{x}$."
+        },
+        {
+         "q": "Why does an indefinite integral need $+ c$?",
+         "options": [
+          "Because the answer is only an estimate",
+          "Because differentiating any number gives $0$, so it could have been there",
+          "Because $c$ is always $0$"
+         ],
+         "answer": 1,
+         "why": "Many curves have the same gradient function. They differ only by a number added on."
+        }
+       ]
       }
      ]
     },
