@@ -35,6 +35,7 @@
       case 'quiz': return `Quiz, ${b.questions.length} question${b.questions.length === 1 ? '' : 's'}`;
       case 'resource': return b.link?.title || BLOCK_WORDS.resource.label;
       case 'lab': return b.slug || 'Lab';
+      case 'paper': return b.paper || BLOCK_WORDS.paper.label;
       default: return `Practice${b.points.length ? `: ${b.points.join(', ')}` : ''}`;
     }
   }

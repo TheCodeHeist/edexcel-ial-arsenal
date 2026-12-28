@@ -361,6 +361,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
   would bury the topic videos. `pipeline/walkthroughs.py` matches them from the channel's own titles, drops any
   whose unit and P/M/S label disagree, and lists for a hand check any whose topic words share nothing with the
   question; a wrong match goes in its `EXCLUDE`. A series' "(R)" paper is never matched to our A paper.
+- **A whole past paper is its own lesson block, `paper`** (2026-12-28, the owner's "both": walkthroughs on each
+  question and whole papers in a course's Exam practice). The block names one of the unit's papers
+  (`{"type": "paper", "paper": "WMA11_2025_10"}`, Markdown `![[paper:WMA11_2025_10]]`). The lesson sends the student
+  to the paper's own page to sit it (mark scheme, PDFs and their credit stay there), then goes through its questions
+  one at a time, as a pager (owner, 2026-12-28: "a pager of one question at a time, instead of a long page"), each
+  with its walkthrough videos from `walkthroughs.json`, played in place from a thumbnail. Videos aren't copied into
+  `resources.json` for this, for the same reason as above, and a new walkthrough shows up in every course that uses
+  the paper without touching the course. Any course in any subject can use it; a question nobody has filmed says so.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
 ## Issue #8 — one route for every suggestion (2026-12-17)

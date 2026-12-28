@@ -678,7 +678,7 @@ def course_lesson(x, n, ctx):
     return out
 
 
-BLOCK_TYPES = ("heading", "text", "table", "resource", "quiz", "lab", "practice")
+BLOCK_TYPES = ("heading", "text", "table", "resource", "quiz", "lab", "practice", "paper")
 WRITTEN_BLOCKS = ("heading", "text", "table", "quiz")     # WRITTEN_BLOCKS in courseRules.ts
 
 
@@ -755,6 +755,10 @@ def course_block(b, bw, ctx):
             raise Invalid(f"{bw}: pick one of the site's labs.")
         tab = plain(b.get("tab"), 40, f"{bw}: the tab")
         return {"type": kind, "slug": b["slug"], **({"tab": tab} if tab else {})}
+    if kind == "paper":
+        if b.get("paper") not in ctx["papers"]:
+            raise Invalid(f"{bw}: pick one of the {ctx['unit']} past papers.")
+        return {"type": kind, "paper": b["paper"]}
     points = b.get("points")
     if not isinstance(points, list) or not 1 <= len(points) <= 20:
         raise Invalid(f"{bw}: pick 1 to 20 spec points to practise.")
@@ -821,6 +825,8 @@ def plan_course(form, issue, author):
 
     resources = json.loads((REG / subject / "resources.json").read_text())["resources"] if (REG / subject / "resources.json").exists() else []
     ctx = {"unit": unit, "points": {p["id"] for g in u["groups"] for p in g["points"]}, "labs": lab_slugs(),
+           # the unit's past papers: registry/<subject>/papers/<UNIT>_<year>_<month>[_A].json
+           "papers": {f.stem for f in (REG / subject / "papers").glob(f"{unit}_*.json")},
            "resources": {r["id"] for r in resources}, "urls": {r["url"].rstrip("/"): r["title"] for r in resources}}
     secs, seen, added, changed, kept, links = [], set(), [], [], [], []
     if not 1 <= len(outline["sections"]) <= 30:

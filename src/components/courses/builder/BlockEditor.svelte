@@ -25,6 +25,13 @@
   const onUnit = $derived(data.resources.filter((r) => r.points.some((p) => unitPoints.has(p))));
   const others = $derived(data.resources.filter((r) => !r.points.some((p) => unitPoints.has(p))));
   const labs = $derived([...data.labs].sort((a, b) => Number(b.units.includes(unit)) - Number(a.units.includes(unit))));
+  const papers = $derived(data.papers.filter((p) => p.unit === unit));
+  const paper = $derived(papers.find((p) => p.id === block.paper));
+  function pickPaper(id: string) {
+    block.paper = id;
+    const p = papers.find((x) => x.id === id);
+    if (p && !lesson.title.trim()) lesson.title = `${p.name}, question by question`;
+  }
 
   let mode = $state<'pick' | 'link'>('pick');
   $effect.pre(() => { if (block.link && !block.resource) mode = 'link'; });
@@ -130,6 +137,18 @@
     <p class="bk-hint">Say what to try in it in a text block next to it.</p>
   {:else}
     <p class="bk-hint">This subject has no labs yet. Remove this block, or pick another kind.</p>
+  {/if}
+{:else if block.type === 'paper'}
+  {#if papers.length}
+    <label class="bk-f"><span>Past paper</span>
+      <NativeSelect value={block.paper} onchange={(e) => pickPaper((e.currentTarget as HTMLSelectElement).value)}>
+        <option value="">Choose one…</option>
+        {#each papers as p (p.id)}<option value={p.id}>{p.name}{p.videos ? ` (videos for ${p.videos} of ${p.questions} questions)` : ''}</option>{/each}
+      </NativeSelect>
+    </label>
+    <p class="bk-hint">{paper && !paper.videos ? 'Nobody has filmed this paper yet, so the lesson lists its questions without videos.' : 'Students sit it on its own page first, then watch each question worked through.'}</p>
+  {:else}
+    <p class="bk-hint">This unit has no past papers on the site yet. Remove this block, or pick another kind.</p>
   {/if}
 {:else}
   <PointPicker {groups} bind:chosen={block.points} label="Spec points to practise" />

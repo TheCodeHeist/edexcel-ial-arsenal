@@ -13,9 +13,10 @@
   import { fromMarkdown, toMarkdown, MARKDOWN_EXAMPLES } from '../../../lib/papers/courseMarkdown';
   import { BLOCK_WORDS } from './words';
 
-  let { lesson = $bindable(), data, onchange }: {
+  let { lesson = $bindable(), data, unit, onchange }: {
     lesson: EditLesson;
     data: BuilderData;
+    unit: string;
     /** a change was made (an AI-written lesson becomes the writer's) */
     onchange?: () => void;
   } = $props();
@@ -54,7 +55,9 @@
     requestAnimationFrame(() => { box?.focus(); box?.setSelectionRange(caret, caret); });
   }
   const add = (t: BlockType) =>
-    insert(t === 'practice' ? `![[practice:${lesson.points.join(' ') || 'P1.1.1'}]]` : MARKDOWN_EXAMPLES[t]);
+    insert(t === 'practice' ? `![[practice:${lesson.points.join(' ') || 'P1.1.1'}]]`
+      : t === 'paper' ? `![[paper:${data.papers.find((p) => p.unit === unit)?.id ?? 'WMA11_2025_10'}]]`
+      : MARKDOWN_EXAMPLES[t]);
   function pick(e: Event) {
     const sel = e.currentTarget as HTMLSelectElement;
     const r = data.resources.find((x) => x.id === sel.value);

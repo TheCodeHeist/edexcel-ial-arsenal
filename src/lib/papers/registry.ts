@@ -228,9 +228,9 @@ export function questionNote(p: Paper, q: Question): string | undefined {
    address is built here from the video id rather than stored. */
 interface WalkthroughFile {
   makers: Record<string, { name: string; url: string }>;
-  papers: Record<string, Record<string, { video: string; part?: string; by: string }[]>>;
+  papers: Record<string, Record<string, { video: string; part?: string; by: string; title?: string }[]>>;
 }
-export interface Walkthrough { url: string; part?: string; maker: { name: string; url: string } }
+export interface Walkthrough { url: string; part?: string; title?: string; maker: { name: string; url: string } }
 const WALKTHROUGH_FILES = import.meta.glob<WalkthroughFile>('/registry/*/walkthroughs.json', { eager: true, import: 'default' });
 for (const [file, w] of Object.entries(WALKTHROUGH_FILES)) {
   for (const [paper, qs] of Object.entries(w.papers)) {
@@ -242,9 +242,16 @@ for (const [file, w] of Object.entries(WALKTHROUGH_FILES)) {
 export function walkthroughsFor(p: Paper, q: Question): Walkthrough[] {
   const w = WALKTHROUGH_FILES[`/registry/${p.subject}/walkthroughs.json`];
   return (w?.papers[p.id]?.[String(q.number)] ?? []).map((v) => ({
-    url: `https://www.youtube.com/watch?v=${v.video}`, ...(v.part ? { part: v.part } : {}), maker: w!.makers[v.by],
+    url: `https://www.youtube.com/watch?v=${v.video}`, ...(v.part ? { part: v.part } : {}), ...(v.title ? { title: v.title } : {}), maker: w!.makers[v.by],
   }));
 }
+/** What a walkthrough link says, among a question's videos: a second video on the same part (or on the whole
+    question) is the same work done another way. */
+export const walkthroughLabel = (videos: Walkthrough[], i: number) => {
+  const v = videos[i];
+  return videos.slice(0, i).some((u) => u.part === v.part) ? (v.part ? `${v.part} another way` : 'Another way')
+    : videos.length === 1 || !v.part ? 'Watch it worked through' : `Watch ${v.part} worked through`;
+};
 /** Whether a video covers a part ('3(b)(ii)'): it does if it names no parts, or names the part's first letter or
     numeral ('(a), (b)', '(a-c)', '(ii)'). */
 export function walkthroughCovers(v: Walkthrough, label: string): boolean {

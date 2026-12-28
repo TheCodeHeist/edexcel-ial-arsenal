@@ -27,6 +27,8 @@ export interface EditBlock {
   tab: string;
   /** a practice block's spec points */
   points: string[];
+  /** a paper block's past paper */
+  paper: string;
 }
 export interface EditLesson {
   /** this lesson's place in the editor, stable while it's open */
@@ -69,7 +71,7 @@ export const uid = () => `${Date.now().toString(36)}-${(n++).toString(36)}`;
 
 export function blankBlock(type: BlockType): EditBlock {
   return { uid: uid(), type, text: '', level: 2, rows: type === 'table' ? [['', ''], ['', '']] : [], questions: type === 'quiz' ? [blankQuestion()] : [],
-           slug: '', tab: '', points: [] };
+           slug: '', tab: '', points: [], paper: '' };
 }
 export const blankQuestion = (): QuizQuestion => ({ q: '', options: ['', ''], answer: -1, why: '' });
 /** A new lesson, starting with one block. Who wrote it is filled in from the writer's name when the file is made
@@ -86,7 +88,8 @@ export const editBlock = (b: Block): EditBlock => {
            ...(b.type === 'resource' ? { resource: b.resource, link: b.link && { ...b.link } } : {}),
            ...(b.type === 'quiz' ? { questions: b.questions.map((q) => ({ ...q, options: [...q.options], why: q.why ?? '' })) } : {}),
            ...(b.type === 'lab' ? { slug: b.slug, tab: (x.tab as string) ?? '' } : {}),
-           ...(b.type === 'practice' ? { points: [...b.points] } : {}) };
+           ...(b.type === 'practice' ? { points: [...b.points] } : {}),
+           ...(b.type === 'paper' ? { paper: b.paper } : {}) };
 };
 
 /** A lesson saved before lessons were made of blocks (one type each), as blocks. Drafts kept in a browser or a file
@@ -173,6 +176,7 @@ export function fileBlock(b: EditBlock): Block {
     case 'quiz': return { type: 'quiz', questions: b.questions.map((q) => ({ q: q.q, options: [...q.options], answer: q.answer, ...(q.why?.trim() ? { why: q.why } : {}) })) };
     case 'lab': return { type: 'lab', slug: b.slug, ...(b.tab.trim() ? { tab: b.tab.trim() } : {}) };
     case 'practice': return { type: 'practice', points: [...b.points] };
+    case 'paper': return { type: 'paper', paper: b.paper };
   }
 }
 
@@ -182,6 +186,8 @@ export interface BuilderData {
   units: { code: string; title: string; groups: { id: string; title: string; points: { id: string; short: string }[] }[] }[];
   resources: { id: string; title: string; type: string; creator: string; points: string[] }[];
   labs: { slug: string; title: string; units: string[] }[];
+  /** past papers, newest first: how many questions each has, and how many of them have a video */
+  papers: { id: string; unit: string; name: string; questions: number; videos: number }[];
   courses: { unit: string; id: string; file: CourseFile }[];
 }
 

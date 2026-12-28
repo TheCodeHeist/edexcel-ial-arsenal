@@ -11,6 +11,7 @@
      ![[https://…|Title|Who made it|video]]   a new link: its title, who made it, and its kind
      ![[lab:graph#derivative]]  a lab, and the tab to open it on
      ![[practice:P1.4.1 P1.4.2]] past-paper practice on these spec points
+     ![[paper:WMA11_2025_10]]   a whole past paper of the unit, with the videos for each question
      ```quiz                    a quiz: "? " starts a question, "- [x]" is the right option, "> " the reason
      ? What is 2 + 2?
      - [ ] 3
@@ -69,6 +70,7 @@ export function toMarkdown(blocks: Block[], titleOf: (id: string) => string | un
       }
       case 'lab': out.push(`![[lab:${b.slug}${b.tab ? `#${b.tab}` : ''}]]`); break;
       case 'practice': out.push(`![[practice:${b.points.join(' ')}]]`); break;
+      case 'paper': out.push(`![[paper:${b.paper}]]`); break;
       case 'quiz': {
         const qs = b.questions.map((q) => [
           `? ${q.q.split('\n')[0]}${q.q.includes('\n') ? `\n${esc(q.q.slice(q.q.indexOf('\n') + 1), STARTS_PART)}` : ''}`,
@@ -126,6 +128,7 @@ export function fromMarkdown(md: string): ReadResult {
       const body = m[1];
       if ((m = /^lab:([^#]*)(?:#(.*))?$/.exec(body))) blocks.push({ type: 'lab', slug: m[1].trim(), ...(m[2]?.trim() ? { tab: m[2].trim() } : {}) });
       else if ((m = /^practice:(.*)$/.exec(body))) blocks.push({ type: 'practice', points: m[1].split(/[\s,]+/).filter(Boolean) });
+      else if ((m = /^paper:(.*)$/.exec(body))) blocks.push({ type: 'paper', paper: m[1].trim() });
       else {
         const f = splitOn(body).map((x) => unescField(x.trim()));
         if (/^https?:\/\//.test(f[0])) {
@@ -178,4 +181,5 @@ export const MARKDOWN_EXAMPLES: Record<Block['type'], string> = {
   quiz: '```quiz\n? Your question\n- [ ] A wrong option\n- [x] The right option\n> Why it\'s right\n```',
   lab: '![[lab:the-lab-name]]',
   practice: '![[practice:P1.4.1 P1.4.2]]',
+  paper: '![[paper:WMA11_2025_10]]',
 };

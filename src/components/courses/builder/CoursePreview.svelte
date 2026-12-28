@@ -76,6 +76,9 @@
               {:else if b.type === 'lab'}
                 {@const t = data.labs.find((x) => x.slug === b.slug)}
                 <p>{t ? `Opens ${t.title}${b.tab ? `, on the ${b.tab} tab` : ''}.` : 'No lab picked yet.'}</p>
+              {:else if b.type === 'paper'}
+                {@const p = data.papers.find((x) => x.id === b.paper)}
+                <p>{p ? `The ${p.name}, to sit, then its ${p.questions} questions${p.videos ? ` (${p.videos} with videos)` : ''}.` : 'No past paper picked yet.'}</p>
               {:else}
                 <p>Past-paper questions and a mock on {b.points.length ? b.points.join(', ') : 'the spec points you pick'}.</p>
               {/if}

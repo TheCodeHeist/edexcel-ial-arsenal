@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export interface CurriculumLesson { key: string; title: string; href: string; label: string; icon: 'play' | 'notebook' | 'quiz' | 'flask' | 'pencil'; minutes?: number }
+  export interface CurriculumLesson { key: string; title: string; href: string; label: string; icon: 'play' | 'notebook' | 'quiz' | 'flask' | 'pencil' | 'paper'; minutes?: number }
   export interface CurriculumSection { title: string; lessons: CurriculumLesson[] }
 </script>
 
