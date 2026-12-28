@@ -9,6 +9,7 @@
 .ui-pagination-gap{color:var(--muted);padding:0 2px}
 .ui-pagination-range{font:600 12px/1 var(--f-mono);color:var(--muted)}
 .flat .ui-pagination-n{border-color:var(--hair);background:var(--card)}
+.flat .ui-pagination-n[aria-current='page']{background:var(--ink);border-color:var(--ink)}
 :root[data-surface="phone"] .ui-pagination-range{flex-basis:100%;text-align:center}
 .flat .pq-pager{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
 .flat .pq-pg{display:inline-flex;align-items:center;gap:12px;min-width:0;padding:10px 14px;border:1px solid var(--hair);border-radius:var(--r-lg);

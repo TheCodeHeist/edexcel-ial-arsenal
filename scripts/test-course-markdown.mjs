@@ -42,6 +42,7 @@ const cases = {
     { type: 'lab', slug: 'graph' },
     { type: 'practice', points: ['P1.4.1', 'P1.4.2'] },
     { type: 'practice', points: [] },
+    { type: 'paper', paper: 'WMA11_2025_10' },
     { type: 'quiz', questions: [
       { q: 'What is $2+2$?', options: ['3', '4'], answer: 1, why: 'Count.\n\nThen count again.' },
       { q: 'Line one\n> not a reason\n\n- [x] not an option\n? not a question', options: ['a', 'b', 'c'], answer: -1 },

@@ -274,6 +274,8 @@ def test_course():
     tmp = sandbox()
     (tmp / "registry/maths").mkdir(parents=True, exist_ok=True)
     shutil.copy(REAL / "registry/maths/topics.json", tmp / "registry/maths/topics.json")
+    (tmp / "registry/maths/papers").mkdir(exist_ok=True)
+    (tmp / "registry/maths/papers/WMA11_2025_10.json").write_text("{}")
     unit = json.loads((tmp / "registry/maths/topics.json").read_text())["units"][0]
     p1, p2 = [p["id"] for p in unit["groups"][0]["points"][:2]]
     lab = sorted(contribute.lab_slugs())[0]
@@ -288,7 +290,8 @@ def test_course():
                     {"type": "quiz", "questions": [{"q": "What is $2^2 2^3$?", "options": ["$2^5$", "$2^6$"], "answer": 0}]}]},
         {"id": "check", "title": "Check", "blocks": [{"type": "quiz", "questions": [{"q": "What is $2^3$?", "options": ["6", "8"], "answer": 1, "why": "2 x 2 x 2."}]}]},
         {"id": "try", "title": "Try it", "blocks": [{"type": "lab", "slug": lab}]},
-        {"id": "practise", "title": "Practise", "blocks": [{"type": "practice", "points": [p1]}]}]}]}
+        {"id": "practise", "title": "Practise", "blocks": [{"type": "practice", "points": [p1]}]},
+        {"id": "paper", "title": "A whole paper", "blocks": [{"type": "paper", "paper": "WMA11_2025_10"}]}]}]}
     out = contribute.check("course", course_post(outline), 7, "")
     assert out["ok"], out["comment"]
     assert "New lessons" in out["comment"] and "example.org/indices" in out["comment"]
@@ -302,6 +305,7 @@ def test_course():
     assert "\n\n" in lessons["laws"]["blocks"][1]["text"] and lessons["laws"]["blocks"][2]["rows"][1] == ["$a^m a^n$", "$2^5$"]
     # only lessons with something written in them say who wrote them
     assert "source" not in lessons["try"] and lessons["check"]["source"] == "student"
+    assert lessons["paper"]["blocks"] == [{"type": "paper", "paper": "WMA11_2025_10"}] and "source" not in lessons["paper"]
     # the pasted link is now a resource, credited to its maker
     res = json.loads((tmp / "registry/maths/resources.json").read_text())["resources"]
     assert res[0]["id"] == "r7-1" and res[0]["creator"] == "Some channel" and res[0]["points"] == [p1]
@@ -312,7 +316,7 @@ def test_course():
     lessons["laws"]["source"], lessons["laws"]["checked"] = "ai", True
     f.write_text(json.dumps(course, indent=1))
     changed = {"title": "Indices, fast", "intro": "A quick run.", "sections": [{"title": "Indices", "lessons": [
-        "watch", "laws", {**outline["sections"][0]["lessons"][2], "title": "Check yourself"}, "practise"]}]}
+        "watch", "laws", {**outline["sections"][0]["lessons"][2], "title": "Check yourself"}, "practise", "paper"]}]}
     post = course_post(changed, "Changes to this course", details="Renamed the quiz and took out the lab.", name="Ana")
     out = contribute.check("course", post, 8, "")
     assert out["ok"], out["comment"]
@@ -325,7 +329,7 @@ def test_course():
     assert "try" not in got and [c["name"] for c in after["by"]] == ["Kai", "Ana"]
 
     # a lesson sent whole but unchanged keeps its writer too
-    same = {**changed, "sections": [{"title": "Indices", "lessons": ["watch", {k: v for k, v in got["laws"].items() if k not in ("source", "by", "checked", "issue")}, "check", "practise"]}]}
+    same = {**changed, "sections": [{"title": "Indices", "lessons": ["watch", {k: v for k, v in got["laws"].items() if k not in ("source", "by", "checked", "issue")}, "check", "practise", "paper"]}]}
     out = contribute.check("course", course_post(same, "Changes to this course", details="Nothing really changed."), 9, "")
     assert not out["ok"] and "doesn't change anything" in out["comment"]
 
@@ -343,6 +347,7 @@ def test_course():
         (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][0], "blocks": [{"type": "resource", "link": {**link, "url": "javascript:alert(1)"}}]}]}]}, course="x4"), "block 1"),
         (course_post(changed, "Changes to this course", details=""), "Tell us more"),
         (course_post(outline, course="x5", subject="Physics"), "isn't a Physics unit"),
+        (course_post({**outline, "sections": [{"title": "S", "lessons": [{"id": "p", "title": "P", "blocks": [{"type": "paper", "paper": "WMA12_2025_10"}]}]}]}, course="x10"), "one of the WMA11 past papers"),
     ]
     for post, says in bad:
         out = contribute.check("course", post, 10, "")

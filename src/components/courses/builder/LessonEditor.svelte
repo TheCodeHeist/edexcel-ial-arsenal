@@ -101,7 +101,7 @@
   </div>
 
   {#if view === 'markdown'}
-    <LessonMarkdown bind:lesson {data} onchange={claim} />
+    <LessonMarkdown bind:lesson {data} {unit} onchange={claim} />
   {:else}
   <div class="le-blocks" oninput={claim} onclick={claimClick} role="presentation">
     {#each lesson.blocks as b, i (b.uid)}

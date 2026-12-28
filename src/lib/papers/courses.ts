@@ -22,7 +22,8 @@
                { "type": "heading", "level": 3, "text": "Check" },
                { "type": "quiz", "questions": [{ "q": "…", "options": ["…", "…"], "answer": 0, "why": "…" }] },
                { "type": "lab", "slug": "graph-lab", "tab": "…" },
-               { "type": "practice", "points": ["P1.1.1", "P1.1.2"] }
+               { "type": "practice", "points": ["P1.1.1", "P1.1.2"] },
+               { "type": "paper", "paper": "WMA11_2025_10" }
              ] }
          ] }
        ]
@@ -33,7 +34,8 @@
    maths) and `table` are written for the course; `resource` is a video or notes from resources.json (so it's
    credited, reviewed and link-checked like any other resource, and a YouTube video plays on the page); `quiz` is a
    short check with a reason for every answer; `lab` opens one of our labs; `practice` is the real past-paper
-   questions on its spec points, with a mock made only of them. A lesson's icon is what it mostly is (lessonKind()).
+   questions on its spec points, with a mock made only of them; `paper` is one of the unit's past papers, whole,
+   each question with the videos that work it through (walkthroughs.json, credited to their channel). A lesson's icon is what it mostly is (lessonKind()).
 
    Who wrote what is never hidden. Every lesson with words or a quiz in it says where it came from: `source` is
    "student", "maintainer" or "ai". AI drafts are made only on a maintainer's call, are labelled on the page, and show
@@ -48,9 +50,9 @@
 
    The build fails on a file that points at nothing or breaks a rule (the checks at the bottom). A course's and a
    lesson's ids never change once published, because the student's progress is kept by them (progress.svelte.ts). */
-import type { Subject } from './types';
+import type { Subject, Paper } from './types';
 import type { Credit } from '../contribute';
-import { topicList, partsByTopic, resourcesFor, type Resource } from './registry';
+import { topicList, partsByTopic, resourcesFor, papersForUnit, paperSlug, walkthroughsFor, hasMarkScheme, type Resource, type Walkthrough } from './registry';
 import { TOOLS } from '../../data/tools';
 import { renderLessonText, renderLessonLine } from './lessonText';
 
@@ -78,7 +80,9 @@ export type BlockView =
   | { type: 'resource'; resource?: Resource }
   | { type: 'quiz'; quiz: QuizView }
   | { type: 'lab'; title: string; href: string }
-  | { type: 'practice'; points: { id: string; short: string; parts: number }[]; mockHref: string };
+  | { type: 'practice'; points: { id: string; short: string; parts: number }[]; mockHref: string }
+  | { type: 'paper'; name: string; href: string; marks: number; minutes: number; ms: boolean;
+      questions: { number: number; marks: number; href: string; topics: string[]; videos: Walkthrough[] }[] };
 export interface Lesson {
   id: string;
   /** progress key: '<unit>/<course>/<lesson>' */
@@ -120,12 +124,13 @@ export interface Course {
 }
 
 /** What a lesson type is called on the page, and its icon. */
-export const LESSON_TYPES: Record<LessonType, { label: string; icon: 'play' | 'notebook' | 'quiz' | 'flask' | 'pencil' }> = {
+export const LESSON_TYPES: Record<LessonType, { label: string; icon: 'play' | 'notebook' | 'quiz' | 'flask' | 'pencil' | 'paper' }> = {
   resource: { label: 'Video', icon: 'play' },
   article: { label: 'Lesson', icon: 'notebook' },
   quiz: { label: 'Quiz', icon: 'quiz' },
   lab: { label: 'Lab', icon: 'flask' },
   practice: { label: 'Practice', icon: 'pencil' },
+  paper: { label: 'Past paper', icon: 'paper' },
 };
 /** A resource lesson is called what its resource is. */
 export const lessonLabel = (l: Lesson) =>
@@ -150,6 +155,10 @@ const filesFor = (subject: Subject, unit: string) => Object.entries(COURSE_FILES
   .flatMap(([path, f]) => { const m = /^\/registry\/([^/]+)\/courses\/([^/]+)\/([^/]+)\.json$/.exec(path); return m && m[1] === subject && m[2] === unit ? [[m[3], f] as const] : []; });
 const mockHref = (subject: Subject, unit: string, topics: string[] = []) =>
   `/next/${subject}/mock/?${new URLSearchParams({ unit, ...(topics.length ? { topics: topics.join(',') } : {}) })}`;
+/** '2025-10' → 'October 2025' */
+const seriesName = (s: string) => `${({ '01': 'January', '05': 'May', '06': 'June', '10': 'October', '11': 'November' } as Record<string, string>)[s.slice(5)] ?? s.slice(5)} ${s.slice(0, 4)}`;
+/** 'October 2025 paper', 'June 2025 paper A': what a past paper is called in a course. */
+export const paperName = (p: Paper) => `${seriesName(p.series)} paper${p.variant ? ` ${p.variant}` : ''}`;
 /* About 200 words a minute; LaTeX and Markdown marks don't count. */
 const readMinutes = (text: string) => Math.max(1, Math.round(text.replace(/\$[^$]*\$/g, ' x ').split(/\s+/).filter(Boolean).length / 200));
 /* AI drafts show only once a maintainer has read them. */
@@ -174,6 +183,7 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
   const point = (id: string) => ({ id, short: all.find((p) => p.id === id)?.short ?? id, parts: parts.get(id)?.length ?? 0 });
 
   const resources = resourcesFor(subject);
+  const papers = papersForUnit(subject, unit);
   const view = (b: Block, i: number): BlockView => {
     switch (b.type) {
       case 'heading': return { type: 'heading', level: b.level, html: renderLessonLine(b.text), anchor: `${slugOf(b.text)}-${i + 1}` };
@@ -184,6 +194,13 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
         options: x.options.map((o) => ({ html: renderLessonLine(o), text: o.replace(/\$/g, '') })) })) };
       case 'lab': { const t = TOOLS.find((x) => x.slug === b.slug)!; return { type: 'lab', title: t.title, href: `/next/${t.subject}/${t.slug}/${b.tab ? `#${b.tab}` : ''}` }; }
       case 'practice': return { type: 'practice', points: b.points.map(point), mockHref: mockHref(subject, unit, b.points) };
+      case 'paper': {
+        const p = papers.find((x) => x.id === b.paper)!;
+        const href = `/next/${subject}/papers/${paperSlug(p)}/`;
+        return { type: 'paper', name: paperName(p), href, marks: p.totalMarks, minutes: p.durationMin, ms: hasMarkScheme(p),
+                 questions: p.questions.map((q) => ({ number: q.number, marks: q.marks, href: `${href}#q${q.number}`, videos: walkthroughsFor(p, q),
+                   topics: [...new Set(q.parts.flatMap((x) => x.topics ?? []))].map((t) => all.find((x) => x.id === t)?.short ?? t) })) };
+      }
     }
   };
   const sections = file.sections.map((sec) => ({
@@ -194,7 +211,8 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
       // without a time given: reading at about 200 words a minute, plus a little for each quiz question
       const words = l.blocks.flatMap((b) => (b.type === 'text' ? [b.text] : b.type === 'table' ? b.rows.flat() : [])).join(' ');
       const questions = l.blocks.reduce((n, b) => n + (b.type === 'quiz' ? b.questions.length : 0), 0);
-      const guess = words.trim() || questions ? (words.trim() ? readMinutes(words) : 0) + Math.round(questions * 0.75) : undefined;
+      const paper = blocks.reduce((n, b) => n + (b.type === 'paper' ? b.minutes : 0), 0);
+      const guess = words.trim() || questions || paper ? (words.trim() ? readMinutes(words) : 0) + Math.round(questions * 0.75) + paper : undefined;
       const one = type === 'resource' ? blocks.find((b) => b.type === 'resource') : undefined;
       return { id: l.id, key: `${unit}/${id}/${l.id}`, type, title: l.title, href: `${base}${l.id}/`,
                minutes: l.minutes ?? (guess || undefined), points: (l.points ?? []).map(point), blocks,
@@ -222,6 +240,7 @@ export function ruleContext(subject: Subject, unit: string, id: string) {
     points: new Set(topicList(subject)?.units.find((u) => u.code === unit)?.groups.flatMap((g) => g.points.map((p) => p.id)) ?? []),
     resources: new Set(resourcesFor(subject).map((r) => r.id)),
     labs: new Set(TOOLS.map((t) => t.slug)),
+    papers: new Set(papersForUnit(subject, unit).map((p) => p.id)),
     siblings: new Set(filesFor(subject, unit).map(([x]) => x).filter((x) => x !== id)),
   };
 }

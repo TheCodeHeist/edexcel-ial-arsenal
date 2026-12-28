@@ -94,6 +94,7 @@
     points: new Set(unitInfo?.groups.flatMap((g) => g.points.map((p) => p.id)) ?? []),
     resources: new Set(data.resources.map((r) => r.id)),
     labs: new Set(data.labs.map((l) => l.slug)),
+    papers: new Set(data.papers.filter((p) => p.unit === draft.unit).map((p) => p.id)),
   });
   type Problem = { text: string; lesson?: string; block?: string };
   const problems = $derived.by((): Problem[] => {

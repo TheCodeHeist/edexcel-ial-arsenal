@@ -24,9 +24,11 @@ export type Block =
   | { type: 'quiz'; questions: QuizQuestion[] }
   | { type: 'lab'; slug: string; tab?: string }
   /** real past-paper questions on these spec points, and a mock of just them */
-  | { type: 'practice'; points: string[] };
+  | { type: 'practice'; points: string[] }
+  /** one of the unit's past papers, whole: each question with the videos that work it through (walkthroughs.json) */
+  | { type: 'paper'; paper: string };
 export type BlockType = Block['type'];
-/** Blocks someone wrote for the course, so the lesson says who wrote it. Videos, labs and practice are made by others. */
+/** Blocks someone wrote for the course, so the lesson says who wrote it. Videos, labs, practice and past papers are made by others. */
 export const WRITTEN_BLOCKS: BlockType[] = ['heading', 'text', 'table', 'quiz'];
 
 export type LessonFile = { id: string; title: string; points?: string[]; minutes?: number; blocks: Block[] } & Partial<Written>;
@@ -41,7 +43,7 @@ export interface CourseFile {
 
 /** What a lesson is, for its icon and label: the one kind of video, lab or practice in it (words around it don't
     change that), a quiz when it's only questions (and headings), or else a written lesson. */
-export type LessonKind = 'resource' | 'article' | 'quiz' | 'lab' | 'practice';
+export type LessonKind = 'resource' | 'article' | 'quiz' | 'lab' | 'practice' | 'paper';
 export function lessonKind(blocks: Block[]): LessonKind {
   const types = new Set(blocks.map((b) => b.type));
   const main = [...types].filter((t) => !WRITTEN_BLOCKS.includes(t));
@@ -59,6 +61,8 @@ export interface RuleContext {
   resources: Set<string>;
   /** lab slugs */
   labs: Set<string>;
+  /** the unit's past-paper ids */
+  papers: Set<string>;
   /** the other courses of the same unit */
   siblings: Set<string>;
   /** a draft may hold new links (they become resources when it's approved); a course file may not */
@@ -144,6 +148,7 @@ export function courseProblems(file: CourseFile, c: RuleContext): string[] {
             if (!b.points?.length) say(bw, 'pick the spec points to practise');
             for (const p of b.points ?? []) if (!c.points.has(p)) say(bw, `${p} is not a ${c.unit} spec point`);
             break;
+          case 'paper': if (!c.papers.has(b.paper)) say(bw, `pick one of the ${c.unit} past papers`); break;
           case 'quiz':
             if (!b.questions?.length) { say(bw, 'add at least one question'); break; }
             b.questions.forEach((x, i) => {
@@ -155,7 +160,7 @@ export function courseProblems(file: CourseFile, c: RuleContext): string[] {
               if (!Number.isInteger(x.answer) || x.answer < 0 || x.answer >= (x.options?.length ?? 0)) say(qa, 'mark which option is right');
             });
             break;
-          default: say(bw, 'its type must be heading, text, table, resource, quiz, lab or practice');
+          default: say(bw, 'its type must be heading, text, table, resource, quiz, lab, practice or paper');
         }
       });
     }
