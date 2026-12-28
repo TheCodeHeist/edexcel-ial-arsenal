@@ -130,7 +130,7 @@ const browse = s.units.map((u) => {
     <h2 class="sr-only">Questions</h2>
     {tree.length > 0 && <QuestionPager client:load place="top" marks={marks} />}
     <div class="pq-one">
-      <PaperQuestions p={p} s={s} unit={unit} papersBase={base} topicsBase={`/next/${s.id}/topics`} jump={false} articleInPanel sizer />
+      <PaperQuestions p={p} s={s} unit={unit} papersBase={base} topicsBase={`/next/${s.id}/topics`} jump={false} articleInPanel sizer walkthroughs />
     </div>
     <noscript><style>.pq-one .qcard{display:block !important}</style></noscript>
     {tree.length > 0 && <QuestionPager client:load place="bottom" marks={marks} />}

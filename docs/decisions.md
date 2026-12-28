@@ -345,6 +345,13 @@ usually after the alternative was tried. Add a short entry when you make a new d
   (`![[r11-5]]`, `![[https://…|title|maker|kind]]`, `![[lab:slug#tab]]`, `![[practice:P1.4.1]]`); a quiz is a
   ```` ```quiz ```` fence with `?` questions, `- [ ]`/`- [x]` options and `>` reasons. Embeds were picked over links
   and images because the lesson renderer shows links and images as plain text on purpose.
+- **Question walkthrough videos are their own file**, `registry/maths/walkthroughs.json` (owner, 2026-12-28, after
+  pointing at Mr Hassaan's Maths Channel): one video per past-paper question, keyed by paper id and question number,
+  shown as a credited "Watch it worked through" line on the question in the redesign (paper and topic pages). They
+  are not in `resources.json`, because resources are per spec point and nearly a thousand single-question videos
+  would bury the topic videos. `pipeline/walkthroughs.py` matches them from the channel's own titles, drops any
+  whose unit and P/M/S label disagree, and lists for a hand check any whose topic words share nothing with the
+  question; a wrong match goes in its `EXCLUDE`. A series' "(R)" paper is never matched to our A paper.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
 ## Issue #8 — one route for every suggestion (2026-12-17)

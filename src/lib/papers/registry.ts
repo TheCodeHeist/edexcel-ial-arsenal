@@ -223,6 +223,37 @@ export function questionNote(p: Paper, q: Question): string | undefined {
   return notesFor(p).questions?.[String(q.number)];
 }
 
+/* Videos that work through one past-paper question (registry/<subject>/walkthroughs.json), credited to the
+   channel that made them. A question split over several videos has one per part. Only YouTube videos, so the
+   address is built here from the video id rather than stored. */
+interface WalkthroughFile {
+  makers: Record<string, { name: string; url: string }>;
+  papers: Record<string, Record<string, { video: string; part?: string; by: string }[]>>;
+}
+export interface Walkthrough { url: string; part?: string; maker: { name: string; url: string } }
+const WALKTHROUGH_FILES = import.meta.glob<WalkthroughFile>('/registry/*/walkthroughs.json', { eager: true, import: 'default' });
+for (const [file, w] of Object.entries(WALKTHROUGH_FILES)) {
+  for (const [paper, qs] of Object.entries(w.papers)) {
+    for (const v of Object.values(qs).flat()) {
+      if (!/^[\w-]{11}$/.test(v.video) || !w.makers[v.by]) throw new Error(`${file}: ${paper} has a walkthrough with a bad video id or an unknown maker`);
+    }
+  }
+}
+export function walkthroughsFor(p: Paper, q: Question): Walkthrough[] {
+  const w = WALKTHROUGH_FILES[`/registry/${p.subject}/walkthroughs.json`];
+  return (w?.papers[p.id]?.[String(q.number)] ?? []).map((v) => ({
+    url: `https://www.youtube.com/watch?v=${v.video}`, ...(v.part ? { part: v.part } : {}), maker: w!.makers[v.by],
+  }));
+}
+/** Whether a video covers a part ('3(b)(ii)'): it does if it names no parts, or names the part's first letter or
+    numeral ('(a), (b)', '(a-c)', '(ii)'). */
+export function walkthroughCovers(v: Walkthrough, label: string): boolean {
+  if (!v.part) return true;
+  const first = label.match(/\(([a-z]+)\)/)?.[1];
+  if (!first) return true;
+  return [...v.part.matchAll(/\(([a-z]+)(?:-([a-z]))?\)/g)].some(([, a, b]) => (b ? first.length === 1 && first >= a && first <= b : first === a));
+}
+
 let withMcqs: Set<string> | undefined;
 /** Units whose papers have multiple-choice questions (no Maths or practical paper does). */
 export function mcqUnits(): Set<string> {

@@ -18,7 +18,8 @@ import '../../../../styles/papers.css';
 import { NEXT_SUBJECTS } from '../../../../data/paperSubjects';
 import { cropUrl, ownCrops } from '../../../../lib/papers/crops';
 import { partContext } from '../../../../lib/kernel/context';
-import { topicList, partsByTopic, seriesName, paperSlug, topicIndex, questionNote, resourcesFor, type TaggedPart } from '../../../../lib/papers/registry';
+import { topicList, partsByTopic, seriesName, paperSlug, topicIndex, questionNote, resourcesFor, walkthroughsFor, walkthroughCovers, type TaggedPart } from '../../../../lib/papers/registry';
+import Walkthrough from '../../../../components/blocks/question-card/Walkthrough.astro';
 import { resourceUrl } from '../../../../lib/contribute';
 import { quote } from '../../../../lib/papers/query';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
@@ -167,6 +168,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
               <QuestionHead title={`${x.paper.unit} ${seriesName(x.paper, true)} · ${x.part.label}`} href={`/next/${s.id}/papers/${paperSlug(x.paper)}/#q${x.question.number}`} marks={x.part.marks} sizer>
                 <AskPair kernel={partContext(x.paper, x.question, x.part, s.id, unitTitle)} />
               </QuestionHead>
+              <Walkthrough videos={walkthroughsFor(x.paper, x.question).filter((v) => walkthroughCovers(v, x.part.label))} />
               {questionNote(x.paper, x.question) && <Alert class="paper-note" title="Note">{questionNote(x.paper, x.question)}</Alert>}
               {articleData && (
                 <>
