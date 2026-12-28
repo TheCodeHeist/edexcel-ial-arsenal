@@ -1,7 +1,7 @@
 ---
 /* A unit's revision courses (issue #11), at /next/<subject>/courses/<unit>/. Several people can each make a course
    for the same unit; they are listed with the one maintainers recommend first, then the ones covering most of the
-   spec. Each card says who made it, how long it is, how much of the spec it covers and how far the student is.
+   spec. Each card says who teaches it (whose videos it is made of), who put it together, how long it is, how much of the spec it covers and how far the student is.
    Units with no course yet get this page too, saying so, so a link to any unit's courses always works. */
 import Shell from '../../../../../layouts/Shell.astro';
 import PageHeader from '../../../../../components/blocks/page-header/PageHeader.astro';
@@ -31,6 +31,7 @@ const courses = coursesFor(s.id, unit.code);
   <PageHeader id="cs-h" title={unit.title} eyebrow={`${unit.code} · Revision courses`} back={{ href: `/next/${s.id}/courses/`, label: 'Revision courses' }}>
     {courses.length === 0 ? `No course for ${unit.code} yet.`
       : courses.length === 1 ? 'One course so far, made by students.'
+      : courses.every((c) => c.teachers.length) ? `${courses.length} courses, each taught by a different teacher. Pick the one whose teaching suits you, and how much time you have.`
       : `${courses.length} courses, made by different students. Pick the one that suits how much time you have.`}
   </PageHeader>
 
@@ -46,9 +47,10 @@ const courses = coursesFor(s.id, unit.code);
                 <span>{c.lessons.length} lessons{c.minutes > 0 && ` · ${hours(c.minutes)}`} · covers {c.points - c.gaps.length} of {c.points} spec points</span>
               </p>
               <a class="cs-link" href={c.href}><b>{c.title}</b></a>
+              {c.teachers.length > 0 && <p class="cs-teach">Taught by <b>{c.teachers.slice(0, 2).map((t) => t.name).join(' and ')}</b>{c.teachers.length > 2 && ' and others'}</p>}
               {c.intro && <p class="cs-intro">{c.intro}</p>}
               <p class="cs-by">
-                {credits.length > 0 && <span>by {credits.slice(0, 3).map((x) => x.name).join(', ')}{credits.length > 3 && ' and others'}</span>}
+                {credits.length > 0 && <span>{c.teachers.length > 0 ? 'Put together by' : 'by'} {credits.slice(0, 3).map((x) => x.name).join(', ')}{credits.length > 3 && ' and others'}</span>}
                 {c.from && <span>Based on “{c.from.title}”</span>}
               </p>
               <CourseMeter client:idle subject={s.id} ids={c.lessons.map((l) => l.key)} label={`${c.title} progress`} />
@@ -80,6 +82,8 @@ const courses = coursesFor(s.id, unit.code);
   .cs-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
   .cs-link:focus-visible{outline:none}
   .cs-card:has(.cs-link:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+  .cs-teach{margin:-2px 0 2px;font-size:14px;color:var(--muted)}
+  .cs-teach b{font-weight:650;color:var(--hue-ink)}
   .cs-intro{margin:0;max-width:70ch;font-size:14px;line-height:1.5;color:var(--ink)}
   .cs-by{display:flex;flex-wrap:wrap;gap:2px 12px;margin:0;font-size:13px;color:var(--muted)}
   @media (hover:hover){ .cs-card:hover{border-color:color-mix(in srgb,var(--hue) 45%,var(--hair))} .cs-card:hover .cs-link b{color:var(--hue-ink)} }

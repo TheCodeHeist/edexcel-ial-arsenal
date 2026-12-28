@@ -64,6 +64,9 @@ import { courseProblems, lessonKind, type Block, type CourseFile, type LessonFil
 export type { CourseFile, LessonFile, Source };
 
 const COURSE_FILES = import.meta.glob<CourseFile>('/registry/*/courses/*/*.json', { eager: true, import: 'default' });
+/* The teachers' channels (registry/teachers.json): a course names its teachers first, linked to their channel. */
+const TEACHER_LINKS = Object.values(import.meta.glob<Record<string, string>>('/registry/teachers.json', { eager: true, import: 'default' }))[0] ?? {};
+const teacherUrl = (name: string): string | undefined => (name.startsWith('$') ? undefined : TEACHER_LINKS[name]);
 const RECOMMENDED = import.meta.glob<Record<string, string>>('/registry/*/courses/recommended.json', { eager: true, import: 'default' });
 const recommendedFor = (subject: Subject, unit: string) => RECOMMENDED[`/registry/${subject}/courses/recommended.json`]?.[unit];
 
@@ -98,6 +101,8 @@ export interface Lesson {
   resource?: Resource;
   origin?: Origin;
 }
+/** A course's teacher: their lesson videos in it, and the past papers in it they work through. */
+export interface Teacher { name: string; url?: string; videos: number; papers: number }
 export interface Course {
   subject: Subject;
   unit: string;
@@ -112,6 +117,9 @@ export interface Course {
   /** the course it began as a copy of */
   from?: { title: string; href: string };
   by: Credit[];
+  /** whose videos the course is made of, the one with most videos first: the course's teachers, as students see it.
+      `by` is who put the course together. */
+  teachers: Teacher[];
   sections: { title: string; lessons: Lesson[] }[];
   lessons: Lesson[];
   /** the unit's spec points no lesson covers yet */
@@ -231,9 +239,22 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
   })).filter((s) => s.lessons.length);
   const lessons = sections.flatMap((s) => s.lessons);
   const covered = new Set(lessons.flatMap((l) => [...l.points, ...l.blocks.flatMap((b) => (b.type === 'practice' ? b.points : []))].map((p) => p.id)));
+  // Its teachers: every video's maker, with how many of the lessons' videos are theirs and how many of the course's
+  // past papers they work through. Notes (not videos) don't make someone a teacher of the course.
+  const vids = new Map<string, Set<string>>();
+  const pprs = new Map<string, Set<string>>();
+  const add = (m: Map<string, Set<string>>, name: string, x: string) => { if (!m.has(name)) m.set(name, new Set()); m.get(name)!.add(x); };
+  const links = new Map<string, string>();
+  for (const b of lessons.flatMap((l) => l.blocks)) {
+    if (b.type === 'resource' && b.resource && (b.resource.type === 'video' || b.resource.type === 'lecture')) add(vids, b.resource.creator, b.resource.id);
+    if (b.type === 'paper') for (const v of [...b.whole, ...b.questions.flatMap((q) => q.videos)]) { add(pprs, v.maker.name, b.href); links.set(v.maker.name, v.maker.url); }
+  }
+  const teachers = [...new Set([...vids.keys(), ...pprs.keys()])]
+    .map((name) => ({ name, url: teacherUrl(name) ?? links.get(name), videos: vids.get(name)?.size ?? 0, papers: pprs.get(name)?.size ?? 0 }))
+    .sort((a, b) => b.videos + b.papers - a.videos - a.papers || a.name.localeCompare(b.name));
   const from = file.from ? filesFor(subject, unit).find(([x]) => x === file.from) : undefined;
   return {
-    subject, unit, id, title: file.title, unitTitle: u.title, intro: file.intro, by: file.by ?? [], sections, lessons,
+    subject, unit, id, title: file.title, unitTitle: u.title, intro: file.intro, by: file.by ?? [], teachers, sections, lessons,
     recommended: recommendedFor(subject, unit) === id,
     from: from && { title: from[1].title, href: `${unitHref}${from[0]}/` },
     gaps: all.filter((p) => !covered.has(p.id)).map((p) => ({ id: p.id, short: p.short })),
