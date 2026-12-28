@@ -385,6 +385,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
   mock. Students mark themselves against Pearson's mark scheme; the site never marks or keys them, so no answer is
   ours. Self-marks stay in the browser, kept by part, so when a new series changes a set the old answers stay with
   their questions.
+- **A course's intro is written to the student** (2026-12-29): how the teacher teaches, who that suits, and what
+  follows each topic, in two to four short sentences. No numbers (the page works them out, and written-in numbers
+  go stale) and no notes for maintainers; AI-drafted lessons are labelled on the lessons themselves, so the intro
+  needn't say so. Honest caveats stay, in the student's terms ("skip it", "check the list on this page").
 - **A whole past paper is its own lesson block, `paper`** (2026-12-28, the owner's "both": walkthroughs on each
   question and whole papers as course lessons; by the rule above, Mr Hassaan's papers are his own course per unit). The block names one of the unit's papers
   (`{"type": "paper", "paper": "WMA11_2025_10"}`, Markdown `![[paper:WMA11_2025_10]]`). The lesson sends the student
