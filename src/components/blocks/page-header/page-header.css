@@ -4,6 +4,9 @@
 .flat .pp-head{padding:clamp(24px,5vh,52px) 0 4px}
 .flat .pp-back{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid var(--hair);border-radius:999px;
   background:var(--card);color:var(--muted);font:600 12.5px/1 var(--f-body);text-decoration:none;transition:color .2s,border-color .2s}
+/* A back pill with an eyebrow under it (a lesson, a paper, a topic): room between them, so they read as two lines,
+   not one squashed label. */
+.flat .pp-back+.s-eyebrow{margin-top:20px}
 .flat .pp-back span{transition:transform .25s var(--spring)}
 .flat .pp-back:hover{color:var(--ink);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair))}
 .flat .pp-back:hover span{transform:translateX(-3px)}
