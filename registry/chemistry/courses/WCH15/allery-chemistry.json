@@ -1,0 +1,992 @@
+{
+ "title": "WCH15 with Allery Chemistry",
+ "intro": "Unit 5 of IAL Chemistry (transition metals and organic nitrogen chemistry), taught in 35 videos by Allery Chemistry. Each chapter starts with his short videos, one idea at a time, and most end with his full Edexcel revision video for that topic. He made them for the UK Edexcel A level, which shares this content with the IAL, so now and then he mentions something the IAL doesn't ask for. Three short written lessons, drafted by an AI, cover what his videos don't. Every chapter ends with real past-paper questions on it.",
+ "sections": [
+  {
+   "title": "Redox equilibria",
+   "lessons": [
+    {
+     "id": "half-cells-and-the-standard-hydrogen-electrode",
+     "title": "Half-cells and the standard hydrogen electrode",
+     "points": [
+      "16.2",
+      "16.3",
+      "16.4",
+      "16.5"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-247"
+      }
+     ]
+    },
+    {
+     "id": "electrochemical-cells",
+     "title": "Electrochemical cells",
+     "points": [
+      "16.1",
+      "16.7",
+      "16.8"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-248"
+      }
+     ]
+    },
+    {
+     "id": "the-electrochemical-series-predicting-redox-reactions",
+     "title": "The electrochemical series: predicting redox reactions",
+     "points": [
+      "16.10",
+      "16.13",
+      "16.14"
+     ],
+     "minutes": 15,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-249"
+      }
+     ]
+    },
+    {
+     "id": "batteries-and-fuel-cells",
+     "title": "Batteries and fuel cells",
+     "points": [
+      "16.18",
+      "16.19"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-250"
+      }
+     ]
+    },
+    {
+     "id": "redox-titrations",
+     "title": "Redox titrations",
+     "points": [
+      "16.15",
+      "16.17"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-251"
+      }
+     ]
+    },
+    {
+     "id": "iodine-and-sodium-thiosulfate-titrations",
+     "title": "Iodine and sodium thiosulfate titrations",
+     "points": [
+      "16.15",
+      "16.17"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-252"
+      }
+     ]
+    },
+    {
+     "id": "uncertainty-in-redox-titrations",
+     "title": "Uncertainty in redox titrations",
+     "points": [
+      "16.16"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Allery Chemistry's Topic 14 revision covers the redox titrations themselves. This short written lesson covers judging how far to trust the result."
+      },
+      {
+       "type": "text",
+       "text": "- Each piece of apparatus has an uncertainty, usually marked on it (for example ±0.06 cm³ on a 25.0 cm³ pipette). A burette is read to ±0.05 cm³, and a titre is the difference of two readings, so its uncertainty is ±0.10 cm³.\n- Percentage uncertainty = uncertainty ÷ value measured × 100.\n- The overall percentage uncertainty of the result is roughly the sum of the percentage uncertainties of each measurement."
+      },
+      {
+       "type": "text",
+       "text": "**Example:** a 25.0 cm³ pipette (±0.06 cm³) and a mean titre of 24.20 cm³.\n\n- pipette: 0.06 ÷ 25.0 × 100 = 0.24%\n- titre: 0.10 ÷ 24.20 × 100 = 0.41%\n- overall: about 0.65%"
+      },
+      {
+       "type": "text",
+       "text": "To judge the result, compare the percentage difference between your answer and the expected value with the overall percentage uncertainty. If the difference is bigger, the measurements alone can't explain it: there are other errors in the method, such as an end point overshot or a solution that has changed since it was made (iron(II) slowly oxidises in air, for example)."
+      },
+      {
+       "type": "text",
+       "text": "End points in redox titrations: potassium manganate(VII) is its own indicator, so the end point is the first permanent pale pink. With sodium thiosulfate and iodine, add starch near the end point, when the solution is pale yellow; the end point is when the blue-black colour just disappears."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A titre is 20.00 cm³, read from a burette to ±0.05 cm³. What is its percentage uncertainty?",
+         "options": [
+          "0.25%",
+          "0.50%",
+          "0.10%",
+          "0.05%"
+         ],
+         "answer": 1,
+         "why": "Two readings make a titre, so ±0.10 cm³. 0.10 ÷ 20.00 × 100 = 0.50%."
+        },
+        {
+         "q": "A result differs from the expected value by 3%, and the overall measurement uncertainty is 0.7%. What does this tell you?",
+         "options": [
+          "The result is accurate",
+          "There are errors in the method beyond the apparatus",
+          "The burette was read wrongly once",
+          "Nothing"
+         ],
+         "answer": 1,
+         "why": "The difference is bigger than the measurement uncertainty can explain, so something in the procedure caused it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "revision-topic-14-redox-ii",
+     "title": "Revision: Topic 14, redox II",
+     "points": [
+      "16.1",
+      "16.2",
+      "16.3",
+      "16.4",
+      "16.5",
+      "16.6",
+      "16.7",
+      "16.8",
+      "16.9",
+      "16.10",
+      "16.11",
+      "16.12",
+      "16.13",
+      "16.14",
+      "16.15",
+      "16.17",
+      "16.18",
+      "16.19"
+     ],
+     "minutes": 87,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-253"
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: redox equilibria",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "16.1",
+        "16.2",
+        "16.3",
+        "16.4",
+        "16.5",
+        "16.6",
+        "16.7",
+        "16.8",
+        "16.9",
+        "16.10",
+        "16.11",
+        "16.12",
+        "16.13",
+        "16.14",
+        "16.15",
+        "16.16",
+        "16.17",
+        "16.18",
+        "16.19"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Transition metals",
+   "lessons": [
+    {
+     "id": "introduction-to-transition-metals",
+     "title": "Introduction to transition metals",
+     "points": [
+      "17.1",
+      "17.2",
+      "17.3"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-254"
+      }
+     ]
+    },
+    {
+     "id": "complex-ions",
+     "title": "Complex ions",
+     "points": [
+      "17.4",
+      "17.5",
+      "17.6",
+      "17.10",
+      "17.12",
+      "17.13",
+      "17.14",
+      "17.15",
+      "17.16",
+      "17.17"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-255"
+      }
+     ]
+    },
+    {
+     "id": "coloured-ions",
+     "title": "Coloured ions",
+     "points": [
+      "17.7",
+      "17.8",
+      "17.9",
+      "17.11"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-256"
+      }
+     ]
+    },
+    {
+     "id": "ligand-substitution-reactions",
+     "title": "Ligand substitution reactions",
+     "points": [
+      "17.11",
+      "17.16",
+      "17.17",
+      "17.24",
+      "17.25"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-257"
+      }
+     ]
+    },
+    {
+     "id": "reactions-of-metal-aqua-ions",
+     "title": "Reactions of metal aqua ions",
+     "points": [
+      "17.22",
+      "17.23"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-258"
+      }
+     ]
+    },
+    {
+     "id": "complex-ions-in-solution-a-summary",
+     "title": "Complex ions in solution: a summary",
+     "points": [
+      "17.22"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-259"
+      }
+     ]
+    },
+    {
+     "id": "chromium-chemistry",
+     "title": "Chromium chemistry",
+     "points": [
+      "17.20",
+      "17.21",
+      "17.22"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-260"
+      }
+     ]
+    },
+    {
+     "id": "copper-chemistry",
+     "title": "Copper chemistry",
+     "points": [
+      "17.22",
+      "17.24"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-261"
+      }
+     ]
+    },
+    {
+     "id": "cobalt-chemistry",
+     "title": "Cobalt chemistry",
+     "points": [
+      "17.22",
+      "17.24"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-262"
+      }
+     ]
+    },
+    {
+     "id": "heterogeneous-homogeneous-and-autocatalysts",
+     "title": "Heterogeneous, homogeneous and autocatalysts",
+     "points": [
+      "17.26",
+      "17.27",
+      "17.28",
+      "17.29",
+      "17.30",
+      "17.31",
+      "17.32"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-197"
+      }
+     ]
+    },
+    {
+     "id": "revision-topic-15-transition-metals",
+     "title": "Revision: Topic 15, transition metals",
+     "points": [
+      "17.1",
+      "17.2",
+      "17.3",
+      "17.4",
+      "17.5",
+      "17.6",
+      "17.7",
+      "17.8",
+      "17.9",
+      "17.10",
+      "17.11",
+      "17.12",
+      "17.13",
+      "17.14",
+      "17.15",
+      "17.16",
+      "17.17",
+      "17.18",
+      "17.19",
+      "17.20",
+      "17.21",
+      "17.22",
+      "17.23",
+      "17.24",
+      "17.25",
+      "17.26",
+      "17.27",
+      "17.28",
+      "17.29",
+      "17.30",
+      "17.31",
+      "17.32"
+     ],
+     "minutes": 95,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-263"
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: transition metals",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "17.1",
+        "17.2",
+        "17.3",
+        "17.4",
+        "17.5",
+        "17.6",
+        "17.7",
+        "17.8",
+        "17.9",
+        "17.10",
+        "17.11",
+        "17.12",
+        "17.13",
+        "17.14",
+        "17.15",
+        "17.16",
+        "17.17",
+        "17.18",
+        "17.19",
+        "17.20",
+        "17.21",
+        "17.22",
+        "17.23",
+        "17.24",
+        "17.25",
+        "17.26",
+        "17.27",
+        "17.28",
+        "17.29",
+        "17.30",
+        "17.31",
+        "17.32",
+        "17.33"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Arenes",
+   "lessons": [
+    {
+     "id": "benzene-structure-and-stability",
+     "title": "Benzene: structure and stability",
+     "points": [
+      "18.1",
+      "18.2",
+      "18.3"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-264"
+      }
+     ]
+    },
+    {
+     "id": "naming-arenes-and-their-properties",
+     "title": "Naming arenes and their properties",
+     "points": [
+      "18.4"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-265"
+      }
+     ]
+    },
+    {
+     "id": "nitration-of-benzene",
+     "title": "Nitration of benzene",
+     "points": [
+      "18.4",
+      "18.5"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-266"
+      }
+     ]
+    },
+    {
+     "id": "friedel-crafts-alkylation",
+     "title": "Friedel–Crafts alkylation",
+     "points": [
+      "18.4",
+      "18.5"
+     ],
+     "minutes": 6,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-267"
+      }
+     ]
+    },
+    {
+     "id": "friedel-crafts-acylation",
+     "title": "Friedel–Crafts acylation",
+     "points": [
+      "18.4",
+      "18.5"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-268"
+      }
+     ]
+    },
+    {
+     "id": "phenols",
+     "title": "Phenols",
+     "points": [
+      "18.6"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-269"
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: arenes",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "18.1",
+        "18.2",
+        "18.3",
+        "18.4",
+        "18.5",
+        "18.6"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Organic nitrogen compounds",
+   "lessons": [
+    {
+     "id": "introduction-to-amines",
+     "title": "Introduction to amines",
+     "points": [
+      "19.1",
+      "19.3"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-270"
+      }
+     ]
+    },
+    {
+     "id": "amines-as-bases",
+     "title": "Amines as bases",
+     "points": [
+      "19.2",
+      "19.3"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-271"
+      }
+     ]
+    },
+    {
+     "id": "making-amines-from-halogenoalkanes",
+     "title": "Making amines from halogenoalkanes",
+     "points": [
+      "19.4"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-272"
+      }
+     ]
+    },
+    {
+     "id": "making-amines-from-nitriles",
+     "title": "Making amines from nitriles",
+     "points": [
+      "19.4"
+     ],
+     "minutes": 4,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-273"
+      }
+     ]
+    },
+    {
+     "id": "making-aromatic-amines-from-nitro-compounds",
+     "title": "Making aromatic amines from nitro compounds",
+     "points": [
+      "19.5"
+     ],
+     "minutes": 6,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-274"
+      }
+     ]
+    },
+    {
+     "id": "making-azo-dyes",
+     "title": "Making azo dyes",
+     "points": [
+      "19.6"
+     ],
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-275"
+      }
+     ]
+    },
+    {
+     "id": "acyl-chlorides",
+     "title": "Acyl chlorides",
+     "points": [
+      "19.7"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-235"
+      }
+     ]
+    },
+    {
+     "id": "amino-acids",
+     "title": "Amino acids",
+     "points": [
+      "19.1",
+      "19.11"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-276"
+      }
+     ]
+    },
+    {
+     "id": "proteins",
+     "title": "Proteins",
+     "points": [
+      "19.8",
+      "19.9"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-277"
+      }
+     ]
+    },
+    {
+     "id": "condensation-polymers",
+     "title": "Condensation polymers",
+     "points": [
+      "19.8",
+      "19.9"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-236"
+      }
+     ]
+    },
+    {
+     "id": "poly-ethenol",
+     "title": "Poly(ethenol), a polymer that dissolves",
+     "points": [
+      "19.8",
+      "19.9",
+      "19.10"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Allery Chemistry's videos cover condensation polymers and proteins. This short written lesson adds poly(ethenol), the other polymer in this part of the IAL spec."
+      },
+      {
+       "type": "text",
+       "text": "Poly(ethenol) (also called polyvinyl alcohol) is an **addition** polymer. Its repeat unit is –CH₂–CH(OH)–. It isn't made from its own monomer, ethenol, because ethenol isn't stable; it's made by hydrolysing poly(ethenyl ethanoate)."
+      },
+      {
+       "type": "text",
+       "text": "Every repeat unit has an –OH group, so the polymer chains form many hydrogen bonds with water molecules, and it dissolves. That's why it's used for laundry bags in hospitals and for the film around liquid detergent capsules: they dissolve in the wash. Polyamides such as nylon don't dissolve, because their chains are held to each other by hydrogen bonds between C=O and N–H groups."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Why does poly(ethenol) dissolve in water?",
+         "options": [
+          "It is an ionic compound",
+          "Its –OH groups form hydrogen bonds with water",
+          "It is a condensation polymer",
+          "Its chains are very short"
+         ],
+         "answer": 1,
+         "why": "One –OH group on every repeat unit lets it hydrogen-bond with water."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: organic nitrogen compounds",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "19.1",
+        "19.2",
+        "19.3",
+        "19.4",
+        "19.5",
+        "19.6",
+        "19.7",
+        "19.8",
+        "19.9",
+        "19.10",
+        "19.11",
+        "19.12"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Organic synthesis",
+   "lessons": [
+    {
+     "id": "core-practicals-complex-and-unknowns",
+     "title": "Core practicals: making a complex and identifying unknowns",
+     "points": [
+      "17.33",
+      "19.12"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Allery Chemistry's videos teach the chemistry behind these two core practicals. This short written lesson goes through the practical side of them."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP14: preparing a transition metal complex"
+      },
+      {
+       "type": "text",
+       "text": "The skills are the same whichever complex your school makes: dissolve the starting compound, add the new ligand or reagent so that ligand exchange (or a redox change) happens, then get the solid out.\n\n- cool the solution (often in ice) so the product crystallises\n- filter under reduced pressure (a Büchner funnel)\n- wash the crystals with a little cold solvent, so you don't dissolve much of them\n- dry them, weigh them and work out the percentage yield"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP15: identifying inorganic and organic unknowns"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Test",
+         "Positive result",
+         "Shows"
+        ],
+        [
+         "Bromine water",
+         "orange to colourless",
+         "C=C"
+        ],
+        [
+         "Acidified potassium dichromate(VI), warm",
+         "orange to green",
+         "primary or secondary alcohol, or aldehyde"
+        ],
+        [
+         "Fehling's or Benedict's solution, warm",
+         "blue to red-brown precipitate",
+         "aldehyde"
+        ],
+        [
+         "Tollens' reagent, warm",
+         "silver mirror",
+         "aldehyde"
+        ],
+        [
+         "2,4-dinitrophenylhydrazine",
+         "orange precipitate",
+         "aldehyde or ketone"
+        ],
+        [
+         "Iodine in alkali, warm",
+         "pale yellow precipitate (iodoform)",
+         "CH₃C=O or CH₃CH(OH) group"
+        ],
+        [
+         "Sodium carbonate",
+         "fizzing (CO₂)",
+         "carboxylic acid"
+        ],
+        [
+         "Dilute acid, then gas into limewater",
+         "fizzing, limewater goes cloudy",
+         "carbonate"
+        ],
+        [
+         "Dilute HCl, then barium chloride",
+         "white precipitate",
+         "sulfate"
+        ],
+        [
+         "Dilute HNO₃, then silver nitrate",
+         "white, cream or yellow precipitate",
+         "chloride, bromide or iodide"
+        ],
+        [
+         "Sodium hydroxide, warm",
+         "gas turns damp red litmus blue",
+         "ammonium ion"
+        ],
+        [
+         "Flame test",
+         "a colour such as lilac or brick red",
+         "a Group 1 or 2 metal ion"
+        ]
+       ]
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Why is the solid washed with a little cold solvent rather than warm solvent after filtering?",
+         "options": [
+          "Cold solvent evaporates faster",
+          "Less of the product dissolves, so less is lost",
+          "Warm solvent would react with it",
+          "It makes the crystals bigger"
+         ],
+         "answer": 1,
+         "why": "Solubility rises with temperature, so cold solvent washes off impurities while dissolving little of the product."
+        },
+        {
+         "q": "A compound gives an orange precipitate with 2,4-DNPH but no change with Tollens' reagent. What is it?",
+         "options": [
+          "An aldehyde",
+          "A ketone",
+          "An alcohol",
+          "A carboxylic acid"
+         ],
+         "answer": 1,
+         "why": "2,4-DNPH shows a C=O in an aldehyde or ketone; Tollens' only reacts with aldehydes, so it's a ketone."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "revision-topic-18-organic-chemistry-iii",
+     "title": "Revision: Topic 18, organic chemistry III",
+     "points": [
+      "18.2",
+      "18.3",
+      "18.4",
+      "18.5",
+      "18.6",
+      "19.1",
+      "19.2",
+      "19.3",
+      "19.4",
+      "19.5",
+      "19.7",
+      "19.8",
+      "19.9",
+      "19.11",
+      "20.1",
+      "20.2",
+      "20.3",
+      "20.4",
+      "20.5"
+     ],
+     "minutes": 136,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-278"
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: organic synthesis",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "20.1",
+        "20.2",
+        "20.3",
+        "20.4",
+        "20.5"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
