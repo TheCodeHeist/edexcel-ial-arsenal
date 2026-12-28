@@ -2,6 +2,7 @@
    subject's topic list. Pages built from it are fully static; the question images come from the data repo
    (see crops.ts). */
 import type { Paper, PaperNotes, Question, Subject, TopicList, TopicPoint } from './types';
+import type { DownloadPaper } from './batchDownload';
 import type { Credit } from '../contribute';
 
 const PAPER_FILES = import.meta.glob<Paper>('/registry/*/papers/*.json', { eager: true, import: 'default' });
@@ -180,6 +181,15 @@ export function topicIndex(subject: Subject): Map<string, TopicPoint> {
 /** Source PDF links can carry raw spaces (PaperLords file names); make them valid URLs. */
 export function safeUrl(url: string): string {
   return encodeURI(decodeURI(url));
+}
+
+/** Only the original-file metadata is sent to the batch download control, not the question registry. */
+export function downloadPaper(p: Paper): DownloadPaper {
+  const source = (file: Paper['source']['qp']) => ({ url: safeUrl(file.url), provider: file.via.name });
+  return {
+    year: p.series.slice(0, 4), month: p.series.slice(5, 7) as DownloadPaper['month'], variant: p.variant,
+    qp: source(p.source.qp), ...(p.source.ms ? { ms: source(p.source.ms) } : {}),
+  };
 }
 
 /** The subject's topic list (units → groups → points), or undefined if it has none yet. */
