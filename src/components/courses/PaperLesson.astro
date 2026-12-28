@@ -2,18 +2,19 @@
 /* A whole past paper as part of a course lesson (a `paper` block, issue #11). The paper itself lives on its own page
    (with the mark scheme, the PDFs and their credit), so this only sends the student there to sit it, then goes
    through its questions one at a time (PaperPager): marks, what each is on, and the videos that work it through
-   (walkthroughs.json), credited to the channel that made them. A question nobody has filmed yet says so. */
+   (walkthroughs.json), credited to the channel that made them. A video of the whole paper, where a channel made one,
+   comes first. A question nobody has filmed yet says so. */
 import Button from '../ui/button/Button.astro';
 import Icon from '../ui/icon/Icon.astro';
 import PaperPager from './PaperPager.svelte';
-import { walkthroughLabel, youtubeId, type Walkthrough } from '../../lib/papers/registry';
+import { walkthroughLabel, paperWalkthroughLabel, youtubeId, type Walkthrough } from '../../lib/papers/registry';
 
 interface Props {
-  name: string; href: string; marks: number; minutes: number; ms: boolean;
+  name: string; href: string; marks: number; minutes: number; ms: boolean; whole: Walkthrough[];
   questions: { number: number; marks: number; href: string; topics: string[]; videos: Walkthrough[] }[];
 }
-const { name, href, marks, minutes, ms, questions } = Astro.props;
-const makers = [...new Map(questions.flatMap((q) => q.videos.map((v) => [v.maker.url, v.maker] as const))).values()];
+const { name, href, marks, minutes, ms, whole, questions } = Astro.props;
+const makers = [...new Map([...whole, ...questions.flatMap((q) => q.videos)].map((v) => [v.maker.url, v.maker] as const)).values()];
 const time = minutes >= 60 ? `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ''}` : `${minutes} min`;
 const pages = questions.map((q) => ({
   ...q,
@@ -22,13 +23,17 @@ const pages = questions.map((q) => ({
     play: `Play question ${q.number}${v.part ? ` ${v.part}` : ''} worked through, by ${v.maker.name}`,
   })),
 }));
+const wholeVideos = whole.map((v, i) => ({
+  yt: youtubeId(v.url)!, url: v.url, label: paperWalkthroughLabel(whole, i), title: `The ${name}${v.part ? `, ${v.part},` : ''} worked through`,
+  play: `Play the ${name}${v.part ? `, ${v.part},` : ''} worked through, by ${v.maker.name}`,
+}));
 ---
 <div class="pl">
   <p class="pl-lead">{`Sit it first, like the real thing: ${time}, ${marks} marks, no notes. ${ms
     ? "Then mark it with the mark scheme on the paper's page, and watch the questions you dropped marks on."
     : "Pearson hasn't published its mark scheme yet, so check your working against the videos."}`}</p>
   <p><Button variant="primary" href={href}><Icon name="paper" />Open the {name}</Button></p>
-  <PaperPager client:load questions={pages} />
+  <PaperPager client:load questions={pages} whole={wholeVideos} />
   {makers.length > 0 && (
     <p class="pl-by">Videos by {makers.map((m, i) => <>{i > 0 && ', '}<a href={m.url} target="_blank" rel="noopener">{m.name}</a></>)}, on YouTube's player.</p>
   )}

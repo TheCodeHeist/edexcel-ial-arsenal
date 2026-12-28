@@ -375,6 +375,13 @@ usually after the alternative was tried. Add a short entry when you make a new d
   with its walkthrough videos from `walkthroughs.json`, played in place from a thumbnail. Videos aren't copied into
   `resources.json` for this, for the same reason as above, and a new walkthrough shows up in every course that uses
   the paper without touching the course. Any course in any subject can use it; a question nobody has filmed says so.
+- **Whole-paper walkthroughs sit beside the per-question ones** (owner, 2026-12-28: "keep both options, don't make it
+  channel-specific"). Some channels film one question per video, others a whole paper in one long video (or one per
+  section) with no timestamps. `walkthroughs.json` holds both, from any channel: `papers` by question, `whole` by
+  paper (with `part` for a section). The paper page links the whole-paper videos under its actions, and a `paper`
+  lesson plays them above the question pager (they keep playing while the student moves through the questions). No
+  wording names a channel; the credit line names whoever made the videos shown. `pipeline/paper_walkthroughs.py`
+  matches any channel's whole-paper titles for any subject and replaces only that maker's entries on a re-run.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
 
 ## Issue #8 — one route for every suggestion (2026-12-17)

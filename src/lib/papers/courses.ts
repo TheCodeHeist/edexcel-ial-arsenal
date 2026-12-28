@@ -35,7 +35,7 @@
    credited, reviewed and link-checked like any other resource, and a YouTube video plays on the page); `quiz` is a
    short check with a reason for every answer; `lab` opens one of our labs; `practice` is the real past-paper
    questions on its spec points, with a mock made only of them; `paper` is one of the unit's past papers, whole,
-   each question with the videos that work it through (walkthroughs.json, credited to their channel). A lesson's icon is what it mostly is (lessonKind()).
+   with the videos that work through it whole or one question at a time (walkthroughs.json, credited to their channel). A lesson's icon is what it mostly is (lessonKind()).
 
    Who wrote what is never hidden. Every lesson with words or a quiz in it says where it came from: `source` is
    "student", "maintainer" or "ai". AI drafts are made only on a maintainer's call, are labelled on the page, and show
@@ -52,7 +52,7 @@
    lesson's ids never change once published, because the student's progress is kept by them (progress.svelte.ts). */
 import type { Subject, Paper } from './types';
 import type { Credit } from '../contribute';
-import { topicList, partsByTopic, resourcesFor, papersForUnit, paperSlug, walkthroughsFor, hasMarkScheme, type Resource, type Walkthrough } from './registry';
+import { topicList, partsByTopic, resourcesFor, papersForUnit, paperSlug, walkthroughsFor, paperWalkthroughs, hasMarkScheme, type Resource, type Walkthrough } from './registry';
 import { TOOLS } from '../../data/tools';
 import { renderLessonText, renderLessonLine } from './lessonText';
 
@@ -82,7 +82,7 @@ export type BlockView =
   | { type: 'lab'; title: string; href: string }
   | { type: 'practice'; points: { id: string; short: string; parts: number }[]; mockHref: string }
   | { type: 'paper'; name: string; href: string; marks: number; minutes: number; ms: boolean;
-      questions: { number: number; marks: number; href: string; topics: string[]; videos: Walkthrough[] }[] };
+      whole: Walkthrough[]; questions: { number: number; marks: number; href: string; topics: string[]; videos: Walkthrough[] }[] };
 export interface Lesson {
   id: string;
   /** progress key: '<unit>/<course>/<lesson>' */
@@ -197,7 +197,7 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
       case 'paper': {
         const p = papers.find((x) => x.id === b.paper)!;
         const href = `/next/${subject}/papers/${paperSlug(p)}/`;
-        return { type: 'paper', name: paperName(p), href, marks: p.totalMarks, minutes: p.durationMin, ms: hasMarkScheme(p),
+        return { type: 'paper', name: paperName(p), href, marks: p.totalMarks, minutes: p.durationMin, ms: hasMarkScheme(p), whole: paperWalkthroughs(p),
                  questions: p.questions.map((q) => ({ number: q.number, marks: q.marks, href: `${href}#q${q.number}`, videos: walkthroughsFor(p, q),
                    topics: [...new Set(q.parts.flatMap((x) => x.topics ?? []))].map((t) => all.find((x) => x.id === t)?.short ?? t) })) };
       }

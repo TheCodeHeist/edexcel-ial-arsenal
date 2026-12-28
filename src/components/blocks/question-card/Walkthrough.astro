@@ -1,19 +1,21 @@
 ---
 /* Videos that work one past-paper question through (registry walkthroughsFor), credited to the channel that made
    them. One link per video, opening YouTube in a new tab; when a question is split over several videos, each link
-   names the parts it covers. A line under the question's head, so it never covers the question itself. */
+   names the parts it covers. A line under the question's head, so it never covers the question itself. With
+   `whole`, the videos are of the whole paper (or one section each), for the line under the paper's own head. */
 import Icon from '../../ui/icon/Icon.astro';
-import { walkthroughLabel, type Walkthrough as Video } from '../../../lib/papers/registry';
+import { walkthroughLabel, paperWalkthroughLabel, type Walkthrough as Video } from '../../../lib/papers/registry';
 
-interface Props { videos: Video[] }
-const { videos } = Astro.props;
+interface Props { videos: Video[]; whole?: boolean }
+const { videos, whole = false } = Astro.props;
+const label = whole ? paperWalkthroughLabel : walkthroughLabel;
 const makers = [...new Map(videos.map((v) => [v.maker.url, v.maker])).values()];
 ---
 {videos.length > 0 && (
   <p class="walkthrough">
     <Icon name="play" />
     <span class="wt-links">
-      {videos.map((v, i) => <><a href={v.url} target="_blank" rel="noopener">{walkthroughLabel(videos, i)}</a>{i < videos.length - 1 && <span class="wt-sep" aria-hidden="true"> · </span>}</>)}
+      {videos.map((v, i) => <><a href={v.url} target="_blank" rel="noopener">{label(videos, i)}</a>{i < videos.length - 1 && <span class="wt-sep" aria-hidden="true"> · </span>}</>)}
     </span>
     <span class="wt-by">by {makers.map((m, i) => <>{i > 0 && ', '}<a href={m.url} target="_blank" rel="noopener">{m.name}</a></>)}</span>
   </p>

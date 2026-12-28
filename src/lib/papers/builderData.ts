@@ -3,7 +3,7 @@
    subject with this inside, so the browser never loads the registry itself. */
 import type { Subject } from './types';
 import type { BuilderData } from '../../components/courses/builder/draft.svelte';
-import { topicList, resourcesFor, papersFor, walkthroughsFor } from './registry';
+import { topicList, resourcesFor, papersFor, walkthroughsFor, paperWalkthroughs } from './registry';
 import { courseFiles, courseUnits, paperName } from './courses';
 import { TOOLS } from '../../data/tools';
 
@@ -21,6 +21,7 @@ export function builderData(subject: Subject): BuilderData {
     papers: papersFor(subject).filter((p) => open.has(p.unit)).reverse().map((p) => ({
       id: p.id, unit: p.unit, name: paperName(p), questions: p.questions.length,
       videos: p.questions.filter((q) => walkthroughsFor(p, q).length).length,
+      whole: paperWalkthroughs(p).length,
     })),
     courses: courseFiles(subject),
   };
