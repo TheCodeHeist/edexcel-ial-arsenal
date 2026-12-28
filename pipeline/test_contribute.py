@@ -263,8 +263,9 @@ def test_account_free_author():
             raise AssertionError("Accepted an invalid account-free identity or credit.")
 
 
-def course_post(outline, change="A new course", course="indices-fast", details="", credit="The name below", name="Kai"):
-    return body({"Subject": "Maths", "Unit": "WMA11", "Course": course, "Change": change,
+def course_post(outline, change="A new course", course="indices-fast", details="", credit="The name below", name="Kai",
+                subject="Maths", unit="WMA11"):
+    return body({"Subject": subject, "Unit": unit, "Course": course, "Change": change,
                  "Course file": "```json\n" + json.dumps(outline, indent=1) + "\n```", "Tell us more": details,
                  "Checks": "- [x] I wrote this myself.", "Credit": credit, "Name to show": name if credit == "The name below" else ""})
 
@@ -341,11 +342,42 @@ def test_course():
         (course_post({**outline, "sections": [{"title": "S", "lessons": ["laws"]}]}, course="x3"), "isn't in the course it's based on"),
         (course_post({**outline, "sections": [{"title": "S", "lessons": [{**outline["sections"][0]["lessons"][0], "blocks": [{"type": "resource", "link": {**link, "url": "javascript:alert(1)"}}]}]}]}, course="x4"), "block 1"),
         (course_post(changed, "Changes to this course", details=""), "Tell us more"),
-        (course_post(outline, course="x5").replace("Maths", "Physics", 1), "only be sent for Maths"),
+        (course_post(outline, course="x5", subject="Physics"), "isn't a Physics unit"),
     ]
     for post, says in bad:
         out = contribute.check("course", post, 10, "")
         assert not out["ok"] and says in out["comment"], (says, out["comment"])
+
+
+def test_course_other_subjects():
+    """Every subject takes courses (owner, 2026-12-28): a Biology one, whose subject has no resources.json yet, gets
+    one made for its pasted link."""
+    tmp = sandbox()
+    for subject, label in (("physics", "Physics"), ("chemistry", "Chemistry"), ("biology", "Biology")):
+        (tmp / f"registry/{subject}").mkdir(parents=True, exist_ok=True)
+        shutil.copy(REAL / f"registry/{subject}/topics.json", tmp / f"registry/{subject}/topics.json")
+        (tmp / f"registry/{subject}/resources.json").unlink(missing_ok=True)
+        unit = json.loads((tmp / f"registry/{subject}/topics.json").read_text())["units"][0]
+        p1 = unit["groups"][0]["points"][0]["id"]
+        link = {"url": f"https://example.org/{subject}", "title": "A first video", "creator": "Some channel", "kind": "video"}
+        outline = {"title": "A first course", "intro": "", "sections": [{"title": "Start", "lessons": [
+            {"id": "watch", "title": "Watch", "points": [p1], "blocks": [{"type": "resource", "link": link}]},
+            {"id": "practise", "title": "Practise", "blocks": [{"type": "practice", "points": [p1]}]}]}]}
+        post = course_post(outline, course="first", subject=label, unit=unit["code"])
+        out = contribute.check("course", post, 20, "")
+        assert out["ok"], (subject, out["comment"])
+        contribute.apply("course", post, 20, "")
+        course = json.loads((tmp / f"registry/{subject}/courses/{unit['code']}/first.json").read_text())
+        rid = course["sections"][0]["lessons"][0]["blocks"][0]["resource"]
+        res = json.loads((tmp / f"registry/{subject}/resources.json").read_text())["resources"]
+        assert [r["id"] for r in res] == [rid] and res[0]["points"] == [p1], (subject, res)
+    # a practical-skills unit has no courses on the site, so none can be sent for it
+    skills = next(u for u in json.loads((tmp / "registry/physics/topics.json").read_text())["units"]
+                  if any(p.get("skill") for g in u["groups"] for p in g["points"]))
+    post = course_post({"title": "Skills", "intro": "", "sections": [{"title": "S", "lessons": [{"id": "a", "title": "A", "blocks": [{"type": "text", "text": "Hi."}]}]}]},
+                       course="skills", subject="Physics", unit=skills["code"])
+    out = contribute.check("course", post, 21, "")
+    assert not out["ok"] and "practical-skills unit" in out["comment"], out["comment"]
 
 
 if __name__ == "__main__":

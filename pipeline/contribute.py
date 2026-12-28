@@ -610,7 +610,7 @@ def plan_recall(form, issue, author):
 # The rules here repeat src/lib/papers/courseRules.ts, which the build checks every course file with, so a course
 # that passes here also builds. Keep them in step.
 
-COURSE_SUBJECTS = ("maths",)                    # COURSE_SUBJECTS in src/lib/papers/courses.ts
+COURSE_SUBJECTS = ("physics", "chemistry", "biology", "maths")   # COURSE_SUBJECTS in src/lib/papers/courses.ts
 SLUG_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 LINK_KINDS = ("video", "lecture", "notes", "examples", "interactive", "other")
 TOOLS = ROOT / "src" / "data" / "tools.ts"
@@ -781,6 +781,9 @@ def plan_course(form, issue, author):
     u = next((x for x in topics["units"] if x["code"] == unit), None)
     if not u:
         raise Invalid(f"**Unit**: `{unit}` isn't a {SUBJECTS[subject]} unit.")
+    if any(p.get("skill") for g in u["groups"] for p in g["points"]):
+        # courseUnits() in src/lib/papers/courses.ts: the site has no courses for practical-skills units
+        raise Invalid(f"**Unit**: {unit} is a practical-skills unit, and courses are for the content units.")
     change = CHANGES.get(form.get("change", ""))
     if not change:
         raise Invalid("**Change** should say whether this is a new course or changes to one.")
