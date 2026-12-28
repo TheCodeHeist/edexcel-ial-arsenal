@@ -302,6 +302,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
   someone writes it (`registry/<subject>/courses/<unit>.json`). The course page lists the spec points no lesson covers
   yet, so a student knows what to revise elsewhere. Progress is kept per lesson id, and an id never changes once
   published. Maths first, as anyone can check it; redesign only, since it will replace Classic.
+- **Every subject is open to community courses** (owner, 2026-12-28: "let the community make courses, while we
+  design the recommended ones"). `COURSE_SUBJECTS` lists all four, in `courses.ts` and in `contribute.py`. A unit
+  with no course yet says so and asks for one; maintainers still pick each unit's Recommended course. A subject with
+  no `resources.json` yet (Biology) gets one when the first course with a pasted link is approved.
 - **A unit can have several courses, by different people** (owner, 2026-12-28): a quick run-through and a full revision
   can both exist. Each course is its own file, `registry/<subject>/courses/<unit>/<course>.json`. Maintainers pick one
   per unit as **Recommended** in `recommended.json`, kept apart from the courses because it's their call, not a

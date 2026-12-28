@@ -54,8 +54,9 @@ import { topicList, partsByTopic, resourcesFor, type Resource } from './registry
 import { TOOLS } from '../../data/tools';
 import { renderLessonText, renderLessonLine } from './lessonText';
 
-/** Subjects with courses. Maths first (owner, 2026-12-27); the others follow one at a time. */
-export const COURSE_SUBJECTS: Subject[] = ['maths'];
+/** Subjects with courses. Maths came first (owner, 2026-12-27); every subject is open to the community's courses
+    since 2026-12-28 (owner), while maintainers build the recommended ones. */
+export const COURSE_SUBJECTS: Subject[] = ['physics', 'chemistry', 'biology', 'maths'];
 
 import { courseProblems, lessonKind, type Block, type CourseFile, type LessonFile, type LessonKind, type Source } from './courseRules';
 export type { CourseFile, LessonFile, Source };

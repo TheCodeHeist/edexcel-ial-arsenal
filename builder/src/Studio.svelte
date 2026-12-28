@@ -106,13 +106,17 @@
     const w = store.get<Partial<Credit>>('course-writer', {});
     you = { name: w.name ?? '', github: w.github ?? '' };
     refresh();
-    // the site's courses link here as ?unit=WMA11&edit=<course> (suggest changes) or &copy=<course> (your own version)
+    // the site's courses link here as ?unit=WMA11&edit=<course> (suggest changes) or &copy=<course> (your own version),
+    // and a unit with no course yet as ?unit=WPH11 alone ("Build the first course"), which starts one for that unit
     const q = new URLSearchParams(location.search);
     const unit = q.get('unit')?.toUpperCase() ?? '', want = q.get('edit') ?? q.get('copy');
     route = read();
     if (want && data.courses.some((c) => c.unit === unit && c.id === want)) {
       history.replaceState(null, '', location.pathname);
       if (q.has('edit')) edit(unit, want); else copy(unit, want);
+    } else if (!want && data.units.some((u) => u.code === unit)) {
+      history.replaceState(null, '', location.pathname);
+      start(unit);
     } else follow();
     addEventListener('popstate', () => { route = read(); follow(); });
     ready = true;

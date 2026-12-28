@@ -4,13 +4,15 @@
 import type { Subject } from './types';
 import type { BuilderData } from '../../components/courses/builder/draft.svelte';
 import { topicList, resourcesFor } from './registry';
-import { courseFiles } from './courses';
+import { courseFiles, courseUnits } from './courses';
 import { TOOLS } from '../../data/tools';
 
 export function builderData(subject: Subject): BuilderData {
+  // the units a course can be for, as the site shows them: no practical-skills units
+  const open = new Set(courseUnits(subject).map((u) => u.code));
   return {
     subject,
-    units: (topicList(subject)?.units ?? []).map((u) => ({
+    units: (topicList(subject)?.units ?? []).filter((u) => open.has(u.code)).map((u) => ({
       code: u.code, title: u.title,
       groups: u.groups.map((g) => ({ id: g.id, title: g.title, points: g.points.map((p) => ({ id: p.id, short: p.short })) })),
     })),
