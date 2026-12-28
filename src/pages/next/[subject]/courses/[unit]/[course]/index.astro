@@ -29,7 +29,9 @@ const { course } = Astro.props as { course: Course };
 const s = NEXT_SUBJECTS.find((x) => x.id === course.subject)!;
 const credits = courseCredits(course);
 // whoever made the videos and notes in it, named apart from who put the course together
-const makers = [...new Set(course.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'resource' && b.resource ? [b.resource.creator] : []))))];
+// whose videos and notes the course is made of: its resources' makers, and the channels that filmed its past papers
+const makers = [...new Set(course.lessons.flatMap((l) => l.blocks.flatMap((b) =>
+  b.type === 'resource' && b.resource ? [b.resource.creator] : b.type === 'paper' ? b.questions.flatMap((q) => q.videos.map((v) => v.maker.name)) : [])))];
 const sections = course.sections.map((sec) => ({ title: sec.title, lessons: sec.lessons.map((l) => ({ key: l.key, title: l.title, href: l.href, label: lessonLabel(l), icon: lessonIcon(l), minutes: l.minutes })) }));
 const kinds = (['Video', 'Reading', 'Lesson', 'Quiz', 'Lab', 'Practice'] as const)
   .map((k) => [k, course.lessons.filter((l) => lessonLabel(l) === k).length] as const).filter(([, n]) => n > 0);
