@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2022_10",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "C",
+      "idea": "The inner mitochondrial membrane is folded into cristae and holds the electron transport chain and ATP synthase.",
+      "right": "The first three statements are true: the inner membrane is folded into cristae, contains ATP synthase, and holds the electron transfer chain. The fourth is false: protein synthesis takes place on ribosomes in the mitochondrial matrix. So 3 statements are correct.",
+      "wrong": {
+        "A": "Three statements are true, not one. All three features of oxidative phosphorylation (cristae, ATP synthase and the electron transfer chain) belong to the inner membrane.",
+        "B": "Three statements are true, not two. Folding into cristae, ATP synthase and the electron transfer chain are all located at the inner membrane.",
+        "D": "The inner membrane is not the site of protein synthesis. Mitochondria make some proteins using 70S ribosomes in the matrix, not on the inner membrane."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "D",
+      "idea": "During anaerobic respiration in muscle cells, pyruvate is reduced to lactic acid, which dissociates into lactate and hydrogen ions and lowers the pH inside the muscle.",
+      "right": "Lactic acid dissociates into lactate and hydrogen ions inside the muscle fibres, lowering the pH so the muscle becomes more acidic and contributing to muscle fatigue.",
+      "wrong": {
+        "A": "Lactic acid dissociates to release hydrogen ions when it enters the blood, making the blood more acidic rather than less acidic.",
+        "B": "A drop in pH from lactate production inhibits enzymes and interferes with muscle contraction, making the muscle more fatigued, not less fatigued.",
+        "C": "Lactic acid production increases the concentration of hydrogen ions, which lowers the blood pH rather than increasing it."
+      },
+      "checked": "machine"
+    },
+    "1(c)": {
+      "key": "D",
+      "idea": "In aerobic respiration, oxygen acts as the final electron acceptor at the end of the electron transport chain, combining with $\\ce{H+}$ to form water.",
+      "right": "At the end of the electron transport chain, the supplied radioactive $\\ce{O2}$ accepts electrons and combines with hydrogen ions ($\\ce{H+}$) to form water. So water is the first molecule to contain the radioactive oxygen atoms.",
+      "wrong": {
+        "A": "ATP is made by adding an inorganic phosphate to ADP using ATP synthase. The oxygen atoms in ATP do not come directly from $\\ce{O2}$ gas.",
+        "B": "The oxygen atoms in carbon dioxide released during the link reaction and Krebs cycle come from glucose and water, not directly from $\\ce{O2}$ gas.",
+        "C": "Reduced NAD is formed in glycolysis, the link reaction and the Krebs cycle by accepting hydrogen atoms, without using $\\ce{O2}$."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "B",
+      "idea": "Ligaments are tough, slightly elastic bands of connective tissue that join bone to bone across a joint.",
+      "right": "Ligaments hold the vertebrae (bones) of the neck together while still allowing controlled movement at the joints.",
+      "wrong": {
+        "A": "Actin is a contractile protein forming thin filaments inside muscle cells, not a tissue connecting bones.",
+        "C": "Muscles contract to move bones, and attach to bones via tendons, rather than directly binding one bone to another.",
+        "D": "Tendons join muscles to bones so that muscle contraction pulls on the skeleton. They do not join bone to bone."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "D",
+      "idea": "Tendons are inelastic bands of collagen fibres that attach skeletal muscle to bone.",
+      "right": "A tendon connects muscle to bone. Because tendons are inelastic, when the muscle contracts and shortens, the pull is transmitted directly to the bone.",
+      "wrong": {
+        "A": "Actin is one of the protein filaments inside muscle fibres that slides during contraction, not the cord attaching muscle to bone.",
+        "B": "Ligaments join bone to bone across a joint, not muscle to bone.",
+        "C": "Myosin is the thick protein filament inside muscle fibres whose heads pull on actin, not a structure joining muscle to bone."
+      },
+      "checked": "machine"
+    },
+    "2(a)(iii)": {
+      "key": "D",
+      "idea": "Actin and myosin are contractile proteins that form the thin and thick filaments inside muscle fibres.",
+      "right": "Actin and myosin are made of chains of amino acids folded into specific shapes, so they belong to the protein group.",
+      "wrong": {
+        "A": "Carbohydrates are sugars and polysaccharides such as glucose and glycogen, used for energy rather than forming muscle filaments.",
+        "B": "Fatty acids are components of triglycerides and phospholipids used in energy storage and membranes, not muscle filaments.",
+        "C": "Nucleic acids (DNA and RNA) store and transfer genetic information, whereas actin and myosin are proteins coded for by genes."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "D",
+      "idea": "Local anaesthetics like lidocaine stop pain signals by blocking voltage-gated sodium ion channels in sensory neurones.",
+      "right": "Action potentials rely on $\\ce{Na+}$ ions rushing into the axon through voltage-gated sodium channels to cause depolarisation. Lidocaine inhibits these sodium ion channels, so impulses cannot be generated or carried along the pain neurone.",
+      "wrong": {
+        "A": "Blocking acetylcholine receptors stops transmission at cholinergic synapses or neuromuscular junctions, whereas local anaesthetics stop impulses along axons.",
+        "B": "Inhibiting acetylcholine release acts at a synapse rather than preventing depolarisation along the sensory axon.",
+        "C": "Potassium ion channels open during repolarisation to return the membrane to resting potential. Blocking them would prolong the action potential rather than stop it starting."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "C",
+      "idea": "Animals in dry habitats reduce water loss by reabsorbing more water in the kidneys using a long loop of Henle and high ADH levels.",
+      "right": "Statements 1 and 3 are true: a long loop of Henle creates a very concentrated medulla so more water is reabsorbed, producing very concentrated urine. Statements 2 and 4 are false: a high glomerular filtration rate and reduced ADH would both increase water loss. So 2 adaptations work.",
+      "wrong": {
+        "A": "Two of the adaptations reduce water loss: producing very concentrated urine and having a long loop of Henle both conserve water.",
+        "B": "Two adaptations reduce water loss, not one. Both a long loop of Henle and very concentrated urine help the camel keep water.",
+        "D": "Only two adaptations reduce water loss. Both a high glomerular filtration rate and reduced ADH release would cause more water to be lost in urine."
+      },
+      "checked": "machine"
+    },
+    "6(a)": {
+      "key": "A",
+      "idea": "Pr ($P_{660}$) absorbs red light to convert into Pfr ($P_{730}$); Pfr absorbs far-red light and also slowly reverts to Pr in the dark.",
+      "right": "Pfr ($P_{730}$) is the active form with an absorption peak in far-red light (730 nm), turning back into Pr when it absorbs far-red light. In darkness, Pfr is unstable and slowly breaks down back into Pr. So Pfr belongs in both columns.",
+      "wrong": {
+        "B": "Pfr absorbs far-red light, but Pr is the stable inactive form in darkness. It is Pfr that slowly breaks down into Pr in the dark.",
+        "C": "Pfr breaks down in the dark, but Pr absorbs red light (660 nm), not far-red light (730 nm).",
+        "D": "Neither column is Pr. Pr absorbs red light (660 nm) and is stable in the dark, whereas Pfr absorbs far-red light and breaks down in the dark."
+      },
+      "checked": "machine"
+    }
+  }
+}
