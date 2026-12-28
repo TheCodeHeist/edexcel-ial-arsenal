@@ -1,0 +1,543 @@
+{
+ "title": "WPH15 with Doctor No Does Science",
+ "intro": "Unit 5 of IAL Physics (thermodynamics, radiation, oscillations and cosmology), taught by Doctor No Does Science in 12 videos: long lessons, topic by topic, that build each idea from first principles. Each topic ends with real past-paper questions on it. One short written lesson, drafted by an AI, covers the core practicals his videos don't. Then 9 past papers he works through in full.",
+ "sections": [
+  {
+   "title": "Before you start",
+   "lessons": [
+    {
+     "id": "unit-5-overview-and-its-core-practicals",
+     "title": "Unit 5 overview and its core practicals",
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Thermodynamics",
+   "lessons": [
+    {
+     "id": "heat-and-temperature-specific-and-latent-heat",
+     "title": "Heat and temperature: specific and latent heat",
+     "points": [
+      "125",
+      "128"
+     ],
+     "minutes": 32,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-31"
+      }
+     ]
+    },
+    {
+     "id": "internal-energy-and-ideal-gases",
+     "title": "Internal energy and ideal gases",
+     "points": [
+      "128",
+      "129",
+      "130",
+      "132"
+     ],
+     "minutes": 49,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-32"
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: thermodynamics",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "130",
+        "131",
+        "132"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nuclear decay",
+   "lessons": [
+    {
+     "id": "nuclear-radiation-fission-and-fusion",
+     "title": "Nuclear radiation, fission and fusion",
+     "points": [
+      "133",
+      "134",
+      "135",
+      "136",
+      "138",
+      "139"
+     ],
+     "minutes": 51,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-33"
+      }
+     ]
+    },
+    {
+     "id": "the-radioactive-decay-law-and-half-life",
+     "title": "The radioactive decay law and half-life",
+     "points": [
+      "137",
+      "138",
+      "141",
+      "142"
+     ],
+     "minutes": 63,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-34"
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: nuclear decay",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "139",
+        "140",
+        "141",
+        "142"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Oscillations",
+   "lessons": [
+    {
+     "id": "simple-harmonic-motion",
+     "title": "Simple harmonic motion",
+     "points": [
+      "143",
+      "144",
+      "145",
+      "146",
+      "147"
+     ],
+     "minutes": 36,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-35"
+      }
+     ]
+    },
+    {
+     "id": "shm-energy-resonance-and-damping",
+     "title": "SHM energy, resonance and damping",
+     "points": [
+      "148",
+      "150",
+      "151",
+      "152",
+      "153"
+     ],
+     "minutes": 33,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-36"
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: oscillations",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "143",
+        "144",
+        "145",
+        "146",
+        "147",
+        "148",
+        "149",
+        "150",
+        "151",
+        "152",
+        "153"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gravitational fields",
+   "lessons": [
+    {
+     "id": "gravitational-fields-and-satellite-motion",
+     "title": "Gravitational fields and satellite motion",
+     "points": [
+      "154",
+      "155",
+      "156",
+      "157",
+      "158",
+      "159",
+      "160"
+     ],
+     "minutes": 63,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-37"
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: gravitational fields",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "154",
+        "155",
+        "156",
+        "157",
+        "158",
+        "159",
+        "160"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Astrophysics and cosmology",
+   "lessons": [
+    {
+     "id": "starshine-black-bodies-stefan-boltzmann-and-wien",
+     "title": "Starshine: black bodies, Stefan–Boltzmann and Wien",
+     "points": [
+      "161",
+      "162",
+      "163"
+     ],
+     "minutes": 36,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-38"
+      }
+     ]
+    },
+    {
+     "id": "distances-to-stars-parallax-and-standard-candles",
+     "title": "Distances to stars: parallax and standard candles",
+     "points": [
+      "164",
+      "165",
+      "166"
+     ],
+     "minutes": 53,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-39"
+      }
+     ]
+    },
+    {
+     "id": "stellar-classification-and-evolution",
+     "title": "Stellar classification and evolution",
+     "points": [
+      "167",
+      "168"
+     ],
+     "minutes": 73,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-40"
+      }
+     ]
+    },
+    {
+     "id": "the-age-and-fate-of-the-universe",
+     "title": "The age and fate of the universe",
+     "points": [
+      "169",
+      "170",
+      "171"
+     ],
+     "minutes": 48,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-41"
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: astrophysics and cosmology",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "166",
+        "167",
+        "168",
+        "169",
+        "170",
+        "171"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Core practicals",
+   "lessons": [
+    {
+     "id": "core-practicals-12-to-16",
+     "title": "Core practicals 12 to 16",
+     "points": [
+      "126",
+      "127",
+      "131",
+      "140",
+      "149"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Doctor No Does Science's Unit 5 lessons teach the physics behind these core practicals. This short written lesson goes through how each one is done and analysed."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP12: calibrating a thermistor as a thermostat"
+      },
+      {
+       "type": "text",
+       "text": "Put a thermistor in series with a fixed resistor across a supply (a potential divider) and measure the p.d. across one of them. Put the thermistor in a water bath with a thermometer, heat and stir the water, and record the p.d. at a range of temperatures. A graph of p.d. against temperature is the calibration curve, which tells you the output at the temperature where the thermostat should switch. For an NTC thermistor, resistance falls as temperature rises, so the p.d. across the fixed resistor rises."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP13: the specific latent heat of a phase change"
+      },
+      {
+       "type": "text",
+       "text": "For melting ice: put crushed ice in two funnels over beakers, one with an electric heater buried in it and one without (the control, which shows how much ice melts from the room's heat alone). Switch the heater on for a measured time, recording the energy E with a joulemeter (or E = VIt). Then **L = E ÷ Δm**, where Δm is the mass of water from the heated funnel minus the mass from the control."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP14: pressure and volume of a gas"
+      },
+      {
+       "type": "text",
+       "text": "Trap a column of air in a tube above oil, with a pressure gauge and a pump. The length of the air column is proportional to its volume. Raise the pressure in steps, waiting each time for the air to return to room temperature, and record pressure and volume. A graph of p against 1/V is a straight line through the origin, showing pV is constant at fixed temperature (Boyle's law)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP15: absorption of gamma radiation by lead"
+      },
+      {
+       "type": "text",
+       "text": "First measure the background count rate with the source away, and subtract it from every reading. Then, with the source a fixed distance from a Geiger–Müller tube, put lead sheets of increasing thickness x between them and record the count over a fixed, long time for each. The corrected count rate falls exponentially, C = C₀e^(−μx), so a graph of ln C against x is a straight line with gradient −μ. Handle the source with tongs, keep it away from your body and return it to its lead box straight after."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP16: an unknown mass from oscillations"
+      },
+      {
+       "type": "text",
+       "text": "Hang known masses on a spring and time 10 oscillations for each (start timing as the mass passes a marker at the equilibrium position), then work out T. Since T = 2π√(m/k), T² = (4π²/k)m, so a graph of T² against m is a straight line through the origin with gradient 4π²/k. Time the unknown mass the same way and read its mass from the graph (m = T² ÷ gradient)."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "In CP16 the gradient of T² against m is 0.40 s² kg⁻¹. An unknown mass oscillates with T = 0.50 s. What is its mass?",
+         "options": [
+          "0.20 kg",
+          "0.63 kg",
+          "1.25 kg",
+          "1.6 kg"
+         ],
+         "answer": 1,
+         "why": "T² = 0.25 s², so m = 0.25 ÷ 0.40 = 0.625 kg, about 0.63 kg."
+        },
+        {
+         "q": "Why is the background count rate measured in CP15?",
+         "options": [
+          "To check the source is working",
+          "So it can be subtracted, leaving only the count rate from the source",
+          "To find the half-life",
+          "To calibrate the lead"
+         ],
+         "answer": 1,
+         "why": "The Geiger–Müller tube counts background radiation too; subtracting it leaves the radiation that got through the lead."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: core practicals",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "126",
+        "127",
+        "131",
+        "140",
+        "149"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Past papers, worked through",
+   "lessons": [
+    {
+     "id": "2026-01-a",
+     "title": "January 2026 paper A",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH15_2026_01_A"
+      }
+     ]
+    },
+    {
+     "id": "2026-01",
+     "title": "January 2026 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH15_2026_01"
+      }
+     ]
+    },
+    {
+     "id": "2025-10",
+     "title": "October 2025 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH15_2025_10"
+      }
+     ]
+    },
+    {
+     "id": "2025-06",
+     "title": "June 2025 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH15_2025_06"
+      }
+     ]
+    },
+    {
+     "id": "2025-01",
+     "title": "January 2025 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH15_2025_01"
+      }
+     ]
+    },
+    {
+     "id": "2024-10",
+     "title": "October 2024 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH15_2024_10"
+      }
+     ]
+    },
+    {
+     "id": "2024-06",
+     "title": "June 2024 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH15_2024_06"
+      }
+     ]
+    },
+    {
+     "id": "2024-01",
+     "title": "January 2024 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH15_2024_01"
+      }
+     ]
+    },
+    {
+     "id": "2023-06",
+     "title": "June 2023 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH15_2023_06"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
