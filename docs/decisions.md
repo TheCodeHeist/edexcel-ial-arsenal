@@ -281,9 +281,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
   letter, no "accept/allow/ECF". Drafted by AI, checked by a second blind pass, unresolved ones go to a person.
   Inline KaTeX (`$...$`, including `\ce{...}`) is supported and lazy-loaded on demand in `PartAnswer.svelte`, and
   mock papers load each unit's checked explanations lazily when Solve mode is on.
-- **MCQ explanations are a separate mission, not an intake step** (owner, 2026-12-14). Intake ends at the repeat
-  audit, so the past papers themselves get finished first. When the owner starts MCQ explanations they are done
-  fully in one go; only then might they join the intake routine for new series.
+- **MCQ explanations joined intake once every paper had them** (owner, 2026-12-28). Until then they were a
+  separate mission (owner, 2026-12-14), so the past papers themselves got finished first. With Physics, Chemistry
+  and Biology all done (#4), each new series now gets its explanations after the repeat audit, the same way:
+  drafted, blind-checked and reviewed against the crops before commit. `intake.py status` shows the papers still owed.
 - **Resources are links, never copies, and never chosen by an agent.** Every entry links to the original and
   credits its maker; it gets in only through a reviewed suggestion. Kernel may recommend only what
   `find_resources` returns. The weekly link check (`check_links.py`) opens an issue but never deletes an entry,

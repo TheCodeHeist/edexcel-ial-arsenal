@@ -56,7 +56,14 @@ next; run it whenever you lose track.
 5. **Tags (agents).** `intake.py briefs tags <unit>` splits the unit's spec points into briefs of ~270 parts;
    the auditors confirm or correct each part's tags. `reviews.apply` (or any re-write) turns their results into
    `tagStatus: "audited"`.
-6. **Push.** Crops first (`publish.py` already pushed them), then the registry: commit, run the full
+6. **MCQ explanations (agents, then you).** Physics, Chemistry and Biology papers with a mark scheme only;
+   `status` shows "MCQ explanations: …" until each paper is done. `mcq_why.py briefs draft <unit> --papers 3`
+   writes the drafters' briefs, then `briefs verify <unit> --papers 3` the blind checkers' (Gemini 4 Hydrogen
+   drafts, Gemini 4 Neon checks). Before committing, compare every paper with its review crops
+   (`pipeline/cache/mcq_why/<id>_review_N.png`): checkers sometimes invent a working for a wrong option, misread
+   a grid or name a structure the drawing doesn't show. Then `mcq_why.py check`. The full routine is in
+   [docs/maintaining.md](../docs/maintaining.md#mcq-explanations).
+7. **Push.** Crops first (`publish.py` already pushed them), then the registry: commit, run the full
    `pnpm run build` in a clean worktree (svelte-check warnings fail the deploy), push.
 
 ## Setup
