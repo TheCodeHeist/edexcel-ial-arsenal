@@ -23,6 +23,7 @@ import PaperLesson from '../../../../../../components/courses/PaperLesson.astro'
 import { NEXT_SUBJECTS } from '../../../../../../data/paperSubjects';
 import { COURSE_SUBJECTS, coursesFor, courseUnits, lessonLabel, lessonIcon, ORIGIN_WORDS, type Course, type Lesson } from '../../../../../../lib/papers/courses';
 import { studioUrl } from '../../../../../../lib/contribute';
+import { youtubeId } from '../../../../../../lib/papers/registry';
 import '../../../../../../styles/papers.css';
 import 'katex/dist/katex.min.css';
 
@@ -40,6 +41,10 @@ const by = lesson.origin?.by;
 const outline = lesson.blocks.flatMap((b) => (b.type === 'heading' ? [b] : []));
 const quizzes = lesson.blocks.filter((b) => b.type === 'quiz').length;
 const practice = lesson.blocks.some((b) => b.type === 'practice' || b.type === 'paper');
+// a lesson of only videos and words ticks itself off once its videos have played to the end (LessonDone); one with a
+// quiz, a lab or practice waits for that instead
+const videos = lesson.blocks.some((b) => b.type === 'quiz' || b.type === 'lab' || b.type === 'practice' || b.type === 'paper') ? []
+  : lesson.blocks.flatMap((b) => (b.type === 'resource' && b.resource && youtubeId(b.resource.url) ? [youtubeId(b.resource.url)!] : []));
 ---
 <Shell
   title={`${lesson.title} · ${course.title}`}
@@ -105,7 +110,7 @@ const practice = lesson.blocks.some((b) => b.type === 'practice' || b.type === '
 
       <div class="ls-foot">
         <LessonDone client:idle subject={s.id} lesson={lesson.key} prev={near(course.lessons[i - 1])} next={near(course.lessons[i + 1])} course={course.href}
-          title={lesson.title} courseTitle={course.title} total={course.lessons.length} />
+          title={lesson.title} courseTitle={course.title} total={course.lessons.length} videos={videos} />
       </div>
     </article>
 
