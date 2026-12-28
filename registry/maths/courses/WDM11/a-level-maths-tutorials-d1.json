@@ -1,0 +1,537 @@
+{
+ "title": "D1 with A Level Maths Tutorials",
+ "intro": "The whole of D1 (Decision 1), taught on video by A Level Maths Tutorials, chapter by chapter. It starts with the algorithms, then the words used for graphs and networks, and each chapter after that ends with real past-paper questions on it. Then a full D1 paper worked through.",
+ "sections": [
+  {
+   "title": "Algorithms",
+   "lessons": [
+    {
+     "id": "algorithms-trace-tables-and-flow-charts",
+     "title": "Algorithms, trace tables and flow charts",
+     "points": [
+      "D1.1.1"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-445"
+      }
+     ]
+    },
+    {
+     "id": "bubble-sort",
+     "title": "Bubble sort",
+     "points": [
+      "D1.1.2"
+     ],
+     "minutes": 15,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-446"
+      }
+     ]
+    },
+    {
+     "id": "quick-sort",
+     "title": "Quick sort",
+     "points": [
+      "D1.1.2"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-447"
+      }
+     ]
+    },
+    {
+     "id": "bin-packing",
+     "title": "Bin packing",
+     "points": [
+      "D1.1.2"
+     ],
+     "minutes": 21,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-448"
+      }
+     ]
+    },
+    {
+     "id": "binary-search",
+     "title": "Binary search",
+     "points": [
+      "D1.1.1"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-449"
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: algorithms",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "D1.1.1",
+        "D1.1.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Graphs and networks",
+   "lessons": [
+    {
+     "id": "graphs-and-networks-the-words-you-need",
+     "title": "Graphs and networks: the words you need",
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-450"
+      }
+     ]
+    },
+    {
+     "id": "complete-graphs-isomorphic-graphs-and-trees",
+     "title": "Complete graphs, isomorphic graphs and trees",
+     "minutes": 6,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-451"
+      }
+     ]
+    },
+    {
+     "id": "distance-and-adjacency-matrices",
+     "title": "Distance and adjacency matrices",
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-452"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Algorithms on graphs",
+   "lessons": [
+    {
+     "id": "kruskals-algorithm",
+     "title": "Kruskal's algorithm",
+     "points": [
+      "D1.2.1"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-453"
+      }
+     ]
+    },
+    {
+     "id": "prims-algorithm",
+     "title": "Prim's algorithm",
+     "points": [
+      "D1.2.1"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-454"
+      }
+     ]
+    },
+    {
+     "id": "prims-algorithm-on-a-distance-matrix",
+     "title": "Prim's algorithm on a distance matrix",
+     "points": [
+      "D1.2.1"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-455"
+      }
+     ]
+    },
+    {
+     "id": "the-nearest-neighbour-algorithm",
+     "title": "The nearest neighbour algorithm",
+     "points": [
+      "D1.3.4"
+     ],
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-456"
+      }
+     ]
+    },
+    {
+     "id": "dijkstras-algorithm",
+     "title": "Dijkstra's algorithm",
+     "points": [
+      "D1.2.2"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-457"
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: algorithms on graphs",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "D1.2.1",
+        "D1.2.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Route inspection",
+   "lessons": [
+    {
+     "id": "eulerian-and-semi-eulerian-graphs",
+     "title": "Eulerian and semi-Eulerian graphs",
+     "points": [
+      "D1.3.1"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-458"
+      }
+     ]
+    },
+    {
+     "id": "the-route-inspection-algorithm",
+     "title": "The route inspection algorithm",
+     "points": [
+      "D1.3.1"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-459"
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: route inspection",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "D1.3.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The travelling salesman problem",
+   "lessons": [
+    {
+     "id": "classical-and-practical-problems-and-least-distances",
+     "title": "Classical and practical problems, and least distances",
+     "points": [
+      "D1.3.2"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-460"
+      }
+     ]
+    },
+    {
+     "id": "upper-bounds-from-a-minimum-spanning-tree",
+     "title": "Upper bounds from a minimum spanning tree",
+     "points": [
+      "D1.3.2",
+      "D1.3.3"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-461"
+      }
+     ]
+    },
+    {
+     "id": "lower-bounds",
+     "title": "Lower bounds",
+     "points": [
+      "D1.3.3"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-462"
+      }
+     ]
+    },
+    {
+     "id": "upper-bounds-by-nearest-neighbour",
+     "title": "Upper bounds by nearest neighbour",
+     "points": [
+      "D1.3.4"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-463"
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: the travelling salesman problem",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "D1.3.2",
+        "D1.3.3",
+        "D1.3.4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Critical path analysis",
+   "lessons": [
+    {
+     "id": "precedence-tables-and-activity-networks",
+     "title": "Precedence tables and activity networks",
+     "points": [
+      "D1.4.1",
+      "D1.4.2"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-464"
+      }
+     ]
+    },
+    {
+     "id": "dummy-activities",
+     "title": "Dummy activities",
+     "points": [
+      "D1.4.1"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-465"
+      }
+     ]
+    },
+    {
+     "id": "early-and-late-event-times",
+     "title": "Early and late event times",
+     "points": [
+      "D1.4.3"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-466"
+      }
+     ]
+    },
+    {
+     "id": "floats-and-critical-paths",
+     "title": "Floats and critical paths",
+     "points": [
+      "D1.4.3"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-467"
+      }
+     ]
+    },
+    {
+     "id": "gantt-charts",
+     "title": "Gantt charts",
+     "points": [
+      "D1.4.4"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-468"
+      }
+     ]
+    },
+    {
+     "id": "scheduling-diagrams-and-the-number-of-workers",
+     "title": "Scheduling diagrams and the number of workers",
+     "points": [
+      "D1.4.4"
+     ],
+     "minutes": 30,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-469"
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: critical path analysis",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "D1.4.1",
+        "D1.4.2",
+        "D1.4.3",
+        "D1.4.4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Linear programming",
+   "lessons": [
+    {
+     "id": "formulating-a-linear-programming-problem",
+     "title": "Formulating a linear programming problem",
+     "points": [
+      "D1.5.1"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-470"
+      }
+     ]
+    },
+    {
+     "id": "the-feasible-region",
+     "title": "The feasible region",
+     "points": [
+      "D1.5.2"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-471"
+      }
+     ]
+    },
+    {
+     "id": "finding-the-optimal-point",
+     "title": "Finding the optimal point",
+     "points": [
+      "D1.5.2"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-472"
+      }
+     ]
+    },
+    {
+     "id": "integer-solutions",
+     "title": "Integer solutions",
+     "points": [
+      "D1.5.3"
+     ],
+     "minutes": 29,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-473"
+      }
+     ]
+    },
+    {
+     "id": "practice-7",
+     "title": "Past-paper questions: linear programming",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "D1.5.1",
+        "D1.5.2",
+        "D1.5.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam practice",
+   "lessons": [
+    {
+     "id": "january-2025",
+     "title": "January 2025 paper, worked through",
+     "minutes": 59,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-474"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
