@@ -38,19 +38,45 @@ const recall = recallFor(subject, r.id);
 ) : <ResourceList subject={subject} resources={[r]} />}
 
 <script>
-  /* Swap the thumbnail for YouTube's player when the student presses play. */
+  /* Swap the thumbnail for YouTube's player when the student presses play.
+
+     The player also says when its video has ended, so a video lesson can tick itself off (owner, 2026-12-29). That
+     uses no script of YouTube's in this page: the frame is asked to post its events (enablejsapi), we tell it we are
+     listening, and we read one thing from its messages, whether the video has ended (state 0). Only messages from
+     youtube-nocookie.com that come from one of this page's own players count, and anything that isn't that exact
+     shape is ignored. The page then fires `lesson-video-ended` with the video's id, and LessonDone ticks the lesson
+     off once every video in it has ended. If YouTube ever changes these messages, nothing breaks: "Done" still works. */
+  const YT = 'https://www.youtube-nocookie.com';
+
   document.addEventListener('click', (e) => {
     const play = (e.target as HTMLElement).closest<HTMLButtonElement>('.lv-play');
     if (!play) return;
     const f = document.createElement('iframe');
     const start = Number(play.dataset.start) || 0;
-    f.src = `https://www.youtube-nocookie.com/embed/${play.dataset.yt}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
+    f.src = `${YT}/embed/${play.dataset.yt}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${start ? `&start=${start}` : ''}`;
     f.title = play.dataset.title ?? 'Video';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.dataset.yt = play.dataset.yt;
+    // the player sends its events only once told someone is listening; say it again shortly, in case it was still starting
+    const listen = () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: f.dataset.yt, channel: 'widget' }), YT);
+    f.addEventListener('load', () => { listen(); setTimeout(listen, 1500); });
     play.replaceWith(f);
     f.focus();
+  });
+
+  addEventListener('message', (e) => {
+    if (e.origin !== YT || typeof e.data !== 'string' || e.data.length > 20000) return;
+    const frame = [...document.querySelectorAll<HTMLIFrameElement>('.lv-frame iframe[data-yt]')].find((x) => x.contentWindow === e.source);
+    if (!frame) return;
+    let d: unknown;
+    try { d = JSON.parse(e.data); } catch { return; }
+    if (!d || typeof d !== 'object') return;
+    const m = d as { event?: unknown; info?: unknown };
+    const state = m.event === 'onStateChange' ? m.info
+      : m.event === 'infoDelivery' && m.info && typeof m.info === 'object' ? (m.info as { playerState?: unknown }).playerState : undefined;
+    if (state === 0) document.dispatchEvent(new CustomEvent('lesson-video-ended', { detail: frame.dataset.yt }));
   });
 </script>
 

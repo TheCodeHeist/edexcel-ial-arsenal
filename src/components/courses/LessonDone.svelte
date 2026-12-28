@@ -7,7 +7,7 @@
   import { onMount } from 'svelte';
   import { isDone, setDone, visit } from './progress.svelte';
 
-  let { subject, lesson, prev, next, course, title, courseTitle, total }: {
+  let { subject, lesson, prev, next, course, title, courseTitle, total, videos = [] }: {
     subject: string;
     lesson: string;
     prev?: { href: string; title: string };
@@ -17,11 +17,26 @@
     title: string;
     courseTitle: string;
     total: number;
+    /** the YouTube ids of the lesson's videos, when the lesson is only videos (and words): it ticks itself off once
+        every one of them has played to the end (LessonVideo.astro) */
+    videos?: string[];
   } = $props();
 
-  // this lesson is now where the student left off in its course
-  onMount(() => visit({ subject, prefix: lesson.slice(0, lesson.lastIndexOf('/') + 1), title: courseTitle, href: course,
-    lesson: { title, href: location.pathname }, total }));
+  // this lesson is now where the student left off in its course; and a video lesson ticks itself off when it's watched
+  onMount(() => {
+    visit({ subject, prefix: lesson.slice(0, lesson.lastIndexOf('/') + 1), title: courseTitle, href: course,
+      lesson: { title, href: location.pathname }, total });
+    if (!videos.length) return;
+    const ended = new Set<string>();
+    const onEnd = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (!videos.includes(id)) return;
+      ended.add(id);
+      if (ended.size === new Set(videos).size && !isDone(subject, lesson)) setDone(subject, lesson, true);
+    };
+    document.addEventListener('lesson-video-ended', onEnd);
+    return () => document.removeEventListener('lesson-video-ended', onEnd);
+  });
   const done = $derived(isDone(subject, lesson));
 
   function finish() {

@@ -389,6 +389,14 @@ usually after the alternative was tried. Add a short entry when you make a new d
   follows each topic, in two to four short sentences. No numbers (the page works them out, and written-in numbers
   go stale) and no notes for maintainers; AI-drafted lessons are labelled on the lessons themselves, so the intro
   needn't say so. Honest caveats stay, in the student's terms ("skip it", "check the list on this page").
+- **A video lesson ticks itself off when its video ends, without YouTube's script** (owner, 2026-12-29: "the second
+  way"). Loading YouTube's iframe API would run Google's code inside our pages, next to what students keep in the
+  browser (their own Gemini key among it), and would mean allowing youtube.com in the CSP's scripts. Instead the
+  embedded player (youtube-nocookie.com, `enablejsapi`) is told we are listening and posts its events to the page;
+  `LessonVideo.astro` accepts only messages from that origin and from one of the page's own players, and reads one
+  value: whether the video has ended. A lesson of only videos ticks itself off once every video in it has ended; one
+  with a quiz, lab or practice still waits for those. The message format is YouTube's and undocumented: if it changes,
+  the ticking stops quietly and "Done" still works.
 - **A whole past paper is its own lesson block, `paper`** (2026-12-28, the owner's "both": walkthroughs on each
   question and whole papers as course lessons; by the rule above, Mr Hassaan's papers are his own course per unit). The block names one of the unit's papers
   (`{"type": "paper", "paper": "WMA11_2025_10"}`, Markdown `![[paper:WMA11_2025_10]]`). The lesson sends the student
