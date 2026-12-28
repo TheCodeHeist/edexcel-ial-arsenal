@@ -92,6 +92,105 @@
      ]
     },
     {
+     "id": "key-points-1",
+     "title": "Key points: algebraic methods",
+     "points": [
+      "P2.2.1",
+      "P2.1.1",
+      "P2.1.2",
+      "P2.1.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Algebraic fractions and dividing"
+      },
+      {
+       "type": "text",
+       "text": "- Simplify an algebraic fraction by factorising the top and the bottom, then cancelling common factors.\n- Divide a polynomial by $(x \\pm p)$ with long division, the same way as with numbers."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "The factor and remainder theorems"
+      },
+      {
+       "type": "text",
+       "text": "- The factor theorem: if $f(p) = 0$, then $(x - p)$ is a factor of $f(x)$, and the other way round.\n- The remainder theorem: when $f(x)$ is divided by $(ax - b)$, the remainder is $f\\left(\\frac{b}{a}\\right)$.\n- To factorise a cubic, try small whole numbers in $f(x)$ to find one factor, then divide by it."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Proof"
+      },
+      {
+       "type": "text",
+       "text": "- A proof goes from what you're told, through logical steps, to the conclusion.\n- Proof by exhaustion: split it into cases and prove every one.\n- Disproof by counter-example: one example where the statement is false is enough."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Which of these is a factor of $x^3 - 2x^2 - 5x + 6$?",
+         "options": [
+          "$(x + 1)$",
+          "$(x - 1)$",
+          "$(x - 2)$",
+          "$(x + 3)$"
+         ],
+         "answer": 1,
+         "why": "$f(1) = 1 - 2 - 5 + 6 = 0$, so $(x - 1)$ is a factor."
+        },
+        {
+         "q": "What is the remainder when $x^3 + 2x - 1$ is divided by $(x - 2)$?",
+         "options": [
+          "$-13$",
+          "$3$",
+          "$11$",
+          "$0$"
+         ],
+         "answer": 2,
+         "why": "$f(2) = 8 + 4 - 1 = 11$."
+        },
+        {
+         "q": "When $f(x)$ is divided by $(2x - 1)$, what is the remainder?",
+         "options": [
+          "$f\\left(\\frac{1}{2}\\right)$",
+          "$f\\left(-\\frac{1}{2}\\right)$",
+          "$f(2)$",
+          "$f(1)$"
+         ],
+         "answer": 0,
+         "why": "$2x - 1 = 0$ when $x = \\frac{1}{2}$."
+        },
+        {
+         "q": "Someone claims $n^2 + n + 41$ is prime for every positive whole number $n$. What shows the claim is false?",
+         "options": [
+          "Proof by exhaustion",
+          "Proof by deduction",
+          "Disproof by counter-example"
+         ],
+         "answer": 2,
+         "why": "$n = 40$ gives $1681 = 41^2$, which isn't prime. One example is enough."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-1",
      "title": "Past-paper questions: algebraic methods",
      "blocks": [
@@ -178,6 +277,112 @@
       {
        "type": "resource",
        "resource": "r11-62"
+      }
+     ]
+    },
+    {
+     "id": "key-points-2",
+     "title": "Key points: coordinate geometry in the (x, y) plane",
+     "points": [
+      "P2.3.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Midpoints and bisectors"
+      },
+      {
+       "type": "text",
+       "text": "- The midpoint of $(x_1, y_1)$ and $(x_2, y_2)$ is $\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$.\n- The perpendicular bisector of $AB$ goes through the midpoint of $AB$, at right angles to it."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "The equation of a circle"
+      },
+      {
+       "type": "text",
+       "text": "- $(x - a)^2 + (y - b)^2 = r^2$ is a circle with centre $(a, b)$ and radius $r$.\n- If it's written out, like $x^2 + y^2 - 4x + 6y - 3 = 0$, complete the square in $x$ and in $y$ to find the centre and radius."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Lines and circles"
+      },
+      {
+       "type": "text",
+       "text": "- Substitute the line into the circle's equation. The quadratic you get says whether the line crosses the circle twice ($b^2 - 4ac > 0$), touches it ($= 0$) or misses it ($< 0$)."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Circle facts"
+      },
+      {
+       "type": "text",
+       "text": "- A tangent is perpendicular to the radius at the point where it touches.\n- The perpendicular from the centre to a chord cuts the chord in half.\n- The angle in a semicircle is a right angle, so the hypotenuse of a right-angled triangle drawn in a circle is a diameter."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What are the centre and radius of $(x - 3)^2 + (y + 2)^2 = 25$?",
+         "options": [
+          "Centre $(-3, 2)$, radius $5$",
+          "Centre $(3, -2)$, radius $5$",
+          "Centre $(3, -2)$, radius $25$",
+          "Centre $(3, 2)$, radius $5$"
+         ],
+         "answer": 1,
+         "why": "The signs in the brackets flip, and the radius is $\\sqrt{25}$."
+        },
+        {
+         "q": "What are the centre and radius of $x^2 + y^2 - 4x + 6y - 3 = 0$?",
+         "options": [
+          "Centre $(-2, 3)$, radius $4$",
+          "Centre $(2, -3)$, radius $16$",
+          "Centre $(2, -3)$, radius $\\sqrt{3}$",
+          "Centre $(2, -3)$, radius $4$"
+         ],
+         "answer": 3,
+         "why": "$(x - 2)^2 + (y + 3)^2 = 3 + 4 + 9 = 16$."
+        },
+        {
+         "q": "What is the midpoint of $(1, 5)$ and $(7, -1)$?",
+         "options": [
+          "$(4, 2)$",
+          "$(3, 3)$",
+          "$(8, 4)$",
+          "$(6, -6)$"
+         ],
+         "answer": 0,
+         "why": "$\\left(\\frac{1 + 7}{2}, \\frac{5 + (-1)}{2}\\right) = (4, 2)$."
+        },
+        {
+         "q": "A tangent touches a circle at P. What angle does it make with the radius to P?",
+         "options": [
+          "$45°$",
+          "$180°$",
+          "$90°$",
+          "It depends on the circle"
+         ],
+         "answer": 2,
+         "why": "A tangent is always perpendicular to the radius at that point."
+        }
+       ]
       }
      ]
     },
@@ -269,6 +474,126 @@
      ]
     },
     {
+     "id": "key-points-3",
+     "title": "Key points: exponentials and logarithms",
+     "points": [
+      "P2.5.1",
+      "P2.5.2",
+      "P2.5.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Exponential graphs"
+      },
+      {
+       "type": "text",
+       "text": "- $y = a^x$ (with $a > 0$) goes through $(0, 1)$, is always above the $x$-axis, and has the $x$-axis as an asymptote."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Logarithms"
+      },
+      {
+       "type": "text",
+       "text": "- $\\log_a n = x$ means $a^x = n$: a log asks \"what power?\".\n- $\\log_a a = 1$ and $\\log_a 1 = 0$."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Law",
+         "In words"
+        ],
+        [
+         "$\\log_a x + \\log_a y = \\log_a xy$",
+         "adding logs multiplies"
+        ],
+        [
+         "$\\log_a x - \\log_a y = \\log_a \\frac{x}{y}$",
+         "taking away logs divides"
+        ],
+        [
+         "$k\\log_a x = \\log_a x^k$",
+         "a number in front becomes a power"
+        ]
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Solving equations"
+      },
+      {
+       "type": "text",
+       "text": "- To solve $a^x = b$, take logs of both sides: $x = \\frac{\\log b}{\\log a}$.\n- Changing the base: $\\log_a x = \\frac{\\log_b x}{\\log_b a}$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is $\\log_2 32$?",
+         "options": [
+          "$16$",
+          "$5$",
+          "$6$",
+          "$2.5$"
+         ],
+         "answer": 1,
+         "why": "$2^5 = 32$."
+        },
+        {
+         "q": "Solve $3^x = 20$, to 3 significant figures.",
+         "options": [
+          "$6.67$",
+          "$1.82$",
+          "$2.73$",
+          "$0.367$"
+         ],
+         "answer": 2,
+         "why": "$x = \\frac{\\log 20}{\\log 3} = 2.7268\\ldots$"
+        },
+        {
+         "q": "Write $\\log_a 6 + \\log_a 5 - \\log_a 3$ as a single log.",
+         "options": [
+          "$\\log_a 10$",
+          "$\\log_a 8$",
+          "$\\log_a 27$",
+          "$\\log_a 33$"
+         ],
+         "answer": 0,
+         "why": "$\\frac{6 \\times 5}{3} = 10$."
+        },
+        {
+         "q": "Which is the same as $2\\log_a 3$?",
+         "options": [
+          "$\\log_a 6$",
+          "$\\log_a 5$",
+          "$\\log_a 8$",
+          "$\\log_a 9$"
+         ],
+         "answer": 3,
+         "why": "The $2$ becomes a power: $\\log_a 3^2$."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-3",
      "title": "Past-paper questions: exponentials and logarithms",
      "blocks": [
@@ -354,6 +679,80 @@
       {
        "type": "resource",
        "resource": "r11-72"
+      }
+     ]
+    },
+    {
+     "id": "key-points-4",
+     "title": "Key points: the binomial expansion",
+     "points": [
+      "P2.4.5"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- The coefficients of $(a + b)^n$ are row $n$ of Pascal's triangle, or ${}^nC_r = \\frac{n!}{r!(n - r)!}$.\n- The term with $b^r$ in it is ${}^nC_r \\, a^{n - r} b^r$.\n- $(1 + x)^n = 1 + nx + \\frac{n(n - 1)}{2!}x^2 + \\frac{n(n - 1)(n - 2)}{3!}x^3 + \\ldots$\n- When the bracket has a number in front of $x$, like $(1 + 2x)^5$, the number is raised to the power too: the $x^2$ term is ${}^5C_2 (2x)^2$.\n- To estimate something like $1.01^6$, write it as $(1 + x)^6$ with a small $x$, and use the first few terms."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is ${}^5C_2$?",
+         "options": [
+          "$10$",
+          "$20$",
+          "$5$",
+          "$25$"
+         ],
+         "answer": 0,
+         "why": "$\\frac{5!}{2! \\, 3!} = \\frac{120}{12} = 10$."
+        },
+        {
+         "q": "What is the coefficient of $x^2$ in $(1 + 2x)^5$?",
+         "options": [
+          "$10$",
+          "$20$",
+          "$40$",
+          "$80$"
+         ],
+         "answer": 2,
+         "why": "${}^5C_2 \\times 2^2 = 10 \\times 4 = 40$."
+        },
+        {
+         "q": "What are the first three terms of $(1 + x)^6$?",
+         "options": [
+          "$1 + 6x + 30x^2$",
+          "$1 + 6x + 15x^2$",
+          "$1 + 6x + 12x^2$",
+          "$1 + x + x^2$"
+         ],
+         "answer": 1,
+         "why": "$\\frac{6 \\times 5}{2} = 15$."
+        },
+        {
+         "q": "To estimate $1.01^6$ from the expansion of $(1 + x)^6$, which $x$ do you use?",
+         "options": [
+          "$x = 1.01$",
+          "$x = 0.1$",
+          "$x = 1$",
+          "$x = 0.01$"
+         ],
+         "answer": 3,
+         "why": "$1 + 0.01 = 1.01$."
+        }
+       ]
       }
      ]
     },
@@ -490,6 +889,107 @@
      ]
     },
     {
+     "id": "key-points-5",
+     "title": "Key points: sequences and series",
+     "points": [
+      "P2.4.2",
+      "P2.4.4",
+      "P2.4.1",
+      "P2.4.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "",
+         "Arithmetic",
+         "Geometric"
+        ],
+        [
+         "Each term",
+         "adds $d$",
+         "multiplies by $r$"
+        ],
+        [
+         "$n$th term",
+         "$a + (n - 1)d$",
+         "$ar^{n-1}$"
+        ],
+        [
+         "Sum of $n$ terms",
+         "$\\frac{n}{2}\\left(2a + (n - 1)d\\right)$",
+         "$\\frac{a(1 - r^n)}{1 - r}$"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "- A geometric series has a sum to infinity only when $|r| < 1$: $S_\\infty = \\frac{a}{1 - r}$.\n- $\\sum_{r=1}^{n} r = \\frac{n(n + 1)}{2}$, the sum of the first $n$ whole numbers.\n- In sigma notation, put the first and last values of $r$ in to see the first and last terms, and count how many terms there are.\n- A recurrence relation, $u_{n+1} = f(u_n)$, makes each term from the one before.\n- A sequence can be increasing, decreasing, or periodic (repeating the same terms)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is the 10th term of $3, 7, 11, \\ldots$?",
+         "options": [
+          "$43$",
+          "$40$",
+          "$39$",
+          "$35$"
+         ],
+         "answer": 2,
+         "why": "$3 + 9 \\times 4 = 39$."
+        },
+        {
+         "q": "What is the sum to infinity of $8 + 4 + 2 + \\ldots$?",
+         "options": [
+          "$16$",
+          "$14$",
+          "$32$",
+          "It has no sum to infinity"
+         ],
+         "answer": 0,
+         "why": "$a = 8$ and $r = \\frac{1}{2}$, so $\\frac{8}{1 - \\frac{1}{2}} = 16$."
+        },
+        {
+         "q": "What is $\\sum_{r=1}^{100} r$?",
+         "options": [
+          "$5000$",
+          "$10100$",
+          "$5050$",
+          "$4950$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{100 \\times 101}{2} = 5050$."
+        },
+        {
+         "q": "$u_1 = 2$ and $u_{n+1} = \\frac{1}{u_n}$. What kind of sequence is it?",
+         "options": [
+          "Increasing",
+          "Periodic",
+          "Decreasing"
+         ],
+         "answer": 1,
+         "why": "It goes $2, \\frac{1}{2}, 2, \\frac{1}{2}, \\ldots$, repeating every two terms."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-5",
      "title": "Past-paper questions: sequences and series",
      "blocks": [
@@ -595,6 +1095,143 @@
      ]
     },
     {
+     "id": "key-points-6",
+     "title": "Key points: trigonometric identities and equations",
+     "points": [
+      "P2.6.2",
+      "P2.6.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Angles of any size"
+      },
+      {
+       "type": "text",
+       "text": "- Measure angles anticlockwise from the positive $x$-axis.\n- $\\sin\\theta = \\sin(180° - \\theta)$, $\\cos\\theta = \\cos(360° - \\theta)$ and $\\tan\\theta = \\tan(180° + \\theta)$.\n- Which ratios are positive: all of them between $0°$ and $90°$, only sine between $90°$ and $180°$, only tangent between $180°$ and $270°$, only cosine between $270°$ and $360°$."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "",
+         "$30°$",
+         "$45°$",
+         "$60°$"
+        ],
+        [
+         "$\\sin$",
+         "$\\frac{1}{2}$",
+         "$\\frac{\\sqrt{2}}{2}$",
+         "$\\frac{\\sqrt{3}}{2}$"
+        ],
+        [
+         "$\\cos$",
+         "$\\frac{\\sqrt{3}}{2}$",
+         "$\\frac{\\sqrt{2}}{2}$",
+         "$\\frac{1}{2}$"
+        ],
+        [
+         "$\\tan$",
+         "$\\frac{1}{\\sqrt{3}}$",
+         "$1$",
+         "$\\sqrt{3}$"
+        ]
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Identities"
+      },
+      {
+       "type": "text",
+       "text": "- $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$ and $\\sin^2\\theta + \\cos^2\\theta = 1$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Solving equations"
+      },
+      {
+       "type": "text",
+       "text": "- Find the first answer on your calculator, then use the symmetries above to find every answer in the interval.\n- For $\\sin 2\\theta$, change the interval first: if $0° \\le \\theta < 360°$, then $0° \\le 2\\theta < 720°$. Solve for $2\\theta$, then halve."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is $\\cos 60°$?",
+         "options": [
+          "$\\frac{\\sqrt{3}}{2}$",
+          "$\\frac{1}{2}$",
+          "$\\frac{\\sqrt{2}}{2}$",
+          "$\\sqrt{3}$"
+         ],
+         "answer": 1,
+         "why": "From the table of exact values."
+        },
+        {
+         "q": "Simplify $1 - \\cos^2\\theta$.",
+         "options": [
+          "$\\sin^2\\theta$",
+          "$\\tan^2\\theta$",
+          "$\\cos^2\\theta$",
+          "$1$"
+         ],
+         "answer": 0,
+         "why": "From $\\sin^2\\theta + \\cos^2\\theta = 1$."
+        },
+        {
+         "q": "Solve $\\tan\\theta = 1$ for $0° \\le \\theta < 360°$.",
+         "options": [
+          "$45°$ and $135°$",
+          "$45°$ only",
+          "$45°$ and $225°$",
+          "$45°$ and $315°$"
+         ],
+         "answer": 2,
+         "why": "$\\tan$ repeats every $180°$: $45° + 180° = 225°$."
+        },
+        {
+         "q": "Solve $\\sin 2\\theta = 0$ for $0° \\le \\theta < 180°$.",
+         "options": [
+          "$0°$ only",
+          "$90°$ only",
+          "$0°$, $90°$ and $180°$",
+          "$0°$ and $90°$"
+         ],
+         "answer": 3,
+         "why": "$0° \\le 2\\theta < 360°$, so $2\\theta = 0°$ or $180°$. $180°$ itself is outside the interval for $\\theta$."
+        },
+        {
+         "q": "Between $90°$ and $180°$, which ratio is positive?",
+         "options": [
+          "Cosine",
+          "Sine",
+          "Tangent"
+         ],
+         "answer": 1,
+         "why": "Only sine is positive there."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-6",
      "title": "Past-paper questions: trigonometric identities and equations",
      "blocks": [
@@ -665,6 +1302,78 @@
       {
        "type": "resource",
        "resource": "r11-90"
+      }
+     ]
+    },
+    {
+     "id": "key-points-7",
+     "title": "Key points: differentiation",
+     "points": [
+      "P2.7.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- A function is increasing where $f'(x) > 0$ and decreasing where $f'(x) < 0$.\n- Stationary points are where $f'(x) = 0$.\n- To tell what kind: if $f''(x) > 0$ there it's a minimum; if $f''(x) < 0$ it's a maximum. If $f''(x) = 0$, look at the gradient just either side.\n- Sketching $y = f'(x)$ from $y = f(x)$: each stationary point of $f$ is where $f'$ meets the $x$-axis, and $f'$ is above the axis where $f$ goes up.\n- In a modelling question, write the quantity in terms of one letter, differentiate, set it equal to $0$, then check it's a maximum or minimum."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Where is the stationary point of $y = x^2 - 6x$?",
+         "options": [
+          "$x = 6$",
+          "$x = 3$",
+          "$x = -3$",
+          "$x = 0$"
+         ],
+         "answer": 1,
+         "why": "$\\frac{dy}{dx} = 2x - 6 = 0$ when $x = 3$."
+        },
+        {
+         "q": "At a stationary point, $f''(x) = 4$. What kind of point is it?",
+         "options": [
+          "A minimum",
+          "A maximum",
+          "You can't tell"
+         ],
+         "answer": 0,
+         "why": "A positive second derivative means a minimum."
+        },
+        {
+         "q": "Where is $f(x) = x^2 - 4x$ decreasing?",
+         "options": [
+          "$x > 2$",
+          "$x < 4$",
+          "For every $x$",
+          "$x < 2$"
+         ],
+         "answer": 3,
+         "why": "$f'(x) = 2x - 4$, which is negative when $x < 2$."
+        },
+        {
+         "q": "On the graph of $y = f'(x)$, how does a stationary point of $f$ show?",
+         "options": [
+          "As a stationary point",
+          "Where the graph meets the $x$-axis",
+          "As an asymptote"
+         ],
+         "answer": 1,
+         "why": "At a stationary point $f'(x) = 0$."
+        }
+       ]
       }
      ]
     },
@@ -766,6 +1475,104 @@
       {
        "type": "resource",
        "resource": "r11-96"
+      }
+     ]
+    },
+    {
+     "id": "key-points-8",
+     "title": "Key points: integration",
+     "points": [
+      "P2.8.1",
+      "P2.8.2",
+      "P2.8.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Definite integrals"
+      },
+      {
+       "type": "text",
+       "text": "- $\\int_a^b f(x) \\, dx = \\left[F(x)\\right]_a^b = F(b) - F(a)$, where $F$ is the integral of $f$. No $+ c$ is needed."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Areas"
+      },
+      {
+       "type": "text",
+       "text": "- $\\int_a^b y \\, dx$ is the area between the curve and the $x$-axis, when the curve is above the axis.\n- Where the curve is below the axis the integral comes out negative. Work out each part separately and add their sizes.\n- The area between two curves (or a curve and a line) is $\\int_a^b (\\text{top} - \\text{bottom}) \\, dx$, where $a$ and $b$ are where they cross."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "The trapezium rule"
+      },
+      {
+       "type": "text",
+       "text": "- $\\int_a^b y \\, dx \\approx \\frac{h}{2}\\left[y_0 + 2(y_1 + y_2 + \\ldots + y_{n-1}) + y_n\\right]$, where $h = \\frac{b - a}{n}$ for $n$ strips.\n- More strips give a better estimate."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Work out $\\int_0^2 3x^2 \\, dx$.",
+         "options": [
+          "$12$",
+          "$8$",
+          "$6$",
+          "$4$"
+         ],
+         "answer": 1,
+         "why": "$\\left[x^3\\right]_0^2 = 8 - 0$."
+        },
+        {
+         "q": "Part of a curve is below the $x$-axis, and the integral over it is $-5$. What is the area there?",
+         "options": [
+          "$-5$",
+          "$0$",
+          "$5$"
+         ],
+         "answer": 2,
+         "why": "An area is always positive; the minus sign only says it's below the axis."
+        },
+        {
+         "q": "You use the trapezium rule with $4$ strips from $x = 0$ to $x = 2$. What is $h$?",
+         "options": [
+          "$0.5$",
+          "$2$",
+          "$0.25$",
+          "$4$"
+         ],
+         "answer": 0,
+         "why": "$h = \\frac{2 - 0}{4}$."
+        },
+        {
+         "q": "The curve $y = f(x)$ is above the line $y = g(x)$ between $x = a$ and $x = b$. What gives the area between them?",
+         "options": [
+          "$\\int_a^b (g(x) - f(x)) \\, dx$",
+          "$\\int_a^b f(x) \\, dx$",
+          "$\\int_a^b (f(x) + g(x)) \\, dx$",
+          "$\\int_a^b (f(x) - g(x)) \\, dx$"
+         ],
+         "answer": 3,
+         "why": "Top minus bottom."
+        }
+       ]
       }
      ]
     },

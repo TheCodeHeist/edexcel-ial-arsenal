@@ -20,6 +20,67 @@
      ]
     },
     {
+     "id": "key-points-1",
+     "title": "Key points: proof",
+     "points": [
+      "P4.1.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- Proof by contradiction: assume the statement is false, then follow logical steps until you reach something impossible. So the assumption was wrong, and the statement is true.\n- Write the assumption down clearly at the start, and say what the contradiction is at the end.\n- Classic examples: $\\sqrt{2}$ is irrational (assume $\\sqrt{2} = \\frac{a}{b}$ in its lowest terms, and show $a$ and $b$ are both even); there are infinitely many primes; there is no largest even number."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "You prove $\\sqrt{2}$ is irrational by contradiction. What do you assume first?",
+         "options": [
+          "$\\sqrt{2}$ is irrational",
+          "$\\sqrt{2} = \\frac{a}{b}$, a fraction in its lowest terms",
+          "$\\sqrt{2}$ is a whole number",
+          "$a$ and $b$ are both even"
+         ],
+         "answer": 1,
+         "why": "Assume the opposite of what you want to prove: that $\\sqrt{2}$ is rational."
+        },
+        {
+         "q": "To prove \"there is no largest even number\" by contradiction, what do you assume?",
+         "options": [
+          "Every number is even",
+          "There is no largest odd number",
+          "There is a largest even number, $N$"
+         ],
+         "answer": 2,
+         "why": "Then $N + 2$ is even and bigger than $N$, which is impossible."
+        },
+        {
+         "q": "What ends a proof by contradiction?",
+         "options": [
+          "Checking every case",
+          "Finding one example",
+          "Reaching something impossible, so the assumption was false"
+         ],
+         "answer": 2,
+         "why": "That's what shows the opposite of the assumption must be true."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-1",
      "title": "Past-paper questions: proof",
      "blocks": [
@@ -79,6 +140,68 @@
      ]
     },
     {
+     "id": "key-points-2",
+     "title": "Key points: partial fractions",
+     "points": [
+      "P4.2.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- A fraction with factors on the bottom can be split into partial fractions: $\\frac{px + q}{(x - a)(x - b)} = \\frac{A}{x - a} + \\frac{B}{x - b}$.\n- To find $A$ and $B$, put everything over the common denominator, then substitute values of $x$ that make a bracket $0$, or compare coefficients.\n- A repeated factor needs a fraction for each power: $\\frac{\\ldots}{(x + 1)(x - 2)^2} = \\frac{A}{x + 1} + \\frac{B}{x - 2} + \\frac{C}{(x - 2)^2}$.\n- If the fraction is improper (the power of $x$ on top is at least the power on the bottom), divide first, then split what's left."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$\\frac{5x + 1}{(x - 1)(x + 2)} = \\frac{A}{x - 1} + \\frac{B}{x + 2}$. What are $A$ and $B$?",
+         "options": [
+          "$A = 3$, $B = 2$",
+          "$A = 2$, $B = 3$",
+          "$A = 6$, $B = -9$",
+          "$A = 1$, $B = 4$"
+         ],
+         "answer": 1,
+         "why": "$5x + 1 = A(x + 2) + B(x - 1)$. $x = 1$ gives $6 = 3A$; $x = -2$ gives $-9 = -3B$."
+        },
+        {
+         "q": "Which form is right for $\\frac{1}{(x + 1)(x - 2)^2}$?",
+         "options": [
+          "$\\frac{A}{x + 1} + \\frac{B}{(x - 2)^2}$",
+          "$\\frac{A}{x + 1} + \\frac{B}{x - 2}$",
+          "$\\frac{A}{x + 1} + \\frac{B}{x - 2} + \\frac{C}{(x - 2)^2}$",
+          "$\\frac{A}{(x + 1)(x - 2)} + \\frac{B}{x - 2}$"
+         ],
+         "answer": 2,
+         "why": "A repeated factor needs a fraction for $(x - 2)$ and one for $(x - 2)^2$."
+        },
+        {
+         "q": "What do you do first with $\\frac{x^2 + 1}{(x - 1)(x + 1)}$?",
+         "options": [
+          "Divide, because the fraction is improper",
+          "Split it into two fractions straight away",
+          "Cancel the $x^2$"
+         ],
+         "answer": 0,
+         "why": "Top and bottom both have $x^2$, so it's improper."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-2",
      "title": "Past-paper questions: partial fractions",
      "blocks": [
@@ -134,6 +257,80 @@
       {
        "type": "resource",
        "resource": "r11-152"
+      }
+     ]
+    },
+    {
+     "id": "key-points-3",
+     "title": "Key points: parametric equations",
+     "points": [
+      "P4.3.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- A curve can be given by parametric equations, $x = f(t)$ and $y = g(t)$: each value of the parameter $t$ gives a point.\n- To get the Cartesian equation, eliminate $t$: rearrange one equation for $t$ and substitute it into the other.\n- With trig, use an identity instead. For example $x = 3\\cos t$ and $y = 3\\sin t$ give $x^2 + y^2 = 9$ through $\\sin^2 t + \\cos^2 t = 1$.\n- The values $t$ can take decide which part of the curve you get, and so the domain and range of the Cartesian equation.\n- To sketch one, work out $x$ and $y$ for several values of $t$ and join the points in order of $t$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$x = 2t$ and $y = t^2$. What is the Cartesian equation?",
+         "options": [
+          "$y = \\frac{x^2}{4}$",
+          "$y = 2x^2$",
+          "$y = \\frac{x^2}{2}$",
+          "$y = 4x^2$"
+         ],
+         "answer": 0,
+         "why": "$t = \\frac{x}{2}$, so $y = \\left(\\frac{x}{2}\\right)^2$."
+        },
+        {
+         "q": "$x = 3\\cos t$ and $y = 3\\sin t$. What curve is it?",
+         "options": [
+          "A parabola",
+          "A circle of radius $9$",
+          "A circle of radius $3$",
+          "A straight line"
+         ],
+         "answer": 2,
+         "why": "$x^2 + y^2 = 9\\cos^2 t + 9\\sin^2 t = 9$."
+        },
+        {
+         "q": "$x = t + 1$ and $y = t - 1$. What is the Cartesian equation?",
+         "options": [
+          "$y = x + 2$",
+          "$y = x - 2$",
+          "$y = x$",
+          "$y = 2x$"
+         ],
+         "answer": 1,
+         "why": "$t = x - 1$, so $y = (x - 1) - 1$."
+        },
+        {
+         "q": "$x = \\cos t$ and $y = \\cos 2t$. What is $y$ in terms of $x$?",
+         "options": [
+          "$y = 2x$",
+          "$y = x^2$",
+          "$y = 1 - 2x^2$",
+          "$y = 2x^2 - 1$"
+         ],
+         "answer": 3,
+         "why": "$\\cos 2t = 2\\cos^2 t - 1$."
+        }
+       ]
       }
      ]
     },
@@ -198,6 +395,81 @@
      ]
     },
     {
+     "id": "key-points-4",
+     "title": "Key points: binomial expansion",
+     "points": [
+      "P4.4.1",
+      "P4.2.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- For any rational $n$: $(1 + x)^n = 1 + nx + \\frac{n(n - 1)}{2!}x^2 + \\frac{n(n - 1)(n - 2)}{3!}x^3 + \\ldots$\n- When $n$ is negative or a fraction, the series never ends, and it's only valid when $|x| < 1$.\n- For $(a + bx)^n$, take out $a$ first: $(a + bx)^n = a^n\\left(1 + \\frac{b}{a}x\\right)^n$. It's valid when $\\left|\\frac{bx}{a}\\right| < 1$.\n- To expand a harder fraction, split it into partial fractions first, then expand each one."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What are the first three terms of $(1 + x)^{-1}$?",
+         "options": [
+          "$1 + x + x^2$",
+          "$1 - x + x^2$",
+          "$1 - x - x^2$",
+          "$1 + x - x^2$"
+         ],
+         "answer": 1,
+         "why": "$n = -1$: $\\frac{(-1)(-2)}{2} = 1$, and the $x$ term is $-x$."
+        },
+        {
+         "q": "What are the first three terms of $(1 + x)^{\\frac{1}{2}}$?",
+         "options": [
+          "$1 + \\frac{1}{2}x - \\frac{1}{8}x^2$",
+          "$1 + \\frac{1}{2}x + \\frac{1}{8}x^2$",
+          "$1 + \\frac{1}{2}x - \\frac{1}{4}x^2$",
+          "$1 - \\frac{1}{2}x + \\frac{1}{8}x^2$"
+         ],
+         "answer": 0,
+         "why": "$\\frac{\\frac{1}{2} \\times \\left(-\\frac{1}{2}\\right)}{2} = -\\frac{1}{8}$."
+        },
+        {
+         "q": "For which values of $x$ is the expansion of $(1 - 2x)^{-1}$ valid?",
+         "options": [
+          "$|x| < 1$",
+          "$|x| < 2$",
+          "$|x| < \\frac{1}{2}$",
+          "Every $x$"
+         ],
+         "answer": 2,
+         "why": "It needs $|2x| < 1$."
+        },
+        {
+         "q": "How do you start expanding $(4 + x)^{\\frac{1}{2}}$?",
+         "options": [
+          "$4(1 + x)^{\\frac{1}{2}}$",
+          "$2\\left(1 + \\frac{x}{4}\\right)^{\\frac{1}{2}}$",
+          "$2(1 + x)^{\\frac{1}{2}}$",
+          "$\\frac{1}{2}\\left(1 + \\frac{x}{4}\\right)^{\\frac{1}{2}}$"
+         ],
+         "answer": 1,
+         "why": "$4^{\\frac{1}{2}} = 2$, and what's left inside is $1 + \\frac{x}{4}$."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-4",
      "title": "Past-paper questions: binomial expansion",
      "blocks": [
@@ -254,6 +526,81 @@
       {
        "type": "resource",
        "resource": "r11-158"
+      }
+     ]
+    },
+    {
+     "id": "key-points-5",
+     "title": "Key points: differentiation",
+     "points": [
+      "P4.5.1",
+      "P4.5.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- Parametric: $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$.\n- Implicit: differentiate every term with respect to $x$. A term in $y$ picks up a $\\frac{dy}{dx}$, so $\\frac{d}{dx}(y^2) = 2y\\frac{dy}{dx}$. Use the product rule on terms like $xy$. Then rearrange for $\\frac{dy}{dx}$.\n- Rates of change: link them with the chain rule, for example $\\frac{dV}{dt} = \\frac{dV}{dr} \\times \\frac{dr}{dt}$.\n- Forming a differential equation: \"the rate of change of $N$ is proportional to $N$\" is $\\frac{dN}{dt} = kN$. For a rate of decrease, use $-k$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$x = t^2$ and $y = t^3$. What is $\\frac{dy}{dx}$?",
+         "options": [
+          "$\\frac{2}{3t}$",
+          "$6t^5$",
+          "$\\frac{3t}{2}$",
+          "$3t^2$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{3t^2}{2t} = \\frac{3t}{2}$."
+        },
+        {
+         "q": "What is $\\frac{d}{dx}(y^2)$?",
+         "options": [
+          "$2y\\frac{dy}{dx}$",
+          "$2y$",
+          "$2x$",
+          "$y^2\\frac{dy}{dx}$"
+         ],
+         "answer": 0,
+         "why": "The chain rule: differentiate with respect to $y$, then multiply by $\\frac{dy}{dx}$."
+        },
+        {
+         "q": "On the circle $x^2 + y^2 = 25$, what is the gradient at $(3, 4)$?",
+         "options": [
+          "$\\frac{3}{4}$",
+          "$-\\frac{4}{3}$",
+          "$\\frac{4}{3}$",
+          "$-\\frac{3}{4}$"
+         ],
+         "answer": 3,
+         "why": "$2x + 2y\\frac{dy}{dx} = 0$, so $\\frac{dy}{dx} = -\\frac{x}{y} = -\\frac{3}{4}$."
+        },
+        {
+         "q": "$N$ decreases at a rate proportional to $N$. Which equation says that?",
+         "options": [
+          "$\\frac{dN}{dt} = kt$",
+          "$\\frac{dN}{dt} = -kN$",
+          "$N = -kt$",
+          "$\\frac{dN}{dt} = k$"
+         ],
+         "answer": 1,
+         "why": "A rate is a derivative, and decreasing means negative."
+        }
+       ]
       }
      ]
     },
@@ -371,6 +718,107 @@
       {
        "type": "resource",
        "resource": "r11-165"
+      }
+     ]
+    },
+    {
+     "id": "key-points-6",
+     "title": "Key points: integration",
+     "points": [
+      "P4.6.5",
+      "P4.6.1",
+      "P4.6.2",
+      "P4.6.3",
+      "P4.6.4",
+      "P4.5.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Areas and volumes"
+      },
+      {
+       "type": "text",
+       "text": "- The area under a parametric curve is $\\int y\\frac{dx}{dt} \\, dt$, with the limits as values of $t$.\n- Turning $y = f(x)$ a full turn about the $x$-axis makes a solid of volume $\\pi\\int_a^b y^2 \\, dx$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Methods"
+      },
+      {
+       "type": "text",
+       "text": "- Substitution: write everything, $dx$ and the limits included, in terms of the new letter $u$.\n- By parts: $\\int u\\frac{dv}{dx} \\, dx = uv - \\int v\\frac{du}{dx} \\, dx$. Choose $u$ to be the part that gets simpler when differentiated, except that $\\ln x$ is always $u$.\n- Partial fractions: split the fraction first, and each part integrates to a $\\ln$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Differential equations"
+      },
+      {
+       "type": "text",
+       "text": "- Separate the variables: $\\int \\frac{1}{g(y)} \\, dy = \\int f(x) \\, dx$, with one $+ c$.\n- Use the condition you're given to find $c$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "The line $y = x$, from $x = 0$ to $x = 3$, turns a full turn about the $x$-axis. What is the volume?",
+         "options": [
+          "$3\\pi$",
+          "$9\\pi$",
+          "$27\\pi$",
+          "$\\frac{9\\pi}{2}$"
+         ],
+         "answer": 1,
+         "why": "$\\pi\\int_0^3 x^2 \\, dx = \\pi\\left[\\frac{x^3}{3}\\right]_0^3 = 9\\pi$."
+        },
+        {
+         "q": "Work out $\\int xe^x \\, dx$.",
+         "options": [
+          "$xe^x - e^x + c$",
+          "$xe^x + e^x + c$",
+          "$\\frac{1}{2}x^2e^x + c$",
+          "$e^x + c$"
+         ],
+         "answer": 0,
+         "why": "By parts with $u = x$: $xe^x - \\int e^x \\, dx$."
+        },
+        {
+         "q": "For $\\int x\\ln x \\, dx$ by parts, which is $u$?",
+         "options": [
+          "$x$",
+          "$x\\ln x$",
+          "$\\ln x$"
+         ],
+         "answer": 2,
+         "why": "You can't easily integrate $\\ln x$, but it differentiates to $\\frac{1}{x}$."
+        },
+        {
+         "q": "$\\frac{dy}{dx} = y$, and $y = 1$ when $x = 0$. What is $y$?",
+         "options": [
+          "$y = x + 1$",
+          "$y = e^{-x}$",
+          "$y = \\ln x$",
+          "$y = e^x$"
+         ],
+         "answer": 3,
+         "why": "$\\int \\frac{1}{y} \\, dy = \\int 1 \\, dx$ gives $\\ln y = x + c$, and $c = 0$."
+        }
+       ]
       }
      ]
     },
@@ -548,6 +996,119 @@
       {
        "type": "resource",
        "resource": "r11-176"
+      }
+     ]
+    },
+    {
+     "id": "key-points-7",
+     "title": "Key points: vectors",
+     "points": [
+      "P4.7.1",
+      "P4.7.3",
+      "P4.7.2",
+      "P4.7.4",
+      "P4.7.5",
+      "P4.7.6",
+      "P4.7.7"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Vectors"
+      },
+      {
+       "type": "text",
+       "text": "- A vector can be written as a column, or with $\\mathbf{i}$, $\\mathbf{j}$ and $\\mathbf{k}$ (the unit vectors along the $x$, $y$ and $z$ axes).\n- Its magnitude is $|x\\mathbf{i} + y\\mathbf{j} + z\\mathbf{k}| = \\sqrt{x^2 + y^2 + z^2}$. A unit vector in its direction is the vector divided by its magnitude.\n- The position vector of a point $A$ is $\\mathbf{a} = \\overrightarrow{OA}$, and $\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}$. The distance $AB$ is its magnitude."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Lines"
+      },
+      {
+       "type": "text",
+       "text": "- A line through the point with position vector $\\mathbf{a}$, in direction $\\mathbf{b}$, is $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$.\n- To see if two lines meet, set them equal and solve for the two parameters using two components; check with the third.\n- Two lines in 3D can meet, be parallel (direction vectors are multiples of each other), or be skew: neither."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "The scalar product"
+      },
+      {
+       "type": "text",
+       "text": "- $\\mathbf{a} \\cdot \\mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta$.\n- Use it to find the angle between two lines (from their direction vectors). Perpendicular vectors have $\\mathbf{a} \\cdot \\mathbf{b} = 0$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is $|2\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k}|$?",
+         "options": [
+          "$9$",
+          "$5$",
+          "$3$",
+          "$\\sqrt{3}$"
+         ],
+         "answer": 2,
+         "why": "$\\sqrt{4 + 1 + 4} = 3$."
+        },
+        {
+         "q": "$A$ is $(1, 2, 3)$ and $B$ is $(4, 6, 3)$. How far apart are they?",
+         "options": [
+          "$5$",
+          "$7$",
+          "$25$",
+          "$\\sqrt{7}$"
+         ],
+         "answer": 0,
+         "why": "$\\overrightarrow{AB} = 3\\mathbf{i} + 4\\mathbf{j}$, and $\\sqrt{9 + 16} = 5$."
+        },
+        {
+         "q": "What is the angle between $\\mathbf{i} + 2\\mathbf{j} - \\mathbf{k}$ and $3\\mathbf{i} + 3\\mathbf{k}$?",
+         "options": [
+          "$0°$",
+          "$45°$",
+          "$60°$",
+          "$90°$"
+         ],
+         "answer": 3,
+         "why": "The scalar product is $3 + 0 - 3 = 0$, so they're perpendicular."
+        },
+        {
+         "q": "What is the direction of the line $\\mathbf{r} = (\\mathbf{i} + 2\\mathbf{k}) + \\lambda(2\\mathbf{i} - \\mathbf{j} + 3\\mathbf{k})$?",
+         "options": [
+          "$\\mathbf{i} + 2\\mathbf{k}$",
+          "$2\\mathbf{i} - \\mathbf{j} + 3\\mathbf{k}$",
+          "$3\\mathbf{i} - \\mathbf{j} + 5\\mathbf{k}$",
+          "$\\lambda$"
+         ],
+         "answer": 1,
+         "why": "The vector multiplied by $\\lambda$ is the direction."
+        },
+        {
+         "q": "Two lines in 3D don't meet and aren't parallel. What are they called?",
+         "options": [
+          "Perpendicular",
+          "Coincident",
+          "Skew"
+         ],
+         "answer": 2,
+         "why": "Skew lines only happen in 3D."
+        }
+       ]
       }
      ]
     },

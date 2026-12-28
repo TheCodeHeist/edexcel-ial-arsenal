@@ -38,6 +38,80 @@
      ]
     },
     {
+     "id": "key-points-1",
+     "title": "Key points: algebraic methods",
+     "points": [
+      "P3.1.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- Simplify an algebraic fraction by factorising the top and the bottom, then cancelling common factors.\n- To multiply fractions, multiply the tops and multiply the bottoms. To divide, multiply by the second fraction turned upside down.\n- To add or subtract, put both over a common denominator first.\n- A fraction is improper when the power of $x$ on top is at least the power on the bottom. Divide to write it as a polynomial plus a proper fraction: if $f(x) = (x + 1)(x + 2) + 3$, then $\\frac{f(x)}{x + 1} = x + 2 + \\frac{3}{x + 1}$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Simplify $\\frac{x^2 - 4}{x + 2}$.",
+         "options": [
+          "$x - 2$",
+          "$x + 2$",
+          "$x - 4$",
+          "$\\frac{x - 4}{2}$"
+         ],
+         "answer": 0,
+         "why": "$x^2 - 4 = (x + 2)(x - 2)$, and the $(x + 2)$ cancels."
+        },
+        {
+         "q": "Write $\\frac{1}{x} + \\frac{1}{x + 1}$ as a single fraction.",
+         "options": [
+          "$\\frac{2}{2x + 1}$",
+          "$\\frac{2}{x(x + 1)}$",
+          "$\\frac{2x + 1}{x(x + 1)}$",
+          "$\\frac{2x + 1}{x + 1}$"
+         ],
+         "answer": 2,
+         "why": "Over $x(x + 1)$, the tops are $(x + 1) + x$."
+        },
+        {
+         "q": "Write $\\frac{x^2 + 3x + 5}{x + 1}$ as a polynomial plus a proper fraction.",
+         "options": [
+          "$x + 3 + \\frac{5}{x + 1}$",
+          "$x + 2 + \\frac{5}{x + 1}$",
+          "$x + 4 + \\frac{1}{x + 1}$",
+          "$x + 2 + \\frac{3}{x + 1}$"
+         ],
+         "answer": 3,
+         "why": "$(x + 1)(x + 2) = x^2 + 3x + 2$, which leaves $3$ over."
+        },
+        {
+         "q": "Which is the same as $\\frac{a}{b} \\div \\frac{c}{d}$?",
+         "options": [
+          "$\\frac{ac}{bd}$",
+          "$\\frac{ad}{bc}$",
+          "$\\frac{bc}{ad}$",
+          "$\\frac{a + c}{b + d}$"
+         ],
+         "answer": 1,
+         "why": "Multiply by $\\frac{d}{c}$."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-1",
      "title": "Past-paper questions: algebraic methods",
      "blocks": [
@@ -154,6 +228,104 @@
      ]
     },
     {
+     "id": "key-points-2",
+     "title": "Key points: functions and graphs",
+     "points": [
+      "P3.1.3",
+      "P3.1.2",
+      "P3.1.4"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Functions"
+      },
+      {
+       "type": "text",
+       "text": "- A function gives one output for each input. Its domain is the inputs allowed, and its range is the outputs it gives.\n- $fg(x)$ means $f(g(x))$: do $g$ first, then $f$.\n- Only a one-to-one function has an inverse, $f^{-1}$. Its graph is the reflection of $y = f(x)$ in $y = x$, and the domain of $f^{-1}$ is the range of $f$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "The modulus"
+      },
+      {
+       "type": "text",
+       "text": "- $|x|$ is the size of $x$, without its sign.\n- $y = |f(x)|$: the parts of $y = f(x)$ below the $x$-axis are reflected up above it.\n- $y = f(|x|)$: the part of $y = f(x)$ to the right of the $y$-axis is kept and reflected in the $y$-axis.\n- To solve $|f(x)| = k$, solve $f(x) = k$ and $f(x) = -k$, and check each answer works."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Combining transformations"
+      },
+      {
+       "type": "text",
+       "text": "- Do them one at a time, in order, tracking what happens to a few key points."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$f(x) = 2x + 1$ and $g(x) = x^2$. What is $fg(3)$?",
+         "options": [
+          "$49$",
+          "$19$",
+          "$13$",
+          "$10$"
+         ],
+         "answer": 1,
+         "why": "$g(3) = 9$ first, then $f(9) = 19$."
+        },
+        {
+         "q": "What is the inverse of $f(x) = 3x - 2$?",
+         "options": [
+          "$f^{-1}(x) = \\frac{x + 2}{3}$",
+          "$f^{-1}(x) = \\frac{x - 2}{3}$",
+          "$f^{-1}(x) = 3x + 2$",
+          "$f^{-1}(x) = \\frac{1}{3x - 2}$"
+         ],
+         "answer": 0,
+         "why": "Swap $x$ and $y$ in $y = 3x - 2$ and rearrange: $x = 3y - 2$, so $y = \\frac{x + 2}{3}$."
+        },
+        {
+         "q": "Solve $|x - 3| = 5$.",
+         "options": [
+          "$x = 8$ only",
+          "$x = -8$ or $x = 2$",
+          "$x = 2$ only",
+          "$x = 8$ or $x = -2$"
+         ],
+         "answer": 3,
+         "why": "$x - 3 = 5$ or $x - 3 = -5$."
+        },
+        {
+         "q": "What does $y = |f(x)|$ do to the parts of $y = f(x)$ below the $x$-axis?",
+         "options": [
+          "Removes them",
+          "Reflects them in the $x$-axis",
+          "Reflects them in the $y$-axis"
+         ],
+         "answer": 1,
+         "why": "A modulus can't be negative, so those parts flip up."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-2",
      "title": "Past-paper questions: functions and graphs",
      "blocks": [
@@ -239,6 +411,125 @@
       {
        "type": "resource",
        "resource": "r11-116"
+      }
+     ]
+    },
+    {
+     "id": "key-points-3",
+     "title": "Key points: trigonometric functions",
+     "points": [
+      "P3.2.1",
+      "P3.2.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Sec, cosec and cot"
+      },
+      {
+       "type": "text",
+       "text": "- $\\sec x = \\frac{1}{\\cos x}$, $\\operatorname{cosec} x = \\frac{1}{\\sin x}$ and $\\cot x = \\frac{1}{\\tan x} = \\frac{\\cos x}{\\sin x}$.\n- Each is undefined where the bottom of its fraction is $0$, so its graph has asymptotes there."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Identities"
+      },
+      {
+       "type": "text",
+       "text": "- $1 + \\tan^2 x = \\sec^2 x$ and $1 + \\cot^2 x = \\operatorname{cosec}^2 x$.\n- Both come from dividing $\\sin^2 x + \\cos^2 x = 1$ by $\\cos^2 x$ or by $\\sin^2 x$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Inverse trigonometric functions"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Function",
+         "Domain",
+         "Range"
+        ],
+        [
+         "$\\arcsin x$",
+         "$-1 \\le x \\le 1$",
+         "$-\\frac{\\pi}{2} \\le y \\le \\frac{\\pi}{2}$"
+        ],
+        [
+         "$\\arccos x$",
+         "$-1 \\le x \\le 1$",
+         "$0 \\le y \\le \\pi$"
+        ],
+        [
+         "$\\arctan x$",
+         "every real $x$",
+         "$-\\frac{\\pi}{2} < y < \\frac{\\pi}{2}$"
+        ]
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is $\\sec 60°$?",
+         "options": [
+          "$\\frac{1}{2}$",
+          "$\\frac{2}{\\sqrt{3}}$",
+          "$2$",
+          "$\\sqrt{3}$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{1}{\\cos 60°} = \\frac{1}{\\frac{1}{2}} = 2$."
+        },
+        {
+         "q": "Which is the same as $\\tan^2 x$?",
+         "options": [
+          "$\\sec^2 x - 1$",
+          "$1 - \\sec^2 x$",
+          "$\\operatorname{cosec}^2 x - 1$",
+          "$\\sec^2 x + 1$"
+         ],
+         "answer": 0,
+         "why": "Rearrange $1 + \\tan^2 x = \\sec^2 x$."
+        },
+        {
+         "q": "What is $\\arcsin\\left(\\frac{1}{2}\\right)$?",
+         "options": [
+          "$\\frac{\\pi}{3}$",
+          "$\\frac{5\\pi}{6}$",
+          "$\\frac{\\pi}{4}$",
+          "$\\frac{\\pi}{6}$"
+         ],
+         "answer": 3,
+         "why": "$\\sin\\frac{\\pi}{6} = \\frac{1}{2}$, and $\\frac{\\pi}{6}$ is in the range of $\\arcsin$."
+        },
+        {
+         "q": "Where is $\\operatorname{cosec} x$ undefined, for $0° \\le x < 90°$?",
+         "options": [
+          "$x = 45°$",
+          "$x = 0°$",
+          "$x = 60°$",
+          "Nowhere"
+         ],
+         "answer": 1,
+         "why": "$\\operatorname{cosec} x = \\frac{1}{\\sin x}$, and $\\sin 0° = 0$."
+        }
+       ]
       }
      ]
     },
@@ -345,6 +636,103 @@
      ]
     },
     {
+     "id": "key-points-4",
+     "title": "Key points: trigonometric addition formulae",
+     "points": [
+      "P3.2.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Addition formulae"
+      },
+      {
+       "type": "text",
+       "text": "- $\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B$\n- $\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$ (the sign flips)\n- $\\tan(A \\pm B) = \\frac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}$"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Double-angle formulae"
+      },
+      {
+       "type": "text",
+       "text": "- $\\sin 2A = 2\\sin A\\cos A$\n- $\\cos 2A = \\cos^2 A - \\sin^2 A = 2\\cos^2 A - 1 = 1 - 2\\sin^2 A$\n- $\\tan 2A = \\frac{2\\tan A}{1 - \\tan^2 A}$\n- Pick the form of $\\cos 2A$ that leaves only one trig function in the equation."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "$a\\cos\\theta + b\\sin\\theta$"
+      },
+      {
+       "type": "text",
+       "text": "- It can be written $R\\cos(\\theta - \\alpha)$, with $R = \\sqrt{a^2 + b^2}$ and $\\tan\\alpha = \\frac{b}{a}$. Other forms, like $R\\sin(\\theta + \\alpha)$, work the same way: expand and compare.\n- Its greatest value is $R$ and its smallest is $-R$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Which is $\\cos(A + B)$?",
+         "options": [
+          "$\\cos A\\cos B + \\sin A\\sin B$",
+          "$\\cos A\\cos B - \\sin A\\sin B$",
+          "$\\sin A\\cos B + \\cos A\\sin B$",
+          "$\\cos A + \\cos B$"
+         ],
+         "answer": 1,
+         "why": "In the cosine formula the sign flips."
+        },
+        {
+         "q": "Which is $\\cos 2A$ written with $\\sin A$ only?",
+         "options": [
+          "$2\\sin A\\cos A$",
+          "$2\\sin^2 A - 1$",
+          "$1 - 2\\sin^2 A$",
+          "$1 + 2\\sin^2 A$"
+         ],
+         "answer": 2,
+         "why": "Put $\\cos^2 A = 1 - \\sin^2 A$ into $\\cos^2 A - \\sin^2 A$."
+        },
+        {
+         "q": "$3\\cos\\theta + 4\\sin\\theta = R\\cos(\\theta - \\alpha)$. What is $R$?",
+         "options": [
+          "$5$",
+          "$7$",
+          "$25$",
+          "$1$"
+         ],
+         "answer": 0,
+         "why": "$R = \\sqrt{3^2 + 4^2} = 5$."
+        },
+        {
+         "q": "What is the greatest value of $3\\cos\\theta + 4\\sin\\theta$?",
+         "options": [
+          "$7$",
+          "$4$",
+          "$3$",
+          "$5$"
+         ],
+         "answer": 3,
+         "why": "It's $5\\cos(\\theta - \\alpha)$, and the greatest value of a cosine is $1$."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-4",
      "title": "Past-paper questions: trigonometric addition formulae",
      "blocks": [
@@ -429,6 +817,118 @@
       {
        "type": "resource",
        "resource": "r11-127"
+      }
+     ]
+    },
+    {
+     "id": "key-points-5",
+     "title": "Key points: exponentials and logarithms",
+     "points": [
+      "P3.3.1",
+      "P3.4.1",
+      "P3.3.2",
+      "P3.3.3",
+      "P3.4.4"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- $y = e^x$ is the exponential function whose gradient equals its value: $\\frac{d}{dx}e^{kx} = ke^{kx}$.\n- $\\ln x$ is the inverse of $e^x$: $\\ln(e^x) = x$ and $e^{\\ln x} = x$. Its graph is $y = e^x$ reflected in $y = x$.\n- To solve $e^{x} = 5$, take $\\ln$ of both sides: $x = \\ln 5$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Logs and straight lines"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Model",
+         "Plot",
+         "Straight line"
+        ],
+        [
+         "$y = ax^n$",
+         "$\\log y$ against $\\log x$",
+         "gradient $n$, intercept $\\log a$"
+        ],
+        [
+         "$y = kb^x$",
+         "$\\log y$ against $x$",
+         "gradient $\\log b$, intercept $\\log k$"
+        ]
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Modelling"
+      },
+      {
+       "type": "text",
+       "text": "- $P = P_0e^{kt}$ grows when $k > 0$ and decays when $k < 0$. $P_0$ is the value when $t = 0$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Differentiate $e^{3x}$.",
+         "options": [
+          "$e^{3x}$",
+          "$\\frac{1}{3}e^{3x}$",
+          "$3e^{3x}$",
+          "$3xe^{3x - 1}$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{d}{dx}e^{kx} = ke^{kx}$."
+        },
+        {
+         "q": "Solve $e^x = 5$.",
+         "options": [
+          "$x = \\ln 5$",
+          "$x = e^5$",
+          "$x = \\frac{5}{e}$",
+          "$x = \\log_5 e$"
+         ],
+         "answer": 0,
+         "why": "$\\ln$ undoes $e$."
+        },
+        {
+         "q": "You plot $\\log y$ against $\\log x$ for $y = ax^n$. What is the gradient of the line?",
+         "options": [
+          "$a$",
+          "$\\log a$",
+          "$\\log n$",
+          "$n$"
+         ],
+         "answer": 3,
+         "why": "$\\log y = n\\log x + \\log a$."
+        },
+        {
+         "q": "$P = 200e^{-0.1t}$. What is $P$ when $t = 0$?",
+         "options": [
+          "$0$",
+          "$200$",
+          "$180$",
+          "$20$"
+         ],
+         "answer": 1,
+         "why": "$e^0 = 1$."
+        }
+       ]
       }
      ]
     },
@@ -539,6 +1039,144 @@
      ]
     },
     {
+     "id": "key-points-6",
+     "title": "Key points: differentiation",
+     "points": [
+      "P3.4.1",
+      "P3.4.2",
+      "P3.4.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Standard derivatives"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "$y$",
+         "$\\frac{dy}{dx}$"
+        ],
+        [
+         "$\\sin kx$",
+         "$k\\cos kx$"
+        ],
+        [
+         "$\\cos kx$",
+         "$-k\\sin kx$"
+        ],
+        [
+         "$\\tan kx$",
+         "$k\\sec^2 kx$"
+        ],
+        [
+         "$e^{kx}$",
+         "$ke^{kx}$"
+        ],
+        [
+         "$\\ln kx$",
+         "$\\frac{1}{x}$"
+        ],
+        [
+         "$\\sec x$",
+         "$\\sec x\\tan x$"
+        ],
+        [
+         "$\\operatorname{cosec} x$",
+         "$-\\operatorname{cosec} x\\cot x$"
+        ],
+        [
+         "$\\cot x$",
+         "$-\\operatorname{cosec}^2 x$"
+        ]
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Rules"
+      },
+      {
+       "type": "text",
+       "text": "- The chain rule: $\\frac{dy}{dx} = \\frac{dy}{du} \\times \\frac{du}{dx}$, for a function inside a function.\n- The product rule: if $y = uv$, then $\\frac{dy}{dx} = u\\frac{dv}{dx} + v\\frac{du}{dx}$.\n- The quotient rule: if $y = \\frac{u}{v}$, then $\\frac{dy}{dx} = \\frac{v\\frac{du}{dx} - u\\frac{dv}{dx}}{v^2}$.\n- $\\frac{dy}{dx} = \\frac{1}{\\frac{dx}{dy}}$, for when $x$ is given in terms of $y$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Differentiate $\\sin 3x$.",
+         "options": [
+          "$\\cos 3x$",
+          "$-3\\cos 3x$",
+          "$3\\cos 3x$",
+          "$\\frac{1}{3}\\cos 3x$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{d}{dx}\\sin kx = k\\cos kx$."
+        },
+        {
+         "q": "Differentiate $\\ln(5x)$.",
+         "options": [
+          "$\\frac{1}{x}$",
+          "$\\frac{5}{x}$",
+          "$\\frac{1}{5x}$",
+          "$5\\ln x$"
+         ],
+         "answer": 0,
+         "why": "$\\ln 5x = \\ln 5 + \\ln x$, and $\\ln 5$ is a constant."
+        },
+        {
+         "q": "Differentiate $(2x + 1)^5$.",
+         "options": [
+          "$5(2x + 1)^4$",
+          "$10(2x + 1)^4$",
+          "$(2x + 1)^4$",
+          "$10(2x + 1)^5$"
+         ],
+         "answer": 1,
+         "why": "The chain rule: $5(2x + 1)^4 \\times 2$."
+        },
+        {
+         "q": "Differentiate $xe^x$.",
+         "options": [
+          "$e^x$",
+          "$xe^x$",
+          "$x^2e^x$",
+          "$e^x + xe^x$"
+         ],
+         "answer": 3,
+         "why": "The product rule: $x \\times e^x + e^x \\times 1$."
+        },
+        {
+         "q": "$x = y^2 + 1$. What is $\\frac{dy}{dx}$?",
+         "options": [
+          "$\\frac{1}{2y}$",
+          "$2y$",
+          "$\\frac{1}{2x}$",
+          "$y^2$"
+         ],
+         "answer": 0,
+         "why": "$\\frac{dx}{dy} = 2y$, so $\\frac{dy}{dx} = \\frac{1}{2y}$."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-6",
      "title": "Past-paper questions: differentiation",
      "blocks": [
@@ -614,6 +1252,116 @@
      ]
     },
     {
+     "id": "key-points-7",
+     "title": "Key points: integration",
+     "points": [
+      "P3.5.1",
+      "P3.5.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Standard integrals"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "$f(x)$",
+         "$\\int f(x) \\, dx$"
+        ],
+        [
+         "$e^{kx}$",
+         "$\\frac{1}{k}e^{kx} + c$"
+        ],
+        [
+         "$\\frac{1}{x}$",
+         "$\\ln\\lvert x\\rvert + c$"
+        ],
+        [
+         "$\\sin kx$",
+         "$-\\frac{1}{k}\\cos kx + c$"
+        ],
+        [
+         "$\\cos kx$",
+         "$\\frac{1}{k}\\sin kx + c$"
+        ]
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Methods"
+      },
+      {
+       "type": "text",
+       "text": "- If you can integrate $f(x)$ to $F(x)$, then $\\int f(ax + b) \\, dx = \\frac{1}{a}F(ax + b) + c$.\n- Use identities to get something you can integrate: for example $\\sin^2 x = \\frac{1}{2}(1 - \\cos 2x)$ and $\\cos^2 x = \\frac{1}{2}(1 + \\cos 2x)$.\n- The reverse chain rule: $\\int \\frac{f'(x)}{f(x)} \\, dx = \\ln\\lvert f(x)\\rvert + c$, and $\\int f'(x)\\left[f(x)\\right]^n \\, dx = \\frac{\\left[f(x)\\right]^{n+1}}{n + 1} + c$.\n- Spot it by checking whether the top is (a multiple of) the derivative of what's inside."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Work out $\\int e^{2x} \\, dx$.",
+         "options": [
+          "$2e^{2x} + c$",
+          "$\\frac{1}{2}e^{2x} + c$",
+          "$e^{2x} + c$",
+          "$\\frac{1}{2x + 1}e^{2x + 1} + c$"
+         ],
+         "answer": 1,
+         "why": "Divide by the $2$ that differentiating would bring down."
+        },
+        {
+         "q": "Work out $\\int \\cos 3x \\, dx$.",
+         "options": [
+          "$-\\frac{1}{3}\\sin 3x + c$",
+          "$3\\sin 3x + c$",
+          "$-3\\sin 3x + c$",
+          "$\\frac{1}{3}\\sin 3x + c$"
+         ],
+         "answer": 3,
+         "why": "Differentiating $\\frac{1}{3}\\sin 3x$ gives $\\cos 3x$."
+        },
+        {
+         "q": "Work out $\\int \\frac{2x}{x^2 + 1} \\, dx$.",
+         "options": [
+          "$\\ln(x^2 + 1) + c$",
+          "$\\frac{1}{x^2 + 1} + c$",
+          "$2x\\ln(x^2 + 1) + c$",
+          "$x^2\\ln x + c$"
+         ],
+         "answer": 0,
+         "why": "The top, $2x$, is the derivative of the bottom."
+        },
+        {
+         "q": "To integrate $\\sin^2 x$, what do you write it as first?",
+         "options": [
+          "$1 - \\cos^2 x$",
+          "$\\frac{1}{2}(1 - \\cos 2x)$",
+          "$2\\sin x\\cos x$",
+          "$\\sin x^2$"
+         ],
+         "answer": 1,
+         "why": "$\\cos 2x = 1 - 2\\sin^2 x$, rearranged. That can be integrated term by term."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "practice-7",
      "title": "Past-paper questions: integration",
      "blocks": [
@@ -656,6 +1404,95 @@
       {
        "type": "resource",
        "resource": "r11-139"
+      }
+     ]
+    },
+    {
+     "id": "key-points-8",
+     "title": "Key points: numerical methods",
+     "points": [
+      "P3.6.1",
+      "P3.6.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Locating roots"
+      },
+      {
+       "type": "text",
+       "text": "- If $f(x)$ is continuous between $a$ and $b$, and $f(a)$ and $f(b)$ have different signs, there's a root between $a$ and $b$.\n- It can mislead: a graph that only touches the axis gives no change of sign, and an asymptote (like $\\frac{1}{x - 2}$ at $x = 2$) gives a change of sign with no root.\n- To show a root is $1.32$ to 2 decimal places, show $f(x)$ changes sign between $1.315$ and $1.325$."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Iteration"
+      },
+      {
+       "type": "text",
+       "text": "- Rearrange $f(x) = 0$ into $x = g(x)$, then use $x_{n+1} = g(x_n)$ from a starting value $x_1$.\n- If the values settle down, they close in on a root. On a graph they make a staircase or a cobweb. Some rearrangements move away from the root instead, and then another rearrangement is needed."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$f$ is continuous, $f(1) = -2$ and $f(2) = 3$. What can you say?",
+         "options": [
+          "$f$ has no roots",
+          "There's a root at $x = 1.5$",
+          "There's a root between $1$ and $2$",
+          "There's a root bigger than $2$"
+         ],
+         "answer": 2,
+         "why": "The sign changes, and the graph has no gaps, so it must cross the axis."
+        },
+        {
+         "q": "$f(x) = \\frac{1}{x - 2}$ changes sign between $x = 1$ and $x = 3$, but has no root there. Why?",
+         "options": [
+          "It isn't continuous at $x = 2$",
+          "It has a repeated root",
+          "The interval is too wide",
+          "$f(1)$ is too small"
+         ],
+         "answer": 0,
+         "why": "There's an asymptote at $x = 2$, so the graph jumps from negative to positive without crossing the axis."
+        },
+        {
+         "q": "$x_{n+1} = \\sqrt[3]{x_n + 1}$ and $x_1 = 1$. What is $x_2$, to 2 decimal places?",
+         "options": [
+          "$2$",
+          "$1.44$",
+          "$1$",
+          "$1.26$"
+         ],
+         "answer": 3,
+         "why": "$\\sqrt[3]{2} = 1.2599\\ldots$"
+        },
+        {
+         "q": "To show a root is $1.32$ to 2 decimal places, where do you check the sign of $f(x)$?",
+         "options": [
+          "$1.31$ and $1.33$",
+          "$1.315$ and $1.325$",
+          "$1.3$ and $1.4$",
+          "$1.32$ only"
+         ],
+         "answer": 1,
+         "why": "Every number between $1.315$ and $1.325$ rounds to $1.32$."
+        }
+       ]
       }
      ]
     },
