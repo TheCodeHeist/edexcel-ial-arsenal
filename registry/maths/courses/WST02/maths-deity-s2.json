@@ -1,0 +1,1087 @@
+{
+ "title": "S2 with Maths Deity",
+ "intro": "The whole of S2, taught on video by Maths Deity, section by section in the order of the Pearson S2 textbook. Each chapter ends with real past-paper questions on it. Then two full S2 papers worked through.",
+ "sections": [
+  {
+   "title": "The binomial distribution",
+   "lessons": [
+    {
+     "id": "the-binomial-distribution",
+     "title": "The binomial distribution",
+     "points": [
+      "S2.1.1"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-250"
+      }
+     ]
+    },
+    {
+     "id": "cumulative-probabilities",
+     "title": "Cumulative probabilities",
+     "points": [
+      "S2.1.1"
+     ],
+     "minutes": 46,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-251"
+      }
+     ]
+    },
+    {
+     "id": "mean-and-variance-of-the-binomial-distribution",
+     "title": "Mean and variance of the binomial distribution",
+     "points": [
+      "S2.1.2"
+     ],
+     "minutes": 20,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-252"
+      }
+     ]
+    },
+    {
+     "id": "key-points-1",
+     "title": "Key points: the binomial distribution",
+     "points": [
+      "S2.1.1",
+      "S2.1.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- $X \\sim B(n, p)$ models the number of successes in $n$ trials when:\n  - there is a fixed number of trials, $n$\n  - each trial has two outcomes, success or failure\n  - the trials are independent\n  - the probability of success, $p$, is the same for each trial\n- $P(X = r) = \\binom{n}{r}p^r(1 - p)^{n - r}$.\n- The tables give $P(X \\le x)$. Turn everything into that form:\n  - $P(X < 5) = P(X \\le 4)$\n  - $P(X \\ge 5) = 1 - P(X \\le 4)$\n  - $P(3 \\le X \\le 7) = P(X \\le 7) - P(X \\le 2)$\n- $E(X) = np$ and $\\text{Var}(X) = np(1 - p)$.\n- When asked to criticise a binomial model, say which condition might fail in the question's context (for example, the trials might not be independent)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$X \\sim B(10, 0.3)$. What is $E(X)$?",
+         "options": [
+          "$0.3$",
+          "$3$",
+          "$2.1$",
+          "$7$"
+         ],
+         "answer": 1,
+         "why": "$np = 10 \\times 0.3 = 3$."
+        },
+        {
+         "q": "With the same $X$, what is $\\text{Var}(X)$?",
+         "options": [
+          "$3$",
+          "$0.21$",
+          "$2.1$",
+          "$9$"
+         ],
+         "answer": 2,
+         "why": "$np(1 - p) = 10 \\times 0.3 \\times 0.7 = 2.1$."
+        },
+        {
+         "q": "$P(X \\le 2) = 0.3828$. What is $P(X \\ge 3)$?",
+         "options": [
+          "$0.6172$",
+          "$0.3828$",
+          "$0.1172$",
+          "It isn't possible to tell"
+         ],
+         "answer": 0,
+         "why": "$P(X \\ge 3) = 1 - P(X \\le 2)$."
+        },
+        {
+         "q": "How do you write $P(X > 6)$ using the tables?",
+         "options": [
+          "$P(X \\le 6)$",
+          "$1 - P(X \\le 7)$",
+          "$1 - P(X \\le 6)$",
+          "$1 - P(X \\le 5)$"
+         ],
+         "answer": 2,
+         "why": "\"More than $6$\" means $7$ or more, so it's $1 - P(X \\le 6)$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: the binomial distribution",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S2.1.1",
+        "S2.1.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Poisson distribution",
+   "lessons": [
+    {
+     "id": "the-poisson-distribution",
+     "title": "The Poisson distribution",
+     "points": [
+      "S2.1.1"
+     ],
+     "minutes": 38,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-253"
+      },
+      {
+       "type": "resource",
+       "resource": "r11-254"
+      }
+     ]
+    },
+    {
+     "id": "modelling-with-the-poisson-distribution",
+     "title": "Modelling with the Poisson distribution",
+     "points": [
+      "S2.1.1"
+     ],
+     "minutes": 37,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-255"
+      }
+     ]
+    },
+    {
+     "id": "adding-poisson-distributions",
+     "title": "Adding Poisson distributions",
+     "points": [
+      "S2.1.1"
+     ],
+     "minutes": 22,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-256"
+      }
+     ]
+    },
+    {
+     "id": "mean-and-variance-of-the-poisson-distribution",
+     "title": "Mean and variance of the Poisson distribution",
+     "points": [
+      "S2.1.2"
+     ],
+     "minutes": 30,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-257"
+      }
+     ]
+    },
+    {
+     "id": "key-points-2",
+     "title": "Key points: the Poisson distribution",
+     "points": [
+      "S2.1.1",
+      "S2.1.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- $X \\sim \\text{Po}(\\lambda)$ models the number of events in a fixed interval (of time or space) when events happen:\n  - singly (one at a time)\n  - independently of each other\n  - at a constant average rate\n- $P(X = r) = \\frac{e^{-\\lambda}\\lambda^r}{r!}$, and the tables give $P(X \\le x)$.\n- $E(X) = \\text{Var}(X) = \\lambda$. If a sample's mean and variance are close, a Poisson model may fit.\n- Scale $\\lambda$ to the interval: $3$ per hour means $\\lambda = 6$ for $2$ hours.\n- If $X \\sim \\text{Po}(\\lambda)$ and $Y \\sim \\text{Po}(\\mu)$ are independent, then $X + Y \\sim \\text{Po}(\\lambda + \\mu)$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Calls arrive at a rate of $3$ per hour. Which distribution models the number of calls in $2$ hours?",
+         "options": [
+          "$\\text{Po}(3)$",
+          "$\\text{Po}(1.5)$",
+          "$\\text{Po}(6)$",
+          "$B(2, 3)$"
+         ],
+         "answer": 2,
+         "why": "Double the interval, double $\\lambda$."
+        },
+        {
+         "q": "$X \\sim \\text{Po}(2)$. What is $P(X = 0)$?",
+         "options": [
+          "$0.1353$",
+          "$0$",
+          "$0.2707$",
+          "$0.5$"
+         ],
+         "answer": 0,
+         "why": "$e^{-2} = 0.1353$."
+        },
+        {
+         "q": "$X \\sim \\text{Po}(4)$. What is the standard deviation of $X$?",
+         "options": [
+          "$4$",
+          "$16$",
+          "$2$",
+          "$\\frac{1}{4}$"
+         ],
+         "answer": 2,
+         "why": "The variance is $\\lambda = 4$, so the standard deviation is $2$."
+        },
+        {
+         "q": "$X \\sim \\text{Po}(1.5)$ and $Y \\sim \\text{Po}(2.5)$ are independent. What is the distribution of $X + Y$?",
+         "options": [
+          "$\\text{Po}(3.75)$",
+          "$\\text{Po}(4)$",
+          "$\\text{Po}(1)$"
+         ],
+         "answer": 1,
+         "why": "Add the means: $1.5 + 2.5 = 4$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: the Poisson distribution",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S2.1.1",
+        "S2.1.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Approximations",
+   "lessons": [
+    {
+     "id": "approximating-a-binomial-with-a-poisson",
+     "title": "Approximating a binomial with a Poisson",
+     "points": [
+      "S2.1.3"
+     ],
+     "minutes": 32,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-258"
+      }
+     ]
+    },
+    {
+     "id": "approximating-a-binomial-with-a-normal",
+     "title": "Approximating a binomial with a Normal",
+     "points": [
+      "S2.3.2"
+     ],
+     "minutes": 50,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-259"
+      }
+     ]
+    },
+    {
+     "id": "approximating-a-poisson-with-a-normal",
+     "title": "Approximating a Poisson with a Normal",
+     "points": [
+      "S2.3.2"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-260"
+      }
+     ]
+    },
+    {
+     "id": "choosing-the-right-approximation",
+     "title": "Choosing the right approximation",
+     "points": [
+      "S2.1.3",
+      "S2.3.2"
+     ],
+     "minutes": 22,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-261"
+      }
+     ]
+    },
+    {
+     "id": "key-points-3",
+     "title": "Key points: approximations",
+     "points": [
+      "S2.1.3",
+      "S2.3.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Approximation",
+         "When",
+         "Use"
+        ],
+        [
+         "Poisson for binomial",
+         "$n$ large, $p$ small",
+         "$\\text{Po}(np)$"
+        ],
+        [
+         "Normal for binomial",
+         "$n$ large, $p$ close to $0.5$",
+         "$N(np, np(1 - p))$"
+        ],
+        [
+         "Normal for Poisson",
+         "$\\lambda$ large (more than about $10$)",
+         "$N(\\lambda, \\lambda)$"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "- When you replace a discrete distribution with the Normal (which is continuous), use a **continuity correction**: each whole number $k$ covers $k - 0.5$ to $k + 0.5$."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Discrete",
+         "Normal"
+        ],
+        [
+         "$P(X \\le 10)$",
+         "$P(Y < 10.5)$"
+        ],
+        [
+         "$P(X < 10)$",
+         "$P(Y < 9.5)$"
+        ],
+        [
+         "$P(X \\ge 10)$",
+         "$P(Y > 9.5)$"
+        ],
+        [
+         "$P(X = 10)$",
+         "$P(9.5 < Y < 10.5)$"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "- The Poisson approximation needs no continuity correction, because the Poisson is discrete too.\n- State the approximation you're using, with its parameters, before you use it."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$X \\sim B(200, 0.01)$. Which approximation is best?",
+         "options": [
+          "$\\text{Po}(2)$",
+          "$N(2, 1.98)$",
+          "$N(200, 2)$"
+         ],
+         "answer": 0,
+         "why": "$n$ is large and $p$ is small, so use $\\text{Po}(np)$."
+        },
+        {
+         "q": "$X \\sim B(100, 0.5)$ is approximated by a Normal distribution. Which one?",
+         "options": [
+          "$N(50, 50)$",
+          "$N(100, 25)$",
+          "$N(50, 25)$",
+          "$N(50, 5)$"
+         ],
+         "answer": 2,
+         "why": "The mean is $np = 50$ and the variance is $np(1 - p) = 25$."
+        },
+        {
+         "q": "Using a Normal approximation $Y$, what does $P(X \\ge 20)$ become?",
+         "options": [
+          "$P(Y > 20.5)$",
+          "$P(Y > 19.5)$",
+          "$P(Y > 20)$",
+          "$P(Y < 19.5)$"
+         ],
+         "answer": 1,
+         "why": "$20$ is included, and it starts at $19.5$."
+        },
+        {
+         "q": "$X \\sim \\text{Po}(25)$. Which Normal distribution approximates it?",
+         "options": [
+          "$N(25, 5)$",
+          "$N(5, 25)$",
+          "$N(25, 25)$"
+         ],
+         "answer": 2,
+         "why": "The mean and variance of a Poisson are both $\\lambda$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: approximations",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S2.1.3",
+        "S2.3.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Continuous random variables",
+   "lessons": [
+    {
+     "id": "continuous-random-variables",
+     "title": "Continuous random variables",
+     "points": [
+      "S2.2.1",
+      "S2.2.2"
+     ],
+     "minutes": 37,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-262"
+      }
+     ]
+    },
+    {
+     "id": "the-cumulative-distribution-function",
+     "title": "The cumulative distribution function",
+     "points": [
+      "S2.2.2",
+      "S2.2.3"
+     ],
+     "minutes": 30,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-263"
+      }
+     ]
+    },
+    {
+     "id": "mean-and-variance",
+     "title": "Mean and variance",
+     "points": [
+      "S2.2.4"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-264"
+      }
+     ]
+    },
+    {
+     "id": "mode-median-quartiles-and-percentiles",
+     "title": "Mode, median, quartiles and percentiles",
+     "points": [
+      "S2.2.5"
+     ],
+     "minutes": 25,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-265"
+      }
+     ]
+    },
+    {
+     "id": "key-points-4",
+     "title": "Key points: continuous random variables",
+     "points": [
+      "S2.2.1",
+      "S2.2.2",
+      "S2.2.3",
+      "S2.2.4",
+      "S2.2.5"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- A continuous random variable has a **probability density function** $f(x)$, with $f(x) \\ge 0$ and total area $1$: $\\int f(x) \\, dx = 1$ over all values.\n- Probabilities are areas: $P(a < X < b) = \\int_a^b f(x) \\, dx$. A single value has probability $0$.\n- The **cumulative distribution function** is $F(x) = P(X \\le x) = \\int_{-\\infty}^{x} f(t) \\, dt$. It goes from $0$ to $1$. For a piecewise $f$, add the area of the earlier pieces.\n- To go back, differentiate: $f(x) = \\frac{d}{dx}F(x)$.\n- $E(X) = \\int xf(x) \\, dx$ and $\\text{Var}(X) = \\int x^2f(x) \\, dx - \\left[E(X)\\right]^2$.\n- The **median** $m$ solves $F(m) = 0.5$. Quartiles and percentiles work the same way, such as $F(Q_1) = 0.25$.\n- The **mode** is where $f(x)$ is greatest. Sketch $f$, and differentiate if the peak isn't at an end."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$f(x) = kx$ for $0 \\le x \\le 2$, and $0$ otherwise. What is $k$?",
+         "options": [
+          "$2$",
+          "$\\frac{1}{2}$",
+          "$\\frac{1}{4}$",
+          "$1$"
+         ],
+         "answer": 1,
+         "why": "$\\int_0^2 kx \\, dx = 2k = 1$."
+        },
+        {
+         "q": "With the same $f$, what is $E(X)$?",
+         "options": [
+          "$1$",
+          "$2$",
+          "$\\frac{2}{3}$",
+          "$\\frac{4}{3}$"
+         ],
+         "answer": 3,
+         "why": "$\\int_0^2 \\frac{x^2}{2} \\, dx = \\frac{8}{6} = \\frac{4}{3}$."
+        },
+        {
+         "q": "With the same $f$, $F(x) = \\frac{x^2}{4}$ for $0 \\le x \\le 2$. What is the median?",
+         "options": [
+          "$\\sqrt{2}$",
+          "$1$",
+          "$2$",
+          "$\\frac{1}{2}$"
+         ],
+         "answer": 0,
+         "why": "$\\frac{m^2}{4} = 0.5$, so $m^2 = 2$."
+        },
+        {
+         "q": "How do you get $f(x)$ from $F(x)$?",
+         "options": [
+          "Integrate it",
+          "Differentiate it",
+          "Take it away from $1$"
+         ],
+         "answer": 1,
+         "why": "$f(x) = F'(x)$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: continuous random variables",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S2.2.1",
+        "S2.2.2",
+        "S2.2.3",
+        "S2.2.4",
+        "S2.2.5"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The continuous uniform distribution",
+   "lessons": [
+    {
+     "id": "the-continuous-uniform-distribution",
+     "title": "The continuous uniform distribution",
+     "points": [
+      "S2.3.1"
+     ],
+     "minutes": 25,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-266"
+      }
+     ]
+    },
+    {
+     "id": "modelling-with-the-continuous-uniform-distribution",
+     "title": "Modelling with the continuous uniform distribution",
+     "points": [
+      "S2.3.1"
+     ],
+     "minutes": 21,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-267"
+      }
+     ]
+    },
+    {
+     "id": "key-points-5",
+     "title": "Key points: the continuous uniform distribution",
+     "points": [
+      "S2.3.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- $X$ has a continuous uniform (rectangular) distribution on $[a, b]$ if every value from $a$ to $b$ is equally likely:\n\n$$f(x) = \\frac{1}{b - a} \\text{ for } a \\le x \\le b$$\n\n- $E(X) = \\frac{a + b}{2}$ and $\\text{Var}(X) = \\frac{(b - a)^2}{12}$.\n- Probabilities are areas of rectangles: $P(c < X < d) = \\frac{d - c}{b - a}$ for $c$ and $d$ between $a$ and $b$.\n- $F(x) = \\frac{x - a}{b - a}$ for $a \\le x \\le b$, $0$ below $a$ and $1$ above $b$.\n- It's often used for rounding errors: a length rounded to the nearest cm has an error uniform on $[-0.5, 0.5]$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$X$ is uniform on $[2, 8]$. What is $E(X)$?",
+         "options": [
+          "$3$",
+          "$6$",
+          "$5$",
+          "$4$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{2 + 8}{2} = 5$."
+        },
+        {
+         "q": "With the same $X$, what is $\\text{Var}(X)$?",
+         "options": [
+          "$3$",
+          "$6$",
+          "$0.5$",
+          "$36$"
+         ],
+         "answer": 0,
+         "why": "$\\frac{(8 - 2)^2}{12} = \\frac{36}{12} = 3$."
+        },
+        {
+         "q": "With the same $X$, what is $P(X > 6.5)$?",
+         "options": [
+          "$\\frac{1}{6}$",
+          "$\\frac{6.5}{8}$",
+          "$\\frac{1}{2}$",
+          "$\\frac{1}{4}$"
+         ],
+         "answer": 3,
+         "why": "$\\frac{8 - 6.5}{6} = \\frac{1.5}{6}$."
+        },
+        {
+         "q": "A time is rounded to the nearest second. What models the rounding error, in seconds?",
+         "options": [
+          "Uniform on $[0, 1]$",
+          "Uniform on $[-0.5, 0.5]$",
+          "$N(0, 1)$"
+         ],
+         "answer": 1,
+         "why": "The error is equally likely to be anywhere from half a second under to half a second over."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: the continuous uniform distribution",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S2.3.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sampling",
+   "lessons": [
+    {
+     "id": "populations-and-samples",
+     "title": "Populations and samples",
+     "points": [
+      "S2.4.1"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-268"
+      }
+     ]
+    },
+    {
+     "id": "statistics-and-sampling-distributions",
+     "title": "Statistics and sampling distributions",
+     "points": [
+      "S2.4.2"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-269"
+      }
+     ]
+    },
+    {
+     "id": "key-points-6",
+     "title": "Key points: sampling",
+     "points": [
+      "S2.4.1",
+      "S2.4.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- The **population** is everything you want to know about. A **census** looks at every member. A **sample** looks at some of them.\n- A census is accurate but slow and costly, and impossible if testing destroys the item. A sample is quicker and cheaper but may not represent the population.\n- A **sampling unit** is one member that could be sampled. A **sampling frame** is a list of all the sampling units, such as a register of names.\n- A **statistic** is a quantity worked out only from the sample's values, such as the sample mean. It can't contain an unknown parameter like $\\mu$.\n- The **sampling distribution** of a statistic lists every value it can take, with the probability of each."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A factory tests light bulbs by running them until they fail. Why use a sample, not a census?",
+         "options": [
+          "A census would be too accurate",
+          "Testing destroys the bulbs, so a census would leave none to sell",
+          "Bulbs have no sampling frame"
+         ],
+         "answer": 1,
+         "why": "Destructive testing is the classic reason for sampling."
+        },
+        {
+         "q": "$X_1, X_2, X_3$ are a random sample from a population with unknown mean $\\mu$. Which is a statistic?",
+         "options": [
+          "$X_1 + X_2 + X_3$",
+          "$X_1 - \\mu$",
+          "$\\frac{X_1}{\\mu}$"
+         ],
+         "answer": 0,
+         "why": "A statistic can't contain an unknown parameter."
+        },
+        {
+         "q": "What is a sampling frame?",
+         "options": [
+          "The size of the sample",
+          "The time the sample was taken",
+          "A list of the sampling units"
+         ],
+         "answer": 2,
+         "why": "It's the list you pick the sample from."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: sampling",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S2.4.1",
+        "S2.4.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hypothesis testing",
+   "lessons": [
+    {
+     "id": "hypothesis-testing",
+     "title": "Hypothesis testing",
+     "points": [
+      "S2.4.3"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-270"
+      }
+     ]
+    },
+    {
+     "id": "finding-critical-values",
+     "title": "Finding critical values",
+     "points": [
+      "S2.4.4"
+     ],
+     "minutes": 32,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-271"
+      }
+     ]
+    },
+    {
+     "id": "one-tailed-tests",
+     "title": "One-tailed tests",
+     "points": [
+      "S2.4.5",
+      "S2.4.6"
+     ],
+     "minutes": 27,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-272"
+      }
+     ]
+    },
+    {
+     "id": "two-tailed-tests",
+     "title": "Two-tailed tests",
+     "points": [
+      "S2.4.5",
+      "S2.4.6"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-273"
+      }
+     ]
+    },
+    {
+     "id": "testing-the-mean-of-a-poisson-distribution",
+     "title": "Testing the mean of a Poisson distribution",
+     "points": [
+      "S2.4.6"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-274"
+      }
+     ]
+    },
+    {
+     "id": "using-approximations",
+     "title": "Using approximations",
+     "points": [
+      "S2.4.6",
+      "S2.3.2"
+     ],
+     "minutes": 21,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-275"
+      }
+     ]
+    },
+    {
+     "id": "key-points-7",
+     "title": "Key points: hypothesis testing",
+     "points": [
+      "S2.4.3",
+      "S2.4.4",
+      "S2.4.5",
+      "S2.4.6",
+      "S2.3.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- A **hypothesis test** checks a claim about a parameter ($p$ for a binomial, $\\lambda$ for a Poisson) using a sample.\n- $H_0$ (the **null hypothesis**) says the parameter has the claimed value, such as $H_0: p = 0.4$. $H_1$ (the **alternative**) says it's bigger, smaller, or different: $p > 0.4$, $p < 0.4$ (one-tailed) or $p \\ne 0.4$ (two-tailed).\n- The **significance level** is how unlikely a result must be, if $H_0$ is true, before you reject $H_0$. For a two-tailed test, split it in half, one half for each tail.\n- The **critical region** is the set of values that would make you reject $H_0$. Its edge is the **critical value**. Choose it so the probability of being in it is as close as possible to the significance level without going over (unless the question says otherwise).\n- The **actual significance level** is the probability of being in the critical region when $H_0$ is true.\n- You can test by finding the probability of the observed value or worse (a **p-value**) and comparing it with the significance level, or by checking whether the value is in the critical region.\n- Write the conclusion in context, without certainty: \"There is evidence that the rate of faults has increased\", or \"There is not enough evidence to reject $H_0$\".\n- For large samples you may need an approximation, such as the Normal for a Poisson with large $\\lambda$. Remember the continuity correction."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A coin is tested to see whether it's biased. Which hypotheses fit?",
+         "options": [
+          "$H_0: p = 0.5$, $H_1: p > 0.5$",
+          "$H_0: p = 0.5$, $H_1: p \\ne 0.5$",
+          "$H_0: p \\ne 0.5$, $H_1: p = 0.5$"
+         ],
+         "answer": 1,
+         "why": "\"Biased\" could be either way, so it's a two-tailed test."
+        },
+        {
+         "q": "$X \\sim B(20, 0.5)$, $P(X \\le 5) = 0.0207$ and $P(X \\le 6) = 0.0577$. What is the critical region for a lower-tail test at $5\\%$?",
+         "options": [
+          "$X \\le 6$",
+          "$X \\le 4$",
+          "$X \\le 5$",
+          "$X \\ge 15$"
+         ],
+         "answer": 2,
+         "why": "$0.0207$ is under $0.05$, but adding $6$ takes it to $0.0577$, which is over."
+        },
+        {
+         "q": "With that critical region, what is the actual significance level?",
+         "options": [
+          "$0.0207$",
+          "$0.05$",
+          "$0.0577$",
+          "$0.9793$"
+         ],
+         "answer": 0,
+         "why": "It's the probability of landing in the critical region when $H_0$ is true."
+        },
+        {
+         "q": "A test at $10\\%$ is two-tailed. What probability goes in each tail?",
+         "options": [
+          "$10\\%$",
+          "$5\\%$",
+          "$20\\%$"
+         ],
+         "answer": 1,
+         "why": "Split the significance level between the two tails."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-7",
+     "title": "Past-paper questions: hypothesis testing",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S2.4.3",
+        "S2.4.4",
+        "S2.4.5",
+        "S2.4.6",
+        "S2.3.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam practice",
+   "lessons": [
+    {
+     "id": "october-2021",
+     "title": "October 2021 paper, worked through",
+     "minutes": 80,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-276"
+      }
+     ]
+    },
+    {
+     "id": "january-2023",
+     "title": "January 2023 paper, worked through",
+     "minutes": 80,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-277"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

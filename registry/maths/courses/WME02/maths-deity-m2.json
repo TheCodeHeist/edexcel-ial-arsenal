@@ -1,0 +1,1333 @@
+{
+ "title": "M2 with Maths Deity",
+ "intro": "M2, taught on video by Maths Deity, section by section in the order of the Pearson M2 textbook, for chapters 1 to 3 (projectiles, variable acceleration and centres of mass). He hasn't made videos for chapters 4 to 6 (work and energy, elastic collisions and statics of rigid bodies), so those are written lessons, drafted by an AI. Each chapter ends with real past-paper questions on it. Then a full M2 paper worked through.",
+ "sections": [
+  {
+   "title": "Projectiles",
+   "lessons": [
+    {
+     "id": "horizontal-projection",
+     "title": "Horizontal projection",
+     "points": [
+      "M2.1.2"
+     ],
+     "minutes": 21,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-232"
+      }
+     ]
+    },
+    {
+     "id": "horizontal-and-vertical-components",
+     "title": "Horizontal and vertical components",
+     "points": [
+      "M2.1.2"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-233"
+      }
+     ]
+    },
+    {
+     "id": "projection-at-any-angle",
+     "title": "Projection at any angle",
+     "points": [
+      "M2.1.1",
+      "M2.1.2"
+     ],
+     "minutes": 46,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-234"
+      }
+     ]
+    },
+    {
+     "id": "key-points-1",
+     "title": "Key points: projectiles",
+     "points": [
+      "M2.1.2",
+      "M2.1.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- Split the motion into horizontal and vertical parts, and treat them separately. Time is the only thing they share.\n- Horizontally there's no force (air resistance is ignored), so the velocity stays the same: $u\\cos\\alpha$.\n- Vertically the acceleration is $g$ downwards, so use the suvat formulae with $a = -9.8 \\text{ m s}^{-2}$ (up positive). The starting vertical velocity is $u\\sin\\alpha$.\n- A particle projected horizontally starts with vertical velocity $0$.\n- At the highest point, the vertical velocity is $0$. The particle is still moving horizontally.\n- To find the speed at any moment, combine the parts: $\\sqrt{v_x^2 + v_y^2}$. The direction is given by $\\tan\\theta = \\frac{v_y}{v_x}$.\n- Questions may ask you to show general results, such as the time of flight $\\frac{2u\\sin\\alpha}{g}$ or the range $\\frac{u^2\\sin 2\\alpha}{g}$ on level ground. Derive them from suvat; don't just quote them."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A stone is thrown horizontally at $5 \\text{ m s}^{-1}$ from a cliff $19.6 \\text{ m}$ high. How long does it take to land?",
+         "options": [
+          "$4 \\text{ s}$",
+          "$2 \\text{ s}$",
+          "$3.92 \\text{ s}$",
+          "$1.41 \\text{ s}$"
+         ],
+         "answer": 1,
+         "why": "Vertically: $19.6 = \\frac{1}{2} \\times 9.8 \\times t^2$, so $t^2 = 4$."
+        },
+        {
+         "q": "With the same stone, how far from the foot of the cliff does it land?",
+         "options": [
+          "$5 \\text{ m}$",
+          "$19.6 \\text{ m}$",
+          "$10 \\text{ m}$",
+          "$20 \\text{ m}$"
+         ],
+         "answer": 2,
+         "why": "Horizontally the speed stays at $5 \\text{ m s}^{-1}$ for $2 \\text{ s}$."
+        },
+        {
+         "q": "A ball is projected at $20 \\text{ m s}^{-1}$ at $30°$ above the horizontal. What is its starting vertical velocity?",
+         "options": [
+          "$10 \\text{ m s}^{-1}$",
+          "$17.3 \\text{ m s}^{-1}$",
+          "$20 \\text{ m s}^{-1}$",
+          "$11.5 \\text{ m s}^{-1}$"
+         ],
+         "answer": 0,
+         "why": "$20\\sin 30° = 10$. The horizontal part is $20\\cos 30° = 17.3$."
+        },
+        {
+         "q": "At the highest point of a projectile's path, what is true?",
+         "options": [
+          "Its speed is $0$",
+          "Its acceleration is $0$",
+          "Its vertical velocity is $0$"
+         ],
+         "answer": 2,
+         "why": "It's still moving sideways, and gravity still acts."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: projectiles",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M2.1.2",
+        "M2.1.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Variable acceleration",
+   "lessons": [
+    {
+     "id": "functions-of-time",
+     "title": "Functions of time",
+     "points": [
+      "M2.1.3"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-235"
+      }
+     ]
+    },
+    {
+     "id": "using-differentiation",
+     "title": "Using differentiation",
+     "points": [
+      "M2.1.3"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-236"
+      }
+     ]
+    },
+    {
+     "id": "using-integration",
+     "title": "Using integration",
+     "points": [
+      "M2.1.3"
+     ],
+     "minutes": 22,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-237"
+      }
+     ]
+    },
+    {
+     "id": "differentiating-vectors",
+     "title": "Differentiating vectors",
+     "points": [
+      "M2.1.4"
+     ],
+     "minutes": 29,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-238"
+      }
+     ]
+    },
+    {
+     "id": "integrating-vectors",
+     "title": "Integrating vectors",
+     "points": [
+      "M2.1.4"
+     ],
+     "minutes": 43,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-239"
+      }
+     ]
+    },
+    {
+     "id": "constant-acceleration-formulae-with-vectors",
+     "title": "Constant acceleration formulae with vectors",
+     "points": [
+      "M2.1.4"
+     ],
+     "minutes": 23,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-240"
+      }
+     ]
+    },
+    {
+     "id": "key-points-2",
+     "title": "Key points: variable acceleration",
+     "points": [
+      "M2.1.3",
+      "M2.1.4"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- When acceleration changes with time, the suvat formulae don't work. Use calculus instead.\n- Differentiate to go down: $v = \\frac{dx}{dt}$ and $a = \\frac{dv}{dt}$.\n- Integrate to go up: $v = \\int a \\, dt$ and $x = \\int v \\, dt$. Always add a constant, and find it from what you know at the start (such as \"at rest at O when $t = 0$\").\n- \"At rest\" or \"changes direction\" means $v = 0$. Greatest (or least) velocity means $a = 0$.\n- The distance travelled isn't always the final displacement. If the particle turns round, find where $v = 0$ and add the distances for each part.\n- With vectors, differentiate or integrate the $\\mathbf{i}$ and $\\mathbf{j}$ parts separately: if $\\mathbf{r} = f(t)\\mathbf{i} + g(t)\\mathbf{j}$, then $\\mathbf{v} = f'(t)\\mathbf{i} + g'(t)\\mathbf{j}$.\n- When the acceleration vector is constant, the vector suvat formulae work: $\\mathbf{v} = \\mathbf{u} + \\mathbf{a}t$ and $\\mathbf{r} = \\mathbf{u}t + \\frac{1}{2}\\mathbf{a}t^2$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$x = t^3 - 6t^2 + 9t$. At which times is the particle at rest?",
+         "options": [
+          "$t = 0$ and $t = 3$",
+          "$t = 1$ and $t = 3$",
+          "$t = 2$ only",
+          "$t = 1$ only"
+         ],
+         "answer": 1,
+         "why": "$v = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)$."
+        },
+        {
+         "q": "With the same $x$, what is the acceleration when $t = 3$?",
+         "options": [
+          "$0 \\text{ m s}^{-2}$",
+          "$-6 \\text{ m s}^{-2}$",
+          "$12 \\text{ m s}^{-2}$",
+          "$6 \\text{ m s}^{-2}$"
+         ],
+         "answer": 3,
+         "why": "$a = 6t - 12 = 6$."
+        },
+        {
+         "q": "$v = 4t + 3$ and the particle is at O when $t = 0$. How far from O is it when $t = 2$?",
+         "options": [
+          "$14 \\text{ m}$",
+          "$11 \\text{ m}$",
+          "$8 \\text{ m}$",
+          "$4 \\text{ m}$"
+         ],
+         "answer": 0,
+         "why": "$x = 2t^2 + 3t + c$, and $c = 0$. At $t = 2$, $x = 8 + 6$."
+        },
+        {
+         "q": "$\\mathbf{r} = t^2\\mathbf{i} + (3t - 1)\\mathbf{j}$. What is the speed when $t = 2$?",
+         "options": [
+          "$7 \\text{ m s}^{-1}$",
+          "$4 \\text{ m s}^{-1}$",
+          "$5 \\text{ m s}^{-1}$",
+          "$\\sqrt{41} \\text{ m s}^{-1}$"
+         ],
+         "answer": 2,
+         "why": "$\\mathbf{v} = 2t\\mathbf{i} + 3\\mathbf{j} = 4\\mathbf{i} + 3\\mathbf{j}$, so the speed is $\\sqrt{16 + 9}$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: variable acceleration",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M2.1.3",
+        "M2.1.4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Centres of mass",
+   "lessons": [
+    {
+     "id": "particles-on-a-straight-line",
+     "title": "Particles on a straight line",
+     "points": [
+      "M2.2.1"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-241"
+      }
+     ]
+    },
+    {
+     "id": "particles-in-a-plane",
+     "title": "Particles in a plane",
+     "points": [
+      "M2.2.1"
+     ],
+     "minutes": 20,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-242"
+      }
+     ]
+    },
+    {
+     "id": "standard-uniform-plane-laminas",
+     "title": "Standard uniform plane laminas",
+     "points": [
+      "M2.2.2"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-243"
+      }
+     ]
+    },
+    {
+     "id": "composite-laminas",
+     "title": "Composite laminas",
+     "points": [
+      "M2.2.2"
+     ],
+     "minutes": 20,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-244"
+      }
+     ]
+    },
+    {
+     "id": "frameworks",
+     "title": "Frameworks",
+     "points": [
+      "M2.2.2"
+     ],
+     "minutes": 29,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-245"
+      }
+     ]
+    },
+    {
+     "id": "laminas-in-equilibrium",
+     "title": "Laminas in equilibrium",
+     "points": [
+      "M2.2.3"
+     ],
+     "minutes": 50,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-246"
+      }
+     ]
+    },
+    {
+     "id": "frameworks-in-equilibrium",
+     "title": "Frameworks in equilibrium",
+     "points": [
+      "M2.2.3"
+     ],
+     "minutes": 29,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-247"
+      }
+     ]
+    },
+    {
+     "id": "non-uniform-laminas-and-frameworks",
+     "title": "Non-uniform laminas and frameworks",
+     "points": [
+      "M2.2.2",
+      "M2.2.3"
+     ],
+     "minutes": 55,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-248"
+      }
+     ]
+    },
+    {
+     "id": "key-points-3",
+     "title": "Key points: centres of mass",
+     "points": [
+      "M2.2.1",
+      "M2.2.2",
+      "M2.2.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- For particles, $\\sum m\\bar{x} = \\sum mx$ and $\\sum m\\bar{y} = \\sum my$: do each coordinate separately.\n- Uniform shapes: a rod's centre of mass is at its midpoint, a rectangle's at its centre, and a triangle's at the mean of its three corners (two thirds of the way along each median from a corner). Others, such as sectors and arcs of circles, are in the formula book.\n- For a composite lamina, make a table: each piece's mass (or area, if it's uniform) and its centre of mass. A hole is a piece with negative mass.\n- A framework is made of rods. Each uniform rod has mass in proportion to its length, acting at its midpoint.\n- A lamina hanging freely from a point rests with its centre of mass vertically below that point. Draw the line from the point to the centre of mass, and find the angle you need with trigonometry.\n- A body on a slope or a table is about to tilt when the vertical line through its centre of mass passes through the edge it would tip about."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Particles of mass $2 \\text{ kg}$ at $(1, 0)$, $3 \\text{ kg}$ at $(0, 2)$ and $5 \\text{ kg}$ at $(4, 4)$. Where is their centre of mass?",
+         "options": [
+          "$(1.67, 2)$",
+          "$(2.2, 2.6)$",
+          "$(2.6, 2.2)$",
+          "$(5, 6)$"
+         ],
+         "answer": 1,
+         "why": "$\\bar{x} = \\frac{2 + 0 + 20}{10} = 2.2$ and $\\bar{y} = \\frac{0 + 6 + 20}{10} = 2.6$."
+        },
+        {
+         "q": "A uniform triangular lamina has corners at $(0, 0)$, $(6, 0)$ and $(0, 3)$. Where is its centre of mass?",
+         "options": [
+          "$(3, 1.5)$",
+          "$(2, 1.5)$",
+          "$(2, 1)$",
+          "$(3, 1)$"
+         ],
+         "answer": 2,
+         "why": "The mean of the corners: $\\left(\\frac{0 + 6 + 0}{3}, \\frac{0 + 0 + 3}{3}\\right)$."
+        },
+        {
+         "q": "A lamina is hung freely from a corner. Where does its centre of mass end up?",
+         "options": [
+          "Vertically below the corner",
+          "Level with the corner",
+          "At the lowest corner",
+          "Vertically above the corner"
+         ],
+         "answer": 0,
+         "why": "In equilibrium, the weight's line of action passes through the point of suspension."
+        },
+        {
+         "q": "In a composite lamina, how do you include a circular hole?",
+         "options": [
+          "Ignore it",
+          "Add its mass",
+          "Take away its mass (give it negative mass)"
+         ],
+         "answer": 2,
+         "why": "The hole is the shape with that piece removed."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: centres of mass",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M2.2.1",
+        "M2.2.2",
+        "M2.2.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Work and energy",
+   "lessons": [
+    {
+     "id": "work-done",
+     "title": "Work done",
+     "points": [
+      "M2.3.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "When a force moves an object, it does **work**. Work is measured in joules ($\\text{J}$).\n\n$$\\text{work done} = \\text{force} \\times \\text{distance moved in the direction of the force}$$"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Forces at an angle"
+      },
+      {
+       "type": "text",
+       "text": "If the force acts at angle $\\theta$ to the direction of motion, only its part along the motion does work:\n\n$$\\text{work done} = Fd\\cos\\theta$$\n\nA force at right angles to the motion, such as the normal reaction on a flat floor, does no work."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Work against gravity and friction"
+      },
+      {
+       "type": "text",
+       "text": "- Lifting a mass $m$ through a height $h$ does work $mgh$ against gravity. On a slope, only the height gained counts: moving $d$ up a slope at angle $\\alpha$ gains height $d\\sin\\alpha$.\n- Moving a distance $d$ against friction $F$ does work $Fd$ against friction. When it's sliding, $F = \\mu R$.\n\nA $5 \\text{ kg}$ box is pulled $4 \\text{ m}$ across a rough floor by a horizontal rope, with $\\mu = 0.2$. Friction is $0.2 \\times 5g = 9.8 \\text{ N}$, so the work done against friction is $9.8 \\times 4 = 39.2 \\text{ J}$."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A $3 \\text{ kg}$ parcel is lifted $2 \\text{ m}$ straight up at constant speed. How much work is done against gravity?",
+         "options": [
+          "$6 \\text{ J}$",
+          "$58.8 \\text{ J}$",
+          "$29.4 \\text{ J}$",
+          "$19.6 \\text{ J}$"
+         ],
+         "answer": 1,
+         "why": "$mgh = 3 \\times 9.8 \\times 2 = 58.8 \\text{ J}$."
+        },
+        {
+         "q": "A force of $50 \\text{ N}$ pulls a sledge $10 \\text{ m}$ along flat ground. The force acts at $60°$ above the horizontal. How much work does it do?",
+         "options": [
+          "$500 \\text{ J}$",
+          "$433 \\text{ J}$",
+          "$250 \\text{ J}$",
+          "$25 \\text{ J}$"
+         ],
+         "answer": 2,
+         "why": "$Fd\\cos\\theta = 50 \\times 10 \\times \\cos 60° = 250 \\text{ J}$."
+        },
+        {
+         "q": "A particle slides along a horizontal floor. How much work does the normal reaction do?",
+         "options": [
+          "None",
+          "$R$ times the distance",
+          "$\\mu R$ times the distance"
+         ],
+         "answer": 0,
+         "why": "The normal reaction is at right angles to the motion."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kinetic-and-potential-energy",
+     "title": "Kinetic and potential energy",
+     "points": [
+      "M2.3.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "**Energy** is the capacity to do work, so it is measured in joules too.\n\n- **Kinetic energy** is the energy a moving object has: $\\text{KE} = \\frac{1}{2}mv^2$.\n- **Gravitational potential energy** is the energy an object has because of its height: $\\text{PE} = mgh$, where $h$ is the height above a level you choose as zero.\n\nOnly changes in potential energy matter, so you can put the zero level anywhere. The bottom of the motion is usually easiest."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Conservation of mechanical energy"
+      },
+      {
+       "type": "text",
+       "text": "When the only force doing work is gravity (no friction, no air resistance, no engine), the total of kinetic and potential energy stays the same:\n\n$$\\text{KE} + \\text{PE at the start} = \\text{KE} + \\text{PE at the end}$$\n\nA ball is dropped from rest $5 \\text{ m}$ above the ground. It loses $5mg$ of potential energy and gains the same kinetic energy:\n\n$$\\tfrac{1}{2}mv^2 = 5mg \\quad\\Rightarrow\\quad v = \\sqrt{2 \\times 9.8 \\times 5} = 9.90 \\text{ m s}^{-1} \\text{ (3 s.f.)}$$\n\nThe mass cancels, and the path doesn't matter, only the change in height. That makes energy quicker than $F = ma$ for smooth curved slopes."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is the kinetic energy of a $4 \\text{ kg}$ ball moving at $3 \\text{ m s}^{-1}$?",
+         "options": [
+          "$12 \\text{ J}$",
+          "$6 \\text{ J}$",
+          "$36 \\text{ J}$",
+          "$18 \\text{ J}$"
+         ],
+         "answer": 3,
+         "why": "$\\frac{1}{2} \\times 4 \\times 3^2 = 18 \\text{ J}$."
+        },
+        {
+         "q": "A $2 \\text{ kg}$ particle speeds up from $3 \\text{ m s}^{-1}$ to $5 \\text{ m s}^{-1}$. What is its gain in kinetic energy?",
+         "options": [
+          "$16 \\text{ J}$",
+          "$4 \\text{ J}$",
+          "$34 \\text{ J}$",
+          "$8 \\text{ J}$"
+         ],
+         "answer": 0,
+         "why": "$\\frac{1}{2} \\times 2 \\times (5^2 - 3^2) = 25 - 9 = 16 \\text{ J}$."
+        },
+        {
+         "q": "A bead slides down a smooth curved wire, starting from rest, and drops $1.25 \\text{ m}$ in height. How fast is it going?",
+         "options": [
+          "$12.25 \\text{ m s}^{-1}$",
+          "$2.5 \\text{ m s}^{-1}$",
+          "$4.95 \\text{ m s}^{-1}$ (3 s.f.)",
+          "It depends on the shape of the wire"
+         ],
+         "answer": 2,
+         "why": "$v = \\sqrt{2gh} = \\sqrt{2 \\times 9.8 \\times 1.25} = \\sqrt{24.5} = 4.95$. The shape doesn't matter, because the wire is smooth."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "the-work-energy-principle",
+     "title": "The work-energy principle",
+     "points": [
+      "M2.3.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "When other forces do work as well as gravity, the mechanical energy changes. The **work-energy principle** keeps track of it:\n\n$$\\text{work done by driving forces} - \\text{work done against resistances} = \\text{change in (KE} + \\text{PE)}$$\n\nDriving forces are things like an engine, a push or a pull. Resistances are things like friction and air resistance.\n\nIf there's no driving force, it's simpler: the work done against resistances is the **loss** of mechanical energy."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Worked example"
+      },
+      {
+       "type": "text",
+       "text": "A $2 \\text{ kg}$ particle is released from rest and slides down a rough slope, dropping a height of $5 \\text{ m}$. It does $40 \\text{ J}$ of work against friction. How fast is it going at the bottom?\n\n- Loss of PE: $2 \\times 9.8 \\times 5 = 98 \\text{ J}$.\n- So the gain in KE is $98 - 40 = 58 \\text{ J}$.\n- $\\frac{1}{2} \\times 2 \\times v^2 = 58$, so $v = \\sqrt{58} = 7.62 \\text{ m s}^{-1}$ (3 s.f.)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Going the other way"
+      },
+      {
+       "type": "text",
+       "text": "You can also use it to find a resistance. If a $1.5 \\text{ kg}$ block slides $8 \\text{ m}$ across a rough floor and slows from $6 \\text{ m s}^{-1}$ to $2 \\text{ m s}^{-1}$, it loses $\\frac{1}{2} \\times 1.5 \\times (36 - 4) = 24 \\text{ J}$. That is the work done against friction, so $F \\times 8 = 24$ and $F = 3 \\text{ N}$.\n\nWrite the equation in words first, then put the numbers in. Examiners give marks for the right terms even if a number is wrong."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A particle loses $60 \\text{ J}$ of PE and does $25 \\text{ J}$ of work against friction, with no driving force. What is its gain in KE?",
+         "options": [
+          "$85 \\text{ J}$",
+          "$35 \\text{ J}$",
+          "$60 \\text{ J}$",
+          "$25 \\text{ J}$"
+         ],
+         "answer": 1,
+         "why": "The gain in KE is the loss of PE minus the work against friction: $60 - 25 = 35 \\text{ J}$."
+        },
+        {
+         "q": "A $4 \\text{ kg}$ box slides $5 \\text{ m}$ across a rough horizontal floor and slows from $5 \\text{ m s}^{-1}$ to rest. What is the friction force?",
+         "options": [
+          "$50 \\text{ N}$",
+          "$4 \\text{ N}$",
+          "$10 \\text{ N}$",
+          "$20 \\text{ N}$"
+         ],
+         "answer": 2,
+         "why": "It loses $\\frac{1}{2} \\times 4 \\times 25 = 50 \\text{ J}$, all against friction, so $F \\times 5 = 50$."
+        },
+        {
+         "q": "When does the total of KE and PE stay the same?",
+         "options": [
+          "Whenever the object moves in a straight line",
+          "Whenever there is friction",
+          "When gravity is the only force doing work"
+         ],
+         "answer": 2,
+         "why": "Any other force doing work adds or takes away mechanical energy."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "power",
+     "title": "Power",
+     "points": [
+      "M2.3.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "**Power** is the rate of doing work: how many joules each second. It is measured in watts ($\\text{W}$), where $1 \\text{ W} = 1 \\text{ J s}^{-1}$, and $1 \\text{ kW} = 1000 \\text{ W}$.\n\nFor an engine giving a driving force $F$ at speed $v$:\n\n$$P = Fv$$\n\nSo at a given power, the driving force is $F = \\frac{P}{v}$. The faster it goes, the smaller the driving force."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Top speed"
+      },
+      {
+       "type": "text",
+       "text": "A vehicle reaches its top speed when it stops accelerating, so the forces balance.\n\n- On level ground: driving force $=$ resistance.\n- Going up a slope at angle $\\alpha$: driving force $=$ resistance $+ mg\\sin\\alpha$.\n\nA car's engine works at $24 \\text{ kW}$, and the resistance to its motion on level ground is $1200 \\text{ N}$. At top speed, $\\frac{24\\,000}{v} = 1200$, so $v = 20 \\text{ m s}^{-1}$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Acceleration at a given speed"
+      },
+      {
+       "type": "text",
+       "text": "If the vehicle is not at top speed, find the driving force from $F = \\frac{P}{v}$, then use $F = ma$ for the resultant force.\n\nThe same car, of mass $800 \\text{ kg}$, is going at $12 \\text{ m s}^{-1}$. Its driving force is $\\frac{24\\,000}{12} = 2000 \\text{ N}$, so $2000 - 1200 = 800a$ and $a = 1 \\text{ m s}^{-2}$."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "An engine produces a driving force of $1500 \\text{ N}$ at $20 \\text{ m s}^{-1}$. What is its power?",
+         "options": [
+          "$30 \\text{ kW}$",
+          "$75 \\text{ W}$",
+          "$1520 \\text{ W}$",
+          "$3 \\text{ kW}$"
+         ],
+         "answer": 0,
+         "why": "$P = Fv = 1500 \\times 20 = 30\\,000 \\text{ W}$."
+        },
+        {
+         "q": "A $1000 \\text{ kg}$ car goes up a slope at a constant $20 \\text{ m s}^{-1}$. $\\sin\\alpha = \\frac{1}{20}$ and the resistance is $500 \\text{ N}$. What power does the engine give, using $g = 9.8 \\text{ m s}^{-2}$?",
+         "options": [
+          "$10 \\text{ kW}$",
+          "$9.8 \\text{ kW}$",
+          "$990 \\text{ W}$",
+          "$19.8 \\text{ kW}$"
+         ],
+         "answer": 3,
+         "why": "At constant speed, $F = 500 + 1000 \\times 9.8 \\times \\frac{1}{20} = 990 \\text{ N}$, so $P = 990 \\times 20 = 19\\,800 \\text{ W}$."
+        },
+        {
+         "q": "A car's engine keeps the same power as the car speeds up. What happens to the driving force?",
+         "options": [
+          "It stays the same",
+          "It gets smaller",
+          "It gets bigger"
+         ],
+         "answer": 1,
+         "why": "$F = \\frac{P}{v}$, so a bigger $v$ means a smaller $F$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: work and energy",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M2.3.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Elastic collisions",
+   "lessons": [
+    {
+     "id": "impulse-and-momentum-as-vectors",
+     "title": "Impulse and momentum as vectors",
+     "points": [
+      "M2.4.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "In M1, momentum and impulse were along one line. In M2 they can be in any direction in a plane, so they are written as vectors.\n\n- Momentum is $m\\mathbf{v}$.\n- The impulse-momentum principle: $\\mathbf{I} = m\\mathbf{v} - m\\mathbf{u}$.\n\nWork out the $\\mathbf{i}$ and $\\mathbf{j}$ parts separately, just as with forces."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Worked example"
+      },
+      {
+       "type": "text",
+       "text": "A $0.5 \\text{ kg}$ ball is moving with velocity $(4\\mathbf{i} + 2\\mathbf{j}) \\text{ m s}^{-1}$. It is hit, receiving an impulse of $(3\\mathbf{i} - 2\\mathbf{j}) \\text{ N s}$. Find its new velocity.\n\n$$0.5\\mathbf{v} - 0.5(4\\mathbf{i} + 2\\mathbf{j}) = 3\\mathbf{i} - 2\\mathbf{j}$$\n\n$$\\mathbf{v} = (4\\mathbf{i} + 2\\mathbf{j}) + 2(3\\mathbf{i} - 2\\mathbf{j}) = 10\\mathbf{i} - 2\\mathbf{j} \\text{ m s}^{-1}$$\n\nThe ball's speed afterwards is $\\sqrt{10^2 + 2^2} = 10.2 \\text{ m s}^{-1}$ (3 s.f.)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "The angle the ball turns through"
+      },
+      {
+       "type": "text",
+       "text": "To find the angle between the old and new directions, draw both velocities from one point. The change in momentum, $m\\mathbf{v} - m\\mathbf{u}$, is the third side of a triangle, so you can also use the cosine rule with magnitudes."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A $2 \\text{ kg}$ particle moving at $(3\\mathbf{i} - \\mathbf{j}) \\text{ m s}^{-1}$ receives an impulse of $(4\\mathbf{i} + 6\\mathbf{j}) \\text{ N s}$. What is its new velocity?",
+         "options": [
+          "$(7\\mathbf{i} + 5\\mathbf{j}) \\text{ m s}^{-1}$",
+          "$(5\\mathbf{i} + 2\\mathbf{j}) \\text{ m s}^{-1}$",
+          "$(10\\mathbf{i} + 4\\mathbf{j}) \\text{ m s}^{-1}$",
+          "$(2\\mathbf{i} + 3\\mathbf{j}) \\text{ m s}^{-1}$"
+         ],
+         "answer": 1,
+         "why": "$\\mathbf{v} = \\mathbf{u} + \\frac{\\mathbf{I}}{m} = (3\\mathbf{i} - \\mathbf{j}) + (2\\mathbf{i} + 3\\mathbf{j})$."
+        },
+        {
+         "q": "A $0.2 \\text{ kg}$ ball's velocity changes from $(5\\mathbf{i}) \\text{ m s}^{-1}$ to $(-3\\mathbf{i} + 4\\mathbf{j}) \\text{ m s}^{-1}$. What impulse did it receive?",
+         "options": [
+          "$(-1.6\\mathbf{i} + 0.8\\mathbf{j}) \\text{ N s}$",
+          "$(0.4\\mathbf{i} + 0.8\\mathbf{j}) \\text{ N s}$",
+          "$(-8\\mathbf{i} + 4\\mathbf{j}) \\text{ N s}$",
+          "$(1.6\\mathbf{i} - 0.8\\mathbf{j}) \\text{ N s}$"
+         ],
+         "answer": 0,
+         "why": "$\\mathbf{I} = 0.2\\left[(-3\\mathbf{i} + 4\\mathbf{j}) - 5\\mathbf{i}\\right] = 0.2(-8\\mathbf{i} + 4\\mathbf{j})$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "newtons-law-of-restitution",
+     "title": "Newton's law of restitution",
+     "points": [
+      "M2.4.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "When two particles collide directly (along the line joining them), momentum is conserved, as in M1. But that's one equation, and there are usually two unknown velocities afterwards. **Newton's law of restitution** gives the second:\n\n$$\\text{speed of separation} = e \\times \\text{speed of approach}$$\n\n$e$ is the **coefficient of restitution**, with $0 \\le e \\le 1$.\n\n- $e = 1$: perfectly elastic. No kinetic energy is lost.\n- $e = 0$: perfectly inelastic. The particles move together after hitting."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Using it"
+      },
+      {
+       "type": "text",
+       "text": "Draw \"before\" and \"after\" diagrams, and take every velocity as positive in the same direction (say, to the right). If one comes out negative, that particle is moving left.\n\nIf A (on the left) and B (on the right) move with velocities $u_A$, $u_B$ before and $v_A$, $v_B$ after:\n\n- Momentum: $m_Au_A + m_Bu_B = m_Av_A + m_Bv_B$\n- Restitution: $v_B - v_A = e(u_A - u_B)$"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Worked example"
+      },
+      {
+       "type": "text",
+       "text": "A ($2 \\text{ kg}$, at $4 \\text{ m s}^{-1}$) hits B ($1 \\text{ kg}$, at rest). $e = 0.5$.\n\n- Momentum: $8 = 2v_A + v_B$\n- Restitution: $v_B - v_A = 0.5 \\times 4 = 2$\n\nSubstituting $v_B = v_A + 2$: $8 = 3v_A + 2$, so $v_A = 2 \\text{ m s}^{-1}$ and $v_B = 4 \\text{ m s}^{-1}$."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Two particles collide with $e = 1$. What is true?",
+         "options": [
+          "They stick together",
+          "No kinetic energy is lost",
+          "Momentum is not conserved",
+          "They both stop"
+         ],
+         "answer": 1,
+         "why": "$e = 1$ is a perfectly elastic collision."
+        },
+        {
+         "q": "A moves right at $6 \\text{ m s}^{-1}$ and B moves left at $2 \\text{ m s}^{-1}$. They collide directly. What is the speed of approach?",
+         "options": [
+          "$4 \\text{ m s}^{-1}$",
+          "$6 \\text{ m s}^{-1}$",
+          "$3 \\text{ m s}^{-1}$",
+          "$8 \\text{ m s}^{-1}$"
+         ],
+         "answer": 3,
+         "why": "Taking right as positive, $u_A - u_B = 6 - (-2) = 8$."
+        },
+        {
+         "q": "A ($1 \\text{ kg}$, at $6 \\text{ m s}^{-1}$) hits B ($1 \\text{ kg}$, at rest), with $e = \\frac{1}{3}$. What is B's velocity afterwards?",
+         "options": [
+          "$2 \\text{ m s}^{-1}$",
+          "$3 \\text{ m s}^{-1}$",
+          "$4 \\text{ m s}^{-1}$",
+          "$6 \\text{ m s}^{-1}$"
+         ],
+         "answer": 2,
+         "why": "Momentum: $6 = v_A + v_B$. Restitution: $v_B - v_A = 2$. Adding, $2v_B = 8$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "collisions-with-a-wall",
+     "title": "Collisions with a wall",
+     "points": [
+      "M2.4.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "When a particle hits a fixed smooth wall (or the ground) at right angles, the wall doesn't move. So:\n\n$$\\text{speed after} = e \\times \\text{speed before}$$\n\nand the particle bounces straight back.\n\nMomentum is **not** conserved here: the wall gives the particle an impulse. Find it from $I = mv - mu$, taking care with directions."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Worked example"
+      },
+      {
+       "type": "text",
+       "text": "A $0.5 \\text{ kg}$ ball hits a wall at $6 \\text{ m s}^{-1}$, and $e = 0.4$.\n\n- It rebounds at $0.4 \\times 6 = 2.4 \\text{ m s}^{-1}$.\n- Taking away from the wall as positive, the impulse is $0.5 \\times 2.4 - 0.5 \\times (-6) = 4.2 \\text{ N s}$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Bouncing on the ground"
+      },
+      {
+       "type": "text",
+       "text": "A ball dropped onto the ground uses the same rule. Use $v^2 = u^2 + 2as$ (or energy) to find its speed just before it lands, multiply by $e$ for its speed just after, and then find how high it bounces."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A ball hits a wall at $10 \\text{ m s}^{-1}$ and rebounds at $7 \\text{ m s}^{-1}$. What is $e$?",
+         "options": [
+          "$\\frac{10}{7}$",
+          "$0.7$",
+          "$0.3$",
+          "$1.7$"
+         ],
+         "answer": 1,
+         "why": "$e = \\frac{7}{10}$."
+        },
+        {
+         "q": "A ball of mass $0.2 \\text{ kg}$ hits a wall at $5 \\text{ m s}^{-1}$ and rebounds at $3 \\text{ m s}^{-1}$. What is the size of the impulse from the wall?",
+         "options": [
+          "$0.4 \\text{ N s}$",
+          "$0.6 \\text{ N s}$",
+          "$1 \\text{ N s}$",
+          "$1.6 \\text{ N s}$"
+         ],
+         "answer": 3,
+         "why": "The velocity changes by $3 - (-5) = 8 \\text{ m s}^{-1}$, so the impulse is $0.2 \\times 8$."
+        },
+        {
+         "q": "Why isn't momentum conserved when a ball bounces off a wall?",
+         "options": [
+          "The wall gives the ball an impulse",
+          "Kinetic energy is lost",
+          "$e$ is less than $1$"
+         ],
+         "answer": 0,
+         "why": "Conservation of momentum only works when no outside impulse acts. The wall is outside the ball."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "energy-lost-in-collisions",
+     "title": "Energy lost in collisions",
+     "points": [
+      "M2.4.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Momentum is conserved in a collision between two particles, but kinetic energy usually isn't. Unless $e = 1$, some is lost, as heat and sound.\n\n$$\\text{KE lost} = \\text{total KE before} - \\text{total KE after}$$\n\nWork out each particle's KE separately and add them. Speeds are squared, so the direction doesn't matter here."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Worked example"
+      },
+      {
+       "type": "text",
+       "text": "From the restitution lesson: A ($2 \\text{ kg}$) at $4 \\text{ m s}^{-1}$ hits B ($1 \\text{ kg}$) at rest, and afterwards $v_A = 2 \\text{ m s}^{-1}$, $v_B = 4 \\text{ m s}^{-1}$.\n\n- KE before: $\\frac{1}{2} \\times 2 \\times 4^2 = 16 \\text{ J}$.\n- KE after: $\\frac{1}{2} \\times 2 \\times 2^2 + \\frac{1}{2} \\times 1 \\times 4^2 = 4 + 8 = 12 \\text{ J}$.\n- KE lost: $16 - 12 = 4 \\text{ J}$.\n\nIf you get more KE after than before, something has gone wrong: check your signs."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Two particles stick together when they collide. What is $e$?",
+         "options": [
+          "$0$",
+          "$1$",
+          "$0.5$"
+         ],
+         "answer": 0,
+         "why": "They have the same velocity afterwards, so they separate at speed $0$."
+        },
+        {
+         "q": "Before a collision, the total KE is $30 \\text{ J}$. Afterwards it is $18 \\text{ J}$. How much is lost?",
+         "options": [
+          "$48 \\text{ J}$",
+          "$18 \\text{ J}$",
+          "$12 \\text{ J}$",
+          "$1.67 \\text{ J}$"
+         ],
+         "answer": 2,
+         "why": "$30 - 18 = 12 \\text{ J}$."
+        },
+        {
+         "q": "In which collision is no kinetic energy lost?",
+         "options": [
+          "When the particles stick together",
+          "When one particle is at rest",
+          "When $e = 1$",
+          "When the masses are equal"
+         ],
+         "answer": 2,
+         "why": "A perfectly elastic collision keeps all the kinetic energy."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "successive-collisions",
+     "title": "Successive collisions",
+     "points": [
+      "M2.4.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Some questions have more than one collision in a row: three particles in a line, or a particle that hits another and then a wall.\n\nTake the collisions **one at a time**. Each particle's velocity after one collision is its velocity before the next."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Will they collide again?"
+      },
+      {
+       "type": "text",
+       "text": "After the collisions you're told about, a question often asks whether there will be another. Compare the velocities, taking the same direction as positive for all of them:\n\n- If the particle behind is moving faster in the same direction than the one in front, it will catch up, so they collide again.\n- If they are moving apart, or the one behind is slower, they won't.\n\nFor example, A and B move right at $1 \\text{ m s}^{-1}$ and $3 \\text{ m s}^{-1}$, with B in front. B then hits a wall, rebounding at $1.5 \\text{ m s}^{-1}$ to the left. Now B is coming back towards A, so they will collide again."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Tips"
+      },
+      {
+       "type": "text",
+       "text": "- Draw a new diagram for each collision.\n- Write each unknown in terms of $e$ if $e$ isn't given. \"Show that there will be a further collision\" questions often need an inequality in $e$, such as $v_B < v_C$, and $0 \\le e \\le 1$ at the end."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "After a collision, A moves right at $2 \\text{ m s}^{-1}$ and B, in front of it, moves right at $3 \\text{ m s}^{-1}$. Will A hit B again (with no wall)?",
+         "options": [
+          "Yes",
+          "No"
+         ],
+         "answer": 1,
+         "why": "B is in front and moving faster the same way, so they move apart."
+        },
+        {
+         "q": "After a collision, B moves right at $1 \\text{ m s}^{-1}$ towards C, which is moving right at $0.5 \\text{ m s}^{-1}$ in front of it. Will B hit C?",
+         "options": [
+          "Yes",
+          "No"
+         ],
+         "answer": 0,
+         "why": "B is behind C and moving faster in the same direction, so it catches up."
+        },
+        {
+         "q": "In a chain of collisions, which velocity do you use for a particle at the start of its second collision?",
+         "options": [
+          "Its velocity before the first collision",
+          "Its velocity after the first collision",
+          "The average of the two"
+         ],
+         "answer": 1,
+         "why": "Nothing changes its velocity between the collisions."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: elastic collisions",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M2.4.1",
+        "M2.4.2",
+        "M2.4.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Statics of rigid bodies",
+   "lessons": [
+    {
+     "id": "moments-of-forces-at-an-angle",
+     "title": "Moments of forces at an angle",
+     "points": [
+      "M2.5.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "In M1, forces on a rod were at right angles to it. In M2 they can be at any angle, and the body doesn't have to be a rod.\n\nThe moment of a force about a point is still\n\n$$\\text{force} \\times \\text{perpendicular distance from the point to the line of the force}$$"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Two ways to find it"
+      },
+      {
+       "type": "text",
+       "text": "1. **Perpendicular distance.** If a force $F$ acts at angle $\\theta$ to a rod, at a distance $d$ from the pivot along the rod, the perpendicular distance is $d\\sin\\theta$. So the moment is $Fd\\sin\\theta$.\n2. **Split the force into parts.** Resolve $F$ along the rod and at right angles to it. The part along the rod passes through the pivot, so it has no moment. The part at right angles, $F\\sin\\theta$, is at distance $d$. Same answer: $Fd\\sin\\theta$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Worked example"
+      },
+      {
+       "type": "text",
+       "text": "A uniform rod AB, of length $2 \\text{ m}$ and weight $40 \\text{ N}$, is freely hinged at A and held horizontal by a string at B, at $30°$ to the rod. Taking moments about A:\n\n$$T\\sin 30° \\times 2 = 40 \\times 1 \\quad\\Rightarrow\\quad T = 40 \\text{ N}$$\n\nThe weight acts at the middle of the rod, $1 \\text{ m}$ from A."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A force of $10 \\text{ N}$ acts at the end of a $3 \\text{ m}$ rod, at $30°$ to the rod. What is its moment about the other end?",
+         "options": [
+          "$30 \\text{ N m}$",
+          "$15 \\text{ N m}$",
+          "$26 \\text{ N m}$",
+          "$5 \\text{ N m}$"
+         ],
+         "answer": 1,
+         "why": "$10 \\times 3 \\times \\sin 30° = 15 \\text{ N m}$."
+        },
+        {
+         "q": "A force acts along the line of a rod, through the pivot. What is its moment about the pivot?",
+         "options": [
+          "The force times the rod's length",
+          "Zero",
+          "The force times half the rod's length"
+         ],
+         "answer": 1,
+         "why": "Its line passes through the pivot, so the perpendicular distance is $0$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rigid-bodies-in-equilibrium",
+     "title": "Rigid bodies in equilibrium",
+     "points": [
+      "M2.5.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "A rigid body is in equilibrium when:\n\n1. the resultant force is zero (resolve in two directions), **and**\n2. the total moment about any point is zero.\n\nThat gives up to three equations, so you can find up to three unknowns."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Hinges"
+      },
+      {
+       "type": "text",
+       "text": "A rod hinged to a wall can be pushed by the hinge in any direction. Give the hinge reaction two unknown parts: horizontal $X$ and vertical $Y$. Take moments about the hinge first, so neither appears."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Ladders"
+      },
+      {
+       "type": "text",
+       "text": "A ladder rests with its foot on the ground and its top against a wall.\n\n- At a **smooth** wall, the reaction is at right angles to the wall (horizontal), with no friction.\n- At **rough** ground, there's a normal reaction $R$ upwards and friction $F$ along the ground. If the ladder would slip away from the wall, the friction acts towards the wall.\n- If the ladder is about to slip, it is in limiting equilibrium: $F = \\mu R$.\n\nFor a uniform ladder of length $2a$ and weight $W$, at angle $\\theta$ to rough ground, against a smooth wall, about to slip:\n\n- Vertically: $R = W$. Horizontally: $F = S$, the wall's reaction.\n- Moments about the foot: $S \\times 2a\\sin\\theta = W \\times a\\cos\\theta$, so $S = \\frac{W}{2\\tan\\theta}$.\n- So $\\mu = \\frac{F}{R} = \\frac{1}{2\\tan\\theta}$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Three forces"
+      },
+      {
+       "type": "text",
+       "text": "If a body is in equilibrium under exactly three forces that aren't parallel, their lines of action all pass through one point. This can tell you the direction of a hinge reaction."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Why take moments about a hinge first?",
+         "options": [
+          "The weight acts there",
+          "The hinge's reaction has no moment about it, so its unknown parts drop out",
+          "It's always the middle of the rod"
+         ],
+         "answer": 1,
+         "why": "Choose the point where the most unknown forces act."
+        },
+        {
+         "q": "A ladder leans against a smooth wall. Which way does the wall push on it?",
+         "options": [
+          "Up, along the wall",
+          "Along the ladder",
+          "At right angles to the wall",
+          "Down, along the wall"
+         ],
+         "answer": 2,
+         "why": "A smooth surface has no friction, so only the normal reaction acts."
+        },
+        {
+         "q": "A uniform ladder stands on rough ground against a smooth wall at $45°$ to the ground, about to slip. What is $\\mu$?",
+         "options": [
+          "$1$",
+          "$\\frac{1}{\\sqrt{2}}$",
+          "$2$",
+          "$\\frac{1}{2}$"
+         ],
+         "answer": 3,
+         "why": "$\\mu = \\frac{1}{2\\tan 45°} = \\frac{1}{2}$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: statics of rigid bodies",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M2.5.1",
+        "M2.5.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam practice",
+   "lessons": [
+    {
+     "id": "may-2023",
+     "title": "May 2023 paper, worked through",
+     "minutes": 74,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-249"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
