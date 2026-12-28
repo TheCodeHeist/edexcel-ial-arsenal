@@ -1,0 +1,871 @@
+{
+ "title": "P1 with Maths Deity",
+ "intro": "The whole of P1, taught on video by Maths Deity, section by section in the order of the Pearson P1 textbook. Each chapter ends with real past-paper questions on it. Then three full P1 papers worked through, and the hardest P1 questions.",
+ "sections": [
+  {
+   "title": "Algebraic expressions",
+   "lessons": [
+    {
+     "id": "index-laws",
+     "title": "Index laws",
+     "points": [
+      "P1.1.1"
+     ],
+     "minutes": 6,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-1"
+      }
+     ]
+    },
+    {
+     "id": "expanding-brackets",
+     "title": "Expanding brackets",
+     "points": [
+      "P1.1.10"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-2"
+      }
+     ]
+    },
+    {
+     "id": "factorising",
+     "title": "Factorising",
+     "points": [
+      "P1.1.10"
+     ],
+     "minutes": 23,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-3"
+      }
+     ]
+    },
+    {
+     "id": "negative-fractional-indices",
+     "title": "Negative and fractional indices",
+     "points": [
+      "P1.1.1"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-4"
+      }
+     ]
+    },
+    {
+     "id": "surds",
+     "title": "Surds",
+     "points": [
+      "P1.1.2"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-5"
+      }
+     ]
+    },
+    {
+     "id": "rationalising-denominators",
+     "title": "Rationalising denominators",
+     "points": [
+      "P1.1.2"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-6"
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: algebraic expressions",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P1.1.1",
+        "P1.1.10",
+        "P1.1.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Quadratic functions",
+   "lessons": [
+    {
+     "id": "solving-quadratics",
+     "title": "Solving quadratic equations",
+     "points": [
+      "P1.1.5"
+     ],
+     "minutes": 30,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-7"
+      },
+      {
+       "type": "resource",
+       "resource": "r11-8"
+      }
+     ]
+    },
+    {
+     "id": "completing-the-square",
+     "title": "Completing the square",
+     "points": [
+      "P1.1.5"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-9"
+      }
+     ]
+    },
+    {
+     "id": "functions",
+     "title": "Functions",
+     "points": [
+      "P1.1.3"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-10"
+      }
+     ]
+    },
+    {
+     "id": "quadratic-graphs",
+     "title": "Quadratic graphs",
+     "points": [
+      "P1.1.3"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-11"
+      }
+     ]
+    },
+    {
+     "id": "discriminant",
+     "title": "The discriminant",
+     "points": [
+      "P1.1.4"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-12"
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: quadratic functions",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P1.1.5",
+        "P1.1.3",
+        "P1.1.4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Equations and inequalities",
+   "lessons": [
+    {
+     "id": "linear-simultaneous",
+     "title": "Linear simultaneous equations",
+     "points": [
+      "P1.1.6"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-13"
+      }
+     ]
+    },
+    {
+     "id": "quadratic-simultaneous",
+     "title": "Quadratic simultaneous equations",
+     "points": [
+      "P1.1.6"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-14"
+      }
+     ]
+    },
+    {
+     "id": "simultaneous-on-graphs",
+     "title": "Simultaneous equations on graphs",
+     "points": [
+      "P1.1.6",
+      "P1.1.11"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-15"
+      }
+     ]
+    },
+    {
+     "id": "linear-inequalities",
+     "title": "Linear inequalities",
+     "points": [
+      "P1.1.9"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-16"
+      }
+     ]
+    },
+    {
+     "id": "quadratic-inequalities",
+     "title": "Quadratic inequalities",
+     "points": [
+      "P1.1.9"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-17"
+      }
+     ]
+    },
+    {
+     "id": "inequalities-on-graphs",
+     "title": "Inequalities on graphs",
+     "points": [
+      "P1.1.7"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-18"
+      }
+     ]
+    },
+    {
+     "id": "regions",
+     "title": "Regions",
+     "points": [
+      "P1.1.8"
+     ],
+     "minutes": 50,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-19"
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: equations and inequalities",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P1.1.6",
+        "P1.1.11",
+        "P1.1.9",
+        "P1.1.7",
+        "P1.1.8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Graphs and transformations",
+   "lessons": [
+    {
+     "id": "cubic-graphs",
+     "title": "Cubic graphs",
+     "points": [
+      "P1.1.11"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-20"
+      }
+     ]
+    },
+    {
+     "id": "reciprocal-graphs",
+     "title": "Reciprocal graphs",
+     "points": [
+      "P1.1.11"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-21"
+      }
+     ]
+    },
+    {
+     "id": "points-of-intersection",
+     "title": "Points of intersection",
+     "points": [
+      "P1.1.11"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-22"
+      }
+     ]
+    },
+    {
+     "id": "translating-graphs",
+     "title": "Translating graphs",
+     "points": [
+      "P1.1.12"
+     ],
+     "minutes": 21,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-23"
+      }
+     ]
+    },
+    {
+     "id": "stretching-graphs",
+     "title": "Stretching graphs",
+     "points": [
+      "P1.1.12"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-24"
+      }
+     ]
+    },
+    {
+     "id": "transforming-functions",
+     "title": "Transforming functions",
+     "points": [
+      "P1.1.12"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-25"
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: graphs and transformations",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P1.1.11",
+        "P1.1.12"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Straight-line graphs",
+   "lessons": [
+    {
+     "id": "y-mx-c",
+     "title": "y = mx + c",
+     "points": [
+      "P1.2.1"
+     ],
+     "minutes": 15,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-26"
+      }
+     ]
+    },
+    {
+     "id": "equations-of-lines",
+     "title": "Equations of straight lines",
+     "points": [
+      "P1.2.1"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-27"
+      }
+     ]
+    },
+    {
+     "id": "parallel-perpendicular",
+     "title": "Parallel and perpendicular lines",
+     "points": [
+      "P1.2.2"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-28"
+      }
+     ]
+    },
+    {
+     "id": "length-and-area",
+     "title": "Length and area",
+     "points": [
+      "P1.2.1"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-29"
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: straight-line graphs",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P1.2.1",
+        "P1.2.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Trigonometric ratios",
+   "lessons": [
+    {
+     "id": "cosine-rule",
+     "title": "The cosine rule",
+     "points": [
+      "P1.3.1"
+     ],
+     "minutes": 22,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-30"
+      }
+     ]
+    },
+    {
+     "id": "sine-rule",
+     "title": "The sine rule",
+     "points": [
+      "P1.3.1"
+     ],
+     "minutes": 15,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-31"
+      }
+     ]
+    },
+    {
+     "id": "areas-of-triangles",
+     "title": "Areas of triangles",
+     "points": [
+      "P1.3.1"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-32"
+      }
+     ]
+    },
+    {
+     "id": "triangle-problems",
+     "title": "Solving triangle problems",
+     "points": [
+      "P1.3.1"
+     ],
+     "minutes": 30,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-33"
+      }
+     ]
+    },
+    {
+     "id": "trig-graphs",
+     "title": "Graphs of sine, cosine and tangent",
+     "points": [
+      "P1.3.3"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-34"
+      }
+     ]
+    },
+    {
+     "id": "transforming-trig-graphs",
+     "title": "Transforming trigonometric graphs",
+     "points": [
+      "P1.3.3",
+      "P1.1.12"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-35"
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: trigonometric ratios",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P1.3.1",
+        "P1.3.3",
+        "P1.1.12"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Radian measure",
+   "lessons": [
+    {
+     "id": "radians",
+     "title": "Radian measure",
+     "points": [
+      "P1.3.2"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-36"
+      }
+     ]
+    },
+    {
+     "id": "arc-length",
+     "title": "Arc length",
+     "points": [
+      "P1.3.2"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-37"
+      }
+     ]
+    },
+    {
+     "id": "sectors-and-segments",
+     "title": "Areas of sectors and segments",
+     "points": [
+      "P1.3.2"
+     ],
+     "minutes": 26,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-38"
+      }
+     ]
+    },
+    {
+     "id": "practice-7",
+     "title": "Past-paper questions: radian measure",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P1.3.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Differentiation",
+   "lessons": [
+    {
+     "id": "differentiating-x-n",
+     "title": "Differentiating xⁿ",
+     "points": [
+      "P1.4.2"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-39"
+      }
+     ]
+    },
+    {
+     "id": "differentiating-quadratics",
+     "title": "Differentiating quadratics",
+     "points": [
+      "P1.4.2"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-40"
+      }
+     ]
+    },
+    {
+     "id": "differentiating-sums",
+     "title": "Differentiating functions with two or more terms",
+     "points": [
+      "P1.4.2"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-41"
+      }
+     ]
+    },
+    {
+     "id": "tangents-and-normals",
+     "title": "Gradients, tangents and normals",
+     "points": [
+      "P1.4.3"
+     ],
+     "minutes": 34,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-42"
+      }
+     ]
+    },
+    {
+     "id": "second-derivatives",
+     "title": "Second order derivatives",
+     "points": [
+      "P1.4.1"
+     ],
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-43"
+      }
+     ]
+    },
+    {
+     "id": "practice-8",
+     "title": "Past-paper questions: differentiation",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P1.4.2",
+        "P1.4.3",
+        "P1.4.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Integration",
+   "lessons": [
+    {
+     "id": "integrating-x-n",
+     "title": "Integrating xⁿ",
+     "points": [
+      "P1.5.2"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-44"
+      }
+     ]
+    },
+    {
+     "id": "indefinite-integrals",
+     "title": "Indefinite integrals",
+     "points": [
+      "P1.5.1",
+      "P1.5.2"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-45"
+      }
+     ]
+    },
+    {
+     "id": "finding-functions",
+     "title": "Finding functions",
+     "points": [
+      "P1.5.1"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-46"
+      }
+     ]
+    },
+    {
+     "id": "practice-9",
+     "title": "Past-paper questions: integration",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P1.5.2",
+        "P1.5.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam practice",
+   "lessons": [
+    {
+     "id": "october-2021",
+     "title": "October 2021 paper, worked through",
+     "minutes": 54,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-47"
+      }
+     ]
+    },
+    {
+     "id": "january-2023",
+     "title": "January 2023 paper, worked through",
+     "minutes": 67,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-48"
+      }
+     ]
+    },
+    {
+     "id": "may-2023",
+     "title": "May 2023 paper, worked through",
+     "minutes": 51,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-49"
+      }
+     ]
+    },
+    {
+     "id": "hardest-2022",
+     "title": "The hardest P1 questions (Summer and October 2022)",
+     "minutes": 53,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-50"
+      }
+     ]
+    },
+    {
+     "id": "hardest-2023",
+     "title": "The hardest P1 questions (2023)",
+     "minutes": 71,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-51"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
