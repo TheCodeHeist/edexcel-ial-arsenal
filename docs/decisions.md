@@ -367,6 +367,8 @@ usually after the alternative was tried. Add a short entry when you make a new d
   the site's own and can sit in any course. AI-drafted written lessons are only fillers for what the course's channel
   hasn't covered on YouTube (owner, 2026-12-28), never a stand-in for the maker's own videos.
   Per-question walkthrough links on paper and topic pages aren't courses, so they stay.
+  A `paper` lesson plays only the walkthroughs of the channels whose videos make up the course; a course made only of
+  past papers shows every channel's (2026-12-28, when A2Z Physics filmed a paper Doctor No's course already had).
 - **A whole past paper is its own lesson block, `paper`** (2026-12-28, the owner's "both": walkthroughs on each
   question and whole papers as course lessons; by the rule above, Mr Hassaan's papers are his own course per unit). The block names one of the unit's papers
   (`{"type": "paper", "paper": "WMA11_2025_10"}`, Markdown `![[paper:WMA11_2025_10]]`). The lesson sends the student

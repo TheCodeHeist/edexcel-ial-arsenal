@@ -184,6 +184,12 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
 
   const resources = resourcesFor(subject);
   const papers = papersForUnit(subject, unit);
+  // One maker per course: a past paper in a course plays only the walkthroughs of the channels the course is made of
+  // (its videos' makers), so another channel's video of the same paper never turns up in it. A course made only of
+  // past papers names no channel, so it shows every channel's walkthroughs.
+  const own = new Set(file.sections.flatMap((sec) => sec.lessons.flatMap((l) => l.blocks.flatMap((b) =>
+    b.type === 'resource' ? [resources.find((r) => r.id === b.resource)?.creator ?? ''] : []))).filter(Boolean));
+  const ours = (vs: Walkthrough[]) => (own.size ? vs.filter((v) => own.has(v.maker.name)) : vs);
   const view = (b: Block, i: number): BlockView => {
     switch (b.type) {
       case 'heading': return { type: 'heading', level: b.level, html: renderLessonLine(b.text), anchor: `${slugOf(b.text)}-${i + 1}` };
@@ -197,8 +203,8 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
       case 'paper': {
         const p = papers.find((x) => x.id === b.paper)!;
         const href = `/next/${subject}/papers/${paperSlug(p)}/`;
-        return { type: 'paper', name: paperName(p), href, marks: p.totalMarks, minutes: p.durationMin, ms: hasMarkScheme(p), whole: paperWalkthroughs(p),
-                 questions: p.questions.map((q) => ({ number: q.number, marks: q.marks, href: `${href}#q${q.number}`, videos: walkthroughsFor(p, q),
+        return { type: 'paper', name: paperName(p), href, marks: p.totalMarks, minutes: p.durationMin, ms: hasMarkScheme(p), whole: ours(paperWalkthroughs(p)),
+                 questions: p.questions.map((q) => ({ number: q.number, marks: q.marks, href: `${href}#q${q.number}`, videos: ours(walkthroughsFor(p, q)),
                    topics: [...new Set(q.parts.flatMap((x) => x.topics ?? []))].map((t) => all.find((x) => x.id === t)?.short ?? t) })) };
       }
     }
