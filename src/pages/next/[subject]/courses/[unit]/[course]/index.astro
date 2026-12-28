@@ -1,6 +1,7 @@
 ---
 /* A course's own page (issue #11), at /next/<subject>/courses/<unit>/, laid out like any online course's: what it is,
-   who made it and how long it takes, a Start or Continue button, then its contents section by section. Beside the
+   who teaches it (whose videos it is made of, named first, as any course names its teacher), who put it together
+   and how long it takes, a Start or Continue button, then its contents section by section. Beside the
    contents: the spec points it covers, and the ones no lesson covers yet, so a student knows what to revise
    elsewhere. It ends with a mock of the whole unit. A unit can have several courses; this is one of them. */
 import Shell from '../../../../../../layouts/Shell.astro';
@@ -28,10 +29,6 @@ export function getStaticPaths() {
 const { course } = Astro.props as { course: Course };
 const s = NEXT_SUBJECTS.find((x) => x.id === course.subject)!;
 const credits = courseCredits(course);
-// whoever made the videos and notes in it, named apart from who put the course together
-// whose videos and notes the course is made of: its resources' makers, and the channels that filmed its past papers
-const makers = [...new Set(course.lessons.flatMap((l) => l.blocks.flatMap((b) =>
-  b.type === 'resource' && b.resource ? [b.resource.creator] : b.type === 'paper' ? [...b.whole, ...b.questions.flatMap((q) => q.videos)].map((v) => v.maker.name) : [])))];
 const sections = course.sections.map((sec) => ({ title: sec.title, lessons: sec.lessons.map((l) => ({ key: l.key, title: l.title, href: l.href, label: lessonLabel(l), icon: lessonIcon(l), minutes: l.minutes })) }));
 const kinds = (['Video', 'Reading', 'Lesson', 'Quiz', 'Lab', 'Practice'] as const)
   .map((k) => [k, course.lessons.filter((l) => lessonLabel(l) === k).length] as const).filter(([, n]) => n > 0);
@@ -47,6 +44,19 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
   <PageHeader id="cu-h" title={course.title} eyebrow={`${course.unit} · ${course.unitTitle}`} back={{ href: `/next/${s.id}/courses/${course.unit.toLowerCase()}/`, label: `${course.unit} courses` }}>
     {course.intro ?? `Revise ${course.unit} section by section: watch, read, check yourself, then practise real past-paper questions.`}
     <div slot="after" class="cu-top">
+      {course.teachers.length > 0 && (
+        <div class="cu-teach">
+          <p class="cu-teach-h">Taught by</p>
+          <ul>
+            {course.teachers.map((t) => (
+              <li>
+                {t.url ? <a class="cu-tn" href={t.url} target="_blank" rel="noopener">{t.name}<span aria-hidden="true"> ↗</span></a> : <b class="cu-tn">{t.name}</b>}
+                <span>{[t.videos > 0 && `${t.videos} ${t.videos === 1 ? 'video' : 'videos'}`, t.papers > 0 && `${t.papers} past ${t.papers === 1 ? 'paper' : 'papers'} worked through`].filter(Boolean).join(' · ')}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p class="cu-facts">
         <span>{course.sections.length} sections</span>
         <span>{course.lessons.length} lessons</span>
@@ -60,9 +70,8 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
         </p>
       )}
       {credits.length > 0 && (
-        <p class="cu-by">Made by {credits.map((c, i) => <>{i > 0 && (i === credits.length - 1 ? ' and ' : ', ')}{c.github ? <a href={`https://github.com/${c.github}`} rel="noopener">{c.name}</a> : c.name}</>)}</p>
+        <p class="cu-by">{course.teachers.length > 0 ? 'Course put together by' : 'Made by'} {credits.map((c, i) => <>{i > 0 && (i === credits.length - 1 ? ' and ' : ', ')}{c.github ? <a href={`https://github.com/${c.github}`} rel="noopener">{c.name}</a> : c.name}</>)}</p>
       )}
-      {makers.length > 0 && <p class="cu-by">Videos and notes by {makers.slice(0, -1).join(', ')}{makers.length > 1 && ' and '}{makers.at(-1)}</p>}
       <div class="cu-go">
         <CourseStart client:idle subject={s.id} lessons={course.lessons.map((l) => ({ key: l.key, title: l.title, href: l.href }))} />
         <CourseMeter client:idle subject={s.id} ids={course.lessons.map((l) => l.key)} label={`${course.unit} progress`} />
@@ -121,6 +130,13 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
   .cu-facts{display:flex;flex-wrap:wrap;gap:4px 0;margin:0;font-size:14px;color:var(--muted)}
   .cu-facts span+span::before{content:"·";margin:0 8px}
   .cu-by{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:14px;color:var(--muted)}
+  .cu-teach{display:flex;flex-direction:column;gap:4px}
+  .cu-teach-h{margin:0;font:600 11px/1.45 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cu-teach ul{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0;padding:0;list-style:none}
+  .cu-teach li{display:flex;flex-direction:column;gap:1px}
+  .cu-tn{font-size:19px;font-weight:650;color:var(--ink);text-decoration:none}
+  a.cu-tn:hover{color:var(--hue-ink);text-decoration:underline}
+  .cu-teach li>span{font-size:13px;color:var(--muted)}
   .cu-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
   .cu-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:22px;align-items:start;margin:clamp(24px,4vh,44px) 0 20px}
   :global(.flat) .cu-cols :global(.cu-card){padding:6px 16px}

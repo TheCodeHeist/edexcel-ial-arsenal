@@ -374,6 +374,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   when a few, mostly bookish, points are missing; otherwise the gaps stay and the course page lists them. A course's
   practice lessons cover only what its own videos teach, so its spec coverage is the maker's. Videos in a language
   other than English stay out for now (owner, 2026-12-28).
+- **A course names its teacher first** (owner, 2026-12-29: courses "don't feel like courses"). Whoever made a
+  course's videos is its teacher: the course page leads with "Taught by", linked to their channel
+  (`registry/teachers.json`), and the person who put the course together is named after, as "Course put together
+  by". In a lesson, a video is the lesson's player with its teacher under it, not the Resources page's card: no "why
+  it was suggested" and no "Suggested by" inside a lesson (that person is still credited on the course page).
+  No channel pictures: `avatar` is on the components list as not needed, and pictures would come from YouTube.
 - **A whole past paper is its own lesson block, `paper`** (2026-12-28, the owner's "both": walkthroughs on each
   question and whole papers as course lessons; by the rule above, Mr Hassaan's papers are his own course per unit). The block names one of the unit's papers
   (`{"type": "paper", "paper": "WMA11_2025_10"}`, Markdown `![[paper:WMA11_2025_10]]`). The lesson sends the student

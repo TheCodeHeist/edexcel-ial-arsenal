@@ -1,0 +1,76 @@
+---
+/* A video in a course lesson (issue #11): the lesson's player, the width of the lesson, with the teacher named under
+   it, rather than the card the Resources page uses (with why it was suggested and by whom), which made a lesson read
+   like a list of links. Who suggested the video is still credited, on the course page.
+
+   Like ResourceList, it shows only YouTube's thumbnail until the student presses play, then loads YouTube's own
+   player from youtube-nocookie.com, starting at the resource's start time, so the teacher still gets the view. A
+   resource that isn't a YouTube video (notes, a PDF) keeps the Resources card, which knows how to preview those. */
+import ResourceList from '../papers/ResourceList.astro';
+import RecallQuiz from '../papers/RecallQuiz.svelte';
+import { resourceHref, resourceStart, youtubeId, recallFor, type Resource } from '../../lib/papers/registry';
+import type { Subject } from '../../lib/papers/types';
+import type { Teacher } from '../../lib/papers/courses';
+import { recallUrl } from '../../lib/contribute';
+
+const { resource: r, subject, teacher } = Astro.props as { resource: Resource; subject: Subject; teacher?: Teacher };
+const yt = youtubeId(r.url);
+const recall = recallFor(subject, r.id);
+---
+{yt ? (
+  <figure class="lv">
+    <div class="lv-frame">
+      <button type="button" class="lv-play" data-yt={yt} data-start={resourceStart(r)} data-title={r.title}
+        aria-label={`Play “${r.title}”${r.time ? `, from ${r.time}` : ''}`}>
+        <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" decoding="async" width="480" height="360" />
+        <span class="lv-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>
+      </button>
+    </div>
+    <figcaption class="lv-cap">
+      <span class="lv-t">
+        {teacher?.url ? <a href={teacher.url} target="_blank" rel="noopener">{r.creator}</a> : <b>{r.creator}</b>}
+        <span class="lv-sub">{r.title}{r.time && ` · from ${r.time}`}</span>
+      </span>
+      <a class="lv-yt" href={resourceHref(r)} target="_blank" rel="noopener nofollow">Watch on YouTube<span aria-hidden="true">↗</span></a>
+    </figcaption>
+    {recall.length > 0 && <RecallQuiz client:visible items={recall} addUrl={recallUrl(r.id)} />}
+  </figure>
+) : <ResourceList subject={subject} resources={[r]} />}
+
+<script>
+  /* Swap the thumbnail for YouTube's player when the student presses play. */
+  document.addEventListener('click', (e) => {
+    const play = (e.target as HTMLElement).closest<HTMLButtonElement>('.lv-play');
+    if (!play) return;
+    const f = document.createElement('iframe');
+    const start = Number(play.dataset.start) || 0;
+    f.src = `https://www.youtube-nocookie.com/embed/${play.dataset.yt}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
+    f.title = play.dataset.title ?? 'Video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    play.replaceWith(f);
+    f.focus();
+  });
+</script>
+
+<style>
+  .lv{display:flex;flex-direction:column;gap:10px;margin:0}
+  .lv-frame{aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:black;border:1px solid var(--rim)}
+  .lv-frame :global(iframe){display:block;width:100%;height:100%;border:0}
+  .lv-play{all:unset;position:relative;display:block;width:100%;height:100%;cursor:pointer}
+  /* YouTube's hqdefault picture is 4:3 with black bars; cover crops them off in a 16:9 frame. */
+  .lv-play img{display:block;width:100%;height:100%;object-fit:cover}
+  .lv-icon{position:absolute;inset:0;margin:auto;width:84px;height:58px;display:grid;place-items:center;border-radius:16px;
+    color:white;background:color-mix(in srgb,black 62%,transparent);transition:background .15s,transform .15s}
+  .lv-icon svg{width:34px;height:34px}
+  .lv-play:hover .lv-icon,.lv-play:focus-visible .lv-icon{background:var(--accent);transform:scale(1.06)}
+  .lv-play:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  .lv-cap{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 16px}
+  .lv-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .lv-t>a,.lv-t>b{font-weight:650;color:var(--ink);text-decoration:none}
+  .lv-t>a:hover{color:var(--hue-ink);text-decoration:underline}
+  .lv-sub{font-size:13px;color:var(--muted)}
+  .lv-yt{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:13px;color:var(--muted);text-decoration:none}
+  .lv-yt:hover{color:var(--hue-ink);text-decoration:underline}
+</style>

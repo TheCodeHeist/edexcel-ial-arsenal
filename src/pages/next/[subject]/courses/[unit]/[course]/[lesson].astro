@@ -2,7 +2,7 @@
 /* One lesson of a course (issue #11), at /next/<subject>/courses/<unit>/<lesson>/: the lesson on the left, the
    course's contents beside it (under it on a phone and tablet), and at the foot the lesson before and "Done, next
    lesson". A lesson is its blocks, in order (courses.ts): headings, words, tables, videos or notes (from the
-   resources, credited to their makers), quizzes, labs, past-paper practice on spec points, and whole past papers with a video per question. Its headings are
+   resources: a video is the lesson's player, its teacher named under it), quizzes, labs, past-paper practice on spec points, and whole past papers with a video per question. Its headings are
    listed at the top when there are a few, as the lesson's outline. A lesson with words or a quiz always says who
    wrote it. */
 import Shell from '../../../../../../layouts/Shell.astro';
@@ -13,7 +13,7 @@ import Badge from '../../../../../../components/ui/badge/Badge.astro';
 import Card from '../../../../../../components/ui/card/Card.astro';
 import Icon from '../../../../../../components/ui/icon/Icon.astro';
 import Collapsible from '../../../../../../components/ui/collapsible/Collapsible.astro';
-import ResourceList from '../../../../../../components/papers/ResourceList.astro';
+import LessonVideo from '../../../../../../components/courses/LessonVideo.astro';
 import Curriculum from '../../../../../../components/courses/Curriculum.svelte';
 import CourseQuiz from '../../../../../../components/courses/CourseQuiz.svelte';
 import LessonDone from '../../../../../../components/courses/LessonDone.svelte';
@@ -75,7 +75,7 @@ const practice = lesson.blocks.some((b) => b.type === 'practice' || b.type === '
                 <tbody>{b.rows.map((r) => <tr>{r.map((c) => <td set:html={c} />)}</tr>)}</tbody>
               </table>
             </div>)
-          : b.type === 'resource' ? (b.resource && <ResourceList subject={s.id} resources={[b.resource]} />)
+          : b.type === 'resource' ? (b.resource && <LessonVideo subject={s.id} resource={b.resource} teacher={course.teachers.find((t) => t.name === b.resource!.creator)} />)
           : b.type === 'quiz' ? <CourseQuiz client:visible subject={s.id} lesson={lesson.key} questions={b.quiz} finish={quizzes === 1} />
           : b.type === 'lab' ? <p><Button variant="primary" href={b.href}><Icon name="flask" />Open {b.title}</Button></p>
           : b.type === 'paper' ? <PaperLesson {...b} />
@@ -95,6 +95,15 @@ const practice = lesson.blocks.some((b) => b.type === 'practice' || b.type === '
           )
         ))}
       </div>
+
+      {lesson.points.length > 0 && !practice && (
+        <section class="ls-cover" aria-labelledby="ls-cover-h">
+          <h2 id="ls-cover-h" class="ls-cover-h">Spec points in this lesson</h2>
+          <ul>
+            {lesson.points.map((p) => <li><a href={`/next/${s.id}/topics/${encodeURIComponent(p.id)}/`}><span class="cv-id">{p.id}</span> {p.short}</a></li>)}
+          </ul>
+        </section>
+      )}
 
       {lesson.origin && (
         <p class="ls-origin">
@@ -160,6 +169,11 @@ const practice = lesson.blocks.some((b) => b.type === 'practice' || b.type === '
   .ls-pts a:hover{color:var(--hue-ink);text-decoration:underline}
   .cv-id{font:600 11.5px/1 var(--f-mono);color:var(--muted)}
   .ls-n{flex:none;font:600 11.5px/1 var(--f-mono);color:var(--muted)}
+  .ls-cover{margin:24px 0 0;max-width:70ch}
+  .ls-cover-h{margin:0 0 6px;font:600 11px/1.45 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .ls-cover ul{display:flex;flex-direction:column;gap:3px;margin:0;padding:0;list-style:none;font-size:14px}
+  .ls-cover a{color:var(--ink);text-decoration:none}
+  .ls-cover a:hover{color:var(--hue-ink);text-decoration:underline}
   .ls-origin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:26px 0 0;font-size:13px;color:var(--muted)}
   .ls-foot{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--hair)}
   .ls-side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
