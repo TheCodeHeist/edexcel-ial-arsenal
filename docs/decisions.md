@@ -380,6 +380,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
   by". In a lesson, a video is the lesson's player with its teacher under it, not the Resources page's card: no "why
   it was suggested" and no "Suggested by" inside a lesson (that person is still credited on the course page).
   No channel pictures: `avatar` is on the components list as not needed, and pictures would come from YouTube.
+- **Practice happens inside the lesson** (2026-12-29, part of making courses feel like courses). A `practice` block
+  is a short set picked at build time (up to 8 parts or about 30 marks, the course's unit first), not a link to a
+  mock. Students mark themselves against Pearson's mark scheme; the site never marks or keys them, so no answer is
+  ours. Self-marks stay in the browser, kept by part, so when a new series changes a set the old answers stay with
+  their questions.
 - **A whole past paper is its own lesson block, `paper`** (2026-12-28, the owner's "both": walkthroughs on each
   question and whole papers as course lessons; by the rule above, Mr Hassaan's papers are his own course per unit). The block names one of the unit's papers
   (`{"type": "paper", "paper": "WMA11_2025_10"}`, Markdown `![[paper:WMA11_2025_10]]`). The lesson sends the student

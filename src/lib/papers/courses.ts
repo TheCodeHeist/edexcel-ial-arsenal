@@ -52,7 +52,7 @@
    lesson's ids never change once published, because the student's progress is kept by them (progress.svelte.ts). */
 import type { Subject, Paper } from './types';
 import type { Credit } from '../contribute';
-import { topicList, partsByTopic, resourcesFor, papersForUnit, paperSlug, walkthroughsFor, paperWalkthroughs, hasMarkScheme, type Resource, type Walkthrough } from './registry';
+import { topicList, partsByTopic, resourcesFor, papersForUnit, paperSlug, walkthroughsFor, paperWalkthroughs, hasMarkScheme, type Resource, type Walkthrough, type TaggedPart } from './registry';
 import { TOOLS } from '../../data/tools';
 import { renderLessonText, renderLessonLine } from './lessonText';
 
@@ -83,7 +83,7 @@ export type BlockView =
   | { type: 'resource'; resource?: Resource }
   | { type: 'quiz'; quiz: QuizView }
   | { type: 'lab'; title: string; href: string }
-  | { type: 'practice'; points: { id: string; short: string; parts: number }[]; mockHref: string }
+  | { type: 'practice'; points: { id: string; short: string; parts: number }[]; mockHref: string; set: TaggedPart[]; marks: number }
   | { type: 'paper'; name: string; href: string; marks: number; minutes: number; ms: boolean;
       whole: Walkthrough[]; questions: { number: number; marks: number; href: string; topics: string[]; videos: Walkthrough[] }[] };
 export interface Lesson {
@@ -173,6 +173,10 @@ const readMinutes = (text: string) => Math.max(1, Math.round(text.replace(/\$[^$
 const shown = (l: LessonFile) => l.source !== 'ai' || l.checked === true;
 const slugOf = (text: string) => text.toLowerCase().replace(/\$[^$]*\$/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'part';
 
+/** How big a practice lesson's own set of questions is (practiceSet in courseFor). */
+const PRACTICE_PARTS = 8;
+const PRACTICE_MARKS = 30;
+
 /** A unit's courses: the recommended one first, then the ones covering most of the spec. Empty if nobody has built one. */
 export function coursesFor(subject: Subject, unit: string): Course[] {
   return filesFor(subject, unit).map(([id]) => courseFor(subject, unit, id)!)
@@ -189,6 +193,31 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
   const unitHref = `/next/${subject}/courses/${unit.toLowerCase()}/`;
   const base = `${unitHref}${id}/`;
   const point = (id: string) => ({ id, short: all.find((p) => p.id === id)?.short ?? id, parts: parts.get(id)?.length ?? 0 });
+
+  /* A practice lesson's own set of questions, done inside the lesson: a few real past-paper parts on its spec points,
+     taking each point in turn so every one gets a question, the unit's own papers first, newest first but spread over several papers, only parts whose mark scheme is out
+     (the student marks themselves against it), and no part twice. It stops at PRACTICE_PARTS parts or about
+     PRACTICE_MARKS marks, so a set takes half an hour or so; the rest stay a mock away. */
+  const practiceSet = (ids: string[]): TaggedPart[] => {
+    // the unit's own papers first (a WPH11 point is also asked in WPH14 papers, in a harder setting), then the others
+    const pools = ids.map((id) => { const all = (parts.get(id) ?? []).filter((x) => x.paper.source.ms); return [...all.filter((x) => x.paper.unit === unit), ...all.filter((x) => x.paper.unit !== unit)]; });
+    const out: TaggedPart[] = [];
+    const seen = new Set<string>();
+    const used = new Set<string>();
+    const key = (x: TaggedPart) => `${x.paper.id}/${x.part.label}`;
+    let marks = 0;
+    for (let added = true; added && out.length < PRACTICE_PARTS && marks < PRACTICE_MARKS;) {
+      added = false;
+      for (const pool of pools) {
+        if (out.length >= PRACTICE_PARTS || marks >= PRACTICE_MARKS) break;
+        // newest first, but a paper not used yet before one that is, so a set spreads over several papers
+        const x = pool.find((y) => !seen.has(key(y)) && !used.has(y.paper.id)) ?? pool.find((y) => !seen.has(key(y)));
+        if (!x) continue;
+        seen.add(key(x)); used.add(x.paper.id); out.push(x); marks += x.part.marks; added = true;
+      }
+    }
+    return out;
+  };
 
   const resources = resourcesFor(subject);
   const papers = papersForUnit(subject, unit);
@@ -210,7 +239,7 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
       case 'quiz': return { type: 'quiz', quiz: b.questions.map((x) => ({ q: renderLessonText(x.q), answer: x.answer, why: x.why && renderLessonText(x.why),
         options: x.options.map((o) => ({ html: renderLessonLine(o), text: o.replace(/\$/g, '') })) })) };
       case 'lab': { const t = TOOLS.find((x) => x.slug === b.slug)!; return { type: 'lab', title: t.title, href: `/next/${t.subject}/${t.slug}/${b.tab ? `#${b.tab}` : ''}` }; }
-      case 'practice': return { type: 'practice', points: b.points.map(point), mockHref: mockHref(subject, unit, b.points) };
+      case 'practice': { const set = practiceSet(b.points); return { type: 'practice', points: b.points.map(point), mockHref: mockHref(subject, unit, b.points), set, marks: set.reduce((n, x) => n + x.part.marks, 0) }; }
       case 'paper': {
         const p = papers.find((x) => x.id === b.paper)!;
         const href = `/next/${subject}/papers/${paperSlug(p)}/`;
@@ -228,7 +257,8 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
       // without a time given: reading at about 200 words a minute, plus a little for each quiz question
       const words = l.blocks.flatMap((b) => (b.type === 'text' ? [b.text] : b.type === 'table' ? b.rows.flat() : [])).join(' ');
       const questions = l.blocks.reduce((n, b) => n + (b.type === 'quiz' ? b.questions.length : 0), 0);
-      const paper = blocks.reduce((n, b) => n + (b.type === 'paper' ? b.minutes : 0), 0);
+      // a past paper takes its exam time; a practice set about a minute a mark, plus a few minutes to mark it
+      const paper = blocks.reduce((n, b) => n + (b.type === 'paper' ? b.minutes : b.type === 'practice' && b.set.length ? b.marks + Math.ceil(b.set.length / 2) : 0), 0);
       const guess = words.trim() || questions || paper ? (words.trim() ? readMinutes(words) : 0) + Math.round(questions * 0.75) + paper : undefined;
       const one = type === 'resource' ? blocks.find((b) => b.type === 'resource') : undefined;
       return { id: l.id, key: `${unit}/${id}/${l.id}`, type, title: l.title, href: `${base}${l.id}/`,

@@ -1,0 +1,92 @@
+---
+/* A practice lesson's questions, done inside the lesson (issue #11; owner, 2026-12-29: the courses "don't feel like
+   courses" while practice was only a link out to a mock). The course picks a few real past-paper parts on the
+   lesson's spec points (practiceSet in courses.ts); they are drawn here as the same question cards as the topic pages
+   (the printed question, its lead-in, then the mark scheme folded under a button), and PracticeRun shows them one at a
+   time: the student answers on paper, opens the mark scheme, says how it went, and gets a summary at the end. Without
+   JavaScript every card simply shows, in order.
+
+   Under the set, every spec point is still listed with how many parts the site has on it, and a mock of all of them,
+   for a student who wants more. */
+import QuestionCard from '../blocks/question-card/Root.astro';
+import QuestionHead from '../blocks/question-card/Head.astro';
+import Crops from '../blocks/question-card/Crops.astro';
+import PartText from '../blocks/question-card/PartText.astro';
+import MarkScheme from '../blocks/question-card/MarkScheme.astro';
+import { partAlt } from '../blocks/question-card/crop';
+import Button from '../ui/button/Button.astro';
+import Collapsible from '../ui/collapsible/Collapsible.astro';
+import Icon from '../ui/icon/Icon.astro';
+import PracticeRun from './PracticeRun.svelte';
+import { ownCrops } from '../../lib/papers/crops';
+import { seriesName, paperSlug, questionNote, type TaggedPart } from '../../lib/papers/registry';
+import type { Subject } from '../../lib/papers/types';
+
+interface Props {
+  subject: Subject; lesson: string; set: TaggedPart[]; marks: number; mockHref: string; next?: string; course: string;
+  points: { id: string; short: string; parts: number }[];
+}
+const { subject, lesson, set, marks, mockHref, points, next, course } = Astro.props;
+/* The lead-in a part needs: its question's opening, unless it's part of the question before, then its own intro. */
+const context = (x: TaggedPart, i: number) => {
+  const prev = set[i - 1];
+  const same = prev && prev.paper.id === x.paper.id && prev.question.number === x.question.number;
+  return [...(same ? [] : x.question.stem), ...(x.part.intro ?? [])];
+};
+const name = (x: TaggedPart) => `${x.paper.unit} ${seriesName(x.paper, true)} · ${x.part.label}`;
+const items = set.map((x) => ({ id: `${x.paper.id}/${x.part.label}`, name: name(x), marks: x.part.marks }));
+---
+<div class="ps" data-ps={lesson}>
+  {set.length > 0 ? (
+    <>
+      <p class="ps-lead">
+        {set.length} real past-paper {set.length === 1 ? 'question' : 'questions'}, {marks} {marks === 1 ? 'mark' : 'marks'}.
+        Answer each one on paper, without notes, then open the mark scheme and be honest about how it went.
+      </p>
+      <ol class="questions ps-qs">
+        {set.map((x, i) => (
+          <QuestionCard id={`ps-${i + 1}`} class="ps-q" data-n={i}>
+            <QuestionHead title={name(x)} href={`/next/${subject}/papers/${paperSlug(x.paper)}/#q${x.question.number}`} marks={x.part.marks} />
+            {questionNote(x.paper, x.question) && <p class="ps-note">{questionNote(x.paper, x.question)}</p>}
+            <Crops crops={context(x, i)} />
+            <Crops crops={ownCrops(x.part)} alt={(ci) => partAlt(x.part.label, x.part.text, ci)} />
+            <PartText label={x.part.label} text={x.part.text} />
+            <MarkScheme parts={[x.part]} notes={x.question.msNotes} notesCap={`Notes for examiners (question ${x.question.number})`} />
+          </QuestionCard>
+        ))}
+      </ol>
+      <PracticeRun client:load {subject} {lesson} {items} {next} {course} />
+    </>
+  ) : (
+    <p class="ps-lead">There are no past-paper questions with a mark scheme on these spec points yet.</p>
+  )}
+
+  <Collapsible class="ps-more" title="More on these spec points">
+    <ul class="ps-pts">
+      {points.map((p) => (
+        <li>
+          <a href={`/next/${subject}/topics/${encodeURIComponent(p.id)}/`}><span class="ps-id">{p.id}</span> {p.short}</a>
+          <span class="ps-n">{p.parts} {p.parts === 1 ? 'part' : 'parts'}</span>
+        </li>
+      ))}
+    </ul>
+    <p><Button href={mockHref}><Icon name="pencil" />Make a mock of all of them</Button></p>
+  </Collapsible>
+</div>
+
+<style>
+  .ps{display:flex;flex-direction:column;gap:16px}
+  .ps-lead{margin:0;color:var(--muted);max-width:70ch}
+  .ps-qs{margin:0}
+  /* PracticeRun shows one card at a time; it hides the others once it has started. */
+  .ps-qs :global(.ps-q[hidden]){display:none}
+  .ps-note{margin:0 0 8px;font-size:14px;color:var(--muted)}
+  .ps :global(.ps-more){border-top:1px solid var(--hair);padding-top:12px}
+  .ps :global(.ps-more>p){margin:12px 0 0}
+  .ps-pts{display:flex;flex-direction:column;gap:2px;margin:10px 0 0;padding:0;list-style:none}
+  .ps-pts li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--hair)}
+  .ps-pts a{color:var(--ink);text-decoration:none}
+  .ps-pts a:hover{color:var(--hue-ink);text-decoration:underline}
+  .ps-id,.ps-n{font:600 11.5px/1 var(--f-mono);color:var(--muted)}
+  .ps-n{flex:none}
+</style>

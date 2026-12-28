@@ -2,7 +2,7 @@
 /* One lesson of a course (issue #11), at /next/<subject>/courses/<unit>/<lesson>/: the lesson on the left, the
    course's contents beside it (under it on a phone and tablet), and at the foot the lesson before and "Done, next
    lesson". A lesson is its blocks, in order (courses.ts): headings, words, tables, videos or notes (from the
-   resources: a video is the lesson's player, its teacher named under it), quizzes, labs, past-paper practice on spec points, and whole past papers with a video per question. Its headings are
+   resources: a video is the lesson's player, its teacher named under it), quizzes, labs, past-paper practice on spec points (a few questions done right here, one at a time, PracticeSet), and whole past papers with a video per question. Its headings are
    listed at the top when there are a few, as the lesson's outline. A lesson with words or a quiz always says who
    wrote it. */
 import Shell from '../../../../../../layouts/Shell.astro';
@@ -18,6 +18,7 @@ import Curriculum from '../../../../../../components/courses/Curriculum.svelte';
 import CourseQuiz from '../../../../../../components/courses/CourseQuiz.svelte';
 import LessonDone from '../../../../../../components/courses/LessonDone.svelte';
 import CourseMeter from '../../../../../../components/courses/CourseMeter.svelte';
+import PracticeSet from '../../../../../../components/courses/PracticeSet.astro';
 import PaperLesson from '../../../../../../components/courses/PaperLesson.astro';
 import { NEXT_SUBJECTS } from '../../../../../../data/paperSubjects';
 import { COURSE_SUBJECTS, coursesFor, courseUnits, lessonLabel, lessonIcon, ORIGIN_WORDS, type Course, type Lesson } from '../../../../../../lib/papers/courses';
@@ -79,20 +80,7 @@ const practice = lesson.blocks.some((b) => b.type === 'practice' || b.type === '
           : b.type === 'quiz' ? <CourseQuiz client:visible subject={s.id} lesson={lesson.key} questions={b.quiz} finish={quizzes === 1} />
           : b.type === 'lab' ? <p><Button variant="primary" href={b.href}><Icon name="flask" />Open {b.title}</Button></p>
           : b.type === 'paper' ? <PaperLesson {...b} />
-          : (
-            <div class="ls-practice">
-              <p class="ls-lead">Real past-paper questions on {b.points.length === 1 ? 'this spec point' : 'these spec points'}. Try them without notes, then check the mark scheme.</p>
-              <ul class="ls-pts">
-                {b.points.map((p) => (
-                  <li>
-                    <a href={`/next/${s.id}/topics/${encodeURIComponent(p.id)}/`}><span class="cv-id">{p.id}</span> {p.short}</a>
-                    <span class="ls-n">{p.parts} {p.parts === 1 ? 'part' : 'parts'}</span>
-                  </li>
-                ))}
-              </ul>
-              <p><Button href={b.mockHref}><Icon name="pencil" />Make a mock of just these</Button></p>
-            </div>
-          )
+          : <PracticeSet subject={s.id} lesson={lesson.key} set={b.set} marks={b.marks} points={b.points} mockHref={b.mockHref} next={course.lessons[i + 1]?.href} course={course.href} />
         ))}
       </div>
 
@@ -162,13 +150,7 @@ const practice = lesson.blocks.some((b) => b.type === 'practice' || b.type === '
   .ls-md :global(h2),.ls-md :global(h3){margin:1.4em 0 .4em;line-height:1.3}
   .ls-md :global(p){margin:0 0 1em}
   .ls-md :global(.katex-display){overflow-x:auto;overflow-y:hidden;padding:4px 0}
-  .ls-lead{margin:0 0 12px;color:var(--muted)}
-  .ls-pts{display:flex;flex-direction:column;gap:2px;margin:0 0 16px;padding:0;list-style:none}
-  .ls-pts li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--hair)}
-  .ls-pts a{color:var(--ink);text-decoration:none}
-  .ls-pts a:hover{color:var(--hue-ink);text-decoration:underline}
   .cv-id{font:600 11.5px/1 var(--f-mono);color:var(--muted)}
-  .ls-n{flex:none;font:600 11.5px/1 var(--f-mono);color:var(--muted)}
   .ls-cover{margin:24px 0 0;max-width:70ch}
   .ls-cover-h{margin:0 0 6px;font:600 11px/1.45 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .ls-cover ul{display:flex;flex-direction:column;gap:3px;margin:0;padding:0;list-style:none;font-size:14px}
