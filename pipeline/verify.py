@@ -4,12 +4,14 @@ Usage:  pipeline/.venv/bin/python pipeline/verify.py            (after fetch.py)
         pipeline/.venv/bin/python pipeline/verify.py --no-fix   report only, download nothing
 
 The sites we collect from sometimes put the wrong file behind a link. Pearson's covers say what a file really
-is, so for each QP and MS we read:
+is, so for each QP, MS and examiners' report (ER) we read:
 
-    kind      'Mark Scheme (Results)' on a mark scheme; candidate boxes / 'Paper reference' on a question paper
+    kind      'Mark Scheme (Results)' on a mark scheme; candidate boxes / 'Paper reference' on a question paper;
+              "Examiners' Report" on a report
     code      WPH14/01, WCH11/01, WPH14/01A (the A paper), '(WPH11) Paper 01', even Pearson's own typo '(WPH011)'
     series    the exam date on a QP ('Monday 1 June 2026'), the season on an MS ('Summer 2026');
-              June-series exams can sit in May, October-series in November, so we compare series, not months
+              June-series exams can sit in May, October-series in November, so we compare series, not months;
+              the month on a report ("Examiners' Report Principal Examiner Feedback October 2020")
 
 and compare them with what sources.json says. Each file gets a "check" in sources.json:
 
@@ -51,6 +53,10 @@ MONTHS = "January|February|March|April|May|June|July|August|September|October|No
 CODE = re.compile(r"\b(WPH|6PH|WCH|6CH|WBI|6BI)\s?(\d{2,3})\)?(?:\s*[/_]\s*0?1([A-Z])?\b)?")
 EXAM_DATE = re.compile(rf"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)\s+\d{{1,2}}\s+({MONTHS})\s+(20\d\d)")
 SEASON = re.compile(r"Mark Scheme\s*\((?:Results|Provisional|Final)\)\s*(Summer|Winter|Autumn|January|June|May|October|November)\s+(20\d\d)")
+# Reports were let through unchecked until PaperLords' "May 2020" Maths folder turned out to hold the October 2020
+# reports, byte for byte. Their covers read "Examiners' Report [Principal Examiner Feedback] October 2020".
+REPORT = re.compile(r"^Examiners[’']?\s*Report\s*(?:Principal Examiner Feedback\s*)?"
+                    r"(Summer|Winter|Autumn|January|June|May|October|November)\s+(20\d\d)")
 
 
 def read_cover(path):
@@ -60,7 +66,9 @@ def read_cover(path):
     first, text = pages[0] if pages else "", " ".join(pages)
     cover = {}
 
-    if SEASON.search(first) or first.lstrip().startswith("Mark Scheme"):
+    if report := REPORT.match(first.lstrip()):
+        cover["kind"] = "er"
+    elif SEASON.search(first) or first.lstrip().startswith("Mark Scheme"):
         cover["kind"] = "ms"
     elif re.search(r"Candidate Number|Paper Reference|Question Paper", text, re.I):
         cover["kind"] = "qp"
@@ -70,7 +78,9 @@ def read_cover(path):
         cover["code"] = m[1] + digits
         cover["variant"] = m[3] or ""
 
-    if cover.get("kind") == "ms" and (m := SEASON.search(first)):
+    if report:
+        cover["series"] = f"{report[2]}-{SEASON_SERIES[report[1]]}"
+    elif cover.get("kind") == "ms" and (m := SEASON.search(first)):
         cover["series"] = f"{m[2]}-{SEASON_SERIES[m[1]]}"
     elif m := EXAM_DATE.search(text):
         if m[1] in MONTH_SERIES:
@@ -87,7 +97,9 @@ def compare(paper, kind, cover):
     want = {"kind": kind, "code": paper["unit"], "series": paper["series"]}
     wrong = [f"{k}: cover says {cover[k]}, expected {v}" for k, v in want.items() if k in cover and cover[k] != v]
     # The A paper says '/01A' on its cover; a main paper has no letter. Only judge when the code was read whole.
-    if "code" in cover and cover["code"] == paper["unit"] and cover.get("variant", "") != paper.get("variant", ""):
+    # A report covers the series' paper as a whole, so it isn't judged on the variant.
+    if (kind != "er" and "code" in cover and cover["code"] == paper["unit"]
+            and cover.get("variant", "") != paper.get("variant", "")):
         wrong.append(f"variant: cover says {cover.get('variant') or 'main paper'}, "
                      f"expected {paper.get('variant') or 'main paper'}")
     return ("mismatch" if wrong else "ok"), wrong
@@ -232,7 +244,7 @@ def main():
         if not args.no_fix:
             merge_aliases(sources)
         for paper in list(sources["papers"]):
-            for kind in ("qp", "ms"):
+            for kind in ("qp", "ms", "er"):
                 entry = paper.get(kind)
                 path = CACHE / f"{paper['id']}_{kind}.pdf"
                 if not entry or not path.exists():

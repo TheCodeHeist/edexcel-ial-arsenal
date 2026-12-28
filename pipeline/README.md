@@ -124,8 +124,8 @@ Sites sometimes put the wrong PDF behind a link. After fetching, run
 pipeline/.venv/bin/python pipeline/verify.py
 ```
 
-It reads each PDF's cover (paper code such as `WPH14/01A`, the exam date or mark-scheme season, QP or MS)
-and compares it with the manifest. Each file gets a `check` (`ok` / `mismatch` / `unreadable`). Then it repairs
+It reads each PDF's cover (paper code such as `WPH14/01A`, the exam date, mark-scheme season or report month;
+QP, MS or examiners' report) and compares it with the manifest. Each file gets a `check` (`ok` / `mismatch` / `unreadable`). Then it repairs
 what it can:
 
 - **mirror swap:** a wrong file is replaced by a mirror whose cover agrees.
