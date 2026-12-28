@@ -223,28 +223,45 @@ export function questionNote(p: Paper, q: Question): string | undefined {
   return notesFor(p).questions?.[String(q.number)];
 }
 
-/* Videos that work through one past-paper question (registry/<subject>/walkthroughs.json), credited to the
-   channel that made them. A question split over several videos has one per part. Only YouTube videos, so the
-   address is built here from the video id rather than stored. */
+/* Videos that work through past papers (registry/<subject>/walkthroughs.json), credited to the channel that made
+   them. Some channels film one question at a time ('papers', by question number: a question split over several
+   videos has one per part); others film a whole paper in one video, or one per section ('whole'). Both kinds can be
+   there for the same paper, from any channel. Only YouTube videos, so the address is built here from the video id
+   rather than stored. */
+type WalkthroughEntry = { video: string; part?: string; by: string; title?: string };
 interface WalkthroughFile {
   makers: Record<string, { name: string; url: string }>;
-  papers: Record<string, Record<string, { video: string; part?: string; by: string; title?: string }[]>>;
+  papers?: Record<string, Record<string, WalkthroughEntry[]>>;
+  whole?: Record<string, WalkthroughEntry[]>;
 }
 export interface Walkthrough { url: string; part?: string; title?: string; maker: { name: string; url: string } }
 const WALKTHROUGH_FILES = import.meta.glob<WalkthroughFile>('/registry/*/walkthroughs.json', { eager: true, import: 'default' });
 for (const [file, w] of Object.entries(WALKTHROUGH_FILES)) {
-  for (const [paper, qs] of Object.entries(w.papers)) {
-    for (const v of Object.values(qs).flat()) {
-      if (!/^[\w-]{11}$/.test(v.video) || !w.makers[v.by]) throw new Error(`${file}: ${paper} has a walkthrough with a bad video id or an unknown maker`);
-    }
+  const each = [...Object.entries(w.papers ?? {}).flatMap(([paper, qs]) => Object.values(qs).flat().map((v) => [paper, v] as const)),
+    ...Object.entries(w.whole ?? {}).flatMap(([paper, vs]) => vs.map((v) => [paper, v] as const))];
+  for (const [paper, v] of each) {
+    if (!/^[\w-]{11}$/.test(v.video) || !w.makers[v.by]) throw new Error(`${file}: ${paper} has a walkthrough with a bad video id or an unknown maker`);
   }
 }
+const asWalkthrough = (w: WalkthroughFile) => (v: WalkthroughEntry): Walkthrough => ({
+  url: `https://www.youtube.com/watch?v=${v.video}`, ...(v.part ? { part: v.part } : {}), ...(v.title ? { title: v.title } : {}), maker: w.makers[v.by],
+});
+/** The videos that work through one question. */
 export function walkthroughsFor(p: Paper, q: Question): Walkthrough[] {
   const w = WALKTHROUGH_FILES[`/registry/${p.subject}/walkthroughs.json`];
-  return (w?.papers[p.id]?.[String(q.number)] ?? []).map((v) => ({
-    url: `https://www.youtube.com/watch?v=${v.video}`, ...(v.part ? { part: v.part } : {}), ...(v.title ? { title: v.title } : {}), maker: w!.makers[v.by],
-  }));
+  return w ? (w.papers?.[p.id]?.[String(q.number)] ?? []).map(asWalkthrough(w)) : [];
 }
+/** The videos that work through the whole paper (or one section of it each). */
+export function paperWalkthroughs(p: Paper): Walkthrough[] {
+  const w = WALKTHROUGH_FILES[`/registry/${p.subject}/walkthroughs.json`];
+  return w ? (w.whole?.[p.id] ?? []).map(asWalkthrough(w)) : [];
+}
+/** What a whole-paper video's link says: a section it covers, or a second video on the same thing. */
+export const paperWalkthroughLabel = (videos: Walkthrough[], i: number) => {
+  const v = videos[i];
+  return videos.slice(0, i).some((u) => u.part === v.part) ? (v.part ? `${v.part} another way` : 'The whole paper another way')
+    : v.part ? `Watch ${v.part} worked through` : 'Watch the whole paper worked through';
+};
 /** What a walkthrough link says, among a question's videos: a second video on the same part (or on the whole
     question) is the same work done another way. */
 export const walkthroughLabel = (videos: Walkthrough[], i: number) => {

@@ -27,6 +27,8 @@
   const labs = $derived([...data.labs].sort((a, b) => Number(b.units.includes(unit)) - Number(a.units.includes(unit))));
   const papers = $derived(data.papers.filter((p) => p.unit === unit));
   const paper = $derived(papers.find((p) => p.id === block.paper));
+  // what's been filmed of a paper, for its option in the list
+  const filmed = (p: (typeof papers)[number]) => [p.whole && 'whole-paper video', p.videos && `videos for ${p.videos} of ${p.questions} questions`].filter(Boolean).join(', ');
   function pickPaper(id: string) {
     block.paper = id;
     const p = papers.find((x) => x.id === id);
@@ -143,10 +145,10 @@
     <label class="bk-f"><span>Past paper</span>
       <NativeSelect value={block.paper} onchange={(e) => pickPaper((e.currentTarget as HTMLSelectElement).value)}>
         <option value="">Choose one…</option>
-        {#each papers as p (p.id)}<option value={p.id}>{p.name}{p.videos ? ` (videos for ${p.videos} of ${p.questions} questions)` : ''}</option>{/each}
+        {#each papers as p (p.id)}{@const has = filmed(p)}<option value={p.id}>{p.name}{has ? ` (${has})` : ''}</option>{/each}
       </NativeSelect>
     </label>
-    <p class="bk-hint">{paper && !paper.videos ? 'Nobody has filmed this paper yet, so the lesson lists its questions without videos.' : 'Students sit it on its own page first, then watch each question worked through.'}</p>
+    <p class="bk-hint">{paper && !paper.videos && !paper.whole ? 'Nobody has filmed this paper yet, so the lesson lists its questions without videos.' : 'Students sit it on its own page first, then watch it worked through: the whole paper, each question, or both, as channels have filmed it.'}</p>
   {:else}
     <p class="bk-hint">This unit has no past papers on the site yet. Remove this block, or pick another kind.</p>
   {/if}

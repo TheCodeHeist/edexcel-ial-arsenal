@@ -11,13 +11,15 @@ import CreditNote from '../../../../components/blocks/credit-note/CreditNote.ast
    One question at a time, picked from a question tree like a code editor's file explorer (QuestionTree.svelte): on a
    desktop it's a window of its own on the left, beside the canvas, as the docked booklet is on the right (the page
    gets <html data-explorer> and flat.css makes room); on phones and tablets it opens as a dropdown from a bar that
-   sticks under the top bar. Biology Unit 5's scientific article opens in the booklet's side panel. */
+   sticks under the top bar. Biology Unit 5's scientific article opens in the booklet's side panel. A channel's video of
+   the whole paper, where there is one, is linked under the actions (walkthroughs.json). */
 import Button from '../../../../components/ui/button/Button.astro';
 import Shell from '../../../../layouts/Shell.astro';
 import '../../../../styles/papers.css';
 import { NEXT_SUBJECTS } from '../../../../data/paperSubjects';
 import type { Paper } from '../../../../lib/papers/types';
-import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, safeUrl, notesFor, NO_MS_YET } from '../../../../lib/papers/registry';
+import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, safeUrl, notesFor, paperWalkthroughs, NO_MS_YET } from '../../../../lib/papers/registry';
+import Walkthrough from '../../../../components/blocks/question-card/Walkthrough.astro';
 import { kindCounts, askedBefore } from '../../../../lib/papers/paperView';
 import { cropUrl } from '../../../../lib/papers/crops';
 import QuestionTree, { type TreeQuestion } from '../../../../components/papers/QuestionTree.svelte';
@@ -108,6 +110,7 @@ const browse = s.units.map((u) => {
         currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} base={base} />
     </div>
 
+    <Walkthrough videos={paperWalkthroughs(p)} whole />
     {!ms && (
       <Alert class="paper-note" title="No mark scheme yet">{NO_MS_YET} Until
         then these questions stay out of mock papers; Kernel can still help you work through them.</Alert>

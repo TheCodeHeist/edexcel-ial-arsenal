@@ -85,9 +85,9 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 .flat .ms-section{border-top-color:var(--hair)}
 
 /* A video that works the question through (Walkthrough.astro): one quiet line under the head, credited. */
-.qcard .walkthrough{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 8px;margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--muted)}
-.qcard .walkthrough svg{width:16px;height:16px;align-self:start;margin-top:2px;color:var(--accent)}
-.qcard .walkthrough .wt-by{grid-column:2}
-@media (min-width:720px){.qcard .walkthrough{display:flex;flex-wrap:wrap;align-items:center}.qcard .walkthrough svg{margin:0}}
-.qcard .walkthrough .wt-links a{font-weight:600}
-.qcard .walkthrough .wt-by a{color:inherit}
+:is(.qcard,.pq-head) .walkthrough{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 8px;margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+:is(.qcard,.pq-head) .walkthrough svg{width:16px;height:16px;align-self:start;margin-top:2px;color:var(--accent)}
+:is(.qcard,.pq-head) .walkthrough .wt-by{grid-column:2}
+@media (min-width:720px){:is(.qcard,.pq-head) .walkthrough{display:flex;flex-wrap:wrap;align-items:center}:is(.qcard,.pq-head) .walkthrough svg{margin:0}}
+:is(.qcard,.pq-head) .walkthrough .wt-links a{font-weight:600}
+:is(.qcard,.pq-head) .walkthrough .wt-by a{color:inherit}

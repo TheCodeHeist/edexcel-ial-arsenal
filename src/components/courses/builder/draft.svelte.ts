@@ -186,8 +186,9 @@ export interface BuilderData {
   units: { code: string; title: string; groups: { id: string; title: string; points: { id: string; short: string }[] }[] }[];
   resources: { id: string; title: string; type: string; creator: string; points: string[] }[];
   labs: { slug: string; title: string; units: string[] }[];
-  /** past papers, newest first: how many questions each has, and how many of them have a video */
-  papers: { id: string; unit: string; name: string; questions: number; videos: number }[];
+  /** past papers, newest first: how many questions each has, how many of them have a video of their own, and how
+      many videos work through the whole paper */
+  papers: { id: string; unit: string; name: string; questions: number; videos: number; whole: number }[];
   courses: { unit: string; id: string; file: CourseFile }[];
 }
 
