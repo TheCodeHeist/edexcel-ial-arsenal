@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2025_10_A",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "A",
+      "idea": "Glycolysis is the first stage of both aerobic and anaerobic respiration and happens in the cell cytoplasm.",
+      "right": "Glycolysis takes place in the cytoplasm, where enzymes break glucose down into pyruvate without needing oxygen or mitochondria.",
+      "wrong": {
+        "B": "The inner mitochondrial membrane is the site of oxidative phosphorylation (the electron transport chain and ATP synthase), not glycolysis.",
+        "C": "The mitochondrial matrix is where the link reaction and Krebs cycle occur, after pyruvate enters the mitochondrion.",
+        "D": "The nucleus stores DNA and carries out transcription, not the respiratory reactions of glycolysis."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "A",
+      "idea": "In the second half of glycolysis, phosphorylated hexose is oxidised to pyruvate while making ATP from ADP and reducing NAD to reduced NAD.",
+      "right": "The arrows show W turning into X and Y turning into Z during the conversion to pyruvate. Here ADP (W) is phosphorylated to ATP (X), and NAD (Y) gains hydrogen to form reduced NAD (Z).",
+      "wrong": {
+        "B": "This swaps Y and Z. NAD (Y) is reduced during glycolysis, so reduced NAD (Z) is the product, not the starting molecule.",
+        "C": "This swaps W and X. ATP is used earlier to phosphorylate glucose, but in this later step ADP (W) is converted into ATP (X).",
+        "D": "Both pairs are reversed. Converting phosphorylated hexose to pyruvate makes ATP from ADP and produces reduced NAD from NAD."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "C",
+      "idea": "Read the percentage from the bar chart first, then multiply by the total number of seeds: $\\text{number} = \\frac{\\text{percentage}}{100} \\times \\text{total}$.",
+      "right": "Each small grid square on the vertical axis is 2%. Bar B sits one square below 50, so 48% of the seeds germinated. Out of 250 seeds, that is $0.48 \\times 250 = 120$ seeds.",
+      "wrong": {
+        "A": "48 is the percentage of seeds that germinated, not the actual number of seeds out of 250. Multiply 0.48 by 250 to get 120.",
+        "B": "52 is $100 - 48$, the percentage of seeds that did not germinate. You need 48% of the 250 seeds, not the percentage that stayed dormant.",
+        "D": "130 is 52% of 250 ($0.52 \\times 250$), which is the number of seeds that did not germinate. The question asks for the seeds that did germinate."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "C",
+      "idea": "In a kidney section, the cortex is the outer layer inside the fibrous capsule, and the medulla is the deeper middle region.",
+      "right": "Q points to the outer tissue layer just inside the capsule, which is the cortex. R points to the deeper inner region containing the pyramids, which is the medulla.",
+      "wrong": {
+        "A": "P is the thin outer fibrous capsule wrapping the kidney, not the cortex. That shifts both labels outward by one layer.",
+        "B": "Q is correctly the cortex, but P is the outer fibrous capsule, not the inner medulla.",
+        "D": "This swaps the two regions. Q is the outer cortex and R is the deeper inner medulla."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "D",
+      "idea": "The renal pelvis is the central funnel-shaped cavity that collects urine from the medulla and passes it into the ureter.",
+      "right": "Label O points to the central funnel-shaped cavity in the middle of the kidney where urine collects, which is the renal pelvis.",
+      "wrong": {
+        "A": "Label L points to the ureter, the tube that carries urine away from the kidney to the bladder.",
+        "B": "Label M points to the renal vein leaving at the hilum, not the urine-collecting pelvis.",
+        "C": "Label N points to the renal artery supplying blood to the kidney, not the urine-collecting pelvis."
+      },
+      "checked": "machine"
+    },
+    "3(a)(iii)": {
+      "key": "C",
+      "idea": "Ultrafiltration happens in the glomerulus and Bowman's capsule of each nephron, which are located in the kidney cortex.",
+      "right": "The glomeruli and Bowman's capsules that carry out ultrafiltration sit in the renal cortex, which is labelled Q.",
+      "wrong": {
+        "A": "O is the renal pelvis, the funnel that collects urine after filtration and reabsorption are already finished.",
+        "B": "P is the outer fibrous capsule, a protective covering around the kidney that contains no nephrons.",
+        "D": "R is the renal medulla, where the loops of Henle and collecting ducts run, not where Bowman's capsules carry out ultrafiltration."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "D",
+      "idea": "Rod cells in the retina detect light using the visual pigment rhodopsin, made from opsin and retinal.",
+      "right": "Rhodopsin is the light-sensitive pigment in rod cells that breaks down (bleaches) when it absorbs light.",
+      "wrong": {
+        "A": "Auxin is a plant growth hormone involved in tropisms, not a light-sensitive pigment in animal rod cells.",
+        "B": "L-DOPA is a chemical precursor used to treat Parkinson's disease by increasing brain dopamine, not a visual pigment.",
+        "C": "Phytochrome is a light-sensitive pigment found in plants that controls responses like seed germination, not in mammalian eyes."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "B",
+      "idea": "When light hits a rod cell, rhodopsin bleaches, sodium ion channels close, and the membrane becomes hyperpolarised (more negative inside).",
+      "right": "Light splits rhodopsin and stops the signal that keeps sodium ion channels open, so the channels close. Positive sodium ions can no longer enter, making the inside more negative, so the membrane becomes hyperpolarised.",
+      "wrong": {
+        "A": "Closing sodium ion channels stops positive sodium ions entering, so the cell becomes more negative (hyperpolarised), not depolarised.",
+        "C": "This describes a rod cell in the dark, when sodium ion channels stay open and the membrane stays depolarised.",
+        "D": "If sodium ion channels were open, sodium ions would keep entering and depolarise the cell rather than hyperpolarising it."
+      },
+      "checked": "machine"
+    },
+    "5(b)(iv)": {
+      "key": "A",
+      "idea": "The cerebral hemispheres (cerebrum) coordinate higher brain functions, including thinking, learning and memory.",
+      "right": "The cerebral hemispheres are the main brain region responsible for conscious thought, learning and memory.",
+      "wrong": {
+        "B": "The hypothalamus monitors and regulates homeostatic functions such as body temperature, osmoregulation and hunger, not memory.",
+        "C": "The medulla oblongata controls involuntary vital functions like heart rate and breathing rate, rather than learning and memory.",
+        "D": "The pituitary gland is an endocrine gland that secretes hormones such as ADH, rather than processing learning and memory."
+      },
+      "checked": "machine"
+    }
+  }
+}

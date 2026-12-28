@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2025_01",
+  "status": "checked",
+  "parts": {
+    "1(a)(ii)": {
+      "key": "A",
+      "idea": "Condensation joins two monomers (such as two amino acids) together with a covalent bond and releases a molecule of water.",
+      "right": "Joining two amino acids to make a peptide bond is a condensation reaction because one molecule of water is removed as the bond forms.",
+      "wrong": {
+        "B": "Decarboxylation removes a carboxyl group as carbon dioxide, such as in respiration; it does not link two amino acids together.",
+        "C": "Hydrolysis is the reverse reaction: it uses a water molecule to split a polymer or peptide bond apart, rather than joining two molecules.",
+        "D": "Phosphorylation attaches a phosphate group to a molecule (such as ADP to make ATP); it does not join two amino acids."
+      },
+      "checked": "machine"
+    },
+    "3(a)(i)": {
+      "key": "A",
+      "idea": "A wider afferent arteriole entering and a narrower efferent arteriole leaving creates high hydrostatic pressure in the glomerulus, driving ultrafiltration.",
+      "right": "Blood enters through a wide arteriole and leaves through a narrower one, creating a bottleneck. This raises hydrostatic pressure inside the glomerular capillaries, forcing small molecules into the Bowman's capsule.",
+      "wrong": {
+        "B": "Ultrafiltration forces water and small solutes out under high hydrostatic pressure, not by osmosis.",
+        "C": "Narrowing the exit raises blood pressure inside the glomerulus rather than reducing it; high pressure is needed for filtration.",
+        "D": "Glomerular arteriole width sets the filtration pressure in the glomerulus; it does not reduce water reabsorption later in the proximal convoluted tubule."
+      },
+      "checked": "machine"
+    },
+    "3(a)(ii)": {
+      "key": "C",
+      "idea": "Multiply the hourly volume by 24, then divide cm³ by 1000 to convert to dm³.",
+      "right": "In 24 hours, the kidneys filter 6000 × 24 = 144 000 cm³. Since 1 dm³ = 1000 cm³, dividing by 1000 gives 144 dm³.",
+      "wrong": {
+        "A": "Each hour the kidneys filter 6 dm³ of blood, and 6 × 24 = 144 dm³, not 124 dm³.",
+        "B": "The number 144 is the volume in dm³, not cm³. In cm³, 6000 × 24 gives 144 000 cm³.",
+        "D": "In cm³, 6000 × 24 = 144 000 cm³, which is 100 times larger than 1440 cm³."
+      },
+      "checked": "machine"
+    },
+    "4(c)": {
+      "key": "A",
+      "idea": "Put the outside potassium concentration first and the inside concentration second, then divide both by the inside concentration to get $x : 1$.",
+      "right": "From the table, potassium is 4 mol dm⁻³ outside and 155 mol dm⁻³ inside. Dividing both by 155 gives $\\frac{4}{155} : 1 = 0.0258 : 1$, which rounds to 0.026 : 1.",
+      "wrong": {
+        "B": "This is over ten times too large for 4 ÷ 155 (around 0.026). Check the decimal place when dividing 4 by 155.",
+        "C": "0.083 : 1 does not match the potassium row. Using potassium, 4 outside and 155 inside gives $4 \\div 155 = 0.026$.",
+        "D": "30 : 1 would mean far more potassium outside the axon than inside. The table shows the opposite: 4 outside and 155 inside, so the first number must be under 1."
+      },
+      "checked": "human"
+    },
+    "6(a)": {
+      "key": "B",
+      "idea": "Excitatory neurotransmitters released into a synaptic cleft bind to postsynaptic receptors, depolarising the membrane towards threshold.",
+      "right": "Dopamine is a neurotransmitter. When it binds to receptors on a postsynaptic membrane, it can trigger depolarisation, making an action potential more likely.",
+      "wrong": {
+        "A": "Auxin (IAA) is a plant growth hormone that controls cell elongation; it does not act at animal synapses.",
+        "C": "Gibberellin is a plant hormone involved in stem elongation and seed germination, not a neurotransmitter.",
+        "D": "A statin is a drug that lowers blood cholesterol levels; it does not act as a neurotransmitter at synapses."
+      },
+      "checked": "machine"
+    },
+    "6(b)(ii)": {
+      "key": "B",
+      "idea": "Myogenic means heart muscle can initiate its own rhythmic contractions without needing nerve impulses from the brain.",
+      "right": "Cardiac muscle is myogenic because it depolarises and contracts on its own, without requiring an external nervous or hormonal stimulus to start each beat.",
+      "wrong": {
+        "A": "Myogenic describes self-exciting muscle contraction, not a hormone that triggers cell differentiation.",
+        "C": "The heartbeat is initiated in the sinoatrial node (SAN), not the atrioventricular node (AVN), and myogenic refers to self-initiated contraction itself.",
+        "D": "Muscles working in opposing pairs are called antagonistic muscles, not myogenic."
+      },
+      "checked": "machine"
+    },
+    "7(b)(i)": {
+      "key": "B",
+      "idea": "In chemiosmosis, hydrogen ions diffuse down their gradient from the intermembrane space back into the mitochondrial matrix through ATP synthase.",
+      "right": "The electron transport chain pumps hydrogen ions into the intermembrane space, creating a gradient. Those ions then diffuse back into the mitochondrial matrix through ATP synthase, driving ATP synthesis.",
+      "wrong": {
+        "A": "The electron transport chain pumps hydrogen ions from the matrix into the intermembrane space; ATP synthase lets them diffuse back the other way to make ATP.",
+        "C": "The stroma is the fluid inside a chloroplast, not a mitochondrion. Mitochondrial chemiosmosis moves hydrogen ions into the mitochondrial matrix.",
+        "D": "Hydrogen ions do not jump across the outer membrane to leave the mitochondrion; they flow back into the matrix through ATP synthase in the inner membrane."
+      },
+      "checked": "machine"
+    },
+    "7(b)(ii)": {
+      "key": "B",
+      "idea": "Stopping the electron transport chain stops oxygen acting as the final electron acceptor and stops oxidised NAD and FAD being regenerated for the Krebs cycle.",
+      "right": "Without electron flow along the chain, oxygen cannot accept electrons, so oxygen use decreases. Reduced NAD and reduced FAD build up, so the Krebs cycle runs out of oxidised NAD and FAD and its activity decreases too.",
+      "wrong": {
+        "A": "Oxygen use decreases as expected, but the Krebs cycle cannot speed up: it needs oxidised NAD and FAD regenerated by the electron transport chain.",
+        "C": "Blocking the electron transport chain stops oxygen accepting electrons and stops the regeneration of oxidised NAD and FAD, so both processes fall rather than rise.",
+        "D": "Krebs cycle activity does decrease, but oxygen use cannot increase because oxygen is only consumed at the end of the blocked electron transport chain."
+      },
+      "checked": "machine"
+    },
+    "7(b)(iii)": {
+      "key": "A",
+      "idea": "In the link reaction, pyruvate is oxidised and decarboxylated to a 2-carbon acetyl group while reducing oxidised NAD to reduced NAD.",
+      "right": "Converting 3-carbon pyruvate into a 2-carbon acetyl group removes hydrogen atoms. Oxidised NAD is required to accept those hydrogen atoms, becoming reduced NAD.",
+      "wrong": {
+        "B": "NADP is the coenzyme used in photosynthesis inside chloroplasts; respiration uses NAD instead.",
+        "C": "Reduced NAD is a product of the link reaction, not a reactant needed to take hydrogen away from pyruvate.",
+        "D": "Reduced NADP is produced in the light-dependent stage of photosynthesis and used in the Calvin cycle, not in the link reaction of respiration."
+      },
+      "checked": "machine"
+    }
+  }
+}

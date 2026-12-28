@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2021_01",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "A",
+      "idea": "The resting potential is the steady potential difference across the axon membrane before an action potential begins.",
+      "right": "On the y-axis, each major division of 20 mV has 5 small squares, so each small square is 4 mV. Before the spike, the flat baseline sits 2.5 small squares below −60 mV, giving a resting potential of −70 mV.",
+      "wrong": {
+        "B": "−78 mV is the lowest point at Z during hyperpolarisation after the spike, not the flat resting baseline at the start.",
+        "C": "38 mV is the peak positive potential at the top of the action potential, not the resting baseline.",
+        "D": "108 mV is the total change in potential from −70 mV up to +38 mV, rather than the resting value itself."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "C",
+      "idea": "During repolarisation (the falling slope), voltage-gated sodium channels have closed and voltage-gated potassium channels are open.",
+      "right": "Y is on the steep downward slope of the graph, which is repolarisation. Here the voltage-gated sodium channels have closed so sodium ions stop entering, and voltage-gated potassium channels are open so potassium ions flood out of the axon.",
+      "wrong": {
+        "A": "If all voltage-gated channels were closed, the membrane would sit at its resting potential rather than falling rapidly back down.",
+        "B": "Voltage-gated sodium channels open during the upward depolarisation slope, not during the downward slope at Y.",
+        "D": "By the falling phase at Y, voltage-gated sodium channels have already closed; only voltage-gated potassium channels remain open."
+      },
+      "checked": "machine"
+    },
+    "1(a)(iii)": {
+      "key": "B",
+      "idea": "Hyperpolarisation occurs when the membrane potential becomes more negative than the resting potential.",
+      "right": "At Z the curve lies below the resting potential of −70 mV (having dipped as low as −78 mV). Because voltage-gated potassium channels stay open slightly too long, the inside becomes even more negative than at rest, so the membrane is hyperpolarised.",
+      "wrong": {
+        "A": "Depolarised means the potential difference has become less negative or positive inside, as at the peak of the spike, not below −70 mV.",
+        "C": "Hypopolarised would mean less polarised (closer to 0 mV) than rest, whereas at Z the membrane is more negative than rest.",
+        "D": "Unpolarised means zero potential difference across the membrane, whereas at Z the potential difference is even more negative than −70 mV."
+      },
+      "checked": "machine"
+    },
+    "1(a)(iv)": {
+      "key": "B",
+      "idea": "Action potentials are all-or-nothing, travel in one direction only, and are followed by a refractory period.",
+      "right": "Only the third statement is correct: during the refractory period, sodium channels cannot reopen so no new action potential can form. The first is false because action potentials are all-or-nothing, and the second is false because the refractory period keeps impulses moving one way.",
+      "wrong": {
+        "A": "The third statement is true: the refractory period prevents a new action potential right after one has fired, so the count is not none.",
+        "C": "Both the first two statements are false: stronger stimuli increase impulse frequency rather than size, and the refractory period stops impulses travelling backwards.",
+        "D": "Only the third statement is true; action potentials do not vary in size with stimulus strength and do not travel in both directions along an axon."
+      },
+      "checked": "machine"
+    },
+    "3(b)(i)": {
+      "key": "C",
+      "idea": "CT scans use X-rays taken from many angles to build detailed cross-sectional images of thin slices of the body.",
+      "right": "A CT scanner sends X-rays through the body from different angles and uses a computer to build a cross-sectional image of a thin slice, showing structure clearly.",
+      "wrong": {
+        "A": "CT scans use X-rays, not magnetic fields; MRI scans use strong magnetic fields and radio waves.",
+        "B": "Absorbance of radio waves by deoxyhaemoglobin relates to functional MRI (fMRI), whereas CT scans use X-rays.",
+        "D": "Studying live brain activity during tasks requires fMRI or PET scans; CT only shows static structure."
+      },
+      "checked": "machine"
+    },
+    "4(a)(i)": {
+      "key": "B",
+      "idea": "In a sarcomere, the central thick filaments (not attached to the Z-lines) are made of myosin, while the thin filaments attached to the Z-lines are made of actin.",
+      "right": "X points to one of the central filaments in the middle of the sarcomere, not attached to the Z-lines. These are the thick filaments, which are made of myosin.",
+      "wrong": {
+        "A": "Actin forms the thin filaments attached to the Z-lines (labelled Y), not the central filament at X.",
+        "C": "Tropomyosin is a regulatory protein wound around the thin actin filament (Y), rather than forming the central thick filament (X).",
+        "D": "Troponin is a regulatory protein attached to the thin filament (Y) that binds calcium ions, not the central thick filament (X)."
+      },
+      "checked": "machine"
+    },
+    "4(a)(ii)": {
+      "key": "D",
+      "idea": "During muscle contraction, actin and myosin filaments stay the same length; the thin filaments slide inwards so the H-zone gets shorter while the overlap zone gets longer.",
+      "right": "Z brackets the H-zone, the central gap between the inner ends of the two sets of thin actin filaments. When the sarcomere contracts, the thin filaments slide inwards past the thick myosin filaments, making Z shorter.",
+      "wrong": {
+        "A": "W brackets the zone of overlap between the thick myosin filament and the thin actin filament. As the thin filaments slide further inwards during contraction, this overlap region becomes longer, not shorter.",
+        "B": "X is a thick myosin filament. In the sliding filament model, filaments slide past each other without changing their own length.",
+        "C": "Y is a thin actin filament. Filaments do not shorten themselves during contraction; they only slide further over the myosin filaments."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iii)": {
+      "key": "D",
+      "idea": "Muscle contraction starts when the sarcoplasmic reticulum releases calcium ions, which bind to troponin and let myosin heads pull actin by changing shape.",
+      "right": "All three statements are correct. An impulse triggers calcium ion release from the sarcoplasmic reticulum; calcium binds to troponin to expose actin binding sites; and the myosin head changes shape during the power stroke to pull actin.",
+      "wrong": {
+        "A": "All three steps happen during sarcomere contraction: calcium release, calcium binding to troponin, and the myosin power stroke.",
+        "B": "Not just one—all three processes occur in sequence when a sarcomere contracts.",
+        "C": "None of the three statements is false: calcium is released from the sarcoplasmic reticulum, binds to troponin, and myosin heads change shape to pull actin."
+      },
+      "checked": "machine"
+    },
+    "4(a)(iv)": {
+      "key": "B",
+      "idea": "The head of a myosin molecule contains an ATPase enzyme that hydrolyses ATP to reset the myosin head.",
+      "right": "Myosin heads have an ATPase site that hydrolyses ATP into ADP and inorganic phosphate. After ATP binds to detach the head from actin, this hydrolysis releases energy to reset the myosin head into position for the next power stroke.",
+      "wrong": {
+        "A": "Actin provides the binding sites that myosin heads attach to, and has no ATPase enzyme activity.",
+        "C": "Tropomyosin is a fibrous protein that blocks myosin-binding sites on actin at rest; it does not hydrolyse ATP.",
+        "D": "Troponin binds calcium ions to shift tropomyosin out of the way, rather than hydrolysing ATP."
+      },
+      "checked": "machine"
+    }
+  }
+}

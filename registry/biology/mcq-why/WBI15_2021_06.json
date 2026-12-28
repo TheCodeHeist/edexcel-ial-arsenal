@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2021_06",
+  "status": "checked",
+  "parts": {
+    "1(c)(i)": {
+      "key": "C",
+      "idea": "Hydrolysing ATP into ADP and inorganic phosphate releases energy for cell reactions.",
+      "right": "ATP releases energy when a water molecule breaks off its end phosphate group, turning ATP into ADP and an inorganic phosphate ion. This breakdown using water is called hydrolysis.",
+      "wrong": {
+        "A": "Converting ADP to ATP builds ATP up by adding a phosphate group, which requires an energy input instead of releasing energy.",
+        "B": "Phosphorylating ADP means adding a phosphate group to make ATP, which stores energy rather than releasing it.",
+        "D": "ATP releases energy when its end phosphate group is removed, not when adenosine is removed."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "D",
+      "idea": "In a reflex arc, impulses travel from receptor to sensory neurone, then relay neurone, motor neurone and effector.",
+      "right": "Once a receptor detects a stimulus, it generates impulses that travel along a sensory neurone towards the central nervous system. So the sensory neurone carries the signal immediately after the receptor.",
+      "wrong": {
+        "A": "The motor neurone comes near the end of the reflex arc, carrying impulses from the spinal cord to the effector muscle.",
+        "B": "The relay neurone sits inside the spinal cord and receives impulses from the sensory neurone, not directly from the receptor.",
+        "C": "Schwann cells wrap around axons to form the insulating myelin sheath, rather than carrying impulses in sequence from the receptor."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "C",
+      "idea": "A spinal reflex arc sends impulses from a receptor to the spinal cord and straight out to an effector muscle, without waiting for the brain.",
+      "right": "First a receptor detects the stimulus. Impulses travel along a sensory neurone to the spinal cord, then via a relay and motor neurone straight to an effector muscle to cause a rapid movement.",
+      "wrong": {
+        "A": "A reflex starts at the receptor, not the muscle, and a spinal reflex does not need to go to the brain to trigger the response.",
+        "B": "The muscle is the effector at the end of the pathway, not the start, and a spinal reflex completes via the spinal cord without routing through the brain.",
+        "D": "The pathway must begin at a receptor detecting the stimulus, and a spinal reflex goes straight from the spinal cord to the muscle without involving the brain."
+      },
+      "checked": "machine"
+    },
+    "4(a)": {
+      "key": "A",
+      "idea": "ADH acts on the collecting duct wall to increase its permeability to water, allowing more water to be reabsorbed.",
+      "right": "Of the four parts listed, only the collecting duct responds to ADH. ADH binds to receptors on collecting duct cells, causing vesicles containing aquaporins to fuse with the cell membrane so the wall becomes more permeable to water. Bowman's capsule, the loop of Henle and the proximal tubule do not respond to ADH, so only 1 part responds.",
+      "wrong": {
+        "B": "Of the four listed parts, only the collecting duct responds to ADH. Bowman's capsule carries out ultrafiltration, the proximal tubule does selective reabsorption, and the loop of Henle sets up a water potential gradient without ADH.",
+        "C": "Of the four listed parts, only the collecting duct responds to ADH. The other three carry out filtration or reabsorption regardless of blood ADH levels.",
+        "D": "Bowman's capsule, the loop of Henle and the proximal tubule do not respond to ADH; of the four listed structures, only the collecting duct changes its water permeability."
+      },
+      "checked": "machine"
+    },
+    "5(a)(i)": {
+      "key": "C",
+      "idea": "Habituation is a learned decrease in response to a repeated, harmless stimulus.",
+      "right": "When the leech is touched repeatedly without any harm, its response gets smaller each time. This reduced response to a repeated harmless stimulus is called habituation.",
+      "wrong": {
+        "A": "Absorption is the uptake of substances such as water or digested food across a membrane, not a change in animal behaviour.",
+        "B": "Adaptation is a feature or inherited trait that helps an organism survive, rather than a drop in response during repeated stimulation.",
+        "D": "Sensitivity is the ability to detect and respond to a stimulus, whereas here the leech's response is decreasing."
+      },
+      "checked": "machine"
+    },
+    "5(a)(ii)": {
+      "key": "A",
+      "idea": "Habituation saves energy by ignoring repeated harmless stimuli so the animal only reacts to real threats.",
+      "right": "Reacting to every harmless touch wastes energy and interrupts normal activities. Habituation filters out unimportant, non-threatening stimuli so the leech saves energy for genuine dangers.",
+      "wrong": {
+        "B": "The leech's contraction gets smaller each time, not faster; habituation reduces the reaction rather than speeding it up.",
+        "C": "Contracting less when touched does not protect the surrounding habitat; the benefit is to the leech's own energy use.",
+        "D": "Habituation is about ignoring repeated harmless contact, not about locating food."
+      },
+      "checked": "machine"
+    },
+    "5(b)(ii)": {
+      "key": "A",
+      "idea": "Use a correlation coefficient to test for a relationship between two numerical variables.",
+      "right": "Here we are testing whether one variable, the number of predator encounters, is linked to changes in another variable, the percentage of crabs running home. A correlation coefficient measures the strength and direction of a relationship between two variables.",
+      "wrong": {
+        "B": "The Hardy-Weinberg equation calculates allele and genotype frequencies in a population, not a link between two variables.",
+        "C": "An index of diversity measures species richness and abundance in a habitat, not how one variable changes with another.",
+        "D": "A Student's t-test compares the means of two separate groups, such as males versus females, rather than testing a trend across 20 encounters."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "B",
+      "idea": "The SAN sits in the upper wall of the right atrium and the AVN sits at the junction between the atria and ventricles.",
+      "right": "In the diagram, Q is in the upper wall of the right atrium, which is the sinoatrial node (SAN). P is at the junction between the right atrium and the ventricles, which is the atrioventricular node (AVN).",
+      "wrong": {
+        "A": "Q is the SAN, but R is at the apex of the ventricles (where the bundle of His branches into Purkinje fibres), not the AVN. The AVN is at P between the atria and ventricles.",
+        "C": "Q is in the upper wall of the right atrium, so it is the SAN, not the bundle of His. R is at the apex of the ventricles, not the SAN.",
+        "D": "R is at the apex of the ventricles rather than the SAN in the right atrium, and P is the AVN between the atria and ventricles, not the Purkinje fibres."
+      },
+      "checked": "machine"
+    },
+    "6(a)(ii)": {
+      "key": "B",
+      "idea": "Heart muscle is myogenic: it generates its own rhythmic electrical impulses without needing stimulation from nerves.",
+      "right": "The heart's SAN initiates each heartbeat from within the cardiac muscle itself, without an external nerve impulse. This self-exciting property is called myogenic.",
+      "wrong": {
+        "A": "Diastole is the phase of the cardiac cycle when the heart muscle relaxes and chambers fill with blood.",
+        "C": "Polarisation refers to the resting electrical charge difference across a cell membrane, not self-initiated contraction.",
+        "D": "Systole is the phase when heart muscle contracts to pump blood, rather than the ability to start an impulse without a nerve."
+      },
+      "checked": "machine"
+    }
+  }
+}

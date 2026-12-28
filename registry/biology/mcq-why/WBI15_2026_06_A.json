@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2026_06_A",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "B",
+      "idea": "Parkinson's disease is caused by the loss of brain neurones that normally release dopamine.",
+      "right": "Neurones in the brain's motor control region die in Parkinson's disease. These neurones normally release dopamine across synapses to coordinate smooth movement.",
+      "wrong": {
+        "A": "Acetylcholine is a neurotransmitter released at neuromuscular junctions and many other synapses, but it is not the chemical lost from the dying neurones in Parkinson's disease.",
+        "C": "Nicotine is a drug found in tobacco that mimics acetylcholine at synapses. It is not a neurotransmitter made or released by human neurones.",
+        "D": "Serotonin is a brain neurotransmitter linked to mood and sleep, and low levels are associated with depression rather than Parkinson's disease."
+      },
+      "checked": "machine"
+    },
+    "1(b)(i)": {
+      "key": "A",
+      "idea": "CT scans fire X-rays through the head from many angles to build a cross-sectional image of brain structures.",
+      "right": "Computed tomography (CT) directs thin beams of X-rays through the brain. Dense tissues absorb more X-rays than soft tissues, so a computer builds a detailed structural image.",
+      "wrong": {
+        "B": "fMRI uses strong magnetic fields and radio waves, not X-rays, to track changes in blood flow and oxygen uptake in active brain areas.",
+        "C": "MRI uses a strong magnetic field and radio waves rather than X-rays to produce detailed images of soft tissues in the brain.",
+        "D": "PET scans detect gamma rays produced after a radioactive tracer injected into the blood emits positrons, rather than passing X-rays through the head."
+      },
+      "checked": "machine"
+    },
+    "1(b)(ii)": {
+      "key": "C",
+      "idea": "Functional scans like fMRI and PET show which brain areas are active by tracking blood flow or radioactive tracer uptake.",
+      "right": "Active neurones need more oxygen and glucose. Both fMRI (tracking oxygenated blood flow) and PET (tracking a radioactive glucose tracer) show which brain regions are active.",
+      "wrong": {
+        "A": "fMRI detects brain activity, but a CT scan only takes a static X-ray picture of brain structures and cannot show which areas are active.",
+        "B": "fMRI shows brain activity, whereas a standard MRI scan only shows structural anatomy and does not measure blood flow or metabolic activity.",
+        "D": "PET detects active brain areas, but standard MRI only shows static brain structures rather than activity."
+      },
+      "checked": "machine"
+    },
+    "2(a)(i)": {
+      "key": "A",
+      "idea": "The cerebellum coordinates movement, posture and balance using information from the inner ear, eyes and muscles.",
+      "right": "The cerebellum processes sensory signals about body position and movement to coordinate smooth muscle actions, posture and balance. Faults in its pathways cause severe balance problems.",
+      "wrong": {
+        "B": "The hypothalamus is the control centre for homeostasis, such as body temperature and osmoregulation, rather than balance.",
+        "C": "The medulla oblongata controls automatic vital functions such as breathing rate and heart rate, not balance.",
+        "D": "The pituitary gland releases hormones such as ADH and growth hormone into the blood, rather than coordinating balance."
+      },
+      "checked": "machine"
+    },
+    "2(a)(ii)": {
+      "key": "D",
+      "idea": "Sensory neurones carry nerve impulses from receptors in sense organs to the central nervous system (brain or spinal cord).",
+      "right": "Sound and balance receptors in the ear generate nerve impulses. A sensory neurone carries those impulses along the pathway from the ear to the brain.",
+      "wrong": {
+        "A": "A motor neurone carries impulses away from the central nervous system to an effector (a muscle or gland), not from a sense organ to the brain.",
+        "B": "A receptor cell detects a stimulus and initiates an impulse, rather than transmitting the impulse all the way from the ear to the brain.",
+        "C": "Relay neurones lie within the central nervous system to connect sensory and motor neurones, rather than carrying impulses from the ear to the brain."
+      },
+      "checked": "machine"
+    },
+    "3(a)": {
+      "key": "B",
+      "idea": "Homeostasis is the maintenance of a stable internal environment, including core body temperature, within narrow limits.",
+      "right": "Maintaining a constant core body temperature around 37 °C despite changing external temperatures is homeostasis. Negative feedback detects any rise or fall and triggers responses to return temperature to normal.",
+      "wrong": {
+        "A": "Habituation is a learned response where an animal stops reacting to a repeated harmless stimulus, not the control of body temperature.",
+        "C": "Osmoregulation is the homeostatic control of water potential and solute concentration in the blood, not body temperature.",
+        "D": "Positive feedback amplifies a change away from the normal level instead of returning body temperature back to a constant range."
+      },
+      "checked": "machine"
+    },
+    "5(a)": {
+      "key": "B",
+      "idea": "On an ECG, the section from P to Q shows the delay at the AVN between atrial and ventricular depolarisation.",
+      "right": "The P wave is atrial depolarisation, and the QRS complex is ventricular depolarisation. Between them, the trace from P to Q represents the short delay at the AVN so the atria finish emptying first.",
+      "wrong": {
+        "A": "The P wave shows the wave of depolarisation spreading across the atria, causing atrial systole, before the impulse is delayed at the AVN.",
+        "C": "R to S is part of the QRS complex, which shows the rapid depolarisation of the ventricles at the start of ventricular systole, after the AVN delay.",
+        "D": "The T wave represents repolarisation of the ventricles as they relax after ventricular systole."
+      },
+      "checked": "machine"
+    },
+    "5(c)(i)": {
+      "key": "B",
+      "idea": "To write a ratio in the form x : 1, divide the first number by the second number.",
+      "right": "The table gives 19 footballers with normal rhythm and 35 with bradycardia. Dividing both sides of 19 : 35 by 35 gives 19 ÷ 35 = 0.54, so the ratio is 0.54 : 1.",
+      "wrong": {
+        "A": "This is 19 ÷ 54 = 0.35, comparing normal rhythm to the total number of footballers (54) instead of those with bradycardia (35).",
+        "C": "This is 35 ÷ 54 = 0.65, comparing footballers with bradycardia to the total (54) rather than comparing normal rhythm to bradycardia.",
+        "D": "This is 35 ÷ 19 = 1.84, which reverses the ratio to bradycardia : normal rhythm instead of normal rhythm : bradycardia."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "D",
+      "idea": "Ultrafiltration forces small molecules like water, glucose and urea out of the glomerulus into Bowman's capsule under high hydrostatic pressure.",
+      "right": "Blood enters the glomerulus at high hydrostatic pressure because the afferent arteriole is wider than the efferent arteriole. This pressure forces urea and other small solutes across the filtration barrier by ultrafiltration.",
+      "wrong": {
+        "A": "Active transport uses ATP to move solutes against a concentration gradient, whereas urea leaves the glomerulus passively down a pressure gradient.",
+        "B": "Simple diffusion alone is too slow; the rapid bulk movement of fluid and urea out of the glomerulus is driven by high hydrostatic pressure during ultrafiltration.",
+        "C": "The ornithine cycle is the metabolic pathway in liver cells that makes urea from ammonia and carbon dioxide, not its removal in the kidney."
+      },
+      "checked": "machine"
+    }
+  }
+}
