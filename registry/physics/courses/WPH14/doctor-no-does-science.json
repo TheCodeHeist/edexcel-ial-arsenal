@@ -1,0 +1,665 @@
+{
+ "title": "WPH14 with Doctor No Does Science",
+ "intro": "Unit 4 of IAL Physics (further mechanics, fields and particles), taught by Doctor No Does Science in 18 videos: long lessons, topic by topic, that build each idea from first principles. Each topic ends with real past-paper questions on it. One short written lesson, drafted by an AI, covers the core practicals his videos don't. Then 13 past papers he works through in full.",
+ "sections": [
+  {
+   "title": "Before you start",
+   "lessons": [
+    {
+     "id": "course-overview",
+     "title": "Course overview",
+     "minutes": 5,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-12"
+      }
+     ]
+    },
+    {
+     "id": "unit-4-overview-and-its-core-practicals",
+     "title": "Unit 4 overview and its core practicals",
+     "minutes": 8,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-13"
+      }
+     ]
+    },
+    {
+     "id": "si-units-scalars-and-vectors",
+     "title": "SI units, scalars and vectors",
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Momentum",
+   "lessons": [
+    {
+     "id": "impulse-and-change-in-momentum",
+     "title": "Impulse and change in momentum",
+     "points": [
+      "81"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-15"
+      }
+     ]
+    },
+    {
+     "id": "core-practical-9-force-and-change-in-momentum",
+     "title": "Core Practical 9: force and change in momentum",
+     "points": [
+      "81",
+      "82"
+     ],
+     "minutes": 31,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-16"
+      }
+     ]
+    },
+    {
+     "id": "analysing-core-practical-9-data-in-a-spreadsheet",
+     "title": "Analysing Core Practical 9 data in a spreadsheet",
+     "points": [
+      "82"
+     ],
+     "minutes": 31,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-17"
+      }
+     ]
+    },
+    {
+     "id": "momentum-and-collisions-in-two-dimensions",
+     "title": "Momentum and collisions in two dimensions",
+     "points": [
+      "83",
+      "85"
+     ],
+     "minutes": 44,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-18"
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: momentum",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Circular motion",
+   "lessons": [
+    {
+     "id": "circular-motion-basics",
+     "title": "Circular motion basics",
+     "points": [
+      "87",
+      "88"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-19"
+      }
+     ]
+    },
+    {
+     "id": "centripetal-force",
+     "title": "Centripetal force",
+     "points": [
+      "89",
+      "90",
+      "91"
+     ],
+     "minutes": 31,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-20"
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: circular motion",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "87",
+        "88",
+        "89",
+        "90",
+        "91"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Electric fields",
+   "lessons": [
+    {
+     "id": "coulombs-law-electric-fields-and-potential",
+     "title": "Coulomb's law, electric fields and potential",
+     "points": [
+      "92",
+      "93",
+      "94",
+      "95",
+      "96",
+      "97",
+      "98",
+      "99"
+     ],
+     "minutes": 48,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-21"
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: electric fields",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Capacitors",
+   "lessons": [
+    {
+     "id": "capacitors-charging-discharging-and-the-maths",
+     "title": "Capacitors: charging, discharging and the maths",
+     "points": [
+      "100",
+      "101",
+      "102",
+      "104"
+     ],
+     "minutes": 43,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-22"
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: capacitors",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "100",
+        "101",
+        "102",
+        "103",
+        "104"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Magnetic fields and induction",
+   "lessons": [
+    {
+     "id": "electromagnetic-effects-and-magnetic-fields",
+     "title": "Electromagnetic effects and magnetic fields",
+     "points": [
+      "105",
+      "106",
+      "107",
+      "108",
+      "109",
+      "110"
+     ],
+     "minutes": 70,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-23"
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: magnetic fields and induction",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Probing matter",
+   "lessons": [
+    {
+     "id": "probing-matter-the-nuclear-atom-and-electron-diffraction",
+     "title": "Probing matter: the nuclear atom and electron diffraction",
+     "points": [
+      "111",
+      "112",
+      "113"
+     ],
+     "minutes": 78,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-24"
+      }
+     ]
+    },
+    {
+     "id": "particle-accelerators-linacs-and-cyclotrons",
+     "title": "Particle accelerators: linacs and cyclotrons",
+     "points": [
+      "86",
+      "113",
+      "114",
+      "115",
+      "117"
+     ],
+     "minutes": 52,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-25"
+      }
+     ]
+    },
+    {
+     "id": "particle-detectors",
+     "title": "Particle detectors",
+     "points": [
+      "114",
+      "116"
+     ],
+     "minutes": 36,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-26"
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: probing matter",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The particle zoo",
+   "lessons": [
+    {
+     "id": "mass-energy-and-pair-production",
+     "title": "Mass, energy and pair production",
+     "points": [
+      "118",
+      "119"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-27"
+      }
+     ]
+    },
+    {
+     "id": "special-relativity-and-the-gamma-factor",
+     "title": "Special relativity and the gamma factor",
+     "points": [
+      "120"
+     ],
+     "minutes": 27,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-28"
+      }
+     ]
+    },
+    {
+     "id": "quarks-leptons-and-forces",
+     "title": "Quarks, leptons and forces",
+     "points": [
+      "116",
+      "120",
+      "121",
+      "122",
+      "123",
+      "124"
+     ],
+     "minutes": 43,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-29"
+      }
+     ]
+    },
+    {
+     "id": "practice-7",
+     "title": "Past-paper questions: the particle zoo",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "118",
+        "119",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Core practicals",
+   "lessons": [
+    {
+     "id": "core-practicals-10-and-11",
+     "title": "Core practicals 10 and 11",
+     "points": [
+      "84",
+      "103"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Doctor No Does Science's Unit 4 lessons cover the physics of collisions and capacitors, and he has a video on Core Practical 9. This short written lesson covers the other two Unit 4 core practicals."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP10: analysing collisions with ICT"
+      },
+      {
+       "type": "text",
+       "text": "Film a collision between two small spheres (ball bearings or marbles on a flat table top) from directly above, with a ruler in view for scale. Step through the video frame by frame: the frame rate gives the time between frames, so the positions give each sphere's velocity before and after. Find the masses with a balance."
+      },
+      {
+       "type": "text",
+       "text": "Resolve each velocity into components along two perpendicular directions and check that momentum is conserved in **each** direction. Then compare the total kinetic energy before and after: if it is the same the collision is elastic; if it is less, it's inelastic."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CP11: charging and discharging a capacitor"
+      },
+      {
+       "type": "text",
+       "text": "Connect a capacitor in series with a resistor, with a switch to charge it from a d.c. supply and then discharge it through the resistor. A data logger (voltage sensor) or an oscilloscope across the capacitor records V against t. Choose a large R and C so the time constant is long enough to record: 100 kΩ and 100 μF give RC = 10 s."
+      },
+      {
+       "type": "text",
+       "text": "On discharge V = V₀e^(−t/RC), so ln V = ln V₀ − t/RC. A graph of ln V against t is a straight line with **gradient −1/RC**. You can also read the time constant from the curve: it's the time for V to fall to 37% of V₀ when discharging, or to rise to 63% of its final value when charging."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A graph of ln V against t for a discharging capacitor has gradient −0.050 s⁻¹. What is the time constant?",
+         "options": [
+          "0.050 s",
+          "5.0 s",
+          "20 s",
+          "50 s"
+         ],
+         "answer": 2,
+         "why": "Gradient = −1/RC, so RC = 1 ÷ 0.050 = 20 s."
+        },
+        {
+         "q": "In CP10, the total kinetic energy after the collision is less than before. What does this show?",
+         "options": [
+          "Momentum was not conserved",
+          "The collision was inelastic",
+          "The collision was elastic",
+          "The video frame rate was wrong"
+         ],
+         "answer": 1,
+         "why": "Momentum is conserved in every collision without external forces; kinetic energy is conserved only in elastic ones."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-8",
+     "title": "Past-paper questions: core practicals",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "84",
+        "103"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Past papers, worked through",
+   "lessons": [
+    {
+     "id": "2026-06",
+     "title": "June 2026 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2026_06"
+      }
+     ]
+    },
+    {
+     "id": "2026-01-a",
+     "title": "January 2026 paper A",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2026_01_A"
+      }
+     ]
+    },
+    {
+     "id": "2026-01",
+     "title": "January 2026 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2026_01"
+      }
+     ]
+    },
+    {
+     "id": "2025-10-a",
+     "title": "October 2025 paper A",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2025_10_A"
+      }
+     ]
+    },
+    {
+     "id": "2025-10",
+     "title": "October 2025 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2025_10"
+      }
+     ]
+    },
+    {
+     "id": "2025-06",
+     "title": "June 2025 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2025_06"
+      }
+     ]
+    },
+    {
+     "id": "2025-01",
+     "title": "January 2025 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2025_01"
+      }
+     ]
+    },
+    {
+     "id": "2024-10",
+     "title": "October 2024 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2024_10"
+      }
+     ]
+    },
+    {
+     "id": "2024-06",
+     "title": "June 2024 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2024_06"
+      }
+     ]
+    },
+    {
+     "id": "2023-10",
+     "title": "October 2023 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2023_10"
+      }
+     ]
+    },
+    {
+     "id": "2023-01",
+     "title": "January 2023 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2023_01"
+      }
+     ]
+    },
+    {
+     "id": "2022-10",
+     "title": "October 2022 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2022_10"
+      }
+     ]
+    },
+    {
+     "id": "2020-01",
+     "title": "January 2020 paper",
+     "blocks": [
+      {
+       "type": "paper",
+       "paper": "WPH14_2020_01"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
