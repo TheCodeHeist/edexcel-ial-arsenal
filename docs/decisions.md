@@ -213,6 +213,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   link (its seed and options, so the same questions) or the question-bank selection's link. A printed paper often
   travels without its mark scheme; the code leads back to it. Drawn as vector squares with `uqr` (MIT, no
   dependencies, loaded only when a PDF is made).
+- **Batch downloads use only the student's browser and the registered original links.** The student chooses a
+  unit, year range, question papers and/or mark schemes, and whether to include alternatives. Prepare ZIP requests
+  selected public PDFs one at a time with no credentials or referrer; the ZIP stores their bytes unchanged, in year
+  folders, with a Sources.txt credit and list of unavailable files. The browser needs CORS permission from the
+  archive; blocked archives fall back to the original links, not a proxy, scraper or another source. The 120 MiB
+  byte limit keeps the browser's memory use bounded. This does not change the owner-only rule for intake scripts.
 - **PaperLords is the primary source but its robots.txt blocks AI agents**, so only the owner runs its scraper and
   downloader. PMT is fine for anyone. PaperLords sometimes links the wrong PDF, so every file is checked against
   its own cover (`verify.py`) before cutting.

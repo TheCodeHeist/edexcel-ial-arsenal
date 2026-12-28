@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  import type { DownloadPaper } from '../lib/papers/batchDownload';
   export interface BrowserPaper {
     slug: string;
     year: string;
@@ -9,6 +10,7 @@
     ms: boolean;
     /** a note for students on the whole paper (registry/<subject>/notes.json) */
     note?: string;
+    download: DownloadPaper;
   }
   export interface BrowserUnit { code: string; badge: string; title: string; practical?: boolean; papers: BrowserPaper[] }
 </script>
@@ -25,6 +27,7 @@
      it shows papers before JavaScript runs. */
   import { onMount, tick } from 'svelte';
   import { UnitPicker } from './blocks/unit-picker';
+  import BatchDownload from './papers/BatchDownload.svelte';
 
   let { subject, units }: { subject: string; units: BrowserUnit[] } = $props();
 
@@ -75,7 +78,10 @@
   {#key picked.code}
     <div class="u-detail">
       <div>
-        <span class="u-code">{picked.code}{#if picked.practical}<em>Practical</em>{/if}</span>
+        <div class="pp-eyebrow">
+          <span class="u-code">{picked.code}{#if picked.practical}<em>Practical</em>{/if}</span>
+          <BatchDownload unit={picked.code} papers={picked.papers.map(p => p.download)} />
+        </div>
         <h2 id="pp-unit">{picked.title}</h2>
       </div>
       <div class="pp-meta">
@@ -121,3 +127,7 @@
     </table>
   {/key}
 {/if}
+
+<style>
+  .pp-eyebrow { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; }
+</style>

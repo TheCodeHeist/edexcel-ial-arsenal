@@ -9,7 +9,7 @@ import Sources from '../../../../components/blocks/credit-note/Sources.astro';
 import Shell from '../../../../layouts/Shell.astro';
 import PaperBrowser, { type BrowserUnit, type BrowserPaper } from '../../../../components/PaperBrowser.svelte';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
-import { papersForUnit, paperSlug, notesFor, hasMarkScheme } from '../../../../lib/papers/registry';
+import { papersForUnit, paperSlug, notesFor, hasMarkScheme, downloadPaper } from '../../../../lib/papers/registry';
 import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
@@ -21,7 +21,7 @@ const units: BrowserUnit[] = s.units
   .map((u) => ({ code: u.code, badge: u.badge, title: u.title, practical: u.practical,
     papers: papersForUnit(s.id, u.code).map((p): BrowserPaper => ({
       slug: paperSlug(p), year: p.series.slice(0, 4), month: p.series.slice(5, 7) as BrowserPaper['month'],
-      variant: p.variant, ms: hasMarkScheme(p), note: notesFor(p).paper })) }))
+      variant: p.variant, ms: hasMarkScheme(p), note: notesFor(p).paper, download: downloadPaper(p) })) }))
   .filter((u) => u.papers.length > 0);
 ---
 <Shell

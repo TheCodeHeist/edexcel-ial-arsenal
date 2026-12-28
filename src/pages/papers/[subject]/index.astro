@@ -5,9 +5,10 @@ import Sources from '../../../components/blocks/credit-note/Sources.astro';
 /* Past papers for one subject: each unit as a year-by-series grid, every cell a link to that paper. */
 import Button from '../../../components/ui/button/Button.astro';
 import Base from '../../../layouts/Base.astro';
+import BatchDownload from '../../../components/papers/BatchDownload.svelte';
 import '../../../styles/papers.css';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
-import { papersFor, papersForUnit, isPublished, paperSlug, notesFor } from '../../../lib/papers/registry';
+import { papersFor, papersForUnit, isPublished, paperSlug, notesFor, downloadPaper } from '../../../lib/papers/registry';
 import { cardClass } from '../../../components/ui/card/variants';
 import { emptyClass } from '../../../components/ui/empty/variants';
 
@@ -56,7 +57,10 @@ function grid(unit: string) {
             <header>
               <span class={`n${u.badge.length > 1 ? ' wide' : ''}`}>{u.badge}</span>
               <div>
-                <span class="code">{u.code}{u.practical && <em>Practical</em>}</span>
+                <div class="batch-eyebrow">
+                  <span class="code">{u.code}{u.practical && <em>Practical</em>}</span>
+                  <BatchDownload client:load unit={u.code} papers={papersForUnit(s.id, u.code).map(downloadPaper)} />
+                </div>
                 <h3>{u.title}</h3>
               </div>
             </header>
