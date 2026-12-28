@@ -6,6 +6,8 @@
 .ui-table caption{text-align:left;font-weight:700;padding:12px 12px 6px;font-size:14.5px}
 .ui-table :is(th,td){padding:8px 11px;text-align:left;vertical-align:middle;border-top:1px solid var(--line)}
 .ui-table thead th{border-top:0;font:600 11px/1.2 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+/* Maths in a heading (a course table's $x$ column) keeps its own case: capitals would change what it says. */
+.ui-table thead th .katex{text-transform:none;letter-spacing:normal}
 .ui-table tbody th{font-weight:600}
 .ui-table td small{color:var(--muted)}
 .ui-table .num{text-align:right;font-variant-numeric:tabular-nums}
