@@ -1,0 +1,624 @@
+{
+ "title": "P4 with Maths Deity",
+ "intro": "The whole of P4, taught on video by Maths Deity, section by section in the order of the Pearson P4 textbook. Each chapter ends with real past-paper questions on it. Then three full P4 papers worked through, and the hardest P4 questions.",
+ "sections": [
+  {
+   "title": "Proof",
+   "lessons": [
+    {
+     "id": "proof-by-contradiction",
+     "title": "Proof by contradiction",
+     "points": [
+      "P4.1.1"
+     ],
+     "minutes": 24,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-146"
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: proof",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P4.1.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Partial fractions",
+   "lessons": [
+    {
+     "id": "partial-fractions",
+     "title": "Partial fractions",
+     "points": [
+      "P4.2.1"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-147"
+      }
+     ]
+    },
+    {
+     "id": "repeated-factors",
+     "title": "Repeated factors",
+     "points": [
+      "P4.2.1"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-148"
+      }
+     ]
+    },
+    {
+     "id": "improper-fractions",
+     "title": "Improper fractions",
+     "points": [
+      "P4.2.1"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-149"
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: partial fractions",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P4.2.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Parametric equations",
+   "lessons": [
+    {
+     "id": "parametric-equations",
+     "title": "Parametric equations",
+     "points": [
+      "P4.3.1"
+     ],
+     "minutes": 15,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-150"
+      }
+     ]
+    },
+    {
+     "id": "using-trigonometric-identities",
+     "title": "Using trigonometric identities",
+     "points": [
+      "P4.3.1"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-151"
+      }
+     ]
+    },
+    {
+     "id": "curve-sketching",
+     "title": "Curve sketching",
+     "points": [
+      "P4.3.1"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-152"
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: parametric equations",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P4.3.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Binomial expansion",
+   "lessons": [
+    {
+     "id": "expanding-1-x-n",
+     "title": "Expanding (1 + x)ⁿ",
+     "points": [
+      "P4.4.1"
+     ],
+     "minutes": 27,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-153"
+      }
+     ]
+    },
+    {
+     "id": "expanding-a-bx-n",
+     "title": "Expanding (a + bx)ⁿ",
+     "points": [
+      "P4.4.1"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-154"
+      }
+     ]
+    },
+    {
+     "id": "using-partial-fractions",
+     "title": "Using partial fractions",
+     "points": [
+      "P4.4.1",
+      "P4.2.1"
+     ],
+     "minutes": 20,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-155"
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: binomial expansion",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P4.4.1",
+        "P4.2.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Differentiation",
+   "lessons": [
+    {
+     "id": "parametric-differentiation",
+     "title": "Parametric differentiation",
+     "points": [
+      "P4.5.1"
+     ],
+     "minutes": 15,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-156"
+      }
+     ]
+    },
+    {
+     "id": "implicit-differentiation",
+     "title": "Implicit differentiation",
+     "points": [
+      "P4.5.1"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-157"
+      }
+     ]
+    },
+    {
+     "id": "rates-of-change",
+     "title": "Rates of change",
+     "points": [
+      "P4.5.2"
+     ],
+     "minutes": 13,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-158"
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: differentiation",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P4.5.1",
+        "P4.5.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Integration",
+   "lessons": [
+    {
+     "id": "areas-under-parametric-curves",
+     "title": "Areas under parametric curves",
+     "points": [
+      "P4.6.5"
+     ],
+     "minutes": 7,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-159"
+      }
+     ]
+    },
+    {
+     "id": "volumes-of-revolution-around-the-x-axis",
+     "title": "Volumes of revolution around the x-axis",
+     "points": [
+      "P4.6.1"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-160"
+      }
+     ]
+    },
+    {
+     "id": "integration-by-substitution",
+     "title": "Integration by substitution",
+     "points": [
+      "P4.6.2"
+     ],
+     "minutes": 23,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-161"
+      }
+     ]
+    },
+    {
+     "id": "integration-by-parts",
+     "title": "Integration by parts",
+     "points": [
+      "P4.6.2"
+     ],
+     "minutes": 21,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-162"
+      }
+     ]
+    },
+    {
+     "id": "integrating-with-partial-fractions",
+     "title": "Integrating with partial fractions",
+     "points": [
+      "P4.6.3"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-163"
+      }
+     ]
+    },
+    {
+     "id": "solving-differential-equations",
+     "title": "Solving differential equations",
+     "points": [
+      "P4.6.4"
+     ],
+     "minutes": 20,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-164"
+      }
+     ]
+    },
+    {
+     "id": "modelling-with-differential-equations",
+     "title": "Modelling with differential equations",
+     "points": [
+      "P4.6.4",
+      "P4.5.2"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-165"
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: integration",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P4.6.5",
+        "P4.6.1",
+        "P4.6.2",
+        "P4.6.3",
+        "P4.6.4",
+        "P4.5.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vectors",
+   "lessons": [
+    {
+     "id": "vectors",
+     "title": "Vectors",
+     "points": [
+      "P4.7.1",
+      "P4.7.3"
+     ],
+     "minutes": 15,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-166"
+      }
+     ]
+    },
+    {
+     "id": "representing-vectors",
+     "title": "Representing vectors",
+     "points": [
+      "P4.7.3"
+     ],
+     "minutes": 24,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-167"
+      }
+     ]
+    },
+    {
+     "id": "magnitude-and-direction",
+     "title": "Magnitude and direction",
+     "points": [
+      "P4.7.2"
+     ],
+     "minutes": 23,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-168"
+      }
+     ]
+    },
+    {
+     "id": "vectors-in-3d",
+     "title": "Vectors in 3D",
+     "points": [
+      "P4.7.1"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-169"
+      }
+     ]
+    },
+    {
+     "id": "solving-geometric-problems-in-2d",
+     "title": "Solving geometric problems in 2D",
+     "points": [
+      "P4.7.3"
+     ],
+     "minutes": 32,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-170"
+      }
+     ]
+    },
+    {
+     "id": "solving-geometric-problems-in-3d",
+     "title": "Solving geometric problems in 3D",
+     "points": [
+      "P4.7.3"
+     ],
+     "minutes": 31,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-171"
+      }
+     ]
+    },
+    {
+     "id": "position-vectors",
+     "title": "Position vectors",
+     "points": [
+      "P4.7.4"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-172"
+      }
+     ]
+    },
+    {
+     "id": "3d-coordinates",
+     "title": "3D coordinates",
+     "points": [
+      "P4.7.5"
+     ],
+     "minutes": 12,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-173"
+      }
+     ]
+    },
+    {
+     "id": "the-equation-of-a-line-in-3d",
+     "title": "The equation of a line in 3D",
+     "points": [
+      "P4.7.6"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-174"
+      }
+     ]
+    },
+    {
+     "id": "points-of-intersection",
+     "title": "Points of intersection",
+     "points": [
+      "P4.7.6"
+     ],
+     "minutes": 10,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-175"
+      }
+     ]
+    },
+    {
+     "id": "the-scalar-product",
+     "title": "The scalar product",
+     "points": [
+      "P4.7.7"
+     ],
+     "minutes": 32,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-176"
+      }
+     ]
+    },
+    {
+     "id": "practice-7",
+     "title": "Past-paper questions: vectors",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "P4.7.1",
+        "P4.7.3",
+        "P4.7.2",
+        "P4.7.4",
+        "P4.7.5",
+        "P4.7.6",
+        "P4.7.7"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam practice",
+   "lessons": [
+    {
+     "id": "october-2021",
+     "title": "October 2021 paper, worked through",
+     "minutes": 65,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-177"
+      }
+     ]
+    },
+    {
+     "id": "january-2023",
+     "title": "January 2023 paper, worked through",
+     "minutes": 76,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-178"
+      }
+     ]
+    },
+    {
+     "id": "june-2023",
+     "title": "June 2023 paper, worked through",
+     "minutes": 70,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-179"
+      }
+     ]
+    },
+    {
+     "id": "hardest",
+     "title": "The hardest P4 questions",
+     "minutes": 65,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-180"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
