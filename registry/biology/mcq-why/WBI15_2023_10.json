@@ -1,0 +1,105 @@
+{
+  "paper": "WBI15_2023_10",
+  "status": "checked",
+  "parts": {
+    "1(a)(i)": {
+      "key": "C",
+      "idea": "Restriction endonucleases cut DNA at specific base sequences so a target gene can be inserted into a vector to make recombinant DNA.",
+      "right": "Restriction endonucleases cut both the donor DNA and the plasmid vector at specific recognition sites, leaving complementary sticky ends that can be joined to form recombinant DNA.",
+      "wrong": {
+        "A": "Acetylcholinesterase is an enzyme in cholinergic synapses that breaks down acetylcholine, not an enzyme that cuts DNA.",
+        "B": "Amylase is a digestive enzyme that hydrolyses starch into maltose; it plays no role in making recombinant DNA.",
+        "D": "RNA polymerase synthesises mRNA from a DNA template during transcription; it does not cut or join DNA to make recombinant DNA."
+      },
+      "checked": "machine"
+    },
+    "1(a)(ii)": {
+      "key": "C",
+      "idea": "Bacteria are prokaryotes: they have no nucleus, so their chromosomal DNA lies free in the cytoplasm alongside smaller loops of DNA called plasmids.",
+      "right": "Bacterial cells contain a large circular DNA molecule free in the cytoplasm plus small circular DNA plasmids, so DNA is found in both the plasmid and cytoplasm.",
+      "wrong": {
+        "A": "Bacteria are prokaryotic cells, so they do not have a membrane-bound nucleus at all.",
+        "B": "Plasmids contain some bacterial DNA, but the bacterium's main circular chromosome is found free in the cytoplasm.",
+        "D": "Plasmids do contain DNA, but bacterial cells have no nucleus."
+      },
+      "checked": "machine"
+    },
+    "1(a)(iii)": {
+      "key": "D",
+      "idea": "Adjacent nucleotides along a single DNA strand are linked covalently by phosphodiester bonds between sugar and phosphate groups.",
+      "right": "During DNA synthesis, condensation reactions form strong phosphodiester bonds between the phosphate group of one nucleotide and the deoxyribose sugar of the next along the strand.",
+      "wrong": {
+        "A": "Hydrogen bonds form between complementary bases across the two opposite DNA strands, not between nucleotides in the same single strand.",
+        "B": "Ionic bonds do not link nucleotides along a DNA strand; the sugar-phosphate backbone is held together by covalent phosphodiester bonds.",
+        "C": "Peptide bonds join amino acids together in proteins, not nucleotides in DNA."
+      },
+      "checked": "machine"
+    },
+    "2(b)(i)": {
+      "key": "C",
+      "idea": "Rod cells in the eye contain the light-sensitive pigment rhodopsin, which is made of the protein opsin bound to retinal.",
+      "right": "Rhodopsin is formed from a protein called opsin combined with a light-absorbing molecule called retinal. Light causes retinal to change shape and split from opsin.",
+      "wrong": {
+        "A": "Auxin is a plant growth regulator, not an eye pigment, and retinol (vitamin A) must be converted into retinal before binding to opsin.",
+        "B": "Lysozyme is an antibacterial enzyme found in tears and saliva, and ribose is a sugar found in RNA and ATP, not in rhodopsin.",
+        "D": "Phytochrome is a light-sensitive pigment found in plants, not in mammalian eyes."
+      },
+      "checked": "machine"
+    },
+    "2(b)(ii)": {
+      "key": "B",
+      "idea": "Ecstasy (MDMA) and nicotine boost excitatory transmission at synapses, whereas lidocaine is a local anaesthetic that blocks nerve impulses.",
+      "right": "MDMA increases serotonin levels in the synaptic cleft and nicotine mimics acetylcholine to trigger depolarisation, so both ecstasy (MDMA) and nicotine increase nerve transmission.",
+      "wrong": {
+        "A": "Ecstasy (MDMA) increases nerve transmission, but lidocaine blocks voltage-gated sodium channels in axons, preventing action potentials.",
+        "C": "Nicotine increases nerve transmission, but lidocaine blocks voltage-gated sodium channels and stops nerve impulses.",
+        "D": "Lidocaine is a local anaesthetic that blocks sodium channels and stops action potentials, so it decreases rather than increases nerve transmission."
+      },
+      "checked": "machine"
+    },
+    "4(b)(i)": {
+      "key": "B",
+      "idea": "Use the $1.0\\text{ s}$ scale bar to find the time for one grid square, measure the R–R interval in squares to get the time for one beat, then divide 60 seconds by that time.",
+      "right": "The $1.0\\text{ s}$ scale bar spans 4 grid squares, so 1 grid square is $0.25\\text{ s}$. Consecutive R peaks on trace A are 5 grid squares apart, giving $5 \\times 0.25 = 1.25\\text{ s}$ per beat. Heart rate $= 60 \\div 1.25 = 48\\text{ bpm}$.",
+      "wrong": {
+        "A": "Trace A shows 6 heartbeats across the whole $7.25\\text{ s}$ grid (29 squares), not over a full minute. You must convert the rate to beats per minute.",
+        "C": "$60\\text{ bpm}$ would mean 1 beat every $1.0\\text{ s}$ (4 grid squares). On trace A, consecutive R peaks are 5 grid squares apart ($1.25\\text{ s}$), so the heart rate is lower.",
+        "D": "$75\\text{ bpm}$ comes from multiplying the beat interval by 60 ($1.25 \\times 60 = 75$) instead of dividing ($60 \\div 1.25 = 48$)."
+      },
+      "checked": "machine"
+    },
+    "6(a)(i)": {
+      "key": "C",
+      "idea": "Adrenaline triggers the fight-or-flight response, raising both breathing rate and heart rate to deliver more oxygen and glucose to muscles.",
+      "right": "An increase in adrenaline stimulates the cardiovascular and ventilation centres, increasing both breathing rate and heart rate (row C).",
+      "wrong": {
+        "A": "Adrenaline increases heart rate as expected, but it also increases breathing rate so more oxygen enters the blood.",
+        "B": "Adrenaline increases breathing rate, and it also increases heart rate so oxygenated blood is pumped faster to muscles.",
+        "D": "Adrenaline prepares the body for exercise by raising both breathing rate and heart rate, not lowering them."
+      },
+      "checked": "machine"
+    },
+    "6(b)": {
+      "key": "C",
+      "idea": "Gibberellins are plant growth regulators that break down DELLA repressor proteins, allowing transcription factors to switch on genes such as amylase.",
+      "right": "Gibberellin is an organic plant hormone that leads to the breakdown of DELLA proteins, freeing transcription factors to bind DNA and start transcription.",
+      "wrong": {
+        "A": "Gibberellin is a hormone, not an enzyme. It stimulates transcription of the gene for amylase, which hydrolyses starch to maltose.",
+        "B": "Phytochrome far-red ($\\text{P}_{\\text{fr}}$) converts to $\\text{P}_{\\text{r}}$ in darkness or far-red light, not because of gibberellin.",
+        "D": "Proteins that DNA wraps around are histones, whereas gibberellins are small organic plant hormones."
+      },
+      "checked": "machine"
+    },
+    "7(a)(i)": {
+      "key": "B",
+      "idea": "In muscle contraction, ATP provides energy to break the myosin-actin cross bridge and to pump $\\text{Ca}^{2+}$ ions back into the sarcoplasmic reticulum.",
+      "right": "ATP binding is required to break the myosin-actin cross bridge, and ATP-driven active transport pumps $\\text{Ca}^{2+}$ ions out of the sarcoplasm for relaxation. Splitting ATP releases energy rather than using it up, so row B is right.",
+      "wrong": {
+        "A": "Breaking the cross bridge and pumping $\\text{Ca}^{2+}$ ions both use energy from ATP, but releasing ADP and $\\text{P}_\\text{i}$ happens when ATP breaks down to supply energy, not as an energy-consuming step.",
+        "C": "This gets every column backwards: breaking the cross bridge and removing $\\text{Ca}^{2+}$ ions both require energy, whereas ATP breakdown supplies energy rather than using it.",
+        "D": "Two statements are true: energy from ATP is used both to break the myosin-actin cross bridge and to actively pump $\\text{Ca}^{2+}$ ions out of the sarcoplasm."
+      },
+      "checked": "machine"
+    }
+  }
+}
