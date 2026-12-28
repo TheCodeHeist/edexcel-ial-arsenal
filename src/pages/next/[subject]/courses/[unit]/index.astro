@@ -1,7 +1,8 @@
 ---
 /* A unit's revision courses (issue #11), at /next/<subject>/courses/<unit>/. Several people can each make a course
    for the same unit; they are listed with the one maintainers recommend first, then the ones covering most of the
-   spec. Each card says who teaches it (whose videos it is made of), who put it together, how long it is, how much of the spec it covers and how far the student is.
+   spec, under an "At a glance" table when there are several (who teaches, how, how long, how much of the spec, how
+   many past papers to sit inside it), so a student can choose without reading every card. Each card says who teaches it (whose videos it is made of), who put it together, how long it is, how much of the spec it covers and how far the student is.
    Units with no course yet get this page too, saying so, so a link to any unit's courses always works. */
 import Shell from '../../../../../layouts/Shell.astro';
 import PageHeader from '../../../../../components/blocks/page-header/PageHeader.astro';
@@ -11,7 +12,7 @@ import Button from '../../../../../components/ui/button/Button.astro';
 import CourseMeter from '../../../../../components/courses/CourseMeter.svelte';
 import { emptyClass } from '../../../../../components/ui/empty/variants';
 import { NEXT_SUBJECTS, type PaperSubject } from '../../../../../data/paperSubjects';
-import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits } from '../../../../../lib/papers/courses';
+import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits, styleWords } from '../../../../../lib/papers/courses';
 import { studioUrl } from '../../../../../lib/contribute';
 import { hours } from '../../../../../lib/papers/courseTime';
 
@@ -35,6 +36,33 @@ const courses = coursesFor(s.id, unit.code);
       : `${courses.length} courses, made by different students. Pick the one that suits how much time you have.`}
   </PageHeader>
 
+  {courses.length > 1 && (
+    <section class="sec cs-glance" aria-labelledby="cs-glance-h">
+      <h2 id="cs-glance-h" class="cs-glance-h">At a glance</h2>
+      <div class="ui-table-wrap">
+        <table class="ui-table">
+          <thead>
+            <tr><th scope="col">Course</th><th scope="col" class="num">Time</th><th scope="col" class="num">Spec points</th><th scope="col" class="num">Papers to sit</th></tr>
+          </thead>
+          <tbody>
+            {courses.map((c) => (
+              <tr>
+                <th scope="row">
+                  <span class="cs-gn"><a href={c.href}>{c.teachers.length ? c.teachers.map((t) => t.name).join(' and ') : c.title}</a>
+                    {c.recommended && <Badge tone="accent">Recommended</Badge>}</span>
+                  <small>{styleWords(c)}</small>
+                </th>
+                <td class="num">{c.minutes > 0 ? hours(c.minutes).replace(/^about /, '') : '–'}</td>
+                <td class="num">{c.gaps.length ? <>{c.points - c.gaps.length} of {c.points}</> : 'All'}</td>
+                <td class="num">{c.style.papers || '–'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
   <section class="sec" aria-label={`${unit.code} courses`}>
     {courses.length > 0 ? (
       <ul class="cs-list">
@@ -44,6 +72,7 @@ const courses = coursesFor(s.id, unit.code);
             <Card as="li" variant="inset" class="cs-card">
               <p class="cs-tags">
                 {c.recommended && <Badge tone="accent">Recommended</Badge>}
+                {c.gaps.length > 0 && <Badge>Partial</Badge>}
                 <span>{c.lessons.length} lessons{c.minutes > 0 && ` · ${hours(c.minutes)}`} · covers {c.points - c.gaps.length} of {c.points} spec points</span>
               </p>
               <a class="cs-link" href={c.href}><b>{c.title}</b></a>
@@ -73,6 +102,19 @@ const courses = coursesFor(s.id, unit.code);
 </Shell>
 
 <style>
+  .cs-glance{margin-bottom:22px}
+  .cs-glance-h{margin:0 0 8px;font:600 11px/1.45 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cs-glance tbody th{min-width:12em}
+  .cs-gn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .cs-glance th a{color:var(--ink);text-decoration:none}
+  .cs-glance th a:hover{color:var(--hue-ink);text-decoration:underline}
+  .cs-glance th small{display:block;margin-top:2px;font-weight:400;color:var(--muted)}
+  .cs-glance td{white-space:nowrap}
+  /* the cards below carry the badge too; a phone needs the room */
+  :global(:root[data-surface="phone"]) .cs-glance .cs-gn :global(.chip){display:none}
+  :global(:root[data-surface="phone"]) .cs-glance tbody th{min-width:0}
+  :global(:root[data-surface="phone"]) .cs-glance thead th{white-space:normal}
+  :global(:root[data-surface="phone"]) .cs-glance td{white-space:normal}
   .cs-help{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 0;color:var(--muted);font-size:14px}
   .cs-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0}
   .cs-list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
