@@ -1,0 +1,1364 @@
+{
+ "title": "M1 with Maths Deity",
+ "intro": "The whole of M1, taught on video by Maths Deity, section by section in the order of the Pearson M1 textbook. Most chapters also have his earlier video on the whole chapter, for a recap. Each chapter ends with real past-paper questions on it. Then two full M1 papers worked through.",
+ "sections": [
+  {
+   "title": "Mathematical models",
+   "lessons": [
+    {
+     "id": "constructing-a-model",
+     "title": "Constructing a model",
+     "points": [
+      "M1.1.1"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-181"
+      }
+     ]
+    },
+    {
+     "id": "modelling-assumptions",
+     "title": "Modelling assumptions",
+     "points": [
+      "M1.1.1"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-182"
+      }
+     ]
+    },
+    {
+     "id": "quantities-and-units",
+     "title": "Quantities and units",
+     "points": [
+      "M1.1.1"
+     ],
+     "minutes": 11,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-183"
+      }
+     ]
+    },
+    {
+     "id": "key-points-1",
+     "title": "Key points: mathematical models",
+     "points": [
+      "M1.1.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- A mathematical model is a simplified version of a real situation, so you can work it out with maths. You make a model, use it to predict, compare the predictions with what really happens, then improve the model.\n- Common modelling words, and what they let you ignore:"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Word",
+         "What it means"
+        ],
+        [
+         "Particle",
+         "The object's size doesn't matter, so its mass acts at one point"
+        ],
+        [
+         "Light",
+         "The object's mass is so small you ignore it (a light string or rod)"
+        ],
+        [
+         "Inextensible",
+         "The string doesn't stretch, so everything joined by it has the same acceleration"
+        ],
+        [
+         "Smooth",
+         "There is no friction"
+        ],
+        [
+         "Rough",
+         "There is friction"
+        ],
+        [
+         "Uniform",
+         "The mass is spread evenly, so it acts at the centre"
+        ],
+        [
+         "Rigid",
+         "The object doesn't bend"
+        ],
+        [
+         "Bead",
+         "A particle with a hole through it, which moves along a wire or string"
+        ],
+        [
+         "Peg",
+         "A support that is fixed; it can be rough or smooth"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "- Air resistance is usually ignored, and the acceleration due to gravity is taken as $g = 9.8 \\text{ m s}^{-2}$.\n- Use SI units: metres, kilograms, seconds, newtons. $1 \\text{ N}$ is the force that gives $1 \\text{ kg}$ an acceleration of $1 \\text{ m s}^{-2}$. Weight is $W = mg$.\n- Scalars have size only (distance, speed, time, mass). Vectors have size and direction (displacement, velocity, acceleration, force)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A ball is modelled as a particle. What does that let you ignore?",
+         "options": [
+          "Its mass",
+          "Its size, and so any spin or air resistance from its shape",
+          "The force of gravity on it",
+          "Friction on it"
+         ],
+         "answer": 1,
+         "why": "A particle has mass but no size, so its whole mass acts at one point."
+        },
+        {
+         "q": "Two particles are joined by a light inextensible string. Why does \"inextensible\" matter?",
+         "options": [
+          "The tension is zero",
+          "The string has no mass",
+          "The particles have the same acceleration",
+          "The string can't break"
+         ],
+         "answer": 2,
+         "why": "The string doesn't stretch, so the particles move together. \"Light\" is the word that means it has no mass."
+        },
+        {
+         "q": "Which of these is a vector?",
+         "options": [
+          "Speed",
+          "Distance",
+          "Mass",
+          "Velocity"
+         ],
+         "answer": 3,
+         "why": "Velocity has a direction as well as a size. Speed is its size only."
+        },
+        {
+         "q": "What is the weight of a $5 \\text{ kg}$ box, using $g = 9.8 \\text{ m s}^{-2}$?",
+         "options": [
+          "$5 \\text{ N}$",
+          "$49 \\text{ N}$",
+          "$0.51 \\text{ N}$",
+          "$14.8 \\text{ N}$"
+         ],
+         "answer": 1,
+         "why": "$W = mg = 5 \\times 9.8 = 49 \\text{ N}$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: mathematical models",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M1.1.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Constant acceleration",
+   "lessons": [
+    {
+     "id": "displacement-time-graphs",
+     "title": "Displacement-time graphs",
+     "points": [
+      "M1.3.1"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-184"
+      }
+     ]
+    },
+    {
+     "id": "velocity-time-graphs",
+     "title": "Velocity-time graphs",
+     "points": [
+      "M1.3.1"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-185"
+      }
+     ]
+    },
+    {
+     "id": "acceleration-time-graphs",
+     "title": "Acceleration-time graphs",
+     "points": [
+      "M1.3.1"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-186"
+      }
+     ]
+    },
+    {
+     "id": "constant-acceleration-formulae-1",
+     "title": "Constant acceleration formulae 1",
+     "points": [
+      "M1.3.1"
+     ],
+     "minutes": 37,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-187"
+      }
+     ]
+    },
+    {
+     "id": "constant-acceleration-formulae-2",
+     "title": "Constant acceleration formulae 2",
+     "points": [
+      "M1.3.1"
+     ],
+     "minutes": 45,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-188"
+      }
+     ]
+    },
+    {
+     "id": "vertical-motion-under-gravity",
+     "title": "Vertical motion under gravity",
+     "points": [
+      "M1.3.1"
+     ],
+     "minutes": 43,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-189"
+      }
+     ]
+    },
+    {
+     "id": "recap-2",
+     "title": "Recap: the whole chapter",
+     "points": [
+      "M1.3.1"
+     ],
+     "minutes": 69,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-190"
+      }
+     ]
+    },
+    {
+     "id": "key-points-2",
+     "title": "Key points: constant acceleration",
+     "points": [
+      "M1.3.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Graphs"
+      },
+      {
+       "type": "text",
+       "text": "- On a displacement-time graph, the gradient is the velocity.\n- On a velocity-time graph, the gradient is the acceleration, and the area under the graph is the displacement.\n- On an acceleration-time graph, the area under the graph is the change in velocity."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "The constant acceleration (suvat) formulae"
+      },
+      {
+       "type": "text",
+       "text": "$s$ is displacement, $u$ is starting velocity, $v$ is final velocity, $a$ is acceleration and $t$ is time.\n\n- $v = u + at$\n- $s = \\left(\\frac{u + v}{2}\\right)t$\n- $v^2 = u^2 + 2as$\n- $s = ut + \\frac{1}{2}at^2$\n- $s = vt - \\frac{1}{2}at^2$\n\nWrite down the five letters, fill in the three you know, and pick the formula without the one you don't need. They only work when the acceleration is constant."
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Vertical motion under gravity"
+      },
+      {
+       "type": "text",
+       "text": "- Choose a positive direction (usually up) and stick to it. If up is positive, $a = -9.8 \\text{ m s}^{-2}$.\n- At the highest point, $v = 0$.\n- If the particle lands below where it started, $s$ is negative."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A car starts from rest and accelerates at $2 \\text{ m s}^{-2}$ for $5 \\text{ s}$. How far does it go?",
+         "options": [
+          "$10 \\text{ m}$",
+          "$50 \\text{ m}$",
+          "$25 \\text{ m}$",
+          "$20 \\text{ m}$"
+         ],
+         "answer": 2,
+         "why": "$s = ut + \\frac{1}{2}at^2 = 0 + \\frac{1}{2} \\times 2 \\times 5^2 = 25 \\text{ m}$."
+        },
+        {
+         "q": "On a velocity-time graph, what does the area under the graph give you?",
+         "options": [
+          "The displacement",
+          "The acceleration",
+          "The average speed",
+          "The time taken"
+         ],
+         "answer": 0,
+         "why": "Area is velocity times time, which is displacement. The gradient gives the acceleration."
+        },
+        {
+         "q": "A ball is thrown straight up at $14.7 \\text{ m s}^{-1}$. How high does it go, using $g = 9.8 \\text{ m s}^{-2}$?",
+         "options": [
+          "$7.5 \\text{ m}$",
+          "$1.5 \\text{ m}$",
+          "$22.05 \\text{ m}$",
+          "$11.025 \\text{ m}$"
+         ],
+         "answer": 3,
+         "why": "At the top $v = 0$. $v^2 = u^2 + 2as$ gives $0 = 14.7^2 - 2 \\times 9.8 \\times s$, so $s = \\frac{216.09}{19.6} = 11.025 \\text{ m}$."
+        },
+        {
+         "q": "A cyclist slows from $12 \\text{ m s}^{-1}$ to $4 \\text{ m s}^{-1}$ in $4 \\text{ s}$. What is the acceleration?",
+         "options": [
+          "$2 \\text{ m s}^{-2}$",
+          "$-2 \\text{ m s}^{-2}$",
+          "$-4 \\text{ m s}^{-2}$",
+          "$4 \\text{ m s}^{-2}$"
+         ],
+         "answer": 1,
+         "why": "$a = \\frac{v - u}{t} = \\frac{4 - 12}{4} = -2$. It's negative because the cyclist is slowing down."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: constant acceleration",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M1.3.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vectors in mechanics",
+   "lessons": [
+    {
+     "id": "working-with-vectors",
+     "title": "Working with vectors",
+     "points": [
+      "M1.2.1"
+     ],
+     "minutes": 26,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-191"
+      }
+     ]
+    },
+    {
+     "id": "vectors-in-i-and-j-notation",
+     "title": "Vectors in i and j notation",
+     "points": [
+      "M1.2.1",
+      "M1.2.2"
+     ],
+     "minutes": 27,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-192"
+      }
+     ]
+    },
+    {
+     "id": "velocity-as-a-vector",
+     "title": "Velocity as a vector",
+     "points": [
+      "M1.2.2"
+     ],
+     "minutes": 9,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-193"
+      }
+     ]
+    },
+    {
+     "id": "velocity-and-time-problems-with-vectors",
+     "title": "Velocity and time problems with vectors",
+     "points": [
+      "M1.2.2"
+     ],
+     "minutes": 24,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-194"
+      }
+     ]
+    },
+    {
+     "id": "recap-3",
+     "title": "Recap: the whole chapter",
+     "points": [
+      "M1.2.1",
+      "M1.2.2"
+     ],
+     "minutes": 38,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-195"
+      }
+     ]
+    },
+    {
+     "id": "key-points-3",
+     "title": "Key points: vectors in mechanics",
+     "points": [
+      "M1.2.1",
+      "M1.2.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- A vector has a size (its magnitude) and a direction. $\\mathbf{i}$ is a unit vector to the right (east) and $\\mathbf{j}$ a unit vector up (north).\n- The magnitude of $a\\mathbf{i} + b\\mathbf{j}$ is $\\sqrt{a^2 + b^2}$. Its direction is found with $\\tan\\theta = \\frac{b}{a}$; draw a sketch to see which angle the question wants.\n- Speed is the magnitude of velocity.\n- For constant velocity $\\mathbf{v}$: $\\mathbf{r} = \\mathbf{r}_0 + \\mathbf{v}t$, where $\\mathbf{r}_0$ is the starting position.\n- For constant acceleration, the vector forms work too: $\\mathbf{v} = \\mathbf{u} + \\mathbf{a}t$ and $\\mathbf{r} = \\mathbf{r}_0 + \\mathbf{u}t + \\frac{1}{2}\\mathbf{a}t^2$.\n- \"Due north-east\" means the $\\mathbf{i}$ and $\\mathbf{j}$ parts are equal and positive. \"Parallel to $\\mathbf{i} - 2\\mathbf{j}$\" means the vector is a multiple of $\\mathbf{i} - 2\\mathbf{j}$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is the speed of a particle with velocity $(6\\mathbf{i} - 8\\mathbf{j}) \\text{ m s}^{-1}$?",
+         "options": [
+          "$14 \\text{ m s}^{-1}$",
+          "$2 \\text{ m s}^{-1}$",
+          "$10 \\text{ m s}^{-1}$",
+          "$100 \\text{ m s}^{-1}$"
+         ],
+         "answer": 2,
+         "why": "$\\sqrt{6^2 + (-8)^2} = \\sqrt{100} = 10$."
+        },
+        {
+         "q": "A boat starts at $(2\\mathbf{i} + 3\\mathbf{j}) \\text{ m}$ and moves at $(\\mathbf{i} - \\mathbf{j}) \\text{ m s}^{-1}$. Where is it after $4 \\text{ s}$?",
+         "options": [
+          "$(6\\mathbf{i} - \\mathbf{j}) \\text{ m}$",
+          "$(3\\mathbf{i} + 2\\mathbf{j}) \\text{ m}$",
+          "$(4\\mathbf{i} - 4\\mathbf{j}) \\text{ m}$",
+          "$(8\\mathbf{i} + 12\\mathbf{j}) \\text{ m}$"
+         ],
+         "answer": 0,
+         "why": "$\\mathbf{r} = (2\\mathbf{i} + 3\\mathbf{j}) + 4(\\mathbf{i} - \\mathbf{j}) = 6\\mathbf{i} - \\mathbf{j}$."
+        },
+        {
+         "q": "A velocity $(p\\mathbf{i} + 5\\mathbf{j}) \\text{ m s}^{-1}$ is parallel to $2\\mathbf{i} + \\mathbf{j}$. What is $p$?",
+         "options": [
+          "$2.5$",
+          "$5$",
+          "$2$",
+          "$10$"
+         ],
+         "answer": 3,
+         "why": "It must be a multiple of $2\\mathbf{i} + \\mathbf{j}$. The $\\mathbf{j}$ part is $5$ times bigger, so $p = 5 \\times 2 = 10$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: vectors in mechanics",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M1.2.1",
+        "M1.2.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dynamics of a particle moving in a straight line",
+   "lessons": [
+    {
+     "id": "force-diagrams",
+     "title": "Force diagrams",
+     "points": [
+      "M1.4.1"
+     ],
+     "minutes": 16,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-196"
+      }
+     ]
+    },
+    {
+     "id": "forces-as-vectors",
+     "title": "Forces as vectors",
+     "points": [
+      "M1.4.1",
+      "M1.2.2"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-197"
+      }
+     ]
+    },
+    {
+     "id": "forces-and-acceleration",
+     "title": "Forces and acceleration",
+     "points": [
+      "M1.4.1"
+     ],
+     "minutes": 27,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-198"
+      }
+     ]
+    },
+    {
+     "id": "motion-in-two-dimensions",
+     "title": "Motion in two dimensions",
+     "points": [
+      "M1.4.1",
+      "M1.2.2"
+     ],
+     "minutes": 23,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-199"
+      }
+     ]
+    },
+    {
+     "id": "connected-particles",
+     "title": "Connected particles",
+     "points": [
+      "M1.4.2"
+     ],
+     "minutes": 47,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-200"
+      }
+     ]
+    },
+    {
+     "id": "pulleys",
+     "title": "Pulleys",
+     "points": [
+      "M1.4.2"
+     ],
+     "minutes": 52,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-201"
+      }
+     ]
+    },
+    {
+     "id": "recap-4",
+     "title": "Recap: the whole chapter",
+     "points": [
+      "M1.4.1",
+      "M1.4.2"
+     ],
+     "minutes": 80,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-202"
+      }
+     ]
+    },
+    {
+     "id": "key-points-4",
+     "title": "Key points: dynamics of a particle moving in a straight line",
+     "points": [
+      "M1.4.1",
+      "M1.2.2",
+      "M1.4.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- Newton's first law: an object stays at rest, or moves at constant velocity, unless a resultant force acts on it.\n- Newton's second law: $F = ma$, where $F$ is the resultant force in the direction of the acceleration.\n- Newton's third law: if A pushes on B, then B pushes back on A with an equal force in the opposite direction.\n- Draw a force diagram first, with every force: weight $mg$, normal reaction $R$, tension $T$, friction, any pushes or pulls.\n- If there's no acceleration in a direction (such as up from a table), the forces in that direction balance.\n- With vectors, $\\mathbf{F} = m\\mathbf{a}$ works on the $\\mathbf{i}$ and $\\mathbf{j}$ parts separately. Add the forces to get the resultant first.\n- Connected particles: if the string is light and inextensible, the particles have the same acceleration and the tension is the same all along it. Write $F = ma$ for each particle separately, or for the whole system to find the acceleration.\n- Over a smooth pulley, the tension is the same on both sides.\n- When a string goes slack (for example, one particle hits the ground), the tension becomes zero and each particle moves on by itself."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A $4 \\text{ kg}$ box is pulled along a smooth floor by a horizontal force of $10 \\text{ N}$. What is its acceleration?",
+         "options": [
+          "$2.5 \\text{ m s}^{-2}$",
+          "$40 \\text{ m s}^{-2}$",
+          "$0.4 \\text{ m s}^{-2}$",
+          "$14 \\text{ m s}^{-2}$"
+         ],
+         "answer": 0,
+         "why": "$a = \\frac{F}{m} = \\frac{10}{4} = 2.5$."
+        },
+        {
+         "q": "A $2 \\text{ kg}$ particle is acted on by forces $(3\\mathbf{i} + \\mathbf{j}) \\text{ N}$ and $(\\mathbf{i} + 5\\mathbf{j}) \\text{ N}$. What is its acceleration?",
+         "options": [
+          "$(4\\mathbf{i} + 6\\mathbf{j}) \\text{ m s}^{-2}$",
+          "$(8\\mathbf{i} + 12\\mathbf{j}) \\text{ m s}^{-2}$",
+          "$(2\\mathbf{i} + 3\\mathbf{j}) \\text{ m s}^{-2}$",
+          "$(1.5\\mathbf{i} + 0.5\\mathbf{j}) \\text{ m s}^{-2}$"
+         ],
+         "answer": 2,
+         "why": "The resultant is $4\\mathbf{i} + 6\\mathbf{j}$. Divide by $m = 2$."
+        },
+        {
+         "q": "Particles of mass $3 \\text{ kg}$ and $2 \\text{ kg}$ hang either side of a smooth pulley on a light inextensible string. What is their acceleration, using $g = 9.8 \\text{ m s}^{-2}$?",
+         "options": [
+          "$9.8 \\text{ m s}^{-2}$",
+          "$1.96 \\text{ m s}^{-2}$",
+          "$4.9 \\text{ m s}^{-2}$",
+          "$3.27 \\text{ m s}^{-2}$"
+         ],
+         "answer": 1,
+         "why": "For the whole system, the resultant force is $3g - 2g = g$ and the total mass is $5$, so $a = \\frac{g}{5} = 1.96$."
+        },
+        {
+         "q": "A lift of mass $500 \\text{ kg}$ accelerates upwards at $0.2 \\text{ m s}^{-2}$. What is the tension in its cable, using $g = 9.8 \\text{ m s}^{-2}$?",
+         "options": [
+          "$4800 \\text{ N}$",
+          "$100 \\text{ N}$",
+          "$4900 \\text{ N}$",
+          "$5000 \\text{ N}$"
+         ],
+         "answer": 3,
+         "why": "$T - 500g = 500 \\times 0.2$, so $T = 4900 + 100 = 5000 \\text{ N}$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: dynamics of a particle moving in a straight line",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M1.4.1",
+        "M1.2.2",
+        "M1.4.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Forces and friction",
+   "lessons": [
+    {
+     "id": "resolving-forces",
+     "title": "Resolving forces",
+     "points": [
+      "M1.5.1"
+     ],
+     "minutes": 38,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-203"
+      }
+     ]
+    },
+    {
+     "id": "inclined-planes",
+     "title": "Inclined planes",
+     "points": [
+      "M1.5.1",
+      "M1.4.1"
+     ],
+     "minutes": 39,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-204"
+      }
+     ]
+    },
+    {
+     "id": "friction",
+     "title": "Friction",
+     "points": [
+      "M1.4.4"
+     ],
+     "minutes": 46,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-205"
+      }
+     ]
+    },
+    {
+     "id": "recap-5",
+     "title": "Recap: the whole chapter",
+     "points": [
+      "M1.5.1",
+      "M1.4.4"
+     ],
+     "minutes": 48,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-206"
+      }
+     ]
+    },
+    {
+     "id": "key-points-5",
+     "title": "Key points: forces and friction",
+     "points": [
+      "M1.5.1",
+      "M1.4.1",
+      "M1.4.4"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- To resolve a force $F$ at angle $\\theta$ to a direction: the part along that direction is $F\\cos\\theta$, and the part at right angles to it is $F\\sin\\theta$.\n- On a slope at angle $\\alpha$ to the horizontal, resolve along and at right angles to the slope. The weight $mg$ has a part $mg\\sin\\alpha$ down the slope and $mg\\cos\\alpha$ into the slope.\n- With no other forces at right angles to the slope, $R = mg\\cos\\alpha$.\n- Friction acts against the motion (or the way the object would move). When it's moving, $F = \\mu R$, where $\\mu$ is the coefficient of friction.\n- A push or pull at an angle changes $R$, so find $R$ by resolving before you use $F = \\mu R$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A force of $20 \\text{ N}$ acts at $30°$ above the horizontal. What is its horizontal part?",
+         "options": [
+          "$10 \\text{ N}$",
+          "$17.3 \\text{ N}$ (to 3 s.f.)",
+          "$20 \\text{ N}$",
+          "$11.5 \\text{ N}$"
+         ],
+         "answer": 1,
+         "why": "$20\\cos 30° = 17.3 \\text{ N}$. The vertical part is $20\\sin 30° = 10 \\text{ N}$."
+        },
+        {
+         "q": "A particle of mass $m$ rests on a smooth slope at angle $\\alpha$. What is the normal reaction?",
+         "options": [
+          "$mg$",
+          "$mg\\sin\\alpha$",
+          "$mg\\cos\\alpha$",
+          "$mg\\tan\\alpha$"
+         ],
+         "answer": 2,
+         "why": "Resolving at right angles to the slope, $R = mg\\cos\\alpha$."
+        },
+        {
+         "q": "A $10 \\text{ kg}$ box slides along a rough horizontal floor with $\\mu = 0.3$. What is the friction, using $g = 9.8 \\text{ m s}^{-2}$?",
+         "options": [
+          "$3 \\text{ N}$",
+          "$98 \\text{ N}$",
+          "$32.7 \\text{ N}$",
+          "$29.4 \\text{ N}$"
+         ],
+         "answer": 3,
+         "why": "$R = 10g = 98 \\text{ N}$, so $F = \\mu R = 0.3 \\times 98 = 29.4 \\text{ N}$."
+        },
+        {
+         "q": "A box on a rough floor is pulled by a rope at an angle above the horizontal. Compared with a horizontal pull, the normal reaction is:",
+         "options": [
+          "Smaller, because the rope pulls partly upwards",
+          "Bigger",
+          "The same"
+         ],
+         "answer": 0,
+         "why": "The upward part of the tension takes some of the weight, so $R = mg - T\\sin\\theta$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: forces and friction",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M1.5.1",
+        "M1.4.1",
+        "M1.4.4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Momentum and impulse",
+   "lessons": [
+    {
+     "id": "momentum-in-one-dimension",
+     "title": "Momentum in one dimension",
+     "points": [
+      "M1.4.3"
+     ],
+     "minutes": 24,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-207"
+      }
+     ]
+    },
+    {
+     "id": "conservation-of-momentum",
+     "title": "Conservation of momentum",
+     "points": [
+      "M1.4.3"
+     ],
+     "minutes": 32,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-208"
+      }
+     ]
+    },
+    {
+     "id": "recap-6",
+     "title": "Recap: the whole chapter",
+     "points": [
+      "M1.4.3"
+     ],
+     "minutes": 22,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-209"
+      }
+     ]
+    },
+    {
+     "id": "key-points-6",
+     "title": "Key points: momentum and impulse",
+     "points": [
+      "M1.4.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- Momentum $= mv$, measured in $\\text{N s}$ (or $\\text{kg m s}^{-1}$). It has a direction, so choose a positive direction.\n- Impulse $= Ft$ for a constant force, and impulse $= mv - mu$: the change in momentum.\n- Conservation of momentum: when two particles collide, the total momentum before equals the total momentum after.\n\n$$m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$$\n\n- Draw \"before\" and \"after\" diagrams with every velocity, and an arrow for the positive direction. A velocity the other way is negative.\n- The impulse on A from B is equal and opposite to the impulse on B from A.\n- If the particles coalesce (stick together), they move off with one common velocity."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A $0.5 \\text{ kg}$ ball hits a wall at $6 \\text{ m s}^{-1}$ and bounces straight back at $4 \\text{ m s}^{-1}$. What impulse does the wall give it?",
+         "options": [
+          "$1 \\text{ N s}$",
+          "$5 \\text{ N s}$",
+          "$10 \\text{ N s}$",
+          "$2 \\text{ N s}$"
+         ],
+         "answer": 1,
+         "why": "Take away from the wall as positive: $0.5 \\times 4 - 0.5 \\times (-6) = 2 + 3 = 5 \\text{ N s}$."
+        },
+        {
+         "q": "A $2 \\text{ kg}$ particle moving at $5 \\text{ m s}^{-1}$ hits a $3 \\text{ kg}$ particle at rest, and they stick together. What is their speed afterwards?",
+         "options": [
+          "$5 \\text{ m s}^{-1}$",
+          "$3.33 \\text{ m s}^{-1}$",
+          "$2.5 \\text{ m s}^{-1}$",
+          "$2 \\text{ m s}^{-1}$"
+         ],
+         "answer": 3,
+         "why": "Momentum before is $2 \\times 5 = 10$. After, $5v = 10$, so $v = 2$."
+        },
+        {
+         "q": "A constant force of $8 \\text{ N}$ acts on a particle for $3 \\text{ s}$. What is the change in its momentum?",
+         "options": [
+          "$24 \\text{ N s}$",
+          "$2.67 \\text{ N s}$",
+          "$11 \\text{ N s}$"
+         ],
+         "answer": 0,
+         "why": "The impulse is $Ft = 8 \\times 3 = 24 \\text{ N s}$, and impulse is the change in momentum."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: momentum and impulse",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M1.4.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Statics of a particle",
+   "lessons": [
+    {
+     "id": "static-particles",
+     "title": "Static particles",
+     "points": [
+      "M1.5.2"
+     ],
+     "minutes": 27,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-210"
+      }
+     ]
+    },
+    {
+     "id": "modelling-with-statics",
+     "title": "Modelling with statics",
+     "points": [
+      "M1.5.2"
+     ],
+     "minutes": 32,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-211"
+      }
+     ]
+    },
+    {
+     "id": "friction-and-static-particles",
+     "title": "Friction and static particles",
+     "points": [
+      "M1.5.3"
+     ],
+     "minutes": 46,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-212"
+      }
+     ]
+    },
+    {
+     "id": "recap-7",
+     "title": "Recap: the whole chapter",
+     "points": [
+      "M1.5.2",
+      "M1.5.3"
+     ],
+     "minutes": 36,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-213"
+      }
+     ]
+    },
+    {
+     "id": "key-points-7",
+     "title": "Key points: statics of a particle",
+     "points": [
+      "M1.5.2",
+      "M1.5.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- A particle in equilibrium has no resultant force on it, so it stays at rest or moves at constant velocity.\n- Resolve in two directions at right angles and set each total to zero. Choose directions that cut down the work, such as along and at right angles to a slope.\n- With three forces, you can also draw a closed triangle of forces and use the sine or cosine rule.\n- Tension pulls away from an object along a string. Thrust pushes along a rod.\n- Friction can take any size up to a limit: $F \\le \\mu R$. On the point of slipping (limiting equilibrium), $F = \\mu R$.\n- Friction acts against the way the object would move. If you don't know which way that is, try each case."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A particle hangs at rest on a string. Its weight is $20 \\text{ N}$. What is the tension?",
+         "options": [
+          "$0 \\text{ N}$",
+          "$20 \\text{ N}$",
+          "$196 \\text{ N}$",
+          "$10 \\text{ N}$"
+         ],
+         "answer": 1,
+         "why": "It's in equilibrium, so the tension balances the weight."
+        },
+        {
+         "q": "A $5 \\text{ kg}$ box rests on a rough horizontal floor. A horizontal force of $10 \\text{ N}$ pushes it, but it doesn't move. The coefficient of friction is $0.4$. What is the friction, using $g = 9.8 \\text{ m s}^{-2}$?",
+         "options": [
+          "$19.6 \\text{ N}$",
+          "$2 \\text{ N}$",
+          "$10 \\text{ N}$",
+          "$49 \\text{ N}$"
+         ],
+         "answer": 2,
+         "why": "The box isn't moving, so friction just balances the push: $10 \\text{ N}$. The most it could be is $\\mu R = 0.4 \\times 49 = 19.6 \\text{ N}$."
+        },
+        {
+         "q": "A particle rests on a rough slope at angle $\\alpha$ and is about to slip down. Which is true?",
+         "options": [
+          "$F = mg\\cos\\alpha$",
+          "$\\mu = \\sin\\alpha$",
+          "$F < \\mu R$",
+          "$\\mu = \\tan\\alpha$"
+         ],
+         "answer": 3,
+         "why": "Limiting friction up the slope balances $mg\\sin\\alpha$, and $R = mg\\cos\\alpha$. So $\\mu mg\\cos\\alpha = mg\\sin\\alpha$, giving $\\mu = \\tan\\alpha$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-7",
+     "title": "Past-paper questions: statics of a particle",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M1.5.2",
+        "M1.5.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Moments",
+   "lessons": [
+    {
+     "id": "moments",
+     "title": "Moments",
+     "points": [
+      "M1.6.1"
+     ],
+     "minutes": 19,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-214"
+      }
+     ]
+    },
+    {
+     "id": "resultant-moments",
+     "title": "Resultant moments",
+     "points": [
+      "M1.6.1"
+     ],
+     "minutes": 18,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-215"
+      }
+     ]
+    },
+    {
+     "id": "equilibrium",
+     "title": "Equilibrium",
+     "points": [
+      "M1.6.1"
+     ],
+     "minutes": 33,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-216"
+      }
+     ]
+    },
+    {
+     "id": "centres-of-mass",
+     "title": "Centres of mass",
+     "points": [
+      "M1.6.1"
+     ],
+     "minutes": 36,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-217"
+      }
+     ]
+    },
+    {
+     "id": "tilting",
+     "title": "Tilting",
+     "points": [
+      "M1.6.1"
+     ],
+     "minutes": 25,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-218"
+      }
+     ]
+    },
+    {
+     "id": "recap-8",
+     "title": "Recap: the whole chapter",
+     "points": [
+      "M1.6.1"
+     ],
+     "minutes": 43,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-219"
+      }
+     ]
+    },
+    {
+     "id": "key-points-8",
+     "title": "Key points: moments",
+     "points": [
+      "M1.6.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- The moment of a force about a point is force $\\times$ perpendicular distance from the point to the line of the force. Units: $\\text{N m}$. Say which way it turns (clockwise or anticlockwise).\n- For a rigid body in equilibrium, the resultant force is zero, and the total moment about **any** point is zero.\n- Take moments about a point where an unknown force acts: that force then has no moment, so it drops out.\n- A uniform rod's weight acts at its midpoint. For a non-uniform rod, the centre of mass is somewhere else, and you may need to find it.\n- To find the centre of mass of particles on a line: $\\sum mx = \\bar{x}\\sum m$.\n- A rod on the point of tilting about a support: the reaction at the other support is zero."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A force of $12 \\text{ N}$ acts at right angles to a rod, $0.5 \\text{ m}$ from a pivot. What is its moment about the pivot?",
+         "options": [
+          "$24 \\text{ N m}$",
+          "$6 \\text{ N m}$",
+          "$12.5 \\text{ N m}$",
+          "$11.5 \\text{ N m}$"
+         ],
+         "answer": 1,
+         "why": "$12 \\times 0.5 = 6 \\text{ N m}$."
+        },
+        {
+         "q": "A uniform rod of length $4 \\text{ m}$ and weight $60 \\text{ N}$ rests on supports at each end. What does each support push up with?",
+         "options": [
+          "$60 \\text{ N}$",
+          "$15 \\text{ N}$",
+          "$30 \\text{ N}$",
+          "$240 \\text{ N}$"
+         ],
+         "answer": 2,
+         "why": "The weight acts at the middle, so by symmetry (or moments) the two reactions are equal and add to $60 \\text{ N}$."
+        },
+        {
+         "q": "A plank rests on two supports. A person walks along it until it is about to tilt about one support. What is true?",
+         "options": [
+          "The reaction at the other support is zero",
+          "Both reactions are equal",
+          "The plank's weight is zero",
+          "The reaction at the tilting support is zero"
+         ],
+         "answer": 0,
+         "why": "On the point of tilting, the plank is just about to lift off the other support."
+        },
+        {
+         "q": "Particles of mass $2 \\text{ kg}$ at $x = 0$ and $3 \\text{ kg}$ at $x = 5$ lie on a light rod. Where is their centre of mass?",
+         "options": [
+          "$x = 2.5$",
+          "$x = 2$",
+          "$x = 3.33$",
+          "$x = 3$"
+         ],
+         "answer": 3,
+         "why": "$\\bar{x} = \\frac{2 \\times 0 + 3 \\times 5}{2 + 3} = \\frac{15}{5} = 3$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-8",
+     "title": "Past-paper questions: moments",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "M1.6.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam practice",
+   "lessons": [
+    {
+     "id": "october-2021",
+     "title": "October 2021 paper, worked through",
+     "minutes": 56,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-220"
+      }
+     ]
+    },
+    {
+     "id": "may-2023",
+     "title": "May 2023 paper, worked through",
+     "minutes": 54,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-221"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

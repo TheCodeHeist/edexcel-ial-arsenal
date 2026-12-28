@@ -1,0 +1,1402 @@
+{
+ "title": "S1 with Maths Deity",
+ "intro": "S1, taught on video by Maths Deity, chapter by chapter in the order of the Pearson S1 textbook. He hasn't made videos for chapters 1 to 3, so those are written lessons, drafted by an AI. Each chapter ends with real past-paper questions on it. Then two full S1 papers worked through.",
+ "sections": [
+  {
+   "title": "Mathematical modelling",
+   "lessons": [
+    {
+     "id": "models-in-statistics",
+     "title": "Mathematical models in statistics",
+     "points": [
+      "S1.1.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "A **mathematical model** is a simplified version of a real situation that you can work with using maths. In statistics, a model is usually a probability distribution (such as the Normal distribution) or an equation (such as a regression line) that describes how data behaves."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "How a model is made"
+      },
+      {
+       "type": "text",
+       "text": "1. Spot a real-world problem.\n2. Make a model that describes it.\n3. Use the model to make predictions.\n4. Collect real data.\n5. Compare the predictions with the data.\n6. Change the model if it doesn't fit well, then repeat steps 3 to 5."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Why use one"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Good points",
+         "Weak points"
+        ],
+        [
+         "Quick and cheap compared with doing the real thing",
+         "It is simpler than real life, so it can't be exactly right"
+        ],
+        [
+         "Lets you make predictions",
+         "It may only work for a range of values"
+        ],
+        [
+         "Helps you understand the situation",
+         "It is only as good as the assumptions in it"
+        ],
+        [
+         "Shows how changing one thing affects the rest",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "In the exam, a question may ask you to describe a step of the process, or to give a reason a model might not fit. Write about the situation in the question, not in general."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A model's predictions don't match the data collected. What is the next step?",
+         "options": [
+          "Throw the data away",
+          "Change the model, then test it again",
+          "Collect the same data again until it matches",
+          "Use the model anyway"
+         ],
+         "answer": 1,
+         "why": "The cycle goes round again: refine the model, predict, and compare with data."
+        },
+        {
+         "q": "Which is a weak point of a mathematical model?",
+         "options": [
+          "It is quick and cheap",
+          "It can be used to make predictions",
+          "It simplifies the real situation, so it may not be accurate"
+         ],
+         "answer": 2,
+         "why": "Simplifying is what makes a model usable, but it's also why it can be wrong."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-1",
+     "title": "Past-paper questions: mathematical modelling",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S1.1.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Measures of location and spread",
+   "lessons": [
+    {
+     "id": "mean-median-and-mode",
+     "title": "Mean, median and mode",
+     "points": [
+      "S1.2.2"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Types of data"
+      },
+      {
+       "type": "text",
+       "text": "- **Qualitative** data are words, such as colours. **Quantitative** data are numbers.\n- **Discrete** data can only take certain values, such as the number of goals. **Continuous** data can take any value in a range, such as a height.\n- Continuous data are often grouped into classes, such as $10 \\le t < 20$. The **class boundaries** are $10$ and $20$, the **class width** is $10$ and the **midpoint** is $15$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "The three averages"
+      },
+      {
+       "type": "text",
+       "text": "- The **mean** is $\\bar{x} = \\frac{\\sum x}{n}$. From a frequency table, $\\bar{x} = \\frac{\\sum fx}{\\sum f}$.\n- The **median** is the middle value when the data are in order.\n- The **mode** is the most common value. For grouped data, the class with the highest frequency is the **modal class**.\n\nThe mean uses every value, but one extreme value pulls it a long way. The median isn't affected by extreme values. The mode is the only one that works for qualitative data."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Grouped data"
+      },
+      {
+       "type": "text",
+       "text": "With grouped data you don't know the exact values, so you can only estimate.\n\n- To estimate the **mean**, use each class's midpoint as $x$ in $\\frac{\\sum fx}{\\sum f}$.\n- To estimate the **median**, use **linear interpolation**: find the class it's in, then assume the values are spread evenly through that class."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Time, $t$ minutes",
+         "Frequency",
+         "Midpoint"
+        ],
+        [
+         "$0 \\le t < 10$",
+         "$5$",
+         "$5$"
+        ],
+        [
+         "$10 \\le t < 20$",
+         "$12$",
+         "$15$"
+        ],
+        [
+         "$20 \\le t < 30$",
+         "$8$",
+         "$25$"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "Estimated mean: $\\frac{5 \\times 5 + 12 \\times 15 + 8 \\times 25}{25} = \\frac{405}{25} = 16.2$ minutes.\n\nEstimated median: there are $25$ values, so for grouped data the median is the $\\frac{25}{2} = 12.5$th value. The first class holds $5$ values, so the median is $7.5$ values into the second class, which holds $12$ values over a width of $10$:\n\n$$Q_2 = 10 + \\frac{7.5}{12} \\times 10 = 16.25 \\text{ minutes}$$"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "What is the mean of $3$, $7$, $8$, $10$ and $12$?",
+         "options": [
+          "$10$",
+          "$7.5$",
+          "$8$",
+          "$9$"
+         ],
+         "answer": 2,
+         "why": "$\\sum x = 40$ and $n = 5$."
+        },
+        {
+         "q": "A data set has one very large value. Which average is affected least by it?",
+         "options": [
+          "The mean",
+          "The median",
+          "They are all affected the same"
+         ],
+         "answer": 1,
+         "why": "The median only depends on the middle of the ordered data."
+        },
+        {
+         "q": "In a grouped table, the class $20 \\le h < 30$ has frequency $6$. What $x$ value do you use for it when estimating the mean?",
+         "options": [
+          "$20$",
+          "$30$",
+          "$6$",
+          "$25$"
+         ],
+         "answer": 3,
+         "why": "Use the class midpoint, $\\frac{20 + 30}{2} = 25$."
+        },
+        {
+         "q": "Which type of data is the mass of an apple?",
+         "options": [
+          "Continuous",
+          "Discrete",
+          "Qualitative"
+         ],
+         "answer": 0,
+         "why": "A mass can take any value in a range."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quartiles-and-percentiles",
+     "title": "Quartiles and percentiles",
+     "points": [
+      "S1.2.2",
+      "S1.2.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "The **range** is the largest value minus the smallest. It's easy to find, but one extreme value changes it a lot. Measures built on quartiles and percentiles don't have that problem."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quartiles"
+      },
+      {
+       "type": "text",
+       "text": "The **lower quartile** $Q_1$ is a quarter of the way through the ordered data, the **median** $Q_2$ is half way, and the **upper quartile** $Q_3$ is three quarters of the way.\n\nFor a list of $n$ values, find $\\frac{n}{4}$ for $Q_1$ (or $\\frac{n}{2}$ for $Q_2$, or $\\frac{3n}{4}$ for $Q_3$):\n\n- If it is a whole number, take the mean of that value and the next one.\n- If it isn't, round up and take that value.\n\nFor the ten values $3, 5, 6, 8, 9, 11, 12, 15, 18, 20$:"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Quartile",
+         "Working",
+         "Value"
+        ],
+        [
+         "$Q_1$",
+         "$\\frac{10}{4} = 2.5$, round up to the 3rd value",
+         "$6$"
+        ],
+        [
+         "$Q_2$",
+         "$\\frac{10}{2} = 5$, mean of the 5th and 6th values",
+         "$10$"
+        ],
+        [
+         "$Q_3$",
+         "$\\frac{30}{4} = 7.5$, round up to the 8th value",
+         "$15$"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "The **interquartile range** is $\\text{IQR} = Q_3 - Q_1 = 15 - 6 = 9$. It's the spread of the middle half of the data."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Grouped data and percentiles"
+      },
+      {
+       "type": "text",
+       "text": "For grouped data, find the $\\frac{n}{4}$th value for $Q_1$ and the $\\frac{3n}{4}$th for $Q_3$, and use linear interpolation as you did for the median. Don't round.\n\nA **percentile** works the same way: the 10th percentile $P_{10}$ is the $\\frac{10n}{100}$th value. An **interpercentile range**, such as the 10th to 90th, is $P_{90} - P_{10}$."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Find the lower quartile of $2, 4, 5, 7, 9, 12, 14$.",
+         "options": [
+          "$5$",
+          "$3$",
+          "$4$",
+          "$4.5$"
+         ],
+         "answer": 2,
+         "why": "$n = 7$ and $\\frac{7}{4} = 1.75$, so round up and take the 2nd value, $4$."
+        },
+        {
+         "q": "$Q_1 = 12$ and $Q_3 = 30$. What is the interquartile range?",
+         "options": [
+          "$18$",
+          "$42$",
+          "$21$",
+          "$9$"
+         ],
+         "answer": 0,
+         "why": "$\\text{IQR} = 30 - 12 = 18$."
+        },
+        {
+         "q": "Grouped data have $n = 80$. Which value do you find for the 90th percentile?",
+         "options": [
+          "The 90th",
+          "The 8th",
+          "The 70th",
+          "The 72nd"
+         ],
+         "answer": 3,
+         "why": "$\\frac{90}{100} \\times 80 = 72$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "variance-and-standard-deviation",
+     "title": "Variance and standard deviation",
+     "points": [
+      "S1.2.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "The **variance** and **standard deviation** measure how spread out the data are around the mean. Unlike the range and IQR, they use every value."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "The formulae"
+      },
+      {
+       "type": "text",
+       "text": "$$\\sigma^2 = \\frac{\\sum x^2}{n} - \\bar{x}^2 \\qquad \\sigma = \\sqrt{\\sigma^2}$$\n\nYou'll also see it written with $S_{xx} = \\sum x^2 - \\frac{\\left(\\sum x\\right)^2}{n}$, so that $\\sigma^2 = \\frac{S_{xx}}{n}$. Both give the same answer.\n\nFor a frequency table, use $\\sigma^2 = \\frac{\\sum fx^2}{\\sum f} - \\bar{x}^2$, with midpoints for grouped data."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Worked example"
+      },
+      {
+       "type": "text",
+       "text": "For $2, 4, 4, 5, 10$: $\\sum x = 25$, so $\\bar{x} = 5$, and $\\sum x^2 = 4 + 16 + 16 + 25 + 100 = 161$.\n\n$$\\sigma^2 = \\frac{161}{5} - 5^2 = 32.2 - 25 = 7.2 \\qquad \\sigma = \\sqrt{7.2} = 2.68 \\text{ (3 s.f.)}$$\n\nThe standard deviation has the same units as the data, so it is the one you use to describe the spread. A common check: most of the data lie within $2$ standard deviations of the mean.\n\nSquare $\\bar{x}$ **after** dividing, not before: $\\frac{\\sum x^2}{n} - \\bar{x}^2$ is not the same as $\\frac{\\sum x^2 - \\sum x}{n}$."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$n = 10$, $\\sum x = 50$ and $\\sum x^2 = 290$. What is the variance?",
+         "options": [
+          "$29$",
+          "$24$",
+          "$4$",
+          "$2$"
+         ],
+         "answer": 2,
+         "why": "$\\bar{x} = 5$, so $\\sigma^2 = \\frac{290}{10} - 25 = 4$."
+        },
+        {
+         "q": "With the same data, what is the standard deviation?",
+         "options": [
+          "$2$",
+          "$4$",
+          "$16$",
+          "$\\sqrt{29}$"
+         ],
+         "answer": 0,
+         "why": "$\\sigma = \\sqrt{4} = 2$."
+        },
+        {
+         "q": "Why is the standard deviation often used instead of the variance to describe spread?",
+         "options": [
+          "It's always bigger",
+          "It ignores extreme values",
+          "It's in the same units as the data"
+         ],
+         "answer": 2,
+         "why": "The variance is in squared units, such as $\\text{cm}^2$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coding",
+     "title": "Coding",
+     "points": [
+      "S1.2.2",
+      "S1.2.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "**Coding** changes every value with the same formula, usually to make the numbers easier to work with. A question gives you a code such as\n\n$$y = \\frac{x - a}{b}$$\n\nand summary figures for $y$. You then work back to $x$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "What happens to the mean and standard deviation"
+      },
+      {
+       "type": "text",
+       "text": "- The mean goes through the same formula: $\\bar{y} = \\frac{\\bar{x} - a}{b}$.\n- Adding or taking away doesn't change the spread, but dividing does: $\\sigma_y = \\frac{\\sigma_x}{b}$. So the variance is divided by $b^2$.\n\nTo get back to $x$, rearrange: $\\bar{x} = b\\bar{y} + a$ and $\\sigma_x = b\\sigma_y$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Worked example"
+      },
+      {
+       "type": "text",
+       "text": "Masses $x$ grams are coded with $y = \\frac{x - 200}{5}$. For the coded data, $\\bar{y} = 3.2$ and $\\sigma_y = 1.4$.\n\n- $\\bar{x} = 5 \\times 3.2 + 200 = 216$ grams.\n- $\\sigma_x = 5 \\times 1.4 = 7$ grams. The $200$ makes no difference to the spread.\n\nThe median and quartiles follow the same rules as the mean, and the IQR follows the same rule as the standard deviation."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "Data are coded with $y = x - 50$. The standard deviation of $y$ is $6$. What is the standard deviation of $x$?",
+         "options": [
+          "$56$",
+          "$-44$",
+          "$6$",
+          "$300$"
+         ],
+         "answer": 2,
+         "why": "Taking away $50$ moves every value the same amount, so the spread doesn't change."
+        },
+        {
+         "q": "Data are coded with $y = \\frac{x - 10}{2}$, and $\\bar{y} = 4$. What is $\\bar{x}$?",
+         "options": [
+          "$-3$",
+          "$12$",
+          "$7$",
+          "$18$"
+         ],
+         "answer": 3,
+         "why": "$\\bar{x} = 2 \\times 4 + 10 = 18$."
+        },
+        {
+         "q": "With $y = \\frac{x - 10}{2}$, the variance of $y$ is $9$. What is the variance of $x$?",
+         "options": [
+          "$18$",
+          "$36$",
+          "$9$",
+          "$28$"
+         ],
+         "answer": 1,
+         "why": "$\\sigma_x = 2\\sigma_y = 2 \\times 3 = 6$, so the variance of $x$ is $36$. The variance is multiplied by $2^2$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-2",
+     "title": "Past-paper questions: measures of location and spread",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S1.2.2",
+        "S1.2.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Representations of data",
+   "lessons": [
+    {
+     "id": "outliers-and-box-plots",
+     "title": "Outliers and box plots",
+     "points": [
+      "S1.2.1",
+      "S1.2.4"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "An **outlier** is a value that is very different from the rest of the data. It may be a mistake, or a real but unusual value."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Spotting outliers"
+      },
+      {
+       "type": "text",
+       "text": "The question tells you the rule to use. The most common is: a value is an outlier if it is\n\n- more than $k \\times \\text{IQR}$ above $Q_3$, or\n- more than $k \\times \\text{IQR}$ below $Q_1$,\n\nwhere $k$ is given, often $1.5$. Another rule uses the mean: a value more than $2$ or $3$ standard deviations from the mean.\n\nFor $Q_1 = 20$, $Q_3 = 30$ and $k = 1.5$: $\\text{IQR} = 10$, so outliers are above $30 + 15 = 45$ or below $20 - 15 = 5$.\n\n**Cleaning** the data means removing values that are mistakes, such as a height of $16 \\text{ m}$ for a person. Don't remove a real value just because it's an outlier, and say why if you do remove one."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Box plots"
+      },
+      {
+       "type": "text",
+       "text": "A **box plot** shows five numbers on a scale: the smallest value, $Q_1$, the median, $Q_3$ and the largest value.\n\n- The box goes from $Q_1$ to $Q_3$, with a line at the median.\n- The whiskers go out to the smallest and largest values that are **not** outliers.\n- Outliers are drawn as crosses.\n\nTwo box plots drawn on the same scale make it easy to compare two sets of data."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$Q_1 = 14$ and $Q_3 = 22$. Using $1.5 \\times \\text{IQR}$, which value is an outlier?",
+         "options": [
+          "$30$",
+          "$4$",
+          "$35$",
+          "$33$"
+         ],
+         "answer": 2,
+         "why": "$\\text{IQR} = 8$, so outliers are above $22 + 12 = 34$ or below $14 - 12 = 2$. Only $35$ is past a limit."
+        },
+        {
+         "q": "On a box plot, where does the upper whisker end?",
+         "options": [
+          "At $Q_3$",
+          "At the largest value, always",
+          "At the largest value that isn't an outlier",
+          "At $Q_3 + 1.5 \\times \\text{IQR}$"
+         ],
+         "answer": 2,
+         "why": "Outliers are marked separately with a cross."
+        },
+        {
+         "q": "A survey of people's ages includes the value $214$. What should you do?",
+         "options": [
+          "Remove it: it must be a mistake",
+          "Keep it: every value counts",
+          "Replace it with the mean"
+         ],
+         "answer": 0,
+         "why": "No one is $214$ years old, so it's an error, not a real outlier."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stem-and-leaf-diagrams",
+     "title": "Stem and leaf diagrams",
+     "points": [
+      "S1.2.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "A **stem and leaf diagram** shows every value of a data set, in order, so you can see its shape and still read off each value.\n\n- The **stem** is the first digit (or digits) and the **leaf** is the last digit.\n- The leaves in each row go in order, smallest first.\n- Always give a **key**, such as $3 \\mid 7$ means $37$."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Stem",
+         "Leaves"
+        ],
+        [
+         "$1$",
+         "$2 \\quad 5 \\quad 8$"
+        ],
+        [
+         "$2$",
+         "$0 \\quad 3 \\quad 3 \\quad 7$"
+        ],
+        [
+         "$3$",
+         "$1 \\quad 4$"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "Key: $2 \\mid 3$ means $23$\n\nThis holds nine values: $12, 15, 18, 20, 23, 23, 27, 31, 34$. Because they are in order, the median is easy to find: the 5th value, $23$. The mode is $23$ too.\n\nA **back-to-back** stem and leaf diagram shares one stem between two data sets. The leaves of one set go to the left, read from the stem outwards, so you can compare the two sets' shapes."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "In a stem and leaf diagram with key $4 \\mid 2$ means $4.2$, what does $6 \\mid 8$ mean?",
+         "options": [
+          "$68$",
+          "$6.8$",
+          "$0.68$"
+         ],
+         "answer": 1,
+         "why": "The key shows the stem is the whole number part and the leaf is the tenths."
+        },
+        {
+         "q": "Using the diagram above, what is the range?",
+         "options": [
+          "$34$",
+          "$12$",
+          "$22$",
+          "$20$"
+         ],
+         "answer": 2,
+         "why": "$34 - 12 = 22$."
+        },
+        {
+         "q": "Why must a stem and leaf diagram have a key?",
+         "options": [
+          "To show what the stem and leaf mean, such as $37$ or $3.7$",
+          "To show how many values there are",
+          "To show the mean"
+         ],
+         "answer": 0,
+         "why": "Without a key, $3 \\mid 7$ could be $37$, $3.7$ or $370$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "histograms",
+     "title": "Histograms",
+     "points": [
+      "S1.2.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "A **histogram** shows grouped continuous data. It looks like a bar chart, but the **area** of each bar stands for the frequency, not the height. That way classes of different widths can be shown fairly."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Frequency density"
+      },
+      {
+       "type": "text",
+       "text": "The height of each bar is its **frequency density**:\n\n$$\\text{frequency density} = \\frac{\\text{frequency}}{\\text{class width}}$$"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Length, $l$ cm",
+         "Frequency",
+         "Class width",
+         "Frequency density"
+        ],
+        [
+         "$0 \\le l < 10$",
+         "$5$",
+         "$10$",
+         "$0.5$"
+        ],
+        [
+         "$10 \\le l < 20$",
+         "$12$",
+         "$10$",
+         "$1.2$"
+        ],
+        [
+         "$20 \\le l < 40$",
+         "$8$",
+         "$20$",
+         "$0.4$"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "The bars touch, because the data are continuous. Use the class boundaries for the edges of each bar."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "When area isn't exactly the frequency"
+      },
+      {
+       "type": "text",
+       "text": "Area is **proportional** to frequency, so sometimes $1$ unit of area stands for more (or less) than one value. If a bar has area $20 \\text{ cm}^2$ and you know it stands for $10$ values, then each $\\text{cm}^2$ stands for $0.5$ values. Use that to find the other frequencies.\n\nQuestions often ask for an estimate of how many values lie in part of a class. Take the right fraction of that bar's area."
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "A class $30 \\le t < 35$ has frequency $15$. What is its frequency density?",
+         "options": [
+          "$15$",
+          "$0.33$",
+          "$3$",
+          "$75$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{15}{5} = 3$."
+        },
+        {
+         "q": "On a histogram, what shows the frequency of a class?",
+         "options": [
+          "The height of the bar",
+          "The area of the bar",
+          "The width of the bar"
+         ],
+         "answer": 1,
+         "why": "The height is frequency density, so frequency is height times width."
+        },
+        {
+         "q": "The class $10 \\le l < 20$ has frequency $12$. Estimate how many values lie between $10$ and $15$.",
+         "options": [
+          "$6$",
+          "$12$",
+          "$5$",
+          "$3$"
+         ],
+         "answer": 0,
+         "why": "$10$ to $15$ is half the class, so take half the frequency."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "skewness-and-comparing-data",
+     "title": "Skewness and comparing data",
+     "points": [
+      "S1.2.4"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "text",
+       "text": "**Skewness** describes the shape of a distribution: whether its values bunch up on one side."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Three ways to measure it"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Shape",
+         "Quartiles",
+         "Mean, median and mode"
+        ],
+        [
+         "Symmetrical",
+         "$Q_3 - Q_2 = Q_2 - Q_1$",
+         "mean $=$ median $=$ mode"
+        ],
+        [
+         "Positive skew (long tail to the right)",
+         "$Q_3 - Q_2 > Q_2 - Q_1$",
+         "mean $>$ median $>$ mode"
+        ],
+        [
+         "Negative skew (long tail to the left)",
+         "$Q_3 - Q_2 < Q_2 - Q_1$",
+         "mean $<$ median $<$ mode"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "text": "A question may also give you a formula, such as $\\frac{3(\\text{mean} - \\text{median})}{\\text{standard deviation}}$. Then a positive value means positive skew, and a negative value means negative skew.\n\nAlways show the numbers you used, such as \"$Q_3 - Q_2 = 8 > Q_2 - Q_1 = 3$, so positive skew\"."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Comparing two data sets"
+      },
+      {
+       "type": "text",
+       "text": "Compare one **average** and one measure of **spread**, and say what each means in the context of the question.\n\n- If the data are symmetrical, compare the mean and standard deviation.\n- If the data are skewed or have outliers, compare the median and IQR, because they aren't pulled by extreme values.\n\nFor example: \"The median time for group A is $4$ minutes less than for group B, so group A were faster on average. Group A's IQR is smaller, so their times were more consistent.\""
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$Q_1 = 20$, $Q_2 = 24$ and $Q_3 = 35$. What is the skew?",
+         "options": [
+          "None: it's symmetrical",
+          "Positive",
+          "Negative"
+         ],
+         "answer": 1,
+         "why": "$Q_3 - Q_2 = 11$ is more than $Q_2 - Q_1 = 4$."
+        },
+        {
+         "q": "A distribution has mean $40$, median $44$ and mode $46$. What is the skew?",
+         "options": [
+          "Positive",
+          "None",
+          "Negative"
+         ],
+         "answer": 2,
+         "why": "mean $<$ median $<$ mode means negative skew."
+        },
+        {
+         "q": "Two data sets are both strongly skewed. Which measures should you compare?",
+         "options": [
+          "The mean and standard deviation",
+          "The mode and range",
+          "The median and IQR",
+          "The mean and range"
+         ],
+         "answer": 2,
+         "why": "The median and IQR aren't pulled about by a long tail or by outliers."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-3",
+     "title": "Past-paper questions: representations of data",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S1.2.1",
+        "S1.2.4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Probability",
+   "lessons": [
+    {
+     "id": "venn-diagrams",
+     "title": "Venn diagrams",
+     "points": [
+      "S1.3.1",
+      "S1.3.2"
+     ],
+     "minutes": 38,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-222"
+      }
+     ]
+    },
+    {
+     "id": "the-probability-formulae",
+     "title": "The probability formulae",
+     "points": [
+      "S1.3.2",
+      "S1.3.3",
+      "S1.3.4"
+     ],
+     "minutes": 41,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-223"
+      }
+     ]
+    },
+    {
+     "id": "tree-diagrams",
+     "title": "Tree diagrams",
+     "points": [
+      "S1.3.2",
+      "S1.3.3",
+      "S1.3.4"
+     ],
+     "minutes": 41,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-224"
+      }
+     ]
+    },
+    {
+     "id": "key-points-4",
+     "title": "Key points: probability",
+     "points": [
+      "S1.3.1",
+      "S1.3.2",
+      "S1.3.3",
+      "S1.3.4"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- $P(A') = 1 - P(A)$, where $A'$ means \"not $A$\".\n- The addition rule: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.\n- **Mutually exclusive** events can't happen together: $P(A \\cap B) = 0$, so $P(A \\cup B) = P(A) + P(B)$.\n- **Independent** events don't affect each other: $P(A \\cap B) = P(A) \\times P(B)$. To show two events are independent, check this equation with numbers.\n- **Conditional probability**: $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$, the probability of $A$ given that $B$ has happened. If $A$ and $B$ are independent, $P(A \\mid B) = P(A)$.\n- In a Venn diagram, fill in the middle (the overlap) first, then work outwards. All the regions add up to $1$.\n- On a tree diagram, multiply along the branches, and add the results of the paths you want. The second set of branches can change if the first event affects it (such as picking without replacement)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$P(A) = 0.4$, $P(B) = 0.5$ and $P(A \\cap B) = 0.2$. What is $P(A \\cup B)$?",
+         "options": [
+          "$0.9$",
+          "$0.7$",
+          "$0.2$",
+          "$0.1$"
+         ],
+         "answer": 1,
+         "why": "$0.4 + 0.5 - 0.2 = 0.7$."
+        },
+        {
+         "q": "With the same events, are $A$ and $B$ independent?",
+         "options": [
+          "Yes, because $0.4 \\times 0.5 = 0.2 = P(A \\cap B)$",
+          "No, because $P(A \\cap B)$ isn't $0$",
+          "No, because $0.4 + 0.5$ isn't $1$"
+         ],
+         "answer": 0,
+         "why": "Independence means $P(A \\cap B) = P(A) \\times P(B)$."
+        },
+        {
+         "q": "With the same events, what is $P(A \\mid B)$?",
+         "options": [
+          "$0.2$",
+          "$0.5$",
+          "$0.8$",
+          "$0.4$"
+         ],
+         "answer": 3,
+         "why": "$\\frac{P(A \\cap B)}{P(B)} = \\frac{0.2}{0.5} = 0.4$."
+        },
+        {
+         "q": "A bag has $3$ red and $2$ blue counters. Two are taken without replacement. What is the probability both are red?",
+         "options": [
+          "$\\frac{9}{25}$",
+          "$\\frac{6}{25}$",
+          "$\\frac{3}{10}$",
+          "$\\frac{1}{2}$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{3}{5} \\times \\frac{2}{4} = \\frac{6}{20} = \\frac{3}{10}$. After one red is taken, there are $2$ red out of $4$ left."
+        },
+        {
+         "q": "If $A$ and $B$ are mutually exclusive, what is $P(A \\cap B)$?",
+         "options": [
+          "$0$",
+          "$P(A) \\times P(B)$",
+          "$1$"
+         ],
+         "answer": 0,
+         "why": "They can't both happen."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-4",
+     "title": "Past-paper questions: probability",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S1.3.1",
+        "S1.3.2",
+        "S1.3.3",
+        "S1.3.4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Correlation and regression",
+   "lessons": [
+    {
+     "id": "correlation-and-regression",
+     "title": "Correlation and regression",
+     "points": [
+      "S1.4.1",
+      "S1.4.2",
+      "S1.4.3"
+     ],
+     "minutes": 52,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-225"
+      }
+     ]
+    },
+    {
+     "id": "key-points-5",
+     "title": "Key points: correlation and regression",
+     "points": [
+      "S1.4.1",
+      "S1.4.2",
+      "S1.4.3"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- On a **scatter diagram**, the **explanatory** (independent) variable goes on the $x$-axis and the **response** (dependent) variable on the $y$-axis.\n- The summary statistics:\n\n$$S_{xx} = \\sum x^2 - \\frac{\\left(\\sum x\\right)^2}{n} \\qquad S_{yy} = \\sum y^2 - \\frac{\\left(\\sum y\\right)^2}{n} \\qquad S_{xy} = \\sum xy - \\frac{\\sum x \\sum y}{n}$$\n\n- The **product moment correlation coefficient**: $r = \\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$. It is between $-1$ and $1$. Close to $1$ is strong positive linear correlation, close to $-1$ strong negative, and close to $0$ little or no linear correlation.\n- Correlation doesn't mean one thing causes the other.\n- The **regression line** of $y$ on $x$ is $y = a + bx$, with $b = \\frac{S_{xy}}{S_{xx}}$ and $a = \\bar{y} - b\\bar{x}$. It passes through $(\\bar{x}, \\bar{y})$.\n- Interpret $b$ in context: \"for every extra unit of $x$, $y$ goes up by $b$\". Only interpret $a$ if $x = 0$ makes sense.\n- Using the line inside the range of the data (**interpolation**) is reliable. Outside it (**extrapolation**) may not be.\n- Linear coding doesn't change $r$. For a regression line found from coded data, substitute the codes back in to get the line for $x$ and $y$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$S_{xy} = 30$, $S_{xx} = 10$, $\\bar{x} = 2$ and $\\bar{y} = 11$. What is the regression line of $y$ on $x$?",
+         "options": [
+          "$y = 3 + 5x$",
+          "$y = 5 + 3x$",
+          "$y = 11 + 3x$",
+          "$y = 2 + 0.33x$"
+         ],
+         "answer": 1,
+         "why": "$b = \\frac{30}{10} = 3$ and $a = 11 - 3 \\times 2 = 5$."
+        },
+        {
+         "q": "$r = -0.92$. What does this show?",
+         "options": [
+          "Weak negative correlation",
+          "That $x$ causes $y$ to fall",
+          "Strong negative linear correlation",
+          "No correlation"
+         ],
+         "answer": 2,
+         "why": "It's close to $-1$. Correlation alone doesn't show cause."
+        },
+        {
+         "q": "Data are coded with $p = \\frac{x - 100}{10}$ and $q = y - 5$. The PMCC between $p$ and $q$ is $0.8$. What is the PMCC between $x$ and $y$?",
+         "options": [
+          "$0.08$",
+          "$8$",
+          "$0.75$",
+          "$0.8$"
+         ],
+         "answer": 3,
+         "why": "Linear coding doesn't change the PMCC."
+        },
+        {
+         "q": "A regression line was found from heights between $150$ and $190 \\text{ cm}$. Why is using it for a height of $120 \\text{ cm}$ unreliable?",
+         "options": [
+          "It's extrapolation: outside the range of the data",
+          "The PMCC is too small",
+          "Heights are discrete"
+         ],
+         "answer": 0,
+         "why": "The line might not follow the same pattern outside the data you have."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-5",
+     "title": "Past-paper questions: correlation and regression",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S1.4.1",
+        "S1.4.2",
+        "S1.4.3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Discrete random variables",
+   "lessons": [
+    {
+     "id": "discrete-random-variables",
+     "title": "Discrete random variables",
+     "points": [
+      "S1.5.1",
+      "S1.5.2",
+      "S1.5.3",
+      "S1.5.4"
+     ],
+     "minutes": 39,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-226"
+      }
+     ]
+    },
+    {
+     "id": "key-points-6",
+     "title": "Key points: discrete random variables",
+     "points": [
+      "S1.5.1",
+      "S1.5.2",
+      "S1.5.3",
+      "S1.5.4"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- A **discrete random variable** $X$ takes separate values, each with a probability. All the probabilities add up to $1$: $\\sum P(X = x) = 1$.\n- The **cumulative distribution function** is $F(x) = P(X \\le x)$. To get a single probability back, take one away from the next: $P(X = 3) = F(3) - F(2)$.\n- $E(X) = \\sum x P(X = x)$ and $E(X^2) = \\sum x^2 P(X = x)$.\n- $\\text{Var}(X) = E(X^2) - \\left[E(X)\\right]^2$.\n- $E(aX + b) = aE(X) + b$ and $\\text{Var}(aX + b) = a^2\\text{Var}(X)$. Adding $b$ doesn't change the variance.\n- A **discrete uniform distribution** gives each of $n$ values the same probability, $\\frac{1}{n}$. For the values $1, 2, \\ldots, n$: $E(X) = \\frac{n + 1}{2}$ and $\\text{Var}(X) = \\frac{(n + 1)(n - 1)}{12}$."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$P(X = x) = kx$ for $x = 1, 2, 3, 4$. What is $k$?",
+         "options": [
+          "$\\frac{1}{10}$",
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{24}$",
+          "$10$"
+         ],
+         "answer": 0,
+         "why": "$k(1 + 2 + 3 + 4) = 10k = 1$."
+        },
+        {
+         "q": "With the same $X$, what is $E(X)$?",
+         "options": [
+          "$2.5$",
+          "$10$",
+          "$3$",
+          "$1$"
+         ],
+         "answer": 2,
+         "why": "$\\frac{1 \\times 1 + 2 \\times 2 + 3 \\times 3 + 4 \\times 4}{10} = \\frac{30}{10} = 3$."
+        },
+        {
+         "q": "$E(X) = 2$ and $E(X^2) = 7$. What is $\\text{Var}(X)$?",
+         "options": [
+          "$5$",
+          "$9$",
+          "$3$",
+          "$\\sqrt{3}$"
+         ],
+         "answer": 2,
+         "why": "$\\text{Var}(X) = 7 - 2^2 = 3$."
+        },
+        {
+         "q": "$\\text{Var}(X) = 4$. What is $\\text{Var}(3X - 1)$?",
+         "options": [
+          "$11$",
+          "$12$",
+          "$35$",
+          "$36$"
+         ],
+         "answer": 3,
+         "why": "$\\text{Var}(3X - 1) = 3^2 \\times 4 = 36$. Taking away $1$ makes no difference."
+        },
+        {
+         "q": "A fair six-sided die is rolled. What is the expected score?",
+         "options": [
+          "$3.5$",
+          "$3$",
+          "$\\frac{1}{6}$",
+          "$21$"
+         ],
+         "answer": 0,
+         "why": "It's a discrete uniform distribution: $\\frac{6 + 1}{2} = 3.5$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-6",
+     "title": "Past-paper questions: discrete random variables",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S1.5.1",
+        "S1.5.2",
+        "S1.5.3",
+        "S1.5.4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Normal distribution",
+   "lessons": [
+    {
+     "id": "using-the-normal-distribution",
+     "title": "Using the Normal distribution",
+     "points": [
+      "S1.6.1"
+     ],
+     "minutes": 30,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-227"
+      }
+     ]
+    },
+    {
+     "id": "finding-probabilities-and-values",
+     "title": "Finding probabilities and values",
+     "points": [
+      "S1.6.1"
+     ],
+     "minutes": 17,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-228"
+      }
+     ]
+    },
+    {
+     "id": "finding-the-mean-and-standard-deviation",
+     "title": "Finding the mean and standard deviation",
+     "points": [
+      "S1.6.1"
+     ],
+     "minutes": 14,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-229"
+      }
+     ]
+    },
+    {
+     "id": "key-points-7",
+     "title": "Key points: the Normal distribution",
+     "points": [
+      "S1.6.1"
+     ],
+     "source": "ai",
+     "checked": true,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Key points"
+      },
+      {
+       "type": "text",
+       "text": "- $X \\sim N(\\mu, \\sigma^2)$ means $X$ is Normally distributed with mean $\\mu$ and **variance** $\\sigma^2$. So $N(50, 16)$ has standard deviation $4$.\n- The curve is bell-shaped and symmetrical about $\\mu$. About $68\\%$ of values lie within $1$ standard deviation of the mean, $95\\%$ within $2$, and almost all ($99.7\\%$) within $3$.\n- Standardise with $Z = \\frac{X - \\mu}{\\sigma}$. Then $Z \\sim N(0, 1)$, and the tables give $\\Phi(z) = P(Z < z)$.\n- Use symmetry for the parts the table doesn't give: $P(Z > a) = 1 - \\Phi(a)$ and $P(Z < -a) = 1 - \\Phi(a)$.\n- $X$ is continuous, so $P(X = a) = 0$, and $P(X < a)$ is the same as $P(X \\le a)$.\n- To work back from a probability to a value, use the **percentage points** table (or the main table backwards) to find $z$, then $x = \\mu + z\\sigma$.\n- To find an unknown $\\mu$ or $\\sigma$, write $\\frac{x - \\mu}{\\sigma} = z$ for each piece of information. Two unknowns need two equations, solved together.\n- Always draw a sketch of the curve with the area you want shaded. It shows whether $z$ should be positive or negative."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Quick check"
+      },
+      {
+       "type": "quiz",
+       "questions": [
+        {
+         "q": "$X \\sim N(50, 4^2)$. What is $P(X < 58)$?",
+         "options": [
+          "$0.0228$",
+          "$0.9772$",
+          "$0.8413$",
+          "$0.5$"
+         ],
+         "answer": 1,
+         "why": "$z = \\frac{58 - 50}{4} = 2$, and $\\Phi(2) = 0.9772$."
+        },
+        {
+         "q": "What is $P(Z > 1)$?",
+         "options": [
+          "$0.8413$",
+          "$0.6826$",
+          "$0.1587$",
+          "$0.3413$"
+         ],
+         "answer": 2,
+         "why": "$1 - \\Phi(1) = 1 - 0.8413 = 0.1587$."
+        },
+        {
+         "q": "$X \\sim N(\\mu, 25)$ and $P(X < 40) = 0.5$. What is $\\mu$?",
+         "options": [
+          "$40$",
+          "$25$",
+          "$45$",
+          "$35$"
+         ],
+         "answer": 0,
+         "why": "Half the distribution lies below the mean, so $\\mu = 40$."
+        },
+        {
+         "q": "$X \\sim N(50, \\sigma^2)$ and $P(X < 60) = 0.9332$. Given $\\Phi(1.5) = 0.9332$, what is $\\sigma$?",
+         "options": [
+          "$15$",
+          "$1.5$",
+          "$10$",
+          "$6.67$ (to 3 s.f.)"
+         ],
+         "answer": 3,
+         "why": "$\\frac{60 - 50}{\\sigma} = 1.5$, so $\\sigma = \\frac{10}{1.5} = 6.67$."
+        },
+        {
+         "q": "$X \\sim N(100, 15^2)$. What is $P(X = 110)$?",
+         "options": [
+          "$0.7475$",
+          "$0$",
+          "$0.2525$"
+         ],
+         "answer": 1,
+         "why": "For a continuous variable, the probability of one exact value is $0$."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "practice-7",
+     "title": "Past-paper questions: the Normal distribution",
+     "blocks": [
+      {
+       "type": "practice",
+       "points": [
+        "S1.6.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam practice",
+   "lessons": [
+    {
+     "id": "october-2021",
+     "title": "October 2021 paper, worked through",
+     "minutes": 59,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-230"
+      }
+     ]
+    },
+    {
+     "id": "may-2023",
+     "title": "May 2023 paper, worked through",
+     "minutes": 50,
+     "blocks": [
+      {
+       "type": "resource",
+       "resource": "r11-231"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
