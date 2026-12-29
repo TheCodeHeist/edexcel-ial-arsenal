@@ -41,6 +41,12 @@
   --sheet-in:sheetUp .26s var(--sheet-ease);
   --sheet-shadow:0 -18px 50px -14px rgba(0,0,0,.42),inset 0 1px 0 var(--hl);
   --grab-w:40px; --grab-h:4px;
+  /* Opaque form-sheet chrome shared with the Contribution form. */
+  --form-sheet-surface:var(--solid,var(--surf));
+  --form-sheet-rim:var(--rim);
+  --form-sheet-gutter:18px;
+  --form-sheet-head-top:4px;
+  --form-sheet-head-end:10px;
 }
 /* The surface of everything that floats over the page (dialogs, drawers, popovers): defined once here with every
    look the site has, so an overlay never carries its own copy of the glass, flat or high-contrast rules. Later blocks
