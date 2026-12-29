@@ -49,6 +49,7 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
       track.style.setProperty('--car-lab-left', `${inner.left - outer.left}px`);
       track.style.setProperty('--car-lab-right', `${outer.right - inner.right}px`);
       track.style.setProperty('--car-lab-center', `${inner.top + inner.height / 2 - outer.top}px`);
+      if (track.hasAttribute('data-option-strip')) track.style.setProperty('--car-lab-height', `${inner.height}px`);
     }
     update();
   };

@@ -60,7 +60,7 @@
       </div>
     </div>
 
-    <Carousel newDesignPhoneLab noun="crystal structures" listClass="picker" role="group" aria-label="Choose a crystal structure">
+    <Carousel newDesignPhoneLab optionStrip noun="crystal structures" listClass="picker" role="group" aria-label="Choose a crystal structure">
       {#each LATTICES as l (l.id)}
         <button type="button" class="chip" class:on={prefs.id === l.id} aria-pressed={prefs.id === l.id} onclick={() => { prefs.id = l.id; prefs.shear = 0; }}>
           {l.name}

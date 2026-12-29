@@ -67,7 +67,7 @@
       </div>
     </div>
 
-    <Carousel newDesignPhoneLab noun="bodies" listClass="picker" role="group" aria-label="Choose a body">
+    <Carousel newDesignPhoneLab optionStrip noun="bodies" listClass="picker" role="group" aria-label="Choose a body">
       {#each BODIES as b (b.id)}
         <button type="button" class="chip" class:on={prefs.body === b.id} aria-pressed={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>
       {/each}

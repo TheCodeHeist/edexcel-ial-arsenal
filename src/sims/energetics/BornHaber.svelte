@@ -61,7 +61,7 @@
       </div>
     </div>
 
-    <Carousel newDesignPhoneLab noun="ionic compounds" listClass="picker" role="group" aria-label="Choose an ionic compound">
+    <Carousel newDesignPhoneLab optionStrip noun="ionic compounds" listClass="picker" role="group" aria-label="Choose an ionic compound">
       {#each BH_CYCLES as c (c.id)}
         <button type="button" class="chip" class:on={prefs.id === c.id} aria-pressed={prefs.id === c.id}
           onclick={() => { prefs.id = c.id; prefs.step = c.steps.length - 1; }}>

@@ -146,7 +146,7 @@
         <button type="button" class="chip" class:on={prefs.selectedZ === 16} aria-pressed={prefs.selectedZ === 16} onclick={() => (prefs.selectedZ = 16)}>P → S dip</button>
       </div>
     {:else}
-      <Carousel newDesignPhoneLab noun="elements" listClass="picker" role="group" aria-label="Choose an element for successive IEs">
+      <Carousel newDesignPhoneLab optionStrip noun="elements" listClass="picker" role="group" aria-label="Choose an element for successive IEs">
         <button type="button" class="chip" class:on={prefs.mystery} aria-pressed={prefs.mystery} data-sim-toggle onclick={() => { prefs.mystery = !prefs.mystery; guess = null; }}>
           {prefs.mystery ? 'Mystery mode: ON' : 'Mystery challenge'}
         </button>
@@ -189,7 +189,7 @@
       {#if prefs.mystery}
         <div class="ab-mystery">
           <p class="note">Which group does this mystery element belong to?</p>
-          <Carousel newDesignPhoneLab noun="groups" listClass="picker" role="group" aria-label="Guess the group">
+          <Carousel newDesignPhoneLab optionStrip noun="groups" listClass="picker" role="group" aria-label="Guess the group">
             {#each [1, 2, 3, 4, 5, 6, 7] as g (g)}
               <button type="button" class="chip" class:right={guess !== null && g === activeSucc.group}
                 class:wrong={guess === g && g !== activeSucc.group} onclick={() => (guess = g)}>Group {g}</button>

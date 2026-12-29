@@ -436,7 +436,7 @@
   <div class="ctls">
     <div class="ctl">
       <span class="ctl-l">Metal surface</span>
-      <Carousel newDesignPhoneLab noun="metals" listClass="picker flat" role="group" aria-label="Metal">
+      <Carousel newDesignPhoneLab optionStrip noun="metals" listClass="picker flat" role="group" aria-label="Metal">
         {#each METALS as m (m.id)}
           <button type="button" class="fchip" aria-pressed={prefs.metal === m.id} onclick={() => (prefs.metal = m.id)}>{m.name} <span class="phi">{plain(m.phi)} eV</span></button>
         {/each}
@@ -454,7 +454,7 @@
 {/snippet}
 
 {#snippet setup2()}
-  <Carousel newDesignPhoneLab noun="atoms" listClass="picker" role="group" aria-label="Atom">
+  <Carousel newDesignPhoneLab optionStrip noun="atoms" listClass="picker" role="group" aria-label="Atom">
     {#each ATOMS as a (a.id)}
       <button type="button" class="fchip" aria-pressed={prefs.atom === a.id} onclick={() => (prefs.atom = a.id)}>{a.name}</button>
     {/each}

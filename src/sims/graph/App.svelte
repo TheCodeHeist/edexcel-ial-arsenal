@@ -1098,7 +1098,7 @@
 
     {:else if sideTab === 'presets'}
       <div class="gl-body">
-        <Carousel newDesignPhoneLab noun="preset units" listClass="gl-ufilter" role="group" aria-label="Filter presets by unit">
+        <Carousel newDesignPhoneLab optionStrip noun="preset units" listClass="gl-ufilter" role="group" aria-label="Filter presets by unit">
           <button type="button" class="fchip" aria-pressed={unitFilter === 'all'} onclick={() => (unitFilter = 'all')}>All</button>
           {#each GRAPH_UNITS as u (u)}
             <button type="button" class="fchip" aria-pressed={unitFilter === u} onclick={() => (unitFilter = u)}>{u}</button>

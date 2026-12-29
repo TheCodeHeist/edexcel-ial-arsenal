@@ -219,7 +219,7 @@
           {:else}
             <div class="ctls row">
               <div class="ctl"><span class="ctl-l">Order n</span>
-                <Carousel newDesignPhoneLab noun="orders" listClass="picker flat" role="group" aria-label="Order">
+                <Carousel newDesignPhoneLab optionStrip noun="orders" listClass="picker flat" role="group" aria-label="Order">
                   {#each onScreen as o (o.n)}<button type="button" class="fchip" aria-pressed={nPick === o.n} onclick={() => (nPick = o.n)}>{o.n}</button>{:else}<span class="why">No orders on the screen: move it closer.</span>{/each}
                 </Carousel>
               </div>
@@ -257,7 +257,7 @@
         </div>
         <div>
           <div class="ctl"><span class="ctl-l">Number of slits lit</span>
-            <Carousel newDesignPhoneLab noun="slit counts" listClass="picker flat" role="group" aria-label="Number of slits">
+            <Carousel newDesignPhoneLab optionStrip noun="slit counts" listClass="picker flat" role="group" aria-label="Number of slits">
               {#each NS as n (n)}<button type="button" class="fchip" aria-pressed={prefs.N === n} onclick={() => (prefs.N = n)}>{n}</button>{/each}
             </Carousel>
           </div>
@@ -339,7 +339,7 @@
 {#snippet setup1()}
   <div class="ctls">
     <div class="ctl"><span class="ctl-l">Light</span>
-      <Carousel newDesignPhoneLab noun="light sources" listClass="picker flat" role="group" aria-label="Light source">
+      <Carousel newDesignPhoneLab optionStrip noun="light sources" listClass="picker flat" role="group" aria-label="Light source">
         {#each LASERS as [id, name, n] (id)}<button type="button" class="fchip lz" aria-pressed={prefs.laser === id} onclick={() => (prefs.laser = id)}>{#if n}<i style:background={lambdaCss(n)}></i>{/if}{name}</button>{/each}
       </Carousel>
     </div>
@@ -348,7 +348,7 @@
         <input class="slider" type="range" min="380" max="750" step="1" bind:value={prefs.nm} /></label>
     {/if}
     <div class="ctl"><span class="ctl-l">Lines per mm <b>{prefs.lpm}</b></span>
-      <Carousel newDesignPhoneLab noun="gratings" listClass="picker flat" role="group" aria-label="Grating">
+      <Carousel newDesignPhoneLab optionStrip noun="gratings" listClass="picker flat" role="group" aria-label="Grating">
         {#each LPMS as l (l)}<button type="button" class="fchip" aria-pressed={prefs.lpm === l} onclick={() => (prefs.lpm = l)}>{l}</button>{/each}
       </Carousel>
       <input class="slider" type="range" min="50" max="1000" step="10" bind:value={prefs.lpm} aria-label="Lines per mm" />
@@ -358,7 +358,7 @@
 
 {#snippet setup2()}
   <div class="ctls">
-    <Carousel newDesignPhoneLab noun="particles" listClass="picker flat" role="group" aria-label="Particle">
+    <Carousel newDesignPhoneLab optionStrip noun="particles" listClass="picker flat" role="group" aria-label="Particle">
       {#each BODIES as b (b.id)}<button type="button" class="fchip" aria-pressed={prefs.body === b.id} onclick={() => (prefs.body = b.id)}>{b.name}</button>{/each}
     </Carousel>
     <label class="ctl"><span class="ctl-l">Speed <b>{sci(speed)} m s⁻¹</b></span>

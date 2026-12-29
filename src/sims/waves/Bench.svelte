@@ -379,7 +379,7 @@
       <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.P} /></label>
     <label class="ctl"><span class="ctl-l"><span><span class="mk cq">Q</span> at</span> <b>{lenText(Q)}</b></span>
       <input class="slider" type="range" min="0" max="1" step="0.0025" bind:value={prefs.Q} /></label>
-    <Carousel newDesignPhoneLab noun="Q positions" listClass="picker flat" role="group" aria-label="Place Q">
+    <Carousel newDesignPhoneLab optionStrip noun="Q positions" listClass="picker flat" role="group" aria-label="Place Q">
       <button type="button" class="fchip" onclick={() => setQ(0.25)}>Q = P + λ/4</button>
       <button type="button" class="fchip" onclick={() => setQ(0.5)}>Q = P + λ/2</button>
       <button type="button" class="fchip" onclick={() => setQ(1)}>Q = P + λ</button>
