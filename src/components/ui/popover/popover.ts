@@ -12,6 +12,7 @@
      the button when it closes from inside. */
 import { nativeSheet, NOTCH_HTML, type NativeSheet } from '../dialog/native';
 import { lockScroll } from '../dialog/context.svelte';
+import { calmPhoneDrawers } from '../dialog/sheet';
 
 export type PopoverSide = 'bottom' | 'top' | 'left' | 'right';
 export type PopoverAlign = 'start' | 'center' | 'end';
@@ -213,6 +214,7 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
       done = true;
       const hadFocus = box.contains(document.activeElement);
       cleanup.forEach((f) => f());
+      const earlySheet = !!sheet && calmPhoneDrawers();
       let finished = false;
       const finish = () => {
         if (finished) return;
@@ -229,10 +231,18 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
           delete box.dataset.presentation;
           box.style.removeProperty('--lab-quick-width');
           box.inert = false;
-        } else if (hadFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
+        } else if (!earlySheet && hadFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
+        if (earlySheet) { delete box.dataset.closing; box.inert = false; }
       };
       closing.set(box, finish);
-      if (sheet) await sheet.exit();
+      if (sheet) {
+        if (earlySheet) {
+          if (hadFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
+          box.inert = true;
+          box.dataset.closing = '';
+        }
+        await sheet.exit();
+      }
       else if (labQuick) {
         // Release focus/hit testing immediately, but leave the card painted while it moves out.
         // If the trigger is tapped again, the closing-map callback finishes this old animation

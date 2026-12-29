@@ -102,3 +102,10 @@ button.ui-notch:focus-visible{outline:2px solid var(--accent);outline-offset:1px
   initial-value: 1;
 }
 .ui-dialog[data-sync-sheet-scrim]::before { transition: none; }
+
+/* A dismissed phone dialog may finish painting its exit after close() has
+   released the native modal top layer. It is inert and never catches a tap. */
+:root[data-ui="flat"][data-surface="phone"] .ui-dialog[data-exit-visual]{
+  display:grid;place-items:end center;pointer-events:none;z-index:var(--z-sheet)
+}
+:root[data-ui="flat"][data-surface="phone"] .ui-dialog[data-exit-visual] *{pointer-events:none}
