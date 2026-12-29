@@ -12,7 +12,7 @@ async function pageFor(choice, options = {}) {
   p.setDefaultTimeout(8000);
   await p.addInitScript(choice => localStorage.setItem('arsenal-layout', JSON.stringify(choice)), choice);
   await p.goto(url,{waitUntil:'domcontentloaded'});
-  await p.locator('header.top h1').waitFor();
+  await p.locator('h1:visible').first().waitFor();
   return p;
 }
 async function swipe(p, dialog, verify) {
@@ -42,7 +42,7 @@ try {
   const tools = next.getByRole('dialog',{name:'Tools and settings'});
   await more.tap();
   await tools.waitFor();
-  await tools.locator('.ui-dialog-box').press('Escape');
+  await next.keyboard.press('Escape');
   await tools.waitFor({state:'hidden'});
   const modeButton = next.locator('header .app-mode-pill');
   const modes = next.getByRole('dialog',{name:/switch.*mode/i});
@@ -83,27 +83,12 @@ try {
   await kernel.waitFor({state:'hidden'});
   await next.close();
 
-  const classic=await pageFor('classic',{reducedMotion:'reduce'});
-  await classic.waitForFunction(() => document.documentElement.dataset.surface === 'phone');
-  const classicModes=classic.getByRole('dialog',{name:/switch.*mode/i});
-  await classic.locator('header .app-mode-pill').press('Enter');
-  await classicModes.waitFor();
-  assert.equal(await classicModes.getAttribute('data-sync-sheet-scrim'),null);
-  await classicModes.locator('.ui-dialog-box').press('Escape');
-  await classicModes.waitFor({state:'hidden'});
-  await classic.locator('header .app-mode-pill').tap();
-  await swipe(classic,classicModes,false);
-  const classicTools=classic.getByRole('dialog',{name:'Tools and settings'});
-  await classic.locator('header .app-more-btn').press('Enter');
-  await swipe(classic,classicTools,false);
-  await classic.close();
-
   const desktop=await pageFor('next',{...devices['Desktop Chrome'],viewport:{width:1280,height:800}});
   assert.ok(await desktop.locator('header .tabs').isVisible());
   assert.equal(await desktop.locator('header .app-mode-pill').isVisible(),false);
   assert.equal(await desktop.locator('header .app-more-btn').isVisible(),false);
   await desktop.close();
-  console.log('PASS New Beta native drag + scrim, Search and Kernel first interaction, Classic drawer swipe + Escape, desktop tabs.');
+  console.log('PASS New Beta native drag + scrim, Search and Kernel first interaction, desktop tabs.');
 } finally {
   await browser.close();
 }

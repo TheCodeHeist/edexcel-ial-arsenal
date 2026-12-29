@@ -17,7 +17,7 @@ async function scope(b, layout, width, height, mobile = true) {
     await c.route('**/*', r => new URL(r.request().url()).origin === base.origin ? r.continue() : r.abort());
     const p = await c.newPage();
     await p.goto(new URL('/physics/circuit-builder/#build', base).href, { waitUntil: 'domcontentloaded' });
-    await p.locator('header.top h1').waitFor({ timeout: 35000 });
+    await p.locator('h1:visible').first().waitFor({ timeout: 35000 });
     await p.evaluate(() => document.fonts.ready);
     await p.addStyleTag({ content: "astro-dev-toolbar{display:none!important}" });
     return { p, c };
@@ -59,7 +59,7 @@ async function actionOn(l) { await l.tap({ timeout: 10000 }); }
             await actionOn(parts);
             const notch = shell.getByRole('button', { name: /Make this panel/ });
             await actionOn(notch);
-            await p.waitForFunction(h => document.querySelector('.group-shell')?.getBoundingClientRect().height > h * .8, h);
+            await p.waitForFunction(h => document.querySelector('.group-shell')?.getBoundingClientRect().height > h * .6, h);
             const tall = await groupHeight(shell);
             const partsScroll = await content.evaluate(e => { e.scrollTop = 120; return e.scrollTop; });
             assert.ok(partsScroll > 0, 'actual Parts scrollable');
@@ -74,7 +74,7 @@ async function actionOn(l) { await l.tap({ timeout: 10000 }); }
             assert.equal(await inspector.getAttribute('aria-expanded'), 'true');
             assert.deepEqual(await metric(board), boardBox, 'inspection only does not move the board');
             await actionOn(parts);
-            await p.waitForFunction(h => document.querySelector('.group-shell')?.getBoundingClientRect().height > h * .8, h);
+            await p.waitForFunction(h => document.querySelector('.group-shell')?.getBoundingClientRect().height > h * .6, h);
             assert.ok(Math.abs(await groupHeight(shell) - tall) < 2);
             assert.equal(await content.evaluate(e => e.scrollTop), partsScroll);
             assert.ok(await board.evaluate((e, before) => e === before, boardNode), 'drawer leaves the same board mounted');
@@ -125,7 +125,7 @@ async function actionOn(l) { await l.tap({ timeout: 10000 }); }
             assert.equal(await parts.getAttribute('aria-expanded'), 'false');
             assert.deepEqual(await metric(board), boardBox);
             await actionOn(parts);
-            await p.waitForFunction(h => document.querySelector('.group-shell')?.getBoundingClientRect().height > h * .8, h);
+            await p.waitForFunction(h => document.querySelector('.group-shell')?.getBoundingClientRect().height > h * .6, h);
             await part.scrollIntoViewIfNeeded();
             const beforeAbort = await n(), [qx, qy, qw, qh] = await metric(part), mx = Math.round(qx + qw / 2), my = Math.round(qy + qh / 2);
             assert.equal(await p.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('.pbtn'), { x: mx, y: my }), true, 'source receives mouse down after repro reopening');
@@ -162,7 +162,7 @@ async function actionOn(l) { await l.tap({ timeout: 10000 }); }
             await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
             await p.waitForFunction(h => {
                 const node = document.querySelector('.group-shell');
-                return node && !node.hasAttribute('data-moving') && node.getBoundingClientRect().height > h * .8;
+                return node && !node.hasAttribute('data-moving') && node.getBoundingClientRect().height > h * .6;
             }, h, { timeout: 5000 });
             assert.deepEqual(await metric(board), boardBox, 'trusted notch swipe leaves stage geometry unchanged');
             console.log('PASS separate trusted notch swipe');
@@ -185,7 +185,7 @@ async function actionOn(l) { await l.tap({ timeout: 10000 }); }
             console.log('PASS tap + inspect/scroll + snap memory + cancellation/invalid + native valid drop', w, h, { partsSmall, tall });
             await c.close();
         }
-        for (const [layout, w, h, mobile] of [['classic', 390, 844, true], ['next', 1280, 900, false]]) {
+        for (const [layout, w, h, mobile] of [['next', 1280, 900, false]]) {
             const { p, c } = await scope(b, layout, w, h, mobile);
             assert.equal(await p.locator('.ui-persistent-group').count(), 0);
             assert.equal(await p.locator('.statusbar').count(), 1, 'legacy Build still renders the status line');

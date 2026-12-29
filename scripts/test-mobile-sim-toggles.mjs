@@ -26,7 +26,7 @@ const routes = [
 ];
 const variants = [
   ['next','light','catppuccin',iPhone], ['next','dark','tokyo',iPhone],
-  ['classic','light','catppuccin',iPhone], ['next','dark','tokyo',{viewport:{width:1366,height:768}}],
+  ['next','dark','tokyo',{viewport:{width:1366,height:768}}],
   ['next','light','catppuccin',{ viewport:{width:820,height:1180}, isMobile:true, hasTouch:true, deviceScaleFactor:1 }],
   ['next','dark','tokyo',{ ...iPhone, viewport:{width:667,height:375} }],
 ];

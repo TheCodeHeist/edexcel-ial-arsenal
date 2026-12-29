@@ -10,9 +10,9 @@ const layouts = [
 ];
 const cases = [
   { path: 'acid-base-lab', mode: 'titration', css: 'ac-tit', other: 'burette', modeLabel: /Burette/i },
-  { path: 'acid-base-lab', mode: 'buffers', css: 'ac-buf', other: 'strength', modeLabel: /Strong & weak/i },
-  { path: 'energetics-lab', mode: 'hess', css: 'en-hess', other: 'bonds', modeLabel: /Bond enthalpies/i },
-  { path: 'energetics-lab', mode: 'calorimetry', css: 'en-cal', other: 'bonds', modeLabel: /Bond enthalpies/i },
+  { path: 'acid-base-lab', mode: 'buffers', css: 'ac-buf', other: 'burette', modeLabel: /Burette/i },
+  { path: 'energetics-lab', mode: 'hess', css: 'en-hess', other: 'entropy', modeLabel: /Entropy/i },
+  { path: 'energetics-lab', mode: 'calorimetry', css: 'en-cal', other: 'entropy', modeLabel: /Entropy/i },
 ];
 
 async function hideDevToolbar(page) {

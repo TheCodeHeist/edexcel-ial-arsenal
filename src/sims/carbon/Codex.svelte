@@ -82,7 +82,7 @@
     <p>{INTRO[cx.sub][cx.quiz ? 1 : 0]}</p>
     <div class="qscore">
       {#if cx.quiz}<button class="btn" type="button" onclick={() => app.resetCxScore()}>Reset score</button>{/if}
-      <button class="btn primary" type="button" aria-pressed={cx.quiz} onclick={() => { app.toggleQuiz(); stagger(); }}>Self-test: {cx.quiz ? 'on' : 'off'}</button>
+      <button class="btn" class:primary={cx.quiz} type="button" aria-pressed={cx.quiz} onclick={() => { app.toggleQuiz(); stagger(); }}>Self-test: {cx.quiz ? 'on' : 'off'}</button>
     </div>
   </div>
 
