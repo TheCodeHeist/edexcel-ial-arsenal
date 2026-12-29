@@ -6,7 +6,7 @@ const { chromium, devices } = createRequire(import.meta.url)(process.env.PLAYWRI
 const base = process.env.ARSENAL_URL || 'http://localhost:4388';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox']});
 try {
-  for(const [layout,device] of [['next',devices['iPhone 13']],['classic',devices['iPhone 13']],['next',devices['Desktop Chrome']]]){
+  for(const [layout,device] of [['next',devices['iPhone 13']],['next',devices['Desktop Chrome']]]){
     const page=await browser.newPage({...device,reducedMotion:'reduce',serviceWorkers:'block'});
     page.setDefaultTimeout(20000);
     await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());

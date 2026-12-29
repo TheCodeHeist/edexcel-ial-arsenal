@@ -13,7 +13,6 @@ const cases=[
  ['chemistry/kinetics-lab','collide',390,844,'light','next',true],
  ['physics/particle-lab','detect',320,568,'dark','next',false],
  ['maths/stats-lab','dist',667,375,'light','next',false],
- ['chemistry/d-block-colour-bench','explore',390,844,'dark','classic',false],
  ['physics/circuit-builder','build',900,800,'light','next',false],
 ];
 try{
@@ -34,14 +33,6 @@ for(const [route,hash,width,height,theme,layout,deep] of (process.env.ALL_TOOLS 
  if(!mobile){await p.locator('#lab-h').waitFor();assert.equal(await p.locator('.app-quick-tools, .app-more-btn').count(),0);console.log('PASS Desktop unaffected',route);continue}
  const trigger=p.locator('.app-more-btn');
  await trigger.waitFor();await p.evaluate(()=>document.fonts.ready);
- if(layout==='classic'){
-   await trigger.tap();
-   await p.getByRole('dialog',{name:'Tools and settings',exact:true}).waitFor();
-   assert.equal(await p.locator('.app-quick-tools').count(),0);
-   assert.equal(await p.locator('dialog[open] .ui-notch').count(),1);
-   await p.keyboard.press('Escape');await p.locator('dialog[open]').waitFor({state:'hidden'});
-   console.log('PASS Classic native sheet preserved',route);continue;
- }
  if(width===667){const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{left:44,right:44,bottom:21}})}
  const pop=p.locator('.app-quick-tools[data-open]');
  if(deep){

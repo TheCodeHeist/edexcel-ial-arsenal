@@ -63,7 +63,7 @@ for(const kind of ['single','group']) for(const [width,height,reduced] of [[390,
  console.log(kind,width,height,reduced,'painted lower edge',rest,observed.after[0],'rail',railBottom,observed.after[1],'samples',moving.slice(0,5).map(x=>+(x[0]-rest).toFixed(2)),'close',closed[0]);
  await p.close();
 }
-for(const [layout,width] of [['classic',390],['next',1280]]){
+for(const [layout,width] of [['next',1280]]){
  const p=await b.newPage({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
  await p.addInitScript(layout=>localStorage.setItem('arsenal-layout',JSON.stringify(layout)),layout);
  for(const [lab,hash] of [['atoms-bonding-lab','shapes'],['kinetics-lab','collide']]){

@@ -154,7 +154,7 @@ try {
     await list.evaluate(e => e.scrollIntoView({ block: 'center' }));
     await state(rotated, list, [false, true]);
   } finally { await rotated.close(); }
-  for (const options of [{ next: false }, { width: 820, height: 1180 }, { width: 1220, height: 900, desktop: true }]) {
+  for (const options of [{ width: 820, height: 1180 }, { width: 1220, height: 900, desktop: true }]) {
     const p = await open('light', options);
     try {
       await p.goto(labUrl(labs[2][1], options.next !== false), { waitUntil: 'domcontentloaded' });
@@ -164,5 +164,5 @@ try {
       assert.equal(await list.evaluate(e => getComputedStyle(e.parentElement.querySelector('.car-arrow')).display), 'none');
     } finally { await p.close(); }
   }
-  console.log('PASS fit, same-page rotation, Classic, tablet and desktop');
+  console.log('PASS fit, same-page rotation, tablet and desktop');
 } finally { await browser.close(); }

@@ -7,7 +7,7 @@ const base=(process.env.ARSENAL_URL ?? 'http://localhost:4321') + '/maths/decisi
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox']});
 try {
  for(const mode of ['sort','bins']){
-  for(const [device,layout] of [[devices['iPhone 13'],'next'],[devices['iPhone 13'],'classic'],[devices['Desktop Chrome'],'next']]){
+  for(const [device,layout] of [[devices['iPhone 13'],'next'],[devices['Desktop Chrome'],'next']]){
    const ctx=await browser.newContext({...device,reducedMotion:'reduce',serviceWorkers:'block'});
    await ctx.addInitScript(l=>localStorage.setItem('arsenal-layout',JSON.stringify(l)),layout);
    const page=await ctx.newPage();page.setDefaultTimeout(12000);
@@ -20,7 +20,7 @@ try {
    const item=page.getByRole('textbox',{name:/items \(comma-separated/i});
    const result=(await main.locator('aside.side').elementHandle());
    assert.ok(result);
-   if(layout==='classic'||!device.isMobile){
+   if(!device.isMobile){
     assert.equal(await dock.count(),0);
     if(device.isMobile) await page.getByRole('tab',{name:'Controls',exact:true}).tap();
     assert.ok(await item.evaluate(e=>e.closest('main')!==null));

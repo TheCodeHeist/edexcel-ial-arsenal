@@ -19,7 +19,7 @@ const cases=[
   ['practice',null,null,null,null,null],
 ];
 try{
-  for(const [layout,mobile] of [['next',true],['classic',true],['next',false]]){
+  for(const [layout,mobile] of [['next',true],['next',false]]){
     const p=await browser.newPage({...(mobile?devices['iPhone 13']:devices['Desktop Chrome']),reducedMotion:'reduce'});
     p.setDefaultTimeout(22000);
     await p.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());

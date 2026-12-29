@@ -15,7 +15,7 @@ const variants = [
 try {
   for (const [width, height, mobile, layout, theme] of [
     [320, 568, true, 'next', 'light'], [390, 844, true, 'next', 'dark'], [667, 375, true, 'next', 'light'],
-    [390, 844, true, 'classic', 'light'], [1280, 800, false, 'next', 'dark'],
+    [1280, 800, false, 'next', 'dark'],
   ]) {
     const context = await browser.newContext({ ...(mobile ? devices['iPhone 13'] : {}), viewport: { width, height }, reducedMotion: 'reduce', serviceWorkers: 'block' });
     await context.addInitScript(([choice, color]) => {
@@ -34,7 +34,7 @@ try {
         const canvas = stage.locator('canvas').first();
         await canvas.waitFor();
         const launcher = page.locator('.ui-persistent-launcher');
-        if (!mobile || layout === 'classic') {
+        if (!mobile) {
           assert.equal(await launcher.count(), 0);
           assert.equal(await main.getAttribute('data-app-workspace-manual'), null);
           assert.equal(await main.locator(`:scope > .side > section[aria-label="${spec.setup}"]`).count(), 1);

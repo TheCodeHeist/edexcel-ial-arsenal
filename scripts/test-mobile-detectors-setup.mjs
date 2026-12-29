@@ -11,7 +11,7 @@ const url = (process.env.ARSENAL_URL ?? 'http://127.0.0.1:4384') + '/physics/par
 try {
   for (const [width, height, mobile, layout] of [
     [320, 568, true, 'next'], [390, 844, true, 'next'], [667, 375, true, 'next'],
-    [390, 844, true, 'classic'], [1280, 800, false, 'next'],
+    [1280, 800, false, 'next'],
   ]) {
     const context = await browser.newContext({ ...(mobile ? devices['iPhone 13'] : {}), viewport: { width, height }, reducedMotion: 'reduce', serviceWorkers: 'block' });
     await context.addInitScript(([choice, theme]) => {
@@ -39,7 +39,7 @@ try {
         assert.equal(await canvas.evaluate(node => node === window.__detectorCanvas), true);
         assert.ok(await page.evaluate(() => document.body.scrollWidth <= document.documentElement.clientWidth));
       };
-      if (!mobile || layout === 'classic') {
+      if (!mobile) {
         assert.equal(await launcher.count(), 0);
         assert.equal(await main.getAttribute('data-app-workspace-manual'), null);
         const inline = main.locator(':scope > .side > section[aria-label="Controls"]');
