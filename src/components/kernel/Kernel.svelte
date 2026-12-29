@@ -7,6 +7,7 @@
   import { Button } from '../ui/button';
   import { Input, fieldClass } from '../ui/input';
   import { isPhone } from '../../lib/surface';
+  import { CALM_EASE, CALM_MS } from '../ui/dialog/sheet';
   import { onMount, tick, untrack } from 'svelte';
   import '../../styles/kernel.css';
   import { Spinner } from '../ui/spinner';
@@ -551,7 +552,8 @@
 <div id="kernel-panel" class="kx-panel" class:open={kernel.open} class:docked class:placed={!docked && !!placed} class:resizing role="dialog" aria-label="Kernel, the AI helper" inert={!kernel.open}
   onpointerenter={lookAround} onfocusin={lookAround}
   ondragover={dragOver} ondragleave={dragLeave} ondrop={drop}
-  bind:this={panel} style:--kx-w={size ? size.w + 'px' : null} style:--kx-h={size ? size.h + 'px' : null}
+  bind:this={panel} style:--kx-sheet-duration={`${CALM_MS}ms`} style:--kx-sheet-ease={CALM_EASE}
+  style:--kx-w={size ? size.w + 'px' : null} style:--kx-h={size ? size.h + 'px' : null}
   style:--kx-x={placed ? placed.x + 'px' : null} style:--kx-y={placed ? placed.y + 'px' : null} style:--kx-pw={placed ? placed.w + 'px' : null} style:--kx-ph={placed ? placed.h + 'px' : null}>
   {#if asDock}
     <Sidebar.Resize edge="right" label="Resize Kernel (left and right arrow keys)" dragging={side.dragging} aria-valuenow={side.w || undefined}

@@ -53,6 +53,20 @@
   html.kx-open{overflow:hidden}
   body.sim .kx-fab{display:none} /* simulations have their own bottom dock; the top-bar button opens Kernel there */
 }
+/* Keep Kernel's full-height phone layout; match the shared New Design sheet
+   movement instead of floating-window spring timing. Classic remains unchanged. */
+:root[data-ui="flat"][data-surface="phone"] .kx-panel{
+  transform:translateY(100%);opacity:1;
+  transition:transform var(--kx-sheet-duration) var(--kx-sheet-ease),visibility 0s var(--kx-sheet-duration)
+}
+:root[data-ui="flat"][data-surface="phone"] .kx-panel.open{
+  transform:none;
+  transition:transform var(--kx-sheet-duration) var(--kx-sheet-ease),visibility 0s
+}
+:root[data-ui="flat"][data-surface="phone"][data-motion="reduced"] .kx-panel{transition:none}
+@media (prefers-reduced-motion:reduce){
+  :root[data-ui="flat"][data-surface="phone"] :is(.kx-panel,.kx-panel.open){transition:none}
+}
 @media (min-width:601px) and (max-width:760px){ body.sim .kx-fab{bottom:84px} }
 
 .kx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 10px 12px 14px;flex:none;color:var(--accent-ink);
