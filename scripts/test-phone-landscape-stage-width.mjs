@@ -21,6 +21,9 @@ try{
     await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
     await page.addInitScript(()=>localStorage.setItem('arsenal-layout','"next"'));
     await page.goto(new URL('/next/'+subject+'/'+tool+'/#'+mode,base).href,{waitUntil:'domcontentloaded'});
+    // Electric opens in its interactive 2D sandbox; the test exercises the
+    // real mode toggle before measuring the shared 3D frame.
+    if(tool==='fields-lab')await page.getByRole('button',{name:'2D Sandbox',exact:true}).tap();
     const frame=page.locator('main.layout:not([hidden]) .spacebox .space:visible').first();
     await frame.waitFor();await page.evaluate(()=>document.fonts.ready);
     const view=await frame.boundingBox(), parent=await frame.locator('..').boundingBox();
