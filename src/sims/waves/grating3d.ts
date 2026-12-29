@@ -214,7 +214,7 @@ export class GratingScene extends Stage3D<GLook> {
           const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex, color: new THREE.Color(rgb[0], rgb[1], rgb[2]), transparent: true, opacity: 0.4 + 0.5 * o.I, depthWrite: false, blending: THREE.AdditiveBlending }));
           sp.position.set(GX + L.D * M - 0.05, 0, z * M); sp.scale.setScalar(0.5);
           this.#fans.add(sp);
-          const nl = label(`n = ${o.n}`, 0.22, '#dfe6ff'); nl.position.set(GX + L.D * M - 0.1, 0.62, z * M);
+          const nl = label(`n = ${o.n}`, 0.22, '#dfe6ff'); nl.position.set(GX + L.D * M - 0.1, 0.62, z * M); nl.userData.maxGrow = 1.3;   // neighbouring orders stand close
           this.#fans.add(nl);
         }
       }
