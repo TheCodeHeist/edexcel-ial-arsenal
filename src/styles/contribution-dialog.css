@@ -4,7 +4,7 @@
   padding: 0; margin: auto; overflow: hidden; font: inherit; box-shadow: 0 20px 70px var(--shadow);
   transform-origin: top left;
 }
-.correction-dialog:not([open]), .correction-dialog [hidden] { display: none !important; }
+.correction-dialog:not([open]):not([data-exit-visual]), .correction-dialog [hidden] { display: none !important; }
 .correction-dialog[open] { display: flex; flex-direction: column; }
 .correction-dialog::backdrop { background: var(--scrim); }
 /* Browsers without the transparency media feature still honour the site's glass switch. */
@@ -98,3 +98,9 @@
   #contribution-dialog form > fieldset[data-kind] > label:has(textarea),
   #contribution-dialog form > fieldset[data-kind] > .suggestion-check { grid-column: 1 / -1; }
 }
+
+:root[data-ui="flat"][data-surface="phone"] .correction-dialog[data-exit-visual]{
+  display:flex;flex-direction:column;position:fixed;inset:auto 0 calc(-1 * var(--ui-sheet-under)) 0;
+  margin:0;z-index:var(--z-sheet);pointer-events:none
+}
+:root[data-ui="flat"][data-surface="phone"] .correction-dialog[data-exit-visual] *{pointer-events:none}
