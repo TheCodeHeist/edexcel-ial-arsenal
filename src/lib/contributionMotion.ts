@@ -32,9 +32,17 @@ export function createContributionMotion(dialog: HTMLDialogElement, opts: { shee
   let active: Animation | null = null;
   const children: Animation[] = [];
   let closing = false;
+  let exitVersion = 0;
   let sheet: NativeSheet | null = null;
   const phone = () => doc.documentElement.dataset.surface === 'phone';
-  function endSheet() { sheet?.destroy(); sheet = null; }
+  function endSheet() {
+    sheet?.destroy(); sheet = null;
+    if (dialog.hasAttribute('data-exit-visual')) {
+      delete dialog.dataset.exitVisual;
+      dialog.inert = false;
+      dialog.removeAttribute('aria-hidden');
+    }
+  }
   const reduced = () => doc.documentElement.dataset.motion === 'reduced' || doc.documentElement.dataset.lite !== undefined || !!view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const canAnimate = () => !reduced() && typeof dialog.animate === 'function';
   function clear() {
@@ -66,6 +74,7 @@ export function createContributionMotion(dialog: HTMLDialogElement, opts: { shee
   }
   function open(trigger: HTMLElement,focusTarget?: HTMLElement | null) {
     if (dialog.open) return;
+    if (closing) { ++exitVersion; endSheet(); }
     clear(); closing = false; outsideStart = false;
     anchor = trigger.classList.contains('contrib-card') ? trigger : null;
     const sourceIcon = anchor?.querySelector('[data-card-icon]');
@@ -78,7 +87,10 @@ export function createContributionMotion(dialog: HTMLDialogElement, opts: { shee
     if (title && cardTitle) title.textContent = cardTitle;
     // a phone gets the sheet: half-way up, focus on the sheet rather than a field, so no keyboard comes up until one
     // is tapped
-    if (phone() && opts.sheet) sheet = opts.sheet(dialog, dialog, () => { endSheet(); if (dialog.open) dialog.close(); });
+    if (phone() && opts.sheet) sheet = opts.sheet(dialog, dialog, () => {
+      if (doc.documentElement.dataset.ui === 'flat') close();
+      else { endSheet(); if (dialog.open) dialog.close(); }
+    });
     dialog.showModal();
     if (body) body.scrollTop = 0;
     if (sheet) { sheet.enter(); return; }
@@ -108,7 +120,18 @@ export function createContributionMotion(dialog: HTMLDialogElement, opts: { shee
     if (!dialog.open || closing) return;
     if (sheet) {
       closing = true;
-      void sheet.exit().then(() => { endSheet(); if (dialog.open) dialog.close(); closing = false; });
+      const version = ++exitVersion;
+      const exit = sheet.exit();
+      if (doc.documentElement.dataset.ui === 'flat') {
+        dialog.dataset.exitVisual = '';
+        dialog.inert = true;
+        dialog.setAttribute('aria-hidden','true');
+        dialog.close();
+      }
+      void exit.then(() => {
+        if (version !== exitVersion) return;
+        endSheet(); if (dialog.open) dialog.close(); closing = false;
+      });
       return;
     }
     // Capture the painted opening frame before removing its effects, even on immediate dismissal.
@@ -148,8 +171,8 @@ export function createContributionMotion(dialog: HTMLDialogElement, opts: { shee
   dialog.addEventListener('pointercancel', () => { outsideStart = false; });
   dialog.addEventListener('click', event => { const dismiss = outsideStart && outside(event); outsideStart = false; if (dismiss) close(); });
   dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
-  dialog.addEventListener('close',()=>{if (!dialog.open) {clear();endSheet();closing=false;anchor=null;}});
+  dialog.addEventListener('close',()=>{if (!dialog.open && !dialog.hasAttribute('data-exit-visual')) {clear();endSheet();closing=false;anchor=null;}});
   // The page lifecycle can end while a native modal is open or animating.
-  function dispose() { clear(); endSheet(); closing = false; anchor = null; if (dialog.open) dialog.close(); }
+  function dispose() { ++exitVersion; clear(); endSheet(); closing = false; anchor = null; if (dialog.open) dialog.close(); }
   return {open,close,dispose};
 }

@@ -7,6 +7,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Gravitational Fields: 3D potential well & orbital mechanics (WPH15) + Gravity vs Electric synoptic comparison. */
   import View3D from './View3D.svelte';
@@ -18,6 +21,10 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: GravityPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -45,7 +52,7 @@
   export function kReadouts() { return { playing, body, orb, tHours, isGeo }; }
 </script>
 
-<main class="layout fl-grav" hidden={off}>
+<main class="layout fl-grav" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="3D gravitational potential well">
     <div class="stage-head">
       <div class="label-chip">
@@ -105,6 +112,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope="fields:gravity" labClass="fl-grav">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Orbital readings">
       <div class="ph"><h2>Orbital mechanics</h2></div>
@@ -129,4 +144,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

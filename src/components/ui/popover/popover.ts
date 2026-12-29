@@ -12,6 +12,7 @@
      the button when it closes from inside. */
 import { nativeSheet, NOTCH_HTML, type NativeSheet } from '../dialog/native';
 import { lockScroll } from '../dialog/context.svelte';
+import { calmPhoneDrawers } from '../dialog/sheet';
 
 export type PopoverSide = 'bottom' | 'top' | 'left' | 'right';
 export type PopoverAlign = 'start' | 'center' | 'end';
@@ -51,10 +52,21 @@ const closing = new WeakMap<HTMLElement, () => void>();
 const phone = () => document.documentElement.dataset.surface === 'phone';
 
 /** Stops the click that follows a press (the press already did its job). */
-function swallowClick() {
-  const stop = (e: Event) => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); };
+function swallowClick(origin: PointerEvent) {
+  // The synthetic click belonging to this dismissal is blocked. If another
+  // genuine press starts first, remove the guard: it must not eat a new tap.
+  const clear = () => {
+    document.removeEventListener('click', stop, true);
+    document.removeEventListener('pointerdown', nextPress, true);
+  };
+  const nextPress = (e: PointerEvent) => { if (e !== origin) clear(); };
+  const stop = (e: Event) => {
+    clear();
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  };
   document.addEventListener('click', stop, { capture: true, once: true });
-  setTimeout(() => document.removeEventListener('click', stop, { capture: true }), 700);
+  document.addEventListener('pointerdown', nextPress, true);
+  setTimeout(clear, 700);
 }
 
 /** Puts `box` beside `anchor` on the screen. Exported for anything that has to place a box the same way. */
@@ -193,7 +205,7 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
     // A sheet's dimmed backdrop doesn't catch taps the way a dialog's does (a popover's ::backdrop lets them
     // through), so the tap that closes a sheet is stopped here: it only closes, and never opens a link under it.
     // On a wide screen the press goes on, so a click on another button works first time.
-    if (sheet) { e.preventDefault(); e.stopPropagation(); swallowClick(); }
+    if (sheet) { e.preventDefault(); e.stopPropagation(); swallowClick(e); }
     dismiss();
   };
   const onKey = (e: KeyboardEvent) => {
@@ -213,6 +225,7 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
       done = true;
       const hadFocus = box.contains(document.activeElement);
       cleanup.forEach((f) => f());
+      const earlySheet = !!sheet && calmPhoneDrawers();
       let finished = false;
       const finish = () => {
         if (finished) return;
@@ -229,10 +242,18 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
           delete box.dataset.presentation;
           box.style.removeProperty('--lab-quick-width');
           box.inert = false;
-        } else if (hadFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
+        } else if (!earlySheet && hadFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
+        if (earlySheet) { delete box.dataset.closing; box.inert = false; }
       };
       closing.set(box, finish);
-      if (sheet) await sheet.exit();
+      if (sheet) {
+        if (earlySheet) {
+          if (hadFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
+          box.inert = true;
+          box.dataset.closing = '';
+        }
+        await sheet.exit();
+      }
       else if (labQuick) {
         // Release focus/hit testing immediately, but leave the card painted while it moves out.
         // If the trigger is tapped again, the closing-map callback finishes this old animation

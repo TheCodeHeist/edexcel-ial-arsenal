@@ -36,6 +36,8 @@ export interface SheetConfig {
   /** which snap point it rests at, as an index into snapPoints */
   snap: number;
   modalMotion?: 'calm';
+  /** The owner releases interaction promptly and continues the visual exit. */
+  releaseOnDismiss?: boolean;
   onSnap: (index: number, reason: 'user' | 'keyboard') => void;
   /** false: it can't be swiped or tapped away, only closed by its own buttons */
   dismissible: boolean;
@@ -403,7 +405,7 @@ export class SheetMotion {
     if (dismissible && (aim > low + (this.closedAt - low) * closeThreshold || (v > 0.9 && this.y > low))) {
       // Keep a persistent launcher responsive while its visual return runs.
       // Its owner starts the return when open changes, just as for Done.
-      if (this.s.returnsToDock) this.cfg().onDismiss();
+      if (this.s.returnsToDock || this.cfg().releaseOnDismiss) this.cfg().onDismiss();
       else void this.exit().then(() => this.cfg().onDismiss());
       return;
     }

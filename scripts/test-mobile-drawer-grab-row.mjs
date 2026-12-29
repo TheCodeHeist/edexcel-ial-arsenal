@@ -15,7 +15,6 @@ try{
  for(const [width,height] of [[390,844],[667,375]]){
   for(const [path,name,selector] of cases){
    const ctx=await browser.newContext({...devices['iPhone 13'],viewport:{width,height},reducedMotion:'reduce'});
-   await ctx.addInitScript(()=>localStorage.setItem('arsenal-layout','"next"'));
    const p=await ctx.newPage();p.setDefaultTimeout(10000);
    await p.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
    await p.getByRole('button',{name,exact:true}).filter({visible:true}).first().tap();
@@ -34,7 +33,11 @@ try{
     assert.equal(await notch.evaluate((e,[x,y])=>e.contains(document.elementFromPoint(x,y)),[x,y]),true);
     await p.touchscreen.tap(x,y); await settle();
    };
-   await tap('left');const second=await top();assert.ok(Math.abs(second-first)>50,path);
+   await tap('left');const second=await top();
+   // Content-fit native sheets may have short but distinct stops in landscape.
+   // Still require measurable movement, then verify the exact stop and return below.
+   assert.ok(Math.abs(second-first)>50,`${path}: snap positions ${first} and ${second}`);
+   console.log('SNAPS',width,height,path,first,second);
    await tap('right');near(await top(),first);
    await notch.focus(); await notch.press('Enter');await settle(); near(await top(),second);
    await notch.press('Enter');await settle();near(await top(),first);
@@ -61,13 +64,22 @@ try{
    await ctx.close();
   }
  }
- for(const [width,height,classic] of [[1280,850,false]]){
-  const p=await browser.newPage({...classic?devices['iPhone 13']:{},viewport:{width,height}});
-  await p.addInitScript(classic=>localStorage.setItem('arsenal-layout',classic?'"classic"':'"next"'),classic);
-  await p.goto(base+(classic?'/':'/')+'chemistry/atoms-bonding-lab/#shapes',{waitUntil:'domcontentloaded'});
-  await p.locator('h1:visible').first().waitFor();
-  assert.equal(await p.locator('.ui-persistent-panel .ui-grab:visible').count(),0);
-  console.log('UNCHANGED',width,height,classic?'Classic':'desktop');
+ // Classic has retired. Verify the canonical phone route still uses its
+ // drawer with an old saved preference, and that wider surfaces remain inline.
+ for(const [width,height,phone] of [[390,844,true],[850,1024,false],[1280,850,false]]){
+  const p=await browser.newPage({...phone?devices['iPhone 13']:{},viewport:{width,height}});
+  if(phone)await p.addInitScript(()=>localStorage.setItem('arsenal-layout','"classic"'));
+  await p.goto(base+'/chemistry/atoms-bonding-lab/#shapes',{waitUntil:'domcontentloaded'});
+  await p.locator('main.layout:not([hidden]) .stage').first().waitFor();
+  const launcher=p.locator('.ui-persistent-launcher:visible');
+  if(phone){
+   await launcher.waitFor();await launcher.tap();
+   await p.locator('.ui-persistent-panel .ui-grab:visible').waitFor();
+  }else{
+   assert.equal(await launcher.count(),0);
+   assert.equal(await p.locator('.ui-persistent-panel .ui-grab:visible').count(),0);
+  }
+  console.log('PASS canonical',width,height,phone?'phone ignores old Classic preference':'inline');
   await p.close();
  }
 }finally{await browser.close();}

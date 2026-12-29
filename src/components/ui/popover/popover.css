@@ -57,3 +57,6 @@
 @media (forced-colors: active){
   .ui-popover[data-presentation="lab-quick"]:not([data-sheet])[data-open]{background:Canvas;border-color:CanvasText;box-shadow:none}
 }
+
+:root[data-ui="flat"][data-surface="phone"] .ui-popover[data-sheet][data-closing],
+:root[data-ui="flat"][data-surface="phone"] .ui-popover[data-sheet][data-closing] *{pointer-events:none}

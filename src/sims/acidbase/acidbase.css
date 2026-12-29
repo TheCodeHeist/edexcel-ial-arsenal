@@ -48,3 +48,5 @@
 /* Keep the stage independently scrollable behind the mobile Controls launcher. */
 .ac-tit[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .ac-buf[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+
+.ac-bur[data-app-workspace-manual],.ac-salts[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}

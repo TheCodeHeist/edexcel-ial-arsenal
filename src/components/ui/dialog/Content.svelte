@@ -57,6 +57,8 @@
   let unlock: (() => void) | null = null;
   let back: HTMLElement | null = null;
   let closing = false;
+  let exitVersion = 0;
+  let releasedEarly = false;
   let downOnBackdrop = false;
   let fitPoints = $state<readonly SnapPoint[]>();
   let releaseFit: (() => void) | undefined;
@@ -64,17 +66,28 @@
   const points = $derived(fitPoints ?? defaultPoints);
   const multi = $derived(points.length > 1);
   let phoneDrawerMotion = $state(false);
-  const calmMotion = $derived(phoneDrawerMotion || sheetPreset === 'calm-dim');
+  let phoneStandardMotion = $state(false);
+  const calmMotion = $derived(phoneStandardMotion || sheetPreset === 'calm-dim');
   const syncScrim = $derived(syncSheetScrim || calmMotion);
 
   const config = () => ({
     snapPoints: points, snap, dismissible, closeThreshold, modalMotion: calmMotion ? 'calm' as const : undefined,
+    releaseOnDismiss: phoneStandardMotion,
     onSnap: (i: number) => { snap = i; },
     onDismiss: () => { ctx.open = false; },
   });
 
   const reduced = () =>
     document.documentElement.dataset.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function releaseInteraction() {
+    unlock?.();
+    unlock = null;
+    if (el?.open) el.close();
+    // Do this once, at dismissal; a later click in the page must keep its focus.
+    if (back?.isConnected) back.focus({ preventScroll: true });
+    back = null;
+  }
 
   function finish() {
     engine?.destroy();
@@ -84,11 +97,9 @@
     fitPoints = undefined;
     shown = false;
     closing = false;
-    unlock?.();
-    unlock = null;
-    if (el?.open) el.close();
-    if (back?.isConnected) back.focus({ preventScroll: true });
-    back = null;
+    if (!releasedEarly) releaseInteraction();
+    if (el) { delete el.dataset.exitVisual; el.inert = false; el.removeAttribute('aria-hidden'); }
+    releasedEarly = false;
     onClosed?.();
   }
 
@@ -104,10 +115,12 @@
     if (!dlg || !b) return;
     if (ctx.open) {
       if (dlg.open) return;
+      if (closing) { ++exitVersion; finish(); }
       back = document.activeElement as HTMLElement | null;
       shown = true;
       const sheet = sheetForm(kind);
-      phoneDrawerMotion = kind === 'drawer' && calmPhoneDrawers();
+      phoneStandardMotion = sheet && calmPhoneDrawers();
+      phoneDrawerMotion = kind === 'drawer' && phoneStandardMotion;
       if (sheet) b.style.transform = 'translateY(110%)';
       if (sheet && syncScrim) dlg.style.setProperty('--ui-scrim-o', '0');
       else dlg.style.removeProperty('--ui-scrim-o');
@@ -140,7 +153,18 @@
       });
     } else if (dlg.open && !closing) {
       closing = true;
-      void (engine ? engine.exit() : fadeOut(b)).then(finish);
+      const version = ++exitVersion;
+      const exit = engine ? engine.exit() : fadeOut(b);
+      if (phoneStandardMotion && engine) {
+        // The visual shell can keep painting in the document after native modal
+        // dismissal. Remove it from hit testing and accessibility first.
+        releasedEarly = true;
+        dlg.dataset.exitVisual = '';
+        dlg.inert = true;
+        dlg.setAttribute('aria-hidden', 'true');
+        releaseInteraction();
+      }
+      void exit.then(() => { if (version === exitVersion) finish(); });
     }
   });
 
@@ -183,7 +207,7 @@
   aria-describedby={ctx.hasDescription ? ctx.descriptionId : undefined}
   oncancel={cancel}
   onkeydown={escapeKey}
-  onclose={() => { ctx.open = false; if (shown) finish(); }}
+  onclose={() => { if (el?.open || releasedEarly) return; ctx.open = false; if (shown) finish(); }}
   onpointerdown={(e) => { downOnBackdrop = e.target === el; }}
   onclick={(e) => { if (downOnBackdrop && e.target === el && dismissible) ctx.open = false; downOnBackdrop = false; }}>
   <div bind:this={box} class="ui-dialog-box {cls}" tabindex="-1" data-snaps>

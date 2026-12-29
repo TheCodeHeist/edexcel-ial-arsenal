@@ -228,6 +228,14 @@
 :root[data-surface="phone"] body.sim .spacebox,
 :root[data-surface="phone"] body.sim .plotbox{margin-inline:8px;padding-inline:0}
 :root[data-surface="phone"] body.sim .space{aspect-ratio:4/3;min-height:230px;max-height:46dvh}
+/* A height-constrained aspect-ratio box must not shrink horizontally on short
+   landscape phones. Keep the established readable scene height and let the
+   renderer resize to the full stage width; the surrounding workspace scrolls. */
+@media (orientation:landscape){
+  :root[data-surface="phone"][data-ui="flat"] body.sim .spacebox .space{
+    inline-size:100%;max-inline-size:100%;
+  }
+}
 :root[data-surface="phone"] body.sim .playbar{margin:10px 8px 0;gap:6px 8px}
 :root[data-surface="phone"] body.sim .playbar .btn{min-height:40px}
 :root[data-surface="phone"] body.sim .ctls{padding:6px 12px 14px;gap:12px}

@@ -7,6 +7,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Born–Haber Cycles: 3D energy-level staircase, lattice energy, polarisation (exp vs theo) & enthalpy of solution (Spec 12.1–12.7). */
   import View3D from './View3D.svelte';
@@ -18,6 +21,10 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: BHPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -45,7 +52,7 @@
   });
 </script>
 
-<main class="layout en-bh" hidden={off}>
+<main class="layout en-bh" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="3D Born-Haber staircase">
     <div class="stage-head">
       <div class="label-chip">
@@ -92,6 +99,14 @@
     <p class="note pad"><b>{curStep.name} → {curStep.stateAfter}:</b> {curStep.note}</p>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope="energetics:bornhaber" labClass="en-bh">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Lattice energy and polarisation">
       <div class="ph"><h2>Lattice energy &amp; covalent character</h2></div>
@@ -122,4 +137,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

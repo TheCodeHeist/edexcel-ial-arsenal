@@ -7,6 +7,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Bond Enthalpies: 3D bond breaking (endothermic) & bond making (exothermic) + enthalpy-level diagram (Spec 6.10–6.12). */
   import View3D from './View3D.svelte';
@@ -18,6 +21,10 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: BondsPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -44,7 +51,7 @@
   });
 </script>
 
-<main class="layout en-bonds" hidden={off}>
+<main class="layout en-bonds" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="3D bond breaking and making">
     <div class="stage-head">
       <div class="label-chip">
@@ -90,6 +97,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope="energetics:bonds" labClass="en-bonds">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Bond tally">
       <div class="ph"><h2>Bond tally</h2></div>
@@ -124,4 +139,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

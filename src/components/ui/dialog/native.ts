@@ -34,6 +34,7 @@ export function nativeSheet(dlg: HTMLElement, box: HTMLElement, onDismiss: () =>
   const engine = new SheetMotion(dialogSurface(dlg, box, calm), () => ({
     snapPoints: SHEET_SNAPS, snap, dismissible: true, closeThreshold: 0.3,
     modalMotion: calm ? 'calm' : undefined,
+    releaseOnDismiss: calm,
     onSnap: (i) => { snap = i; },
     onDismiss,
   }));
