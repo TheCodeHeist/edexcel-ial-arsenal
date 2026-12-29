@@ -157,8 +157,9 @@ scan) and 53/90 old-spec ones (old spec not tuned for yet).
 
 **A scanned question paper** (every page one picture, no text: WBI14 June 2026) is cut from an OCR copy. Run
 `pipeline/.venv/bin/python pipeline/ocr.py <id>` first (needs the `tesseract` program). It writes
-`cache/pdf/<id>_qp_ocr.pdf`: the same pages with Tesseract's words, the dotted answer lines and a box over each
-figure laid invisibly on top. `segment.py`, `recut.py`, `survey.py` and `risks.py` then use that copy, and the
+`cache/pdf/<id>_qp_ocr.pdf`: the same pages with Tesseract's words, the dotted answer lines, a box over each
+figure and the page's own frame laid invisibly on top. Scanned pages sit off-centre and at their own size; the
+frame lets the cutter line each one up, so crops don't cut off question numbers or take in the frame's grey line. `segment.py`, `recut.py`, `survey.py` and `risks.py` then use that copy, and the
 original file is left alone. The copy carries the scan's checksum: if the PDF is ever replaced, the old copy is
 ignored (with a warning) until `ocr.py` runs again. A scan's questions always go to a person. Read the cover yourself and add it to `registry/covers-by-eye.json`. Check the
 `--preview` overlays page by page: OCR can miss a grey mark or a bold question number, which shows up as marks that

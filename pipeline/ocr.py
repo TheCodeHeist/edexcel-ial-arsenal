@@ -11,7 +11,11 @@ for segment.py to find. This keeps each page as it is and lays over it, invisibl
 - a dotted answer line, as a line of '.' text, wherever the scan has a long row of evenly spaced dots, so the
   segmenter trims answer space exactly as it does on a printed paper;
 - an empty rectangle over every other patch of ink (graphs, diagrams, table rules), so a crop reaches a figure
-  as it would a vector drawing.
+  as it would a vector drawing;
+- an empty rectangle on the page's own frame, the rounded box round the printable area. A scanned page sits
+  a little off, and at its own size (WBI14 June 2026: the frame's left edge is anywhere from 23 to 37 pt in), so
+  without it segment.py would take every page for a standard one, and its fixed crop edges would cut off question
+  numbers on some pages and take in the frame's grey line on others (#109).
 
 segment.py opens <id>_qp_ocr.pdf instead of <id>_qp.pdf when it exists. The original file is never changed, so
 its checksum still matches sources.json. The scan's cover is read by a person (registry/covers-by-eye.json).
@@ -35,6 +39,7 @@ import segment as S  # noqa: E402
 
 DPI = 300
 K = 72 / DPI                     # pixels to points
+K150 = 72 / 150                  # pixels to points at the dpi the frame is found at
 INK = 150                        # grey level below which a pixel is ink
 FAINT = 200                      # the same for the grey marks, '(1)', which barely reach INK
 MIN_CONF = 55                    # Tesseract word confidence to keep a word
@@ -135,6 +140,61 @@ def ink_bands(ink, gap):
     return out
 
 
+def scan_frame(grey, page_rect):
+    """The page frame as the scan shows it, or None. Each side is the frame line's inner edge, so a crop a point
+    inside the frame stays clear of the line and the scan's grey blur round it.
+
+    A side is the outermost long line in its margin: a column (or row) dark over 80% of the page's middle
+    (one pixel either side allowed, for a slightly turned page). The page's own edge, which a scanner leaves
+    dark, is skipped. A side that's missing or out of proportion with the others is worked out from them."""
+    dark = grey < 185
+    edge = 10                                      # how far in from the page's (or its border's) edge a frame is
+    h, w = dark.shape
+    px = lambda pt: int(pt / K150)
+
+    def profile(a):
+        b = a.copy()
+        b[:, 1:] |= a[:, :-1]
+        b[:, :-1] |= a[:, 1:]
+        return b.mean(axis=0)
+
+    cols = profile(dark[int(h * .2):int(h * .8)])
+    rows = profile(dark[:, int(w * .2):int(w * .8)].T)
+
+    def side(prof, lo, hi, inward):
+        """The inner edge of the outermost line between lo and hi (points), scanning in the `inward` direction.
+        A dark band running in from the page's edge is the scanner's border, however wide (WBI14 June 2026 p28's
+        right edge is 14 pt of black): the search starts past it."""
+        border = 0 if inward > 0 else len(prof) - 1
+        while 0 <= border < len(prof) and prof[border] > .5:
+            border += inward
+        if inward > 0:
+            rng = range(max(px(lo), border + px(edge)), min(len(prof), px(hi)))
+        else:
+            rng = range(min(px(hi), border - px(edge)), px(lo), -1)
+        for i in rng:
+            if prof[i] > .8:
+                while 0 <= i + inward < len(prof) and prof[i + inward] > .5:
+                    i += inward
+                return (i + (1 if inward > 0 else 0)) * K150
+        return None
+
+    x0 = side(cols, edge, 90, 1)
+    x1 = side(cols, 500, page_rect.width - edge, -1)
+    y0 = side(rows, edge, 110, 1)
+    y1 = side(rows, 700, page_rect.height - edge, -1)
+    ratio = S.STD_FRAME.width / S.STD_FRAME.height
+    if None not in (x0, x1, y0, y1) and abs((x1 - x0) / (y1 - y0) / ratio - 1) < 0.02:
+        return pymupdf.Rect(x0, y0, x1, y1)
+    if x0 is not None and x1 is not None and (y0 is None) != (y1 is None):
+        height = (x1 - x0) / ratio
+        return pymupdf.Rect(x0, y1 - height if y0 is None else y0, x1, y0 + height if y1 is None else y1)
+    if y0 is not None and y1 is not None and (x0 is None) != (x1 is None):
+        width = (y1 - y0) * ratio
+        return pymupdf.Rect(x1 - width if x0 is None else x0, y0, x0 + width if x1 is None else x1, y1)
+    return None
+
+
 def ocr_page(src_page, page):
     """Lay the invisible text, dots and figure boxes over `page`, a copy of `src_page`."""
     pix = src_page.get_pixmap(dpi=DPI, colorspace=pymupdf.csGRAY)
@@ -142,7 +202,10 @@ def ocr_page(src_page, page):
     grey = np.asarray(img)
     ink = grey < INK
     # the column only: the margins hold the sideways 'DO NOT WRITE IN THIS AREA' and the page-edge marks
-    fr = S.page_frame(src_page)
+    small = src_page.get_pixmap(dpi=150, colorspace=pymupdf.csGRAY)
+    found_frame = scan_frame(np.frombuffer(small.samples, np.uint8).reshape(small.height, small.width),
+                             src_page.rect)
+    fr = S.Frame(found_frame) if found_frame else S.page_frame(src_page)
     col = fr.from_std(S.COL_X0, S.COL_Y0, S.COL_X1, S.COL_Y1)
     cx0, cy0, cx1, cy1 = (int(v / K) for v in col)
     mask = np.zeros_like(ink)
@@ -218,6 +281,9 @@ def ocr_page(src_page, page):
     figures += [b for b in ink_bands(faint, gap=int(2 / K)) if (b[3] - b[2]) * K < 470]
     for y0, y1, x0, x1 in figures:
         page.draw_rect(pymupdf.Rect(x0 * K, y0 * K, x1 * K, y1 * K), color=None, fill=(1, 1, 1), fill_opacity=0)
+    if found_frame:                               # segment.page_frame() takes the largest frame-sized drawing
+        page.draw_rect(found_frame, color=None, fill=(1, 1, 1), fill_opacity=0)
+    return found_frame
 
 
 def main():
@@ -229,8 +295,9 @@ def main():
     out = pymupdf.open()
     out.insert_pdf(src)
     for pno in range(src.page_count):
-        ocr_page(src[pno], out[pno])
-        print(f"page {pno + 1}/{src.page_count}", end="\r", flush=True)
+        found = ocr_page(src[pno], out[pno])
+        print(f"page {pno + 1}/{src.page_count}: frame "
+              + (", ".join(f"{v:.1f}" for v in found) if found else "not found, standard one used"))
     path = S.CACHE / f"{pid}_qp_ocr.pdf"
     # stamped with the scan's checksum, so segment.qp_path() ignores it once the PDF is replaced
     out.set_metadata({**out.metadata, "keywords": f"ocr-of:{hashlib.sha256(data).hexdigest()}"})
