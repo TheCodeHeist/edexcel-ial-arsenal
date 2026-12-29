@@ -35,8 +35,6 @@
     fitInitialSnap?: boolean;
     /** Calm 360ms enter/exit and a dark dimmer synchronized with the sheet. Default is unchanged. */
     sheetPreset?: 'calm-dim';
-    /** Reuse the New Design phone drawer timing without changing the dialog presentation or scrim. */
-    calmPhoneMotion?: boolean;
     /** false: no closing by backdrop, Escape or swipe; only its own buttons close it */
     dismissible?: boolean;
     /** sheet form only: how far below the lowest snap point (0 to 1) a drag must go to close it */
@@ -66,12 +64,12 @@
   const points = $derived(fitPoints ?? defaultPoints);
   const multi = $derived(points.length > 1);
   let phoneDrawerMotion = $state(false);
-  let optedInPhoneMotion = $state(false);
-  const calmMotion = $derived(phoneDrawerMotion || sheetPreset === 'calm-dim');
+  let phoneStandardMotion = $state(false);
+  const calmMotion = $derived(phoneStandardMotion || sheetPreset === 'calm-dim');
   const syncScrim = $derived(syncSheetScrim || calmMotion);
 
   const config = () => ({
-    snapPoints: points, snap, dismissible, closeThreshold, modalMotion: calmMotion || optedInPhoneMotion ? 'calm' as const : undefined,
+    snapPoints: points, snap, dismissible, closeThreshold, modalMotion: calmMotion ? 'calm' as const : undefined,
     onSnap: (i: number) => { snap = i; },
     onDismiss: () => { ctx.open = false; },
   });
@@ -110,8 +108,8 @@
       back = document.activeElement as HTMLElement | null;
       shown = true;
       const sheet = sheetForm(kind);
-      phoneDrawerMotion = kind === 'drawer' && calmPhoneDrawers();
-      optedInPhoneMotion = calmPhoneMotion && calmPhoneDrawers();
+      phoneStandardMotion = sheet && calmPhoneDrawers();
+      phoneDrawerMotion = kind === 'drawer' && phoneStandardMotion;
       if (sheet) b.style.transform = 'translateY(110%)';
       if (sheet && syncScrim) dlg.style.setProperty('--ui-scrim-o', '0');
       else dlg.style.removeProperty('--ui-scrim-o');

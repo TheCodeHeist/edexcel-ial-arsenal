@@ -50,10 +50,10 @@ in view.
   behind them, and every drawer retains its snap policy. New Design phone **Quick Tools** is an anchored
   popover (not a drawer), so it does not use this motion or dimmer.
   The same motion applies to a responsive popover only if it already opens as a bottom drawer (such as Settings);
-  it synchronizes its existing popover scrim. Home Search and Formula & Data Booklet explicitly opt into this
-  phone timing via `calmPhoneMotion`, without changing their Dialog content, scrim or desktop presentation.
-  Kernel keeps its full-height phone layout and existing controls, but shares the same enter/exit timing
-  constants. Other ordinary dialogs, anchored popovers and desktop/Classic surfaces keep their existing motion.
+  it synchronizes its existing popover scrim. Dialogs that actually become ordinary sheets in Next on a phone
+  also share the Contribution form timing and synchronized scrim. This includes Home Search and Formula & Data
+  Booklet, without changing their dialog content or desktop presentation. Kernel keeps its full-height layout
+  and shares the phone enter/exit constants. Anchored popovers and desktop/Classic surfaces keep their motion.
 - The original New Design phone lab dock is a deliberate real-layout variant of `PersistentGroup`.
   Its opted-in `realMorph` keeps the clickable rounded box, full-width notch, lower lip and stationary
   launcher in the same real geometry throughout motion. It uses the original calm 360ms trajectory for
@@ -108,13 +108,13 @@ leave it in. Don't add a Done button to a sheet.
 
 - Same surface as a Dialog (`--overlay-*`), with `--sheet-r` top corners, `--sheet-shadow` and no bottom border.
 - The notch is `--grab-w` × `--grab-h` in `--grab-bg`, inside a 72×22px target.
-- In the New Design phone simulation and Home headers, the visual notch stays 40×4px, but the interactive
+- In New Design phone sheets, the visual notch stays 40×4px, but the interactive
   row spans the full sheet width and is 36px high. For multi-stop sheets, the whole row is the same semantic
   button; either edge taps or drags, while content below can still scroll. Kernel's full-height panel uses its
   actual existing Close and Escape actions instead of showing a decorative drag affordance.
 - The four Home phone actions (Search, Booklet, Settings and Kernel) each use a 44×44px target with a centered
   18px icon and 4px gap, without changing their panel contents or the tablet/desktop header.
-- The Home phone overlays use the **Contribution form's opaque sheet chrome**: shared
+- Ordinary Next phone overlays use the **Contribution form's opaque sheet chrome**: shared
   `--form-sheet-surface` and `--form-sheet-rim`, `--sheet-r` corners, `--sheet-shadow`, and no glass blur.
   The form gutter is 18px; the Booklet uses the reference header inset (4px top, 10px bottom).
   Keep each overlay's content structure, safe areas and natural height. This is a surface preset, not a

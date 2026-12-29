@@ -801,26 +801,26 @@
   width:18px;height:18px
 }
 
-/* Home sheets use the Contribution form's opaque chrome, not its content
-   layout. Keep Search/Booklet/Settings native handles and Kernel full height. */
-:root[data-surface="phone"] .flat.has-masthead :is(.ui-dialog-box.cmd-modal,.ui-dialog-box.db-modal,.perf-pop[data-sheet],.kx-panel){
+/* Ordinary Next phone sheets use the Contribution form's opaque chrome,
+   not its content layout. Persistent lab pills and anchored popovers are separate. */
+:root[data-surface="phone"] .flat :is(.ui-dialog-box,.ui-popover[data-sheet],.kx-panel){
   background:var(--form-sheet-surface);border:1px solid var(--form-sheet-rim);border-bottom:0;
   border-radius:var(--sheet-r);box-shadow:var(--sheet-shadow);
   -webkit-backdrop-filter:none;backdrop-filter:none;corner-shape:round
 }
-:root[data-surface="phone"] .flat.has-masthead .db-modal>.ui-dialog-header{
+:root[data-surface="phone"] .flat .ui-dialog-box>.ui-dialog-header{
   padding:var(--form-sheet-head-top) var(--form-sheet-gutter) var(--form-sheet-head-end)
 }
-:root[data-surface="phone"] .flat.has-masthead .cmd-modal .cmd-in{
+:root[data-surface="phone"] .flat .cmd-modal .cmd-in{
   padding-inline:var(--form-sheet-gutter)
 }
-:root[data-surface="phone"] .flat.has-masthead .perf-pop[data-sheet]{
+:root[data-surface="phone"] .flat .ui-popover[data-sheet]{
   padding-inline:var(--form-sheet-gutter)
 }
-:root[data-surface="phone"] .flat.has-masthead .perf-pop[data-sheet]>.ui-grab{
+:root[data-surface="phone"] .flat .ui-popover[data-sheet]>.ui-grab{
   margin-inline:calc(-1 * var(--form-sheet-gutter))
 }
-:root[data-surface="phone"] .flat.has-masthead .kx-panel .kx-head{
+:root[data-surface="phone"] .flat .kx-panel .kx-head{
   padding-inline:var(--form-sheet-gutter)
 }
 /* no wordmark on a phone, but it's still the page's main heading, so it stays for screen readers */

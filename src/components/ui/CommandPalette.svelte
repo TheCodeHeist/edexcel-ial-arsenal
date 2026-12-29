@@ -154,7 +154,7 @@
 </button>
 
 <Dialog.Root bind:open>
-  <Dialog.Content size="md" label="Search and control centre" calmPhoneMotion class="cmd-modal" onEscape={escape}>
+  <Dialog.Content size="md" label="Search and control centre" class="cmd-modal" onEscape={escape}>
       <Command.Root bind:active={sel} onActiveChange={() => (sure = '')}>
         <Command.Input
           bind:ref={inputEl}

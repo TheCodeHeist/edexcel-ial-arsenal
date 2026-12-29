@@ -388,7 +388,7 @@
 
 <!-- as a pop-up: a Dialog (a sheet on a phone) -->
 <Dialog.Root bind:open={() => open && !dockMounted, (v) => { if (!v && !dockMounted) close(); }}>
-  <Dialog.Content size="lg" class="db-modal" calmPhoneMotion label={tab === 'article' && article ? 'Scientific article' : 'Edexcel IAL Formula and Data Booklet'}>
+  <Dialog.Content size="lg" class="db-modal" label={tab === 'article' && article ? 'Scientific article' : 'Edexcel IAL Formula and Data Booklet'}>
     {#if tab === 'article' && article}
       <Dialog.Header eyebrow={`For question ${article.q}`} title="Scientific article" actions={dockButton} />
     {:else}
