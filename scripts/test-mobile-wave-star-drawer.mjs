@@ -70,7 +70,7 @@ try {
     }
     for(const route of ['waves-lab','star-lab']){
       await page.goto(base+'/physics/'+route+'/#practice',{waitUntil:'domcontentloaded'});
-      await page.locator('header.top h1').waitFor();
+      await page.locator('h1:visible').first().waitFor();
       assert.equal(await page.locator('.ui-persistent').count(),0);
     }
     assert.deepEqual(errors,[]);

@@ -77,6 +77,13 @@ async function drawn(shell,height){
     await Promise.allSettled(el.getAnimations().map(a=>a.finished));
   },height);
 }
+/* The tallest stop: 94% of the screen, but never over the lab header's buttons, plus the 4px lip. */
+async function topStop(p,d,m,insets){
+  const floor=m.height-8-(insets?.bottom??0), header=await p.locator('header.top').evaluate(e=>[(parseFloat(getComputedStyle(e).top)||0)+e.offsetHeight,
+    Math.max(...[...e.querySelectorAll('.top-tools > button, .home-link, .tabs > button')].map(n=>n.getBoundingClientRect().bottom))]);
+  const wish=Math.round(m.height*.94), top=floor-wish<header[1]?Math.ceil(header[0])+4:16;
+  return Math.min(wish,floor-top)+4;
+}
 async function metrics(p,d){
   return d.rail.evaluate(el=>{
     const r=el.getBoundingClientRect(), area=el.closest('.ui-persistent-area'), a=area?.getBoundingClientRect();
@@ -91,7 +98,7 @@ async function open(stageState,height){
   await d.rail.tap();
   await drawn(d.shell,height);
   assert.equal(await d.rail.getAttribute('aria-expanded'),'true');
-  assert.equal(await d.rail.textContent(),'Done');
+  assert.equal((await d.rail.textContent()).trim(),'Done');
   assert.ok(await d.pane.getByRole('region',{name:d.firstPanel,exact:true}).isVisible(),d.firstPanel+' is really in the drawer');
   assert.equal(await d.pane.locator('.ui-persistent-body').evaluate(el=>getComputedStyle(el).scrollbarWidth),'none');
   assert.deepEqual(await box(d.stage),before,'drawer opening must not move the stage');
@@ -100,7 +107,7 @@ async function open(stageState,height){
 }
 async function close(d){
   await d.rail.tap();await drawn(d.shell,52);assert.equal(await d.rail.getAttribute('aria-expanded'),'false');
-  assert.equal(await d.rail.textContent(),'Controls');
+  assert.equal((await d.rail.textContent()).trim(),'Controls');
 }
 async function assessContent(p,d){
   const {scope,stage,pane}=d;
@@ -153,15 +160,15 @@ async function portrait(){
       await hash(p,scope);const d=await find(p,item);
       await drawn(d.shell,52);
       assert.equal(await scopeMem(p,scope),null);
-      await open(d,422);
+      await open(d,426);
       await assessContent(p,d);
-      await drawn(d.shell,422);
+      await drawn(d.shell,426);
       if(scope==='shapes'){
-        await d.notch.press('End');await drawn(d.shell,793);
+        await d.notch.press('End');await drawn(d.shell,797);
         assert.equal(await scopeMem(p,'shapes'),'expanded');
         await d.notch.press('Escape');await drawn(d.shell,52);
         assert.ok(await d.rail.evaluate(el=>el===document.activeElement));
-        await d.rail.tap();await drawn(d.shell,793);
+        await d.rail.tap();await drawn(d.shell,797);
       }
       if(scope==='massspec'){
         const details=d.pane.locator('.ui-persistent-body');
@@ -176,18 +183,18 @@ async function portrait(){
     await hash(p,'shapes');let d=await find(p,modes[0]);
     assert.equal(await scopeMem(p,'shapes'),'expanded');assert.equal(await scopeMem(p,'orbitals'),null);
     // Put Shapes at compact so a real native mode picker can be opened above it.
-    await d.rail.tap();await drawn(d.shell,793);
-    await d.notch.press('Home');await drawn(d.shell,422);
+    await d.rail.tap();await drawn(d.shell,797);
+    await d.notch.press('Home');await drawn(d.shell,426);
     await hash(p,'practice');
     await p.locator('main.ab-practice:not([hidden])').waitFor();
     assert.equal(await p.locator('.ui-persistent-launcher').count(),0,'Practice has no Controls launcher');
     assert.equal(await p.locator('main.ab-practice').getAttribute('data-app-workspace-manual'),null);
     await hash(p,'orbitals');
     d=await find(p,modes[1]);assert.equal(await d.rail.getAttribute('aria-expanded'),'false');
-    await open(d,422);
-    await d.notch.press('End');await drawn(d.shell,793);
+    await open(d,426);
+    await d.notch.press('End');await drawn(d.shell,797);
     await p.reload({waitUntil:'domcontentloaded'});
-    d=await find(p,modes[1]);await open(d,793);
+    d=await find(p,modes[1]);await open(d,797);
     assert.equal(await scopeMem(p,'shapes'),'compact');assert.equal(await scopeMem(p,'orbitals'),'expanded');
     assert.deepEqual(errors,[]);
     console.log('Atoms 390×844 PASS: six modes, untouched Practice, keyboard and independent saved heights after reload');
@@ -205,8 +212,8 @@ async function narrowOrLandscape(width,height,{insets}={}){
     if(insets)console.log('Atoms asymmetric',JSON.stringify(m));
     near(safeGap,8+(insets?.bottom??0),'physical lower margin');
     near(mid,width/2,'visual rail center');
-    const compact=Math.round(m.height*.5);
-    const expanded=Math.min(Math.round(m.height*.94),m.height-24-(insets?.bottom??0));
+    const compact=Math.round(m.height*.5)+4;
+    const expanded=await topStop(p,d,m,insets);
     await open(d,compact);
     const t=await box(d.notch), x=Math.round(t.x+t.width/2), y=Math.round(t.y+t.height/2);
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
@@ -256,12 +263,12 @@ async function overflowProof(){
   }
 }
 async function nativeProof(){
-  for(const [layout,showControls] of [['classic',false],['next',false],['next',true]]){
+  for(const [layout,showControls] of [['next',false],['next',true]]){
     const {p,errors,cdp}=await testPage(390,844,layout,{motion:'no-preference'});
     try {
       const header=p.locator('.top .app-mode-pill');
       await header.waitFor({timeout:30000});await idle(p);
-      if(showControls){const d=await find(p,modes[0]);await open(d,422);}
+      if(showControls){const d=await find(p,modes[0]);await open(d,426);}
       await p.evaluate(()=>{
         window.nativeProof=[];
         for(const type of ['pointerdown','pointerup','touchstart','touchend','click'])document.addEventListener(type,e=>{
@@ -332,10 +339,10 @@ async function evidence(){
       near(before.x+before.width/2,w/2,'center visible on screenshot');
       near(h-before.y-before.height,8+(insets?.bottom??0),'safe-area visible on screenshot');
       await p.screenshot({path:join(target,`atoms-${theme}-${w}x${h}-closed.png`),scale:'css'});
-      await open(d,Math.round(h*.5));
+      await open(d,Math.round(h*.5)+4);
       assert.deepEqual(await box(canvas),savedCanvas);
       const after=await box(d.shell);
-      near(after.y+after.height,before.y+before.height,'painted shell bottom unchanged while open');
+      near(after.y+after.height,before.y+before.height+4,'painted shell bottom unchanged while open');
       await p.screenshot({path:join(target,`atoms-${theme}-${w}x${h}-compact.png`),scale:'css'});
       assert.deepEqual(errors,[]);
       console.log('Actual Atoms evidence',theme,w,h,'closed/compact; WebGL renders and canvas and physical dock floor remain fixed',before.y+before.height);
@@ -351,7 +358,7 @@ async function rendered(){
       assert.equal(await d.stage.locator('.nogl').count(),0);
       const canvas=d.stage.locator('.space canvas'),before=await box(canvas);
       assert.ok(await canvas.evaluate(el=>{const ctx=el.getContext('webgl2');return !!ctx&&!ctx.isContextLost()}));
-      await open(d,422);
+      await open(d,426);
       assert.deepEqual(await box(canvas),before,'actual rendered 3D canvas is stationary');
       await close(d);
       await canvas.press('ArrowLeft');
@@ -386,7 +393,6 @@ try {
       await narrowOrLandscape(320,568);
       await narrowOrLandscape(667,375,{insets:{top:24,bottom:16,left:39,right:13}});
       await overflowProof();
-      await legacy(390,844,'classic');
       await legacy(1220,900,'next',true);
       await nativeProof();break;
     default: throw Error('Unknown ARSENAL_CASE: '+run);

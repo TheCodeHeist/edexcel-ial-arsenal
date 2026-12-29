@@ -17,7 +17,7 @@ try {
    const compound=rail.getByRole('button',{name:'Compounds'}), reagent=rail.getByRole('button',{name:'Reagents'});
    await compound.waitFor();
    const cdp=await context.newCDPSession(p);
-   async function setOpen(btn, stop) { await btn.tap(); await p.waitForFunction(()=>document.querySelector('.carbon-dock .group-rail button[aria-expanded=true]')!==null); await p.waitForFunction(s=>document.querySelector('.carbon-dock .group-shell')?.dataset.realStop===s,stop); await p.waitForTimeout(100); }
+   async function setOpen(btn, stop) { await btn.tap(); await p.waitForFunction(()=>document.querySelector('.carbon-dock .group-rail button[aria-expanded=true]')!==null); await p.waitForFunction(s=>document.querySelector('.carbon-dock .group-shell')?.dataset.realStop===s,stop); await p.waitForFunction(()=>!document.querySelector('.carbon-dock .group-shell').hasAttribute('data-moving')); await p.waitForTimeout(100); }
    async function closed(){await p.waitForFunction(()=>!document.querySelector('.carbon-dock .group-rail button[aria-expanded=true]'));await p.waitForTimeout(400);}
    async function touch(type,x,y){await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'||type==='touchCancel'?[]:[{x,y}]});}
    const initial=await p.locator('body *').count();

@@ -108,7 +108,7 @@ try {
     await dialogSearch.focus();
     await resizeKeyboard(true);
     assert.equal(await groupKeyboard(),'0px','independent native dialog has no group keyboard inset');
-    await dialogSearch.press('F2');
+    await page.keyboard.press('F2');   // the key removes the field itself, so press it on the page
     await native.waitFor({state:'detached'});
     await resizeKeyboard(false);
     assert.deepEqual(errors,[],'native dialog teardown while focused does not mutate Svelte state');
@@ -131,6 +131,8 @@ try {
       assert.deepEqual(await bounds(dock),dockBefore);
       assert.deepEqual(await bounds(stage),stageBefore);
     }
+    // Rest before letting go: after a flick the browser itself ignores taps for about half a second.
+    await page.waitForTimeout(150);
     await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
     await drawn(page,shell,expanded);
     assert.equal(await value(state),'stock:1:true:1');

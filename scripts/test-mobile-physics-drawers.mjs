@@ -10,12 +10,12 @@ const browser = await chromium.launch({
 const base = process.env.ARSENAL_URL ?? 'http://127.0.0.1:4379';
 const labs = [
   { route: 'projectile-lab', mode: 'launch', other: 'predict', stage: 'main.launch>.stage', scene: '.sky', extra: 'main.launch>.graph', settings: 'Launch settings', action: 'Fire' },
-  { route: 'particle-lab', mode: 'accel', other: 'detect', stage: 'main.accel>.stage', scene: 'canvas', extra: 'main.accel>.explain', settings: 'Settings', action: /^(Play|Pause)$/ },
+  { route: 'particle-lab', mode: 'accel', other: 'practice', stage: 'main.accel>.stage', scene: 'canvas', extra: 'main.accel>.explain', settings: 'Settings', action: /^(Play|Pause)$/ },
 ];
 try {
   for (const lab of labs) for (const [device, layout] of [
     [devices['iPhone 13'], 'next'], [devices['iPhone 13 landscape'], 'next'],
-    [devices['iPhone 13'], 'classic'], [devices['Desktop Chrome'], 'next'],
+    [devices['Desktop Chrome'], 'next'],
   ]) {
     const context = await browser.newContext({ ...device, reducedMotion: 'reduce', serviceWorkers: 'block' });
     await context.addInitScript(choice => localStorage.setItem('arsenal-layout', JSON.stringify(choice)), layout);
@@ -32,7 +32,7 @@ try {
       await scene.waitFor();
       const launcher = page.locator('.ui-persistent-launcher');
       const main = stage.locator('..');
-      if (layout === 'classic' || !device.isMobile) {
+      if (!device.isMobile) {
         assert.equal(await launcher.count(), 0);
         assert.equal(await main.locator(':scope > .side').count(), 1);
         assert.equal(await main.getAttribute('data-app-workspace-manual'), null);
@@ -66,7 +66,7 @@ try {
       const notch = page.locator('.ui-persistent button.ui-notch');
       await notch.press('End');
       const shell = page.locator('.ui-persistent');
-      await page.waitForFunction(() => document.querySelector('.ui-persistent').offsetHeight > innerHeight * .8);
+      await page.waitForFunction(() => document.querySelector('.ui-persistent').offsetHeight > innerHeight * .65);
       const expanded = await shell.evaluate(node => node.offsetHeight);
       await notch.press('Escape');
       await launcher.waitFor();

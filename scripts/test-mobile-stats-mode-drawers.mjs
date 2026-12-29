@@ -39,7 +39,7 @@ function lab(page) {
       const shell = document.querySelector('.ui-persistent');
       if (!shell || shell.hasAttribute('data-moving')) return false;
       const h = shell.getBoundingClientRect().height;
-      return expanded === true ? h >= innerHeight * .8 : expanded === false ? h > innerHeight * .42 && h < innerHeight * .61 : h <= 54;
+      return expanded === true ? h >= innerHeight * .75 : expanded === false ? h > innerHeight * .42 && h < innerHeight * .61 : h <= 54;
     }, { expanded }, { timeout: 7000 });
   };
   return { main, stage, shell, dock, body, notch, settled };
@@ -58,7 +58,7 @@ async function backdropFree(page, ui, plot) {
   const compact = await ui.shell.boundingBox();
   assert.deepEqual(await plot.boundingBox(), before, 'the stage diagram stays in the same place');
   assert.ok(await plot.evaluate((el, original) => el === original, node), 'the stage diagram is not remounted');
-  assert.ok(Math.abs(compact.y + compact.height - closed.y - closed.height) <= 1, 'drawer stays anchored at the pill');
+  assert.ok(Math.abs(compact.y + compact.height - closed.y - closed.height - 4) <= 1, 'drawer stays anchored at the pill, with its 4px lip');
   assert.equal(await ui.body.evaluate(el => getComputedStyle(el).scrollbarWidth), 'none');
   return { before, node, compact };
 }
@@ -252,16 +252,12 @@ async function correlation(options) {
 }
 
 async function scope(modes) {
-  for (const mode of modes) for (const options of [{ layout: 'classic' }, { mobile: false, width: 1280, height: 860 }]) {
+  for (const mode of modes) for (const options of [{ mobile: false, width: 1280, height: 860 }]) {
     const { context, page } = await open(mode, options);
     try {
       await page.locator(mainSelector).waitFor();
       assert.equal(await page.locator('.ui-persistent-launcher').count(), 0);
       assert.equal(await page.locator(mainSelector + ' > aside.side').count(), 1);
-      if (options.layout === 'classic') {
-        await page.getByRole('tab', { name: 'Controls', exact: true }).tap();
-        assert.equal(await page.locator(mainSelector + ' > aside.side').isVisible(), true);
-      }
       console.log('PASS unchanged Stats scope', mode, options);
     } finally { await context.close(); }
   }

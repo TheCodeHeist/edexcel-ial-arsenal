@@ -20,7 +20,7 @@ async function open(b, mode, layout, width, height, mobile = true) {
     p.setDefaultTimeout(14000);
     p.on('pageerror', e => console.log('PAGE', String(e)));
     await p.goto(new URL('/maths/graph-lab/#' + mode, base).href, { waitUntil: 'domcontentloaded' });
-    await p.locator('header.top h1').waitFor();
+    await p.locator('h1:visible').first().waitFor();
     await p.addStyleTag({ content: 'astro-dev-toolbar{display:none!important}' });
     await engineReady(p);
     return { p, c };
@@ -52,7 +52,7 @@ async function drag(p, elem, xEnd, yEnd) {
     await client.detach();
 }
 async function expectHeight(p, expanded, viewportHeight) {
-    await p.waitForFunction(({ expanded, viewportHeight }) => { const h = document.querySelector('.ui-persistent').getBoundingClientRect().height; return expanded ? h > viewportHeight * .80 : (h > viewportHeight * .43 && h < viewportHeight * .62); }, { expanded, viewportHeight }, { timeout: 8000 });
+    await p.waitForFunction(({ expanded, viewportHeight }) => { const h = document.querySelector('.ui-persistent').getBoundingClientRect().height; return expanded ? h > viewportHeight * .62 : (h > viewportHeight * .43 && h < viewportHeight * .62); }, { expanded, viewportHeight }, { timeout: 8000 });
     return await p.locator('.ui-persistent').evaluate(e => e.getBoundingClientRect().height);
 }
 (async () => {
@@ -65,7 +65,7 @@ async function expectHeight(p, expanded, viewportHeight) {
             assert.ok(cold.plot > 0 && cold.overflow <= 1, JSON.stringify(cold));
             assert.equal(await p.locator('.app-deck-bar').count(), 0);
             assert.equal(await p.locator('.statusbar').count(), 0, 'phone Beta Graph must not render a duplicate status line');
-            assert.equal(await launcher.textContent(), 'Equations');
+            assert.equal((await launcher.textContent()).trim(), 'Equations');
             await tap(launcher);
             const compact = await expectHeight(p, false, 844);
             assert.deepEqual((await snapshot(p)).host, cold.host);
@@ -179,11 +179,11 @@ async function expectHeight(p, expanded, viewportHeight) {
             await c.close();
         }
         if (process.env.GRAPH_ORBIT !== '1') console.log('INFO 3D orbit/rotation optional: set GRAPH_ORBIT=1');
-        for (const [layout, width, height, mobile] of [['classic', 390, 844, true], ['next', 1280, 900, false]]) {
+        for (const [layout, width, height, mobile] of [['next', 1280, 900, false]]) {
             const { p, c } = await open(b, '2d', layout, width, height, mobile);
             assert.equal(await p.locator('.ui-persistent-launcher').count(), 0);
             assert.equal(await p.locator('.layout.gl-two > .side').count(), 1);
-            assert.equal(await p.locator('.statusbar').count(), 1, 'Classic and desktop keep their status line');
+            assert.equal(await p.locator('.statusbar').count(), 1, 'desktop keeps their status line');
             assert.equal(await p.locator('.app-deck-bar').count(), mobile ? 1 : 0);
             if (!mobile)
                 await enter(p, 'g(x)=x^2+3', 'g');

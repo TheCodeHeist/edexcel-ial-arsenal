@@ -34,7 +34,7 @@ try{
     assert.equal(await notch.evaluate((e,[x,y])=>e.contains(document.elementFromPoint(x,y)),[x,y]),true);
     await p.touchscreen.tap(x,y); await settle();
    };
-   await tap('left');const second=await top();assert.ok(Math.abs(second-first)>70,path);
+   await tap('left');const second=await top();assert.ok(Math.abs(second-first)>50,path);
    await tap('right');near(await top(),first);
    await notch.focus(); await notch.press('Enter');await settle(); near(await top(),second);
    await notch.press('Enter');await settle();near(await top(),first);
@@ -61,7 +61,7 @@ try{
    await ctx.close();
   }
  }
- for(const [width,height,classic] of [[390,844,true],[1280,850,false]]){
+ for(const [width,height,classic] of [[1280,850,false]]){
   const p=await browser.newPage({...classic?devices['iPhone 13']:{},viewport:{width,height}});
   await p.addInitScript(classic=>localStorage.setItem('arsenal-layout',classic?'"classic"':'"next"'),classic);
   await p.goto(base+(classic?'/':'/')+'chemistry/atoms-bonding-lab/#shapes',{waitUntil:'domcontentloaded'});

@@ -37,6 +37,8 @@ async function physicalDrag(cdp,p,handle,dy,sheet){
   },[await sheet.getAttribute('id'),bounds.y+dy],{timeout:3000});
   const displaced=(await handle.boundingBox()).y-bounds.y;
   assert.ok(near(displaced,dy,3),`the complete modal tracking: expected dy=${dy}; actual dy=${displaced}`);
+  // Rest before letting go. After a flick the browser itself ignores taps for about half a second, on any page.
+  await p.waitForTimeout(150);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
 }
 async function sceneReady(p){
@@ -123,7 +125,7 @@ async function nativeCase(ctx,viewport,full){
     assert.equal(await p.locator('#'+id).count(),0);
     assert.equal(await p.locator('dialog:modal').count(),0);
     assert.equal(await p.locator('html.ui-locked').count(),0);
-    assert.equal(await launcher.count(),0);
+    await launcher.waitFor({state:'detached'});
     await p.locator('main.'+selector[mode]+'[hidden]').dispatchEvent('arsenal-sim-open-controls');
     assert.equal(await p.locator('dialog:modal').count(),0,'a stale mode event cannot re-open an orphaned overlay');
     testlog('PASS',mode,viewport.width,viewport.height,'native modal, half/full, trusted drag, backdrop, stage, data, memory, focus and mode change');
@@ -158,7 +160,6 @@ try{
    const ctx=await context('next',viewport,true);
    try{await nativeCase(ctx,viewport,viewport.width===390);}finally{await ctx.close();}
  }
- await fallback('classic',{width:390,height:844},'phone');
  await fallback('next',{width:820,height:1180},'tablet');
  await fallback('next',{width:1280,height:900},'desktop');
 }finally{await browser.close();}

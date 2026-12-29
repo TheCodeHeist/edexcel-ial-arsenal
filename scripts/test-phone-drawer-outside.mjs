@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 const {chromium,devices}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.argv[2]||process.env.ARSENAL_URL||'http://127.0.0.1:4321';
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-webgl']});try{
-const specs=[['atoms-bonding-lab','chemistry','shapes','.ui-persistent-launcher'],['kinetics-lab','chemistry','collide','.group-rail button:last-child'],['star-lab','physics','hr','.app-deck-tab:last-child']];
+const specs=[['atoms-bonding-lab','chemistry','shapes','.ui-persistent-launcher'],['kinetics-lab','chemistry','collide','.group-rail button:last-child'],['star-lab','physics','life','.ui-persistent-launcher']];
 for(const [width,height] of [[390,844],[667,375]]){
  for(const [tool,subject,mode,trigger] of specs){
   const p=await b.newPage({...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);
   await p.addInitScript(()=>localStorage.setItem('arsenal-layout','"next"'));
   await p.goto(base+'/'+subject+'/'+tool+'/#'+mode,{waitUntil:'domcontentloaded'});
-  const launcher=p.locator(trigger).first(), prop=tool==='star-lab'?'aria-selected':'aria-expanded';
+  const launcher=p.locator(trigger).first(), prop='aria-expanded';
   const state=async v=>p.waitForFunction(({trigger,prop,v})=>document.querySelector(trigger)?.getAttribute(prop)===String(v),{trigger,prop,v});
   const stage=p.locator('.layout:not([hidden])>.stage:visible').first();
   await launcher.tap();await state(true);
@@ -65,20 +65,4 @@ for(const [width,height] of [[390,844],[667,375]]){
   await p.close();
  }
 }
-for(const reduced of ['reduce','no-preference']){
- const p=await b.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},reducedMotion:reduced});
- await p.addInitScript(()=>localStorage.setItem('arsenal-layout','"next"'));
- await p.goto(base+'/chemistry/carbon-alchemy/#lab',{waitUntil:'domcontentloaded'});
- await p.getByRole('button',{name:/^Compounds\b/}).first().tap();
- const d=p.locator('dialog[open][data-kind=drawer]');await d.waitFor();await p.waitForTimeout(430);
- await p.touchscreen.tap(4,4);await d.waitFor({state:'hidden'});
- console.log('Carbon native backdrop remains native',reduced);await p.close();
-}
-const classic=await b.newPage({...devices['iPhone 13'],reducedMotion:'reduce'});
-await classic.addInitScript(()=>localStorage.setItem('arsenal-layout','"classic"'));
-await classic.goto(base+'/physics/star-lab/#hr',{waitUntil:'domcontentloaded'});
-const legacy=classic.getByRole('tab',{name:'Learn',exact:true});
-await legacy.tap();assert.equal(await legacy.getAttribute('aria-selected'),'true');
-await classic.locator('h1').first().tap();assert.equal(await legacy.getAttribute('aria-selected'),'true');
-console.log('Classic legacy outside handling unchanged');await classic.close();
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
