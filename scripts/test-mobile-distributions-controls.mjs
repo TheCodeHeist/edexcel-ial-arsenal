@@ -16,7 +16,7 @@ try {
     const main=page.locator('main.st-two:not([hidden])'), stage=main.getByRole('region',{name:'Distribution visualiser'});
     const chart=stage.getByRole('img',{name:'Probability distribution plot'});
     const summary=stage.getByText(/Shaded probability/).first();
-    const dock=page.locator('.ui-persistent'), launcher=dock.getByRole('button',{name:'Controls',exact:true});
+    const dock=page.locator('.ui-persistent'), launcher=page.locator('.ui-persistent-launcher');
     await chart.waitFor();
     const phoneBeta=layout==='next'&&device.isMobile;
     if(phoneBeta){

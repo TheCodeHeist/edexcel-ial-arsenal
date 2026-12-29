@@ -229,7 +229,7 @@
 
 {#if mobileDrawer}
   <div class="dblock-bench-dock" hidden={offscreen}>
-    <Drawer.PersistentGroup {panes} bind:this={drawer} bind:pane={() => pane, setPane} bind:open={drawerOpen} realMorph {compactHeight}
+    <Drawer.PersistentGroup {panes} bind:this={drawer} bind:pane={() => pane, setPane} bind:open={drawerOpen} {compactHeight}
       label="Bench panels" {readSnap} {onSnap}>
       {#snippet content(key)}
         {#if key === 'stock'}{@render stockPanel(true)}{:else}{@render notebookPanel(true, peerSwitch)}{/if}

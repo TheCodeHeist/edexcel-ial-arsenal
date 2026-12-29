@@ -112,7 +112,7 @@ function placeLabQuickPopover(box: HTMLElement, anchor: Element) {
   const top = Math.max(y + EDGE, a.bottom + 7);
   const right = Math.max(x + EDGE, Math.min(a.right, x + w - EDGE));
   let bottom = y + h - 74;
-  for (const dock of document.querySelectorAll('body.sim :is(.group-rail,.ui-persistent-launcher,.dock,.app-deck-bar)')) {
+  for (const dock of document.querySelectorAll('body.sim :is(.group-rail,.ui-persistent-rail,.dock,.app-deck-bar)')) {
     const r = dock.getBoundingClientRect();
     if (r.width > 0 && r.top > top && r.bottom <= y + h + 2) bottom = Math.min(bottom, r.top - EDGE);
   }

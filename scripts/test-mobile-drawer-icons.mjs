@@ -30,8 +30,8 @@ try{
   for(const [url,labels] of cases){
    await page.goto(base+'/'+url,{waitUntil:'domcontentloaded'});
    const single=labels.length===1;
-   const rail=page.locator(single?'.ui-persistent-launcher':'.group-rail');
-   const buttons=labels.map(name=>single?rail:rail.getByRole('button',{name,exact:true}));
+   const rail=page.locator(single?'.ui-persistent-rail':'.group-rail');
+   const buttons=labels.map(name=>rail.getByRole('button',{name,exact:true}));
    await rail.waitFor();
    let shapes=[];
    const box=await rail.boundingBox(); assert.ok(box.x>=0&&box.x+box.width<=width+.5);
@@ -49,11 +49,14 @@ try{
    await buttons[0].tap();
    assert.equal(await buttons[0].getAttribute('aria-expanded'),'true');
    if(single){
-    assert.equal(await rail.innerText(),'Done');
-    assert.equal(await rail.locator('svg:visible').count(),0);
-    await rail.tap();
-    assert.equal(await rail.innerText(),labels[0]);
-    assert.equal(await rail.locator('svg:visible').count(),1);
+    assert.equal(await buttons[0].innerText(),labels[0]);
+    assert.equal(await buttons[0].locator('svg:visible').count(),1);
+    assert.deepEqual(await rail.boundingBox(),box);
+    assert.equal((await buttons[0].boundingBox()).height,44);
+    await buttons[0].tap();
+    assert.equal(await buttons[0].getAttribute('aria-expanded'),'false');
+    assert.equal(await buttons[0].innerText(),labels[0]);
+    assert.equal(await buttons[0].locator('svg:visible').count(),1);
    }else{
     assert.equal(await buttons[0].locator('svg:visible').count(),1);
     await buttons[1].tap();
@@ -64,7 +67,7 @@ try{
     await buttons[1].tap();
     assert.equal(await buttons[1].getAttribute('aria-expanded'),'false');
    }
-   console.log('PASS',width,height,url,labels.join(' / '),'one hidden-from-a11y icon each; original behavior');
+   console.log('PASS',width,height,url,labels.join(' / '),'one persistent icon/name each; reference active toggle');
   }
   assert.deepEqual(errors,[]);
   await ctx.close();

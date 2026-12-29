@@ -22,10 +22,9 @@
   const memory = $derived(drawerSnapMemory(scope, () => 'compact'));
 </script>
 
-<Persistent {title} {launcherIcon} bind:open
+<Persistent {title} {launcherLabel} {launcherIcon} bind:open
   initialSnap={() => memory.readSnap('controls') === 'expanded' ? 1 : 0}
   onSnap={(index) => memory.saveSnap('controls', index === 1 ? 'expanded' : 'compact')}>
-  {#snippet launcher(isOpen)}{isOpen ? 'Done' : launcherLabel ?? title}{/snippet}
   <div class={['sim-controls-content', labClass]} class:inset>{@render children()}</div>
 </Persistent>
 
@@ -34,7 +33,7 @@
     margin:0; padding-bottom:8px; border:0; background:transparent; box-shadow:none;
   }
   :global(:root[data-surface="phone"]) .sim-controls-content.inset {
-    padding:8px 12px 16px;
+    padding:0 12px;
   }
   :global(:root[data-surface="phone"]) .sim-controls-content.inset > :global(.side) { padding-bottom:0; }
   @media (orientation:landscape) and (max-height:480px) {

@@ -15,15 +15,15 @@ for(const kind of ['single','group']) for(const [width,height,reduced] of [[390,
  const path=kind==='single'?'/chemistry/atoms-bonding-lab/#shapes':'/chemistry/kinetics-lab/#collide';
  await p.goto(root+path,{waitUntil:'domcontentloaded'});
  const shell=kind==='single'?'.ui-persistent':'.group-shell';
- const rail=kind==='single'?'.ui-persistent-launcher':'.group-rail';
- const tap=kind==='single'?p.locator(rail):p.locator(rail).getByRole('button',{name:'Learn',exact:true});
+ const rail=kind==='single'?'.ui-persistent-rail':'.group-rail';
+ const tap=kind==='single'?p.locator('.ui-persistent-launcher'):p.locator(rail).getByRole('button',{name:'Learn',exact:true});
  await tap.waitFor();await p.waitForTimeout(400);
  await p.evaluate(({shell,rail})=>{
   const s=document.querySelector(shell), r=document.querySelector(rail);
   const read=()=>{const b=s.getBoundingClientRect(),q=r.getBoundingClientRect(),css=getComputedStyle(s);
   const m=css.clipPath.split(' round ')[0].match(/-?[\d.]+px/g)?.map(parseFloat)||[];
   const cut=m[2]??m[0]??0,top=m[0]??0;
-  const anim=s.getAnimations().find(a=>a.effect?.target===s&&a.effect.getKeyframes()[0]?.clipPath);
+  const anim=s.getAnimations().find(a=>a.effect?.target===s&&a.effect.getKeyframes()[0]?.height);
   return [b.bottom-cut,q.bottom,b.top+top,anim?.currentTime??null,css.boxShadow,b.height];};
   window.__edge={read, before:read(), data:[], release:0};
   const run=()=>{const e=window.__edge;if(!e.release||performance.now()-e.release<430){if(e.release)e.data.push(read());requestAnimationFrame(run)}};

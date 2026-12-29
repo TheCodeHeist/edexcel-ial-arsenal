@@ -28,7 +28,7 @@ async function verifyVisibleViewport(width, height, insets = undefined) {
         const el = document.querySelector('.ui-persistent');
         if (!el) return false;
         const r = el.getBoundingClientRect();
-        return Math.abs(r.left+r.width/2-x)<1 && Math.abs(r.bottom-y)<1;
+        return Math.abs(r.left+r.width/2-x)<1 && Math.abs(r.bottom-y-(el.classList.contains('open')?4:0))<1;
       },[width/2,visualBottom-safeBelow],{timeout:6000});
     }
     await checkAnchor(height);
@@ -92,15 +92,15 @@ try {
     } finally { motion.destroy(); el.remove(); }
   });
   assert.deepEqual(legacy, [0,1,1,1], 'legacy settled callback runs only for completed motion');
-  const launcher = page.getByRole('button', {name:'Controls', exact:true});
-  const done = page.getByRole('button', {name:'Done', exact:true});
+  const launcher = page.locator('.ui-persistent-launcher[aria-expanded=false]');
+  const done = page.locator('.ui-persistent-launcher[aria-expanded=true]');
   const notch = page.getByRole('button', {name:/make this panel taller/i});
   const stage = page.getByRole('button', {name:'Stage action'});
   const input = page.getByRole('spinbutton', {name:'Number'});
   const shell = page.locator('.ui-persistent');
   const record = () => page.getByLabel('Snap state').textContent();
-  const compact = await page.evaluate(() => Math.round(document.documentElement.clientHeight * .50));
-  const expanded = await page.evaluate(() => Math.round(document.documentElement.clientHeight * .94));
+  const compact = await page.evaluate(() => Math.round(document.documentElement.clientHeight * .50)+4);
+  const expanded = await page.evaluate(() => Math.round(document.documentElement.clientHeight * .94)+4);
   const motionHeight = () => shell.evaluate(el => el.offsetHeight);
   const resizeKeyboard = (shown) => page.evaluate(shown => {
     if (shown) Object.defineProperty(window.visualViewport, 'height', { configurable:true, value: window.innerHeight - 285 });
@@ -227,21 +227,21 @@ try {
   const expandedHeight = (await shell.boundingBox()).height;
   await client.send('Input.dispatchTouchEvent',{ type:'touchMove',touchPoints:[{x,y:y+120}] });
   await page.waitForFunction(y => document.querySelector('.ui-persistent .ui-notch').getBoundingClientRect().y > y + 90, handle.y);
-  assert.equal(await motionHeight(), expandedHeight, 'physical height stays fixed during drag');
+  assert.ok(await motionHeight() < expandedHeight-90, 'physical height follows the finger');
   assert.equal(await shell.evaluate(el => el.hasAttribute('data-moving')), true);
-  assert.ok(await shell.evaluate(el => parseFloat(getComputedStyle(el).clipPath.match(/inset\(([^ ]+)/)?.[1])) > 100);
+  assert.equal(await shell.evaluate(el => getComputedStyle(el).clipPath), 'none');
   const stageBounds = await stage.boundingBox();
-  const movingBox = await shell.evaluate(el => [el.style.width, el.style.height]);
-  await shell.evaluate(el => {
-    window.drawerSizeWrites = [];
-    const sample = () => window.drawerSizeWrites.push([el.style.width, el.style.height]);
-    new MutationObserver(sample).observe(el, { attributes:true, attributeFilter:['style'] });
-  });
-  for(let d=180; d<=480; d+=60)
+  const railBounds = await page.locator('.ui-persistent-rail').boundingBox();
+  const widths = [await shell.evaluate(el=>el.getBoundingClientRect().width)];
+  const readingWidth = await shell.locator('.ui-persistent-body').evaluate(el=>el.offsetWidth);
+  for(let d=180; d<=480; d+=60) {
     await client.send('Input.dispatchTouchEvent',{ type:'touchMove',touchPoints:[{x,y:y+d}] });
-  const sizeWrites = await page.evaluate(() => window.drawerSizeWrites);
-  assert.ok(sizeWrites.length > 0, 'multiple physical finger moves reached the surface');
-  assert.ok(sizeWrites.every(s => s.join() === movingBox.join()), 'pointer frames do not write physical width/height');
+    widths.push(await shell.evaluate(el=>el.getBoundingClientRect().width));
+    assert.equal(await shell.locator('.ui-persistent-body').evaluate(el=>el.offsetWidth),readingWidth);
+    assert.deepEqual(await page.locator('.ui-persistent-rail').boundingBox(),railBounds);
+  }
+  assert.ok(widths.at(-1)<widths[0], 'below compact the actual width narrows with the finger');
+  assert.ok(widths.every((w,i)=>!i||w<=widths[i-1]+1), 'width follows downward drag monotonically');
   assert.deepEqual(await stage.boundingBox(), stageBounds, 'drawer motion never moves the stage');
   await client.send('Input.dispatchTouchEvent',{ type:'touchEnd',touchPoints:[] });
   await launcher.waitFor();
@@ -257,7 +257,7 @@ try {
   await done.tap();
   await launcher.waitFor();
   assert.deepEqual(errors,[]);
-  console.log('PASS persistent drawer: shared snaps, fixed drag-plane geometry, outside/inside keyboard and visualViewport focus, independent snap callback, stage and Kernel hit tests, native dialog first tap and focus restoration, Escape, touch dismiss, closed resize.');
+  console.log('PASS persistent drawer: shared snaps, shared physical pull geometry, outside/inside keyboard and visualViewport focus, independent snap callback, stage and Kernel hit tests, native dialog first tap and focus restoration, Escape, touch dismiss, closed resize.');
 } finally {
   await browser.close();
 }

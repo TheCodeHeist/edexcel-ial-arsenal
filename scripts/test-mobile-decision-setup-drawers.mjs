@@ -16,7 +16,7 @@ try {
    const main=page.locator('main.layout.dec-two:not([hidden])');
    const stage=main.locator('.stage'), board=stage.locator('.dec-board');
    await board.waitFor();
-   const shell=page.locator('.ui-persistent'),dock=shell.locator('.ui-persistent-launcher');
+   const shell=page.locator('.ui-persistent'),dock=page.locator('.ui-persistent-launcher');
    const item=page.getByRole('textbox',{name:/items \(comma-separated/i});
    const result=(await main.locator('aside.side').elementHandle());
    assert.ok(result);
@@ -78,7 +78,7 @@ try {
    // Tap the actual Done target with text focused, without the inset mock.
    await item.tap();
    await page.waitForFunction(e=>e===document.activeElement&&!!e.closest('.ui-persistent.open'),input);
-   assert.equal(await dock.innerText(),'Done');
+   assert.equal(await dock.innerText(),'Controls');
    await dock.tap();
    await assertClosed();
    await reopenCompact();

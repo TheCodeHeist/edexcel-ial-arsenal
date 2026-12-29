@@ -98,7 +98,7 @@ async function open(stageState,height){
   await d.rail.tap();
   await drawn(d.shell,height);
   assert.equal(await d.rail.getAttribute('aria-expanded'),'true');
-  assert.equal((await d.rail.textContent()).trim(),'Done');
+  assert.equal((await d.rail.textContent()).trim(),'Controls');
   assert.ok(await d.pane.getByRole('region',{name:d.firstPanel,exact:true}).isVisible(),d.firstPanel+' is really in the drawer');
   assert.equal(await d.pane.locator('.ui-persistent-body').evaluate(el=>getComputedStyle(el).scrollbarWidth),'none');
   assert.deepEqual(await box(d.stage),before,'drawer opening must not move the stage');
