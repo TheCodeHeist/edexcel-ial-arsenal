@@ -55,7 +55,9 @@ export default defineConfig({
     },
   },
   // Past papers moved from /<subject>/papers/ to their own section, /papers/<subject>/; keep old links working.
+  // /papers/ was a page of its own; the home page's subjects do its job. Addresses from /next/ are in vercel.json.
   redirects: {
+    '/papers': '/#subjects-h',
     '/[subject]/papers': '/papers/[subject]',
     '/[subject]/papers/[paper]': '/papers/[subject]/[paper]',
     '/[subject]/topics': '/papers/[subject]/topics',

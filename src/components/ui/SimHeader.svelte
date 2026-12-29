@@ -3,7 +3,7 @@
      On phone (data-surface="phone"), collapses into a native 48px app bar:
      [←] Title | [Mode ▾] (for 5+ mode labs, opens a 2-column native Mode Sheet) | [⋯] (opens a Quick Tools popover on New Design phones).
      On desktop & tablet, renders the standard header & mode strip untouched.
-     Inside the redesign's shell (a lab moved to /next/, LabShell.astro) the page already has the bar with search, the
+     Inside the redesign's shell (LabShell.astro) the page already has the bar with search, the
      booklet, settings and Ask, so on desktop and tablet this draws the redesign's page header (back pill to the
      subject, eyebrow, title) with the mode tabs under it, and none of its own tools. A phone keeps the app bar. */
   import { tick, onMount } from 'svelte';
@@ -16,7 +16,6 @@
   import * as Popover from './popover';
   import { coverModesDock, resetModesDock, revealModesDock } from './drawer/modesDock';
   import { buttonClass } from './button';
-  import { mapHrefToLayout } from '../../lib/layoutChoice';
   import { inShell as pageInShell } from '../../lib/watchNextPhone';
   import { getSurface, onSurface } from '../../lib/surface';
   import { kernel } from '../../lib/kernel/store.svelte';
@@ -50,7 +49,6 @@
   const inShell = pageInShell();
   const betaPhone = $derived(inShell && phone);
   const originalHeader = $derived(betaPhone && phoneHeaderFidelity);
-  const backHref = $derived(mapHrefToLayout(back.href, inShell ? 'next' : 'classic'));
   // In the shell the back pill names the subject page it goes to, as on every redesign page.
   const backLabel = $derived(inShell ? (SUBJECTS.find((s) => back.href.replace(/\//g, '') === s.id)?.name ?? back.label) : back.label);
   const shellHead = $derived(inShell && !phone);
@@ -187,12 +185,12 @@
 {/snippet}
 
 {#if shellHead}
-  <PageHeader id="lab-h" class="lab-head" {title} {eyebrow} back={{ href: backHref, label: backLabel }} after={modeTabs} />
+  <PageHeader id="lab-h" class="lab-head" {title} {eyebrow} back={{ href: back.href, label: backLabel }} after={modeTabs} />
 {:else}
 <header class="top" class:many-tabs={manyTabs} class:original-phone-header={originalHeader}>
   <div class="brand">
     <div class="sim-back-row">
-      <a class="home-link" href={backHref} aria-label={`Back to ${backLabel}`}>
+      <a class="home-link" href={back.href} aria-label={`Back to ${backLabel}`}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>

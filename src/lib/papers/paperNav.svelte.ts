@@ -1,4 +1,4 @@
-/* One question at a time on the redesigned paper page (/next/<subject>/papers/<paper>/): which question is open,
+/* One question at a time on the redesigned paper page (/papers/<subject>/<paper>/): which question is open,
    shared by the question tree (QuestionTree.svelte, in the left-hand window) and the pager under the question
    (QuestionPager.svelte), which are separate islands. Every question is in the page's HTML; picking one marks its
    card .on and the stylesheet shows only that card (flat.css .pq-one). The pick is kept in the URL hash (#q3), the

@@ -1,65 +1,60 @@
 ---
-import SectionHeader from '../../../../components/blocks/section-header/SectionHeader.astro';
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
 import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
 import Sources from '../../../../components/blocks/credit-note/Sources.astro';
-/* Mock paper: pick a unit, a length and (optionally) topics; get whole past-paper questions in Pearson's order,
-   a timer, and the mark schemes at the end. The picking happens in the browser (MockPaper.svelte) from the
-   unit's pool, /papers/<subject>/mock/<unit>.json. */
-import Button from '../../../../components/ui/button/Button.astro';
-import Base from '../../../../layouts/Base.astro';
+/* The Mock paper page (flat shell). Cuts the status bar, three redundant nav buttons, and heavy setup card grid:
+   units use the same pill carousel as the paper and topic browsers, length and answer mode sit side by side,
+   optional type/topic filters stay tucked away until needed, and the source credit sits as one quiet line.
+   The question pool is /papers/<subject>/mock/<unit>.json. */
+import Shell from '../../../../layouts/Shell.astro';
 import '../../../../styles/papers.css';
 import MockPaper from '../../../../components/papers/MockPaper.svelte';
-import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList } from '../../../../lib/papers/registry';
 import { pool } from '../../../../lib/papers/mockPool';
 import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
-  return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
 }
 const { s } = Astro.props as { s: PaperSubject };
 const list = topicList(s.id);
 
 const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x.p.questions.length > 0).map(({ u, p }) => {
-  // the spec points this unit's questions test, in spec order, grouped under their headings
   const present = new Map<string, number>();
   for (const q of p.questions) for (const t of new Set(q.parts.flatMap((x) => x.topics))) present.set(t, (present.get(t) ?? 0) + 1);
   const groups = (list?.units ?? []).flatMap((tu) => tu.groups.map((g) => ({
     title: `${g.id} ${g.title}`, unit: tu.code,
     points: g.points.filter((pt) => present.has(pt.id)).map((pt) => ({ id: pt.id, short: pt.short, text: pt.text, n: present.get(pt.id)! })),
   }))).filter((g) => g.points.length > 0)
-    .sort((a, b) => Number(b.unit === u.code) - Number(a.unit === u.code));   // its own unit first, then synoptic ones
-  // how many questions have at least one part of each kind, for the question-type filter
+    .sort((a, b) => Number(b.unit === u.code) - Number(a.unit === u.code));
   const kinds: Record<string, number> = {};
   for (const q of p.questions) for (const k of new Set(q.parts.map((x) => x.kind))) kinds[k] = (kinds[k] ?? 0) + 1;
   return { code: u.code, badge: u.badge, title: u.title, questions: p.questions.length, paperMarks: p.paperMarks,
            minutesPerMark: p.minutesPerMark, mcqShare: p.mcqShare, groups, kinds };
 });
 ---
-<Base
+<Shell
   title={`${s.name} mock paper`}
   description={`Make an Edexcel IAL ${s.name} mock paper from real past-paper questions, by unit and topic, with a timer and mark schemes.`}
-  tab="papers"
-  status={{ label: `${s.name} mock paper`, hint: units.length ? 'Pick a unit and a length; questions come from every checked past paper.' : 'Mocks are on the way.' }}
-  stats={[{ label: 'Units', value: units.length }, { label: 'Questions', value: units.reduce((n, u) => n + u.questions, 0) }]}
+  tab={s.id}
+  hue={s.hue}
 >
-  <section style={`--hue:var(${s.hue})`}>
-    <SectionHeader>Real past-paper questions, picked to the length you want, in the order Pearson prints them.
-      <Fragment slot="title"><span class="d">M</span>ock paper</Fragment>
-      <div slot="actions" class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button></div>
-    </SectionHeader>
+  <PageHeader id="mk-h" title="Mock paper" back={{ href: `/${s.id}/`, label: s.name }}>Real past-paper questions, picked to the length you want, with a timer and mark schemes.</PageHeader>
+
+  <section class="sec" aria-label="Mock paper setup and exam">
     {units.length === 0 ? (
-      <div class={emptyClass({ class: 'rise' })}>
+      <div class={emptyClass()}>
         <h3>No {s.name} mocks yet</h3>
         <p>Mocks can be made once {s.name} papers have been split into questions and checked.</p>
       </div>
     ) : (
-      <MockPaper client:load subject={s.id} subjectName={s.name} units={units} />
+      <MockPaper client:load subject={s.id} subjectName={s.name} units={units} flat />
     )}
-    <CreditNote>
-      The questions and mark schemes are © Pearson Education Ltd, shared for free by{' '}
+    <CreditNote variant="line">
+      Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}
       <Sources />. Each question's paper is named
       with its mark scheme.
     </CreditNote>
   </section>
-</Base>
+</Shell>

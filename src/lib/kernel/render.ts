@@ -11,7 +11,7 @@ import katex from 'katex';
 // \ce{...} for chemical formulae and equations, in Kernel's replies and in students' typed answers
 import 'katex/contrib/mhchem';
 import DOMPurify from 'dompurify';
-import { getLayout, mapHrefToLayout } from '../layoutChoice';
+import { currentHref } from '../oldAddress';
 import 'katex/dist/katex.min.css';
 
 const MATH = /(```[\s\S]*?(?:```|$)|`[^`\n]*`)|\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$(?=\S)([^$\n`]+?)(?<=\S)\$(?!\d)/g;
@@ -21,7 +21,7 @@ const KATEX_TAGS = { ADD_TAGS: ['semantics', 'annotation'], ADD_ATTR: ['encoding
 let hooked = false;
 let here = false;
 
-/** `sameTab`: links to this site open in this tab, in the student's design. For the Kernel panel, which stays open from
+/** `sameTab`: links to this site open in this tab. For the Kernel panel, which stays open from
     page to page. Elsewhere (feedback on a paper being solved) they open in a new tab, so nobody loses their place. */
 export function renderKernel(src: string, sameTab = false): string {
   here = sameTab;
@@ -30,7 +30,7 @@ export function renderKernel(src: string, sameTab = false): string {
     DOMPurify.addHook('afterSanitizeAttributes', (n) => {
       if (n.tagName !== 'A') return;
       const path = here ? ownPath(n.getAttribute('href')) : null;
-      if (path) { n.setAttribute('href', mapHrefToLayout(path, getLayout())); n.removeAttribute('target'); }
+      if (path) { n.setAttribute('href', currentHref(path)); n.removeAttribute('target'); }
       else { n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener noreferrer'); }
     });
     hooked = true;

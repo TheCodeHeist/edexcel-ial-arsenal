@@ -172,7 +172,7 @@ export function courseUnits(subject: Subject): { code: string; title: string; po
 const filesFor = (subject: Subject, unit: string) => Object.entries(COURSE_FILES)
   .flatMap(([path, f]) => { const m = /^\/registry\/([^/]+)\/courses\/([^/]+)\/([^/]+)\.json$/.exec(path); return m && m[1] === subject && m[2] === unit ? [[m[3], f] as const] : []; });
 const mockHref = (subject: Subject, unit: string, topics: string[] = []) =>
-  `/next/${subject}/mock/?${new URLSearchParams({ unit, ...(topics.length ? { topics: topics.join(',') } : {}) })}`;
+  `/papers/${subject}/mock/?${new URLSearchParams({ unit, ...(topics.length ? { topics: topics.join(',') } : {}) })}`;
 /** '2025-10' → 'October 2025' */
 const seriesName = (s: string) => `${({ '01': 'January', '05': 'May', '06': 'June', '10': 'October', '11': 'November' } as Record<string, string>)[s.slice(5)] ?? s.slice(5)} ${s.slice(0, 4)}`;
 /** 'October 2025 paper', 'June 2025 paper A': what a past paper is called in a course. */
@@ -200,7 +200,7 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
   if (!file || !u) return undefined;
   const all = u.groups.flatMap((g) => g.points);
   const parts = partsByTopic(subject);
-  const unitHref = `/next/${subject}/courses/${unit.toLowerCase()}/`;
+  const unitHref = `/${subject}/courses/${unit.toLowerCase()}/`;
   const base = `${unitHref}${id}/`;
   const point = (id: string) => ({ id, short: all.find((p) => p.id === id)?.short ?? id, parts: parts.get(id)?.length ?? 0 });
 
@@ -248,11 +248,11 @@ export function courseFor(subject: Subject, unit: string, id: string): Course | 
       case 'resource': return { type: 'resource', resource: resources.find((r) => r.id === b.resource) };
       case 'quiz': return { type: 'quiz', quiz: b.questions.map((x) => ({ q: renderLessonText(x.q), answer: x.answer, why: x.why && renderLessonText(x.why),
         options: x.options.map((o) => ({ html: renderLessonLine(o), text: o.replace(/\$/g, '') })) })) };
-      case 'lab': { const t = TOOLS.find((x) => x.slug === b.slug)!; return { type: 'lab', title: t.title, href: `/next/${t.subject}/${t.slug}/${b.tab ? `#${b.tab}` : ''}` }; }
+      case 'lab': { const t = TOOLS.find((x) => x.slug === b.slug)!; return { type: 'lab', title: t.title, href: `/${t.subject}/${t.slug}/${b.tab ? `#${b.tab}` : ''}` }; }
       case 'practice': { const set = practiceSet(b.points); return { type: 'practice', points: b.points.map(point), mockHref: mockHref(subject, unit, b.points), set, marks: set.reduce((n, x) => n + x.part.marks, 0) }; }
       case 'paper': {
         const p = papers.find((x) => x.id === b.paper)!;
-        const href = `/next/${subject}/papers/${paperSlug(p)}/`;
+        const href = `/papers/${subject}/${paperSlug(p)}/`;
         return { type: 'paper', name: paperName(p), href, marks: p.totalMarks, minutes: p.durationMin || usual, ms: hasMarkScheme(p), whole: ours(paperWalkthroughs(p)),
                  questions: p.questions.map((q) => ({ number: q.number, marks: q.marks, href: `${href}#q${q.number}`, videos: ours(walkthroughsFor(p, q)),
                    topics: [...new Set(q.parts.flatMap((x) => x.topics ?? []))].map((t) => all.find((x) => x.id === t)?.short ?? t) })) };

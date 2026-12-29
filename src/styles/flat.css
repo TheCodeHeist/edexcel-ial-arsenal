@@ -3,7 +3,7 @@
 @import "../components/blocks/question-list/question-list.css";
 @import "../components/ui/item/item.css";
 /* Flat design layer (the 2026-12 redesign), loaded by Shell.astro after global.css and scoped to
-   <html data-ui="flat">, so pages still on Base.astro keep Liquid Glass until their turn.
+   <html data-ui="flat">. The Classic styles under it go in the clean-up after the switch (#313).
 
    The idea: one flat, calm canvas that floats inside a softly tinted frame, like a browser's web view sitting in its
    window. Colour lives in the frame and in a faint bloom at the top of the canvas, never in translucent glass, so it
@@ -360,7 +360,7 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 .flat .flat-prose{border-radius:var(--r-lg)}
 @supports (corner-shape: squircle){ .flat .flat-prose{corner-shape:squircle} }
 
-/* ---------- subject page (/next/<subject>/) ---------- */
+/* ---------- subject page (/<subject>/) ---------- */
 /* the bloom takes the subject's own colour, so each subject page has its own tint */
 .flat.has-hue .bloom i:nth-child(1){background:radial-gradient(closest-side,color-mix(in srgb,var(--hue) 34%,transparent),transparent)}
 .flat .s-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(28px,6vh,64px) 0 4px}
@@ -434,7 +434,7 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 .flat .s-wanted{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
 .flat .s-wanted .btn{margin-top:12px}
 
-/* ---------- past-paper browser (/next/<subject>/papers/) ---------- */
+/* ---------- past-paper browser (/papers/<subject>/) ---------- */
 .flat .pp-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:600 11.5px/1.4 var(--f-mono);color:var(--muted);white-space:nowrap}
 .flat .pp-key{display:inline-flex;align-items:center;gap:7px;font-weight:500}
 .flat .pp-dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--amph)}
@@ -461,7 +461,7 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 @supports (corner-shape: squircle){ .flat .pp-tile,.flat .pp-none{corner-shape:squircle} }
 @media (hover:hover){ .flat .pp-tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
 
-/* ---------- practice by topic (/next/<subject>/topics/) ---------- */
+/* ---------- practice by topic (/papers/<subject>/topics/) ---------- */
 .flat .tp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px}
 .flat .tp-bar .ui-search{flex:1 1 260px;max-width:380px}
 .flat .tp-print{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--hue-ink);text-decoration:none;white-space:nowrap}
@@ -484,7 +484,7 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 @media (max-width:740px){ .flat .tp-list{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:1180px){ :root[data-booklet-docked] .flat .tp-list{grid-template-columns:minmax(0,1fr)} }
 
-/* ---------- one past paper (/next/<subject>/papers/<paper>/) ---------- */
+/* ---------- one past paper (/papers/<subject>/<paper>/) ---------- */
 .flat .pq-head{padding:clamp(22px,4vh,44px) 0 0}
 .flat .pq-head .s-eyebrow{margin-top:22px}
 .flat .pq-head h1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 0;font-size:calc(clamp(36px,5vw,64px)*var(--th));line-height:1;letter-spacing:-.025em}
@@ -556,7 +556,7 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 .flat .cz-view:focus-visible{outline:none}
 .flat .cz-view img.crop{max-width:none;margin-bottom:8px}
 
-/* ---------- mock paper (/next/<subject>/mock/) ---------- */
+/* ---------- mock paper (/papers/<subject>/mock/) ---------- */
 /* once the mock is made, its questions have the page: the title and intro step aside (kept for screen readers) */
 .flat.in-mock main .pp-head{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .flat.in-mock main .pp-head+.sec{margin-top:clamp(12px,2vh,20px)}
@@ -587,7 +587,7 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 @media (max-width:740px){ .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:1180px){ :root[data-booklet-docked] .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
 
-/* ---------- question bank (/next/<subject>/bank/) ---------- */
+/* ---------- question bank (/papers/<subject>/bank/) ---------- */
 .flat .bk-flat{gap:16px}
 .flat .bk-top{display:flex;gap:10px;align-items:center}
 .flat .bk-search{flex:1 1 auto;min-width:0}
@@ -599,7 +599,7 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 .flat .bk-drawer{padding-top:14px;border-top:1px solid var(--hair);display:grid;gap:12px}
 .flat .bank-results{scroll-margin-top:72px}
 
-/* ---------- resources (/next/<subject>/resources/) ---------- */
+/* ---------- resources (/papers/<subject>/resources/) ---------- */
 .flat .res-bar .res-suggest-btn{margin-left:auto;white-space:nowrap}
 .flat .res-bar .res-suggest-btn svg,.flat .res-empty-acts .btn svg{width:15px;height:15px;flex:none}
 .flat .res-types{display:flex;flex-wrap:wrap;gap:6px}

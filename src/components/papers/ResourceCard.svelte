@@ -25,7 +25,7 @@
   let playing = $state(false);
   let previewing = $state(false);
 
-  const topicHref = (id: string) => `/next/${subject}/topics/${encodeURIComponent(id)}/`;
+  const topicHref = (id: string) => `/papers/${subject}/topics/${encodeURIComponent(id)}/`;
 </script>
 
 <Card as="li" variant="inset" class="res-card" id={anchor ? `r-${r.id}` : undefined}>

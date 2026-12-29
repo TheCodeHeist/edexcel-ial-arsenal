@@ -137,7 +137,7 @@
     </ul>
     <div class="cms-end">
       <ThemePicker />
-      <a class="cms-site" href={`${SITE}/next/${subject}/courses/`}>Back to the site</a>
+      <a class="cms-site" href={`${SITE}/${subject}/courses/`}>Back to the site</a>
     </div>
   </nav>
 

@@ -7,11 +7,11 @@ import Button from '../components/ui/button/Button.astro';
 import Shell from '../layouts/Shell.astro';
 import { cardClass } from '../components/ui/card/variants';
 ---
-<Shell hardNav title="Offline" description="You're offline, and this page isn't saved on this device yet.">
+<Shell noindex hardNav title="Offline" description="You're offline, and this page isn't saved on this device yet.">
   <PageHeader id="off-h" title="This page isn't saved yet" eyebrow="Offline">You're not connected. Pages you've opened before still work, and so does anything already loaded: answers
       you write on a past paper save here, and Kernel marks them once you're back online.
     <Fragment slot="actions"><Button variant="primary" size="lg" id="off-retry">Try again</Button>
-      <Button size="lg" href="/next/">Home</Button></Fragment>
+      <Button size="lg" href="/">Home</Button></Fragment>
     <Fragment slot="after">
     <p class="off-wait" id="off-wait" hidden>Back online: loading the page…</p>
     </Fragment>

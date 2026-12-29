@@ -1,7 +1,6 @@
 /* The site's data as Kernel reads it: static files built with the site, fetched only when Kernel needs them and kept
    for the rest of the visit. Used by its tools (tools.ts) and by what it's told about the open page (view.ts). */
 import type { KContext } from './store.svelte';
-import { getLayout, mapHrefToLayout } from '../layoutChoice';
 
 export interface Index {
   papers: { id: string; subject: string; unit: string; series: string; year: number; href: string; questions: number; checked: number; marks: number; minutes?: number; noMs?: true }[];
@@ -35,9 +34,6 @@ export function getJson<T>(url: string, missing: string): Promise<T> {
 
 export const getIndex = () => getJson<Index>('/kernel/index.json', 'could not load the site index');
 export const getPaper = (id: string) => getJson<PaperFile>(`/kernel/paper/${id}.json`, `no paper called ${id}`);
-
-/** A link in the design the student is using: the data files hold Classic links. */
-export const here = (href: string) => mapHrefToLayout(href, getLayout());
 
 /** A part's text from the PDF, on one line. */
 export const oneLine = (s = '') => s.replace(/\s+/g, ' ').trim();

@@ -1,89 +1,48 @@
 ---
-import SectionHeader from '../../../components/blocks/section-header/SectionHeader.astro';
+import PageHeader from '../../../components/blocks/page-header/PageHeader.astro';
 import CreditNote from '../../../components/blocks/credit-note/CreditNote.astro';
 import Sources from '../../../components/blocks/credit-note/Sources.astro';
-/* Past papers for one subject: each unit as a year-by-series grid, every cell a link to that paper. */
-import Button from '../../../components/ui/button/Button.astro';
-import Base from '../../../layouts/Base.astro';
-import '../../../styles/papers.css';
-import { PAPER_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
-import { papersFor, papersForUnit, isPublished, paperSlug, notesFor } from '../../../lib/papers/registry';
-import { cardClass } from '../../../components/ui/card/variants';
+/* The past-paper browser (flat shell). Kept short on purpose: a title, then one unit at a time as a year-by-series calendar
+   (PaperBrowser.svelte), then the credit every page showing papers must carry, as one line naming and linking both
+   sources. Counts live on the unit pills only. The tiles open the redesigned paper pages ([paper].astro). */
+import Shell from '../../../layouts/Shell.astro';
+import PaperBrowser, { type BrowserUnit, type BrowserPaper } from '../../../components/PaperBrowser.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
+import { papersForUnit, paperSlug, notesFor, hasMarkScheme } from '../../../lib/papers/registry';
 import { emptyClass } from '../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
-  return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
 }
 const { s } = Astro.props as { s: PaperSubject };
-const all = papersFor(s.id);
-const questions = all.reduce((n, p) => n + p.questions.filter(isPublished).length, 0);
-const SERIES = [['01', 'Jan'], ['06', 'Jun'], ['10', 'Oct']];
-
-function grid(unit: string) {
-  const papers = papersForUnit(s.id, unit);
-  const years = [...new Set(papers.map((p) => p.series.slice(0, 4)))].sort().reverse();
-  return years.map((y) => ({ year: y, cells: SERIES.map(([m]) => papers.filter((p) => p.series === `${y}-${m}`)) }));
-}
+// only units with papers (Maths' pre-2019 D1 has none), each paper cut down to what a tile shows
+const units: BrowserUnit[] = s.units
+  .map((u) => ({ code: u.code, badge: u.badge, title: u.title, practical: u.practical,
+    papers: papersForUnit(s.id, u.code).map((p): BrowserPaper => ({
+      slug: paperSlug(p), year: p.series.slice(0, 4), month: p.series.slice(5, 7) as BrowserPaper['month'],
+      variant: p.variant, ms: hasMarkScheme(p), note: notesFor(p).paper })) }))
+  .filter((u) => u.papers.length > 0);
 ---
-<Base
+<Shell
   title={`${s.name} past papers`}
   description={`Edexcel IAL ${s.name} past papers by unit and series, question by question, with mark schemes.`}
-  tab="papers"
-  status={{ label: `${s.name} past papers`, hint: all.length ? 'Pick a unit and a series to open the paper.' : 'Papers are on the way.' }}
-  stats={[{ label: 'Papers', value: all.length }, { label: 'Questions', value: questions }]}
+  tab={s.id}
+  hue={s.hue}
 >
-  <section style={`--hue:var(${s.hue})`}>
-    <SectionHeader>Every {s.name} paper since the current specification began, split into questions with their mark schemes.
-      <Fragment slot="title"><span class="d">P</span>ast papers</Fragment>
-      <div slot="actions" class="ctas"><Button variant="primary" href={`/papers/${s.id}/mock/`}>Mock paper</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/resources/`}>Resources</Button><Button href={`/papers/${s.id}/bank/`}>Question bank</Button><Button href={`/papers/${s.id}/insights/`}>Insights</Button>{s.tools && <Button href={`/${s.id}/`}>{s.name} tools</Button>}<Button href="/papers/">All subjects</Button></div>
-    </SectionHeader>
+  <PageHeader id="pp-h" title="Past papers" back={{ href: `/${s.id}/`, label: s.name }}>Every paper, split into questions with mark schemes. Pick a unit, then a series.</PageHeader>
 
-    <CreditNote>
-      The papers and mark schemes are © Pearson Education Ltd. We show them question by question for revision and
-      link to the originals on every paper. They were collected and shared for free by{' '}
-      <Sources />: thank you.
-    </CreditNote>
-
-    {all.length === 0 ? (
-      <div class={emptyClass({ class: 'rise' })}>
+  <section class="sec" aria-label="Papers by unit">
+    {units.length === 0 ? (
+      <div class={emptyClass()}>
         <h3>No {s.name} papers yet</h3>
         <p>{s.name} papers will appear here once they've been split into questions and checked.</p>
       </div>
     ) : (
-      <div class="paper-units">
-        {s.units.map((u, i) => { const rows = grid(u.code); return rows.length > 0 && (
-          <article class={cardClass({ class: 'paper-unit rise' })} id={u.code} style={`--i:${i}`}>
-            <header>
-              <span class={`n${u.badge.length > 1 ? ' wide' : ''}`}>{u.badge}</span>
-              <div>
-                <span class="code">{u.code}{u.practical && <em>Practical</em>}</span>
-                <h3>{u.title}</h3>
-              </div>
-            </header>
-            <table class="series-grid">
-              <thead><tr><th scope="col"><span class="sr-only">Year</span></th>{SERIES.map(([, name]) => <th scope="col">{name}</th>)}</tr></thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr>
-                    <th scope="row">{r.year}</th>
-                    {r.cells.map((ps) => (
-                      <td>
-                        {ps.map((p) => (
-                          <a class={`chip paper-link${p.variant ? ' variant' : ''}`} href={`/papers/${s.id}/${paperSlug(p)}/`}
-                             title={p.variant ? `Paper ${p.variant}: Pearson's second paper of this series, for another time zone` : undefined}>
-                            Paper{p.variant ? ` ${p.variant}` : ''}<span class="sr-only"> {u.code} {r.year}</span>
-                            {notesFor(p).paper && <span class="bang" title={notesFor(p).paper}>!<span class="sr-only"> (note: {notesFor(p).paper})</span></span>}
-                          </a>
-                        ))}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </article>
-        ); })}
-      </div>
+      <PaperBrowser client:load subject={s.id} units={units} />
     )}
+    <CreditNote variant="line">
+      Papers and mark schemes © Pearson Education Ltd, shared for free by{' '}
+      <Sources />. Thank you. Every paper links to its original.
+    </CreditNote>
   </section>
-</Base>
+</Shell>

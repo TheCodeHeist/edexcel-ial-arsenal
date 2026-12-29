@@ -18,10 +18,10 @@ assert.equal(isContributionProduction('https://edexcel-ial-arsenal.vercel.app.ex
 assert.equal(isContributionProduction('http://edexcel-ial-arsenal.vercel.app'), false);
 
 const read = p => readFile(new URL('../' + p, import.meta.url), 'utf8');
-const guideHtml = await read('dist/next/contribute/index.html');
-const resourceHtml = await read('dist/next/physics/resources/index.html');
+const guideHtml = await read('dist/contribute/index.html');
+const resourceHtml = await read('dist/papers/physics/resources/index.html');
 const dom = new JSDOM(guideHtml, {
-  url: origin + '/next/contribute/', runScripts: 'outside-only',
+  url: origin + '/contribute/', runScripts: 'outside-only',
 });
 const w = dom.window, doc = w.document;
 // The form may read its own lists, as built, and nothing else.
@@ -202,7 +202,7 @@ try {
     ctrl = new w.AbortController();
     for (const init of inits) init(ctrl.signal);
   }
-  swap(resourceHtml,'/next/physics/resources/');
+  swap(resourceHtml,'/papers/physics/resources/');
   const second = form();
   assert.ok(second && second !== first);
   const link = [...doc.querySelectorAll('a[href*="do=resource"]')].find(a=>new URL(a.href).searchParams.get('points'));
@@ -214,7 +214,7 @@ try {
   ctrl.abort();
   assert.equal(second.open,false);
 
-  swap(guideHtml,'/next/contribute/');
+  swap(guideHtml,'/contribute/');
   click(card('feedback'));
   assert.ok(form().open);
   assert.equal(first.open,false);
@@ -227,7 +227,7 @@ try {
   assert.equal(form().open,false);
 
   // A Suggest button opened in a new tab: the Contribute page opens the same form, filled in.
-  swap(guideHtml,'/next/contribute/?do=correction&paper=WPH11_2020_01&part=2');
+  swap(guideHtml,'/contribute/?do=correction&paper=WPH11_2020_01&part=2');
   assert.ok(form().open);
   assert.equal(picked(form()),'correction');
   await settle();

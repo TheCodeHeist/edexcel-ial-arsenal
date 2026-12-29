@@ -1,20 +1,20 @@
 ---
-/* A unit's revision courses (issue #11), at /next/<subject>/courses/<unit>/. Several people can each make a course
+/* A unit's revision courses (issue #11), at /<subject>/courses/<unit>/. Several people can each make a course
    for the same unit; they are listed with the one maintainers recommend first, then the ones covering most of the
    spec, under an "At a glance" table when there are several (who teaches, how, how long, how much of the spec, how
    many past papers to sit inside it), so a student can choose without reading every card. Each card says who teaches it (whose videos it is made of), who put it together, how long it is, how much of the spec it covers and how far the student is.
    Units with no course yet get this page too, saying so, so a link to any unit's courses always works. */
-import Shell from '../../../../../layouts/Shell.astro';
-import PageHeader from '../../../../../components/blocks/page-header/PageHeader.astro';
-import Card from '../../../../../components/ui/card/Card.astro';
-import Badge from '../../../../../components/ui/badge/Badge.astro';
-import Button from '../../../../../components/ui/button/Button.astro';
-import CourseMeter from '../../../../../components/courses/CourseMeter.svelte';
-import { emptyClass } from '../../../../../components/ui/empty/variants';
-import { NEXT_SUBJECTS, type PaperSubject } from '../../../../../data/paperSubjects';
-import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits, styleWords } from '../../../../../lib/papers/courses';
-import { studioUrl } from '../../../../../lib/contribute';
-import { hours } from '../../../../../lib/papers/courseTime';
+import Shell from '../../../../layouts/Shell.astro';
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
+import Card from '../../../../components/ui/card/Card.astro';
+import Badge from '../../../../components/ui/badge/Badge.astro';
+import Button from '../../../../components/ui/button/Button.astro';
+import CourseMeter from '../../../../components/courses/CourseMeter.svelte';
+import { emptyClass } from '../../../../components/ui/empty/variants';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits, styleWords } from '../../../../lib/papers/courses';
+import { studioUrl } from '../../../../lib/contribute';
+import { hours } from '../../../../lib/papers/courseTime';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).flatMap((s) =>
@@ -29,7 +29,7 @@ const courses = coursesFor(s.id, unit.code);
   tab={s.id}
   hue={s.hue}
 >
-  <PageHeader id="cs-h" title={unit.title} eyebrow={`${unit.code} · Revision courses`} back={{ href: `/next/${s.id}/courses/`, label: 'Revision courses' }}>
+  <PageHeader id="cs-h" title={unit.title} eyebrow={`${unit.code} · Revision courses`} back={{ href: `/${s.id}/courses/`, label: 'Revision courses' }}>
     {courses.length === 0 ? `No course for ${unit.code} yet.`
       : courses.length === 1 ? 'One course so far, made by students.'
       : courses.every((c) => c.teachers.length) ? `${courses.length} courses, each taught by a different teacher. Pick the one whose teaching suits you, and how much time you have.`
@@ -93,7 +93,7 @@ const courses = coursesFor(s.id, unit.code);
         <h2>No course yet</h2>
         <p>Nobody has made a {unit.code} course yet. Until then, practise it by topic.</p>
         <p class="cs-acts">
-          <Button href={`/next/${s.id}/topics/#${unit.code}`}>Practise {unit.code} by topic</Button>
+          <Button href={`/papers/${s.id}/topics/#${unit.code}`}>Practise {unit.code} by topic</Button>
           <Button href={studioUrl(s.id, { unit: unit.code })}>Build the first course</Button>
         </p>
       </div>

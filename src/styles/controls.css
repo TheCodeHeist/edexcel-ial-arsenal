@@ -37,7 +37,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .tabs .sm{display:none}
 
 /* ===== Status line ===== */
-/* "Spotted a mistake?" ribbon across the top of hub and paper pages (Base.astro). Full width: it cancels the body's
+/* "Spotted a mistake?" ribbon across the top of hub and paper pages (Shell.astro). Full width: it cancels the body's
    side padding. Drops in on the first page of a visit (.booting, which motion.css and Eco/reduced motion switch off);
    closing it sets data-contrib-banner="off" for good. */
 .contrib-banner{position:relative;z-index:1;margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px))) 14px calc(-1 * max(16px,env(safe-area-inset-left,0px)));

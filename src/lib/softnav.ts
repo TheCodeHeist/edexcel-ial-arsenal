@@ -8,8 +8,8 @@
    Why not Astro's <ClientRouter />: Astro doesn't support it together with its CSP (astro.config.mjs). This router
    only swaps to a page whose CSP is exactly the current one, so every inline script it runs is already allowed.
 
-   What soft-navigates: same-origin links to /next/ pages, from a page whose <body> has data-softnav. Paper pages and
-   topic pages (/next/<subject>/papers/<id>/, /next/<subject>/topics/<id>/) load normally: their scripts manage the
+   What soft-navigates: same-origin links to other pages, from a page whose <body> has data-softnav. Paper pages and
+   topic pages (/papers/<subject>/<id>/, /papers/<subject>/topics/<id>/) load normally: their scripts manage the
    question tree, solve mode and the resume point, which are written for a fresh document. Anything unexpected (a
    failed fetch, a page from another layout, a different CSP, an error mid-swap) falls back to a normal load.
 
@@ -21,7 +21,7 @@
 
 type Init = (signal: AbortSignal) => void;
 
-const HARD = /^\/next\/[^/]+\/(papers|topics)\/[^/]+/;
+const HARD = /^\/papers\/[^/]+\/(?!(?:topics|mock|bank|insights|resources)\/?$)[^/]+/;
 const inits = new Map<string, Init>();
 const ran = new Set<string>(); // inline scripts already run in this document (by text)
 const cache = new Map<string, { at: number; html: Promise<string | null> }>();
@@ -77,7 +77,7 @@ function run(init: Init) {
 /** Whether a link to `url` can soft-navigate from this page. */
 function soft(url: URL) {
   return started && document.body.hasAttribute('data-softnav') && url.origin === location.origin &&
-    url.pathname.startsWith('/next/') && !HARD.test(url.pathname) && !/\.[a-z0-9]+$/i.test(url.pathname);
+    !HARD.test(url.pathname) && !/\.[a-z0-9]+$/i.test(url.pathname);
 }
 
 function linkOf(e: Event) {

@@ -7,7 +7,7 @@ const site=new URL(process.env.ARSENAL_URL||'http://127.0.0.1:4321');
 assert.ok(site.protocol==='http:'||site.protocol==='https:','ARSENAL_URL must be an HTTP(S) site origin');
 const origin=site.origin;
 const isSite=url=>new URL(url).origin===origin;
-const lab=(layout)=>origin+(layout==='next'?'/next':'')+'/chemistry/d-block-colour-bench/';
+const lab=(layout)=>origin+'/chemistry/d-block-colour-bench/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--disable-webgl']});
 const label=(s,v)=>s.getByRole('button',{name:v,exact:true});
 const box=loc=>loc.boundingBox();
@@ -248,7 +248,6 @@ async function checkMobile(width,height,{motion='no-preference',insets,full=fals
       const settings=p.getByRole('dialog',{name:'Settings and accessibility',exact:true});
       await settings.waitFor();
       assert.ok(await settings.evaluate(el=>el.matches(':popover-open')));
-      assert.ok(await settings.getByRole('group',{name:'Site design layout'}).isVisible());
       await p.keyboard.press('Escape');
       await settings.waitFor({state:'hidden'});
       await p.waitForFunction(()=>!document.querySelector('dialog:modal,.ui-popover:popover-open'));
@@ -370,7 +369,6 @@ try{
   }else if(process.env.ARSENAL_CASE==='landscape')await checkMobile(667,375,{insets:{top:24,right:13,bottom:16,left:39}});
   else if(process.env.ARSENAL_CASE==='narrow-legacy'){
     await checkMobile(320,568,{motion:'reduce'});
-    await legacy(390,844,'classic');
     await legacy(1220,900,'next',true);
   }else{
     await checkScrollRail(390,844);
@@ -378,7 +376,6 @@ try{
     await checkMobile(390,844,{full:true,motion:'reduce'});
     await checkMobile(667,375,{insets:{top:24,right:13,bottom:16,left:39}});
     await checkMobile(320,568,{motion:'reduce'});
-    await legacy(390,844,'classic');
     await legacy(1220,900,'next',true);
   }
 }finally{await browser.close();}

@@ -63,9 +63,6 @@ const { chromium, devices } = createRequire(import.meta.url)(process.env.PLAYWRI
  assert.ok(await state(true) > initial);
  console.log('PASS short landscape touch expands the same drawer');
  await route('practice');await page.locator('.layout.practice').waitFor();assert.equal(await group.count(),0);
- await page.evaluate(()=>localStorage.setItem('arsenal-layout','"classic"'));await route('orders');await page.locator('.layout.kn-orders:not([hidden])>.side').waitFor({state:'attached'});assert.equal(await group.count(),0);
- const oldControls=page.getByRole('tab',{name:'Controls',exact:true});
- if(await oldControls.isVisible()){await oldControls.tap();await page.locator('.layout.kn-orders:not([hidden])>.side').waitFor();}
  await page.evaluate(()=>localStorage.setItem('arsenal-layout','"next"'));await page.setViewportSize({width:1280,height:800});await route('orders');await page.locator('.layout.kn-orders>.side').waitFor();assert.equal(await group.count(),0);
- console.log('PASS Practice/Classic/desktop legacy routes');
+ console.log('PASS Practice/desktop legacy routes');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

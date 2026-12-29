@@ -1,6 +1,6 @@
 /* Community contributions: one route for every Suggest button. A button's link points at the Contribute page with
    what it already knows (?do=correction&paper=…&part=…). A normal click opens the form on the page the student is on
-   (ContributionDialog.astro, in both layouts); opening the link in a new tab opens the same form on the Contribute
+   (ContributionDialog.astro, in the site's shell); opening the link in a new tab opens the same form on the Contribute
    page. The last step is an ordinary GitHub post that's already written, so no one has to fill in a form on GitHub.
    The bot and the maintainers take it from there: see /contribute/ and CONTRIBUTING.md. No server of ours is involved. */
 
@@ -37,7 +37,7 @@ export function suggestUrl(kind: ContributionKind, fields: Record<string, string
   return `/contribute/?${q}`;
 }
 
-/** Reads a suggestUrl() link back, on either layout's Contribute page. Anything else is null. */
+/** Reads a suggestUrl() link back; /next/contribute/ is its address from before the redesign took over. Anything else is null. */
 export function readSuggestUrl(href: string, origin: string): { kind: ContributionKind; context: Record<string, string> } | null {
   let url: URL;
   try { url = new URL(href, origin); } catch { return null; }

@@ -50,13 +50,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
   assistants already point at the public ones. `scripts/address-check.mjs` fails the build if an address the site has
   served (`scripts/addresses.json`) stops working.
 - **The labs live in the redesign's shell** (owner, 2026-12-23; this replaces "one version, two looks"). All 16 moved
-  one at a time on 2026-12-23. Each lab has a second page at `/next/<subject>/<slug>/` on `LabShell.astro`: the same
+  one at a time on 2026-12-23. Each lab's page is on `LabShell.astro`: the same
   frame, bar, Ask button and footer as every redesigned page, and the redesign's page header (back pill to the
-  subject, title, mode tabs) drawn by `SimHeader.svelte` when it finds the shell. The lab's app and Classic page are
-  unchanged. Every page on `Sim.astro` is a lab, so there is no list: students on the new design are sent from the
-  Classic page before the first paint (`boot-sim.js`), and back the other way by `boot-site.js`, by path alone. A new
-  lab needs both pages. On a phone the lab keeps its own app bar and panels, and the shell's bar, ribbon, tab bar and
-  footer step aside (`lab-next.css`).
+  subject, title, mode tabs) drawn by `SimHeader.svelte` when it finds the shell. A new lab needs one page. On a phone
+  the lab keeps its own app bar and panels, and the shell's bar, ribbon, tab bar and footer step aside (`lab-next.css`).
 - **New Design phone lab fidelity is judged against the original reviewed mobile preview** (contributor direction,
   2026-12-24): [original PR #171 preview](https://mobile-tools-refresh.ial-arsenal-dev.pages.dev/next/),
   commit `151d7a3e`, is the visual and interaction reference during the one-lab-at-a-time rollout. Keep the current
@@ -72,8 +69,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
   observer's first report instead). A device that looks weak also skips the load-in animations (`data-lite`).
 - **The fonts are our own files, with no preload** (`src/styles/fonts.css`, `src/assets/fonts/`). They arrive sooner than
   from Google and work offline, and no page view is sent to Google. Preloading them delayed the first text on slow connections.
-- **The 404 and offline pages use the new shell for everyone**: one file can't know the student's design, and its links
-  take a Classic student back to Classic pages.
+- **The 404 and offline pages stay out of search engines** (`noindex` on `Shell`); every other page is open to them.
 - **In light mode flat pages darken muted and subject-coloured text** (`--muted-0`, `--hue-ink` in `flat.css`), because the
   palettes' own values fail contrast as small text on the tinted canvas. Use `--hue-ink` for text, `--hue` for shapes.
 - **During a mock the title and intro are hidden, and only one bar sticks** (the mock's bar beside the docked question
@@ -109,7 +105,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
   `<SpeedInsights />` sit at the end of `<body>`: in `<head>` their custom elements push the CSP `<meta>` into
   `<body>`, where browsers ignore it. Astro does **not** hash `is:inline` scripts: an inline script must go
   through `set:html` with its hash added by `Astro.csp.insertScriptHash` (see the before-first-paint script in
-  `src/layouts/Base.astro` and `src/lib/cspInline.ts`). The Graph Lab is the one exception to the strict rule:
+  `src/layouts/Shell.astro` and `src/lib/cspInline.ts`). The Graph Lab is the one exception to the strict rule:
   GeoGebra writes inline scripts that change on every load, so `src/pages/maths/graph-lab.astro` allows inline
   `<script>` elements on that page only (`script-src-elem 'unsafe-inline'`). Test any CSP change in a real
   browser with the console open, on a page with GeoGebra too.
@@ -140,12 +136,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   of separate pictures; stacked into one like a single photo is, they'd be too tall to read.
 - **On the redesign, Kernel is a window beside the page** (owner, 2026-12-16), opened by the glowing "Ask" button in the top bar.
   There is no floating bubble there: it covered the paper and looked like a support chat. It can pop out as a floating
-  window, which moves by its header and resizes from every edge (owner, 2026-12-16; also on Classic and in the labs). An earlier sidebar was rejected as "awful"; this one is the booklet's window, not a drawer of its own.
+  window, which moves by its header and resizes from every edge (owner, 2026-12-16; also in the labs). An earlier sidebar was rejected as "awful"; this one is the booklet's window, not a drawer of its own.
 - **Kernel and the booklet share one side window, with tabs** (`src/lib/ui/sideWindow.svelte.ts`). With the question list open
   too, a third side window would leave the paper unreadable. Both use the same width.
 - **The Ask button's ring holds still at rest.** It turns once as the page loads, on hover, and while Kernel answers. A light
   that never stops keeps weak devices busy, which is why the redesign's background glow was stopped too.
-- **Classic pages and the labs keep the bubble and the floating window.** Kernel never
+- **Kernel leaves a lab's questions to the student.** It never
   answers a lab's quiz or predict questions unless asked directly.
 - **Students' own AI subscriptions are reached by copying the question, never by API or a new tab.** Claude,
   ChatGPT and Gemini subscriptions work only inside their apps, and their APIs bill separately. So every "Ask
@@ -307,7 +303,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
   community or drafted by AI on the owner's call; the site only puts it together. A unit has a course only once
   someone writes it (`registry/<subject>/courses/<unit>.json`). The course page lists the spec points no lesson covers
   yet, so a student knows what to revise elsewhere. Progress is kept per lesson id, and an id never changes once
-  published. Maths first, as anyone can check it; redesign only, since it will replace Classic.
+  published. Maths first, as anyone can check it.
 - **Every subject is open to community courses** (owner, 2026-12-28: "let the community make courses, while we
   design the recommended ones"). `COURSE_SUBJECTS` lists all four, in `courses.ts` and in `contribute.py`. A unit
   with no course yet says so and asks for one; maintainers still pick each unit's Recommended course. A subject with

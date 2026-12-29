@@ -9,7 +9,7 @@
 
    Everything stays in this browser (localStorage, arsenal-resume), like every other bit of progress on the site. */
 import { store } from './util';
-import { mapPathToLayout } from './layoutChoice';
+import { currentPath } from './oldAddress';
 
 export interface ResumePoint {
   href: string;      // pathname + search + hash, exactly as it was
@@ -56,9 +56,7 @@ function anchorInView(): { anchor: string; offset: number } | undefined {
 const trimSlash = (s: string) => s.replace(/\/+$/, '') || '/';
 function canonicalPath(hrefOrPath: string): string {
   try {
-    const raw = new URL(hrefOrPath, location.href).pathname;
-    const classic = mapPathToLayout(raw, 'classic')?.pathname ?? raw;
-    return trimSlash(classic);
+    return trimSlash(currentPath(new URL(hrefOrPath, location.href).pathname));
   } catch {
     return trimSlash(hrefOrPath);
   }
@@ -79,7 +77,7 @@ function restore(p: ResumePoint): Promise<void> {
     const cancel = () => { stop = true; };
     const opts = { once: true, passive: true } as const;
     addEventListener('wheel', cancel, opts); addEventListener('touchstart', cancel, opts); addEventListener('keydown', cancel, opts);
-    // On one-question-at-a-time /next/ paper views, activate the saved question card first if it is hidden.
+    // On one-question-at-a-time paper views, activate the saved question card first if it is hidden.
     const initialEl = p.anchor ? document.querySelector<HTMLElement>(`[data-resume-anchor="${CSS.escape(p.anchor)}"]`) : null;
     const hiddenCard = initialEl?.closest<HTMLElement>('.pq-one .qcard:not(.on)');
     if (hiddenCard?.id && location.hash !== `#${hiddenCard.id}`) {

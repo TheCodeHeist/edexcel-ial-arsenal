@@ -873,7 +873,7 @@ def plan_course(form, issue, author):
     course = {"title": title, **({"intro": intro} if intro else {}), **({"from": based} if based else {}),
               **({"by": makers} if makers else {}), "sections": secs}
 
-    page = f"{SITE}/next/{subject}/courses/{unit.lower()}/{cid}/"
+    page = f"{SITE}/{subject}/courses/{unit.lower()}/{cid}/"
     head = (f"**Changes to [{live['title']}]({page})** ({unit})" if live else f"**A new {unit} course: {title}** (`{cid}`)"
             + (f", based on `{based}`" if based else ""))
     plural = lambda k, word: f"{k} {word}{'' if k == 1 else 's'}"  # noqa: E731

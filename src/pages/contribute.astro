@@ -1,10 +1,10 @@
 ---
-/* Shared contribution guide; the Classic shell keeps its own navigation and status. */
-import Base from '../layouts/Base.astro';
+/* The Beta guide shares the forms, while Shell retains its own design and noindex policy. */
+import Shell from '../layouts/Shell.astro';
 import ContributionGuide from '../components/contribute/ContributionGuide.astro';
 import { contributionGuideData, CONTRIBUTION_DESCRIPTION } from '../lib/contributionGuide';
 const { people, stats } = contributionGuideData();
 ---
-<Base title="Contribute" description={CONTRIBUTION_DESCRIPTION} status={{ label: 'Contribute', hint: 'By students, for students.' }} stats={stats}>
-  <ContributionGuide people={people} />
-</Base>
+<Shell prose title="Contribute" description={CONTRIBUTION_DESCRIPTION} stats={stats}>
+  <ContributionGuide people={people} flat />
+</Shell>

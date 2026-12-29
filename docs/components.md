@@ -111,8 +111,8 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 
 | Primitive | Status | Replaces |
 |---|---|---|
-| `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide, the search palette (CommandPalette), the booklet as a pop-up (DataBooklet; docked it waits for `sidebar`), LayoutPrompt; ContributionDialog stays an Astro `<dialog>` but is the same sheet on a phone (`dialog/native.ts`) ([page](../design-system/ui/dialog.md)) | none. cropZoom's full-screen picture viewer is left on purpose: dragging it pans the picture |
-| `alert-dialog` | built: `ask()` for loading a saved copy over your answers (SolveBar), a big question-bank PDF, switching design during a mock (`layoutChoice.ts`). The other four `confirm()`s became Undo toasts. The build fails on a new `confirm()` or `alert()` ([page](../design-system/ui/alert-dialog.md)) | none |
+| `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide, the search palette (CommandPalette), the booklet as a pop-up (DataBooklet; docked it waits for `sidebar`); ContributionDialog stays an Astro `<dialog>` but is the same sheet on a phone (`dialog/native.ts`) ([page](../design-system/ui/dialog.md)) | none. cropZoom's full-screen picture viewer is left on purpose: dragging it pans the picture |
+| `alert-dialog` | built: `ask()` for loading a saved copy over your answers (SolveBar), a big question-bank PDF. The other four `confirm()`s became Undo toasts. The build fails on a new `confirm()` or `alert()` ([page](../design-system/ui/alert-dialog.md)) | none |
 | `drawer` | built: SimHeader's Modes and Tools sheets, Carbon's Classic phone drawer and New Design phone real-morph material rail (`sims/carbon/PhoneDrawer.svelte`), and the engine and notch behind `SimWorkspace`'s docked lab panels and every Popover on a phone ([page](../design-system/ui/drawer.md)) | none |
 | `sheet` | built (`ui/sheet/`, a Dialog from the side; a bottom sheet on a phone); nothing uses it yet ([page](../design-system/ui/sheet.md)) | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
 | `sidebar` | built (`ui/sidebar/`: `roomFor`, `dock`, `lineUp`, `resizer`, `<Sidebar.Resize>`); the question list (`explorerDock.ts`) and Kernel and the booklet (`sideWindow.svelte.ts`) run on it, and the boot scripts use the same widths; a new hand-written `role="separator"` fails the build ([page](../design-system/ui/sidebar.md)) | `SideTabs` (the right-hand window's Kernel/Booklet switch: its own slide between the two windows' copies). The two windows still dock at different widths on purpose (1024px left, 1100px right), now in one place |
@@ -199,7 +199,6 @@ used everywhere. Counts are files and uses in `src/` (December 2026).
 | `ask-pair` | built (`blocks/ask-pair/`: `AskPair.astro`, `AskPair.svelte`); paper, topic and answer rows use it ([page](../design-system/ui/ask-pair.md)). The labs' two copies wait while the labs are on hold | the "Ask Kernel" + "Ask elsewhere" button pair (`.kx-ask-pair`) |
 | `tool-card` | exists (`ToolCard.svelte`) | tool tiles on hub pages |
 
-**Site chrome** (features, one each, built from primitives): the top bar and subject tabs (`Base.astro`,
-`Shell.astro`), the phone tab bar (`.app-tabbar`), the lab header (`SimHeader`), the status line (`StatusLine`), the
+**Site chrome** (features, one each, built from primitives): the top bar and subject tabs (`Shell.astro`), the phone tab bar (`.app-tabbar`), the lab header (`SimHeader`), the status line (`StatusLine`), the
 contribution banner, the control centre (`CommandPalette`), settings (`PerfPicker`), the formula booklet
 (`DataBooklet`) and Kernel.

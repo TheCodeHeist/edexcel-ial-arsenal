@@ -2,7 +2,7 @@
 import AskPair from '../blocks/ask-pair/AskPair.astro';
 /* One past paper's questions: the question jumper, then every question as printed, with its repeats, topics, answer
    box (Solve mode) and mark scheme. Shared by the live paper page (/papers/<subject>/<paper>/) and the redesigned one
-   (/next/<subject>/papers/<paper>/), so a fix to how questions show lands on both. papersBase is where links to other
+   (/papers/<subject>/<paper>/), so a fix to how questions show lands on both. papersBase is where links to other
    papers point (each page links within its own route), and the insights link follows it. */
 import Button from '../ui/button/Button.astro';
 import type { Crop, Paper, Question } from '../../lib/papers/types';
@@ -29,7 +29,7 @@ import Alert from '../ui/alert/Alert.astro';
 
 interface Props {
   p: Paper; s: PaperSubject; unit?: PaperUnit; papersBase: string;
-  /** where topic chips link (defaults to the live /papers/<subject>/topics; /next/ passes its own) */
+  /** where topic chips link (defaults to /papers/<subject>/topics) */
   topicsBase?: string;
   /** the question jumper strip (the redesigned page has its question tree instead) */
   jump?: boolean;
@@ -41,7 +41,7 @@ interface Props {
   walkthroughs?: boolean;
 }
 const { p, s, unit, papersBase, topicsBase = `/papers/${s.id}/topics`, jump = true, articleInPanel = false, sizer = false, walkthroughs = false } = Astro.props;
-const insightsBase = papersBase.startsWith('/next/') ? `/next/${s.id}/insights` : `/papers/${s.id}/insights`;   // each design links to its own
+const insightsBase = `/papers/${s.id}/insights`;
 const topics = topicIndex(p.subject);
 const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
 const repeated = seenElsewhere(p);

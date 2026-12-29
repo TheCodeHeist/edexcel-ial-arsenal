@@ -1,86 +1,72 @@
 ---
-import SectionHeader from '../../../../components/blocks/section-header/SectionHeader.astro';
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
 import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
 import Sources from '../../../../components/blocks/credit-note/Sources.astro';
-/* Practice by topic: every spec statement of a subject, unit by unit, with how many past-paper parts test it. */
-import Button from '../../../../components/ui/button/Button.astro';
-import Base from '../../../../layouts/Base.astro';
-import '../../../../styles/papers.css';
-import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+/* The Practice by topic browser (flat shell). Keeps the page calm: one unit at a time behind the same unit pills as the paper
+   browser, plus instant search across every unit so a student who only knows a keyword finds it straight away.
+   The four redundant nav buttons and two heavy callout boxes from the old page are gone: printing a topical sits
+   as one quiet link beside the search field, and the AI-tag note + source credit sit as one line under the list. */
+import Shell from '../../../../layouts/Shell.astro';
+import TopicBrowser, { type TopicBrowserUnit } from '../../../../components/TopicBrowser.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList, partsByTopic } from '../../../../lib/papers/registry';
-import { cardClass } from '../../../../components/ui/card/variants';
 import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
-  return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
 }
 const { s } = Astro.props as { s: PaperSubject };
 const list = topicList(s.id);
 const parts = partsByTopic(s.id);
-const tagged = list ? list.units.flatMap((u) => u.groups.flatMap((g) => g.points)).filter((p) => parts.has(p.id)).length : 0;
-const total = [...parts.values()].reduce((n, xs) => n + xs.length, 0);
+
 /* how many distinct parts have had their tags checked (by the spec-point audit or a person) */
 const uniq = new Map([...parts.values()].flat().map((x) => [`${x.paper.id} ${x.part.label}`, x.part]));
 const checked = [...uniq.values()].filter((p) => p.tagStatus === 'audited' || p.tagStatus === 'reviewed').length;
 const share = uniq.size ? Math.min(99, Math.round((100 * checked) / uniq.size)) : 0;
+
+const units: TopicBrowserUnit[] = (list?.units ?? []).map((u) => {
+  const meta = s.units.find((x) => x.code === u.code);
+  const groups = u.groups.map((g) => ({
+    id: g.id,
+    title: g.title,
+    points: g.points.map((p) => ({ id: p.id, short: p.short, text: p.text, n: parts.get(p.id)?.length ?? 0 })),
+  }));
+  const allPoints = groups.flatMap((g) => g.points);
+  return {
+    code: u.code,
+    badge: meta?.badge ?? u.code,
+    title: u.title,
+    practical: meta?.practical,
+    tagged: allPoints.filter((p) => p.n > 0).length,
+    parts: allPoints.reduce((sum, p) => sum + p.n, 0),
+    groups,
+  };
+});
 ---
-<Base
+<Shell
   title={`${s.name} practice by topic`}
   description={`Every Edexcel IAL ${s.name} past-paper question, sorted by specification topic, with mark schemes.`}
-  tab="papers"
-  status={{ label: `${s.name} by topic`, hint: list ? 'Pick a spec statement to practise every question on it.' : 'Topics are on the way.' }}
-  stats={[{ label: 'Topics', value: tagged }, { label: 'Question parts', value: total }]}
+  tab={s.id}
+  hue={s.hue}
 >
-  <section style={`--hue:var(${s.hue})`}>
-    <SectionHeader>Every past-paper question part on a specification point, from every series, with its mark scheme.
-      <Fragment slot="title"><span class="d">P</span>ractice by topic</Fragment>
-      <div slot="actions" class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/resources/`}>Resources</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button><Button href={`/papers/${s.id}/insights/`}>Insights</Button></div>
-    </SectionHeader>
+  <PageHeader id="tp-h" title="Practice by topic" back={{ href: `/${s.id}/`, label: s.name }}>Every past-paper question part sorted by specification point, with its mark scheme.</PageHeader>
 
-    <CreditNote>
-      Want a topical to print? In the <a href={`/papers/${s.id}/bank/`}>question bank</a>, choose your spec points, press
-      Search, then download the questions and their mark scheme as PDFs.
-    </CreditNote>
-
-    <CreditNote>
-      Topics were suggested by an AI reader from each question and its mark scheme.{' '}
-      {uniq.size > 0 && checked === uniq.size ? 'All of them have since been checked a second time, spec point by spec point,'
-        : share > 0 ? `${share}% of them have since been checked a second time, spec point by spec point; the rest are being checked,`
-        : 'They are being checked,'}{' '}
-      but a question can still sit under a neighbouring point. The questions and mark schemes are © Pearson Education Ltd,
-      shared for free by{' '}<Sources />.
-    </CreditNote>
-
-    {!list ? (
-      <div class={emptyClass({ class: 'rise' })}>
+  <section class="sec" aria-label="Topics by unit">
+    {units.length === 0 ? (
+      <div class={emptyClass()}>
         <h3>No {s.name} topics yet</h3>
         <p>{s.name} questions will be sorted by topic once its papers are in.</p>
       </div>
     ) : (
-      <div class="topic-units">
-        {list.units.map((u, i) => (
-          <article class={cardClass({ class: 'topic-unit rise' })} style={`--i:${i}`}>
-            <header>
-              <span class="code">{u.code}</span>
-              <h3>{u.title}</h3>
-            </header>
-            {u.groups.map((g) => (
-              <div class="topic-group">
-                <h4>{g.id} {g.title}</h4>
-                <ul>
-                  {g.points.map((p) => { const n = parts.get(p.id)?.length ?? 0; return (
-                    <li>
-                      {n > 0
-                        ? <a href={`/papers/${s.id}/topics/${p.id}/`} title={p.text}><span class="pid">{p.id}</span>{p.short}<span class="n">{n}</span></a>
-                        : <span class="none" title={p.text}><span class="pid">{p.id}</span>{p.short}<span class="n">0</span></span>}
-                    </li>
-                  ); })}
-                </ul>
-              </div>
-            ))}
-          </article>
-        ))}
-      </div>
+      <TopicBrowser client:load subject={s.id} units={units} />
     )}
+    <CreditNote variant="line">
+      Topics were suggested by an AI reader from each question and its mark scheme.{' '}
+      {uniq.size > 0 && checked === uniq.size ? 'All of them have since been checked a second time, spec point by spec point,'
+        : share > 0 ? `${share}% of them have since been checked a second time, spec point by spec point; the rest are being checked,`
+        : 'They are being checked,'}{' '}
+      but a question can still sit under a neighbouring point. Questions and mark schemes © Pearson Education Ltd,
+      shared for free by{' '}<Sources />.
+    </CreditNote>
   </section>
-</Base>
+</Shell>
