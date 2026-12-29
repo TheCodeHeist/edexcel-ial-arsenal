@@ -13,6 +13,9 @@
 </script>
 
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import { SimControls } from '../../components/ui/drawer';
   import { Carousel } from '../../components/ui/carousel';
   /* Entropy & Gibbs Free Energy: 3D disorder box + ΔStotal and ΔG = ΔH − TΔS feasibility graph (Spec 12.8–12.14). */
   import View3D from './View3D.svelte';
@@ -26,6 +29,10 @@
   let { prefs, hidden: off = false, phoneBeta = false, stats = $bindable([]) }: {
     prefs: EntropyPrefs; hidden?: boolean; phoneBeta?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let nextPhone = $state(false);
+  const manualWorkspace = $derived(nextPhone && !off);
+  onMount(() => watchNextPhone((active) => { nextPhone = active; }));
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -69,7 +76,7 @@
   <Seg label="Phase" options={[['solid', 'Solid', 'Solid'], ['liquid', 'Liquid', 'Liquid'], ['gas', 'Gas', 'Gas'], ['decomp', 'Solid → Gas', 'Decomp']]} bind:value={prefs.phase} />
 {/snippet}
 
-<main class="layout en-ent" hidden={off}>
+<main class="layout en-ent" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="3D entropy box and ΔG graph">
     <div class="stage-head">
       <div class="label-chip">
@@ -146,6 +153,14 @@
     </div>
   </section>
 
+  {#if !manualWorkspace}{@render controls()}{/if}
+</main>
+
+{#if manualWorkspace}
+  <SimControls scope="energetics:entropy" labClass="en-ent">{@render controls()}</SimControls>
+{/if}
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Reaction presets and custom sliders">
       <div class="ph"><h2>Four sign quadrants</h2></div>
@@ -195,4 +210,4 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}

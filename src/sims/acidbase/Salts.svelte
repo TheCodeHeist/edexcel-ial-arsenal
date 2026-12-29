@@ -9,7 +9,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { watchNextPhone } from '../../lib/watchNextPhone';
-  import MobileControls from './MobileControls.svelte';
+  import { SimControls } from '../../components/ui/drawer';
 
   import { Carousel } from '../../components/ui/carousel';
   /* Conjugate Pairs & Salt Hydrolysis: Brønsted–Lowry proton transfer & why salts aren't always pH 7 (Spec 14.1–14.2). */
@@ -20,9 +20,8 @@
     prefs: SaltsPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
 
-  let phone = $state(false), stage = $state<HTMLElement>();
-  const modal = $derived(phone && !off);
-  const modalId = 'acidbase-salts-controls';
+  let phone = $state(false);
+  const manualWorkspace = $derived(phone && !off);
   onMount(() => watchNextPhone(active => { phone = active; }));
 
   const conj = $derived(CONJUGATES.find((c) => c.id === prefs.conjId) ?? CONJUGATES[0]);
@@ -37,7 +36,7 @@
   });
 </script>
 
-<main class="layout ac-salts" hidden={off} bind:this={stage} data-app-controls-modal={modal ? modalId : undefined}>
+<main class="layout ac-salts" hidden={off} data-app-workspace-manual={manualWorkspace ? '' : undefined}>
   <section class="panel stage" aria-label="Brønsted-Lowry conjugate pairs">
     <div class="ph"><h2>Brønsted–Lowry conjugate acid–base pairs</h2></div>
     <Carousel newDesignPhoneLab noun="a proton-transfer reaction" listClass="picker" role="group" aria-label="Choose a proton-transfer reaction">
@@ -77,13 +76,13 @@
     <p class="note pad">{salt.why}</p>
   </section>
 
-  {#if !modal}<aside class="side">{@render controls()}</aside>{/if}
+  {#if !manualWorkspace}<aside class="side">{@render controls()}</aside>{/if}
 </main>
 
-{#if modal}
-  <MobileControls id={modalId} scope="acidbase:salts" labClass="ac-salts" host={stage}>
+{#if manualWorkspace}
+  <SimControls scope="acidbase:salts" labClass="ac-salts">
     {@render controls()}
-  </MobileControls>
+  </SimControls>
 {/if}
 
 {#snippet controls()}

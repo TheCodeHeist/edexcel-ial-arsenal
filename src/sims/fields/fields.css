@@ -37,3 +37,5 @@
   justify-content:center;flex-wrap:wrap
 }
 :root[data-surface="phone"][data-ui="flat"] .layout:is(.fl-elec,.fl-grav,.fl-ind,.fl-lor,.fl-mag) > .stage .stage-tools{flex:1 0 100%;margin-inline:0}
+
+.fl-grav[data-app-workspace-manual]{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
