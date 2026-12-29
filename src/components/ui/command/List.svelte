@@ -14,6 +14,6 @@
   const hold = (e: MouseEvent) => { if ((e.target as Element).closest('button')) e.preventDefault(); };
 </script>
 
-<div bind:this={ref} class="cmd-list {cls}" id={ctx.listId} role="listbox" tabindex="-1" aria-label={label} onmousedown={hold}>
+<div bind:this={ref} class="cmd-list {cls}" data-sheet-scroll id={ctx.listId} role="listbox" tabindex="-1" aria-label={label} onmousedown={hold}>
   {@render children()}
 </div>

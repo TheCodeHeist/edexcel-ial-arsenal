@@ -94,7 +94,7 @@
         <Popover.Close class={buttonClass({ class: 'px-close' })} />
       </div>
       <div class="px-cols">
-        <div class="px-col px-units" role="group" aria-label="Unit">
+        <div class="px-col px-units" data-sheet-scroll role="group" aria-label="Unit">
           {#each units as u (u.code)}
             <button type="button" class="px-item" aria-pressed={u.code === unitCode} onclick={() => pickUnit(u.code)}>
               <span class="px-badge" class:wide={u.badge.length > 1}>{u.badge}</span>
@@ -103,7 +103,7 @@
             </button>
           {/each}
         </div>
-        <div class="px-col px-years" role="group" aria-label="Year">
+        <div class="px-col px-years" data-sheet-scroll role="group" aria-label="Year">
           {#each unit?.years ?? [] as y (y.year)}
             <button type="button" class="px-item" aria-pressed={y.year === year} onclick={() => pickYear(y.year)}>
               <span class="px-main"><span class="px-name">{y.year}</span></span>
@@ -112,7 +112,7 @@
             </button>
           {/each}
         </div>
-        <div class="px-col px-papers" role="group" aria-label="Paper">
+        <div class="px-col px-papers" data-sheet-scroll role="group" aria-label="Paper">
           {#each yearRow?.papers ?? [] as p (p.slug)}
             <a class="px-item" href={href(p.slug)} aria-current={p.current ? 'page' : undefined} data-autofocus={p.current ? '' : undefined}>
               <span class="px-main"><span class="px-name">{p.label}</span><span class="px-code">{unit?.code} · {year}</span></span>

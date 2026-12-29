@@ -55,14 +55,14 @@ in view.
   Booklet, without changing their dialog content or desktop presentation. Kernel is a separate full-height
   chat workspace: it keeps its existing motion and layout, but shares the 44px Home launcher. Anchored
   popovers and desktop surfaces keep their motion.
-- The original New Design phone lab dock is a deliberate real-layout variant of `PersistentGroup`.
-  Its opted-in `realMorph` keeps the clickable rounded box, full-width notch, lower lip and stationary
-  launcher in the same real geometry throughout motion. It uses the original calm 360ms trajectory for
-  opening, snapping and closing, with original finger travel and release behavior, rather than an
-  independently animated compositor clip and translated body. It accepts a per-pane `compactHeight` and
-  bounds the 97% expanded stop and full reading width by actual safe-area insets. It retains shared
-  focus, memory, Escape, outside dismissal and reduced-motion handling. Initially d-Block is the only
-  consumer; other surfaces keep their current visual/motion rules.
+- All New Design phone labs share one physical **Pull Drawer** shell, rail and reading pane, implemented by
+  `PersistentGroup` (the one-pane `Persistent` API is a thin wrapper). It follows the original d-Block reference:
+  52px stationary rail, 44px buttons, 8px safe-area gap, a progressive 4px lower lip and 26→24px corners.
+  The actual surface's width, height and bottom move together over 360ms, instead of a separately clipped
+  layer or a translated/scaled body. Below the compact stop, the width and lip follow the held finger and
+  reverse continuously. The reading width and the stage do not move. Existing Carbon/d-Block authored
+  compact heights and safe-area-bounded 97% expanded stop remain; other labs retain shared 50/94% stops.
+  Do not add another visual variant or duplicate the rail styling.
 - The sheet is as tall as the highest snap point. At lower points, the rest of it is below the screen's edge.
 - `snapPoints` exists for the rare sheet that needs other heights (the lab workspace below uses its own). Leave it
   out otherwise.
@@ -82,21 +82,35 @@ it doesn't jump up before the student taps one.
 | Drag the notch or the header | Follows your finger. The notch widens and takes the accent colour while held, and the backdrop fades as it goes down. |
 | Let go | Goes to the snap point nearest to where the drag was heading, not just where the finger stopped. |
 | Flick | A clear flick always moves at least one snap point that way. A hard flick down closes it. |
-| Drag it past 30% of the way down from the lowest point | Closes (`closeThreshold`). |
-| Pull it above its highest point | Gives a little, then springs back (rubber band). |
+| Drag a regular sheet below its lowest point | Closes past its threshold (`closeThreshold`); a Pull Drawer uses the shared reference release trajectory. |
+| Pull above the highest point | Regular handle drags retain their own bounded resistance; Pull Drawers clamp to their safe stop. An outward content-edge pull is limited to the actual safe slack (up to 8px). |
 | Tap the notch (with snap points) | Steps to the next snap point, back to the first after the last. |
 | Arrow Up / Down, Home / End on the notch | Moves between snap points, from the keyboard. |
 | Tap anywhere outside it, or press Escape | Closes. |
 
-Drags start only on the notch and the header (`data-drag-handle`), never on a button, link or field, so scrolling
-the Body and pressing its buttons work as normal. Add `data-no-drag` to anything else in the header that must not
-start a drag. On Android a tiny vibration marks each change of snap point.
+Header/notch drags start at `data-drag-handle`, not on an embedded control. New Design phone sheets
+also hand an intentional outward content pull to the same gesture engine **when the scrollport is already
+at its edge**: downward at the top, upward at the bottom. Inward pulls and pulls beginning mid-content
+keep native scrolling and momentum. A browser-committed scroll is not stolen partway through; the next
+outward pull can be handed off. The first cancelable touchmove may arrive after browser gesture slop;
+its capture is anchored to 4px instead of jumping the full delayed distance. Subsequent motion follows
+the finger, reverses continuously, and settles through the existing snap/dismiss runner. A canceled or
+multi-touch capture returns to the current snap without writing a preference. At the full stop the sheet
+offers up to 8px of resistance only where actual safe/headroom space exists. Its body does not rubber-band.
+
+Use `Drawer.Body` / `Dialog.Body` for ordinary scroll content. A custom primary scrollport in a sheet
+(such as Search results, Settings, the shared Contribution form/review body, or the visible
+Paper Explorer step) can be marked `data-sheet-scroll`; do not mark internal unrelated
+scrollers. Horizontal strips, nested scrollers, forms, sliders, canvas/math controls and dedicated
+drag sources retain their own gestures. Mark a custom source with `data-no-drag`. An ordinary row button
+or link still receives an untouched tap, but can transfer a recognized vertical pan at the body edge.
+On Android a tiny vibration marks each change of snap point.
 
 ## Motion
 
 - New Design phone drawers and opted-in Home surfaces enter/leave in 360ms using `cubic-bezier(.2,.8,.23,1)` without overshoot. The default legacy modal motion still opens with a 420ms spring where not opted in.
-- Settles between snap points in 320ms on `--sheet-ease`.
-- Leaves fast (220ms, speeding up as it goes).
+- Regular sheets settle between snap points in 320ms on `--sheet-ease`; Pull Drawers retain the same calm 360ms enter, settle and return.
+- Legacy modal exit remains 220ms where the New Design phone preset does not apply.
 - Under reduced motion it jumps straight to each position.
 
 ## No close button
@@ -170,38 +184,38 @@ Everything a Dialog's `Content` takes (except `align`, and `kind`, which is alwa
 | `closeThreshold` | `0.3` | How far down from the lowest point a drag has to go to close it. |
 | `dismissible` | `true` | `false`: it can't be swiped, tapped or Escaped away, only closed by its own buttons. |
 
-### Persistent launcher (nonmodal)
+### Persistent launcher (nonmodal Pull Drawer)
 
-Use `Drawer.Persistent` when the launcher must stay in place and the student should still be able to operate the
-stage while the panel is open. The launcher and panel are one rounded surface, powered by the same `SheetMotion`
-and accessible Notch as `Drawer.Content`. Do not use this for a modal; use `Root` and `Content` for modal focus handling.
+Use `Drawer.Persistent` for one launcher/reading pane whose student must still be able to operate the stage.
+It delegates to the same physical `PersistentGroup` component, with the same rail, safe area, grip, body spacing,
+motion, focus, and edge handoff. Do not use it for modal focus handling; use `Root` and `Content` for a modal.
 
 ```svelte
-<Drawer.Persistent title="Controls" bind:open bind:snap
+<Drawer.Persistent title="Controls" launcherIcon="sliders" bind:open bind:snap
   initialSnap={() => readHeight()} onSnap={(value) => saveHeight(value)}>
   <!-- controls -->
 </Drawer.Persistent>
 ```
 
-- This API owns one pane and one launcher. See [Persistent group](#persistent-group-nonmodal) for multiple panes
-  or inventory drag suspension.
-- Mount it only on surfaces that opt into this pattern. Keep the existing layout and dialog paths elsewhere.
-- `title` labels the region and is the default launcher label; the default open label is Done.
-  `launcher(open)` can supply custom label content; do not put a button inside it.
-- The standard `SHEET_SNAPS` apply: half the layout viewport and nearly all of it. Callers choose an index
-  with `initialSnap` or save it with `onSnap`; they cannot tune the heights. `onSnap` fires for user changes,
-  not temporary expansion while typing.
-- Moving uses a rounded clip and translation, so text is never stretched and hit testing follows the visible
-  panel. The real width and height change only once setup finishes and once the panel reaches its stop.
-- Single and grouped persistent sheets grow out of and return to the visible pill in 360ms with the same
-  ease-out curve. They do not overshoot the selected height; modal opening and closing are unchanged.
-  Reopening during the return continues from the painted outline. Reduced motion settles immediately.
-- The surrounding stage remains in the normal tab and pointer order. Escape from within the panel and drag-down
-  dismiss it (unless `dismissible={false}`, which leaves the launcher’s Done action available); the New Design phone drawer also closes after a deliberate tap outside. Stage input is not intercepted, and
-  dragging or scrolling does not dismiss it. Use the modal Drawer if background interaction should be blocked.
-- Reserve room below important stage content for the launcher in the calling workspace, not in the primitive.
-- The mobile lab's native Modes picker closes and temporarily hides the persistent workspace drawer. On dismissal,
-  the closed launcher rises back into place (instantly with reduced motion), without changing saved pane heights.
+- `title` labels the region and is the default launcher label. `launcherLabel` (or a static `launcher()`
+  snippet) can provide a shorter label. Every rail item keeps its name and icon in both states;
+  `aria-expanded` and the accent background identify the active item. Tap the same item to close.
+  Do not replace it with Done or put an interactive element inside a launcher.
+- Mount only in the phone workspace. Keep the existing inline layout and native dialog paths elsewhere.
+  Default shared 50/94% snaps remain; `initialSnap` and `onSnap` use zero-based indices. User snap
+  changes are saved, not temporary keyboard expansion.
+- The physical rounded surface grows and returns in 360ms with no separate lower overlay. The stable
+  rail, icon and reading width never scale. Below compact, the actual width, lip and corners follow
+  slow finger motion and reverse with it. Reopening continues from the painted pose. Reduced motion
+  settles immediately.
+- The surrounding stage stays in normal tab and pointer order. Escape, an outward edge/handle drag,
+  and a deliberate outside tap dismiss unless `dismissible={false}`; an explicit active-launcher tap
+  still closes. Stage actions are not intercepted. Use the modal Drawer if background interaction
+  should be blocked.
+- Reserve room below important stage content for the launcher in the calling workspace. The shared
+  Pull Drawer body leaves the same 64px rail clearance and reading padding across labs.
+- The mobile lab's native Modes picker closes and temporarily hides the Pull Drawer. Its closed
+  launcher rises back on dismissal (instantly with reduced motion), without changing saved heights.
   The native modal owns pointer and keyboard focus throughout.
 
 Local smoke test: start the dev server, install Playwright and Chromium in a throwaway workspace, then set
@@ -214,9 +228,8 @@ not a replacement for typing on an actual iPhone.
 
 ### Persistent group (nonmodal)
 
-Use `Drawer.PersistentGroup` only for a workspace with several persistent launchers
-for one sheet. It uses the same Notch and SheetMotion as the single-pane drawer. The
-stage remains in the document's normal focus order and does not resize. Both single and grouped drawers cap their
+Use `Drawer.PersistentGroup` for several launchers/reading panes in the same Pull Drawer.
+The one-pane API delegates to this component; there is no second geometry engine. The stage remains in the document's normal focus order and does not resize. Both single and grouped drawers cap their
 highest phone stop below the measured sticky lab header only when it would block an actual header control
 (such as in short landscape or with a tall safe area). Lower stops remain unchanged if they fit; native modal
 stops are unaffected.
@@ -233,17 +246,13 @@ The expanded and compact positions and touch behavior can be verified with
 </Drawer.PersistentGroup>
 ```
 
-`panes` is a nonempty list of `{ id, label, icon? }`. The group uses the shared
-`SHEET_SNAPS` with no height override; `readSnap` and `onSnap` use zero-based
-indices. A fixed-size plane is clipped while moving; the actual reading viewport
-is resized only at a stop so its final rows remain reachable.
-`onSnap` does not write when switching panes or when the keyboard raises the sheet.
-Tapping the active launcher closes the sheet; another launcher shows its own
-reading position and saved height. The launcher does not move as the single
-rounded surface opens or closes. The group matches the single launcher's 8px
-safe-area gap against the visible phone viewport, and the open corners use the theme's `--r-xl`. The open
-surface extends 4px below the launcher without moving the snap top. Reserve
-canvas and bottom scroll clearance in the workspace.
+`panes` is a nonempty list of `{ id, label, icon? }`. Default shared `SHEET_SNAPS` apply;
+only the two existing original lab workspace presets supply a custom `compactHeight`. `readSnap`
+and `onSnap` use zero-based indices. `onSnap` does not write when switching panes or when the
+keyboard raises the sheet. Tapping the active launcher closes; another launcher shows its own
+reading position and saved height. The same actual physical surface, rail, corners, gap and lower
+lip apply to one or multiple panes; content does not scale, and the reading width stays fixed.
+Reserve canvas and bottom scroll clearance in the workspace.
 
 For an inventory drag, call the instance's `suspendForItemDrag()` after
 capture begins. On every terminal outcome call `finishItemDrag(placed)`.
@@ -254,14 +263,21 @@ the captured content. The workspace still owns pointer capture and drop validati
 taking focus back from its new trigger. Use native Dialog/Drawer for modal UI.
 
 The browser fixture is `scripts/test-persistent-group.mjs` and uses the same
-Playwright and local server settings as the single-pane smoke test.
+Playwright and local server settings as the single-pane smoke test. For actual compiled phone routes,
+`node scripts/test-pull-drawer-motion.mjs "$ARSENAL_URL"` verifies physical frame and reversible
+width/lip motion; `node scripts/test-drawer-scroll-edge.mjs "$ARSENAL_URL"` verifies trusted first-edge
+pulls in Pull Drawers, Search, Settings and Booklet, with ordinary taps and protected strip/slider
+gestures. The Booklet's existing compact landscape header may occupy the visible scrolling region;
+its default full body is tested there. Browser device emulation does not replace physical Safari testing.
+Run `node scripts/test-native-custom-scrollports.mjs "$ARSENAL_URL"` for every Contribution card,
+its review/edit and contextual paper entry, Paper Explorer steps, and desktop pass-through.
 
 ### Native tool handoff
 
 For a drawer that opens another overlay, an opt-in `onClosed` callback fires after the browser releases the
 native top layer and opener focus is restored. Queue the destination in the caller; don't start a second
-overlay while the first drawer is animating away. The New Beta phone lab header uses this to hand off its
-existing Tools drawer to Search, Kernel, the booklet or Settings.
+overlay while the first drawer is animating away. The New Design phone lab uses anchored Quick Tools for Search, Kernel, the booklet and Settings;
+that popover is not itself a bottom sheet. Preserve native destination focus and handoff.
 
 The phone New Beta Modes sheet opts into `syncSheetScrim`: its native backdrop and sheet use the shared
 motion timing, and the scrim fades only below the lowest snap point. Classic and other drawers retain

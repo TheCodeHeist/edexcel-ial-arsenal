@@ -11,6 +11,6 @@
   const paint = $derived(i < 12 || near);
 </script>
 
-<button class="cc" use:nearCard={() => near = true} style:--i={Math.min(i, 14)} class:fresh class:target class:in-slot={app.inSlot('c:' + id)} type="button" data-item="c:{id}" title={C.n}>
+<button class="cc" use:nearCard={() => near = true} style:--i={Math.min(i, 14)} class:fresh class:target class:in-slot={app.inSlot('c:' + id)} type="button" data-no-drag data-item="c:{id}" title={C.n}>
   <span class="mv"><Mol {id} {paint} /></span><span class="nm">{C.n}</span><span class="cl">{CLASSN[C.cls]}</span>
 </button>

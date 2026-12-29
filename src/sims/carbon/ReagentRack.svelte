@@ -11,7 +11,7 @@
     <div class="rg2"><h3>{name}</h3>
       <div class="items">
         {#each RGLIST.filter((id) => RG[id].g === g) as id (id)}
-          <button class="rgc" class:in-slot={app.inSlot('r:' + id)} type="button" data-item="r:{id}" data-g={g}>
+          <button class="rgc" class:in-slot={app.inSlot('r:' + id)} type="button" data-no-drag data-item="r:{id}" data-g={g}>
             <span class="rf"><i class="gd"></i><span>{@html chem(RG[id].f)}</span></span><span class="rs">{@html chem(RG[id].n)}</span>
           </button>
         {/each}

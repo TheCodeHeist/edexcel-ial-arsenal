@@ -59,10 +59,10 @@
    * reading width. The physical box and its paint/hit geometry move together,
    * so the lower lip never appears as a separate overlay or discrete clip. */
   function pullSurface(node: HTMLElement, root: HTMLElement, dock: HTMLElement): SheetSurface {
-    let high = 52, low = 52, floor = 52, fullWidth = 160, pillWidth = 160, track = 52;
+    let high = 52, low = 52, floor = 52, fullWidth = 160, pillWidth = 160, track = 52, topSlack = 0;
     const closed = (y: number) => y >= high - floor - .01;
     const frame = (y: number): Keyframe => {
-      const height = Math.max(floor, high - Math.max(0, y));
+      const height = Math.max(floor, high - Math.max(-topSlack, y));
       // Below compact, width, lower lip and corners follow the held finger.
       // At either snap, the same full-width reading surface is available.
       const progress = Math.min(1, Math.max(0, (height - floor) / Math.max(1, low - floor)));
@@ -89,6 +89,8 @@
     };
     return {
       root: node, target: node, presented: () => open, returnsToDock: true, realMorph: true,
+      edgeScroll: target => target.closest<HTMLElement>('.group-pane:not([hidden])'),
+      topTravel: () => topSlack,
       realTrackHeight: () => track,
       measure(pixels) {
         floor = dock.offsetHeight || 52;
@@ -103,6 +105,7 @@
           // Existing authored Stock/Notebook and Compounds/Reagents heights
           // remain intact; only the common physical surface moves them.
           track = Math.min(viewport * .97, viewport - safeTop);
+          topSlack = Math.min(8, Math.max(0, viewport - track - safeTop));
           high = Math.max(floor + 2, track - bottom);
           low = Math.max(floor + 1, Math.min(high, compactHeight(pane, viewport) - bottom));
         } else {
@@ -114,6 +117,7 @@
           const heights = (pixels ?? [maximum]).map(h => Math.min(maximum, Math.max(floor + 1, Math.round(h))));
           high = Math.max(...heights); low = heights[0];
           track = high + bottom;
+          topSlack = Math.min(8, Math.max(0, maximum - high));
         }
         return { offsets: [high - low, 0], closed: high - floor };
       },
