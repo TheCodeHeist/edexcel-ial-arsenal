@@ -6,14 +6,15 @@
    Data comes from static files built with the site (data.ts): /kernel/index.json (every paper, topic, unit, lab and
    resource), /kernel/paper/<id>.json (one paper's questions, their text, and the images Kernel needs to see them), and
    the question bank's own files for searching every question's words. What the student has on screen comes from
-   view.ts. Links in those files are Classic ones: pass each through here() before giving it to the model. */
+   view.ts. Links in those files are ready to give to the model. */
 
 import type { ToolDef, ToolResult } from '../ai';
 import type { KContext } from './store.svelte';
 import { liveTools, findLiveTool, runLiveTool } from './live';
 import { pick, toQuery, newSeed, type MockPool } from '../papers/mock';
 import type { Bank, BankText } from '../papers/bank';
-import { getIndex, getPaper, getJson, here, questionText, TEXT_WARNING, type Index } from './data';
+import { getIndex, getPaper, getJson, questionText, TEXT_WARNING, type Index } from './data';
+import { currentHref } from '../oldAddress';
 import { makeQuiz, QUIZ_SIZES, type Quiz } from './quiz';
 import { onScreen, openPaper, pageView, wordsInView } from './view';
 
@@ -126,11 +127,11 @@ export const TOOLS: Tool[] = [
       host.note(`Searched past papers${a.unit ? ` · ${str(a.unit).toUpperCase()}` : ''}${a.year ? ` · ${str(a.year)}` : ''}`);
       if (!found.length) return { text: `No papers match. Units available: ${[...new Set(idx.papers.map((p) => p.unit))].join(', ')}.` };
       if (found.length <= 30) return {
-        text: `${found.length} paper(s), newest first:\n` + found.map((p) => `- ${p.id}: ${p.unit} ${p.series}, ${p.questions} questions, ${p.marks} marks${p.minutes ? `, ${p.minutes} min` : ''}${p.checked < p.questions ? `, ${p.questions - p.checked} still being checked` : ''}${p.noMs ? ', mark scheme not published yet' : ''}, ${here(p.href)}`).join('\n'),
+        text: `${found.length} paper(s), newest first:\n` + found.map((p) => `- ${p.id}: ${p.unit} ${p.series}, ${p.questions} questions, ${p.marks} marks${p.minutes ? `, ${p.minutes} min` : ''}${p.checked < p.questions ? `, ${p.questions - p.checked} still being checked` : ''}${p.noMs ? ', mark scheme not published yet' : ''}, ${p.href}`).join('\n'),
       };
       // too many for a line each: every id, by unit, so nothing is left out
       const units = [...new Set(found.map((p) => p.unit))].sort();
-      const link = here(found[0].href).replace(found[0].id.toLowerCase(), '<id in lower case>');
+      const link = found[0].href.replace(found[0].id.toLowerCase(), '<id in lower case>');
       return {
         text: `${found.length} papers. An id is unit_year_month, with _A for Pearson's second paper of a series. Each one's page is like ${link} (with its own subject).\n`
           + units.map((u) => { const t = idx.units.find((x) => x.code === u); const ps = found.filter((p) => p.unit === u); return `- ${u}${t ? ` (${t.subject} ${t.badge}: ${t.title})` : ''}, ${ps.length}: ${ps.map((p) => p.id.slice(6)).join(', ')}`; }).join('\n'),
@@ -162,7 +163,7 @@ export const TOOLS: Tool[] = [
       const spec = ids.map((id) => idx.topics.find((t) => t.subject === row?.subject && t.id === id)).filter((t) => !!t);
       return {
         text: [
-          `${p.id}: ${p.unit} ${p.unitTitle ?? ''}, ${p.series}. ${p.totalMarks} marks${p.durationMin ? `, ${p.durationMin} minutes` : ''}, ${p.questions.length} questions. Page: ${here(row?.href ?? '')} (add #q3 for question 3).`,
+          `${p.id}: ${p.unit} ${p.unitTitle ?? ''}, ${p.series}. ${p.totalMarks} marks${p.durationMin ? `, ${p.durationMin} minutes` : ''}, ${p.questions.length} questions. Page: ${row?.href ?? ''} (add #q3 for question 3).`,
           `Original question paper: ${p.source.qp}. ${p.source.ms ? `Mark scheme: ${p.source.ms}.` : 'Pearson has not published its mark scheme yet.'} Shared by ${p.source.credit}.`,
           p.note ? `Note to students: ${p.note}` : '',
           TEXT_WARNING,
@@ -203,7 +204,7 @@ export const TOOLS: Tool[] = [
         text: `Best matches first. ${TEXT_WARNING}\n` + hits.map(({ x, i, got }) => {
           const p = bank.papers[x.p];
           const at = Math.max(0, low[i].indexOf(got[0]) - 120);
-          return `- ${p.id} Q${x.n} (${p.source}, ${x.m} marks; has ${got.join(', ')}): …${text[i].join(' ').slice(at, at + 320)}… ${here(`/papers/${subject}/${p.id.toLowerCase()}/#q${x.n}`)}`;
+          return `- ${p.id} Q${x.n} (${p.source}, ${x.m} marks; has ${got.join(', ')}): …${text[i].join(' ').slice(at, at + 320)}… /papers/${subject}/${p.id.toLowerCase()}/#q${x.n}`;
         }).join('\n'),
       };
     },
@@ -230,7 +231,7 @@ export const TOOLS: Tool[] = [
       const paper = await getPaper(id);
       const q = paper.questions.find((x) => x.number === n);
       if (!q) return { text: `${id} has questions ${paper.questions[0]?.number} to ${paper.questions.at(-1)?.number}; there is no question ${n}.` };
-      const href = here(idx.papers.find((p) => p.id === id)?.href ?? '');
+      const href = idx.papers.find((p) => p.id === id)?.href ?? '';
       if (!q.checked || !q.context) {
         host.note(`${paper.unit} ${paper.series} Q${n} isn't on the site yet`);
         return { text: `Question ${n} of ${id} is still being checked, so it isn't on the site yet. The student can read it in the original paper linked from ${href}.` };
@@ -279,7 +280,7 @@ export const TOOLS: Tool[] = [
       host.note(`Looked up topics: “${str(a.query)}”`);
       if (!scored.length) return { text: 'No topic matches those words. Try other words for it.' };
       return {
-        text: scored.map(({ t }) => `- ${t.subject} ${t.unit} · ${t.short} (spec ${t.id}): ${t.text}\n  ${t.parts} question part(s)${t.href ? `, all at ${here(t.href)}` : ''}${t.recent.length ? `\n  recent: ${t.recent.join('; ')}` : ''}`).join('\n'),
+        text: scored.map(({ t }) => `- ${t.subject} ${t.unit} · ${t.short} (spec ${t.id}): ${t.text}\n  ${t.parts} question part(s)${t.href ? `, all at ${t.href}` : ''}${t.recent.length ? `\n  recent: ${t.recent.join('; ')}` : ''}`).join('\n'),
       };
     },
   },
@@ -315,11 +316,11 @@ export const TOOLS: Tool[] = [
         .filter((r) => (!subject || r.subject === subject) && (ids.size ? r.points.some((p) => ids.has(p)) : q.some((w) => words(`${r.title} ${r.why}`).some((h) => hit(w, h)))))
         .slice(0, 8);
       host.note(`Looked for videos and notes${ids.size ? ` · spec ${[...ids].slice(0, 4).join(', ')}` : a.query ? `: “${str(a.query)}”` : ''}`);
-      const pages = (subject ? [subject] : ['physics', 'chemistry', 'biology', 'maths']).map((x) => here(`/papers/${x}/resources/`)).join(', ');
+      const pages = (subject ? [subject] : ['physics', 'chemistry', 'biology', 'maths']).map((x) => `/papers/${x}/resources/`).join(', ');
       if (!found.length) return { text: `The site has no checked resources for that yet (they are suggested by students, and the list is still growing). Say so plainly and explain it yourself instead; do not make up a video or link. The student can suggest one, or browse ${pages}.` };
       return {
         text: found.map((r) => `- ${r.title} (${r.type} by ${r.creator}${r.time ? `, from ${r.time}` : ''}): ${r.href}\n  on: ${r.points.map((p) => { const t = name(r.subject, p); return t ? `${t.short} (spec ${p})` : /^W[A-Z]{2}\d{2}$/.test(p) ? `the whole of unit ${p}` : `spec ${p}`; }).join(', ')}\n  why it's good: ${r.why}`).join('\n') +
-          `\nThese open on other sites: link them as they are. All ${found[0].subject} resources: ${here(`/papers/${found[0].subject}/resources/`)}`,
+          `\nThese open on other sites: link them as they are. All ${found[0].subject} resources: /papers/${found[0].subject}/resources/`,
       };
     },
   },
@@ -397,7 +398,7 @@ export const TOOLS: Tool[] = [
       const o = { unit: unit.code, marks, topics: [...new Set(topics)], mcq: a.include_mcq !== false, seed: newSeed() };
       const qs = pick(pool, o);
       if (!qs.length) return { text: `No checked ${unit.code} questions match those topics yet.${unmatched.length ? ` (No topic matched: ${unmatched.join(', ')}.)` : ''} Try fewer or broader topics.` };
-      const path = here(`/papers/${unit.subject}/mock/?${toQuery(o)}`);
+      const path = `/papers/${unit.subject}/mock/?${toQuery(o)}`;
       const total = qs.reduce((n, q) => n + q.marks, 0);
       host.navigate(path);
       host.note(`Built a ${unit.code} mock · ${total} marks`);
@@ -457,7 +458,7 @@ export const TOOLS: Tool[] = [
       required: ['path'],
     },
     async run(a, host) {
-      const path = here(str(a.path));
+      const path = currentHref(str(a.path));
       if (!/^\/(?!\/)[\w\-./#%?=&]*$/.test(path)) return { text: 'That is not a page on this site. Use a path from another tool, starting with /.' };
       // a mock is only real when build_mock picked its questions; a hand-made mock link opens some other paper
       if (/\/mock\/?(?:[?#]|$)/.test(path)) return { text: 'Do not open mock pages directly: nothing has been built yet. Call build_mock with the unit (e.g. "WMA14" or subject maths, unit "P4"), the length and any topics; it builds the mock and opens it.' };

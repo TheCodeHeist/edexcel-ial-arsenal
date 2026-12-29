@@ -59,9 +59,6 @@
   "tablist": 1,
   "icon": 1
  },
- "src/components/ui/SimWorkspace.svelte": {
-  "tablist": 1
- },
  "src/lib/contributionMotion.ts": {
   "dialog": 1
  },
@@ -75,14 +72,8 @@
  "src/lib/ui/cropZoom.ts": {
   "dialog": 2
  },
- "src/pages/next/[subject]/topics/[topic].astro": {
+ "src/pages/papers/[subject]/topics/[topic].astro": {
   "details": 1
- },
- "src/pages/papers/[subject]/index.astro": {
-  "notice": 1
- },
- "src/pages/papers/[subject]/resources/index.astro": {
-  "icon": 1
  },
  "src/sims/acidbase/Buffers.svelte": {
   "badge": 1,
@@ -131,7 +122,7 @@
   "btn": 2
  },
  "src/sims/atoms/Orbitals.svelte": {
-  "badge": 5,
+  "badge": 4,
   "card": 3
  },
  "src/sims/atoms/Shapes.svelte": {
@@ -140,7 +131,6 @@
   "card": 3
  },
  "src/sims/carbon/CircleView.svelte": {
-  "chip": 4,
   "oldSeg": 1,
   "badge": 2,
   "btn": 6
@@ -212,7 +202,7 @@
  },
  "src/sims/dblock/Bench.svelte": {
   "badge": 4,
-  "card": 3,
+  "card": 1,
   "btn": 5
  },
  "src/sims/dblock/ReactionCard.svelte": {
@@ -277,7 +267,7 @@
   "card": 3
  },
  "src/sims/energetics/Calorimetry.svelte": {
-  "badge": 2,
+  "badge": 1,
   "card": 3,
   "btn": 2
  },
@@ -324,7 +314,7 @@
   "chip": 2,
   "oldSeg": 1,
   "field": 6,
-  "card": 2,
+  "card": 1,
   "checkbox": 1,
   "btn": 19,
   "icon": 1
@@ -348,7 +338,7 @@
   "btn": 2
  },
  "src/sims/kinetics/Constants.svelte": {
-  "chip": 2,
+  "chip": 1,
   "oldSeg": 1,
   "field": 4,
   "card": 6,
@@ -522,7 +512,7 @@
   "card": 2
  },
  "src/sims/stars/HRView.svelte": {
-  "chip": 4,
+  "chip": 3,
   "oldSeg": 1,
   "field": 1,
   "card": 3
@@ -624,7 +614,7 @@
   "btn": 5
  },
  "src/sims/waves/Ripple.svelte": {
-  "chip": 5,
+  "chip": 4,
   "oldSeg": 1,
   "card": 4,
   "btn": 1

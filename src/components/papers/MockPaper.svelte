@@ -37,8 +37,8 @@
   interface Unit { code: string; badge: string; title: string; questions: number; paperMarks: number; minutesPerMark: number; mcqShare: number; groups: Group[]; kinds: Record<string, number> }
 
   let { subject, subjectName, units, flat = false }: { subject: string; subjectName: string; units: Unit[]; flat?: boolean } = $props();
-  const papersBase = $derived(flat ? `/next/${subject}/papers` : `/papers/${subject}`);
-  const topicsBase = $derived(flat ? `/next/${subject}/topics` : `/papers/${subject}/topics`);
+  const papersBase = $derived(`/papers/${subject}`);
+  const topicsBase = $derived(`/papers/${subject}/topics`);
   let showFilters = $state(false);
   function openArticle(q: MockQuestion, num: number) {
     if (!q.article?.length) return;

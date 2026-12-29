@@ -28,8 +28,8 @@ if (!(await ask({
 }))) return;
 ```
 
-`ask()` resolves `true` for the go-ahead button and `false` for every way of backing out. It works from plain TS
-(`src/lib/layoutChoice.ts` uses it), and loads its window only when a question is asked.
+`ask()` resolves `true` for the go-ahead button and `false` for every way of backing out. It works from plain TS,
+and loads its window only when a question is asked.
 
 When the question belongs in a Svelte view's markup, use the component:
 

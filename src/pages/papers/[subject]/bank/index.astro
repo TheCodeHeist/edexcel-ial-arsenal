@@ -1,28 +1,25 @@
 ---
-import SectionHeader from '../../../../components/blocks/section-header/SectionHeader.astro';
+import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
 import CreditNote from '../../../../components/blocks/credit-note/CreditNote.astro';
 import Sources from '../../../../components/blocks/credit-note/Sources.astro';
-/* Question bank: every checked question of a subject, across all its units, filtered and sorted with a form or a
-   small query language (lib/papers/query.ts), shown a page at a time, and exported as a question-paper PDF and
-   a mark-scheme PDF. Nothing is searched until the Search button is pressed: the bank (/papers/<subject>/bank/
-   data.json) is fetched then, the crops only for the page being shown or the PDF being made. */
-import Button from '../../../../components/ui/button/Button.astro';
-import Base from '../../../../layouts/Base.astro';
+/* The Question bank (flat shell). Cuts the status bar, three redundant nav buttons, and the wall of filter controls:
+   search input + Search button lead at the top, Units and Question types sit cleanly below, and Spec points,
+   More filters (series, marks, flags, sort, show) and the Query language tuck behind toggle buttons until needed.
+   Data is still fetched from /papers/<subject>/bank/data.json when Search is pressed. */
+import Shell from '../../../../layouts/Shell.astro';
 import '../../../../styles/papers.css';
 import QuestionBank from '../../../../components/papers/QuestionBank.svelte';
-import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { bank } from '../../../../lib/papers/bankData';
 import { KINDS } from '../../../../lib/papers/mock';
 import { emptyClass } from '../../../../components/ui/empty/variants';
 
 export function getStaticPaths() {
-  return PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
 }
 const { s } = Astro.props as { s: PaperSubject };
 const b = bank(s.id);
 
-// what the form offers: units, years, question types and spec points that have questions, with counts
-const parts = b.questions.reduce((n, q) => n + q.parts.length, 0);
 const years = [...new Set(b.papers.map((p) => Number(p.series.slice(0, 4))))].sort();
 const kinds: Record<string, number> = {};
 const perTopic = new Map<number, number>();
@@ -38,7 +35,7 @@ for (const q of b.questions) {
 const units = b.units.map((u) => ({ ...u, questions: perUnit[u.code] ?? 0 }));
 const topicUnits = [...new Set(b.topics.map((t) => t.unit))].map((code) => ({
   code,
-  title: PAPER_SUBJECTS.find((x) => x.id === s.id)!.units.find((u) => u.code === code)?.title ?? code,
+  title: s.units.find((u) => u.code === code)?.title ?? code,
   groups: b.groups.filter((g) => g.unit === code).map((g) => ({
     id: g.id, title: g.title,
     points: b.topics.map((t, i) => ({ t, i })).filter(({ t, i }) => t.group === g.id && t.unit === code && perTopic.has(i))
@@ -47,32 +44,28 @@ const topicUnits = [...new Set(b.topics.map((t) => t.unit))].map((code) => ({
 })).filter((u) => u.groups.length);
 const kindChoices = KINDS.filter((k) => kinds[k.kind]).map((k) => ({ ...k, n: kinds[k.kind] }));
 ---
-<Base
+<Shell
   title={`${s.name} question bank`}
   description={`Search every checked Edexcel IAL ${s.name} past-paper question by unit, year, topic, type and marks, sort them, and print them as PDFs with mark schemes.`}
-  tab="papers"
-  status={{ label: `${s.name} question bank`, hint: b.questions.length ? 'Set your filters, then press Search.' : 'The bank fills as papers are checked.' }}
-  stats={[{ label: 'Questions', value: b.questions.length }, { label: 'Parts', value: parts }, { label: 'Papers', value: b.papers.length }]}
+  tab={s.id}
+  hue={s.hue}
 >
-  <section style={`--hue:var(${s.hue})`}>
-    <SectionHeader>Every checked {s.name} question from every unit, filtered and sorted the way you want, a page at a time,
-          and printable as a question paper and a mark scheme.
-      <Fragment slot="title"><span class="d">Q</span>uestion bank</Fragment>
-      <div slot="actions" class="ctas"><Button href={`/papers/${s.id}/`}>Papers by year</Button><Button href={`/papers/${s.id}/topics/`}>Practice by topic</Button><Button href={`/papers/${s.id}/mock/`}>Mock paper</Button></div>
-    </SectionHeader>
+  <PageHeader id="bk-h" title="Question bank" back={{ href: `/${s.id}/`, label: s.name }}>Search every checked {s.name} question, filter by unit, topic or type, and export as printable PDFs.</PageHeader>
+
+  <section class="sec" aria-label="Search the question bank">
     {b.questions.length === 0 ? (
-      <div class={emptyClass({ class: 'rise' })}>
+      <div class={emptyClass()}>
         <h3>No {s.name} questions yet</h3>
         <p>The bank fills as {s.name} papers are split into questions and checked.</p>
       </div>
     ) : (
       <QuestionBank client:load subject={s.id} subjectName={s.name} units={units} years={years}
-        kinds={kindChoices} topicUnits={topicUnits} total={b.questions.length} />
+        kinds={kindChoices} topicUnits={topicUnits} total={b.questions.length} flat />
     )}
-    <CreditNote>
-      The questions and mark schemes are © Pearson Education Ltd, shared for free by{' '}
+    <CreditNote variant="line">
+      Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}
       <Sources />. Every question is shown with the
       paper it came from.
     </CreditNote>
   </section>
-</Base>
+</Shell>

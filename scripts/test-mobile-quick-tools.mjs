@@ -29,7 +29,7 @@ for(const [route,hash,width,height,theme,layout,deep] of (process.env.ALL_TOOLS 
  const p=await ctx.newPage(); p.setDefaultTimeout(14000);
  const logs=[];p.on('pageerror',e=>logs.push(String(e)));
  await ctx.addInitScript(([layout,theme])=>{localStorage.setItem('arsenal-layout',JSON.stringify(layout));localStorage.setItem('arsenal-mode',JSON.stringify(theme))},[layout,theme]);
- const prefix=layout==='next'?'/next/':'/';
+ const prefix=layout==='next'?'/':'/';
  await p.goto(base+prefix+route+'/#'+hash,{waitUntil:'domcontentloaded',timeout:50000});
  if(!mobile){await p.locator('#lab-h').waitFor();assert.equal(await p.locator('.app-quick-tools, .app-more-btn').count(),0);console.log('PASS Desktop unaffected',route);continue}
  const trigger=p.locator('.app-more-btn');

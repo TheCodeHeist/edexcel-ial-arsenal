@@ -157,7 +157,7 @@ try {
     for (const [route,...steps] of configs) {
      let g = 0;
      try {
-      await p.goto(origin+'/next/'+route,{waitUntil:'domcontentloaded',timeout:55000});
+      await p.goto(origin+'/'+route,{waitUntil:'domcontentloaded',timeout:55000});
       await p.waitForFunction(() => document.documentElement.dataset.ui==='flat' && document.documentElement.dataset.surface==='phone');
       await p.evaluate(() => document.fonts.ready);
       await frames(p);

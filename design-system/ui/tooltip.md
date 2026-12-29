@@ -12,7 +12,7 @@ Write `title` as usual. There's nothing to import:
 <button type="button" class="ip-btn" title="Clear the pad" aria-label="Clear the pad" onclick={clearAll}>…</button>
 ```
 
-The layouts (`Base.astro`, `Sim.astro`, `Shell.astro`) call `initTooltips()` once, and it takes over every `title`
+The layout (`Shell.astro`) calls `initTooltips()` once, and it takes over every `title`
 on the page, including ones added later.
 
 - An **icon-only button** still needs `aria-label` (or text a screen reader can read). The tooltip is for people who

@@ -5,7 +5,6 @@ import { getTheme, setTheme, type Mode } from '../theme';
 import { getPerf, setPerf, setPreset, resetPerf, type PerfPreset } from '../perf';
 import { getA11y, setA11y, resetA11y, TEXT_SIZES, type TextPct } from '../a11y';
 import { getSurface, setSurfacePref, type SurfacePref } from '../surface';
-import { getLayout, setLayout } from '../layoutChoice';
 import { checkVersion, refresh } from '../update';
 import { HELP, kernel, setHelp } from '../kernel/store.svelte';
 import type { CmdItem } from '../searchIndex';
@@ -65,8 +64,6 @@ export function settings(): CmdItem[] {
     surf('auto', 'Pick the layout for me', 'Phone or desktop layout, by your screen', 'automatic'),
     surf('app', 'Phone app layout', 'Tabs along the bottom, as on a phone', 'mobile tablet'),
     surf('desktop', 'Desktop layout', 'The full page, even on a small screen', 'computer'),
-    { ...one('next', 'New site design (Beta)', 'The redesign', 'redesign layout switch version', () => getLayout() === 'next', () => { void setLayout('next'); }, () => { void setLayout('classic'); }), keep: false },
-    { ...one('classic', 'Classic site design', 'The original look', 'old layout switch version', () => getLayout() === 'classic', () => { void setLayout('classic'); }, () => { void setLayout('next'); }), keep: false },
 
     ...HELP.map((h) => one(`help-${h.id}`, `Kernel: ${h.label.toLowerCase()}`, h.about, 'ai help level how much answers', () => kernel.help === h.id, () => setHelp(h.id), () => setHelp('steps'))),
 

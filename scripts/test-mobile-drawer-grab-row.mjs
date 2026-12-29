@@ -6,9 +6,9 @@ const {chromium,devices}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_M
 const base=process.env.ARSENAL_URL ?? 'http://127.0.0.1:4321';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-webgl']});
 const cases=[
- ['next/chemistry/atoms-bonding-lab/#shapes','Controls','.ui-persistent-panel'],
- ['next/physics/circuit-builder/#build','Parts','.group-panel'],
- ['next/chemistry/energetics-lab/#hess','Hess','.ui-dialog[open] .ui-dialog-box'],
+ ['chemistry/atoms-bonding-lab/#shapes','Controls','.ui-persistent-panel'],
+ ['physics/circuit-builder/#build','Parts','.group-panel'],
+ ['chemistry/energetics-lab/#hess','Hess','.ui-dialog[open] .ui-dialog-box'],
 ];
 const near=(got,want)=>assert.ok(Math.abs(got-want)<3,`expected ${want}, got ${got}`);
 try{
@@ -64,7 +64,7 @@ try{
  for(const [width,height,classic] of [[390,844,true],[1280,850,false]]){
   const p=await browser.newPage({...classic?devices['iPhone 13']:{},viewport:{width,height}});
   await p.addInitScript(classic=>localStorage.setItem('arsenal-layout',classic?'"classic"':'"next"'),classic);
-  await p.goto(base+(classic?'/':'/next/')+'chemistry/atoms-bonding-lab/#shapes',{waitUntil:'domcontentloaded'});
+  await p.goto(base+(classic?'/':'/')+'chemistry/atoms-bonding-lab/#shapes',{waitUntil:'domcontentloaded'});
   await p.locator('h1:visible').first().waitFor();
   assert.equal(await p.locator('.ui-persistent-panel .ui-grab:visible').count(),0);
   console.log('UNCHANGED',width,height,classic?'Classic':'desktop');

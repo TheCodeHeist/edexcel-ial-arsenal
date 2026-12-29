@@ -151,13 +151,13 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 | Path | What lives there |
 |---|---|
 | `src/data/` | Tools, subjects, units and palettes. **`tools.ts` lists every tool**, and the cards, subject pages, unit maps and stats all read from it |
-| `src/styles/` | The design system as CSS: `tokens` → `base` → `controls` → `motion`, then `hub.css` (hub pages) or `sim.css` (simulation building blocks) |
+| `src/styles/` | The design system as CSS: `tokens` → `base` → `controls` → `motion`, then `flat.css` (the look of every page), with `sim.css` for simulation building blocks |
 | `src/lib/` | Shared TypeScript: `theme` (palette engine), `motion` (sliding indicators, crossfades, staggers, glint), `perf` + `bloom` (performance settings and lazy 3D bloom), `progress` (revision progress and backup), `chem` (formula formatting), `molecule` (SMILES → SVG), `stats` (statistical tables), `papers/` (registry, crops, solving and marking, question bank, mock builder and PDFs, insights), `util`, `persist.svelte` (scores saved to the browser) |
 | `src/lib/ai.ts`, `src/lib/kernel/` | Kernel: `ai.ts` talks to Puter or Gemini; `kernel/` holds the chat store, the site-wide tools (`tools.ts`), the live-tool registry labs plug into (`live.ts`), the same tools for a browser's own AI (`webmcp.ts`) and the Markdown/KaTeX renderer |
 | `src/lib/control/` | What the control centre (Ctrl+K) can do: places, settings, commands, the open page's actions, sums and units |
 | `src/components/ui/` | Primitives, one folder each (`dialog/`, `drawer/` …), named after shadcn/ui's list ([docs/components.md](docs/components.md)). The flat files here are older shared Svelte bits that move out as #136 rebuilds them: `SimHeader`, `StatusLine`, `ThemePicker`, `PerfPicker`, `CommandPalette`, `DataBooklet`, `MathsTables`, `ProgressModal`, `Seg`, `SubTabs`, `FilterRow`, `SearchInput`, `QuizBox`, `CopyButton`, `Flowchart`, `BottomDrawer` |
 | `src/components/` | Hub components (`ToolCard`, `ToolFinder`, `Art`), the past-paper components in `papers/` and the Kernel chat window in `kernel/` |
-| `src/layouts/` | `Base.astro` (hub pages) and `Sim.astro` (simulation pages) |
+| `src/layouts/` | `Shell.astro` (every page) and `LabShell.astro` (simulation pages, inside it) |
 | `src/sims/<name>/` | One folder per simulation: `data.ts` (pure science data), state (`*.svelte.ts`), Svelte views, its own CSS, and usually a `kernel.ts` with the tools it lends Kernel |
 | `src/pages/` | Routes: `/`, `/[subject]/`, `/about/`, `/contribute/`, `/papers/…`, one page per tool under `/chemistry/`, `/physics/` and `/maths/`, and the static `/kernel/*.json` files Kernel reads |
 | `registry/` | The past-paper registry: sources, topics, and per-paper question data, plus community data (`<subject>/resources.json`, `<subject>/mcq-why/`, `contributors.json`) |
@@ -173,11 +173,11 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 2. Add `src/pages/<subject>/<slug>.astro`:
    ```astro
    ---
-   import Sim from '../../layouts/Sim.astro';
+   import LabShell from '../../layouts/LabShell.astro';
    import App from '../../sims/<name>/App.svelte';
    import '../../sims/<name>/<name>.css';
    ---
-   <Sim title="…" description="…"><App client:only="svelte" /></Sim>
+   <LabShell slug="<slug>" description="…"><App client:only="svelte" /></LabShell>
    ```
 3. Add an entry to `src/data/tools.ts`. That's it: the card, subject page, unit map, command palette and Kernel's index pick it up automatically. 🎉
 4. *(Optional)* Let Kernel drive it: call `provideKernelTools()` from `src/lib/kernel/live.ts` in the lab's `onMount`. The comment at the top of that file shows how.

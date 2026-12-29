@@ -16,7 +16,7 @@ export interface PaperSubject {
   short: string;     // tab label on phones
   hue: string;
   glyph: string;     // the symbol on its tile (see subjects.ts)
-  icon: string;      // 24px line-art SVG paths used on the /next/ tiles and phone tab bar
+  icon: string;      // 24px line-art SVG paths used on the home page's tiles and phone tab bar
   blurb: string;
   tools: boolean;    // has a subject page of tools at /<id>/
   units: PaperUnit[];
@@ -62,7 +62,7 @@ const BIOLOGY: PaperSubject = {
 
 export const PAPER_SUBJECTS: PaperSubject[] = [fromSubject('physics'), fromSubject('chemistry'), BIOLOGY, fromSubject('maths')];
 
-/* The redesign (/next/) gives every subject its own page, Biology included, in this order: the bar's tabs, the phone
+/* The site gives every subject its own page, Biology included, in this order: the bar's tabs, the phone
    tab bar and the home page's subject cards all follow it. */
 const NEXT_ORDER: PaperSubjectId[] = ['chemistry', 'physics', 'biology', 'maths'];
 export const NEXT_SUBJECTS: PaperSubject[] = NEXT_ORDER.map((id) => PAPER_SUBJECTS.find((s) => s.id === id)!);

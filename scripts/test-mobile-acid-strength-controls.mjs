@@ -44,7 +44,7 @@ async function run(layout,size,phone){
    const errors=[];p.on('pageerror',e=>errors.push(String(e)));
    const cdp=phone?await ctx.newCDPSession(p):null;
    if(phone&&size.width>size.height)await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:0,bottom:21,left:39,right:13}});
-   const path=layout==='next'?'/next/chemistry/acid-base-lab/#strength':'/chemistry/acid-base-lab/#strength';
+   const path=layout==='next'?'/chemistry/acid-base-lab/#strength':'/chemistry/acid-base-lab/#strength';
    await p.goto(new URL(path,base).href,{waitUntil:'domcontentloaded'});
    await p.addStyleTag({content:'astro-dev-toolbar{display:none!important}'});
    const main=p.locator('main.ac-str:not([hidden])'), stage=main.locator('.stage');

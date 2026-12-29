@@ -9,10 +9,10 @@ const base = process.argv[2] || process.env.BASE_URL || 'http://localhost:4321';
 const dest = process.env.DRAWER_RETURN_TRACE_DIR;
 const cases = [
   ['stats', '/maths/stats-lab/#prob', 'Controls'],
-  ['mechanics', '/next/maths/mechanics-lab/#elastic', 'Controls'],
-  ['d-block', '/next/chemistry/d-block-colour-bench/#explore', 'Stock', 'Notebook'],
+  ['mechanics', '/maths/mechanics-lab/#elastic', 'Controls'],
+  ['d-block', '/chemistry/d-block-colour-bench/#explore', 'Stock', 'Notebook'],
   ['kinetics', '/chemistry/kinetics-lab/#measure', 'Controls', 'Learn'],
-  ['circuit', '/next/physics/circuit-builder/#build', 'Parts', 'Inspector'],
+  ['circuit', '/physics/circuit-builder/#build', 'Parts', 'Inspector'],
 ];
 const almost = (a,b,tolerance=1.5) => Math.abs(a-b)<=tolerance;
 const finish = (page, selector, open) => page.waitForFunction(({selector,open}) => {

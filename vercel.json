@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {"source": "/next/:subject(physics|chemistry|biology|maths)/papers/:rest*", "destination": "/papers/:subject/:rest*", "permanent": false},
+    {"source": "/next/:subject(physics|chemistry|biology|maths)/:view(topics|mock|bank|insights|resources)/:rest*", "destination": "/papers/:subject/:view/:rest*", "permanent": false},
+    {"source": "/next/:rest*", "destination": "/:rest*", "permanent": false}
+  ],
   "headers": [
     {
       "source": "/(.*)",

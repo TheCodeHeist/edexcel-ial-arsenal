@@ -1,15 +1,9 @@
 ---
-/* The flat app shell (the 2026-12 redesign). The page sits on one flat "canvas" that floats a few pixels inside a
-   tinted frame, like a browser window's web view, instead of glass panels over a glow. Views move onto it one at a
-   time; until they all have, the other pages keep Base.astro, so the two layouts share their head on purpose and
-   Base can be deleted once the last view has moved.
+/* The site's one shell. The page sits on one flat "canvas" that floats a few pixels inside a tinted frame, like a
+   browser window's web view.
 
-   Everything the shell adds is scoped to <html data-ui="flat"> (src/styles/flat.css), so the shared components
-   (search, settings, booklet, Kernel) keep working on both layouts and only change how they look here.
-
-   While the redesign is in progress the new views live under the hidden /next/ route (not linked anywhere, kept
-   out of search engines with noindex), so the live site is untouched. PREVIEW is where "home" points until then;
-   the subject tabs point at the redesigned subject pages (/next/<subject>/), Biology included.
+   Everything the shell adds is scoped to <html data-ui="flat"> (src/styles/flat.css). It replaced the Classic layout on
+   the same addresses (docs/decisions.md); /next/, where it was built, redirects here (vercel.json).
 
    masthead: the home page shows the big centred wordmark under the bar, and its bar holds the page's own chip
    (the "bar" slot); its subject cards do the subject pills' job. Every other view gets the small brand and the
@@ -23,7 +17,6 @@ import Kernel from '../components/kernel/Kernel.svelte';
 import ContributionDialog from '../components/contribute/ContributionDialog.astro';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
-import LayoutPrompt from '../components/ui/LayoutPrompt.svelte';
 import SimWorkspace from '../components/ui/SimWorkspace.svelte';
 import Logo from '../components/ui/Logo.astro';
 import { NEXT_SUBJECTS } from '../data/paperSubjects';
@@ -38,7 +31,7 @@ interface Props {
   masthead?: boolean;
   /** a subject page passes its colour token (e.g. '--ligand'), and the bloom at the top of the canvas takes it */
   hue?: string;
-  /** a page worth coming back to (a past paper): its name for the home page's Continue chip, as on Base.astro */
+  /** a page worth coming back to (a past paper): its name for the home page's Continue chip */
   resume?: string;
   /** load this page normally instead of swapping it in (src/lib/softnav.ts): pages whose scripts expect a fresh
       document, like the paper and topic pages */
@@ -48,16 +41,17 @@ interface Props {
   /** a lab (its slug in src/data/tools.ts): use LabShell.astro, which sets this. The page gets the labs' body class and
       phone workspace, always loads normally, and the home page's Continue chip can show the lab's score. */
   lab?: string;
+  /** kept out of search engines (the 404 and offline pages) */
+  noindex?: boolean;
 }
-const { title, description, tab, stats = [], masthead = false, hue, resume, hardNav = false, prose = false, lab } = Astro.props;
+const { title, description, tab, stats = [], masthead = false, hue, resume, hardNav = false, prose = false, lab, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
-const PREVIEW = '/next/';
-const onContribute = Astro.url.pathname.startsWith('/next/contribute');
+const onContribute = Astro.url.pathname.startsWith('/contribute');
 // No Past papers tab: every subject page leads with its own past papers, so a separate tab only repeated them.
 const HOME_ICON = '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>';
-const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW, icon: HOME_ICON },
-  ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/`, icon: s.icon }))];
+const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/', icon: HOME_ICON },
+  ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `$"/"${s.id}/`, icon: s.icon }))];
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
 import bootRaw from '../scripts/boot-site.js?raw';
 import { withSurfaceRule } from '../lib/bootScript';
@@ -76,7 +70,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="noindex, nofollow" />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
@@ -106,7 +100,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     <aside class="contrib-banner" aria-label="Help improve the site">
       <div class="cb-in">
         <p><b><span class="cb-long">Spotted a mistake, or know a great video for a topic?</span><span class="cb-short">Spotted a mistake?</span></b> <span class="cb-more">Suggest it. No coding needed.</span></p>
-        <a class="cb-link" href="/next/contribute/">How to help <span aria-hidden="true">→</span></a>
+        <a class="cb-link" href="/contribute/">How to help <span aria-hidden="true">→</span></a>
         <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
       </div>
     </aside>
@@ -119,7 +113,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     <div class="bloom" aria-hidden="true"><i></i><i></i></div>
 
     <header class="bar">
-      <a class="bar-brand" href={PREVIEW} aria-label="Edexcel IAL Arsenal, home">
+      <a class="bar-brand" href="/" aria-label="Edexcel IAL Arsenal, home">
         <Logo size={24} />
         <span class="bar-word"><span class="d">E</span>dexcel IAL Arsenal</span>
       </a>
@@ -163,7 +157,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
           <p class="foot-mark"><span class="d">E</span>dexcel IAL Arsenal</p>
           <p class="foot-by">Made by <a href="https://github.com/TheCodeHeist">Md Riyasat Hossain</a></p>
         </div>
-        <nav aria-label="Site"><a href="/next/about/">About</a><a href="/next/accessibility/">Accessibility</a><a href="/next/contribute/">Contribute</a><a href={REPO}>GitHub <span aria-hidden="true">↗</span></a></nav>
+        <nav aria-label="Site"><a href="/about/">About</a><a href="/accessibility/">Accessibility</a><a href="/contribute/">Contribute</a><a href={REPO}>GitHub <span aria-hidden="true">↗</span></a></nav>
       </div>
       <p class="foot-legal">By students, for students · Open source · Not affiliated with Pearson Edexcel</p>
     </footer>
@@ -182,9 +176,8 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
   {lab && <SimWorkspace client:load />}
   <Kernel client:load />
   <ContributionDialog />
-  <LayoutPrompt client:load />
   <script>
-    import { initUpdates } from '../lib/update';
+    import { initUpdates, noteMove } from '../lib/update';
     import { initTooltips } from '../components/ui/tooltip';
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
@@ -214,6 +207,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     /* coming back through the back/forward cache, the old page must not still show the bar */
     addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('navigating'); });
     initUpdates();
+    noteMove();
     initTooltips();
     initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
@@ -252,7 +246,8 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
       requestAnimationFrame(() => setTimeout(onScroll));   // after the first frame: asking for the position now would force a layout
     });
   </script>
-  <!-- At the end of <body>, not in <head>: see the same note in Base.astro. -->
+  <!-- At the end of <body>, not in <head>: their custom elements would end <head> early, and the CSP
+       <meta> Astro writes after them would land in <body>, where browsers ignore it. -->
   <PageAnalytics />
   <SpeedInsights />
 </body>

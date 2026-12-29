@@ -15,7 +15,7 @@ export function checkContributionContext(root) {
     const valid = new Set(units.flatMap(u=>[u.code,...u.groups.flatMap(g=>g.points.map(p=>p.id))]));
     const resourceFile = path.join(registry, 'resources.json');
     const ids = new Set(fs.existsSync(resourceFile) ? JSON.parse(fs.readFileSync(resourceFile,'utf8')).resources.map(r=>r.id) : []);
-    for (const route of ['papers/'+subject+'/resources/', 'next/'+subject+'/resources/']) {
+    for (const route of ['papers/'+subject+'/resources/']) {
       const file = path.join(root,'dist',route,'index.html');
       const errors = [];
       if (!fs.existsSync(file)) { failures.push('Missing '+route); continue; }

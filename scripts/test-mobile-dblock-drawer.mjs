@@ -7,7 +7,7 @@ const site=new URL(process.env.ARSENAL_URL||'http://127.0.0.1:4321');
 assert.ok(site.protocol==='http:'||site.protocol==='https:','ARSENAL_URL must be an HTTP(S) site origin');
 const origin=site.origin;
 const isSite=url=>new URL(url).origin===origin;
-const lab=(layout)=>origin+(layout==='next'?'/next':'')+'/chemistry/d-block-colour-bench/';
+const lab=(layout)=>origin+'/chemistry/d-block-colour-bench/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--disable-webgl']});
 const label=(s,v)=>s.getByRole('button',{name:v,exact:true});
 const box=loc=>loc.boundingBox();

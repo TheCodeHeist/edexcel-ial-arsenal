@@ -46,7 +46,7 @@ const items = set.map((x) => ({ id: `${x.paper.id}/${x.part.label}`, name: name(
       <ol class="questions ps-qs">
         {set.map((x, i) => (
           <QuestionCard id={`ps-${i + 1}`} class="ps-q" data-n={i}>
-            <QuestionHead title={name(x)} href={`/next/${subject}/papers/${paperSlug(x.paper)}/#q${x.question.number}`} marks={x.part.marks} />
+            <QuestionHead title={name(x)} href={`/papers/${subject}/${paperSlug(x.paper)}/#q${x.question.number}`} marks={x.part.marks} />
             {questionNote(x.paper, x.question) && <p class="ps-note">{questionNote(x.paper, x.question)}</p>}
             <Crops crops={context(x, i)} />
             <Crops crops={ownCrops(x.part)} alt={(ci) => partAlt(x.part.label, x.part.text, ci)} />
@@ -65,7 +65,7 @@ const items = set.map((x) => ({ id: `${x.paper.id}/${x.part.label}`, name: name(
     <ul class="ps-pts">
       {points.map((p) => (
         <li>
-          <a href={`/next/${subject}/topics/${encodeURIComponent(p.id)}/`}><span class="ps-id">{p.id}</span> {p.short}</a>
+          <a href={`/papers/${subject}/topics/${encodeURIComponent(p.id)}/`}><span class="ps-id">{p.id}</span> {p.short}</a>
           <span class="ps-n">{p.parts} {p.parts === 1 ? 'part' : 'parts'}</span>
         </li>
       ))}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const url = process.env.CARBON_URL || 'http://127.0.0.1:4332/next/chemistry/carbon-alchemy/';
+const url = process.env.CARBON_URL || 'http://127.0.0.1:4332/chemistry/carbon-alchemy/';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, args: ['--no-sandbox','--disable-dev-shm-usage'] });
 const origin = new URL(url).origin;
 try {

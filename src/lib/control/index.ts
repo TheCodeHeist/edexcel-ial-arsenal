@@ -10,7 +10,6 @@ import { PAPER_SUBJECTS } from '../../data/paperSubjects';
 import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
 import { TOOLS } from '../../data/tools';
 import { indexItems, rank, type CmdAction, type CmdItem, type SearchIndex } from '../searchIndex';
-import { getLayout, mapHrefToLayout } from '../layoutChoice';
 import { HELP, clearChats, dockKernel, kernel, newChat, openKernel, selectChat } from '../kernel/store.svelte';
 import { store } from '../util';
 import { copyText } from '../../components/ui/copy-button/copy';
@@ -22,11 +21,10 @@ import { settings } from './settings';
 
 /* ---------- going somewhere ---------- */
 
-const real = (href: string) => mapHrefToLayout(href, getLayout());
 /** Follows a link as a real click, so the redesign's in-place navigation (softnav.ts) handles it like any other. */
 export function go(href: string, newTab = false) {
   const a = document.createElement('a');
-  a.href = real(href);
+  a.href = href;
   if (newTab) { a.target = '_blank'; a.rel = 'noopener'; }
   document.body.append(a);
   a.click();
@@ -215,7 +213,7 @@ export function actionsFor(it: CmdItem, say: string): CmdAction[] {
   }
   const link: CmdAction[] = it.href ? [
     ...(own.some((a) => a.newTab) ? [] : [{ title: 'Open in a new tab', href: it.href, newTab: true }]),
-    { title: 'Copy its link', run: () => copy(new URL(real(it.href!), location.origin).href), keep: true },
+    { title: 'Copy its link', run: () => copy(new URL(it.href!, location.origin).href), keep: true },
   ] : [];
   // an answer or a half-typed command isn't something to come back to
   const canPin = !it.fill && !/^(?:answer-|ask-kernel|bank-search|here-|goto-|random|help)/.test(it.id) && !it.danger;

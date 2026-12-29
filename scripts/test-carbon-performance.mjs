@@ -3,7 +3,7 @@ import {writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const url=process.env.CARBON_URL||'http://127.0.0.1:4330/next/chemistry/carbon-alchemy/';
+const url=process.env.CARBON_URL||'http://127.0.0.1:4330/chemistry/carbon-alchemy/';
 const origin=new URL(url).origin;
 const output=process.env.OUT||'/tmp/carbon-profile.json';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});

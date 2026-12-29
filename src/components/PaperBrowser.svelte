@@ -14,7 +14,7 @@
 </script>
 
 <script lang="ts">
-  /* A subject's past papers, one unit at a time (the redesigned paper browser, /next/<subject>/papers/). The old page
+  /* A subject's past papers, one unit at a time (the redesigned paper browser, /papers/<subject>/). The old page
      stacked every unit's grid down the page; here the units are the same row of pills as the subject page's tools,
      and the picked unit's papers show as a calendar: a row per year, a column per exam series, a tile per paper.
      Each tile says only its month; Pearson's second paper of a series (A) sits beside the main one in the same cell,
@@ -101,7 +101,7 @@
                     {#each ps as p (p.slug)}
                       <!-- an A paper beside its series' main paper shows just "A"; on its own it says its month too -->
                       {@const alt = !!p.variant && ps.length > 1}
-                      <a class="pp-tile" class:alt href={`/next/${subject}/papers/${p.slug}/`} title={p.variant ? VARIANT(p.variant) : undefined}>
+                      <a class="pp-tile" class:alt href={`/papers/${subject}/${p.slug}/`} title={p.variant ? VARIANT(p.variant) : undefined}>
                         <span class="pp-m">
                           {#if !alt}{short}{/if}{#if p.variant}<em>{p.variant}</em>{/if}<span class="sr-only"> ({long} {r.year}{p.variant ? `, paper ${p.variant}` : ''})</span>
                           {#if !p.ms}<i class="pp-dot" title={NO_MS}><span class="sr-only"> (no mark scheme yet)</span></i>{/if}

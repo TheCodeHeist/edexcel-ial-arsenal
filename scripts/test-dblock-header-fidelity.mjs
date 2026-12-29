@@ -22,7 +22,7 @@ async function setup(c,layout='next',route='chemistry/d-block-colour-bench/#expl
   const p=await ctx.newPage();p.setDefaultTimeout(20000);
   const errors=[];p.on('pageerror',e=>errors.push(String(e)));
   if(c.w===667){const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{left:44,right:44,bottom:21}});}
-  await p.goto(base+(layout==='next'?'/next/':'/')+route,{waitUntil:'domcontentloaded',timeout:60000});
+  await p.goto(base+(layout==='next'?'/':'/')+route,{waitUntil:'domcontentloaded',timeout:60000});
   return {ctx,p,errors};
 }
 async function collect(p,action) {

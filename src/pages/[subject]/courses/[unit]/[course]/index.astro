@@ -1,26 +1,26 @@
 ---
-/* A course's own page (issue #11), at /next/<subject>/courses/<unit>/, laid out like any online course's: what it is,
+/* A course's own page (issue #11), at /<subject>/courses/<unit>/, laid out like any online course's: what it is,
    who teaches it (whose videos it is made of, named first, as any course names its teacher), who put it together
    and how long it takes, a Start or Continue button, then its contents section by section. Beside the
    contents: the spec points it covers, and the ones no lesson covers yet, so a student knows what to revise
    elsewhere. It ends with a mock of the whole unit. A unit can have several courses; this is one of them. */
-import Shell from '../../../../../../layouts/Shell.astro';
-import PageHeader from '../../../../../../components/blocks/page-header/PageHeader.astro';
-import CreditNote from '../../../../../../components/blocks/credit-note/CreditNote.astro';
-import Sources from '../../../../../../components/blocks/credit-note/Sources.astro';
-import SectionHeader from '../../../../../../components/blocks/section-header/SectionHeader.astro';
-import Button from '../../../../../../components/ui/button/Button.astro';
-import Card from '../../../../../../components/ui/card/Card.astro';
-import Icon from '../../../../../../components/ui/icon/Icon.astro';
-import Badge from '../../../../../../components/ui/badge/Badge.astro';
-import CourseMeter from '../../../../../../components/courses/CourseMeter.svelte';
-import CourseStart from '../../../../../../components/courses/CourseStart.svelte';
-import Curriculum from '../../../../../../components/courses/Curriculum.svelte';
-import { NEXT_SUBJECTS } from '../../../../../../data/paperSubjects';
-import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits, styleWords, lessonLabel, lessonIcon, type Course } from '../../../../../../lib/papers/courses';
-import { studioUrl } from '../../../../../../lib/contribute';
-import { topicList } from '../../../../../../lib/papers/registry';
-import { hours } from '../../../../../../lib/papers/courseTime';
+import Shell from '../../../../../layouts/Shell.astro';
+import PageHeader from '../../../../../components/blocks/page-header/PageHeader.astro';
+import CreditNote from '../../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../../components/blocks/credit-note/Sources.astro';
+import SectionHeader from '../../../../../components/blocks/section-header/SectionHeader.astro';
+import Button from '../../../../../components/ui/button/Button.astro';
+import Card from '../../../../../components/ui/card/Card.astro';
+import Icon from '../../../../../components/ui/icon/Icon.astro';
+import Badge from '../../../../../components/ui/badge/Badge.astro';
+import CourseMeter from '../../../../../components/courses/CourseMeter.svelte';
+import CourseStart from '../../../../../components/courses/CourseStart.svelte';
+import Curriculum from '../../../../../components/courses/Curriculum.svelte';
+import { NEXT_SUBJECTS } from '../../../../../data/paperSubjects';
+import { COURSE_SUBJECTS, coursesFor, courseUnits, courseCredits, styleWords, lessonLabel, lessonIcon, type Course } from '../../../../../lib/papers/courses';
+import { studioUrl } from '../../../../../lib/contribute';
+import { topicList } from '../../../../../lib/papers/registry';
+import { hours } from '../../../../../lib/papers/courseTime';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).flatMap((s) =>
@@ -41,7 +41,7 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
   tab={s.id}
   hue={s.hue}
 >
-  <PageHeader id="cu-h" title={course.title} eyebrow={`${course.unit} · ${course.unitTitle}`} back={{ href: `/next/${s.id}/courses/${course.unit.toLowerCase()}/`, label: `${course.unit} courses` }}>
+  <PageHeader id="cu-h" title={course.title} eyebrow={`${course.unit} · ${course.unitTitle}`} back={{ href: `/${s.id}/courses/${course.unit.toLowerCase()}/`, label: `${course.unit} courses` }}>
     {course.intro ?? `Revise ${course.unit} section by section: watch, read, check yourself, then practise real past-paper questions.`}
     <div slot="after" class="cu-top">
       {course.teachers.length > 0 && (
@@ -102,7 +102,7 @@ const groups = topicList(course.subject)!.units.find((u) => u.code === course.un
               {g.points.map((p) => (
                 <li class:list={['cv-p', { gap: !covered.has(p.id) }]}>
                   <span class="cv-i" aria-hidden="true">{covered.has(p.id) ? <Icon name="check" /> : '–'}</span>
-                  <a href={`/next/${s.id}/topics/${encodeURIComponent(p.id)}/`}><span class="cv-id">{p.id}</span> {p.short}</a>
+                  <a href={`/papers/${s.id}/topics/${encodeURIComponent(p.id)}/`}><span class="cv-id">{p.id}</span> {p.short}</a>
                   {!covered.has(p.id) && <span class="sr-only">(not in this course yet)</span>}
                 </li>
               ))}

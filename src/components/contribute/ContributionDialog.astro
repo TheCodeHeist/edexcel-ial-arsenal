@@ -507,13 +507,6 @@ import Checkbox from '../ui/checkbox/Checkbox.astro';
       event.preventDefault();
       open(asked.kind, asked.context, link);
     }, { signal });
-    // A link opened in a new tab goes to Classic's Contribute page unless the student has picked a design. Someone looking
-    // at the new design should stay in it, so its links are pointed there just before they're used.
-    const stay = (event: Event) => {
-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="/contribute/?do="]') : null;
-      if (link) link.setAttribute('href', '/next' + link.getAttribute('href'));
-    };
-    if (document.documentElement.dataset.ui === 'flat') for (const type of ['pointerdown', 'focusin']) document.addEventListener(type, stay, { signal });
     chooser.addEventListener('change', event => choose((event.target as HTMLInputElement).value as ContributionKind));
     get('[data-start-again]').addEventListener('click', () => {
       forgetSuggestion(source.key);

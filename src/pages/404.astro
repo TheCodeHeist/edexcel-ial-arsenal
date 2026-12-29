@@ -1,13 +1,12 @@
 ---
 import PageHeader from '../components/blocks/page-header/PageHeader.astro';
-/* Not found. On the redesign's shell for everyone: one file serves both designs, and its links take a student who
-   chose Classic back to the Classic pages (boot-site.js, which needs the full page load hardNav gives). */
+/* Not found. hardNav: its links load a fresh page. */
 import Button from '../components/ui/button/Button.astro';
 import Shell from '../layouts/Shell.astro';
 ---
-<Shell hardNav title="Not found" description="This page doesn't exist.">
+<Shell noindex hardNav title="Not found" description="This page doesn't exist.">
   <PageHeader id="nf-h" title="No such page" eyebrow="Error 404">It may have moved, or the link has a typo. Search for it at the top, or pick your subject there.
-    <Fragment slot="actions"><Button variant="primary" size="lg" href="/next/">Home</Button></Fragment>
+    <Fragment slot="actions"><Button variant="primary" size="lg" href="/">Home</Button></Fragment>
   </PageHeader>
 </Shell>
 

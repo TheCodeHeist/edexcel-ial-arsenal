@@ -10,7 +10,7 @@
   import { dayMonth } from '../../lib/fmt';
   import { readProgress } from '../../lib/progress';
   import { readResume, markResumeGo } from '../../lib/resume';
-  import { mapHrefToLayout } from '../../lib/layoutChoice';
+  import { currentHref } from '../../lib/oldAddress';
 
   let { cls = '' }: { cls?: string } = $props();
   let chip = $state<{ kind: 'continue' | 'new'; href: string; title: string; meta: string } | null>(null);
@@ -31,7 +31,7 @@
         if (lab && lab.total > 0) meta = `${lab.right}/${lab.total} right`;
         else if (lab?.extra) meta = lab.extra;
       }
-      chip = { kind: 'continue', href: mapHrefToLayout(r.href, 'next'), title: r.title, meta };
+      chip = { kind: 'continue', href: currentHref(r.href), title: r.title, meta };
       return;
     }
     const newest = [...TOOLS].sort((a, b) => b.added.localeCompare(a.added))[0];

@@ -5,10 +5,10 @@ const { chromium, devices } = createRequire(import.meta.url)(process.env.PLAYWRI
 const base = process.argv[2] || process.env.ARSENAL_URL || 'http://localhost:4321';
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--disable-webgl']});
 const cases = [
-  {path:'/next/chemistry/kinetics-lab/#measure', label:'Kinetics Lab', width:390, height:844, group:true, close:'escape'},
-  {path:'/next/chemistry/kinetics-lab/#measure', label:'Kinetics Lab', width:667, height:375, group:true, close:'backdrop'},
-  {path:'/next/maths/stats-lab/#prob', label:'Stats Lab', width:390, height:844, close:'pick'},
-  {path:'/next/chemistry/kinetics-lab/#measure', label:'Kinetics Lab', width:390, height:844, group:true, close:'escape', reduced:true},
+  {path:'/chemistry/kinetics-lab/#measure', label:'Kinetics Lab', width:390, height:844, group:true, close:'escape'},
+  {path:'/chemistry/kinetics-lab/#measure', label:'Kinetics Lab', width:667, height:375, group:true, close:'backdrop'},
+  {path:'/maths/stats-lab/#prob', label:'Stats Lab', width:390, height:844, close:'pick'},
+  {path:'/chemistry/kinetics-lab/#measure', label:'Kinetics Lab', width:390, height:844, group:true, close:'escape', reduced:true},
 ];
 const measure = (page,group) => page.locator(group?'.group-shell':'.ui-persistent').evaluate(n=>n.getBoundingClientRect().height);
 const preferences = page => page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.startsWith('arsenal-drawer-snap:'))));

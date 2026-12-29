@@ -1,5 +1,5 @@
 /* Performance & display settings engine shared by the hub and every simulation.
-   Stored under arsenal-perf in localStorage (JSON). The inline script in Base.astro / Sim.astro
+   Stored under arsenal-perf in localStorage (JSON). The inline script in Shell.astro
    restores data-glass / data-aurora / data-motion / data-text before first paint so heavy effects never flash.
    Nothing here touches the DOM until initPerf() runs, so server-rendered components can import it. */
 

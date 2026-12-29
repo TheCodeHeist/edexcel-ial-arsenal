@@ -16,7 +16,7 @@ const labs = [
   ['Graph canvas tools', 'maths/graph-lab/#2d'],
 ];
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, args: ['--disable-webgl'] });
-const labUrl = (route, next = true) => origin + (next ? '/next/' : '/') + route;
+const labUrl = (route, next = true) => origin + (next ? '/' : '/') + route;
 const near = (a, b, label) => assert.ok(Math.abs(a - b) < .25, `${label}: ${a} vs ${b}`);
 
 async function open(theme = 'light', { width = 390, height = 844, desktop = false, next = true, rtl = false } = {}) {

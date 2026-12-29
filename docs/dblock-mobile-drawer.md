@@ -1,6 +1,6 @@
 # d-Block mobile drawer regression
 
-The browser test opens the real Colour Bench at `/next/chemistry/d-block-colour-bench/` (and the original Classic route). Run it with Chromium and Playwright against either `pnpm dev` or the built `dist/` served over HTTP. Playwright is test tooling for the calling machine, not an application dependency.
+The browser test opens the real Colour Bench at `/chemistry/d-block-colour-bench/` (and the original Classic route). Run it with Chromium and Playwright against either `pnpm dev` or the built `dist/` served over HTTP. Playwright is test tooling for the calling machine, not an application dependency.
 
 ```sh
 ARSENAL_URL=http://127.0.0.1:4321 node scripts/test-mobile-dblock-drawer.mjs

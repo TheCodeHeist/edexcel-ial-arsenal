@@ -52,7 +52,7 @@ move over when they are open for changes again.
 
 - **Classic:** `--raised` with an inner highlight and a `--rim` hairline; the rim turns `--accent` on hover. Primary is
   `--accent` with `--accent-ink` text and a soft glow under it.
-- **Redesign (`/next/`):** flat: `--card` with a `--hair` line, a darker card on hover, and a press that sinks
+- **Redesign:** flat: `--card` with a `--hair` line, a darker card on hover, and a press that sinks
   (`scale(.97)`). Primary's arrow icon nudges right on hover.
 - Disabled is at 45% and doesn't react. Forced colours (Windows high contrast) draw it in system colours, primary
   highlighted.

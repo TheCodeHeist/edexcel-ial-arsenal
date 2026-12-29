@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* Redesigned Insights (/next/<subject>/insights/): patterns in one unit's past papers, without the wall of
+  /* Redesigned Insights (/papers/<subject>/insights/): patterns in one unit's past papers, without the wall of
      tables. Auto-loads the first unit (or the hashed unit, #WCH14/repeats) behind the shared .u-pill carousel.
      Organised into three non-overlapping lenses:
      - Overview: a 10-second briefing (top Staples, Not seen lately, Most repeated) + Paper make-up bars.
@@ -104,8 +104,8 @@
 
   const pct = (x: number) => `${Math.round(x * 100)}%`;
   const fmt = (x: number) => (x >= 10 ? x.toFixed(0) : x.toFixed(1).replace(/\.0$/, ''));
-  const topicHref = (id: string) => `/next/${subject}/topics/${encodeURIComponent(id)}/`;
-  const paperHref = (slug: string, n?: number) => `/next/${subject}/papers/${slug}/${n ? `#q${n}` : ''}`;
+  const topicHref = (id: string) => `/papers/${subject}/topics/${encodeURIComponent(id)}/`;
+  const paperHref = (slug: string, n?: number) => `/papers/${subject}/${slug}/${n ? `#q${n}` : ''}`;
   const groupName = (s: TopicStats) => s.topic.group >= 0 ? `${data!.groups[s.topic.group].id} ${data!.groups[s.topic.group].title}` : 'From another unit';
   const sinceText = (s: TopicStats) => !s.seen ? 'Never' : s.since === 0 ? 'Last series' : `${s.since} series ago`;
 

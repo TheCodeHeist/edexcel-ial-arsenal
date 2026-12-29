@@ -66,15 +66,15 @@ async function run(theme){
  try{
    const p=await ctx.newPage();p.setDefaultTimeout(22000);
    const errors=[];p.on('pageerror',e=>errors.push(String(e)));
-   await go(p,'/next/maths/mechanics-lab/#com');
+   await go(p,'/maths/mechanics-lab/#com');
    await testChoice(p,p.locator('main:not([hidden]) .stage .mc-presets[data-lab-presets]'),'CoM shape '+theme);
    await openControls(p);
    await testChoice(p,p.locator('.ui-persistent .mc-presets[data-lab-presets]'),'CoM pivot '+theme);
-   await go(p,'/next/maths/stats-lab/#clt');await openControls(p);
+   await go(p,'/maths/stats-lab/#clt');await openControls(p);
    await testChoice(p,p.locator('.ui-persistent .st-presets[data-lab-presets]'),'CLT sample n '+theme);
-   await go(p,'/next/chemistry/atoms-bonding-lab/#ie');
+   await go(p,'/chemistry/atoms-bonding-lab/#ie');
    await testChoice(p,p.locator('main:not([hidden]) .stage .playbar[data-lab-presets]'),'Ionisation dip '+theme);
-   await go(p,'/next/chemistry/atoms-bonding-lab/#orbitals');await openControls(p);
+   await go(p,'/chemistry/atoms-bonding-lab/#orbitals');await openControls(p);
    const orbital=p.locator('.ui-persistent .ab-quick[data-lab-presets]');
    await testChoice(p,orbital.filter({hasText:'Quick picks:'}),'Orbitals element '+theme);
    await testChoice(p,orbital.filter({hasText:'Charge:'}),'Orbitals charge '+theme);

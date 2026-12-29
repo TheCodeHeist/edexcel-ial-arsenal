@@ -10,9 +10,9 @@ import { store as ls } from '../util';
 import { ask, dataUrl, getAI, prepareImage, stackImages, puterUser, puterUsage, type AIError, type PuterUsage } from '../ai';
 import { CAPABILITIES, allToolDefs, runTool } from './tools';
 import { liveTools } from './live';
-import { pageView, classicPath } from './view';
+import { pageView } from './view';
 import { makeQuiz, quizContext, quizWords, type Quiz, type QuizItem } from './quiz';
-import { getLayout, mapHrefToLayout } from '../layoutChoice';
+import { currentHref } from '../oldAddress';
 
 /** A past-paper question Kernel is looking at: its crops (question, then official mark scheme) as public URLs. */
 export interface KContext {
@@ -385,7 +385,7 @@ const SYSTEM = [
 ].join(' ');
 
 /* What the site is, so Kernel can answer questions about it and send students to the right part. Keep it true: when a
-   section is added, moved or removed, change this too. Links are Classic ones; mapped to the student's design below. */
+   section is added, moved or removed, change this too. */
 const SITE = [
   'About this site, Edexcel IAL Arsenal: free, non-commercial, made by students for students. What it has (with <subject> one of physics, chemistry, biology, maths):',
   '- Past papers (/papers/<subject>/): the papers of each unit, cut into questions with their official mark schemes and links to the original PDFs. Questions are shared by Physics & Maths Tutor and PaperLords; Pearson owns them.',
@@ -522,7 +522,7 @@ async function answer(chat: KChat, reply: KMsg, prompt: string, q: string, imgs:
   let goTo = '', then = '';
   const host = {
     setContext: (cx: KContext) => { lookAt(chat, cx); if (!chat.named && (chat.title === q || chat.title === 'New chat')) chat.title = cx.title; save(); },
-    navigate: (path: string, next?: string) => { goTo = mapHrefToLayout(path, getLayout()); then = next ?? ''; },
+    navigate: (path: string, next?: string) => { goTo = currentHref(path); then = next ?? ''; },
     // two steps: `??=` hands back the plain array, and a push to that is lost
     quiz: (q: Quiz) => { reply.quiz = q; save(); },
     note: (label: string) => { reply.tools ??= []; reply.tools.push(label); save(); },
@@ -531,9 +531,7 @@ async function answer(chat: KChat, reply: KMsg, prompt: string, q: string, imgs:
   try {
     // read as the message is sent, not once per chat: the student moves around while the chat stays open
     const view = await pageView().catch(() => `Page: ${document.title} (${location.pathname})`);
-    // (a path is only mapped with a real subject in it)
-    const site = SITE.replace(/\((\/[^)]*)\)/g, (_, path: string) =>
-      `(${mapHrefToLayout(path.replace('<subject>', 'physics'), getLayout()).replace('physics', '<subject>')})`);
+    const site = SITE;
     /* Puter takes one file or a list of addresses. One photo beside a question travels stacked with it, as a single
        picture; several would make that too tall to read, so they go in the list, as data: addresses. */
     const list = puter && imgs.length > 1;
@@ -585,7 +583,7 @@ async function resumeFollowUp() {
   const chat = kernel.chats.find((c) => c.id === f!.chat);
   if (!chat) return;
   // (past-paper pages have no lab to wait for)
-  for (let t = 0; t < 40 && !classicPath().startsWith('/papers/') && !liveTools().defs.length; t++) await new Promise((r) => setTimeout(r, 150));
+  for (let t = 0; t < 40 && !location.pathname.startsWith('/papers/') && !liveTools().defs.length; t++) await new Promise((r) => setTimeout(r, 150));
   await new Promise((r) => setTimeout(r, 300)); // let the lab draw its first frame
   if (kernel.busy) return;
   kernel.current = chat.id;

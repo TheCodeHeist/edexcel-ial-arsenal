@@ -11,7 +11,7 @@ export interface QuizItem {
   id: string;             // 'WPH11_2019_01_3', the part it is
   source: string;         // 'WPH11 Jan 2019'
   label: string;          // '3' or '1(b)(i)'
-  href: string;           // Classic link to it
+  href: string;           // link to it
   marks: number;
   answer: string;         // the mark scheme's key
   qp: string[];           // crop paths, in reading order

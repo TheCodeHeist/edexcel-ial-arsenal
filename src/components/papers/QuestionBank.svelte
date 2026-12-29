@@ -43,8 +43,8 @@
     subject: string; subjectName: string; units: Unit[]; years: number[];
     kinds: { kind: PartKind; label: string; n: number }[]; topicUnits: TopicUnit[]; total: number; flat?: boolean;
   } = $props();
-  const papersBase = $derived(flat ? `/next/${subject}/papers` : `/papers/${subject}`);
-  const topicsBase = $derived(flat ? `/next/${subject}/topics` : `/papers/${subject}/topics`);
+  const papersBase = $derived(`/papers/${subject}`);
+  const topicsBase = $derived(`/papers/${subject}/topics`);
   let cur = $state(0);
   let exOpen = $state(false);
   let exTree = $state<HTMLElement>();

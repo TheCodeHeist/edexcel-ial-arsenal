@@ -82,3 +82,15 @@ export function initUpdates() {
   // a part of the page that failed to load is usually one that the new version replaced
   addEventListener('vite:preloadError', () => void look(true));
 }
+
+/* One note, once, for someone who had chosen the Classic design: it's gone, and nothing of theirs went with it. The key
+   is Classic's old switch, which nothing else reads any more. */
+export function noteMove() {
+  let had: string | null = null;
+  try { had = localStorage.getItem('arsenal-layout'); localStorage.removeItem('arsenal-layout'); } catch { /* storage blocked */ }
+  if (had !== '"classic"') return;
+  void import('../components/ui/toast').then(({ toast }) => toast(
+    'This is the new design. The classic one has retired. Your progress, answers and settings are all still here.',
+    { id: 'design-moved', duration: Infinity, keep: true, action: { label: 'Got it', run: () => {} } },
+  ));
+}
