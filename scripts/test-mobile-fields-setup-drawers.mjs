@@ -27,7 +27,7 @@ try{
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
     for(const [slug,cls,variant,region,slider,result] of cases){
       await p.goto(base+'/physics/fields-lab/?case='+encodeURIComponent(String(variant))+'#'+slug,{waitUntil:'domcontentloaded'});
-      await p.locator('header.top h1').waitFor();
+      await p.locator('h1:visible').first().waitFor();
       const drawer=p.locator('.ui-persistent');
       if(!cls){assert.equal(await drawer.count(),0);continue;}
       const main=p.locator('main'+cls+':not([hidden])');await main.waitFor();

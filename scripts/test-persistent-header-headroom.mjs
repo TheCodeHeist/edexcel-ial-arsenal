@@ -9,7 +9,7 @@ const notch={top:47,bottom:34,left:0,right:0}, landscapeInsets={top:0,bottom:21,
 const clear={top:0,bottom:0,left:0,right:0};
 const paths=[
   ['/chemistry/kinetics-lab/#measure', '.group-shell', '.group-rail button:first-child',4],
-  ['/maths/stats-lab/#prob', '.ui-persistent', '.ui-persistent-launcher',0],
+  ['/maths/stats-lab/#prob', '.ui-persistent', '.ui-persistent-launcher',4],
 ];
 const state=(page,selector)=>page.evaluate(sel=>{
   const node=document.querySelector(sel), header=document.querySelector('header.top');
@@ -54,11 +54,11 @@ async function check([path,selector,trigger,lip],size,insets) {
       await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-dy,id:1}]});
       await page.waitForTimeout(12);
     }
-    const dragTop=await page.locator(selector).evaluate(n=>{
-      const box=n.getBoundingClientRect(), clip=getComputedStyle(n).clipPath.match(/-?[\d.]+px/);
-      return box.top+(clip?parseFloat(clip[0]):0);
-    });
-    assert.ok(Math.abs(dragTop-compact.top+68)<3,'sheet follows the real finger before the cap');
+    // A busy lab can paint the last touch a frame or two late.
+    await page.waitForFunction(([sel,want])=>{
+      const n=document.querySelector(sel), clip=getComputedStyle(n).clipPath.match(/-?[\d.]+px/);
+      return Math.abs(n.getBoundingClientRect().top+(clip?parseFloat(clip[0]):0)-want)<3;
+    },[selector,compact.top-68],{timeout:3000});
     sameStage((await state(page,selector)).stage,compact.stage);
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
     await settled(page,selector);

@@ -10,7 +10,7 @@ const route = base + '/maths/decision-lab/#lp';
 const motion = process.env.ARSENAL_TEST_MOTION === '1' ? 'no-preference' : 'reduce';
 const storeKey = 'arsenal-drawer-snap:decision%3Alinear:controls';
 try {
-  for (const [device, layout] of [[devices['iPhone 13'], 'next'], [devices['iPhone 13'], 'classic'], [devices['Desktop Chrome'], 'next']]) {
+  for (const [device, layout] of [[devices['iPhone 13'], 'next'], [devices['Desktop Chrome'], 'next']]) {
     const context = await browser.newContext({ ...device, reducedMotion: motion, serviceWorkers: 'block' });
     await context.addInitScript(choice => localStorage.setItem('arsenal-layout', JSON.stringify(choice)), layout);
     const page = await context.newPage();
@@ -22,7 +22,7 @@ try {
     const svg = page.getByRole('img', { name: 'Feasible region' });
     await svg.waitFor();
 
-    if (layout === 'classic' || !device.isMobile) {
+    if (!device.isMobile) {
       assert.equal(await page.locator('.ui-persistent').count(), 0);
       assert.equal(await page.locator('main:not([hidden])>.side input[type=number]').count() > 0, true);
       assert.equal(await page.locator('main[data-app-workspace-manual]').count(), 0);
@@ -55,7 +55,10 @@ try {
     assert.equal(await page.locator('main:not([hidden])>.side').count(), 0);
     await page.getByRole('button', { name: 'Shade R', exact: true }).tap();
     await page.locator('svg.lp polygon.feas').waitFor();
-    assert.equal(await launcher.getAttribute('aria-expanded'), 'true');
+    // A tap on the stage is an outside tap: it works, and puts the panel away.
+    await page.waitForFunction(() => document.querySelector('.ui-persistent-launcher').getAttribute('aria-expanded') === 'false');
+    await launcher.tap();
+    await page.waitForFunction(() => document.querySelector('.ui-persistent.open:not([data-moving])')?.offsetHeight > 100);
 
     const lastControl = page.getByRole('checkbox', { name: 'whole numbers only' });
     await lastControl.scrollIntoViewIfNeeded();
@@ -82,7 +85,7 @@ try {
       window.visualViewport.dispatchEvent(new Event('resize'));
     });
     assert.equal(await shell.evaluate(el => el.offsetHeight), low);
-    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.ui-persistent-area')).insetBlockEnd), '0px');
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.ui-persistent-area')).getPropertyValue('--persistent-keyboard').trim()), '0px');
     await search.press('Escape');
     if (await searchDialog.isVisible()) await search.press('Escape');
     await searchDialog.waitFor({ state: 'hidden' });
@@ -98,7 +101,7 @@ try {
       Object.defineProperty(window.visualViewport, 'height', { configurable: true, value: window.innerHeight - 285 });
       window.visualViewport.dispatchEvent(new Event('resize'));
     });
-    await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.ui-persistent-area')).insetBlockEnd) > 250);
+    await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.ui-persistent-area')).getPropertyValue('--persistent-keyboard').trim()) > 250);
     await page.waitForFunction(e => {
       const r = e.getBoundingClientRect();
       return e === document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
@@ -132,7 +135,7 @@ try {
     await page.getByRole('button', { name: 'Tools and settings' }).tap();
     const tools = page.getByRole('dialog', { name: 'Tools and settings' });
     await tools.waitFor();
-    assert.equal(await tools.evaluate(el => el.matches('dialog:modal')), true);
+    assert.equal(await tools.evaluate(el => el.matches('dialog:modal, :popover-open')), true);
     await tools.getByRole('button', { name: /ask kernel ai/i }).tap();
     const kernel = page.locator('#kernel-panel.open');
     await kernel.waitFor();

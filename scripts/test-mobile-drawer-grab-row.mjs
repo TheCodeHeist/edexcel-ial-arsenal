@@ -36,7 +36,7 @@ try{
    await tap('left');const second=await top();
    // Content-fit native sheets may have short but distinct stops in landscape.
    // Still require measurable movement, then verify the exact stop and return below.
-   assert.ok(Math.abs(second-first)>8,`${path}: snap positions ${first} and ${second}`);
+   assert.ok(Math.abs(second-first)>50,`${path}: snap positions ${first} and ${second}`);
    console.log('SNAPS',width,height,path,first,second);
    await tap('right');near(await top(),first);
    await notch.focus(); await notch.press('Enter');await settle(); near(await top(),second);

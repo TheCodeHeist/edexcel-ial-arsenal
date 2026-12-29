@@ -9,7 +9,6 @@ try {
   for (const [device, layout, motion] of [
     [devices['iPhone 13'], 'next', 'no-preference'],
     [devices['iPhone 13 landscape'], 'next', 'reduce'],
-    [devices['iPhone 13'], 'classic', 'reduce'],
     [devices['Desktop Chrome'], 'next', 'reduce'],
   ]) {
     const ctx = await browser.newContext({ ...device, reducedMotion: motion, serviceWorkers: 'block' });
@@ -22,7 +21,7 @@ try {
     const canvas = stage.locator('canvas.fl-canvas');
     await canvas.waitFor();
     const dock = page.locator('.ui-persistent-launcher');
-    if (layout === 'classic' || !device.isMobile) {
+    if (!device.isMobile) {
       assert.equal(await dock.count(), 0);
       assert.equal(await page.locator('main.fl-lor:not([hidden])>.side').count(), 1);
       if (device.isMobile) {
@@ -57,7 +56,7 @@ try {
     await settle();
     const open = await shell.boundingBox();
     assert.ok(open.width > closed.width + 100 && open.height > closed.height + 50);
-    assert.ok(Math.abs((open.y + open.height) - (closed.y + closed.height)) <= 1);
+    assert.ok(Math.abs((open.y + open.height) - (closed.y + closed.height) - 4) <= 1, 'open panel reaches its 4px lip below the dock');
     assert.deepEqual(await stageGeometry(), stageBox);
     assert.deepEqual(await geometry(), canvasBox);
     assert.equal(await page.locator('.app-deck-bar').count(), 0);
@@ -113,9 +112,9 @@ try {
     await page.getByRole('dialog', { name: 'Tools and settings' }).waitFor({state:'hidden'});
     await page.locator('.app-mode-pill').tap();
     const modes = page.getByRole('dialog', { name: 'Switch Fields Lab mode' });
-    const choice = modes.getByRole('button', { name: 'Electric fields' });
+    const choice = modes.getByRole('button', { name: 'Practice' });
     await choice.tap({timeout:5000});
-    await page.waitForURL('**/#electric');
+    await page.waitForURL('**/#practice');
     await dock.waitFor({ state: 'detached' });
     assert.equal(await page.locator('main[data-app-workspace-manual]').count(), 0);
     assert.deepEqual(errors, []);
