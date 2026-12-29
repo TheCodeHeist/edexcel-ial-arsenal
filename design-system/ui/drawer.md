@@ -50,11 +50,11 @@ in view.
   behind them, and every drawer retains its snap policy. New Design phone **Quick Tools** is an anchored
   popover (not a drawer), so it does not use this motion or dimmer.
   The same motion applies to a responsive popover only if it already opens as a bottom drawer (such as Settings);
-  it synchronizes its existing popover scrim. Dialogs that actually become ordinary sheets in Next on a phone
+  it synchronizes its existing popover scrim. Dialogs that actually become ordinary sheets on a phone
   also share the Contribution form timing and synchronized scrim. This includes Home Search and Formula & Data
   Booklet, without changing their dialog content or desktop presentation. Kernel is a separate full-height
   chat workspace: it keeps its existing motion and layout, but shares the 44px Home launcher. Anchored
-  popovers and desktop/Classic surfaces keep their motion.
+  popovers and desktop surfaces keep their motion.
 - The original New Design phone lab dock is a deliberate real-layout variant of `PersistentGroup`.
   Its opted-in `realMorph` keeps the clickable rounded box, full-width notch, lower lip and stationary
   launcher in the same real geometry throughout motion. It uses the original calm 360ms trajectory for
@@ -115,7 +115,7 @@ leave it in. Don't add a Done button to a sheet.
   actual existing Close and Escape actions instead of showing a decorative drag affordance.
 - The four Home phone actions (Search, Booklet, Settings and Kernel) each use a 44×44px target with a centered
   18px icon and 4px gap, without changing their panel contents or the tablet/desktop header.
-- Ordinary Next phone overlays use the **Contribution form's opaque sheet chrome**: shared
+- Ordinary phone overlays use the **Contribution form's opaque sheet chrome**: shared
   `--form-sheet-surface` and `--form-sheet-rim`, `--sheet-r` corners, `--sheet-shadow`, and no glass blur.
   The form gutter is 18px; the Booklet uses the reference header inset (4px top, 10px bottom). Search and the
   Booklet retain their dedicated result/content scroll areas; Settings keeps an independent scrolling body.
