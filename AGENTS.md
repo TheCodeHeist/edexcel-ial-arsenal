@@ -17,7 +17,7 @@ python3 pipeline/test_contribute.py   # if you touch pipeline/contribute.py, pip
 ```
 
 `pnpm run build` is the check. Use it, not just `astro build`. Any svelte-check **warning** fails the Vercel
-deploy, so fix warnings in code you touch. The astro hints already printed for `Base.astro`, `molecule.ts` and
+deploy, so fix warnings in code you touch. The astro hints already printed for `molecule.ts` and
 similar files are older and don't fail it.
 
 ## Stack and map

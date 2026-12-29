@@ -59,7 +59,7 @@
 </script>
 
 <script lang="ts">
-  /* Redesigned Resources browser (/next/<subject>/resources/): community videos, lectures and notes, one unit at a
+  /* Redesigned Resources browser (/papers/<subject>/resources/): community videos, lectures and notes, one unit at a
      time behind the shared .u-pill carousel, with instant cross-unit search over both resources and spec points.
      Resources tagged across several spec points in a topic (such as a full topic revision guide covering 1.1–1.12)
      are grouped and shown once instead of repeating the same card twelve times, while keeping one-click links to
@@ -214,7 +214,7 @@
     searchEl?.focus();
   }
 
-  const topicHref = (id: string) => `/next/${subject}/topics/${encodeURIComponent(id)}/`;
+  const topicHref = (id: string) => `/papers/${subject}/topics/${encodeURIComponent(id)}/`;
 
   /* Uses en-dash range notation (1.1–1.12) ONLY when the covered points form a contiguous slice of the group;
      non-contiguous sets list the actual spec-point IDs so intervening uncovered points are never implied. */
@@ -583,7 +583,7 @@
             <Icon name="plus" />
             Suggest a {picked.code} guide
           </Button>
-          <Button href={`/next/${subject}/topics/#${picked.code}`}>
+          <Button href={`/papers/${subject}/topics/#${picked.code}`}>
             Practise {picked.code} by topic <span aria-hidden="true">→</span>
           </Button>
         </div>

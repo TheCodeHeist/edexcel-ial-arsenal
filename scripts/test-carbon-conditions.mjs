@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const candidate = process.env.CARBON_URL || 'http://127.0.0.1:4332/next/chemistry/carbon-alchemy/';
-const baseline = process.env.CARBON_BASELINE || 'http://127.0.0.1:4330/next/chemistry/carbon-alchemy/';
+const candidate = process.env.CARBON_URL || 'http://127.0.0.1:4332/chemistry/carbon-alchemy/';
+const baseline = process.env.CARBON_BASELINE || 'http://127.0.0.1:4330/chemistry/carbon-alchemy/';
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
 async function open(viewport, url, layout='next') {
   const context=await browser.newContext({viewport,hasTouch:viewport.width<800,isMobile:viewport.width<800,reducedMotion:'reduce'});
@@ -50,7 +50,7 @@ try{
   await assertPhone({width:390,height:844});
   await assertPhone({width:667,height:375});
   for(const target of [{viewport:{width:1280,height:900},layout:'next'},{viewport:{width:390,height:844},layout:'classic'}]){
-    const path=target.layout==='classic'?'/chemistry/carbon-alchemy/':'/next/chemistry/carbon-alchemy/';
+    const path=target.layout==='classic'?'/chemistry/carbon-alchemy/':'/chemistry/carbon-alchemy/';
     const old=await open(target.viewport,new URL(path,baseline).href,target.layout);
     const next=await open(target.viewport,new URL(path,candidate).href,target.layout);
     for(const test of [old,next]){

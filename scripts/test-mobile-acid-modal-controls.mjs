@@ -5,7 +5,7 @@ const {chromium,devices}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_M
 const base=process.argv[2]||'http://127.0.0.1:4321';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const near=(a,b,t=2)=>Math.abs(a-b)<=t;
-const goto=(p,layout,mode)=>p.goto(new URL((layout==='next'?'/next':'')+'/chemistry/acid-base-lab/#'+mode,base).href,{waitUntil:'domcontentloaded'});
+const goto=(p,layout,mode)=>p.goto(new URL('/chemistry/acid-base-lab/#'+mode,base).href,{waitUntil:'domcontentloaded'});
 const selector={burette:'ac-bur',salts:'ac-salts'};
 const heading={burette:'Titres table',salts:'Definitions & exam rules'};
 const testlog=(...a)=>console.log(...a);

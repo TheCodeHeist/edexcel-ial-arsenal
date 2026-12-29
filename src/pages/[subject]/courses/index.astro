@@ -1,17 +1,17 @@
 ---
-/* Revision courses for one subject (issue #11), at /next/<subject>/courses/: a card per unit, leading to that unit's
+/* Revision courses for one subject (issue #11), at /<subject>/courses/: a card per unit, leading to that unit's
    courses. A unit can have several, by different people; its card names the recommended one (or the first) and how
    many there are. A unit without one says so, because every course is written by students or drafted by AI on a
    maintainer's call. Only subjects in COURSE_SUBJECTS have this page (all four since 2026-12-28). */
-import Shell from '../../../../layouts/Shell.astro';
-import PageHeader from '../../../../components/blocks/page-header/PageHeader.astro';
-import Card from '../../../../components/ui/card/Card.astro';
-import Button from '../../../../components/ui/button/Button.astro';
-import CourseMeter from '../../../../components/courses/CourseMeter.svelte';
-import ContinueCourses from '../../../../components/courses/ContinueCourses.svelte';
-import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
-import { COURSE_SUBJECTS, coursesFor, courseUnits } from '../../../../lib/papers/courses';
-import { studioUrl } from '../../../../lib/contribute';
+import Shell from '../../../layouts/Shell.astro';
+import PageHeader from '../../../components/blocks/page-header/PageHeader.astro';
+import Card from '../../../components/ui/card/Card.astro';
+import Button from '../../../components/ui/button/Button.astro';
+import CourseMeter from '../../../components/courses/CourseMeter.svelte';
+import ContinueCourses from '../../../components/courses/ContinueCourses.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
+import { COURSE_SUBJECTS, coursesFor, courseUnits } from '../../../lib/papers/courses';
+import { studioUrl } from '../../../lib/contribute';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id)).map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -26,7 +26,7 @@ const built = units.filter((u) => u.courses.length).length;
   tab={s.id}
   hue={s.hue}
 >
-  <PageHeader id="co-h" title="Revision courses" back={{ href: `/next/${s.id}/`, label: s.name }}>
+  <PageHeader id="co-h" title="Revision courses" back={{ href: `/${s.id}/`, label: s.name }}>
     A course for each unit: videos, short lessons, quizzes and past-paper practice, section by section. For revising
     what you've been taught. Every course is made by students.
   </PageHeader>
@@ -38,7 +38,7 @@ const built = units.filter((u) => u.courses.length).length;
       {units.map((u) => (
         <Card as="li" variant="inset" class:list={['co-unit', { soon: !u.courses.length }]}>
           <span class="u-b" aria-hidden="true">{u.badge}</span>
-          <a class="co-link" href={`/next/${s.id}/courses/${u.code.toLowerCase()}/`}><small>{u.code}</small><b>{u.title}</b></a>
+          <a class="co-link" href={`/${s.id}/courses/${u.code.toLowerCase()}/`}><small>{u.code}</small><b>{u.title}</b></a>
           <span class="co-facts">
             {u.courses.length === 0 ? 'No course yet.'
               : u.courses.length === 1 ? `1 course: ${u.courses[0].title}`

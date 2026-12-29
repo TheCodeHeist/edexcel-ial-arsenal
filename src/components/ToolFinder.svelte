@@ -51,6 +51,6 @@
 {#if shown.length === 0}
   <div class={emptyClass()}>
     <h3>{subject === 'biology' ? 'No Biology tools yet' : 'Nothing matches yet'}</h3>
-    <p>{#if subject === 'biology'}Its past papers, topics and mocks are ready: <a href="/next/biology/">open Biology</a>.{:else}{subject === 'all' ? 'Try a different word, or clear the search.' : `No ${SUBJECTS.find((s) => s.id === subject)?.name} tool matches. More are on the way.`}{/if}</p>
+    <p>{#if subject === 'biology'}Its past papers, topics and mocks are ready: <a href="/biology/">open Biology</a>.{:else}{subject === 'all' ? 'Try a different word, or clear the search.' : `No ${SUBJECTS.find((s) => s.id === subject)?.name} tool matches. More are on the way.`}{/if}</p>
   </div>
 {/if}

@@ -7,8 +7,7 @@
   import { PAPER_SUBJECTS } from '../../data/paperSubjects';
   import { kernel, startQuiz } from '../../lib/kernel/store.svelte';
   import { quizTopics, QUIZ_SIZES } from '../../lib/kernel/quiz';
-  import { onScreen, openPaper, classicPath } from '../../lib/kernel/view';
-  import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
+  import { onScreen, openPaper } from '../../lib/kernel/view';
   import { alertClass } from '../ui/alert';
 
   // maths papers and the practical units (3 and 6) have no multiple-choice questions
@@ -37,7 +36,7 @@
     finally { busy = false; }
   }
   onMount(() => {
-    const here = classicPath().split('/').find((x) => SUBJECTS.some((s) => s.id === x));
+    const here = location.pathname.split('/').find((x) => SUBJECTS.some((s) => s.id === x));
     const open = (openPaper() ?? onScreen()?.paper)?.slice(0, 5);
     const mine = kernel.me.units.filter(has);
     choose(has(open) ? open! : mine.find((u) => !here || SUBJECTS.find((s) => s.id === here)?.units.some((x) => x.code === u)) ?? SUBJECTS.find((s) => s.id === here)?.units[0].code ?? mine[0] ?? 'WPH11');
@@ -64,5 +63,5 @@
     <Button variant="primary" type="submit" disabled={busy}>{busy ? 'Getting questions…' : 'Start'}</Button>
     <Button onclick={() => (kernel.view = 'chat')}>Cancel</Button>
   </div>
-  <p class="kx-fine">Maths papers, and units 3 and 6, have no multiple choice. For those, <a href={mapHrefToLayout('/papers/maths/mock/', getLayout())}>make a mock paper</a>.</p>
+  <p class="kx-fine">Maths papers, and units 3 and 6, have no multiple choice. For those, <a href="/papers/maths/mock/">make a mock paper</a>.</p>
 </form>

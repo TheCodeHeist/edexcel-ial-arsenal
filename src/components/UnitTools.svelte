@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* A subject's tools with its units as the filter (the redesigned subject page, /next/<subject>/). The old page
+  /* A subject's tools with its units as the filter (the redesigned subject page, /<subject>/). The old page
      listed every tool, then a unit map that listed the same tools again as chips; here the units are a row of pills
      above the one grid, so each tool shows once and a unit's full title and its past papers appear only when it's
      picked. The pick lives in the URL hash (#WCH14), so a unit can be linked to and survives a reload.
@@ -64,7 +64,7 @@
         <h3>{picked.title}</h3>
       </div>
       {#if papers[picked.code]}
-        <a class="u-papers" href={`/next/${subject.id}/papers/#${picked.code}`}>{papers[picked.code]} past papers <span aria-hidden="true">→</span></a>
+        <a class="u-papers" href={`/papers/${subject.id}/#${picked.code}`}>{papers[picked.code]} past papers <span aria-hidden="true">→</span></a>
       {/if}
     </div>
   {/key}
@@ -72,7 +72,7 @@
 
 {#if shown.length}
   <div class="tools">
-    {#each shown as tool, i (tool.slug)}<ToolCard {tool} {i} next />{/each}
+    {#each shown as tool, i (tool.slug)}<ToolCard {tool} {i} />{/each}
   </div>
 {:else}
   <div class={emptyClass()}>

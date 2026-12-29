@@ -1,22 +1,18 @@
 /* What the student has on screen right now, in words, for every message Kernel answers: "explain this", "what's on
-   this page" and "the next one" only make sense if it knows. Works on both designs and on every kind of page, from
+   this page" and "the next one" only make sense if it knows. Works on every kind of page, from
    the page itself:
    - a question card names its question in data-kq ("<paper id>_q3", or "<paper id>_3(b)" for one part), or in its
      "Ask Kernel" button (data-kernel);
    - anything else is described by its heading and the words in view. */
-import { mapPathToLayout } from '../layoutChoice';
 import { getPaper, questionText, TEXT_WARNING } from './data';
 
 export interface OnScreen { paper: string; question: number; part?: string }
 
 const vis = (el: Element) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) : 0; };
 
-/** The path as Classic writes it, whichever design is open. */
-export const classicPath = () => mapPathToLayout(location.pathname, 'classic')?.pathname ?? location.pathname;
-
 /** The id of the paper whose page is open, if one is. */
 export function openPaper(): string | null {
-  const m = /^\/papers\/[a-z]+\/(w[a-z]{2}\d{2}_\d{4}_\d{2}(?:_[a-z])?)\/?$/i.exec(classicPath());
+  const m = /^\/papers\/[a-z]+\/(w[a-z]{2}\d{2}_\d{4}_\d{2}(?:_[a-z])?)\/?$/i.exec(location.pathname);
   return m ? m[1].toUpperCase() : null;
 }
 
@@ -70,7 +66,7 @@ export function wordsInView(max: number): string {
 
 /** The page in a few lines. `words`: how much of the text in view to include where no question is open. */
 export async function pageView(words = 1200): Promise<string> {
-  const path = classicPath();
+  const path = location.pathname;
   const title = document.title;
   const lines = [`Page: ${title} (${location.pathname}${location.search}${location.hash})`];
   const paper = openPaper();

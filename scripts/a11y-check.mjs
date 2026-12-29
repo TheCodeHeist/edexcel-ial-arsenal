@@ -89,14 +89,13 @@ async function checkPages() {
     path.join(dist, 'papers/physics/index.html'),
     path.join(dist, 'accessibility/index.html'),
     path.join(dist, 'contribute/index.html'),
-    path.join(dist, 'next/contribute/index.html'),
-    path.join(dist, 'next/maths/courses/index.html'),
-    path.join(dist, 'next/maths/courses/wma11/index.html'),
+    path.join(dist, 'biology/index.html'),
+    path.join(dist, 'maths/courses/index.html'),
+    path.join(dist, 'maths/courses/wma11/index.html'),
   ];
   const samplePaper = findSamplePaper();
   if (samplePaper) {
     pages.push(samplePaper);
-    pages.push(path.join(dist, 'next/physics/papers', path.basename(path.dirname(samplePaper)), 'index.html'));
   }
 
   const failures = [];
@@ -108,18 +107,17 @@ async function checkPages() {
     const html = fs.readFileSync(file, 'utf8');
     const dom = new JSDOM(html, { url: 'https://ial-arsenal.thecodeheist.is-a.dev/' });
     const { window } = dom;
-    if (file === path.join(dist, 'contribute/index.html') || file === path.join(dist, 'next/contribute/index.html')) {
+    if (file === path.join(dist, 'contribute/index.html')) {
       const doc = window.document;
       const cards = [...doc.querySelectorAll('.contrib-grid .contrib-card')];
       const templates = cards.map(a => new URL(a.href).searchParams.get('do')).filter(Boolean);
-      const flat = file === path.join(dist, 'next/contribute/index.html');
       const sandboxAbsent = !doc.querySelector('[data-sandbox-submit], [data-sandbox-start], [data-sandbox-send]');
       if (cards.length !== 6 || templates.join(',') !== 'correction,mcq-explanation,resource,recall,feedback' ||
         cards.some(a => !a.querySelector('[data-card-icon]')) || doc.querySelectorAll('.contrib-detail').length !== 4 ||
         doc.querySelectorAll('#contribution-dialog').length !== 1 ||
         [...doc.querySelectorAll('#contribution-dialog [data-kinds] input')].map(i => i.value).join(',') !== templates.join(',') ||
-        (doc.documentElement.getAttribute('data-ui') === 'flat') !== flat ||
-        !doc.querySelector('footer a[href="' + (flat ? '/next/contribute/' : '/contribute/') + '"]') || !sandboxAbsent) {
+        doc.documentElement.getAttribute('data-ui') !== 'flat' ||
+        !doc.querySelector('footer a[href="' + '/contribute/' + '"]') || !sandboxAbsent) {
         failures.push(path.relative(ROOT, file) + ': shared contribution guide contract failed');
       }
     }

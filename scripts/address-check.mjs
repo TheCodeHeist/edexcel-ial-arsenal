@@ -43,14 +43,15 @@ if (process.argv.includes('--add')) {
 
 /* ---------- following an address ---------- */
 
-/* The part of Vercel's rule syntax we use: :name, :name(regex) and :name* */
+/* The part of Vercel's rule syntax we use: :name, :name(regex) and :name*. As strict as Vercel about the final slash:
+   "/next/:rest*" does not match "/next/about/" there, so "(.*)" is what catches our addresses. */
 const rules = RULES.map((r) => {
   const names = [];
   const re = r.source.replace(/\/:(\w+)\*|:(\w+)(?:\(([^)]*)\))?/g, (_, many, one, pattern) => {
     names.push(many ?? one);
-    return many ? '(?:/(.*?))?' : `(${pattern ?? '[^/]+'})`;
+    return many ? '(?:/([^/]+(?:/[^/]+)*))?' : `(${pattern ?? '[^/]+'})`;
   });
-  return { re: new RegExp(`^${re}/?$`), names, to: r.destination };
+  return { re: new RegExp(`^${re}$`), names, to: r.destination };
 });
 function viaRule(a) {
   for (const { re, names, to } of rules) {

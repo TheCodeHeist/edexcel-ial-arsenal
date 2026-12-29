@@ -14,7 +14,6 @@
     type A11ySettings, type FontPref, type SpacingPref,
   } from '../../lib/a11y';
   import * as ToggleGroup from './toggle-group';
-  import { initLayout, onLayout, getLayout, setLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
   import { checkVersion, refresh } from '../../lib/update';
   import ProgressModal from './ProgressModal.svelte';
   import * as Popover from './popover';
@@ -25,7 +24,6 @@
   let p = $state<PerfState | null>(null);
   let sf = $state<SurfaceState | null>(null);
   let a = $state<A11ySettings | null>(null);
-  let ly = $state<LayoutChoice>('classic');
   // the redesign has no glass or blur, in its pages or its labs, so it needs no switch for them. Its glow holds still,
   // and its labs have none.
   let flat = $state(false);
@@ -129,38 +127,19 @@
     a11yHeading?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
-  async function pickLayout(next: LayoutChoice) {
-    if (ly === next && document.documentElement.hasAttribute('data-ui') === (next === 'next')) {
-      if (!(await setLayout(next, { navigate: false }))) {
-        announce('Could not save layout preference in browser storage');
-      }
-      return;
-    }
-    const ok = await setLayout(next);
-    if (!ok) {
-      if (getLayout() !== next) announce('Layout switch cancelled or browser storage unavailable');
-      return;
-    }
-    open = false;
-    announce(next === 'next' ? 'Switching to new redesign (Beta)' : 'Switching to classic layout');
-  }
-
   onMount(() => {
     initTheme();
     initPerf();
     initSurface();
     initA11y();
-    initLayout();
     t = getTheme();
     p = getPerf();
     sf = getSurface();
     a = getA11y();
-    ly = getLayout();
     const offT = onTheme((s) => (t = s));
     const offP = onPerf((s) => (p = s));
     const offS = onSurface((s) => (sf = s));
     const offA = onA11y((s) => (a = s));
-    const offL = onLayout((s) => (ly = s));
     const otherPop = (e: Event) => { if ((e as CustomEvent).detail !== host) open = false; };
     const onOpenSettings = () => {
       open = true;
@@ -174,7 +153,6 @@
       offP();
       offS();
       offA();
-      offL();
       window.removeEventListener('arsenal-pop', otherPop);
       window.removeEventListener('arsenal-settings', onOpenSettings);
       window.removeEventListener('arsenal-a11y', openAtA11y);
@@ -204,22 +182,6 @@
 </div>
 
 {#snippet settings(p: PerfState, t: ThemeState, a: A11ySettings)}
-      <div class="tp-h">
-      <b>Site design</b>
-      <b class="tp-note">{ly === 'next' ? 'New · Beta' : 'Classic'}</b>
-    </div>
-
-    <div class="pp-group" style="margin-top:0;margin-bottom:4px">
-      <span class="pp-lbl">Layout</span>
-      <ToggleGroup.Root label="Site design layout" class="pp-seg" value={ly}>
-        <!-- the switch asks first and can be cancelled, so the pill moves only when the layout does -->
-        <ToggleGroup.Item value="classic" onclick={(e) => { e.preventDefault(); pickLayout('classic'); }}>Classic</ToggleGroup.Item>
-        <ToggleGroup.Item value="next" onclick={(e) => { e.preventDefault(); pickLayout('next'); }}>
-          New <span class="pp-beta">Beta</span>
-        </ToggleGroup.Item>
-      </ToggleGroup.Root>
-    </div>
-
     <div class="pp-sep" aria-hidden="true"></div>
 
     <div class="tp-h">
@@ -326,7 +288,7 @@
 
     <div class="pp-a11y-links">
       <button type="button" class="pp-reset" onclick={() => { open = false; window.dispatchEvent(new CustomEvent('arsenal-shortcuts')); }}>Keyboard shortcuts (?)</button>
-      <a class="pp-reset" href={mapHrefToLayout('/accessibility/', ly)}>Accessibility statement</a>
+      <a class="pp-reset" href="/accessibility/">Accessibility statement</a>
     </div>
 
     <div class="pp-sep" aria-hidden="true"></div>

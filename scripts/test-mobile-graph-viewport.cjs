@@ -131,7 +131,7 @@ async function main() {
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
   try {
-    for (const layout of ['next', 'classic']) {
+    for (const layout of ['next']) {
       const portrait = await openGraph(browser, { layout, mode: '3d', width: 390, height: 844, phone: true });
       try {
         expectFullPlot(await snapshot(portrait));

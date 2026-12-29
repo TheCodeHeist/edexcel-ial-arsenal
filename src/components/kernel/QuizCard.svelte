@@ -4,7 +4,6 @@
   import { Button } from '../ui/button';
   import { kernel, answerQuiz, turnQuiz, askQuiz } from '../../lib/kernel/store.svelte';
   import { cropSrc, quizScore, LETTERS, type Quiz } from '../../lib/kernel/quiz';
-  import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
 
   let { quiz, ready, again }: { quiz: Quiz; ready: boolean; again: () => void } = $props();
   const x = $derived(quiz.items[quiz.at]);
@@ -42,7 +41,7 @@
     {#if x.pick && next >= 0}<Button variant="primary" size="sm" onclick={() => go(next)}>Next question</Button>{/if}
     {#if over}<Button variant="primary" size="sm" onclick={again}>New quiz</Button>{/if}
     {#if ready}<button type="button" class="kx-re" disabled={kernel.busy} onclick={() => askQuiz(x)}>{x.pick ? 'Explain this' : 'Give me a hint'}</button>{/if}
-    <a class="kx-fine" href={mapHrefToLayout(x.href, getLayout())}>{x.source} · {x.label}</a>
+    <a class="kx-fine" href={x.href}>{x.source} · {x.label}</a>
   </div>
   {#if over}<p class="kx-qend"><b>{score.right} out of {quiz.items.length}.</b> {score.right === quiz.items.length ? 'Every one right.' : 'Press a red number above to go back to one you missed.'}</p>{/if}
   <p class="kx-fine">Questions © Pearson Education Ltd. Papers shared by <a href="https://www.physicsandmathstutor.com/" target="_blank" rel="noopener">Physics &amp; Maths Tutor</a> and <a href="https://www.paperlords.org/ial" target="_blank" rel="noopener">PaperLords</a>.</p>

@@ -12,7 +12,7 @@ for(const kind of ['single','group']) for(const [width,height,reduced] of [[390,
  const p=await b.newPage({...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:1,reducedMotion:reduced?'reduce':'no-preference'});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(12000);
  await p.addInitScript(()=>localStorage.setItem('arsenal-layout','"next"'));
- const path=kind==='single'?'/next/chemistry/atoms-bonding-lab/#shapes':'/next/chemistry/kinetics-lab/#collide';
+ const path=kind==='single'?'/chemistry/atoms-bonding-lab/#shapes':'/chemistry/kinetics-lab/#collide';
  await p.goto(root+path,{waitUntil:'domcontentloaded'});
  const shell=kind==='single'?'.ui-persistent':'.group-shell';
  const rail=kind==='single'?'.ui-persistent-launcher':'.group-rail';
@@ -63,11 +63,11 @@ for(const kind of ['single','group']) for(const [width,height,reduced] of [[390,
  console.log(kind,width,height,reduced,'painted lower edge',rest,observed.after[0],'rail',railBottom,observed.after[1],'samples',moving.slice(0,5).map(x=>+(x[0]-rest).toFixed(2)),'close',closed[0]);
  await p.close();
 }
-for(const [layout,width] of [['classic',390],['next',1280]]){
+for(const [layout,width] of [['next',1280]]){
  const p=await b.newPage({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
  await p.addInitScript(layout=>localStorage.setItem('arsenal-layout',JSON.stringify(layout)),layout);
  for(const [lab,hash] of [['atoms-bonding-lab','shapes'],['kinetics-lab','collide']]){
-  await p.goto(root+(layout==='next'?'/next':'')+'/chemistry/'+lab+'/#'+hash,{waitUntil:'domcontentloaded'});
+  await p.goto(root+'/chemistry/'+lab+'/#'+hash,{waitUntil:'domcontentloaded'});
   await p.locator('.layout:not([hidden]) > .stage:visible').first().waitFor();
   assert.equal(await p.locator('.ui-persistent, .ui-persistent-group').count(),0);
  }

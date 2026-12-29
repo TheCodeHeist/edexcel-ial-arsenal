@@ -1,30 +1,30 @@
 ---
-/* One lesson of a course (issue #11), at /next/<subject>/courses/<unit>/<lesson>/: the lesson on the left, the
+/* One lesson of a course (issue #11), at /<subject>/courses/<unit>/<lesson>/: the lesson on the left, the
    course's contents beside it (under it on a phone and tablet), and at the foot the lesson before and "Done, next
    lesson". A lesson is its blocks, in order (courses.ts): headings, words, tables, videos or notes (from the
    resources: a video is the lesson's player, its teacher named under it), quizzes, labs, past-paper practice on spec points (a few questions done right here, one at a time, PracticeSet), and whole past papers with a video per question. Its headings are
    listed at the top when there are a few, as the lesson's outline. A lesson with words or a quiz always says who
    wrote it. */
-import Shell from '../../../../../../layouts/Shell.astro';
-import CreditNote from '../../../../../../components/blocks/credit-note/CreditNote.astro';
-import Sources from '../../../../../../components/blocks/credit-note/Sources.astro';
-import Button from '../../../../../../components/ui/button/Button.astro';
-import Badge from '../../../../../../components/ui/badge/Badge.astro';
-import Card from '../../../../../../components/ui/card/Card.astro';
-import Icon from '../../../../../../components/ui/icon/Icon.astro';
-import Collapsible from '../../../../../../components/ui/collapsible/Collapsible.astro';
-import LessonVideo from '../../../../../../components/courses/LessonVideo.astro';
-import Curriculum from '../../../../../../components/courses/Curriculum.svelte';
-import CourseQuiz from '../../../../../../components/courses/CourseQuiz.svelte';
-import LessonDone from '../../../../../../components/courses/LessonDone.svelte';
-import CourseMeter from '../../../../../../components/courses/CourseMeter.svelte';
-import PracticeSet from '../../../../../../components/courses/PracticeSet.astro';
-import PaperLesson from '../../../../../../components/courses/PaperLesson.astro';
-import { NEXT_SUBJECTS } from '../../../../../../data/paperSubjects';
-import { COURSE_SUBJECTS, coursesFor, courseUnits, lessonLabel, lessonIcon, ORIGIN_WORDS, type Course, type Lesson } from '../../../../../../lib/papers/courses';
-import { studioUrl } from '../../../../../../lib/contribute';
-import { youtubeId } from '../../../../../../lib/papers/registry';
-import '../../../../../../styles/papers.css';
+import Shell from '../../../../../layouts/Shell.astro';
+import CreditNote from '../../../../../components/blocks/credit-note/CreditNote.astro';
+import Sources from '../../../../../components/blocks/credit-note/Sources.astro';
+import Button from '../../../../../components/ui/button/Button.astro';
+import Badge from '../../../../../components/ui/badge/Badge.astro';
+import Card from '../../../../../components/ui/card/Card.astro';
+import Icon from '../../../../../components/ui/icon/Icon.astro';
+import Collapsible from '../../../../../components/ui/collapsible/Collapsible.astro';
+import LessonVideo from '../../../../../components/courses/LessonVideo.astro';
+import Curriculum from '../../../../../components/courses/Curriculum.svelte';
+import CourseQuiz from '../../../../../components/courses/CourseQuiz.svelte';
+import LessonDone from '../../../../../components/courses/LessonDone.svelte';
+import CourseMeter from '../../../../../components/courses/CourseMeter.svelte';
+import PracticeSet from '../../../../../components/courses/PracticeSet.astro';
+import PaperLesson from '../../../../../components/courses/PaperLesson.astro';
+import { NEXT_SUBJECTS } from '../../../../../data/paperSubjects';
+import { COURSE_SUBJECTS, coursesFor, courseUnits, lessonLabel, lessonIcon, ORIGIN_WORDS, type Course, type Lesson } from '../../../../../lib/papers/courses';
+import { studioUrl } from '../../../../../lib/contribute';
+import { youtubeId } from '../../../../../lib/papers/registry';
+import '../../../../../styles/papers.css';
 import 'katex/dist/katex.min.css';
 
 export function getStaticPaths() {
@@ -94,7 +94,7 @@ const videos = lesson.blocks.some((b) => b.type === 'quiz' || b.type === 'lab' |
         <section class="ls-cover" aria-labelledby="ls-cover-h">
           <h2 id="ls-cover-h" class="ls-cover-h">Spec points in this lesson</h2>
           <ul>
-            {lesson.points.map((p) => <li><a href={`/next/${s.id}/topics/${encodeURIComponent(p.id)}/`}><span class="cv-id">{p.id}</span> {p.short}</a></li>)}
+            {lesson.points.map((p) => <li><a href={`/papers/${s.id}/topics/${encodeURIComponent(p.id)}/`}><span class="cv-id">{p.id}</span> {p.short}</a></li>)}
           </ul>
         </section>
       )}

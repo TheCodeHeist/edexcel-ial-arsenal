@@ -17,7 +17,7 @@ const subjects = NEXT_SUBJECTS.filter((s) => COURSE_SUBJECTS.includes(s.id));
     <ul>
       {subjects.map((s) => <li><a class="go" href={`/${s.id}/`}>{s.name}</a></li>)}
     </ul>
-    <p class="back"><a href={`${SITE}/next/`}>Back to Edexcel IAL Arsenal</a></p>
+    <p class="back"><a href={`${SITE}/`}>Back to Edexcel IAL Arsenal</a></p>
   </main>
 </App>
 

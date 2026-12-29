@@ -26,7 +26,7 @@
 </script>
 
 <script lang="ts">
-  /* A subject's specification topics, one unit at a time (the redesigned topic browser, /next/<subject>/topics/).
+  /* A subject's specification topics, one unit at a time (the redesigned topic browser, /papers/<subject>/topics/).
      The old page stacked every unit's points down the page (over 350 rows in Chemistry) with no search. Here the
      units are the same row of pills as the paper browser, and typing in the search field filters across every unit
      so a student who only remembers a keyword finds its spec point straight away.
@@ -101,12 +101,12 @@
 </script>
 
 {#snippet pointRow(p: TopicBrowserPoint)}
-  <Item href={p.n > 0 ? `/next/${subject}/topics/${encodeURIComponent(p.id)}/` : undefined} lead={p.id} text={p.short} count={p.n} noun={(n) => (n === 1 ? 'part' : 'parts')} title={p.text} />
+  <Item href={p.n > 0 ? `/papers/${subject}/topics/${encodeURIComponent(p.id)}/` : undefined} lead={p.id} text={p.short} count={p.n} noun={(n) => (n === 1 ? 'part' : 'parts')} title={p.text} />
 {/snippet}
 
 <div class="tp-bar">
   <SearchField bind:value={q} bind:ref={searchEl} placeholder="Find a topic, code or keyword…" label="Find a topic across all units" />
-  <a class="tp-print" href={`/next/${subject}/bank/`} title="Pick spec points in the question bank and download them with their mark scheme as PDFs">
+  <a class="tp-print" href={`/papers/${subject}/bank/`} title="Pick spec points in the question bank and download them with their mark scheme as PDFs">
     Print a topical PDF <span aria-hidden="true">→</span>
   </a>
 </div>

@@ -6,6 +6,7 @@
    One shared state per page: every control and meter on the page is its own small island, and they all read this
    module, so finishing a lesson moves the contents list and the meters at once. Another tab's ticks arrive through the
    storage event. */
+import { currentHref } from '../../lib/oldAddress';
 import { store } from '../../lib/util';
 
 type Saved = { done?: Record<string, boolean> };
@@ -62,7 +63,8 @@ export function visit(c: Omit<RecentCourse, 'at'>) {
 }
 
 export const readRecent = (subject?: string) =>
-  store.get<RecentCourse[]>(RECENT, []).filter((x) => !subject || x.subject === subject);
+  store.get<RecentCourse[]>(RECENT, []).filter((x) => !subject || x.subject === subject)
+    .map((x) => ({ ...x, href: currentHref(x.href), lesson: { ...x.lesson, href: currentHref(x.lesson.href) } }));
 
 /** How many of a course's lessons are ticked, from its key prefix. */
 export const doneIn = (subject: string, prefix: string) => Object.keys(load(subject)).filter((k) => k.startsWith(prefix)).length;

@@ -16,7 +16,7 @@ const rows = [
   ['star-lab','life','.life','Readings','Mass'],
 ];
 try {
-  for (const [layout,width,mobile] of [['next',390,true],['classic',390,true],['next',1280,false]]) {
+  for (const [layout,width,mobile] of [['next',390,true],['next',1280,false]]) {
     const page=await browser.newPage({...(mobile?devices['iPhone 13']:{}),viewport:{width,height:844},reducedMotion:'reduce'});
     page.setDefaultTimeout(12000);
     await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());

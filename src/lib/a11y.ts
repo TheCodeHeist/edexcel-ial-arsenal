@@ -1,6 +1,6 @@
 /* Accessibility settings engine, live-region announcer, reading guide ruler, and modal focus trap.
    Stored under arsenal-a11y in localStorage (JSON), included automatically in the progress backup file.
-   The inline script in Base.astro / Shell.astro / Sim.astro restores the root data-* attributes before first paint
+   The inline script in Shell.astro restores the root data-* attributes before first paint
    so font, spacing, text scale and colour-blind mode never flash. Nothing touches the DOM until initA11y() runs. */
 
 import { store } from './util';

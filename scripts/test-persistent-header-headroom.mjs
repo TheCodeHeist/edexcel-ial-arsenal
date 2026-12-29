@@ -8,8 +8,8 @@ const portrait={width:390,height:844}, landscape={width:667,height:375};
 const notch={top:47,bottom:34,left:0,right:0}, landscapeInsets={top:0,bottom:21,left:39,right:13};
 const clear={top:0,bottom:0,left:0,right:0};
 const paths=[
-  ['/next/chemistry/kinetics-lab/#measure', '.group-shell', '.group-rail button:first-child',4],
-  ['/next/maths/stats-lab/#prob', '.ui-persistent', '.ui-persistent-launcher',0],
+  ['/chemistry/kinetics-lab/#measure', '.group-shell', '.group-rail button:first-child',4],
+  ['/maths/stats-lab/#prob', '.ui-persistent', '.ui-persistent-launcher',0],
 ];
 const state=(page,selector)=>page.evaluate(sel=>{
   const node=document.querySelector(sel), header=document.querySelector('header.top');

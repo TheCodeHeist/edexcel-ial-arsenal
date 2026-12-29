@@ -1,9 +1,8 @@
 <script lang="ts">
-  /* Kernel, the AI helper. On the redesigned pages the "Ask" button in the top bar opens it as a window beside the page
-     (shared with the formula booklet, lib/ui/sideWindow.svelte.ts), or popped out as a floating one. Classic pages and the
-     labs have the floating bubble and window. On phones it's a full-screen sheet everywhere.
+  /* Kernel, the AI helper. The "Ask" button in the top bar opens it as a window beside the page
+     (shared with the formula booklet, lib/ui/sideWindow.svelte.ts), or popped out as a floating one. On phones it's a full-screen sheet everywhere.
      Every AI interaction on the site lands here: "Ask Kernel" on a question opens that question's chat.
-     Mounted once per page (Base.astro, Sim.astro); state lives in src/lib/kernel/store.svelte.ts. */
+     Mounted once per page (Shell.astro); state lives in src/lib/kernel/store.svelte.ts. */
   import { Button } from '../ui/button';
   import { Input, fieldClass } from '../ui/input';
   import { isPhone } from '../../lib/surface';
@@ -22,7 +21,7 @@
     MAX_SECONDS, WHISPER_MB, type Recording,
   } from '../../lib/kernel/voice';
   import { store } from '../../lib/util';
-  import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
+  import { currentHref } from '../../lib/oldAddress';
   import { onScreen } from '../../lib/kernel/view';
   import { getPaper } from '../../lib/kernel/data';
   import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideResize } from '../../lib/ui/sideWindow.svelte';
@@ -682,7 +681,7 @@
         <div class="kx-context">
           <div class="kx-ctx-head">
             <div><b>{cx.title}</b><small>{cx.subtitle ? cx.subtitle + ' · ' : ''}{cx.marks} mark{cx.marks === 1 ? '' : 's'}</small></div>
-            <a class="kx-ctx-link" href={mapHrefToLayout(cx.href, getLayout())}>Open</a>
+            <a class="kx-ctx-link" href={currentHref(cx.href)}>Open</a>
           </div>
           <div class="kx-crops">
             {#each cx.qp as u (u)}<img src={u} alt="" loading="lazy" decoding="async" />{/each}

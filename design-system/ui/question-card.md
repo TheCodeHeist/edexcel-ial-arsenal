@@ -20,7 +20,7 @@ The pieces come in Svelte (the bank, mocks) and Astro (paper and topic pages), w
   {#each q.parts as part}
     <QuestionCard.Part>
       <QuestionCard.Crops crops={part.qp} alt={`Question ${part.label}`} />
-      <QuestionCard.Topics topics={part.topics} base="/next/physics/topics" />
+      <QuestionCard.Topics topics={part.topics} base="/papers/physics/topics" />
     </QuestionCard.Part>
   {/each}
   <QuestionCard.MarkScheme parts={q.parts} notes={q.msNotes} labels={q.parts.length > 1} />

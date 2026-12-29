@@ -59,7 +59,7 @@ const SUBTABS: Omit<CmdItem, 'id'>[] = [
   { title: 'Hubble’s Law & Dark Matter', sub: 'Star Lab', tag: 'Phys', keywords: 'hubble redshift cosmology dark matter fate', href: '/physics/star-lab/#hubble' },
 ];
 
-/* Every view of every subject. The addresses are the Classic ones; mapHrefToLayout turns them into the redesign's. */
+/* Every view of every subject. */
 export const VIEWS: [path: string, title: string, sub: string, keywords: string][] = [
   ['', 'Past Papers', 'Every paper, question by question, with mark schemes', 'past papers solve answer questions mark schemes qp ms pdf print series'],
   ['topics/', 'Practice by Topic', 'Past-paper questions sorted by spec point', 'topics topical practice spec points questions'],
@@ -73,9 +73,8 @@ const PAGES: CmdItem[] = [
     const n = TOOLS.filter((t) => t.subject === s.id).length;
     const codes = `${s.name} ${s.short} ${s.units.map((u) => `${u.code} ${u.badge}`).join(' ')}`;
     return [
-      // Biology has no Classic subject page, so its address is already the redesign's
       { id: `hub-${s.id}`, title: s.name, sub: n ? `All ${n} ${s.name} tools, past papers and more` : 'Past papers, topics, mocks and more', tag: 'Hub', subject: s.id, boost: 3,
-        keywords: `${codes} hub subject units tools labs home`, href: s.tools ? `/${s.id}/` : `/next/${s.id}/` },
+        keywords: `${codes} hub subject units tools labs home`, href: `/${s.id}/` },
       ...VIEWS.map(([path, title, sub, kw]) => ({ id: `view-${s.id}-${path || 'papers'}`, title: `${s.name} ${title}`, sub, tag: 'Page', subject: s.id, boost: 2,
         keywords: `${kw} ${codes}`, href: `/papers/${s.id}/${path}` })),
     ];

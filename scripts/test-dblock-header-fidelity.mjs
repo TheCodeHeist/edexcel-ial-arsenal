@@ -22,7 +22,7 @@ async function setup(c,layout='next',route='chemistry/d-block-colour-bench/#expl
   const p=await ctx.newPage();p.setDefaultTimeout(20000);
   const errors=[];p.on('pageerror',e=>errors.push(String(e)));
   if(c.w===667){const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{left:44,right:44,bottom:21}});}
-  await p.goto(base+(layout==='next'?'/next/':'/')+route,{waitUntil:'domcontentloaded',timeout:60000});
+  await p.goto(base+(layout==='next'?'/':'/')+route,{waitUntil:'domcontentloaded',timeout:60000});
   return {ctx,p,errors};
 }
 async function collect(p,action) {
@@ -112,7 +112,7 @@ try{
       assert.deepEqual(errors,[]);console.log('PASS d-Block',c.w,c.h,c.theme,c.reduced?'reduced':'motion',JSON.stringify(r));
     }finally{await ctx.close();}
   }
-  // Guard the rollout: the generic lab's anchored card and Classic native sheet remain default.
+  // Guard the rollout: the generic lab's anchored card remains the default.
   {
     const {ctx,p,errors}=await setup({w:390,h:844,theme:'light'},'next','chemistry/kinetics-lab/#collide');
     try{
@@ -120,15 +120,6 @@ try{
       const pop=p.locator('.app-quick-tools[data-open]');await pop.waitFor();assert.equal(await pop.getAttribute('data-presentation'),null);
       assert.equal(await p.locator('.original-phone-header').count(),0);await trigger.tap();await pop.waitFor({state:'hidden'});assert.deepEqual(errors,[]);
       console.log('PASS other lab unchanged');
-    }finally{await ctx.close();}
-  }
-  {
-    const {ctx,p,errors}=await setup({w:390,h:844,theme:'dark'},'classic');
-    try{
-      const trigger=p.locator('.app-more-btn');await trigger.waitFor({timeout:60000});await trigger.tap();
-      const dialog=p.getByRole('dialog',{name:'Tools and settings',exact:true});await dialog.waitFor();
-      assert.equal(await p.locator('.app-quick-tools').count(),0);assert.equal(await p.locator('.original-phone-header').count(),0);
-      await p.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert.deepEqual(errors,[]);console.log('PASS Classic native');
     }finally{await ctx.close();}
   }
   {

@@ -46,16 +46,14 @@ test('defaults, pane namespaces, and live backup/reset/restore', (t) => {
   assert.equal(other.readSnap('notebook'), 'compact');
   assert.equal(drawerSnapMemory('bench', () => 'expanded').readSnap('stock'), 'compact');
 
-  localStorage.setItem('arsenal-layout', '"next"');
   const backup = exportArsenalData();
   const { data } = JSON.parse(backup);
   assert.equal(data['arsenal-drawer-snap:bench:notebook'], '"expanded"');
   assert.equal(data['arsenal-drawer-snap:bench:stock'], '"compact"');
   clearAllProgress();
-  assert.equal(localStorage.getItem('arsenal-layout'), '"next"');
   assert.equal(bench.readSnap('notebook'), 'compact');
   assert.equal(bench.readSnap('stock'), 'expanded');
-  assert.deepEqual(importArsenalData(backup), { ok: true, count: 3 });
+  assert.deepEqual(importArsenalData(backup), { ok: true, count: 2 });
   assert.equal(bench.readSnap('notebook'), 'expanded');
   assert.equal(bench.readSnap('stock'), 'compact');
 });

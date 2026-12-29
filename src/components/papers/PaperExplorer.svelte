@@ -12,7 +12,7 @@
   interface Year { year: string; papers: PaperLink[] }
   interface Unit { code: string; badge: string; title: string; years: Year[] }
 
-  // base: where this subject's paper pages live (the redesigned pages pass /next/<subject>/papers)
+  // base: where this subject's paper pages live (the redesigned pages pass /papers/<subject>)
   let { subject, subjectName, units, currentUnit, currentYear, currentLabel, base = `/papers/${subject}` }: {
     subject: string; subjectName: string; units: Unit[]; currentUnit: string; currentYear: string; currentLabel: string; base?: string;
   } = $props();

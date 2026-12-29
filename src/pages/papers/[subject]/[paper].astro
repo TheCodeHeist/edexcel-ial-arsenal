@@ -1,32 +1,63 @@
 ---
-/* One past paper, question by question: the question as printed, its mark scheme behind a toggle, and the
-   credit for where the paper came from. Questions not yet checked are listed with a link to the original.
-   The questions themselves are PaperQuestions.astro, shared with the redesigned page. */
+import CreditNote from '../../../components/blocks/credit-note/CreditNote.astro';
+/* The past-paper page (flat shell). The questions are drawn by PaperQuestions.astro; everything
+   around them is cut down so each fact shows once:
+   - one header instead of a status bar, a nav row and a header card: the unit, the series as the title, then
+     marks, time and question count on one line;
+   - one row of actions: Solve, the original PDFs, and Browse (whose button no longer repeats the paper's name);
+   - the credit for where the paper came from, in full, as one quiet line;
+   - no second nav at the bottom: the back link and Browse are at the top, and the marking bar ends the page.
+   One question at a time, picked from a question tree like a code editor's file explorer (QuestionTree.svelte): on a
+   desktop it's a window of its own on the left, beside the canvas, as the docked booklet is on the right (the page
+   gets <html data-explorer> and flat.css makes room); on phones and tablets it opens as a dropdown from a bar that
+   sticks under the top bar. Biology Unit 5's scientific article opens in the booklet's side panel. A channel's video of
+   the whole paper, where there is one, is linked under the actions (walkthroughs.json). */
 import Button from '../../../components/ui/button/Button.astro';
-import Base from '../../../layouts/Base.astro';
+import Shell from '../../../layouts/Shell.astro';
 import '../../../styles/papers.css';
-import { PAPER_SUBJECTS } from '../../../data/paperSubjects';
+import { NEXT_SUBJECTS } from '../../../data/paperSubjects';
 import type { Paper } from '../../../lib/papers/types';
-import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, safeUrl, notesFor, NO_MS_YET } from '../../../lib/papers/registry';
-import { kindCounts as countKinds } from '../../../lib/papers/paperView';
+import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, safeUrl, notesFor, paperWalkthroughs, NO_MS_YET } from '../../../lib/papers/registry';
+import Walkthrough from '../../../components/blocks/question-card/Walkthrough.astro';
+import { kindCounts, askedBefore } from '../../../lib/papers/paperView';
+import { cropUrl } from '../../../lib/papers/crops';
+import QuestionTree, { type TreeQuestion } from '../../../components/papers/QuestionTree.svelte';
+import QuestionPager from '../../../components/papers/QuestionPager.svelte';
 import TypeFilter from '../../../components/papers/TypeFilter.astro';
+import QuestionList from '../../../components/blocks/question-list/Root.astro';
+import { EX_BOOT } from '../../../lib/papers/explorerBoot';
 import PaperExplorer from '../../../components/papers/PaperExplorer.svelte';
 import SolveBar from '../../../components/papers/SolveBar.svelte';
+import PaperQuestions from '../../../components/papers/PaperQuestions.astro';
 import OwnAI from '../../../components/kernel/OwnAI.svelte';
 import { textPageOf } from '../../../lib/papers/textUnits';
-import PaperQuestions from '../../../components/papers/PaperQuestions.astro';
-import { cardClass } from '../../../components/ui/card/variants';
+import { scriptHash } from '../../../lib/cspInline';
 import Alert from '../../../components/ui/alert/Alert.astro';
 
 export function getStaticPaths() {
-  return PAPER_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
+  return NEXT_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({ params: { subject: s.id, paper: paperSlug(p) }, props: { p } })));
 }
 const { p } = Astro.props as { p: Paper };
-const s = PAPER_SUBJECTS.find((x) => x.id === p.subject)!;
+const s = NEXT_SUBJECTS.find((x) => x.id === p.subject)!;
 const unit = s.units.find((u) => u.code === p.unit);
+const base = `/papers/${s.id}`;
 const shown = p.questions.filter(isPublished).length;
 const notes = notesFor(p);
 const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
+const series = seriesName(p).replace(/ \(.*\)$/, '');   // 'January 2024', the variant shown as its own tag
+// a duration isn't recorded for every paper, so it's left out where it's missing
+const hm = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`);
+const time = p.durationMin ? hm(p.durationMin) : '';
+// the question tree's rows, and Biology Unit 5's article for the booklet panel
+const starred = askedBefore(p);
+const tree: TreeQuestion[] = p.questions.map((q) => ({ n: q.number, marks: q.marks, ready: isPublished(q), star: starred.has(q.number),
+  parts: q.parts.map((x) => ({ label: x.label, marks: x.marks, kind: x.kind })) }));
+const marks = Object.fromEntries(p.questions.map((q) => [q.number, q.marks]));
+const withArticle = p.questions.find((q) => isPublished(q) && q.article?.length);
+const article = withArticle && JSON.stringify({ q: withArticle.number, pages: withArticle.article!.map((c) => ({ src: cropUrl(c), w: c.w, h: c.h })) });
+// docks the question tree before the content is drawn (see explorerBoot.ts)
+Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
+const facts = [`${p.totalMarks} marks`, time, p.questions.length ? `${p.questions.length} questions` : ''].filter(Boolean);
 
 /* the whole paper, for the student's own AI (OwnAI.svelte) */
 const via = [...new Map([p.source.qp, ...(ms ? [ms] : [])].map((x) => [x.via.name, x.via])).values()];
@@ -45,62 +76,82 @@ const browse = s.units.map((u) => {
       shown: x.questions.filter(isPublished).length, total: x.questions.length, ...(x.id === p.id ? { current: true } : {}) })),
   })) };
 }).filter((u) => u.years.length);
-
-/* the question-type filter: how many cards have each kind */
-const kindCounts = countKinds(p.questions);
 ---
-<Base
+<Shell
+  hardNav
   title={`${p.unit} ${seriesName(p)}`}
   description={`Edexcel IAL ${s.name} ${p.unit} (${unit?.title}), ${seriesName(p)}: every question${ms ? ' with its mark scheme' : ' (mark scheme not published yet)'}.`}
-  tab="papers"
+  tab={s.id}
+  hue={s.hue}
   resume={`${p.unit} ${seriesName(p)}`}
-  status={{ label: `${p.unit} · ${seriesName(p)}`, hint: unit?.title ?? '' }}
-  stats={[{ label: 'Marks', value: p.totalMarks }, { label: 'Time', value: `${p.durationMin} min` }, { label: 'Questions', value: p.questions.length || '–' }]}
 >
-  <nav class="paper-nav" aria-label="Papers">
-    <Button href={`/papers/${s.id}/`}>All {s.name} papers</Button>
-    <SolveBar client:idle paper={p.id} place="top" />
-    <span class="spacer"></span>
-    <PaperExplorer client:idle subject={s.id} subjectName={s.name} units={browse} currentUnit={p.unit}
-      currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} />
-  </nav>
+  {tree.length > 0 && (
+    <QuestionList slot="side" label="Questions" cap="Questions" title={`${p.unit} · ${seriesName(p, true)}`} noun="questions">
+      <Fragment slot="top"><TypeFilter counts={kindCounts(p.questions)} noun={['question', 'questions']} /></Fragment>
+      <QuestionTree client:load questions={tree} />
+    </QuestionList>
+  )}
+  {article && <div hidden data-booklet-article={article}></div>}
+  {tree.length > 0 && <script is:inline set:html={EX_BOOT}></script>}
 
-  <header class={cardClass({ class: 'paper-head rise' })}>
-    <p class="eyebrow">{p.unit} · {unit?.title}</p>
-    <h2>{seriesName(p)}{p.variant && <span class="variant-note"> · Pearson's second paper of this series, for another time zone</span>}</h2>
-    <p class="credit">
-      Questions and mark schemes © Pearson Education Ltd. Question paper shared by{' '}
-      <a href={p.source.qp.via.url}>{p.source.qp.via.name}</a>{!ms ? '' : ms.via.name !== p.source.qp.via.name
-        ? <> and mark scheme by <a href={ms.via.url}>{ms.via.name}</a></> : ', with its mark scheme'}. {p.source.qp.via.credit}
-    </p>
+  <header class="pq-head">
+    <a class="pp-back" href={`${base}/#${p.unit}`}><span aria-hidden="true">←</span> {p.unit} papers</a>
+    <p class="s-eyebrow">{p.unit} · {unit?.title}</p>
+    <h1>{series}{p.variant && <span class="pq-variant" title="Pearson's second paper of this series, for another time zone">Paper {p.variant}<span class="sr-only">: Pearson's second paper of this series, for another time zone</span></span>}</h1>
+    <p class="pq-facts">{facts.join(' · ')}</p>
+
+    <div class="pq-acts">
+      <SolveBar client:idle paper={p.id} place="top" />
+      <Button href={safeUrl(p.source.qp.url)}>Question paper <span class="pq-ext">PDF</span></Button>
+      {ms && <Button href={safeUrl(ms.url)}>Mark scheme <span class="pq-ext">PDF</span></Button>}
+      {shown > 0 && <OwnAI client:idle paper={ownPaper} />}
+      <PaperExplorer client:idle subject={s.id} subjectName={s.name} units={browse} currentUnit={p.unit}
+        currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} base={base} />
+    </div>
+
+    <Walkthrough videos={paperWalkthroughs(p)} whole />
     {!ms && (
       <Alert class="paper-note" title="No mark scheme yet">{NO_MS_YET} Until
         then these questions stay out of mock papers; Kernel can still help you work through them.</Alert>
     )}
     {notes.paper && <Alert class="paper-note" title="Note">{notes.paper}</Alert>}
-    <div class="originals">
-      <Button href={safeUrl(p.source.qp.url)}>Original question paper (PDF)</Button>
-      {ms && <Button href={safeUrl(ms.url)}>Original mark scheme (PDF)</Button>}
-      {shown > 0 && <OwnAI client:idle paper={ownPaper} />}
-    </div>
     {p.questions.length === 0 && (
       <p class="pending-note">This paper hasn't been cut into questions yet; the original question paper above has all of it.</p>
     )}
     {shown < p.questions.length && (
       <p class="pending-note">{p.questions.length - shown} of {p.questions.length} questions are still being checked; use the original paper for those.</p>
     )}
+    <CreditNote variant="line">
+      Questions and mark schemes © Pearson Education Ltd. Question paper shared by{' '}
+      <a href={p.source.qp.via.url}>{p.source.qp.via.name}</a>{!ms ? '' : ms.via.name !== p.source.qp.via.name
+        ? <> and mark scheme by <a href={ms.via.url}>{ms.via.name}</a></> : ', with its mark scheme'}. {p.source.qp.via.credit}
+    </CreditNote>
   </header>
 
-  <TypeFilter counts={kindCounts} noun={['question', 'questions']} />
+  <div class="pq-body">
+    <h2 class="sr-only">Questions</h2>
+    {tree.length > 0 && <QuestionPager client:load place="top" marks={marks} />}
+    <div class="pq-one">
+      <PaperQuestions p={p} s={s} unit={unit} papersBase={base} topicsBase={`/papers/${s.id}/topics`} jump={false} articleInPanel sizer walkthroughs />
+    </div>
+    <noscript><style>.pq-one .qcard{display:block !important}</style></noscript>
+    {tree.length > 0 && <QuestionPager client:load place="bottom" marks={marks} />}
+    <SolveBar client:idle paper={p.id} place="bottom" />
+  </div>
+</Shell>
 
-  <PaperQuestions p={p} s={s} unit={unit} papersBase={`/papers/${s.id}`} />
+<script>
+  /* The question tree's window: beside the canvas on a desktop, else a dropdown from the question bar (QuestionPager).
+     Its docking, hiding and resizing, all remembered, are in explorerDock.ts. */
+  import { qnav } from '../../../lib/papers/paperNav.svelte';
+  import { mountExplorerDock } from '../../../lib/papers/explorerDock';
 
-  <SolveBar client:idle paper={p.id} place="bottom" />
-
-  <nav class="paper-nav bottom" aria-label="Papers">
-    <Button href={`/papers/${s.id}/`}>All {s.name} papers</Button>
-    <span class="spacer"></span>
-    <Button onclick="window.dispatchEvent(new Event('papers:browse'))">Browse papers</Button>
-  </nav>
-
-</Base>
+  const root = document.documentElement;
+  // on a phone the list of papers that asked a part before starts folded: it could be taller than the question itself
+  if (root.dataset.surface === 'phone') for (const d of document.querySelectorAll<HTMLDetailsElement>('.seen-more')) d.open = false;
+  if (document.getElementById('pq-ex')) mountExplorerDock((open) => { qnav.exOpen = open; });
+  /* Biology Unit 5: the article opens in the booklet's side panel (DataBooklet.svelte) */
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element).closest?.('[data-open-article]')) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'article' }));
+  });
+</script>

@@ -11,7 +11,7 @@ const near=(a,b,d=.75)=>Math.abs(a-b)<=d;
 const modes=[['catalyst','Reaction'],['collide','Experiment'],['cp','Practical'],['k','Constant']];
 const node=(p,name)=>p.locator('.seg[aria-label="'+name+'"]:visible').first();
 const items=g=>g.locator(':scope > button');
-const goto=(p,layout,hash)=>p.goto(new URL((layout==='next'?'/next':'')+'/chemistry/kinetics-lab/#'+hash,base).href,{waitUntil:'domcontentloaded'});
+const goto=(p,layout,hash)=>p.goto(new URL('/chemistry/kinetics-lab/#'+hash,base).href,{waitUntil:'domcontentloaded'});
 async function open(p,layout,mode,label) {
   await goto(p,layout,mode);
   const group=node(p,label);
@@ -170,9 +170,9 @@ async function otherLabs(){
   const ctx=await context({viewport:size(320,568)}), p=await ctx.newPage();p.setDefaultTimeout(25000);
   try{
     for(const [path,label,names] of [
-      ['/next/maths/stats-lab/#dist','Distribution',['N','B','Po','U']],
-      ['/next/maths/mechanics-lab/#circle','Circular motion type',['Vertical Circle','Conical','Banked']],
-      ['/next/chemistry/energetics-lab/#entropy','Phase',['Solid','Liquid','Gas','Decomp']],
+      ['/maths/stats-lab/#dist','Distribution',['N','B','Po','U']],
+      ['/maths/mechanics-lab/#circle','Circular motion type',['Vertical Circle','Conical','Banked']],
+      ['/chemistry/energetics-lab/#entropy','Phase',['Solid','Liquid','Gas','Decomp']],
     ]){
       await p.goto(new URL(path,base).href,{waitUntil:'domcontentloaded'});
       const group=node(p,label);
@@ -224,7 +224,7 @@ async function unaffected(viewport,surface,layout,home=false){
     const p=await ctx.newPage();
     let group;
     if(home){
-      await p.goto(new URL('/next/',base).href,{waitUntil:'domcontentloaded'});
+      await p.goto(new URL('/',base).href,{waitUntil:'domcontentloaded'});
       group=p.locator('#all-tools .seg').first();
       await group.waitFor();
       assert.equal(await items(group).count(),5);
@@ -245,7 +245,6 @@ try{
    for(const viewport of [size(390,844),size(320,568),size(667,375)])await phone(viewport);
    await a11y(size(320,568));
    await unaffected(size(320,568),'phone','next',true);
-   await unaffected(size(390,844),'phone','classic');
    await unaffected(size(820,1180),'tablet','next');
    await unaffected(size(1280,900),'desktop','next');
  }
