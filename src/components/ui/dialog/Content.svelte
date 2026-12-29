@@ -16,7 +16,7 @@
 
   let {
     label, size = 'md', align = 'top', kind = 'dialog', snapPoints, snap = $bindable(0), dismissible = true,
-    closeThreshold = 0.3, fitInitialSnap = false, sheetPreset, calmPhoneMotion = false, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
+    closeThreshold = 0.3, fitInitialSnap = false, sheetPreset, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
   }: Omit<HTMLDialogAttributes, 'class' | 'children' | 'open'> & {
     /** what a screen reader announces, when the dialog has no <Dialog.Title> */
     label?: string;
