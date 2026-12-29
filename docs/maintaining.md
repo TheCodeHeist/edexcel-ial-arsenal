@@ -140,4 +140,9 @@ To check a page, open it in a browser with the API on and run this in the consol
   work in `onPage(import.meta.url, (signal) => { … })`, pass `{ signal }` to listeners on `window` or `document`, and
   disconnect observers when `signal` aborts. Otherwise it only runs on the first page, or its listeners pile up. A
   page whose script can't do that passes `hardNav` to `Shell` and loads normally.
+- Added pages (a new series, a course)? Run `node scripts/address-check.mjs --add` after a build and commit
+  `scripts/addresses.json`, so their addresses are protected too. Never delete a line to make the check pass: keep the
+  page, or redirect it in `vercel.json`.
+- A lab that behaves differently on the redesign's phones asks `watchNextPhone` or `isNextPhone`, which go by the page
+  it's on. Don't read the saved design (`getLayout`) for it.
 - Never use the class name `.wrap` inside a lab; it's the page wrapper. Scope generic class names under the tab's root.

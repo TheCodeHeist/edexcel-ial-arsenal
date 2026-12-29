@@ -44,6 +44,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
   window or a dropdown, whichever was used last; hiding the side window only tucks it away, so the question bar brings
   it back as a side window. Its width is dragged from the gutter and kept. One controller does all four pages
   (`explorerDock.ts`), with the same rule before first paint in `explorerBoot.ts`.
+- **The redesign replaces Classic completely, at Classic's addresses** (owner, 2026-12-29, #313). No switcher stays
+  behind: two designs would mean two of everything to keep right. The new pages take over the public addresses
+  (`/papers/<subject>/…`, `/<subject>/<lab>/`) and `/next/…` redirects, because printed QR codes, search results and AI
+  assistants already point at the public ones. `scripts/address-check.mjs` fails the build if an address the site has
+  served (`scripts/addresses.json`) stops working.
 - **The labs live in the redesign's shell** (owner, 2026-12-23; this replaces "one version, two looks"). All 16 moved
   one at a time on 2026-12-23. Each lab has a second page at `/next/<subject>/<slug>/` on `LabShell.astro`: the same
   frame, bar, Ask button and footer as every redesigned page, and the redesign's page header (back pill to the

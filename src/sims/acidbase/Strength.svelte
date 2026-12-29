@@ -11,9 +11,7 @@
   import { Carousel } from '../../components/ui/carousel';
   /* Strong vs Weak Acids/Bases, Ka & Kw(T): 3D dissociation box + live pH calculation (Spec 14.1–14.8). */
   import { onMount } from 'svelte';
-  import { getLayout } from '../../lib/layoutChoice';
-  import { getSurface } from '../../lib/surface';
-  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import { isNextPhone, watchNextPhone } from '../../lib/watchNextPhone';
   import { SimControls } from '../../components/ui/drawer';
   import View3D from './View3D.svelte';
   import type { StrengthLook } from './strength3d';
@@ -32,7 +30,7 @@
 
   const sp = $derived(SPECIES.find((s) => s.id === prefs.id) ?? SPECIES[2]);
   const res = $derived(calcStrength(sp, prefs.conc, prefs.tempC));
-  let phoneBeta = $state(getLayout() === 'next' && getSurface().surface === 'phone');
+  let phoneBeta = $state(isNextPhone());
   const manualWorkspace = $derived(phoneBeta && !off);
   onMount(() => watchNextPhone((active) => { phoneBeta = active; }));
   const pauseAtTemperature = $derived(phoneBeta && sp.kind === 'water');

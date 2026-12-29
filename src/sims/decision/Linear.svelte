@@ -10,8 +10,7 @@
   import { onMount } from 'svelte';
   import { Persistent } from '../../components/ui/drawer';
   import { drawerSnapMemory } from '../../lib/drawerSnapMemory';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
-  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import Seg from '../../components/ui/Seg.svelte';
   import { vertices, optimum, integerOptimum, range, regionPolygon, objective, feasible, fmt, conText, type Con, type Pt } from './lp';
 
@@ -20,13 +19,7 @@
   let mobileBeta = $state(false);
   const manualWorkspace = $derived(mobileBeta && !hidden);
   const heightPreference = drawerSnapMemory('decision:linear', () => 'compact');
-  onMount(() => {
-    initLayout(); initSurface();
-    const sync = () => { mobileBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
-    sync();
-    const stopLayout = onLayout(sync), stopSurface = onSurface(sync);
-    return () => { stopLayout(); stopSurface(); };
-  });
+  onMount(() => watchNextPhone((active) => { mobileBeta = active; }));
 
   const lp = $derived(prefs.lp);
   const rg = $derived(range(lp));
