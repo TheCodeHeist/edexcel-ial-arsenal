@@ -803,7 +803,7 @@
 
 /* Ordinary Next phone sheets use the Contribution form's opaque chrome,
    not its content layout. Persistent lab pills and anchored popovers are separate. */
-:root[data-surface="phone"] .flat :is(.ui-dialog-box,.ui-popover[data-sheet],.kx-panel){
+:root[data-surface="phone"] .flat :is(.ui-dialog-box,.ui-popover[data-sheet]){
   background:var(--form-sheet-surface);border:1px solid var(--form-sheet-rim);border-bottom:0;
   border-radius:var(--sheet-r);box-shadow:var(--sheet-shadow);
   -webkit-backdrop-filter:none;backdrop-filter:none;corner-shape:round
@@ -820,8 +820,11 @@
 :root[data-surface="phone"] .flat .ui-popover[data-sheet]>.ui-grab{
   margin-inline:calc(-1 * var(--form-sheet-gutter))
 }
-:root[data-surface="phone"] .flat .kx-panel .kx-head{
-  padding-inline:var(--form-sheet-gutter)
+:root[data-surface="phone"] .flat .perf-pop[data-sheet]:popover-open{
+  display:flex;flex-direction:column;overflow:hidden
+}
+:root[data-surface="phone"] .flat .perf-pop[data-sheet] .perf-settings-scroll{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none
 }
 /* no wordmark on a phone, but it's still the page's main heading, so it stays for screen readers */
 :root[data-surface="phone"] .flat .masthead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}

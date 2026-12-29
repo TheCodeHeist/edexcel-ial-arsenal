@@ -52,8 +52,9 @@ in view.
   The same motion applies to a responsive popover only if it already opens as a bottom drawer (such as Settings);
   it synchronizes its existing popover scrim. Dialogs that actually become ordinary sheets in Next on a phone
   also share the Contribution form timing and synchronized scrim. This includes Home Search and Formula & Data
-  Booklet, without changing their dialog content or desktop presentation. Kernel keeps its full-height layout
-  and shares the phone enter/exit constants. Anchored popovers and desktop/Classic surfaces keep their motion.
+  Booklet, without changing their dialog content or desktop presentation. Kernel is a separate full-height
+  chat workspace: it keeps its existing motion and layout, but shares the 44px Home launcher. Anchored
+  popovers and desktop/Classic surfaces keep their motion.
 - The original New Design phone lab dock is a deliberate real-layout variant of `PersistentGroup`.
   Its opted-in `realMorph` keeps the clickable rounded box, full-width notch, lower lip and stationary
   launcher in the same real geometry throughout motion. It uses the original calm 360ms trajectory for
@@ -116,7 +117,8 @@ leave it in. Don't add a Done button to a sheet.
   18px icon and 4px gap, without changing their panel contents or the tablet/desktop header.
 - Ordinary Next phone overlays use the **Contribution form's opaque sheet chrome**: shared
   `--form-sheet-surface` and `--form-sheet-rim`, `--sheet-r` corners, `--sheet-shadow`, and no glass blur.
-  The form gutter is 18px; the Booklet uses the reference header inset (4px top, 10px bottom).
+  The form gutter is 18px; the Booklet uses the reference header inset (4px top, 10px bottom). Search and the
+  Booklet retain their dedicated result/content scroll areas; Settings keeps an independent scrolling body.
   Keep each overlay's content structure, safe areas and natural height. This is a surface preset, not a
   common height or a redesign of the Contribution form itself.
 - It hangs 48px (`--ui-sheet-under`) below the screen's edge, out of sight, so the spring and the rubber band never

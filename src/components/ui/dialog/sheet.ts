@@ -88,8 +88,8 @@ const reduced = () =>
 const OPEN_EASE = 'cubic-bezier(.32,1.28,.5,1)';   // a small overshoot: the sheet lands, it doesn't stop dead
 const SETTLE_EASE = 'cubic-bezier(.2,.85,.25,1)';  // --sheet-ease
 const AWAY_EASE = 'cubic-bezier(.4,0,.8,.4)';
-export const CALM_EASE = 'cubic-bezier(.2,.8,.23,1)';
-export const CALM_MS = 360;
+const CALM_EASE = 'cubic-bezier(.2,.8,.23,1)';
+const CALM_MS = 360;
 const rubber = (over: number) => 36 * (1 - Math.exp(-over / 90));
 // the layout viewport: unlike visualViewport it doesn't shrink when a phone keyboard opens, so the sheet keeps its size
 const screenH = () => document.documentElement.clientHeight || innerHeight;
