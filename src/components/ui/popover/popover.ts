@@ -52,10 +52,21 @@ const closing = new WeakMap<HTMLElement, () => void>();
 const phone = () => document.documentElement.dataset.surface === 'phone';
 
 /** Stops the click that follows a press (the press already did its job). */
-function swallowClick() {
-  const stop = (e: Event) => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); };
+function swallowClick(origin: PointerEvent) {
+  // The synthetic click belonging to this dismissal is blocked. If another
+  // genuine press starts first, remove the guard: it must not eat a new tap.
+  const clear = () => {
+    document.removeEventListener('click', stop, true);
+    document.removeEventListener('pointerdown', nextPress, true);
+  };
+  const nextPress = (e: PointerEvent) => { if (e !== origin) clear(); };
+  const stop = (e: Event) => {
+    clear();
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  };
   document.addEventListener('click', stop, { capture: true, once: true });
-  setTimeout(() => document.removeEventListener('click', stop, { capture: true }), 700);
+  document.addEventListener('pointerdown', nextPress, true);
+  setTimeout(clear, 700);
 }
 
 /** Puts `box` beside `anchor` on the screen. Exported for anything that has to place a box the same way. */
@@ -194,7 +205,7 @@ export function openPopover(box: HTMLElement, anchor: HTMLElement, opts: Popover
     // A sheet's dimmed backdrop doesn't catch taps the way a dialog's does (a popover's ::backdrop lets them
     // through), so the tap that closes a sheet is stopped here: it only closes, and never opens a link under it.
     // On a wide screen the press goes on, so a click on another button works first time.
-    if (sheet) { e.preventDefault(); e.stopPropagation(); swallowClick(); }
+    if (sheet) { e.preventDefault(); e.stopPropagation(); swallowClick(e); }
     dismiss();
   };
   const onKey = (e: KeyboardEvent) => {

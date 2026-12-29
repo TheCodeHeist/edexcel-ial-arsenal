@@ -634,9 +634,11 @@ import Checkbox from '../ui/checkbox/Checkbox.astro';
     done.addEventListener('click', () => { forgetSuggestion(source.key); motion.close(); });
     get('[data-close]').addEventListener('click', motion.close);
     dialog.addEventListener('close',()=>{
+      if (dialog.open) return; // stale native close event after quick reopen
       stopChecking();
       if (signal.aborted) return;
-      if (trigger?.isConnected) trigger.focus({preventScroll:true});
+      // The early phone close already restored native focus. Do not steal a later tap.
+      if (!dialog.hasAttribute('data-exit-visual') && trigger?.isConnected) trigger.focus({preventScroll:true});
       trigger=null;
       // The address asked for the form once. Without this, a refresh would open it again.
       if (readSuggestUrl(location.href, location.origin)) history.replaceState(history.state, '', location.pathname);
