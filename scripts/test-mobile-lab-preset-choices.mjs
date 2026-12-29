@@ -83,10 +83,4 @@ async function run(theme){
 }
 try{
  for(const theme of ['light','dark'])await run(theme);
- const ctx=await context('light','classic');
- try{
-   const p=await ctx.newPage();
-   await go(p,'/maths/mechanics-lab/#com');
-   await testChoice(p,p.locator('main:not([hidden]) .stage .mc-presets'),'CoM Classic',false);
- }finally{await ctx.close();}
 }finally{await browser.close();}

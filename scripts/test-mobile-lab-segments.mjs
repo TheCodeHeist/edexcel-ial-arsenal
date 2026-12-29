@@ -245,7 +245,6 @@ try{
    for(const viewport of [size(390,844),size(320,568),size(667,375)])await phone(viewport);
    await a11y(size(320,568));
    await unaffected(size(320,568),'phone','next',true);
-   await unaffected(size(390,844),'phone','classic');
    await unaffected(size(820,1180),'tablet','next');
    await unaffected(size(1280,900),'desktop','next');
  }

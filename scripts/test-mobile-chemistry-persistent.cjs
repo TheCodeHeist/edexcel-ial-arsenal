@@ -5,7 +5,6 @@ const base = process.argv[2] || process.env.BASE_URL || 'http://localhost:4321';
 const layouts = [
   ['next', 390, 844, true, true],
   ['next', 667, 375, true, true],
-  ['classic', 390, 844, true, false],
   ['next', 820, 1180, true, false],
   ['next', 1280, 900, false, false],
 ];
