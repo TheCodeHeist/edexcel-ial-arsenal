@@ -19,6 +19,8 @@ import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
 import SimWorkspace from '../components/ui/SimWorkspace.svelte';
 import Logo from '../components/ui/Logo.astro';
+import NavigationDock from '../components/blocks/navigation-dock/NavigationDock.svelte';
+import { TOOLS } from '../data/tools';
 import { NEXT_SUBJECTS } from '../data/paperSubjects';
 import type { Subject as PaperSubjectId } from '../lib/papers/types';
 
@@ -51,7 +53,19 @@ const onContribute = Astro.url.pathname.startsWith('/contribute');
 // No Past papers tab: every subject page leads with its own past papers, so a separate tab only repeated them.
 const HOME_ICON = '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>';
 const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: '/', icon: HOME_ICON },
-  ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `$"/"${s.id}/`, icon: s.icon }))];
+  ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `/${s.id}/`, icon: s.icon }))];
+const navigationModules = [
+  ...tabs.map(t => ({ ...t, group: 'Subjects and home' })),
+  { id:'tools', name:'Tools', short:'Tools', action:'tools' as const, icon:'icon:sliders', group:'Study destinations' },
+  { id:'papers', name:'Past Papers', short:'Papers', action:'papers' as const, icon:'icon:paper', group:'Study destinations' },
+  { id:'courses', name:'Courses', short:'Courses', action:'courses' as const, icon:'icon:notebook', group:'Study destinations' },
+  { id:'search', name:'Search', short:'Search', action:'search' as const, icon:'icon:search', group:'Quick actions' },
+  { id:'booklet', name:'Formula Booklet', short:'Booklet', action:'booklet' as const, icon:'icon:booklet', group:'Quick actions' },
+];
+const navigationSubjects = NEXT_SUBJECTS.map(s=>({
+  id:s.id,name:s.name,short:s.short,icon:s.icon, papersHref:'/papers/'+s.id+'/',coursesHref:'/'+s.id+'/courses/',
+  tools:TOOLS.filter(t=>t.subject===s.id).map(t=>({title:t.title,href:t.href}))
+}));
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
 import bootRaw from '../scripts/boot-site.js?raw';
 import { withSurfaceRule } from '../lib/bootScript';
@@ -132,7 +146,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
         {stats.length > 0 && <div class="bar-stats">{stats.map((s) => <span class="stat"><small>{s.label}</small><b>{s.value}</b></span>)}</div>}
         <CommandPalette client:load />
         <DataBooklet client:load />
-        <PerfPicker client:load />
+        <PerfPicker client:load navigationDock={!lab} />
         {/* Kernel's one place on these pages: a floating button covered the page. Its glowing edge is in flat.css. */}
         <button type="button" class="bar-kx" data-kernel-open aria-haspopup="dialog" aria-keyshortcuts="Alt+K" title="Ask Kernel (Alt+K)" aria-label="Ask Kernel, the AI helper">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9Z" /><path class="tw" d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z" /></svg><span>Ask</span>
@@ -163,16 +177,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     </footer>
   </div>
 
-  <nav class="app-tabbar" aria-label="App navigation">
-    {tabs.map((t) => (
-      <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
-        <span class="app-tab-i" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={t.icon} />
-        </span>
-        <span class="app-tab-l">{t.short}</span>
-      </a>
-    ))}
-  </nav>
+  {!lab && <NavigationDock client:load modules={navigationModules} subjects={navigationSubjects} initial={tabs.map(t=>t.id)} {tab} pathname={Astro.url.pathname} />}
   {lab && <SimWorkspace client:load />}
   <Kernel client:load />
   <ContributionDialog />
