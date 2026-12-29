@@ -16,7 +16,8 @@
   import * as Popover from './popover';
   import { coverModesDock, resetModesDock, revealModesDock } from './drawer/modesDock';
   import { buttonClass } from './button';
-  import { initLayout, getLayout, onLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
+  import { mapHrefToLayout } from '../../lib/layoutChoice';
+  import { inShell as pageInShell } from '../../lib/watchNextPhone';
   import { getSurface, onSurface } from '../../lib/surface';
   import { kernel } from '../../lib/kernel/store.svelte';
   import AskElsewhere from '../kernel/AskElsewhere.svelte';
@@ -45,24 +46,20 @@
   const modesOwner = {};
   let queuedTool: Tool | null = null;
   let queuedQuickTool: Tool | null = null;
-  let ly = $state<LayoutChoice>('classic');
-  const betaPhone = $derived(ly === 'next' && phone);
-  const originalHeader = $derived(betaPhone && phoneHeaderFidelity);
-  const backHref = $derived(mapHrefToLayout(back.href, ly));
   // The labs are client-only apps, so the shell is already in the document when this runs: no flash of the other header.
-  const inShell = typeof document !== 'undefined' && document.documentElement.dataset.ui === 'flat';
+  const inShell = pageInShell();
+  const betaPhone = $derived(inShell && phone);
+  const originalHeader = $derived(betaPhone && phoneHeaderFidelity);
+  const backHref = $derived(mapHrefToLayout(back.href, inShell ? 'next' : 'classic'));
   // In the shell the back pill names the subject page it goes to, as on every redesign page.
   const backLabel = $derived(inShell ? (SUBJECTS.find((s) => back.href.replace(/\//g, '') === s.id)?.name ?? back.label) : back.label);
   const shellHead = $derived(inShell && !phone);
 
   onMount(() => {
-    initLayout();
-    ly = getLayout();
     phone = getSurface().surface === 'phone';
-    const offLayout = onLayout((s) => (ly = s));
     const offSurface = onSurface((s) => (phone = s.surface === 'phone'));
     return () => {
-      offLayout(); offSurface();
+      offSurface();
       resetModesDock(modesOwner);
       if (activeOverlay) onPhoneOverlayChange?.(false, activeOverlay);
     };

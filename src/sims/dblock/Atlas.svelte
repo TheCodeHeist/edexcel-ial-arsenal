@@ -1,8 +1,7 @@
 <script lang="ts">
   /* The colour atlas: every species (by metal) and every reaction (cards or flowcharts), with self-test. */
   import { onMount, tick } from 'svelte';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
-  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import { watchNextPhone } from '../../lib/watchNextPhone';
   import { chem, ox } from '../../lib/chem';
   import { enter, fadeIn } from '../../lib/motion';
   import { Collapsible } from '../../components/ui/collapsible';
@@ -29,13 +28,7 @@
 
   let collapsible = $state(false);
   let collapsed = $state<Partial<Record<MetalId, boolean>>>({});
-  onMount(() => {
-    initLayout(); initSurface();
-    const update = () => (collapsible = getLayout() === 'next' && getSurface().surface === 'phone');
-    update();
-    const stopLayout = onLayout(update), stopSurface = onSurface(update);
-    return () => { stopLayout(); stopSurface(); };
-  });
+  onMount(() => watchNextPhone((active) => { collapsible = active; }));
 
   const bySpecies = METALS.map((m) => [m, Object.keys(SP).filter((id) => SP[id].m === m)] as const);
   const list = $derived(T.map((t, i) => ({ t, i }))

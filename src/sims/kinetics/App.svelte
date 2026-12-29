@@ -6,8 +6,7 @@
      #equil (dynamic equilibrium, Le Chatelier), #k (Kc and Kp), #industry (compromise, K and temperature,
      ΔStotal = R ln K) and #practice. Each tab owns its prefs and reports its own status numbers. */
   import { onMount, tick } from 'svelte';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
-  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import { isNextPhone, watchNextPhone } from '../../lib/watchNextPhone';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -647,16 +646,13 @@
     },
   ]);
 
-  let phoneBeta = $state(getLayout() === 'next' && getSurface().surface === 'phone');
+  let phoneBeta = $state(isNextPhone());
   onMount(() => {
-    initLayout(); initSurface();
-    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
-    update();
-    const stopLayout = onLayout(update), stopSurface = onSurface(update);
+    const stopPhone = watchNextPhone((active) => { phoneBeta = active; });
     addEventListener('hashchange', fromHash);
     glint('.exbtn,.qpanel');
     const unprovide = kernelTools();
-    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopPhone(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 

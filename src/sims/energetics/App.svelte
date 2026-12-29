@@ -2,8 +2,7 @@
   /* Energetics Lab: Edexcel IAL Chemistry Unit 2 (Topic 6, CP 2) and Unit 4 (Topic 12: Born–Haber, Entropy & ΔG).
      Tabs with hash routes: #calorimetry, #hess, #bonds, #bornhaber, #entropy, #practice. */
   import { onMount, tick } from 'svelte';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
-  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import { isNextPhone, watchNextPhone } from '../../lib/watchNextPhone';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -35,7 +34,7 @@
   const topic = persisted<{ t: Topic | 'all' }>('energetics-topic', { t: 'all' });
   score.streak = 0;
 
-  let phoneBeta = $state(getLayout() === 'next' && getSurface().surface === 'phone');
+  let phoneBeta = $state(isNextPhone());
   let mode = $state<Mode>('calorimetry');
   let calRef = $state<ReturnType<typeof Calorimetry>>();
   const views: Record<Mode, HTMLElement | undefined> = $state({
@@ -283,14 +282,11 @@
   ]);
 
   onMount(() => {
-    initLayout(); initSurface();
-    const update = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
-    update();
-    const stopLayout = onLayout(update), stopSurface = onSurface(update);
+    const stopPhone = watchNextPhone((active) => { phoneBeta = active; });
     addEventListener('hashchange', fromHash);
     glint('.panel,.qpanel');
     const unprovide = kernelTools();
-    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopPhone(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 

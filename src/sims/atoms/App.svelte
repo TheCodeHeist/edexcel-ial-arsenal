@@ -2,9 +2,7 @@
   /* Atoms & Bonding Lab: Edexcel IAL Chemistry Unit 1 (WCH11) + Intermolecular Forces (Topic 8).
      Tabs with hash routes: #shapes, #orbitals, #ie, #lattices, #imf, #massspec, #practice. */
   import { onMount, tick } from 'svelte';
-  import { getLayout } from '../../lib/layoutChoice';
-  import { getSurface } from '../../lib/surface';
-  import { watchNextPhone } from '../../lib/watchNextPhone';
+  import { isNextPhone, watchNextPhone } from '../../lib/watchNextPhone';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -29,7 +27,7 @@
   type Stats = [string, string | number][];
 
   // Saved choices still win, including visits that first open a different Atoms tab.
-  const phoneShapesDefaults = getLayout() === 'next' && getSurface().surface === 'phone';
+  const phoneShapesDefaults = isNextPhone();
   const shapes = persisted<ShapesPrefs>('atoms-shapes', phoneShapesDefaults ? { ...SHAPES, showDipoles: true } : SHAPES);
   const orbitals = persisted<OrbitalsPrefs>('atoms-orbitals', ORBITALS);
   const ie = persisted<IePrefs>('atoms-ie', IE_PREFS);
@@ -40,7 +38,7 @@
   const topic = persisted<{ t: Topic | 'all' }>('atoms-topic', { t: 'all' });
   score.streak = 0;
 
-  let phoneBeta = $state(getLayout() === 'next' && getSurface().surface === 'phone');
+  let phoneBeta = $state(isNextPhone());
   let mode = $state<Mode>('shapes');
   let ieRef = $state<ReturnType<typeof Ionisation>>();
   let massRef = $state<ReturnType<typeof MassSpec>>();
