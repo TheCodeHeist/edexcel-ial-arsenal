@@ -13,7 +13,7 @@ export class BornHaberScene extends Stage3D<BHLook> {
   #lastKey = '';
 
   constructor(canvas: HTMLCanvasElement, small: boolean) {
-    super(canvas, small, { cam: [0.5, 1.8, 9.8], target: [0, 0.2, 0], bloom: [0.45, 0.4, 0.74] });
+    super(canvas, small, { cam: [0.5, 1.8, 9.8], target: [0, 0.2, 0], fit: 1.4, bloom: [0.45, 0.4, 0.74] });
     this.scene.add(new THREE.AmbientLight(0xdbe4ff, 0.78));
     const k = new THREE.DirectionalLight(0xffffff, 1.3);
     k.position.set(6, 9, 7);

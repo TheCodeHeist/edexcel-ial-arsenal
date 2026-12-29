@@ -45,7 +45,8 @@
 /* ---------- the window: frame + canvas ---------- */
 /* the scrollbar's track shows the frame through it, instead of a strip of another colour down the right edge */
 :root[data-ui="flat"]{background:linear-gradient(color-mix(in srgb,var(--b2) 32%,var(--frame)),var(--frame) 50%,color-mix(in srgb,var(--b3) 30%,var(--frame))) fixed;scrollbar-color:color-mix(in srgb,var(--ink) 30%,transparent) transparent}
-.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.55}
+/* body.flat, not .flat: the labs also call an unboxed chip row "flat", and the page's colour and padding showed behind it. */
+body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.55}
 .flat .frame{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
     radial-gradient(55% 60% at 0% 0%,color-mix(in srgb,var(--b1) 42%,transparent),transparent 72%),
@@ -671,7 +672,7 @@
   :root[data-ui="flat"]:is([data-booklet-docked],[data-explorer]){overflow:visible !important}
   :root:is([data-booklet-docked],[data-explorer]) body.flat{display:block !important;height:auto !important;overflow:visible !important;padding:0 !important}
   :root:is([data-booklet-docked],[data-explorer]) .flat .canvas{overflow:visible !important;height:auto !important}
-  .flat{padding:0;background:#fff}
+  body.flat{padding:0;background:#fff}
   .flat :is(.frame,.bloom,.bar,.contrib-banner,.app-tabbar,.foot,.pq-acts,.pp-back,.type-filter,.pq-ex,.pq-ex-bg,.pq-top,.pq-pager){display:none !important}
   .flat .canvas{border:0;box-shadow:none;background:#fff}
 }
@@ -779,7 +780,7 @@
 
 /* ---------- phone: the canvas goes edge to edge and becomes the app ---------- */
 :root[data-ui="flat"][data-surface="phone"]{--gap:0px}
-:root[data-surface="phone"] .flat{padding-left:0;padding-right:0;padding-top:0}
+:root[data-surface="phone"] body.flat{padding-left:0;padding-right:0;padding-top:0}
 :root[data-surface="phone"] .flat .contrib-banner{padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;font-size:12px}
 :root[data-surface="phone"] .flat .canvas{min-height:100dvh;border-width:1px 0 0;border-radius:var(--r-canvas) var(--r-canvas) 0 0;box-shadow:none}
 :root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas,:root[data-surface="phone"] .flat.no-ribbon .canvas{border-radius:0;border-top:0}

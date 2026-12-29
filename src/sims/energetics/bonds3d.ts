@@ -16,7 +16,7 @@ export class BondsScene extends Stage3D<BondsLook> {
   #lastKey = '';
 
   constructor(canvas: HTMLCanvasElement, small: boolean) {
-    super(canvas, small, { cam: [0, 1.8, 7.0], target: [0, 0, 0], bloom: [0.45, 0.4, 0.74] });
+    super(canvas, small, { cam: [0, 1.8, 7.0], target: [0, 0, 0], fit: 1.25, bloom: [0.45, 0.4, 0.74] });
     this.scene.add(new THREE.AmbientLight(0xdbe4ff, 0.8));
     const k = new THREE.DirectionalLight(0xffffff, 1.3);
     k.position.set(5, 8, 6);

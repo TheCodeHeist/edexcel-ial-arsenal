@@ -64,7 +64,33 @@ export function glowTexture() {
   return t;
 }
 
-/** A text label as a sprite (for parts of an apparatus). Height h in world units. */
+/* On a phone the view is so small that a label sized in world units came out about 5px high. There, just before it is
+   drawn, a label grows until its text is readable, and slides along so that it isn't cut by the edge of the view.
+   A label whose own place is out of sight is left alone. Wider views are drawn exactly as before. */
+const SMALL_VIEW = 480, TEXT_PX = 9, MAX_GROW = 2.2, EDGE_PX = 4;
+const at = new THREE.Vector3(), viewSize = new THREE.Vector2();
+function fitLabel(this: THREE.Object3D, renderer: THREE.WebGLRenderer, _scene: THREE.Scene, camera: THREE.Camera) {
+  const s = this as THREE.Sprite;
+  s.center.set(0.5, 0.5);
+  renderer.getSize(viewSize);
+  if (viewSize.x > SMALL_VIEW || !(camera instanceof THREE.PerspectiveCamera)) return;
+  const m = s.matrixWorld.elements;
+  at.setFromMatrixPosition(s.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+  if (at.z > -0.05) return;
+  const pxPerUnit = viewSize.y / (2 * Math.tan((camera.fov * Math.PI) / 360) * -at.z);
+  let w = Math.hypot(m[0], m[1], m[2]) * pxPerUnit, h = Math.hypot(m[4], m[5], m[6]) * pxPerUnit;
+  const grow = Math.min(s.userData.maxGrow ?? MAX_GROW, Math.max(1, TEXT_PX / (h * LABEL_TEXT)));
+  if (grow > 1) { for (let i = 0; i < 8; i++) m[i] *= grow; w *= grow; h *= grow; }   // three.js works the matrix out afresh every frame
+  at.applyMatrix4(camera.projectionMatrix);
+  if (Math.abs(at.x) > 1 || Math.abs(at.y) > 1) return;
+  const x = ((at.x + 1) / 2) * viewSize.x, y = ((at.y + 1) / 2) * viewSize.y;
+  const inside = (v: number, half: number, size: number) => (half * 2 + EDGE_PX * 2 > size ? size / 2 : Math.max(half + EDGE_PX, Math.min(size - half - EDGE_PX, v)));
+  s.center.set(0.5 - (inside(x, w / 2, viewSize.x) - x) / w, 0.5 - (inside(y, h / 2, viewSize.y) - y) / h);
+}
+const LABEL_TEXT = 48 / 68;   // how much of a label's height is its text: see fs below
+
+/** A text label as a sprite (for parts of an apparatus). Height h in world units. Set userData.maxGrow lower on labels that
+    stand close together, so they don't cover each other on a phone. */
 export function label(text: string, h = 0.4, color = '#dfe6ff') {
   const c = document.createElement('canvas');
   const g = c.getContext('2d')!;
@@ -82,6 +108,7 @@ export function label(text: string, h = 0.4, color = '#dfe6ff') {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
   s.scale.set((h * w) / (fs + 20), h, 1);
   s.renderOrder = 10;
+  s.onBeforeRender = fitLabel;
   return s;
 }
 
@@ -109,7 +136,9 @@ export function pointCloud(n: number, px: { value: number }) {
   };
 }
 
-export interface StageOpts { bloom?: [strength: number, radius: number, threshold: number]; fov?: number; cam?: [number, number, number]; target?: [number, number, number]; bg?: number }
+export interface StageOpts { bloom?: [strength: number, radius: number, threshold: number]; fov?: number; cam?: [number, number, number]; target?: [number, number, number]; bg?: number;
+  /** the narrowest view (width ÷ height) the whole scene fits in; in a narrower one the camera stands further back */
+  fit?: number }
 
 export abstract class Stage3D<L> {
   readonly renderer: THREE.WebGLRenderer;
@@ -142,6 +171,8 @@ export abstract class Stage3D<L> {
   #ro: ResizeObserver;
   #home: THREE.Vector3;
   #target: THREE.Vector3;
+  #fit: number;
+  #back = 1;   // how much further back than #home the camera stands, for #fit
 
   constructor(readonly canvas: HTMLCanvasElement, small = false, o: StageOpts = {}) {
     this.small = small;
@@ -156,6 +187,7 @@ export abstract class Stage3D<L> {
     this.camera = new THREE.PerspectiveCamera(o.fov ?? 45, 1, 0.01, 4000);
     this.#home = new THREE.Vector3(...(o.cam ?? [0, 6, 14]));
     this.#target = new THREE.Vector3(...(o.target ?? [0, 0, 0]));
+    this.#fit = o.fit ?? 0;
     this.camera.position.copy(this.#home);
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.target.copy(this.#target);
@@ -245,11 +277,11 @@ export abstract class Stage3D<L> {
   zoomBy(f: number) {
     this.zoom = Math.max(0.3, Math.min(3, this.zoom * f));
     const d = this.camera.position.clone().sub(this.controls.target);
-    const want = this.#home.distanceTo(this.#target) * this.zoom;
+    const want = this.#home.distanceTo(this.#target) * this.#back * this.zoom;
     if (d.lengthSq() > 1e-9) this.camera.position.copy(this.controls.target).add(d.setLength(want));
     this.kick();
   }
-  resetView() { this.zoom = 1; this.camera.position.copy(this.#home); this.controls.target.copy(this.#target); this.controls.update(); this.kick(); }
+  resetView() { this.zoom = 1; this.controls.target.copy(this.#target); this.camera.position.copy(this.#home).sub(this.#target).multiplyScalar(this.#back).add(this.#target); this.controls.update(); this.kick(); }
   /** Orbit the camera by spherical angles (radians) for keyboard users. */
   rotateBy(dTheta: number, dPhi: number) {
     const offset = this.camera.position.clone().sub(this.controls.target);
@@ -274,6 +306,11 @@ export abstract class Stage3D<L> {
     this.renderer.setSize(w, h, false);
     this.#rig?.composer.setSize(w, h);
     this.camera.aspect = w / h;
+    const back = Math.max(1, this.#fit / this.camera.aspect);
+    if (back !== this.#back) {
+      this.camera.position.sub(this.controls.target).multiplyScalar(back / this.#back).add(this.controls.target);
+      this.#back = back;
+    }
     this.camera.updateProjectionMatrix();
     MAXPT.value = 64 * this.renderer.getPixelRatio();
     this.px.value = (h * this.renderer.getPixelRatio()) / (2 * Math.tan((this.camera.fov * Math.PI) / 360));
