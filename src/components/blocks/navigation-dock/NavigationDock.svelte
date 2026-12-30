@@ -4,6 +4,7 @@
   import { Icon } from '../../ui/icon';
   import * as ToggleGroup from '../../ui/toggle-group';
   import { Switch } from '../../ui/switch';
+  import * as Dialog from '../../ui/dialog';
   import { store } from '../../../lib/util';
   import { watchNextPhone } from '../../../lib/watchNextPhone';
   import ModuleIcon from './ModuleIcon.svelte';
@@ -34,8 +35,8 @@
   const currentSubject=$derived(subjects.find(s=>s.id===pickerSubject));
   const pickerTitle=$derived(paintedPicker==='tools'?(currentSubject?currentSubject.name+' tools':'Tools'):paintedPicker==='papers'?'Past Papers':'Courses');
   const expanded=$derived(editing||picker!==null);
-  let frame:HTMLElement, dock:HTMLElement, editor:HTMLElement=$state()!, done:HTMLElement|null=$state(null), top:HTMLElement=$state()!;
-  let opener:HTMLElement|null=null, madeInert:{el:HTMLElement; prior:boolean}[]=[];
+  let frame:HTMLElement, dock:HTMLElement, editor:HTMLElement=$state()!, done:HTMLElement|null=$state(null);
+  let opener:HTMLElement|null=$state(null);
   let lastTap={id:'',at:0};
   let routeTab = untrack(()=>tab ?? '');
   let active = $state(untrack(()=>tab ?? ''));
@@ -74,15 +75,9 @@
     window.addEventListener('pointerdown',pointer,true);
     window.addEventListener('keydown',inputKey,true);
     const keys=(e:KeyboardEvent)=>{
-      if(picker&&e.key==='Escape'){e.preventDefault();closePicker();return;}
-      if(!editing)return;
-      if(e.key==='Escape'){e.preventDefault();closeEditor();}
-      if(e.key==='Tab'){
-        const all=[...(top?.querySelectorAll<HTMLElement>('button:not(:disabled),[href]')??[]),...(dock?.querySelectorAll<HTMLElement>('button:not(:disabled),[href]')??[])].filter(el=>el.getClientRects().length && !el.closest('[inert]'));
-        if(!all.length)return;
-        if(e.shiftKey&&document.activeElement===all[0]){e.preventDefault();all.at(-1)?.focus();}
-        else if(!e.shiftKey&&document.activeElement===all.at(-1)){e.preventDefault();all[0].focus();}
-      }
+      // The ordinary subject picker is nonmodal. Dialog.Layer owns every
+      // modal editor key, including Escape and native focus containment.
+      if(picker&&e.key==='Escape'){e.preventDefault();closePicker();}
     };
     window.addEventListener('keydown',keys);
     const outside=(e:PointerEvent)=>{if(picker&&!dock?.contains(e.target as Node))closePicker(false);};
@@ -97,20 +92,15 @@
     window.addEventListener('arsenal-navigation-route',routeSwap);
     const touchMove=(e:TouchEvent)=>{if(lifting&&e.cancelable)e.preventDefault()};
     document.addEventListener('touchmove',touchMove,{passive:false});
-    return ()=>{stop();window.removeEventListener('arsenal-edit-navigation',open);window.removeEventListener('keydown',keys);window.removeEventListener('pointerdown',pointer,true);window.removeEventListener('keydown',inputKey,true);document.removeEventListener('pointerdown',outside);window.removeEventListener('hashchange',routeActive);window.removeEventListener('arsenal-navigation-route',routeSwap);document.removeEventListener('touchmove',touchMove);delete document.body.dataset.navPaged;unshade();cancelGesture();finishMotion();clearTimeout(pickerExit);clearTimeout(editEnter);};
+    return ()=>{stop();window.removeEventListener('arsenal-edit-navigation',open);window.removeEventListener('keydown',keys);window.removeEventListener('pointerdown',pointer,true);window.removeEventListener('keydown',inputKey,true);document.removeEventListener('pointerdown',outside);window.removeEventListener('hashchange',routeActive);window.removeEventListener('arsenal-navigation-route',routeSwap);document.removeEventListener('touchmove',touchMove);delete document.body.dataset.navPaged;cancelGesture();finishMotion();clearTimeout(pickerExit);clearTimeout(editEnter);};
   });
-  async function openEditor(from?:HTMLElement) {
+  function openEditor(from?:HTMLElement) {
     if(!phone||editing||!dock?.getClientRects().length||document.documentElement.hasAttribute('data-ex-open'))return;
     closePicker(false);clearTimeout(pickerExit);paintedPicker=null;pickerSubject=null;opener=from??document.activeElement as HTMLElement;
     editing=true;closingEditor=false;editReady=reduced();managing=false;selected=-1;
     clearTimeout(editEnter);if(!editReady)editEnter=setTimeout(()=>{editReady=true;},440);
-    madeInert=[...document.querySelectorAll<HTMLElement>('.canvas,.contrib-banner,.skip')].map(el=>({el,prior:el.inert}));
-    for(const {el} of madeInert)el.inert=true;
-    document.body.dataset.navEditing='';
-    await tick();done?.focus({preventScroll:true});
   }
-  function unshade(){for(const {el,prior} of madeInert)el.inert=prior;madeInert=[];delete document.body.dataset.navEditing;}
-  async function closeEditor(){clearTimeout(editEnter);editReady=false;closingEditor=!reduced();if(closingEditor)editEnter=setTimeout(()=>{closingEditor=false;},440);cancelGesture();finishMotion();save(pruneDraft(prefs,initial));editing=false;managing=false;selected=-1;unshade();await tick();opener?.focus({preventScroll:true});}
+  function closeEditor(){if(!editing)return;clearTimeout(editEnter);editReady=false;closingEditor=!reduced();if(closingEditor)editEnter=setTimeout(()=>{closingEditor=false;},440);cancelGesture();finishMotion();save(pruneDraft(prefs,initial));editing=false;managing=false;selected=-1;}
   function pick(id:string){
     const from=ids.indexOf(id);
     if(from>=0){selected=from;return;}
@@ -231,9 +221,9 @@
   </div>
 {/snippet}
 
+<Dialog.Layer open={editing} exiting={closingEditor} label="Edit bottom navigation" initialFocus={done} returnFocus={opener} onDismiss={closeEditor}>
 {#if phone}
-  <div class="nav-edit-shade" class:active={editing} aria-hidden="true"></div>
-  <section class="nav-edit-top" class:active={editing} inert={!editing} bind:this={top} aria-label="Navigation display">
+  <section class="nav-edit-top" class:active={editing} inert={!editing} aria-label="Navigation display">
     <div class="nav-top-line"><small class="nav-display-label">Show in navigation</small><Switch checked={prefs.dots} onCheckedChange={dots=>save({...prefs,dots})}>Page dots</Switch></div>
     <small>{prefs.pages.length<2?'Page dots appear for two or more pages.':prefs.dots?'Preview: dots above the navigation.':'Preview: dots hidden; swipe to change pages.'}</small>
     <ToggleGroup.Root label="Show in navigation" value={prefs.display} options={choices} onValueChange={display=>save({...prefs,display})}/>
@@ -363,3 +353,4 @@
     {:else if ghost.page!==undefined}<strong>Page {ghost.page+1}</strong><span class="nav-preview-icons">{#each prefs.pages[ghost.page]??[] as id}<ModuleIcon path={catalog[id].icon} size={18}/>{/each}</span>{/if}
   </div>
 {/if}
+</Dialog.Layer>
